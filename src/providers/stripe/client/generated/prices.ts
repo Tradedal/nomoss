@@ -1,723 +1,112 @@
-// This schema module comes from the selected resource contracts. Do not edit.
-
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's compiled regular expressions.
-import { Effect, Schema } from "effect";
+// biome-ignore-all lint/complexity/useRegexLiterals: Preserve the provider pattern source and flags.
+import { Effect, Function as Fn, Schema } from "effect";
 import { StripeClient } from "../stripeClient.js";
 import type { StripeOperation } from "../stripeClientModel.js";
 import { stripeApiBaseUrl, stripeApiVersion } from "./configuration.js";
 import { Stripeprice } from "./models/catalog.js";
 import { Stripeerror } from "./models/common.js";
+import { schemaPattern_29 } from "./schemaPatterns.js";
 
-export type GetPricesInput = {
-  readonly active?: boolean;
-  readonly created?:
-    | ({
-        readonly gt?: number;
-        readonly gte?: number;
-        readonly lt?: number;
-        readonly lte?: number;
-      } & { readonly [x: string]: Schema.Json })
-    | number;
-  readonly currency?: string;
-  readonly ending_before?: string;
-  readonly expand?: ReadonlyArray<string>;
-  readonly limit?: number;
-  readonly lookup_keys?: ReadonlyArray<string>;
-  readonly product?: string;
-  readonly recurring?: {
-    readonly interval?: "day" | "month" | "week" | "year";
-    readonly meter?: string;
-    readonly usage_type?: "licensed" | "metered";
-  } & { readonly [x: string]: Schema.Json };
-  readonly starting_after?: string;
-  readonly type?: "one_time" | "recurring";
-};
-export type GetPricesOutput = {
-  readonly data: ReadonlyArray<Stripeprice>;
-  readonly has_more: boolean;
-  readonly object: "list";
-  readonly url: string;
-} & { readonly [x: string]: Schema.Json };
-export type GetPricesError = Stripeerror;
-export type PostPricesInput = {
-  readonly active?: boolean;
-  readonly billing_scheme?: "per_unit" | "tiered";
-  readonly currency: string;
-  readonly currency_options?: {
-    readonly [x: string]: {
-      readonly custom_unit_amount?: {
-        readonly enabled: boolean;
-        readonly maximum?: number;
-        readonly minimum?: number;
-        readonly preset?: number;
-      } & { readonly [x: string]: Schema.Json };
-      readonly tax_behavior?: "exclusive" | "inclusive" | "unspecified";
-      readonly tiers?: ReadonlyArray<
-        {
-          readonly flat_amount?: number;
-          readonly flat_amount_decimal?: string;
-          readonly unit_amount?: number;
-          readonly unit_amount_decimal?: string;
-          readonly up_to: "inf" | number;
-        } & { readonly [x: string]: Schema.Json }
-      >;
-      readonly unit_amount?: number;
-      readonly unit_amount_decimal?: string;
-    } & { readonly [x: string]: Schema.Json };
-  };
-  readonly custom_unit_amount?: {
-    readonly enabled: boolean;
-    readonly maximum?: number;
-    readonly minimum?: number;
-    readonly preset?: number;
-  } & { readonly [x: string]: Schema.Json };
-  readonly expand?: ReadonlyArray<string>;
-  readonly lookup_key?: string;
-  readonly metadata?: { readonly [x: string]: string };
-  readonly nickname?: string;
-  readonly product?: string;
-  readonly product_data?: {
-    readonly active?: boolean;
-    readonly id?: string;
-    readonly metadata?: { readonly [x: string]: string };
-    readonly name: string;
-    readonly statement_descriptor?: string;
-    readonly tax_code?: string;
-    readonly tax_details?: {
-      readonly performance_location?: string;
-      readonly tax_code?: string | "";
-    } & { readonly [x: string]: Schema.Json };
-    readonly unit_label?: string;
-  } & { readonly [x: string]: Schema.Json };
-  readonly recurring?: {
-    readonly interval: "day" | "month" | "week" | "year";
-    readonly interval_count?: number;
-    readonly meter?: string;
-    readonly usage_type?: "licensed" | "metered";
-  } & { readonly [x: string]: Schema.Json };
-  readonly tax_behavior?: "exclusive" | "inclusive" | "unspecified";
-  readonly tiers?: ReadonlyArray<
-    {
-      readonly flat_amount?: number;
-      readonly flat_amount_decimal?: string;
-      readonly unit_amount?: number;
-      readonly unit_amount_decimal?: string;
-      readonly up_to: "inf" | number;
-    } & { readonly [x: string]: Schema.Json }
-  >;
-  readonly tiers_mode?: "graduated" | "volume";
-  readonly transfer_lookup_key?: boolean;
-  readonly transform_quantity?: {
-    readonly divide_by: number;
-    readonly round: "down" | "up";
-  } & { readonly [x: string]: Schema.Json };
-  readonly unit_amount?: number;
-  readonly unit_amount_decimal?: string;
-};
-export type PostPricesOutput = Stripeprice;
-export type PostPricesError = Stripeerror;
-export type GetPricesSearchInput = {
-  readonly expand?: ReadonlyArray<string>;
-  readonly limit?: number;
-  readonly page?: string;
-  readonly query: string;
-};
-export type GetPricesSearchOutput = {
-  readonly data: ReadonlyArray<Stripeprice>;
-  readonly has_more: boolean;
-  readonly next_page?: string | null;
-  readonly object: "search_result";
-  readonly total_count?: number;
-  readonly url: string;
-} & { readonly [x: string]: Schema.Json };
-export type GetPricesSearchError = Stripeerror;
-export type GetPricesPriceInput = {
-  readonly expand?: ReadonlyArray<string>;
-  readonly price: string;
-};
-export type GetPricesPriceOutput = Stripeprice;
-export type GetPricesPriceError = Stripeerror;
-export type PostPricesPriceInput = {
-  readonly active?: boolean;
-  readonly currency_options?:
-    | {
-        readonly [x: string]: {
-          readonly custom_unit_amount?: {
-            readonly enabled: boolean;
-            readonly maximum?: number;
-            readonly minimum?: number;
-            readonly preset?: number;
-          } & { readonly [x: string]: Schema.Json };
-          readonly tax_behavior?: "exclusive" | "inclusive" | "unspecified";
-          readonly tiers?: ReadonlyArray<
-            {
-              readonly flat_amount?: number;
-              readonly flat_amount_decimal?: string;
-              readonly unit_amount?: number;
-              readonly unit_amount_decimal?: string;
-              readonly up_to: "inf" | number;
-            } & { readonly [x: string]: Schema.Json }
-          >;
-          readonly unit_amount?: number;
-          readonly unit_amount_decimal?: string;
-        } & { readonly [x: string]: Schema.Json };
-      }
-    | "";
-  readonly expand?: ReadonlyArray<string>;
-  readonly lookup_key?: string;
-  readonly metadata?: { readonly [x: string]: string } | "";
-  readonly nickname?: string;
-  readonly tax_behavior?: "exclusive" | "inclusive" | "unspecified";
-  readonly transfer_lookup_key?: boolean;
-  readonly price: string;
-};
-export type PostPricesPriceOutput = Stripeprice;
-export type PostPricesPriceError = Stripeerror;
-
-export const GetPricesInput = Schema.Struct({
-  active: Schema.optionalKey(Schema.Boolean),
-  created: Schema.optionalKey(
-    Schema.Union([
-      Schema.StructWithRest(
-        Schema.Struct({
-          gt: Schema.optionalKey(Schema.Int),
-          gte: Schema.optionalKey(Schema.Int),
-          lt: Schema.optionalKey(Schema.Int),
-          lte: Schema.optionalKey(Schema.Int),
-        }),
-        [
-          Schema.Record(
-            Schema.String,
-            Schema.Json.annotate({ expected: "JSON value" }),
-          ),
-        ],
-      ).annotate({ title: "range_query_specs" }),
-      Schema.Int,
-    ]),
-  ),
-  currency: Schema.optionalKey(Schema.String.annotate({ format: "currency" })),
-  ending_before: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  expand: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
-        }),
-      ),
-    ),
-  ),
-  limit: Schema.optionalKey(Schema.Int),
-  lookup_keys: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
-        }),
-      ),
-    ),
-  ),
-  product: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  recurring: Schema.optionalKey(
-    Schema.StructWithRest(
-      Schema.Struct({
-        interval: Schema.optionalKey(
-          Schema.Literals(["day", "month", "week", "year"]),
-        ),
-        meter: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        usage_type: Schema.optionalKey(
-          Schema.Literals(["licensed", "metered"]),
-        ),
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({ title: "all_prices_recurring_params" }),
-  ),
-  starting_after: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  type: Schema.optionalKey(Schema.Literals(["one_time", "recurring"])),
-});
-export const GetPricesOutput = Schema.StructWithRest(
+const initializeSchema = /* @__PURE__ */ Fn.apply(undefined);
+export const GetPricesInput = /* @__PURE__ */ initializeSchema(() =>
   Schema.Struct({
-    data: Schema.Array(Stripeprice).annotate({
-      description: "Details about each object.",
-    }),
-    has_more: Schema.Boolean.annotate({
-      description:
-        "True if this list has another page of items after this one that can be fetched.",
-    }),
-    object: Schema.Literal("list").annotate({
-      description:
-        "String representing the object's type. Objects of the same type share the same value. Always has the value `list`.",
-    }),
-    url: Schema.String.annotate({
-      description: "The URL where this list can be accessed.",
-    })
-      .check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^\\/v1\\/prices", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^\\/v1\\/prices",
-        }),
-      ),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-).annotate({ title: "PriceList", description: "" });
-export const GetPricesError = Stripeerror;
-export const PostPricesInput = Schema.Struct({
-  active: Schema.optionalKey(
-    Schema.Boolean.annotate({
-      description:
-        "Whether the price can be used for new purchases. Defaults to `true`.",
-    }),
-  ),
-  billing_scheme: Schema.optionalKey(
-    Schema.Literals(["per_unit", "tiered"]).annotate({
-      description:
-        "Describes how to compute the price per period. Either `per_unit` or `tiered`. `per_unit` indicates that the fixed amount (specified in `unit_amount` or `unit_amount_decimal`) will be charged per unit in `quantity` (for prices with `usage_type=licensed`), or per unit of total usage (for prices with `usage_type=metered`). `tiered` indicates that the unit pricing will be computed using a tiering strategy as defined using the `tiers` and `tiers_mode` attributes.",
-    }),
-  ),
-  currency: Schema.String.annotate({
-    description:
-      "Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).",
-    format: "currency",
-  }),
-  currency_options: Schema.optionalKey(
-    Schema.Record(
-      Schema.String,
-      Schema.StructWithRest(
-        Schema.Struct({
-          custom_unit_amount: Schema.optionalKey(
-            Schema.StructWithRest(
-              Schema.Struct({
-                enabled: Schema.Boolean,
-                maximum: Schema.optionalKey(Schema.Int),
-                minimum: Schema.optionalKey(Schema.Int),
-                preset: Schema.optionalKey(Schema.Int),
-              }),
-              [
-                Schema.Record(
-                  Schema.String,
-                  Schema.Json.annotate({ expected: "JSON value" }),
-                ),
-              ],
-            ).annotate({ title: "custom_unit_amount" }),
-          ),
-          tax_behavior: Schema.optionalKey(
-            Schema.Literals(["exclusive", "inclusive", "unspecified"]),
-          ),
-          tiers: Schema.optionalKey(
-            Schema.Array(
-              Schema.StructWithRest(
-                Schema.Struct({
-                  flat_amount: Schema.optionalKey(Schema.Int),
-                  flat_amount_decimal: Schema.optionalKey(
-                    Schema.String.annotate({ format: "decimal" }),
-                  ),
-                  unit_amount: Schema.optionalKey(Schema.Int),
-                  unit_amount_decimal: Schema.optionalKey(
-                    Schema.String.annotate({ format: "decimal" }),
-                  ),
-                  up_to: Schema.Union([Schema.Literal("inf"), Schema.Int]),
-                }),
-                [
-                  Schema.Record(
-                    Schema.String,
-                    Schema.Json.annotate({ expected: "JSON value" }),
-                  ),
-                ],
-              ).annotate({ title: "tier" }),
-            ),
-          ),
-          unit_amount: Schema.optionalKey(Schema.Int),
-          unit_amount_decimal: Schema.optionalKey(
-            Schema.String.annotate({ format: "decimal" }),
-          ),
-        }),
-        [
-          Schema.Record(
-            Schema.String,
-            Schema.Json.annotate({ expected: "JSON value" }),
-          ),
-        ],
-      ).annotate({ title: "currency_option" }),
-    ).annotate({
-      description:
-        "Prices defined in each available currency option. Each key must be a three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html) and a [supported currency](https://stripe.com/docs/currencies).",
-    }),
-  ),
-  custom_unit_amount: Schema.optionalKey(
-    Schema.StructWithRest(
-      Schema.Struct({
-        enabled: Schema.Boolean,
-        maximum: Schema.optionalKey(Schema.Int),
-        minimum: Schema.optionalKey(Schema.Int),
-        preset: Schema.optionalKey(Schema.Int),
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      title: "custom_unit_amount",
-      description:
-        "When set, provides configuration for the amount to be adjusted by the customer during Checkout Sessions and Payment Links.",
-    }),
-  ),
-  expand: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
-        }),
-      ),
-    ).annotate({
-      description: "Specifies which fields in the response should be expanded.",
-    }),
-  ),
-  lookup_key: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "A lookup key used to retrieve prices dynamically from a static string. This may be up to 200 characters.",
-    }).check(
-      Schema.isMaxCodePoints(200).annotate({
-        expected: "a string with at most 200 code points",
-      }),
-    ),
-  ),
-  metadata: Schema.optionalKey(
-    Schema.Record(Schema.String, Schema.String).annotate({
-      description:
-        "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
-    }),
-  ),
-  nickname: Schema.optionalKey(
-    Schema.String.annotate({
-      description: "A brief description of the price, hidden from customers.",
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  product: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "The ID of the [Product](https://docs.stripe.com/api/products) that this [Price](https://docs.stripe.com/api/prices) will belong to.",
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  product_data: Schema.optionalKey(
-    Schema.StructWithRest(
-      Schema.Struct({
-        active: Schema.optionalKey(Schema.Boolean),
-        id: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        metadata: Schema.optionalKey(
-          Schema.Record(Schema.String, Schema.String),
-        ),
-        name: Schema.String.check(
-          Schema.isMaxCodePoints(5000).annotate({
-            expected: "a string with at most 5000 code points",
-          }),
-        ),
-        statement_descriptor: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(22).annotate({
-              expected: "a string with at most 22 code points",
-            }),
-          ),
-        ),
-        tax_code: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        tax_details: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              performance_location: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              tax_code: Schema.optionalKey(
-                Schema.Union([Schema.String, Schema.Literal("")]),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "tax_details" }),
-        ),
-        unit_label: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(12).annotate({
-              expected: "a string with at most 12 code points",
-            }),
-          ),
-        ),
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      title: "inline_product_params",
-      description:
-        "These fields can be used to create a new product that this price will belong to.",
-    }),
-  ),
-  recurring: Schema.optionalKey(
-    Schema.StructWithRest(
-      Schema.Struct({
-        interval: Schema.Literals(["day", "month", "week", "year"]),
-        interval_count: Schema.optionalKey(Schema.Int),
-        meter: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        usage_type: Schema.optionalKey(
-          Schema.Literals(["licensed", "metered"]),
-        ),
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      title: "recurring",
-      description:
-        "The recurring components of a price such as `interval` and `usage_type`.",
-    }),
-  ),
-  tax_behavior: Schema.optionalKey(
-    Schema.Literals(["exclusive", "inclusive", "unspecified"]).annotate({
-      description:
-        "Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed.",
-    }),
-  ),
-  tiers: Schema.optionalKey(
-    Schema.Array(
-      Schema.StructWithRest(
-        Schema.Struct({
-          flat_amount: Schema.optionalKey(Schema.Int),
-          flat_amount_decimal: Schema.optionalKey(
-            Schema.String.annotate({ format: "decimal" }),
-          ),
-          unit_amount: Schema.optionalKey(Schema.Int),
-          unit_amount_decimal: Schema.optionalKey(
-            Schema.String.annotate({ format: "decimal" }),
-          ),
-          up_to: Schema.Union([Schema.Literal("inf"), Schema.Int]),
-        }),
-        [
-          Schema.Record(
-            Schema.String,
-            Schema.Json.annotate({ expected: "JSON value" }),
-          ),
-        ],
-      ).annotate({ title: "tier" }),
-    ).annotate({
-      description:
-        "Each element represents a pricing tier. This parameter requires `billing_scheme` to be set to `tiered`. See also the documentation for `billing_scheme`.",
-    }),
-  ),
-  tiers_mode: Schema.optionalKey(
-    Schema.Literals(["graduated", "volume"]).annotate({
-      description:
-        "Defines if the tiering price should be `graduated` or `volume` based. In `volume`-based tiering, the maximum quantity within a period determines the per unit price, in `graduated` tiering pricing can successively change as the quantity grows.",
-    }),
-  ),
-  transfer_lookup_key: Schema.optionalKey(
-    Schema.Boolean.annotate({
-      description:
-        "If set to true, will atomically remove the lookup key from the existing price, and assign it to this price.",
-    }),
-  ),
-  transform_quantity: Schema.optionalKey(
-    Schema.StructWithRest(
-      Schema.Struct({
-        divide_by: Schema.Int,
-        round: Schema.Literals(["down", "up"]),
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      title: "transform_usage_param",
-      description:
-        "Apply a transformation to the reported usage or set quantity before computing the billed price. Cannot be combined with `tiers`.",
-    }),
-  ),
-  unit_amount: Schema.optionalKey(
-    Schema.Number.annotate({
-      description:
-        "A positive integer in cents (or local equivalent) (or 0 for a free price) representing how much to charge. One of `unit_amount`, `unit_amount_decimal`, or `custom_unit_amount` is required, unless `billing_scheme=tiered`.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
-  ),
-  unit_amount_decimal: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "Same as `unit_amount`, but accepts a decimal value in cents (or local equivalent) with at most 12 decimal places. Only one of `unit_amount` and `unit_amount_decimal` can be set.",
-      format: "decimal",
-    }),
-  ),
-});
-export const PostPricesOutput = Stripeprice;
-export const PostPricesError = Stripeerror;
-export const GetPricesSearchInput = Schema.Struct({
-  expand: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
-        }),
-      ),
-    ),
-  ),
-  limit: Schema.optionalKey(Schema.Int),
-  page: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  query: Schema.String.check(
-    Schema.isMaxCodePoints(5000).annotate({
-      expected: "a string with at most 5000 code points",
-    }),
-  ),
-});
-export const GetPricesSearchOutput = Schema.StructWithRest(
-  Schema.Struct({
-    data: Schema.Array(Stripeprice),
-    has_more: Schema.Boolean,
-    next_page: Schema.optionalKey(
+    active: Schema.optionalKey(Schema.Boolean),
+    created: Schema.optionalKey(
       Schema.Union([
-        Schema.String.check(
-          Schema.isMaxCodePoints(5000).annotate({
-            expected: "a string with at most 5000 code points",
+        Schema.StructWithRest(
+          Schema.Struct({
+            gt: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+            gte: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+            lt: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+            lte: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
           }),
-        ),
-        Schema.Null,
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({ title: "range_query_specs" }),
+        Schema.Number.check(Schema.isInt()),
       ]),
     ),
-    object: Schema.Literal("search_result").annotate({
-      description:
-        "String representing the object's type. Objects of the same type share the same value.",
-    }),
-    total_count: Schema.optionalKey(
-      Schema.Number.annotate({
-        description:
-          "The total number of objects that match the query, only accurate up to 10,000.",
-      }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    currency: Schema.optionalKey(
+      Schema.String.annotate({ format: "currency" }),
     ),
-    url: Schema.String.check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
+    ending_before: Schema.optionalKey(
+      Schema.String.check(Schema.isMaxCodePoints(5000)),
+    ),
+    expand: Schema.optionalKey(
+      Schema.Array(Schema.String.check(Schema.isMaxCodePoints(5000))),
+    ),
+    limit: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+    lookup_keys: Schema.optionalKey(
+      Schema.Array(Schema.String.check(Schema.isMaxCodePoints(5000))),
+    ),
+    product: Schema.optionalKey(
+      Schema.String.check(Schema.isMaxCodePoints(5000)),
+    ),
+    recurring: Schema.optionalKey(
+      Schema.StructWithRest(
+        Schema.Struct({
+          interval: Schema.optionalKey(
+            Schema.Union([
+              Schema.Literal("day"),
+              Schema.Literal("month"),
+              Schema.Literal("week"),
+              Schema.Literal("year"),
+            ]),
+          ),
+          meter: Schema.optionalKey(
+            Schema.String.check(Schema.isMaxCodePoints(5000)),
+          ),
+          usage_type: Schema.optionalKey(
+            Schema.Union([
+              Schema.Literal("licensed"),
+              Schema.Literal("metered"),
+            ]),
+          ),
+        }),
+        [
+          Schema.Record(
+            Schema.String,
+            Schema.Json.annotate({ expected: "JSON value" }),
+          ),
+        ],
+      ).annotate({ title: "all_prices_recurring_params" }),
+    ),
+    starting_after: Schema.optionalKey(
+      Schema.String.check(Schema.isMaxCodePoints(5000)),
+    ),
+    type: Schema.optionalKey(
+      Schema.Union([Schema.Literal("one_time"), Schema.Literal("recurring")]),
     ),
   }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
+);
+export type GetPricesInput = typeof GetPricesInput.Type;
+export const PostPricesInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    active: Schema.optionalKey(
+      Schema.Boolean.annotate({
+        description:
+          "Whether the price can be used for new purchases. Defaults to `true`.",
+      }),
     ),
-  ],
-).annotate({ title: "SearchResult", description: "" });
-export const GetPricesSearchError = Stripeerror;
-export const GetPricesPriceInput = Schema.Struct({
-  expand: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
-        }),
-      ),
+    billing_scheme: Schema.optionalKey(
+      Schema.Union([
+        Schema.Literal("per_unit"),
+        Schema.Literal("tiered"),
+      ]).annotate({
+        description:
+          "Describes how to compute the price per period. Either `per_unit` or `tiered`. `per_unit` indicates that the fixed amount (specified in `unit_amount` or `unit_amount_decimal`) will be charged per unit in `quantity` (for prices with `usage_type=licensed`), or per unit of total usage (for prices with `usage_type=metered`). `tiered` indicates that the unit pricing will be computed using a tiering strategy as defined using the `tiers` and `tiers_mode` attributes.",
+      }),
     ),
-  ),
-  price: Schema.String.check(
-    Schema.isMaxCodePoints(5000).annotate({
-      expected: "a string with at most 5000 code points",
-    }),
-  ),
-});
-export const GetPricesPriceOutput = Stripeprice;
-export const GetPricesPriceError = Stripeerror;
-export const PostPricesPriceInput = Schema.Struct({
-  active: Schema.optionalKey(
-    Schema.Boolean.annotate({
+    currency: Schema.String.annotate({
       description:
-        "Whether the price can be used for new purchases. Defaults to `true`.",
+        "Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).",
+      format: "currency",
     }),
-  ),
-  currency_options: Schema.optionalKey(
-    Schema.Union([
+    currency_options: Schema.optionalKey(
       Schema.Record(
         Schema.String,
         Schema.StructWithRest(
@@ -726,9 +115,15 @@ export const PostPricesPriceInput = Schema.Struct({
               Schema.StructWithRest(
                 Schema.Struct({
                   enabled: Schema.Boolean,
-                  maximum: Schema.optionalKey(Schema.Int),
-                  minimum: Schema.optionalKey(Schema.Int),
-                  preset: Schema.optionalKey(Schema.Int),
+                  maximum: Schema.optionalKey(
+                    Schema.Number.check(Schema.isInt()),
+                  ),
+                  minimum: Schema.optionalKey(
+                    Schema.Number.check(Schema.isInt()),
+                  ),
+                  preset: Schema.optionalKey(
+                    Schema.Number.check(Schema.isInt()),
+                  ),
                 }),
                 [
                   Schema.Record(
@@ -739,21 +134,32 @@ export const PostPricesPriceInput = Schema.Struct({
               ).annotate({ title: "custom_unit_amount" }),
             ),
             tax_behavior: Schema.optionalKey(
-              Schema.Literals(["exclusive", "inclusive", "unspecified"]),
+              Schema.Union([
+                Schema.Literal("exclusive"),
+                Schema.Literal("inclusive"),
+                Schema.Literal("unspecified"),
+              ]),
             ),
             tiers: Schema.optionalKey(
               Schema.Array(
                 Schema.StructWithRest(
                   Schema.Struct({
-                    flat_amount: Schema.optionalKey(Schema.Int),
+                    flat_amount: Schema.optionalKey(
+                      Schema.Number.check(Schema.isInt()),
+                    ),
                     flat_amount_decimal: Schema.optionalKey(
                       Schema.String.annotate({ format: "decimal" }),
                     ),
-                    unit_amount: Schema.optionalKey(Schema.Int),
+                    unit_amount: Schema.optionalKey(
+                      Schema.Number.check(Schema.isInt()),
+                    ),
                     unit_amount_decimal: Schema.optionalKey(
                       Schema.String.annotate({ format: "decimal" }),
                     ),
-                    up_to: Schema.Union([Schema.Literal("inf"), Schema.Int]),
+                    up_to: Schema.Union([
+                      Schema.Literal("inf"),
+                      Schema.Number.check(Schema.isInt()),
+                    ]),
                   }),
                   [
                     Schema.Record(
@@ -764,7 +170,9 @@ export const PostPricesPriceInput = Schema.Struct({
                 ).annotate({ title: "tier" }),
               ),
             ),
-            unit_amount: Schema.optionalKey(Schema.Int),
+            unit_amount: Schema.optionalKey(
+              Schema.Number.check(Schema.isInt()),
+            ),
             unit_amount_decimal: Schema.optionalKey(
               Schema.String.annotate({ format: "decimal" }),
             ),
@@ -776,72 +184,477 @@ export const PostPricesPriceInput = Schema.Struct({
             ),
           ],
         ).annotate({ title: "currency_option" }),
-      ),
-      Schema.Literal(""),
-    ]).annotate({
-      description:
-        "Prices defined in each available currency option. Each key must be a three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html) and a [supported currency](https://stripe.com/docs/currencies).",
-    }),
-  ),
-  expand: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
+      ).annotate({
+        description:
+          "Prices defined in each available currency option. Each key must be a three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html) and a [supported currency](https://stripe.com/docs/currencies).",
+      }),
+    ),
+    custom_unit_amount: Schema.optionalKey(
+      Schema.StructWithRest(
+        Schema.Struct({
+          enabled: Schema.Boolean,
+          maximum: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+          minimum: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+          preset: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
         }),
+        [
+          Schema.Record(
+            Schema.String,
+            Schema.Json.annotate({ expected: "JSON value" }),
+          ),
+        ],
+      ).annotate({
+        title: "custom_unit_amount",
+        description:
+          "When set, provides configuration for the amount to be adjusted by the customer during Checkout Sessions and Payment Links.",
+      }),
+    ),
+    expand: Schema.optionalKey(
+      Schema.Array(Schema.String.check(Schema.isMaxCodePoints(5000))).annotate({
+        description:
+          "Specifies which fields in the response should be expanded.",
+      }),
+    ),
+    lookup_key: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          "A lookup key used to retrieve prices dynamically from a static string. This may be up to 200 characters.",
+      }).check(Schema.isMaxCodePoints(200)),
+    ),
+    metadata: Schema.optionalKey(
+      Schema.Record(Schema.String, Schema.String).annotate({
+        description:
+          "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
+      }),
+    ),
+    nickname: Schema.optionalKey(
+      Schema.String.annotate({
+        description: "A brief description of the price, hidden from customers.",
+      }).check(Schema.isMaxCodePoints(5000)),
+    ),
+    product: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          "The ID of the [Product](https://docs.stripe.com/api/products) that this [Price](https://docs.stripe.com/api/prices) will belong to.",
+      }).check(Schema.isMaxCodePoints(5000)),
+    ),
+    product_data: Schema.optionalKey(
+      Schema.StructWithRest(
+        Schema.Struct({
+          active: Schema.optionalKey(Schema.Boolean),
+          id: Schema.optionalKey(
+            Schema.String.check(Schema.isMaxCodePoints(5000)),
+          ),
+          metadata: Schema.optionalKey(
+            Schema.Record(Schema.String, Schema.String),
+          ),
+          name: Schema.String.check(Schema.isMaxCodePoints(5000)),
+          statement_descriptor: Schema.optionalKey(
+            Schema.String.check(Schema.isMaxCodePoints(22)),
+          ),
+          tax_code: Schema.optionalKey(
+            Schema.String.check(Schema.isMaxCodePoints(5000)),
+          ),
+          tax_details: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                performance_location: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                tax_code: Schema.optionalKey(
+                  Schema.Union([Schema.String, Schema.Literal("")]),
+                ),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "tax_details" }),
+          ),
+          unit_label: Schema.optionalKey(
+            Schema.String.check(Schema.isMaxCodePoints(12)),
+          ),
+        }),
+        [
+          Schema.Record(
+            Schema.String,
+            Schema.Json.annotate({ expected: "JSON value" }),
+          ),
+        ],
+      ).annotate({
+        title: "inline_product_params",
+        description:
+          "These fields can be used to create a new product that this price will belong to.",
+      }),
+    ),
+    recurring: Schema.optionalKey(
+      Schema.StructWithRest(
+        Schema.Struct({
+          interval: Schema.Union([
+            Schema.Literal("day"),
+            Schema.Literal("month"),
+            Schema.Literal("week"),
+            Schema.Literal("year"),
+          ]),
+          interval_count: Schema.optionalKey(
+            Schema.Number.check(Schema.isInt()),
+          ),
+          meter: Schema.optionalKey(
+            Schema.String.check(Schema.isMaxCodePoints(5000)),
+          ),
+          usage_type: Schema.optionalKey(
+            Schema.Union([
+              Schema.Literal("licensed"),
+              Schema.Literal("metered"),
+            ]),
+          ),
+        }),
+        [
+          Schema.Record(
+            Schema.String,
+            Schema.Json.annotate({ expected: "JSON value" }),
+          ),
+        ],
+      ).annotate({
+        title: "recurring",
+        description:
+          "The recurring components of a price such as `interval` and `usage_type`.",
+      }),
+    ),
+    tax_behavior: Schema.optionalKey(
+      Schema.Union([
+        Schema.Literal("exclusive"),
+        Schema.Literal("inclusive"),
+        Schema.Literal("unspecified"),
+      ]).annotate({
+        description:
+          "Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed.",
+      }),
+    ),
+    tiers: Schema.optionalKey(
+      Schema.Array(
+        Schema.StructWithRest(
+          Schema.Struct({
+            flat_amount: Schema.optionalKey(
+              Schema.Number.check(Schema.isInt()),
+            ),
+            flat_amount_decimal: Schema.optionalKey(
+              Schema.String.annotate({ format: "decimal" }),
+            ),
+            unit_amount: Schema.optionalKey(
+              Schema.Number.check(Schema.isInt()),
+            ),
+            unit_amount_decimal: Schema.optionalKey(
+              Schema.String.annotate({ format: "decimal" }),
+            ),
+            up_to: Schema.Union([
+              Schema.Literal("inf"),
+              Schema.Number.check(Schema.isInt()),
+            ]),
+          }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({ title: "tier" }),
+      ).annotate({
+        description:
+          "Each element represents a pricing tier. This parameter requires `billing_scheme` to be set to `tiered`. See also the documentation for `billing_scheme`.",
+      }),
+    ),
+    tiers_mode: Schema.optionalKey(
+      Schema.Union([
+        Schema.Literal("graduated"),
+        Schema.Literal("volume"),
+      ]).annotate({
+        description:
+          "Defines if the tiering price should be `graduated` or `volume` based. In `volume`-based tiering, the maximum quantity within a period determines the per unit price, in `graduated` tiering pricing can successively change as the quantity grows.",
+      }),
+    ),
+    transfer_lookup_key: Schema.optionalKey(
+      Schema.Boolean.annotate({
+        description:
+          "If set to true, will atomically remove the lookup key from the existing price, and assign it to this price.",
+      }),
+    ),
+    transform_quantity: Schema.optionalKey(
+      Schema.StructWithRest(
+        Schema.Struct({
+          divide_by: Schema.Number.check(Schema.isInt()),
+          round: Schema.Union([Schema.Literal("down"), Schema.Literal("up")]),
+        }),
+        [
+          Schema.Record(
+            Schema.String,
+            Schema.Json.annotate({ expected: "JSON value" }),
+          ),
+        ],
+      ).annotate({
+        title: "transform_usage_param",
+        description:
+          "Apply a transformation to the reported usage or set quantity before computing the billed price. Cannot be combined with `tiers`.",
+      }),
+    ),
+    unit_amount: Schema.optionalKey(
+      Schema.Number.annotate({
+        description:
+          "A positive integer in cents (or local equivalent) (or 0 for a free price) representing how much to charge. One of `unit_amount`, `unit_amount_decimal`, or `custom_unit_amount` is required, unless `billing_scheme=tiered`.",
+      }).check(Schema.isInt()),
+    ),
+    unit_amount_decimal: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          "Same as `unit_amount`, but accepts a decimal value in cents (or local equivalent) with at most 12 decimal places. Only one of `unit_amount` and `unit_amount_decimal` can be set.",
+        format: "decimal",
+      }),
+    ),
+  }),
+);
+export type PostPricesInput = typeof PostPricesInput.Type;
+export const GetPricesSearchInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    expand: Schema.optionalKey(
+      Schema.Array(Schema.String.check(Schema.isMaxCodePoints(5000))),
+    ),
+    limit: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+    page: Schema.optionalKey(Schema.String.check(Schema.isMaxCodePoints(5000))),
+    query: Schema.String.check(Schema.isMaxCodePoints(5000)),
+  }),
+);
+export type GetPricesSearchInput = typeof GetPricesSearchInput.Type;
+export const GetPricesPriceInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    expand: Schema.optionalKey(
+      Schema.Array(Schema.String.check(Schema.isMaxCodePoints(5000))),
+    ),
+    price: Schema.String.check(Schema.isMaxCodePoints(5000)),
+  }),
+);
+export type GetPricesPriceInput = typeof GetPricesPriceInput.Type;
+export const PostPricesPriceInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    active: Schema.optionalKey(
+      Schema.Boolean.annotate({
+        description:
+          "Whether the price can be used for new purchases. Defaults to `true`.",
+      }),
+    ),
+    currency_options: Schema.optionalKey(
+      Schema.Union([
+        Schema.Record(
+          Schema.String,
+          Schema.StructWithRest(
+            Schema.Struct({
+              custom_unit_amount: Schema.optionalKey(
+                Schema.StructWithRest(
+                  Schema.Struct({
+                    enabled: Schema.Boolean,
+                    maximum: Schema.optionalKey(
+                      Schema.Number.check(Schema.isInt()),
+                    ),
+                    minimum: Schema.optionalKey(
+                      Schema.Number.check(Schema.isInt()),
+                    ),
+                    preset: Schema.optionalKey(
+                      Schema.Number.check(Schema.isInt()),
+                    ),
+                  }),
+                  [
+                    Schema.Record(
+                      Schema.String,
+                      Schema.Json.annotate({ expected: "JSON value" }),
+                    ),
+                  ],
+                ).annotate({ title: "custom_unit_amount" }),
+              ),
+              tax_behavior: Schema.optionalKey(
+                Schema.Union([
+                  Schema.Literal("exclusive"),
+                  Schema.Literal("inclusive"),
+                  Schema.Literal("unspecified"),
+                ]),
+              ),
+              tiers: Schema.optionalKey(
+                Schema.Array(
+                  Schema.StructWithRest(
+                    Schema.Struct({
+                      flat_amount: Schema.optionalKey(
+                        Schema.Number.check(Schema.isInt()),
+                      ),
+                      flat_amount_decimal: Schema.optionalKey(
+                        Schema.String.annotate({ format: "decimal" }),
+                      ),
+                      unit_amount: Schema.optionalKey(
+                        Schema.Number.check(Schema.isInt()),
+                      ),
+                      unit_amount_decimal: Schema.optionalKey(
+                        Schema.String.annotate({ format: "decimal" }),
+                      ),
+                      up_to: Schema.Union([
+                        Schema.Literal("inf"),
+                        Schema.Number.check(Schema.isInt()),
+                      ]),
+                    }),
+                    [
+                      Schema.Record(
+                        Schema.String,
+                        Schema.Json.annotate({ expected: "JSON value" }),
+                      ),
+                    ],
+                  ).annotate({ title: "tier" }),
+                ),
+              ),
+              unit_amount: Schema.optionalKey(
+                Schema.Number.check(Schema.isInt()),
+              ),
+              unit_amount_decimal: Schema.optionalKey(
+                Schema.String.annotate({ format: "decimal" }),
+              ),
+            }),
+            [
+              Schema.Record(
+                Schema.String,
+                Schema.Json.annotate({ expected: "JSON value" }),
+              ),
+            ],
+          ).annotate({ title: "currency_option" }),
+        ),
+        Schema.Literal(""),
+      ]).annotate({
+        description:
+          "Prices defined in each available currency option. Each key must be a three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html) and a [supported currency](https://stripe.com/docs/currencies).",
+      }),
+    ),
+    expand: Schema.optionalKey(
+      Schema.Array(Schema.String.check(Schema.isMaxCodePoints(5000))).annotate({
+        description:
+          "Specifies which fields in the response should be expanded.",
+      }),
+    ),
+    lookup_key: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          "A lookup key used to retrieve prices dynamically from a static string. This may be up to 200 characters.",
+      }).check(Schema.isMaxCodePoints(200)),
+    ),
+    metadata: Schema.optionalKey(
+      Schema.Union([
+        Schema.Record(Schema.String, Schema.String),
+        Schema.Literal(""),
+      ]).annotate({
+        description:
+          "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
+      }),
+    ),
+    nickname: Schema.optionalKey(
+      Schema.String.annotate({
+        description: "A brief description of the price, hidden from customers.",
+      }).check(Schema.isMaxCodePoints(5000)),
+    ),
+    tax_behavior: Schema.optionalKey(
+      Schema.Union([
+        Schema.Literal("exclusive"),
+        Schema.Literal("inclusive"),
+        Schema.Literal("unspecified"),
+      ]).annotate({
+        description:
+          "Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed.",
+      }),
+    ),
+    transfer_lookup_key: Schema.optionalKey(
+      Schema.Boolean.annotate({
+        description:
+          "If set to true, will atomically remove the lookup key from the existing price, and assign it to this price.",
+      }),
+    ),
+    price: Schema.String.check(Schema.isMaxCodePoints(5000)),
+  }),
+);
+export type PostPricesPriceInput = typeof PostPricesPriceInput.Type;
+export const GetPricesOutput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.StructWithRest(
+    Schema.Struct({
+      data: Schema.Array(Stripeprice).annotate({
+        description: "Details about each object.",
+      }),
+      has_more: Schema.Boolean.annotate({
+        description:
+          "True if this list has another page of items after this one that can be fetched.",
+      }),
+      object: Schema.Literal("list").annotate({
+        description:
+          "String representing the object's type. Objects of the same type share the same value. Always has the value `list`.",
+      }),
+      url: Schema.String.annotate({
+        description: "The URL where this list can be accessed.",
+      }).check(Schema.isMaxCodePoints(5000), schemaPattern_29),
+    }),
+    [
+      Schema.Record(
+        Schema.String,
+        Schema.Json.annotate({ expected: "JSON value" }),
       ),
-    ).annotate({
-      description: "Specifies which fields in the response should be expanded.",
-    }),
-  ),
-  lookup_key: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "A lookup key used to retrieve prices dynamically from a static string. This may be up to 200 characters.",
-    }).check(
-      Schema.isMaxCodePoints(200).annotate({
-        expected: "a string with at most 200 code points",
+    ],
+  ).annotate({ title: "PriceList", description: "" }),
+);
+export type GetPricesOutput = typeof GetPricesOutput.Type;
+export const PostPricesOutput = /* @__PURE__ */ initializeSchema(
+  () => Stripeprice,
+);
+export type PostPricesOutput = typeof PostPricesOutput.Type;
+export const GetPricesSearchOutput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.StructWithRest(
+    Schema.Struct({
+      data: Schema.Array(Stripeprice),
+      has_more: Schema.Boolean,
+      next_page: Schema.optionalKey(
+        Schema.Union([
+          Schema.String.check(Schema.isMaxCodePoints(5000)),
+          Schema.Null,
+        ]),
+      ),
+      object: Schema.Literal("search_result").annotate({
+        description:
+          "String representing the object's type. Objects of the same type share the same value.",
       }),
-    ),
-  ),
-  metadata: Schema.optionalKey(
-    Schema.Union([
-      Schema.Record(Schema.String, Schema.String),
-      Schema.Literal(""),
-    ]).annotate({
-      description:
-        "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
+      total_count: Schema.optionalKey(
+        Schema.Number.annotate({
+          description:
+            "The total number of objects that match the query, only accurate up to 10,000.",
+        }).check(Schema.isInt()),
+      ),
+      url: Schema.String.check(Schema.isMaxCodePoints(5000)),
     }),
-  ),
-  nickname: Schema.optionalKey(
-    Schema.String.annotate({
-      description: "A brief description of the price, hidden from customers.",
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  tax_behavior: Schema.optionalKey(
-    Schema.Literals(["exclusive", "inclusive", "unspecified"]).annotate({
-      description:
-        "Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed.",
-    }),
-  ),
-  transfer_lookup_key: Schema.optionalKey(
-    Schema.Boolean.annotate({
-      description:
-        "If set to true, will atomically remove the lookup key from the existing price, and assign it to this price.",
-    }),
-  ),
-  price: Schema.String.check(
-    Schema.isMaxCodePoints(5000).annotate({
-      expected: "a string with at most 5000 code points",
-    }),
-  ),
-});
-export const PostPricesPriceOutput = Stripeprice;
-export const PostPricesPriceError = Stripeerror;
+    [
+      Schema.Record(
+        Schema.String,
+        Schema.Json.annotate({ expected: "JSON value" }),
+      ),
+    ],
+  ).annotate({ title: "SearchResult", description: "" }),
+);
+export type GetPricesSearchOutput = typeof GetPricesSearchOutput.Type;
+export const GetPricesPriceOutput = PostPricesOutput;
+export type GetPricesPriceOutput = typeof GetPricesPriceOutput.Type;
+export const PostPricesPriceOutput = PostPricesOutput;
+export type PostPricesPriceOutput = typeof PostPricesPriceOutput.Type;
+export const GetPricesError = /* @__PURE__ */ initializeSchema(
+  () => Stripeerror,
+);
+export type GetPricesError = typeof GetPricesError.Type;
+export const PostPricesError = GetPricesError;
+export type PostPricesError = typeof PostPricesError.Type;
+export const GetPricesSearchError = GetPricesError;
+export type GetPricesSearchError = typeof GetPricesSearchError.Type;
+export const GetPricesPriceError = GetPricesError;
+export type GetPricesPriceError = typeof GetPricesPriceError.Type;
+export const PostPricesPriceError = GetPricesError;
+export type PostPricesPriceError = typeof PostPricesPriceError.Type;
+
 /**
  * The GetPricesOperation value selects the schemas
  * that validate requests and decode responses for this API version.
@@ -963,7 +776,7 @@ export const PostPricesPriceOperation: StripeOperation & {
  * The makePricesClient Effect obtains the application's StripeClient service.
  * Its result exposes functions with the contracts fixed by this specification.
  */
-export const makePricesClient = Effect.gen(function* () {
+export const makePricesClient = /* @__PURE__ */ Effect.gen(function* () {
   const client = yield* StripeClient;
   /**
    * The GetPrices function validates its request before it invokes Stripe.

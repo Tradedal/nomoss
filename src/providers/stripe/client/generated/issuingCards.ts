@@ -1,1971 +1,117 @@
-// This schema module comes from the selected resource contracts. Do not edit.
-
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's compiled regular expressions.
-import { Effect, Schema } from "effect";
+// biome-ignore-all lint/complexity/useRegexLiterals: Preserve the provider pattern source and flags.
+import { Effect, Function as Fn, Schema } from "effect";
 import { StripeClient } from "../stripeClient.js";
 import type { StripeOperation } from "../stripeClientModel.js";
 import { stripeApiBaseUrl, stripeApiVersion } from "./configuration.js";
 import { Stripeerror } from "./models/common.js";
 import { Stripeissuing_card } from "./models/issuing.js";
+import { schemaPattern_19 } from "./schemaPatterns.js";
 
-export type GetIssuingCardsInput = {
-  readonly cardholder?: string;
-  readonly created?:
-    | ({
-        readonly gt?: number;
-        readonly gte?: number;
-        readonly lt?: number;
-        readonly lte?: number;
-      } & { readonly [x: string]: Schema.Json })
-    | number;
-  readonly ending_before?: string;
-  readonly exp_month?: number;
-  readonly exp_year?: number;
-  readonly expand?: ReadonlyArray<string>;
-  readonly last4?: string;
-  readonly limit?: number;
-  readonly personalization_design?: string;
-  readonly starting_after?: string;
-  readonly status?: "active" | "canceled" | "inactive";
-  readonly type?: "physical" | "virtual";
-};
-export type GetIssuingCardsOutput = {
-  readonly data: ReadonlyArray<Stripeissuing_card>;
-  readonly has_more: boolean;
-  readonly object: "list";
-  readonly url: string;
-} & { readonly [x: string]: Schema.Json };
-export type GetIssuingCardsError = Stripeerror;
-export type PostIssuingCardsInput = {
-  readonly cardholder?: string;
-  readonly currency: string;
-  readonly exp_month?: number;
-  readonly exp_year?: number;
-  readonly expand?: ReadonlyArray<string>;
-  readonly financial_account?: string;
-  readonly lifecycle_controls?: {
-    readonly cancel_after: { readonly payment_count: number } & {
-      readonly [x: string]: Schema.Json;
-    };
-  } & { readonly [x: string]: Schema.Json };
-  readonly metadata?: { readonly [x: string]: string };
-  readonly personalization_design?: string;
-  readonly pin?: { readonly encrypted_number?: string } & {
-    readonly [x: string]: Schema.Json;
-  };
-  readonly replacement_for?: string;
-  readonly replacement_reason?: "damaged" | "expired" | "lost" | "stolen";
-  readonly second_line?: string | "";
-  readonly shipping?: {
-    readonly address: {
-      readonly city: string;
-      readonly country: string;
-      readonly line1: string;
-      readonly line2?: string;
-      readonly postal_code: string;
-      readonly state?: string;
-    } & { readonly [x: string]: Schema.Json };
-    readonly address_validation?: {
-      readonly mode:
-        | "disabled"
-        | "normalization_only"
-        | "validation_and_normalization";
-    } & { readonly [x: string]: Schema.Json };
-    readonly business_name?: string;
-    readonly customs?: { readonly eori_number?: string } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly name: string;
-    readonly phone_number?: string;
-    readonly require_signature?: boolean;
-    readonly service?: "express" | "priority" | "standard";
-    readonly type?: "bulk" | "individual";
-  } & { readonly [x: string]: Schema.Json };
-  readonly spending_controls?: {
-    readonly allowed_card_presences?: ReadonlyArray<"not_present" | "present">;
-    readonly allowed_categories?: ReadonlyArray<
-      | "ac_refrigeration_repair"
-      | "accounting_bookkeeping_services"
-      | "advertising_services"
-      | "agricultural_cooperative"
-      | "airlines_air_carriers"
-      | "airports_flying_fields"
-      | "ambulance_services"
-      | "amusement_parks_carnivals"
-      | "antique_reproductions"
-      | "antique_shops"
-      | "aquariums"
-      | "architectural_surveying_services"
-      | "art_dealers_and_galleries"
-      | "artists_supply_and_craft_shops"
-      | "auto_and_home_supply_stores"
-      | "auto_body_repair_shops"
-      | "auto_paint_shops"
-      | "auto_service_shops"
-      | "automated_cash_disburse"
-      | "automated_fuel_dispensers"
-      | "automobile_associations"
-      | "automotive_parts_and_accessories_stores"
-      | "automotive_tire_stores"
-      | "bail_and_bond_payments"
-      | "bakeries"
-      | "bands_orchestras"
-      | "barber_and_beauty_shops"
-      | "betting_casino_gambling"
-      | "bicycle_shops"
-      | "billiard_pool_establishments"
-      | "boat_dealers"
-      | "boat_rentals_and_leases"
-      | "book_stores"
-      | "books_periodicals_and_newspapers"
-      | "bowling_alleys"
-      | "bus_lines"
-      | "business_secretarial_schools"
-      | "buying_shopping_services"
-      | "cable_satellite_and_other_pay_television_and_radio"
-      | "camera_and_photographic_supply_stores"
-      | "candy_nut_and_confectionery_stores"
-      | "car_and_truck_dealers_new_used"
-      | "car_and_truck_dealers_used_only"
-      | "car_rental_agencies"
-      | "car_washes"
-      | "carpentry_services"
-      | "carpet_upholstery_cleaning"
-      | "caterers"
-      | "charitable_and_social_service_organizations_fundraising"
-      | "chemicals_and_allied_products"
-      | "child_care_services"
-      | "childrens_and_infants_wear_stores"
-      | "chiropodists_podiatrists"
-      | "chiropractors"
-      | "cigar_stores_and_stands"
-      | "civic_social_fraternal_associations"
-      | "cleaning_and_maintenance"
-      | "clothing_rental"
-      | "colleges_universities"
-      | "commercial_equipment"
-      | "commercial_footwear"
-      | "commercial_photography_art_and_graphics"
-      | "commuter_transport_and_ferries"
-      | "computer_network_services"
-      | "computer_programming"
-      | "computer_repair"
-      | "computer_software_stores"
-      | "computers_peripherals_and_software"
-      | "concrete_work_services"
-      | "construction_materials"
-      | "consulting_public_relations"
-      | "correspondence_schools"
-      | "cosmetic_stores"
-      | "counseling_services"
-      | "country_clubs"
-      | "courier_services"
-      | "court_costs"
-      | "credit_reporting_agencies"
-      | "cruise_lines"
-      | "dairy_products_stores"
-      | "dance_hall_studios_schools"
-      | "dating_escort_services"
-      | "dentists_orthodontists"
-      | "department_stores"
-      | "detective_agencies"
-      | "digital_goods_applications"
-      | "digital_goods_games"
-      | "digital_goods_large_volume"
-      | "digital_goods_media"
-      | "direct_marketing_catalog_merchant"
-      | "direct_marketing_combination_catalog_and_retail_merchant"
-      | "direct_marketing_inbound_telemarketing"
-      | "direct_marketing_insurance_services"
-      | "direct_marketing_other"
-      | "direct_marketing_outbound_telemarketing"
-      | "direct_marketing_subscription"
-      | "direct_marketing_travel"
-      | "discount_stores"
-      | "doctors"
-      | "door_to_door_sales"
-      | "drapery_window_covering_and_upholstery_stores"
-      | "drinking_places"
-      | "drug_stores_and_pharmacies"
-      | "drugs_drug_proprietaries_and_druggist_sundries"
-      | "dry_cleaners"
-      | "durable_goods"
-      | "duty_free_stores"
-      | "eating_places_restaurants"
-      | "educational_services"
-      | "electric_razor_stores"
-      | "electric_vehicle_charging"
-      | "electrical_parts_and_equipment"
-      | "electrical_services"
-      | "electronics_repair_shops"
-      | "electronics_stores"
-      | "elementary_secondary_schools"
-      | "emergency_services_gcas_visa_use_only"
-      | "employment_temp_agencies"
-      | "equipment_rental"
-      | "exterminating_services"
-      | "family_clothing_stores"
-      | "fast_food_restaurants"
-      | "financial_institutions"
-      | "fines_government_administrative_entities"
-      | "fireplace_fireplace_screens_and_accessories_stores"
-      | "floor_covering_stores"
-      | "florists"
-      | "florists_supplies_nursery_stock_and_flowers"
-      | "freezer_and_locker_meat_provisioners"
-      | "fuel_dealers_non_automotive"
-      | "funeral_services_crematories"
-      | "furniture_home_furnishings_and_equipment_stores_except_appliances"
-      | "furniture_repair_refinishing"
-      | "furriers_and_fur_shops"
-      | "general_services"
-      | "gift_card_novelty_and_souvenir_shops"
-      | "glass_paint_and_wallpaper_stores"
-      | "glassware_crystal_stores"
-      | "golf_courses_public"
-      | "government_licensed_horse_dog_racing_us_region_only"
-      | "government_licensed_online_casions_online_gambling_us_region_only"
-      | "government_owned_lotteries_non_us_region"
-      | "government_owned_lotteries_us_region_only"
-      | "government_services"
-      | "grocery_stores_supermarkets"
-      | "hardware_equipment_and_supplies"
-      | "hardware_stores"
-      | "health_and_beauty_spas"
-      | "hearing_aids_sales_and_supplies"
-      | "heating_plumbing_a_c"
-      | "hobby_toy_and_game_shops"
-      | "home_supply_warehouse_stores"
-      | "hospitals"
-      | "hotels_motels_and_resorts"
-      | "household_appliance_stores"
-      | "industrial_supplies"
-      | "information_retrieval_services"
-      | "insurance_default"
-      | "insurance_underwriting_premiums"
-      | "intra_company_purchases"
-      | "jewelry_stores_watches_clocks_and_silverware_stores"
-      | "landscaping_services"
-      | "laundries"
-      | "laundry_cleaning_services"
-      | "legal_services_attorneys"
-      | "luggage_and_leather_goods_stores"
-      | "lumber_building_materials_stores"
-      | "manual_cash_disburse"
-      | "marinas_service_and_supplies"
-      | "marketplaces"
-      | "masonry_stonework_and_plaster"
-      | "massage_parlors"
-      | "medical_and_dental_labs"
-      | "medical_dental_ophthalmic_and_hospital_equipment_and_supplies"
-      | "medical_services"
-      | "membership_organizations"
-      | "mens_and_boys_clothing_and_accessories_stores"
-      | "mens_womens_clothing_stores"
-      | "metal_service_centers"
-      | "miscellaneous"
-      | "miscellaneous_apparel_and_accessory_shops"
-      | "miscellaneous_auto_dealers"
-      | "miscellaneous_business_services"
-      | "miscellaneous_food_stores"
-      | "miscellaneous_general_merchandise"
-      | "miscellaneous_general_services"
-      | "miscellaneous_home_furnishing_specialty_stores"
-      | "miscellaneous_publishing_and_printing"
-      | "miscellaneous_recreation_services"
-      | "miscellaneous_repair_shops"
-      | "miscellaneous_specialty_retail"
-      | "mobile_home_dealers"
-      | "motion_picture_theaters"
-      | "motor_freight_carriers_and_trucking"
-      | "motor_homes_dealers"
-      | "motor_vehicle_supplies_and_new_parts"
-      | "motorcycle_shops_and_dealers"
-      | "motorcycle_shops_dealers"
-      | "music_stores_musical_instruments_pianos_and_sheet_music"
-      | "news_dealers_and_newsstands"
-      | "non_fi_money_orders"
-      | "non_fi_stored_value_card_purchase_load"
-      | "nondurable_goods"
-      | "nurseries_lawn_and_garden_supply_stores"
-      | "nursing_personal_care"
-      | "office_and_commercial_furniture"
-      | "opticians_eyeglasses"
-      | "optometrists_ophthalmologist"
-      | "orthopedic_goods_prosthetic_devices"
-      | "osteopaths"
-      | "package_stores_beer_wine_and_liquor"
-      | "paints_varnishes_and_supplies"
-      | "parking_lots_garages"
-      | "passenger_railways"
-      | "pawn_shops"
-      | "pet_shops_pet_food_and_supplies"
-      | "petroleum_and_petroleum_products"
-      | "photo_developing"
-      | "photographic_photocopy_microfilm_equipment_and_supplies"
-      | "photographic_studios"
-      | "picture_video_production"
-      | "piece_goods_notions_and_other_dry_goods"
-      | "plumbing_heating_equipment_and_supplies"
-      | "political_organizations"
-      | "postal_services_government_only"
-      | "precious_stones_and_metals_watches_and_jewelry"
-      | "professional_services"
-      | "public_warehousing_and_storage"
-      | "quick_copy_repro_and_blueprint"
-      | "railroads"
-      | "real_estate_agents_and_managers_rentals"
-      | "record_stores"
-      | "recreational_vehicle_rentals"
-      | "religious_goods_stores"
-      | "religious_organizations"
-      | "roofing_siding_sheet_metal"
-      | "secretarial_support_services"
-      | "security_brokers_dealers"
-      | "service_stations"
-      | "sewing_needlework_fabric_and_piece_goods_stores"
-      | "shoe_repair_hat_cleaning"
-      | "shoe_stores"
-      | "small_appliance_repair"
-      | "snowmobile_dealers"
-      | "special_trade_services"
-      | "specialty_cleaning"
-      | "sporting_goods_stores"
-      | "sporting_recreation_camps"
-      | "sports_and_riding_apparel_stores"
-      | "sports_clubs_fields"
-      | "stamp_and_coin_stores"
-      | "stationary_office_supplies_printing_and_writing_paper"
-      | "stationery_stores_office_and_school_supply_stores"
-      | "swimming_pools_sales"
-      | "t_ui_travel_germany"
-      | "tailors_alterations"
-      | "tax_payments_government_agencies"
-      | "tax_preparation_services"
-      | "taxicabs_limousines"
-      | "telecommunication_equipment_and_telephone_sales"
-      | "telecommunication_services"
-      | "telegraph_services"
-      | "tent_and_awning_shops"
-      | "testing_laboratories"
-      | "theatrical_ticket_agencies"
-      | "timeshares"
-      | "tire_retreading_and_repair"
-      | "tolls_bridge_fees"
-      | "tourist_attractions_and_exhibits"
-      | "towing_services"
-      | "trailer_parks_campgrounds"
-      | "transportation_services"
-      | "travel_agencies_tour_operators"
-      | "truck_stop_iteration"
-      | "truck_utility_trailer_rentals"
-      | "typesetting_plate_making_and_related_services"
-      | "typewriter_stores"
-      | "u_s_federal_government_agencies_or_departments"
-      | "uniforms_commercial_clothing"
-      | "used_merchandise_and_secondhand_stores"
-      | "utilities"
-      | "variety_stores"
-      | "veterinary_services"
-      | "video_amusement_game_supplies"
-      | "video_game_arcades"
-      | "video_tape_rental_stores"
-      | "vocational_trade_schools"
-      | "watch_jewelry_repair"
-      | "welding_repair"
-      | "wholesale_clubs"
-      | "wig_and_toupee_stores"
-      | "wires_money_orders"
-      | "womens_accessory_and_specialty_shops"
-      | "womens_ready_to_wear_stores"
-      | "wrecking_and_salvage_yards"
-    >;
-    readonly allowed_merchant_countries?: ReadonlyArray<string>;
-    readonly blocked_card_presences?: ReadonlyArray<"not_present" | "present">;
-    readonly blocked_categories?: ReadonlyArray<
-      | "ac_refrigeration_repair"
-      | "accounting_bookkeeping_services"
-      | "advertising_services"
-      | "agricultural_cooperative"
-      | "airlines_air_carriers"
-      | "airports_flying_fields"
-      | "ambulance_services"
-      | "amusement_parks_carnivals"
-      | "antique_reproductions"
-      | "antique_shops"
-      | "aquariums"
-      | "architectural_surveying_services"
-      | "art_dealers_and_galleries"
-      | "artists_supply_and_craft_shops"
-      | "auto_and_home_supply_stores"
-      | "auto_body_repair_shops"
-      | "auto_paint_shops"
-      | "auto_service_shops"
-      | "automated_cash_disburse"
-      | "automated_fuel_dispensers"
-      | "automobile_associations"
-      | "automotive_parts_and_accessories_stores"
-      | "automotive_tire_stores"
-      | "bail_and_bond_payments"
-      | "bakeries"
-      | "bands_orchestras"
-      | "barber_and_beauty_shops"
-      | "betting_casino_gambling"
-      | "bicycle_shops"
-      | "billiard_pool_establishments"
-      | "boat_dealers"
-      | "boat_rentals_and_leases"
-      | "book_stores"
-      | "books_periodicals_and_newspapers"
-      | "bowling_alleys"
-      | "bus_lines"
-      | "business_secretarial_schools"
-      | "buying_shopping_services"
-      | "cable_satellite_and_other_pay_television_and_radio"
-      | "camera_and_photographic_supply_stores"
-      | "candy_nut_and_confectionery_stores"
-      | "car_and_truck_dealers_new_used"
-      | "car_and_truck_dealers_used_only"
-      | "car_rental_agencies"
-      | "car_washes"
-      | "carpentry_services"
-      | "carpet_upholstery_cleaning"
-      | "caterers"
-      | "charitable_and_social_service_organizations_fundraising"
-      | "chemicals_and_allied_products"
-      | "child_care_services"
-      | "childrens_and_infants_wear_stores"
-      | "chiropodists_podiatrists"
-      | "chiropractors"
-      | "cigar_stores_and_stands"
-      | "civic_social_fraternal_associations"
-      | "cleaning_and_maintenance"
-      | "clothing_rental"
-      | "colleges_universities"
-      | "commercial_equipment"
-      | "commercial_footwear"
-      | "commercial_photography_art_and_graphics"
-      | "commuter_transport_and_ferries"
-      | "computer_network_services"
-      | "computer_programming"
-      | "computer_repair"
-      | "computer_software_stores"
-      | "computers_peripherals_and_software"
-      | "concrete_work_services"
-      | "construction_materials"
-      | "consulting_public_relations"
-      | "correspondence_schools"
-      | "cosmetic_stores"
-      | "counseling_services"
-      | "country_clubs"
-      | "courier_services"
-      | "court_costs"
-      | "credit_reporting_agencies"
-      | "cruise_lines"
-      | "dairy_products_stores"
-      | "dance_hall_studios_schools"
-      | "dating_escort_services"
-      | "dentists_orthodontists"
-      | "department_stores"
-      | "detective_agencies"
-      | "digital_goods_applications"
-      | "digital_goods_games"
-      | "digital_goods_large_volume"
-      | "digital_goods_media"
-      | "direct_marketing_catalog_merchant"
-      | "direct_marketing_combination_catalog_and_retail_merchant"
-      | "direct_marketing_inbound_telemarketing"
-      | "direct_marketing_insurance_services"
-      | "direct_marketing_other"
-      | "direct_marketing_outbound_telemarketing"
-      | "direct_marketing_subscription"
-      | "direct_marketing_travel"
-      | "discount_stores"
-      | "doctors"
-      | "door_to_door_sales"
-      | "drapery_window_covering_and_upholstery_stores"
-      | "drinking_places"
-      | "drug_stores_and_pharmacies"
-      | "drugs_drug_proprietaries_and_druggist_sundries"
-      | "dry_cleaners"
-      | "durable_goods"
-      | "duty_free_stores"
-      | "eating_places_restaurants"
-      | "educational_services"
-      | "electric_razor_stores"
-      | "electric_vehicle_charging"
-      | "electrical_parts_and_equipment"
-      | "electrical_services"
-      | "electronics_repair_shops"
-      | "electronics_stores"
-      | "elementary_secondary_schools"
-      | "emergency_services_gcas_visa_use_only"
-      | "employment_temp_agencies"
-      | "equipment_rental"
-      | "exterminating_services"
-      | "family_clothing_stores"
-      | "fast_food_restaurants"
-      | "financial_institutions"
-      | "fines_government_administrative_entities"
-      | "fireplace_fireplace_screens_and_accessories_stores"
-      | "floor_covering_stores"
-      | "florists"
-      | "florists_supplies_nursery_stock_and_flowers"
-      | "freezer_and_locker_meat_provisioners"
-      | "fuel_dealers_non_automotive"
-      | "funeral_services_crematories"
-      | "furniture_home_furnishings_and_equipment_stores_except_appliances"
-      | "furniture_repair_refinishing"
-      | "furriers_and_fur_shops"
-      | "general_services"
-      | "gift_card_novelty_and_souvenir_shops"
-      | "glass_paint_and_wallpaper_stores"
-      | "glassware_crystal_stores"
-      | "golf_courses_public"
-      | "government_licensed_horse_dog_racing_us_region_only"
-      | "government_licensed_online_casions_online_gambling_us_region_only"
-      | "government_owned_lotteries_non_us_region"
-      | "government_owned_lotteries_us_region_only"
-      | "government_services"
-      | "grocery_stores_supermarkets"
-      | "hardware_equipment_and_supplies"
-      | "hardware_stores"
-      | "health_and_beauty_spas"
-      | "hearing_aids_sales_and_supplies"
-      | "heating_plumbing_a_c"
-      | "hobby_toy_and_game_shops"
-      | "home_supply_warehouse_stores"
-      | "hospitals"
-      | "hotels_motels_and_resorts"
-      | "household_appliance_stores"
-      | "industrial_supplies"
-      | "information_retrieval_services"
-      | "insurance_default"
-      | "insurance_underwriting_premiums"
-      | "intra_company_purchases"
-      | "jewelry_stores_watches_clocks_and_silverware_stores"
-      | "landscaping_services"
-      | "laundries"
-      | "laundry_cleaning_services"
-      | "legal_services_attorneys"
-      | "luggage_and_leather_goods_stores"
-      | "lumber_building_materials_stores"
-      | "manual_cash_disburse"
-      | "marinas_service_and_supplies"
-      | "marketplaces"
-      | "masonry_stonework_and_plaster"
-      | "massage_parlors"
-      | "medical_and_dental_labs"
-      | "medical_dental_ophthalmic_and_hospital_equipment_and_supplies"
-      | "medical_services"
-      | "membership_organizations"
-      | "mens_and_boys_clothing_and_accessories_stores"
-      | "mens_womens_clothing_stores"
-      | "metal_service_centers"
-      | "miscellaneous"
-      | "miscellaneous_apparel_and_accessory_shops"
-      | "miscellaneous_auto_dealers"
-      | "miscellaneous_business_services"
-      | "miscellaneous_food_stores"
-      | "miscellaneous_general_merchandise"
-      | "miscellaneous_general_services"
-      | "miscellaneous_home_furnishing_specialty_stores"
-      | "miscellaneous_publishing_and_printing"
-      | "miscellaneous_recreation_services"
-      | "miscellaneous_repair_shops"
-      | "miscellaneous_specialty_retail"
-      | "mobile_home_dealers"
-      | "motion_picture_theaters"
-      | "motor_freight_carriers_and_trucking"
-      | "motor_homes_dealers"
-      | "motor_vehicle_supplies_and_new_parts"
-      | "motorcycle_shops_and_dealers"
-      | "motorcycle_shops_dealers"
-      | "music_stores_musical_instruments_pianos_and_sheet_music"
-      | "news_dealers_and_newsstands"
-      | "non_fi_money_orders"
-      | "non_fi_stored_value_card_purchase_load"
-      | "nondurable_goods"
-      | "nurseries_lawn_and_garden_supply_stores"
-      | "nursing_personal_care"
-      | "office_and_commercial_furniture"
-      | "opticians_eyeglasses"
-      | "optometrists_ophthalmologist"
-      | "orthopedic_goods_prosthetic_devices"
-      | "osteopaths"
-      | "package_stores_beer_wine_and_liquor"
-      | "paints_varnishes_and_supplies"
-      | "parking_lots_garages"
-      | "passenger_railways"
-      | "pawn_shops"
-      | "pet_shops_pet_food_and_supplies"
-      | "petroleum_and_petroleum_products"
-      | "photo_developing"
-      | "photographic_photocopy_microfilm_equipment_and_supplies"
-      | "photographic_studios"
-      | "picture_video_production"
-      | "piece_goods_notions_and_other_dry_goods"
-      | "plumbing_heating_equipment_and_supplies"
-      | "political_organizations"
-      | "postal_services_government_only"
-      | "precious_stones_and_metals_watches_and_jewelry"
-      | "professional_services"
-      | "public_warehousing_and_storage"
-      | "quick_copy_repro_and_blueprint"
-      | "railroads"
-      | "real_estate_agents_and_managers_rentals"
-      | "record_stores"
-      | "recreational_vehicle_rentals"
-      | "religious_goods_stores"
-      | "religious_organizations"
-      | "roofing_siding_sheet_metal"
-      | "secretarial_support_services"
-      | "security_brokers_dealers"
-      | "service_stations"
-      | "sewing_needlework_fabric_and_piece_goods_stores"
-      | "shoe_repair_hat_cleaning"
-      | "shoe_stores"
-      | "small_appliance_repair"
-      | "snowmobile_dealers"
-      | "special_trade_services"
-      | "specialty_cleaning"
-      | "sporting_goods_stores"
-      | "sporting_recreation_camps"
-      | "sports_and_riding_apparel_stores"
-      | "sports_clubs_fields"
-      | "stamp_and_coin_stores"
-      | "stationary_office_supplies_printing_and_writing_paper"
-      | "stationery_stores_office_and_school_supply_stores"
-      | "swimming_pools_sales"
-      | "t_ui_travel_germany"
-      | "tailors_alterations"
-      | "tax_payments_government_agencies"
-      | "tax_preparation_services"
-      | "taxicabs_limousines"
-      | "telecommunication_equipment_and_telephone_sales"
-      | "telecommunication_services"
-      | "telegraph_services"
-      | "tent_and_awning_shops"
-      | "testing_laboratories"
-      | "theatrical_ticket_agencies"
-      | "timeshares"
-      | "tire_retreading_and_repair"
-      | "tolls_bridge_fees"
-      | "tourist_attractions_and_exhibits"
-      | "towing_services"
-      | "trailer_parks_campgrounds"
-      | "transportation_services"
-      | "travel_agencies_tour_operators"
-      | "truck_stop_iteration"
-      | "truck_utility_trailer_rentals"
-      | "typesetting_plate_making_and_related_services"
-      | "typewriter_stores"
-      | "u_s_federal_government_agencies_or_departments"
-      | "uniforms_commercial_clothing"
-      | "used_merchandise_and_secondhand_stores"
-      | "utilities"
-      | "variety_stores"
-      | "veterinary_services"
-      | "video_amusement_game_supplies"
-      | "video_game_arcades"
-      | "video_tape_rental_stores"
-      | "vocational_trade_schools"
-      | "watch_jewelry_repair"
-      | "welding_repair"
-      | "wholesale_clubs"
-      | "wig_and_toupee_stores"
-      | "wires_money_orders"
-      | "womens_accessory_and_specialty_shops"
-      | "womens_ready_to_wear_stores"
-      | "wrecking_and_salvage_yards"
-    >;
-    readonly blocked_merchant_countries?: ReadonlyArray<string>;
-    readonly spending_limits?: ReadonlyArray<
-      {
-        readonly amount: number;
-        readonly categories?: ReadonlyArray<
-          | "ac_refrigeration_repair"
-          | "accounting_bookkeeping_services"
-          | "advertising_services"
-          | "agricultural_cooperative"
-          | "airlines_air_carriers"
-          | "airports_flying_fields"
-          | "ambulance_services"
-          | "amusement_parks_carnivals"
-          | "antique_reproductions"
-          | "antique_shops"
-          | "aquariums"
-          | "architectural_surveying_services"
-          | "art_dealers_and_galleries"
-          | "artists_supply_and_craft_shops"
-          | "auto_and_home_supply_stores"
-          | "auto_body_repair_shops"
-          | "auto_paint_shops"
-          | "auto_service_shops"
-          | "automated_cash_disburse"
-          | "automated_fuel_dispensers"
-          | "automobile_associations"
-          | "automotive_parts_and_accessories_stores"
-          | "automotive_tire_stores"
-          | "bail_and_bond_payments"
-          | "bakeries"
-          | "bands_orchestras"
-          | "barber_and_beauty_shops"
-          | "betting_casino_gambling"
-          | "bicycle_shops"
-          | "billiard_pool_establishments"
-          | "boat_dealers"
-          | "boat_rentals_and_leases"
-          | "book_stores"
-          | "books_periodicals_and_newspapers"
-          | "bowling_alleys"
-          | "bus_lines"
-          | "business_secretarial_schools"
-          | "buying_shopping_services"
-          | "cable_satellite_and_other_pay_television_and_radio"
-          | "camera_and_photographic_supply_stores"
-          | "candy_nut_and_confectionery_stores"
-          | "car_and_truck_dealers_new_used"
-          | "car_and_truck_dealers_used_only"
-          | "car_rental_agencies"
-          | "car_washes"
-          | "carpentry_services"
-          | "carpet_upholstery_cleaning"
-          | "caterers"
-          | "charitable_and_social_service_organizations_fundraising"
-          | "chemicals_and_allied_products"
-          | "child_care_services"
-          | "childrens_and_infants_wear_stores"
-          | "chiropodists_podiatrists"
-          | "chiropractors"
-          | "cigar_stores_and_stands"
-          | "civic_social_fraternal_associations"
-          | "cleaning_and_maintenance"
-          | "clothing_rental"
-          | "colleges_universities"
-          | "commercial_equipment"
-          | "commercial_footwear"
-          | "commercial_photography_art_and_graphics"
-          | "commuter_transport_and_ferries"
-          | "computer_network_services"
-          | "computer_programming"
-          | "computer_repair"
-          | "computer_software_stores"
-          | "computers_peripherals_and_software"
-          | "concrete_work_services"
-          | "construction_materials"
-          | "consulting_public_relations"
-          | "correspondence_schools"
-          | "cosmetic_stores"
-          | "counseling_services"
-          | "country_clubs"
-          | "courier_services"
-          | "court_costs"
-          | "credit_reporting_agencies"
-          | "cruise_lines"
-          | "dairy_products_stores"
-          | "dance_hall_studios_schools"
-          | "dating_escort_services"
-          | "dentists_orthodontists"
-          | "department_stores"
-          | "detective_agencies"
-          | "digital_goods_applications"
-          | "digital_goods_games"
-          | "digital_goods_large_volume"
-          | "digital_goods_media"
-          | "direct_marketing_catalog_merchant"
-          | "direct_marketing_combination_catalog_and_retail_merchant"
-          | "direct_marketing_inbound_telemarketing"
-          | "direct_marketing_insurance_services"
-          | "direct_marketing_other"
-          | "direct_marketing_outbound_telemarketing"
-          | "direct_marketing_subscription"
-          | "direct_marketing_travel"
-          | "discount_stores"
-          | "doctors"
-          | "door_to_door_sales"
-          | "drapery_window_covering_and_upholstery_stores"
-          | "drinking_places"
-          | "drug_stores_and_pharmacies"
-          | "drugs_drug_proprietaries_and_druggist_sundries"
-          | "dry_cleaners"
-          | "durable_goods"
-          | "duty_free_stores"
-          | "eating_places_restaurants"
-          | "educational_services"
-          | "electric_razor_stores"
-          | "electric_vehicle_charging"
-          | "electrical_parts_and_equipment"
-          | "electrical_services"
-          | "electronics_repair_shops"
-          | "electronics_stores"
-          | "elementary_secondary_schools"
-          | "emergency_services_gcas_visa_use_only"
-          | "employment_temp_agencies"
-          | "equipment_rental"
-          | "exterminating_services"
-          | "family_clothing_stores"
-          | "fast_food_restaurants"
-          | "financial_institutions"
-          | "fines_government_administrative_entities"
-          | "fireplace_fireplace_screens_and_accessories_stores"
-          | "floor_covering_stores"
-          | "florists"
-          | "florists_supplies_nursery_stock_and_flowers"
-          | "freezer_and_locker_meat_provisioners"
-          | "fuel_dealers_non_automotive"
-          | "funeral_services_crematories"
-          | "furniture_home_furnishings_and_equipment_stores_except_appliances"
-          | "furniture_repair_refinishing"
-          | "furriers_and_fur_shops"
-          | "general_services"
-          | "gift_card_novelty_and_souvenir_shops"
-          | "glass_paint_and_wallpaper_stores"
-          | "glassware_crystal_stores"
-          | "golf_courses_public"
-          | "government_licensed_horse_dog_racing_us_region_only"
-          | "government_licensed_online_casions_online_gambling_us_region_only"
-          | "government_owned_lotteries_non_us_region"
-          | "government_owned_lotteries_us_region_only"
-          | "government_services"
-          | "grocery_stores_supermarkets"
-          | "hardware_equipment_and_supplies"
-          | "hardware_stores"
-          | "health_and_beauty_spas"
-          | "hearing_aids_sales_and_supplies"
-          | "heating_plumbing_a_c"
-          | "hobby_toy_and_game_shops"
-          | "home_supply_warehouse_stores"
-          | "hospitals"
-          | "hotels_motels_and_resorts"
-          | "household_appliance_stores"
-          | "industrial_supplies"
-          | "information_retrieval_services"
-          | "insurance_default"
-          | "insurance_underwriting_premiums"
-          | "intra_company_purchases"
-          | "jewelry_stores_watches_clocks_and_silverware_stores"
-          | "landscaping_services"
-          | "laundries"
-          | "laundry_cleaning_services"
-          | "legal_services_attorneys"
-          | "luggage_and_leather_goods_stores"
-          | "lumber_building_materials_stores"
-          | "manual_cash_disburse"
-          | "marinas_service_and_supplies"
-          | "marketplaces"
-          | "masonry_stonework_and_plaster"
-          | "massage_parlors"
-          | "medical_and_dental_labs"
-          | "medical_dental_ophthalmic_and_hospital_equipment_and_supplies"
-          | "medical_services"
-          | "membership_organizations"
-          | "mens_and_boys_clothing_and_accessories_stores"
-          | "mens_womens_clothing_stores"
-          | "metal_service_centers"
-          | "miscellaneous"
-          | "miscellaneous_apparel_and_accessory_shops"
-          | "miscellaneous_auto_dealers"
-          | "miscellaneous_business_services"
-          | "miscellaneous_food_stores"
-          | "miscellaneous_general_merchandise"
-          | "miscellaneous_general_services"
-          | "miscellaneous_home_furnishing_specialty_stores"
-          | "miscellaneous_publishing_and_printing"
-          | "miscellaneous_recreation_services"
-          | "miscellaneous_repair_shops"
-          | "miscellaneous_specialty_retail"
-          | "mobile_home_dealers"
-          | "motion_picture_theaters"
-          | "motor_freight_carriers_and_trucking"
-          | "motor_homes_dealers"
-          | "motor_vehicle_supplies_and_new_parts"
-          | "motorcycle_shops_and_dealers"
-          | "motorcycle_shops_dealers"
-          | "music_stores_musical_instruments_pianos_and_sheet_music"
-          | "news_dealers_and_newsstands"
-          | "non_fi_money_orders"
-          | "non_fi_stored_value_card_purchase_load"
-          | "nondurable_goods"
-          | "nurseries_lawn_and_garden_supply_stores"
-          | "nursing_personal_care"
-          | "office_and_commercial_furniture"
-          | "opticians_eyeglasses"
-          | "optometrists_ophthalmologist"
-          | "orthopedic_goods_prosthetic_devices"
-          | "osteopaths"
-          | "package_stores_beer_wine_and_liquor"
-          | "paints_varnishes_and_supplies"
-          | "parking_lots_garages"
-          | "passenger_railways"
-          | "pawn_shops"
-          | "pet_shops_pet_food_and_supplies"
-          | "petroleum_and_petroleum_products"
-          | "photo_developing"
-          | "photographic_photocopy_microfilm_equipment_and_supplies"
-          | "photographic_studios"
-          | "picture_video_production"
-          | "piece_goods_notions_and_other_dry_goods"
-          | "plumbing_heating_equipment_and_supplies"
-          | "political_organizations"
-          | "postal_services_government_only"
-          | "precious_stones_and_metals_watches_and_jewelry"
-          | "professional_services"
-          | "public_warehousing_and_storage"
-          | "quick_copy_repro_and_blueprint"
-          | "railroads"
-          | "real_estate_agents_and_managers_rentals"
-          | "record_stores"
-          | "recreational_vehicle_rentals"
-          | "religious_goods_stores"
-          | "religious_organizations"
-          | "roofing_siding_sheet_metal"
-          | "secretarial_support_services"
-          | "security_brokers_dealers"
-          | "service_stations"
-          | "sewing_needlework_fabric_and_piece_goods_stores"
-          | "shoe_repair_hat_cleaning"
-          | "shoe_stores"
-          | "small_appliance_repair"
-          | "snowmobile_dealers"
-          | "special_trade_services"
-          | "specialty_cleaning"
-          | "sporting_goods_stores"
-          | "sporting_recreation_camps"
-          | "sports_and_riding_apparel_stores"
-          | "sports_clubs_fields"
-          | "stamp_and_coin_stores"
-          | "stationary_office_supplies_printing_and_writing_paper"
-          | "stationery_stores_office_and_school_supply_stores"
-          | "swimming_pools_sales"
-          | "t_ui_travel_germany"
-          | "tailors_alterations"
-          | "tax_payments_government_agencies"
-          | "tax_preparation_services"
-          | "taxicabs_limousines"
-          | "telecommunication_equipment_and_telephone_sales"
-          | "telecommunication_services"
-          | "telegraph_services"
-          | "tent_and_awning_shops"
-          | "testing_laboratories"
-          | "theatrical_ticket_agencies"
-          | "timeshares"
-          | "tire_retreading_and_repair"
-          | "tolls_bridge_fees"
-          | "tourist_attractions_and_exhibits"
-          | "towing_services"
-          | "trailer_parks_campgrounds"
-          | "transportation_services"
-          | "travel_agencies_tour_operators"
-          | "truck_stop_iteration"
-          | "truck_utility_trailer_rentals"
-          | "typesetting_plate_making_and_related_services"
-          | "typewriter_stores"
-          | "u_s_federal_government_agencies_or_departments"
-          | "uniforms_commercial_clothing"
-          | "used_merchandise_and_secondhand_stores"
-          | "utilities"
-          | "variety_stores"
-          | "veterinary_services"
-          | "video_amusement_game_supplies"
-          | "video_game_arcades"
-          | "video_tape_rental_stores"
-          | "vocational_trade_schools"
-          | "watch_jewelry_repair"
-          | "welding_repair"
-          | "wholesale_clubs"
-          | "wig_and_toupee_stores"
-          | "wires_money_orders"
-          | "womens_accessory_and_specialty_shops"
-          | "womens_ready_to_wear_stores"
-          | "wrecking_and_salvage_yards"
-        >;
-        readonly interval:
-          | "all_time"
-          | "daily"
-          | "monthly"
-          | "per_authorization"
-          | "weekly"
-          | "yearly";
-      } & { readonly [x: string]: Schema.Json }
-    >;
-  } & { readonly [x: string]: Schema.Json };
-  readonly status?: "active" | "inactive";
-  readonly type: "physical" | "virtual";
-};
-export type PostIssuingCardsOutput = Stripeissuing_card;
-export type PostIssuingCardsError = Stripeerror;
-export type GetIssuingCardsCardInput = {
-  readonly card: string;
-  readonly expand?: ReadonlyArray<string>;
-};
-export type GetIssuingCardsCardOutput = Stripeissuing_card;
-export type GetIssuingCardsCardError = Stripeerror;
-export type PostIssuingCardsCardInput = {
-  readonly cancellation_reason?: "lost" | "stolen";
-  readonly expand?: ReadonlyArray<string>;
-  readonly financial_account?: string;
-  readonly metadata?: { readonly [x: string]: string } | "";
-  readonly personalization_design?: string;
-  readonly pin?: { readonly encrypted_number?: string } & {
-    readonly [x: string]: Schema.Json;
-  };
-  readonly shipping?: {
-    readonly address: {
-      readonly city: string;
-      readonly country: string;
-      readonly line1: string;
-      readonly line2?: string;
-      readonly postal_code: string;
-      readonly state?: string;
-    } & { readonly [x: string]: Schema.Json };
-    readonly address_validation?: {
-      readonly mode:
-        | "disabled"
-        | "normalization_only"
-        | "validation_and_normalization";
-    } & { readonly [x: string]: Schema.Json };
-    readonly business_name?: string;
-    readonly customs?: { readonly eori_number?: string } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly name: string;
-    readonly phone_number?: string;
-    readonly require_signature?: boolean;
-    readonly service?: "express" | "priority" | "standard";
-    readonly type?: "bulk" | "individual";
-  } & { readonly [x: string]: Schema.Json };
-  readonly spending_controls?: {
-    readonly allowed_card_presences?: ReadonlyArray<"not_present" | "present">;
-    readonly allowed_categories?: ReadonlyArray<
-      | "ac_refrigeration_repair"
-      | "accounting_bookkeeping_services"
-      | "advertising_services"
-      | "agricultural_cooperative"
-      | "airlines_air_carriers"
-      | "airports_flying_fields"
-      | "ambulance_services"
-      | "amusement_parks_carnivals"
-      | "antique_reproductions"
-      | "antique_shops"
-      | "aquariums"
-      | "architectural_surveying_services"
-      | "art_dealers_and_galleries"
-      | "artists_supply_and_craft_shops"
-      | "auto_and_home_supply_stores"
-      | "auto_body_repair_shops"
-      | "auto_paint_shops"
-      | "auto_service_shops"
-      | "automated_cash_disburse"
-      | "automated_fuel_dispensers"
-      | "automobile_associations"
-      | "automotive_parts_and_accessories_stores"
-      | "automotive_tire_stores"
-      | "bail_and_bond_payments"
-      | "bakeries"
-      | "bands_orchestras"
-      | "barber_and_beauty_shops"
-      | "betting_casino_gambling"
-      | "bicycle_shops"
-      | "billiard_pool_establishments"
-      | "boat_dealers"
-      | "boat_rentals_and_leases"
-      | "book_stores"
-      | "books_periodicals_and_newspapers"
-      | "bowling_alleys"
-      | "bus_lines"
-      | "business_secretarial_schools"
-      | "buying_shopping_services"
-      | "cable_satellite_and_other_pay_television_and_radio"
-      | "camera_and_photographic_supply_stores"
-      | "candy_nut_and_confectionery_stores"
-      | "car_and_truck_dealers_new_used"
-      | "car_and_truck_dealers_used_only"
-      | "car_rental_agencies"
-      | "car_washes"
-      | "carpentry_services"
-      | "carpet_upholstery_cleaning"
-      | "caterers"
-      | "charitable_and_social_service_organizations_fundraising"
-      | "chemicals_and_allied_products"
-      | "child_care_services"
-      | "childrens_and_infants_wear_stores"
-      | "chiropodists_podiatrists"
-      | "chiropractors"
-      | "cigar_stores_and_stands"
-      | "civic_social_fraternal_associations"
-      | "cleaning_and_maintenance"
-      | "clothing_rental"
-      | "colleges_universities"
-      | "commercial_equipment"
-      | "commercial_footwear"
-      | "commercial_photography_art_and_graphics"
-      | "commuter_transport_and_ferries"
-      | "computer_network_services"
-      | "computer_programming"
-      | "computer_repair"
-      | "computer_software_stores"
-      | "computers_peripherals_and_software"
-      | "concrete_work_services"
-      | "construction_materials"
-      | "consulting_public_relations"
-      | "correspondence_schools"
-      | "cosmetic_stores"
-      | "counseling_services"
-      | "country_clubs"
-      | "courier_services"
-      | "court_costs"
-      | "credit_reporting_agencies"
-      | "cruise_lines"
-      | "dairy_products_stores"
-      | "dance_hall_studios_schools"
-      | "dating_escort_services"
-      | "dentists_orthodontists"
-      | "department_stores"
-      | "detective_agencies"
-      | "digital_goods_applications"
-      | "digital_goods_games"
-      | "digital_goods_large_volume"
-      | "digital_goods_media"
-      | "direct_marketing_catalog_merchant"
-      | "direct_marketing_combination_catalog_and_retail_merchant"
-      | "direct_marketing_inbound_telemarketing"
-      | "direct_marketing_insurance_services"
-      | "direct_marketing_other"
-      | "direct_marketing_outbound_telemarketing"
-      | "direct_marketing_subscription"
-      | "direct_marketing_travel"
-      | "discount_stores"
-      | "doctors"
-      | "door_to_door_sales"
-      | "drapery_window_covering_and_upholstery_stores"
-      | "drinking_places"
-      | "drug_stores_and_pharmacies"
-      | "drugs_drug_proprietaries_and_druggist_sundries"
-      | "dry_cleaners"
-      | "durable_goods"
-      | "duty_free_stores"
-      | "eating_places_restaurants"
-      | "educational_services"
-      | "electric_razor_stores"
-      | "electric_vehicle_charging"
-      | "electrical_parts_and_equipment"
-      | "electrical_services"
-      | "electronics_repair_shops"
-      | "electronics_stores"
-      | "elementary_secondary_schools"
-      | "emergency_services_gcas_visa_use_only"
-      | "employment_temp_agencies"
-      | "equipment_rental"
-      | "exterminating_services"
-      | "family_clothing_stores"
-      | "fast_food_restaurants"
-      | "financial_institutions"
-      | "fines_government_administrative_entities"
-      | "fireplace_fireplace_screens_and_accessories_stores"
-      | "floor_covering_stores"
-      | "florists"
-      | "florists_supplies_nursery_stock_and_flowers"
-      | "freezer_and_locker_meat_provisioners"
-      | "fuel_dealers_non_automotive"
-      | "funeral_services_crematories"
-      | "furniture_home_furnishings_and_equipment_stores_except_appliances"
-      | "furniture_repair_refinishing"
-      | "furriers_and_fur_shops"
-      | "general_services"
-      | "gift_card_novelty_and_souvenir_shops"
-      | "glass_paint_and_wallpaper_stores"
-      | "glassware_crystal_stores"
-      | "golf_courses_public"
-      | "government_licensed_horse_dog_racing_us_region_only"
-      | "government_licensed_online_casions_online_gambling_us_region_only"
-      | "government_owned_lotteries_non_us_region"
-      | "government_owned_lotteries_us_region_only"
-      | "government_services"
-      | "grocery_stores_supermarkets"
-      | "hardware_equipment_and_supplies"
-      | "hardware_stores"
-      | "health_and_beauty_spas"
-      | "hearing_aids_sales_and_supplies"
-      | "heating_plumbing_a_c"
-      | "hobby_toy_and_game_shops"
-      | "home_supply_warehouse_stores"
-      | "hospitals"
-      | "hotels_motels_and_resorts"
-      | "household_appliance_stores"
-      | "industrial_supplies"
-      | "information_retrieval_services"
-      | "insurance_default"
-      | "insurance_underwriting_premiums"
-      | "intra_company_purchases"
-      | "jewelry_stores_watches_clocks_and_silverware_stores"
-      | "landscaping_services"
-      | "laundries"
-      | "laundry_cleaning_services"
-      | "legal_services_attorneys"
-      | "luggage_and_leather_goods_stores"
-      | "lumber_building_materials_stores"
-      | "manual_cash_disburse"
-      | "marinas_service_and_supplies"
-      | "marketplaces"
-      | "masonry_stonework_and_plaster"
-      | "massage_parlors"
-      | "medical_and_dental_labs"
-      | "medical_dental_ophthalmic_and_hospital_equipment_and_supplies"
-      | "medical_services"
-      | "membership_organizations"
-      | "mens_and_boys_clothing_and_accessories_stores"
-      | "mens_womens_clothing_stores"
-      | "metal_service_centers"
-      | "miscellaneous"
-      | "miscellaneous_apparel_and_accessory_shops"
-      | "miscellaneous_auto_dealers"
-      | "miscellaneous_business_services"
-      | "miscellaneous_food_stores"
-      | "miscellaneous_general_merchandise"
-      | "miscellaneous_general_services"
-      | "miscellaneous_home_furnishing_specialty_stores"
-      | "miscellaneous_publishing_and_printing"
-      | "miscellaneous_recreation_services"
-      | "miscellaneous_repair_shops"
-      | "miscellaneous_specialty_retail"
-      | "mobile_home_dealers"
-      | "motion_picture_theaters"
-      | "motor_freight_carriers_and_trucking"
-      | "motor_homes_dealers"
-      | "motor_vehicle_supplies_and_new_parts"
-      | "motorcycle_shops_and_dealers"
-      | "motorcycle_shops_dealers"
-      | "music_stores_musical_instruments_pianos_and_sheet_music"
-      | "news_dealers_and_newsstands"
-      | "non_fi_money_orders"
-      | "non_fi_stored_value_card_purchase_load"
-      | "nondurable_goods"
-      | "nurseries_lawn_and_garden_supply_stores"
-      | "nursing_personal_care"
-      | "office_and_commercial_furniture"
-      | "opticians_eyeglasses"
-      | "optometrists_ophthalmologist"
-      | "orthopedic_goods_prosthetic_devices"
-      | "osteopaths"
-      | "package_stores_beer_wine_and_liquor"
-      | "paints_varnishes_and_supplies"
-      | "parking_lots_garages"
-      | "passenger_railways"
-      | "pawn_shops"
-      | "pet_shops_pet_food_and_supplies"
-      | "petroleum_and_petroleum_products"
-      | "photo_developing"
-      | "photographic_photocopy_microfilm_equipment_and_supplies"
-      | "photographic_studios"
-      | "picture_video_production"
-      | "piece_goods_notions_and_other_dry_goods"
-      | "plumbing_heating_equipment_and_supplies"
-      | "political_organizations"
-      | "postal_services_government_only"
-      | "precious_stones_and_metals_watches_and_jewelry"
-      | "professional_services"
-      | "public_warehousing_and_storage"
-      | "quick_copy_repro_and_blueprint"
-      | "railroads"
-      | "real_estate_agents_and_managers_rentals"
-      | "record_stores"
-      | "recreational_vehicle_rentals"
-      | "religious_goods_stores"
-      | "religious_organizations"
-      | "roofing_siding_sheet_metal"
-      | "secretarial_support_services"
-      | "security_brokers_dealers"
-      | "service_stations"
-      | "sewing_needlework_fabric_and_piece_goods_stores"
-      | "shoe_repair_hat_cleaning"
-      | "shoe_stores"
-      | "small_appliance_repair"
-      | "snowmobile_dealers"
-      | "special_trade_services"
-      | "specialty_cleaning"
-      | "sporting_goods_stores"
-      | "sporting_recreation_camps"
-      | "sports_and_riding_apparel_stores"
-      | "sports_clubs_fields"
-      | "stamp_and_coin_stores"
-      | "stationary_office_supplies_printing_and_writing_paper"
-      | "stationery_stores_office_and_school_supply_stores"
-      | "swimming_pools_sales"
-      | "t_ui_travel_germany"
-      | "tailors_alterations"
-      | "tax_payments_government_agencies"
-      | "tax_preparation_services"
-      | "taxicabs_limousines"
-      | "telecommunication_equipment_and_telephone_sales"
-      | "telecommunication_services"
-      | "telegraph_services"
-      | "tent_and_awning_shops"
-      | "testing_laboratories"
-      | "theatrical_ticket_agencies"
-      | "timeshares"
-      | "tire_retreading_and_repair"
-      | "tolls_bridge_fees"
-      | "tourist_attractions_and_exhibits"
-      | "towing_services"
-      | "trailer_parks_campgrounds"
-      | "transportation_services"
-      | "travel_agencies_tour_operators"
-      | "truck_stop_iteration"
-      | "truck_utility_trailer_rentals"
-      | "typesetting_plate_making_and_related_services"
-      | "typewriter_stores"
-      | "u_s_federal_government_agencies_or_departments"
-      | "uniforms_commercial_clothing"
-      | "used_merchandise_and_secondhand_stores"
-      | "utilities"
-      | "variety_stores"
-      | "veterinary_services"
-      | "video_amusement_game_supplies"
-      | "video_game_arcades"
-      | "video_tape_rental_stores"
-      | "vocational_trade_schools"
-      | "watch_jewelry_repair"
-      | "welding_repair"
-      | "wholesale_clubs"
-      | "wig_and_toupee_stores"
-      | "wires_money_orders"
-      | "womens_accessory_and_specialty_shops"
-      | "womens_ready_to_wear_stores"
-      | "wrecking_and_salvage_yards"
-    >;
-    readonly allowed_merchant_countries?: ReadonlyArray<string>;
-    readonly blocked_card_presences?: ReadonlyArray<"not_present" | "present">;
-    readonly blocked_categories?: ReadonlyArray<
-      | "ac_refrigeration_repair"
-      | "accounting_bookkeeping_services"
-      | "advertising_services"
-      | "agricultural_cooperative"
-      | "airlines_air_carriers"
-      | "airports_flying_fields"
-      | "ambulance_services"
-      | "amusement_parks_carnivals"
-      | "antique_reproductions"
-      | "antique_shops"
-      | "aquariums"
-      | "architectural_surveying_services"
-      | "art_dealers_and_galleries"
-      | "artists_supply_and_craft_shops"
-      | "auto_and_home_supply_stores"
-      | "auto_body_repair_shops"
-      | "auto_paint_shops"
-      | "auto_service_shops"
-      | "automated_cash_disburse"
-      | "automated_fuel_dispensers"
-      | "automobile_associations"
-      | "automotive_parts_and_accessories_stores"
-      | "automotive_tire_stores"
-      | "bail_and_bond_payments"
-      | "bakeries"
-      | "bands_orchestras"
-      | "barber_and_beauty_shops"
-      | "betting_casino_gambling"
-      | "bicycle_shops"
-      | "billiard_pool_establishments"
-      | "boat_dealers"
-      | "boat_rentals_and_leases"
-      | "book_stores"
-      | "books_periodicals_and_newspapers"
-      | "bowling_alleys"
-      | "bus_lines"
-      | "business_secretarial_schools"
-      | "buying_shopping_services"
-      | "cable_satellite_and_other_pay_television_and_radio"
-      | "camera_and_photographic_supply_stores"
-      | "candy_nut_and_confectionery_stores"
-      | "car_and_truck_dealers_new_used"
-      | "car_and_truck_dealers_used_only"
-      | "car_rental_agencies"
-      | "car_washes"
-      | "carpentry_services"
-      | "carpet_upholstery_cleaning"
-      | "caterers"
-      | "charitable_and_social_service_organizations_fundraising"
-      | "chemicals_and_allied_products"
-      | "child_care_services"
-      | "childrens_and_infants_wear_stores"
-      | "chiropodists_podiatrists"
-      | "chiropractors"
-      | "cigar_stores_and_stands"
-      | "civic_social_fraternal_associations"
-      | "cleaning_and_maintenance"
-      | "clothing_rental"
-      | "colleges_universities"
-      | "commercial_equipment"
-      | "commercial_footwear"
-      | "commercial_photography_art_and_graphics"
-      | "commuter_transport_and_ferries"
-      | "computer_network_services"
-      | "computer_programming"
-      | "computer_repair"
-      | "computer_software_stores"
-      | "computers_peripherals_and_software"
-      | "concrete_work_services"
-      | "construction_materials"
-      | "consulting_public_relations"
-      | "correspondence_schools"
-      | "cosmetic_stores"
-      | "counseling_services"
-      | "country_clubs"
-      | "courier_services"
-      | "court_costs"
-      | "credit_reporting_agencies"
-      | "cruise_lines"
-      | "dairy_products_stores"
-      | "dance_hall_studios_schools"
-      | "dating_escort_services"
-      | "dentists_orthodontists"
-      | "department_stores"
-      | "detective_agencies"
-      | "digital_goods_applications"
-      | "digital_goods_games"
-      | "digital_goods_large_volume"
-      | "digital_goods_media"
-      | "direct_marketing_catalog_merchant"
-      | "direct_marketing_combination_catalog_and_retail_merchant"
-      | "direct_marketing_inbound_telemarketing"
-      | "direct_marketing_insurance_services"
-      | "direct_marketing_other"
-      | "direct_marketing_outbound_telemarketing"
-      | "direct_marketing_subscription"
-      | "direct_marketing_travel"
-      | "discount_stores"
-      | "doctors"
-      | "door_to_door_sales"
-      | "drapery_window_covering_and_upholstery_stores"
-      | "drinking_places"
-      | "drug_stores_and_pharmacies"
-      | "drugs_drug_proprietaries_and_druggist_sundries"
-      | "dry_cleaners"
-      | "durable_goods"
-      | "duty_free_stores"
-      | "eating_places_restaurants"
-      | "educational_services"
-      | "electric_razor_stores"
-      | "electric_vehicle_charging"
-      | "electrical_parts_and_equipment"
-      | "electrical_services"
-      | "electronics_repair_shops"
-      | "electronics_stores"
-      | "elementary_secondary_schools"
-      | "emergency_services_gcas_visa_use_only"
-      | "employment_temp_agencies"
-      | "equipment_rental"
-      | "exterminating_services"
-      | "family_clothing_stores"
-      | "fast_food_restaurants"
-      | "financial_institutions"
-      | "fines_government_administrative_entities"
-      | "fireplace_fireplace_screens_and_accessories_stores"
-      | "floor_covering_stores"
-      | "florists"
-      | "florists_supplies_nursery_stock_and_flowers"
-      | "freezer_and_locker_meat_provisioners"
-      | "fuel_dealers_non_automotive"
-      | "funeral_services_crematories"
-      | "furniture_home_furnishings_and_equipment_stores_except_appliances"
-      | "furniture_repair_refinishing"
-      | "furriers_and_fur_shops"
-      | "general_services"
-      | "gift_card_novelty_and_souvenir_shops"
-      | "glass_paint_and_wallpaper_stores"
-      | "glassware_crystal_stores"
-      | "golf_courses_public"
-      | "government_licensed_horse_dog_racing_us_region_only"
-      | "government_licensed_online_casions_online_gambling_us_region_only"
-      | "government_owned_lotteries_non_us_region"
-      | "government_owned_lotteries_us_region_only"
-      | "government_services"
-      | "grocery_stores_supermarkets"
-      | "hardware_equipment_and_supplies"
-      | "hardware_stores"
-      | "health_and_beauty_spas"
-      | "hearing_aids_sales_and_supplies"
-      | "heating_plumbing_a_c"
-      | "hobby_toy_and_game_shops"
-      | "home_supply_warehouse_stores"
-      | "hospitals"
-      | "hotels_motels_and_resorts"
-      | "household_appliance_stores"
-      | "industrial_supplies"
-      | "information_retrieval_services"
-      | "insurance_default"
-      | "insurance_underwriting_premiums"
-      | "intra_company_purchases"
-      | "jewelry_stores_watches_clocks_and_silverware_stores"
-      | "landscaping_services"
-      | "laundries"
-      | "laundry_cleaning_services"
-      | "legal_services_attorneys"
-      | "luggage_and_leather_goods_stores"
-      | "lumber_building_materials_stores"
-      | "manual_cash_disburse"
-      | "marinas_service_and_supplies"
-      | "marketplaces"
-      | "masonry_stonework_and_plaster"
-      | "massage_parlors"
-      | "medical_and_dental_labs"
-      | "medical_dental_ophthalmic_and_hospital_equipment_and_supplies"
-      | "medical_services"
-      | "membership_organizations"
-      | "mens_and_boys_clothing_and_accessories_stores"
-      | "mens_womens_clothing_stores"
-      | "metal_service_centers"
-      | "miscellaneous"
-      | "miscellaneous_apparel_and_accessory_shops"
-      | "miscellaneous_auto_dealers"
-      | "miscellaneous_business_services"
-      | "miscellaneous_food_stores"
-      | "miscellaneous_general_merchandise"
-      | "miscellaneous_general_services"
-      | "miscellaneous_home_furnishing_specialty_stores"
-      | "miscellaneous_publishing_and_printing"
-      | "miscellaneous_recreation_services"
-      | "miscellaneous_repair_shops"
-      | "miscellaneous_specialty_retail"
-      | "mobile_home_dealers"
-      | "motion_picture_theaters"
-      | "motor_freight_carriers_and_trucking"
-      | "motor_homes_dealers"
-      | "motor_vehicle_supplies_and_new_parts"
-      | "motorcycle_shops_and_dealers"
-      | "motorcycle_shops_dealers"
-      | "music_stores_musical_instruments_pianos_and_sheet_music"
-      | "news_dealers_and_newsstands"
-      | "non_fi_money_orders"
-      | "non_fi_stored_value_card_purchase_load"
-      | "nondurable_goods"
-      | "nurseries_lawn_and_garden_supply_stores"
-      | "nursing_personal_care"
-      | "office_and_commercial_furniture"
-      | "opticians_eyeglasses"
-      | "optometrists_ophthalmologist"
-      | "orthopedic_goods_prosthetic_devices"
-      | "osteopaths"
-      | "package_stores_beer_wine_and_liquor"
-      | "paints_varnishes_and_supplies"
-      | "parking_lots_garages"
-      | "passenger_railways"
-      | "pawn_shops"
-      | "pet_shops_pet_food_and_supplies"
-      | "petroleum_and_petroleum_products"
-      | "photo_developing"
-      | "photographic_photocopy_microfilm_equipment_and_supplies"
-      | "photographic_studios"
-      | "picture_video_production"
-      | "piece_goods_notions_and_other_dry_goods"
-      | "plumbing_heating_equipment_and_supplies"
-      | "political_organizations"
-      | "postal_services_government_only"
-      | "precious_stones_and_metals_watches_and_jewelry"
-      | "professional_services"
-      | "public_warehousing_and_storage"
-      | "quick_copy_repro_and_blueprint"
-      | "railroads"
-      | "real_estate_agents_and_managers_rentals"
-      | "record_stores"
-      | "recreational_vehicle_rentals"
-      | "religious_goods_stores"
-      | "religious_organizations"
-      | "roofing_siding_sheet_metal"
-      | "secretarial_support_services"
-      | "security_brokers_dealers"
-      | "service_stations"
-      | "sewing_needlework_fabric_and_piece_goods_stores"
-      | "shoe_repair_hat_cleaning"
-      | "shoe_stores"
-      | "small_appliance_repair"
-      | "snowmobile_dealers"
-      | "special_trade_services"
-      | "specialty_cleaning"
-      | "sporting_goods_stores"
-      | "sporting_recreation_camps"
-      | "sports_and_riding_apparel_stores"
-      | "sports_clubs_fields"
-      | "stamp_and_coin_stores"
-      | "stationary_office_supplies_printing_and_writing_paper"
-      | "stationery_stores_office_and_school_supply_stores"
-      | "swimming_pools_sales"
-      | "t_ui_travel_germany"
-      | "tailors_alterations"
-      | "tax_payments_government_agencies"
-      | "tax_preparation_services"
-      | "taxicabs_limousines"
-      | "telecommunication_equipment_and_telephone_sales"
-      | "telecommunication_services"
-      | "telegraph_services"
-      | "tent_and_awning_shops"
-      | "testing_laboratories"
-      | "theatrical_ticket_agencies"
-      | "timeshares"
-      | "tire_retreading_and_repair"
-      | "tolls_bridge_fees"
-      | "tourist_attractions_and_exhibits"
-      | "towing_services"
-      | "trailer_parks_campgrounds"
-      | "transportation_services"
-      | "travel_agencies_tour_operators"
-      | "truck_stop_iteration"
-      | "truck_utility_trailer_rentals"
-      | "typesetting_plate_making_and_related_services"
-      | "typewriter_stores"
-      | "u_s_federal_government_agencies_or_departments"
-      | "uniforms_commercial_clothing"
-      | "used_merchandise_and_secondhand_stores"
-      | "utilities"
-      | "variety_stores"
-      | "veterinary_services"
-      | "video_amusement_game_supplies"
-      | "video_game_arcades"
-      | "video_tape_rental_stores"
-      | "vocational_trade_schools"
-      | "watch_jewelry_repair"
-      | "welding_repair"
-      | "wholesale_clubs"
-      | "wig_and_toupee_stores"
-      | "wires_money_orders"
-      | "womens_accessory_and_specialty_shops"
-      | "womens_ready_to_wear_stores"
-      | "wrecking_and_salvage_yards"
-    >;
-    readonly blocked_merchant_countries?: ReadonlyArray<string>;
-    readonly spending_limits?: ReadonlyArray<
-      {
-        readonly amount: number;
-        readonly categories?: ReadonlyArray<
-          | "ac_refrigeration_repair"
-          | "accounting_bookkeeping_services"
-          | "advertising_services"
-          | "agricultural_cooperative"
-          | "airlines_air_carriers"
-          | "airports_flying_fields"
-          | "ambulance_services"
-          | "amusement_parks_carnivals"
-          | "antique_reproductions"
-          | "antique_shops"
-          | "aquariums"
-          | "architectural_surveying_services"
-          | "art_dealers_and_galleries"
-          | "artists_supply_and_craft_shops"
-          | "auto_and_home_supply_stores"
-          | "auto_body_repair_shops"
-          | "auto_paint_shops"
-          | "auto_service_shops"
-          | "automated_cash_disburse"
-          | "automated_fuel_dispensers"
-          | "automobile_associations"
-          | "automotive_parts_and_accessories_stores"
-          | "automotive_tire_stores"
-          | "bail_and_bond_payments"
-          | "bakeries"
-          | "bands_orchestras"
-          | "barber_and_beauty_shops"
-          | "betting_casino_gambling"
-          | "bicycle_shops"
-          | "billiard_pool_establishments"
-          | "boat_dealers"
-          | "boat_rentals_and_leases"
-          | "book_stores"
-          | "books_periodicals_and_newspapers"
-          | "bowling_alleys"
-          | "bus_lines"
-          | "business_secretarial_schools"
-          | "buying_shopping_services"
-          | "cable_satellite_and_other_pay_television_and_radio"
-          | "camera_and_photographic_supply_stores"
-          | "candy_nut_and_confectionery_stores"
-          | "car_and_truck_dealers_new_used"
-          | "car_and_truck_dealers_used_only"
-          | "car_rental_agencies"
-          | "car_washes"
-          | "carpentry_services"
-          | "carpet_upholstery_cleaning"
-          | "caterers"
-          | "charitable_and_social_service_organizations_fundraising"
-          | "chemicals_and_allied_products"
-          | "child_care_services"
-          | "childrens_and_infants_wear_stores"
-          | "chiropodists_podiatrists"
-          | "chiropractors"
-          | "cigar_stores_and_stands"
-          | "civic_social_fraternal_associations"
-          | "cleaning_and_maintenance"
-          | "clothing_rental"
-          | "colleges_universities"
-          | "commercial_equipment"
-          | "commercial_footwear"
-          | "commercial_photography_art_and_graphics"
-          | "commuter_transport_and_ferries"
-          | "computer_network_services"
-          | "computer_programming"
-          | "computer_repair"
-          | "computer_software_stores"
-          | "computers_peripherals_and_software"
-          | "concrete_work_services"
-          | "construction_materials"
-          | "consulting_public_relations"
-          | "correspondence_schools"
-          | "cosmetic_stores"
-          | "counseling_services"
-          | "country_clubs"
-          | "courier_services"
-          | "court_costs"
-          | "credit_reporting_agencies"
-          | "cruise_lines"
-          | "dairy_products_stores"
-          | "dance_hall_studios_schools"
-          | "dating_escort_services"
-          | "dentists_orthodontists"
-          | "department_stores"
-          | "detective_agencies"
-          | "digital_goods_applications"
-          | "digital_goods_games"
-          | "digital_goods_large_volume"
-          | "digital_goods_media"
-          | "direct_marketing_catalog_merchant"
-          | "direct_marketing_combination_catalog_and_retail_merchant"
-          | "direct_marketing_inbound_telemarketing"
-          | "direct_marketing_insurance_services"
-          | "direct_marketing_other"
-          | "direct_marketing_outbound_telemarketing"
-          | "direct_marketing_subscription"
-          | "direct_marketing_travel"
-          | "discount_stores"
-          | "doctors"
-          | "door_to_door_sales"
-          | "drapery_window_covering_and_upholstery_stores"
-          | "drinking_places"
-          | "drug_stores_and_pharmacies"
-          | "drugs_drug_proprietaries_and_druggist_sundries"
-          | "dry_cleaners"
-          | "durable_goods"
-          | "duty_free_stores"
-          | "eating_places_restaurants"
-          | "educational_services"
-          | "electric_razor_stores"
-          | "electric_vehicle_charging"
-          | "electrical_parts_and_equipment"
-          | "electrical_services"
-          | "electronics_repair_shops"
-          | "electronics_stores"
-          | "elementary_secondary_schools"
-          | "emergency_services_gcas_visa_use_only"
-          | "employment_temp_agencies"
-          | "equipment_rental"
-          | "exterminating_services"
-          | "family_clothing_stores"
-          | "fast_food_restaurants"
-          | "financial_institutions"
-          | "fines_government_administrative_entities"
-          | "fireplace_fireplace_screens_and_accessories_stores"
-          | "floor_covering_stores"
-          | "florists"
-          | "florists_supplies_nursery_stock_and_flowers"
-          | "freezer_and_locker_meat_provisioners"
-          | "fuel_dealers_non_automotive"
-          | "funeral_services_crematories"
-          | "furniture_home_furnishings_and_equipment_stores_except_appliances"
-          | "furniture_repair_refinishing"
-          | "furriers_and_fur_shops"
-          | "general_services"
-          | "gift_card_novelty_and_souvenir_shops"
-          | "glass_paint_and_wallpaper_stores"
-          | "glassware_crystal_stores"
-          | "golf_courses_public"
-          | "government_licensed_horse_dog_racing_us_region_only"
-          | "government_licensed_online_casions_online_gambling_us_region_only"
-          | "government_owned_lotteries_non_us_region"
-          | "government_owned_lotteries_us_region_only"
-          | "government_services"
-          | "grocery_stores_supermarkets"
-          | "hardware_equipment_and_supplies"
-          | "hardware_stores"
-          | "health_and_beauty_spas"
-          | "hearing_aids_sales_and_supplies"
-          | "heating_plumbing_a_c"
-          | "hobby_toy_and_game_shops"
-          | "home_supply_warehouse_stores"
-          | "hospitals"
-          | "hotels_motels_and_resorts"
-          | "household_appliance_stores"
-          | "industrial_supplies"
-          | "information_retrieval_services"
-          | "insurance_default"
-          | "insurance_underwriting_premiums"
-          | "intra_company_purchases"
-          | "jewelry_stores_watches_clocks_and_silverware_stores"
-          | "landscaping_services"
-          | "laundries"
-          | "laundry_cleaning_services"
-          | "legal_services_attorneys"
-          | "luggage_and_leather_goods_stores"
-          | "lumber_building_materials_stores"
-          | "manual_cash_disburse"
-          | "marinas_service_and_supplies"
-          | "marketplaces"
-          | "masonry_stonework_and_plaster"
-          | "massage_parlors"
-          | "medical_and_dental_labs"
-          | "medical_dental_ophthalmic_and_hospital_equipment_and_supplies"
-          | "medical_services"
-          | "membership_organizations"
-          | "mens_and_boys_clothing_and_accessories_stores"
-          | "mens_womens_clothing_stores"
-          | "metal_service_centers"
-          | "miscellaneous"
-          | "miscellaneous_apparel_and_accessory_shops"
-          | "miscellaneous_auto_dealers"
-          | "miscellaneous_business_services"
-          | "miscellaneous_food_stores"
-          | "miscellaneous_general_merchandise"
-          | "miscellaneous_general_services"
-          | "miscellaneous_home_furnishing_specialty_stores"
-          | "miscellaneous_publishing_and_printing"
-          | "miscellaneous_recreation_services"
-          | "miscellaneous_repair_shops"
-          | "miscellaneous_specialty_retail"
-          | "mobile_home_dealers"
-          | "motion_picture_theaters"
-          | "motor_freight_carriers_and_trucking"
-          | "motor_homes_dealers"
-          | "motor_vehicle_supplies_and_new_parts"
-          | "motorcycle_shops_and_dealers"
-          | "motorcycle_shops_dealers"
-          | "music_stores_musical_instruments_pianos_and_sheet_music"
-          | "news_dealers_and_newsstands"
-          | "non_fi_money_orders"
-          | "non_fi_stored_value_card_purchase_load"
-          | "nondurable_goods"
-          | "nurseries_lawn_and_garden_supply_stores"
-          | "nursing_personal_care"
-          | "office_and_commercial_furniture"
-          | "opticians_eyeglasses"
-          | "optometrists_ophthalmologist"
-          | "orthopedic_goods_prosthetic_devices"
-          | "osteopaths"
-          | "package_stores_beer_wine_and_liquor"
-          | "paints_varnishes_and_supplies"
-          | "parking_lots_garages"
-          | "passenger_railways"
-          | "pawn_shops"
-          | "pet_shops_pet_food_and_supplies"
-          | "petroleum_and_petroleum_products"
-          | "photo_developing"
-          | "photographic_photocopy_microfilm_equipment_and_supplies"
-          | "photographic_studios"
-          | "picture_video_production"
-          | "piece_goods_notions_and_other_dry_goods"
-          | "plumbing_heating_equipment_and_supplies"
-          | "political_organizations"
-          | "postal_services_government_only"
-          | "precious_stones_and_metals_watches_and_jewelry"
-          | "professional_services"
-          | "public_warehousing_and_storage"
-          | "quick_copy_repro_and_blueprint"
-          | "railroads"
-          | "real_estate_agents_and_managers_rentals"
-          | "record_stores"
-          | "recreational_vehicle_rentals"
-          | "religious_goods_stores"
-          | "religious_organizations"
-          | "roofing_siding_sheet_metal"
-          | "secretarial_support_services"
-          | "security_brokers_dealers"
-          | "service_stations"
-          | "sewing_needlework_fabric_and_piece_goods_stores"
-          | "shoe_repair_hat_cleaning"
-          | "shoe_stores"
-          | "small_appliance_repair"
-          | "snowmobile_dealers"
-          | "special_trade_services"
-          | "specialty_cleaning"
-          | "sporting_goods_stores"
-          | "sporting_recreation_camps"
-          | "sports_and_riding_apparel_stores"
-          | "sports_clubs_fields"
-          | "stamp_and_coin_stores"
-          | "stationary_office_supplies_printing_and_writing_paper"
-          | "stationery_stores_office_and_school_supply_stores"
-          | "swimming_pools_sales"
-          | "t_ui_travel_germany"
-          | "tailors_alterations"
-          | "tax_payments_government_agencies"
-          | "tax_preparation_services"
-          | "taxicabs_limousines"
-          | "telecommunication_equipment_and_telephone_sales"
-          | "telecommunication_services"
-          | "telegraph_services"
-          | "tent_and_awning_shops"
-          | "testing_laboratories"
-          | "theatrical_ticket_agencies"
-          | "timeshares"
-          | "tire_retreading_and_repair"
-          | "tolls_bridge_fees"
-          | "tourist_attractions_and_exhibits"
-          | "towing_services"
-          | "trailer_parks_campgrounds"
-          | "transportation_services"
-          | "travel_agencies_tour_operators"
-          | "truck_stop_iteration"
-          | "truck_utility_trailer_rentals"
-          | "typesetting_plate_making_and_related_services"
-          | "typewriter_stores"
-          | "u_s_federal_government_agencies_or_departments"
-          | "uniforms_commercial_clothing"
-          | "used_merchandise_and_secondhand_stores"
-          | "utilities"
-          | "variety_stores"
-          | "veterinary_services"
-          | "video_amusement_game_supplies"
-          | "video_game_arcades"
-          | "video_tape_rental_stores"
-          | "vocational_trade_schools"
-          | "watch_jewelry_repair"
-          | "welding_repair"
-          | "wholesale_clubs"
-          | "wig_and_toupee_stores"
-          | "wires_money_orders"
-          | "womens_accessory_and_specialty_shops"
-          | "womens_ready_to_wear_stores"
-          | "wrecking_and_salvage_yards"
-        >;
-        readonly interval:
-          | "all_time"
-          | "daily"
-          | "monthly"
-          | "per_authorization"
-          | "weekly"
-          | "yearly";
-      } & { readonly [x: string]: Schema.Json }
-    >;
-  } & { readonly [x: string]: Schema.Json };
-  readonly status?: "active" | "canceled" | "inactive";
-  readonly card: string;
-};
-export type PostIssuingCardsCardOutput = Stripeissuing_card;
-export type PostIssuingCardsCardError = Stripeerror;
-
-export const GetIssuingCardsInput = Schema.Struct({
-  cardholder: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
+const initializeSchema = /* @__PURE__ */ Fn.apply(undefined);
+export const GetIssuingCardsInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    cardholder: Schema.optionalKey(
+      Schema.String.check(Schema.isMaxCodePoints(5000)),
+    ),
+    created: Schema.optionalKey(
+      Schema.Union([
+        Schema.StructWithRest(
+          Schema.Struct({
+            gt: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+            gte: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+            lt: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+            lte: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+          }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({ title: "range_query_specs" }),
+        Schema.Number.check(Schema.isInt()),
+      ]),
+    ),
+    ending_before: Schema.optionalKey(
+      Schema.String.check(Schema.isMaxCodePoints(5000)),
+    ),
+    exp_month: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+    exp_year: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+    expand: Schema.optionalKey(
+      Schema.Array(Schema.String.check(Schema.isMaxCodePoints(5000))),
+    ),
+    last4: Schema.optionalKey(
+      Schema.String.check(Schema.isMaxCodePoints(5000)),
+    ),
+    limit: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+    personalization_design: Schema.optionalKey(
+      Schema.String.check(Schema.isMaxCodePoints(5000)),
+    ),
+    starting_after: Schema.optionalKey(
+      Schema.String.check(Schema.isMaxCodePoints(5000)),
+    ),
+    status: Schema.optionalKey(
+      Schema.Union([
+        Schema.Literal("active"),
+        Schema.Literal("canceled"),
+        Schema.Literal("inactive"),
+      ]),
+    ),
+    type: Schema.optionalKey(
+      Schema.Union([Schema.Literal("physical"), Schema.Literal("virtual")]),
+    ),
+  }),
+);
+export type GetIssuingCardsInput = typeof GetIssuingCardsInput.Type;
+export const PostIssuingCardsInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    cardholder: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          "The [Cardholder](https://docs.stripe.com/api#issuing_cardholder_object) object with which the card will be associated.",
+      }).check(Schema.isMaxCodePoints(5000)),
+    ),
+    currency: Schema.String.annotate({
+      description: "The currency for the card.",
+    }),
+    exp_month: Schema.optionalKey(
+      Schema.Number.annotate({
+        description:
+          "The desired expiration month (1-12) for this card if [specifying a custom expiration date](/issuing/cards/virtual/issue-cards?testing-method=with-code#exp-dates).",
+      }).check(Schema.isInt()),
+    ),
+    exp_year: Schema.optionalKey(
+      Schema.Number.annotate({
+        description:
+          "The desired 4-digit expiration year for this card if [specifying a custom expiration date](/issuing/cards/virtual/issue-cards?testing-method=with-code#exp-dates).",
+      }).check(Schema.isInt()),
+    ),
+    expand: Schema.optionalKey(
+      Schema.Array(Schema.String.check(Schema.isMaxCodePoints(5000))).annotate({
+        description:
+          "Specifies which fields in the response should be expanded.",
       }),
     ),
-  ),
-  created: Schema.optionalKey(
-    Schema.Union([
+    financial_account: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          "The new financial account ID the card will be associated with. This field allows a card to be reassigned to a different financial account.",
+      }),
+    ),
+    lifecycle_controls: Schema.optionalKey(
       Schema.StructWithRest(
         Schema.Struct({
-          gt: Schema.optionalKey(Schema.Int),
-          gte: Schema.optionalKey(Schema.Int),
-          lt: Schema.optionalKey(Schema.Int),
-          lte: Schema.optionalKey(Schema.Int),
+          cancel_after: Schema.StructWithRest(
+            Schema.Struct({
+              payment_count: Schema.Number.check(Schema.isInt()),
+            }),
+            [
+              Schema.Record(
+                Schema.String,
+                Schema.Json.annotate({ expected: "JSON value" }),
+              ),
+            ],
+          ).annotate({ title: "lifecycle_conditions_param" }),
         }),
         [
           Schema.Record(
@@ -1973,303 +119,1358 @@ export const GetIssuingCardsInput = Schema.Struct({
             Schema.Json.annotate({ expected: "JSON value" }),
           ),
         ],
-      ).annotate({ title: "range_query_specs" }),
-      Schema.Int,
-    ]),
-  ),
-  ending_before: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
+      ).annotate({
+        title: "lifecycle_controls_param",
+        description:
+          "Rules that control the lifecycle of this card, such as automatic cancellation. Refer to our [documentation](/issuing/controls/lifecycle-controls) for more details.",
       }),
     ),
-  ),
-  exp_month: Schema.optionalKey(Schema.Int),
-  exp_year: Schema.optionalKey(Schema.Int),
-  expand: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
+    metadata: Schema.optionalKey(
+      Schema.Record(Schema.String, Schema.String).annotate({
+        description:
+          "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
+      }),
+    ),
+    personalization_design: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          "The personalization design object belonging to this card.",
+      }).check(Schema.isMaxCodePoints(5000)),
+    ),
+    pin: Schema.optionalKey(
+      Schema.StructWithRest(
+        Schema.Struct({
+          encrypted_number: Schema.optionalKey(
+            Schema.String.check(Schema.isMaxCodePoints(5000)),
+          ),
         }),
-      ),
-    ),
-  ),
-  last4: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
+        [
+          Schema.Record(
+            Schema.String,
+            Schema.Json.annotate({ expected: "JSON value" }),
+          ),
+        ],
+      ).annotate({
+        title: "encrypted_pin_param",
+        description: "The desired PIN for this card.",
       }),
     ),
-  ),
-  limit: Schema.optionalKey(Schema.Int),
-  personalization_design: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
+    replacement_for: Schema.optionalKey(
+      Schema.String.annotate({
+        description: "The card this is meant to be a replacement for (if any).",
+      }).check(Schema.isMaxCodePoints(5000)),
+    ),
+    replacement_reason: Schema.optionalKey(
+      Schema.Union([
+        Schema.Literal("damaged"),
+        Schema.Literal("expired"),
+        Schema.Literal("lost"),
+        Schema.Literal("stolen"),
+      ]).annotate({
+        description:
+          "If `replacement_for` is specified, this should indicate why that card is being replaced.",
       }),
     ),
-  ),
-  starting_after: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
+    second_line: Schema.optionalKey(
+      Schema.Union([
+        Schema.String.check(Schema.isMaxCodePoints(5000)),
+        Schema.Literal(""),
+      ]).annotate({
+        description:
+          "The second line to print on the card. Max length: 24 characters.",
       }),
     ),
-  ),
-  status: Schema.optionalKey(
-    Schema.Literals(["active", "canceled", "inactive"]),
-  ),
-  type: Schema.optionalKey(Schema.Literals(["physical", "virtual"])),
-});
-export const GetIssuingCardsOutput = Schema.StructWithRest(
+    shipping: Schema.optionalKey(
+      Schema.StructWithRest(
+        Schema.Struct({
+          address: Schema.StructWithRest(
+            Schema.Struct({
+              city: Schema.String.check(Schema.isMaxCodePoints(5000)),
+              country: Schema.String.check(Schema.isMaxCodePoints(5000)),
+              line1: Schema.String.check(Schema.isMaxCodePoints(5000)),
+              line2: Schema.optionalKey(
+                Schema.String.check(Schema.isMaxCodePoints(5000)),
+              ),
+              postal_code: Schema.String.check(Schema.isMaxCodePoints(5000)),
+              state: Schema.optionalKey(
+                Schema.String.check(Schema.isMaxCodePoints(5000)),
+              ),
+            }),
+            [
+              Schema.Record(
+                Schema.String,
+                Schema.Json.annotate({ expected: "JSON value" }),
+              ),
+            ],
+          ).annotate({ title: "required_address" }),
+          address_validation: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                mode: Schema.Union([
+                  Schema.Literal("disabled"),
+                  Schema.Literal("normalization_only"),
+                  Schema.Literal("validation_and_normalization"),
+                ]),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "address_validation_param" }),
+          ),
+          business_name: Schema.optionalKey(
+            Schema.String.check(Schema.isMaxCodePoints(50)),
+          ),
+          customs: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                eori_number: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "customs_param" }),
+          ),
+          name: Schema.String.check(Schema.isMaxCodePoints(5000)),
+          phone_number: Schema.optionalKey(Schema.String),
+          require_signature: Schema.optionalKey(Schema.Boolean),
+          service: Schema.optionalKey(
+            Schema.Union([
+              Schema.Literal("express"),
+              Schema.Literal("priority"),
+              Schema.Literal("standard"),
+            ]),
+          ),
+          type: Schema.optionalKey(
+            Schema.Union([
+              Schema.Literal("bulk"),
+              Schema.Literal("individual"),
+            ]),
+          ),
+        }),
+        [
+          Schema.Record(
+            Schema.String,
+            Schema.Json.annotate({ expected: "JSON value" }),
+          ),
+        ],
+      ).annotate({
+        title: "shipping_specs",
+        description: "The address where the card will be shipped.",
+      }),
+    ),
+    spending_controls: Schema.optionalKey(
+      Schema.StructWithRest(
+        Schema.Struct({
+          allowed_card_presences: Schema.optionalKey(
+            Schema.Array(
+              Schema.Union([
+                Schema.Literal("not_present"),
+                Schema.Literal("present"),
+              ]),
+            ),
+          ),
+          allowed_categories: Schema.optionalKey(
+            Schema.Array(
+              Schema.Union([
+                Schema.Literal("ac_refrigeration_repair"),
+                Schema.Literal("accounting_bookkeeping_services"),
+                Schema.Literal("advertising_services"),
+                Schema.Literal("agricultural_cooperative"),
+                Schema.Literal("airlines_air_carriers"),
+                Schema.Literal("airports_flying_fields"),
+                Schema.Literal("ambulance_services"),
+                Schema.Literal("amusement_parks_carnivals"),
+                Schema.Literal("antique_reproductions"),
+                Schema.Literal("antique_shops"),
+                Schema.Literal("aquariums"),
+                Schema.Literal("architectural_surveying_services"),
+                Schema.Literal("art_dealers_and_galleries"),
+                Schema.Literal("artists_supply_and_craft_shops"),
+                Schema.Literal("auto_and_home_supply_stores"),
+                Schema.Literal("auto_body_repair_shops"),
+                Schema.Literal("auto_paint_shops"),
+                Schema.Literal("auto_service_shops"),
+                Schema.Literal("automated_cash_disburse"),
+                Schema.Literal("automated_fuel_dispensers"),
+                Schema.Literal("automobile_associations"),
+                Schema.Literal("automotive_parts_and_accessories_stores"),
+                Schema.Literal("automotive_tire_stores"),
+                Schema.Literal("bail_and_bond_payments"),
+                Schema.Literal("bakeries"),
+                Schema.Literal("bands_orchestras"),
+                Schema.Literal("barber_and_beauty_shops"),
+                Schema.Literal("betting_casino_gambling"),
+                Schema.Literal("bicycle_shops"),
+                Schema.Literal("billiard_pool_establishments"),
+                Schema.Literal("boat_dealers"),
+                Schema.Literal("boat_rentals_and_leases"),
+                Schema.Literal("book_stores"),
+                Schema.Literal("books_periodicals_and_newspapers"),
+                Schema.Literal("bowling_alleys"),
+                Schema.Literal("bus_lines"),
+                Schema.Literal("business_secretarial_schools"),
+                Schema.Literal("buying_shopping_services"),
+                Schema.Literal(
+                  "cable_satellite_and_other_pay_television_and_radio",
+                ),
+                Schema.Literal("camera_and_photographic_supply_stores"),
+                Schema.Literal("candy_nut_and_confectionery_stores"),
+                Schema.Literal("car_and_truck_dealers_new_used"),
+                Schema.Literal("car_and_truck_dealers_used_only"),
+                Schema.Literal("car_rental_agencies"),
+                Schema.Literal("car_washes"),
+                Schema.Literal("carpentry_services"),
+                Schema.Literal("carpet_upholstery_cleaning"),
+                Schema.Literal("caterers"),
+                Schema.Literal(
+                  "charitable_and_social_service_organizations_fundraising",
+                ),
+                Schema.Literal("chemicals_and_allied_products"),
+                Schema.Literal("child_care_services"),
+                Schema.Literal("childrens_and_infants_wear_stores"),
+                Schema.Literal("chiropodists_podiatrists"),
+                Schema.Literal("chiropractors"),
+                Schema.Literal("cigar_stores_and_stands"),
+                Schema.Literal("civic_social_fraternal_associations"),
+                Schema.Literal("cleaning_and_maintenance"),
+                Schema.Literal("clothing_rental"),
+                Schema.Literal("colleges_universities"),
+                Schema.Literal("commercial_equipment"),
+                Schema.Literal("commercial_footwear"),
+                Schema.Literal("commercial_photography_art_and_graphics"),
+                Schema.Literal("commuter_transport_and_ferries"),
+                Schema.Literal("computer_network_services"),
+                Schema.Literal("computer_programming"),
+                Schema.Literal("computer_repair"),
+                Schema.Literal("computer_software_stores"),
+                Schema.Literal("computers_peripherals_and_software"),
+                Schema.Literal("concrete_work_services"),
+                Schema.Literal("construction_materials"),
+                Schema.Literal("consulting_public_relations"),
+                Schema.Literal("correspondence_schools"),
+                Schema.Literal("cosmetic_stores"),
+                Schema.Literal("counseling_services"),
+                Schema.Literal("country_clubs"),
+                Schema.Literal("courier_services"),
+                Schema.Literal("court_costs"),
+                Schema.Literal("credit_reporting_agencies"),
+                Schema.Literal("cruise_lines"),
+                Schema.Literal("dairy_products_stores"),
+                Schema.Literal("dance_hall_studios_schools"),
+                Schema.Literal("dating_escort_services"),
+                Schema.Literal("dentists_orthodontists"),
+                Schema.Literal("department_stores"),
+                Schema.Literal("detective_agencies"),
+                Schema.Literal("digital_goods_applications"),
+                Schema.Literal("digital_goods_games"),
+                Schema.Literal("digital_goods_large_volume"),
+                Schema.Literal("digital_goods_media"),
+                Schema.Literal("direct_marketing_catalog_merchant"),
+                Schema.Literal(
+                  "direct_marketing_combination_catalog_and_retail_merchant",
+                ),
+                Schema.Literal("direct_marketing_inbound_telemarketing"),
+                Schema.Literal("direct_marketing_insurance_services"),
+                Schema.Literal("direct_marketing_other"),
+                Schema.Literal("direct_marketing_outbound_telemarketing"),
+                Schema.Literal("direct_marketing_subscription"),
+                Schema.Literal("direct_marketing_travel"),
+                Schema.Literal("discount_stores"),
+                Schema.Literal("doctors"),
+                Schema.Literal("door_to_door_sales"),
+                Schema.Literal("drapery_window_covering_and_upholstery_stores"),
+                Schema.Literal("drinking_places"),
+                Schema.Literal("drug_stores_and_pharmacies"),
+                Schema.Literal(
+                  "drugs_drug_proprietaries_and_druggist_sundries",
+                ),
+                Schema.Literal("dry_cleaners"),
+                Schema.Literal("durable_goods"),
+                Schema.Literal("duty_free_stores"),
+                Schema.Literal("eating_places_restaurants"),
+                Schema.Literal("educational_services"),
+                Schema.Literal("electric_razor_stores"),
+                Schema.Literal("electric_vehicle_charging"),
+                Schema.Literal("electrical_parts_and_equipment"),
+                Schema.Literal("electrical_services"),
+                Schema.Literal("electronics_repair_shops"),
+                Schema.Literal("electronics_stores"),
+                Schema.Literal("elementary_secondary_schools"),
+                Schema.Literal("emergency_services_gcas_visa_use_only"),
+                Schema.Literal("employment_temp_agencies"),
+                Schema.Literal("equipment_rental"),
+                Schema.Literal("exterminating_services"),
+                Schema.Literal("family_clothing_stores"),
+                Schema.Literal("fast_food_restaurants"),
+                Schema.Literal("financial_institutions"),
+                Schema.Literal("fines_government_administrative_entities"),
+                Schema.Literal(
+                  "fireplace_fireplace_screens_and_accessories_stores",
+                ),
+                Schema.Literal("floor_covering_stores"),
+                Schema.Literal("florists"),
+                Schema.Literal("florists_supplies_nursery_stock_and_flowers"),
+                Schema.Literal("freezer_and_locker_meat_provisioners"),
+                Schema.Literal("fuel_dealers_non_automotive"),
+                Schema.Literal("funeral_services_crematories"),
+                Schema.Literal(
+                  "furniture_home_furnishings_and_equipment_stores_except_appliances",
+                ),
+                Schema.Literal("furniture_repair_refinishing"),
+                Schema.Literal("furriers_and_fur_shops"),
+                Schema.Literal("general_services"),
+                Schema.Literal("gift_card_novelty_and_souvenir_shops"),
+                Schema.Literal("glass_paint_and_wallpaper_stores"),
+                Schema.Literal("glassware_crystal_stores"),
+                Schema.Literal("golf_courses_public"),
+                Schema.Literal(
+                  "government_licensed_horse_dog_racing_us_region_only",
+                ),
+                Schema.Literal(
+                  "government_licensed_online_casions_online_gambling_us_region_only",
+                ),
+                Schema.Literal("government_owned_lotteries_non_us_region"),
+                Schema.Literal("government_owned_lotteries_us_region_only"),
+                Schema.Literal("government_services"),
+                Schema.Literal("grocery_stores_supermarkets"),
+                Schema.Literal("hardware_equipment_and_supplies"),
+                Schema.Literal("hardware_stores"),
+                Schema.Literal("health_and_beauty_spas"),
+                Schema.Literal("hearing_aids_sales_and_supplies"),
+                Schema.Literal("heating_plumbing_a_c"),
+                Schema.Literal("hobby_toy_and_game_shops"),
+                Schema.Literal("home_supply_warehouse_stores"),
+                Schema.Literal("hospitals"),
+                Schema.Literal("hotels_motels_and_resorts"),
+                Schema.Literal("household_appliance_stores"),
+                Schema.Literal("industrial_supplies"),
+                Schema.Literal("information_retrieval_services"),
+                Schema.Literal("insurance_default"),
+                Schema.Literal("insurance_underwriting_premiums"),
+                Schema.Literal("intra_company_purchases"),
+                Schema.Literal(
+                  "jewelry_stores_watches_clocks_and_silverware_stores",
+                ),
+                Schema.Literal("landscaping_services"),
+                Schema.Literal("laundries"),
+                Schema.Literal("laundry_cleaning_services"),
+                Schema.Literal("legal_services_attorneys"),
+                Schema.Literal("luggage_and_leather_goods_stores"),
+                Schema.Literal("lumber_building_materials_stores"),
+                Schema.Literal("manual_cash_disburse"),
+                Schema.Literal("marinas_service_and_supplies"),
+                Schema.Literal("marketplaces"),
+                Schema.Literal("masonry_stonework_and_plaster"),
+                Schema.Literal("massage_parlors"),
+                Schema.Literal("medical_and_dental_labs"),
+                Schema.Literal(
+                  "medical_dental_ophthalmic_and_hospital_equipment_and_supplies",
+                ),
+                Schema.Literal("medical_services"),
+                Schema.Literal("membership_organizations"),
+                Schema.Literal("mens_and_boys_clothing_and_accessories_stores"),
+                Schema.Literal("mens_womens_clothing_stores"),
+                Schema.Literal("metal_service_centers"),
+                Schema.Literal("miscellaneous"),
+                Schema.Literal("miscellaneous_apparel_and_accessory_shops"),
+                Schema.Literal("miscellaneous_auto_dealers"),
+                Schema.Literal("miscellaneous_business_services"),
+                Schema.Literal("miscellaneous_food_stores"),
+                Schema.Literal("miscellaneous_general_merchandise"),
+                Schema.Literal("miscellaneous_general_services"),
+                Schema.Literal(
+                  "miscellaneous_home_furnishing_specialty_stores",
+                ),
+                Schema.Literal("miscellaneous_publishing_and_printing"),
+                Schema.Literal("miscellaneous_recreation_services"),
+                Schema.Literal("miscellaneous_repair_shops"),
+                Schema.Literal("miscellaneous_specialty_retail"),
+                Schema.Literal("mobile_home_dealers"),
+                Schema.Literal("motion_picture_theaters"),
+                Schema.Literal("motor_freight_carriers_and_trucking"),
+                Schema.Literal("motor_homes_dealers"),
+                Schema.Literal("motor_vehicle_supplies_and_new_parts"),
+                Schema.Literal("motorcycle_shops_and_dealers"),
+                Schema.Literal("motorcycle_shops_dealers"),
+                Schema.Literal(
+                  "music_stores_musical_instruments_pianos_and_sheet_music",
+                ),
+                Schema.Literal("news_dealers_and_newsstands"),
+                Schema.Literal("non_fi_money_orders"),
+                Schema.Literal("non_fi_stored_value_card_purchase_load"),
+                Schema.Literal("nondurable_goods"),
+                Schema.Literal("nurseries_lawn_and_garden_supply_stores"),
+                Schema.Literal("nursing_personal_care"),
+                Schema.Literal("office_and_commercial_furniture"),
+                Schema.Literal("opticians_eyeglasses"),
+                Schema.Literal("optometrists_ophthalmologist"),
+                Schema.Literal("orthopedic_goods_prosthetic_devices"),
+                Schema.Literal("osteopaths"),
+                Schema.Literal("package_stores_beer_wine_and_liquor"),
+                Schema.Literal("paints_varnishes_and_supplies"),
+                Schema.Literal("parking_lots_garages"),
+                Schema.Literal("passenger_railways"),
+                Schema.Literal("pawn_shops"),
+                Schema.Literal("pet_shops_pet_food_and_supplies"),
+                Schema.Literal("petroleum_and_petroleum_products"),
+                Schema.Literal("photo_developing"),
+                Schema.Literal(
+                  "photographic_photocopy_microfilm_equipment_and_supplies",
+                ),
+                Schema.Literal("photographic_studios"),
+                Schema.Literal("picture_video_production"),
+                Schema.Literal("piece_goods_notions_and_other_dry_goods"),
+                Schema.Literal("plumbing_heating_equipment_and_supplies"),
+                Schema.Literal("political_organizations"),
+                Schema.Literal("postal_services_government_only"),
+                Schema.Literal(
+                  "precious_stones_and_metals_watches_and_jewelry",
+                ),
+                Schema.Literal("professional_services"),
+                Schema.Literal("public_warehousing_and_storage"),
+                Schema.Literal("quick_copy_repro_and_blueprint"),
+                Schema.Literal("railroads"),
+                Schema.Literal("real_estate_agents_and_managers_rentals"),
+                Schema.Literal("record_stores"),
+                Schema.Literal("recreational_vehicle_rentals"),
+                Schema.Literal("religious_goods_stores"),
+                Schema.Literal("religious_organizations"),
+                Schema.Literal("roofing_siding_sheet_metal"),
+                Schema.Literal("secretarial_support_services"),
+                Schema.Literal("security_brokers_dealers"),
+                Schema.Literal("service_stations"),
+                Schema.Literal(
+                  "sewing_needlework_fabric_and_piece_goods_stores",
+                ),
+                Schema.Literal("shoe_repair_hat_cleaning"),
+                Schema.Literal("shoe_stores"),
+                Schema.Literal("small_appliance_repair"),
+                Schema.Literal("snowmobile_dealers"),
+                Schema.Literal("special_trade_services"),
+                Schema.Literal("specialty_cleaning"),
+                Schema.Literal("sporting_goods_stores"),
+                Schema.Literal("sporting_recreation_camps"),
+                Schema.Literal("sports_and_riding_apparel_stores"),
+                Schema.Literal("sports_clubs_fields"),
+                Schema.Literal("stamp_and_coin_stores"),
+                Schema.Literal(
+                  "stationary_office_supplies_printing_and_writing_paper",
+                ),
+                Schema.Literal(
+                  "stationery_stores_office_and_school_supply_stores",
+                ),
+                Schema.Literal("swimming_pools_sales"),
+                Schema.Literal("t_ui_travel_germany"),
+                Schema.Literal("tailors_alterations"),
+                Schema.Literal("tax_payments_government_agencies"),
+                Schema.Literal("tax_preparation_services"),
+                Schema.Literal("taxicabs_limousines"),
+                Schema.Literal(
+                  "telecommunication_equipment_and_telephone_sales",
+                ),
+                Schema.Literal("telecommunication_services"),
+                Schema.Literal("telegraph_services"),
+                Schema.Literal("tent_and_awning_shops"),
+                Schema.Literal("testing_laboratories"),
+                Schema.Literal("theatrical_ticket_agencies"),
+                Schema.Literal("timeshares"),
+                Schema.Literal("tire_retreading_and_repair"),
+                Schema.Literal("tolls_bridge_fees"),
+                Schema.Literal("tourist_attractions_and_exhibits"),
+                Schema.Literal("towing_services"),
+                Schema.Literal("trailer_parks_campgrounds"),
+                Schema.Literal("transportation_services"),
+                Schema.Literal("travel_agencies_tour_operators"),
+                Schema.Literal("truck_stop_iteration"),
+                Schema.Literal("truck_utility_trailer_rentals"),
+                Schema.Literal("typesetting_plate_making_and_related_services"),
+                Schema.Literal("typewriter_stores"),
+                Schema.Literal(
+                  "u_s_federal_government_agencies_or_departments",
+                ),
+                Schema.Literal("uniforms_commercial_clothing"),
+                Schema.Literal("used_merchandise_and_secondhand_stores"),
+                Schema.Literal("utilities"),
+                Schema.Literal("variety_stores"),
+                Schema.Literal("veterinary_services"),
+                Schema.Literal("video_amusement_game_supplies"),
+                Schema.Literal("video_game_arcades"),
+                Schema.Literal("video_tape_rental_stores"),
+                Schema.Literal("vocational_trade_schools"),
+                Schema.Literal("watch_jewelry_repair"),
+                Schema.Literal("welding_repair"),
+                Schema.Literal("wholesale_clubs"),
+                Schema.Literal("wig_and_toupee_stores"),
+                Schema.Literal("wires_money_orders"),
+                Schema.Literal("womens_accessory_and_specialty_shops"),
+                Schema.Literal("womens_ready_to_wear_stores"),
+                Schema.Literal("wrecking_and_salvage_yards"),
+              ]),
+            ),
+          ),
+          allowed_merchant_countries: Schema.optionalKey(
+            Schema.Array(Schema.String.check(Schema.isMaxCodePoints(5000))),
+          ),
+          blocked_card_presences: Schema.optionalKey(
+            Schema.Array(
+              Schema.Union([
+                Schema.Literal("not_present"),
+                Schema.Literal("present"),
+              ]),
+            ),
+          ),
+          blocked_categories: Schema.optionalKey(
+            Schema.Array(
+              Schema.Union([
+                Schema.Literal("ac_refrigeration_repair"),
+                Schema.Literal("accounting_bookkeeping_services"),
+                Schema.Literal("advertising_services"),
+                Schema.Literal("agricultural_cooperative"),
+                Schema.Literal("airlines_air_carriers"),
+                Schema.Literal("airports_flying_fields"),
+                Schema.Literal("ambulance_services"),
+                Schema.Literal("amusement_parks_carnivals"),
+                Schema.Literal("antique_reproductions"),
+                Schema.Literal("antique_shops"),
+                Schema.Literal("aquariums"),
+                Schema.Literal("architectural_surveying_services"),
+                Schema.Literal("art_dealers_and_galleries"),
+                Schema.Literal("artists_supply_and_craft_shops"),
+                Schema.Literal("auto_and_home_supply_stores"),
+                Schema.Literal("auto_body_repair_shops"),
+                Schema.Literal("auto_paint_shops"),
+                Schema.Literal("auto_service_shops"),
+                Schema.Literal("automated_cash_disburse"),
+                Schema.Literal("automated_fuel_dispensers"),
+                Schema.Literal("automobile_associations"),
+                Schema.Literal("automotive_parts_and_accessories_stores"),
+                Schema.Literal("automotive_tire_stores"),
+                Schema.Literal("bail_and_bond_payments"),
+                Schema.Literal("bakeries"),
+                Schema.Literal("bands_orchestras"),
+                Schema.Literal("barber_and_beauty_shops"),
+                Schema.Literal("betting_casino_gambling"),
+                Schema.Literal("bicycle_shops"),
+                Schema.Literal("billiard_pool_establishments"),
+                Schema.Literal("boat_dealers"),
+                Schema.Literal("boat_rentals_and_leases"),
+                Schema.Literal("book_stores"),
+                Schema.Literal("books_periodicals_and_newspapers"),
+                Schema.Literal("bowling_alleys"),
+                Schema.Literal("bus_lines"),
+                Schema.Literal("business_secretarial_schools"),
+                Schema.Literal("buying_shopping_services"),
+                Schema.Literal(
+                  "cable_satellite_and_other_pay_television_and_radio",
+                ),
+                Schema.Literal("camera_and_photographic_supply_stores"),
+                Schema.Literal("candy_nut_and_confectionery_stores"),
+                Schema.Literal("car_and_truck_dealers_new_used"),
+                Schema.Literal("car_and_truck_dealers_used_only"),
+                Schema.Literal("car_rental_agencies"),
+                Schema.Literal("car_washes"),
+                Schema.Literal("carpentry_services"),
+                Schema.Literal("carpet_upholstery_cleaning"),
+                Schema.Literal("caterers"),
+                Schema.Literal(
+                  "charitable_and_social_service_organizations_fundraising",
+                ),
+                Schema.Literal("chemicals_and_allied_products"),
+                Schema.Literal("child_care_services"),
+                Schema.Literal("childrens_and_infants_wear_stores"),
+                Schema.Literal("chiropodists_podiatrists"),
+                Schema.Literal("chiropractors"),
+                Schema.Literal("cigar_stores_and_stands"),
+                Schema.Literal("civic_social_fraternal_associations"),
+                Schema.Literal("cleaning_and_maintenance"),
+                Schema.Literal("clothing_rental"),
+                Schema.Literal("colleges_universities"),
+                Schema.Literal("commercial_equipment"),
+                Schema.Literal("commercial_footwear"),
+                Schema.Literal("commercial_photography_art_and_graphics"),
+                Schema.Literal("commuter_transport_and_ferries"),
+                Schema.Literal("computer_network_services"),
+                Schema.Literal("computer_programming"),
+                Schema.Literal("computer_repair"),
+                Schema.Literal("computer_software_stores"),
+                Schema.Literal("computers_peripherals_and_software"),
+                Schema.Literal("concrete_work_services"),
+                Schema.Literal("construction_materials"),
+                Schema.Literal("consulting_public_relations"),
+                Schema.Literal("correspondence_schools"),
+                Schema.Literal("cosmetic_stores"),
+                Schema.Literal("counseling_services"),
+                Schema.Literal("country_clubs"),
+                Schema.Literal("courier_services"),
+                Schema.Literal("court_costs"),
+                Schema.Literal("credit_reporting_agencies"),
+                Schema.Literal("cruise_lines"),
+                Schema.Literal("dairy_products_stores"),
+                Schema.Literal("dance_hall_studios_schools"),
+                Schema.Literal("dating_escort_services"),
+                Schema.Literal("dentists_orthodontists"),
+                Schema.Literal("department_stores"),
+                Schema.Literal("detective_agencies"),
+                Schema.Literal("digital_goods_applications"),
+                Schema.Literal("digital_goods_games"),
+                Schema.Literal("digital_goods_large_volume"),
+                Schema.Literal("digital_goods_media"),
+                Schema.Literal("direct_marketing_catalog_merchant"),
+                Schema.Literal(
+                  "direct_marketing_combination_catalog_and_retail_merchant",
+                ),
+                Schema.Literal("direct_marketing_inbound_telemarketing"),
+                Schema.Literal("direct_marketing_insurance_services"),
+                Schema.Literal("direct_marketing_other"),
+                Schema.Literal("direct_marketing_outbound_telemarketing"),
+                Schema.Literal("direct_marketing_subscription"),
+                Schema.Literal("direct_marketing_travel"),
+                Schema.Literal("discount_stores"),
+                Schema.Literal("doctors"),
+                Schema.Literal("door_to_door_sales"),
+                Schema.Literal("drapery_window_covering_and_upholstery_stores"),
+                Schema.Literal("drinking_places"),
+                Schema.Literal("drug_stores_and_pharmacies"),
+                Schema.Literal(
+                  "drugs_drug_proprietaries_and_druggist_sundries",
+                ),
+                Schema.Literal("dry_cleaners"),
+                Schema.Literal("durable_goods"),
+                Schema.Literal("duty_free_stores"),
+                Schema.Literal("eating_places_restaurants"),
+                Schema.Literal("educational_services"),
+                Schema.Literal("electric_razor_stores"),
+                Schema.Literal("electric_vehicle_charging"),
+                Schema.Literal("electrical_parts_and_equipment"),
+                Schema.Literal("electrical_services"),
+                Schema.Literal("electronics_repair_shops"),
+                Schema.Literal("electronics_stores"),
+                Schema.Literal("elementary_secondary_schools"),
+                Schema.Literal("emergency_services_gcas_visa_use_only"),
+                Schema.Literal("employment_temp_agencies"),
+                Schema.Literal("equipment_rental"),
+                Schema.Literal("exterminating_services"),
+                Schema.Literal("family_clothing_stores"),
+                Schema.Literal("fast_food_restaurants"),
+                Schema.Literal("financial_institutions"),
+                Schema.Literal("fines_government_administrative_entities"),
+                Schema.Literal(
+                  "fireplace_fireplace_screens_and_accessories_stores",
+                ),
+                Schema.Literal("floor_covering_stores"),
+                Schema.Literal("florists"),
+                Schema.Literal("florists_supplies_nursery_stock_and_flowers"),
+                Schema.Literal("freezer_and_locker_meat_provisioners"),
+                Schema.Literal("fuel_dealers_non_automotive"),
+                Schema.Literal("funeral_services_crematories"),
+                Schema.Literal(
+                  "furniture_home_furnishings_and_equipment_stores_except_appliances",
+                ),
+                Schema.Literal("furniture_repair_refinishing"),
+                Schema.Literal("furriers_and_fur_shops"),
+                Schema.Literal("general_services"),
+                Schema.Literal("gift_card_novelty_and_souvenir_shops"),
+                Schema.Literal("glass_paint_and_wallpaper_stores"),
+                Schema.Literal("glassware_crystal_stores"),
+                Schema.Literal("golf_courses_public"),
+                Schema.Literal(
+                  "government_licensed_horse_dog_racing_us_region_only",
+                ),
+                Schema.Literal(
+                  "government_licensed_online_casions_online_gambling_us_region_only",
+                ),
+                Schema.Literal("government_owned_lotteries_non_us_region"),
+                Schema.Literal("government_owned_lotteries_us_region_only"),
+                Schema.Literal("government_services"),
+                Schema.Literal("grocery_stores_supermarkets"),
+                Schema.Literal("hardware_equipment_and_supplies"),
+                Schema.Literal("hardware_stores"),
+                Schema.Literal("health_and_beauty_spas"),
+                Schema.Literal("hearing_aids_sales_and_supplies"),
+                Schema.Literal("heating_plumbing_a_c"),
+                Schema.Literal("hobby_toy_and_game_shops"),
+                Schema.Literal("home_supply_warehouse_stores"),
+                Schema.Literal("hospitals"),
+                Schema.Literal("hotels_motels_and_resorts"),
+                Schema.Literal("household_appliance_stores"),
+                Schema.Literal("industrial_supplies"),
+                Schema.Literal("information_retrieval_services"),
+                Schema.Literal("insurance_default"),
+                Schema.Literal("insurance_underwriting_premiums"),
+                Schema.Literal("intra_company_purchases"),
+                Schema.Literal(
+                  "jewelry_stores_watches_clocks_and_silverware_stores",
+                ),
+                Schema.Literal("landscaping_services"),
+                Schema.Literal("laundries"),
+                Schema.Literal("laundry_cleaning_services"),
+                Schema.Literal("legal_services_attorneys"),
+                Schema.Literal("luggage_and_leather_goods_stores"),
+                Schema.Literal("lumber_building_materials_stores"),
+                Schema.Literal("manual_cash_disburse"),
+                Schema.Literal("marinas_service_and_supplies"),
+                Schema.Literal("marketplaces"),
+                Schema.Literal("masonry_stonework_and_plaster"),
+                Schema.Literal("massage_parlors"),
+                Schema.Literal("medical_and_dental_labs"),
+                Schema.Literal(
+                  "medical_dental_ophthalmic_and_hospital_equipment_and_supplies",
+                ),
+                Schema.Literal("medical_services"),
+                Schema.Literal("membership_organizations"),
+                Schema.Literal("mens_and_boys_clothing_and_accessories_stores"),
+                Schema.Literal("mens_womens_clothing_stores"),
+                Schema.Literal("metal_service_centers"),
+                Schema.Literal("miscellaneous"),
+                Schema.Literal("miscellaneous_apparel_and_accessory_shops"),
+                Schema.Literal("miscellaneous_auto_dealers"),
+                Schema.Literal("miscellaneous_business_services"),
+                Schema.Literal("miscellaneous_food_stores"),
+                Schema.Literal("miscellaneous_general_merchandise"),
+                Schema.Literal("miscellaneous_general_services"),
+                Schema.Literal(
+                  "miscellaneous_home_furnishing_specialty_stores",
+                ),
+                Schema.Literal("miscellaneous_publishing_and_printing"),
+                Schema.Literal("miscellaneous_recreation_services"),
+                Schema.Literal("miscellaneous_repair_shops"),
+                Schema.Literal("miscellaneous_specialty_retail"),
+                Schema.Literal("mobile_home_dealers"),
+                Schema.Literal("motion_picture_theaters"),
+                Schema.Literal("motor_freight_carriers_and_trucking"),
+                Schema.Literal("motor_homes_dealers"),
+                Schema.Literal("motor_vehicle_supplies_and_new_parts"),
+                Schema.Literal("motorcycle_shops_and_dealers"),
+                Schema.Literal("motorcycle_shops_dealers"),
+                Schema.Literal(
+                  "music_stores_musical_instruments_pianos_and_sheet_music",
+                ),
+                Schema.Literal("news_dealers_and_newsstands"),
+                Schema.Literal("non_fi_money_orders"),
+                Schema.Literal("non_fi_stored_value_card_purchase_load"),
+                Schema.Literal("nondurable_goods"),
+                Schema.Literal("nurseries_lawn_and_garden_supply_stores"),
+                Schema.Literal("nursing_personal_care"),
+                Schema.Literal("office_and_commercial_furniture"),
+                Schema.Literal("opticians_eyeglasses"),
+                Schema.Literal("optometrists_ophthalmologist"),
+                Schema.Literal("orthopedic_goods_prosthetic_devices"),
+                Schema.Literal("osteopaths"),
+                Schema.Literal("package_stores_beer_wine_and_liquor"),
+                Schema.Literal("paints_varnishes_and_supplies"),
+                Schema.Literal("parking_lots_garages"),
+                Schema.Literal("passenger_railways"),
+                Schema.Literal("pawn_shops"),
+                Schema.Literal("pet_shops_pet_food_and_supplies"),
+                Schema.Literal("petroleum_and_petroleum_products"),
+                Schema.Literal("photo_developing"),
+                Schema.Literal(
+                  "photographic_photocopy_microfilm_equipment_and_supplies",
+                ),
+                Schema.Literal("photographic_studios"),
+                Schema.Literal("picture_video_production"),
+                Schema.Literal("piece_goods_notions_and_other_dry_goods"),
+                Schema.Literal("plumbing_heating_equipment_and_supplies"),
+                Schema.Literal("political_organizations"),
+                Schema.Literal("postal_services_government_only"),
+                Schema.Literal(
+                  "precious_stones_and_metals_watches_and_jewelry",
+                ),
+                Schema.Literal("professional_services"),
+                Schema.Literal("public_warehousing_and_storage"),
+                Schema.Literal("quick_copy_repro_and_blueprint"),
+                Schema.Literal("railroads"),
+                Schema.Literal("real_estate_agents_and_managers_rentals"),
+                Schema.Literal("record_stores"),
+                Schema.Literal("recreational_vehicle_rentals"),
+                Schema.Literal("religious_goods_stores"),
+                Schema.Literal("religious_organizations"),
+                Schema.Literal("roofing_siding_sheet_metal"),
+                Schema.Literal("secretarial_support_services"),
+                Schema.Literal("security_brokers_dealers"),
+                Schema.Literal("service_stations"),
+                Schema.Literal(
+                  "sewing_needlework_fabric_and_piece_goods_stores",
+                ),
+                Schema.Literal("shoe_repair_hat_cleaning"),
+                Schema.Literal("shoe_stores"),
+                Schema.Literal("small_appliance_repair"),
+                Schema.Literal("snowmobile_dealers"),
+                Schema.Literal("special_trade_services"),
+                Schema.Literal("specialty_cleaning"),
+                Schema.Literal("sporting_goods_stores"),
+                Schema.Literal("sporting_recreation_camps"),
+                Schema.Literal("sports_and_riding_apparel_stores"),
+                Schema.Literal("sports_clubs_fields"),
+                Schema.Literal("stamp_and_coin_stores"),
+                Schema.Literal(
+                  "stationary_office_supplies_printing_and_writing_paper",
+                ),
+                Schema.Literal(
+                  "stationery_stores_office_and_school_supply_stores",
+                ),
+                Schema.Literal("swimming_pools_sales"),
+                Schema.Literal("t_ui_travel_germany"),
+                Schema.Literal("tailors_alterations"),
+                Schema.Literal("tax_payments_government_agencies"),
+                Schema.Literal("tax_preparation_services"),
+                Schema.Literal("taxicabs_limousines"),
+                Schema.Literal(
+                  "telecommunication_equipment_and_telephone_sales",
+                ),
+                Schema.Literal("telecommunication_services"),
+                Schema.Literal("telegraph_services"),
+                Schema.Literal("tent_and_awning_shops"),
+                Schema.Literal("testing_laboratories"),
+                Schema.Literal("theatrical_ticket_agencies"),
+                Schema.Literal("timeshares"),
+                Schema.Literal("tire_retreading_and_repair"),
+                Schema.Literal("tolls_bridge_fees"),
+                Schema.Literal("tourist_attractions_and_exhibits"),
+                Schema.Literal("towing_services"),
+                Schema.Literal("trailer_parks_campgrounds"),
+                Schema.Literal("transportation_services"),
+                Schema.Literal("travel_agencies_tour_operators"),
+                Schema.Literal("truck_stop_iteration"),
+                Schema.Literal("truck_utility_trailer_rentals"),
+                Schema.Literal("typesetting_plate_making_and_related_services"),
+                Schema.Literal("typewriter_stores"),
+                Schema.Literal(
+                  "u_s_federal_government_agencies_or_departments",
+                ),
+                Schema.Literal("uniforms_commercial_clothing"),
+                Schema.Literal("used_merchandise_and_secondhand_stores"),
+                Schema.Literal("utilities"),
+                Schema.Literal("variety_stores"),
+                Schema.Literal("veterinary_services"),
+                Schema.Literal("video_amusement_game_supplies"),
+                Schema.Literal("video_game_arcades"),
+                Schema.Literal("video_tape_rental_stores"),
+                Schema.Literal("vocational_trade_schools"),
+                Schema.Literal("watch_jewelry_repair"),
+                Schema.Literal("welding_repair"),
+                Schema.Literal("wholesale_clubs"),
+                Schema.Literal("wig_and_toupee_stores"),
+                Schema.Literal("wires_money_orders"),
+                Schema.Literal("womens_accessory_and_specialty_shops"),
+                Schema.Literal("womens_ready_to_wear_stores"),
+                Schema.Literal("wrecking_and_salvage_yards"),
+              ]),
+            ),
+          ),
+          blocked_merchant_countries: Schema.optionalKey(
+            Schema.Array(Schema.String.check(Schema.isMaxCodePoints(5000))),
+          ),
+          spending_limits: Schema.optionalKey(
+            Schema.Array(
+              Schema.StructWithRest(
+                Schema.Struct({
+                  amount: Schema.Number.check(Schema.isInt()),
+                  categories: Schema.optionalKey(
+                    Schema.Array(
+                      Schema.Union([
+                        Schema.Literal("ac_refrigeration_repair"),
+                        Schema.Literal("accounting_bookkeeping_services"),
+                        Schema.Literal("advertising_services"),
+                        Schema.Literal("agricultural_cooperative"),
+                        Schema.Literal("airlines_air_carriers"),
+                        Schema.Literal("airports_flying_fields"),
+                        Schema.Literal("ambulance_services"),
+                        Schema.Literal("amusement_parks_carnivals"),
+                        Schema.Literal("antique_reproductions"),
+                        Schema.Literal("antique_shops"),
+                        Schema.Literal("aquariums"),
+                        Schema.Literal("architectural_surveying_services"),
+                        Schema.Literal("art_dealers_and_galleries"),
+                        Schema.Literal("artists_supply_and_craft_shops"),
+                        Schema.Literal("auto_and_home_supply_stores"),
+                        Schema.Literal("auto_body_repair_shops"),
+                        Schema.Literal("auto_paint_shops"),
+                        Schema.Literal("auto_service_shops"),
+                        Schema.Literal("automated_cash_disburse"),
+                        Schema.Literal("automated_fuel_dispensers"),
+                        Schema.Literal("automobile_associations"),
+                        Schema.Literal(
+                          "automotive_parts_and_accessories_stores",
+                        ),
+                        Schema.Literal("automotive_tire_stores"),
+                        Schema.Literal("bail_and_bond_payments"),
+                        Schema.Literal("bakeries"),
+                        Schema.Literal("bands_orchestras"),
+                        Schema.Literal("barber_and_beauty_shops"),
+                        Schema.Literal("betting_casino_gambling"),
+                        Schema.Literal("bicycle_shops"),
+                        Schema.Literal("billiard_pool_establishments"),
+                        Schema.Literal("boat_dealers"),
+                        Schema.Literal("boat_rentals_and_leases"),
+                        Schema.Literal("book_stores"),
+                        Schema.Literal("books_periodicals_and_newspapers"),
+                        Schema.Literal("bowling_alleys"),
+                        Schema.Literal("bus_lines"),
+                        Schema.Literal("business_secretarial_schools"),
+                        Schema.Literal("buying_shopping_services"),
+                        Schema.Literal(
+                          "cable_satellite_and_other_pay_television_and_radio",
+                        ),
+                        Schema.Literal("camera_and_photographic_supply_stores"),
+                        Schema.Literal("candy_nut_and_confectionery_stores"),
+                        Schema.Literal("car_and_truck_dealers_new_used"),
+                        Schema.Literal("car_and_truck_dealers_used_only"),
+                        Schema.Literal("car_rental_agencies"),
+                        Schema.Literal("car_washes"),
+                        Schema.Literal("carpentry_services"),
+                        Schema.Literal("carpet_upholstery_cleaning"),
+                        Schema.Literal("caterers"),
+                        Schema.Literal(
+                          "charitable_and_social_service_organizations_fundraising",
+                        ),
+                        Schema.Literal("chemicals_and_allied_products"),
+                        Schema.Literal("child_care_services"),
+                        Schema.Literal("childrens_and_infants_wear_stores"),
+                        Schema.Literal("chiropodists_podiatrists"),
+                        Schema.Literal("chiropractors"),
+                        Schema.Literal("cigar_stores_and_stands"),
+                        Schema.Literal("civic_social_fraternal_associations"),
+                        Schema.Literal("cleaning_and_maintenance"),
+                        Schema.Literal("clothing_rental"),
+                        Schema.Literal("colleges_universities"),
+                        Schema.Literal("commercial_equipment"),
+                        Schema.Literal("commercial_footwear"),
+                        Schema.Literal(
+                          "commercial_photography_art_and_graphics",
+                        ),
+                        Schema.Literal("commuter_transport_and_ferries"),
+                        Schema.Literal("computer_network_services"),
+                        Schema.Literal("computer_programming"),
+                        Schema.Literal("computer_repair"),
+                        Schema.Literal("computer_software_stores"),
+                        Schema.Literal("computers_peripherals_and_software"),
+                        Schema.Literal("concrete_work_services"),
+                        Schema.Literal("construction_materials"),
+                        Schema.Literal("consulting_public_relations"),
+                        Schema.Literal("correspondence_schools"),
+                        Schema.Literal("cosmetic_stores"),
+                        Schema.Literal("counseling_services"),
+                        Schema.Literal("country_clubs"),
+                        Schema.Literal("courier_services"),
+                        Schema.Literal("court_costs"),
+                        Schema.Literal("credit_reporting_agencies"),
+                        Schema.Literal("cruise_lines"),
+                        Schema.Literal("dairy_products_stores"),
+                        Schema.Literal("dance_hall_studios_schools"),
+                        Schema.Literal("dating_escort_services"),
+                        Schema.Literal("dentists_orthodontists"),
+                        Schema.Literal("department_stores"),
+                        Schema.Literal("detective_agencies"),
+                        Schema.Literal("digital_goods_applications"),
+                        Schema.Literal("digital_goods_games"),
+                        Schema.Literal("digital_goods_large_volume"),
+                        Schema.Literal("digital_goods_media"),
+                        Schema.Literal("direct_marketing_catalog_merchant"),
+                        Schema.Literal(
+                          "direct_marketing_combination_catalog_and_retail_merchant",
+                        ),
+                        Schema.Literal(
+                          "direct_marketing_inbound_telemarketing",
+                        ),
+                        Schema.Literal("direct_marketing_insurance_services"),
+                        Schema.Literal("direct_marketing_other"),
+                        Schema.Literal(
+                          "direct_marketing_outbound_telemarketing",
+                        ),
+                        Schema.Literal("direct_marketing_subscription"),
+                        Schema.Literal("direct_marketing_travel"),
+                        Schema.Literal("discount_stores"),
+                        Schema.Literal("doctors"),
+                        Schema.Literal("door_to_door_sales"),
+                        Schema.Literal(
+                          "drapery_window_covering_and_upholstery_stores",
+                        ),
+                        Schema.Literal("drinking_places"),
+                        Schema.Literal("drug_stores_and_pharmacies"),
+                        Schema.Literal(
+                          "drugs_drug_proprietaries_and_druggist_sundries",
+                        ),
+                        Schema.Literal("dry_cleaners"),
+                        Schema.Literal("durable_goods"),
+                        Schema.Literal("duty_free_stores"),
+                        Schema.Literal("eating_places_restaurants"),
+                        Schema.Literal("educational_services"),
+                        Schema.Literal("electric_razor_stores"),
+                        Schema.Literal("electric_vehicle_charging"),
+                        Schema.Literal("electrical_parts_and_equipment"),
+                        Schema.Literal("electrical_services"),
+                        Schema.Literal("electronics_repair_shops"),
+                        Schema.Literal("electronics_stores"),
+                        Schema.Literal("elementary_secondary_schools"),
+                        Schema.Literal("emergency_services_gcas_visa_use_only"),
+                        Schema.Literal("employment_temp_agencies"),
+                        Schema.Literal("equipment_rental"),
+                        Schema.Literal("exterminating_services"),
+                        Schema.Literal("family_clothing_stores"),
+                        Schema.Literal("fast_food_restaurants"),
+                        Schema.Literal("financial_institutions"),
+                        Schema.Literal(
+                          "fines_government_administrative_entities",
+                        ),
+                        Schema.Literal(
+                          "fireplace_fireplace_screens_and_accessories_stores",
+                        ),
+                        Schema.Literal("floor_covering_stores"),
+                        Schema.Literal("florists"),
+                        Schema.Literal(
+                          "florists_supplies_nursery_stock_and_flowers",
+                        ),
+                        Schema.Literal("freezer_and_locker_meat_provisioners"),
+                        Schema.Literal("fuel_dealers_non_automotive"),
+                        Schema.Literal("funeral_services_crematories"),
+                        Schema.Literal(
+                          "furniture_home_furnishings_and_equipment_stores_except_appliances",
+                        ),
+                        Schema.Literal("furniture_repair_refinishing"),
+                        Schema.Literal("furriers_and_fur_shops"),
+                        Schema.Literal("general_services"),
+                        Schema.Literal("gift_card_novelty_and_souvenir_shops"),
+                        Schema.Literal("glass_paint_and_wallpaper_stores"),
+                        Schema.Literal("glassware_crystal_stores"),
+                        Schema.Literal("golf_courses_public"),
+                        Schema.Literal(
+                          "government_licensed_horse_dog_racing_us_region_only",
+                        ),
+                        Schema.Literal(
+                          "government_licensed_online_casions_online_gambling_us_region_only",
+                        ),
+                        Schema.Literal(
+                          "government_owned_lotteries_non_us_region",
+                        ),
+                        Schema.Literal(
+                          "government_owned_lotteries_us_region_only",
+                        ),
+                        Schema.Literal("government_services"),
+                        Schema.Literal("grocery_stores_supermarkets"),
+                        Schema.Literal("hardware_equipment_and_supplies"),
+                        Schema.Literal("hardware_stores"),
+                        Schema.Literal("health_and_beauty_spas"),
+                        Schema.Literal("hearing_aids_sales_and_supplies"),
+                        Schema.Literal("heating_plumbing_a_c"),
+                        Schema.Literal("hobby_toy_and_game_shops"),
+                        Schema.Literal("home_supply_warehouse_stores"),
+                        Schema.Literal("hospitals"),
+                        Schema.Literal("hotels_motels_and_resorts"),
+                        Schema.Literal("household_appliance_stores"),
+                        Schema.Literal("industrial_supplies"),
+                        Schema.Literal("information_retrieval_services"),
+                        Schema.Literal("insurance_default"),
+                        Schema.Literal("insurance_underwriting_premiums"),
+                        Schema.Literal("intra_company_purchases"),
+                        Schema.Literal(
+                          "jewelry_stores_watches_clocks_and_silverware_stores",
+                        ),
+                        Schema.Literal("landscaping_services"),
+                        Schema.Literal("laundries"),
+                        Schema.Literal("laundry_cleaning_services"),
+                        Schema.Literal("legal_services_attorneys"),
+                        Schema.Literal("luggage_and_leather_goods_stores"),
+                        Schema.Literal("lumber_building_materials_stores"),
+                        Schema.Literal("manual_cash_disburse"),
+                        Schema.Literal("marinas_service_and_supplies"),
+                        Schema.Literal("marketplaces"),
+                        Schema.Literal("masonry_stonework_and_plaster"),
+                        Schema.Literal("massage_parlors"),
+                        Schema.Literal("medical_and_dental_labs"),
+                        Schema.Literal(
+                          "medical_dental_ophthalmic_and_hospital_equipment_and_supplies",
+                        ),
+                        Schema.Literal("medical_services"),
+                        Schema.Literal("membership_organizations"),
+                        Schema.Literal(
+                          "mens_and_boys_clothing_and_accessories_stores",
+                        ),
+                        Schema.Literal("mens_womens_clothing_stores"),
+                        Schema.Literal("metal_service_centers"),
+                        Schema.Literal("miscellaneous"),
+                        Schema.Literal(
+                          "miscellaneous_apparel_and_accessory_shops",
+                        ),
+                        Schema.Literal("miscellaneous_auto_dealers"),
+                        Schema.Literal("miscellaneous_business_services"),
+                        Schema.Literal("miscellaneous_food_stores"),
+                        Schema.Literal("miscellaneous_general_merchandise"),
+                        Schema.Literal("miscellaneous_general_services"),
+                        Schema.Literal(
+                          "miscellaneous_home_furnishing_specialty_stores",
+                        ),
+                        Schema.Literal("miscellaneous_publishing_and_printing"),
+                        Schema.Literal("miscellaneous_recreation_services"),
+                        Schema.Literal("miscellaneous_repair_shops"),
+                        Schema.Literal("miscellaneous_specialty_retail"),
+                        Schema.Literal("mobile_home_dealers"),
+                        Schema.Literal("motion_picture_theaters"),
+                        Schema.Literal("motor_freight_carriers_and_trucking"),
+                        Schema.Literal("motor_homes_dealers"),
+                        Schema.Literal("motor_vehicle_supplies_and_new_parts"),
+                        Schema.Literal("motorcycle_shops_and_dealers"),
+                        Schema.Literal("motorcycle_shops_dealers"),
+                        Schema.Literal(
+                          "music_stores_musical_instruments_pianos_and_sheet_music",
+                        ),
+                        Schema.Literal("news_dealers_and_newsstands"),
+                        Schema.Literal("non_fi_money_orders"),
+                        Schema.Literal(
+                          "non_fi_stored_value_card_purchase_load",
+                        ),
+                        Schema.Literal("nondurable_goods"),
+                        Schema.Literal(
+                          "nurseries_lawn_and_garden_supply_stores",
+                        ),
+                        Schema.Literal("nursing_personal_care"),
+                        Schema.Literal("office_and_commercial_furniture"),
+                        Schema.Literal("opticians_eyeglasses"),
+                        Schema.Literal("optometrists_ophthalmologist"),
+                        Schema.Literal("orthopedic_goods_prosthetic_devices"),
+                        Schema.Literal("osteopaths"),
+                        Schema.Literal("package_stores_beer_wine_and_liquor"),
+                        Schema.Literal("paints_varnishes_and_supplies"),
+                        Schema.Literal("parking_lots_garages"),
+                        Schema.Literal("passenger_railways"),
+                        Schema.Literal("pawn_shops"),
+                        Schema.Literal("pet_shops_pet_food_and_supplies"),
+                        Schema.Literal("petroleum_and_petroleum_products"),
+                        Schema.Literal("photo_developing"),
+                        Schema.Literal(
+                          "photographic_photocopy_microfilm_equipment_and_supplies",
+                        ),
+                        Schema.Literal("photographic_studios"),
+                        Schema.Literal("picture_video_production"),
+                        Schema.Literal(
+                          "piece_goods_notions_and_other_dry_goods",
+                        ),
+                        Schema.Literal(
+                          "plumbing_heating_equipment_and_supplies",
+                        ),
+                        Schema.Literal("political_organizations"),
+                        Schema.Literal("postal_services_government_only"),
+                        Schema.Literal(
+                          "precious_stones_and_metals_watches_and_jewelry",
+                        ),
+                        Schema.Literal("professional_services"),
+                        Schema.Literal("public_warehousing_and_storage"),
+                        Schema.Literal("quick_copy_repro_and_blueprint"),
+                        Schema.Literal("railroads"),
+                        Schema.Literal(
+                          "real_estate_agents_and_managers_rentals",
+                        ),
+                        Schema.Literal("record_stores"),
+                        Schema.Literal("recreational_vehicle_rentals"),
+                        Schema.Literal("religious_goods_stores"),
+                        Schema.Literal("religious_organizations"),
+                        Schema.Literal("roofing_siding_sheet_metal"),
+                        Schema.Literal("secretarial_support_services"),
+                        Schema.Literal("security_brokers_dealers"),
+                        Schema.Literal("service_stations"),
+                        Schema.Literal(
+                          "sewing_needlework_fabric_and_piece_goods_stores",
+                        ),
+                        Schema.Literal("shoe_repair_hat_cleaning"),
+                        Schema.Literal("shoe_stores"),
+                        Schema.Literal("small_appliance_repair"),
+                        Schema.Literal("snowmobile_dealers"),
+                        Schema.Literal("special_trade_services"),
+                        Schema.Literal("specialty_cleaning"),
+                        Schema.Literal("sporting_goods_stores"),
+                        Schema.Literal("sporting_recreation_camps"),
+                        Schema.Literal("sports_and_riding_apparel_stores"),
+                        Schema.Literal("sports_clubs_fields"),
+                        Schema.Literal("stamp_and_coin_stores"),
+                        Schema.Literal(
+                          "stationary_office_supplies_printing_and_writing_paper",
+                        ),
+                        Schema.Literal(
+                          "stationery_stores_office_and_school_supply_stores",
+                        ),
+                        Schema.Literal("swimming_pools_sales"),
+                        Schema.Literal("t_ui_travel_germany"),
+                        Schema.Literal("tailors_alterations"),
+                        Schema.Literal("tax_payments_government_agencies"),
+                        Schema.Literal("tax_preparation_services"),
+                        Schema.Literal("taxicabs_limousines"),
+                        Schema.Literal(
+                          "telecommunication_equipment_and_telephone_sales",
+                        ),
+                        Schema.Literal("telecommunication_services"),
+                        Schema.Literal("telegraph_services"),
+                        Schema.Literal("tent_and_awning_shops"),
+                        Schema.Literal("testing_laboratories"),
+                        Schema.Literal("theatrical_ticket_agencies"),
+                        Schema.Literal("timeshares"),
+                        Schema.Literal("tire_retreading_and_repair"),
+                        Schema.Literal("tolls_bridge_fees"),
+                        Schema.Literal("tourist_attractions_and_exhibits"),
+                        Schema.Literal("towing_services"),
+                        Schema.Literal("trailer_parks_campgrounds"),
+                        Schema.Literal("transportation_services"),
+                        Schema.Literal("travel_agencies_tour_operators"),
+                        Schema.Literal("truck_stop_iteration"),
+                        Schema.Literal("truck_utility_trailer_rentals"),
+                        Schema.Literal(
+                          "typesetting_plate_making_and_related_services",
+                        ),
+                        Schema.Literal("typewriter_stores"),
+                        Schema.Literal(
+                          "u_s_federal_government_agencies_or_departments",
+                        ),
+                        Schema.Literal("uniforms_commercial_clothing"),
+                        Schema.Literal(
+                          "used_merchandise_and_secondhand_stores",
+                        ),
+                        Schema.Literal("utilities"),
+                        Schema.Literal("variety_stores"),
+                        Schema.Literal("veterinary_services"),
+                        Schema.Literal("video_amusement_game_supplies"),
+                        Schema.Literal("video_game_arcades"),
+                        Schema.Literal("video_tape_rental_stores"),
+                        Schema.Literal("vocational_trade_schools"),
+                        Schema.Literal("watch_jewelry_repair"),
+                        Schema.Literal("welding_repair"),
+                        Schema.Literal("wholesale_clubs"),
+                        Schema.Literal("wig_and_toupee_stores"),
+                        Schema.Literal("wires_money_orders"),
+                        Schema.Literal("womens_accessory_and_specialty_shops"),
+                        Schema.Literal("womens_ready_to_wear_stores"),
+                        Schema.Literal("wrecking_and_salvage_yards"),
+                      ]),
+                    ),
+                  ),
+                  interval: Schema.Union([
+                    Schema.Literal("all_time"),
+                    Schema.Literal("daily"),
+                    Schema.Literal("monthly"),
+                    Schema.Literal("per_authorization"),
+                    Schema.Literal("weekly"),
+                    Schema.Literal("yearly"),
+                  ]),
+                }),
+                [
+                  Schema.Record(
+                    Schema.String,
+                    Schema.Json.annotate({ expected: "JSON value" }),
+                  ),
+                ],
+              ).annotate({ title: "spending_limits_param" }),
+            ),
+          ),
+        }),
+        [
+          Schema.Record(
+            Schema.String,
+            Schema.Json.annotate({ expected: "JSON value" }),
+          ),
+        ],
+      ).annotate({
+        title: "authorization_controls_param",
+        description:
+          "Rules that control spending for this card. Refer to our [documentation](https://docs.stripe.com/issuing/controls/spending-controls) for more details.",
+      }),
+    ),
+    status: Schema.optionalKey(
+      Schema.Union([
+        Schema.Literal("active"),
+        Schema.Literal("inactive"),
+      ]).annotate({
+        description:
+          "Whether authorizations can be approved on this card. May be blocked from activating cards depending on past-due Cardholder requirements. Defaults to `inactive`.",
+      }),
+    ),
+    type: Schema.Union([
+      Schema.Literal("physical"),
+      Schema.Literal("virtual"),
+    ]).annotate({
+      description:
+        "The type of card to issue. Possible values are `physical` or `virtual`.",
+    }),
+  }),
+);
+export type PostIssuingCardsInput = typeof PostIssuingCardsInput.Type;
+export const GetIssuingCardsCardInput = /* @__PURE__ */ initializeSchema(() =>
   Schema.Struct({
-    data: Schema.Array(Stripeissuing_card),
-    has_more: Schema.Boolean.annotate({
-      description:
-        "True if this list has another page of items after this one that can be fetched.",
-    }),
-    object: Schema.Literal("list").annotate({
-      description:
-        "String representing the object's type. Objects of the same type share the same value. Always has the value `list`.",
-    }),
-    url: Schema.String.annotate({
-      description: "The URL where this list can be accessed.",
-    })
-      .check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^\\/v1\\/issuing\\/cards", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^\\/v1\\/issuing\\/cards",
-        }),
-      ),
+    card: Schema.String.check(Schema.isMaxCodePoints(5000)),
+    expand: Schema.optionalKey(
+      Schema.Array(Schema.String.check(Schema.isMaxCodePoints(5000))),
+    ),
   }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-).annotate({ title: "IssuingCardList", description: "" });
-export const GetIssuingCardsError = Stripeerror;
-export const PostIssuingCardsInput = Schema.Struct({
-  cardholder: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "The [Cardholder](https://docs.stripe.com/api#issuing_cardholder_object) object with which the card will be associated.",
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  currency: Schema.String.annotate({
-    description: "The currency for the card.",
-  }),
-  exp_month: Schema.optionalKey(
-    Schema.Number.annotate({
-      description:
-        "The desired expiration month (1-12) for this card if [specifying a custom expiration date](/issuing/cards/virtual/issue-cards?testing-method=with-code#exp-dates).",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
-  ),
-  exp_year: Schema.optionalKey(
-    Schema.Number.annotate({
-      description:
-        "The desired 4-digit expiration year for this card if [specifying a custom expiration date](/issuing/cards/virtual/issue-cards?testing-method=with-code#exp-dates).",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
-  ),
-  expand: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
-        }),
+);
+export type GetIssuingCardsCardInput = typeof GetIssuingCardsCardInput.Type;
+export const PostIssuingCardsCardInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    cancellation_reason: Schema.optionalKey(
+      Schema.Union([Schema.Literal("lost"), Schema.Literal("stolen")]).annotate(
+        { description: "Reason why the `status` of this card is `canceled`." },
       ),
-    ).annotate({
-      description: "Specifies which fields in the response should be expanded.",
-    }),
-  ),
-  financial_account: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "The new financial account ID the card will be associated with. This field allows a card to be reassigned to a different financial account.",
-    }),
-  ),
-  lifecycle_controls: Schema.optionalKey(
-    Schema.StructWithRest(
-      Schema.Struct({
-        cancel_after: Schema.StructWithRest(
-          Schema.Struct({ payment_count: Schema.Int }),
-          [
-            Schema.Record(
-              Schema.String,
-              Schema.Json.annotate({ expected: "JSON value" }),
-            ),
-          ],
-        ).annotate({ title: "lifecycle_conditions_param" }),
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      title: "lifecycle_controls_param",
-      description:
-        "Rules that control the lifecycle of this card, such as automatic cancellation. Refer to our [documentation](/issuing/controls/lifecycle-controls) for more details.",
-    }),
-  ),
-  metadata: Schema.optionalKey(
-    Schema.Record(Schema.String, Schema.String).annotate({
-      description:
-        "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
-    }),
-  ),
-  personalization_design: Schema.optionalKey(
-    Schema.String.annotate({
-      description: "The personalization design object belonging to this card.",
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
+    ),
+    expand: Schema.optionalKey(
+      Schema.Array(Schema.String.check(Schema.isMaxCodePoints(5000))).annotate({
+        description:
+          "Specifies which fields in the response should be expanded.",
       }),
     ),
-  ),
-  pin: Schema.optionalKey(
-    Schema.StructWithRest(
-      Schema.Struct({
-        encrypted_number: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
+    financial_account: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          "The new financial account ID the card will be associated with. This field allows a card to be reassigned to a different financial account.",
+      }),
+    ),
+    metadata: Schema.optionalKey(
+      Schema.Union([
+        Schema.Record(Schema.String, Schema.String),
+        Schema.Literal(""),
+      ]).annotate({
+        description:
+          "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
+      }),
+    ),
+    personalization_design: Schema.optionalKey(
+      Schema.String.check(Schema.isMaxCodePoints(5000)),
+    ),
+    pin: Schema.optionalKey(
+      Schema.StructWithRest(
+        Schema.Struct({
+          encrypted_number: Schema.optionalKey(
+            Schema.String.check(Schema.isMaxCodePoints(5000)),
           ),
-        ),
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      title: "encrypted_pin_param",
-      description: "The desired PIN for this card.",
-    }),
-  ),
-  replacement_for: Schema.optionalKey(
-    Schema.String.annotate({
-      description: "The card this is meant to be a replacement for (if any).",
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  replacement_reason: Schema.optionalKey(
-    Schema.Literals(["damaged", "expired", "lost", "stolen"]).annotate({
-      description:
-        "If `replacement_for` is specified, this should indicate why that card is being replaced.",
-    }),
-  ),
-  second_line: Schema.optionalKey(
-    Schema.Union([
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
         }),
-      ),
-      Schema.Literal(""),
-    ]).annotate({
-      description:
-        "The second line to print on the card. Max length: 24 characters.",
-    }),
-  ),
-  shipping: Schema.optionalKey(
-    Schema.StructWithRest(
-      Schema.Struct({
-        address: Schema.StructWithRest(
-          Schema.Struct({
-            city: Schema.String.check(
-              Schema.isMaxCodePoints(5000).annotate({
-                expected: "a string with at most 5000 code points",
-              }),
-            ),
-            country: Schema.String.check(
-              Schema.isMaxCodePoints(5000).annotate({
-                expected: "a string with at most 5000 code points",
-              }),
-            ),
-            line1: Schema.String.check(
-              Schema.isMaxCodePoints(5000).annotate({
-                expected: "a string with at most 5000 code points",
-              }),
-            ),
-            line2: Schema.optionalKey(
-              Schema.String.check(
-                Schema.isMaxCodePoints(5000).annotate({
-                  expected: "a string with at most 5000 code points",
-                }),
-              ),
-            ),
-            postal_code: Schema.String.check(
-              Schema.isMaxCodePoints(5000).annotate({
-                expected: "a string with at most 5000 code points",
-              }),
-            ),
-            state: Schema.optionalKey(
-              Schema.String.check(
-                Schema.isMaxCodePoints(5000).annotate({
-                  expected: "a string with at most 5000 code points",
-                }),
-              ),
-            ),
-          }),
-          [
-            Schema.Record(
-              Schema.String,
-              Schema.Json.annotate({ expected: "JSON value" }),
-            ),
-          ],
-        ).annotate({ title: "required_address" }),
-        address_validation: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              mode: Schema.Literals([
-                "disabled",
-                "normalization_only",
-                "validation_and_normalization",
-              ]),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "address_validation_param" }),
-        ),
-        business_name: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(50).annotate({
-              expected: "a string with at most 50 code points",
-            }),
+        [
+          Schema.Record(
+            Schema.String,
+            Schema.Json.annotate({ expected: "JSON value" }),
           ),
-        ),
-        customs: Schema.optionalKey(
-          Schema.StructWithRest(
+        ],
+      ).annotate({
+        title: "encrypted_pin_param",
+        description: "The desired new PIN for this card.",
+      }),
+    ),
+    shipping: Schema.optionalKey(
+      Schema.StructWithRest(
+        Schema.Struct({
+          address: Schema.StructWithRest(
             Schema.Struct({
-              eori_number: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
+              city: Schema.String.check(Schema.isMaxCodePoints(5000)),
+              country: Schema.String.check(Schema.isMaxCodePoints(5000)),
+              line1: Schema.String.check(Schema.isMaxCodePoints(5000)),
+              line2: Schema.optionalKey(
+                Schema.String.check(Schema.isMaxCodePoints(5000)),
+              ),
+              postal_code: Schema.String.check(Schema.isMaxCodePoints(5000)),
+              state: Schema.optionalKey(
+                Schema.String.check(Schema.isMaxCodePoints(5000)),
               ),
             }),
             [
@@ -2278,973 +1479,14 @@ export const PostIssuingCardsInput = Schema.Struct({
                 Schema.Json.annotate({ expected: "JSON value" }),
               ),
             ],
-          ).annotate({ title: "customs_param" }),
-        ),
-        name: Schema.String.check(
-          Schema.isMaxCodePoints(5000).annotate({
-            expected: "a string with at most 5000 code points",
-          }),
-        ),
-        phone_number: Schema.optionalKey(Schema.String),
-        require_signature: Schema.optionalKey(Schema.Boolean),
-        service: Schema.optionalKey(
-          Schema.Literals(["express", "priority", "standard"]),
-        ),
-        type: Schema.optionalKey(Schema.Literals(["bulk", "individual"])),
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      title: "shipping_specs",
-      description: "The address where the card will be shipped.",
-    }),
-  ),
-  spending_controls: Schema.optionalKey(
-    Schema.StructWithRest(
-      Schema.Struct({
-        allowed_card_presences: Schema.optionalKey(
-          Schema.Array(Schema.Literals(["not_present", "present"])),
-        ),
-        allowed_categories: Schema.optionalKey(
-          Schema.Array(
-            Schema.Literals([
-              "ac_refrigeration_repair",
-              "accounting_bookkeeping_services",
-              "advertising_services",
-              "agricultural_cooperative",
-              "airlines_air_carriers",
-              "airports_flying_fields",
-              "ambulance_services",
-              "amusement_parks_carnivals",
-              "antique_reproductions",
-              "antique_shops",
-              "aquariums",
-              "architectural_surveying_services",
-              "art_dealers_and_galleries",
-              "artists_supply_and_craft_shops",
-              "auto_and_home_supply_stores",
-              "auto_body_repair_shops",
-              "auto_paint_shops",
-              "auto_service_shops",
-              "automated_cash_disburse",
-              "automated_fuel_dispensers",
-              "automobile_associations",
-              "automotive_parts_and_accessories_stores",
-              "automotive_tire_stores",
-              "bail_and_bond_payments",
-              "bakeries",
-              "bands_orchestras",
-              "barber_and_beauty_shops",
-              "betting_casino_gambling",
-              "bicycle_shops",
-              "billiard_pool_establishments",
-              "boat_dealers",
-              "boat_rentals_and_leases",
-              "book_stores",
-              "books_periodicals_and_newspapers",
-              "bowling_alleys",
-              "bus_lines",
-              "business_secretarial_schools",
-              "buying_shopping_services",
-              "cable_satellite_and_other_pay_television_and_radio",
-              "camera_and_photographic_supply_stores",
-              "candy_nut_and_confectionery_stores",
-              "car_and_truck_dealers_new_used",
-              "car_and_truck_dealers_used_only",
-              "car_rental_agencies",
-              "car_washes",
-              "carpentry_services",
-              "carpet_upholstery_cleaning",
-              "caterers",
-              "charitable_and_social_service_organizations_fundraising",
-              "chemicals_and_allied_products",
-              "child_care_services",
-              "childrens_and_infants_wear_stores",
-              "chiropodists_podiatrists",
-              "chiropractors",
-              "cigar_stores_and_stands",
-              "civic_social_fraternal_associations",
-              "cleaning_and_maintenance",
-              "clothing_rental",
-              "colleges_universities",
-              "commercial_equipment",
-              "commercial_footwear",
-              "commercial_photography_art_and_graphics",
-              "commuter_transport_and_ferries",
-              "computer_network_services",
-              "computer_programming",
-              "computer_repair",
-              "computer_software_stores",
-              "computers_peripherals_and_software",
-              "concrete_work_services",
-              "construction_materials",
-              "consulting_public_relations",
-              "correspondence_schools",
-              "cosmetic_stores",
-              "counseling_services",
-              "country_clubs",
-              "courier_services",
-              "court_costs",
-              "credit_reporting_agencies",
-              "cruise_lines",
-              "dairy_products_stores",
-              "dance_hall_studios_schools",
-              "dating_escort_services",
-              "dentists_orthodontists",
-              "department_stores",
-              "detective_agencies",
-              "digital_goods_applications",
-              "digital_goods_games",
-              "digital_goods_large_volume",
-              "digital_goods_media",
-              "direct_marketing_catalog_merchant",
-              "direct_marketing_combination_catalog_and_retail_merchant",
-              "direct_marketing_inbound_telemarketing",
-              "direct_marketing_insurance_services",
-              "direct_marketing_other",
-              "direct_marketing_outbound_telemarketing",
-              "direct_marketing_subscription",
-              "direct_marketing_travel",
-              "discount_stores",
-              "doctors",
-              "door_to_door_sales",
-              "drapery_window_covering_and_upholstery_stores",
-              "drinking_places",
-              "drug_stores_and_pharmacies",
-              "drugs_drug_proprietaries_and_druggist_sundries",
-              "dry_cleaners",
-              "durable_goods",
-              "duty_free_stores",
-              "eating_places_restaurants",
-              "educational_services",
-              "electric_razor_stores",
-              "electric_vehicle_charging",
-              "electrical_parts_and_equipment",
-              "electrical_services",
-              "electronics_repair_shops",
-              "electronics_stores",
-              "elementary_secondary_schools",
-              "emergency_services_gcas_visa_use_only",
-              "employment_temp_agencies",
-              "equipment_rental",
-              "exterminating_services",
-              "family_clothing_stores",
-              "fast_food_restaurants",
-              "financial_institutions",
-              "fines_government_administrative_entities",
-              "fireplace_fireplace_screens_and_accessories_stores",
-              "floor_covering_stores",
-              "florists",
-              "florists_supplies_nursery_stock_and_flowers",
-              "freezer_and_locker_meat_provisioners",
-              "fuel_dealers_non_automotive",
-              "funeral_services_crematories",
-              "furniture_home_furnishings_and_equipment_stores_except_appliances",
-              "furniture_repair_refinishing",
-              "furriers_and_fur_shops",
-              "general_services",
-              "gift_card_novelty_and_souvenir_shops",
-              "glass_paint_and_wallpaper_stores",
-              "glassware_crystal_stores",
-              "golf_courses_public",
-              "government_licensed_horse_dog_racing_us_region_only",
-              "government_licensed_online_casions_online_gambling_us_region_only",
-              "government_owned_lotteries_non_us_region",
-              "government_owned_lotteries_us_region_only",
-              "government_services",
-              "grocery_stores_supermarkets",
-              "hardware_equipment_and_supplies",
-              "hardware_stores",
-              "health_and_beauty_spas",
-              "hearing_aids_sales_and_supplies",
-              "heating_plumbing_a_c",
-              "hobby_toy_and_game_shops",
-              "home_supply_warehouse_stores",
-              "hospitals",
-              "hotels_motels_and_resorts",
-              "household_appliance_stores",
-              "industrial_supplies",
-              "information_retrieval_services",
-              "insurance_default",
-              "insurance_underwriting_premiums",
-              "intra_company_purchases",
-              "jewelry_stores_watches_clocks_and_silverware_stores",
-              "landscaping_services",
-              "laundries",
-              "laundry_cleaning_services",
-              "legal_services_attorneys",
-              "luggage_and_leather_goods_stores",
-              "lumber_building_materials_stores",
-              "manual_cash_disburse",
-              "marinas_service_and_supplies",
-              "marketplaces",
-              "masonry_stonework_and_plaster",
-              "massage_parlors",
-              "medical_and_dental_labs",
-              "medical_dental_ophthalmic_and_hospital_equipment_and_supplies",
-              "medical_services",
-              "membership_organizations",
-              "mens_and_boys_clothing_and_accessories_stores",
-              "mens_womens_clothing_stores",
-              "metal_service_centers",
-              "miscellaneous",
-              "miscellaneous_apparel_and_accessory_shops",
-              "miscellaneous_auto_dealers",
-              "miscellaneous_business_services",
-              "miscellaneous_food_stores",
-              "miscellaneous_general_merchandise",
-              "miscellaneous_general_services",
-              "miscellaneous_home_furnishing_specialty_stores",
-              "miscellaneous_publishing_and_printing",
-              "miscellaneous_recreation_services",
-              "miscellaneous_repair_shops",
-              "miscellaneous_specialty_retail",
-              "mobile_home_dealers",
-              "motion_picture_theaters",
-              "motor_freight_carriers_and_trucking",
-              "motor_homes_dealers",
-              "motor_vehicle_supplies_and_new_parts",
-              "motorcycle_shops_and_dealers",
-              "motorcycle_shops_dealers",
-              "music_stores_musical_instruments_pianos_and_sheet_music",
-              "news_dealers_and_newsstands",
-              "non_fi_money_orders",
-              "non_fi_stored_value_card_purchase_load",
-              "nondurable_goods",
-              "nurseries_lawn_and_garden_supply_stores",
-              "nursing_personal_care",
-              "office_and_commercial_furniture",
-              "opticians_eyeglasses",
-              "optometrists_ophthalmologist",
-              "orthopedic_goods_prosthetic_devices",
-              "osteopaths",
-              "package_stores_beer_wine_and_liquor",
-              "paints_varnishes_and_supplies",
-              "parking_lots_garages",
-              "passenger_railways",
-              "pawn_shops",
-              "pet_shops_pet_food_and_supplies",
-              "petroleum_and_petroleum_products",
-              "photo_developing",
-              "photographic_photocopy_microfilm_equipment_and_supplies",
-              "photographic_studios",
-              "picture_video_production",
-              "piece_goods_notions_and_other_dry_goods",
-              "plumbing_heating_equipment_and_supplies",
-              "political_organizations",
-              "postal_services_government_only",
-              "precious_stones_and_metals_watches_and_jewelry",
-              "professional_services",
-              "public_warehousing_and_storage",
-              "quick_copy_repro_and_blueprint",
-              "railroads",
-              "real_estate_agents_and_managers_rentals",
-              "record_stores",
-              "recreational_vehicle_rentals",
-              "religious_goods_stores",
-              "religious_organizations",
-              "roofing_siding_sheet_metal",
-              "secretarial_support_services",
-              "security_brokers_dealers",
-              "service_stations",
-              "sewing_needlework_fabric_and_piece_goods_stores",
-              "shoe_repair_hat_cleaning",
-              "shoe_stores",
-              "small_appliance_repair",
-              "snowmobile_dealers",
-              "special_trade_services",
-              "specialty_cleaning",
-              "sporting_goods_stores",
-              "sporting_recreation_camps",
-              "sports_and_riding_apparel_stores",
-              "sports_clubs_fields",
-              "stamp_and_coin_stores",
-              "stationary_office_supplies_printing_and_writing_paper",
-              "stationery_stores_office_and_school_supply_stores",
-              "swimming_pools_sales",
-              "t_ui_travel_germany",
-              "tailors_alterations",
-              "tax_payments_government_agencies",
-              "tax_preparation_services",
-              "taxicabs_limousines",
-              "telecommunication_equipment_and_telephone_sales",
-              "telecommunication_services",
-              "telegraph_services",
-              "tent_and_awning_shops",
-              "testing_laboratories",
-              "theatrical_ticket_agencies",
-              "timeshares",
-              "tire_retreading_and_repair",
-              "tolls_bridge_fees",
-              "tourist_attractions_and_exhibits",
-              "towing_services",
-              "trailer_parks_campgrounds",
-              "transportation_services",
-              "travel_agencies_tour_operators",
-              "truck_stop_iteration",
-              "truck_utility_trailer_rentals",
-              "typesetting_plate_making_and_related_services",
-              "typewriter_stores",
-              "u_s_federal_government_agencies_or_departments",
-              "uniforms_commercial_clothing",
-              "used_merchandise_and_secondhand_stores",
-              "utilities",
-              "variety_stores",
-              "veterinary_services",
-              "video_amusement_game_supplies",
-              "video_game_arcades",
-              "video_tape_rental_stores",
-              "vocational_trade_schools",
-              "watch_jewelry_repair",
-              "welding_repair",
-              "wholesale_clubs",
-              "wig_and_toupee_stores",
-              "wires_money_orders",
-              "womens_accessory_and_specialty_shops",
-              "womens_ready_to_wear_stores",
-              "wrecking_and_salvage_yards",
-            ]),
-          ),
-        ),
-        allowed_merchant_countries: Schema.optionalKey(
-          Schema.Array(
-            Schema.String.check(
-              Schema.isMaxCodePoints(5000).annotate({
-                expected: "a string with at most 5000 code points",
-              }),
-            ),
-          ),
-        ),
-        blocked_card_presences: Schema.optionalKey(
-          Schema.Array(Schema.Literals(["not_present", "present"])),
-        ),
-        blocked_categories: Schema.optionalKey(
-          Schema.Array(
-            Schema.Literals([
-              "ac_refrigeration_repair",
-              "accounting_bookkeeping_services",
-              "advertising_services",
-              "agricultural_cooperative",
-              "airlines_air_carriers",
-              "airports_flying_fields",
-              "ambulance_services",
-              "amusement_parks_carnivals",
-              "antique_reproductions",
-              "antique_shops",
-              "aquariums",
-              "architectural_surveying_services",
-              "art_dealers_and_galleries",
-              "artists_supply_and_craft_shops",
-              "auto_and_home_supply_stores",
-              "auto_body_repair_shops",
-              "auto_paint_shops",
-              "auto_service_shops",
-              "automated_cash_disburse",
-              "automated_fuel_dispensers",
-              "automobile_associations",
-              "automotive_parts_and_accessories_stores",
-              "automotive_tire_stores",
-              "bail_and_bond_payments",
-              "bakeries",
-              "bands_orchestras",
-              "barber_and_beauty_shops",
-              "betting_casino_gambling",
-              "bicycle_shops",
-              "billiard_pool_establishments",
-              "boat_dealers",
-              "boat_rentals_and_leases",
-              "book_stores",
-              "books_periodicals_and_newspapers",
-              "bowling_alleys",
-              "bus_lines",
-              "business_secretarial_schools",
-              "buying_shopping_services",
-              "cable_satellite_and_other_pay_television_and_radio",
-              "camera_and_photographic_supply_stores",
-              "candy_nut_and_confectionery_stores",
-              "car_and_truck_dealers_new_used",
-              "car_and_truck_dealers_used_only",
-              "car_rental_agencies",
-              "car_washes",
-              "carpentry_services",
-              "carpet_upholstery_cleaning",
-              "caterers",
-              "charitable_and_social_service_organizations_fundraising",
-              "chemicals_and_allied_products",
-              "child_care_services",
-              "childrens_and_infants_wear_stores",
-              "chiropodists_podiatrists",
-              "chiropractors",
-              "cigar_stores_and_stands",
-              "civic_social_fraternal_associations",
-              "cleaning_and_maintenance",
-              "clothing_rental",
-              "colleges_universities",
-              "commercial_equipment",
-              "commercial_footwear",
-              "commercial_photography_art_and_graphics",
-              "commuter_transport_and_ferries",
-              "computer_network_services",
-              "computer_programming",
-              "computer_repair",
-              "computer_software_stores",
-              "computers_peripherals_and_software",
-              "concrete_work_services",
-              "construction_materials",
-              "consulting_public_relations",
-              "correspondence_schools",
-              "cosmetic_stores",
-              "counseling_services",
-              "country_clubs",
-              "courier_services",
-              "court_costs",
-              "credit_reporting_agencies",
-              "cruise_lines",
-              "dairy_products_stores",
-              "dance_hall_studios_schools",
-              "dating_escort_services",
-              "dentists_orthodontists",
-              "department_stores",
-              "detective_agencies",
-              "digital_goods_applications",
-              "digital_goods_games",
-              "digital_goods_large_volume",
-              "digital_goods_media",
-              "direct_marketing_catalog_merchant",
-              "direct_marketing_combination_catalog_and_retail_merchant",
-              "direct_marketing_inbound_telemarketing",
-              "direct_marketing_insurance_services",
-              "direct_marketing_other",
-              "direct_marketing_outbound_telemarketing",
-              "direct_marketing_subscription",
-              "direct_marketing_travel",
-              "discount_stores",
-              "doctors",
-              "door_to_door_sales",
-              "drapery_window_covering_and_upholstery_stores",
-              "drinking_places",
-              "drug_stores_and_pharmacies",
-              "drugs_drug_proprietaries_and_druggist_sundries",
-              "dry_cleaners",
-              "durable_goods",
-              "duty_free_stores",
-              "eating_places_restaurants",
-              "educational_services",
-              "electric_razor_stores",
-              "electric_vehicle_charging",
-              "electrical_parts_and_equipment",
-              "electrical_services",
-              "electronics_repair_shops",
-              "electronics_stores",
-              "elementary_secondary_schools",
-              "emergency_services_gcas_visa_use_only",
-              "employment_temp_agencies",
-              "equipment_rental",
-              "exterminating_services",
-              "family_clothing_stores",
-              "fast_food_restaurants",
-              "financial_institutions",
-              "fines_government_administrative_entities",
-              "fireplace_fireplace_screens_and_accessories_stores",
-              "floor_covering_stores",
-              "florists",
-              "florists_supplies_nursery_stock_and_flowers",
-              "freezer_and_locker_meat_provisioners",
-              "fuel_dealers_non_automotive",
-              "funeral_services_crematories",
-              "furniture_home_furnishings_and_equipment_stores_except_appliances",
-              "furniture_repair_refinishing",
-              "furriers_and_fur_shops",
-              "general_services",
-              "gift_card_novelty_and_souvenir_shops",
-              "glass_paint_and_wallpaper_stores",
-              "glassware_crystal_stores",
-              "golf_courses_public",
-              "government_licensed_horse_dog_racing_us_region_only",
-              "government_licensed_online_casions_online_gambling_us_region_only",
-              "government_owned_lotteries_non_us_region",
-              "government_owned_lotteries_us_region_only",
-              "government_services",
-              "grocery_stores_supermarkets",
-              "hardware_equipment_and_supplies",
-              "hardware_stores",
-              "health_and_beauty_spas",
-              "hearing_aids_sales_and_supplies",
-              "heating_plumbing_a_c",
-              "hobby_toy_and_game_shops",
-              "home_supply_warehouse_stores",
-              "hospitals",
-              "hotels_motels_and_resorts",
-              "household_appliance_stores",
-              "industrial_supplies",
-              "information_retrieval_services",
-              "insurance_default",
-              "insurance_underwriting_premiums",
-              "intra_company_purchases",
-              "jewelry_stores_watches_clocks_and_silverware_stores",
-              "landscaping_services",
-              "laundries",
-              "laundry_cleaning_services",
-              "legal_services_attorneys",
-              "luggage_and_leather_goods_stores",
-              "lumber_building_materials_stores",
-              "manual_cash_disburse",
-              "marinas_service_and_supplies",
-              "marketplaces",
-              "masonry_stonework_and_plaster",
-              "massage_parlors",
-              "medical_and_dental_labs",
-              "medical_dental_ophthalmic_and_hospital_equipment_and_supplies",
-              "medical_services",
-              "membership_organizations",
-              "mens_and_boys_clothing_and_accessories_stores",
-              "mens_womens_clothing_stores",
-              "metal_service_centers",
-              "miscellaneous",
-              "miscellaneous_apparel_and_accessory_shops",
-              "miscellaneous_auto_dealers",
-              "miscellaneous_business_services",
-              "miscellaneous_food_stores",
-              "miscellaneous_general_merchandise",
-              "miscellaneous_general_services",
-              "miscellaneous_home_furnishing_specialty_stores",
-              "miscellaneous_publishing_and_printing",
-              "miscellaneous_recreation_services",
-              "miscellaneous_repair_shops",
-              "miscellaneous_specialty_retail",
-              "mobile_home_dealers",
-              "motion_picture_theaters",
-              "motor_freight_carriers_and_trucking",
-              "motor_homes_dealers",
-              "motor_vehicle_supplies_and_new_parts",
-              "motorcycle_shops_and_dealers",
-              "motorcycle_shops_dealers",
-              "music_stores_musical_instruments_pianos_and_sheet_music",
-              "news_dealers_and_newsstands",
-              "non_fi_money_orders",
-              "non_fi_stored_value_card_purchase_load",
-              "nondurable_goods",
-              "nurseries_lawn_and_garden_supply_stores",
-              "nursing_personal_care",
-              "office_and_commercial_furniture",
-              "opticians_eyeglasses",
-              "optometrists_ophthalmologist",
-              "orthopedic_goods_prosthetic_devices",
-              "osteopaths",
-              "package_stores_beer_wine_and_liquor",
-              "paints_varnishes_and_supplies",
-              "parking_lots_garages",
-              "passenger_railways",
-              "pawn_shops",
-              "pet_shops_pet_food_and_supplies",
-              "petroleum_and_petroleum_products",
-              "photo_developing",
-              "photographic_photocopy_microfilm_equipment_and_supplies",
-              "photographic_studios",
-              "picture_video_production",
-              "piece_goods_notions_and_other_dry_goods",
-              "plumbing_heating_equipment_and_supplies",
-              "political_organizations",
-              "postal_services_government_only",
-              "precious_stones_and_metals_watches_and_jewelry",
-              "professional_services",
-              "public_warehousing_and_storage",
-              "quick_copy_repro_and_blueprint",
-              "railroads",
-              "real_estate_agents_and_managers_rentals",
-              "record_stores",
-              "recreational_vehicle_rentals",
-              "religious_goods_stores",
-              "religious_organizations",
-              "roofing_siding_sheet_metal",
-              "secretarial_support_services",
-              "security_brokers_dealers",
-              "service_stations",
-              "sewing_needlework_fabric_and_piece_goods_stores",
-              "shoe_repair_hat_cleaning",
-              "shoe_stores",
-              "small_appliance_repair",
-              "snowmobile_dealers",
-              "special_trade_services",
-              "specialty_cleaning",
-              "sporting_goods_stores",
-              "sporting_recreation_camps",
-              "sports_and_riding_apparel_stores",
-              "sports_clubs_fields",
-              "stamp_and_coin_stores",
-              "stationary_office_supplies_printing_and_writing_paper",
-              "stationery_stores_office_and_school_supply_stores",
-              "swimming_pools_sales",
-              "t_ui_travel_germany",
-              "tailors_alterations",
-              "tax_payments_government_agencies",
-              "tax_preparation_services",
-              "taxicabs_limousines",
-              "telecommunication_equipment_and_telephone_sales",
-              "telecommunication_services",
-              "telegraph_services",
-              "tent_and_awning_shops",
-              "testing_laboratories",
-              "theatrical_ticket_agencies",
-              "timeshares",
-              "tire_retreading_and_repair",
-              "tolls_bridge_fees",
-              "tourist_attractions_and_exhibits",
-              "towing_services",
-              "trailer_parks_campgrounds",
-              "transportation_services",
-              "travel_agencies_tour_operators",
-              "truck_stop_iteration",
-              "truck_utility_trailer_rentals",
-              "typesetting_plate_making_and_related_services",
-              "typewriter_stores",
-              "u_s_federal_government_agencies_or_departments",
-              "uniforms_commercial_clothing",
-              "used_merchandise_and_secondhand_stores",
-              "utilities",
-              "variety_stores",
-              "veterinary_services",
-              "video_amusement_game_supplies",
-              "video_game_arcades",
-              "video_tape_rental_stores",
-              "vocational_trade_schools",
-              "watch_jewelry_repair",
-              "welding_repair",
-              "wholesale_clubs",
-              "wig_and_toupee_stores",
-              "wires_money_orders",
-              "womens_accessory_and_specialty_shops",
-              "womens_ready_to_wear_stores",
-              "wrecking_and_salvage_yards",
-            ]),
-          ),
-        ),
-        blocked_merchant_countries: Schema.optionalKey(
-          Schema.Array(
-            Schema.String.check(
-              Schema.isMaxCodePoints(5000).annotate({
-                expected: "a string with at most 5000 code points",
-              }),
-            ),
-          ),
-        ),
-        spending_limits: Schema.optionalKey(
-          Schema.Array(
+          ).annotate({ title: "required_address" }),
+          address_validation: Schema.optionalKey(
             Schema.StructWithRest(
               Schema.Struct({
-                amount: Schema.Int,
-                categories: Schema.optionalKey(
-                  Schema.Array(
-                    Schema.Literals([
-                      "ac_refrigeration_repair",
-                      "accounting_bookkeeping_services",
-                      "advertising_services",
-                      "agricultural_cooperative",
-                      "airlines_air_carriers",
-                      "airports_flying_fields",
-                      "ambulance_services",
-                      "amusement_parks_carnivals",
-                      "antique_reproductions",
-                      "antique_shops",
-                      "aquariums",
-                      "architectural_surveying_services",
-                      "art_dealers_and_galleries",
-                      "artists_supply_and_craft_shops",
-                      "auto_and_home_supply_stores",
-                      "auto_body_repair_shops",
-                      "auto_paint_shops",
-                      "auto_service_shops",
-                      "automated_cash_disburse",
-                      "automated_fuel_dispensers",
-                      "automobile_associations",
-                      "automotive_parts_and_accessories_stores",
-                      "automotive_tire_stores",
-                      "bail_and_bond_payments",
-                      "bakeries",
-                      "bands_orchestras",
-                      "barber_and_beauty_shops",
-                      "betting_casino_gambling",
-                      "bicycle_shops",
-                      "billiard_pool_establishments",
-                      "boat_dealers",
-                      "boat_rentals_and_leases",
-                      "book_stores",
-                      "books_periodicals_and_newspapers",
-                      "bowling_alleys",
-                      "bus_lines",
-                      "business_secretarial_schools",
-                      "buying_shopping_services",
-                      "cable_satellite_and_other_pay_television_and_radio",
-                      "camera_and_photographic_supply_stores",
-                      "candy_nut_and_confectionery_stores",
-                      "car_and_truck_dealers_new_used",
-                      "car_and_truck_dealers_used_only",
-                      "car_rental_agencies",
-                      "car_washes",
-                      "carpentry_services",
-                      "carpet_upholstery_cleaning",
-                      "caterers",
-                      "charitable_and_social_service_organizations_fundraising",
-                      "chemicals_and_allied_products",
-                      "child_care_services",
-                      "childrens_and_infants_wear_stores",
-                      "chiropodists_podiatrists",
-                      "chiropractors",
-                      "cigar_stores_and_stands",
-                      "civic_social_fraternal_associations",
-                      "cleaning_and_maintenance",
-                      "clothing_rental",
-                      "colleges_universities",
-                      "commercial_equipment",
-                      "commercial_footwear",
-                      "commercial_photography_art_and_graphics",
-                      "commuter_transport_and_ferries",
-                      "computer_network_services",
-                      "computer_programming",
-                      "computer_repair",
-                      "computer_software_stores",
-                      "computers_peripherals_and_software",
-                      "concrete_work_services",
-                      "construction_materials",
-                      "consulting_public_relations",
-                      "correspondence_schools",
-                      "cosmetic_stores",
-                      "counseling_services",
-                      "country_clubs",
-                      "courier_services",
-                      "court_costs",
-                      "credit_reporting_agencies",
-                      "cruise_lines",
-                      "dairy_products_stores",
-                      "dance_hall_studios_schools",
-                      "dating_escort_services",
-                      "dentists_orthodontists",
-                      "department_stores",
-                      "detective_agencies",
-                      "digital_goods_applications",
-                      "digital_goods_games",
-                      "digital_goods_large_volume",
-                      "digital_goods_media",
-                      "direct_marketing_catalog_merchant",
-                      "direct_marketing_combination_catalog_and_retail_merchant",
-                      "direct_marketing_inbound_telemarketing",
-                      "direct_marketing_insurance_services",
-                      "direct_marketing_other",
-                      "direct_marketing_outbound_telemarketing",
-                      "direct_marketing_subscription",
-                      "direct_marketing_travel",
-                      "discount_stores",
-                      "doctors",
-                      "door_to_door_sales",
-                      "drapery_window_covering_and_upholstery_stores",
-                      "drinking_places",
-                      "drug_stores_and_pharmacies",
-                      "drugs_drug_proprietaries_and_druggist_sundries",
-                      "dry_cleaners",
-                      "durable_goods",
-                      "duty_free_stores",
-                      "eating_places_restaurants",
-                      "educational_services",
-                      "electric_razor_stores",
-                      "electric_vehicle_charging",
-                      "electrical_parts_and_equipment",
-                      "electrical_services",
-                      "electronics_repair_shops",
-                      "electronics_stores",
-                      "elementary_secondary_schools",
-                      "emergency_services_gcas_visa_use_only",
-                      "employment_temp_agencies",
-                      "equipment_rental",
-                      "exterminating_services",
-                      "family_clothing_stores",
-                      "fast_food_restaurants",
-                      "financial_institutions",
-                      "fines_government_administrative_entities",
-                      "fireplace_fireplace_screens_and_accessories_stores",
-                      "floor_covering_stores",
-                      "florists",
-                      "florists_supplies_nursery_stock_and_flowers",
-                      "freezer_and_locker_meat_provisioners",
-                      "fuel_dealers_non_automotive",
-                      "funeral_services_crematories",
-                      "furniture_home_furnishings_and_equipment_stores_except_appliances",
-                      "furniture_repair_refinishing",
-                      "furriers_and_fur_shops",
-                      "general_services",
-                      "gift_card_novelty_and_souvenir_shops",
-                      "glass_paint_and_wallpaper_stores",
-                      "glassware_crystal_stores",
-                      "golf_courses_public",
-                      "government_licensed_horse_dog_racing_us_region_only",
-                      "government_licensed_online_casions_online_gambling_us_region_only",
-                      "government_owned_lotteries_non_us_region",
-                      "government_owned_lotteries_us_region_only",
-                      "government_services",
-                      "grocery_stores_supermarkets",
-                      "hardware_equipment_and_supplies",
-                      "hardware_stores",
-                      "health_and_beauty_spas",
-                      "hearing_aids_sales_and_supplies",
-                      "heating_plumbing_a_c",
-                      "hobby_toy_and_game_shops",
-                      "home_supply_warehouse_stores",
-                      "hospitals",
-                      "hotels_motels_and_resorts",
-                      "household_appliance_stores",
-                      "industrial_supplies",
-                      "information_retrieval_services",
-                      "insurance_default",
-                      "insurance_underwriting_premiums",
-                      "intra_company_purchases",
-                      "jewelry_stores_watches_clocks_and_silverware_stores",
-                      "landscaping_services",
-                      "laundries",
-                      "laundry_cleaning_services",
-                      "legal_services_attorneys",
-                      "luggage_and_leather_goods_stores",
-                      "lumber_building_materials_stores",
-                      "manual_cash_disburse",
-                      "marinas_service_and_supplies",
-                      "marketplaces",
-                      "masonry_stonework_and_plaster",
-                      "massage_parlors",
-                      "medical_and_dental_labs",
-                      "medical_dental_ophthalmic_and_hospital_equipment_and_supplies",
-                      "medical_services",
-                      "membership_organizations",
-                      "mens_and_boys_clothing_and_accessories_stores",
-                      "mens_womens_clothing_stores",
-                      "metal_service_centers",
-                      "miscellaneous",
-                      "miscellaneous_apparel_and_accessory_shops",
-                      "miscellaneous_auto_dealers",
-                      "miscellaneous_business_services",
-                      "miscellaneous_food_stores",
-                      "miscellaneous_general_merchandise",
-                      "miscellaneous_general_services",
-                      "miscellaneous_home_furnishing_specialty_stores",
-                      "miscellaneous_publishing_and_printing",
-                      "miscellaneous_recreation_services",
-                      "miscellaneous_repair_shops",
-                      "miscellaneous_specialty_retail",
-                      "mobile_home_dealers",
-                      "motion_picture_theaters",
-                      "motor_freight_carriers_and_trucking",
-                      "motor_homes_dealers",
-                      "motor_vehicle_supplies_and_new_parts",
-                      "motorcycle_shops_and_dealers",
-                      "motorcycle_shops_dealers",
-                      "music_stores_musical_instruments_pianos_and_sheet_music",
-                      "news_dealers_and_newsstands",
-                      "non_fi_money_orders",
-                      "non_fi_stored_value_card_purchase_load",
-                      "nondurable_goods",
-                      "nurseries_lawn_and_garden_supply_stores",
-                      "nursing_personal_care",
-                      "office_and_commercial_furniture",
-                      "opticians_eyeglasses",
-                      "optometrists_ophthalmologist",
-                      "orthopedic_goods_prosthetic_devices",
-                      "osteopaths",
-                      "package_stores_beer_wine_and_liquor",
-                      "paints_varnishes_and_supplies",
-                      "parking_lots_garages",
-                      "passenger_railways",
-                      "pawn_shops",
-                      "pet_shops_pet_food_and_supplies",
-                      "petroleum_and_petroleum_products",
-                      "photo_developing",
-                      "photographic_photocopy_microfilm_equipment_and_supplies",
-                      "photographic_studios",
-                      "picture_video_production",
-                      "piece_goods_notions_and_other_dry_goods",
-                      "plumbing_heating_equipment_and_supplies",
-                      "political_organizations",
-                      "postal_services_government_only",
-                      "precious_stones_and_metals_watches_and_jewelry",
-                      "professional_services",
-                      "public_warehousing_and_storage",
-                      "quick_copy_repro_and_blueprint",
-                      "railroads",
-                      "real_estate_agents_and_managers_rentals",
-                      "record_stores",
-                      "recreational_vehicle_rentals",
-                      "religious_goods_stores",
-                      "religious_organizations",
-                      "roofing_siding_sheet_metal",
-                      "secretarial_support_services",
-                      "security_brokers_dealers",
-                      "service_stations",
-                      "sewing_needlework_fabric_and_piece_goods_stores",
-                      "shoe_repair_hat_cleaning",
-                      "shoe_stores",
-                      "small_appliance_repair",
-                      "snowmobile_dealers",
-                      "special_trade_services",
-                      "specialty_cleaning",
-                      "sporting_goods_stores",
-                      "sporting_recreation_camps",
-                      "sports_and_riding_apparel_stores",
-                      "sports_clubs_fields",
-                      "stamp_and_coin_stores",
-                      "stationary_office_supplies_printing_and_writing_paper",
-                      "stationery_stores_office_and_school_supply_stores",
-                      "swimming_pools_sales",
-                      "t_ui_travel_germany",
-                      "tailors_alterations",
-                      "tax_payments_government_agencies",
-                      "tax_preparation_services",
-                      "taxicabs_limousines",
-                      "telecommunication_equipment_and_telephone_sales",
-                      "telecommunication_services",
-                      "telegraph_services",
-                      "tent_and_awning_shops",
-                      "testing_laboratories",
-                      "theatrical_ticket_agencies",
-                      "timeshares",
-                      "tire_retreading_and_repair",
-                      "tolls_bridge_fees",
-                      "tourist_attractions_and_exhibits",
-                      "towing_services",
-                      "trailer_parks_campgrounds",
-                      "transportation_services",
-                      "travel_agencies_tour_operators",
-                      "truck_stop_iteration",
-                      "truck_utility_trailer_rentals",
-                      "typesetting_plate_making_and_related_services",
-                      "typewriter_stores",
-                      "u_s_federal_government_agencies_or_departments",
-                      "uniforms_commercial_clothing",
-                      "used_merchandise_and_secondhand_stores",
-                      "utilities",
-                      "variety_stores",
-                      "veterinary_services",
-                      "video_amusement_game_supplies",
-                      "video_game_arcades",
-                      "video_tape_rental_stores",
-                      "vocational_trade_schools",
-                      "watch_jewelry_repair",
-                      "welding_repair",
-                      "wholesale_clubs",
-                      "wig_and_toupee_stores",
-                      "wires_money_orders",
-                      "womens_accessory_and_specialty_shops",
-                      "womens_ready_to_wear_stores",
-                      "wrecking_and_salvage_yards",
-                    ]),
-                  ),
-                ),
-                interval: Schema.Literals([
-                  "all_time",
-                  "daily",
-                  "monthly",
-                  "per_authorization",
-                  "weekly",
-                  "yearly",
+                mode: Schema.Union([
+                  Schema.Literal("disabled"),
+                  Schema.Literal("normalization_only"),
+                  Schema.Literal("validation_and_normalization"),
                 ]),
               }),
               [
@@ -3253,1170 +1495,17 @@ export const PostIssuingCardsInput = Schema.Struct({
                   Schema.Json.annotate({ expected: "JSON value" }),
                 ),
               ],
-            ).annotate({ title: "spending_limits_param" }),
+            ).annotate({ title: "address_validation_param" }),
           ),
-        ),
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      title: "authorization_controls_param",
-      description:
-        "Rules that control spending for this card. Refer to our [documentation](https://docs.stripe.com/issuing/controls/spending-controls) for more details.",
-    }),
-  ),
-  status: Schema.optionalKey(
-    Schema.Literals(["active", "inactive"]).annotate({
-      description:
-        "Whether authorizations can be approved on this card. May be blocked from activating cards depending on past-due Cardholder requirements. Defaults to `inactive`.",
-    }),
-  ),
-  type: Schema.Literals(["physical", "virtual"]).annotate({
-    description:
-      "The type of card to issue. Possible values are `physical` or `virtual`.",
-  }),
-});
-export const PostIssuingCardsOutput = Stripeissuing_card;
-export const PostIssuingCardsError = Stripeerror;
-export const GetIssuingCardsCardInput = Schema.Struct({
-  card: Schema.String.check(
-    Schema.isMaxCodePoints(5000).annotate({
-      expected: "a string with at most 5000 code points",
-    }),
-  ),
-  expand: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
-        }),
-      ),
-    ),
-  ),
-});
-export const GetIssuingCardsCardOutput = Stripeissuing_card;
-export const GetIssuingCardsCardError = Stripeerror;
-export const PostIssuingCardsCardInput = Schema.Struct({
-  cancellation_reason: Schema.optionalKey(
-    Schema.Literals(["lost", "stolen"]).annotate({
-      description: "Reason why the `status` of this card is `canceled`.",
-    }),
-  ),
-  expand: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
-        }),
-      ),
-    ).annotate({
-      description: "Specifies which fields in the response should be expanded.",
-    }),
-  ),
-  financial_account: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "The new financial account ID the card will be associated with. This field allows a card to be reassigned to a different financial account.",
-    }),
-  ),
-  metadata: Schema.optionalKey(
-    Schema.Union([
-      Schema.Record(Schema.String, Schema.String),
-      Schema.Literal(""),
-    ]).annotate({
-      description:
-        "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
-    }),
-  ),
-  personalization_design: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  pin: Schema.optionalKey(
-    Schema.StructWithRest(
-      Schema.Struct({
-        encrypted_number: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
+          business_name: Schema.optionalKey(
+            Schema.String.check(Schema.isMaxCodePoints(50)),
           ),
-        ),
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      title: "encrypted_pin_param",
-      description: "The desired new PIN for this card.",
-    }),
-  ),
-  shipping: Schema.optionalKey(
-    Schema.StructWithRest(
-      Schema.Struct({
-        address: Schema.StructWithRest(
-          Schema.Struct({
-            city: Schema.String.check(
-              Schema.isMaxCodePoints(5000).annotate({
-                expected: "a string with at most 5000 code points",
-              }),
-            ),
-            country: Schema.String.check(
-              Schema.isMaxCodePoints(5000).annotate({
-                expected: "a string with at most 5000 code points",
-              }),
-            ),
-            line1: Schema.String.check(
-              Schema.isMaxCodePoints(5000).annotate({
-                expected: "a string with at most 5000 code points",
-              }),
-            ),
-            line2: Schema.optionalKey(
-              Schema.String.check(
-                Schema.isMaxCodePoints(5000).annotate({
-                  expected: "a string with at most 5000 code points",
-                }),
-              ),
-            ),
-            postal_code: Schema.String.check(
-              Schema.isMaxCodePoints(5000).annotate({
-                expected: "a string with at most 5000 code points",
-              }),
-            ),
-            state: Schema.optionalKey(
-              Schema.String.check(
-                Schema.isMaxCodePoints(5000).annotate({
-                  expected: "a string with at most 5000 code points",
-                }),
-              ),
-            ),
-          }),
-          [
-            Schema.Record(
-              Schema.String,
-              Schema.Json.annotate({ expected: "JSON value" }),
-            ),
-          ],
-        ).annotate({ title: "required_address" }),
-        address_validation: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              mode: Schema.Literals([
-                "disabled",
-                "normalization_only",
-                "validation_and_normalization",
-              ]),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "address_validation_param" }),
-        ),
-        business_name: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(50).annotate({
-              expected: "a string with at most 50 code points",
-            }),
-          ),
-        ),
-        customs: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              eori_number: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "customs_param" }),
-        ),
-        name: Schema.String.check(
-          Schema.isMaxCodePoints(5000).annotate({
-            expected: "a string with at most 5000 code points",
-          }),
-        ),
-        phone_number: Schema.optionalKey(Schema.String),
-        require_signature: Schema.optionalKey(Schema.Boolean),
-        service: Schema.optionalKey(
-          Schema.Literals(["express", "priority", "standard"]),
-        ),
-        type: Schema.optionalKey(Schema.Literals(["bulk", "individual"])),
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      title: "shipping_specs",
-      description: "Updated shipping information for the card.",
-    }),
-  ),
-  spending_controls: Schema.optionalKey(
-    Schema.StructWithRest(
-      Schema.Struct({
-        allowed_card_presences: Schema.optionalKey(
-          Schema.Array(Schema.Literals(["not_present", "present"])),
-        ),
-        allowed_categories: Schema.optionalKey(
-          Schema.Array(
-            Schema.Literals([
-              "ac_refrigeration_repair",
-              "accounting_bookkeeping_services",
-              "advertising_services",
-              "agricultural_cooperative",
-              "airlines_air_carriers",
-              "airports_flying_fields",
-              "ambulance_services",
-              "amusement_parks_carnivals",
-              "antique_reproductions",
-              "antique_shops",
-              "aquariums",
-              "architectural_surveying_services",
-              "art_dealers_and_galleries",
-              "artists_supply_and_craft_shops",
-              "auto_and_home_supply_stores",
-              "auto_body_repair_shops",
-              "auto_paint_shops",
-              "auto_service_shops",
-              "automated_cash_disburse",
-              "automated_fuel_dispensers",
-              "automobile_associations",
-              "automotive_parts_and_accessories_stores",
-              "automotive_tire_stores",
-              "bail_and_bond_payments",
-              "bakeries",
-              "bands_orchestras",
-              "barber_and_beauty_shops",
-              "betting_casino_gambling",
-              "bicycle_shops",
-              "billiard_pool_establishments",
-              "boat_dealers",
-              "boat_rentals_and_leases",
-              "book_stores",
-              "books_periodicals_and_newspapers",
-              "bowling_alleys",
-              "bus_lines",
-              "business_secretarial_schools",
-              "buying_shopping_services",
-              "cable_satellite_and_other_pay_television_and_radio",
-              "camera_and_photographic_supply_stores",
-              "candy_nut_and_confectionery_stores",
-              "car_and_truck_dealers_new_used",
-              "car_and_truck_dealers_used_only",
-              "car_rental_agencies",
-              "car_washes",
-              "carpentry_services",
-              "carpet_upholstery_cleaning",
-              "caterers",
-              "charitable_and_social_service_organizations_fundraising",
-              "chemicals_and_allied_products",
-              "child_care_services",
-              "childrens_and_infants_wear_stores",
-              "chiropodists_podiatrists",
-              "chiropractors",
-              "cigar_stores_and_stands",
-              "civic_social_fraternal_associations",
-              "cleaning_and_maintenance",
-              "clothing_rental",
-              "colleges_universities",
-              "commercial_equipment",
-              "commercial_footwear",
-              "commercial_photography_art_and_graphics",
-              "commuter_transport_and_ferries",
-              "computer_network_services",
-              "computer_programming",
-              "computer_repair",
-              "computer_software_stores",
-              "computers_peripherals_and_software",
-              "concrete_work_services",
-              "construction_materials",
-              "consulting_public_relations",
-              "correspondence_schools",
-              "cosmetic_stores",
-              "counseling_services",
-              "country_clubs",
-              "courier_services",
-              "court_costs",
-              "credit_reporting_agencies",
-              "cruise_lines",
-              "dairy_products_stores",
-              "dance_hall_studios_schools",
-              "dating_escort_services",
-              "dentists_orthodontists",
-              "department_stores",
-              "detective_agencies",
-              "digital_goods_applications",
-              "digital_goods_games",
-              "digital_goods_large_volume",
-              "digital_goods_media",
-              "direct_marketing_catalog_merchant",
-              "direct_marketing_combination_catalog_and_retail_merchant",
-              "direct_marketing_inbound_telemarketing",
-              "direct_marketing_insurance_services",
-              "direct_marketing_other",
-              "direct_marketing_outbound_telemarketing",
-              "direct_marketing_subscription",
-              "direct_marketing_travel",
-              "discount_stores",
-              "doctors",
-              "door_to_door_sales",
-              "drapery_window_covering_and_upholstery_stores",
-              "drinking_places",
-              "drug_stores_and_pharmacies",
-              "drugs_drug_proprietaries_and_druggist_sundries",
-              "dry_cleaners",
-              "durable_goods",
-              "duty_free_stores",
-              "eating_places_restaurants",
-              "educational_services",
-              "electric_razor_stores",
-              "electric_vehicle_charging",
-              "electrical_parts_and_equipment",
-              "electrical_services",
-              "electronics_repair_shops",
-              "electronics_stores",
-              "elementary_secondary_schools",
-              "emergency_services_gcas_visa_use_only",
-              "employment_temp_agencies",
-              "equipment_rental",
-              "exterminating_services",
-              "family_clothing_stores",
-              "fast_food_restaurants",
-              "financial_institutions",
-              "fines_government_administrative_entities",
-              "fireplace_fireplace_screens_and_accessories_stores",
-              "floor_covering_stores",
-              "florists",
-              "florists_supplies_nursery_stock_and_flowers",
-              "freezer_and_locker_meat_provisioners",
-              "fuel_dealers_non_automotive",
-              "funeral_services_crematories",
-              "furniture_home_furnishings_and_equipment_stores_except_appliances",
-              "furniture_repair_refinishing",
-              "furriers_and_fur_shops",
-              "general_services",
-              "gift_card_novelty_and_souvenir_shops",
-              "glass_paint_and_wallpaper_stores",
-              "glassware_crystal_stores",
-              "golf_courses_public",
-              "government_licensed_horse_dog_racing_us_region_only",
-              "government_licensed_online_casions_online_gambling_us_region_only",
-              "government_owned_lotteries_non_us_region",
-              "government_owned_lotteries_us_region_only",
-              "government_services",
-              "grocery_stores_supermarkets",
-              "hardware_equipment_and_supplies",
-              "hardware_stores",
-              "health_and_beauty_spas",
-              "hearing_aids_sales_and_supplies",
-              "heating_plumbing_a_c",
-              "hobby_toy_and_game_shops",
-              "home_supply_warehouse_stores",
-              "hospitals",
-              "hotels_motels_and_resorts",
-              "household_appliance_stores",
-              "industrial_supplies",
-              "information_retrieval_services",
-              "insurance_default",
-              "insurance_underwriting_premiums",
-              "intra_company_purchases",
-              "jewelry_stores_watches_clocks_and_silverware_stores",
-              "landscaping_services",
-              "laundries",
-              "laundry_cleaning_services",
-              "legal_services_attorneys",
-              "luggage_and_leather_goods_stores",
-              "lumber_building_materials_stores",
-              "manual_cash_disburse",
-              "marinas_service_and_supplies",
-              "marketplaces",
-              "masonry_stonework_and_plaster",
-              "massage_parlors",
-              "medical_and_dental_labs",
-              "medical_dental_ophthalmic_and_hospital_equipment_and_supplies",
-              "medical_services",
-              "membership_organizations",
-              "mens_and_boys_clothing_and_accessories_stores",
-              "mens_womens_clothing_stores",
-              "metal_service_centers",
-              "miscellaneous",
-              "miscellaneous_apparel_and_accessory_shops",
-              "miscellaneous_auto_dealers",
-              "miscellaneous_business_services",
-              "miscellaneous_food_stores",
-              "miscellaneous_general_merchandise",
-              "miscellaneous_general_services",
-              "miscellaneous_home_furnishing_specialty_stores",
-              "miscellaneous_publishing_and_printing",
-              "miscellaneous_recreation_services",
-              "miscellaneous_repair_shops",
-              "miscellaneous_specialty_retail",
-              "mobile_home_dealers",
-              "motion_picture_theaters",
-              "motor_freight_carriers_and_trucking",
-              "motor_homes_dealers",
-              "motor_vehicle_supplies_and_new_parts",
-              "motorcycle_shops_and_dealers",
-              "motorcycle_shops_dealers",
-              "music_stores_musical_instruments_pianos_and_sheet_music",
-              "news_dealers_and_newsstands",
-              "non_fi_money_orders",
-              "non_fi_stored_value_card_purchase_load",
-              "nondurable_goods",
-              "nurseries_lawn_and_garden_supply_stores",
-              "nursing_personal_care",
-              "office_and_commercial_furniture",
-              "opticians_eyeglasses",
-              "optometrists_ophthalmologist",
-              "orthopedic_goods_prosthetic_devices",
-              "osteopaths",
-              "package_stores_beer_wine_and_liquor",
-              "paints_varnishes_and_supplies",
-              "parking_lots_garages",
-              "passenger_railways",
-              "pawn_shops",
-              "pet_shops_pet_food_and_supplies",
-              "petroleum_and_petroleum_products",
-              "photo_developing",
-              "photographic_photocopy_microfilm_equipment_and_supplies",
-              "photographic_studios",
-              "picture_video_production",
-              "piece_goods_notions_and_other_dry_goods",
-              "plumbing_heating_equipment_and_supplies",
-              "political_organizations",
-              "postal_services_government_only",
-              "precious_stones_and_metals_watches_and_jewelry",
-              "professional_services",
-              "public_warehousing_and_storage",
-              "quick_copy_repro_and_blueprint",
-              "railroads",
-              "real_estate_agents_and_managers_rentals",
-              "record_stores",
-              "recreational_vehicle_rentals",
-              "religious_goods_stores",
-              "religious_organizations",
-              "roofing_siding_sheet_metal",
-              "secretarial_support_services",
-              "security_brokers_dealers",
-              "service_stations",
-              "sewing_needlework_fabric_and_piece_goods_stores",
-              "shoe_repair_hat_cleaning",
-              "shoe_stores",
-              "small_appliance_repair",
-              "snowmobile_dealers",
-              "special_trade_services",
-              "specialty_cleaning",
-              "sporting_goods_stores",
-              "sporting_recreation_camps",
-              "sports_and_riding_apparel_stores",
-              "sports_clubs_fields",
-              "stamp_and_coin_stores",
-              "stationary_office_supplies_printing_and_writing_paper",
-              "stationery_stores_office_and_school_supply_stores",
-              "swimming_pools_sales",
-              "t_ui_travel_germany",
-              "tailors_alterations",
-              "tax_payments_government_agencies",
-              "tax_preparation_services",
-              "taxicabs_limousines",
-              "telecommunication_equipment_and_telephone_sales",
-              "telecommunication_services",
-              "telegraph_services",
-              "tent_and_awning_shops",
-              "testing_laboratories",
-              "theatrical_ticket_agencies",
-              "timeshares",
-              "tire_retreading_and_repair",
-              "tolls_bridge_fees",
-              "tourist_attractions_and_exhibits",
-              "towing_services",
-              "trailer_parks_campgrounds",
-              "transportation_services",
-              "travel_agencies_tour_operators",
-              "truck_stop_iteration",
-              "truck_utility_trailer_rentals",
-              "typesetting_plate_making_and_related_services",
-              "typewriter_stores",
-              "u_s_federal_government_agencies_or_departments",
-              "uniforms_commercial_clothing",
-              "used_merchandise_and_secondhand_stores",
-              "utilities",
-              "variety_stores",
-              "veterinary_services",
-              "video_amusement_game_supplies",
-              "video_game_arcades",
-              "video_tape_rental_stores",
-              "vocational_trade_schools",
-              "watch_jewelry_repair",
-              "welding_repair",
-              "wholesale_clubs",
-              "wig_and_toupee_stores",
-              "wires_money_orders",
-              "womens_accessory_and_specialty_shops",
-              "womens_ready_to_wear_stores",
-              "wrecking_and_salvage_yards",
-            ]),
-          ),
-        ),
-        allowed_merchant_countries: Schema.optionalKey(
-          Schema.Array(
-            Schema.String.check(
-              Schema.isMaxCodePoints(5000).annotate({
-                expected: "a string with at most 5000 code points",
-              }),
-            ),
-          ),
-        ),
-        blocked_card_presences: Schema.optionalKey(
-          Schema.Array(Schema.Literals(["not_present", "present"])),
-        ),
-        blocked_categories: Schema.optionalKey(
-          Schema.Array(
-            Schema.Literals([
-              "ac_refrigeration_repair",
-              "accounting_bookkeeping_services",
-              "advertising_services",
-              "agricultural_cooperative",
-              "airlines_air_carriers",
-              "airports_flying_fields",
-              "ambulance_services",
-              "amusement_parks_carnivals",
-              "antique_reproductions",
-              "antique_shops",
-              "aquariums",
-              "architectural_surveying_services",
-              "art_dealers_and_galleries",
-              "artists_supply_and_craft_shops",
-              "auto_and_home_supply_stores",
-              "auto_body_repair_shops",
-              "auto_paint_shops",
-              "auto_service_shops",
-              "automated_cash_disburse",
-              "automated_fuel_dispensers",
-              "automobile_associations",
-              "automotive_parts_and_accessories_stores",
-              "automotive_tire_stores",
-              "bail_and_bond_payments",
-              "bakeries",
-              "bands_orchestras",
-              "barber_and_beauty_shops",
-              "betting_casino_gambling",
-              "bicycle_shops",
-              "billiard_pool_establishments",
-              "boat_dealers",
-              "boat_rentals_and_leases",
-              "book_stores",
-              "books_periodicals_and_newspapers",
-              "bowling_alleys",
-              "bus_lines",
-              "business_secretarial_schools",
-              "buying_shopping_services",
-              "cable_satellite_and_other_pay_television_and_radio",
-              "camera_and_photographic_supply_stores",
-              "candy_nut_and_confectionery_stores",
-              "car_and_truck_dealers_new_used",
-              "car_and_truck_dealers_used_only",
-              "car_rental_agencies",
-              "car_washes",
-              "carpentry_services",
-              "carpet_upholstery_cleaning",
-              "caterers",
-              "charitable_and_social_service_organizations_fundraising",
-              "chemicals_and_allied_products",
-              "child_care_services",
-              "childrens_and_infants_wear_stores",
-              "chiropodists_podiatrists",
-              "chiropractors",
-              "cigar_stores_and_stands",
-              "civic_social_fraternal_associations",
-              "cleaning_and_maintenance",
-              "clothing_rental",
-              "colleges_universities",
-              "commercial_equipment",
-              "commercial_footwear",
-              "commercial_photography_art_and_graphics",
-              "commuter_transport_and_ferries",
-              "computer_network_services",
-              "computer_programming",
-              "computer_repair",
-              "computer_software_stores",
-              "computers_peripherals_and_software",
-              "concrete_work_services",
-              "construction_materials",
-              "consulting_public_relations",
-              "correspondence_schools",
-              "cosmetic_stores",
-              "counseling_services",
-              "country_clubs",
-              "courier_services",
-              "court_costs",
-              "credit_reporting_agencies",
-              "cruise_lines",
-              "dairy_products_stores",
-              "dance_hall_studios_schools",
-              "dating_escort_services",
-              "dentists_orthodontists",
-              "department_stores",
-              "detective_agencies",
-              "digital_goods_applications",
-              "digital_goods_games",
-              "digital_goods_large_volume",
-              "digital_goods_media",
-              "direct_marketing_catalog_merchant",
-              "direct_marketing_combination_catalog_and_retail_merchant",
-              "direct_marketing_inbound_telemarketing",
-              "direct_marketing_insurance_services",
-              "direct_marketing_other",
-              "direct_marketing_outbound_telemarketing",
-              "direct_marketing_subscription",
-              "direct_marketing_travel",
-              "discount_stores",
-              "doctors",
-              "door_to_door_sales",
-              "drapery_window_covering_and_upholstery_stores",
-              "drinking_places",
-              "drug_stores_and_pharmacies",
-              "drugs_drug_proprietaries_and_druggist_sundries",
-              "dry_cleaners",
-              "durable_goods",
-              "duty_free_stores",
-              "eating_places_restaurants",
-              "educational_services",
-              "electric_razor_stores",
-              "electric_vehicle_charging",
-              "electrical_parts_and_equipment",
-              "electrical_services",
-              "electronics_repair_shops",
-              "electronics_stores",
-              "elementary_secondary_schools",
-              "emergency_services_gcas_visa_use_only",
-              "employment_temp_agencies",
-              "equipment_rental",
-              "exterminating_services",
-              "family_clothing_stores",
-              "fast_food_restaurants",
-              "financial_institutions",
-              "fines_government_administrative_entities",
-              "fireplace_fireplace_screens_and_accessories_stores",
-              "floor_covering_stores",
-              "florists",
-              "florists_supplies_nursery_stock_and_flowers",
-              "freezer_and_locker_meat_provisioners",
-              "fuel_dealers_non_automotive",
-              "funeral_services_crematories",
-              "furniture_home_furnishings_and_equipment_stores_except_appliances",
-              "furniture_repair_refinishing",
-              "furriers_and_fur_shops",
-              "general_services",
-              "gift_card_novelty_and_souvenir_shops",
-              "glass_paint_and_wallpaper_stores",
-              "glassware_crystal_stores",
-              "golf_courses_public",
-              "government_licensed_horse_dog_racing_us_region_only",
-              "government_licensed_online_casions_online_gambling_us_region_only",
-              "government_owned_lotteries_non_us_region",
-              "government_owned_lotteries_us_region_only",
-              "government_services",
-              "grocery_stores_supermarkets",
-              "hardware_equipment_and_supplies",
-              "hardware_stores",
-              "health_and_beauty_spas",
-              "hearing_aids_sales_and_supplies",
-              "heating_plumbing_a_c",
-              "hobby_toy_and_game_shops",
-              "home_supply_warehouse_stores",
-              "hospitals",
-              "hotels_motels_and_resorts",
-              "household_appliance_stores",
-              "industrial_supplies",
-              "information_retrieval_services",
-              "insurance_default",
-              "insurance_underwriting_premiums",
-              "intra_company_purchases",
-              "jewelry_stores_watches_clocks_and_silverware_stores",
-              "landscaping_services",
-              "laundries",
-              "laundry_cleaning_services",
-              "legal_services_attorneys",
-              "luggage_and_leather_goods_stores",
-              "lumber_building_materials_stores",
-              "manual_cash_disburse",
-              "marinas_service_and_supplies",
-              "marketplaces",
-              "masonry_stonework_and_plaster",
-              "massage_parlors",
-              "medical_and_dental_labs",
-              "medical_dental_ophthalmic_and_hospital_equipment_and_supplies",
-              "medical_services",
-              "membership_organizations",
-              "mens_and_boys_clothing_and_accessories_stores",
-              "mens_womens_clothing_stores",
-              "metal_service_centers",
-              "miscellaneous",
-              "miscellaneous_apparel_and_accessory_shops",
-              "miscellaneous_auto_dealers",
-              "miscellaneous_business_services",
-              "miscellaneous_food_stores",
-              "miscellaneous_general_merchandise",
-              "miscellaneous_general_services",
-              "miscellaneous_home_furnishing_specialty_stores",
-              "miscellaneous_publishing_and_printing",
-              "miscellaneous_recreation_services",
-              "miscellaneous_repair_shops",
-              "miscellaneous_specialty_retail",
-              "mobile_home_dealers",
-              "motion_picture_theaters",
-              "motor_freight_carriers_and_trucking",
-              "motor_homes_dealers",
-              "motor_vehicle_supplies_and_new_parts",
-              "motorcycle_shops_and_dealers",
-              "motorcycle_shops_dealers",
-              "music_stores_musical_instruments_pianos_and_sheet_music",
-              "news_dealers_and_newsstands",
-              "non_fi_money_orders",
-              "non_fi_stored_value_card_purchase_load",
-              "nondurable_goods",
-              "nurseries_lawn_and_garden_supply_stores",
-              "nursing_personal_care",
-              "office_and_commercial_furniture",
-              "opticians_eyeglasses",
-              "optometrists_ophthalmologist",
-              "orthopedic_goods_prosthetic_devices",
-              "osteopaths",
-              "package_stores_beer_wine_and_liquor",
-              "paints_varnishes_and_supplies",
-              "parking_lots_garages",
-              "passenger_railways",
-              "pawn_shops",
-              "pet_shops_pet_food_and_supplies",
-              "petroleum_and_petroleum_products",
-              "photo_developing",
-              "photographic_photocopy_microfilm_equipment_and_supplies",
-              "photographic_studios",
-              "picture_video_production",
-              "piece_goods_notions_and_other_dry_goods",
-              "plumbing_heating_equipment_and_supplies",
-              "political_organizations",
-              "postal_services_government_only",
-              "precious_stones_and_metals_watches_and_jewelry",
-              "professional_services",
-              "public_warehousing_and_storage",
-              "quick_copy_repro_and_blueprint",
-              "railroads",
-              "real_estate_agents_and_managers_rentals",
-              "record_stores",
-              "recreational_vehicle_rentals",
-              "religious_goods_stores",
-              "religious_organizations",
-              "roofing_siding_sheet_metal",
-              "secretarial_support_services",
-              "security_brokers_dealers",
-              "service_stations",
-              "sewing_needlework_fabric_and_piece_goods_stores",
-              "shoe_repair_hat_cleaning",
-              "shoe_stores",
-              "small_appliance_repair",
-              "snowmobile_dealers",
-              "special_trade_services",
-              "specialty_cleaning",
-              "sporting_goods_stores",
-              "sporting_recreation_camps",
-              "sports_and_riding_apparel_stores",
-              "sports_clubs_fields",
-              "stamp_and_coin_stores",
-              "stationary_office_supplies_printing_and_writing_paper",
-              "stationery_stores_office_and_school_supply_stores",
-              "swimming_pools_sales",
-              "t_ui_travel_germany",
-              "tailors_alterations",
-              "tax_payments_government_agencies",
-              "tax_preparation_services",
-              "taxicabs_limousines",
-              "telecommunication_equipment_and_telephone_sales",
-              "telecommunication_services",
-              "telegraph_services",
-              "tent_and_awning_shops",
-              "testing_laboratories",
-              "theatrical_ticket_agencies",
-              "timeshares",
-              "tire_retreading_and_repair",
-              "tolls_bridge_fees",
-              "tourist_attractions_and_exhibits",
-              "towing_services",
-              "trailer_parks_campgrounds",
-              "transportation_services",
-              "travel_agencies_tour_operators",
-              "truck_stop_iteration",
-              "truck_utility_trailer_rentals",
-              "typesetting_plate_making_and_related_services",
-              "typewriter_stores",
-              "u_s_federal_government_agencies_or_departments",
-              "uniforms_commercial_clothing",
-              "used_merchandise_and_secondhand_stores",
-              "utilities",
-              "variety_stores",
-              "veterinary_services",
-              "video_amusement_game_supplies",
-              "video_game_arcades",
-              "video_tape_rental_stores",
-              "vocational_trade_schools",
-              "watch_jewelry_repair",
-              "welding_repair",
-              "wholesale_clubs",
-              "wig_and_toupee_stores",
-              "wires_money_orders",
-              "womens_accessory_and_specialty_shops",
-              "womens_ready_to_wear_stores",
-              "wrecking_and_salvage_yards",
-            ]),
-          ),
-        ),
-        blocked_merchant_countries: Schema.optionalKey(
-          Schema.Array(
-            Schema.String.check(
-              Schema.isMaxCodePoints(5000).annotate({
-                expected: "a string with at most 5000 code points",
-              }),
-            ),
-          ),
-        ),
-        spending_limits: Schema.optionalKey(
-          Schema.Array(
+          customs: Schema.optionalKey(
             Schema.StructWithRest(
               Schema.Struct({
-                amount: Schema.Int,
-                categories: Schema.optionalKey(
-                  Schema.Array(
-                    Schema.Literals([
-                      "ac_refrigeration_repair",
-                      "accounting_bookkeeping_services",
-                      "advertising_services",
-                      "agricultural_cooperative",
-                      "airlines_air_carriers",
-                      "airports_flying_fields",
-                      "ambulance_services",
-                      "amusement_parks_carnivals",
-                      "antique_reproductions",
-                      "antique_shops",
-                      "aquariums",
-                      "architectural_surveying_services",
-                      "art_dealers_and_galleries",
-                      "artists_supply_and_craft_shops",
-                      "auto_and_home_supply_stores",
-                      "auto_body_repair_shops",
-                      "auto_paint_shops",
-                      "auto_service_shops",
-                      "automated_cash_disburse",
-                      "automated_fuel_dispensers",
-                      "automobile_associations",
-                      "automotive_parts_and_accessories_stores",
-                      "automotive_tire_stores",
-                      "bail_and_bond_payments",
-                      "bakeries",
-                      "bands_orchestras",
-                      "barber_and_beauty_shops",
-                      "betting_casino_gambling",
-                      "bicycle_shops",
-                      "billiard_pool_establishments",
-                      "boat_dealers",
-                      "boat_rentals_and_leases",
-                      "book_stores",
-                      "books_periodicals_and_newspapers",
-                      "bowling_alleys",
-                      "bus_lines",
-                      "business_secretarial_schools",
-                      "buying_shopping_services",
-                      "cable_satellite_and_other_pay_television_and_radio",
-                      "camera_and_photographic_supply_stores",
-                      "candy_nut_and_confectionery_stores",
-                      "car_and_truck_dealers_new_used",
-                      "car_and_truck_dealers_used_only",
-                      "car_rental_agencies",
-                      "car_washes",
-                      "carpentry_services",
-                      "carpet_upholstery_cleaning",
-                      "caterers",
-                      "charitable_and_social_service_organizations_fundraising",
-                      "chemicals_and_allied_products",
-                      "child_care_services",
-                      "childrens_and_infants_wear_stores",
-                      "chiropodists_podiatrists",
-                      "chiropractors",
-                      "cigar_stores_and_stands",
-                      "civic_social_fraternal_associations",
-                      "cleaning_and_maintenance",
-                      "clothing_rental",
-                      "colleges_universities",
-                      "commercial_equipment",
-                      "commercial_footwear",
-                      "commercial_photography_art_and_graphics",
-                      "commuter_transport_and_ferries",
-                      "computer_network_services",
-                      "computer_programming",
-                      "computer_repair",
-                      "computer_software_stores",
-                      "computers_peripherals_and_software",
-                      "concrete_work_services",
-                      "construction_materials",
-                      "consulting_public_relations",
-                      "correspondence_schools",
-                      "cosmetic_stores",
-                      "counseling_services",
-                      "country_clubs",
-                      "courier_services",
-                      "court_costs",
-                      "credit_reporting_agencies",
-                      "cruise_lines",
-                      "dairy_products_stores",
-                      "dance_hall_studios_schools",
-                      "dating_escort_services",
-                      "dentists_orthodontists",
-                      "department_stores",
-                      "detective_agencies",
-                      "digital_goods_applications",
-                      "digital_goods_games",
-                      "digital_goods_large_volume",
-                      "digital_goods_media",
-                      "direct_marketing_catalog_merchant",
-                      "direct_marketing_combination_catalog_and_retail_merchant",
-                      "direct_marketing_inbound_telemarketing",
-                      "direct_marketing_insurance_services",
-                      "direct_marketing_other",
-                      "direct_marketing_outbound_telemarketing",
-                      "direct_marketing_subscription",
-                      "direct_marketing_travel",
-                      "discount_stores",
-                      "doctors",
-                      "door_to_door_sales",
-                      "drapery_window_covering_and_upholstery_stores",
-                      "drinking_places",
-                      "drug_stores_and_pharmacies",
-                      "drugs_drug_proprietaries_and_druggist_sundries",
-                      "dry_cleaners",
-                      "durable_goods",
-                      "duty_free_stores",
-                      "eating_places_restaurants",
-                      "educational_services",
-                      "electric_razor_stores",
-                      "electric_vehicle_charging",
-                      "electrical_parts_and_equipment",
-                      "electrical_services",
-                      "electronics_repair_shops",
-                      "electronics_stores",
-                      "elementary_secondary_schools",
-                      "emergency_services_gcas_visa_use_only",
-                      "employment_temp_agencies",
-                      "equipment_rental",
-                      "exterminating_services",
-                      "family_clothing_stores",
-                      "fast_food_restaurants",
-                      "financial_institutions",
-                      "fines_government_administrative_entities",
-                      "fireplace_fireplace_screens_and_accessories_stores",
-                      "floor_covering_stores",
-                      "florists",
-                      "florists_supplies_nursery_stock_and_flowers",
-                      "freezer_and_locker_meat_provisioners",
-                      "fuel_dealers_non_automotive",
-                      "funeral_services_crematories",
-                      "furniture_home_furnishings_and_equipment_stores_except_appliances",
-                      "furniture_repair_refinishing",
-                      "furriers_and_fur_shops",
-                      "general_services",
-                      "gift_card_novelty_and_souvenir_shops",
-                      "glass_paint_and_wallpaper_stores",
-                      "glassware_crystal_stores",
-                      "golf_courses_public",
-                      "government_licensed_horse_dog_racing_us_region_only",
-                      "government_licensed_online_casions_online_gambling_us_region_only",
-                      "government_owned_lotteries_non_us_region",
-                      "government_owned_lotteries_us_region_only",
-                      "government_services",
-                      "grocery_stores_supermarkets",
-                      "hardware_equipment_and_supplies",
-                      "hardware_stores",
-                      "health_and_beauty_spas",
-                      "hearing_aids_sales_and_supplies",
-                      "heating_plumbing_a_c",
-                      "hobby_toy_and_game_shops",
-                      "home_supply_warehouse_stores",
-                      "hospitals",
-                      "hotels_motels_and_resorts",
-                      "household_appliance_stores",
-                      "industrial_supplies",
-                      "information_retrieval_services",
-                      "insurance_default",
-                      "insurance_underwriting_premiums",
-                      "intra_company_purchases",
-                      "jewelry_stores_watches_clocks_and_silverware_stores",
-                      "landscaping_services",
-                      "laundries",
-                      "laundry_cleaning_services",
-                      "legal_services_attorneys",
-                      "luggage_and_leather_goods_stores",
-                      "lumber_building_materials_stores",
-                      "manual_cash_disburse",
-                      "marinas_service_and_supplies",
-                      "marketplaces",
-                      "masonry_stonework_and_plaster",
-                      "massage_parlors",
-                      "medical_and_dental_labs",
-                      "medical_dental_ophthalmic_and_hospital_equipment_and_supplies",
-                      "medical_services",
-                      "membership_organizations",
-                      "mens_and_boys_clothing_and_accessories_stores",
-                      "mens_womens_clothing_stores",
-                      "metal_service_centers",
-                      "miscellaneous",
-                      "miscellaneous_apparel_and_accessory_shops",
-                      "miscellaneous_auto_dealers",
-                      "miscellaneous_business_services",
-                      "miscellaneous_food_stores",
-                      "miscellaneous_general_merchandise",
-                      "miscellaneous_general_services",
-                      "miscellaneous_home_furnishing_specialty_stores",
-                      "miscellaneous_publishing_and_printing",
-                      "miscellaneous_recreation_services",
-                      "miscellaneous_repair_shops",
-                      "miscellaneous_specialty_retail",
-                      "mobile_home_dealers",
-                      "motion_picture_theaters",
-                      "motor_freight_carriers_and_trucking",
-                      "motor_homes_dealers",
-                      "motor_vehicle_supplies_and_new_parts",
-                      "motorcycle_shops_and_dealers",
-                      "motorcycle_shops_dealers",
-                      "music_stores_musical_instruments_pianos_and_sheet_music",
-                      "news_dealers_and_newsstands",
-                      "non_fi_money_orders",
-                      "non_fi_stored_value_card_purchase_load",
-                      "nondurable_goods",
-                      "nurseries_lawn_and_garden_supply_stores",
-                      "nursing_personal_care",
-                      "office_and_commercial_furniture",
-                      "opticians_eyeglasses",
-                      "optometrists_ophthalmologist",
-                      "orthopedic_goods_prosthetic_devices",
-                      "osteopaths",
-                      "package_stores_beer_wine_and_liquor",
-                      "paints_varnishes_and_supplies",
-                      "parking_lots_garages",
-                      "passenger_railways",
-                      "pawn_shops",
-                      "pet_shops_pet_food_and_supplies",
-                      "petroleum_and_petroleum_products",
-                      "photo_developing",
-                      "photographic_photocopy_microfilm_equipment_and_supplies",
-                      "photographic_studios",
-                      "picture_video_production",
-                      "piece_goods_notions_and_other_dry_goods",
-                      "plumbing_heating_equipment_and_supplies",
-                      "political_organizations",
-                      "postal_services_government_only",
-                      "precious_stones_and_metals_watches_and_jewelry",
-                      "professional_services",
-                      "public_warehousing_and_storage",
-                      "quick_copy_repro_and_blueprint",
-                      "railroads",
-                      "real_estate_agents_and_managers_rentals",
-                      "record_stores",
-                      "recreational_vehicle_rentals",
-                      "religious_goods_stores",
-                      "religious_organizations",
-                      "roofing_siding_sheet_metal",
-                      "secretarial_support_services",
-                      "security_brokers_dealers",
-                      "service_stations",
-                      "sewing_needlework_fabric_and_piece_goods_stores",
-                      "shoe_repair_hat_cleaning",
-                      "shoe_stores",
-                      "small_appliance_repair",
-                      "snowmobile_dealers",
-                      "special_trade_services",
-                      "specialty_cleaning",
-                      "sporting_goods_stores",
-                      "sporting_recreation_camps",
-                      "sports_and_riding_apparel_stores",
-                      "sports_clubs_fields",
-                      "stamp_and_coin_stores",
-                      "stationary_office_supplies_printing_and_writing_paper",
-                      "stationery_stores_office_and_school_supply_stores",
-                      "swimming_pools_sales",
-                      "t_ui_travel_germany",
-                      "tailors_alterations",
-                      "tax_payments_government_agencies",
-                      "tax_preparation_services",
-                      "taxicabs_limousines",
-                      "telecommunication_equipment_and_telephone_sales",
-                      "telecommunication_services",
-                      "telegraph_services",
-                      "tent_and_awning_shops",
-                      "testing_laboratories",
-                      "theatrical_ticket_agencies",
-                      "timeshares",
-                      "tire_retreading_and_repair",
-                      "tolls_bridge_fees",
-                      "tourist_attractions_and_exhibits",
-                      "towing_services",
-                      "trailer_parks_campgrounds",
-                      "transportation_services",
-                      "travel_agencies_tour_operators",
-                      "truck_stop_iteration",
-                      "truck_utility_trailer_rentals",
-                      "typesetting_plate_making_and_related_services",
-                      "typewriter_stores",
-                      "u_s_federal_government_agencies_or_departments",
-                      "uniforms_commercial_clothing",
-                      "used_merchandise_and_secondhand_stores",
-                      "utilities",
-                      "variety_stores",
-                      "veterinary_services",
-                      "video_amusement_game_supplies",
-                      "video_game_arcades",
-                      "video_tape_rental_stores",
-                      "vocational_trade_schools",
-                      "watch_jewelry_repair",
-                      "welding_repair",
-                      "wholesale_clubs",
-                      "wig_and_toupee_stores",
-                      "wires_money_orders",
-                      "womens_accessory_and_specialty_shops",
-                      "womens_ready_to_wear_stores",
-                      "wrecking_and_salvage_yards",
-                    ]),
-                  ),
+                eori_number: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
                 ),
-                interval: Schema.Literals([
-                  "all_time",
-                  "daily",
-                  "monthly",
-                  "per_authorization",
-                  "weekly",
-                  "yearly",
-                ]),
               }),
               [
                 Schema.Record(
@@ -4424,36 +1513,1208 @@ export const PostIssuingCardsCardInput = Schema.Struct({
                   Schema.Json.annotate({ expected: "JSON value" }),
                 ),
               ],
-            ).annotate({ title: "spending_limits_param" }),
+            ).annotate({ title: "customs_param" }),
           ),
-        ),
+          name: Schema.String.check(Schema.isMaxCodePoints(5000)),
+          phone_number: Schema.optionalKey(Schema.String),
+          require_signature: Schema.optionalKey(Schema.Boolean),
+          service: Schema.optionalKey(
+            Schema.Union([
+              Schema.Literal("express"),
+              Schema.Literal("priority"),
+              Schema.Literal("standard"),
+            ]),
+          ),
+          type: Schema.optionalKey(
+            Schema.Union([
+              Schema.Literal("bulk"),
+              Schema.Literal("individual"),
+            ]),
+          ),
+        }),
+        [
+          Schema.Record(
+            Schema.String,
+            Schema.Json.annotate({ expected: "JSON value" }),
+          ),
+        ],
+      ).annotate({
+        title: "shipping_specs",
+        description: "Updated shipping information for the card.",
       }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      title: "authorization_controls_param",
-      description:
-        "Rules that control spending for this card. Refer to our [documentation](https://docs.stripe.com/issuing/controls/spending-controls) for more details.",
+    ),
+    spending_controls: Schema.optionalKey(
+      Schema.StructWithRest(
+        Schema.Struct({
+          allowed_card_presences: Schema.optionalKey(
+            Schema.Array(
+              Schema.Union([
+                Schema.Literal("not_present"),
+                Schema.Literal("present"),
+              ]),
+            ),
+          ),
+          allowed_categories: Schema.optionalKey(
+            Schema.Array(
+              Schema.Union([
+                Schema.Literal("ac_refrigeration_repair"),
+                Schema.Literal("accounting_bookkeeping_services"),
+                Schema.Literal("advertising_services"),
+                Schema.Literal("agricultural_cooperative"),
+                Schema.Literal("airlines_air_carriers"),
+                Schema.Literal("airports_flying_fields"),
+                Schema.Literal("ambulance_services"),
+                Schema.Literal("amusement_parks_carnivals"),
+                Schema.Literal("antique_reproductions"),
+                Schema.Literal("antique_shops"),
+                Schema.Literal("aquariums"),
+                Schema.Literal("architectural_surveying_services"),
+                Schema.Literal("art_dealers_and_galleries"),
+                Schema.Literal("artists_supply_and_craft_shops"),
+                Schema.Literal("auto_and_home_supply_stores"),
+                Schema.Literal("auto_body_repair_shops"),
+                Schema.Literal("auto_paint_shops"),
+                Schema.Literal("auto_service_shops"),
+                Schema.Literal("automated_cash_disburse"),
+                Schema.Literal("automated_fuel_dispensers"),
+                Schema.Literal("automobile_associations"),
+                Schema.Literal("automotive_parts_and_accessories_stores"),
+                Schema.Literal("automotive_tire_stores"),
+                Schema.Literal("bail_and_bond_payments"),
+                Schema.Literal("bakeries"),
+                Schema.Literal("bands_orchestras"),
+                Schema.Literal("barber_and_beauty_shops"),
+                Schema.Literal("betting_casino_gambling"),
+                Schema.Literal("bicycle_shops"),
+                Schema.Literal("billiard_pool_establishments"),
+                Schema.Literal("boat_dealers"),
+                Schema.Literal("boat_rentals_and_leases"),
+                Schema.Literal("book_stores"),
+                Schema.Literal("books_periodicals_and_newspapers"),
+                Schema.Literal("bowling_alleys"),
+                Schema.Literal("bus_lines"),
+                Schema.Literal("business_secretarial_schools"),
+                Schema.Literal("buying_shopping_services"),
+                Schema.Literal(
+                  "cable_satellite_and_other_pay_television_and_radio",
+                ),
+                Schema.Literal("camera_and_photographic_supply_stores"),
+                Schema.Literal("candy_nut_and_confectionery_stores"),
+                Schema.Literal("car_and_truck_dealers_new_used"),
+                Schema.Literal("car_and_truck_dealers_used_only"),
+                Schema.Literal("car_rental_agencies"),
+                Schema.Literal("car_washes"),
+                Schema.Literal("carpentry_services"),
+                Schema.Literal("carpet_upholstery_cleaning"),
+                Schema.Literal("caterers"),
+                Schema.Literal(
+                  "charitable_and_social_service_organizations_fundraising",
+                ),
+                Schema.Literal("chemicals_and_allied_products"),
+                Schema.Literal("child_care_services"),
+                Schema.Literal("childrens_and_infants_wear_stores"),
+                Schema.Literal("chiropodists_podiatrists"),
+                Schema.Literal("chiropractors"),
+                Schema.Literal("cigar_stores_and_stands"),
+                Schema.Literal("civic_social_fraternal_associations"),
+                Schema.Literal("cleaning_and_maintenance"),
+                Schema.Literal("clothing_rental"),
+                Schema.Literal("colleges_universities"),
+                Schema.Literal("commercial_equipment"),
+                Schema.Literal("commercial_footwear"),
+                Schema.Literal("commercial_photography_art_and_graphics"),
+                Schema.Literal("commuter_transport_and_ferries"),
+                Schema.Literal("computer_network_services"),
+                Schema.Literal("computer_programming"),
+                Schema.Literal("computer_repair"),
+                Schema.Literal("computer_software_stores"),
+                Schema.Literal("computers_peripherals_and_software"),
+                Schema.Literal("concrete_work_services"),
+                Schema.Literal("construction_materials"),
+                Schema.Literal("consulting_public_relations"),
+                Schema.Literal("correspondence_schools"),
+                Schema.Literal("cosmetic_stores"),
+                Schema.Literal("counseling_services"),
+                Schema.Literal("country_clubs"),
+                Schema.Literal("courier_services"),
+                Schema.Literal("court_costs"),
+                Schema.Literal("credit_reporting_agencies"),
+                Schema.Literal("cruise_lines"),
+                Schema.Literal("dairy_products_stores"),
+                Schema.Literal("dance_hall_studios_schools"),
+                Schema.Literal("dating_escort_services"),
+                Schema.Literal("dentists_orthodontists"),
+                Schema.Literal("department_stores"),
+                Schema.Literal("detective_agencies"),
+                Schema.Literal("digital_goods_applications"),
+                Schema.Literal("digital_goods_games"),
+                Schema.Literal("digital_goods_large_volume"),
+                Schema.Literal("digital_goods_media"),
+                Schema.Literal("direct_marketing_catalog_merchant"),
+                Schema.Literal(
+                  "direct_marketing_combination_catalog_and_retail_merchant",
+                ),
+                Schema.Literal("direct_marketing_inbound_telemarketing"),
+                Schema.Literal("direct_marketing_insurance_services"),
+                Schema.Literal("direct_marketing_other"),
+                Schema.Literal("direct_marketing_outbound_telemarketing"),
+                Schema.Literal("direct_marketing_subscription"),
+                Schema.Literal("direct_marketing_travel"),
+                Schema.Literal("discount_stores"),
+                Schema.Literal("doctors"),
+                Schema.Literal("door_to_door_sales"),
+                Schema.Literal("drapery_window_covering_and_upholstery_stores"),
+                Schema.Literal("drinking_places"),
+                Schema.Literal("drug_stores_and_pharmacies"),
+                Schema.Literal(
+                  "drugs_drug_proprietaries_and_druggist_sundries",
+                ),
+                Schema.Literal("dry_cleaners"),
+                Schema.Literal("durable_goods"),
+                Schema.Literal("duty_free_stores"),
+                Schema.Literal("eating_places_restaurants"),
+                Schema.Literal("educational_services"),
+                Schema.Literal("electric_razor_stores"),
+                Schema.Literal("electric_vehicle_charging"),
+                Schema.Literal("electrical_parts_and_equipment"),
+                Schema.Literal("electrical_services"),
+                Schema.Literal("electronics_repair_shops"),
+                Schema.Literal("electronics_stores"),
+                Schema.Literal("elementary_secondary_schools"),
+                Schema.Literal("emergency_services_gcas_visa_use_only"),
+                Schema.Literal("employment_temp_agencies"),
+                Schema.Literal("equipment_rental"),
+                Schema.Literal("exterminating_services"),
+                Schema.Literal("family_clothing_stores"),
+                Schema.Literal("fast_food_restaurants"),
+                Schema.Literal("financial_institutions"),
+                Schema.Literal("fines_government_administrative_entities"),
+                Schema.Literal(
+                  "fireplace_fireplace_screens_and_accessories_stores",
+                ),
+                Schema.Literal("floor_covering_stores"),
+                Schema.Literal("florists"),
+                Schema.Literal("florists_supplies_nursery_stock_and_flowers"),
+                Schema.Literal("freezer_and_locker_meat_provisioners"),
+                Schema.Literal("fuel_dealers_non_automotive"),
+                Schema.Literal("funeral_services_crematories"),
+                Schema.Literal(
+                  "furniture_home_furnishings_and_equipment_stores_except_appliances",
+                ),
+                Schema.Literal("furniture_repair_refinishing"),
+                Schema.Literal("furriers_and_fur_shops"),
+                Schema.Literal("general_services"),
+                Schema.Literal("gift_card_novelty_and_souvenir_shops"),
+                Schema.Literal("glass_paint_and_wallpaper_stores"),
+                Schema.Literal("glassware_crystal_stores"),
+                Schema.Literal("golf_courses_public"),
+                Schema.Literal(
+                  "government_licensed_horse_dog_racing_us_region_only",
+                ),
+                Schema.Literal(
+                  "government_licensed_online_casions_online_gambling_us_region_only",
+                ),
+                Schema.Literal("government_owned_lotteries_non_us_region"),
+                Schema.Literal("government_owned_lotteries_us_region_only"),
+                Schema.Literal("government_services"),
+                Schema.Literal("grocery_stores_supermarkets"),
+                Schema.Literal("hardware_equipment_and_supplies"),
+                Schema.Literal("hardware_stores"),
+                Schema.Literal("health_and_beauty_spas"),
+                Schema.Literal("hearing_aids_sales_and_supplies"),
+                Schema.Literal("heating_plumbing_a_c"),
+                Schema.Literal("hobby_toy_and_game_shops"),
+                Schema.Literal("home_supply_warehouse_stores"),
+                Schema.Literal("hospitals"),
+                Schema.Literal("hotels_motels_and_resorts"),
+                Schema.Literal("household_appliance_stores"),
+                Schema.Literal("industrial_supplies"),
+                Schema.Literal("information_retrieval_services"),
+                Schema.Literal("insurance_default"),
+                Schema.Literal("insurance_underwriting_premiums"),
+                Schema.Literal("intra_company_purchases"),
+                Schema.Literal(
+                  "jewelry_stores_watches_clocks_and_silverware_stores",
+                ),
+                Schema.Literal("landscaping_services"),
+                Schema.Literal("laundries"),
+                Schema.Literal("laundry_cleaning_services"),
+                Schema.Literal("legal_services_attorneys"),
+                Schema.Literal("luggage_and_leather_goods_stores"),
+                Schema.Literal("lumber_building_materials_stores"),
+                Schema.Literal("manual_cash_disburse"),
+                Schema.Literal("marinas_service_and_supplies"),
+                Schema.Literal("marketplaces"),
+                Schema.Literal("masonry_stonework_and_plaster"),
+                Schema.Literal("massage_parlors"),
+                Schema.Literal("medical_and_dental_labs"),
+                Schema.Literal(
+                  "medical_dental_ophthalmic_and_hospital_equipment_and_supplies",
+                ),
+                Schema.Literal("medical_services"),
+                Schema.Literal("membership_organizations"),
+                Schema.Literal("mens_and_boys_clothing_and_accessories_stores"),
+                Schema.Literal("mens_womens_clothing_stores"),
+                Schema.Literal("metal_service_centers"),
+                Schema.Literal("miscellaneous"),
+                Schema.Literal("miscellaneous_apparel_and_accessory_shops"),
+                Schema.Literal("miscellaneous_auto_dealers"),
+                Schema.Literal("miscellaneous_business_services"),
+                Schema.Literal("miscellaneous_food_stores"),
+                Schema.Literal("miscellaneous_general_merchandise"),
+                Schema.Literal("miscellaneous_general_services"),
+                Schema.Literal(
+                  "miscellaneous_home_furnishing_specialty_stores",
+                ),
+                Schema.Literal("miscellaneous_publishing_and_printing"),
+                Schema.Literal("miscellaneous_recreation_services"),
+                Schema.Literal("miscellaneous_repair_shops"),
+                Schema.Literal("miscellaneous_specialty_retail"),
+                Schema.Literal("mobile_home_dealers"),
+                Schema.Literal("motion_picture_theaters"),
+                Schema.Literal("motor_freight_carriers_and_trucking"),
+                Schema.Literal("motor_homes_dealers"),
+                Schema.Literal("motor_vehicle_supplies_and_new_parts"),
+                Schema.Literal("motorcycle_shops_and_dealers"),
+                Schema.Literal("motorcycle_shops_dealers"),
+                Schema.Literal(
+                  "music_stores_musical_instruments_pianos_and_sheet_music",
+                ),
+                Schema.Literal("news_dealers_and_newsstands"),
+                Schema.Literal("non_fi_money_orders"),
+                Schema.Literal("non_fi_stored_value_card_purchase_load"),
+                Schema.Literal("nondurable_goods"),
+                Schema.Literal("nurseries_lawn_and_garden_supply_stores"),
+                Schema.Literal("nursing_personal_care"),
+                Schema.Literal("office_and_commercial_furniture"),
+                Schema.Literal("opticians_eyeglasses"),
+                Schema.Literal("optometrists_ophthalmologist"),
+                Schema.Literal("orthopedic_goods_prosthetic_devices"),
+                Schema.Literal("osteopaths"),
+                Schema.Literal("package_stores_beer_wine_and_liquor"),
+                Schema.Literal("paints_varnishes_and_supplies"),
+                Schema.Literal("parking_lots_garages"),
+                Schema.Literal("passenger_railways"),
+                Schema.Literal("pawn_shops"),
+                Schema.Literal("pet_shops_pet_food_and_supplies"),
+                Schema.Literal("petroleum_and_petroleum_products"),
+                Schema.Literal("photo_developing"),
+                Schema.Literal(
+                  "photographic_photocopy_microfilm_equipment_and_supplies",
+                ),
+                Schema.Literal("photographic_studios"),
+                Schema.Literal("picture_video_production"),
+                Schema.Literal("piece_goods_notions_and_other_dry_goods"),
+                Schema.Literal("plumbing_heating_equipment_and_supplies"),
+                Schema.Literal("political_organizations"),
+                Schema.Literal("postal_services_government_only"),
+                Schema.Literal(
+                  "precious_stones_and_metals_watches_and_jewelry",
+                ),
+                Schema.Literal("professional_services"),
+                Schema.Literal("public_warehousing_and_storage"),
+                Schema.Literal("quick_copy_repro_and_blueprint"),
+                Schema.Literal("railroads"),
+                Schema.Literal("real_estate_agents_and_managers_rentals"),
+                Schema.Literal("record_stores"),
+                Schema.Literal("recreational_vehicle_rentals"),
+                Schema.Literal("religious_goods_stores"),
+                Schema.Literal("religious_organizations"),
+                Schema.Literal("roofing_siding_sheet_metal"),
+                Schema.Literal("secretarial_support_services"),
+                Schema.Literal("security_brokers_dealers"),
+                Schema.Literal("service_stations"),
+                Schema.Literal(
+                  "sewing_needlework_fabric_and_piece_goods_stores",
+                ),
+                Schema.Literal("shoe_repair_hat_cleaning"),
+                Schema.Literal("shoe_stores"),
+                Schema.Literal("small_appliance_repair"),
+                Schema.Literal("snowmobile_dealers"),
+                Schema.Literal("special_trade_services"),
+                Schema.Literal("specialty_cleaning"),
+                Schema.Literal("sporting_goods_stores"),
+                Schema.Literal("sporting_recreation_camps"),
+                Schema.Literal("sports_and_riding_apparel_stores"),
+                Schema.Literal("sports_clubs_fields"),
+                Schema.Literal("stamp_and_coin_stores"),
+                Schema.Literal(
+                  "stationary_office_supplies_printing_and_writing_paper",
+                ),
+                Schema.Literal(
+                  "stationery_stores_office_and_school_supply_stores",
+                ),
+                Schema.Literal("swimming_pools_sales"),
+                Schema.Literal("t_ui_travel_germany"),
+                Schema.Literal("tailors_alterations"),
+                Schema.Literal("tax_payments_government_agencies"),
+                Schema.Literal("tax_preparation_services"),
+                Schema.Literal("taxicabs_limousines"),
+                Schema.Literal(
+                  "telecommunication_equipment_and_telephone_sales",
+                ),
+                Schema.Literal("telecommunication_services"),
+                Schema.Literal("telegraph_services"),
+                Schema.Literal("tent_and_awning_shops"),
+                Schema.Literal("testing_laboratories"),
+                Schema.Literal("theatrical_ticket_agencies"),
+                Schema.Literal("timeshares"),
+                Schema.Literal("tire_retreading_and_repair"),
+                Schema.Literal("tolls_bridge_fees"),
+                Schema.Literal("tourist_attractions_and_exhibits"),
+                Schema.Literal("towing_services"),
+                Schema.Literal("trailer_parks_campgrounds"),
+                Schema.Literal("transportation_services"),
+                Schema.Literal("travel_agencies_tour_operators"),
+                Schema.Literal("truck_stop_iteration"),
+                Schema.Literal("truck_utility_trailer_rentals"),
+                Schema.Literal("typesetting_plate_making_and_related_services"),
+                Schema.Literal("typewriter_stores"),
+                Schema.Literal(
+                  "u_s_federal_government_agencies_or_departments",
+                ),
+                Schema.Literal("uniforms_commercial_clothing"),
+                Schema.Literal("used_merchandise_and_secondhand_stores"),
+                Schema.Literal("utilities"),
+                Schema.Literal("variety_stores"),
+                Schema.Literal("veterinary_services"),
+                Schema.Literal("video_amusement_game_supplies"),
+                Schema.Literal("video_game_arcades"),
+                Schema.Literal("video_tape_rental_stores"),
+                Schema.Literal("vocational_trade_schools"),
+                Schema.Literal("watch_jewelry_repair"),
+                Schema.Literal("welding_repair"),
+                Schema.Literal("wholesale_clubs"),
+                Schema.Literal("wig_and_toupee_stores"),
+                Schema.Literal("wires_money_orders"),
+                Schema.Literal("womens_accessory_and_specialty_shops"),
+                Schema.Literal("womens_ready_to_wear_stores"),
+                Schema.Literal("wrecking_and_salvage_yards"),
+              ]),
+            ),
+          ),
+          allowed_merchant_countries: Schema.optionalKey(
+            Schema.Array(Schema.String.check(Schema.isMaxCodePoints(5000))),
+          ),
+          blocked_card_presences: Schema.optionalKey(
+            Schema.Array(
+              Schema.Union([
+                Schema.Literal("not_present"),
+                Schema.Literal("present"),
+              ]),
+            ),
+          ),
+          blocked_categories: Schema.optionalKey(
+            Schema.Array(
+              Schema.Union([
+                Schema.Literal("ac_refrigeration_repair"),
+                Schema.Literal("accounting_bookkeeping_services"),
+                Schema.Literal("advertising_services"),
+                Schema.Literal("agricultural_cooperative"),
+                Schema.Literal("airlines_air_carriers"),
+                Schema.Literal("airports_flying_fields"),
+                Schema.Literal("ambulance_services"),
+                Schema.Literal("amusement_parks_carnivals"),
+                Schema.Literal("antique_reproductions"),
+                Schema.Literal("antique_shops"),
+                Schema.Literal("aquariums"),
+                Schema.Literal("architectural_surveying_services"),
+                Schema.Literal("art_dealers_and_galleries"),
+                Schema.Literal("artists_supply_and_craft_shops"),
+                Schema.Literal("auto_and_home_supply_stores"),
+                Schema.Literal("auto_body_repair_shops"),
+                Schema.Literal("auto_paint_shops"),
+                Schema.Literal("auto_service_shops"),
+                Schema.Literal("automated_cash_disburse"),
+                Schema.Literal("automated_fuel_dispensers"),
+                Schema.Literal("automobile_associations"),
+                Schema.Literal("automotive_parts_and_accessories_stores"),
+                Schema.Literal("automotive_tire_stores"),
+                Schema.Literal("bail_and_bond_payments"),
+                Schema.Literal("bakeries"),
+                Schema.Literal("bands_orchestras"),
+                Schema.Literal("barber_and_beauty_shops"),
+                Schema.Literal("betting_casino_gambling"),
+                Schema.Literal("bicycle_shops"),
+                Schema.Literal("billiard_pool_establishments"),
+                Schema.Literal("boat_dealers"),
+                Schema.Literal("boat_rentals_and_leases"),
+                Schema.Literal("book_stores"),
+                Schema.Literal("books_periodicals_and_newspapers"),
+                Schema.Literal("bowling_alleys"),
+                Schema.Literal("bus_lines"),
+                Schema.Literal("business_secretarial_schools"),
+                Schema.Literal("buying_shopping_services"),
+                Schema.Literal(
+                  "cable_satellite_and_other_pay_television_and_radio",
+                ),
+                Schema.Literal("camera_and_photographic_supply_stores"),
+                Schema.Literal("candy_nut_and_confectionery_stores"),
+                Schema.Literal("car_and_truck_dealers_new_used"),
+                Schema.Literal("car_and_truck_dealers_used_only"),
+                Schema.Literal("car_rental_agencies"),
+                Schema.Literal("car_washes"),
+                Schema.Literal("carpentry_services"),
+                Schema.Literal("carpet_upholstery_cleaning"),
+                Schema.Literal("caterers"),
+                Schema.Literal(
+                  "charitable_and_social_service_organizations_fundraising",
+                ),
+                Schema.Literal("chemicals_and_allied_products"),
+                Schema.Literal("child_care_services"),
+                Schema.Literal("childrens_and_infants_wear_stores"),
+                Schema.Literal("chiropodists_podiatrists"),
+                Schema.Literal("chiropractors"),
+                Schema.Literal("cigar_stores_and_stands"),
+                Schema.Literal("civic_social_fraternal_associations"),
+                Schema.Literal("cleaning_and_maintenance"),
+                Schema.Literal("clothing_rental"),
+                Schema.Literal("colleges_universities"),
+                Schema.Literal("commercial_equipment"),
+                Schema.Literal("commercial_footwear"),
+                Schema.Literal("commercial_photography_art_and_graphics"),
+                Schema.Literal("commuter_transport_and_ferries"),
+                Schema.Literal("computer_network_services"),
+                Schema.Literal("computer_programming"),
+                Schema.Literal("computer_repair"),
+                Schema.Literal("computer_software_stores"),
+                Schema.Literal("computers_peripherals_and_software"),
+                Schema.Literal("concrete_work_services"),
+                Schema.Literal("construction_materials"),
+                Schema.Literal("consulting_public_relations"),
+                Schema.Literal("correspondence_schools"),
+                Schema.Literal("cosmetic_stores"),
+                Schema.Literal("counseling_services"),
+                Schema.Literal("country_clubs"),
+                Schema.Literal("courier_services"),
+                Schema.Literal("court_costs"),
+                Schema.Literal("credit_reporting_agencies"),
+                Schema.Literal("cruise_lines"),
+                Schema.Literal("dairy_products_stores"),
+                Schema.Literal("dance_hall_studios_schools"),
+                Schema.Literal("dating_escort_services"),
+                Schema.Literal("dentists_orthodontists"),
+                Schema.Literal("department_stores"),
+                Schema.Literal("detective_agencies"),
+                Schema.Literal("digital_goods_applications"),
+                Schema.Literal("digital_goods_games"),
+                Schema.Literal("digital_goods_large_volume"),
+                Schema.Literal("digital_goods_media"),
+                Schema.Literal("direct_marketing_catalog_merchant"),
+                Schema.Literal(
+                  "direct_marketing_combination_catalog_and_retail_merchant",
+                ),
+                Schema.Literal("direct_marketing_inbound_telemarketing"),
+                Schema.Literal("direct_marketing_insurance_services"),
+                Schema.Literal("direct_marketing_other"),
+                Schema.Literal("direct_marketing_outbound_telemarketing"),
+                Schema.Literal("direct_marketing_subscription"),
+                Schema.Literal("direct_marketing_travel"),
+                Schema.Literal("discount_stores"),
+                Schema.Literal("doctors"),
+                Schema.Literal("door_to_door_sales"),
+                Schema.Literal("drapery_window_covering_and_upholstery_stores"),
+                Schema.Literal("drinking_places"),
+                Schema.Literal("drug_stores_and_pharmacies"),
+                Schema.Literal(
+                  "drugs_drug_proprietaries_and_druggist_sundries",
+                ),
+                Schema.Literal("dry_cleaners"),
+                Schema.Literal("durable_goods"),
+                Schema.Literal("duty_free_stores"),
+                Schema.Literal("eating_places_restaurants"),
+                Schema.Literal("educational_services"),
+                Schema.Literal("electric_razor_stores"),
+                Schema.Literal("electric_vehicle_charging"),
+                Schema.Literal("electrical_parts_and_equipment"),
+                Schema.Literal("electrical_services"),
+                Schema.Literal("electronics_repair_shops"),
+                Schema.Literal("electronics_stores"),
+                Schema.Literal("elementary_secondary_schools"),
+                Schema.Literal("emergency_services_gcas_visa_use_only"),
+                Schema.Literal("employment_temp_agencies"),
+                Schema.Literal("equipment_rental"),
+                Schema.Literal("exterminating_services"),
+                Schema.Literal("family_clothing_stores"),
+                Schema.Literal("fast_food_restaurants"),
+                Schema.Literal("financial_institutions"),
+                Schema.Literal("fines_government_administrative_entities"),
+                Schema.Literal(
+                  "fireplace_fireplace_screens_and_accessories_stores",
+                ),
+                Schema.Literal("floor_covering_stores"),
+                Schema.Literal("florists"),
+                Schema.Literal("florists_supplies_nursery_stock_and_flowers"),
+                Schema.Literal("freezer_and_locker_meat_provisioners"),
+                Schema.Literal("fuel_dealers_non_automotive"),
+                Schema.Literal("funeral_services_crematories"),
+                Schema.Literal(
+                  "furniture_home_furnishings_and_equipment_stores_except_appliances",
+                ),
+                Schema.Literal("furniture_repair_refinishing"),
+                Schema.Literal("furriers_and_fur_shops"),
+                Schema.Literal("general_services"),
+                Schema.Literal("gift_card_novelty_and_souvenir_shops"),
+                Schema.Literal("glass_paint_and_wallpaper_stores"),
+                Schema.Literal("glassware_crystal_stores"),
+                Schema.Literal("golf_courses_public"),
+                Schema.Literal(
+                  "government_licensed_horse_dog_racing_us_region_only",
+                ),
+                Schema.Literal(
+                  "government_licensed_online_casions_online_gambling_us_region_only",
+                ),
+                Schema.Literal("government_owned_lotteries_non_us_region"),
+                Schema.Literal("government_owned_lotteries_us_region_only"),
+                Schema.Literal("government_services"),
+                Schema.Literal("grocery_stores_supermarkets"),
+                Schema.Literal("hardware_equipment_and_supplies"),
+                Schema.Literal("hardware_stores"),
+                Schema.Literal("health_and_beauty_spas"),
+                Schema.Literal("hearing_aids_sales_and_supplies"),
+                Schema.Literal("heating_plumbing_a_c"),
+                Schema.Literal("hobby_toy_and_game_shops"),
+                Schema.Literal("home_supply_warehouse_stores"),
+                Schema.Literal("hospitals"),
+                Schema.Literal("hotels_motels_and_resorts"),
+                Schema.Literal("household_appliance_stores"),
+                Schema.Literal("industrial_supplies"),
+                Schema.Literal("information_retrieval_services"),
+                Schema.Literal("insurance_default"),
+                Schema.Literal("insurance_underwriting_premiums"),
+                Schema.Literal("intra_company_purchases"),
+                Schema.Literal(
+                  "jewelry_stores_watches_clocks_and_silverware_stores",
+                ),
+                Schema.Literal("landscaping_services"),
+                Schema.Literal("laundries"),
+                Schema.Literal("laundry_cleaning_services"),
+                Schema.Literal("legal_services_attorneys"),
+                Schema.Literal("luggage_and_leather_goods_stores"),
+                Schema.Literal("lumber_building_materials_stores"),
+                Schema.Literal("manual_cash_disburse"),
+                Schema.Literal("marinas_service_and_supplies"),
+                Schema.Literal("marketplaces"),
+                Schema.Literal("masonry_stonework_and_plaster"),
+                Schema.Literal("massage_parlors"),
+                Schema.Literal("medical_and_dental_labs"),
+                Schema.Literal(
+                  "medical_dental_ophthalmic_and_hospital_equipment_and_supplies",
+                ),
+                Schema.Literal("medical_services"),
+                Schema.Literal("membership_organizations"),
+                Schema.Literal("mens_and_boys_clothing_and_accessories_stores"),
+                Schema.Literal("mens_womens_clothing_stores"),
+                Schema.Literal("metal_service_centers"),
+                Schema.Literal("miscellaneous"),
+                Schema.Literal("miscellaneous_apparel_and_accessory_shops"),
+                Schema.Literal("miscellaneous_auto_dealers"),
+                Schema.Literal("miscellaneous_business_services"),
+                Schema.Literal("miscellaneous_food_stores"),
+                Schema.Literal("miscellaneous_general_merchandise"),
+                Schema.Literal("miscellaneous_general_services"),
+                Schema.Literal(
+                  "miscellaneous_home_furnishing_specialty_stores",
+                ),
+                Schema.Literal("miscellaneous_publishing_and_printing"),
+                Schema.Literal("miscellaneous_recreation_services"),
+                Schema.Literal("miscellaneous_repair_shops"),
+                Schema.Literal("miscellaneous_specialty_retail"),
+                Schema.Literal("mobile_home_dealers"),
+                Schema.Literal("motion_picture_theaters"),
+                Schema.Literal("motor_freight_carriers_and_trucking"),
+                Schema.Literal("motor_homes_dealers"),
+                Schema.Literal("motor_vehicle_supplies_and_new_parts"),
+                Schema.Literal("motorcycle_shops_and_dealers"),
+                Schema.Literal("motorcycle_shops_dealers"),
+                Schema.Literal(
+                  "music_stores_musical_instruments_pianos_and_sheet_music",
+                ),
+                Schema.Literal("news_dealers_and_newsstands"),
+                Schema.Literal("non_fi_money_orders"),
+                Schema.Literal("non_fi_stored_value_card_purchase_load"),
+                Schema.Literal("nondurable_goods"),
+                Schema.Literal("nurseries_lawn_and_garden_supply_stores"),
+                Schema.Literal("nursing_personal_care"),
+                Schema.Literal("office_and_commercial_furniture"),
+                Schema.Literal("opticians_eyeglasses"),
+                Schema.Literal("optometrists_ophthalmologist"),
+                Schema.Literal("orthopedic_goods_prosthetic_devices"),
+                Schema.Literal("osteopaths"),
+                Schema.Literal("package_stores_beer_wine_and_liquor"),
+                Schema.Literal("paints_varnishes_and_supplies"),
+                Schema.Literal("parking_lots_garages"),
+                Schema.Literal("passenger_railways"),
+                Schema.Literal("pawn_shops"),
+                Schema.Literal("pet_shops_pet_food_and_supplies"),
+                Schema.Literal("petroleum_and_petroleum_products"),
+                Schema.Literal("photo_developing"),
+                Schema.Literal(
+                  "photographic_photocopy_microfilm_equipment_and_supplies",
+                ),
+                Schema.Literal("photographic_studios"),
+                Schema.Literal("picture_video_production"),
+                Schema.Literal("piece_goods_notions_and_other_dry_goods"),
+                Schema.Literal("plumbing_heating_equipment_and_supplies"),
+                Schema.Literal("political_organizations"),
+                Schema.Literal("postal_services_government_only"),
+                Schema.Literal(
+                  "precious_stones_and_metals_watches_and_jewelry",
+                ),
+                Schema.Literal("professional_services"),
+                Schema.Literal("public_warehousing_and_storage"),
+                Schema.Literal("quick_copy_repro_and_blueprint"),
+                Schema.Literal("railroads"),
+                Schema.Literal("real_estate_agents_and_managers_rentals"),
+                Schema.Literal("record_stores"),
+                Schema.Literal("recreational_vehicle_rentals"),
+                Schema.Literal("religious_goods_stores"),
+                Schema.Literal("religious_organizations"),
+                Schema.Literal("roofing_siding_sheet_metal"),
+                Schema.Literal("secretarial_support_services"),
+                Schema.Literal("security_brokers_dealers"),
+                Schema.Literal("service_stations"),
+                Schema.Literal(
+                  "sewing_needlework_fabric_and_piece_goods_stores",
+                ),
+                Schema.Literal("shoe_repair_hat_cleaning"),
+                Schema.Literal("shoe_stores"),
+                Schema.Literal("small_appliance_repair"),
+                Schema.Literal("snowmobile_dealers"),
+                Schema.Literal("special_trade_services"),
+                Schema.Literal("specialty_cleaning"),
+                Schema.Literal("sporting_goods_stores"),
+                Schema.Literal("sporting_recreation_camps"),
+                Schema.Literal("sports_and_riding_apparel_stores"),
+                Schema.Literal("sports_clubs_fields"),
+                Schema.Literal("stamp_and_coin_stores"),
+                Schema.Literal(
+                  "stationary_office_supplies_printing_and_writing_paper",
+                ),
+                Schema.Literal(
+                  "stationery_stores_office_and_school_supply_stores",
+                ),
+                Schema.Literal("swimming_pools_sales"),
+                Schema.Literal("t_ui_travel_germany"),
+                Schema.Literal("tailors_alterations"),
+                Schema.Literal("tax_payments_government_agencies"),
+                Schema.Literal("tax_preparation_services"),
+                Schema.Literal("taxicabs_limousines"),
+                Schema.Literal(
+                  "telecommunication_equipment_and_telephone_sales",
+                ),
+                Schema.Literal("telecommunication_services"),
+                Schema.Literal("telegraph_services"),
+                Schema.Literal("tent_and_awning_shops"),
+                Schema.Literal("testing_laboratories"),
+                Schema.Literal("theatrical_ticket_agencies"),
+                Schema.Literal("timeshares"),
+                Schema.Literal("tire_retreading_and_repair"),
+                Schema.Literal("tolls_bridge_fees"),
+                Schema.Literal("tourist_attractions_and_exhibits"),
+                Schema.Literal("towing_services"),
+                Schema.Literal("trailer_parks_campgrounds"),
+                Schema.Literal("transportation_services"),
+                Schema.Literal("travel_agencies_tour_operators"),
+                Schema.Literal("truck_stop_iteration"),
+                Schema.Literal("truck_utility_trailer_rentals"),
+                Schema.Literal("typesetting_plate_making_and_related_services"),
+                Schema.Literal("typewriter_stores"),
+                Schema.Literal(
+                  "u_s_federal_government_agencies_or_departments",
+                ),
+                Schema.Literal("uniforms_commercial_clothing"),
+                Schema.Literal("used_merchandise_and_secondhand_stores"),
+                Schema.Literal("utilities"),
+                Schema.Literal("variety_stores"),
+                Schema.Literal("veterinary_services"),
+                Schema.Literal("video_amusement_game_supplies"),
+                Schema.Literal("video_game_arcades"),
+                Schema.Literal("video_tape_rental_stores"),
+                Schema.Literal("vocational_trade_schools"),
+                Schema.Literal("watch_jewelry_repair"),
+                Schema.Literal("welding_repair"),
+                Schema.Literal("wholesale_clubs"),
+                Schema.Literal("wig_and_toupee_stores"),
+                Schema.Literal("wires_money_orders"),
+                Schema.Literal("womens_accessory_and_specialty_shops"),
+                Schema.Literal("womens_ready_to_wear_stores"),
+                Schema.Literal("wrecking_and_salvage_yards"),
+              ]),
+            ),
+          ),
+          blocked_merchant_countries: Schema.optionalKey(
+            Schema.Array(Schema.String.check(Schema.isMaxCodePoints(5000))),
+          ),
+          spending_limits: Schema.optionalKey(
+            Schema.Array(
+              Schema.StructWithRest(
+                Schema.Struct({
+                  amount: Schema.Number.check(Schema.isInt()),
+                  categories: Schema.optionalKey(
+                    Schema.Array(
+                      Schema.Union([
+                        Schema.Literal("ac_refrigeration_repair"),
+                        Schema.Literal("accounting_bookkeeping_services"),
+                        Schema.Literal("advertising_services"),
+                        Schema.Literal("agricultural_cooperative"),
+                        Schema.Literal("airlines_air_carriers"),
+                        Schema.Literal("airports_flying_fields"),
+                        Schema.Literal("ambulance_services"),
+                        Schema.Literal("amusement_parks_carnivals"),
+                        Schema.Literal("antique_reproductions"),
+                        Schema.Literal("antique_shops"),
+                        Schema.Literal("aquariums"),
+                        Schema.Literal("architectural_surveying_services"),
+                        Schema.Literal("art_dealers_and_galleries"),
+                        Schema.Literal("artists_supply_and_craft_shops"),
+                        Schema.Literal("auto_and_home_supply_stores"),
+                        Schema.Literal("auto_body_repair_shops"),
+                        Schema.Literal("auto_paint_shops"),
+                        Schema.Literal("auto_service_shops"),
+                        Schema.Literal("automated_cash_disburse"),
+                        Schema.Literal("automated_fuel_dispensers"),
+                        Schema.Literal("automobile_associations"),
+                        Schema.Literal(
+                          "automotive_parts_and_accessories_stores",
+                        ),
+                        Schema.Literal("automotive_tire_stores"),
+                        Schema.Literal("bail_and_bond_payments"),
+                        Schema.Literal("bakeries"),
+                        Schema.Literal("bands_orchestras"),
+                        Schema.Literal("barber_and_beauty_shops"),
+                        Schema.Literal("betting_casino_gambling"),
+                        Schema.Literal("bicycle_shops"),
+                        Schema.Literal("billiard_pool_establishments"),
+                        Schema.Literal("boat_dealers"),
+                        Schema.Literal("boat_rentals_and_leases"),
+                        Schema.Literal("book_stores"),
+                        Schema.Literal("books_periodicals_and_newspapers"),
+                        Schema.Literal("bowling_alleys"),
+                        Schema.Literal("bus_lines"),
+                        Schema.Literal("business_secretarial_schools"),
+                        Schema.Literal("buying_shopping_services"),
+                        Schema.Literal(
+                          "cable_satellite_and_other_pay_television_and_radio",
+                        ),
+                        Schema.Literal("camera_and_photographic_supply_stores"),
+                        Schema.Literal("candy_nut_and_confectionery_stores"),
+                        Schema.Literal("car_and_truck_dealers_new_used"),
+                        Schema.Literal("car_and_truck_dealers_used_only"),
+                        Schema.Literal("car_rental_agencies"),
+                        Schema.Literal("car_washes"),
+                        Schema.Literal("carpentry_services"),
+                        Schema.Literal("carpet_upholstery_cleaning"),
+                        Schema.Literal("caterers"),
+                        Schema.Literal(
+                          "charitable_and_social_service_organizations_fundraising",
+                        ),
+                        Schema.Literal("chemicals_and_allied_products"),
+                        Schema.Literal("child_care_services"),
+                        Schema.Literal("childrens_and_infants_wear_stores"),
+                        Schema.Literal("chiropodists_podiatrists"),
+                        Schema.Literal("chiropractors"),
+                        Schema.Literal("cigar_stores_and_stands"),
+                        Schema.Literal("civic_social_fraternal_associations"),
+                        Schema.Literal("cleaning_and_maintenance"),
+                        Schema.Literal("clothing_rental"),
+                        Schema.Literal("colleges_universities"),
+                        Schema.Literal("commercial_equipment"),
+                        Schema.Literal("commercial_footwear"),
+                        Schema.Literal(
+                          "commercial_photography_art_and_graphics",
+                        ),
+                        Schema.Literal("commuter_transport_and_ferries"),
+                        Schema.Literal("computer_network_services"),
+                        Schema.Literal("computer_programming"),
+                        Schema.Literal("computer_repair"),
+                        Schema.Literal("computer_software_stores"),
+                        Schema.Literal("computers_peripherals_and_software"),
+                        Schema.Literal("concrete_work_services"),
+                        Schema.Literal("construction_materials"),
+                        Schema.Literal("consulting_public_relations"),
+                        Schema.Literal("correspondence_schools"),
+                        Schema.Literal("cosmetic_stores"),
+                        Schema.Literal("counseling_services"),
+                        Schema.Literal("country_clubs"),
+                        Schema.Literal("courier_services"),
+                        Schema.Literal("court_costs"),
+                        Schema.Literal("credit_reporting_agencies"),
+                        Schema.Literal("cruise_lines"),
+                        Schema.Literal("dairy_products_stores"),
+                        Schema.Literal("dance_hall_studios_schools"),
+                        Schema.Literal("dating_escort_services"),
+                        Schema.Literal("dentists_orthodontists"),
+                        Schema.Literal("department_stores"),
+                        Schema.Literal("detective_agencies"),
+                        Schema.Literal("digital_goods_applications"),
+                        Schema.Literal("digital_goods_games"),
+                        Schema.Literal("digital_goods_large_volume"),
+                        Schema.Literal("digital_goods_media"),
+                        Schema.Literal("direct_marketing_catalog_merchant"),
+                        Schema.Literal(
+                          "direct_marketing_combination_catalog_and_retail_merchant",
+                        ),
+                        Schema.Literal(
+                          "direct_marketing_inbound_telemarketing",
+                        ),
+                        Schema.Literal("direct_marketing_insurance_services"),
+                        Schema.Literal("direct_marketing_other"),
+                        Schema.Literal(
+                          "direct_marketing_outbound_telemarketing",
+                        ),
+                        Schema.Literal("direct_marketing_subscription"),
+                        Schema.Literal("direct_marketing_travel"),
+                        Schema.Literal("discount_stores"),
+                        Schema.Literal("doctors"),
+                        Schema.Literal("door_to_door_sales"),
+                        Schema.Literal(
+                          "drapery_window_covering_and_upholstery_stores",
+                        ),
+                        Schema.Literal("drinking_places"),
+                        Schema.Literal("drug_stores_and_pharmacies"),
+                        Schema.Literal(
+                          "drugs_drug_proprietaries_and_druggist_sundries",
+                        ),
+                        Schema.Literal("dry_cleaners"),
+                        Schema.Literal("durable_goods"),
+                        Schema.Literal("duty_free_stores"),
+                        Schema.Literal("eating_places_restaurants"),
+                        Schema.Literal("educational_services"),
+                        Schema.Literal("electric_razor_stores"),
+                        Schema.Literal("electric_vehicle_charging"),
+                        Schema.Literal("electrical_parts_and_equipment"),
+                        Schema.Literal("electrical_services"),
+                        Schema.Literal("electronics_repair_shops"),
+                        Schema.Literal("electronics_stores"),
+                        Schema.Literal("elementary_secondary_schools"),
+                        Schema.Literal("emergency_services_gcas_visa_use_only"),
+                        Schema.Literal("employment_temp_agencies"),
+                        Schema.Literal("equipment_rental"),
+                        Schema.Literal("exterminating_services"),
+                        Schema.Literal("family_clothing_stores"),
+                        Schema.Literal("fast_food_restaurants"),
+                        Schema.Literal("financial_institutions"),
+                        Schema.Literal(
+                          "fines_government_administrative_entities",
+                        ),
+                        Schema.Literal(
+                          "fireplace_fireplace_screens_and_accessories_stores",
+                        ),
+                        Schema.Literal("floor_covering_stores"),
+                        Schema.Literal("florists"),
+                        Schema.Literal(
+                          "florists_supplies_nursery_stock_and_flowers",
+                        ),
+                        Schema.Literal("freezer_and_locker_meat_provisioners"),
+                        Schema.Literal("fuel_dealers_non_automotive"),
+                        Schema.Literal("funeral_services_crematories"),
+                        Schema.Literal(
+                          "furniture_home_furnishings_and_equipment_stores_except_appliances",
+                        ),
+                        Schema.Literal("furniture_repair_refinishing"),
+                        Schema.Literal("furriers_and_fur_shops"),
+                        Schema.Literal("general_services"),
+                        Schema.Literal("gift_card_novelty_and_souvenir_shops"),
+                        Schema.Literal("glass_paint_and_wallpaper_stores"),
+                        Schema.Literal("glassware_crystal_stores"),
+                        Schema.Literal("golf_courses_public"),
+                        Schema.Literal(
+                          "government_licensed_horse_dog_racing_us_region_only",
+                        ),
+                        Schema.Literal(
+                          "government_licensed_online_casions_online_gambling_us_region_only",
+                        ),
+                        Schema.Literal(
+                          "government_owned_lotteries_non_us_region",
+                        ),
+                        Schema.Literal(
+                          "government_owned_lotteries_us_region_only",
+                        ),
+                        Schema.Literal("government_services"),
+                        Schema.Literal("grocery_stores_supermarkets"),
+                        Schema.Literal("hardware_equipment_and_supplies"),
+                        Schema.Literal("hardware_stores"),
+                        Schema.Literal("health_and_beauty_spas"),
+                        Schema.Literal("hearing_aids_sales_and_supplies"),
+                        Schema.Literal("heating_plumbing_a_c"),
+                        Schema.Literal("hobby_toy_and_game_shops"),
+                        Schema.Literal("home_supply_warehouse_stores"),
+                        Schema.Literal("hospitals"),
+                        Schema.Literal("hotels_motels_and_resorts"),
+                        Schema.Literal("household_appliance_stores"),
+                        Schema.Literal("industrial_supplies"),
+                        Schema.Literal("information_retrieval_services"),
+                        Schema.Literal("insurance_default"),
+                        Schema.Literal("insurance_underwriting_premiums"),
+                        Schema.Literal("intra_company_purchases"),
+                        Schema.Literal(
+                          "jewelry_stores_watches_clocks_and_silverware_stores",
+                        ),
+                        Schema.Literal("landscaping_services"),
+                        Schema.Literal("laundries"),
+                        Schema.Literal("laundry_cleaning_services"),
+                        Schema.Literal("legal_services_attorneys"),
+                        Schema.Literal("luggage_and_leather_goods_stores"),
+                        Schema.Literal("lumber_building_materials_stores"),
+                        Schema.Literal("manual_cash_disburse"),
+                        Schema.Literal("marinas_service_and_supplies"),
+                        Schema.Literal("marketplaces"),
+                        Schema.Literal("masonry_stonework_and_plaster"),
+                        Schema.Literal("massage_parlors"),
+                        Schema.Literal("medical_and_dental_labs"),
+                        Schema.Literal(
+                          "medical_dental_ophthalmic_and_hospital_equipment_and_supplies",
+                        ),
+                        Schema.Literal("medical_services"),
+                        Schema.Literal("membership_organizations"),
+                        Schema.Literal(
+                          "mens_and_boys_clothing_and_accessories_stores",
+                        ),
+                        Schema.Literal("mens_womens_clothing_stores"),
+                        Schema.Literal("metal_service_centers"),
+                        Schema.Literal("miscellaneous"),
+                        Schema.Literal(
+                          "miscellaneous_apparel_and_accessory_shops",
+                        ),
+                        Schema.Literal("miscellaneous_auto_dealers"),
+                        Schema.Literal("miscellaneous_business_services"),
+                        Schema.Literal("miscellaneous_food_stores"),
+                        Schema.Literal("miscellaneous_general_merchandise"),
+                        Schema.Literal("miscellaneous_general_services"),
+                        Schema.Literal(
+                          "miscellaneous_home_furnishing_specialty_stores",
+                        ),
+                        Schema.Literal("miscellaneous_publishing_and_printing"),
+                        Schema.Literal("miscellaneous_recreation_services"),
+                        Schema.Literal("miscellaneous_repair_shops"),
+                        Schema.Literal("miscellaneous_specialty_retail"),
+                        Schema.Literal("mobile_home_dealers"),
+                        Schema.Literal("motion_picture_theaters"),
+                        Schema.Literal("motor_freight_carriers_and_trucking"),
+                        Schema.Literal("motor_homes_dealers"),
+                        Schema.Literal("motor_vehicle_supplies_and_new_parts"),
+                        Schema.Literal("motorcycle_shops_and_dealers"),
+                        Schema.Literal("motorcycle_shops_dealers"),
+                        Schema.Literal(
+                          "music_stores_musical_instruments_pianos_and_sheet_music",
+                        ),
+                        Schema.Literal("news_dealers_and_newsstands"),
+                        Schema.Literal("non_fi_money_orders"),
+                        Schema.Literal(
+                          "non_fi_stored_value_card_purchase_load",
+                        ),
+                        Schema.Literal("nondurable_goods"),
+                        Schema.Literal(
+                          "nurseries_lawn_and_garden_supply_stores",
+                        ),
+                        Schema.Literal("nursing_personal_care"),
+                        Schema.Literal("office_and_commercial_furniture"),
+                        Schema.Literal("opticians_eyeglasses"),
+                        Schema.Literal("optometrists_ophthalmologist"),
+                        Schema.Literal("orthopedic_goods_prosthetic_devices"),
+                        Schema.Literal("osteopaths"),
+                        Schema.Literal("package_stores_beer_wine_and_liquor"),
+                        Schema.Literal("paints_varnishes_and_supplies"),
+                        Schema.Literal("parking_lots_garages"),
+                        Schema.Literal("passenger_railways"),
+                        Schema.Literal("pawn_shops"),
+                        Schema.Literal("pet_shops_pet_food_and_supplies"),
+                        Schema.Literal("petroleum_and_petroleum_products"),
+                        Schema.Literal("photo_developing"),
+                        Schema.Literal(
+                          "photographic_photocopy_microfilm_equipment_and_supplies",
+                        ),
+                        Schema.Literal("photographic_studios"),
+                        Schema.Literal("picture_video_production"),
+                        Schema.Literal(
+                          "piece_goods_notions_and_other_dry_goods",
+                        ),
+                        Schema.Literal(
+                          "plumbing_heating_equipment_and_supplies",
+                        ),
+                        Schema.Literal("political_organizations"),
+                        Schema.Literal("postal_services_government_only"),
+                        Schema.Literal(
+                          "precious_stones_and_metals_watches_and_jewelry",
+                        ),
+                        Schema.Literal("professional_services"),
+                        Schema.Literal("public_warehousing_and_storage"),
+                        Schema.Literal("quick_copy_repro_and_blueprint"),
+                        Schema.Literal("railroads"),
+                        Schema.Literal(
+                          "real_estate_agents_and_managers_rentals",
+                        ),
+                        Schema.Literal("record_stores"),
+                        Schema.Literal("recreational_vehicle_rentals"),
+                        Schema.Literal("religious_goods_stores"),
+                        Schema.Literal("religious_organizations"),
+                        Schema.Literal("roofing_siding_sheet_metal"),
+                        Schema.Literal("secretarial_support_services"),
+                        Schema.Literal("security_brokers_dealers"),
+                        Schema.Literal("service_stations"),
+                        Schema.Literal(
+                          "sewing_needlework_fabric_and_piece_goods_stores",
+                        ),
+                        Schema.Literal("shoe_repair_hat_cleaning"),
+                        Schema.Literal("shoe_stores"),
+                        Schema.Literal("small_appliance_repair"),
+                        Schema.Literal("snowmobile_dealers"),
+                        Schema.Literal("special_trade_services"),
+                        Schema.Literal("specialty_cleaning"),
+                        Schema.Literal("sporting_goods_stores"),
+                        Schema.Literal("sporting_recreation_camps"),
+                        Schema.Literal("sports_and_riding_apparel_stores"),
+                        Schema.Literal("sports_clubs_fields"),
+                        Schema.Literal("stamp_and_coin_stores"),
+                        Schema.Literal(
+                          "stationary_office_supplies_printing_and_writing_paper",
+                        ),
+                        Schema.Literal(
+                          "stationery_stores_office_and_school_supply_stores",
+                        ),
+                        Schema.Literal("swimming_pools_sales"),
+                        Schema.Literal("t_ui_travel_germany"),
+                        Schema.Literal("tailors_alterations"),
+                        Schema.Literal("tax_payments_government_agencies"),
+                        Schema.Literal("tax_preparation_services"),
+                        Schema.Literal("taxicabs_limousines"),
+                        Schema.Literal(
+                          "telecommunication_equipment_and_telephone_sales",
+                        ),
+                        Schema.Literal("telecommunication_services"),
+                        Schema.Literal("telegraph_services"),
+                        Schema.Literal("tent_and_awning_shops"),
+                        Schema.Literal("testing_laboratories"),
+                        Schema.Literal("theatrical_ticket_agencies"),
+                        Schema.Literal("timeshares"),
+                        Schema.Literal("tire_retreading_and_repair"),
+                        Schema.Literal("tolls_bridge_fees"),
+                        Schema.Literal("tourist_attractions_and_exhibits"),
+                        Schema.Literal("towing_services"),
+                        Schema.Literal("trailer_parks_campgrounds"),
+                        Schema.Literal("transportation_services"),
+                        Schema.Literal("travel_agencies_tour_operators"),
+                        Schema.Literal("truck_stop_iteration"),
+                        Schema.Literal("truck_utility_trailer_rentals"),
+                        Schema.Literal(
+                          "typesetting_plate_making_and_related_services",
+                        ),
+                        Schema.Literal("typewriter_stores"),
+                        Schema.Literal(
+                          "u_s_federal_government_agencies_or_departments",
+                        ),
+                        Schema.Literal("uniforms_commercial_clothing"),
+                        Schema.Literal(
+                          "used_merchandise_and_secondhand_stores",
+                        ),
+                        Schema.Literal("utilities"),
+                        Schema.Literal("variety_stores"),
+                        Schema.Literal("veterinary_services"),
+                        Schema.Literal("video_amusement_game_supplies"),
+                        Schema.Literal("video_game_arcades"),
+                        Schema.Literal("video_tape_rental_stores"),
+                        Schema.Literal("vocational_trade_schools"),
+                        Schema.Literal("watch_jewelry_repair"),
+                        Schema.Literal("welding_repair"),
+                        Schema.Literal("wholesale_clubs"),
+                        Schema.Literal("wig_and_toupee_stores"),
+                        Schema.Literal("wires_money_orders"),
+                        Schema.Literal("womens_accessory_and_specialty_shops"),
+                        Schema.Literal("womens_ready_to_wear_stores"),
+                        Schema.Literal("wrecking_and_salvage_yards"),
+                      ]),
+                    ),
+                  ),
+                  interval: Schema.Union([
+                    Schema.Literal("all_time"),
+                    Schema.Literal("daily"),
+                    Schema.Literal("monthly"),
+                    Schema.Literal("per_authorization"),
+                    Schema.Literal("weekly"),
+                    Schema.Literal("yearly"),
+                  ]),
+                }),
+                [
+                  Schema.Record(
+                    Schema.String,
+                    Schema.Json.annotate({ expected: "JSON value" }),
+                  ),
+                ],
+              ).annotate({ title: "spending_limits_param" }),
+            ),
+          ),
+        }),
+        [
+          Schema.Record(
+            Schema.String,
+            Schema.Json.annotate({ expected: "JSON value" }),
+          ),
+        ],
+      ).annotate({
+        title: "authorization_controls_param",
+        description:
+          "Rules that control spending for this card. Refer to our [documentation](https://docs.stripe.com/issuing/controls/spending-controls) for more details.",
+      }),
+    ),
+    status: Schema.optionalKey(
+      Schema.Union([
+        Schema.Literal("active"),
+        Schema.Literal("canceled"),
+        Schema.Literal("inactive"),
+      ]).annotate({
+        description:
+          "Dictates whether authorizations can be approved on this card. May be blocked from activating cards depending on past-due Cardholder requirements. Defaults to `inactive`. If this card is being canceled because it was lost or stolen, this information should be provided as `cancellation_reason`.",
+      }),
+    ),
+    card: Schema.String.check(Schema.isMaxCodePoints(5000)),
+  }),
+);
+export type PostIssuingCardsCardInput = typeof PostIssuingCardsCardInput.Type;
+export const GetIssuingCardsOutput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.StructWithRest(
+    Schema.Struct({
+      data: Schema.Array(Stripeissuing_card),
+      has_more: Schema.Boolean.annotate({
+        description:
+          "True if this list has another page of items after this one that can be fetched.",
+      }),
+      object: Schema.Literal("list").annotate({
+        description:
+          "String representing the object's type. Objects of the same type share the same value. Always has the value `list`.",
+      }),
+      url: Schema.String.annotate({
+        description: "The URL where this list can be accessed.",
+      }).check(Schema.isMaxCodePoints(5000), schemaPattern_19),
     }),
-  ),
-  status: Schema.optionalKey(
-    Schema.Literals(["active", "canceled", "inactive"]).annotate({
-      description:
-        "Dictates whether authorizations can be approved on this card. May be blocked from activating cards depending on past-due Cardholder requirements. Defaults to `inactive`. If this card is being canceled because it was lost or stolen, this information should be provided as `cancellation_reason`.",
-    }),
-  ),
-  card: Schema.String.check(
-    Schema.isMaxCodePoints(5000).annotate({
-      expected: "a string with at most 5000 code points",
-    }),
-  ),
-});
-export const PostIssuingCardsCardOutput = Stripeissuing_card;
-export const PostIssuingCardsCardError = Stripeerror;
+    [
+      Schema.Record(
+        Schema.String,
+        Schema.Json.annotate({ expected: "JSON value" }),
+      ),
+    ],
+  ).annotate({ title: "IssuingCardList", description: "" }),
+);
+export type GetIssuingCardsOutput = typeof GetIssuingCardsOutput.Type;
+export const PostIssuingCardsOutput = /* @__PURE__ */ initializeSchema(
+  () => Stripeissuing_card,
+);
+export type PostIssuingCardsOutput = typeof PostIssuingCardsOutput.Type;
+export const GetIssuingCardsCardOutput = PostIssuingCardsOutput;
+export type GetIssuingCardsCardOutput = typeof GetIssuingCardsCardOutput.Type;
+export const PostIssuingCardsCardOutput = PostIssuingCardsOutput;
+export type PostIssuingCardsCardOutput = typeof PostIssuingCardsCardOutput.Type;
+export const GetIssuingCardsError = /* @__PURE__ */ initializeSchema(
+  () => Stripeerror,
+);
+export type GetIssuingCardsError = typeof GetIssuingCardsError.Type;
+export const PostIssuingCardsError = GetIssuingCardsError;
+export type PostIssuingCardsError = typeof PostIssuingCardsError.Type;
+export const GetIssuingCardsCardError = GetIssuingCardsError;
+export type GetIssuingCardsCardError = typeof GetIssuingCardsCardError.Type;
+export const PostIssuingCardsCardError = GetIssuingCardsError;
+export type PostIssuingCardsCardError = typeof PostIssuingCardsCardError.Type;
+
 /**
  * The GetIssuingCardsOperation value selects the schemas
  * that validate requests and decode responses for this API version.
@@ -4555,7 +2816,7 @@ export const PostIssuingCardsCardOperation: StripeOperation & {
  * The makeIssuingCardsClient Effect obtains the application's StripeClient service.
  * Its result exposes functions with the contracts fixed by this specification.
  */
-export const makeIssuingCardsClient = Effect.gen(function* () {
+export const makeIssuingCardsClient = /* @__PURE__ */ Effect.gen(function* () {
   const client = yield* StripeClient;
   /**
    * The GetIssuingCards function validates its request before it invokes Stripe.

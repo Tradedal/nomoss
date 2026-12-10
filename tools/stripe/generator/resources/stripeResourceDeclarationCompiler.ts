@@ -9,9 +9,9 @@ import {
   String as Str,
 } from "effect";
 import { Project } from "ts-morph";
-import { ResourceDeclarations } from "../../codegen/resourceDeclarations.js";
-import { ResourceCatalog } from "../../codegen/resourceSchemas.js";
-import type { TypeScriptModuleSource } from "../../typeScriptModulePublisher.js";
+import { ResourceDeclarations } from "../../../codegen/resourceDeclarations.js";
+import { ResourceCatalog } from "../../../codegen/resourceSchemas.js";
+import type { TypeScriptModuleSource } from "../../../codegen/typeScriptModulePublisher.js";
 import { StripeResourceBindingsEmitter } from "./stripeResourceBindingsEmitter.js";
 
 /**
@@ -22,7 +22,7 @@ import { StripeResourceBindingsEmitter } from "./stripeResourceBindingsEmitter.j
  * Provider clients and output projections remain in the candidate modules.
  */
 export class StripeResourceDeclarationCompiler extends Context.Service<StripeResourceDeclarationCompiler>()(
-  "nomoss/tools/stripe/generator/stripeResourceDeclarationCompiler",
+  "nomoss/tools/stripe/generator/resources/stripeResourceDeclarationCompiler",
   {
     make: Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;

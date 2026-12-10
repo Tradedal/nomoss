@@ -1,7 +1,5 @@
-// This schema module comes from the selected resource contracts. Do not edit.
-
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's compiled regular expressions.
-import { Effect, Schema } from "effect";
+// biome-ignore-all lint/complexity/useRegexLiterals: Preserve the provider pattern source and flags.
+import { Effect, Function as Fn, Schema } from "effect";
 import { StripeClient } from "../stripeClient.js";
 import type { StripeOperation } from "../stripeClientModel.js";
 import { stripeApiBaseUrl, stripeApiVersion } from "./configuration.js";
@@ -31,111 +29,98 @@ import {
   Stripev2_error_unsupported_operation_with_managed_financial_account,
 } from "./models/v2Errors.js";
 
-export type GetV2MoneyManagementFinancialAddressesInput = {
-  readonly financial_account?: string;
-  readonly limit?: number;
-  readonly page?: string;
-};
-export type GetV2MoneyManagementFinancialAddressesOutput = {
-  readonly data: ReadonlyArray<Stripev2_money_management_financial_address>;
-  readonly next_page_url: string | null;
-  readonly previous_page_url: string | null;
-} & { readonly [x: string]: Schema.Json };
-export type GetV2MoneyManagementFinancialAddressesError =
-  | Stripev2_error_financial_address_invalid_page_token
-  | Stripev2_error;
-export type PostV2MoneyManagementFinancialAddressesInput = {
-  readonly bank_account?: {
-    readonly country?: string;
-    readonly currency: "eur" | "gbp" | "usd";
-  } & { readonly [x: string]: Schema.Json };
-  readonly financial_account: string;
-  readonly type: "bank_account";
-};
-export type PostV2MoneyManagementFinancialAddressesOutput =
-  Stripev2_money_management_financial_address;
-export type PostV2MoneyManagementFinancialAddressesError =
-  | Stripev2_error_financial_account_balance_does_not_support_currency
-  | Stripev2_error_financial_account_capability_not_enabled
-  | Stripev2_error_financial_account_capability_restricted
-  | Stripev2_error_financial_account_feature_restricted
-  | Stripev2_error_financial_account_not_in_open_status
-  | Stripev2_error_financial_account_operation_unsupported_for_property
-  | Stripev2_error_financial_account_operation_unsupported_for_type
-  | Stripev2_error_financial_account_unsupported_currency
-  | Stripev2_error_financial_account_unsupported_type
-  | Stripev2_error_financial_address_account_unsupported_configuration
-  | Stripev2_error_financial_address_type_and_settlement_currency_pair_unsupported
-  | Stripev2_error_financial_addresses_creation_limit_exceeded
-  | Stripev2_error_idempotency_error
-  | Stripev2_error_not_found
-  | Stripev2_error_storer_capability_missing
-  | Stripev2_error_storer_capability_not_active
-  | Stripev2_error_unsupported_country_for_bank_account_financial_address
-  | Stripev2_error_unsupported_crypto_wallet_settlement_currency
-  | Stripev2_error_unsupported_currency
-  | Stripev2_error_unsupported_operation_with_managed_financial_account
-  | Stripev2_error;
-export type GetV2MoneyManagementFinancialAddressesIdInput = {
-  readonly id: string;
-};
-export type GetV2MoneyManagementFinancialAddressesIdOutput =
-  Stripev2_money_management_financial_address;
-export type GetV2MoneyManagementFinancialAddressesIdError =
-  | Stripev2_error_not_found
-  | Stripev2_error;
-
-export const GetV2MoneyManagementFinancialAddressesInput = Schema.Struct({
-  financial_account: Schema.optionalKey(Schema.String),
-  limit: Schema.optionalKey(Schema.Int),
-  page: Schema.optionalKey(Schema.String),
-});
-export const GetV2MoneyManagementFinancialAddressesOutput =
-  Schema.StructWithRest(
+const initializeSchema = /* @__PURE__ */ Fn.apply(undefined);
+export const GetV2MoneyManagementFinancialAddressesInput =
+  /* @__PURE__ */ initializeSchema(() =>
     Schema.Struct({
-      data: Schema.Array(Stripev2_money_management_financial_address).annotate({
-        description: "A list of FinancialAddresses.",
-      }),
-      next_page_url: Schema.Union([
-        Schema.String.annotate({
-          description:
-            "URL to fetch the next page of the list. If there are no more pages, the value is null.",
-        }),
-        Schema.Null,
-      ]),
-      previous_page_url: Schema.Union([
-        Schema.String.annotate({
-          description:
-            "URL to fetch the previous page of the list. If there are no previous pages, the value is null.",
-        }),
-        Schema.Null,
-      ]),
+      financial_account: Schema.optionalKey(Schema.String),
+      limit: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+      page: Schema.optionalKey(Schema.String),
     }),
-    [
-      Schema.Record(
-        Schema.String,
-        Schema.Json.annotate({ expected: "JSON value" }),
-      ),
-    ],
   );
-export const GetV2MoneyManagementFinancialAddressesError = Schema.Union(
-  [Stripev2_error_financial_address_invalid_page_token, Stripev2_error],
-  { mode: "oneOf" },
-);
-export const PostV2MoneyManagementFinancialAddressesInput = Schema.Struct({
-  bank_account: Schema.optionalKey(
+export type GetV2MoneyManagementFinancialAddressesInput =
+  typeof GetV2MoneyManagementFinancialAddressesInput.Type;
+export const PostV2MoneyManagementFinancialAddressesInput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      bank_account: Schema.optionalKey(
+        Schema.StructWithRest(
+          Schema.Struct({
+            country: Schema.optionalKey(
+              Schema.String.annotate({
+                description:
+                  "The country for the bank account. Used to select the appropriate rails (e.g. for SEPA).",
+              }),
+            ),
+            currency: Schema.Union([
+              Schema.Literal("eur"),
+              Schema.Literal("gbp"),
+              Schema.Literal("usd"),
+            ]).annotate({
+              description:
+                "The currency of the bank account to provision. Available currencies depend on your account's enabled features and rollout access; `eur` requires the Financial Address Global Payouts EU preview.",
+            }),
+          }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({
+          description:
+            "Properties for creating a bank account FinancialAddress.",
+        }),
+      ),
+      financial_account: Schema.String.annotate({
+        description:
+          "The ID of the FinancialAccount the new FinancialAddress should be associated with.",
+      }),
+      type: Schema.Literal("bank_account").annotate({
+        description:
+          "The type of FinancialAddress to create. Must agree with which branch of financial_address_type_properties is set.",
+      }),
+    }),
+  );
+export type PostV2MoneyManagementFinancialAddressesInput =
+  typeof PostV2MoneyManagementFinancialAddressesInput.Type;
+export const GetV2MoneyManagementFinancialAddressesIdInput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      id: Schema.String,
+    }),
+  );
+export type GetV2MoneyManagementFinancialAddressesIdInput =
+  typeof GetV2MoneyManagementFinancialAddressesIdInput.Type;
+export const GetV2MoneyManagementFinancialAddressesIdError =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Union([Stripev2_error_not_found, Stripev2_error], {
+      mode: "oneOf",
+    }),
+  );
+export type GetV2MoneyManagementFinancialAddressesIdError =
+  typeof GetV2MoneyManagementFinancialAddressesIdError.Type;
+export const GetV2MoneyManagementFinancialAddressesOutput =
+  /* @__PURE__ */ initializeSchema(() =>
     Schema.StructWithRest(
       Schema.Struct({
-        country: Schema.optionalKey(
+        data: Schema.Array(
+          Stripev2_money_management_financial_address,
+        ).annotate({ description: "A list of FinancialAddresses." }),
+        next_page_url: Schema.Union([
           Schema.String.annotate({
             description:
-              "The country for the bank account. Used to select the appropriate rails (e.g. for SEPA).",
+              "URL to fetch the next page of the list. If there are no more pages, the value is null.",
           }),
-        ),
-        currency: Schema.Literals(["eur", "gbp", "usd"]).annotate({
-          description:
-            "The currency of the bank account to provision. Available currencies depend on your account's enabled features and rollout access; `eur` requires the Financial Address Global Payouts EU preview.",
-        }),
+          Schema.Null,
+        ]),
+        previous_page_url: Schema.Union([
+          Schema.String.annotate({
+            description:
+              "URL to fetch the previous page of the list. If there are no previous pages, the value is null.",
+          }),
+          Schema.Null,
+        ]),
       }),
       [
         Schema.Record(
@@ -143,56 +128,65 @@ export const PostV2MoneyManagementFinancialAddressesInput = Schema.Struct({
           Schema.Json.annotate({ expected: "JSON value" }),
         ),
       ],
-    ).annotate({
-      description: "Properties for creating a bank account FinancialAddress.",
-    }),
-  ),
-  financial_account: Schema.String.annotate({
-    description:
-      "The ID of the FinancialAccount the new FinancialAddress should be associated with.",
-  }),
-  type: Schema.Literal("bank_account").annotate({
-    description:
-      "The type of FinancialAddress to create. Must agree with which branch of financial_address_type_properties is set.",
-  }),
-});
+    ),
+  );
+export type GetV2MoneyManagementFinancialAddressesOutput =
+  typeof GetV2MoneyManagementFinancialAddressesOutput.Type;
 export const PostV2MoneyManagementFinancialAddressesOutput =
-  Stripev2_money_management_financial_address;
-export const PostV2MoneyManagementFinancialAddressesError = Schema.Union(
-  [
-    Stripev2_error_financial_account_balance_does_not_support_currency,
-    Stripev2_error_financial_account_capability_not_enabled,
-    Stripev2_error_financial_account_capability_restricted,
-    Stripev2_error_financial_account_feature_restricted,
-    Stripev2_error_financial_account_not_in_open_status,
-    Stripev2_error_financial_account_operation_unsupported_for_property,
-    Stripev2_error_financial_account_operation_unsupported_for_type,
-    Stripev2_error_financial_account_unsupported_currency,
-    Stripev2_error_financial_account_unsupported_type,
-    Stripev2_error_financial_address_account_unsupported_configuration,
-    Stripev2_error_financial_address_type_and_settlement_currency_pair_unsupported,
-    Stripev2_error_financial_addresses_creation_limit_exceeded,
-    Stripev2_error_idempotency_error,
-    Stripev2_error_not_found,
-    Stripev2_error_storer_capability_missing,
-    Stripev2_error_storer_capability_not_active,
-    Stripev2_error_unsupported_country_for_bank_account_financial_address,
-    Stripev2_error_unsupported_crypto_wallet_settlement_currency,
-    Stripev2_error_unsupported_currency,
-    Stripev2_error_unsupported_operation_with_managed_financial_account,
-    Stripev2_error,
-  ],
-  { mode: "oneOf" },
-);
-export const GetV2MoneyManagementFinancialAddressesIdInput = Schema.Struct({
-  id: Schema.String,
-});
+  /* @__PURE__ */ initializeSchema(
+    () => Stripev2_money_management_financial_address,
+  );
+export type PostV2MoneyManagementFinancialAddressesOutput =
+  typeof PostV2MoneyManagementFinancialAddressesOutput.Type;
 export const GetV2MoneyManagementFinancialAddressesIdOutput =
-  Stripev2_money_management_financial_address;
-export const GetV2MoneyManagementFinancialAddressesIdError = Schema.Union(
-  [Stripev2_error_not_found, Stripev2_error],
-  { mode: "oneOf" },
-);
+  PostV2MoneyManagementFinancialAddressesOutput;
+export type GetV2MoneyManagementFinancialAddressesIdOutput =
+  typeof GetV2MoneyManagementFinancialAddressesIdOutput.Type;
+export const GetV2MoneyManagementFinancialAddressesError =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Union(
+      [Stripev2_error_financial_address_invalid_page_token, Stripev2_error],
+      {
+        mode: "oneOf",
+      },
+    ),
+  );
+export type GetV2MoneyManagementFinancialAddressesError =
+  typeof GetV2MoneyManagementFinancialAddressesError.Type;
+export const PostV2MoneyManagementFinancialAddressesError =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Union(
+      [
+        Stripev2_error_financial_account_balance_does_not_support_currency,
+        Stripev2_error_financial_account_capability_not_enabled,
+        Stripev2_error_financial_account_capability_restricted,
+        Stripev2_error_financial_account_feature_restricted,
+        Stripev2_error_financial_account_not_in_open_status,
+        Stripev2_error_financial_account_operation_unsupported_for_property,
+        Stripev2_error_financial_account_operation_unsupported_for_type,
+        Stripev2_error_financial_account_unsupported_currency,
+        Stripev2_error_financial_account_unsupported_type,
+        Stripev2_error_financial_address_account_unsupported_configuration,
+        Stripev2_error_financial_address_type_and_settlement_currency_pair_unsupported,
+        Stripev2_error_financial_addresses_creation_limit_exceeded,
+        Stripev2_error_idempotency_error,
+        Stripev2_error_not_found,
+        Stripev2_error_storer_capability_missing,
+        Stripev2_error_storer_capability_not_active,
+        Stripev2_error_unsupported_country_for_bank_account_financial_address,
+        Stripev2_error_unsupported_crypto_wallet_settlement_currency,
+        Stripev2_error_unsupported_currency,
+        Stripev2_error_unsupported_operation_with_managed_financial_account,
+        Stripev2_error,
+      ],
+      {
+        mode: "oneOf",
+      },
+    ),
+  );
+export type PostV2MoneyManagementFinancialAddressesError =
+  typeof PostV2MoneyManagementFinancialAddressesError.Type;
+
 /**
  * The GetV2MoneyManagementFinancialAddressesOperation value selects the schemas
  * that validate requests and decode responses for this API version.
@@ -260,8 +254,8 @@ export const GetV2MoneyManagementFinancialAddressesIdOperation: StripeOperation 
  * The makeMoneyManagementFinancialAddressesClient Effect obtains the application's StripeClient service.
  * Its result exposes functions with the contracts fixed by this specification.
  */
-export const makeMoneyManagementFinancialAddressesClient = Effect.gen(
-  function* () {
+export const makeMoneyManagementFinancialAddressesClient =
+  /* @__PURE__ */ Effect.gen(function* () {
     const client = yield* StripeClient;
     /**
      * The GetV2MoneyManagementFinancialAddresses function validates its request before it invokes Stripe.
@@ -313,5 +307,4 @@ export const makeMoneyManagementFinancialAddressesClient = Effect.gen(
       PostV2MoneyManagementFinancialAddresses,
       GetV2MoneyManagementFinancialAddressesId,
     };
-  },
-);
+  });

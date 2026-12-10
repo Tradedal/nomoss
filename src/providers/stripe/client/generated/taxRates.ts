@@ -1,462 +1,284 @@
-// This schema module comes from the selected resource contracts. Do not edit.
-
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's compiled regular expressions.
-import { Effect, Schema } from "effect";
+// biome-ignore-all lint/complexity/useRegexLiterals: Preserve the provider pattern source and flags.
+import { Effect, Function as Fn, Schema } from "effect";
 import { StripeClient } from "../stripeClient.js";
 import type { StripeOperation } from "../stripeClientModel.js";
 import { stripeApiBaseUrl, stripeApiVersion } from "./configuration.js";
 import { Stripetax_rate } from "./models/catalog.js";
 import { Stripeerror } from "./models/common.js";
+import { schemaPattern_44 } from "./schemaPatterns.js";
 
-export type GetTaxRatesInput = {
-  readonly active?: boolean;
-  readonly created?:
-    | ({
-        readonly gt?: number;
-        readonly gte?: number;
-        readonly lt?: number;
-        readonly lte?: number;
-      } & { readonly [x: string]: Schema.Json })
-    | number;
-  readonly ending_before?: string;
-  readonly expand?: ReadonlyArray<string>;
-  readonly inclusive?: boolean;
-  readonly limit?: number;
-  readonly starting_after?: string;
-};
-export type GetTaxRatesOutput = {
-  readonly data: ReadonlyArray<Stripetax_rate>;
-  readonly has_more: boolean;
-  readonly object: "list";
-  readonly url: string;
-} & { readonly [x: string]: Schema.Json };
-export type GetTaxRatesError = Stripeerror;
-export type PostTaxRatesInput = {
-  readonly active?: boolean;
-  readonly country?: string;
-  readonly description?: string;
-  readonly display_name: string;
-  readonly expand?: ReadonlyArray<string>;
-  readonly inclusive: boolean;
-  readonly jurisdiction?: string;
-  readonly metadata?: { readonly [x: string]: string };
-  readonly percentage: number;
-  readonly state?: string;
-  readonly tax_type?:
-    | "admissions_tax"
-    | "amusement_tax"
-    | "attendance_tax"
-    | "communications_tax"
-    | "digital_excise_tax"
-    | "entertainment_tax"
-    | "get_fund"
-    | "gross_receipts_tax"
-    | "gst"
-    | "hospitality_tax"
-    | "hst"
-    | "igst"
-    | "jct"
-    | "lease_tax"
-    | "luxury_tax"
-    | "mass_transit_parking_tax"
-    | "nhil"
-    | "parking_tax"
-    | "pst"
-    | "qst"
-    | "resort_tax"
-    | "retail_delivery_fee"
-    | "rst"
-    | "sales_tax"
-    | "service_tax"
-    | "tourism_tax"
-    | "utility_users_tax"
-    | "vat";
-};
-export type PostTaxRatesOutput = Stripetax_rate;
-export type PostTaxRatesError = Stripeerror;
-export type GetTaxRatesTaxRateInput = {
-  readonly expand?: ReadonlyArray<string>;
-  readonly tax_rate: string;
-};
-export type GetTaxRatesTaxRateOutput = Stripetax_rate;
-export type GetTaxRatesTaxRateError = Stripeerror;
-export type PostTaxRatesTaxRateInput = {
-  readonly active?: boolean;
-  readonly country?: string;
-  readonly description?: string;
-  readonly display_name?: string;
-  readonly expand?: ReadonlyArray<string>;
-  readonly jurisdiction?: string;
-  readonly metadata?: { readonly [x: string]: string } | "";
-  readonly state?: string;
-  readonly tax_type?:
-    | "admissions_tax"
-    | "amusement_tax"
-    | "attendance_tax"
-    | "communications_tax"
-    | "digital_excise_tax"
-    | "entertainment_tax"
-    | "get_fund"
-    | "gross_receipts_tax"
-    | "gst"
-    | "hospitality_tax"
-    | "hst"
-    | "igst"
-    | "jct"
-    | "lease_tax"
-    | "luxury_tax"
-    | "mass_transit_parking_tax"
-    | "nhil"
-    | "parking_tax"
-    | "pst"
-    | "qst"
-    | "resort_tax"
-    | "retail_delivery_fee"
-    | "rst"
-    | "sales_tax"
-    | "service_tax"
-    | "tourism_tax"
-    | "utility_users_tax"
-    | "vat";
-  readonly tax_rate: string;
-};
-export type PostTaxRatesTaxRateOutput = Stripetax_rate;
-export type PostTaxRatesTaxRateError = Stripeerror;
-
-export const GetTaxRatesInput = Schema.Struct({
-  active: Schema.optionalKey(Schema.Boolean),
-  created: Schema.optionalKey(
-    Schema.Union([
-      Schema.StructWithRest(
-        Schema.Struct({
-          gt: Schema.optionalKey(Schema.Int),
-          gte: Schema.optionalKey(Schema.Int),
-          lt: Schema.optionalKey(Schema.Int),
-          lte: Schema.optionalKey(Schema.Int),
-        }),
-        [
-          Schema.Record(
-            Schema.String,
-            Schema.Json.annotate({ expected: "JSON value" }),
-          ),
-        ],
-      ).annotate({ title: "range_query_specs" }),
-      Schema.Int,
-    ]),
-  ),
-  ending_before: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  expand: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
-        }),
-      ),
-    ),
-  ),
-  inclusive: Schema.optionalKey(Schema.Boolean),
-  limit: Schema.optionalKey(Schema.Int),
-  starting_after: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-});
-export const GetTaxRatesOutput = Schema.StructWithRest(
+const initializeSchema = /* @__PURE__ */ Fn.apply(undefined);
+export const GetTaxRatesInput = /* @__PURE__ */ initializeSchema(() =>
   Schema.Struct({
-    data: Schema.Array(Stripetax_rate),
-    has_more: Schema.Boolean.annotate({
-      description:
-        "True if this list has another page of items after this one that can be fetched.",
-    }),
-    object: Schema.Literal("list").annotate({
-      description:
-        "String representing the object's type. Objects of the same type share the same value. Always has the value `list`.",
-    }),
-    url: Schema.String.annotate({
-      description: "The URL where this list can be accessed.",
-    })
-      .check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^\\/v1\\/tax_rates", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^\\/v1\\/tax_rates",
-        }),
-      ),
+    active: Schema.optionalKey(Schema.Boolean),
+    created: Schema.optionalKey(
+      Schema.Union([
+        Schema.StructWithRest(
+          Schema.Struct({
+            gt: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+            gte: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+            lt: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+            lte: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+          }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({ title: "range_query_specs" }),
+        Schema.Number.check(Schema.isInt()),
+      ]),
+    ),
+    ending_before: Schema.optionalKey(
+      Schema.String.check(Schema.isMaxCodePoints(5000)),
+    ),
+    expand: Schema.optionalKey(
+      Schema.Array(Schema.String.check(Schema.isMaxCodePoints(5000))),
+    ),
+    inclusive: Schema.optionalKey(Schema.Boolean),
+    limit: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+    starting_after: Schema.optionalKey(
+      Schema.String.check(Schema.isMaxCodePoints(5000)),
+    ),
   }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-).annotate({ title: "TaxRatesList", description: "" });
-export const GetTaxRatesError = Stripeerror;
-export const PostTaxRatesInput = Schema.Struct({
-  active: Schema.optionalKey(
-    Schema.Boolean.annotate({
-      description:
-        "Flag determining whether the tax rate is active or inactive (archived). Inactive tax rates cannot be used with new applications or Checkout Sessions, but will still work for subscriptions and invoices that already have it set.",
-    }),
-  ),
-  country: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).",
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
+);
+export type GetTaxRatesInput = typeof GetTaxRatesInput.Type;
+export const PostTaxRatesInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    active: Schema.optionalKey(
+      Schema.Boolean.annotate({
+        description:
+          "Flag determining whether the tax rate is active or inactive (archived). Inactive tax rates cannot be used with new applications or Checkout Sessions, but will still work for subscriptions and invoices that already have it set.",
       }),
     ),
-  ),
-  description: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "An arbitrary string attached to the tax rate for your internal use only. It will not be visible to your customers.",
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
+    country: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          "Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).",
+      }).check(Schema.isMaxCodePoints(5000)),
     ),
-  ),
-  display_name: Schema.String.annotate({
-    description:
-      "The display name of the tax rate, which will be shown to users.",
-  }).check(
-    Schema.isMaxCodePoints(50).annotate({
-      expected: "a string with at most 50 code points",
-    }),
-  ),
-  expand: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
-        }),
-      ),
-    ).annotate({
-      description: "Specifies which fields in the response should be expanded.",
-    }),
-  ),
-  inclusive: Schema.Boolean.annotate({
-    description: "This specifies if the tax rate is inclusive or exclusive.",
-  }),
-  jurisdiction: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "The jurisdiction for the tax rate. You can use this label field for tax reporting purposes. It also appears on your customer’s invoice.",
-    }).check(
-      Schema.isMaxCodePoints(50).annotate({
-        expected: "a string with at most 50 code points",
-      }),
+    description: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          "An arbitrary string attached to the tax rate for your internal use only. It will not be visible to your customers.",
+      }).check(Schema.isMaxCodePoints(5000)),
     ),
-  ),
-  metadata: Schema.optionalKey(
-    Schema.Record(Schema.String, Schema.String).annotate({
-      description:
-        "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
-    }),
-  ),
-  percentage: Schema.Number.annotate({
-    description: "This represents the tax rate percent out of 100.",
-  }).check(Schema.isFinite().annotate({ expected: "a finite number" })),
-  state: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        '[ISO 3166-2 subdivision code](https://en.wikipedia.org/wiki/ISO_3166-2), without country prefix. For example, "NY" for New York, United States.',
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  tax_type: Schema.optionalKey(
-    Schema.Literals([
-      "admissions_tax",
-      "amusement_tax",
-      "attendance_tax",
-      "communications_tax",
-      "digital_excise_tax",
-      "entertainment_tax",
-      "get_fund",
-      "gross_receipts_tax",
-      "gst",
-      "hospitality_tax",
-      "hst",
-      "igst",
-      "jct",
-      "lease_tax",
-      "luxury_tax",
-      "mass_transit_parking_tax",
-      "nhil",
-      "parking_tax",
-      "pst",
-      "qst",
-      "resort_tax",
-      "retail_delivery_fee",
-      "rst",
-      "sales_tax",
-      "service_tax",
-      "tourism_tax",
-      "utility_users_tax",
-      "vat",
-    ]).annotate({
-      description: "The high-level tax type, such as `vat` or `sales_tax`.",
-    }),
-  ),
-});
-export const PostTaxRatesOutput = Stripetax_rate;
-export const PostTaxRatesError = Stripeerror;
-export const GetTaxRatesTaxRateInput = Schema.Struct({
-  expand: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
-        }),
-      ),
-    ),
-  ),
-  tax_rate: Schema.String.check(
-    Schema.isMaxCodePoints(5000).annotate({
-      expected: "a string with at most 5000 code points",
-    }),
-  ),
-});
-export const GetTaxRatesTaxRateOutput = Stripetax_rate;
-export const GetTaxRatesTaxRateError = Stripeerror;
-export const PostTaxRatesTaxRateInput = Schema.Struct({
-  active: Schema.optionalKey(
-    Schema.Boolean.annotate({
-      description:
-        "Flag determining whether the tax rate is active or inactive (archived). Inactive tax rates cannot be used with new applications or Checkout Sessions, but will still work for subscriptions and invoices that already have it set.",
-    }),
-  ),
-  country: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).",
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  description: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "An arbitrary string attached to the tax rate for your internal use only. It will not be visible to your customers.",
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  display_name: Schema.optionalKey(
-    Schema.String.annotate({
+    display_name: Schema.String.annotate({
       description:
         "The display name of the tax rate, which will be shown to users.",
-    }).check(
-      Schema.isMaxCodePoints(50).annotate({
-        expected: "a string with at most 50 code points",
+    }).check(Schema.isMaxCodePoints(50)),
+    expand: Schema.optionalKey(
+      Schema.Array(Schema.String.check(Schema.isMaxCodePoints(5000))).annotate({
+        description:
+          "Specifies which fields in the response should be expanded.",
       }),
     ),
-  ),
-  expand: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
-        }),
+    inclusive: Schema.Boolean.annotate({
+      description: "This specifies if the tax rate is inclusive or exclusive.",
+    }),
+    jurisdiction: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          "The jurisdiction for the tax rate. You can use this label field for tax reporting purposes. It also appears on your customer\u2019s invoice.",
+      }).check(Schema.isMaxCodePoints(50)),
+    ),
+    metadata: Schema.optionalKey(
+      Schema.Record(Schema.String, Schema.String).annotate({
+        description:
+          "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
+      }),
+    ),
+    percentage: Schema.Number.annotate({
+      description: "This represents the tax rate percent out of 100.",
+    }).check(Schema.isFinite()),
+    state: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          '[ISO 3166-2 subdivision code](https://en.wikipedia.org/wiki/ISO_3166-2), without country prefix. For example, "NY" for New York, United States.',
+      }).check(Schema.isMaxCodePoints(5000)),
+    ),
+    tax_type: Schema.optionalKey(
+      Schema.Union([
+        Schema.Literal("admissions_tax"),
+        Schema.Literal("amusement_tax"),
+        Schema.Literal("attendance_tax"),
+        Schema.Literal("communications_tax"),
+        Schema.Literal("digital_excise_tax"),
+        Schema.Literal("entertainment_tax"),
+        Schema.Literal("get_fund"),
+        Schema.Literal("gross_receipts_tax"),
+        Schema.Literal("gst"),
+        Schema.Literal("hospitality_tax"),
+        Schema.Literal("hst"),
+        Schema.Literal("igst"),
+        Schema.Literal("jct"),
+        Schema.Literal("lease_tax"),
+        Schema.Literal("luxury_tax"),
+        Schema.Literal("mass_transit_parking_tax"),
+        Schema.Literal("nhil"),
+        Schema.Literal("parking_tax"),
+        Schema.Literal("pst"),
+        Schema.Literal("qst"),
+        Schema.Literal("resort_tax"),
+        Schema.Literal("retail_delivery_fee"),
+        Schema.Literal("rst"),
+        Schema.Literal("sales_tax"),
+        Schema.Literal("service_tax"),
+        Schema.Literal("tourism_tax"),
+        Schema.Literal("utility_users_tax"),
+        Schema.Literal("vat"),
+      ]).annotate({
+        description: "The high-level tax type, such as `vat` or `sales_tax`.",
+      }),
+    ),
+  }),
+);
+export type PostTaxRatesInput = typeof PostTaxRatesInput.Type;
+export const GetTaxRatesTaxRateInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    expand: Schema.optionalKey(
+      Schema.Array(Schema.String.check(Schema.isMaxCodePoints(5000))),
+    ),
+    tax_rate: Schema.String.check(Schema.isMaxCodePoints(5000)),
+  }),
+);
+export type GetTaxRatesTaxRateInput = typeof GetTaxRatesTaxRateInput.Type;
+export const PostTaxRatesTaxRateInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    active: Schema.optionalKey(
+      Schema.Boolean.annotate({
+        description:
+          "Flag determining whether the tax rate is active or inactive (archived). Inactive tax rates cannot be used with new applications or Checkout Sessions, but will still work for subscriptions and invoices that already have it set.",
+      }),
+    ),
+    country: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          "Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).",
+      }).check(Schema.isMaxCodePoints(5000)),
+    ),
+    description: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          "An arbitrary string attached to the tax rate for your internal use only. It will not be visible to your customers.",
+      }).check(Schema.isMaxCodePoints(5000)),
+    ),
+    display_name: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          "The display name of the tax rate, which will be shown to users.",
+      }).check(Schema.isMaxCodePoints(50)),
+    ),
+    expand: Schema.optionalKey(
+      Schema.Array(Schema.String.check(Schema.isMaxCodePoints(5000))).annotate({
+        description:
+          "Specifies which fields in the response should be expanded.",
+      }),
+    ),
+    jurisdiction: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          "The jurisdiction for the tax rate. You can use this label field for tax reporting purposes. It also appears on your customer\u2019s invoice.",
+      }).check(Schema.isMaxCodePoints(50)),
+    ),
+    metadata: Schema.optionalKey(
+      Schema.Union([
+        Schema.Record(Schema.String, Schema.String),
+        Schema.Literal(""),
+      ]).annotate({
+        description:
+          "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
+      }),
+    ),
+    state: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          '[ISO 3166-2 subdivision code](https://en.wikipedia.org/wiki/ISO_3166-2), without country prefix. For example, "NY" for New York, United States.',
+      }).check(Schema.isMaxCodePoints(5000)),
+    ),
+    tax_type: Schema.optionalKey(
+      Schema.Union([
+        Schema.Literal("admissions_tax"),
+        Schema.Literal("amusement_tax"),
+        Schema.Literal("attendance_tax"),
+        Schema.Literal("communications_tax"),
+        Schema.Literal("digital_excise_tax"),
+        Schema.Literal("entertainment_tax"),
+        Schema.Literal("get_fund"),
+        Schema.Literal("gross_receipts_tax"),
+        Schema.Literal("gst"),
+        Schema.Literal("hospitality_tax"),
+        Schema.Literal("hst"),
+        Schema.Literal("igst"),
+        Schema.Literal("jct"),
+        Schema.Literal("lease_tax"),
+        Schema.Literal("luxury_tax"),
+        Schema.Literal("mass_transit_parking_tax"),
+        Schema.Literal("nhil"),
+        Schema.Literal("parking_tax"),
+        Schema.Literal("pst"),
+        Schema.Literal("qst"),
+        Schema.Literal("resort_tax"),
+        Schema.Literal("retail_delivery_fee"),
+        Schema.Literal("rst"),
+        Schema.Literal("sales_tax"),
+        Schema.Literal("service_tax"),
+        Schema.Literal("tourism_tax"),
+        Schema.Literal("utility_users_tax"),
+        Schema.Literal("vat"),
+      ]).annotate({
+        description: "The high-level tax type, such as `vat` or `sales_tax`.",
+      }),
+    ),
+    tax_rate: Schema.String.check(Schema.isMaxCodePoints(5000)),
+  }),
+);
+export type PostTaxRatesTaxRateInput = typeof PostTaxRatesTaxRateInput.Type;
+export const GetTaxRatesOutput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.StructWithRest(
+    Schema.Struct({
+      data: Schema.Array(Stripetax_rate),
+      has_more: Schema.Boolean.annotate({
+        description:
+          "True if this list has another page of items after this one that can be fetched.",
+      }),
+      object: Schema.Literal("list").annotate({
+        description:
+          "String representing the object's type. Objects of the same type share the same value. Always has the value `list`.",
+      }),
+      url: Schema.String.annotate({
+        description: "The URL where this list can be accessed.",
+      }).check(Schema.isMaxCodePoints(5000), schemaPattern_44),
+    }),
+    [
+      Schema.Record(
+        Schema.String,
+        Schema.Json.annotate({ expected: "JSON value" }),
       ),
-    ).annotate({
-      description: "Specifies which fields in the response should be expanded.",
-    }),
-  ),
-  jurisdiction: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "The jurisdiction for the tax rate. You can use this label field for tax reporting purposes. It also appears on your customer’s invoice.",
-    }).check(
-      Schema.isMaxCodePoints(50).annotate({
-        expected: "a string with at most 50 code points",
-      }),
-    ),
-  ),
-  metadata: Schema.optionalKey(
-    Schema.Union([
-      Schema.Record(Schema.String, Schema.String),
-      Schema.Literal(""),
-    ]).annotate({
-      description:
-        "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
-    }),
-  ),
-  state: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        '[ISO 3166-2 subdivision code](https://en.wikipedia.org/wiki/ISO_3166-2), without country prefix. For example, "NY" for New York, United States.',
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  tax_type: Schema.optionalKey(
-    Schema.Literals([
-      "admissions_tax",
-      "amusement_tax",
-      "attendance_tax",
-      "communications_tax",
-      "digital_excise_tax",
-      "entertainment_tax",
-      "get_fund",
-      "gross_receipts_tax",
-      "gst",
-      "hospitality_tax",
-      "hst",
-      "igst",
-      "jct",
-      "lease_tax",
-      "luxury_tax",
-      "mass_transit_parking_tax",
-      "nhil",
-      "parking_tax",
-      "pst",
-      "qst",
-      "resort_tax",
-      "retail_delivery_fee",
-      "rst",
-      "sales_tax",
-      "service_tax",
-      "tourism_tax",
-      "utility_users_tax",
-      "vat",
-    ]).annotate({
-      description: "The high-level tax type, such as `vat` or `sales_tax`.",
-    }),
-  ),
-  tax_rate: Schema.String.check(
-    Schema.isMaxCodePoints(5000).annotate({
-      expected: "a string with at most 5000 code points",
-    }),
-  ),
-});
-export const PostTaxRatesTaxRateOutput = Stripetax_rate;
-export const PostTaxRatesTaxRateError = Stripeerror;
+    ],
+  ).annotate({ title: "TaxRatesList", description: "" }),
+);
+export type GetTaxRatesOutput = typeof GetTaxRatesOutput.Type;
+export const PostTaxRatesOutput = /* @__PURE__ */ initializeSchema(
+  () => Stripetax_rate,
+);
+export type PostTaxRatesOutput = typeof PostTaxRatesOutput.Type;
+export const GetTaxRatesTaxRateOutput = PostTaxRatesOutput;
+export type GetTaxRatesTaxRateOutput = typeof GetTaxRatesTaxRateOutput.Type;
+export const PostTaxRatesTaxRateOutput = PostTaxRatesOutput;
+export type PostTaxRatesTaxRateOutput = typeof PostTaxRatesTaxRateOutput.Type;
+export const GetTaxRatesError = /* @__PURE__ */ initializeSchema(
+  () => Stripeerror,
+);
+export type GetTaxRatesError = typeof GetTaxRatesError.Type;
+export const PostTaxRatesError = GetTaxRatesError;
+export type PostTaxRatesError = typeof PostTaxRatesError.Type;
+export const GetTaxRatesTaxRateError = GetTaxRatesError;
+export type GetTaxRatesTaxRateError = typeof GetTaxRatesTaxRateError.Type;
+export const PostTaxRatesTaxRateError = GetTaxRatesError;
+export type PostTaxRatesTaxRateError = typeof PostTaxRatesTaxRateError.Type;
+
 /**
  * The GetTaxRatesOperation value selects the schemas
  * that validate requests and decode responses for this API version.
@@ -553,7 +375,7 @@ export const PostTaxRatesTaxRateOperation: StripeOperation & {
  * The makeTaxRatesClient Effect obtains the application's StripeClient service.
  * Its result exposes functions with the contracts fixed by this specification.
  */
-export const makeTaxRatesClient = Effect.gen(function* () {
+export const makeTaxRatesClient = /* @__PURE__ */ Effect.gen(function* () {
   const client = yield* StripeClient;
   /**
    * The GetTaxRates function validates its request before it invokes Stripe.

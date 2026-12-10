@@ -8,10 +8,10 @@ import type {
   JsonSchemaResourceSource,
   OpenApiResourceHints,
 } from "../../tools/codegen/resourceSchemas.js";
-import { StripeModuleEmitter } from "../../tools/stripe/generator/stripeModuleEmitter.js";
-import { StripeOperationBindings } from "../../tools/stripe/generator/stripeOperationBindings.js";
-import { StripeResourceInputs } from "../../tools/stripe/generator/stripeResourceInputs.js";
-import { StripeSchemaCompiler } from "../../tools/stripe/generator/stripeSchemaCompiler.js";
+import { StripeModuleEmitter } from "../../tools/stripe/generator/modules/stripeModuleEmitter.js";
+import { StripeResourceInputs } from "../../tools/stripe/generator/resources/stripeResourceInputs.js";
+import { StripeSchemaCompiler } from "../../tools/stripe/generator/schemas/stripeSchemaCompiler.js";
+import { StripeOperationBindings } from "../../tools/stripe/generator/source/stripeOperationBindings.js";
 import { StripeOpenApiDocument } from "../../tools/stripe/model.js";
 import {
   createThing,
@@ -181,7 +181,8 @@ layer(resourceSchemaTestLayer)(
                 Arr.map(localResources, (resource) => resource.catalog),
               );
 
-              const code = yield* compiler.compileSchemas(
+              const schemas = yield* compiler.compileSchemas(
+                resourceClientSource,
                 document,
                 invocations,
                 resources,
@@ -190,7 +191,7 @@ layer(resourceSchemaTestLayer)(
                 resourceClientSource,
                 catalog,
                 invocations,
-                code,
+                schemas,
                 catalog.metadata,
                 resources,
                 localResources,

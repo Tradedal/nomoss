@@ -14,7 +14,7 @@ import {
   ts,
   VariableDeclarationKind,
 } from "ts-morph";
-import type { ResourceOutputCatalog } from "../../codegen/resourceSchemas.js";
+import type { ResourceOutputCatalog } from "../../../codegen/resourceSchemas.js";
 import {
   access,
   call,
@@ -25,8 +25,8 @@ import {
   print,
   property,
   yieldAll,
-} from "../../codegen/typeScriptNodes.js";
-import type { StripeOpenApiInvocation } from "../model.js";
+} from "../../../codegen/typeScriptNodes.js";
+import type { StripeOpenApiInvocation } from "../../model.js";
 
 const factory = ts.factory;
 
@@ -36,7 +36,7 @@ const factory = ts.factory;
  * to read, so observation does not depend on the props desired for creation.
  */
 export class StripeResourceClientEmitter extends Context.Service<StripeResourceClientEmitter>()(
-  "nomoss/tools/stripe/generator/stripeResourceClientEmitter",
+  "nomoss/tools/stripe/generator/resources/stripeResourceClientEmitter",
   {
     make: Effect.sync(() => {
       /**
@@ -487,45 +487,46 @@ export class StripeResourceClientEmitter extends Context.Service<StripeResourceC
           namedImports: ["StripeClient"],
         });
 
-        yield* Effect.forEach(
-          Record.toEntries(
-            Arr.groupBy(
-              [create, read, ...Option.toArray(Option.fromUndefinedOr(update))],
-              (operation) => operation.client,
-            ),
-          ),
-          ([client, operations]) =>
-            Effect.sync(() =>
-              module.addImportDeclaration({
-                moduleSpecifier: `../${client}.js`,
-                namedImports: Arr.dedupe(
-                  Arr.map(
-                    operations,
-                    (operation) => `${operation.name}Operation`,
-                  ),
+        const updates = Option.toArray(Option.fromUndefinedOr(update));
+        const operationsByClient = Arr.groupBy(
+          Arr.appendAll([create, read], updates),
+          (operation) => operation.client,
+        );
+
+        Arr.forEach(
+          Record.toEntries(operationsByClient),
+          ([client, operations]) => {
+            module.addImportDeclaration({
+              moduleSpecifier: `../${client}.js`,
+              namedImports: Arr.dedupe(
+                Arr.map(
+                  operations,
+                  (operation) => `${operation.name}Operation`,
                 ),
-              }),
-            ),
-          { discard: true },
+              ),
+            });
+          },
         );
 
         yield* emitCreate(body, resource, create);
         yield* emitRead(body, resource, read);
 
         yield* Effect.forEach(
-          Option.toArray(Option.fromUndefinedOr(update)),
+          updates,
           (operation) => emitUpdate(body, resource, operation),
           { discard: true },
         );
 
         const api = factory.createObjectLiteralExpression(
-          [
-            factory.createShorthandPropertyAssignment("create"),
-            factory.createShorthandPropertyAssignment("read"),
-            ...Arr.map(Option.toArray(Option.fromUndefinedOr(update)), () =>
+          Arr.appendAll(
+            [
+              factory.createShorthandPropertyAssignment("create"),
+              factory.createShorthandPropertyAssignment("read"),
+            ],
+            Arr.map(updates, () =>
               factory.createShorthandPropertyAssignment("update"),
             ),
-          ],
+          ),
           true,
         );
 

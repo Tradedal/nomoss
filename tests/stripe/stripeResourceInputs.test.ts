@@ -14,8 +14,8 @@ import {
 } from "../../src/providers/stripe/client/generated/resourceOutputs.js";
 import { OperationCatalogs } from "../../tools/codegen/operationCatalogs.js";
 import { ResourceCatalogs } from "../../tools/codegen/resourceCatalogs.js";
-import { StripeAnnotations } from "../../tools/stripe/generator/stripeAnnotations.js";
-import { StripeResourceInputs } from "../../tools/stripe/generator/stripeResourceInputs.js";
+import { StripeResourceInputs } from "../../tools/stripe/generator/resources/stripeResourceInputs.js";
+import { StripeAnnotations } from "../../tools/stripe/generator/schemas/stripeAnnotations.js";
 import {
   resourceCatalogSource,
   resourceInputResolutionTestLayer,

@@ -1,14 +1,14 @@
 import { Context, Effect, Layer } from "effect";
-import type { OpenApiSpecification } from "../../codegen/catalogSchemas.js";
-import { OperationCatalogs } from "../../codegen/operationCatalogs.js";
+import type { OpenApiSpecification } from "../../../codegen/catalogSchemas.js";
+import { OperationCatalogs } from "../../../codegen/operationCatalogs.js";
 import {
   SpecificationSources,
   specificationSourcesLayer,
-} from "../../codegen/specificationSources.js";
+} from "../../../codegen/specificationSources.js";
 import {
   type StripeOpenApiSource,
   StripeOpenApiSourceMismatch,
-} from "../model.js";
+} from "../../model.js";
 
 /**
  * The StripeSourceLoader service accepts only the upstream bytes selected by
@@ -16,7 +16,7 @@ import {
  * the revision for which their expected values were recorded.
  */
 export class StripeSourceLoader extends Context.Service<StripeSourceLoader>()(
-  "nomoss/tools/stripe/generator/stripeSourceLoader",
+  "nomoss/tools/stripe/generator/source/stripeSourceLoader",
   {
     make: Effect.gen(function* () {
       const sources = yield* SpecificationSources;

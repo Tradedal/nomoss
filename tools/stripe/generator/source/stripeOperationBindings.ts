@@ -12,14 +12,17 @@ import {
   Struct,
   Tuple,
 } from "effect";
-import type { OperationCatalog } from "../../codegen/catalogSchemas.js";
-import { OperationCatalogs } from "../../codegen/operationCatalogs.js";
+import type { OperationCatalog } from "../../../codegen/catalogSchemas.js";
+import { OperationCatalogs } from "../../../codegen/operationCatalogs.js";
 import type {
   OpenApiResourceCatalog,
   OpenApiResourceDefinition,
   OpenApiResourcePreparation,
-} from "../../codegen/resourceSchemas.js";
-import { StripeOpenApiInvocation, type StripeOpenApiSource } from "../model.js";
+} from "../../../codegen/resourceSchemas.js";
+import {
+  StripeOpenApiInvocation,
+  type StripeOpenApiSource,
+} from "../../model.js";
 
 interface StripeClientPath {
   readonly name: string;
@@ -33,7 +36,7 @@ interface StripeClientPath {
  * client's execution of its creation operation.
  */
 export class StripeOperationBindings extends Context.Service<StripeOperationBindings>()(
-  "nomoss/tools/stripe/generator/stripeOperationBindings",
+  "nomoss/tools/stripe/generator/source/stripeOperationBindings",
   {
     make: Effect.gen(function* () {
       const catalogs = yield* OperationCatalogs;

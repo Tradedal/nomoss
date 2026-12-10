@@ -1,7 +1,5 @@
-// This schema module comes from the selected resource contracts. Do not edit.
-
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's compiled regular expressions.
-import { Effect, Schema } from "effect";
+// biome-ignore-all lint/complexity/useRegexLiterals: Preserve the provider pattern source and flags.
+import { Effect, Function as Fn, Schema } from "effect";
 import { StripeClient } from "../stripeClient.js";
 import type { StripeOperation } from "../stripeClientModel.js";
 import { stripeApiBaseUrl, stripeApiVersion } from "./configuration.js";
@@ -11,528 +9,239 @@ import {
   Stripeterminal_reader,
 } from "./models/common.js";
 
-export type GetTerminalReadersInput = {
-  readonly device_type?:
-    | "bbpos_chipper2x"
-    | "bbpos_wisepad3"
-    | "bbpos_wisepos_e"
-    | "mobile_phone_reader"
-    | "simulated_stripe_s700"
-    | "simulated_stripe_s710"
-    | "simulated_stripe_t600"
-    | "simulated_verifone_m425"
-    | "simulated_verifone_p630"
-    | "simulated_verifone_ux700"
-    | "simulated_verifone_v660p"
-    | "simulated_wisepos_e"
-    | "stripe_m2"
-    | "stripe_s700"
-    | "stripe_s710"
-    | "stripe_t600"
-    | "verifone_P400"
-    | "verifone_m425"
-    | "verifone_p630"
-    | "verifone_ux700"
-    | "verifone_v660p";
-  readonly ending_before?: string;
-  readonly expand?: ReadonlyArray<string>;
-  readonly limit?: number;
-  readonly location?: string;
-  readonly serial_number?: string;
-  readonly starting_after?: string;
-  readonly status?: "offline" | "online";
-};
-export type GetTerminalReadersOutput = {
-  readonly data: ReadonlyArray<Stripeterminal_reader>;
-  readonly has_more: boolean;
-  readonly object: "list";
-  readonly url: string;
-} & { readonly [x: string]: Schema.Json };
-export type GetTerminalReadersError = Stripeerror;
-export type PostTerminalReadersInput = {
-  readonly expand?: ReadonlyArray<string>;
-  readonly label?: string;
-  readonly location?: string;
-  readonly metadata?: { readonly [x: string]: string } | "";
-  readonly registration_code: string;
-};
-export type PostTerminalReadersOutput = Stripeterminal_reader;
-export type PostTerminalReadersError = Stripeerror;
-export type GetTerminalReadersReaderInput = {
-  readonly expand?: ReadonlyArray<string>;
-  readonly reader: string;
-};
-export type GetTerminalReadersReaderOutput =
-  | Stripeterminal_reader
-  | Stripedeleted_terminal_reader;
-export type GetTerminalReadersReaderError = Stripeerror;
-export type PostTerminalReadersReaderInput = {
-  readonly expand?: ReadonlyArray<string>;
-  readonly label?: string | "";
-  readonly metadata?: { readonly [x: string]: string } | "";
-  readonly reader: string;
-};
-export type PostTerminalReadersReaderOutput =
-  | Stripeterminal_reader
-  | Stripedeleted_terminal_reader;
-export type PostTerminalReadersReaderError = Stripeerror;
-export type DeleteTerminalReadersReaderInput = { readonly reader: string };
-export type DeleteTerminalReadersReaderOutput = Stripedeleted_terminal_reader;
-export type DeleteTerminalReadersReaderError = Stripeerror;
-export type PostTerminalReadersReaderCancelActionInput = {
-  readonly expand?: ReadonlyArray<string>;
-  readonly reader: string;
-};
-export type PostTerminalReadersReaderCancelActionOutput =
-  | Stripeterminal_reader
-  | Stripedeleted_terminal_reader;
-export type PostTerminalReadersReaderCancelActionError = Stripeerror;
-export type PostTerminalReadersReaderCollectInputsInput = {
-  readonly expand?: ReadonlyArray<string>;
-  readonly inputs: ReadonlyArray<
-    {
-      readonly custom_text: {
-        readonly description?: string;
-        readonly skip_button?: string;
-        readonly submit_button?: string;
-        readonly title: string;
-      } & { readonly [x: string]: Schema.Json };
-      readonly required?: boolean;
-      readonly selection?: {
-        readonly choices: ReadonlyArray<
-          {
-            readonly id: string;
-            readonly style?: "primary" | "secondary";
-            readonly text: string;
-          } & { readonly [x: string]: Schema.Json }
-        >;
-      } & { readonly [x: string]: Schema.Json };
-      readonly toggles?: ReadonlyArray<
-        {
-          readonly default_value?: "disabled" | "enabled";
-          readonly description?: string;
-          readonly title?: string;
-        } & { readonly [x: string]: Schema.Json }
-      >;
-      readonly type:
-        | "email"
-        | "numeric"
-        | "phone"
-        | "selection"
-        | "signature"
-        | "text";
-    } & { readonly [x: string]: Schema.Json }
-  >;
-  readonly metadata?: { readonly [x: string]: string };
-  readonly reader: string;
-};
-export type PostTerminalReadersReaderCollectInputsOutput =
-  Stripeterminal_reader;
-export type PostTerminalReadersReaderCollectInputsError = Stripeerror;
-export type PostTerminalReadersReaderCollectPaymentMethodInput = {
-  readonly collect_config?: {
-    readonly allow_redisplay?: "always" | "limited" | "unspecified";
-    readonly enable_customer_cancellation?: boolean;
-    readonly skip_tipping?: boolean;
-    readonly tipping?: { readonly amount_eligible?: number } & {
-      readonly [x: string]: Schema.Json;
-    };
-  } & { readonly [x: string]: Schema.Json };
-  readonly expand?: ReadonlyArray<string>;
-  readonly payment_intent: string;
-  readonly reader: string;
-};
-export type PostTerminalReadersReaderCollectPaymentMethodOutput =
-  Stripeterminal_reader;
-export type PostTerminalReadersReaderCollectPaymentMethodError = Stripeerror;
-export type PostTerminalReadersReaderConfirmPaymentIntentInput = {
-  readonly confirm_config?: { readonly return_url?: string } & {
-    readonly [x: string]: Schema.Json;
-  };
-  readonly expand?: ReadonlyArray<string>;
-  readonly payment_intent: string;
-  readonly reader: string;
-};
-export type PostTerminalReadersReaderConfirmPaymentIntentOutput =
-  Stripeterminal_reader;
-export type PostTerminalReadersReaderConfirmPaymentIntentError = Stripeerror;
-export type PostTerminalReadersReaderProcessPaymentIntentInput = {
-  readonly expand?: ReadonlyArray<string>;
-  readonly payment_intent: string;
-  readonly process_config?: {
-    readonly allow_redisplay?: "always" | "limited" | "unspecified";
-    readonly enable_customer_cancellation?: boolean;
-    readonly return_url?: string;
-    readonly skip_tipping?: boolean;
-    readonly tipping?: { readonly amount_eligible?: number } & {
-      readonly [x: string]: Schema.Json;
-    };
-  } & { readonly [x: string]: Schema.Json };
-  readonly reader: string;
-};
-export type PostTerminalReadersReaderProcessPaymentIntentOutput =
-  Stripeterminal_reader;
-export type PostTerminalReadersReaderProcessPaymentIntentError = Stripeerror;
-export type PostTerminalReadersReaderProcessSetupIntentInput = {
-  readonly allow_redisplay: "always" | "limited" | "unspecified";
-  readonly expand?: ReadonlyArray<string>;
-  readonly process_config?: {
-    readonly enable_customer_cancellation?: boolean;
-  } & { readonly [x: string]: Schema.Json };
-  readonly setup_intent: string;
-  readonly reader: string;
-};
-export type PostTerminalReadersReaderProcessSetupIntentOutput =
-  Stripeterminal_reader;
-export type PostTerminalReadersReaderProcessSetupIntentError = Stripeerror;
-export type PostTerminalReadersReaderRefundPaymentInput = {
-  readonly amount?: number;
-  readonly charge?: string;
-  readonly expand?: ReadonlyArray<string>;
-  readonly metadata?: { readonly [x: string]: string };
-  readonly payment_intent?: string;
-  readonly refund_application_fee?: boolean;
-  readonly refund_payment_config?: {
-    readonly enable_customer_cancellation?: boolean;
-  } & { readonly [x: string]: Schema.Json };
-  readonly reverse_transfer?: boolean;
-  readonly reader: string;
-};
-export type PostTerminalReadersReaderRefundPaymentOutput =
-  Stripeterminal_reader;
-export type PostTerminalReadersReaderRefundPaymentError = Stripeerror;
-export type PostTerminalReadersReaderSetReaderDisplayInput = {
-  readonly cart?: {
-    readonly currency: string;
-    readonly line_items: ReadonlyArray<
-      {
-        readonly amount: number;
-        readonly description: string;
-        readonly quantity: number;
-      } & { readonly [x: string]: Schema.Json }
-    >;
-    readonly tax?: number;
-    readonly total: number;
-  } & { readonly [x: string]: Schema.Json };
-  readonly expand?: ReadonlyArray<string>;
-  readonly type: "cart";
-  readonly reader: string;
-};
-export type PostTerminalReadersReaderSetReaderDisplayOutput =
-  Stripeterminal_reader;
-export type PostTerminalReadersReaderSetReaderDisplayError = Stripeerror;
-
-export const GetTerminalReadersInput = Schema.Struct({
-  device_type: Schema.optionalKey(
-    Schema.Literals([
-      "bbpos_chipper2x",
-      "bbpos_wisepad3",
-      "bbpos_wisepos_e",
-      "mobile_phone_reader",
-      "simulated_stripe_s700",
-      "simulated_stripe_s710",
-      "simulated_stripe_t600",
-      "simulated_verifone_m425",
-      "simulated_verifone_p630",
-      "simulated_verifone_ux700",
-      "simulated_verifone_v660p",
-      "simulated_wisepos_e",
-      "stripe_m2",
-      "stripe_s700",
-      "stripe_s710",
-      "stripe_t600",
-      "verifone_P400",
-      "verifone_m425",
-      "verifone_p630",
-      "verifone_ux700",
-      "verifone_v660p",
-    ]),
-  ),
-  ending_before: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  expand: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
-        }),
-      ),
-    ),
-  ),
-  limit: Schema.optionalKey(Schema.Int),
-  location: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  serial_number: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  starting_after: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  status: Schema.optionalKey(Schema.Literals(["offline", "online"])),
-});
-export const GetTerminalReadersOutput = Schema.StructWithRest(
+const initializeSchema = /* @__PURE__ */ Fn.apply(undefined);
+export const GetTerminalReadersInput = /* @__PURE__ */ initializeSchema(() =>
   Schema.Struct({
-    data: Schema.Array(Stripeterminal_reader).annotate({
-      description: "A list of readers",
-    }),
-    has_more: Schema.Boolean.annotate({
-      description:
-        "True if this list has another page of items after this one that can be fetched.",
-    }),
-    object: Schema.Literal("list").annotate({
-      description:
-        "String representing the object's type. Objects of the same type share the same value. Always has the value `list`.",
-    }),
-    url: Schema.String.annotate({
-      description: "The URL where this list can be accessed.",
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
+    device_type: Schema.optionalKey(
+      Schema.Union([
+        Schema.Literal("bbpos_chipper2x"),
+        Schema.Literal("bbpos_wisepad3"),
+        Schema.Literal("bbpos_wisepos_e"),
+        Schema.Literal("mobile_phone_reader"),
+        Schema.Literal("simulated_stripe_s700"),
+        Schema.Literal("simulated_stripe_s710"),
+        Schema.Literal("simulated_stripe_t600"),
+        Schema.Literal("simulated_verifone_m425"),
+        Schema.Literal("simulated_verifone_p630"),
+        Schema.Literal("simulated_verifone_ux700"),
+        Schema.Literal("simulated_verifone_v660p"),
+        Schema.Literal("simulated_wisepos_e"),
+        Schema.Literal("stripe_m2"),
+        Schema.Literal("stripe_s700"),
+        Schema.Literal("stripe_s710"),
+        Schema.Literal("stripe_t600"),
+        Schema.Literal("verifone_P400"),
+        Schema.Literal("verifone_m425"),
+        Schema.Literal("verifone_p630"),
+        Schema.Literal("verifone_ux700"),
+        Schema.Literal("verifone_v660p"),
+      ]),
+    ),
+    ending_before: Schema.optionalKey(
+      Schema.String.check(Schema.isMaxCodePoints(5000)),
+    ),
+    expand: Schema.optionalKey(
+      Schema.Array(Schema.String.check(Schema.isMaxCodePoints(5000))),
+    ),
+    limit: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+    location: Schema.optionalKey(
+      Schema.String.check(Schema.isMaxCodePoints(5000)),
+    ),
+    serial_number: Schema.optionalKey(
+      Schema.String.check(Schema.isMaxCodePoints(5000)),
+    ),
+    starting_after: Schema.optionalKey(
+      Schema.String.check(Schema.isMaxCodePoints(5000)),
+    ),
+    status: Schema.optionalKey(
+      Schema.Union([Schema.Literal("offline"), Schema.Literal("online")]),
     ),
   }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-).annotate({ title: "TerminalReaderRetrieveReader", description: "" });
-export const GetTerminalReadersError = Stripeerror;
-export const PostTerminalReadersInput = Schema.Struct({
-  expand: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
-        }),
-      ),
-    ).annotate({
-      description: "Specifies which fields in the response should be expanded.",
-    }),
-  ),
-  label: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "Custom label given to the reader for easier identification. If no label is specified, the registration code will be used.",
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
+);
+export type GetTerminalReadersInput = typeof GetTerminalReadersInput.Type;
+export const PostTerminalReadersInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    expand: Schema.optionalKey(
+      Schema.Array(Schema.String.check(Schema.isMaxCodePoints(5000))).annotate({
+        description:
+          "Specifies which fields in the response should be expanded.",
       }),
     ),
-  ),
-  location: Schema.optionalKey(
-    Schema.String.annotate({
-      description: "The location to assign the reader to.",
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
+    label: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          "Custom label given to the reader for easier identification. If no label is specified, the registration code will be used.",
+      }).check(Schema.isMaxCodePoints(5000)),
+    ),
+    location: Schema.optionalKey(
+      Schema.String.annotate({
+        description: "The location to assign the reader to.",
+      }).check(Schema.isMaxCodePoints(5000)),
+    ),
+    metadata: Schema.optionalKey(
+      Schema.Union([
+        Schema.Record(Schema.String, Schema.String),
+        Schema.Literal(""),
+      ]).annotate({
+        description:
+          "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
       }),
     ),
-  ),
-  metadata: Schema.optionalKey(
-    Schema.Union([
-      Schema.Record(Schema.String, Schema.String),
-      Schema.Literal(""),
-    ]).annotate({
+    registration_code: Schema.String.annotate({
       description:
-        "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
+        "A code generated by the reader used for registering to an account.",
+    }).check(Schema.isMaxCodePoints(5000)),
+  }),
+);
+export type PostTerminalReadersInput = typeof PostTerminalReadersInput.Type;
+export const GetTerminalReadersReaderInput = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      expand: Schema.optionalKey(
+        Schema.Array(Schema.String.check(Schema.isMaxCodePoints(5000))),
+      ),
+      reader: Schema.String.check(Schema.isMaxCodePoints(5000)),
     }),
-  ),
-  registration_code: Schema.String.annotate({
-    description:
-      "A code generated by the reader used for registering to an account.",
-  }).check(
-    Schema.isMaxCodePoints(5000).annotate({
-      expected: "a string with at most 5000 code points",
-    }),
-  ),
-});
-export const PostTerminalReadersOutput = Stripeterminal_reader;
-export const PostTerminalReadersError = Stripeerror;
-export const GetTerminalReadersReaderInput = Schema.Struct({
-  expand: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
+);
+export type GetTerminalReadersReaderInput =
+  typeof GetTerminalReadersReaderInput.Type;
+export const PostTerminalReadersReaderInput = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      expand: Schema.optionalKey(
+        Schema.Array(
+          Schema.String.check(Schema.isMaxCodePoints(5000)),
+        ).annotate({
+          description:
+            "Specifies which fields in the response should be expanded.",
         }),
       ),
-    ),
-  ),
-  reader: Schema.String.check(
-    Schema.isMaxCodePoints(5000).annotate({
-      expected: "a string with at most 5000 code points",
-    }),
-  ),
-});
-export const GetTerminalReadersReaderOutput = Schema.Union([
-  Stripeterminal_reader,
-  Stripedeleted_terminal_reader,
-]);
-export const GetTerminalReadersReaderError = Stripeerror;
-export const PostTerminalReadersReaderInput = Schema.Struct({
-  expand: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
+      label: Schema.optionalKey(
+        Schema.Union([
+          Schema.String.check(Schema.isMaxCodePoints(5000)),
+          Schema.Literal(""),
+        ]).annotate({ description: "The new label of the reader." }),
+      ),
+      metadata: Schema.optionalKey(
+        Schema.Union([
+          Schema.Record(Schema.String, Schema.String),
+          Schema.Literal(""),
+        ]).annotate({
+          description:
+            "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
         }),
       ),
-    ).annotate({
-      description: "Specifies which fields in the response should be expanded.",
+      reader: Schema.String.check(Schema.isMaxCodePoints(5000)),
     }),
-  ),
-  label: Schema.optionalKey(
-    Schema.Union([
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
+);
+export type PostTerminalReadersReaderInput =
+  typeof PostTerminalReadersReaderInput.Type;
+export const DeleteTerminalReadersReaderInput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      reader: Schema.String.check(Schema.isMaxCodePoints(5000)),
+    }),
+  );
+export type DeleteTerminalReadersReaderInput =
+  typeof DeleteTerminalReadersReaderInput.Type;
+export const PostTerminalReadersReaderCancelActionInput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      expand: Schema.optionalKey(
+        Schema.Array(
+          Schema.String.check(Schema.isMaxCodePoints(5000)),
+        ).annotate({
+          description:
+            "Specifies which fields in the response should be expanded.",
         }),
       ),
-      Schema.Literal(""),
-    ]).annotate({ description: "The new label of the reader." }),
-  ),
-  metadata: Schema.optionalKey(
-    Schema.Union([
-      Schema.Record(Schema.String, Schema.String),
-      Schema.Literal(""),
-    ]).annotate({
-      description:
-        "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
+      reader: Schema.String.check(Schema.isMaxCodePoints(5000)),
     }),
-  ),
-  reader: Schema.String.check(
-    Schema.isMaxCodePoints(5000).annotate({
-      expected: "a string with at most 5000 code points",
-    }),
-  ),
-});
-export const PostTerminalReadersReaderOutput = Schema.Union([
-  Stripeterminal_reader,
-  Stripedeleted_terminal_reader,
-]);
-export const PostTerminalReadersReaderError = Stripeerror;
-export const DeleteTerminalReadersReaderInput = Schema.Struct({
-  reader: Schema.String.check(
-    Schema.isMaxCodePoints(5000).annotate({
-      expected: "a string with at most 5000 code points",
-    }),
-  ),
-});
-export const DeleteTerminalReadersReaderOutput = Stripedeleted_terminal_reader;
-export const DeleteTerminalReadersReaderError = Stripeerror;
-export const PostTerminalReadersReaderCancelActionInput = Schema.Struct({
-  expand: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
+  );
+export type PostTerminalReadersReaderCancelActionInput =
+  typeof PostTerminalReadersReaderCancelActionInput.Type;
+export const PostTerminalReadersReaderCollectInputsInput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      expand: Schema.optionalKey(
+        Schema.Array(
+          Schema.String.check(Schema.isMaxCodePoints(5000)),
+        ).annotate({
+          description:
+            "Specifies which fields in the response should be expanded.",
         }),
       ),
-    ).annotate({
-      description: "Specifies which fields in the response should be expanded.",
-    }),
-  ),
-  reader: Schema.String.check(
-    Schema.isMaxCodePoints(5000).annotate({
-      expected: "a string with at most 5000 code points",
-    }),
-  ),
-});
-export const PostTerminalReadersReaderCancelActionOutput = Schema.Union([
-  Stripeterminal_reader,
-  Stripedeleted_terminal_reader,
-]);
-export const PostTerminalReadersReaderCancelActionError = Stripeerror;
-export const PostTerminalReadersReaderCollectInputsInput = Schema.Struct({
-  expand: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
-        }),
-      ),
-    ).annotate({
-      description: "Specifies which fields in the response should be expanded.",
-    }),
-  ),
-  inputs: Schema.Array(
-    Schema.StructWithRest(
-      Schema.Struct({
-        custom_text: Schema.StructWithRest(
+      inputs: Schema.Array(
+        Schema.StructWithRest(
           Schema.Struct({
-            description: Schema.optionalKey(
-              Schema.String.check(
-                Schema.isMaxCodePoints(500).annotate({
-                  expected: "a string with at most 500 code points",
-                }),
-              ),
-            ),
-            skip_button: Schema.optionalKey(
-              Schema.String.check(
-                Schema.isMaxCodePoints(14).annotate({
-                  expected: "a string with at most 14 code points",
-                }),
-              ),
-            ),
-            submit_button: Schema.optionalKey(
-              Schema.String.check(
-                Schema.isMaxCodePoints(30).annotate({
-                  expected: "a string with at most 30 code points",
-                }),
-              ),
-            ),
-            title: Schema.String.check(
-              Schema.isMaxCodePoints(40).annotate({
-                expected: "a string with at most 40 code points",
+            custom_text: Schema.StructWithRest(
+              Schema.Struct({
+                description: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(500)),
+                ),
+                skip_button: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(14)),
+                ),
+                submit_button: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(30)),
+                ),
+                title: Schema.String.check(Schema.isMaxCodePoints(40)),
               }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "custom_text_params" }),
+            required: Schema.optionalKey(Schema.Boolean),
+            selection: Schema.optionalKey(
+              Schema.StructWithRest(
+                Schema.Struct({
+                  choices: Schema.Array(
+                    Schema.StructWithRest(
+                      Schema.Struct({
+                        id: Schema.String.check(Schema.isMaxCodePoints(50)),
+                        style: Schema.optionalKey(
+                          Schema.Union([
+                            Schema.Literal("primary"),
+                            Schema.Literal("secondary"),
+                          ]),
+                        ),
+                        text: Schema.String.check(Schema.isMaxCodePoints(30)),
+                      }),
+                      [
+                        Schema.Record(
+                          Schema.String,
+                          Schema.Json.annotate({ expected: "JSON value" }),
+                        ),
+                      ],
+                    ).annotate({ title: "choice_params" }),
+                  ),
+                }),
+                [
+                  Schema.Record(
+                    Schema.String,
+                    Schema.Json.annotate({ expected: "JSON value" }),
+                  ),
+                ],
+              ).annotate({ title: "selection_params" }),
             ),
-          }),
-          [
-            Schema.Record(
-              Schema.String,
-              Schema.Json.annotate({ expected: "JSON value" }),
-            ),
-          ],
-        ).annotate({ title: "custom_text_params" }),
-        required: Schema.optionalKey(Schema.Boolean),
-        selection: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              choices: Schema.Array(
+            toggles: Schema.optionalKey(
+              Schema.Array(
                 Schema.StructWithRest(
                   Schema.Struct({
-                    id: Schema.String.check(
-                      Schema.isMaxCodePoints(50).annotate({
-                        expected: "a string with at most 50 code points",
-                      }),
+                    default_value: Schema.optionalKey(
+                      Schema.Union([
+                        Schema.Literal("disabled"),
+                        Schema.Literal("enabled"),
+                      ]),
                     ),
-                    style: Schema.optionalKey(
-                      Schema.Literals(["primary", "secondary"]),
+                    description: Schema.optionalKey(
+                      Schema.String.check(Schema.isMaxCodePoints(50)),
                     ),
-                    text: Schema.String.check(
-                      Schema.isMaxCodePoints(30).annotate({
-                        expected: "a string with at most 30 code points",
-                      }),
+                    title: Schema.optionalKey(
+                      Schema.String.check(Schema.isMaxCodePoints(50)),
                     ),
                   }),
                   [
@@ -541,457 +250,486 @@ export const PostTerminalReadersReaderCollectInputsInput = Schema.Struct({
                       Schema.Json.annotate({ expected: "JSON value" }),
                     ),
                   ],
-                ).annotate({ title: "choice_params" }),
+                ).annotate({ title: "toggle_params" }),
               ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "selection_params" }),
-        ),
-        toggles: Schema.optionalKey(
-          Schema.Array(
-            Schema.StructWithRest(
-              Schema.Struct({
-                default_value: Schema.optionalKey(
-                  Schema.Literals(["disabled", "enabled"]),
-                ),
-                description: Schema.optionalKey(
-                  Schema.String.check(
-                    Schema.isMaxCodePoints(50).annotate({
-                      expected: "a string with at most 50 code points",
-                    }),
-                  ),
-                ),
-                title: Schema.optionalKey(
-                  Schema.String.check(
-                    Schema.isMaxCodePoints(50).annotate({
-                      expected: "a string with at most 50 code points",
-                    }),
-                  ),
-                ),
-              }),
-              [
-                Schema.Record(
-                  Schema.String,
-                  Schema.Json.annotate({ expected: "JSON value" }),
-                ),
-              ],
-            ).annotate({ title: "toggle_params" }),
-          ),
-        ),
-        type: Schema.Literals([
-          "email",
-          "numeric",
-          "phone",
-          "selection",
-          "signature",
-          "text",
-        ]),
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({ title: "input_params" }),
-  ).annotate({
-    description:
-      "List of inputs to be collected from the customer using the Reader. Maximum 5 inputs.",
-  }),
-  metadata: Schema.optionalKey(
-    Schema.Record(Schema.String, Schema.String).annotate({
-      description:
-        "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
-    }),
-  ),
-  reader: Schema.String.check(
-    Schema.isMaxCodePoints(5000).annotate({
-      expected: "a string with at most 5000 code points",
-    }),
-  ),
-});
-export const PostTerminalReadersReaderCollectInputsOutput =
-  Stripeterminal_reader;
-export const PostTerminalReadersReaderCollectInputsError = Stripeerror;
-export const PostTerminalReadersReaderCollectPaymentMethodInput = Schema.Struct(
-  {
-    collect_config: Schema.optionalKey(
-      Schema.StructWithRest(
-        Schema.Struct({
-          allow_redisplay: Schema.optionalKey(
-            Schema.Literals(["always", "limited", "unspecified"]),
-          ),
-          enable_customer_cancellation: Schema.optionalKey(Schema.Boolean),
-          skip_tipping: Schema.optionalKey(Schema.Boolean),
-          tipping: Schema.optionalKey(
-            Schema.StructWithRest(
-              Schema.Struct({
-                amount_eligible: Schema.optionalKey(Schema.Int),
-              }),
-              [
-                Schema.Record(
-                  Schema.String,
-                  Schema.Json.annotate({ expected: "JSON value" }),
-                ),
-              ],
-            ).annotate({ title: "tipping_config" }),
-          ),
-        }),
-        [
-          Schema.Record(
-            Schema.String,
-            Schema.Json.annotate({ expected: "JSON value" }),
-          ),
-        ],
-      ).annotate({
-        title: "collect_config",
-        description:
-          "Configuration overrides for this collection, such as tipping, surcharging, and customer cancellation settings.",
-      }),
-    ),
-    expand: Schema.optionalKey(
-      Schema.Array(
-        Schema.String.check(
-          Schema.isMaxCodePoints(5000).annotate({
-            expected: "a string with at most 5000 code points",
+            ),
+            type: Schema.Union([
+              Schema.Literal("email"),
+              Schema.Literal("numeric"),
+              Schema.Literal("phone"),
+              Schema.Literal("selection"),
+              Schema.Literal("signature"),
+              Schema.Literal("text"),
+            ]),
           }),
-        ),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({ title: "input_params" }),
       ).annotate({
         description:
-          "Specifies which fields in the response should be expanded.",
+          "List of inputs to be collected from the customer using the Reader. Maximum 5 inputs.",
       }),
-    ),
-    payment_intent: Schema.String.annotate({
-      description:
-        "The ID of the PaymentIntent to collect a payment method for.",
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-    reader: Schema.String.check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  },
-);
-export const PostTerminalReadersReaderCollectPaymentMethodOutput =
-  Stripeterminal_reader;
-export const PostTerminalReadersReaderCollectPaymentMethodError = Stripeerror;
-export const PostTerminalReadersReaderConfirmPaymentIntentInput = Schema.Struct(
-  {
-    confirm_config: Schema.optionalKey(
-      Schema.StructWithRest(
-        Schema.Struct({ return_url: Schema.optionalKey(Schema.String) }),
-        [
-          Schema.Record(
-            Schema.String,
-            Schema.Json.annotate({ expected: "JSON value" }),
-          ),
-        ],
-      ).annotate({
-        title: "confirm_config",
-        description:
-          "Configuration overrides for this confirmation, such as surcharge settings and return URL.",
-      }),
-    ),
-    expand: Schema.optionalKey(
-      Schema.Array(
-        Schema.String.check(
-          Schema.isMaxCodePoints(5000).annotate({
-            expected: "a string with at most 5000 code points",
-          }),
-        ),
-      ).annotate({
-        description:
-          "Specifies which fields in the response should be expanded.",
-      }),
-    ),
-    payment_intent: Schema.String.annotate({
-      description: "The ID of the PaymentIntent to confirm.",
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-    reader: Schema.String.check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  },
-);
-export const PostTerminalReadersReaderConfirmPaymentIntentOutput =
-  Stripeterminal_reader;
-export const PostTerminalReadersReaderConfirmPaymentIntentError = Stripeerror;
-export const PostTerminalReadersReaderProcessPaymentIntentInput = Schema.Struct(
-  {
-    expand: Schema.optionalKey(
-      Schema.Array(
-        Schema.String.check(
-          Schema.isMaxCodePoints(5000).annotate({
-            expected: "a string with at most 5000 code points",
-          }),
-        ),
-      ).annotate({
-        description:
-          "Specifies which fields in the response should be expanded.",
-      }),
-    ),
-    payment_intent: Schema.String.annotate({
-      description: "The ID of the PaymentIntent to process on the reader.",
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-    process_config: Schema.optionalKey(
-      Schema.StructWithRest(
-        Schema.Struct({
-          allow_redisplay: Schema.optionalKey(
-            Schema.Literals(["always", "limited", "unspecified"]),
-          ),
-          enable_customer_cancellation: Schema.optionalKey(Schema.Boolean),
-          return_url: Schema.optionalKey(Schema.String),
-          skip_tipping: Schema.optionalKey(Schema.Boolean),
-          tipping: Schema.optionalKey(
-            Schema.StructWithRest(
-              Schema.Struct({
-                amount_eligible: Schema.optionalKey(Schema.Int),
-              }),
-              [
-                Schema.Record(
-                  Schema.String,
-                  Schema.Json.annotate({ expected: "JSON value" }),
-                ),
-              ],
-            ).annotate({ title: "tipping_config" }),
-          ),
-        }),
-        [
-          Schema.Record(
-            Schema.String,
-            Schema.Json.annotate({ expected: "JSON value" }),
-          ),
-        ],
-      ).annotate({
-        title: "process_config",
-        description:
-          "Configuration overrides for this transaction, such as tipping and customer cancellation settings.",
-      }),
-    ),
-    reader: Schema.String.check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  },
-);
-export const PostTerminalReadersReaderProcessPaymentIntentOutput =
-  Stripeterminal_reader;
-export const PostTerminalReadersReaderProcessPaymentIntentError = Stripeerror;
-export const PostTerminalReadersReaderProcessSetupIntentInput = Schema.Struct({
-  allow_redisplay: Schema.Literals([
-    "always",
-    "limited",
-    "unspecified",
-  ]).annotate({
-    description:
-      "This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow.",
-  }),
-  expand: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
+      metadata: Schema.optionalKey(
+        Schema.Record(Schema.String, Schema.String).annotate({
+          description:
+            "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
         }),
       ),
-    ).annotate({
-      description: "Specifies which fields in the response should be expanded.",
+      reader: Schema.String.check(Schema.isMaxCodePoints(5000)),
     }),
-  ),
-  process_config: Schema.optionalKey(
-    Schema.StructWithRest(
-      Schema.Struct({
-        enable_customer_cancellation: Schema.optionalKey(Schema.Boolean),
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      title: "process_setup_config",
-      description:
-        "Configuration overrides for this setup, such as MOTO and customer cancellation settings.",
-    }),
-  ),
-  setup_intent: Schema.String.annotate({
-    description: "The ID of the SetupIntent to process on the reader.",
-  }).check(
-    Schema.isMaxCodePoints(5000).annotate({
-      expected: "a string with at most 5000 code points",
-    }),
-  ),
-  reader: Schema.String.check(
-    Schema.isMaxCodePoints(5000).annotate({
-      expected: "a string with at most 5000 code points",
-    }),
-  ),
-});
-export const PostTerminalReadersReaderProcessSetupIntentOutput =
-  Stripeterminal_reader;
-export const PostTerminalReadersReaderProcessSetupIntentError = Stripeerror;
-export const PostTerminalReadersReaderRefundPaymentInput = Schema.Struct({
-  amount: Schema.optionalKey(
-    Schema.Number.annotate({
-      description:
-        "A positive integer in __cents__ representing how much of this charge to refund.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
-  ),
-  charge: Schema.optionalKey(
-    Schema.String.annotate({
-      description: "ID of the Charge to refund.",
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  expand: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
-        }),
-      ),
-    ).annotate({
-      description: "Specifies which fields in the response should be expanded.",
-    }),
-  ),
-  metadata: Schema.optionalKey(
-    Schema.Record(Schema.String, Schema.String).annotate({
-      description:
-        "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
-    }),
-  ),
-  payment_intent: Schema.optionalKey(
-    Schema.String.annotate({
-      description: "ID of the PaymentIntent to refund.",
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  refund_application_fee: Schema.optionalKey(
-    Schema.Boolean.annotate({
-      description:
-        "Boolean indicating whether the application fee should be refunded when refunding this charge. If a full charge refund is given, the full application fee will be refunded. Otherwise, the application fee will be refunded in an amount proportional to the amount of the charge refunded. An application fee can be refunded only by the application that created the charge.",
-    }),
-  ),
-  refund_payment_config: Schema.optionalKey(
-    Schema.StructWithRest(
-      Schema.Struct({
-        enable_customer_cancellation: Schema.optionalKey(Schema.Boolean),
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      title: "refund_payment_config",
-      description:
-        "Configuration overrides for this refund, such as customer cancellation settings.",
-    }),
-  ),
-  reverse_transfer: Schema.optionalKey(
-    Schema.Boolean.annotate({
-      description:
-        "Boolean indicating whether the transfer should be reversed when refunding this charge. The transfer will be reversed proportionally to the amount being refunded (either the entire or partial amount). A transfer can be reversed only by the application that created the charge.",
-    }),
-  ),
-  reader: Schema.String.check(
-    Schema.isMaxCodePoints(5000).annotate({
-      expected: "a string with at most 5000 code points",
-    }),
-  ),
-});
-export const PostTerminalReadersReaderRefundPaymentOutput =
-  Stripeterminal_reader;
-export const PostTerminalReadersReaderRefundPaymentError = Stripeerror;
-export const PostTerminalReadersReaderSetReaderDisplayInput = Schema.Struct({
-  cart: Schema.optionalKey(
-    Schema.StructWithRest(
-      Schema.Struct({
-        currency: Schema.String.annotate({ format: "currency" }),
-        line_items: Schema.Array(
-          Schema.StructWithRest(
-            Schema.Struct({
-              amount: Schema.Int,
-              description: Schema.String.check(
-                Schema.isMaxCodePoints(5000).annotate({
-                  expected: "a string with at most 5000 code points",
+  );
+export type PostTerminalReadersReaderCollectInputsInput =
+  typeof PostTerminalReadersReaderCollectInputsInput.Type;
+export const PostTerminalReadersReaderCollectPaymentMethodInput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      collect_config: Schema.optionalKey(
+        Schema.StructWithRest(
+          Schema.Struct({
+            allow_redisplay: Schema.optionalKey(
+              Schema.Union([
+                Schema.Literal("always"),
+                Schema.Literal("limited"),
+                Schema.Literal("unspecified"),
+              ]),
+            ),
+            enable_customer_cancellation: Schema.optionalKey(Schema.Boolean),
+            skip_tipping: Schema.optionalKey(Schema.Boolean),
+            tipping: Schema.optionalKey(
+              Schema.StructWithRest(
+                Schema.Struct({
+                  amount_eligible: Schema.optionalKey(
+                    Schema.Number.check(Schema.isInt()),
+                  ),
                 }),
-              ),
-              quantity: Schema.Int,
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "line_item" }),
-        ),
-        tax: Schema.optionalKey(Schema.Int),
-        total: Schema.Int,
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      title: "cart",
-      description:
-        "Cart details to display on the reader screen, including line items, amounts, and currency.",
-    }),
-  ),
-  expand: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
+                [
+                  Schema.Record(
+                    Schema.String,
+                    Schema.Json.annotate({ expected: "JSON value" }),
+                  ),
+                ],
+              ).annotate({ title: "tipping_config" }),
+            ),
+          }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({
+          title: "collect_config",
+          description:
+            "Configuration overrides for this collection, such as tipping, surcharging, and customer cancellation settings.",
         }),
       ),
-    ).annotate({
-      description: "Specifies which fields in the response should be expanded.",
+      expand: Schema.optionalKey(
+        Schema.Array(
+          Schema.String.check(Schema.isMaxCodePoints(5000)),
+        ).annotate({
+          description:
+            "Specifies which fields in the response should be expanded.",
+        }),
+      ),
+      payment_intent: Schema.String.annotate({
+        description:
+          "The ID of the PaymentIntent to collect a payment method for.",
+      }).check(Schema.isMaxCodePoints(5000)),
+      reader: Schema.String.check(Schema.isMaxCodePoints(5000)),
     }),
-  ),
-  type: Schema.Literal("cart").annotate({
-    description:
-      "Type of information to display. Only `cart` is currently supported.",
-  }),
-  reader: Schema.String.check(
-    Schema.isMaxCodePoints(5000).annotate({
-      expected: "a string with at most 5000 code points",
+  );
+export type PostTerminalReadersReaderCollectPaymentMethodInput =
+  typeof PostTerminalReadersReaderCollectPaymentMethodInput.Type;
+export const PostTerminalReadersReaderConfirmPaymentIntentInput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      confirm_config: Schema.optionalKey(
+        Schema.StructWithRest(
+          Schema.Struct({
+            return_url: Schema.optionalKey(Schema.String),
+          }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({
+          title: "confirm_config",
+          description:
+            "Configuration overrides for this confirmation, such as surcharge settings and return URL.",
+        }),
+      ),
+      expand: Schema.optionalKey(
+        Schema.Array(
+          Schema.String.check(Schema.isMaxCodePoints(5000)),
+        ).annotate({
+          description:
+            "Specifies which fields in the response should be expanded.",
+        }),
+      ),
+      payment_intent: Schema.String.annotate({
+        description: "The ID of the PaymentIntent to confirm.",
+      }).check(Schema.isMaxCodePoints(5000)),
+      reader: Schema.String.check(Schema.isMaxCodePoints(5000)),
     }),
-  ),
-});
+  );
+export type PostTerminalReadersReaderConfirmPaymentIntentInput =
+  typeof PostTerminalReadersReaderConfirmPaymentIntentInput.Type;
+export const PostTerminalReadersReaderProcessPaymentIntentInput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      expand: Schema.optionalKey(
+        Schema.Array(
+          Schema.String.check(Schema.isMaxCodePoints(5000)),
+        ).annotate({
+          description:
+            "Specifies which fields in the response should be expanded.",
+        }),
+      ),
+      payment_intent: Schema.String.annotate({
+        description: "The ID of the PaymentIntent to process on the reader.",
+      }).check(Schema.isMaxCodePoints(5000)),
+      process_config: Schema.optionalKey(
+        Schema.StructWithRest(
+          Schema.Struct({
+            allow_redisplay: Schema.optionalKey(
+              Schema.Union([
+                Schema.Literal("always"),
+                Schema.Literal("limited"),
+                Schema.Literal("unspecified"),
+              ]),
+            ),
+            enable_customer_cancellation: Schema.optionalKey(Schema.Boolean),
+            return_url: Schema.optionalKey(Schema.String),
+            skip_tipping: Schema.optionalKey(Schema.Boolean),
+            tipping: Schema.optionalKey(
+              Schema.StructWithRest(
+                Schema.Struct({
+                  amount_eligible: Schema.optionalKey(
+                    Schema.Number.check(Schema.isInt()),
+                  ),
+                }),
+                [
+                  Schema.Record(
+                    Schema.String,
+                    Schema.Json.annotate({ expected: "JSON value" }),
+                  ),
+                ],
+              ).annotate({ title: "tipping_config" }),
+            ),
+          }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({
+          title: "process_config",
+          description:
+            "Configuration overrides for this transaction, such as tipping and customer cancellation settings.",
+        }),
+      ),
+      reader: Schema.String.check(Schema.isMaxCodePoints(5000)),
+    }),
+  );
+export type PostTerminalReadersReaderProcessPaymentIntentInput =
+  typeof PostTerminalReadersReaderProcessPaymentIntentInput.Type;
+export const PostTerminalReadersReaderProcessSetupIntentInput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      allow_redisplay: Schema.Union([
+        Schema.Literal("always"),
+        Schema.Literal("limited"),
+        Schema.Literal("unspecified"),
+      ]).annotate({
+        description:
+          "This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow.",
+      }),
+      expand: Schema.optionalKey(
+        Schema.Array(
+          Schema.String.check(Schema.isMaxCodePoints(5000)),
+        ).annotate({
+          description:
+            "Specifies which fields in the response should be expanded.",
+        }),
+      ),
+      process_config: Schema.optionalKey(
+        Schema.StructWithRest(
+          Schema.Struct({
+            enable_customer_cancellation: Schema.optionalKey(Schema.Boolean),
+          }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({
+          title: "process_setup_config",
+          description:
+            "Configuration overrides for this setup, such as MOTO and customer cancellation settings.",
+        }),
+      ),
+      setup_intent: Schema.String.annotate({
+        description: "The ID of the SetupIntent to process on the reader.",
+      }).check(Schema.isMaxCodePoints(5000)),
+      reader: Schema.String.check(Schema.isMaxCodePoints(5000)),
+    }),
+  );
+export type PostTerminalReadersReaderProcessSetupIntentInput =
+  typeof PostTerminalReadersReaderProcessSetupIntentInput.Type;
+export const PostTerminalReadersReaderRefundPaymentInput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      amount: Schema.optionalKey(
+        Schema.Number.annotate({
+          description:
+            "A positive integer in __cents__ representing how much of this charge to refund.",
+        }).check(Schema.isInt()),
+      ),
+      charge: Schema.optionalKey(
+        Schema.String.annotate({
+          description: "ID of the Charge to refund.",
+        }).check(Schema.isMaxCodePoints(5000)),
+      ),
+      expand: Schema.optionalKey(
+        Schema.Array(
+          Schema.String.check(Schema.isMaxCodePoints(5000)),
+        ).annotate({
+          description:
+            "Specifies which fields in the response should be expanded.",
+        }),
+      ),
+      metadata: Schema.optionalKey(
+        Schema.Record(Schema.String, Schema.String).annotate({
+          description:
+            "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
+        }),
+      ),
+      payment_intent: Schema.optionalKey(
+        Schema.String.annotate({
+          description: "ID of the PaymentIntent to refund.",
+        }).check(Schema.isMaxCodePoints(5000)),
+      ),
+      refund_application_fee: Schema.optionalKey(
+        Schema.Boolean.annotate({
+          description:
+            "Boolean indicating whether the application fee should be refunded when refunding this charge. If a full charge refund is given, the full application fee will be refunded. Otherwise, the application fee will be refunded in an amount proportional to the amount of the charge refunded. An application fee can be refunded only by the application that created the charge.",
+        }),
+      ),
+      refund_payment_config: Schema.optionalKey(
+        Schema.StructWithRest(
+          Schema.Struct({
+            enable_customer_cancellation: Schema.optionalKey(Schema.Boolean),
+          }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({
+          title: "refund_payment_config",
+          description:
+            "Configuration overrides for this refund, such as customer cancellation settings.",
+        }),
+      ),
+      reverse_transfer: Schema.optionalKey(
+        Schema.Boolean.annotate({
+          description:
+            "Boolean indicating whether the transfer should be reversed when refunding this charge. The transfer will be reversed proportionally to the amount being refunded (either the entire or partial amount). A transfer can be reversed only by the application that created the charge.",
+        }),
+      ),
+      reader: Schema.String.check(Schema.isMaxCodePoints(5000)),
+    }),
+  );
+export type PostTerminalReadersReaderRefundPaymentInput =
+  typeof PostTerminalReadersReaderRefundPaymentInput.Type;
+export const PostTerminalReadersReaderSetReaderDisplayInput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      cart: Schema.optionalKey(
+        Schema.StructWithRest(
+          Schema.Struct({
+            currency: Schema.String.annotate({ format: "currency" }),
+            line_items: Schema.Array(
+              Schema.StructWithRest(
+                Schema.Struct({
+                  amount: Schema.Number.check(Schema.isInt()),
+                  description: Schema.String.check(
+                    Schema.isMaxCodePoints(5000),
+                  ),
+                  quantity: Schema.Number.check(Schema.isInt()),
+                }),
+                [
+                  Schema.Record(
+                    Schema.String,
+                    Schema.Json.annotate({ expected: "JSON value" }),
+                  ),
+                ],
+              ).annotate({ title: "line_item" }),
+            ),
+            tax: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+            total: Schema.Number.check(Schema.isInt()),
+          }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({
+          title: "cart",
+          description:
+            "Cart details to display on the reader screen, including line items, amounts, and currency.",
+        }),
+      ),
+      expand: Schema.optionalKey(
+        Schema.Array(
+          Schema.String.check(Schema.isMaxCodePoints(5000)),
+        ).annotate({
+          description:
+            "Specifies which fields in the response should be expanded.",
+        }),
+      ),
+      type: Schema.Literal("cart").annotate({
+        description:
+          "Type of information to display. Only `cart` is currently supported.",
+      }),
+      reader: Schema.String.check(Schema.isMaxCodePoints(5000)),
+    }),
+  );
+export type PostTerminalReadersReaderSetReaderDisplayInput =
+  typeof PostTerminalReadersReaderSetReaderDisplayInput.Type;
+export const DeleteTerminalReadersReaderOutput =
+  /* @__PURE__ */ initializeSchema(() => Stripedeleted_terminal_reader);
+export type DeleteTerminalReadersReaderOutput =
+  typeof DeleteTerminalReadersReaderOutput.Type;
+export const GetTerminalReadersError = /* @__PURE__ */ initializeSchema(
+  () => Stripeerror,
+);
+export type GetTerminalReadersError = typeof GetTerminalReadersError.Type;
+export const PostTerminalReadersError = GetTerminalReadersError;
+export type PostTerminalReadersError = typeof PostTerminalReadersError.Type;
+export const GetTerminalReadersReaderError = GetTerminalReadersError;
+export type GetTerminalReadersReaderError =
+  typeof GetTerminalReadersReaderError.Type;
+export const PostTerminalReadersReaderError = GetTerminalReadersError;
+export type PostTerminalReadersReaderError =
+  typeof PostTerminalReadersReaderError.Type;
+export const DeleteTerminalReadersReaderError = GetTerminalReadersError;
+export type DeleteTerminalReadersReaderError =
+  typeof DeleteTerminalReadersReaderError.Type;
+export const PostTerminalReadersReaderCancelActionError =
+  GetTerminalReadersError;
+export type PostTerminalReadersReaderCancelActionError =
+  typeof PostTerminalReadersReaderCancelActionError.Type;
+export const PostTerminalReadersReaderCollectInputsError =
+  GetTerminalReadersError;
+export type PostTerminalReadersReaderCollectInputsError =
+  typeof PostTerminalReadersReaderCollectInputsError.Type;
+export const PostTerminalReadersReaderCollectPaymentMethodError =
+  GetTerminalReadersError;
+export type PostTerminalReadersReaderCollectPaymentMethodError =
+  typeof PostTerminalReadersReaderCollectPaymentMethodError.Type;
+export const PostTerminalReadersReaderConfirmPaymentIntentError =
+  GetTerminalReadersError;
+export type PostTerminalReadersReaderConfirmPaymentIntentError =
+  typeof PostTerminalReadersReaderConfirmPaymentIntentError.Type;
+export const PostTerminalReadersReaderProcessPaymentIntentError =
+  GetTerminalReadersError;
+export type PostTerminalReadersReaderProcessPaymentIntentError =
+  typeof PostTerminalReadersReaderProcessPaymentIntentError.Type;
+export const PostTerminalReadersReaderProcessSetupIntentError =
+  GetTerminalReadersError;
+export type PostTerminalReadersReaderProcessSetupIntentError =
+  typeof PostTerminalReadersReaderProcessSetupIntentError.Type;
+export const PostTerminalReadersReaderRefundPaymentError =
+  GetTerminalReadersError;
+export type PostTerminalReadersReaderRefundPaymentError =
+  typeof PostTerminalReadersReaderRefundPaymentError.Type;
+export const PostTerminalReadersReaderSetReaderDisplayError =
+  GetTerminalReadersError;
+export type PostTerminalReadersReaderSetReaderDisplayError =
+  typeof PostTerminalReadersReaderSetReaderDisplayError.Type;
+export const GetTerminalReadersOutput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.StructWithRest(
+    Schema.Struct({
+      data: Schema.Array(Stripeterminal_reader).annotate({
+        description: "A list of readers",
+      }),
+      has_more: Schema.Boolean.annotate({
+        description:
+          "True if this list has another page of items after this one that can be fetched.",
+      }),
+      object: Schema.Literal("list").annotate({
+        description:
+          "String representing the object's type. Objects of the same type share the same value. Always has the value `list`.",
+      }),
+      url: Schema.String.annotate({
+        description: "The URL where this list can be accessed.",
+      }).check(Schema.isMaxCodePoints(5000)),
+    }),
+    [
+      Schema.Record(
+        Schema.String,
+        Schema.Json.annotate({ expected: "JSON value" }),
+      ),
+    ],
+  ).annotate({ title: "TerminalReaderRetrieveReader", description: "" }),
+);
+export type GetTerminalReadersOutput = typeof GetTerminalReadersOutput.Type;
+export const PostTerminalReadersOutput = /* @__PURE__ */ initializeSchema(
+  () => Stripeterminal_reader,
+);
+export type PostTerminalReadersOutput = typeof PostTerminalReadersOutput.Type;
+export const GetTerminalReadersReaderOutput = /* @__PURE__ */ initializeSchema(
+  () => Schema.Union([Stripeterminal_reader, Stripedeleted_terminal_reader]),
+);
+export type GetTerminalReadersReaderOutput =
+  typeof GetTerminalReadersReaderOutput.Type;
+export const PostTerminalReadersReaderOutput = GetTerminalReadersReaderOutput;
+export type PostTerminalReadersReaderOutput =
+  typeof PostTerminalReadersReaderOutput.Type;
+export const PostTerminalReadersReaderCancelActionOutput =
+  GetTerminalReadersReaderOutput;
+export type PostTerminalReadersReaderCancelActionOutput =
+  typeof PostTerminalReadersReaderCancelActionOutput.Type;
+export const PostTerminalReadersReaderCollectInputsOutput =
+  PostTerminalReadersOutput;
+export type PostTerminalReadersReaderCollectInputsOutput =
+  typeof PostTerminalReadersReaderCollectInputsOutput.Type;
+export const PostTerminalReadersReaderCollectPaymentMethodOutput =
+  PostTerminalReadersOutput;
+export type PostTerminalReadersReaderCollectPaymentMethodOutput =
+  typeof PostTerminalReadersReaderCollectPaymentMethodOutput.Type;
+export const PostTerminalReadersReaderConfirmPaymentIntentOutput =
+  PostTerminalReadersOutput;
+export type PostTerminalReadersReaderConfirmPaymentIntentOutput =
+  typeof PostTerminalReadersReaderConfirmPaymentIntentOutput.Type;
+export const PostTerminalReadersReaderProcessPaymentIntentOutput =
+  PostTerminalReadersOutput;
+export type PostTerminalReadersReaderProcessPaymentIntentOutput =
+  typeof PostTerminalReadersReaderProcessPaymentIntentOutput.Type;
+export const PostTerminalReadersReaderProcessSetupIntentOutput =
+  PostTerminalReadersOutput;
+export type PostTerminalReadersReaderProcessSetupIntentOutput =
+  typeof PostTerminalReadersReaderProcessSetupIntentOutput.Type;
+export const PostTerminalReadersReaderRefundPaymentOutput =
+  PostTerminalReadersOutput;
+export type PostTerminalReadersReaderRefundPaymentOutput =
+  typeof PostTerminalReadersReaderRefundPaymentOutput.Type;
 export const PostTerminalReadersReaderSetReaderDisplayOutput =
-  Stripeterminal_reader;
-export const PostTerminalReadersReaderSetReaderDisplayError = Stripeerror;
+  PostTerminalReadersOutput;
+export type PostTerminalReadersReaderSetReaderDisplayOutput =
+  typeof PostTerminalReadersReaderSetReaderDisplayOutput.Type;
+
 /**
  * The GetTerminalReadersOperation value selects the schemas
  * that validate requests and decode responses for this API version.
@@ -1278,211 +1016,213 @@ export const PostTerminalReadersReaderSetReaderDisplayOperation: StripeOperation
  * The makeTerminalReadersClient Effect obtains the application's StripeClient service.
  * Its result exposes functions with the contracts fixed by this specification.
  */
-export const makeTerminalReadersClient = Effect.gen(function* () {
-  const client = yield* StripeClient;
-  /**
-   * The GetTerminalReaders function validates its request before it invokes Stripe.
-   * The result is the decoded response. Failures in transport or validation
-   * and modeled Stripe errors propagate to the caller.
-   */
-  const GetTerminalReaders = Effect.fn("terminalReaders.GetTerminalReaders")(
-    function* (input: GetTerminalReadersInput) {
-      const response: GetTerminalReadersOutput = yield* client.invoke(
-        GetTerminalReadersOperation,
-        input,
-      );
-      return response;
-    },
-  );
-  /**
-   * The PostTerminalReaders function validates its request before it invokes Stripe.
-   * The result is the decoded response. Failures in transport or validation
-   * and modeled Stripe errors propagate to the caller.
-   */
-  const PostTerminalReaders = Effect.fn("terminalReaders.PostTerminalReaders")(
-    function* (input: PostTerminalReadersInput) {
+export const makeTerminalReadersClient = /* @__PURE__ */ Effect.gen(
+  function* () {
+    const client = yield* StripeClient;
+    /**
+     * The GetTerminalReaders function validates its request before it invokes Stripe.
+     * The result is the decoded response. Failures in transport or validation
+     * and modeled Stripe errors propagate to the caller.
+     */
+    const GetTerminalReaders = Effect.fn("terminalReaders.GetTerminalReaders")(
+      function* (input: GetTerminalReadersInput) {
+        const response: GetTerminalReadersOutput = yield* client.invoke(
+          GetTerminalReadersOperation,
+          input,
+        );
+        return response;
+      },
+    );
+    /**
+     * The PostTerminalReaders function validates its request before it invokes Stripe.
+     * The result is the decoded response. Failures in transport or validation
+     * and modeled Stripe errors propagate to the caller.
+     */
+    const PostTerminalReaders = Effect.fn(
+      "terminalReaders.PostTerminalReaders",
+    )(function* (input: PostTerminalReadersInput) {
       const response: PostTerminalReadersOutput = yield* client.invoke(
         PostTerminalReadersOperation,
         input,
       );
       return response;
-    },
-  );
-  /**
-   * The GetTerminalReadersReader function validates its request before it invokes Stripe.
-   * The result is the decoded response. Failures in transport or validation
-   * and modeled Stripe errors propagate to the caller.
-   */
-  const GetTerminalReadersReader = Effect.fn(
-    "terminalReaders.GetTerminalReadersReader",
-  )(function* (input: GetTerminalReadersReaderInput) {
-    const response: GetTerminalReadersReaderOutput = yield* client.invoke(
-      GetTerminalReadersReaderOperation,
-      input,
-    );
-    return response;
-  });
-  /**
-   * The PostTerminalReadersReader function validates its request before it invokes Stripe.
-   * The result is the decoded response. Failures in transport or validation
-   * and modeled Stripe errors propagate to the caller.
-   */
-  const PostTerminalReadersReader = Effect.fn(
-    "terminalReaders.PostTerminalReadersReader",
-  )(function* (input: PostTerminalReadersReaderInput) {
-    const response: PostTerminalReadersReaderOutput = yield* client.invoke(
-      PostTerminalReadersReaderOperation,
-      input,
-    );
-    return response;
-  });
-  /**
-   * The DeleteTerminalReadersReader function validates its request before it invokes Stripe.
-   * The result is the decoded response. Failures in transport or validation
-   * and modeled Stripe errors propagate to the caller.
-   */
-  const DeleteTerminalReadersReader = Effect.fn(
-    "terminalReaders.DeleteTerminalReadersReader",
-  )(function* (input: DeleteTerminalReadersReaderInput) {
-    const response: DeleteTerminalReadersReaderOutput = yield* client.invoke(
-      DeleteTerminalReadersReaderOperation,
-      input,
-    );
-    return response;
-  });
-  /**
-   * The PostTerminalReadersReaderCancelAction function validates its request before it invokes Stripe.
-   * The result is the decoded response. Failures in transport or validation
-   * and modeled Stripe errors propagate to the caller.
-   */
-  const PostTerminalReadersReaderCancelAction = Effect.fn(
-    "terminalReaders.PostTerminalReadersReaderCancelAction",
-  )(function* (input: PostTerminalReadersReaderCancelActionInput) {
-    const response: PostTerminalReadersReaderCancelActionOutput =
-      yield* client.invoke(
-        PostTerminalReadersReaderCancelActionOperation,
+    });
+    /**
+     * The GetTerminalReadersReader function validates its request before it invokes Stripe.
+     * The result is the decoded response. Failures in transport or validation
+     * and modeled Stripe errors propagate to the caller.
+     */
+    const GetTerminalReadersReader = Effect.fn(
+      "terminalReaders.GetTerminalReadersReader",
+    )(function* (input: GetTerminalReadersReaderInput) {
+      const response: GetTerminalReadersReaderOutput = yield* client.invoke(
+        GetTerminalReadersReaderOperation,
         input,
       );
-    return response;
-  });
-  /**
-   * The PostTerminalReadersReaderCollectInputs function validates its request before it invokes Stripe.
-   * The result is the decoded response. Failures in transport or validation
-   * and modeled Stripe errors propagate to the caller.
-   */
-  const PostTerminalReadersReaderCollectInputs = Effect.fn(
-    "terminalReaders.PostTerminalReadersReaderCollectInputs",
-  )(function* (input: PostTerminalReadersReaderCollectInputsInput) {
-    const response: PostTerminalReadersReaderCollectInputsOutput =
-      yield* client.invoke(
-        PostTerminalReadersReaderCollectInputsOperation,
+      return response;
+    });
+    /**
+     * The PostTerminalReadersReader function validates its request before it invokes Stripe.
+     * The result is the decoded response. Failures in transport or validation
+     * and modeled Stripe errors propagate to the caller.
+     */
+    const PostTerminalReadersReader = Effect.fn(
+      "terminalReaders.PostTerminalReadersReader",
+    )(function* (input: PostTerminalReadersReaderInput) {
+      const response: PostTerminalReadersReaderOutput = yield* client.invoke(
+        PostTerminalReadersReaderOperation,
         input,
       );
-    return response;
-  });
-  /**
-   * The PostTerminalReadersReaderCollectPaymentMethod function validates its request before it invokes Stripe.
-   * The result is the decoded response. Failures in transport or validation
-   * and modeled Stripe errors propagate to the caller.
-   */
-  const PostTerminalReadersReaderCollectPaymentMethod = Effect.fn(
-    "terminalReaders.PostTerminalReadersReaderCollectPaymentMethod",
-  )(function* (input: PostTerminalReadersReaderCollectPaymentMethodInput) {
-    const response: PostTerminalReadersReaderCollectPaymentMethodOutput =
-      yield* client.invoke(
-        PostTerminalReadersReaderCollectPaymentMethodOperation,
+      return response;
+    });
+    /**
+     * The DeleteTerminalReadersReader function validates its request before it invokes Stripe.
+     * The result is the decoded response. Failures in transport or validation
+     * and modeled Stripe errors propagate to the caller.
+     */
+    const DeleteTerminalReadersReader = Effect.fn(
+      "terminalReaders.DeleteTerminalReadersReader",
+    )(function* (input: DeleteTerminalReadersReaderInput) {
+      const response: DeleteTerminalReadersReaderOutput = yield* client.invoke(
+        DeleteTerminalReadersReaderOperation,
         input,
       );
-    return response;
-  });
-  /**
-   * The PostTerminalReadersReaderConfirmPaymentIntent function validates its request before it invokes Stripe.
-   * The result is the decoded response. Failures in transport or validation
-   * and modeled Stripe errors propagate to the caller.
-   */
-  const PostTerminalReadersReaderConfirmPaymentIntent = Effect.fn(
-    "terminalReaders.PostTerminalReadersReaderConfirmPaymentIntent",
-  )(function* (input: PostTerminalReadersReaderConfirmPaymentIntentInput) {
-    const response: PostTerminalReadersReaderConfirmPaymentIntentOutput =
-      yield* client.invoke(
-        PostTerminalReadersReaderConfirmPaymentIntentOperation,
-        input,
-      );
-    return response;
-  });
-  /**
-   * The PostTerminalReadersReaderProcessPaymentIntent function validates its request before it invokes Stripe.
-   * The result is the decoded response. Failures in transport or validation
-   * and modeled Stripe errors propagate to the caller.
-   */
-  const PostTerminalReadersReaderProcessPaymentIntent = Effect.fn(
-    "terminalReaders.PostTerminalReadersReaderProcessPaymentIntent",
-  )(function* (input: PostTerminalReadersReaderProcessPaymentIntentInput) {
-    const response: PostTerminalReadersReaderProcessPaymentIntentOutput =
-      yield* client.invoke(
-        PostTerminalReadersReaderProcessPaymentIntentOperation,
-        input,
-      );
-    return response;
-  });
-  /**
-   * The PostTerminalReadersReaderProcessSetupIntent function validates its request before it invokes Stripe.
-   * The result is the decoded response. Failures in transport or validation
-   * and modeled Stripe errors propagate to the caller.
-   */
-  const PostTerminalReadersReaderProcessSetupIntent = Effect.fn(
-    "terminalReaders.PostTerminalReadersReaderProcessSetupIntent",
-  )(function* (input: PostTerminalReadersReaderProcessSetupIntentInput) {
-    const response: PostTerminalReadersReaderProcessSetupIntentOutput =
-      yield* client.invoke(
-        PostTerminalReadersReaderProcessSetupIntentOperation,
-        input,
-      );
-    return response;
-  });
-  /**
-   * The PostTerminalReadersReaderRefundPayment function validates its request before it invokes Stripe.
-   * The result is the decoded response. Failures in transport or validation
-   * and modeled Stripe errors propagate to the caller.
-   */
-  const PostTerminalReadersReaderRefundPayment = Effect.fn(
-    "terminalReaders.PostTerminalReadersReaderRefundPayment",
-  )(function* (input: PostTerminalReadersReaderRefundPaymentInput) {
-    const response: PostTerminalReadersReaderRefundPaymentOutput =
-      yield* client.invoke(
-        PostTerminalReadersReaderRefundPaymentOperation,
-        input,
-      );
-    return response;
-  });
-  /**
-   * The PostTerminalReadersReaderSetReaderDisplay function validates its request before it invokes Stripe.
-   * The result is the decoded response. Failures in transport or validation
-   * and modeled Stripe errors propagate to the caller.
-   */
-  const PostTerminalReadersReaderSetReaderDisplay = Effect.fn(
-    "terminalReaders.PostTerminalReadersReaderSetReaderDisplay",
-  )(function* (input: PostTerminalReadersReaderSetReaderDisplayInput) {
-    const response: PostTerminalReadersReaderSetReaderDisplayOutput =
-      yield* client.invoke(
-        PostTerminalReadersReaderSetReaderDisplayOperation,
-        input,
-      );
-    return response;
-  });
-  return {
-    GetTerminalReaders,
-    PostTerminalReaders,
-    GetTerminalReadersReader,
-    PostTerminalReadersReader,
-    DeleteTerminalReadersReader,
-    PostTerminalReadersReaderCancelAction,
-    PostTerminalReadersReaderCollectInputs,
-    PostTerminalReadersReaderCollectPaymentMethod,
-    PostTerminalReadersReaderConfirmPaymentIntent,
-    PostTerminalReadersReaderProcessPaymentIntent,
-    PostTerminalReadersReaderProcessSetupIntent,
-    PostTerminalReadersReaderRefundPayment,
-    PostTerminalReadersReaderSetReaderDisplay,
-  };
-});
+      return response;
+    });
+    /**
+     * The PostTerminalReadersReaderCancelAction function validates its request before it invokes Stripe.
+     * The result is the decoded response. Failures in transport or validation
+     * and modeled Stripe errors propagate to the caller.
+     */
+    const PostTerminalReadersReaderCancelAction = Effect.fn(
+      "terminalReaders.PostTerminalReadersReaderCancelAction",
+    )(function* (input: PostTerminalReadersReaderCancelActionInput) {
+      const response: PostTerminalReadersReaderCancelActionOutput =
+        yield* client.invoke(
+          PostTerminalReadersReaderCancelActionOperation,
+          input,
+        );
+      return response;
+    });
+    /**
+     * The PostTerminalReadersReaderCollectInputs function validates its request before it invokes Stripe.
+     * The result is the decoded response. Failures in transport or validation
+     * and modeled Stripe errors propagate to the caller.
+     */
+    const PostTerminalReadersReaderCollectInputs = Effect.fn(
+      "terminalReaders.PostTerminalReadersReaderCollectInputs",
+    )(function* (input: PostTerminalReadersReaderCollectInputsInput) {
+      const response: PostTerminalReadersReaderCollectInputsOutput =
+        yield* client.invoke(
+          PostTerminalReadersReaderCollectInputsOperation,
+          input,
+        );
+      return response;
+    });
+    /**
+     * The PostTerminalReadersReaderCollectPaymentMethod function validates its request before it invokes Stripe.
+     * The result is the decoded response. Failures in transport or validation
+     * and modeled Stripe errors propagate to the caller.
+     */
+    const PostTerminalReadersReaderCollectPaymentMethod = Effect.fn(
+      "terminalReaders.PostTerminalReadersReaderCollectPaymentMethod",
+    )(function* (input: PostTerminalReadersReaderCollectPaymentMethodInput) {
+      const response: PostTerminalReadersReaderCollectPaymentMethodOutput =
+        yield* client.invoke(
+          PostTerminalReadersReaderCollectPaymentMethodOperation,
+          input,
+        );
+      return response;
+    });
+    /**
+     * The PostTerminalReadersReaderConfirmPaymentIntent function validates its request before it invokes Stripe.
+     * The result is the decoded response. Failures in transport or validation
+     * and modeled Stripe errors propagate to the caller.
+     */
+    const PostTerminalReadersReaderConfirmPaymentIntent = Effect.fn(
+      "terminalReaders.PostTerminalReadersReaderConfirmPaymentIntent",
+    )(function* (input: PostTerminalReadersReaderConfirmPaymentIntentInput) {
+      const response: PostTerminalReadersReaderConfirmPaymentIntentOutput =
+        yield* client.invoke(
+          PostTerminalReadersReaderConfirmPaymentIntentOperation,
+          input,
+        );
+      return response;
+    });
+    /**
+     * The PostTerminalReadersReaderProcessPaymentIntent function validates its request before it invokes Stripe.
+     * The result is the decoded response. Failures in transport or validation
+     * and modeled Stripe errors propagate to the caller.
+     */
+    const PostTerminalReadersReaderProcessPaymentIntent = Effect.fn(
+      "terminalReaders.PostTerminalReadersReaderProcessPaymentIntent",
+    )(function* (input: PostTerminalReadersReaderProcessPaymentIntentInput) {
+      const response: PostTerminalReadersReaderProcessPaymentIntentOutput =
+        yield* client.invoke(
+          PostTerminalReadersReaderProcessPaymentIntentOperation,
+          input,
+        );
+      return response;
+    });
+    /**
+     * The PostTerminalReadersReaderProcessSetupIntent function validates its request before it invokes Stripe.
+     * The result is the decoded response. Failures in transport or validation
+     * and modeled Stripe errors propagate to the caller.
+     */
+    const PostTerminalReadersReaderProcessSetupIntent = Effect.fn(
+      "terminalReaders.PostTerminalReadersReaderProcessSetupIntent",
+    )(function* (input: PostTerminalReadersReaderProcessSetupIntentInput) {
+      const response: PostTerminalReadersReaderProcessSetupIntentOutput =
+        yield* client.invoke(
+          PostTerminalReadersReaderProcessSetupIntentOperation,
+          input,
+        );
+      return response;
+    });
+    /**
+     * The PostTerminalReadersReaderRefundPayment function validates its request before it invokes Stripe.
+     * The result is the decoded response. Failures in transport or validation
+     * and modeled Stripe errors propagate to the caller.
+     */
+    const PostTerminalReadersReaderRefundPayment = Effect.fn(
+      "terminalReaders.PostTerminalReadersReaderRefundPayment",
+    )(function* (input: PostTerminalReadersReaderRefundPaymentInput) {
+      const response: PostTerminalReadersReaderRefundPaymentOutput =
+        yield* client.invoke(
+          PostTerminalReadersReaderRefundPaymentOperation,
+          input,
+        );
+      return response;
+    });
+    /**
+     * The PostTerminalReadersReaderSetReaderDisplay function validates its request before it invokes Stripe.
+     * The result is the decoded response. Failures in transport or validation
+     * and modeled Stripe errors propagate to the caller.
+     */
+    const PostTerminalReadersReaderSetReaderDisplay = Effect.fn(
+      "terminalReaders.PostTerminalReadersReaderSetReaderDisplay",
+    )(function* (input: PostTerminalReadersReaderSetReaderDisplayInput) {
+      const response: PostTerminalReadersReaderSetReaderDisplayOutput =
+        yield* client.invoke(
+          PostTerminalReadersReaderSetReaderDisplayOperation,
+          input,
+        );
+      return response;
+    });
+    return {
+      GetTerminalReaders,
+      PostTerminalReaders,
+      GetTerminalReadersReader,
+      PostTerminalReadersReader,
+      DeleteTerminalReadersReader,
+      PostTerminalReadersReaderCancelAction,
+      PostTerminalReadersReaderCollectInputs,
+      PostTerminalReadersReaderCollectPaymentMethod,
+      PostTerminalReadersReaderConfirmPaymentIntent,
+      PostTerminalReadersReaderProcessPaymentIntent,
+      PostTerminalReadersReaderProcessSetupIntent,
+      PostTerminalReadersReaderRefundPayment,
+      PostTerminalReadersReaderSetReaderDisplay,
+    };
+  },
+);

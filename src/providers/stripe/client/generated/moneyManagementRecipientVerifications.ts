@@ -1,7 +1,5 @@
-// This schema module comes from the selected resource contracts. Do not edit.
-
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's compiled regular expressions.
-import { Effect, Schema } from "effect";
+// biome-ignore-all lint/complexity/useRegexLiterals: Preserve the provider pattern source and flags.
+import { Effect, Function as Fn, Schema } from "effect";
 import { StripeClient } from "../stripeClient.js";
 import type { StripeOperation } from "../stripeClientModel.js";
 import { stripeApiBaseUrl, stripeApiVersion } from "./configuration.js";
@@ -19,87 +17,93 @@ import {
   Stripev2_error_recipient_verification_recipient_not_found,
 } from "./models/v2Errors.js";
 
-export type PostV2MoneyManagementRecipientVerificationsInput = {
-  readonly payout_method: string;
-  readonly recipient?: string;
-};
-export type PostV2MoneyManagementRecipientVerificationsOutput =
-  Stripev2_money_management_recipient_verification;
-export type PostV2MoneyManagementRecipientVerificationsError =
-  | Stripev2_error_idempotency_error
-  | Stripev2_error_recipient_verification_account_not_configured_as_recipient
-  | Stripev2_error_recipient_verification_invalid_payout_method_country
-  | Stripev2_error_recipient_verification_invalid_payout_method_currency
-  | Stripev2_error_recipient_verification_not_supported
-  | Stripev2_error_recipient_verification_payout_method_not_found
-  | Stripev2_error_recipient_verification_recipient_not_found
-  | Stripev2_error;
-export type GetV2MoneyManagementRecipientVerificationsIdInput = {
-  readonly id: string;
-};
-export type GetV2MoneyManagementRecipientVerificationsIdOutput =
-  Stripev2_money_management_recipient_verification;
-export type GetV2MoneyManagementRecipientVerificationsIdError =
-  | Stripev2_error_not_found
-  | Stripev2_error;
-export type PostV2MoneyManagementRecipientVerificationsIdAcknowledgeInput = {
-  readonly id: string;
-};
-export type PostV2MoneyManagementRecipientVerificationsIdAcknowledgeOutput =
-  Stripev2_money_management_recipient_verification;
-export type PostV2MoneyManagementRecipientVerificationsIdAcknowledgeError =
-  | Stripev2_error_not_found
-  | Stripev2_error_recipient_verification_not_acknowledgable
-  | Stripev2_error;
-
-export const PostV2MoneyManagementRecipientVerificationsInput = Schema.Struct({
-  payout_method: Schema.String.annotate({
-    description: "ID of the payout method.",
-  }),
-  recipient: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "ID of the recipient account. Required if the recipient is different from the sender. Omit for payouts to your own account.",
+const initializeSchema = /* @__PURE__ */ Fn.apply(undefined);
+export const PostV2MoneyManagementRecipientVerificationsInput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      payout_method: Schema.String.annotate({
+        description: "ID of the payout method.",
+      }),
+      recipient: Schema.optionalKey(
+        Schema.String.annotate({
+          description:
+            "ID of the recipient account. Required if the recipient is different from the sender. Omit for payouts to your own account.",
+        }),
+      ),
     }),
-  ),
-});
-export const PostV2MoneyManagementRecipientVerificationsOutput =
-  Stripev2_money_management_recipient_verification;
-export const PostV2MoneyManagementRecipientVerificationsError = Schema.Union(
-  [
-    Stripev2_error_idempotency_error,
-    Stripev2_error_recipient_verification_account_not_configured_as_recipient,
-    Stripev2_error_recipient_verification_invalid_payout_method_country,
-    Stripev2_error_recipient_verification_invalid_payout_method_currency,
-    Stripev2_error_recipient_verification_not_supported,
-    Stripev2_error_recipient_verification_payout_method_not_found,
-    Stripev2_error_recipient_verification_recipient_not_found,
-    Stripev2_error,
-  ],
-  { mode: "oneOf" },
-);
-export const GetV2MoneyManagementRecipientVerificationsIdInput = Schema.Struct({
-  id: Schema.String,
-});
-export const GetV2MoneyManagementRecipientVerificationsIdOutput =
-  Stripev2_money_management_recipient_verification;
-export const GetV2MoneyManagementRecipientVerificationsIdError = Schema.Union(
-  [Stripev2_error_not_found, Stripev2_error],
-  { mode: "oneOf" },
-);
-export const PostV2MoneyManagementRecipientVerificationsIdAcknowledgeInput =
-  Schema.Struct({ id: Schema.String });
-export const PostV2MoneyManagementRecipientVerificationsIdAcknowledgeOutput =
-  Stripev2_money_management_recipient_verification;
-export const PostV2MoneyManagementRecipientVerificationsIdAcknowledgeError =
-  Schema.Union(
-    [
-      Stripev2_error_not_found,
-      Stripev2_error_recipient_verification_not_acknowledgable,
-      Stripev2_error,
-    ],
-    { mode: "oneOf" },
   );
+export type PostV2MoneyManagementRecipientVerificationsInput =
+  typeof PostV2MoneyManagementRecipientVerificationsInput.Type;
+export const GetV2MoneyManagementRecipientVerificationsIdInput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      id: Schema.String,
+    }),
+  );
+export type GetV2MoneyManagementRecipientVerificationsIdInput =
+  typeof GetV2MoneyManagementRecipientVerificationsIdInput.Type;
+export const PostV2MoneyManagementRecipientVerificationsIdAcknowledgeInput =
+  GetV2MoneyManagementRecipientVerificationsIdInput;
+export type PostV2MoneyManagementRecipientVerificationsIdAcknowledgeInput =
+  typeof PostV2MoneyManagementRecipientVerificationsIdAcknowledgeInput.Type;
+export const GetV2MoneyManagementRecipientVerificationsIdError =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Union([Stripev2_error_not_found, Stripev2_error], {
+      mode: "oneOf",
+    }),
+  );
+export type GetV2MoneyManagementRecipientVerificationsIdError =
+  typeof GetV2MoneyManagementRecipientVerificationsIdError.Type;
+export const PostV2MoneyManagementRecipientVerificationsOutput =
+  /* @__PURE__ */ initializeSchema(
+    () => Stripev2_money_management_recipient_verification,
+  );
+export type PostV2MoneyManagementRecipientVerificationsOutput =
+  typeof PostV2MoneyManagementRecipientVerificationsOutput.Type;
+export const GetV2MoneyManagementRecipientVerificationsIdOutput =
+  PostV2MoneyManagementRecipientVerificationsOutput;
+export type GetV2MoneyManagementRecipientVerificationsIdOutput =
+  typeof GetV2MoneyManagementRecipientVerificationsIdOutput.Type;
+export const PostV2MoneyManagementRecipientVerificationsIdAcknowledgeOutput =
+  PostV2MoneyManagementRecipientVerificationsOutput;
+export type PostV2MoneyManagementRecipientVerificationsIdAcknowledgeOutput =
+  typeof PostV2MoneyManagementRecipientVerificationsIdAcknowledgeOutput.Type;
+export const PostV2MoneyManagementRecipientVerificationsError =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Union(
+      [
+        Stripev2_error_idempotency_error,
+        Stripev2_error_recipient_verification_account_not_configured_as_recipient,
+        Stripev2_error_recipient_verification_invalid_payout_method_country,
+        Stripev2_error_recipient_verification_invalid_payout_method_currency,
+        Stripev2_error_recipient_verification_not_supported,
+        Stripev2_error_recipient_verification_payout_method_not_found,
+        Stripev2_error_recipient_verification_recipient_not_found,
+        Stripev2_error,
+      ],
+      {
+        mode: "oneOf",
+      },
+    ),
+  );
+export type PostV2MoneyManagementRecipientVerificationsError =
+  typeof PostV2MoneyManagementRecipientVerificationsError.Type;
+export const PostV2MoneyManagementRecipientVerificationsIdAcknowledgeError =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Union(
+      [
+        Stripev2_error_not_found,
+        Stripev2_error_recipient_verification_not_acknowledgable,
+        Stripev2_error,
+      ],
+      {
+        mode: "oneOf",
+      },
+    ),
+  );
+export type PostV2MoneyManagementRecipientVerificationsIdAcknowledgeError =
+  typeof PostV2MoneyManagementRecipientVerificationsIdAcknowledgeError.Type;
+
 /**
  * The PostV2MoneyManagementRecipientVerificationsOperation value selects the schemas
  * that validate requests and decode responses for this API version.
@@ -167,8 +171,8 @@ export const PostV2MoneyManagementRecipientVerificationsIdAcknowledgeOperation: 
  * The makeMoneyManagementRecipientVerificationsClient Effect obtains the application's StripeClient service.
  * Its result exposes functions with the contracts fixed by this specification.
  */
-export const makeMoneyManagementRecipientVerificationsClient = Effect.gen(
-  function* () {
+export const makeMoneyManagementRecipientVerificationsClient =
+  /* @__PURE__ */ Effect.gen(function* () {
     const client = yield* StripeClient;
     /**
      * The PostV2MoneyManagementRecipientVerifications function validates its request before it invokes Stripe.
@@ -222,5 +226,4 @@ export const makeMoneyManagementRecipientVerificationsClient = Effect.gen(
       GetV2MoneyManagementRecipientVerificationsId,
       PostV2MoneyManagementRecipientVerificationsIdAcknowledge,
     };
-  },
-);
+  });

@@ -1,7 +1,5 @@
-// This schema module comes from the selected resource contracts. Do not edit.
-
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's compiled regular expressions.
-import { Effect, Schema } from "effect";
+// biome-ignore-all lint/complexity/useRegexLiterals: Preserve the provider pattern source and flags.
+import { Effect, Function as Fn, Schema } from "effect";
 import { StripeClient } from "../stripeClient.js";
 import type { StripeOperation } from "../stripeClientModel.js";
 import { stripeApiBaseUrl, stripeApiVersion } from "./configuration.js";
@@ -10,155 +8,54 @@ import {
   Stripebilling_meter_event_summary,
 } from "./models/billing.js";
 import { Stripeerror } from "./models/common.js";
+import { schemaPattern_6, schemaPattern_7 } from "./schemaPatterns.js";
 
-export type GetBillingMetersInput = {
-  readonly ending_before?: string;
-  readonly expand?: ReadonlyArray<string>;
-  readonly limit?: number;
-  readonly starting_after?: string;
-  readonly status?: "active" | "inactive";
-};
-export type GetBillingMetersOutput = {
-  readonly data: ReadonlyArray<Stripebilling_meter>;
-  readonly has_more: boolean;
-  readonly object: "list";
-  readonly url: string;
-} & { readonly [x: string]: Schema.Json };
-export type GetBillingMetersError = Stripeerror;
-export type PostBillingMetersInput = {
-  readonly customer_mapping?: {
-    readonly event_payload_key: string;
-    readonly type: "by_id";
-  } & { readonly [x: string]: Schema.Json };
-  readonly default_aggregation: {
-    readonly formula: "count" | "last" | "sum";
-  } & { readonly [x: string]: Schema.Json };
-  readonly display_name: string;
-  readonly event_name: string;
-  readonly event_time_window?: "day" | "hour";
-  readonly expand?: ReadonlyArray<string>;
-  readonly value_settings?: { readonly event_payload_key: string } & {
-    readonly [x: string]: Schema.Json;
-  };
-};
-export type PostBillingMetersOutput = Stripebilling_meter;
-export type PostBillingMetersError = Stripeerror;
-export type GetBillingMetersIdInput = {
-  readonly expand?: ReadonlyArray<string>;
-  readonly id: string;
-};
-export type GetBillingMetersIdOutput = Stripebilling_meter;
-export type GetBillingMetersIdError = Stripeerror;
-export type PostBillingMetersIdInput = {
-  readonly display_name?: string;
-  readonly expand?: ReadonlyArray<string>;
-  readonly id: string;
-};
-export type PostBillingMetersIdOutput = Stripebilling_meter;
-export type PostBillingMetersIdError = Stripeerror;
-export type PostBillingMetersIdDeactivateInput = {
-  readonly expand?: ReadonlyArray<string>;
-  readonly id: string;
-};
-export type PostBillingMetersIdDeactivateOutput = Stripebilling_meter;
-export type PostBillingMetersIdDeactivateError = Stripeerror;
-export type GetBillingMetersIdEventSummariesInput = {
-  readonly customer: string;
-  readonly end_time: number;
-  readonly ending_before?: string;
-  readonly expand?: ReadonlyArray<string>;
-  readonly id: string;
-  readonly limit?: number;
-  readonly start_time: number;
-  readonly starting_after?: string;
-  readonly value_grouping_window?: "day" | "hour";
-};
-export type GetBillingMetersIdEventSummariesOutput = {
-  readonly data: ReadonlyArray<Stripebilling_meter_event_summary>;
-  readonly has_more: boolean;
-  readonly object: "list";
-  readonly url: string;
-} & { readonly [x: string]: Schema.Json };
-export type GetBillingMetersIdEventSummariesError = Stripeerror;
-export type PostBillingMetersIdReactivateInput = {
-  readonly expand?: ReadonlyArray<string>;
-  readonly id: string;
-};
-export type PostBillingMetersIdReactivateOutput = Stripebilling_meter;
-export type PostBillingMetersIdReactivateError = Stripeerror;
-
-export const GetBillingMetersInput = Schema.Struct({
-  ending_before: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  expand: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
-        }),
-      ),
-    ),
-  ),
-  limit: Schema.optionalKey(Schema.Int),
-  starting_after: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  status: Schema.optionalKey(Schema.Literals(["active", "inactive"])),
-});
-export const GetBillingMetersOutput = Schema.StructWithRest(
+const initializeSchema = /* @__PURE__ */ Fn.apply(undefined);
+export const GetBillingMetersInput = /* @__PURE__ */ initializeSchema(() =>
   Schema.Struct({
-    data: Schema.Array(Stripebilling_meter),
-    has_more: Schema.Boolean.annotate({
-      description:
-        "True if this list has another page of items after this one that can be fetched.",
-    }),
-    object: Schema.Literal("list").annotate({
-      description:
-        "String representing the object's type. Objects of the same type share the same value. Always has the value `list`.",
-    }),
-    url: Schema.String.annotate({
-      description: "The URL where this list can be accessed.",
-    })
-      .check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^\\/v1\\/billing\\/meters", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^\\/v1\\/billing\\/meters",
-        }),
-      ),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
+    ending_before: Schema.optionalKey(
+      Schema.String.check(Schema.isMaxCodePoints(5000)),
     ),
-  ],
-).annotate({ title: "BillingMeterResourceBillingMeterList", description: "" });
-export const GetBillingMetersError = Stripeerror;
-export const PostBillingMetersInput = Schema.Struct({
-  customer_mapping: Schema.optionalKey(
-    Schema.StructWithRest(
+    expand: Schema.optionalKey(
+      Schema.Array(Schema.String.check(Schema.isMaxCodePoints(5000))),
+    ),
+    limit: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+    starting_after: Schema.optionalKey(
+      Schema.String.check(Schema.isMaxCodePoints(5000)),
+    ),
+    status: Schema.optionalKey(
+      Schema.Union([Schema.Literal("active"), Schema.Literal("inactive")]),
+    ),
+  }),
+);
+export type GetBillingMetersInput = typeof GetBillingMetersInput.Type;
+export const PostBillingMetersInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    customer_mapping: Schema.optionalKey(
+      Schema.StructWithRest(
+        Schema.Struct({
+          event_payload_key: Schema.String.check(Schema.isMaxCodePoints(100)),
+          type: Schema.Literal("by_id"),
+        }),
+        [
+          Schema.Record(
+            Schema.String,
+            Schema.Json.annotate({ expected: "JSON value" }),
+          ),
+        ],
+      ).annotate({
+        title: "customer_mapping_param",
+        description:
+          "Fields that specify how to map a meter event to a customer.",
+      }),
+    ),
+    default_aggregation: Schema.StructWithRest(
       Schema.Struct({
-        event_payload_key: Schema.String.check(
-          Schema.isMaxCodePoints(100).annotate({
-            expected: "a string with at most 100 code points",
-          }),
-        ),
-        type: Schema.Literal("by_id"),
+        formula: Schema.Union([
+          Schema.Literal("count"),
+          Schema.Literal("last"),
+          Schema.Literal("sum"),
+        ]),
       }),
       [
         Schema.Record(
@@ -167,13 +64,168 @@ export const PostBillingMetersInput = Schema.Struct({
         ),
       ],
     ).annotate({
-      title: "customer_mapping_param",
-      description:
-        "Fields that specify how to map a meter event to a customer.",
+      title: "aggregation_settings_param",
+      description: "The default settings to aggregate a meter's events with.",
     }),
-  ),
-  default_aggregation: Schema.StructWithRest(
-    Schema.Struct({ formula: Schema.Literals(["count", "last", "sum"]) }),
+    display_name: Schema.String.annotate({
+      description: "The meter\u2019s name. Not visible to the customer.",
+    }).check(Schema.isMaxCodePoints(250)),
+    event_name: Schema.String.annotate({
+      description:
+        "The name of the meter event to record usage for. Corresponds with the `event_name` field on meter events.",
+    }).check(Schema.isMaxCodePoints(100)),
+    event_time_window: Schema.optionalKey(
+      Schema.Union([Schema.Literal("day"), Schema.Literal("hour")]).annotate({
+        description:
+          "The time window which meter events have been pre-aggregated for, if any.",
+      }),
+    ),
+    expand: Schema.optionalKey(
+      Schema.Array(Schema.String.check(Schema.isMaxCodePoints(5000))).annotate({
+        description:
+          "Specifies which fields in the response should be expanded.",
+      }),
+    ),
+    value_settings: Schema.optionalKey(
+      Schema.StructWithRest(
+        Schema.Struct({
+          event_payload_key: Schema.String.check(Schema.isMaxCodePoints(100)),
+        }),
+        [
+          Schema.Record(
+            Schema.String,
+            Schema.Json.annotate({ expected: "JSON value" }),
+          ),
+        ],
+      ).annotate({
+        title: "meter_value_settings_param",
+        description:
+          "Fields that specify how to calculate a meter event's value.",
+      }),
+    ),
+  }),
+);
+export type PostBillingMetersInput = typeof PostBillingMetersInput.Type;
+export const GetBillingMetersIdInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    expand: Schema.optionalKey(
+      Schema.Array(Schema.String.check(Schema.isMaxCodePoints(5000))),
+    ),
+    id: Schema.String.check(Schema.isMaxCodePoints(5000)),
+  }),
+);
+export type GetBillingMetersIdInput = typeof GetBillingMetersIdInput.Type;
+export const PostBillingMetersIdInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    display_name: Schema.optionalKey(
+      Schema.String.annotate({
+        description: "The meter\u2019s name. Not visible to the customer.",
+      }).check(Schema.isMaxCodePoints(250)),
+    ),
+    expand: Schema.optionalKey(
+      Schema.Array(Schema.String.check(Schema.isMaxCodePoints(5000))).annotate({
+        description:
+          "Specifies which fields in the response should be expanded.",
+      }),
+    ),
+    id: Schema.String.check(Schema.isMaxCodePoints(5000)),
+  }),
+);
+export type PostBillingMetersIdInput = typeof PostBillingMetersIdInput.Type;
+export const PostBillingMetersIdDeactivateInput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      expand: Schema.optionalKey(
+        Schema.Array(
+          Schema.String.check(Schema.isMaxCodePoints(5000)),
+        ).annotate({
+          description:
+            "Specifies which fields in the response should be expanded.",
+        }),
+      ),
+      id: Schema.String.check(Schema.isMaxCodePoints(5000)),
+    }),
+  );
+export type PostBillingMetersIdDeactivateInput =
+  typeof PostBillingMetersIdDeactivateInput.Type;
+export const GetBillingMetersIdEventSummariesInput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      customer: Schema.String.check(Schema.isMaxCodePoints(5000)),
+      end_time: Schema.Number.annotate({ format: "unix-time" }).check(
+        Schema.isInt(),
+      ),
+      ending_before: Schema.optionalKey(
+        Schema.String.check(Schema.isMaxCodePoints(5000)),
+      ),
+      expand: Schema.optionalKey(
+        Schema.Array(Schema.String.check(Schema.isMaxCodePoints(5000))),
+      ),
+      id: Schema.String.check(Schema.isMaxCodePoints(5000)),
+      limit: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+      start_time: Schema.Number.annotate({ format: "unix-time" }).check(
+        Schema.isInt(),
+      ),
+      starting_after: Schema.optionalKey(
+        Schema.String.check(Schema.isMaxCodePoints(5000)),
+      ),
+      value_grouping_window: Schema.optionalKey(
+        Schema.Union([Schema.Literal("day"), Schema.Literal("hour")]),
+      ),
+    }),
+  );
+export type GetBillingMetersIdEventSummariesInput =
+  typeof GetBillingMetersIdEventSummariesInput.Type;
+export const PostBillingMetersIdReactivateInput =
+  PostBillingMetersIdDeactivateInput;
+export type PostBillingMetersIdReactivateInput =
+  typeof PostBillingMetersIdReactivateInput.Type;
+export const GetBillingMetersIdEventSummariesOutput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.StructWithRest(
+      Schema.Struct({
+        data: Schema.Array(Stripebilling_meter_event_summary),
+        has_more: Schema.Boolean.annotate({
+          description:
+            "True if this list has another page of items after this one that can be fetched.",
+        }),
+        object: Schema.Literal("list").annotate({
+          description:
+            "String representing the object's type. Objects of the same type share the same value. Always has the value `list`.",
+        }),
+        url: Schema.String.annotate({
+          description: "The URL where this list can be accessed.",
+        }).check(Schema.isMaxCodePoints(5000), schemaPattern_7),
+      }),
+      [
+        Schema.Record(
+          Schema.String,
+          Schema.Json.annotate({ expected: "JSON value" }),
+        ),
+      ],
+    ).annotate({
+      title: "BillingMeterResourceBillingMeterEventSummaryList",
+      description: "",
+    }),
+  );
+export type GetBillingMetersIdEventSummariesOutput =
+  typeof GetBillingMetersIdEventSummariesOutput.Type;
+export const GetBillingMetersOutput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.StructWithRest(
+    Schema.Struct({
+      data: Schema.Array(Stripebilling_meter),
+      has_more: Schema.Boolean.annotate({
+        description:
+          "True if this list has another page of items after this one that can be fetched.",
+      }),
+      object: Schema.Literal("list").annotate({
+        description:
+          "String representing the object's type. Objects of the same type share the same value. Always has the value `list`.",
+      }),
+      url: Schema.String.annotate({
+        description: "The URL where this list can be accessed.",
+      }).check(Schema.isMaxCodePoints(5000), schemaPattern_6),
+    }),
     [
       Schema.Record(
         Schema.String,
@@ -181,237 +233,45 @@ export const PostBillingMetersInput = Schema.Struct({
       ),
     ],
   ).annotate({
-    title: "aggregation_settings_param",
-    description: "The default settings to aggregate a meter's events with.",
+    title: "BillingMeterResourceBillingMeterList",
+    description: "",
   }),
-  display_name: Schema.String.annotate({
-    description: "The meter’s name. Not visible to the customer.",
-  }).check(
-    Schema.isMaxCodePoints(250).annotate({
-      expected: "a string with at most 250 code points",
-    }),
-  ),
-  event_name: Schema.String.annotate({
-    description:
-      "The name of the meter event to record usage for. Corresponds with the `event_name` field on meter events.",
-  }).check(
-    Schema.isMaxCodePoints(100).annotate({
-      expected: "a string with at most 100 code points",
-    }),
-  ),
-  event_time_window: Schema.optionalKey(
-    Schema.Literals(["day", "hour"]).annotate({
-      description:
-        "The time window which meter events have been pre-aggregated for, if any.",
-    }),
-  ),
-  expand: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
-        }),
-      ),
-    ).annotate({
-      description: "Specifies which fields in the response should be expanded.",
-    }),
-  ),
-  value_settings: Schema.optionalKey(
-    Schema.StructWithRest(
-      Schema.Struct({
-        event_payload_key: Schema.String.check(
-          Schema.isMaxCodePoints(100).annotate({
-            expected: "a string with at most 100 code points",
-          }),
-        ),
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      title: "meter_value_settings_param",
-      description:
-        "Fields that specify how to calculate a meter event's value.",
-    }),
-  ),
-});
-export const PostBillingMetersOutput = Stripebilling_meter;
-export const PostBillingMetersError = Stripeerror;
-export const GetBillingMetersIdInput = Schema.Struct({
-  expand: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
-        }),
-      ),
-    ),
-  ),
-  id: Schema.String.check(
-    Schema.isMaxCodePoints(5000).annotate({
-      expected: "a string with at most 5000 code points",
-    }),
-  ),
-});
-export const GetBillingMetersIdOutput = Stripebilling_meter;
-export const GetBillingMetersIdError = Stripeerror;
-export const PostBillingMetersIdInput = Schema.Struct({
-  display_name: Schema.optionalKey(
-    Schema.String.annotate({
-      description: "The meter’s name. Not visible to the customer.",
-    }).check(
-      Schema.isMaxCodePoints(250).annotate({
-        expected: "a string with at most 250 code points",
-      }),
-    ),
-  ),
-  expand: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
-        }),
-      ),
-    ).annotate({
-      description: "Specifies which fields in the response should be expanded.",
-    }),
-  ),
-  id: Schema.String.check(
-    Schema.isMaxCodePoints(5000).annotate({
-      expected: "a string with at most 5000 code points",
-    }),
-  ),
-});
-export const PostBillingMetersIdOutput = Stripebilling_meter;
-export const PostBillingMetersIdError = Stripeerror;
-export const PostBillingMetersIdDeactivateInput = Schema.Struct({
-  expand: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
-        }),
-      ),
-    ).annotate({
-      description: "Specifies which fields in the response should be expanded.",
-    }),
-  ),
-  id: Schema.String.check(
-    Schema.isMaxCodePoints(5000).annotate({
-      expected: "a string with at most 5000 code points",
-    }),
-  ),
-});
-export const PostBillingMetersIdDeactivateOutput = Stripebilling_meter;
-export const PostBillingMetersIdDeactivateError = Stripeerror;
-export const GetBillingMetersIdEventSummariesInput = Schema.Struct({
-  customer: Schema.String.check(
-    Schema.isMaxCodePoints(5000).annotate({
-      expected: "a string with at most 5000 code points",
-    }),
-  ),
-  end_time: Schema.Number.annotate({ format: "unix-time" }).check(
-    Schema.isInt().annotate({ expected: "an integer" }),
-  ),
-  ending_before: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  expand: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
-        }),
-      ),
-    ),
-  ),
-  id: Schema.String.check(
-    Schema.isMaxCodePoints(5000).annotate({
-      expected: "a string with at most 5000 code points",
-    }),
-  ),
-  limit: Schema.optionalKey(Schema.Int),
-  start_time: Schema.Number.annotate({ format: "unix-time" }).check(
-    Schema.isInt().annotate({ expected: "an integer" }),
-  ),
-  starting_after: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  value_grouping_window: Schema.optionalKey(Schema.Literals(["day", "hour"])),
-});
-export const GetBillingMetersIdEventSummariesOutput = Schema.StructWithRest(
-  Schema.Struct({
-    data: Schema.Array(Stripebilling_meter_event_summary),
-    has_more: Schema.Boolean.annotate({
-      description:
-        "True if this list has another page of items after this one that can be fetched.",
-    }),
-    object: Schema.Literal("list").annotate({
-      description:
-        "String representing the object's type. Objects of the same type share the same value. Always has the value `list`.",
-    }),
-    url: Schema.String.annotate({
-      description: "The URL where this list can be accessed.",
-    })
-      .check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^\\/v1\\/billing\\/meters\\/[^/]+\\/event_summaries",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^\\/v1\\/billing\\/meters\\/[^/]+\\/event_summaries",
-        }),
-      ),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-).annotate({
-  title: "BillingMeterResourceBillingMeterEventSummaryList",
-  description: "",
-});
-export const GetBillingMetersIdEventSummariesError = Stripeerror;
-export const PostBillingMetersIdReactivateInput = Schema.Struct({
-  expand: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
-        }),
-      ),
-    ).annotate({
-      description: "Specifies which fields in the response should be expanded.",
-    }),
-  ),
-  id: Schema.String.check(
-    Schema.isMaxCodePoints(5000).annotate({
-      expected: "a string with at most 5000 code points",
-    }),
-  ),
-});
-export const PostBillingMetersIdReactivateOutput = Stripebilling_meter;
-export const PostBillingMetersIdReactivateError = Stripeerror;
+);
+export type GetBillingMetersOutput = typeof GetBillingMetersOutput.Type;
+export const PostBillingMetersOutput = /* @__PURE__ */ initializeSchema(
+  () => Stripebilling_meter,
+);
+export type PostBillingMetersOutput = typeof PostBillingMetersOutput.Type;
+export const GetBillingMetersIdOutput = PostBillingMetersOutput;
+export type GetBillingMetersIdOutput = typeof GetBillingMetersIdOutput.Type;
+export const PostBillingMetersIdOutput = PostBillingMetersOutput;
+export type PostBillingMetersIdOutput = typeof PostBillingMetersIdOutput.Type;
+export const PostBillingMetersIdDeactivateOutput = PostBillingMetersOutput;
+export type PostBillingMetersIdDeactivateOutput =
+  typeof PostBillingMetersIdDeactivateOutput.Type;
+export const PostBillingMetersIdReactivateOutput = PostBillingMetersOutput;
+export type PostBillingMetersIdReactivateOutput =
+  typeof PostBillingMetersIdReactivateOutput.Type;
+export const GetBillingMetersError = /* @__PURE__ */ initializeSchema(
+  () => Stripeerror,
+);
+export type GetBillingMetersError = typeof GetBillingMetersError.Type;
+export const PostBillingMetersError = GetBillingMetersError;
+export type PostBillingMetersError = typeof PostBillingMetersError.Type;
+export const GetBillingMetersIdError = GetBillingMetersError;
+export type GetBillingMetersIdError = typeof GetBillingMetersIdError.Type;
+export const PostBillingMetersIdError = GetBillingMetersError;
+export type PostBillingMetersIdError = typeof PostBillingMetersIdError.Type;
+export const PostBillingMetersIdDeactivateError = GetBillingMetersError;
+export type PostBillingMetersIdDeactivateError =
+  typeof PostBillingMetersIdDeactivateError.Type;
+export const GetBillingMetersIdEventSummariesError = GetBillingMetersError;
+export type GetBillingMetersIdEventSummariesError =
+  typeof GetBillingMetersIdEventSummariesError.Type;
+export const PostBillingMetersIdReactivateError = GetBillingMetersError;
+export type PostBillingMetersIdReactivateError =
+  typeof PostBillingMetersIdReactivateError.Type;
+
 /**
  * The GetBillingMetersOperation value selects the schemas
  * that validate requests and decode responses for this API version.
@@ -578,7 +438,7 @@ export const PostBillingMetersIdReactivateOperation: StripeOperation & {
  * The makeBillingMetersClient Effect obtains the application's StripeClient service.
  * Its result exposes functions with the contracts fixed by this specification.
  */
-export const makeBillingMetersClient = Effect.gen(function* () {
+export const makeBillingMetersClient = /* @__PURE__ */ Effect.gen(function* () {
   const client = yield* StripeClient;
   /**
    * The GetBillingMeters function validates its request before it invokes Stripe.
