@@ -10,7 +10,8 @@ import type * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 import * as Struct from "effect/Struct";
 
-import { xmlLocalName } from "./awsXmlDocument.js";
+export const xmlLocalName = (name: string) =>
+  name.substring(name.indexOf(":") + 1);
 
 // A list element with only an xmlns or xmlns:xsi declaration still has no
 // members. A modeled attribute such as xsi:type remains available to its schema.
