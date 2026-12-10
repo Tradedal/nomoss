@@ -50,6 +50,7 @@ import {
   ResourceStackOperations,
   resourceStackOperationsLayer,
 } from "../src/core/stack/resourceStackOperations.js";
+import { ResourceStackProgress } from "../src/core/stack/resourceStackProgress.js";
 import type { ResourceState } from "../src/core/state/resourceState.js";
 import {
   MacOSKeychainStateSecretServiceLayer,
@@ -1314,7 +1315,10 @@ const provider = Layer.effect(
         node: {
           ...node,
           cloudControlIdentifier: `${node.key.logicalId.toLowerCase()}-id`,
-          outputs: { QueueUrl: `https://sqs.example/${node.key.logicalId}` },
+          outputs: {
+            QueueUrl: `https://sqs.example/${node.key.logicalId}`,
+            Arn: `arn:aws:sqs:us-east-1:111122223333:${node.key.logicalId}`,
+          },
         },
       });
     });
@@ -1460,7 +1464,7 @@ const dependentQueueResources = Effect.fnUntraced(function* (
         {
           kind: "property",
           property: ["Tags", "0", "Value"],
-          sourceProperty: "QueueUrl",
+          sourceProperty: "Arn",
         },
       ),
     { discard: true },
@@ -1469,19 +1473,197 @@ const dependentQueueResources = Effect.fnUntraced(function* (
   return outputs;
 });
 
-const runtime = resourceStackOperationsLayer.pipe(
+const queueStackRuntime = resourceStackOperationsLayer.pipe(
   Layer.provideMerge(resourceStackRuntimeLayer),
   Layer.provide([
-    provider,
     KeyValueStore.layerMemory,
     StateSecretServiceDefaultLayer,
     NodeFileSystem.layer,
     NodePath.layer,
   ]),
-  Layer.provideMerge(Layer.effect(QueueResponses, Deferred.make<void>())),
-  Layer.provideMerge(ConfigProvider.layer(ConfigProvider.fromUnknown({}))),
   Layer.provideMerge(TestConsole.layer),
 );
+
+const runtime = queueStackRuntime.pipe(
+  Layer.provide(provider),
+  Layer.provideMerge(Layer.effect(QueueResponses, Deferred.make<void>())),
+  Layer.provideMerge(ConfigProvider.layer(ConfigProvider.fromUnknown({}))),
+);
+
+const schedulingResources = Effect.fnUntraced(function* () {
+  const operations = yield* ResourceStackOperations;
+
+  const source = yield* AWSQueue({
+    logicalId: "Source",
+    props: { QueueName: "source" },
+  });
+
+  const dependent = yield* AWSQueue({
+    logicalId: "Dependent",
+    props: { QueueName: "dependent" },
+  });
+
+  const independent = yield* AWSQueue({
+    logicalId: "Independent",
+    props: { QueueName: "independent" },
+  });
+
+  const independentDependent = yield* AWSQueue({
+    logicalId: "IndependentDependent",
+    props: { QueueName: "independent-dependent" },
+  });
+
+  yield* operations.requireBefore(source.key, dependent.key, "Source is ready");
+  yield* operations.requireBefore(
+    independent.key,
+    independentDependent.key,
+    "Independent is ready",
+  );
+
+  return () => dependent.QueueUrl;
+});
+
+const IndependentQueueResponse = Context.Service<Deferred.Deferred<void>>(
+  "nomoss/tests/IndependentQueueResponse",
+);
+
+const schedulingRuntime = (rejectSource: boolean) =>
+  queueStackRuntime.pipe(
+    Layer.provide(
+      Layer.effect(
+        ResourceCommandPolicy,
+        Effect.gen(function* () {
+          const response = yield* IndependentQueueResponse;
+
+          const execute = (command: ResourceCommand) =>
+            Match.value(command).pipe(
+              Match.when(
+                { _tag: "Apply", decision: { _tag: "Create" } },
+                Effect.fnUntraced(function* (command) {
+                  const { node } = command.decision;
+                  const { logicalId } = node.key;
+
+                  yield* Deferred.await(response).pipe(
+                    Effect.when(Effect.succeed(logicalId === "Independent")),
+                  );
+
+                  yield* new ResourceCommandExecutionFailed({
+                    command,
+                    cause: new ResourceCommandUnsupported({ command }),
+                  }).pipe(
+                    Effect.when(
+                      Effect.succeed(rejectSource && logicalId === "Source"),
+                    ),
+                  );
+
+                  return ResourceCommandResult.Created({
+                    node: {
+                      ...node,
+                      cloudControlIdentifier: logicalId,
+                      outputs: { QueueUrl: `https://sqs.example/${logicalId}` },
+                    },
+                  });
+                }),
+              ),
+              Match.orElse((command) =>
+                Effect.fail(
+                  new ResourceCommandExecutionFailed({
+                    command,
+                    cause: new ResourceCommandUnsupported({ command }),
+                  }),
+                ),
+              ),
+            );
+
+          return { execute };
+        }),
+      ),
+    ),
+    Layer.provideMerge(
+      Layer.effect(IndependentQueueResponse, Deferred.make<void>()),
+    ),
+    Layer.provideMerge(
+      ConfigProvider.layer(
+        ConfigProvider.fromUnknown({ NOMOSS_MAX_CONCURRENT_ACTIONS: 2 }),
+      ),
+    ),
+  );
+
+describe("Resource dependencies during apply", () => {
+  it.effect(
+    "Apply records the dependent queue's URL before the provider confirms an unrelated queue",
+    () =>
+      Effect.gen(function* () {
+        const operations = yield* ResourceStackOperations;
+        const state = yield* ResourceStateStore;
+        const progress = yield* ResourceStackProgress;
+        const response = yield* IndependentQueueResponse;
+
+        const prepared = yield* operations.Stack(
+          "ready-resource",
+          schedulingResources(),
+        );
+        const { updates } = yield* progress.subscribe("ready-resource");
+        const deployment = yield* operations
+          .apply(prepared)
+          .pipe(Effect.forkScoped);
+
+        const completed = yield* updates.pipe(
+          Stream.filter(
+            ({ status, node }) =>
+              status === "completed" && node.key.logicalId === "Dependent",
+          ),
+          Stream.runHead,
+          Effect.timeoutOption("2 seconds"),
+          TestClock.withLive,
+        );
+
+        const pending = yield* state.loadSnapshot("ready-resource");
+        yield* Deferred.succeed(response, undefined);
+        const applied = yield* Fiber.join(deployment);
+
+        assert.isTrue(Option.isSome(completed));
+        assert.nestedPropertyVal(
+          pending.resources.find(({ key }) => key.logicalId === "Dependent"),
+          "outputs.QueueUrl",
+          "https://sqs.example/Dependent",
+        );
+        assert.sameMembers(
+          pending.resources.map(({ key }) => key.logicalId),
+          ["Source", "Dependent"],
+        );
+        assert.strictEqual(applied.outputs, "https://sqs.example/Dependent");
+      }).pipe(Effect.provide(schedulingRuntime(false))),
+  );
+
+  it.effect(
+    "A prerequisite failure leaves both independent queues in stack state",
+    () =>
+      Effect.gen(function* () {
+        const operations = yield* ResourceStackOperations;
+        const response = yield* IndependentQueueResponse;
+
+        const prepared = yield* operations.Stack(
+          "failed-prerequisite",
+          schedulingResources(),
+        );
+
+        yield* Deferred.succeed(response, undefined);
+        const failure = yield* operations.apply(prepared).pipe(Effect.flip);
+        const retry = yield* operations.planPrepared(prepared);
+
+        assert.instanceOf(failure, ResourceCommandExecutionFailed);
+        assert.notInclude(
+          retry.state.states.map(({ node }) => node.key.logicalId),
+          "Dependent",
+        );
+        assert.sameMembers(
+          retry.state.resources.map(({ key }) => key.logicalId),
+          ["Independent", "IndependentDependent"],
+        );
+      }).pipe(Effect.provide(schedulingRuntime(true))),
+  );
+});
 
 const queueRecoveryResources = Effect.fnUntraced(function* () {
   const operations = yield* ResourceStackOperations;
@@ -1721,7 +1903,7 @@ describe("Queue progress", () => {
   );
 
   it.effect(
-    "Queue updates report dependent queues as unchanged when the provider URL stays the same",
+    "Queue updates report dependent queues as unchanged when their source ARN stays the same",
     () =>
       Effect.gen(function* () {
         const operations = yield* ResourceStackOperations;

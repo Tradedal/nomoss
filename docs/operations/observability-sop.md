@@ -27,6 +27,6 @@ yarn nomoss queue diff
 
 Search Jaeger for the `nomoss` service and the reproduction interval. Open the completed trace and inspect the root operation, its children, and their durations.
 
-For an apply trace, compare the root duration with the time spent in provider calls, retries, and confirmation. Check `AwsClient` retry events before attributing a delay to the transport or AWS. Compare action timestamps within a dependency batch to measure time spent waiting for earlier actions. After a change, repeat the same workflow and retain its cleanup.
+For an apply trace, compare the root duration with the time spent in provider calls, retries, and confirmation. Check `AwsClient` retry events before attributing a delay to the transport or AWS. Compare an action's start with the completion of its own prerequisites to see how long it waited once it was ready. After a change, repeat the same workflow and retain its cleanup.
 
 Run lint on touched files, the configured Effect project compiler, and the existing behavior suites for the affected operation. Include validation results and trace evidence in the change review.
