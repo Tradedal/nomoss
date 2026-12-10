@@ -32,6 +32,23 @@ The callback captures the `queue` variable from the declaration. Each read of `q
 
 ## Values for dependent requests
 
+Pass the resource entity when the input defines which provider value it needs. The Items API passes its API Gateway stage as `Stage: stage` in the mapping declaration. The mapping's schema selects `StageName`, and apply creates the stage before it sends the mapping request. [Items API declaration](../../examples/items-api/index.ts)
+
+Use `output` when the application chooses the field that supplies a value. The Items API needs the table name in the Lambda environment and the table ARN in an IAM policy. Both references can be declared while the table is still waiting to be created:
+
+```ts
+const environment = { Variables: { ITEMS_TABLE: table.output("TableName") } };
+const statement = {
+  Effect: "Allow",
+  Action: "dynamodb:GetItem",
+  Resource: table.output("Arn"),
+};
+```
+
+Place `environment` in the function's `Environment` property and `statement` in the role's policy `Statement` array. The compiler checks output names and the types accepted by each input. Apply substitutes the current table's values and validates the completed request before sending it to AWS. A missing or incompatible value stops the dependent operation. Use the applied getters, such as `table.TableName`, in a stack output callback when the application needs to read the actual value.
+
+### Stripe entity relationships
+
 A relationship connects a dependent request to provider values from another resource. For example, a Stripe Price declaration accepts a Product entity through its `product` property. Here `stripe` is the StripeResources service used inside the [billing declaration](infrastructure-application-api.md#entity-relationships).
 
 ```ts
@@ -53,7 +70,7 @@ const price = yield* stripe.Price({
 
 The `product` property holds the entity, so the application can declare the price before Stripe assigns a product ID. At apply, Nomoss creates the product and passes its validated ID to the price request. After replacement or reload, the same reference resolves to the current product. A scalar value or output reference fails entity validation. [resource graph contract](resource-graph.md)
 
-Stripe accepts entities at relationship paths with a resolved target. Unresolved relationships keep their current value schemas. AWS entity support remains incomplete. [API tracker](../../attempts/dev-attempts_unified-resource-generation.md)
+Stripe accepts entities at relationship paths with a resolved target. Unresolved relationships keep their current value schemas. [API tracker](../../attempts/dev-attempts_unified-resource-generation.md)
 
 ## Application Layer composition
 
