@@ -13,6 +13,7 @@ import {
   Predicate,
   Record,
   Ref,
+  type Schema,
   Semaphore,
   String as Str,
   Stream,
@@ -450,14 +451,21 @@ export class ResourceStateStore extends Context.Service<ResourceStateStore>()(
             }),
           ),
           Match.tag("Delete", "Destroy", ({ node }) => {
-            const pendingUpdate = existing.pipe(
-              Option.flatMap(
+            const removal = existing.pipe(
+              Option.map(
                 Match.type<ResourceState>().pipe(
-                  Match.tag("Updating", ({ node }) => Option.some(node)),
-                  Match.tag("Deleting", ({ pendingUpdate }) =>
-                    Option.fromUndefinedOr(pendingUpdate),
-                  ),
-                  Match.orElse(() => Option.none()),
+                  Match.tag("Updating", ({ node }) => ({
+                    pendingUpdate: node,
+                    checkpoint: undefined,
+                  })),
+                  Match.tag("Deleting", ({ pendingUpdate, checkpoint }) => ({
+                    pendingUpdate,
+                    checkpoint,
+                  })),
+                  Match.orElse(() => ({
+                    pendingUpdate: undefined,
+                    checkpoint: undefined,
+                  })),
                 ),
               ),
               Option.getOrUndefined,
@@ -466,7 +474,8 @@ export class ResourceStateStore extends Context.Service<ResourceStateStore>()(
             return ResourceStateSchema.make({
               _tag: "Deleting",
               node,
-              pendingUpdate,
+              pendingUpdate: removal?.pendingUpdate,
+              checkpoint: removal?.checkpoint,
               startedAt,
             });
           }),
@@ -486,6 +495,49 @@ export class ResourceStateStore extends Context.Service<ResourceStateStore>()(
         yield* persistResourceStates(stack, resourceStates);
 
         return resourceState;
+      }, changes.withPermits(1));
+
+      /**
+       * A removal can erase provider data needed to confirm cleanup. Save that
+       * data against the active removal before submitting the delete so a retry
+       * can finish confirmation after the provider stops returning the resource.
+       *
+       * @see ../../../refs/effect/packages/effect/src/Semaphore.ts (withPermits)
+       */
+      const recordResourceRemoval = Effect.fn(
+        "ResourceStateStore.recordResourceRemoval",
+      )(function* (
+        stack: string,
+        node: ResourceNode,
+        checkpoint: Schema.JsonObject,
+      ) {
+        const states = yield* restoreResourceStates(stack);
+
+        const matches = matchesResourceInstance(node);
+        const index = yield* Arr.findFirstIndex(
+          states,
+          (state) => state._tag === "Deleting" && matches(state),
+        ).pipe(Effect.fromOption);
+
+        const updated = yield* Arr.modify(states, index, (state) =>
+          Match.value(state).pipe(
+            Match.tag(
+              "Deleting",
+              ({ node, pendingUpdate, startedAt, lastFailure }) =>
+                ResourceStateSchema.make({
+                  _tag: "Deleting",
+                  node,
+                  pendingUpdate,
+                  startedAt,
+                  lastFailure,
+                  checkpoint,
+                }),
+            ),
+            Match.orElse(() => state),
+          ),
+        ).pipe(Effect.fromOption);
+
+        yield* persistResourceStates(stack, updated);
       }, changes.withPermits(1));
 
       /**
@@ -791,6 +843,7 @@ export class ResourceStateStore extends Context.Service<ResourceStateStore>()(
         saveResources,
         markResourceStarted,
         recordResourceCreation,
+        recordResourceRemoval,
         recordResourceCreateAttempt,
         rejectResourceCreation,
         rejectResourceUpdate,

@@ -41,6 +41,7 @@ import {
   ResourceCommandCreation,
   ResourceCommandPolicy,
   ResourceCommandProgress,
+  ResourceCommandRemoval,
   ResourceCommandStackName,
   ResourceUpdateRejected,
 } from "../resource/resourceCommandPolicy.js";
@@ -488,6 +489,19 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
             Match.orElse(() => undefined),
           );
 
+          const removal = Match.value(started).pipe(
+            Match.tag("Deleting", ({ checkpoint }) => ({
+              checkpoint: Option.fromUndefinedOr(checkpoint),
+              record: (data: NonNullable<typeof checkpoint>) =>
+                stateStore.recordResourceRemoval(
+                  stackName,
+                  resolvedAction.node,
+                  data,
+                ),
+            })),
+            Match.option,
+          );
+
           const decision: PlanDecision = Match.value(resolvedAction).pipe(
             Match.tag("Create", ({ node }) => PlanDecision.Create({ node })),
             Match.tag("Update", ({ node, current }) =>
@@ -520,12 +534,14 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
             ),
             Match.orElse(() => ResourceCommand.Apply({ decision })),
           );
+
           const result = yield* policy.execute(command).pipe(
             Effect.provideService(
               ResourceCommandStackName,
               Option.some(stackName),
             ),
             Effect.provideService(ResourceCommandCreation, creation),
+            Effect.provideService(ResourceCommandRemoval, removal),
             Effect.interruptible,
             Effect.tapErrorTag("ResourceCommandExecutionFailed", ({ cause }) =>
               // The update operation can reject this attempt before any

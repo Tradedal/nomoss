@@ -61,6 +61,7 @@ export const ResourceStateSchema = Schema.Union([
   Schema.TaggedStruct("Deleting", {
     node: ResourceNodeSchema,
     pendingUpdate: Schema.optional(ResourceNodeSchema),
+    checkpoint: Schema.optional(Schema.JsonObject),
     startedAt: Schema.NonEmptyString,
     lastFailure: Schema.optional(ResourceFailureSchema),
   }),
