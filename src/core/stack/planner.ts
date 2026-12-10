@@ -244,16 +244,21 @@ export class ResourcePlanner extends Context.Service<ResourcePlanner>()(id, {
     const hasSavedOutputs = Schema.is(Schema.JsonObject);
 
     /**
-     * The returned path identifies the dependent input that the planner must
-     * reconsider after the source action. During an in-place update, the
-     * dependent can reuse a saved top-level output when the provider guarantees
-     * its value stays the same. A new or replacement instance must supply its
-     * own outputs.
+     * A CloudFormation update preserves the primary identifier. An API mapping
+     * can keep its API ID when an update changes only the route. For a
+     * replacement, apply reads the new API's ID before it updates the mapping.
+     *
+     * @see https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/resource-type-test-contract.html#resource-type-test-contract-update
      */
     const refreshedDependency = (action: PlanAction, edge: DependencyEdge) => {
       const outputIsStable = (key: string) =>
         action._tag === "Update" &&
-        Arr.contains(action.node.schema.stableOutputsOnUpdate ?? [], key) &&
+        (Arr.contains(action.node.schema.stableOutputsOnUpdate ?? [], key) ||
+          (action.node.schema.provider === "aws" &&
+            Arr.contains(
+              action.node.schema.primaryIdentifier ?? [],
+              pointer(["properties", key]),
+            ))) &&
         hasSavedOutputs(action.current.outputs) &&
         Record.has<string, Schema.Json>(action.current.outputs, key);
 
