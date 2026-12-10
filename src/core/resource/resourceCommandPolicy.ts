@@ -1,4 +1,4 @@
-import { Context, Data, Effect, Option } from "effect";
+import { Context, Data, Effect, Option, type Schema } from "effect";
 import type { ResourceCreateAttempt } from "../state/resourceState.js";
 import type { ResourceStateStore } from "../state/stateStore.js";
 import type { ResourceCommand, ResourceCommandResult } from "./lifecycle.js";
@@ -47,6 +47,24 @@ export const ResourceCommandCreation = Context.Reference<
     >;
   }>
 >("nomoss/core/resource/resourceCommandPolicy/creation", {
+  defaultValue: Option.none,
+});
+
+/**
+ * A removal can require provider observations after the resource is gone.
+ * A policy saves the data needed for those observations before requesting
+ * deletion and can read it again on an interrupted stack's next attempt.
+ *
+ * @see ../../../refs/effect/packages/effect/src/Context.ts (Reference)
+ */
+export const ResourceCommandRemoval = Context.Reference<
+  Option.Option<{
+    readonly checkpoint: Option.Option<Schema.JsonObject>;
+    readonly record: (
+      checkpoint: Schema.JsonObject,
+    ) => ReturnType<ResourceStateStore["Service"]["recordResourceRemoval"]>;
+  }>
+>("nomoss/core/resource/resourceCommandPolicy/removal", {
   defaultValue: Option.none,
 });
 
