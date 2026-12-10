@@ -146,6 +146,7 @@ export class AwsOperationDefinition extends Context.Service<AwsOperationDefiniti
           readonly input: ts.Expression;
           readonly response: ts.Expression;
           readonly errors: ts.Expression;
+          readonly readErrorDocument: Option.Option<ts.Expression>;
         },
         requestFields: Option.Option<ts.Expression>,
       ) => {
@@ -174,6 +175,7 @@ export class AwsOperationDefinition extends Context.Service<AwsOperationDefiniti
           input: Option.some(references.input),
           output: Option.some(references.response),
           errors: Option.some(references.errors),
+          readErrorDocument: references.readErrorDocument,
         });
 
         const properties = Arr.getSomes(
@@ -206,7 +208,7 @@ export class AwsOperationDefinition extends Context.Service<AwsOperationDefiniti
       const eventUnionExpression = (
         payloads: Readonly<Record<string, ts.Expression>>,
       ) => {
-        const schema = access("Fx", "Schema");
+        const schema = identifier("FxSchema");
         const cases = Record.collect(payloads, (name, payload) =>
           call(access(schema, "Struct"), [
             factory.createObjectLiteralExpression([

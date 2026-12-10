@@ -41,6 +41,43 @@ layer(awsRequestSignerLayer)("AWS request signing", (it) => {
   );
 
   it.effect(
+    "S3 requests stay correctly signed when credentials rotate and the signing date changes",
+    () =>
+      Effect.gen(function* () {
+        const signer = yield* AwsRequestSigner;
+        const request = HttpClientRequest.get(
+          "https://s3.us-east-1.amazonaws.com/documents/report.pdf",
+        );
+        const sign = (secretAccessKey: string) =>
+          signer.signRequest(request, {
+            ...context,
+            signingName: "s3",
+            credentials: Schema.decodeSync(AwsCredentials)({
+              accessKeyId: context.credentials.accessKeyId,
+              secretAccessKey,
+            }),
+          });
+
+        yield* TestClock.setTime(signingTime);
+        const original = yield* sign("fixture-first");
+        const rotated = yield* sign("fixture-second");
+
+        yield* TestClock.setTime(Date.parse("2015-08-31T12:36:00Z"));
+        const nextDay = yield* sign("fixture-second");
+
+        expect(original.headers.authorization).toContain(
+          "Signature=8224639c58bb009e3aed09dc29a4198e740405f0d636e3c275a15a0eaa14cfab",
+        );
+        expect(rotated.headers.authorization).toContain(
+          "Signature=81b1f63fbb25088ed8e23b5c2b557dfb6d597a757d6b09d522b09f0d1989425d",
+        );
+        expect(nextDay.headers.authorization).toContain(
+          "Signature=c68ca7120f8ce0c678c68503315ecd3abd1e7eba6f639fe657ca626efe980bf7",
+        );
+      }),
+  );
+
+  it.effect(
     "An application can sign an IAM GetUser request with temporary credentials",
     () =>
       Effect.gen(function* () {

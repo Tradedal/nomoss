@@ -1,7 +1,13 @@
-import { Config, Context, Data, Effect, Layer, Option, Schema } from "effect";
+import * as Context from "effect/Context";
+import * as Effect from "effect/Effect";
+import * as Layer from "effect/Layer";
+import * as Option from "effect/Option";
+import * as Schema from "effect/Schema";
 import { AwsRegionName } from "./awsArn.js";
+import { AwsClientConfigurationError } from "./awsClientConfigurationError.js";
 import { AwsProfile, AwsSharedProfiles } from "./awsSharedProfiles.js";
 
+export { AwsClientConfigurationError } from "./awsClientConfigurationError.js";
 export {
   AwsProfile,
   AwsSharedProfile,
@@ -56,37 +62,6 @@ export const AwsClientConfiguration = Schema.Struct({
 export type AwsClientConfiguration = typeof AwsClientConfiguration.Type;
 
 /**
- * The AwsAddressFlag codec checks the explicit values used for FIPS and
- * dual-stack selection. A misspelling fails before route lookup.
- *
- * @see Effect Schema.Literals.transform.
- */
-const AwsAddressFlag = Schema.Literals(["true", "false"]).transform([
-  true,
-  false,
-]);
-
-/**
- * The AwsRequestSettings schema checks profile and environment strings
- * before the client chooses an AWS address. The request must have at least
- * one attempt, and the address options accept only `true` or `false`.
- */
-const AwsRequestSettings = Schema.Struct({
-  Region: AwsClientConfiguration.fields.Region,
-  UseFIPS: AwsAddressFlag,
-  UseDualStack: AwsAddressFlag,
-  UseArnRegion: Schema.optional(AwsAddressFlag),
-  Endpoint: Schema.UndefinedOr(Schema.NonEmptyString),
-  maxAttempts: Schema.FiniteFromString.pipe(
-    Schema.decodeTo(AwsClientConfiguration.fields.maxAttempts),
-  ),
-});
-
-export class AwsClientConfigurationError extends Data.TaggedError(
-  "AwsClientConfigurationError",
-)<{ readonly message: string }> {}
-
-/**
  * A retried AWS request uses the AwsCredentialProvider service to acquire
  * credentials again. It can sign with a renewed session while keeping the
  * same request and idempotency token.
@@ -118,6 +93,21 @@ export const awsCredentialProviderLayer = (
 ) => Layer.succeed(AwsCredentialProvider, { resolveCredentials });
 
 /**
+ * The first settings lookup loads the reader. Each lookup evaluates the
+ * settings with the Config provider active for that call.
+ *
+ * @see ../../../../refs/effect/packages/effect/src/Config.ts (all)
+ * @see ../../../../refs/effect/packages/effect/src/Effect.ts (promise)
+ */
+const loadAwsClientSettings = () =>
+  Effect.promise(() => import("./awsClientSettings.js"));
+
+export const readAwsEnvironmentCredentials = /* @__PURE__ */ Effect.flatMap(
+  /* @__PURE__ */ loadAwsClientSettings(),
+  (settings) => settings.readAwsEnvironmentCredentials,
+);
+
+/**
  * An application can use the AwsClientConfig service to take the region
  * from a shared profile and sign as a role obtained separately. Changing the
  * signing credentials does not change where the request goes.
@@ -132,78 +122,21 @@ export class AwsClientConfig extends Context.Service<AwsClientConfig>()(
       const profiles = yield* AwsSharedProfiles;
       const { resolveCredentials } = yield* AwsCredentialProvider;
 
-      /**
-       * The client calls the resolveConfiguration service method before
-       * signing. It uses the region supplied by the application first, then
-       * `AWS_REGION`, then the selected profile. Missing or invalid settings
-       * fail the operation before it contacts AWS.
-       */
-      const resolveConfiguration = Effect.fn(
-        "AwsClientConfig.resolveConfiguration",
-      )(
-        function* () {
-          const optional = (key: string) =>
-            Config.option(Config.NonEmptyString(key));
+      const settings = yield* Effect.cached(loadAwsClientSettings());
+      const requestProfile = Option.some({
+        profiles,
+        configuredName: configuredProfile,
+      });
 
-          const env = yield* Config.all({
-            profile: optional("AWS_PROFILE"),
-            region: optional("AWS_REGION"),
-            fips: optional("AWS_USE_FIPS_ENDPOINT"),
-            dualStack: optional("AWS_USE_DUALSTACK_ENDPOINT"),
-            arnRegion: optional("AWS_S3_USE_ARN_REGION"),
-            endpoint: optional("AWS_ENDPOINT_URL"),
-            maxAttempts: optional("AWS_MAX_ATTEMPTS"),
-          });
-
-          const profileName = configuredProfile.pipe(
-            Option.orElse(() => env.profile),
-            Option.getOrElse(() => "default"),
-          );
-
-          const { profile } = yield* profiles.read(profileName);
-
-          const region = configuredRegion.pipe(
-            Option.orElse(() => env.region),
-            Option.getOrElse(() => profile.region),
-          );
-
-          const configuration: AwsClientConfiguration =
-            yield* Schema.decodeUnknownEffect(AwsRequestSettings)({
-              Region: region,
-              UseFIPS: Option.getOrElse(
-                env.fips,
-                () => profile.use_fips_endpoint ?? "false",
-              ),
-              UseDualStack: Option.getOrElse(
-                env.dualStack,
-                () => profile.use_dualstack_endpoint ?? "false",
-              ),
-              UseArnRegion: Option.getOrElse(
-                env.arnRegion,
-                () => profile.s3_use_arn_region,
-              ),
-              Endpoint: Option.getOrElse(
-                env.endpoint,
-                () => profile.endpoint_url,
-              ),
-              maxAttempts: Option.getOrElse(
-                env.maxAttempts,
-                () => profile.max_attempts ?? "3",
-              ),
-            });
-
-          return configuration;
-        },
-        Effect.mapError(
-          () =>
-            new AwsClientConfigurationError({
-              message:
-                "AWS settings resolution failed. Check the region, profile, and retry settings.",
-            }),
-        ),
-      );
-
-      return { resolveCredentials, resolveConfiguration };
+      return {
+        resolveCredentials,
+        resolveConfiguration: () =>
+          settings.pipe(
+            Effect.flatMap(({ resolveAwsConfiguration }) =>
+              resolveAwsConfiguration(configuredRegion, requestProfile),
+            ),
+          ),
+      };
     }),
   },
 ) {}
@@ -219,3 +152,56 @@ export const awsClientConfigLayerFromProvider = Layer.effect(
   AwsClientConfig,
   AwsClientConfig.make,
 );
+
+/**
+ * Use this Layer when a workload supplies its settings through the environment
+ * and its credentials through an AwsCredentialProvider. A region supplied in
+ * the Effect context still takes precedence over AWS_REGION.
+ *
+ * @see ../../../../refs/effect/packages/effect/src/Layer.ts (effect)
+ */
+export const awsClientConfigLayerFromEnvironment = Layer.effect(
+  AwsClientConfig,
+  Effect.gen(function* () {
+    const region = yield* AwsRegion;
+    const { resolveCredentials } = yield* AwsCredentialProvider;
+    const settings = yield* Effect.cached(loadAwsClientSettings());
+
+    return {
+      resolveCredentials,
+      resolveConfiguration: () =>
+        settings.pipe(
+          Effect.flatMap(({ resolveAwsConfiguration }) =>
+            resolveAwsConfiguration(region, Option.none()),
+          ),
+        ),
+    };
+  }),
+);
+
+/**
+ * A workload that receives its credentials in the environment can sign
+ * requests without loading profile discovery. Each attempt reads the current
+ * key pair and includes `AWS_SESSION_TOKEN` when the provider supplied one.
+ *
+ * @see ../../../../refs/effect/packages/effect/src/Config.ts (configuration from the current provider)
+ * @see ../../../../refs/effect/packages/effect/src/Layer.ts (provide)
+ */
+export const awsEnvironmentCredentialProviderLayer = awsCredentialProviderLayer(
+  () =>
+    readAwsEnvironmentCredentials.pipe(
+      Effect.flatMap(Effect.fromOption),
+      Effect.mapError(
+        () =>
+          new AwsClientConfigurationError({
+            message:
+              "Set AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY to sign requests with environment credentials.",
+          }),
+      ),
+    ),
+);
+
+export const awsClientEnvironmentConfigLayer =
+  awsClientConfigLayerFromEnvironment.pipe(
+    Layer.provide(awsEnvironmentCredentialProviderLayer),
+  );

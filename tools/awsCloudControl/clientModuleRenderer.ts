@@ -1,4 +1,5 @@
-import { Array as Arr, Context, Effect, Option, String as Str } from "effect";
+import { Array as Arr, Context, Effect } from "effect";
+import { Project } from "ts-morph";
 import { print } from "../codegen/typeScriptNodes.js";
 import type {
   ClientModuleDefinition,
@@ -14,20 +15,18 @@ export class AwsClientModuleRenderer extends Context.Service<AwsClientModuleRend
   "nomoss/tools/awsCloudControl/clientModuleRenderer/AwsClientModuleRenderer",
   {
     make: Effect.sync(() => {
+      const entryProject = new Project({
+        useInMemoryFileSystem: true,
+        skipLoadingLibFiles: true,
+      });
+
       const renderFile = ({
         name,
         imports,
-        schemas,
         declarations,
       }: TypeScriptFileDefinition) => {
-        const schemaSource = Option.map(
-          Option.fromUndefinedOr(schemas),
-          (module) => Str.trimEnd(module.print()),
-        );
-
         const sections = Arr.flatten([
           [Arr.join(Arr.map(imports, print), "\n")],
-          Option.toArray(schemaSource),
           Arr.map(declarations, print),
         ]);
 
@@ -39,16 +38,23 @@ export class AwsClientModuleRenderer extends Context.Service<AwsClientModuleRend
         return { name, source };
       };
 
-      /**
-       * The renderClientModule method preserves the entry filename selected
-       * by the definition so the publisher can write the SDK import target.
-       *
-       * @see Effect Codegen (Module.print)
-       */
-      const renderClientModule = (definition: ClientModuleDefinition) => ({
-        entry: renderFile(definition.entry),
-        dependencies: Arr.map(definition.dependencies, renderFile),
-      });
+      const renderClientModule = (definition: ClientModuleDefinition) => {
+        const entry = renderFile(definition.entry);
+        // An entry imports only the public Effect modules its generated
+        // operations use. TypeScript resolves those references even when a
+        // service omits a protocol feature. See
+        // node_modules/ts-morph/lib/ts-morph.d.ts (SourceFile.organizeImports).
+        const source = entryProject
+          .createSourceFile(entry.name, entry.source, { overwrite: true })
+          .organizeImports()
+          .getFullText();
+
+        return {
+          entry: { ...entry, source },
+          dependencies: Arr.map(definition.dependencies, renderFile),
+          stats: definition.stats,
+        };
+      };
 
       return { renderClientModule };
     }),

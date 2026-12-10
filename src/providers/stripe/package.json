@@ -29,11 +29,11 @@
     "prepack": "tsc --project tsconfig.build.json"
   },
   "devDependencies": {
-    "effect": "4.1.7",
+    "effect": "4.2.1",
     "typescript": "7.0.2"
   },
   "peerDependencies": {
-    "effect": "4.1.7",
+    "effect": "4.2.1",
     "nomoss": "workspace:*"
   },
   "peerDependenciesMeta": {

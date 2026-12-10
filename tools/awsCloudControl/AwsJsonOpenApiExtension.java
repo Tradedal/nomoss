@@ -2,7 +2,6 @@ import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.net.URI;
 import java.net.URISyntaxException;
-import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -11,7 +10,6 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.TreeMap;
-import java.util.UUID;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -37,6 +35,7 @@ import software.amazon.smithy.model.knowledge.HttpBinding;
 import software.amazon.smithy.model.knowledge.HttpBindingIndex;
 import software.amazon.smithy.model.knowledge.PaginatedIndex;
 import software.amazon.smithy.model.knowledge.OperationIndex;
+import software.amazon.smithy.model.loader.Prelude;
 import software.amazon.smithy.model.node.ArrayNode;
 import software.amazon.smithy.model.node.Node;
 import software.amazon.smithy.model.node.ObjectNode;
@@ -90,7 +89,7 @@ import software.amazon.smithy.rulesengine.traits.StaticContextParamsTrait;
  * @see Smithy2OpenApiExtension
  */
 public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
-  private final AwsJsonValidators validators = new AwsJsonValidators();
+  private final AwsStringDefinitions stringDefinitions = new AwsStringDefinitions();
   /**
    * The NO_ADDITIONAL_PROPERTIES schema gives an empty operation input
    * no valid member values. Effect's JSON Schema importer treats this
@@ -656,25 +655,29 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
   /** {@inheritDoc} */
   @Override
   public List<OpenApiMapper> getOpenApiMappers() {
-    return List.of(new AwsServiceMetadata(), validators);
+    return List.of(new AwsServiceMetadata(), stringDefinitions);
   }
 
   /** {@inheritDoc} */
   @Override
   public List<JsonSchemaMapper> getJsonSchemaMappers() {
     return List.of(
-        new AwsEmptyStructure(), new AwsErrorMetadata(), new AwsRestXmlOpenApiProtocol.XmlMetadata(), validators);
+        new AwsEmptyStructure(), new AwsErrorMetadata(), new AwsRestXmlOpenApiProtocol.XmlMetadata(), stringDefinitions);
   }
 
   /**
-   * The AwsJsonValidators mapper lets separate operation documents refer to
-   * the same validator after Smithy has applied the shape and member traits.
-   * Each error component retains its own code and retry policy for error dispatch.
+   * Members with the same constrained string schema as their target share
+   * a component under the target's service-relative name. Members with
+   * different constraints or defaults keep their inline schema.
    *
    * @see JsonSchemaMapper#updateSchema
+   * @see ServiceShape#getContextualName
    * @see OpenApiMapper#after
    */
-  private static final class AwsJsonValidators implements JsonSchemaMapper, OpenApiMapper {
+  private static final class AwsStringDefinitions implements JsonSchemaMapper, OpenApiMapper {
+    private static final Set<ShapeId> SHARED_STRING_PROTOCOLS =
+        Set.of(AwsJson1_0Trait.ID, AwsJson1_1Trait.ID, AwsQueryTrait.ID);
+
     private final Map<String, Schema> definitions = new TreeMap<>();
 
     @Override
@@ -692,46 +695,37 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
       var model = context.getModel();
       var shape = context.getShape();
       var config = context.getConfig();
-      var service = model.expectShape(config.getService());
-      if (!(service.hasTrait(AwsJson1_0Trait.ID) || service.hasTrait(AwsJson1_1Trait.ID))) {
-        return builder;
-      }
+      var service = model.expectShape(config.getService(), ServiceShape.class);
 
-      if (shape.hasTrait(ErrorTrait.ID)) {
-        var schema = builder.build();
-        var check = schema.toBuilder().description(null).removeExtension("x-aws-error").build();
-        return Schema.builder()
-            .ref(sharedReference(config, "_Error", check))
-            .description(schema.getDescription().orElse(null))
-            .putExtension("x-aws-error", schema.getExtension("x-aws-error").orElseThrow());
-      }
+      var constrainedString = Optional.of(shape)
+          .filter(ignored -> SHARED_STRING_PROTOCOLS.stream().anyMatch(service::hasTrait))
+          .filter(candidate -> candidate.getMemberTrait(model, LengthTrait.class).isPresent()
+              || candidate.getMemberTrait(model, PatternTrait.class).isPresent())
+          .map(ignored -> builder.build())
+          .filter(schema -> schema.getType().filter("string"::equals).isPresent());
 
-      if (!shape.isMemberShape()
-          || (shape.getMemberTrait(model, LengthTrait.class).isEmpty()
-              && shape.getMemberTrait(model, PatternTrait.class).isEmpty())) {
-        return builder;
-      }
+      // Smithy maps the target before applying the member's traits, so the
+      // target's definition is available when the member is mapped. See
+      // refs/smithy/smithy-jsonschema/src/main/java/software/amazon/smithy/jsonschema/JsonSchemaShapeVisitor.java (memberShape).
+      constrainedString
+          .filter(ignored -> !shape.isMemberShape() && !Prelude.isPreludeShape(shape))
+          .ifPresent(schema -> definitions.put(service.getContextualName(shape), schema));
 
-      var schema = builder.build();
-      if (schema.getType().filter("string"::equals).isEmpty()) {
-        return builder;
-      }
-
-      var check = schema.toBuilder()
-          .description(null)
-          .defaultValue(schema.getDefaultValue().filter(value -> !value.isNullNode()).orElse(null))
-          .build();
-      return Schema.builder()
-          .ref(sharedReference(config, "_String", check))
-          .description(schema.getDescription().orElse(null));
+      return constrainedString.flatMap(schema -> shape.asMemberShape()
+          .map(MemberShape::getTarget)
+          .map(service::getContextualName)
+          .filter(name -> matchesDefinition(name, schema))
+          .map(name -> Schema.builder()
+              .ref(config.getDefinitionPointer() + "/" + name)
+              .description(schema.getDescription().orElse(null))))
+          .orElse(builder);
     }
 
-    private String sharedReference(JsonSchemaConfig config, String prefix, Schema check) {
-      var identity = UUID.nameUUIDFromBytes(Node.printJson(check.toNode()).getBytes(StandardCharsets.UTF_8));
-      var name = prefix + Long.toUnsignedString(identity.getLeastSignificantBits(), 36);
-      definitions.put(name, check);
-
-      return config.getDefinitionPointer() + "/" + name;
+    private boolean matchesDefinition(String name, Schema member) {
+      return Optional.ofNullable(definitions.get(name))
+          .filter(target -> target.toBuilder().description(null).build()
+              .equals(member.toBuilder().description(null).build()))
+          .isPresent();
     }
 
     @Override

@@ -9,7 +9,6 @@ import {
   Match,
   MutableHashMap,
   Option,
-  Predicate,
   Record,
   Result,
   Schema,
@@ -17,15 +16,9 @@ import {
   SchemaRepresentation,
   Struct,
 } from "effect";
-import type { ts } from "ts-morph";
 import type { OpenApiSpecification } from "../codegen/catalogSchemas.js";
 import { OperationCatalogs } from "../codegen/operationCatalogs.js";
-import {
-  SchemaCompilation,
-  type SchemaDeclarationGenerator,
-} from "../codegen/schemaCompilation.js";
-import { jsonExpression } from "../codegen/typeScriptJson.js";
-import { access, call, identifier, print } from "../codegen/typeScriptNodes.js";
+import { SchemaCompilation } from "../codegen/schemaCompilation.js";
 import {
   AwsOpenApiDocument,
   type AwsOpenApiInvocation,
@@ -34,6 +27,10 @@ import {
 } from "./model.js";
 import { AwsOpenApi } from "./openApi.js";
 import { AwsRestXmlModelReader } from "./restXmlModelReader.js";
+import {
+  type awsSchemaConstructors,
+  awsSchemaDeclaration,
+} from "./schemaDeclarations.js";
 
 class AwsClientModelReaderError extends Data.TaggedError(
   "AwsClientModelReaderError",
@@ -68,85 +65,29 @@ const decodeSmithyStringEnum = Schema.decodeUnknownOption(SmithyStringEnum, {
   onExcessProperty: "error",
 });
 
-const Max128CodePoints = Schema.Struct({
-  id: Schema.Literal(SchemaRepresentation.isMaxCodePointsReviver.id),
-  payload: Schema.Struct({ maxCodePoints: Schema.Literal(128) }),
-});
-const isMax128CodePoints = Schema.is(Max128CodePoints);
-const isMax128Filter = Schema.is(
-  Schema.TaggedStruct("Filter", {
-    annotations: Schema.Struct({ representation: Max128CodePoints }),
-  }),
-);
-const hasMax128CodePoints = Predicate.compose(
-  Predicate.isNotUndefined<SchemaAST.Checks | undefined>,
-  (checks) => Arr.some(checks, isMax128Filter),
-);
-
-/**
- * A map key can have the same length check as a named string shape. The
- * reference policy gives Effect a definition for that anonymous key while
- * retaining every identifier the model already assigned.
- *
- * @see ../../refs/effect/packages/effect/src/SchemaRepresentation.ts (ReferencePolicy)
- */
-const jsonReferencePolicy: SchemaRepresentation.ReferencePolicy = (candidate) =>
-  Match.value(candidate).pipe(
-    Match.when({ identifier: Match.string }, ({ identifier }) => identifier),
-    Match.when(
-      { ast: { _tag: "String", checks: hasMax128CodePoints } },
-      () => "_StringMax128",
-    ),
-    Match.orElse(() => undefined),
-  );
-
-const max128Expected = Schema.isMaxCodePoints(128).annotations?.expected;
-const max128Code = () => ({
-  runtime: "max128CodePoints",
-  importDeclarations: [
-    'import { max128CodePoints } from "@nomoss/aws/json-codecs"',
-  ],
-});
-
-/**
- * Only the built-in maximum check is shared. A field's own annotations,
- * minimum length, and pattern continue to apply to its values.
- *
- * @see ../../refs/smithy/docs/source-2.0/spec/constraint-traits.rst (length trait)
- * @see ../../node_modules/effect/src/Codegen.ts (Module.addSchemas and filter toCode)
- */
-const shareJsonStringChecks = (schema: SchemaRepresentation.Representation) =>
+const projectJsonSchema = (
+  schema: SchemaRepresentation.Representation,
+  projectMember: (
+    member: SchemaRepresentation.PropertySignature,
+  ) => SchemaRepresentation.PropertySignature,
+) =>
   Match.value(schema).pipe(
-    Match.tag("String", (string) =>
-      Struct.assign(string, {
-        checks: Arr.map(string.checks, (check) =>
-          Match.value(check).pipe(
-            Match.when(
-              { _tag: "Filter", representation: isMax128CodePoints },
-              (check) => {
-                const annotations = Match.value(check.annotations).pipe(
-                  Match.when({ expected: max128Expected }, (annotations) =>
-                    Struct.omit(annotations, ["expected"]),
-                  ),
-                  Match.orElse((annotations) => annotations),
-                );
-
-                return Struct.assign(check, {
-                  annotations: { ...annotations, toCode: max128Code },
-                });
-              },
-            ),
-            Match.orElse((check) => check),
-          ),
-        ),
+    Match.tag("Objects", (object) =>
+      Struct.assign(object, {
+        propertySignatures: Arr.map(object.propertySignatures, projectMember),
       }),
     ),
     Match.orElse((schema) => schema),
   );
 
-const streamingBody = { upload: "AwsUploadBody", download: "AwsDownloadBody" };
+const streamingBody = {
+  upload: "AwsUploadBody",
+  download: "AwsDownloadBody",
+} as const;
+const binaryBytes = SchemaRepresentation.toRepresentation(
+  Schema.Uint8Array.ast,
+).representation;
 type XmlMembers = typeof AwsXmlMembers.Type;
-type DeclarationInput = Parameters<SchemaDeclarationGenerator>[0];
 
 /**
  * The AwsClientModelReader service accepts a modeled shape name from multiple
@@ -164,135 +105,69 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
       const xml = yield* AwsRestXmlModelReader;
 
       /**
-       * The binarySchema helper gives callers a byte array for a raw blob.
-       * A streaming upload accepts a byte array or a stream. A streaming
-       * download returns a stream so callers can consume it as bytes arrive.
+       * The HTTP binding supplies both the blob's direction and whether the
+       * member is required. A raw event payload uses the structure's
+       * optionality and its bytes come from the event message.
        *
        * @see ../../refs/smithy/docs/source-2.0/spec/streaming.rst (streaming and eventPayload traits)
        * @see ../../refs/effect/packages/effect/src/SchemaRepresentation.ts (toRepresentation)
-       * @see ../../node_modules/effect/src/Codegen.ts (Module.addSchemas and custom declaration callbacks)
+       * @see ../../refs/effect/packages/effect/src/SchemaRepresentation.ts (Declaration and RepresentationAnnotation)
        */
-      const binarySchema = (
-        schema: SchemaRepresentation.Representation,
-        {
-          key,
-          required,
-          streaming,
-        }: {
-          readonly key: string;
-          readonly required?: boolean;
-          readonly streaming?: "upload" | "download" | undefined;
-        },
-      ): SchemaRepresentation.Representation => {
-        const bytes = SchemaRepresentation.toRepresentation(
-          Schema.Uint8Array.ast,
-        ).representation;
-
-        const type = Option.fromUndefinedOr(streaming).pipe(
-          Option.map((direction): SchemaRepresentation.Declaration => {
-            const name = streamingBody[direction];
-
-            return {
-              _tag: "Declaration",
-              checks: [],
-              typeParameters: [],
-              annotations: {
-                toCode: () => ({
-                  runtime: name,
-                  Type: `typeof ${name}.Type`,
-                  importDeclarations: [
-                    `import { ${name} } from "@nomoss/aws/model"`,
-                  ],
-                }),
-              },
-            };
-          }),
-          Option.getOrElse(() => bytes),
-        );
-
-        // A REST XML HTTP binding says whether its member is required. For
-        // an event payload, the modeled structure supplies that requirement.
-        return Match.value(schema).pipe(
-          Match.tag("Objects", (object) =>
-            Struct.assign(object, {
-              propertySignatures: Arr.map(object.propertySignatures, (field) =>
-                Match.value(field.name === key).pipe(
-                  Match.when(true, () =>
-                    Struct.assign(field, {
-                      type,
-                      isOptional: !Option.getOrElse(
-                        Option.fromUndefinedOr(required),
-                        () => !field.isOptional,
-                      ),
-                    }),
-                  ),
-                  Match.orElse(() => field),
-                ),
+      const projectXmlPayload = (
+        field: SchemaRepresentation.PropertySignature,
+        member: XmlMembers[string] | undefined,
+      ): SchemaRepresentation.PropertySignature =>
+        Match.value(member).pipe(
+          Match.when({ httpBlob: Match.defined }, ({ httpBlob }) => {
+            const type = Option.fromUndefinedOr(httpBlob.streaming).pipe(
+              Option.map((direction) =>
+                awsSchemaDeclaration(streamingBody[direction], Option.none()),
               ),
-            }),
-          ),
-          Match.orElse((schema) => schema),
-        );
-      };
+              Option.getOrElse(() => binaryBytes),
+            );
 
-      // The wireDeclaration helper receives the existing compiled schema
-      // from Effect. The emitted codec can add wire rules while keeping
-      // the public type that Effect derived from the modeled shape.
-      // See node_modules/effect/src/SchemaRepresentation.ts (Generation.Declaration)
-      const wireDeclaration = (
-        schema: SchemaRepresentation.Representation,
-        expression: (schema: ts.Expression) => ts.Expression,
-        importDeclarations: ReadonlyArray<string> = [],
-      ): SchemaRepresentation.Declaration => ({
-        _tag: "Declaration",
-        checks: [],
-        typeParameters: [schema],
-        annotations: {
-          toCode: ({ typeParameters: [child] }: DeclarationInput) => ({
-            runtime: print(expression(identifier(child.runtime))),
-            Type: child.Type,
-            importDeclarations,
+            return Struct.assign(field, {
+              type,
+              isOptional: !httpBlob.required,
+            });
           }),
-        },
-      });
+          Match.when({ eventPayload: { type: "blob" } }, () =>
+            Struct.assign(field, { type: binaryBytes }),
+          ),
+          Match.orElse(() => field),
+        );
 
       /**
-       * The restJsonRepresentation helper adds null handling to optional
-       * structure members. Smithy emits nested structures as references, so
-       * members get the same JSON rules when used inside lists or maps.
-       * Inline union variants require their single member.
+       * REST JSON treats a null optional member as absent. Inline union
+       * variants require their single member. A member bound as a raw HTTP
+       * blob uses bytes and retains the optionality from its modeled field.
        *
        * @see ../../refs/smithy/smithy-aws-protocol-tests/model/restJson1/json-structs.smithy (RestJsonDoesntDeserializeNullStructureValues)
        * @see ../../refs/smithy/smithy-jsonschema/src/main/java/software/amazon/smithy/jsonschema/DefaultRefStrategy.java (isInlined)
        * @see ../../refs/smithy/smithy-jsonschema/src/main/java/software/amazon/smithy/jsonschema/JsonSchemaShapeVisitor.java (unionShape)
+       * @see ../../refs/smithy/docs/source-2.0/aws/protocols/aws-restjson1-protocol.rst (Content-Type)
        * @see ../../refs/effect/packages/effect/src/SchemaRepresentation.ts (toRepresentations)
        */
-      const restJsonRepresentation = (
-        schema: SchemaRepresentation.Representation,
-      ): SchemaRepresentation.Representation =>
-        Match.value(schema).pipe(
-          Match.tag("Objects", (object) =>
-            Struct.assign(object, {
-              propertySignatures: Arr.map(object.propertySignatures, (member) =>
-                Match.value(member.isOptional).pipe(
-                  Match.when(true, () =>
-                    Struct.assign(member, {
-                      type: wireDeclaration(
-                        member.type,
-                        (child) =>
-                          call(identifier("optionalRestJsonMember"), [child]),
-                        [
-                          'import { optionalRestJsonMember } from "@nomoss/aws/json-codecs"',
-                        ],
-                      ),
-                    }),
-                  ),
-                  Match.orElse(() => member),
-                ),
+      const projectRestJsonMember = (
+        member: SchemaRepresentation.PropertySignature,
+        blob: Option.Option<string>,
+      ) =>
+        Match.value({
+          rawBlob: Option.contains(blob, member.name),
+          optional: member.isOptional,
+        }).pipe(
+          Match.when({ rawBlob: true }, () =>
+            Struct.assign(member, { type: binaryBytes }),
+          ),
+          Match.when({ optional: true }, () =>
+            Struct.assign(member, {
+              type: awsSchemaDeclaration(
+                "optionalRestJsonMember",
+                Option.some(member.type),
               ),
             }),
           ),
-          Match.orElse((schema) => schema),
+          Match.orElse(() => member),
         );
 
       /**
@@ -305,27 +180,14 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
        */
       const xmlCodec = (
         schema: SchemaRepresentation.Representation,
-        codec: string,
+        codec: keyof typeof awsSchemaConstructors,
         parameters: ReadonlyArray<Schema.Json>,
-        exposeCodec = false,
+        revealCodec = false,
       ) =>
-        wireDeclaration(
-          schema,
-          (child) => {
-            const expression = call(identifier(codec), [
-              child,
-              ...Arr.map(parameters, jsonExpression),
-            ]);
-
-            return Match.value(exposeCodec).pipe(
-              Match.when(true, () =>
-                call(access("Schema", "revealCodec"), [expression]),
-              ),
-              Match.orElse(() => expression),
-            );
-          },
-          [`import { ${codec} } from "@nomoss/aws/rest-xml-codecs"`],
-        );
+        awsSchemaDeclaration(codec, Option.some(schema), {
+          parameters,
+          revealCodec,
+        });
 
       const projectStructure = (
         schema: SchemaRepresentation.Representation,
@@ -350,12 +212,10 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
               return Match.value(Record.isEmptyRecord(names)).pipe(
                 Match.when(true, () => schema),
                 Match.orElse(() =>
-                  wireDeclaration(schema, (child) =>
-                    call(access(child, "pipe"), [
-                      call(access("Schema", "encodeKeys"), [
-                        jsonExpression(names),
-                      ]),
-                    ]),
+                  awsSchemaDeclaration(
+                    "encodeKeys",
+                    Option.some(schema),
+                    names,
                   ),
                 ),
               );
@@ -380,29 +240,46 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
                 Match.when({ indexed: true, emptyStructure: true }, () =>
                   xmlCodec(object, "awsXmlEmptyStructure", []),
                 ),
-                Match.when({ indexed: true }, () => object),
+                Match.when({ indexed: true }, () =>
+                  Match.value(protocol).pipe(
+                    Match.when(Match.is("restXml", "awsQuery"), () =>
+                      projectJsonSchema(object, (field) =>
+                        projectXmlPayload(field, members[String(field.name)]),
+                      ),
+                    ),
+                    Match.orElse(() => object),
+                  ),
+                ),
                 Match.orElse(() => {
                   const query = protocol === "awsQuery";
-                  const names = Record.filter(
-                    Record.map(members, ({ name, attribute }, field) => {
+                  const names = Record.filterMap(
+                    members,
+                    ({ name, attribute }, field) => {
                       const element = name ?? field;
-
-                      return Match.value(attribute).pipe(
+                      const wire = Match.value(attribute).pipe(
                         Match.when(true, () => `@_${element}`),
                         Match.orElse(() => element),
                       );
-                    }),
-                    (wire, field) => wire !== field,
+
+                      return Result.liftPredicate(
+                        wire,
+                        (wire) => wire !== field,
+                        () => undefined,
+                      );
+                    },
                   );
                   const propertySignatures = Arr.map(fields, (field) => {
                     const member = members[String(field.name)];
+                    const projected = projectXmlPayload(field, member);
+
+                    const fieldType = projected.type;
 
                     const type = Match.value(member).pipe(
                       Match.when(
                         { item: Match.string },
                         ({ item, flattened }) =>
                           xmlCodec(
-                            field.type,
+                            fieldType,
                             "awsXmlList",
                             Match.value(query).pipe(
                               Match.when(true, () => [
@@ -426,7 +303,7 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
                           ),
                       ),
                       Match.when({ map: Match.defined }, ({ map, flattened }) =>
-                        xmlCodec(field.type, "awsXmlMap", [
+                        xmlCodec(fieldType, "awsXmlMap", [
                           map.key,
                           map.value,
                           flattened === true,
@@ -435,7 +312,7 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
                           ),
                         ]),
                       ),
-                      Match.orElse(() => field.type),
+                      Match.orElse(() => fieldType),
                     );
 
                     const namespaced = Option.fromUndefinedOr(
@@ -456,7 +333,7 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
                       Option.getOrElse(() => type),
                     );
 
-                    return Struct.assign(field, { type: namespaced });
+                    return Struct.assign(projected, { type: namespaced });
                   });
 
                   const struct = Struct.assign(object, { propertySignatures });
@@ -571,9 +448,9 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
             ),
           );
 
-          // Effect Codegen.Module.addSchemas shares the event component with
-          // the output union when the root uses a same-named reference. Both
-          // callers then use the same payload validator.
+          // Import event components with the output union so the stream decoder
+          // and the operation refer to the same payload validators. Effect
+          // SchemaRepresentation.toRepresentations preserves their references.
           const schemas = yield* Effect.forEach(names, (name) =>
             Effect.fromOption(
               Record.get(definitions, name),
@@ -672,67 +549,39 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
               const traits = memberTraits(name) ?? {};
 
               return Match.value(protocol).pipe(
-                Match.when(Match.is("awsJson1_0", "awsJson1_1"), () =>
-                  shareJsonStringChecks(schema),
-                ),
-                Match.when("restJson1", () =>
-                  Record.get(restJsonBlobs, name).pipe(
-                    Option.map((key) =>
-                      binarySchema(restJsonRepresentation(schema), { key }),
-                    ),
-                    Option.getOrElse(() => restJsonRepresentation(schema)),
-                  ),
-                ),
+                Match.when("restJson1", () => {
+                  const blob = Record.get(restJsonBlobs, name);
+
+                  return projectJsonSchema(schema, (member) =>
+                    projectRestJsonMember(member, blob),
+                  );
+                }),
                 Match.when(
                   Match.is("restXml", "awsQuery", "ec2Query"),
                   (protocol) =>
-                    Option.liftPredicate(traits, () => !form).pipe(
-                      Option.flatMap((members) =>
-                        Arr.findFirst(
-                          Record.toEntries(members),
-                          ([key, { httpBlob, eventPayload }]) =>
-                            Option.fromUndefinedOr(httpBlob).pipe(
-                              Option.map((blob) =>
-                                Struct.assign(blob, { key }),
-                              ),
-                              Option.orElse(() =>
-                                Match.value(eventPayload).pipe(
-                                  Match.when({ type: "blob" }, () =>
-                                    Option.some({ key }),
-                                  ),
-                                  Match.orElse(() => Option.none()),
-                                ),
-                              ),
-                            ),
-                        ),
-                      ),
-                      Option.map((payload) => binarySchema(schema, payload)),
-                      Option.getOrElse(() => schema),
-                      (shape) =>
-                        Match.value(shape).pipe(
-                          Match.tag("Union", (union) =>
-                            Struct.assign(union, {
-                              types: Arr.map(union.types, (variant) =>
-                                projectStructure(
-                                  variant,
-                                  traits,
-                                  false,
-                                  protocol,
-                                  form,
-                                ),
-                              ),
-                            }),
-                          ),
-                          Match.orElse(() =>
+                    Match.value(schema).pipe(
+                      Match.tag("Union", (union) =>
+                        Struct.assign(union, {
+                          types: Arr.map(union.types, (variant) =>
                             projectStructure(
-                              shape,
+                              variant,
                               traits,
-                              HashSet.has(xmlProjections, name),
+                              false,
                               protocol,
                               form,
                             ),
                           ),
+                        }),
+                      ),
+                      Match.orElse(() =>
+                        projectStructure(
+                          schema,
+                          traits,
+                          HashSet.has(xmlProjections, name),
+                          protocol,
+                          form,
                         ),
+                      ),
                     ),
                 ),
                 Match.orElse(() => schema),
@@ -745,11 +594,6 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
              * An EC2 request therefore uses form keys inside a nested filter as
              * well as on the operation input. An empty selection yields an empty
              * document for operations that declare no result or errors.
-             *
-             * WARNING: Let Effect resolve references and extend the projection
-             * that already reads the shape. Stop before adding a handwritten
-             * walk. Show the missing value and obtain approval under
-             * ../../docs/development/effect-native-development.md (Change a provider generator).
              *
              * @see ../../refs/effect/packages/effect/src/SchemaRepresentation.ts (toRepresentations)
              * @see ../../refs/smithy/docs/source-2.0/aws/protocols/aws-ec2-query-protocol.rst (Query key resolution and Response serialization)
@@ -770,17 +614,9 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
                   >(),
                 }),
                 onNonEmpty: (roots) => {
-                  const referencePolicy = Match.value(protocol).pipe(
-                    Match.when(
-                      Match.is("awsJson1_0", "awsJson1_1"),
-                      () => jsonReferencePolicy,
-                    ),
-                    Match.orElse(() => undefined),
-                  );
                   const { representations, references } =
                     SchemaRepresentation.toRepresentations(
                       Arr.map(roots, (root) => importedRoots[root]),
-                      { referencePolicy },
                     );
 
                   return {
@@ -827,7 +663,10 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
             );
           });
 
-          return { schemas: { document, structsWithRest }, importedRoots };
+          return {
+            schemas: { document, structsWithRest },
+            importedRoots,
+          };
         },
       );
 

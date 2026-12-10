@@ -1,5 +1,5 @@
 import { NodeCrypto, NodeRuntime, NodeServices } from "@effect/platform-node";
-import { Console, Effect, FileSystem, Option, Path } from "effect";
+import { Console, Effect, FileSystem, Option, Path, Schema } from "effect";
 import { Argument, Command, Flag } from "effect/cli";
 import { FetchHttpClient } from "effect/http";
 import pkg from "../package.json" with { type: "json" };
@@ -57,9 +57,18 @@ Command.make(
     AwsServiceClientGeneration.use((generation) =>
       operation.pipe(
         Option.map((name) =>
-          generation
-            .inspect(manifest, name)
-            .pipe(Effect.flatMap(({ files }) => printInspection(files))),
+          generation.inspect(manifest, name).pipe(
+            Effect.tap(({ stats }) =>
+              Schema.encodeEffect(Schema.fromJsonString(Schema.Json))(
+                stats,
+              ).pipe(
+                Effect.flatMap((json) =>
+                  Console.log(`// schema-emission: ${json}`),
+                ),
+              ),
+            ),
+            Effect.flatMap(({ files }) => printInspection(files)),
+          ),
         ),
         Option.getOrElse(() =>
           generation.generate(manifest, { manifestOperations }).pipe(

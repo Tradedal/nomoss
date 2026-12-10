@@ -18,6 +18,13 @@
       "path": ["shapes", "com.amazonaws.dynamodb#AutoScalingPolicyName", "traits", "smithy.api#pattern"],
       "expected": "^\\p{Print}+$",
       "value": "^[ -~]+$"
+    }, {
+      "id": "dynamodb-throughput-decreases-count-allows-zero",
+      "reason": "CreateTable and DescribeTable report zero decreases before any decrease has occurred.",
+      "op": "replace",
+      "path": ["shapes", "com.amazonaws.dynamodb#ProvisionedThroughputDescription", "members", "NumberOfDecreasesToday", "target"],
+      "expected": "com.amazonaws.dynamodb#PositiveLongObject",
+      "value": "com.amazonaws.dynamodb#NonNegativeLongObject"
     }]
   }
 }

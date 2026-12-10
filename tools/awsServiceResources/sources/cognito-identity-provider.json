@@ -13,6 +13,14 @@
         "path": ["shapes", "com.amazonaws.cognitoidentityprovider#SmsInviteMessageType", "traits", "smithy.api#pattern"],
         "expected": "^(?s)",
         "value": "^"
+      },
+      {
+        "id": "cognito-identity-provider-returned-attribute-name-length",
+        "reason": "DescribeUserPool returns phone_number_verified and can include the documented custom: prefix before a 20-character attribute name.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.cognitoidentityprovider#CustomAttributeNameType", "traits", "smithy.api#length"],
+        "expected": { "min": 1, "max": 20 },
+        "value": { "min": 1, "max": 27 }
       }
     ]
   }

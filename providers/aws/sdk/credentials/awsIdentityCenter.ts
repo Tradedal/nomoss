@@ -5,22 +5,21 @@ import {
   AwsSessionToken,
   AwsSharedProfiles,
 } from "@nomoss/aws/config";
-import { makeSSOClient } from "@nomoss/aws/sso";
-import { makeSSOOIDCClient } from "@nomoss/aws/sso-oidc";
-import {
-  Context,
-  DateTime,
-  Effect,
-  FileSystem,
-  Layer,
-  Match,
-  Option,
-  Path,
-  Schema,
-  Semaphore,
-} from "effect";
-import { Digest } from "effect/crypto";
-import { FetchHttpClient } from "effect/http";
+import { makeGetRoleCredentials } from "@nomoss/aws/sso";
+import { makeCreateToken } from "@nomoss/aws/sso-oidc";
+import * as Context from "effect/Context";
+import * as Digest from "effect/crypto/Digest";
+import * as DateTime from "effect/DateTime";
+import * as Effect from "effect/Effect";
+import * as FileSystem from "effect/FileSystem";
+import * as FetchHttpClient from "effect/http/FetchHttpClient";
+import * as Layer from "effect/Layer";
+import * as Match from "effect/Match";
+import * as Option from "effect/Option";
+import * as Path from "effect/Path";
+import * as Schema from "effect/Schema";
+import * as Semaphore from "effect/Semaphore";
+import { AwsClient } from "../client-core/awsClientService.js";
 import { awsCredentialExchangeClientLayer } from "./awsCredentialExchange.js";
 
 /**
@@ -116,9 +115,14 @@ export class AwsIdentityCenter extends Context.Service<AwsIdentityCenter>()(
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const digest = yield* Digest.Digest;
-      const sso = yield* makeSSOClient;
-      const oidc = yield* makeSSOOIDCClient;
       const profiles = yield* AwsSharedProfiles;
+      const client = yield* AwsClient;
+      const getRoleCredentials = yield* makeGetRoleCredentials();
+
+      const bindCreateToken = yield* makeCreateToken().pipe(
+        Effect.provideService(AwsClient, client),
+        Effect.cached,
+      );
 
       const signInCache = yield* Semaphore.make(1);
 
@@ -135,7 +139,8 @@ export class AwsIdentityCenter extends Context.Service<AwsIdentityCenter>()(
       ) {
         const registration =
           yield* Schema.decodeUnknownEffect(refreshRegistration)(contents);
-        const reply = yield* oidc.createToken({
+        const createToken = yield* bindCreateToken;
+        const reply = yield* createToken({
           ...registration,
           grantType: "refresh_token",
         });
@@ -236,11 +241,12 @@ export class AwsIdentityCenter extends Context.Service<AwsIdentityCenter>()(
             profile.session,
           ).pipe(signInCache.withPermit);
 
-          const response = yield* sso.getRoleCredentials({
+          const response = yield* getRoleCredentials({
             accountId: profile.accountId,
             roleName: profile.roleName,
             accessToken,
           });
+
           const credentials = yield* Schema.decodeUnknownEffect(
             roleCredentials,
           )(response.roleCredentials);

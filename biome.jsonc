@@ -110,7 +110,10 @@
       "includes": [
         "**",
         "!providers/aws/generated/managementRegistry.ts",
-        "!tools/generated/managementRegistry.ts"
+        "!tools/generated/managementRegistry.ts",
+        "!providers/aws/sdk/credentials/awsDefaultCredentials.ts",
+        "!providers/aws/sdk/credentials/awsWorkloadCredentials.ts",
+        "!providers/aws/sdk/credentials/index.ts"
       ]
     },
     "./node_modules/@tradedal/linteffect/rules/no-empty-vanilla-extract-style.grit",

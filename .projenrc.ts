@@ -24,7 +24,7 @@ import {
   awsSdkDirectory,
   awsSdkPackage,
   awsServiceClients,
-} from "./tools/awsClientPackages.js";
+} from "./tools/awsServiceResources/awsClientPackages.js";
 import packageExports from "./tools/package-exports.json" with { type: "json" };
 
 const currentPackageVersion: string = packageManifest.version;
@@ -33,7 +33,7 @@ const providerVersion = Match.value(process.env.NOMOSS_RELEASE).pipe(
   Match.when("1", () => currentPackageVersion),
   Match.orElse(() => "0.0.1-dev"),
 );
-const effectVersion = "4.1.7";
+const effectVersion = "4.2.1";
 const typescriptVersion = "7.0.2";
 const awsDirectory = "providers/aws";
 const stripeDirectory = "src/providers/stripe";
@@ -64,6 +64,18 @@ const project = new javascript.NodeProject({
     // The AWS resource generator imports Registry metadata through the CDK service specification.
     "@aws-cdk/service-spec-importers@0.0.145",
     "@aws-cdk/service-spec-types@0.0.289",
+
+    // The Items API example uses CDK to deploy the workload for comparison with Nomoss.
+    // See examples/items-api/README.md (Deploy).
+    "@aws-cdk/cli-plugin-contract@2.182.2",
+    "@aws-cdk/toolkit-lib@1.46.2",
+    "aws-cdk-lib@2.278.0",
+
+    // The AWS SDK v3 clients provide the baseline for bundle size and request latency.
+    // See docs/development/testing.md (Compare SDK speed on AWS).
+    "@aws-sdk/client-lambda@^3",
+    "@aws-sdk/client-s3@^3",
+    "@aws-sdk/client-sts@^3",
 
     "@biomejs/biome@2.6.9",
     "@tradedal/linteffect@0.1.2-dev",
@@ -151,8 +163,13 @@ const awsSdkEntries = Record.fromEntries([
   ["./credentials", "credentials/index"],
   ["./decoder", "client-core/awsResponseDecoder"],
   ["./event-stream", "client-core/awsEventStream"],
+  ["./fetch", "client-core/awsClientFetch"],
+  ["./http-client", "client-core/awsHttpApiClient"],
   ["./json-codecs", "client-core/awsJsonCodecs"],
   ["./model", "client-core/awsClientModel"],
+  ["./node", "credentials/awsClientNode"],
+  ["./node-http", "credentials/awsClientNodeHttp"],
+  ["./node-http2", "credentials/awsClientNodeHttp2"],
   ["./rest-xml-codecs", "client-core/awsRestXmlCodecs"],
   ["./retry", "client-core/awsRetryPolicy"],
   ["./signer", "client-core/awsRequestSigner"],
@@ -251,7 +268,6 @@ new JsonFile(project, `${awsDirectory}/package.json`, {
       "@effect/platform-node": effectVersion,
       "@effect/platform-node-shared": effectVersion,
       "fast-xml-builder": "1.3.0",
-      "fast-xml-parser": "5.10.1",
     },
     devDependencies: { effect: effectVersion, typescript: typescriptVersion },
     peerDependencies: { effect: effectVersion, nomoss: "workspace:*" },
@@ -556,6 +572,28 @@ new JsonFile(project, "tsconfig.json", {
           overrides: [
             {
               include: [
+                "providers/aws/sdk/**/*.ts",
+                "tests/support/awsPerformance/**/*.ts",
+                "tests/support/awsPerformanceNomoss.ts",
+              ],
+              // SDK bundles use public submodules. Barrel imports retain
+              // unrelated modules in the split SDK builds.
+              options: { barrelImportPackages: [] },
+            },
+            {
+              include: ["providers/aws/sdk/client-core/awsXmlDocument.ts"],
+              options: {
+                barrelImportPackages: [],
+                allowedExperimentalApis: [
+                  "effect/encoding/Xml#Element",
+                  "effect/encoding/Xml#XmlError",
+                  "effect/encoding/Xml#decodeString",
+                  "effect/encoding/Xml#elements",
+                ],
+              },
+            },
+            {
+              include: [
                 "src/providers/stripe/client/generated/resourceBindings/**/*.ts",
               ],
               options: {
@@ -845,6 +883,9 @@ Effect.gen(function* () {
           "**",
           "!providers/aws/generated/managementRegistry.ts",
           "!tools/generated/managementRegistry.ts",
+          "!providers/aws/sdk/credentials/awsDefaultCredentials.ts",
+          "!providers/aws/sdk/credentials/awsWorkloadCredentials.ts",
+          "!providers/aws/sdk/credentials/index.ts",
         ],
       })),
       Match.orElse(() => path),

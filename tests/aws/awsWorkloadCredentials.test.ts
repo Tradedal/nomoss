@@ -1,6 +1,7 @@
 import { NodeFileSystem, NodePath } from "@effect/platform-node";
 import { expect, layer } from "@effect/vitest";
 import { awsClientLayer } from "@nomoss/aws";
+import { awsClientConfigLayerFromEnvironment } from "@nomoss/aws/config";
 import { awsClientConfigLayer } from "@nomoss/aws/credentials";
 import { makeSTSClient } from "@nomoss/aws/sts";
 import {
@@ -22,6 +23,7 @@ import {
   HttpClientResponse,
 } from "effect/http";
 import { TestClock } from "effect/testing";
+import { awsWorkloadCredentialProviderLayer } from "../../providers/aws/sdk/credentials/awsWorkloadCredentials.js";
 
 const roleArn = "arn:aws:iam::123456789012:role/Deployment";
 const assumedArn = "arn:aws:sts::123456789012:assumed-role/Deployment/nomoss";
@@ -113,14 +115,21 @@ const fixtures = Effect.fnUntraced(function* (
   };
 });
 
+const workloadConfig = awsClientConfigLayerFromEnvironment.pipe(
+  Layer.provide(awsWorkloadCredentialProviderLayer),
+);
+
 const clientLayer = (
   respond: (
     request: HttpClientRequest.HttpClientRequest,
     url: URL,
   ) => Effect.Effect<Response>,
+  configuration:
+    | typeof awsClientConfigLayer
+    | typeof workloadConfig = awsClientConfigLayer,
 ) =>
   awsClientLayer.pipe(
-    Layer.provide(awsClientConfigLayer),
+    Layer.provide(configuration),
     Layer.provide(
       Layer.succeed(
         HttpClient.HttpClient,
@@ -294,77 +303,87 @@ layer(Layer.merge(NodeFileSystem.layer, NodePath.layer))(
       );
     });
 
-    it.effect(
-      "signs as the ECS task role after the agent authorization token rotates",
-      () =>
-        Effect.gen(function* () {
-          const { fs, tokenFile, env } = yield* fixtures(() => "");
-          yield* fs.writeFileString(tokenFile, "initial-agent-token");
-
-          const active = yield* Ref.make({
-            token: "initial-agent-token",
-            session: initial,
-          });
-
-          const config = ConfigProvider.fromUnknown({
-            ...env,
-            AWS_CONTAINER_CREDENTIALS_FULL_URI: "http://127.0.0.1:8181/task",
-            AWS_CONTAINER_AUTHORIZATION_TOKEN_FILE: tokenFile,
-            AWS_CONTAINER_AUTHORIZATION_TOKEN: "unused-agent-token",
-          });
-
-          const client = clientLayer((request, url) =>
+    Arr.forEach(
+      [
+        { name: "default discovery", configuration: awsClientConfigLayer },
+        { name: "workload credentials", configuration: workloadConfig },
+      ],
+      ({ name, configuration }) =>
+        it.effect(
+          `signs as the ECS task role after the agent token rotates with ${name}`,
+          () =>
             Effect.gen(function* () {
-              const accepted = yield* Ref.get(active);
-              const expiration = yield* expires();
+              const { fs, tokenFile, env } = yield* fixtures(() => "");
+              yield* fs.writeFileString(tokenFile, "initial-agent-token");
 
-              const requestsAuthorizedTaskCredentials = Predicate.Struct({
-                host: Equal.equals("127.0.0.1"),
-                path: Equal.equals("/task"),
-                authorization: Equal.equals(accepted.token),
+              const active = yield* Ref.make({
+                token: "initial-agent-token",
+                session: initial,
               });
 
-              return Match.value({
-                host: url.hostname,
-                path: url.pathname,
-                authorization: request.headers.authorization,
-                action: form(request).get("Action"),
-                signedByTarget: signedAs(request, accepted.session),
-              }).pipe(
-                Match.when(requestsAuthorizedTaskCredentials, () =>
-                  metadata(accepted.session, expiration),
-                ),
-                Match.when(requestsStsCallerIdentity, () =>
-                  identity(sourceArn),
-                ),
-                Match.orElse(() => new Response(null, { status: 403 })),
+              const config = ConfigProvider.fromUnknown({
+                ...env,
+                AWS_CONTAINER_CREDENTIALS_FULL_URI:
+                  "http://127.0.0.1:8181/task",
+                AWS_CONTAINER_AUTHORIZATION_TOKEN_FILE: tokenFile,
+                AWS_CONTAINER_AUTHORIZATION_TOKEN: "unused-agent-token",
+              });
+
+              const client = clientLayer(
+                (request, url) =>
+                  Effect.gen(function* () {
+                    const accepted = yield* Ref.get(active);
+                    const expiration = yield* expires();
+
+                    const requestsAuthorizedTaskCredentials = Predicate.Struct({
+                      host: Equal.equals("127.0.0.1"),
+                      path: Equal.equals("/task"),
+                      authorization: Equal.equals(accepted.token),
+                    });
+
+                    return Match.value({
+                      host: url.hostname,
+                      path: url.pathname,
+                      authorization: request.headers.authorization,
+                      action: form(request).get("Action"),
+                      signedByTarget: signedAs(request, accepted.session),
+                    }).pipe(
+                      Match.when(requestsAuthorizedTaskCredentials, () =>
+                        metadata(accepted.session, expiration),
+                      ),
+                      Match.when(requestsStsCallerIdentity, () =>
+                        identity(sourceArn),
+                      ),
+                      Match.orElse(() => new Response(null, { status: 403 })),
+                    );
+                  }),
+                configuration,
               );
+
+              const context = yield* Layer.build(client);
+
+              const first = yield* caller().pipe(
+                Effect.provide(context),
+                Effect.provideService(ConfigProvider.ConfigProvider, config),
+              );
+
+              expect(first).toBe(sourceArn);
+
+              yield* fs.writeFileString(tokenFile, "renewed-agent-token");
+              yield* Ref.set(active, {
+                token: "renewed-agent-token",
+                session: renewed,
+              });
+              yield* TestClock.adjust("6 minutes");
+
+              const afterRenewal = yield* caller().pipe(
+                Effect.provide(context),
+                Effect.provideService(ConfigProvider.ConfigProvider, config),
+              );
+
+              expect(afterRenewal).toBe(sourceArn);
             }),
-          );
-
-          const context = yield* Layer.build(client);
-
-          const first = yield* caller().pipe(
-            Effect.provide(context),
-            Effect.provideService(ConfigProvider.ConfigProvider, config),
-          );
-
-          expect(first).toBe(sourceArn);
-
-          yield* fs.writeFileString(tokenFile, "renewed-agent-token");
-          yield* Ref.set(active, {
-            token: "renewed-agent-token",
-            session: renewed,
-          });
-          yield* TestClock.adjust("6 minutes");
-
-          const afterRenewal = yield* caller().pipe(
-            Effect.provide(context),
-            Effect.provideService(ConfigProvider.ConfigProvider, config),
-          );
-
-          expect(afterRenewal).toBe(sourceArn);
-        }),
+        ),
     );
 
     Arr.forEach(

@@ -28,6 +28,22 @@
     ],
     "corrections": [
       {
+        "id": "apigatewayv2-create-api-mapping-status",
+        "reason": "CreateApiMapping returned HTTP 200 with the new mapping in us-east-2. The stack needs that response to save the mapping ID.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.apigatewayv2#CreateApiMapping", "traits", "smithy.api#http", "code"],
+        "expected": 201,
+        "value": 200
+      },
+      {
+        "id": "apigatewayv2-delete-domain-status",
+        "reason": "DeleteDomainName returned HTTP 202 for a regional custom domain. The stack waits for GetDomainName to confirm that the domain was removed.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.apigatewayv2#DeleteDomainName", "traits", "smithy.api#http", "code"],
+        "expected": 204,
+        "value": 202
+      },
+      {
         "id": "apigatewayv2-update-model-status",
         "reason": "UpdateModel returned HTTP 201 for a live WebSocket API in us-east-1. The generated client must accept the successful update response before the stack reads back the model.",
         "op": "replace",
