@@ -116,7 +116,7 @@
           },
           {
             "include": [
-              "providers/aws/sdk/client-core/awsXmlDocument.ts"
+              "providers/aws/sdk/client-core/awsXmlReader.ts"
             ],
             "options": {
               "barrelImportPackages": [],
