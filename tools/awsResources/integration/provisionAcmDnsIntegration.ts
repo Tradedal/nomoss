@@ -5,13 +5,13 @@ import { AwsAccountId, AwsRegionName } from "@nomoss/aws/model";
 import { makeRoute53Client } from "@nomoss/aws/route-53";
 import { Config, Console, Data, Effect, Layer, Option, Schema } from "effect";
 import { localState, ResourceStackOperations } from "nomoss/core";
-import { AWSHostedZone } from "../providers/aws/generated/resources/route53/hostedzone.js";
-import { AWSRecordSet } from "../providers/aws/generated/resources/route53/recordset.js";
+import { AWSHostedZone } from "../../../providers/aws/generated/resources/route53/hostedzone.js";
+import { AWSRecordSet } from "../../../providers/aws/generated/resources/route53/recordset.js";
 import {
   AwsEnvironment,
   awsNativeStackLayer,
-} from "../providers/aws/runtime.js";
-import { resourceStackOperationsLayer } from "../src/core/stack/resourceStackOperations.js";
+} from "../../../providers/aws/runtime.js";
+import { resourceStackOperationsLayer } from "../../../src/core/stack/resourceStackOperations.js";
 
 class AcmDnsFixtureInvalidTarget extends Data.TaggedError(
   "AcmDnsFixtureInvalidTarget",
