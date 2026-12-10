@@ -26,7 +26,7 @@ A named public service method exposes each provider capability. It accepts domai
 
 The planner compares each desired or saved resource with its provider observation. When a declaration disappears, the saved identity still identifies the object to delete. The plan retains the provider and dependencies needed for that deletion.
 
-The executor follows dependency order and applies the configured concurrency limit to independent actions. On success it returns the validated outputs and provider identity for later operations. A tagged failure stops dependent actions and retains the cause.
+The executor starts a resource operation once its prerequisites finish and a concurrency slot is free. For example, the VPC operation records the VPC ID in stack state before the subnet can use it. The subnet takes a slot only after the VPC operation finishes. A failed operation leaves its dependents untouched. Independent operations can still finish and record their provider IDs and outputs before apply returns the error.
 
 Provider policies receive validated domain values. The state service decodes saved records on read and encodes them on write. Both operations respect the resource's secret storage policy. [resource lifecycle specification](resource-lifecycle-tracker.md)
 
