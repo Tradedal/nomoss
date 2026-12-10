@@ -14,9 +14,14 @@ import {
 } from "effect";
 import { Command, Flag } from "effect/cli";
 import { type ClassDeclaration, Node, Project } from "ts-morph";
-import pkg from "../package.json" with { type: "json" };
+import pkg from "../../package.json" with { type: "json" };
 
-const root = new URL("../", import.meta.url);
+const root = new URL("../../", import.meta.url);
+
+/**
+ * A view chooses one service and the requirements readers need to see in its
+ * document. Each label identifies a real service in the inferred graph.
+ */
 interface DiagramView {
   readonly file: string;
   readonly service: string;
@@ -41,13 +46,10 @@ const views: ReadonlyArray<DiagramView> = [
     },
   },
   {
-    file: "providers/aws/sdk/client-core/awsClient.ts",
-    service: "AwsClient",
+    file: "providers/aws/sdk/client-core/awsClientLayer.ts",
+    service: "AwsHttpTransport",
     doc: "providers/aws/sdk/README.md",
     labels: {
-      AwsClient: "Run generated operations",
-      AwsQueryCodec: "Encode and decode AWS Query",
-      AwsEventStream: "Read AWS event frames",
       AwsHttpTransport: "Route requests and run attempts",
       AwsClientConfig: "Resolve settings and credentials",
       AwsCredentialProvider: "Supply credentials for signing",
@@ -58,10 +60,21 @@ const views: ReadonlyArray<DiagramView> = [
     },
   },
 ];
+
+/** A configured view could not be inferred, rendered, or matched to its document. */
 class EffectServiceDiagramError extends Data.TaggedError(
   "EffectServiceDiagramError",
 )<{ readonly message: string; readonly cause?: unknown }> {}
 
+/**
+ * Read the services needed to construct the class. A key without a `make`
+ * member is a leaf in this view because its implementation comes from a
+ * supplied Layer. When `make` exists, its Effect must expose the requirements
+ * type so a changed constructor cannot silently lose arrows.
+ *
+ * @see ../../refs/effect/packages/effect/src/Effect.ts (Effect type parameters)
+ * @see ../../node_modules/ts-morph/lib/ts-morph.d.ts (Type.getTypeArguments)
+ */
 function serviceRequirements(declaration: ClassDeclaration | undefined) {
   return Option.fromUndefinedOr(declaration).pipe(
     Option.flatMapNullishOr((service) =>
@@ -100,6 +113,14 @@ function serviceRequirements(declaration: ClassDeclaration | undefined) {
   );
 }
 
+/**
+ * A service can appear in several branches of a view. Reuse its node and draw
+ * each arrow from the service being built to the service it requires. A
+ * configured label that cannot be reached fails the check so the document
+ * cannot appear current after a dependency moves.
+ *
+ * @see ../../refs/effect/packages/effect/src/Graph.ts (beginMutation, addEdge and toMermaid)
+ */
 function renderDiagram(
   project: Project,
   sourcePath: string,
@@ -177,6 +198,11 @@ function renderDiagram(
 const begin = "<!-- BEGIN GENERATED EFFECT LAYER DIAGRAM -->";
 const end = "<!-- END GENERATED EFFECT LAYER DIAGRAM -->";
 
+/**
+ * Prepare a replacement for the marked diagram and preserve the rest of the
+ * document. A missing marker prevents publication because the tool cannot
+ * identify the region it owns.
+ */
 const prepareDiagram = Effect.fn("prepareDiagram")(function* (
   project: Project,
   rootPath: string,
@@ -185,6 +211,7 @@ const prepareDiagram = Effect.fn("prepareDiagram")(function* (
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const file = path.join(rootPath, view.doc);
+
   const current = yield* fs.readFileString(file);
   const start = current.indexOf(begin);
   const finish = current.indexOf(end);
@@ -223,6 +250,59 @@ const prepareDiagram = Effect.fn("prepareDiagram")(function* (
   return { doc: view.doc, file, current, next };
 });
 
+/**
+ * Render every view before writing any document. In check mode, report the
+ * documents that differ and leave them unchanged. In write mode, replace only
+ * the documents whose generated region changed.
+ */
+const generateEffectLayerDiagrams = Effect.fn("generateEffectLayerDiagrams")(
+  function* ({ check }: { readonly check: boolean }) {
+    const { fs, path } = yield* Effect.all({
+      fs: FileSystem.FileSystem,
+      path: Path.Path,
+    });
+
+    const rootPath = yield* path.fromFileUrl(root);
+    const project = yield* Effect.try({
+      try: () =>
+        new Project({
+          tsConfigFilePath: path.join(rootPath, "tsconfig.json"),
+          skipAddingFilesFromTsConfig: true,
+        }),
+      catch: (cause) =>
+        new EffectServiceDiagramError({
+          message: "Could not load the project configuration",
+          cause,
+        }),
+    });
+
+    const diagrams = yield* Effect.forEach(views, (view) =>
+      prepareDiagram(project, rootPath, view),
+    );
+
+    const changed = diagrams.filter(({ current, next }) => current !== next);
+
+    yield* Effect.fail(
+      new EffectServiceDiagramError({
+        message: `Regenerate the diagrams in ${changed.map(({ doc }) => doc).join(", ")}`,
+      }),
+    ).pipe(
+      Effect.when(
+        Effect.succeed(check && Arr.isReadonlyArrayNonEmpty(changed)),
+      ),
+    );
+
+    yield* Effect.forEach(
+      changed,
+      ({ doc, file, next }) =>
+        fs
+          .writeFileString(file, next)
+          .pipe(Effect.andThen(Console.log(`Updated ${doc}`))),
+      { discard: true },
+    ).pipe(Effect.when(Effect.succeed(!check)));
+  },
+);
+
 Command.make(
   "generate-effect-layer-diagrams",
   {
@@ -231,48 +311,7 @@ Command.make(
       Flag.withDefault(false),
     ),
   },
-  ({ check }) =>
-    Effect.gen(function* () {
-      const fs = yield* FileSystem.FileSystem;
-      const path = yield* Path.Path;
-      const rootPath = yield* path.fromFileUrl(root);
-      const project = yield* Effect.try({
-        try: () =>
-          new Project({
-            tsConfigFilePath: path.join(rootPath, "tsconfig.json"),
-            skipAddingFilesFromTsConfig: true,
-          }),
-        catch: (cause) =>
-          new EffectServiceDiagramError({
-            message: "Could not load the project configuration",
-            cause,
-          }),
-      });
-
-      const diagrams = yield* Effect.forEach(views, (view) =>
-        prepareDiagram(project, rootPath, view),
-      );
-      const changed = diagrams.filter(({ current, next }) => current !== next);
-
-      yield* Effect.fail(
-        new EffectServiceDiagramError({
-          message: `Regenerate the diagrams in ${changed.map(({ doc }) => doc).join(", ")}`,
-        }),
-      ).pipe(
-        Effect.when(
-          Effect.succeed(check && Arr.isReadonlyArrayNonEmpty(changed)),
-        ),
-      );
-
-      yield* Effect.forEach(
-        changed,
-        ({ doc, file, next }) =>
-          fs
-            .writeFileString(file, next)
-            .pipe(Effect.andThen(Console.log(`Updated ${doc}`))),
-        { discard: true },
-      ).pipe(Effect.when(Effect.succeed(!check)));
-    }),
+  generateEffectLayerDiagrams,
 ).pipe(
   Command.run({ version: pkg.version }),
   Effect.provide(NodeServices.layer),

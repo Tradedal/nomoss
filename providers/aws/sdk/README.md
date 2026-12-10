@@ -117,21 +117,19 @@ config:
   layout: elk
 ---
 flowchart LR
-  0("AwsClient<br/>Run generated operations")
-  1["AwsHttpTransport<br/>Route requests and run attempts"]
-  2["AwsRequestSigner<br/>Sign requests with SigV4"]
-  3["AwsClientConfig<br/>Resolve settings and credentials"]
-  4["AwsCredentialProvider<br/>Supply credentials for signing"]
-  5["HttpClient<br/>Send HTTP requests"]
-  6["AwsResponseDecoder<br/>Decode AWS errors"]
-  7["AwsRetryPolicy<br/>Decide when to retry"]
+  0("AwsHttpTransport<br/>Route requests and run attempts")
+  1["AwsClientConfig<br/>Resolve settings and credentials"]
+  2["AwsCredentialProvider<br/>Supply credentials for signing"]
+  3["HttpClient<br/>Send HTTP requests"]
+  4["AwsRequestSigner<br/>Sign requests with SigV4"]
+  5["AwsResponseDecoder<br/>Decode AWS errors"]
+  6["AwsRetryPolicy<br/>Decide when to retry"]
   1 --> 2
-  3 --> 4
-  1 --> 3
-  1 --> 5
-  1 --> 6
-  1 --> 7
   0 --> 1
+  0 --> 3
+  0 --> 4
+  0 --> 5
+  0 --> 6
 ```
 
 <!-- END GENERATED EFFECT LAYER DIAGRAM -->
