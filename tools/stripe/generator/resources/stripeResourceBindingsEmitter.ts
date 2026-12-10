@@ -17,15 +17,15 @@ import {
   ts,
   VariableDeclarationKind,
 } from "ts-morph";
-import { ResourceDeclarations } from "../../codegen/resourceDeclarations.js";
-import { ResourceSourceInvalid } from "../../codegen/resourceErrors.js";
+import { ResourceDeclarations } from "../../../codegen/resourceDeclarations.js";
+import { ResourceSourceInvalid } from "../../../codegen/resourceErrors.js";
 import type {
   OpenApiResourceCatalog,
   ResourceOperations,
   ResourceOutputCatalog,
-} from "../../codegen/resourceSchemas.js";
-import { ResourceReadBinding } from "../../codegen/resourceSchemas.js";
-import { jsonExpression } from "../../codegen/typeScriptJson.js";
+} from "../../../codegen/resourceSchemas.js";
+import { ResourceReadBinding } from "../../../codegen/resourceSchemas.js";
+import { jsonExpression } from "../../../codegen/typeScriptJson.js";
 import {
   access,
   call,
@@ -36,8 +36,8 @@ import {
   print,
   property,
   yieldAll,
-} from "../../codegen/typeScriptNodes.js";
-import type { StripeOpenApiInvocation } from "../model.js";
+} from "../../../codegen/typeScriptNodes.js";
+import type { StripeOpenApiInvocation } from "../../model.js";
 import { StripeResourceClientEmitter } from "./stripeResourceClientEmitter.js";
 import { StripeResourceDeclarations } from "./stripeResourceDeclarations.js";
 
@@ -51,7 +51,7 @@ const equivalentIdentityParameters = Schema.toEquivalence(
  * also supplies that operation's identity parameters. A different mapping
  * needs an explicit policy before the stack can use the mutation.
  *
- * @see ../../../refs/effect/packages/effect/src/Schema.ts (toEquivalence)
+ * @see ../../../../refs/effect/packages/effect/src/Schema.ts (toEquivalence)
  */
 const selectPolicyOperations = (bindings: ResourceOperations) => {
   const update = Option.fromUndefinedOr(bindings.update).pipe(
@@ -394,7 +394,7 @@ const emitCommandLayerExport = (
  * and document contracts use the same native schema compiler as provider inputs.
  */
 export class StripeResourceBindingsEmitter extends Context.Service<StripeResourceBindingsEmitter>()(
-  "nomoss/tools/stripe/generator/stripeResourceBindingsEmitter",
+  "nomoss/tools/stripe/generator/resources/stripeResourceBindingsEmitter",
   {
     make: Effect.gen(function* () {
       const declarations = yield* StripeResourceDeclarations;
@@ -779,8 +779,8 @@ export class StripeResourceBindingsEmitter extends Context.Service<StripeResourc
        * catalog. A selected operation without its client fails generation
        * so a stack never receives an incomplete command registration.
        *
-       * @see ../openapi-source.json (resourceHints)
-       * @see ../../../refs/effect/packages/effect/src/Layer.ts (mergeAll)
+       * @see ../../openapi-source.json (resourceHints)
+       * @see ../../../../refs/effect/packages/effect/src/Layer.ts (mergeAll)
        */
       const emitResourceCommandLayer = Effect.fn(
         "StripeResourceBindingsEmitter.emitResourceCommandLayer",

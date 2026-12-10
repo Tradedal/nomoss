@@ -18,20 +18,20 @@ import {
   ts,
   VariableDeclarationKind,
 } from "ts-morph";
-import type { ResourceRequestMapping } from "../../../src/core/resource/model.js";
-import type { OperationCatalog } from "../../codegen/catalogSchemas.js";
-import { OperationCatalogs } from "../../codegen/operationCatalogs.js";
-import { ResourceSourceInvalid } from "../../codegen/resourceErrors.js";
+import type { ResourceRequestMapping } from "../../../../src/core/resource/model.js";
+import type { OperationCatalog } from "../../../codegen/catalogSchemas.js";
+import { OperationCatalogs } from "../../../codegen/operationCatalogs.js";
+import { ResourceSourceInvalid } from "../../../codegen/resourceErrors.js";
 import {
   applyResourceRelationships,
   referenceSchema,
   resourceInputReference,
-} from "../../codegen/resourceInputSchemas.js";
+} from "../../../codegen/resourceInputSchemas.js";
 import type {
   JsonSchemaResourcePreparation,
   OpenApiResourceCatalog,
-} from "../../codegen/resourceSchemas.js";
-import { SchemaCompilation } from "../../codegen/schemaCompilation.js";
+} from "../../../codegen/resourceSchemas.js";
+import { SchemaCompilation } from "../../../codegen/schemaCompilation.js";
 import {
   access,
   call,
@@ -39,9 +39,9 @@ import {
   literal,
   print,
   property,
-} from "../../codegen/typeScriptNodes.js";
-import { StripeAnnotations } from "./stripeAnnotations.js";
-import { StripeSchemaEmitter } from "./stripeSchemaEmitter.js";
+} from "../../../codegen/typeScriptNodes.js";
+import { StripeAnnotations } from "../schemas/stripeAnnotations.js";
+import { StripeSchemaEmitter } from "../schemas/stripeSchemaEmitter.js";
 
 const factory = ts.factory;
 
@@ -52,7 +52,7 @@ const factory = ts.factory;
  * while resolved input schemas keep the provider's request constraints.
  */
 export class StripeResourceInputs extends Context.Service<StripeResourceInputs>()(
-  "nomoss/tools/stripe/generator/stripeResourceInputs",
+  "nomoss/tools/stripe/generator/resources/stripeResourceInputs",
   {
     make: Effect.gen(function* () {
       const catalogs = yield* OperationCatalogs;

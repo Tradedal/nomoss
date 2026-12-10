@@ -4,18 +4,18 @@ import {
   type SourceFile,
   VariableDeclarationKind,
 } from "ts-morph";
-import type { OperationMetadata } from "../../codegen/catalogSchemas.js";
-import { OperationCatalogs } from "../../codegen/operationCatalogs.js";
-import { ResourceCatalogs } from "../../codegen/resourceCatalogs.js";
+import type { OperationMetadata } from "../../../codegen/catalogSchemas.js";
+import { OperationCatalogs } from "../../../codegen/operationCatalogs.js";
+import { ResourceCatalogs } from "../../../codegen/resourceCatalogs.js";
 import type {
   OpenApiResourceCatalog,
   OpenApiResourcePreparation,
   ResourceCatalog,
   ResourceOutputCatalog,
-} from "../../codegen/resourceSchemas.js";
-import { jsonExpression } from "../../codegen/typeScriptJson.js";
-import { print } from "../../codegen/typeScriptNodes.js";
-import type { StripeOpenApiInvocation } from "../model.js";
+} from "../../../codegen/resourceSchemas.js";
+import { jsonExpression } from "../../../codegen/typeScriptJson.js";
+import { print } from "../../../codegen/typeScriptNodes.js";
+import type { StripeOpenApiInvocation } from "../../model.js";
 
 /**
  * The StripeCatalogEmitter service preserves discovered metadata independently
@@ -24,7 +24,7 @@ import type { StripeOpenApiInvocation } from "../model.js";
  * operation catalog. Each catalog has one module and retains its source order.
  */
 export class StripeCatalogEmitter extends Context.Service<StripeCatalogEmitter>()(
-  "nomoss/tools/stripe/generator/stripeCatalogEmitter",
+  "nomoss/tools/stripe/generator/modules/stripeCatalogEmitter",
   {
     make: Effect.gen(function* () {
       const catalogs = yield* OperationCatalogs;

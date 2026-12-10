@@ -9,23 +9,13 @@ import {
   String as Str,
 } from "effect";
 import {
-  Node,
   type OptionalKind,
   type Project,
   type SourceFile,
-  ts,
   VariableDeclarationKind,
   type VariableStatementStructure,
 } from "ts-morph";
-import type { CompiledSchemas } from "../../codegen/schemaCompilation.js";
-import {
-  access,
-  call,
-  identifier,
-  printer,
-} from "../../codegen/typeScriptNodes.js";
-
-const factory = ts.factory;
+import type { CompiledSchemas } from "../../../codegen/schemaCompilation.js";
 
 interface StripeSchemaDeclaration {
   readonly name: string;
@@ -34,12 +24,14 @@ interface StripeSchemaDeclaration {
 }
 
 /**
- * The StripeSchemaEmitter service publishes Effect's compiled types and
- * validators together. Recursive references retain the compiler's deferred
- * evaluation across generated modules.
+ * Resource declaration inputs keep the TypeScript expressions supplied by
+ * their Effect annotations, including values resolved from another resource
+ * during stack execution.
+ *
+ * @see ../../../../node_modules/effect/src/Schema.ts (DeclarationCodeGenerationAnnotations)
  */
 export class StripeSchemaEmitter extends Context.Service<StripeSchemaEmitter>()(
-  "nomoss/tools/stripe/generator/stripeSchemaEmitter",
+  "nomoss/tools/stripe/generator/schemas/stripeSchemaEmitter",
   {
     make: Effect.sync(() => {
       /**
@@ -47,10 +39,8 @@ export class StripeSchemaEmitter extends Context.Service<StripeSchemaEmitter>()(
        * with the selected validators and their TypeScript types. Each
        * name must identify a shared reference or a root whose position matches
        * rootNames. Before publication, the caller must supply imports for any
-       * references whose declarations belong to other modules. Compiled payload
-       * expressions remain intact. The deferModelDependencies option is for
-       * grouped shared models whose dependencies may be uninitialized during
-       * import. Catalog roots retain their constructors and public type names.
+       * references whose declarations belong to other modules. Roots ending
+       * in Schema export their payload type without that suffix.
        */
       const emitSchemaModule = Effect.fn(
         "StripeSchemaEmitter.emitSchemaModule",
@@ -60,7 +50,6 @@ export class StripeSchemaEmitter extends Context.Service<StripeSchemaEmitter>()(
         names: ReadonlyArray<string>,
         code: CompiledSchemas,
         rootNames: ReadonlyArray<string>,
-        deferModelDependencies = false,
       ) {
         const schemas = yield* Effect.forEach(
           names,
@@ -143,68 +132,6 @@ export class StripeSchemaEmitter extends Context.Service<StripeSchemaEmitter>()(
         });
 
         schemaModule.addVariableStatements(runtimeDeclarations);
-
-        /**
-         * The schema module can import another group that imports it in return.
-         * A shared model that reads a dependency during import would then see
-         * an uninitialized binding. Schema.suspend delays those dependency reads
-         * until callers use the validator. Catalog roots retain their Struct
-         * fields for resource declarations.
-         */
-        const sharedNames = Record.keys(code.references);
-
-        const dependentModels = Arr.filter(
-          schemaModule.getVariableDeclarations(),
-          (declaration) => {
-            const initializer = declaration.getInitializerOrThrow();
-
-            return (
-              deferModelDependencies &&
-              Arr.contains(sharedNames, declaration.getName()) &&
-              !Arr.contains(rootNames, declaration.getName()) &&
-              Arr.some(
-                Arr.prepend(initializer.getDescendants(), initializer),
-                (node) =>
-                  Node.isIdentifier(node) &&
-                  Arr.contains(sharedNames, node.getText()) &&
-                  !Arr.some(
-                    node.getAncestors(),
-                    (ancestor) =>
-                      Node.isTypeNode(ancestor) ||
-                      Node.isArrowFunction(ancestor) ||
-                      Node.isFunctionExpression(ancestor),
-                  ),
-              )
-            );
-          },
-        );
-
-        yield* Effect.forEach(
-          dependentModels,
-          (declaration) =>
-            Effect.sync(() => {
-              const initializer = declaration.getInitializerOrThrow();
-              const deferred = factory.createArrowFunction(
-                undefined,
-                undefined,
-                [],
-                factory.createTypeReferenceNode("Schema.Codec", [
-                  factory.createTypeReferenceNode(declaration.getName()),
-                ]),
-                factory.createToken(ts.SyntaxKind.EqualsGreaterThanToken),
-                initializer.compilerNode,
-              );
-
-              initializer.replaceWithText(
-                printer.printNode(
-                  ts.EmitHint.Expression,
-                  call(access(identifier("Schema"), "suspend"), [deferred]),
-                  schemaModule.compilerNode,
-                ),
-              );
-            }),
-          { discard: true },
-        );
 
         const generated: SourceFile = schemaModule;
 

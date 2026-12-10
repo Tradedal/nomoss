@@ -20,15 +20,15 @@ import { stripeResourceCatalog } from "../src/providers/stripe/client/generated/
 import { OperationCatalogs } from "./codegen/operationCatalogs.js";
 import { ResourceSourceInvalid } from "./codegen/resourceErrors.js";
 import { OpenApiResourceCatalog } from "./codegen/resourceSchemas.js";
-import { stripeGenerationServicesLayer } from "./stripe/generator/generatorLayer.js";
-import { StripeModuleEmitter } from "./stripe/generator/stripeModuleEmitter.js";
-import { StripeResourceInputs } from "./stripe/generator/stripeResourceInputs.js";
-import { StripeSourceLoader } from "./stripe/generator/stripeSourceLoader.js";
-import { StripeOpenApiSource } from "./stripe/model.js";
 import {
   type TypeScriptModuleSource,
   typeScriptModulePublisherLayer,
-} from "./typeScriptModulePublisher.js";
+} from "./codegen/typeScriptModulePublisher.js";
+import { stripeGenerationServicesLayer } from "./stripe/generator/generatorLayer.js";
+import { StripeModuleEmitter } from "./stripe/generator/modules/stripeModuleEmitter.js";
+import { StripeResourceInputs } from "./stripe/generator/resources/stripeResourceInputs.js";
+import { StripeSourceLoader } from "./stripe/generator/source/stripeSourceLoader.js";
+import { StripeOpenApiSource } from "./stripe/model.js";
 
 interface ResourceInputArtifact {
   readonly outputPath: string;

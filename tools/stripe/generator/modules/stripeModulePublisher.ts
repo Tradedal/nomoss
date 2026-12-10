@@ -1,6 +1,6 @@
 import { Array as Arr, Context, Effect, FileSystem, Layer, Path } from "effect";
 import type { SourceFile } from "ts-morph";
-import { TypeScriptModulePublisher } from "../../typeScriptModulePublisher.js";
+import { TypeScriptModulePublisher } from "../../../codegen/typeScriptModulePublisher.js";
 
 /**
  * The StripeModulePublisher service requires a directory whose existing
@@ -8,7 +8,7 @@ import { TypeScriptModulePublisher } from "../../typeScriptModulePublisher.js";
  * A filesystem failure after replacement begins can leave an incomplete client.
  */
 export class StripeModulePublisher extends Context.Service<StripeModulePublisher>()(
-  "nomoss/tools/stripe/generator/stripeModulePublisher",
+  "nomoss/tools/stripe/generator/modules/stripeModulePublisher",
   {
     make: Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
@@ -22,7 +22,8 @@ export class StripeModulePublisher extends Context.Service<StripeModulePublisher
        * supply the upstream LICENSE in referenceDirectory. The returned paths
        * exclude LICENSE even though publication includes that file.
        *
-       * The method preserves existing output if parsing or formatting fails.
+       * The method preserves existing output if Biome rejects a module,
+       * including a file that exceeds the project's size limit.
        * Once replacement begins, a filesystem failure can leave partial output
        * and does not restore the previous contents.
        */
@@ -42,6 +43,8 @@ export class StripeModulePublisher extends Context.Service<StripeModulePublisher
               source: module.getFullText(),
             })),
           );
+
+          yield* publisher.validateModules(outputDirectory, formatted);
 
           yield* Effect.when(
             fs.remove(outputDirectory, { recursive: true }),
@@ -68,7 +71,35 @@ export class StripeModulePublisher extends Context.Service<StripeModulePublisher
         },
       );
 
-      return { publishModules };
+      /**
+       * Check an inspection's imports at their final paths before publishing
+       * any files. Pass module names relative to the review directory. The
+       * returned paths identify the checked modules, and unrelated files in
+       * that directory stay in place.
+       */
+      const publishOperationInspection = Effect.fn(
+        "StripeModulePublisher.publishOperationInspection",
+      )(function* (
+        directory: string,
+        modules: ReadonlyArray<{
+          readonly name: string;
+          readonly source: string;
+        }>,
+      ) {
+        const candidates = Arr.map(modules, ({ name, source }) => ({
+          outputPath: path.join(directory, name),
+          source,
+        }));
+
+        yield* publisher.checkModuleTypes(candidates);
+
+        const published: ReadonlyArray<string> =
+          yield* publisher.publishModules(directory, candidates);
+
+        return published;
+      });
+
+      return { publishModules, publishOperationInspection };
     }),
   },
 ) {}

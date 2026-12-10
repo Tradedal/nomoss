@@ -17,17 +17,17 @@ import {
 import {
   type ResourceSchemaAnnotation,
   ResourceSchemaAnnotationSchema,
-} from "../../../src/core/resource/model.js";
-import { ResourceSourceInvalid } from "../../codegen/resourceErrors.js";
-import type { ResourceOutputCatalog } from "../../codegen/resourceSchemas.js";
-import { jsonExpression } from "../../codegen/typeScriptJson.js";
+} from "../../../../src/core/resource/model.js";
+import { ResourceSourceInvalid } from "../../../codegen/resourceErrors.js";
+import type { ResourceOutputCatalog } from "../../../codegen/resourceSchemas.js";
+import { jsonExpression } from "../../../codegen/typeScriptJson.js";
 import {
   access,
   call,
   identifier,
   print,
   printer,
-} from "../../codegen/typeScriptNodes.js";
+} from "../../../codegen/typeScriptNodes.js";
 
 /**
  * The StripeAnnotations service requires generated declarations and command
@@ -36,7 +36,7 @@ import {
  * planning can compose operations from the same resource metadata.
  */
 export class StripeAnnotations extends Context.Service<StripeAnnotations>()(
-  "nomoss/tools/stripe/generator/stripeAnnotations",
+  "nomoss/tools/stripe/generator/schemas/stripeAnnotations",
   {
     make: Effect.sync(() => {
       /**

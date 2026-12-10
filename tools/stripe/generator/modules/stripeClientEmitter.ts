@@ -17,8 +17,8 @@ import {
   property,
   strings,
   yieldAll,
-} from "../../codegen/typeScriptNodes.js";
-import type { StripeOpenApiInvocation } from "../model.js";
+} from "../../../codegen/typeScriptNodes.js";
+import type { StripeOpenApiInvocation } from "../../model.js";
 
 const factory = ts.factory;
 
@@ -29,7 +29,7 @@ const factory = ts.factory;
  * by its StripeClient service.
  */
 export class StripeClientEmitter extends Context.Service<StripeClientEmitter>()(
-  "nomoss/tools/stripe/generator/stripeClientEmitter",
+  "nomoss/tools/stripe/generator/modules/stripeClientEmitter",
   {
     make: Effect.sync(() => {
       /**
@@ -121,17 +121,18 @@ export class StripeClientEmitter extends Context.Service<StripeClientEmitter>()(
         project: Project,
         client: string,
         operations: ReadonlyArray<StripeOpenApiInvocation>,
+        runtime?: string,
       ) {
         const module = project.getSourceFileOrThrow(`${client}.ts`);
 
         module.addImportDeclarations([
           { moduleSpecifier: "effect", namedImports: ["Effect"] },
           {
-            moduleSpecifier: "../stripeClient.js",
+            moduleSpecifier: runtime ?? "../stripeClient.js",
             namedImports: ["StripeClient"],
           },
           {
-            moduleSpecifier: "../stripeClientModel.js",
+            moduleSpecifier: runtime ?? "../stripeClientModel.js",
             isTypeOnly: true,
             namedImports: ["StripeOperation"],
           },
@@ -211,6 +212,16 @@ export class StripeClientEmitter extends Context.Service<StripeClientEmitter>()(
           ),
         );
 
+        // Effect.gen defers execution of the generator, so an application
+        // that imports one operation can omit the full client initializer.
+        // See ../../../../refs/effect/packages/effect/src/Effect.ts (gen).
+        const clientEffect = ts.addSyntheticLeadingComment(
+          call(access(identifier("Effect"), "gen"), [acquisition]),
+          ts.SyntaxKind.MultiLineCommentTrivia,
+          " @__PURE__ ",
+          false,
+        );
+
         module.addVariableStatement({
           isExported: true,
           declarationKind: VariableDeclarationKind.Const,
@@ -230,9 +241,7 @@ export class StripeClientEmitter extends Context.Service<StripeClientEmitter>()(
           declarations: [
             {
               name: `make${Str.capitalize(client)}Client`,
-              initializer: print(
-                call(access(identifier("Effect"), "gen"), [acquisition]),
-              ),
+              initializer: print(clientEffect),
             },
           ],
         });

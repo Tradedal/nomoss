@@ -1,7 +1,5 @@
-// This schema module comes from the selected resource contracts. Do not edit.
-
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's compiled regular expressions.
-import { Effect, Schema } from "effect";
+// biome-ignore-all lint/complexity/useRegexLiterals: Preserve the provider pattern source and flags.
+import { Effect, Function as Fn, Schema } from "effect";
 import { StripeClient } from "../stripeClient.js";
 import type { StripeOperation } from "../stripeClientModel.js";
 import { stripeApiBaseUrl, stripeApiVersion } from "./configuration.js";
@@ -17,2107 +15,220 @@ import {
   Stripeperson,
 } from "./models/common.js";
 import { Stripebank_account, Stripecard } from "./models/paymentSources.js";
+import { schemaPattern } from "./schemaPatterns.js";
 
-export type GetAccountsInput = {
-  readonly created?:
-    | ({
-        readonly gt?: number;
-        readonly gte?: number;
-        readonly lt?: number;
-        readonly lte?: number;
-      } & { readonly [x: string]: Schema.Json })
-    | number;
-  readonly ending_before?: string;
-  readonly expand?: ReadonlyArray<string>;
-  readonly limit?: number;
-  readonly starting_after?: string;
-};
-export type GetAccountsOutput = {
-  readonly data: ReadonlyArray<Stripeaccount>;
-  readonly has_more: boolean;
-  readonly object: "list";
-  readonly url: string;
-} & { readonly [x: string]: Schema.Json };
-export type GetAccountsError = Stripeerror;
-export type PostAccountsInput = {
-  readonly account_token?: string;
-  readonly bank_account?:
-    | ({
-        readonly account_holder_name?: string;
-        readonly account_holder_type?: "company" | "individual";
-        readonly account_number: string;
-        readonly account_type?: "checking" | "futsu" | "savings" | "toza";
-        readonly country: string;
-        readonly currency?: string;
-        readonly documents?: {
-          readonly bank_account_ownership_verification?: {
-            readonly files?: ReadonlyArray<string>;
-          } & { readonly [x: string]: Schema.Json };
-        } & { readonly [x: string]: Schema.Json };
-        readonly object?: "bank_account";
-        readonly routing_number?: string;
-      } & { readonly [x: string]: Schema.Json })
-    | string;
-  readonly business_profile?: {
-    readonly annual_revenue?: {
-      readonly amount: number;
-      readonly currency: string;
-      readonly fiscal_year_end: string;
-    } & { readonly [x: string]: Schema.Json };
-    readonly estimated_worker_count?: number;
-    readonly mcc?: string;
-    readonly minority_owned_business_designation?: ReadonlyArray<
-      | "lgbtqi_owned_business"
-      | "minority_owned_business"
-      | "none_of_these_apply"
-      | "prefer_not_to_answer"
-      | "women_owned_business"
-    >;
-    readonly monthly_estimated_revenue?: {
-      readonly amount: number;
-      readonly currency: string;
-    } & { readonly [x: string]: Schema.Json };
-    readonly name?: string;
-    readonly product_description?: string;
-    readonly specified_commercial_transactions_act_url?: string | "";
-    readonly support_address?: {
-      readonly city?: string;
-      readonly country?: string;
-      readonly line1?: string;
-      readonly line2?: string;
-      readonly postal_code?: string;
-      readonly state?: string;
-    } & { readonly [x: string]: Schema.Json };
-    readonly support_email?: string;
-    readonly support_phone?: string;
-    readonly support_url?: string | "";
-    readonly url?: string;
-  } & { readonly [x: string]: Schema.Json };
-  readonly business_type?:
-    | "company"
-    | "government_entity"
-    | "individual"
-    | "non_profit";
-  readonly capabilities?: {
-    readonly acss_debit_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly affirm_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly afterpay_clearpay_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly alma_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly amazon_pay_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly app_distribution?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly au_becs_debit_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly bacs_debit_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly bancontact_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly bank_transfer_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly billie_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly bizum_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly blik_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly blik_recurring_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly boleto_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly card_issuing?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly card_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly cartes_bancaires_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly cashapp_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly crypto_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly eps_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly fpx_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly gb_bank_transfer_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly giropay_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly grabpay_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly ideal_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly india_international_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly jcb_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly jp_bank_transfer_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly kakao_pay_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly klarna_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly konbini_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly kr_card_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly legacy_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly link_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly mb_way_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly mobilepay_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly multibanco_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly mx_bank_transfer_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly naver_pay_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly nz_bank_account_becs_debit_payments?: {
-      readonly requested?: boolean;
-    } & { readonly [x: string]: Schema.Json };
-    readonly oxxo_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly p24_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly pay_by_bank_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly payco_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly paynow_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly paypay_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly payto_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly pix_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly promptpay_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly revolut_pay_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly samsung_pay_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly satispay_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly scalapay_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly sepa_bank_transfer_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly sepa_debit_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly sequra_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly sofort_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly sunbit_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly swish_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly tax_reporting_us_1099_k?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly tax_reporting_us_1099_misc?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly transfers?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly treasury?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly twint_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly upi_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly us_bank_account_ach_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly us_bank_transfer_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly wero_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly zip_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-  } & { readonly [x: string]: Schema.Json };
-  readonly company?: {
-    readonly address?: {
-      readonly city?: string;
-      readonly country?: string;
-      readonly line1?: string;
-      readonly line2?: string;
-      readonly postal_code?: string;
-      readonly state?: string;
-    } & { readonly [x: string]: Schema.Json };
-    readonly address_kana?: {
-      readonly city?: string;
-      readonly country?: string;
-      readonly line1?: string;
-      readonly line2?: string;
-      readonly postal_code?: string;
-      readonly state?: string;
-      readonly town?: string;
-    } & { readonly [x: string]: Schema.Json };
-    readonly address_kanji?: {
-      readonly city?: string;
-      readonly country?: string;
-      readonly line1?: string;
-      readonly line2?: string;
-      readonly postal_code?: string;
-      readonly state?: string;
-      readonly town?: string;
-    } & { readonly [x: string]: Schema.Json };
-    readonly administrative_address?: {
-      readonly city?: string;
-      readonly country?: string;
-      readonly line1?: string;
-      readonly line2?: string;
-      readonly postal_code?: string;
-      readonly state?: string;
-    } & { readonly [x: string]: Schema.Json };
-    readonly directors_provided?: boolean;
-    readonly directorship_declaration?: {
-      readonly date?: number;
-      readonly ip?: string;
-      readonly user_agent?: string;
-    } & { readonly [x: string]: Schema.Json };
-    readonly executives_provided?: boolean;
-    readonly export_license_id?: string;
-    readonly export_purpose_code?: string;
-    readonly name?: string;
-    readonly name_kana?: string;
-    readonly name_kanji?: string;
-    readonly owners_provided?: boolean;
-    readonly ownership_declaration?: {
-      readonly date?: number;
-      readonly ip?: string;
-      readonly user_agent?: string;
-    } & { readonly [x: string]: Schema.Json };
-    readonly ownership_exemption_reason?:
-      | ""
-      | "qualified_entity_exceeds_ownership_threshold"
-      | "qualifies_as_financial_institution";
-    readonly phone?: string;
-    readonly physical_address?: {
-      readonly city?: string;
-      readonly country?: string;
-      readonly line1?: string;
-      readonly line2?: string;
-      readonly postal_code?: string;
-      readonly state?: string;
-    } & { readonly [x: string]: Schema.Json };
-    readonly principal_place_of_business?: {
-      readonly city?: string;
-      readonly country?: string;
-      readonly line1?: string;
-      readonly line2?: string;
-      readonly postal_code?: string;
-      readonly state?: string;
-    } & { readonly [x: string]: Schema.Json };
-    readonly registration_date?:
-      | ({
-          readonly day: number;
-          readonly month: number;
-          readonly year: number;
-        } & { readonly [x: string]: Schema.Json })
-      | "";
-    readonly registration_number?: string;
-    readonly representative_declaration?: {
-      readonly date?: number;
-      readonly ip?: string;
-      readonly user_agent?: string;
-    } & { readonly [x: string]: Schema.Json };
-    readonly structure?:
-      | ""
-      | "free_zone_establishment"
-      | "free_zone_llc"
-      | "government_instrumentality"
-      | "governmental_unit"
-      | "incorporated_non_profit"
-      | "incorporated_partnership"
-      | "limited_liability_partnership"
-      | "llc"
-      | "multi_member_llc"
-      | "private_company"
-      | "private_corporation"
-      | "private_partnership"
-      | "public_company"
-      | "public_corporation"
-      | "public_partnership"
-      | "registered_charity"
-      | "single_member_llc"
-      | "sole_establishment"
-      | "sole_proprietorship"
-      | "tax_exempt_government_instrumentality"
-      | "unincorporated_association"
-      | "unincorporated_non_profit"
-      | "unincorporated_partnership";
-    readonly tax_id?: string;
-    readonly tax_id_registrar?: string;
-    readonly vat_id?: string;
-    readonly verification?: {
-      readonly document?: {
-        readonly back?: string;
-        readonly front?: string;
-      } & { readonly [x: string]: Schema.Json };
-    } & { readonly [x: string]: Schema.Json };
-  } & { readonly [x: string]: Schema.Json };
-  readonly controller?: {
-    readonly fees?: { readonly payer?: "account" | "application" } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly losses?: { readonly payments?: "application" | "stripe" } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly requirement_collection?: "application" | "stripe";
-    readonly stripe_dashboard?: {
-      readonly type?: "express" | "full" | "none";
-    } & { readonly [x: string]: Schema.Json };
-  } & { readonly [x: string]: Schema.Json };
-  readonly country?: string;
-  readonly default_currency?: string;
-  readonly documents?: {
-    readonly bank_account_ownership_verification?: {
-      readonly files?: ReadonlyArray<string>;
-    } & { readonly [x: string]: Schema.Json };
-    readonly company_license?: { readonly files?: ReadonlyArray<string> } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly company_memorandum_of_association?: {
-      readonly files?: ReadonlyArray<string>;
-    } & { readonly [x: string]: Schema.Json };
-    readonly company_ministerial_decree?: {
-      readonly files?: ReadonlyArray<string>;
-    } & { readonly [x: string]: Schema.Json };
-    readonly company_registration_verification?: {
-      readonly files?: ReadonlyArray<string>;
-    } & { readonly [x: string]: Schema.Json };
-    readonly company_tax_id_verification?: {
-      readonly files?: ReadonlyArray<string>;
-    } & { readonly [x: string]: Schema.Json };
-    readonly proof_of_address?: { readonly files?: ReadonlyArray<string> } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly proof_of_business_presence?: {
-      readonly files?: ReadonlyArray<string>;
-    } & { readonly [x: string]: Schema.Json };
-    readonly proof_of_ultimate_beneficial_ownership?: {
-      readonly files?: ReadonlyArray<string>;
-      readonly signer?: { readonly person?: string } & {
-        readonly [x: string]: Schema.Json;
-      };
-    } & { readonly [x: string]: Schema.Json };
-  } & { readonly [x: string]: Schema.Json };
-  readonly email?: string;
-  readonly expand?: ReadonlyArray<string>;
-  readonly external_account?: string;
-  readonly groups?: { readonly payments_pricing?: string | "" } & {
-    readonly [x: string]: Schema.Json;
-  };
-  readonly individual?: {
-    readonly address?: {
-      readonly city?: string;
-      readonly country?: string;
-      readonly line1?: string;
-      readonly line2?: string;
-      readonly postal_code?: string;
-      readonly state?: string;
-    } & { readonly [x: string]: Schema.Json };
-    readonly address_kana?: {
-      readonly city?: string;
-      readonly country?: string;
-      readonly line1?: string;
-      readonly line2?: string;
-      readonly postal_code?: string;
-      readonly state?: string;
-      readonly town?: string;
-    } & { readonly [x: string]: Schema.Json };
-    readonly address_kanji?: {
-      readonly city?: string;
-      readonly country?: string;
-      readonly line1?: string;
-      readonly line2?: string;
-      readonly postal_code?: string;
-      readonly state?: string;
-      readonly town?: string;
-    } & { readonly [x: string]: Schema.Json };
-    readonly dob?:
-      | ({
-          readonly day: number;
-          readonly month: number;
-          readonly year: number;
-        } & { readonly [x: string]: Schema.Json })
-      | "";
-    readonly email?: string;
-    readonly first_name?: string;
-    readonly first_name_kana?: string;
-    readonly first_name_kanji?: string;
-    readonly full_name_aliases?: ReadonlyArray<string> | "";
-    readonly gender?: string;
-    readonly id_number?: string;
-    readonly id_number_secondary?: string;
-    readonly last_name?: string;
-    readonly last_name_kana?: string;
-    readonly last_name_kanji?: string;
-    readonly maiden_name?: string;
-    readonly metadata?: { readonly [x: string]: string } | "";
-    readonly phone?: string;
-    readonly political_exposure?: "existing" | "none";
-    readonly registered_address?: {
-      readonly city?: string;
-      readonly country?: string;
-      readonly line1?: string;
-      readonly line2?: string;
-      readonly postal_code?: string;
-      readonly state?: string;
-    } & { readonly [x: string]: Schema.Json };
-    readonly relationship?: {
-      readonly director?: boolean;
-      readonly executive?: boolean;
-      readonly owner?: boolean;
-      readonly percent_ownership?: number | "";
-      readonly title?: string;
-    } & { readonly [x: string]: Schema.Json };
-    readonly ssn_last_4?: string;
-    readonly verification?: {
-      readonly additional_document?: {
-        readonly back?: string;
-        readonly front?: string;
-      } & { readonly [x: string]: Schema.Json };
-      readonly document?: {
-        readonly back?: string;
-        readonly front?: string;
-      } & { readonly [x: string]: Schema.Json };
-    } & { readonly [x: string]: Schema.Json };
-  } & { readonly [x: string]: Schema.Json };
-  readonly metadata?: { readonly [x: string]: string } | "";
-  readonly settings?: {
-    readonly bacs_debit_payments?: { readonly display_name?: string } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly branding?: {
-      readonly icon?: string;
-      readonly logo?: string;
-      readonly primary_color?: string;
-      readonly secondary_color?: string;
-    } & { readonly [x: string]: Schema.Json };
-    readonly card_issuing?: {
-      readonly tos_acceptance?: {
-        readonly date?: number;
-        readonly ip?: string;
-        readonly user_agent?: string | "";
-      } & { readonly [x: string]: Schema.Json };
-    } & { readonly [x: string]: Schema.Json };
-    readonly card_payments?: {
-      readonly decline_on?: {
-        readonly avs_failure?: boolean;
-        readonly cvc_failure?: boolean;
-      } & { readonly [x: string]: Schema.Json };
-      readonly statement_descriptor_prefix?: string;
-      readonly statement_descriptor_prefix_kana?: string | "";
-      readonly statement_descriptor_prefix_kanji?: string | "";
-    } & { readonly [x: string]: Schema.Json };
-    readonly invoices?: {
-      readonly hosted_payment_method_save?: "always" | "never" | "offer";
-    } & { readonly [x: string]: Schema.Json };
-    readonly payments?: {
-      readonly statement_descriptor?: string;
-      readonly statement_descriptor_kana?: string;
-      readonly statement_descriptor_kanji?: string;
-    } & { readonly [x: string]: Schema.Json };
-    readonly payouts?: {
-      readonly debit_negative_balances?: boolean;
-      readonly schedule?: {
-        readonly delay_days?: "minimum" | number;
-        readonly interval?: "daily" | "manual" | "monthly" | "weekly";
-        readonly monthly_anchor?: number;
-        readonly monthly_payout_days?: ReadonlyArray<number>;
-        readonly weekly_anchor?:
-          | "friday"
-          | "monday"
-          | "saturday"
-          | "sunday"
-          | "thursday"
-          | "tuesday"
-          | "wednesday";
-        readonly weekly_payout_days?: ReadonlyArray<
-          "friday" | "monday" | "thursday" | "tuesday" | "wednesday"
-        >;
-      } & { readonly [x: string]: Schema.Json };
-      readonly statement_descriptor?: string;
-    } & { readonly [x: string]: Schema.Json };
-    readonly paypay_payments?: {
-      readonly additional_files?: ReadonlyArray<string>;
-      readonly goods_type?: "digital_content" | "other";
-      readonly site?: {
-        readonly accessible?: { readonly [x: string]: Schema.Json };
-        readonly in_development?: {
-          readonly password: string;
-          readonly username?: string;
-        } & { readonly [x: string]: Schema.Json };
-        readonly restricted?: { readonly payment_flow_file?: string } & {
-          readonly [x: string]: Schema.Json;
-        };
-        readonly type?: "accessible" | "in_development" | "restricted";
-      } & { readonly [x: string]: Schema.Json };
-    } & { readonly [x: string]: Schema.Json };
-    readonly sepa_debit_payments?: { readonly creditor_id?: string } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly treasury?: {
-      readonly tos_acceptance?: {
-        readonly date?: number;
-        readonly ip?: string;
-        readonly user_agent?: string | "";
-      } & { readonly [x: string]: Schema.Json };
-    } & { readonly [x: string]: Schema.Json };
-  } & { readonly [x: string]: Schema.Json };
-  readonly tos_acceptance?: {
-    readonly date?: number;
-    readonly ip?: string;
-    readonly service_agreement?: string;
-    readonly user_agent?: string;
-  } & { readonly [x: string]: Schema.Json };
-  readonly type?: "custom" | "express" | "standard";
-};
-export type PostAccountsOutput = Stripeaccount;
-export type PostAccountsError = Stripeerror;
-export type GetAccountsAccountInput = {
-  readonly account: string;
-  readonly expand?: ReadonlyArray<string>;
-};
-export type GetAccountsAccountOutput = Stripeaccount;
-export type GetAccountsAccountError = Stripeerror;
-export type PostAccountsAccountInput = {
-  readonly account_token?: string;
-  readonly business_profile?: {
-    readonly annual_revenue?: {
-      readonly amount: number;
-      readonly currency: string;
-      readonly fiscal_year_end: string;
-    } & { readonly [x: string]: Schema.Json };
-    readonly estimated_worker_count?: number;
-    readonly mcc?: string;
-    readonly minority_owned_business_designation?: ReadonlyArray<
-      | "lgbtqi_owned_business"
-      | "minority_owned_business"
-      | "none_of_these_apply"
-      | "prefer_not_to_answer"
-      | "women_owned_business"
-    >;
-    readonly monthly_estimated_revenue?: {
-      readonly amount: number;
-      readonly currency: string;
-    } & { readonly [x: string]: Schema.Json };
-    readonly name?: string;
-    readonly product_description?: string;
-    readonly specified_commercial_transactions_act_url?: string | "";
-    readonly support_address?: {
-      readonly city?: string;
-      readonly country?: string;
-      readonly line1?: string;
-      readonly line2?: string;
-      readonly postal_code?: string;
-      readonly state?: string;
-    } & { readonly [x: string]: Schema.Json };
-    readonly support_email?: string;
-    readonly support_phone?: string;
-    readonly support_url?: string | "";
-    readonly url?: string;
-  } & { readonly [x: string]: Schema.Json };
-  readonly business_type?:
-    | "company"
-    | "government_entity"
-    | "individual"
-    | "non_profit";
-  readonly capabilities?: {
-    readonly acss_debit_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly affirm_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly afterpay_clearpay_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly alma_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly amazon_pay_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly app_distribution?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly au_becs_debit_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly bacs_debit_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly bancontact_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly bank_transfer_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly billie_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly bizum_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly blik_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly blik_recurring_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly boleto_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly card_issuing?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly card_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly cartes_bancaires_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly cashapp_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly crypto_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly eps_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly fpx_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly gb_bank_transfer_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly giropay_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly grabpay_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly ideal_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly india_international_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly jcb_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly jp_bank_transfer_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly kakao_pay_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly klarna_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly konbini_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly kr_card_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly legacy_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly link_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly mb_way_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly mobilepay_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly multibanco_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly mx_bank_transfer_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly naver_pay_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly nz_bank_account_becs_debit_payments?: {
-      readonly requested?: boolean;
-    } & { readonly [x: string]: Schema.Json };
-    readonly oxxo_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly p24_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly pay_by_bank_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly payco_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly paynow_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly paypay_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly payto_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly pix_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly promptpay_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly revolut_pay_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly samsung_pay_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly satispay_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly scalapay_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly sepa_bank_transfer_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly sepa_debit_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly sequra_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly sofort_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly sunbit_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly swish_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly tax_reporting_us_1099_k?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly tax_reporting_us_1099_misc?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly transfers?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly treasury?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly twint_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly upi_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly us_bank_account_ach_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly us_bank_transfer_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly wero_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly zip_payments?: { readonly requested?: boolean } & {
-      readonly [x: string]: Schema.Json;
-    };
-  } & { readonly [x: string]: Schema.Json };
-  readonly company?: {
-    readonly address?: {
-      readonly city?: string;
-      readonly country?: string;
-      readonly line1?: string;
-      readonly line2?: string;
-      readonly postal_code?: string;
-      readonly state?: string;
-    } & { readonly [x: string]: Schema.Json };
-    readonly address_kana?: {
-      readonly city?: string;
-      readonly country?: string;
-      readonly line1?: string;
-      readonly line2?: string;
-      readonly postal_code?: string;
-      readonly state?: string;
-      readonly town?: string;
-    } & { readonly [x: string]: Schema.Json };
-    readonly address_kanji?: {
-      readonly city?: string;
-      readonly country?: string;
-      readonly line1?: string;
-      readonly line2?: string;
-      readonly postal_code?: string;
-      readonly state?: string;
-      readonly town?: string;
-    } & { readonly [x: string]: Schema.Json };
-    readonly administrative_address?: {
-      readonly city?: string;
-      readonly country?: string;
-      readonly line1?: string;
-      readonly line2?: string;
-      readonly postal_code?: string;
-      readonly state?: string;
-    } & { readonly [x: string]: Schema.Json };
-    readonly directors_provided?: boolean;
-    readonly directorship_declaration?: {
-      readonly date?: number;
-      readonly ip?: string;
-      readonly user_agent?: string;
-    } & { readonly [x: string]: Schema.Json };
-    readonly executives_provided?: boolean;
-    readonly export_license_id?: string;
-    readonly export_purpose_code?: string;
-    readonly name?: string;
-    readonly name_kana?: string;
-    readonly name_kanji?: string;
-    readonly owners_provided?: boolean;
-    readonly ownership_declaration?: {
-      readonly date?: number;
-      readonly ip?: string;
-      readonly user_agent?: string;
-    } & { readonly [x: string]: Schema.Json };
-    readonly ownership_exemption_reason?:
-      | ""
-      | "qualified_entity_exceeds_ownership_threshold"
-      | "qualifies_as_financial_institution";
-    readonly phone?: string;
-    readonly physical_address?: {
-      readonly city?: string;
-      readonly country?: string;
-      readonly line1?: string;
-      readonly line2?: string;
-      readonly postal_code?: string;
-      readonly state?: string;
-    } & { readonly [x: string]: Schema.Json };
-    readonly principal_place_of_business?: {
-      readonly city?: string;
-      readonly country?: string;
-      readonly line1?: string;
-      readonly line2?: string;
-      readonly postal_code?: string;
-      readonly state?: string;
-    } & { readonly [x: string]: Schema.Json };
-    readonly registration_date?:
-      | ({
-          readonly day: number;
-          readonly month: number;
-          readonly year: number;
-        } & { readonly [x: string]: Schema.Json })
-      | "";
-    readonly registration_number?: string;
-    readonly representative_declaration?: {
-      readonly date?: number;
-      readonly ip?: string;
-      readonly user_agent?: string;
-    } & { readonly [x: string]: Schema.Json };
-    readonly structure?:
-      | ""
-      | "free_zone_establishment"
-      | "free_zone_llc"
-      | "government_instrumentality"
-      | "governmental_unit"
-      | "incorporated_non_profit"
-      | "incorporated_partnership"
-      | "limited_liability_partnership"
-      | "llc"
-      | "multi_member_llc"
-      | "private_company"
-      | "private_corporation"
-      | "private_partnership"
-      | "public_company"
-      | "public_corporation"
-      | "public_partnership"
-      | "registered_charity"
-      | "single_member_llc"
-      | "sole_establishment"
-      | "sole_proprietorship"
-      | "tax_exempt_government_instrumentality"
-      | "unincorporated_association"
-      | "unincorporated_non_profit"
-      | "unincorporated_partnership";
-    readonly tax_id?: string;
-    readonly tax_id_registrar?: string;
-    readonly vat_id?: string;
-    readonly verification?: {
-      readonly document?: {
-        readonly back?: string;
-        readonly front?: string;
-      } & { readonly [x: string]: Schema.Json };
-    } & { readonly [x: string]: Schema.Json };
-  } & { readonly [x: string]: Schema.Json };
-  readonly default_currency?: string;
-  readonly documents?: {
-    readonly bank_account_ownership_verification?: {
-      readonly files?: ReadonlyArray<string>;
-    } & { readonly [x: string]: Schema.Json };
-    readonly company_license?: { readonly files?: ReadonlyArray<string> } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly company_memorandum_of_association?: {
-      readonly files?: ReadonlyArray<string>;
-    } & { readonly [x: string]: Schema.Json };
-    readonly company_ministerial_decree?: {
-      readonly files?: ReadonlyArray<string>;
-    } & { readonly [x: string]: Schema.Json };
-    readonly company_registration_verification?: {
-      readonly files?: ReadonlyArray<string>;
-    } & { readonly [x: string]: Schema.Json };
-    readonly company_tax_id_verification?: {
-      readonly files?: ReadonlyArray<string>;
-    } & { readonly [x: string]: Schema.Json };
-    readonly proof_of_address?: { readonly files?: ReadonlyArray<string> } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly proof_of_business_presence?: {
-      readonly files?: ReadonlyArray<string>;
-    } & { readonly [x: string]: Schema.Json };
-    readonly proof_of_registration?: {
-      readonly files?: ReadonlyArray<string>;
-      readonly signer?: { readonly person?: string } & {
-        readonly [x: string]: Schema.Json;
-      };
-    } & { readonly [x: string]: Schema.Json };
-    readonly proof_of_ultimate_beneficial_ownership?: {
-      readonly files?: ReadonlyArray<string>;
-      readonly signer?: { readonly person?: string } & {
-        readonly [x: string]: Schema.Json;
-      };
-    } & { readonly [x: string]: Schema.Json };
-  } & { readonly [x: string]: Schema.Json };
-  readonly email?: string;
-  readonly expand?: ReadonlyArray<string>;
-  readonly external_account?: string;
-  readonly groups?: { readonly payments_pricing?: string | "" } & {
-    readonly [x: string]: Schema.Json;
-  };
-  readonly individual?: {
-    readonly address?: {
-      readonly city?: string;
-      readonly country?: string;
-      readonly line1?: string;
-      readonly line2?: string;
-      readonly postal_code?: string;
-      readonly state?: string;
-    } & { readonly [x: string]: Schema.Json };
-    readonly address_kana?: {
-      readonly city?: string;
-      readonly country?: string;
-      readonly line1?: string;
-      readonly line2?: string;
-      readonly postal_code?: string;
-      readonly state?: string;
-      readonly town?: string;
-    } & { readonly [x: string]: Schema.Json };
-    readonly address_kanji?: {
-      readonly city?: string;
-      readonly country?: string;
-      readonly line1?: string;
-      readonly line2?: string;
-      readonly postal_code?: string;
-      readonly state?: string;
-      readonly town?: string;
-    } & { readonly [x: string]: Schema.Json };
-    readonly dob?:
-      | ({
-          readonly day: number;
-          readonly month: number;
-          readonly year: number;
-        } & { readonly [x: string]: Schema.Json })
-      | "";
-    readonly email?: string;
-    readonly first_name?: string;
-    readonly first_name_kana?: string;
-    readonly first_name_kanji?: string;
-    readonly full_name_aliases?: ReadonlyArray<string> | "";
-    readonly gender?: string;
-    readonly id_number?: string;
-    readonly id_number_secondary?: string;
-    readonly last_name?: string;
-    readonly last_name_kana?: string;
-    readonly last_name_kanji?: string;
-    readonly maiden_name?: string;
-    readonly metadata?: { readonly [x: string]: string } | "";
-    readonly phone?: string;
-    readonly political_exposure?: "existing" | "none";
-    readonly registered_address?: {
-      readonly city?: string;
-      readonly country?: string;
-      readonly line1?: string;
-      readonly line2?: string;
-      readonly postal_code?: string;
-      readonly state?: string;
-    } & { readonly [x: string]: Schema.Json };
-    readonly relationship?: {
-      readonly director?: boolean;
-      readonly executive?: boolean;
-      readonly owner?: boolean;
-      readonly percent_ownership?: number | "";
-      readonly title?: string;
-    } & { readonly [x: string]: Schema.Json };
-    readonly ssn_last_4?: string;
-    readonly verification?: {
-      readonly additional_document?: {
-        readonly back?: string;
-        readonly front?: string;
-      } & { readonly [x: string]: Schema.Json };
-      readonly document?: {
-        readonly back?: string;
-        readonly front?: string;
-      } & { readonly [x: string]: Schema.Json };
-    } & { readonly [x: string]: Schema.Json };
-  } & { readonly [x: string]: Schema.Json };
-  readonly metadata?: { readonly [x: string]: string } | "";
-  readonly settings?: {
-    readonly bacs_debit_payments?: { readonly display_name?: string } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly branding?: {
-      readonly icon?: string;
-      readonly logo?: string;
-      readonly primary_color?: string;
-      readonly secondary_color?: string;
-    } & { readonly [x: string]: Schema.Json };
-    readonly card_issuing?: {
-      readonly tos_acceptance?: {
-        readonly date?: number;
-        readonly ip?: string;
-        readonly user_agent?: string | "";
-      } & { readonly [x: string]: Schema.Json };
-    } & { readonly [x: string]: Schema.Json };
-    readonly card_payments?: {
-      readonly decline_on?: {
-        readonly avs_failure?: boolean;
-        readonly cvc_failure?: boolean;
-      } & { readonly [x: string]: Schema.Json };
-      readonly statement_descriptor_prefix?: string;
-      readonly statement_descriptor_prefix_kana?: string | "";
-      readonly statement_descriptor_prefix_kanji?: string | "";
-    } & { readonly [x: string]: Schema.Json };
-    readonly invoices?: {
-      readonly default_account_tax_ids?: ReadonlyArray<string> | "";
-      readonly hosted_payment_method_save?: "always" | "never" | "offer";
-    } & { readonly [x: string]: Schema.Json };
-    readonly payments?: {
-      readonly statement_descriptor?: string;
-      readonly statement_descriptor_kana?: string;
-      readonly statement_descriptor_kanji?: string;
-    } & { readonly [x: string]: Schema.Json };
-    readonly payouts?: {
-      readonly debit_negative_balances?: boolean;
-      readonly schedule?: {
-        readonly delay_days?: "minimum" | number;
-        readonly interval?: "daily" | "manual" | "monthly" | "weekly";
-        readonly monthly_anchor?: number;
-        readonly monthly_payout_days?: ReadonlyArray<number>;
-        readonly weekly_anchor?:
-          | "friday"
-          | "monday"
-          | "saturday"
-          | "sunday"
-          | "thursday"
-          | "tuesday"
-          | "wednesday";
-        readonly weekly_payout_days?: ReadonlyArray<
-          "friday" | "monday" | "thursday" | "tuesday" | "wednesday"
-        >;
-      } & { readonly [x: string]: Schema.Json };
-      readonly statement_descriptor?: string;
-    } & { readonly [x: string]: Schema.Json };
-    readonly paypay_payments?: {
-      readonly additional_files?: ReadonlyArray<string>;
-      readonly goods_type?: "digital_content" | "other";
-      readonly site?: {
-        readonly accessible?: { readonly [x: string]: Schema.Json };
-        readonly in_development?: {
-          readonly password: string;
-          readonly username?: string;
-        } & { readonly [x: string]: Schema.Json };
-        readonly restricted?: { readonly payment_flow_file?: string } & {
-          readonly [x: string]: Schema.Json;
-        };
-        readonly type?: "accessible" | "in_development" | "restricted";
-      } & { readonly [x: string]: Schema.Json };
-    } & { readonly [x: string]: Schema.Json };
-    readonly sepa_debit_payments?: { readonly creditor_id?: string } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly treasury?: {
-      readonly tos_acceptance?: {
-        readonly date?: number;
-        readonly ip?: string;
-        readonly user_agent?: string | "";
-      } & { readonly [x: string]: Schema.Json };
-    } & { readonly [x: string]: Schema.Json };
-  } & { readonly [x: string]: Schema.Json };
-  readonly tos_acceptance?: {
-    readonly date?: number;
-    readonly ip?: string;
-    readonly service_agreement?: string;
-    readonly user_agent?: string;
-  } & { readonly [x: string]: Schema.Json };
-  readonly account: string;
-};
-export type PostAccountsAccountOutput = Stripeaccount;
-export type PostAccountsAccountError = Stripeerror;
-export type DeleteAccountsAccountInput = { readonly account: string };
-export type DeleteAccountsAccountOutput = Stripedeleted_account;
-export type DeleteAccountsAccountError = Stripeerror;
-export type PostAccountsAccountBankAccountsInput = {
-  readonly bank_account?:
-    | ({
-        readonly account_holder_name?: string;
-        readonly account_holder_type?: "company" | "individual";
-        readonly account_number: string;
-        readonly account_type?: "checking" | "futsu" | "savings" | "toza";
-        readonly country: string;
-        readonly currency?: string;
-        readonly documents?: {
-          readonly bank_account_ownership_verification?: {
-            readonly files?: ReadonlyArray<string>;
-          } & { readonly [x: string]: Schema.Json };
-        } & { readonly [x: string]: Schema.Json };
-        readonly object?: "bank_account";
-        readonly routing_number?: string;
-      } & { readonly [x: string]: Schema.Json })
-    | string;
-  readonly default_for_currency?: boolean;
-  readonly expand?: ReadonlyArray<string>;
-  readonly external_account?: string;
-  readonly metadata?: { readonly [x: string]: string };
-  readonly account: string;
-};
-export type PostAccountsAccountBankAccountsOutput = Stripeexternal_account;
-export type PostAccountsAccountBankAccountsError = Stripeerror;
-export type GetAccountsAccountBankAccountsIdInput = {
-  readonly account: string;
-  readonly expand?: ReadonlyArray<string>;
-  readonly id: string;
-};
-export type GetAccountsAccountBankAccountsIdOutput = Stripeexternal_account;
-export type GetAccountsAccountBankAccountsIdError = Stripeerror;
-export type PostAccountsAccountBankAccountsIdInput = {
-  readonly account_holder_name?: string;
-  readonly account_holder_type?: "" | "company" | "individual";
-  readonly account_type?: "checking" | "futsu" | "savings" | "toza";
-  readonly address_city?: string;
-  readonly address_country?: string;
-  readonly address_line1?: string;
-  readonly address_line2?: string;
-  readonly address_state?: string;
-  readonly address_zip?: string;
-  readonly default_for_currency?: boolean;
-  readonly documents?: {
-    readonly bank_account_ownership_verification?: {
-      readonly files?: ReadonlyArray<string>;
-    } & { readonly [x: string]: Schema.Json };
-  } & { readonly [x: string]: Schema.Json };
-  readonly exp_month?: string;
-  readonly exp_year?: string;
-  readonly expand?: ReadonlyArray<string>;
-  readonly metadata?: { readonly [x: string]: string } | "";
-  readonly name?: string;
-  readonly account: string;
-  readonly id: string;
-};
-export type PostAccountsAccountBankAccountsIdOutput = Stripeexternal_account;
-export type PostAccountsAccountBankAccountsIdError = Stripeerror;
-export type DeleteAccountsAccountBankAccountsIdInput = {
-  readonly account: string;
-  readonly id: string;
-};
-export type DeleteAccountsAccountBankAccountsIdOutput =
-  Stripedeleted_external_account;
-export type DeleteAccountsAccountBankAccountsIdError = Stripeerror;
-export type GetAccountsAccountCapabilitiesInput = {
-  readonly account: string;
-  readonly expand?: ReadonlyArray<string>;
-};
-export type GetAccountsAccountCapabilitiesOutput = {
-  readonly data: ReadonlyArray<Stripecapability>;
-  readonly has_more: boolean;
-  readonly object: "list";
-  readonly url: string;
-} & { readonly [x: string]: Schema.Json };
-export type GetAccountsAccountCapabilitiesError = Stripeerror;
-export type GetAccountsAccountCapabilitiesCapabilityInput = {
-  readonly account: string;
-  readonly capability: string;
-  readonly expand?: ReadonlyArray<string>;
-};
-export type GetAccountsAccountCapabilitiesCapabilityOutput = Stripecapability;
-export type GetAccountsAccountCapabilitiesCapabilityError = Stripeerror;
-export type PostAccountsAccountCapabilitiesCapabilityInput = {
-  readonly expand?: ReadonlyArray<string>;
-  readonly requested?: boolean;
-  readonly account: string;
-  readonly capability: string;
-};
-export type PostAccountsAccountCapabilitiesCapabilityOutput = Stripecapability;
-export type PostAccountsAccountCapabilitiesCapabilityError = Stripeerror;
-export type GetAccountsAccountExternalAccountsInput = {
-  readonly account: string;
-  readonly ending_before?: string;
-  readonly expand?: ReadonlyArray<string>;
-  readonly limit?: number;
-  readonly object?: "bank_account" | "card";
-  readonly starting_after?: string;
-};
-export type GetAccountsAccountExternalAccountsOutput = {
-  readonly data: ReadonlyArray<Stripebank_account | Stripecard>;
-  readonly has_more: boolean;
-  readonly object: "list";
-  readonly url: string;
-} & { readonly [x: string]: Schema.Json };
-export type GetAccountsAccountExternalAccountsError = Stripeerror;
-export type PostAccountsAccountExternalAccountsInput = {
-  readonly bank_account?:
-    | ({
-        readonly account_holder_name?: string;
-        readonly account_holder_type?: "company" | "individual";
-        readonly account_number: string;
-        readonly account_type?: "checking" | "futsu" | "savings" | "toza";
-        readonly country: string;
-        readonly currency?: string;
-        readonly documents?: {
-          readonly bank_account_ownership_verification?: {
-            readonly files?: ReadonlyArray<string>;
-          } & { readonly [x: string]: Schema.Json };
-        } & { readonly [x: string]: Schema.Json };
-        readonly object?: "bank_account";
-        readonly routing_number?: string;
-      } & { readonly [x: string]: Schema.Json })
-    | string;
-  readonly default_for_currency?: boolean;
-  readonly expand?: ReadonlyArray<string>;
-  readonly external_account?: string;
-  readonly metadata?: { readonly [x: string]: string };
-  readonly account: string;
-};
-export type PostAccountsAccountExternalAccountsOutput = Stripeexternal_account;
-export type PostAccountsAccountExternalAccountsError = Stripeerror;
-export type GetAccountsAccountExternalAccountsIdInput = {
-  readonly account: string;
-  readonly expand?: ReadonlyArray<string>;
-  readonly id: string;
-};
-export type GetAccountsAccountExternalAccountsIdOutput = Stripeexternal_account;
-export type GetAccountsAccountExternalAccountsIdError = Stripeerror;
-export type PostAccountsAccountExternalAccountsIdInput = {
-  readonly account_holder_name?: string;
-  readonly account_holder_type?: "" | "company" | "individual";
-  readonly account_type?: "checking" | "futsu" | "savings" | "toza";
-  readonly address_city?: string;
-  readonly address_country?: string;
-  readonly address_line1?: string;
-  readonly address_line2?: string;
-  readonly address_state?: string;
-  readonly address_zip?: string;
-  readonly default_for_currency?: boolean;
-  readonly documents?: {
-    readonly bank_account_ownership_verification?: {
-      readonly files?: ReadonlyArray<string>;
-    } & { readonly [x: string]: Schema.Json };
-  } & { readonly [x: string]: Schema.Json };
-  readonly exp_month?: string;
-  readonly exp_year?: string;
-  readonly expand?: ReadonlyArray<string>;
-  readonly metadata?: { readonly [x: string]: string } | "";
-  readonly name?: string;
-  readonly account: string;
-  readonly id: string;
-};
-export type PostAccountsAccountExternalAccountsIdOutput =
-  Stripeexternal_account;
-export type PostAccountsAccountExternalAccountsIdError = Stripeerror;
-export type DeleteAccountsAccountExternalAccountsIdInput = {
-  readonly account: string;
-  readonly id: string;
-};
-export type DeleteAccountsAccountExternalAccountsIdOutput =
-  Stripedeleted_external_account;
-export type DeleteAccountsAccountExternalAccountsIdError = Stripeerror;
-export type PostAccountsAccountLoginLinksInput = {
-  readonly expand?: ReadonlyArray<string>;
-  readonly account: string;
-};
-export type PostAccountsAccountLoginLinksOutput = Stripelogin_link;
-export type PostAccountsAccountLoginLinksError = Stripeerror;
-export type GetAccountsAccountPeopleInput = {
-  readonly account: string;
-  readonly ending_before?: string;
-  readonly expand?: ReadonlyArray<string>;
-  readonly limit?: number;
-  readonly relationship?: {
-    readonly authorizer?: boolean;
-    readonly director?: boolean;
-    readonly executive?: boolean;
-    readonly legal_guardian?: boolean;
-    readonly owner?: boolean;
-    readonly representative?: boolean;
-  } & { readonly [x: string]: Schema.Json };
-  readonly starting_after?: string;
-};
-export type GetAccountsAccountPeopleOutput = {
-  readonly data: ReadonlyArray<Stripeperson>;
-  readonly has_more: boolean;
-  readonly object: "list";
-  readonly url: string;
-} & { readonly [x: string]: Schema.Json };
-export type GetAccountsAccountPeopleError = Stripeerror;
-export type PostAccountsAccountPeopleInput = {
-  readonly additional_tos_acceptances?: {
-    readonly account?: {
-      readonly date?: number;
-      readonly ip?: string;
-      readonly user_agent?: string | "";
-    } & { readonly [x: string]: Schema.Json };
-  } & { readonly [x: string]: Schema.Json };
-  readonly address?: {
-    readonly city?: string;
-    readonly country?: string;
-    readonly line1?: string;
-    readonly line2?: string;
-    readonly postal_code?: string;
-    readonly state?: string;
-  } & { readonly [x: string]: Schema.Json };
-  readonly address_kana?: {
-    readonly city?: string;
-    readonly country?: string;
-    readonly line1?: string;
-    readonly line2?: string;
-    readonly postal_code?: string;
-    readonly state?: string;
-    readonly town?: string;
-  } & { readonly [x: string]: Schema.Json };
-  readonly address_kanji?: {
-    readonly city?: string;
-    readonly country?: string;
-    readonly line1?: string;
-    readonly line2?: string;
-    readonly postal_code?: string;
-    readonly state?: string;
-    readonly town?: string;
-  } & { readonly [x: string]: Schema.Json };
-  readonly dob?:
-    | ({
-        readonly day: number;
-        readonly month: number;
-        readonly year: number;
-      } & { readonly [x: string]: Schema.Json })
-    | "";
-  readonly documents?: {
-    readonly company_authorization?: {
-      readonly files?: ReadonlyArray<string | "">;
-    } & { readonly [x: string]: Schema.Json };
-    readonly passport?: { readonly files?: ReadonlyArray<string | ""> } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly visa?: { readonly files?: ReadonlyArray<string | ""> } & {
-      readonly [x: string]: Schema.Json;
-    };
-  } & { readonly [x: string]: Schema.Json };
-  readonly email?: string;
-  readonly expand?: ReadonlyArray<string>;
-  readonly first_name?: string;
-  readonly first_name_kana?: string;
-  readonly first_name_kanji?: string;
-  readonly full_name_aliases?: ReadonlyArray<string> | "";
-  readonly gender?: string;
-  readonly id_number?: string;
-  readonly id_number_secondary?: string;
-  readonly last_name?: string;
-  readonly last_name_kana?: string;
-  readonly last_name_kanji?: string;
-  readonly maiden_name?: string;
-  readonly metadata?: { readonly [x: string]: string } | "";
-  readonly nationality?: string;
-  readonly person_token?: string;
-  readonly phone?: string;
-  readonly political_exposure?: "existing" | "none";
-  readonly registered_address?: {
-    readonly city?: string;
-    readonly country?: string;
-    readonly line1?: string;
-    readonly line2?: string;
-    readonly postal_code?: string;
-    readonly state?: string;
-  } & { readonly [x: string]: Schema.Json };
-  readonly relationship?: {
-    readonly authorizer?: boolean;
-    readonly director?: boolean;
-    readonly executive?: boolean;
-    readonly legal_guardian?: boolean;
-    readonly owner?: boolean;
-    readonly percent_ownership?: number | "";
-    readonly representative?: boolean;
-    readonly title?: string;
-  } & { readonly [x: string]: Schema.Json };
-  readonly ssn_last_4?: string;
-  readonly us_cfpb_data?: {
-    readonly ethnicity_details?: {
-      readonly ethnicity?: ReadonlyArray<
-        | "cuban"
-        | "hispanic_or_latino"
-        | "mexican"
-        | "not_hispanic_or_latino"
-        | "other_hispanic_or_latino"
-        | "prefer_not_to_answer"
-        | "puerto_rican"
-      >;
-      readonly ethnicity_other?: string;
-    } & { readonly [x: string]: Schema.Json };
-    readonly race_details?: {
-      readonly race?: ReadonlyArray<
-        | "african_american"
-        | "american_indian_or_alaska_native"
-        | "asian"
-        | "asian_indian"
-        | "black_or_african_american"
-        | "chinese"
-        | "ethiopian"
-        | "filipino"
-        | "guamanian_or_chamorro"
-        | "haitian"
-        | "jamaican"
-        | "japanese"
-        | "korean"
-        | "native_hawaiian"
-        | "native_hawaiian_or_other_pacific_islander"
-        | "nigerian"
-        | "other_asian"
-        | "other_black_or_african_american"
-        | "other_pacific_islander"
-        | "prefer_not_to_answer"
-        | "samoan"
-        | "somali"
-        | "vietnamese"
-        | "white"
-      >;
-      readonly race_other?: string;
-    } & { readonly [x: string]: Schema.Json };
-    readonly self_identified_gender?: string;
-  } & { readonly [x: string]: Schema.Json };
-  readonly verification?: {
-    readonly additional_document?: {
-      readonly back?: string;
-      readonly front?: string;
-    } & { readonly [x: string]: Schema.Json };
-    readonly document?: { readonly back?: string; readonly front?: string } & {
-      readonly [x: string]: Schema.Json;
-    };
-  } & { readonly [x: string]: Schema.Json };
-  readonly account: string;
-};
-export type PostAccountsAccountPeopleOutput = Stripeperson;
-export type PostAccountsAccountPeopleError = Stripeerror;
-export type GetAccountsAccountPeoplePersonInput = {
-  readonly account: string;
-  readonly expand?: ReadonlyArray<string>;
-  readonly person: string;
-};
-export type GetAccountsAccountPeoplePersonOutput = Stripeperson;
-export type GetAccountsAccountPeoplePersonError = Stripeerror;
-export type PostAccountsAccountPeoplePersonInput = {
-  readonly additional_tos_acceptances?: {
-    readonly account?: {
-      readonly date?: number;
-      readonly ip?: string;
-      readonly user_agent?: string | "";
-    } & { readonly [x: string]: Schema.Json };
-  } & { readonly [x: string]: Schema.Json };
-  readonly address?: {
-    readonly city?: string;
-    readonly country?: string;
-    readonly line1?: string;
-    readonly line2?: string;
-    readonly postal_code?: string;
-    readonly state?: string;
-  } & { readonly [x: string]: Schema.Json };
-  readonly address_kana?: {
-    readonly city?: string;
-    readonly country?: string;
-    readonly line1?: string;
-    readonly line2?: string;
-    readonly postal_code?: string;
-    readonly state?: string;
-    readonly town?: string;
-  } & { readonly [x: string]: Schema.Json };
-  readonly address_kanji?: {
-    readonly city?: string;
-    readonly country?: string;
-    readonly line1?: string;
-    readonly line2?: string;
-    readonly postal_code?: string;
-    readonly state?: string;
-    readonly town?: string;
-  } & { readonly [x: string]: Schema.Json };
-  readonly dob?:
-    | ({
-        readonly day: number;
-        readonly month: number;
-        readonly year: number;
-      } & { readonly [x: string]: Schema.Json })
-    | "";
-  readonly documents?: {
-    readonly company_authorization?: {
-      readonly files?: ReadonlyArray<string | "">;
-    } & { readonly [x: string]: Schema.Json };
-    readonly passport?: { readonly files?: ReadonlyArray<string | ""> } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly visa?: { readonly files?: ReadonlyArray<string | ""> } & {
-      readonly [x: string]: Schema.Json;
-    };
-  } & { readonly [x: string]: Schema.Json };
-  readonly email?: string;
-  readonly expand?: ReadonlyArray<string>;
-  readonly first_name?: string;
-  readonly first_name_kana?: string;
-  readonly first_name_kanji?: string;
-  readonly full_name_aliases?: ReadonlyArray<string> | "";
-  readonly gender?: string;
-  readonly id_number?: string;
-  readonly id_number_secondary?: string;
-  readonly last_name?: string;
-  readonly last_name_kana?: string;
-  readonly last_name_kanji?: string;
-  readonly maiden_name?: string;
-  readonly metadata?: { readonly [x: string]: string } | "";
-  readonly nationality?: string;
-  readonly person_token?: string;
-  readonly phone?: string;
-  readonly political_exposure?: "existing" | "none";
-  readonly registered_address?: {
-    readonly city?: string;
-    readonly country?: string;
-    readonly line1?: string;
-    readonly line2?: string;
-    readonly postal_code?: string;
-    readonly state?: string;
-  } & { readonly [x: string]: Schema.Json };
-  readonly relationship?: {
-    readonly authorizer?: boolean;
-    readonly director?: boolean;
-    readonly executive?: boolean;
-    readonly legal_guardian?: boolean;
-    readonly owner?: boolean;
-    readonly percent_ownership?: number | "";
-    readonly representative?: boolean;
-    readonly title?: string;
-  } & { readonly [x: string]: Schema.Json };
-  readonly ssn_last_4?: string;
-  readonly us_cfpb_data?: {
-    readonly ethnicity_details?: {
-      readonly ethnicity?: ReadonlyArray<
-        | "cuban"
-        | "hispanic_or_latino"
-        | "mexican"
-        | "not_hispanic_or_latino"
-        | "other_hispanic_or_latino"
-        | "prefer_not_to_answer"
-        | "puerto_rican"
-      >;
-      readonly ethnicity_other?: string;
-    } & { readonly [x: string]: Schema.Json };
-    readonly race_details?: {
-      readonly race?: ReadonlyArray<
-        | "african_american"
-        | "american_indian_or_alaska_native"
-        | "asian"
-        | "asian_indian"
-        | "black_or_african_american"
-        | "chinese"
-        | "ethiopian"
-        | "filipino"
-        | "guamanian_or_chamorro"
-        | "haitian"
-        | "jamaican"
-        | "japanese"
-        | "korean"
-        | "native_hawaiian"
-        | "native_hawaiian_or_other_pacific_islander"
-        | "nigerian"
-        | "other_asian"
-        | "other_black_or_african_american"
-        | "other_pacific_islander"
-        | "prefer_not_to_answer"
-        | "samoan"
-        | "somali"
-        | "vietnamese"
-        | "white"
-      >;
-      readonly race_other?: string;
-    } & { readonly [x: string]: Schema.Json };
-    readonly self_identified_gender?: string;
-  } & { readonly [x: string]: Schema.Json };
-  readonly verification?: {
-    readonly additional_document?: {
-      readonly back?: string;
-      readonly front?: string;
-    } & { readonly [x: string]: Schema.Json };
-    readonly document?: { readonly back?: string; readonly front?: string } & {
-      readonly [x: string]: Schema.Json;
-    };
-  } & { readonly [x: string]: Schema.Json };
-  readonly account: string;
-  readonly person: string;
-};
-export type PostAccountsAccountPeoplePersonOutput = Stripeperson;
-export type PostAccountsAccountPeoplePersonError = Stripeerror;
-export type DeleteAccountsAccountPeoplePersonInput = {
-  readonly account: string;
-  readonly person: string;
-};
-export type DeleteAccountsAccountPeoplePersonOutput = Stripedeleted_person;
-export type DeleteAccountsAccountPeoplePersonError = Stripeerror;
-export type GetAccountsAccountPersonsInput = {
-  readonly account: string;
-  readonly ending_before?: string;
-  readonly expand?: ReadonlyArray<string>;
-  readonly limit?: number;
-  readonly relationship?: {
-    readonly authorizer?: boolean;
-    readonly director?: boolean;
-    readonly executive?: boolean;
-    readonly legal_guardian?: boolean;
-    readonly owner?: boolean;
-    readonly representative?: boolean;
-  } & { readonly [x: string]: Schema.Json };
-  readonly starting_after?: string;
-};
-export type GetAccountsAccountPersonsOutput = {
-  readonly data: ReadonlyArray<Stripeperson>;
-  readonly has_more: boolean;
-  readonly object: "list";
-  readonly url: string;
-} & { readonly [x: string]: Schema.Json };
-export type GetAccountsAccountPersonsError = Stripeerror;
-export type PostAccountsAccountPersonsInput = {
-  readonly additional_tos_acceptances?: {
-    readonly account?: {
-      readonly date?: number;
-      readonly ip?: string;
-      readonly user_agent?: string | "";
-    } & { readonly [x: string]: Schema.Json };
-  } & { readonly [x: string]: Schema.Json };
-  readonly address?: {
-    readonly city?: string;
-    readonly country?: string;
-    readonly line1?: string;
-    readonly line2?: string;
-    readonly postal_code?: string;
-    readonly state?: string;
-  } & { readonly [x: string]: Schema.Json };
-  readonly address_kana?: {
-    readonly city?: string;
-    readonly country?: string;
-    readonly line1?: string;
-    readonly line2?: string;
-    readonly postal_code?: string;
-    readonly state?: string;
-    readonly town?: string;
-  } & { readonly [x: string]: Schema.Json };
-  readonly address_kanji?: {
-    readonly city?: string;
-    readonly country?: string;
-    readonly line1?: string;
-    readonly line2?: string;
-    readonly postal_code?: string;
-    readonly state?: string;
-    readonly town?: string;
-  } & { readonly [x: string]: Schema.Json };
-  readonly dob?:
-    | ({
-        readonly day: number;
-        readonly month: number;
-        readonly year: number;
-      } & { readonly [x: string]: Schema.Json })
-    | "";
-  readonly documents?: {
-    readonly company_authorization?: {
-      readonly files?: ReadonlyArray<string | "">;
-    } & { readonly [x: string]: Schema.Json };
-    readonly passport?: { readonly files?: ReadonlyArray<string | ""> } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly visa?: { readonly files?: ReadonlyArray<string | ""> } & {
-      readonly [x: string]: Schema.Json;
-    };
-  } & { readonly [x: string]: Schema.Json };
-  readonly email?: string;
-  readonly expand?: ReadonlyArray<string>;
-  readonly first_name?: string;
-  readonly first_name_kana?: string;
-  readonly first_name_kanji?: string;
-  readonly full_name_aliases?: ReadonlyArray<string> | "";
-  readonly gender?: string;
-  readonly id_number?: string;
-  readonly id_number_secondary?: string;
-  readonly last_name?: string;
-  readonly last_name_kana?: string;
-  readonly last_name_kanji?: string;
-  readonly maiden_name?: string;
-  readonly metadata?: { readonly [x: string]: string } | "";
-  readonly nationality?: string;
-  readonly person_token?: string;
-  readonly phone?: string;
-  readonly political_exposure?: "existing" | "none";
-  readonly registered_address?: {
-    readonly city?: string;
-    readonly country?: string;
-    readonly line1?: string;
-    readonly line2?: string;
-    readonly postal_code?: string;
-    readonly state?: string;
-  } & { readonly [x: string]: Schema.Json };
-  readonly relationship?: {
-    readonly authorizer?: boolean;
-    readonly director?: boolean;
-    readonly executive?: boolean;
-    readonly legal_guardian?: boolean;
-    readonly owner?: boolean;
-    readonly percent_ownership?: number | "";
-    readonly representative?: boolean;
-    readonly title?: string;
-  } & { readonly [x: string]: Schema.Json };
-  readonly ssn_last_4?: string;
-  readonly us_cfpb_data?: {
-    readonly ethnicity_details?: {
-      readonly ethnicity?: ReadonlyArray<
-        | "cuban"
-        | "hispanic_or_latino"
-        | "mexican"
-        | "not_hispanic_or_latino"
-        | "other_hispanic_or_latino"
-        | "prefer_not_to_answer"
-        | "puerto_rican"
-      >;
-      readonly ethnicity_other?: string;
-    } & { readonly [x: string]: Schema.Json };
-    readonly race_details?: {
-      readonly race?: ReadonlyArray<
-        | "african_american"
-        | "american_indian_or_alaska_native"
-        | "asian"
-        | "asian_indian"
-        | "black_or_african_american"
-        | "chinese"
-        | "ethiopian"
-        | "filipino"
-        | "guamanian_or_chamorro"
-        | "haitian"
-        | "jamaican"
-        | "japanese"
-        | "korean"
-        | "native_hawaiian"
-        | "native_hawaiian_or_other_pacific_islander"
-        | "nigerian"
-        | "other_asian"
-        | "other_black_or_african_american"
-        | "other_pacific_islander"
-        | "prefer_not_to_answer"
-        | "samoan"
-        | "somali"
-        | "vietnamese"
-        | "white"
-      >;
-      readonly race_other?: string;
-    } & { readonly [x: string]: Schema.Json };
-    readonly self_identified_gender?: string;
-  } & { readonly [x: string]: Schema.Json };
-  readonly verification?: {
-    readonly additional_document?: {
-      readonly back?: string;
-      readonly front?: string;
-    } & { readonly [x: string]: Schema.Json };
-    readonly document?: { readonly back?: string; readonly front?: string } & {
-      readonly [x: string]: Schema.Json;
-    };
-  } & { readonly [x: string]: Schema.Json };
-  readonly account: string;
-};
-export type PostAccountsAccountPersonsOutput = Stripeperson;
-export type PostAccountsAccountPersonsError = Stripeerror;
-export type GetAccountsAccountPersonsPersonInput = {
-  readonly account: string;
-  readonly expand?: ReadonlyArray<string>;
-  readonly person: string;
-};
-export type GetAccountsAccountPersonsPersonOutput = Stripeperson;
-export type GetAccountsAccountPersonsPersonError = Stripeerror;
-export type PostAccountsAccountPersonsPersonInput = {
-  readonly additional_tos_acceptances?: {
-    readonly account?: {
-      readonly date?: number;
-      readonly ip?: string;
-      readonly user_agent?: string | "";
-    } & { readonly [x: string]: Schema.Json };
-  } & { readonly [x: string]: Schema.Json };
-  readonly address?: {
-    readonly city?: string;
-    readonly country?: string;
-    readonly line1?: string;
-    readonly line2?: string;
-    readonly postal_code?: string;
-    readonly state?: string;
-  } & { readonly [x: string]: Schema.Json };
-  readonly address_kana?: {
-    readonly city?: string;
-    readonly country?: string;
-    readonly line1?: string;
-    readonly line2?: string;
-    readonly postal_code?: string;
-    readonly state?: string;
-    readonly town?: string;
-  } & { readonly [x: string]: Schema.Json };
-  readonly address_kanji?: {
-    readonly city?: string;
-    readonly country?: string;
-    readonly line1?: string;
-    readonly line2?: string;
-    readonly postal_code?: string;
-    readonly state?: string;
-    readonly town?: string;
-  } & { readonly [x: string]: Schema.Json };
-  readonly dob?:
-    | ({
-        readonly day: number;
-        readonly month: number;
-        readonly year: number;
-      } & { readonly [x: string]: Schema.Json })
-    | "";
-  readonly documents?: {
-    readonly company_authorization?: {
-      readonly files?: ReadonlyArray<string | "">;
-    } & { readonly [x: string]: Schema.Json };
-    readonly passport?: { readonly files?: ReadonlyArray<string | ""> } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly visa?: { readonly files?: ReadonlyArray<string | ""> } & {
-      readonly [x: string]: Schema.Json;
-    };
-  } & { readonly [x: string]: Schema.Json };
-  readonly email?: string;
-  readonly expand?: ReadonlyArray<string>;
-  readonly first_name?: string;
-  readonly first_name_kana?: string;
-  readonly first_name_kanji?: string;
-  readonly full_name_aliases?: ReadonlyArray<string> | "";
-  readonly gender?: string;
-  readonly id_number?: string;
-  readonly id_number_secondary?: string;
-  readonly last_name?: string;
-  readonly last_name_kana?: string;
-  readonly last_name_kanji?: string;
-  readonly maiden_name?: string;
-  readonly metadata?: { readonly [x: string]: string } | "";
-  readonly nationality?: string;
-  readonly person_token?: string;
-  readonly phone?: string;
-  readonly political_exposure?: "existing" | "none";
-  readonly registered_address?: {
-    readonly city?: string;
-    readonly country?: string;
-    readonly line1?: string;
-    readonly line2?: string;
-    readonly postal_code?: string;
-    readonly state?: string;
-  } & { readonly [x: string]: Schema.Json };
-  readonly relationship?: {
-    readonly authorizer?: boolean;
-    readonly director?: boolean;
-    readonly executive?: boolean;
-    readonly legal_guardian?: boolean;
-    readonly owner?: boolean;
-    readonly percent_ownership?: number | "";
-    readonly representative?: boolean;
-    readonly title?: string;
-  } & { readonly [x: string]: Schema.Json };
-  readonly ssn_last_4?: string;
-  readonly us_cfpb_data?: {
-    readonly ethnicity_details?: {
-      readonly ethnicity?: ReadonlyArray<
-        | "cuban"
-        | "hispanic_or_latino"
-        | "mexican"
-        | "not_hispanic_or_latino"
-        | "other_hispanic_or_latino"
-        | "prefer_not_to_answer"
-        | "puerto_rican"
-      >;
-      readonly ethnicity_other?: string;
-    } & { readonly [x: string]: Schema.Json };
-    readonly race_details?: {
-      readonly race?: ReadonlyArray<
-        | "african_american"
-        | "american_indian_or_alaska_native"
-        | "asian"
-        | "asian_indian"
-        | "black_or_african_american"
-        | "chinese"
-        | "ethiopian"
-        | "filipino"
-        | "guamanian_or_chamorro"
-        | "haitian"
-        | "jamaican"
-        | "japanese"
-        | "korean"
-        | "native_hawaiian"
-        | "native_hawaiian_or_other_pacific_islander"
-        | "nigerian"
-        | "other_asian"
-        | "other_black_or_african_american"
-        | "other_pacific_islander"
-        | "prefer_not_to_answer"
-        | "samoan"
-        | "somali"
-        | "vietnamese"
-        | "white"
-      >;
-      readonly race_other?: string;
-    } & { readonly [x: string]: Schema.Json };
-    readonly self_identified_gender?: string;
-  } & { readonly [x: string]: Schema.Json };
-  readonly verification?: {
-    readonly additional_document?: {
-      readonly back?: string;
-      readonly front?: string;
-    } & { readonly [x: string]: Schema.Json };
-    readonly document?: { readonly back?: string; readonly front?: string } & {
-      readonly [x: string]: Schema.Json;
-    };
-  } & { readonly [x: string]: Schema.Json };
-  readonly account: string;
-  readonly person: string;
-};
-export type PostAccountsAccountPersonsPersonOutput = Stripeperson;
-export type PostAccountsAccountPersonsPersonError = Stripeerror;
-export type DeleteAccountsAccountPersonsPersonInput = {
-  readonly account: string;
-  readonly person: string;
-};
-export type DeleteAccountsAccountPersonsPersonOutput = Stripedeleted_person;
-export type DeleteAccountsAccountPersonsPersonError = Stripeerror;
-export type PostAccountsAccountRejectInput = {
-  readonly expand?: ReadonlyArray<string>;
-  readonly payouts_action?: "none" | "pause";
-  readonly reason:
-    | "credit"
-    | "fraud_no_intent_to_fulfill"
-    | "fraud_other"
-    | "fraud_payment_method_casher"
-    | "fraud_payment_method_tester"
-    | "other"
-    | "terms_of_service";
-  readonly account: string;
-};
-export type PostAccountsAccountRejectOutput = Stripeaccount;
-export type PostAccountsAccountRejectError = Stripeerror;
-export type PostAccountsAccountUnrejectInput = {
-  readonly expand?: ReadonlyArray<string>;
-  readonly account: string;
-};
-export type PostAccountsAccountUnrejectOutput = Stripeaccount;
-export type PostAccountsAccountUnrejectError = Stripeerror;
-
-export const GetAccountsInput = Schema.Struct({
-  created: Schema.optionalKey(
-    Schema.Union([
+const initializeSchema = /* @__PURE__ */ Fn.apply(undefined);
+export const GetAccountsInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    created: Schema.optionalKey(
+      Schema.Union([
+        Schema.StructWithRest(
+          Schema.Struct({
+            gt: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+            gte: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+            lt: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+            lte: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+          }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({ title: "range_query_specs" }),
+        Schema.Number.check(Schema.isInt()),
+      ]),
+    ),
+    ending_before: Schema.optionalKey(Schema.String),
+    expand: Schema.optionalKey(
+      Schema.Array(Schema.String.check(Schema.isMaxCodePoints(5000))),
+    ),
+    limit: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+    starting_after: Schema.optionalKey(Schema.String),
+  }),
+);
+export type GetAccountsInput = typeof GetAccountsInput.Type;
+export const PostAccountsInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    account_token: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          "An [account token](https://docs.stripe.com/api#create_account_token), used to securely provide details to the account.",
+      }).check(Schema.isMaxCodePoints(5000)),
+    ),
+    bank_account: Schema.optionalKey(
+      Schema.Union([
+        Schema.StructWithRest(
+          Schema.Struct({
+            account_holder_name: Schema.optionalKey(
+              Schema.String.check(Schema.isMaxCodePoints(5000)),
+            ),
+            account_holder_type: Schema.optionalKey(
+              Schema.Union([
+                Schema.Literal("company"),
+                Schema.Literal("individual"),
+              ]),
+            ),
+            account_number: Schema.String.check(Schema.isMaxCodePoints(5000)),
+            account_type: Schema.optionalKey(
+              Schema.Union([
+                Schema.Literal("checking"),
+                Schema.Literal("futsu"),
+                Schema.Literal("savings"),
+                Schema.Literal("toza"),
+              ]),
+            ),
+            country: Schema.String.check(Schema.isMaxCodePoints(5000)),
+            currency: Schema.optionalKey(
+              Schema.String.annotate({ format: "currency" }),
+            ),
+            documents: Schema.optionalKey(
+              Schema.StructWithRest(
+                Schema.Struct({
+                  bank_account_ownership_verification: Schema.optionalKey(
+                    Schema.StructWithRest(
+                      Schema.Struct({
+                        files: Schema.optionalKey(
+                          Schema.Array(
+                            Schema.String.check(Schema.isMaxCodePoints(500)),
+                          ),
+                        ),
+                      }),
+                      [
+                        Schema.Record(
+                          Schema.String,
+                          Schema.Json.annotate({ expected: "JSON value" }),
+                        ),
+                      ],
+                    ).annotate({ title: "documents_param" }),
+                  ),
+                }),
+                [
+                  Schema.Record(
+                    Schema.String,
+                    Schema.Json.annotate({ expected: "JSON value" }),
+                  ),
+                ],
+              ).annotate({ title: "external_account_documents_param" }),
+            ),
+            object: Schema.optionalKey(Schema.Literal("bank_account")),
+            routing_number: Schema.optionalKey(
+              Schema.String.check(Schema.isMaxCodePoints(5000)),
+            ),
+          }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({ title: "external_account_payout_bank_account" }),
+        Schema.String.check(Schema.isMaxCodePoints(5000)),
+      ]).annotate({
+        description:
+          "Either a token, like the ones returned by [Stripe.js](https://stripe.com/docs/js), or a dictionary containing a user's bank account details.",
+      }),
+    ),
+    business_profile: Schema.optionalKey(
       Schema.StructWithRest(
         Schema.Struct({
-          gt: Schema.optionalKey(Schema.Int),
-          gte: Schema.optionalKey(Schema.Int),
-          lt: Schema.optionalKey(Schema.Int),
-          lte: Schema.optionalKey(Schema.Int),
+          annual_revenue: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                amount: Schema.Number.check(Schema.isInt()),
+                currency: Schema.String.annotate({ format: "currency" }),
+                fiscal_year_end: Schema.String.check(
+                  Schema.isMaxCodePoints(5000),
+                ),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "annual_revenue_specs" }),
+          ),
+          estimated_worker_count: Schema.optionalKey(
+            Schema.Number.check(Schema.isInt()),
+          ),
+          mcc: Schema.optionalKey(
+            Schema.String.check(Schema.isMaxCodePoints(4)),
+          ),
+          minority_owned_business_designation: Schema.optionalKey(
+            Schema.Array(
+              Schema.Union([
+                Schema.Literal("lgbtqi_owned_business"),
+                Schema.Literal("minority_owned_business"),
+                Schema.Literal("none_of_these_apply"),
+                Schema.Literal("prefer_not_to_answer"),
+                Schema.Literal("women_owned_business"),
+              ]),
+            ),
+          ),
+          monthly_estimated_revenue: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                amount: Schema.Number.check(Schema.isInt()),
+                currency: Schema.String.annotate({ format: "currency" }),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "monthly_estimated_revenue_specs" }),
+          ),
+          name: Schema.optionalKey(
+            Schema.String.check(Schema.isMaxCodePoints(5000)),
+          ),
+          product_description: Schema.optionalKey(
+            Schema.String.check(Schema.isMaxCodePoints(40000)),
+          ),
+          specified_commercial_transactions_act_url: Schema.optionalKey(
+            Schema.Union([Schema.String, Schema.Literal("")]),
+          ),
+          support_address: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                city: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(100)),
+                ),
+                country: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                line1: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(200)),
+                ),
+                line2: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(200)),
+                ),
+                postal_code: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                state: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "address_specs" }),
+          ),
+          support_email: Schema.optionalKey(
+            Schema.String.check(Schema.isMaxCodePoints(800)),
+          ),
+          support_phone: Schema.optionalKey(
+            Schema.String.check(Schema.isMaxCodePoints(5000)),
+          ),
+          support_url: Schema.optionalKey(
+            Schema.Union([Schema.String, Schema.Literal("")]),
+          ),
+          url: Schema.optionalKey(Schema.String),
         }),
         [
           Schema.Record(
@@ -2125,113 +236,1297 @@ export const GetAccountsInput = Schema.Struct({
             Schema.Json.annotate({ expected: "JSON value" }),
           ),
         ],
-      ).annotate({ title: "range_query_specs" }),
-      Schema.Int,
-    ]),
-  ),
-  ending_before: Schema.optionalKey(Schema.String),
-  expand: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
-        }),
-      ),
-    ),
-  ),
-  limit: Schema.optionalKey(Schema.Int),
-  starting_after: Schema.optionalKey(Schema.String),
-});
-export const GetAccountsOutput = Schema.StructWithRest(
-  Schema.Struct({
-    data: Schema.Array(Stripeaccount),
-    has_more: Schema.Boolean.annotate({
-      description:
-        "True if this list has another page of items after this one that can be fetched.",
-    }),
-    object: Schema.Literal("list").annotate({
-      description:
-        "String representing the object's type. Objects of the same type share the same value. Always has the value `list`.",
-    }),
-    url: Schema.String.annotate({
-      description: "The URL where this list can be accessed.",
-    })
-      .check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^\\/v1\\/accounts", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^\\/v1\\/accounts",
-        }),
-      ),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-).annotate({ title: "AccountList", description: "" });
-export const GetAccountsError = Stripeerror;
-export const PostAccountsInput = Schema.Struct({
-  account_token: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "An [account token](https://docs.stripe.com/api#create_account_token), used to securely provide details to the account.",
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
+      ).annotate({
+        title: "business_profile_specs",
+        description: "Business information about the account.",
       }),
     ),
-  ),
-  bank_account: Schema.optionalKey(
-    Schema.Union([
+    business_type: Schema.optionalKey(
+      Schema.Union([
+        Schema.Literal("company"),
+        Schema.Literal("government_entity"),
+        Schema.Literal("individual"),
+        Schema.Literal("non_profit"),
+      ]).annotate({
+        description:
+          "The business type. Once you create an [Account Link](/api/account_links) or [Account Session](/api/account_sessions), this property can only be updated for accounts where [controller.requirement_collection](/api/accounts/object#account_object-controller-requirement_collection) is `application`, which includes Custom accounts.",
+      }),
+    ),
+    capabilities: Schema.optionalKey(
       Schema.StructWithRest(
         Schema.Struct({
-          account_holder_name: Schema.optionalKey(
-            Schema.String.check(
-              Schema.isMaxCodePoints(5000).annotate({
-                expected: "a string with at most 5000 code points",
-              }),
-            ),
-          ),
-          account_holder_type: Schema.optionalKey(
-            Schema.Literals(["company", "individual"]),
-          ),
-          account_number: Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-          account_type: Schema.optionalKey(
-            Schema.Literals(["checking", "futsu", "savings", "toza"]),
-          ),
-          country: Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-          currency: Schema.optionalKey(
-            Schema.String.annotate({ format: "currency" }),
-          ),
-          documents: Schema.optionalKey(
+          acss_debit_payments: Schema.optionalKey(
             Schema.StructWithRest(
               Schema.Struct({
-                bank_account_ownership_verification: Schema.optionalKey(
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          affirm_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          afterpay_clearpay_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          alma_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          amazon_pay_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          app_distribution: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          au_becs_debit_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          bacs_debit_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          bancontact_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          bank_transfer_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          billie_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          bizum_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          blik_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          blik_recurring_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          boleto_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          card_issuing: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          card_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "protectable_capability_param" }),
+          ),
+          cartes_bancaires_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          cashapp_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          crypto_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          eps_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          fpx_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          gb_bank_transfer_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          giropay_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          grabpay_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          ideal_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          india_international_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          jcb_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          jp_bank_transfer_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          kakao_pay_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          klarna_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          konbini_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          kr_card_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          legacy_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          link_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          mb_way_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          mobilepay_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          multibanco_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          mx_bank_transfer_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          naver_pay_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          nz_bank_account_becs_debit_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          oxxo_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          p24_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          pay_by_bank_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          payco_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          paynow_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          paypay_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          payto_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          pix_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          promptpay_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          revolut_pay_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          samsung_pay_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          satispay_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          scalapay_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          sepa_bank_transfer_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          sepa_debit_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          sequra_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          sofort_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          sunbit_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          swish_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          tax_reporting_us_1099_k: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          tax_reporting_us_1099_misc: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          transfers: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          treasury: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          twint_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          upi_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          us_bank_account_ach_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          us_bank_transfer_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          wero_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          zip_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+        }),
+        [
+          Schema.Record(
+            Schema.String,
+            Schema.Json.annotate({ expected: "JSON value" }),
+          ),
+        ],
+      ).annotate({
+        title: "capabilities_param",
+        description:
+          "Each key of the dictionary represents a capability, and each capability\nmaps to its settings (for example, whether it has been requested or not). Each\ncapability is inactive until you have provided its specific\nrequirements and Stripe has verified them. An account might have some\nof its requested capabilities be active and some be inactive.\n\nRequired when [account.controller.stripe_dashboard.type](/api/accounts/create#create_account-controller-dashboard-type)\nis `none`, which includes Custom accounts.",
+      }),
+    ),
+    company: Schema.optionalKey(
+      Schema.StructWithRest(
+        Schema.Struct({
+          address: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                city: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(100)),
+                ),
+                country: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                line1: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(200)),
+                ),
+                line2: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(200)),
+                ),
+                postal_code: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                state: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "legal_entity_and_kyc_address_specs" }),
+          ),
+          address_kana: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                city: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                country: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                line1: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                line2: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                postal_code: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                state: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                town: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "japan_address_kana_specs" }),
+          ),
+          address_kanji: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                city: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                country: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                line1: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                line2: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                postal_code: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                state: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                town: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "japan_address_kanji_specs" }),
+          ),
+          administrative_address: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                city: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(100)),
+                ),
+                country: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                line1: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(200)),
+                ),
+                line2: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(200)),
+                ),
+                postal_code: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                state: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "address_specs" }),
+          ),
+          directors_provided: Schema.optionalKey(Schema.Boolean),
+          directorship_declaration: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                date: Schema.optionalKey(
+                  Schema.Number.annotate({ format: "unix-time" }).check(
+                    Schema.isInt(),
+                  ),
+                ),
+                ip: Schema.optionalKey(Schema.String),
+                user_agent: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "company_directorship_declaration" }),
+          ),
+          executives_provided: Schema.optionalKey(Schema.Boolean),
+          export_license_id: Schema.optionalKey(
+            Schema.String.check(Schema.isMaxCodePoints(5000)),
+          ),
+          export_purpose_code: Schema.optionalKey(
+            Schema.String.check(Schema.isMaxCodePoints(5000)),
+          ),
+          name: Schema.optionalKey(
+            Schema.String.check(Schema.isMaxCodePoints(200)),
+          ),
+          name_kana: Schema.optionalKey(
+            Schema.String.check(Schema.isMaxCodePoints(200)),
+          ),
+          name_kanji: Schema.optionalKey(
+            Schema.String.check(Schema.isMaxCodePoints(200)),
+          ),
+          owners_provided: Schema.optionalKey(Schema.Boolean),
+          ownership_declaration: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                date: Schema.optionalKey(
+                  Schema.Number.annotate({ format: "unix-time" }).check(
+                    Schema.isInt(),
+                  ),
+                ),
+                ip: Schema.optionalKey(Schema.String),
+                user_agent: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "company_ownership_declaration" }),
+          ),
+          ownership_exemption_reason: Schema.optionalKey(
+            Schema.Union([
+              Schema.Literal(""),
+              Schema.Literal("qualified_entity_exceeds_ownership_threshold"),
+              Schema.Literal("qualifies_as_financial_institution"),
+            ]),
+          ),
+          phone: Schema.optionalKey(
+            Schema.String.check(Schema.isMaxCodePoints(5000)),
+          ),
+          physical_address: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                city: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(100)),
+                ),
+                country: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                line1: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(200)),
+                ),
+                line2: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(200)),
+                ),
+                postal_code: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                state: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "address_specs" }),
+          ),
+          principal_place_of_business: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                city: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(100)),
+                ),
+                country: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                line1: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(200)),
+                ),
+                line2: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(200)),
+                ),
+                postal_code: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                state: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "address_specs" }),
+          ),
+          registration_date: Schema.optionalKey(
+            Schema.Union([
+              Schema.StructWithRest(
+                Schema.Struct({
+                  day: Schema.Number.check(Schema.isInt()),
+                  month: Schema.Number.check(Schema.isInt()),
+                  year: Schema.Number.check(Schema.isInt()),
+                }),
+                [
+                  Schema.Record(
+                    Schema.String,
+                    Schema.Json.annotate({ expected: "JSON value" }),
+                  ),
+                ],
+              ).annotate({ title: "registration_date_specs" }),
+              Schema.Literal(""),
+            ]),
+          ),
+          registration_number: Schema.optionalKey(
+            Schema.String.check(Schema.isMaxCodePoints(5000)),
+          ),
+          representative_declaration: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                date: Schema.optionalKey(
+                  Schema.Number.annotate({ format: "unix-time" }).check(
+                    Schema.isInt(),
+                  ),
+                ),
+                ip: Schema.optionalKey(Schema.String),
+                user_agent: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "company_representative_declaration" }),
+          ),
+          structure: Schema.optionalKey(
+            Schema.Union([
+              Schema.Literal(""),
+              Schema.Literal("free_zone_establishment"),
+              Schema.Literal("free_zone_llc"),
+              Schema.Literal("government_instrumentality"),
+              Schema.Literal("governmental_unit"),
+              Schema.Literal("incorporated_non_profit"),
+              Schema.Literal("incorporated_partnership"),
+              Schema.Literal("limited_liability_partnership"),
+              Schema.Literal("llc"),
+              Schema.Literal("multi_member_llc"),
+              Schema.Literal("private_company"),
+              Schema.Literal("private_corporation"),
+              Schema.Literal("private_partnership"),
+              Schema.Literal("public_company"),
+              Schema.Literal("public_corporation"),
+              Schema.Literal("public_partnership"),
+              Schema.Literal("registered_charity"),
+              Schema.Literal("single_member_llc"),
+              Schema.Literal("sole_establishment"),
+              Schema.Literal("sole_proprietorship"),
+              Schema.Literal("tax_exempt_government_instrumentality"),
+              Schema.Literal("unincorporated_association"),
+              Schema.Literal("unincorporated_non_profit"),
+              Schema.Literal("unincorporated_partnership"),
+            ]),
+          ),
+          tax_id: Schema.optionalKey(
+            Schema.String.check(Schema.isMaxCodePoints(5000)),
+          ),
+          tax_id_registrar: Schema.optionalKey(
+            Schema.String.check(Schema.isMaxCodePoints(5000)),
+          ),
+          vat_id: Schema.optionalKey(
+            Schema.String.check(Schema.isMaxCodePoints(5000)),
+          ),
+          verification: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                document: Schema.optionalKey(
                   Schema.StructWithRest(
                     Schema.Struct({
-                      files: Schema.optionalKey(
-                        Schema.Array(
-                          Schema.String.check(
-                            Schema.isMaxCodePoints(500).annotate({
-                              expected: "a string with at most 500 code points",
-                            }),
-                          ),
-                        ),
+                      back: Schema.optionalKey(
+                        Schema.String.check(Schema.isMaxCodePoints(500)),
+                      ),
+                      front: Schema.optionalKey(
+                        Schema.String.check(Schema.isMaxCodePoints(500)),
                       ),
                     }),
                     [
@@ -2240,7 +1535,7 @@ export const PostAccountsInput = Schema.Struct({
                         Schema.Json.annotate({ expected: "JSON value" }),
                       ),
                     ],
-                  ).annotate({ title: "documents_param" }),
+                  ).annotate({ title: "verification_document_specs" }),
                 ),
               }),
               [
@@ -2249,15 +1544,7 @@ export const PostAccountsInput = Schema.Struct({
                   Schema.Json.annotate({ expected: "JSON value" }),
                 ),
               ],
-            ).annotate({ title: "external_account_documents_param" }),
-          ),
-          object: Schema.optionalKey(Schema.Literal("bank_account")),
-          routing_number: Schema.optionalKey(
-            Schema.String.check(
-              Schema.isMaxCodePoints(5000).annotate({
-                expected: "a string with at most 5000 code points",
-              }),
-            ),
+            ).annotate({ title: "verification_specs" }),
           ),
         }),
         [
@@ -2266,1420 +1553,67 @@ export const PostAccountsInput = Schema.Struct({
             Schema.Json.annotate({ expected: "JSON value" }),
           ),
         ],
-      ).annotate({ title: "external_account_payout_bank_account" }),
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
-        }),
-      ),
-    ]).annotate({
-      description:
-        "Either a token, like the ones returned by [Stripe.js](https://stripe.com/docs/js), or a dictionary containing a user's bank account details.",
-    }),
-  ),
-  business_profile: Schema.optionalKey(
-    Schema.StructWithRest(
-      Schema.Struct({
-        annual_revenue: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              amount: Schema.Int,
-              currency: Schema.String.annotate({ format: "currency" }),
-              fiscal_year_end: Schema.String.check(
-                Schema.isMaxCodePoints(5000).annotate({
-                  expected: "a string with at most 5000 code points",
-                }),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "annual_revenue_specs" }),
-        ),
-        estimated_worker_count: Schema.optionalKey(Schema.Int),
-        mcc: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(4).annotate({
-              expected: "a string with at most 4 code points",
-            }),
+      ).annotate({
+        title: "company_specs",
+        description:
+          "Information about the company or business. This field is available for any `business_type`. Once you create an [Account Link](/api/account_links) or [Account Session](/api/account_sessions), this property can only be updated for accounts where [controller.requirement_collection](/api/accounts/object#account_object-controller-requirement_collection) is `application`, which includes Custom accounts.",
+      }),
+    ),
+    controller: Schema.optionalKey(
+      Schema.StructWithRest(
+        Schema.Struct({
+          fees: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                payer: Schema.optionalKey(
+                  Schema.Union([
+                    Schema.Literal("account"),
+                    Schema.Literal("application"),
+                  ]),
+                ),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "controller_fees_specs" }),
           ),
-        ),
-        minority_owned_business_designation: Schema.optionalKey(
-          Schema.Array(
-            Schema.Literals([
-              "lgbtqi_owned_business",
-              "minority_owned_business",
-              "none_of_these_apply",
-              "prefer_not_to_answer",
-              "women_owned_business",
+          losses: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                payments: Schema.optionalKey(
+                  Schema.Union([
+                    Schema.Literal("application"),
+                    Schema.Literal("stripe"),
+                  ]),
+                ),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "controller_losses_specs" }),
+          ),
+          requirement_collection: Schema.optionalKey(
+            Schema.Union([
+              Schema.Literal("application"),
+              Schema.Literal("stripe"),
             ]),
           ),
-        ),
-        monthly_estimated_revenue: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              amount: Schema.Int,
-              currency: Schema.String.annotate({ format: "currency" }),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "monthly_estimated_revenue_specs" }),
-        ),
-        name: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        product_description: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(40000).annotate({
-              expected: "a string with at most 40000 code points",
-            }),
-          ),
-        ),
-        specified_commercial_transactions_act_url: Schema.optionalKey(
-          Schema.Union([Schema.String, Schema.Literal("")]),
-        ),
-        support_address: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              city: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(100).annotate({
-                    expected: "a string with at most 100 code points",
-                  }),
-                ),
-              ),
-              country: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              line1: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(200).annotate({
-                    expected: "a string with at most 200 code points",
-                  }),
-                ),
-              ),
-              line2: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(200).annotate({
-                    expected: "a string with at most 200 code points",
-                  }),
-                ),
-              ),
-              postal_code: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              state: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "address_specs" }),
-        ),
-        support_email: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(800).annotate({
-              expected: "a string with at most 800 code points",
-            }),
-          ),
-        ),
-        support_phone: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        support_url: Schema.optionalKey(
-          Schema.Union([Schema.String, Schema.Literal("")]),
-        ),
-        url: Schema.optionalKey(Schema.String),
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      title: "business_profile_specs",
-      description: "Business information about the account.",
-    }),
-  ),
-  business_type: Schema.optionalKey(
-    Schema.Literals([
-      "company",
-      "government_entity",
-      "individual",
-      "non_profit",
-    ]).annotate({
-      description:
-        "The business type. Once you create an [Account Link](/api/account_links) or [Account Session](/api/account_sessions), this property can only be updated for accounts where [controller.requirement_collection](/api/accounts/object#account_object-controller-requirement_collection) is `application`, which includes Custom accounts.",
-    }),
-  ),
-  capabilities: Schema.optionalKey(
-    Schema.StructWithRest(
-      Schema.Struct({
-        acss_debit_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        affirm_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        afterpay_clearpay_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        alma_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        amazon_pay_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        app_distribution: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        au_becs_debit_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        bacs_debit_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        bancontact_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        bank_transfer_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        billie_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        bizum_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        blik_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        blik_recurring_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        boleto_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        card_issuing: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        card_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "protectable_capability_param" }),
-        ),
-        cartes_bancaires_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        cashapp_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        crypto_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        eps_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        fpx_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        gb_bank_transfer_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        giropay_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        grabpay_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        ideal_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        india_international_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        jcb_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        jp_bank_transfer_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        kakao_pay_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        klarna_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        konbini_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        kr_card_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        legacy_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        link_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        mb_way_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        mobilepay_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        multibanco_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        mx_bank_transfer_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        naver_pay_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        nz_bank_account_becs_debit_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        oxxo_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        p24_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        pay_by_bank_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        payco_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        paynow_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        paypay_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        payto_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        pix_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        promptpay_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        revolut_pay_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        samsung_pay_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        satispay_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        scalapay_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        sepa_bank_transfer_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        sepa_debit_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        sequra_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        sofort_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        sunbit_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        swish_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        tax_reporting_us_1099_k: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        tax_reporting_us_1099_misc: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        transfers: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        treasury: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        twint_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        upi_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        us_bank_account_ach_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        us_bank_transfer_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        wero_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        zip_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      title: "capabilities_param",
-      description:
-        "Each key of the dictionary represents a capability, and each capability\nmaps to its settings (for example, whether it has been requested or not). Each\ncapability is inactive until you have provided its specific\nrequirements and Stripe has verified them. An account might have some\nof its requested capabilities be active and some be inactive.\n\nRequired when [account.controller.stripe_dashboard.type](/api/accounts/create#create_account-controller-dashboard-type)\nis `none`, which includes Custom accounts.",
-    }),
-  ),
-  company: Schema.optionalKey(
-    Schema.StructWithRest(
-      Schema.Struct({
-        address: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              city: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(100).annotate({
-                    expected: "a string with at most 100 code points",
-                  }),
-                ),
-              ),
-              country: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              line1: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(200).annotate({
-                    expected: "a string with at most 200 code points",
-                  }),
-                ),
-              ),
-              line2: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(200).annotate({
-                    expected: "a string with at most 200 code points",
-                  }),
-                ),
-              ),
-              postal_code: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              state: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "legal_entity_and_kyc_address_specs" }),
-        ),
-        address_kana: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              city: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              country: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              line1: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              line2: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              postal_code: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              state: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              town: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "japan_address_kana_specs" }),
-        ),
-        address_kanji: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              city: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              country: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              line1: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              line2: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              postal_code: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              state: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              town: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "japan_address_kanji_specs" }),
-        ),
-        administrative_address: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              city: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(100).annotate({
-                    expected: "a string with at most 100 code points",
-                  }),
-                ),
-              ),
-              country: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              line1: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(200).annotate({
-                    expected: "a string with at most 200 code points",
-                  }),
-                ),
-              ),
-              line2: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(200).annotate({
-                    expected: "a string with at most 200 code points",
-                  }),
-                ),
-              ),
-              postal_code: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              state: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "address_specs" }),
-        ),
-        directors_provided: Schema.optionalKey(Schema.Boolean),
-        directorship_declaration: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              date: Schema.optionalKey(
-                Schema.Number.annotate({ format: "unix-time" }).check(
-                  Schema.isInt().annotate({ expected: "an integer" }),
-                ),
-              ),
-              ip: Schema.optionalKey(Schema.String),
-              user_agent: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "company_directorship_declaration" }),
-        ),
-        executives_provided: Schema.optionalKey(Schema.Boolean),
-        export_license_id: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        export_purpose_code: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        name: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(200).annotate({
-              expected: "a string with at most 200 code points",
-            }),
-          ),
-        ),
-        name_kana: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(200).annotate({
-              expected: "a string with at most 200 code points",
-            }),
-          ),
-        ),
-        name_kanji: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(200).annotate({
-              expected: "a string with at most 200 code points",
-            }),
-          ),
-        ),
-        owners_provided: Schema.optionalKey(Schema.Boolean),
-        ownership_declaration: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              date: Schema.optionalKey(
-                Schema.Number.annotate({ format: "unix-time" }).check(
-                  Schema.isInt().annotate({ expected: "an integer" }),
-                ),
-              ),
-              ip: Schema.optionalKey(Schema.String),
-              user_agent: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "company_ownership_declaration" }),
-        ),
-        ownership_exemption_reason: Schema.optionalKey(
-          Schema.Literals([
-            "",
-            "qualified_entity_exceeds_ownership_threshold",
-            "qualifies_as_financial_institution",
-          ]),
-        ),
-        phone: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        physical_address: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              city: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(100).annotate({
-                    expected: "a string with at most 100 code points",
-                  }),
-                ),
-              ),
-              country: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              line1: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(200).annotate({
-                    expected: "a string with at most 200 code points",
-                  }),
-                ),
-              ),
-              line2: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(200).annotate({
-                    expected: "a string with at most 200 code points",
-                  }),
-                ),
-              ),
-              postal_code: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              state: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "address_specs" }),
-        ),
-        principal_place_of_business: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              city: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(100).annotate({
-                    expected: "a string with at most 100 code points",
-                  }),
-                ),
-              ),
-              country: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              line1: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(200).annotate({
-                    expected: "a string with at most 200 code points",
-                  }),
-                ),
-              ),
-              line2: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(200).annotate({
-                    expected: "a string with at most 200 code points",
-                  }),
-                ),
-              ),
-              postal_code: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              state: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "address_specs" }),
-        ),
-        registration_date: Schema.optionalKey(
-          Schema.Union([
+          stripe_dashboard: Schema.optionalKey(
             Schema.StructWithRest(
               Schema.Struct({
-                day: Schema.Int,
-                month: Schema.Int,
-                year: Schema.Int,
+                type: Schema.optionalKey(
+                  Schema.Union([
+                    Schema.Literal("express"),
+                    Schema.Literal("full"),
+                    Schema.Literal("none"),
+                  ]),
+                ),
               }),
               [
                 Schema.Record(
@@ -3687,4104 +1621,3419 @@ export const PostAccountsInput = Schema.Struct({
                   Schema.Json.annotate({ expected: "JSON value" }),
                 ),
               ],
-            ).annotate({ title: "registration_date_specs" }),
-            Schema.Literal(""),
-          ]),
-        ),
-        registration_number: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
+            ).annotate({ title: "controller_dashboard_specs" }),
           ),
-        ),
-        representative_declaration: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              date: Schema.optionalKey(
-                Schema.Number.annotate({ format: "unix-time" }).check(
-                  Schema.isInt().annotate({ expected: "an integer" }),
-                ),
-              ),
-              ip: Schema.optionalKey(Schema.String),
-              user_agent: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "company_representative_declaration" }),
-        ),
-        structure: Schema.optionalKey(
-          Schema.Literals([
-            "",
-            "free_zone_establishment",
-            "free_zone_llc",
-            "government_instrumentality",
-            "governmental_unit",
-            "incorporated_non_profit",
-            "incorporated_partnership",
-            "limited_liability_partnership",
-            "llc",
-            "multi_member_llc",
-            "private_company",
-            "private_corporation",
-            "private_partnership",
-            "public_company",
-            "public_corporation",
-            "public_partnership",
-            "registered_charity",
-            "single_member_llc",
-            "sole_establishment",
-            "sole_proprietorship",
-            "tax_exempt_government_instrumentality",
-            "unincorporated_association",
-            "unincorporated_non_profit",
-            "unincorporated_partnership",
-          ]),
-        ),
-        tax_id: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        tax_id_registrar: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        vat_id: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        verification: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              document: Schema.optionalKey(
-                Schema.StructWithRest(
-                  Schema.Struct({
-                    back: Schema.optionalKey(
-                      Schema.String.check(
-                        Schema.isMaxCodePoints(500).annotate({
-                          expected: "a string with at most 500 code points",
-                        }),
-                      ),
-                    ),
-                    front: Schema.optionalKey(
-                      Schema.String.check(
-                        Schema.isMaxCodePoints(500).annotate({
-                          expected: "a string with at most 500 code points",
-                        }),
-                      ),
-                    ),
-                  }),
-                  [
-                    Schema.Record(
-                      Schema.String,
-                      Schema.Json.annotate({ expected: "JSON value" }),
-                    ),
-                  ],
-                ).annotate({ title: "verification_document_specs" }),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "verification_specs" }),
-        ),
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      title: "company_specs",
-      description:
-        "Information about the company or business. This field is available for any `business_type`. Once you create an [Account Link](/api/account_links) or [Account Session](/api/account_sessions), this property can only be updated for accounts where [controller.requirement_collection](/api/accounts/object#account_object-controller-requirement_collection) is `application`, which includes Custom accounts.",
-    }),
-  ),
-  controller: Schema.optionalKey(
-    Schema.StructWithRest(
-      Schema.Struct({
-        fees: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              payer: Schema.optionalKey(
-                Schema.Literals(["account", "application"]),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "controller_fees_specs" }),
-        ),
-        losses: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              payments: Schema.optionalKey(
-                Schema.Literals(["application", "stripe"]),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "controller_losses_specs" }),
-        ),
-        requirement_collection: Schema.optionalKey(
-          Schema.Literals(["application", "stripe"]),
-        ),
-        stripe_dashboard: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              type: Schema.optionalKey(
-                Schema.Literals(["express", "full", "none"]),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "controller_dashboard_specs" }),
-        ),
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      title: "controller_specs",
-      description:
-        "Configures the account's Dashboard access, loss liability, requirements collection, and Stripe fee responsibility.",
-    }),
-  ),
-  country: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "The country in which the account holder resides, or in which the business is legally established. This should be an ISO 3166-1 alpha-2 country code. For example, if you are in the United States and the business for which you're creating an account is legally represented in Canada, you would use `CA` as the country for the account being created. Available countries include [Stripe's global markets](https://stripe.com/global) as well as countries where [cross-border payouts](https://stripe.com/docs/connect/cross-border-payouts) are supported.",
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  default_currency: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "Three-letter ISO currency code representing the default currency for the account. This must be a currency that [Stripe supports in the account's country](https://docs.stripe.com/payouts).",
-      format: "currency",
-    }),
-  ),
-  documents: Schema.optionalKey(
-    Schema.StructWithRest(
-      Schema.Struct({
-        bank_account_ownership_verification: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              files: Schema.optionalKey(
-                Schema.Array(
-                  Schema.String.check(
-                    Schema.isMaxCodePoints(500).annotate({
-                      expected: "a string with at most 500 code points",
-                    }),
-                  ),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "documents_param" }),
-        ),
-        company_license: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              files: Schema.optionalKey(
-                Schema.Array(
-                  Schema.String.check(
-                    Schema.isMaxCodePoints(500).annotate({
-                      expected: "a string with at most 500 code points",
-                    }),
-                  ),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "documents_param" }),
-        ),
-        company_memorandum_of_association: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              files: Schema.optionalKey(
-                Schema.Array(
-                  Schema.String.check(
-                    Schema.isMaxCodePoints(500).annotate({
-                      expected: "a string with at most 500 code points",
-                    }),
-                  ),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "documents_param" }),
-        ),
-        company_ministerial_decree: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              files: Schema.optionalKey(
-                Schema.Array(
-                  Schema.String.check(
-                    Schema.isMaxCodePoints(500).annotate({
-                      expected: "a string with at most 500 code points",
-                    }),
-                  ),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "documents_param" }),
-        ),
-        company_registration_verification: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              files: Schema.optionalKey(
-                Schema.Array(
-                  Schema.String.check(
-                    Schema.isMaxCodePoints(500).annotate({
-                      expected: "a string with at most 500 code points",
-                    }),
-                  ),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "documents_param" }),
-        ),
-        company_tax_id_verification: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              files: Schema.optionalKey(
-                Schema.Array(
-                  Schema.String.check(
-                    Schema.isMaxCodePoints(500).annotate({
-                      expected: "a string with at most 500 code points",
-                    }),
-                  ),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "documents_param" }),
-        ),
-        proof_of_address: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              files: Schema.optionalKey(
-                Schema.Array(
-                  Schema.String.check(
-                    Schema.isMaxCodePoints(500).annotate({
-                      expected: "a string with at most 500 code points",
-                    }),
-                  ),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "documents_param" }),
-        ),
-        proof_of_business_presence: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              files: Schema.optionalKey(
-                Schema.Array(
-                  Schema.String.check(
-                    Schema.isMaxCodePoints(500).annotate({
-                      expected: "a string with at most 500 code points",
-                    }),
-                  ),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "documents_param" }),
-        ),
-        proof_of_ultimate_beneficial_ownership: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              files: Schema.optionalKey(
-                Schema.Array(
-                  Schema.String.check(
-                    Schema.isMaxCodePoints(500).annotate({
-                      expected: "a string with at most 500 code points",
-                    }),
-                  ),
-                ),
-              ),
-              signer: Schema.optionalKey(
-                Schema.StructWithRest(
-                  Schema.Struct({
-                    person: Schema.optionalKey(
-                      Schema.String.check(
-                        Schema.isMaxCodePoints(5000).annotate({
-                          expected: "a string with at most 5000 code points",
-                        }),
-                      ),
-                    ),
-                  }),
-                  [
-                    Schema.Record(
-                      Schema.String,
-                      Schema.Json.annotate({ expected: "JSON value" }),
-                    ),
-                  ],
-                ).annotate({ title: "signer_name_param" }),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "signer_param" }),
-        ),
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      title: "documents_specs",
-      description:
-        "Documents that may be submitted to satisfy various informational requests.",
-    }),
-  ),
-  email: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "The email address of the account holder. This is only to make the account easier to identify to you. If [controller.requirement_collection](/api/accounts/object#account_object-controller-requirement_collection) is `application`, which includes Custom accounts, Stripe doesn't email the account without your consent.",
-    }).check(
-      Schema.isMaxCodePoints(800).annotate({
-        expected: "a string with at most 800 code points",
-      }),
-    ),
-  ),
-  expand: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
         }),
-      ),
-    ).annotate({
-      description: "Specifies which fields in the response should be expanded.",
-    }),
-  ),
-  external_account: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "A card or bank account to attach to the account for receiving [payouts](/connect/bank-debit-card-payouts) (you won’t be able to use it for top-ups). You can provide either a token, like the ones returned by [Stripe.js](/js), or a dictionary, as documented in the `external_account` parameter for [bank account](/api#account_create_bank_account) creation. <br><br>By default, providing an external account sets it as the new default external account for its currency, and deletes the old default if one exists. To add additional external accounts without replacing the existing default for the currency, use the [bank account](/api#account_create_bank_account) or [card creation](/api#account_create_card) APIs. After you create an [Account Link](/api/account_links) or [Account Session](/api/account_sessions), this property can only be updated for accounts where [controller.requirement_collection](/api/accounts/object#account_object-controller-requirement_collection) is `application`, which includes Custom accounts.",
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
+        [
+          Schema.Record(
+            Schema.String,
+            Schema.Json.annotate({ expected: "JSON value" }),
+          ),
+        ],
+      ).annotate({
+        title: "controller_specs",
+        description:
+          "Configures the account's Dashboard access, loss liability, requirements collection, and Stripe fee responsibility.",
       }),
     ),
-  ),
-  groups: Schema.optionalKey(
-    Schema.StructWithRest(
-      Schema.Struct({
-        payments_pricing: Schema.optionalKey(
-          Schema.Union([
-            Schema.String.check(
-              Schema.isMaxCodePoints(5000).annotate({
-                expected: "a string with at most 5000 code points",
-              }),
-            ),
-            Schema.Literal(""),
-          ]),
-        ),
+    country: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          "The country in which the account holder resides, or in which the business is legally established. This should be an ISO 3166-1 alpha-2 country code. For example, if you are in the United States and the business for which you're creating an account is legally represented in Canada, you would use `CA` as the country for the account being created. Available countries include [Stripe's global markets](https://stripe.com/global) as well as countries where [cross-border payouts](https://stripe.com/docs/connect/cross-border-payouts) are supported.",
+      }).check(Schema.isMaxCodePoints(5000)),
+    ),
+    default_currency: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          "Three-letter ISO currency code representing the default currency for the account. This must be a currency that [Stripe supports in the account's country](https://docs.stripe.com/payouts).",
+        format: "currency",
       }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      title: "account_groups_specs",
-      description:
-        "A hash of account group type to tokens. These are account groups this account should be added to.",
-    }),
-  ),
-  individual: Schema.optionalKey(
-    Schema.StructWithRest(
-      Schema.Struct({
-        address: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              city: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(100).annotate({
-                    expected: "a string with at most 100 code points",
-                  }),
-                ),
-              ),
-              country: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              line1: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(200).annotate({
-                    expected: "a string with at most 200 code points",
-                  }),
-                ),
-              ),
-              line2: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(200).annotate({
-                    expected: "a string with at most 200 code points",
-                  }),
-                ),
-              ),
-              postal_code: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              state: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "address_specs" }),
-        ),
-        address_kana: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              city: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              country: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              line1: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              line2: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              postal_code: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              state: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              town: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "japan_address_kana_specs" }),
-        ),
-        address_kanji: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              city: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              country: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              line1: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              line2: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              postal_code: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              state: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              town: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "japan_address_kanji_specs" }),
-        ),
-        dob: Schema.optionalKey(
-          Schema.Union([
+    ),
+    documents: Schema.optionalKey(
+      Schema.StructWithRest(
+        Schema.Struct({
+          bank_account_ownership_verification: Schema.optionalKey(
             Schema.StructWithRest(
               Schema.Struct({
-                day: Schema.Int,
-                month: Schema.Int,
-                year: Schema.Int,
-              }),
-              [
-                Schema.Record(
-                  Schema.String,
-                  Schema.Json.annotate({ expected: "JSON value" }),
-                ),
-              ],
-            ).annotate({ title: "date_of_birth_specs" }),
-            Schema.Literal(""),
-          ]),
-        ),
-        email: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(800).annotate({
-              expected: "a string with at most 800 code points",
-            }),
-          ),
-        ),
-        first_name: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(100).annotate({
-              expected: "a string with at most 100 code points",
-            }),
-          ),
-        ),
-        first_name_kana: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        first_name_kanji: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        full_name_aliases: Schema.optionalKey(
-          Schema.Union([
-            Schema.Array(
-              Schema.String.check(
-                Schema.isMaxCodePoints(300).annotate({
-                  expected: "a string with at most 300 code points",
-                }),
-              ),
-            ),
-            Schema.Literal(""),
-          ]),
-        ),
-        gender: Schema.optionalKey(Schema.String),
-        id_number: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        id_number_secondary: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        last_name: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(100).annotate({
-              expected: "a string with at most 100 code points",
-            }),
-          ),
-        ),
-        last_name_kana: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        last_name_kanji: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        maiden_name: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        metadata: Schema.optionalKey(
-          Schema.Union([
-            Schema.Record(Schema.String, Schema.String),
-            Schema.Literal(""),
-          ]),
-        ),
-        phone: Schema.optionalKey(Schema.String),
-        political_exposure: Schema.optionalKey(
-          Schema.Literals(["existing", "none"]),
-        ),
-        registered_address: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              city: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(100).annotate({
-                    expected: "a string with at most 100 code points",
-                  }),
-                ),
-              ),
-              country: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              line1: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(200).annotate({
-                    expected: "a string with at most 200 code points",
-                  }),
-                ),
-              ),
-              line2: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(200).annotate({
-                    expected: "a string with at most 200 code points",
-                  }),
-                ),
-              ),
-              postal_code: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              state: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "address_specs" }),
-        ),
-        relationship: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              director: Schema.optionalKey(Schema.Boolean),
-              executive: Schema.optionalKey(Schema.Boolean),
-              owner: Schema.optionalKey(Schema.Boolean),
-              percent_ownership: Schema.optionalKey(
-                Schema.Union([Schema.Finite, Schema.Literal("")]),
-              ),
-              title: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "individual_relationship_specs" }),
-        ),
-        ssn_last_4: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        verification: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              additional_document: Schema.optionalKey(
-                Schema.StructWithRest(
-                  Schema.Struct({
-                    back: Schema.optionalKey(
-                      Schema.String.check(
-                        Schema.isMaxCodePoints(500).annotate({
-                          expected: "a string with at most 500 code points",
-                        }),
-                      ),
-                    ),
-                    front: Schema.optionalKey(
-                      Schema.String.check(
-                        Schema.isMaxCodePoints(500).annotate({
-                          expected: "a string with at most 500 code points",
-                        }),
-                      ),
-                    ),
-                  }),
-                  [
-                    Schema.Record(
-                      Schema.String,
-                      Schema.Json.annotate({ expected: "JSON value" }),
-                    ),
-                  ],
-                ).annotate({ title: "person_verification_document_specs" }),
-              ),
-              document: Schema.optionalKey(
-                Schema.StructWithRest(
-                  Schema.Struct({
-                    back: Schema.optionalKey(
-                      Schema.String.check(
-                        Schema.isMaxCodePoints(500).annotate({
-                          expected: "a string with at most 500 code points",
-                        }),
-                      ),
-                    ),
-                    front: Schema.optionalKey(
-                      Schema.String.check(
-                        Schema.isMaxCodePoints(500).annotate({
-                          expected: "a string with at most 500 code points",
-                        }),
-                      ),
-                    ),
-                  }),
-                  [
-                    Schema.Record(
-                      Schema.String,
-                      Schema.Json.annotate({ expected: "JSON value" }),
-                    ),
-                  ],
-                ).annotate({ title: "person_verification_document_specs" }),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "person_verification_specs" }),
-        ),
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      title: "individual_specs",
-      description:
-        "Information about the person represented by the account. This field is null unless `business_type` is set to `individual`. Once you create an [Account Link](/api/account_links) or [Account Session](/api/account_sessions), this property can only be updated for accounts where [controller.requirement_collection](/api/accounts/object#account_object-controller-requirement_collection) is `application`, which includes Custom accounts.",
-    }),
-  ),
-  metadata: Schema.optionalKey(
-    Schema.Union([
-      Schema.Record(Schema.String, Schema.String),
-      Schema.Literal(""),
-    ]).annotate({
-      description:
-        "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
-    }),
-  ),
-  settings: Schema.optionalKey(
-    Schema.StructWithRest(
-      Schema.Struct({
-        bacs_debit_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ display_name: Schema.optionalKey(Schema.String) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "bacs_debit_payments_specs" }),
-        ),
-        branding: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              icon: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              logo: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              primary_color: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              secondary_color: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "branding_settings_specs" }),
-        ),
-        card_issuing: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              tos_acceptance: Schema.optionalKey(
-                Schema.StructWithRest(
-                  Schema.Struct({
-                    date: Schema.optionalKey(
-                      Schema.Number.annotate({ format: "unix-time" }).check(
-                        Schema.isInt().annotate({ expected: "an integer" }),
-                      ),
-                    ),
-                    ip: Schema.optionalKey(Schema.String),
-                    user_agent: Schema.optionalKey(
-                      Schema.Union([
-                        Schema.String.check(
-                          Schema.isMaxCodePoints(5000).annotate({
-                            expected: "a string with at most 5000 code points",
-                          }),
-                        ),
-                        Schema.Literal(""),
-                      ]),
-                    ),
-                  }),
-                  [
-                    Schema.Record(
-                      Schema.String,
-                      Schema.Json.annotate({ expected: "JSON value" }),
-                    ),
-                  ],
-                ).annotate({ title: "settings_terms_of_service_specs" }),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "card_issuing_settings_specs" }),
-        ),
-        card_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              decline_on: Schema.optionalKey(
-                Schema.StructWithRest(
-                  Schema.Struct({
-                    avs_failure: Schema.optionalKey(Schema.Boolean),
-                    cvc_failure: Schema.optionalKey(Schema.Boolean),
-                  }),
-                  [
-                    Schema.Record(
-                      Schema.String,
-                      Schema.Json.annotate({ expected: "JSON value" }),
-                    ),
-                  ],
-                ).annotate({ title: "decline_charge_on_specs" }),
-              ),
-              statement_descriptor_prefix: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(10).annotate({
-                    expected: "a string with at most 10 code points",
-                  }),
-                ),
-              ),
-              statement_descriptor_prefix_kana: Schema.optionalKey(
-                Schema.Union([
-                  Schema.String.check(
-                    Schema.isMaxCodePoints(10).annotate({
-                      expected: "a string with at most 10 code points",
-                    }),
-                  ),
-                  Schema.Literal(""),
-                ]),
-              ),
-              statement_descriptor_prefix_kanji: Schema.optionalKey(
-                Schema.Union([
-                  Schema.String.check(
-                    Schema.isMaxCodePoints(10).annotate({
-                      expected: "a string with at most 10 code points",
-                    }),
-                  ),
-                  Schema.Literal(""),
-                ]),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "card_payments_settings_specs" }),
-        ),
-        invoices: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              hosted_payment_method_save: Schema.optionalKey(
-                Schema.Literals(["always", "never", "offer"]),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "invoices_settings_specs_create" }),
-        ),
-        payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              statement_descriptor: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(22).annotate({
-                    expected: "a string with at most 22 code points",
-                  }),
-                ),
-              ),
-              statement_descriptor_kana: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(22).annotate({
-                    expected: "a string with at most 22 code points",
-                  }),
-                ),
-              ),
-              statement_descriptor_kanji: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(22).annotate({
-                    expected: "a string with at most 22 code points",
-                  }),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "payments_settings_specs" }),
-        ),
-        payouts: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              debit_negative_balances: Schema.optionalKey(Schema.Boolean),
-              schedule: Schema.optionalKey(
-                Schema.StructWithRest(
-                  Schema.Struct({
-                    delay_days: Schema.optionalKey(
-                      Schema.Union([Schema.Literal("minimum"), Schema.Int]),
-                    ),
-                    interval: Schema.optionalKey(
-                      Schema.Literals(["daily", "manual", "monthly", "weekly"]),
-                    ),
-                    monthly_anchor: Schema.optionalKey(Schema.Int),
-                    monthly_payout_days: Schema.optionalKey(
-                      Schema.Array(Schema.Int),
-                    ),
-                    weekly_anchor: Schema.optionalKey(
-                      Schema.Literals([
-                        "friday",
-                        "monday",
-                        "saturday",
-                        "sunday",
-                        "thursday",
-                        "tuesday",
-                        "wednesday",
-                      ]),
-                    ),
-                    weekly_payout_days: Schema.optionalKey(
-                      Schema.Array(
-                        Schema.Literals([
-                          "friday",
-                          "monday",
-                          "thursday",
-                          "tuesday",
-                          "wednesday",
-                        ]),
-                      ),
-                    ),
-                  }),
-                  [
-                    Schema.Record(
-                      Schema.String,
-                      Schema.Json.annotate({ expected: "JSON value" }),
-                    ),
-                  ],
-                ).annotate({ title: "transfer_schedule_specs" }),
-              ),
-              statement_descriptor: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(22).annotate({
-                    expected: "a string with at most 22 code points",
-                  }),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "payout_settings_specs" }),
-        ),
-        paypay_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              additional_files: Schema.optionalKey(
-                Schema.Array(
-                  Schema.String.check(
-                    Schema.isMaxCodePoints(5000).annotate({
-                      expected: "a string with at most 5000 code points",
-                    }),
-                  ),
-                ),
-              ),
-              goods_type: Schema.optionalKey(
-                Schema.Literals(["digital_content", "other"]),
-              ),
-              site: Schema.optionalKey(
-                Schema.StructWithRest(
-                  Schema.Struct({
-                    accessible: Schema.optionalKey(
-                      Schema.Record(
-                        Schema.String,
-                        Schema.Json.annotate({ expected: "JSON value" }),
-                      ).annotate({ title: "paypay_site_accessible_specs" }),
-                    ),
-                    in_development: Schema.optionalKey(
-                      Schema.StructWithRest(
-                        Schema.Struct({
-                          password: Schema.String.check(
-                            Schema.isMaxCodePoints(5000).annotate({
-                              expected:
-                                "a string with at most 5000 code points",
-                            }),
-                          ),
-                          username: Schema.optionalKey(
-                            Schema.String.check(
-                              Schema.isMaxCodePoints(5000).annotate({
-                                expected:
-                                  "a string with at most 5000 code points",
-                              }),
-                            ),
-                          ),
-                        }),
-                        [
-                          Schema.Record(
-                            Schema.String,
-                            Schema.Json.annotate({ expected: "JSON value" }),
-                          ),
-                        ],
-                      ).annotate({ title: "paypay_site_in_development_specs" }),
-                    ),
-                    restricted: Schema.optionalKey(
-                      Schema.StructWithRest(
-                        Schema.Struct({
-                          payment_flow_file: Schema.optionalKey(
-                            Schema.String.check(
-                              Schema.isMaxCodePoints(5000).annotate({
-                                expected:
-                                  "a string with at most 5000 code points",
-                              }),
-                            ),
-                          ),
-                        }),
-                        [
-                          Schema.Record(
-                            Schema.String,
-                            Schema.Json.annotate({ expected: "JSON value" }),
-                          ),
-                        ],
-                      ).annotate({ title: "paypay_site_restricted_specs" }),
-                    ),
-                    type: Schema.optionalKey(
-                      Schema.Literals([
-                        "accessible",
-                        "in_development",
-                        "restricted",
-                      ]),
-                    ),
-                  }),
-                  [
-                    Schema.Record(
-                      Schema.String,
-                      Schema.Json.annotate({ expected: "JSON value" }),
-                    ),
-                  ],
-                ).annotate({ title: "paypay_site_specs" }),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "paypay_payments_settings_specs" }),
-        ),
-        sepa_debit_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ creditor_id: Schema.optionalKey(Schema.String) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "sepa_debit_payments_specs" }),
-        ),
-        treasury: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              tos_acceptance: Schema.optionalKey(
-                Schema.StructWithRest(
-                  Schema.Struct({
-                    date: Schema.optionalKey(
-                      Schema.Number.annotate({ format: "unix-time" }).check(
-                        Schema.isInt().annotate({ expected: "an integer" }),
-                      ),
-                    ),
-                    ip: Schema.optionalKey(Schema.String),
-                    user_agent: Schema.optionalKey(
-                      Schema.Union([
-                        Schema.String.check(
-                          Schema.isMaxCodePoints(5000).annotate({
-                            expected: "a string with at most 5000 code points",
-                          }),
-                        ),
-                        Schema.Literal(""),
-                      ]),
-                    ),
-                  }),
-                  [
-                    Schema.Record(
-                      Schema.String,
-                      Schema.Json.annotate({ expected: "JSON value" }),
-                    ),
-                  ],
-                ).annotate({ title: "settings_terms_of_service_specs" }),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "treasury_settings_specs" }),
-        ),
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      title: "settings_specs",
-      description:
-        "Options for customizing how the account functions within Stripe.",
-    }),
-  ),
-  tos_acceptance: Schema.optionalKey(
-    Schema.StructWithRest(
-      Schema.Struct({
-        date: Schema.optionalKey(
-          Schema.Number.annotate({ format: "unix-time" }).check(
-            Schema.isInt().annotate({ expected: "an integer" }),
-          ),
-        ),
-        ip: Schema.optionalKey(Schema.String),
-        service_agreement: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        user_agent: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      title: "tos_acceptance_specs",
-      description:
-        "Details on the account's acceptance of the [Stripe Services Agreement](/connect/updating-accounts#tos-acceptance). This property can only be updated for accounts where [controller.requirement_collection](/api/accounts/object#account_object-controller-requirement_collection) is `application`, which includes Custom accounts. This property defaults to a `full` service agreement when empty.",
-    }),
-  ),
-  type: Schema.optionalKey(
-    Schema.Literals(["custom", "express", "standard"]).annotate({
-      description:
-        "The `type` parameter is deprecated. Use [`controller`](/api/accounts/create#create_account-controller) instead to configure dashboard access, fee payer, loss liability, and requirement collection.",
-    }),
-  ),
-});
-export const PostAccountsOutput = Stripeaccount;
-export const PostAccountsError = Stripeerror;
-export const GetAccountsAccountInput = Schema.Struct({
-  account: Schema.String.check(
-    Schema.isMaxCodePoints(5000).annotate({
-      expected: "a string with at most 5000 code points",
-    }),
-  ),
-  expand: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
-        }),
-      ),
-    ),
-  ),
-});
-export const GetAccountsAccountOutput = Stripeaccount;
-export const GetAccountsAccountError = Stripeerror;
-export const PostAccountsAccountInput = Schema.Struct({
-  account_token: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "An [account token](https://docs.stripe.com/api#create_account_token), used to securely provide details to the account.",
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  business_profile: Schema.optionalKey(
-    Schema.StructWithRest(
-      Schema.Struct({
-        annual_revenue: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              amount: Schema.Int,
-              currency: Schema.String.annotate({ format: "currency" }),
-              fiscal_year_end: Schema.String.check(
-                Schema.isMaxCodePoints(5000).annotate({
-                  expected: "a string with at most 5000 code points",
-                }),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "annual_revenue_specs" }),
-        ),
-        estimated_worker_count: Schema.optionalKey(Schema.Int),
-        mcc: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(4).annotate({
-              expected: "a string with at most 4 code points",
-            }),
-          ),
-        ),
-        minority_owned_business_designation: Schema.optionalKey(
-          Schema.Array(
-            Schema.Literals([
-              "lgbtqi_owned_business",
-              "minority_owned_business",
-              "none_of_these_apply",
-              "prefer_not_to_answer",
-              "women_owned_business",
-            ]),
-          ),
-        ),
-        monthly_estimated_revenue: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              amount: Schema.Int,
-              currency: Schema.String.annotate({ format: "currency" }),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "monthly_estimated_revenue_specs" }),
-        ),
-        name: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        product_description: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(40000).annotate({
-              expected: "a string with at most 40000 code points",
-            }),
-          ),
-        ),
-        specified_commercial_transactions_act_url: Schema.optionalKey(
-          Schema.Union([Schema.String, Schema.Literal("")]),
-        ),
-        support_address: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              city: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(100).annotate({
-                    expected: "a string with at most 100 code points",
-                  }),
-                ),
-              ),
-              country: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              line1: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(200).annotate({
-                    expected: "a string with at most 200 code points",
-                  }),
-                ),
-              ),
-              line2: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(200).annotate({
-                    expected: "a string with at most 200 code points",
-                  }),
-                ),
-              ),
-              postal_code: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              state: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "address_specs" }),
-        ),
-        support_email: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(800).annotate({
-              expected: "a string with at most 800 code points",
-            }),
-          ),
-        ),
-        support_phone: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        support_url: Schema.optionalKey(
-          Schema.Union([Schema.String, Schema.Literal("")]),
-        ),
-        url: Schema.optionalKey(Schema.String),
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      title: "business_profile_update_specs",
-      description: "Business information about the account.",
-    }),
-  ),
-  business_type: Schema.optionalKey(
-    Schema.Literals([
-      "company",
-      "government_entity",
-      "individual",
-      "non_profit",
-    ]).annotate({
-      description:
-        "The business type. Once you create an [Account Link](/api/account_links) or [Account Session](/api/account_sessions), this property can only be updated for accounts where [controller.requirement_collection](/api/accounts/object#account_object-controller-requirement_collection) is `application`, which includes Custom accounts.",
-    }),
-  ),
-  capabilities: Schema.optionalKey(
-    Schema.StructWithRest(
-      Schema.Struct({
-        acss_debit_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        affirm_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        afterpay_clearpay_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        alma_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        amazon_pay_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        app_distribution: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        au_becs_debit_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        bacs_debit_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        bancontact_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        bank_transfer_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        billie_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        bizum_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        blik_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        blik_recurring_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        boleto_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        card_issuing: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        card_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "protectable_capability_param" }),
-        ),
-        cartes_bancaires_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        cashapp_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        crypto_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        eps_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        fpx_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        gb_bank_transfer_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        giropay_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        grabpay_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        ideal_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        india_international_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        jcb_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        jp_bank_transfer_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        kakao_pay_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        klarna_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        konbini_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        kr_card_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        legacy_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        link_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        mb_way_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        mobilepay_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        multibanco_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        mx_bank_transfer_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        naver_pay_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        nz_bank_account_becs_debit_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        oxxo_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        p24_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        pay_by_bank_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        payco_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        paynow_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        paypay_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        payto_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        pix_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        promptpay_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        revolut_pay_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        samsung_pay_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        satispay_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        scalapay_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        sepa_bank_transfer_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        sepa_debit_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        sequra_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        sofort_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        sunbit_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        swish_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        tax_reporting_us_1099_k: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        tax_reporting_us_1099_misc: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        transfers: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        treasury: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        twint_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        upi_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        us_bank_account_ach_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        us_bank_transfer_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        wero_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-        zip_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "capability_param" }),
-        ),
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      title: "capabilities_param",
-      description:
-        "Each key of the dictionary represents a capability, and each capability\nmaps to its settings (for example, whether it has been requested or not). Each\ncapability is inactive until you have provided its specific\nrequirements and Stripe has verified them. An account might have some\nof its requested capabilities be active and some be inactive.\n\nRequired when [account.controller.stripe_dashboard.type](/api/accounts/create#create_account-controller-dashboard-type)\nis `none`, which includes Custom accounts.",
-    }),
-  ),
-  company: Schema.optionalKey(
-    Schema.StructWithRest(
-      Schema.Struct({
-        address: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              city: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(100).annotate({
-                    expected: "a string with at most 100 code points",
-                  }),
-                ),
-              ),
-              country: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              line1: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(200).annotate({
-                    expected: "a string with at most 200 code points",
-                  }),
-                ),
-              ),
-              line2: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(200).annotate({
-                    expected: "a string with at most 200 code points",
-                  }),
-                ),
-              ),
-              postal_code: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              state: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "legal_entity_and_kyc_address_specs" }),
-        ),
-        address_kana: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              city: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              country: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              line1: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              line2: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              postal_code: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              state: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              town: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "japan_address_kana_specs" }),
-        ),
-        address_kanji: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              city: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              country: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              line1: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              line2: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              postal_code: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              state: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              town: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "japan_address_kanji_specs" }),
-        ),
-        administrative_address: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              city: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(100).annotate({
-                    expected: "a string with at most 100 code points",
-                  }),
-                ),
-              ),
-              country: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              line1: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(200).annotate({
-                    expected: "a string with at most 200 code points",
-                  }),
-                ),
-              ),
-              line2: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(200).annotate({
-                    expected: "a string with at most 200 code points",
-                  }),
-                ),
-              ),
-              postal_code: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              state: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "address_specs" }),
-        ),
-        directors_provided: Schema.optionalKey(Schema.Boolean),
-        directorship_declaration: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              date: Schema.optionalKey(
-                Schema.Number.annotate({ format: "unix-time" }).check(
-                  Schema.isInt().annotate({ expected: "an integer" }),
-                ),
-              ),
-              ip: Schema.optionalKey(Schema.String),
-              user_agent: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "company_directorship_declaration" }),
-        ),
-        executives_provided: Schema.optionalKey(Schema.Boolean),
-        export_license_id: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        export_purpose_code: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        name: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(200).annotate({
-              expected: "a string with at most 200 code points",
-            }),
-          ),
-        ),
-        name_kana: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(200).annotate({
-              expected: "a string with at most 200 code points",
-            }),
-          ),
-        ),
-        name_kanji: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(200).annotate({
-              expected: "a string with at most 200 code points",
-            }),
-          ),
-        ),
-        owners_provided: Schema.optionalKey(Schema.Boolean),
-        ownership_declaration: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              date: Schema.optionalKey(
-                Schema.Number.annotate({ format: "unix-time" }).check(
-                  Schema.isInt().annotate({ expected: "an integer" }),
-                ),
-              ),
-              ip: Schema.optionalKey(Schema.String),
-              user_agent: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "company_ownership_declaration" }),
-        ),
-        ownership_exemption_reason: Schema.optionalKey(
-          Schema.Literals([
-            "",
-            "qualified_entity_exceeds_ownership_threshold",
-            "qualifies_as_financial_institution",
-          ]),
-        ),
-        phone: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        physical_address: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              city: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(100).annotate({
-                    expected: "a string with at most 100 code points",
-                  }),
-                ),
-              ),
-              country: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              line1: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(200).annotate({
-                    expected: "a string with at most 200 code points",
-                  }),
-                ),
-              ),
-              line2: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(200).annotate({
-                    expected: "a string with at most 200 code points",
-                  }),
-                ),
-              ),
-              postal_code: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              state: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "address_specs" }),
-        ),
-        principal_place_of_business: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              city: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(100).annotate({
-                    expected: "a string with at most 100 code points",
-                  }),
-                ),
-              ),
-              country: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              line1: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(200).annotate({
-                    expected: "a string with at most 200 code points",
-                  }),
-                ),
-              ),
-              line2: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(200).annotate({
-                    expected: "a string with at most 200 code points",
-                  }),
-                ),
-              ),
-              postal_code: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              state: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "address_specs" }),
-        ),
-        registration_date: Schema.optionalKey(
-          Schema.Union([
-            Schema.StructWithRest(
-              Schema.Struct({
-                day: Schema.Int,
-                month: Schema.Int,
-                year: Schema.Int,
-              }),
-              [
-                Schema.Record(
-                  Schema.String,
-                  Schema.Json.annotate({ expected: "JSON value" }),
-                ),
-              ],
-            ).annotate({ title: "registration_date_specs" }),
-            Schema.Literal(""),
-          ]),
-        ),
-        registration_number: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        representative_declaration: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              date: Schema.optionalKey(
-                Schema.Number.annotate({ format: "unix-time" }).check(
-                  Schema.isInt().annotate({ expected: "an integer" }),
-                ),
-              ),
-              ip: Schema.optionalKey(Schema.String),
-              user_agent: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "company_representative_declaration" }),
-        ),
-        structure: Schema.optionalKey(
-          Schema.Literals([
-            "",
-            "free_zone_establishment",
-            "free_zone_llc",
-            "government_instrumentality",
-            "governmental_unit",
-            "incorporated_non_profit",
-            "incorporated_partnership",
-            "limited_liability_partnership",
-            "llc",
-            "multi_member_llc",
-            "private_company",
-            "private_corporation",
-            "private_partnership",
-            "public_company",
-            "public_corporation",
-            "public_partnership",
-            "registered_charity",
-            "single_member_llc",
-            "sole_establishment",
-            "sole_proprietorship",
-            "tax_exempt_government_instrumentality",
-            "unincorporated_association",
-            "unincorporated_non_profit",
-            "unincorporated_partnership",
-          ]),
-        ),
-        tax_id: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        tax_id_registrar: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        vat_id: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        verification: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              document: Schema.optionalKey(
-                Schema.StructWithRest(
-                  Schema.Struct({
-                    back: Schema.optionalKey(
-                      Schema.String.check(
-                        Schema.isMaxCodePoints(500).annotate({
-                          expected: "a string with at most 500 code points",
-                        }),
-                      ),
-                    ),
-                    front: Schema.optionalKey(
-                      Schema.String.check(
-                        Schema.isMaxCodePoints(500).annotate({
-                          expected: "a string with at most 500 code points",
-                        }),
-                      ),
-                    ),
-                  }),
-                  [
-                    Schema.Record(
-                      Schema.String,
-                      Schema.Json.annotate({ expected: "JSON value" }),
-                    ),
-                  ],
-                ).annotate({ title: "verification_document_specs" }),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "verification_specs" }),
-        ),
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      title: "company_update_specs",
-      description:
-        "Information about the company or business. This field is available for any `business_type`. Once you create an [Account Link](/api/account_links) or [Account Session](/api/account_sessions), this property can only be updated for accounts where [controller.requirement_collection](/api/accounts/object#account_object-controller-requirement_collection) is `application`, which includes Custom accounts.",
-    }),
-  ),
-  default_currency: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "Three-letter ISO currency code representing the default currency for the account. This must be a currency that [Stripe supports in the account's country](https://docs.stripe.com/payouts).",
-      format: "currency",
-    }),
-  ),
-  documents: Schema.optionalKey(
-    Schema.StructWithRest(
-      Schema.Struct({
-        bank_account_ownership_verification: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              files: Schema.optionalKey(
-                Schema.Array(
-                  Schema.String.check(
-                    Schema.isMaxCodePoints(500).annotate({
-                      expected: "a string with at most 500 code points",
-                    }),
-                  ),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "documents_param" }),
-        ),
-        company_license: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              files: Schema.optionalKey(
-                Schema.Array(
-                  Schema.String.check(
-                    Schema.isMaxCodePoints(500).annotate({
-                      expected: "a string with at most 500 code points",
-                    }),
-                  ),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "documents_param" }),
-        ),
-        company_memorandum_of_association: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              files: Schema.optionalKey(
-                Schema.Array(
-                  Schema.String.check(
-                    Schema.isMaxCodePoints(500).annotate({
-                      expected: "a string with at most 500 code points",
-                    }),
-                  ),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "documents_param" }),
-        ),
-        company_ministerial_decree: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              files: Schema.optionalKey(
-                Schema.Array(
-                  Schema.String.check(
-                    Schema.isMaxCodePoints(500).annotate({
-                      expected: "a string with at most 500 code points",
-                    }),
-                  ),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "documents_param" }),
-        ),
-        company_registration_verification: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              files: Schema.optionalKey(
-                Schema.Array(
-                  Schema.String.check(
-                    Schema.isMaxCodePoints(500).annotate({
-                      expected: "a string with at most 500 code points",
-                    }),
-                  ),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "documents_param" }),
-        ),
-        company_tax_id_verification: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              files: Schema.optionalKey(
-                Schema.Array(
-                  Schema.String.check(
-                    Schema.isMaxCodePoints(500).annotate({
-                      expected: "a string with at most 500 code points",
-                    }),
-                  ),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "documents_param" }),
-        ),
-        proof_of_address: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              files: Schema.optionalKey(
-                Schema.Array(
-                  Schema.String.check(
-                    Schema.isMaxCodePoints(500).annotate({
-                      expected: "a string with at most 500 code points",
-                    }),
-                  ),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "documents_param" }),
-        ),
-        proof_of_business_presence: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              files: Schema.optionalKey(
-                Schema.Array(
-                  Schema.String.check(
-                    Schema.isMaxCodePoints(500).annotate({
-                      expected: "a string with at most 500 code points",
-                    }),
-                  ),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "documents_param" }),
-        ),
-        proof_of_registration: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              files: Schema.optionalKey(
-                Schema.Array(
-                  Schema.String.check(
-                    Schema.isMaxCodePoints(500).annotate({
-                      expected: "a string with at most 500 code points",
-                    }),
-                  ),
-                ),
-              ),
-              signer: Schema.optionalKey(
-                Schema.StructWithRest(
-                  Schema.Struct({
-                    person: Schema.optionalKey(
-                      Schema.String.check(
-                        Schema.isMaxCodePoints(5000).annotate({
-                          expected: "a string with at most 5000 code points",
-                        }),
-                      ),
-                    ),
-                  }),
-                  [
-                    Schema.Record(
-                      Schema.String,
-                      Schema.Json.annotate({ expected: "JSON value" }),
-                    ),
-                  ],
-                ).annotate({ title: "signer_name_param" }),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "signer_param" }),
-        ),
-        proof_of_ultimate_beneficial_ownership: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              files: Schema.optionalKey(
-                Schema.Array(
-                  Schema.String.check(
-                    Schema.isMaxCodePoints(500).annotate({
-                      expected: "a string with at most 500 code points",
-                    }),
-                  ),
-                ),
-              ),
-              signer: Schema.optionalKey(
-                Schema.StructWithRest(
-                  Schema.Struct({
-                    person: Schema.optionalKey(
-                      Schema.String.check(
-                        Schema.isMaxCodePoints(5000).annotate({
-                          expected: "a string with at most 5000 code points",
-                        }),
-                      ),
-                    ),
-                  }),
-                  [
-                    Schema.Record(
-                      Schema.String,
-                      Schema.Json.annotate({ expected: "JSON value" }),
-                    ),
-                  ],
-                ).annotate({ title: "signer_name_param" }),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "signer_param" }),
-        ),
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      title: "documents_specs_update",
-      description:
-        "Documents that may be submitted to satisfy various informational requests.",
-    }),
-  ),
-  email: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "The email address of the account holder. This is only to make the account easier to identify to you. If [controller.requirement_collection](/api/accounts/object#account_object-controller-requirement_collection) is `application`, which includes Custom accounts, Stripe doesn't email the account without your consent.",
-    }).check(
-      Schema.isMaxCodePoints(800).annotate({
-        expected: "a string with at most 800 code points",
-      }),
-    ),
-  ),
-  expand: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
-        }),
-      ),
-    ).annotate({
-      description: "Specifies which fields in the response should be expanded.",
-    }),
-  ),
-  external_account: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "A card or bank account to attach to the account for receiving [payouts](/connect/bank-debit-card-payouts) (you won’t be able to use it for top-ups). You can provide either a token, like the ones returned by [Stripe.js](/js), or a dictionary, as documented in the `external_account` parameter for [bank account](/api#account_create_bank_account) creation. <br><br>By default, providing an external account sets it as the new default external account for its currency, and deletes the old default if one exists. To add additional external accounts without replacing the existing default for the currency, use the [bank account](/api#account_create_bank_account) or [card creation](/api#account_create_card) APIs. After you create an [Account Link](/api/account_links) or [Account Session](/api/account_sessions), this property can only be updated for accounts where [controller.requirement_collection](/api/accounts/object#account_object-controller-requirement_collection) is `application`, which includes Custom accounts.",
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  groups: Schema.optionalKey(
-    Schema.StructWithRest(
-      Schema.Struct({
-        payments_pricing: Schema.optionalKey(
-          Schema.Union([
-            Schema.String.check(
-              Schema.isMaxCodePoints(5000).annotate({
-                expected: "a string with at most 5000 code points",
-              }),
-            ),
-            Schema.Literal(""),
-          ]),
-        ),
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      title: "account_groups_specs",
-      description:
-        "A hash of account group type to tokens. These are account groups this account should be added to.",
-    }),
-  ),
-  individual: Schema.optionalKey(
-    Schema.StructWithRest(
-      Schema.Struct({
-        address: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              city: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(100).annotate({
-                    expected: "a string with at most 100 code points",
-                  }),
-                ),
-              ),
-              country: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              line1: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(200).annotate({
-                    expected: "a string with at most 200 code points",
-                  }),
-                ),
-              ),
-              line2: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(200).annotate({
-                    expected: "a string with at most 200 code points",
-                  }),
-                ),
-              ),
-              postal_code: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              state: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "address_specs" }),
-        ),
-        address_kana: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              city: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              country: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              line1: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              line2: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              postal_code: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              state: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              town: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "japan_address_kana_specs" }),
-        ),
-        address_kanji: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              city: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              country: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              line1: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              line2: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              postal_code: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              state: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              town: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "japan_address_kanji_specs" }),
-        ),
-        dob: Schema.optionalKey(
-          Schema.Union([
-            Schema.StructWithRest(
-              Schema.Struct({
-                day: Schema.Int,
-                month: Schema.Int,
-                year: Schema.Int,
-              }),
-              [
-                Schema.Record(
-                  Schema.String,
-                  Schema.Json.annotate({ expected: "JSON value" }),
-                ),
-              ],
-            ).annotate({ title: "date_of_birth_specs" }),
-            Schema.Literal(""),
-          ]),
-        ),
-        email: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(800).annotate({
-              expected: "a string with at most 800 code points",
-            }),
-          ),
-        ),
-        first_name: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(100).annotate({
-              expected: "a string with at most 100 code points",
-            }),
-          ),
-        ),
-        first_name_kana: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        first_name_kanji: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        full_name_aliases: Schema.optionalKey(
-          Schema.Union([
-            Schema.Array(
-              Schema.String.check(
-                Schema.isMaxCodePoints(300).annotate({
-                  expected: "a string with at most 300 code points",
-                }),
-              ),
-            ),
-            Schema.Literal(""),
-          ]),
-        ),
-        gender: Schema.optionalKey(Schema.String),
-        id_number: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        id_number_secondary: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        last_name: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(100).annotate({
-              expected: "a string with at most 100 code points",
-            }),
-          ),
-        ),
-        last_name_kana: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        last_name_kanji: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        maiden_name: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        metadata: Schema.optionalKey(
-          Schema.Union([
-            Schema.Record(Schema.String, Schema.String),
-            Schema.Literal(""),
-          ]),
-        ),
-        phone: Schema.optionalKey(Schema.String),
-        political_exposure: Schema.optionalKey(
-          Schema.Literals(["existing", "none"]),
-        ),
-        registered_address: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              city: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(100).annotate({
-                    expected: "a string with at most 100 code points",
-                  }),
-                ),
-              ),
-              country: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              line1: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(200).annotate({
-                    expected: "a string with at most 200 code points",
-                  }),
-                ),
-              ),
-              line2: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(200).annotate({
-                    expected: "a string with at most 200 code points",
-                  }),
-                ),
-              ),
-              postal_code: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              state: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "address_specs" }),
-        ),
-        relationship: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              director: Schema.optionalKey(Schema.Boolean),
-              executive: Schema.optionalKey(Schema.Boolean),
-              owner: Schema.optionalKey(Schema.Boolean),
-              percent_ownership: Schema.optionalKey(
-                Schema.Union([Schema.Finite, Schema.Literal("")]),
-              ),
-              title: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "individual_relationship_specs" }),
-        ),
-        ssn_last_4: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        verification: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              additional_document: Schema.optionalKey(
-                Schema.StructWithRest(
-                  Schema.Struct({
-                    back: Schema.optionalKey(
-                      Schema.String.check(
-                        Schema.isMaxCodePoints(500).annotate({
-                          expected: "a string with at most 500 code points",
-                        }),
-                      ),
-                    ),
-                    front: Schema.optionalKey(
-                      Schema.String.check(
-                        Schema.isMaxCodePoints(500).annotate({
-                          expected: "a string with at most 500 code points",
-                        }),
-                      ),
-                    ),
-                  }),
-                  [
-                    Schema.Record(
-                      Schema.String,
-                      Schema.Json.annotate({ expected: "JSON value" }),
-                    ),
-                  ],
-                ).annotate({ title: "person_verification_document_specs" }),
-              ),
-              document: Schema.optionalKey(
-                Schema.StructWithRest(
-                  Schema.Struct({
-                    back: Schema.optionalKey(
-                      Schema.String.check(
-                        Schema.isMaxCodePoints(500).annotate({
-                          expected: "a string with at most 500 code points",
-                        }),
-                      ),
-                    ),
-                    front: Schema.optionalKey(
-                      Schema.String.check(
-                        Schema.isMaxCodePoints(500).annotate({
-                          expected: "a string with at most 500 code points",
-                        }),
-                      ),
-                    ),
-                  }),
-                  [
-                    Schema.Record(
-                      Schema.String,
-                      Schema.Json.annotate({ expected: "JSON value" }),
-                    ),
-                  ],
-                ).annotate({ title: "person_verification_document_specs" }),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "person_verification_specs" }),
-        ),
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      title: "individual_update_specs",
-      description:
-        "Information about the person represented by the account. This field is null unless `business_type` is set to `individual`. Once you create an [Account Link](/api/account_links) or [Account Session](/api/account_sessions), this property can only be updated for accounts where [controller.requirement_collection](/api/accounts/object#account_object-controller-requirement_collection) is `application`, which includes Custom accounts.",
-    }),
-  ),
-  metadata: Schema.optionalKey(
-    Schema.Union([
-      Schema.Record(Schema.String, Schema.String),
-      Schema.Literal(""),
-    ]).annotate({
-      description:
-        "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
-    }),
-  ),
-  settings: Schema.optionalKey(
-    Schema.StructWithRest(
-      Schema.Struct({
-        bacs_debit_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({ display_name: Schema.optionalKey(Schema.String) }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "bacs_debit_payments_specs" }),
-        ),
-        branding: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              icon: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              logo: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              primary_color: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              secondary_color: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "branding_settings_specs" }),
-        ),
-        card_issuing: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              tos_acceptance: Schema.optionalKey(
-                Schema.StructWithRest(
-                  Schema.Struct({
-                    date: Schema.optionalKey(
-                      Schema.Number.annotate({ format: "unix-time" }).check(
-                        Schema.isInt().annotate({ expected: "an integer" }),
-                      ),
-                    ),
-                    ip: Schema.optionalKey(Schema.String),
-                    user_agent: Schema.optionalKey(
-                      Schema.Union([
-                        Schema.String.check(
-                          Schema.isMaxCodePoints(5000).annotate({
-                            expected: "a string with at most 5000 code points",
-                          }),
-                        ),
-                        Schema.Literal(""),
-                      ]),
-                    ),
-                  }),
-                  [
-                    Schema.Record(
-                      Schema.String,
-                      Schema.Json.annotate({ expected: "JSON value" }),
-                    ),
-                  ],
-                ).annotate({ title: "settings_terms_of_service_specs" }),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "card_issuing_settings_specs" }),
-        ),
-        card_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              decline_on: Schema.optionalKey(
-                Schema.StructWithRest(
-                  Schema.Struct({
-                    avs_failure: Schema.optionalKey(Schema.Boolean),
-                    cvc_failure: Schema.optionalKey(Schema.Boolean),
-                  }),
-                  [
-                    Schema.Record(
-                      Schema.String,
-                      Schema.Json.annotate({ expected: "JSON value" }),
-                    ),
-                  ],
-                ).annotate({ title: "decline_charge_on_specs" }),
-              ),
-              statement_descriptor_prefix: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(10).annotate({
-                    expected: "a string with at most 10 code points",
-                  }),
-                ),
-              ),
-              statement_descriptor_prefix_kana: Schema.optionalKey(
-                Schema.Union([
-                  Schema.String.check(
-                    Schema.isMaxCodePoints(10).annotate({
-                      expected: "a string with at most 10 code points",
-                    }),
-                  ),
-                  Schema.Literal(""),
-                ]),
-              ),
-              statement_descriptor_prefix_kanji: Schema.optionalKey(
-                Schema.Union([
-                  Schema.String.check(
-                    Schema.isMaxCodePoints(10).annotate({
-                      expected: "a string with at most 10 code points",
-                    }),
-                  ),
-                  Schema.Literal(""),
-                ]),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "card_payments_settings_specs" }),
-        ),
-        invoices: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              default_account_tax_ids: Schema.optionalKey(
-                Schema.Union([
+                files: Schema.optionalKey(
                   Schema.Array(
-                    Schema.String.check(
-                      Schema.isMaxCodePoints(5000).annotate({
-                        expected: "a string with at most 5000 code points",
-                      }),
-                    ),
+                    Schema.String.check(Schema.isMaxCodePoints(500)),
                   ),
-                  Schema.Literal(""),
-                ]),
-              ),
-              hosted_payment_method_save: Schema.optionalKey(
-                Schema.Literals(["always", "never", "offer"]),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "invoices_settings_specs" }),
-        ),
-        payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              statement_descriptor: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(22).annotate({
-                    expected: "a string with at most 22 code points",
-                  }),
                 ),
-              ),
-              statement_descriptor_kana: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(22).annotate({
-                    expected: "a string with at most 22 code points",
-                  }),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
                 ),
-              ),
-              statement_descriptor_kanji: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(22).annotate({
-                    expected: "a string with at most 22 code points",
-                  }),
+              ],
+            ).annotate({ title: "documents_param" }),
+          ),
+          company_license: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                files: Schema.optionalKey(
+                  Schema.Array(
+                    Schema.String.check(Schema.isMaxCodePoints(500)),
+                  ),
                 ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "payments_settings_specs" }),
-        ),
-        payouts: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              debit_negative_balances: Schema.optionalKey(Schema.Boolean),
-              schedule: Schema.optionalKey(
-                Schema.StructWithRest(
-                  Schema.Struct({
-                    delay_days: Schema.optionalKey(
-                      Schema.Union([Schema.Literal("minimum"), Schema.Int]),
-                    ),
-                    interval: Schema.optionalKey(
-                      Schema.Literals(["daily", "manual", "monthly", "weekly"]),
-                    ),
-                    monthly_anchor: Schema.optionalKey(Schema.Int),
-                    monthly_payout_days: Schema.optionalKey(
-                      Schema.Array(Schema.Int),
-                    ),
-                    weekly_anchor: Schema.optionalKey(
-                      Schema.Literals([
-                        "friday",
-                        "monday",
-                        "saturday",
-                        "sunday",
-                        "thursday",
-                        "tuesday",
-                        "wednesday",
-                      ]),
-                    ),
-                    weekly_payout_days: Schema.optionalKey(
-                      Schema.Array(
-                        Schema.Literals([
-                          "friday",
-                          "monday",
-                          "thursday",
-                          "tuesday",
-                          "wednesday",
-                        ]),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "documents_param" }),
+          ),
+          company_memorandum_of_association: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                files: Schema.optionalKey(
+                  Schema.Array(
+                    Schema.String.check(Schema.isMaxCodePoints(500)),
+                  ),
+                ),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "documents_param" }),
+          ),
+          company_ministerial_decree: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                files: Schema.optionalKey(
+                  Schema.Array(
+                    Schema.String.check(Schema.isMaxCodePoints(500)),
+                  ),
+                ),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "documents_param" }),
+          ),
+          company_registration_verification: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                files: Schema.optionalKey(
+                  Schema.Array(
+                    Schema.String.check(Schema.isMaxCodePoints(500)),
+                  ),
+                ),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "documents_param" }),
+          ),
+          company_tax_id_verification: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                files: Schema.optionalKey(
+                  Schema.Array(
+                    Schema.String.check(Schema.isMaxCodePoints(500)),
+                  ),
+                ),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "documents_param" }),
+          ),
+          proof_of_address: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                files: Schema.optionalKey(
+                  Schema.Array(
+                    Schema.String.check(Schema.isMaxCodePoints(500)),
+                  ),
+                ),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "documents_param" }),
+          ),
+          proof_of_business_presence: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                files: Schema.optionalKey(
+                  Schema.Array(
+                    Schema.String.check(Schema.isMaxCodePoints(500)),
+                  ),
+                ),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "documents_param" }),
+          ),
+          proof_of_ultimate_beneficial_ownership: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                files: Schema.optionalKey(
+                  Schema.Array(
+                    Schema.String.check(Schema.isMaxCodePoints(500)),
+                  ),
+                ),
+                signer: Schema.optionalKey(
+                  Schema.StructWithRest(
+                    Schema.Struct({
+                      person: Schema.optionalKey(
+                        Schema.String.check(Schema.isMaxCodePoints(5000)),
                       ),
-                    ),
-                  }),
-                  [
-                    Schema.Record(
-                      Schema.String,
-                      Schema.Json.annotate({ expected: "JSON value" }),
-                    ),
-                  ],
-                ).annotate({ title: "transfer_schedule_specs" }),
-              ),
-              statement_descriptor: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(22).annotate({
-                    expected: "a string with at most 22 code points",
-                  }),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "payout_settings_specs" }),
-        ),
-        paypay_payments: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              additional_files: Schema.optionalKey(
-                Schema.Array(
-                  Schema.String.check(
-                    Schema.isMaxCodePoints(5000).annotate({
-                      expected: "a string with at most 5000 code points",
                     }),
-                  ),
-                ),
-              ),
-              goods_type: Schema.optionalKey(
-                Schema.Literals(["digital_content", "other"]),
-              ),
-              site: Schema.optionalKey(
-                Schema.StructWithRest(
-                  Schema.Struct({
-                    accessible: Schema.optionalKey(
+                    [
                       Schema.Record(
                         Schema.String,
                         Schema.Json.annotate({ expected: "JSON value" }),
-                      ).annotate({ title: "paypay_site_accessible_specs" }),
+                      ),
+                    ],
+                  ).annotate({ title: "signer_name_param" }),
+                ),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "signer_param" }),
+          ),
+        }),
+        [
+          Schema.Record(
+            Schema.String,
+            Schema.Json.annotate({ expected: "JSON value" }),
+          ),
+        ],
+      ).annotate({
+        title: "documents_specs",
+        description:
+          "Documents that may be submitted to satisfy various informational requests.",
+      }),
+    ),
+    email: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          "The email address of the account holder. This is only to make the account easier to identify to you. If [controller.requirement_collection](/api/accounts/object#account_object-controller-requirement_collection) is `application`, which includes Custom accounts, Stripe doesn't email the account without your consent.",
+      }).check(Schema.isMaxCodePoints(800)),
+    ),
+    expand: Schema.optionalKey(
+      Schema.Array(Schema.String.check(Schema.isMaxCodePoints(5000))).annotate({
+        description:
+          "Specifies which fields in the response should be expanded.",
+      }),
+    ),
+    external_account: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          "A card or bank account to attach to the account for receiving [payouts](/connect/bank-debit-card-payouts) (you won\u2019t be able to use it for top-ups). You can provide either a token, like the ones returned by [Stripe.js](/js), or a dictionary, as documented in the `external_account` parameter for [bank account](/api#account_create_bank_account) creation. <br><br>By default, providing an external account sets it as the new default external account for its currency, and deletes the old default if one exists. To add additional external accounts without replacing the existing default for the currency, use the [bank account](/api#account_create_bank_account) or [card creation](/api#account_create_card) APIs. After you create an [Account Link](/api/account_links) or [Account Session](/api/account_sessions), this property can only be updated for accounts where [controller.requirement_collection](/api/accounts/object#account_object-controller-requirement_collection) is `application`, which includes Custom accounts.",
+      }).check(Schema.isMaxCodePoints(5000)),
+    ),
+    groups: Schema.optionalKey(
+      Schema.StructWithRest(
+        Schema.Struct({
+          payments_pricing: Schema.optionalKey(
+            Schema.Union([
+              Schema.String.check(Schema.isMaxCodePoints(5000)),
+              Schema.Literal(""),
+            ]),
+          ),
+        }),
+        [
+          Schema.Record(
+            Schema.String,
+            Schema.Json.annotate({ expected: "JSON value" }),
+          ),
+        ],
+      ).annotate({
+        title: "account_groups_specs",
+        description:
+          "A hash of account group type to tokens. These are account groups this account should be added to.",
+      }),
+    ),
+    individual: Schema.optionalKey(
+      Schema.StructWithRest(
+        Schema.Struct({
+          address: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                city: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(100)),
+                ),
+                country: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                line1: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(200)),
+                ),
+                line2: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(200)),
+                ),
+                postal_code: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                state: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "address_specs" }),
+          ),
+          address_kana: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                city: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                country: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                line1: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                line2: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                postal_code: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                state: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                town: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "japan_address_kana_specs" }),
+          ),
+          address_kanji: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                city: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                country: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                line1: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                line2: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                postal_code: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                state: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                town: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "japan_address_kanji_specs" }),
+          ),
+          dob: Schema.optionalKey(
+            Schema.Union([
+              Schema.StructWithRest(
+                Schema.Struct({
+                  day: Schema.Number.check(Schema.isInt()),
+                  month: Schema.Number.check(Schema.isInt()),
+                  year: Schema.Number.check(Schema.isInt()),
+                }),
+                [
+                  Schema.Record(
+                    Schema.String,
+                    Schema.Json.annotate({ expected: "JSON value" }),
+                  ),
+                ],
+              ).annotate({ title: "date_of_birth_specs" }),
+              Schema.Literal(""),
+            ]),
+          ),
+          email: Schema.optionalKey(
+            Schema.String.check(Schema.isMaxCodePoints(800)),
+          ),
+          first_name: Schema.optionalKey(
+            Schema.String.check(Schema.isMaxCodePoints(100)),
+          ),
+          first_name_kana: Schema.optionalKey(
+            Schema.String.check(Schema.isMaxCodePoints(5000)),
+          ),
+          first_name_kanji: Schema.optionalKey(
+            Schema.String.check(Schema.isMaxCodePoints(5000)),
+          ),
+          full_name_aliases: Schema.optionalKey(
+            Schema.Union([
+              Schema.Array(Schema.String.check(Schema.isMaxCodePoints(300))),
+              Schema.Literal(""),
+            ]),
+          ),
+          gender: Schema.optionalKey(Schema.String),
+          id_number: Schema.optionalKey(
+            Schema.String.check(Schema.isMaxCodePoints(5000)),
+          ),
+          id_number_secondary: Schema.optionalKey(
+            Schema.String.check(Schema.isMaxCodePoints(5000)),
+          ),
+          last_name: Schema.optionalKey(
+            Schema.String.check(Schema.isMaxCodePoints(100)),
+          ),
+          last_name_kana: Schema.optionalKey(
+            Schema.String.check(Schema.isMaxCodePoints(5000)),
+          ),
+          last_name_kanji: Schema.optionalKey(
+            Schema.String.check(Schema.isMaxCodePoints(5000)),
+          ),
+          maiden_name: Schema.optionalKey(
+            Schema.String.check(Schema.isMaxCodePoints(5000)),
+          ),
+          metadata: Schema.optionalKey(
+            Schema.Union([
+              Schema.Record(Schema.String, Schema.String),
+              Schema.Literal(""),
+            ]),
+          ),
+          phone: Schema.optionalKey(Schema.String),
+          political_exposure: Schema.optionalKey(
+            Schema.Union([Schema.Literal("existing"), Schema.Literal("none")]),
+          ),
+          registered_address: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                city: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(100)),
+                ),
+                country: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                line1: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(200)),
+                ),
+                line2: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(200)),
+                ),
+                postal_code: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                state: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "address_specs" }),
+          ),
+          relationship: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                director: Schema.optionalKey(Schema.Boolean),
+                executive: Schema.optionalKey(Schema.Boolean),
+                owner: Schema.optionalKey(Schema.Boolean),
+                percent_ownership: Schema.optionalKey(
+                  Schema.Union([
+                    Schema.Number.check(Schema.isFinite()),
+                    Schema.Literal(""),
+                  ]),
+                ),
+                title: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "individual_relationship_specs" }),
+          ),
+          ssn_last_4: Schema.optionalKey(
+            Schema.String.check(Schema.isMaxCodePoints(5000)),
+          ),
+          verification: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                additional_document: Schema.optionalKey(
+                  Schema.StructWithRest(
+                    Schema.Struct({
+                      back: Schema.optionalKey(
+                        Schema.String.check(Schema.isMaxCodePoints(500)),
+                      ),
+                      front: Schema.optionalKey(
+                        Schema.String.check(Schema.isMaxCodePoints(500)),
+                      ),
+                    }),
+                    [
+                      Schema.Record(
+                        Schema.String,
+                        Schema.Json.annotate({ expected: "JSON value" }),
+                      ),
+                    ],
+                  ).annotate({ title: "person_verification_document_specs" }),
+                ),
+                document: Schema.optionalKey(
+                  Schema.StructWithRest(
+                    Schema.Struct({
+                      back: Schema.optionalKey(
+                        Schema.String.check(Schema.isMaxCodePoints(500)),
+                      ),
+                      front: Schema.optionalKey(
+                        Schema.String.check(Schema.isMaxCodePoints(500)),
+                      ),
+                    }),
+                    [
+                      Schema.Record(
+                        Schema.String,
+                        Schema.Json.annotate({ expected: "JSON value" }),
+                      ),
+                    ],
+                  ).annotate({ title: "person_verification_document_specs" }),
+                ),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "person_verification_specs" }),
+          ),
+        }),
+        [
+          Schema.Record(
+            Schema.String,
+            Schema.Json.annotate({ expected: "JSON value" }),
+          ),
+        ],
+      ).annotate({
+        title: "individual_specs",
+        description:
+          "Information about the person represented by the account. This field is null unless `business_type` is set to `individual`. Once you create an [Account Link](/api/account_links) or [Account Session](/api/account_sessions), this property can only be updated for accounts where [controller.requirement_collection](/api/accounts/object#account_object-controller-requirement_collection) is `application`, which includes Custom accounts.",
+      }),
+    ),
+    metadata: Schema.optionalKey(
+      Schema.Union([
+        Schema.Record(Schema.String, Schema.String),
+        Schema.Literal(""),
+      ]).annotate({
+        description:
+          "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
+      }),
+    ),
+    settings: Schema.optionalKey(
+      Schema.StructWithRest(
+        Schema.Struct({
+          bacs_debit_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                display_name: Schema.optionalKey(Schema.String),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "bacs_debit_payments_specs" }),
+          ),
+          branding: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                icon: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                logo: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                primary_color: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                secondary_color: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "branding_settings_specs" }),
+          ),
+          card_issuing: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                tos_acceptance: Schema.optionalKey(
+                  Schema.StructWithRest(
+                    Schema.Struct({
+                      date: Schema.optionalKey(
+                        Schema.Number.annotate({ format: "unix-time" }).check(
+                          Schema.isInt(),
+                        ),
+                      ),
+                      ip: Schema.optionalKey(Schema.String),
+                      user_agent: Schema.optionalKey(
+                        Schema.Union([
+                          Schema.String.check(Schema.isMaxCodePoints(5000)),
+                          Schema.Literal(""),
+                        ]),
+                      ),
+                    }),
+                    [
+                      Schema.Record(
+                        Schema.String,
+                        Schema.Json.annotate({ expected: "JSON value" }),
+                      ),
+                    ],
+                  ).annotate({ title: "settings_terms_of_service_specs" }),
+                ),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "card_issuing_settings_specs" }),
+          ),
+          card_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                decline_on: Schema.optionalKey(
+                  Schema.StructWithRest(
+                    Schema.Struct({
+                      avs_failure: Schema.optionalKey(Schema.Boolean),
+                      cvc_failure: Schema.optionalKey(Schema.Boolean),
+                    }),
+                    [
+                      Schema.Record(
+                        Schema.String,
+                        Schema.Json.annotate({ expected: "JSON value" }),
+                      ),
+                    ],
+                  ).annotate({ title: "decline_charge_on_specs" }),
+                ),
+                statement_descriptor_prefix: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(10)),
+                ),
+                statement_descriptor_prefix_kana: Schema.optionalKey(
+                  Schema.Union([
+                    Schema.String.check(Schema.isMaxCodePoints(10)),
+                    Schema.Literal(""),
+                  ]),
+                ),
+                statement_descriptor_prefix_kanji: Schema.optionalKey(
+                  Schema.Union([
+                    Schema.String.check(Schema.isMaxCodePoints(10)),
+                    Schema.Literal(""),
+                  ]),
+                ),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "card_payments_settings_specs" }),
+          ),
+          invoices: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                hosted_payment_method_save: Schema.optionalKey(
+                  Schema.Union([
+                    Schema.Literal("always"),
+                    Schema.Literal("never"),
+                    Schema.Literal("offer"),
+                  ]),
+                ),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "invoices_settings_specs_create" }),
+          ),
+          payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                statement_descriptor: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(22)),
+                ),
+                statement_descriptor_kana: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(22)),
+                ),
+                statement_descriptor_kanji: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(22)),
+                ),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "payments_settings_specs" }),
+          ),
+          payouts: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                debit_negative_balances: Schema.optionalKey(Schema.Boolean),
+                schedule: Schema.optionalKey(
+                  Schema.StructWithRest(
+                    Schema.Struct({
+                      delay_days: Schema.optionalKey(
+                        Schema.Union([
+                          Schema.Literal("minimum"),
+                          Schema.Number.check(Schema.isInt()),
+                        ]),
+                      ),
+                      interval: Schema.optionalKey(
+                        Schema.Union([
+                          Schema.Literal("daily"),
+                          Schema.Literal("manual"),
+                          Schema.Literal("monthly"),
+                          Schema.Literal("weekly"),
+                        ]),
+                      ),
+                      monthly_anchor: Schema.optionalKey(
+                        Schema.Number.check(Schema.isInt()),
+                      ),
+                      monthly_payout_days: Schema.optionalKey(
+                        Schema.Array(Schema.Number.check(Schema.isInt())),
+                      ),
+                      weekly_anchor: Schema.optionalKey(
+                        Schema.Union([
+                          Schema.Literal("friday"),
+                          Schema.Literal("monday"),
+                          Schema.Literal("saturday"),
+                          Schema.Literal("sunday"),
+                          Schema.Literal("thursday"),
+                          Schema.Literal("tuesday"),
+                          Schema.Literal("wednesday"),
+                        ]),
+                      ),
+                      weekly_payout_days: Schema.optionalKey(
+                        Schema.Array(
+                          Schema.Union([
+                            Schema.Literal("friday"),
+                            Schema.Literal("monday"),
+                            Schema.Literal("thursday"),
+                            Schema.Literal("tuesday"),
+                            Schema.Literal("wednesday"),
+                          ]),
+                        ),
+                      ),
+                    }),
+                    [
+                      Schema.Record(
+                        Schema.String,
+                        Schema.Json.annotate({ expected: "JSON value" }),
+                      ),
+                    ],
+                  ).annotate({ title: "transfer_schedule_specs" }),
+                ),
+                statement_descriptor: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(22)),
+                ),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "payout_settings_specs" }),
+          ),
+          paypay_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                additional_files: Schema.optionalKey(
+                  Schema.Array(
+                    Schema.String.check(Schema.isMaxCodePoints(5000)),
+                  ),
+                ),
+                goods_type: Schema.optionalKey(
+                  Schema.Union([
+                    Schema.Literal("digital_content"),
+                    Schema.Literal("other"),
+                  ]),
+                ),
+                site: Schema.optionalKey(
+                  Schema.StructWithRest(
+                    Schema.Struct({
+                      accessible: Schema.optionalKey(
+                        Schema.Record(
+                          Schema.String,
+                          Schema.Json.annotate({ expected: "JSON value" }),
+                        ).annotate({ title: "paypay_site_accessible_specs" }),
+                      ),
+                      in_development: Schema.optionalKey(
+                        Schema.StructWithRest(
+                          Schema.Struct({
+                            password: Schema.String.check(
+                              Schema.isMaxCodePoints(5000),
+                            ),
+                            username: Schema.optionalKey(
+                              Schema.String.check(Schema.isMaxCodePoints(5000)),
+                            ),
+                          }),
+                          [
+                            Schema.Record(
+                              Schema.String,
+                              Schema.Json.annotate({ expected: "JSON value" }),
+                            ),
+                          ],
+                        ).annotate({
+                          title: "paypay_site_in_development_specs",
+                        }),
+                      ),
+                      restricted: Schema.optionalKey(
+                        Schema.StructWithRest(
+                          Schema.Struct({
+                            payment_flow_file: Schema.optionalKey(
+                              Schema.String.check(Schema.isMaxCodePoints(5000)),
+                            ),
+                          }),
+                          [
+                            Schema.Record(
+                              Schema.String,
+                              Schema.Json.annotate({ expected: "JSON value" }),
+                            ),
+                          ],
+                        ).annotate({ title: "paypay_site_restricted_specs" }),
+                      ),
+                      type: Schema.optionalKey(
+                        Schema.Union([
+                          Schema.Literal("accessible"),
+                          Schema.Literal("in_development"),
+                          Schema.Literal("restricted"),
+                        ]),
+                      ),
+                    }),
+                    [
+                      Schema.Record(
+                        Schema.String,
+                        Schema.Json.annotate({ expected: "JSON value" }),
+                      ),
+                    ],
+                  ).annotate({ title: "paypay_site_specs" }),
+                ),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "paypay_payments_settings_specs" }),
+          ),
+          sepa_debit_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                creditor_id: Schema.optionalKey(Schema.String),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "sepa_debit_payments_specs" }),
+          ),
+          treasury: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                tos_acceptance: Schema.optionalKey(
+                  Schema.StructWithRest(
+                    Schema.Struct({
+                      date: Schema.optionalKey(
+                        Schema.Number.annotate({ format: "unix-time" }).check(
+                          Schema.isInt(),
+                        ),
+                      ),
+                      ip: Schema.optionalKey(Schema.String),
+                      user_agent: Schema.optionalKey(
+                        Schema.Union([
+                          Schema.String.check(Schema.isMaxCodePoints(5000)),
+                          Schema.Literal(""),
+                        ]),
+                      ),
+                    }),
+                    [
+                      Schema.Record(
+                        Schema.String,
+                        Schema.Json.annotate({ expected: "JSON value" }),
+                      ),
+                    ],
+                  ).annotate({ title: "settings_terms_of_service_specs" }),
+                ),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "treasury_settings_specs" }),
+          ),
+        }),
+        [
+          Schema.Record(
+            Schema.String,
+            Schema.Json.annotate({ expected: "JSON value" }),
+          ),
+        ],
+      ).annotate({
+        title: "settings_specs",
+        description:
+          "Options for customizing how the account functions within Stripe.",
+      }),
+    ),
+    tos_acceptance: Schema.optionalKey(
+      Schema.StructWithRest(
+        Schema.Struct({
+          date: Schema.optionalKey(
+            Schema.Number.annotate({ format: "unix-time" }).check(
+              Schema.isInt(),
+            ),
+          ),
+          ip: Schema.optionalKey(Schema.String),
+          service_agreement: Schema.optionalKey(
+            Schema.String.check(Schema.isMaxCodePoints(5000)),
+          ),
+          user_agent: Schema.optionalKey(
+            Schema.String.check(Schema.isMaxCodePoints(5000)),
+          ),
+        }),
+        [
+          Schema.Record(
+            Schema.String,
+            Schema.Json.annotate({ expected: "JSON value" }),
+          ),
+        ],
+      ).annotate({
+        title: "tos_acceptance_specs",
+        description:
+          "Details on the account's acceptance of the [Stripe Services Agreement](/connect/updating-accounts#tos-acceptance). This property can only be updated for accounts where [controller.requirement_collection](/api/accounts/object#account_object-controller-requirement_collection) is `application`, which includes Custom accounts. This property defaults to a `full` service agreement when empty.",
+      }),
+    ),
+    type: Schema.optionalKey(
+      Schema.Union([
+        Schema.Literal("custom"),
+        Schema.Literal("express"),
+        Schema.Literal("standard"),
+      ]).annotate({
+        description:
+          "The `type` parameter is deprecated. Use [`controller`](/api/accounts/create#create_account-controller) instead to configure dashboard access, fee payer, loss liability, and requirement collection.",
+      }),
+    ),
+  }),
+);
+export type PostAccountsInput = typeof PostAccountsInput.Type;
+export const GetAccountsAccountInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    account: Schema.String.check(Schema.isMaxCodePoints(5000)),
+    expand: Schema.optionalKey(
+      Schema.Array(Schema.String.check(Schema.isMaxCodePoints(5000))),
+    ),
+  }),
+);
+export type GetAccountsAccountInput = typeof GetAccountsAccountInput.Type;
+export const PostAccountsAccountInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    account_token: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          "An [account token](https://docs.stripe.com/api#create_account_token), used to securely provide details to the account.",
+      }).check(Schema.isMaxCodePoints(5000)),
+    ),
+    business_profile: Schema.optionalKey(
+      Schema.StructWithRest(
+        Schema.Struct({
+          annual_revenue: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                amount: Schema.Number.check(Schema.isInt()),
+                currency: Schema.String.annotate({ format: "currency" }),
+                fiscal_year_end: Schema.String.check(
+                  Schema.isMaxCodePoints(5000),
+                ),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "annual_revenue_specs" }),
+          ),
+          estimated_worker_count: Schema.optionalKey(
+            Schema.Number.check(Schema.isInt()),
+          ),
+          mcc: Schema.optionalKey(
+            Schema.String.check(Schema.isMaxCodePoints(4)),
+          ),
+          minority_owned_business_designation: Schema.optionalKey(
+            Schema.Array(
+              Schema.Union([
+                Schema.Literal("lgbtqi_owned_business"),
+                Schema.Literal("minority_owned_business"),
+                Schema.Literal("none_of_these_apply"),
+                Schema.Literal("prefer_not_to_answer"),
+                Schema.Literal("women_owned_business"),
+              ]),
+            ),
+          ),
+          monthly_estimated_revenue: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                amount: Schema.Number.check(Schema.isInt()),
+                currency: Schema.String.annotate({ format: "currency" }),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "monthly_estimated_revenue_specs" }),
+          ),
+          name: Schema.optionalKey(
+            Schema.String.check(Schema.isMaxCodePoints(5000)),
+          ),
+          product_description: Schema.optionalKey(
+            Schema.String.check(Schema.isMaxCodePoints(40000)),
+          ),
+          specified_commercial_transactions_act_url: Schema.optionalKey(
+            Schema.Union([Schema.String, Schema.Literal("")]),
+          ),
+          support_address: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                city: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(100)),
+                ),
+                country: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                line1: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(200)),
+                ),
+                line2: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(200)),
+                ),
+                postal_code: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                state: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "address_specs" }),
+          ),
+          support_email: Schema.optionalKey(
+            Schema.String.check(Schema.isMaxCodePoints(800)),
+          ),
+          support_phone: Schema.optionalKey(
+            Schema.String.check(Schema.isMaxCodePoints(5000)),
+          ),
+          support_url: Schema.optionalKey(
+            Schema.Union([Schema.String, Schema.Literal("")]),
+          ),
+          url: Schema.optionalKey(Schema.String),
+        }),
+        [
+          Schema.Record(
+            Schema.String,
+            Schema.Json.annotate({ expected: "JSON value" }),
+          ),
+        ],
+      ).annotate({
+        title: "business_profile_update_specs",
+        description: "Business information about the account.",
+      }),
+    ),
+    business_type: Schema.optionalKey(
+      Schema.Union([
+        Schema.Literal("company"),
+        Schema.Literal("government_entity"),
+        Schema.Literal("individual"),
+        Schema.Literal("non_profit"),
+      ]).annotate({
+        description:
+          "The business type. Once you create an [Account Link](/api/account_links) or [Account Session](/api/account_sessions), this property can only be updated for accounts where [controller.requirement_collection](/api/accounts/object#account_object-controller-requirement_collection) is `application`, which includes Custom accounts.",
+      }),
+    ),
+    capabilities: Schema.optionalKey(
+      Schema.StructWithRest(
+        Schema.Struct({
+          acss_debit_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          affirm_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          afterpay_clearpay_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          alma_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          amazon_pay_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          app_distribution: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          au_becs_debit_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          bacs_debit_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          bancontact_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          bank_transfer_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          billie_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          bizum_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          blik_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          blik_recurring_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          boleto_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          card_issuing: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          card_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "protectable_capability_param" }),
+          ),
+          cartes_bancaires_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          cashapp_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          crypto_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          eps_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          fpx_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          gb_bank_transfer_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          giropay_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          grabpay_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          ideal_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          india_international_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          jcb_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          jp_bank_transfer_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          kakao_pay_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          klarna_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          konbini_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          kr_card_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          legacy_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          link_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          mb_way_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          mobilepay_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          multibanco_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          mx_bank_transfer_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          naver_pay_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          nz_bank_account_becs_debit_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          oxxo_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          p24_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          pay_by_bank_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          payco_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          paynow_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          paypay_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          payto_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          pix_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          promptpay_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          revolut_pay_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          samsung_pay_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          satispay_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          scalapay_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          sepa_bank_transfer_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          sepa_debit_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          sequra_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          sofort_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          sunbit_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          swish_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          tax_reporting_us_1099_k: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          tax_reporting_us_1099_misc: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          transfers: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          treasury: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          twint_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          upi_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          us_bank_account_ach_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          us_bank_transfer_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          wero_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+          zip_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
+        }),
+        [
+          Schema.Record(
+            Schema.String,
+            Schema.Json.annotate({ expected: "JSON value" }),
+          ),
+        ],
+      ).annotate({
+        title: "capabilities_param",
+        description:
+          "Each key of the dictionary represents a capability, and each capability\nmaps to its settings (for example, whether it has been requested or not). Each\ncapability is inactive until you have provided its specific\nrequirements and Stripe has verified them. An account might have some\nof its requested capabilities be active and some be inactive.\n\nRequired when [account.controller.stripe_dashboard.type](/api/accounts/create#create_account-controller-dashboard-type)\nis `none`, which includes Custom accounts.",
+      }),
+    ),
+    company: Schema.optionalKey(
+      Schema.StructWithRest(
+        Schema.Struct({
+          address: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                city: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(100)),
+                ),
+                country: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                line1: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(200)),
+                ),
+                line2: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(200)),
+                ),
+                postal_code: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                state: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "legal_entity_and_kyc_address_specs" }),
+          ),
+          address_kana: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                city: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                country: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                line1: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                line2: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                postal_code: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                state: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                town: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "japan_address_kana_specs" }),
+          ),
+          address_kanji: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                city: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                country: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                line1: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                line2: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                postal_code: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                state: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                town: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "japan_address_kanji_specs" }),
+          ),
+          administrative_address: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                city: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(100)),
+                ),
+                country: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                line1: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(200)),
+                ),
+                line2: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(200)),
+                ),
+                postal_code: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                state: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "address_specs" }),
+          ),
+          directors_provided: Schema.optionalKey(Schema.Boolean),
+          directorship_declaration: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                date: Schema.optionalKey(
+                  Schema.Number.annotate({ format: "unix-time" }).check(
+                    Schema.isInt(),
+                  ),
+                ),
+                ip: Schema.optionalKey(Schema.String),
+                user_agent: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "company_directorship_declaration" }),
+          ),
+          executives_provided: Schema.optionalKey(Schema.Boolean),
+          export_license_id: Schema.optionalKey(
+            Schema.String.check(Schema.isMaxCodePoints(5000)),
+          ),
+          export_purpose_code: Schema.optionalKey(
+            Schema.String.check(Schema.isMaxCodePoints(5000)),
+          ),
+          name: Schema.optionalKey(
+            Schema.String.check(Schema.isMaxCodePoints(200)),
+          ),
+          name_kana: Schema.optionalKey(
+            Schema.String.check(Schema.isMaxCodePoints(200)),
+          ),
+          name_kanji: Schema.optionalKey(
+            Schema.String.check(Schema.isMaxCodePoints(200)),
+          ),
+          owners_provided: Schema.optionalKey(Schema.Boolean),
+          ownership_declaration: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                date: Schema.optionalKey(
+                  Schema.Number.annotate({ format: "unix-time" }).check(
+                    Schema.isInt(),
+                  ),
+                ),
+                ip: Schema.optionalKey(Schema.String),
+                user_agent: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "company_ownership_declaration" }),
+          ),
+          ownership_exemption_reason: Schema.optionalKey(
+            Schema.Union([
+              Schema.Literal(""),
+              Schema.Literal("qualified_entity_exceeds_ownership_threshold"),
+              Schema.Literal("qualifies_as_financial_institution"),
+            ]),
+          ),
+          phone: Schema.optionalKey(
+            Schema.String.check(Schema.isMaxCodePoints(5000)),
+          ),
+          physical_address: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                city: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(100)),
+                ),
+                country: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                line1: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(200)),
+                ),
+                line2: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(200)),
+                ),
+                postal_code: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                state: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "address_specs" }),
+          ),
+          principal_place_of_business: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                city: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(100)),
+                ),
+                country: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                line1: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(200)),
+                ),
+                line2: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(200)),
+                ),
+                postal_code: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                state: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "address_specs" }),
+          ),
+          registration_date: Schema.optionalKey(
+            Schema.Union([
+              Schema.StructWithRest(
+                Schema.Struct({
+                  day: Schema.Number.check(Schema.isInt()),
+                  month: Schema.Number.check(Schema.isInt()),
+                  year: Schema.Number.check(Schema.isInt()),
+                }),
+                [
+                  Schema.Record(
+                    Schema.String,
+                    Schema.Json.annotate({ expected: "JSON value" }),
+                  ),
+                ],
+              ).annotate({ title: "registration_date_specs" }),
+              Schema.Literal(""),
+            ]),
+          ),
+          registration_number: Schema.optionalKey(
+            Schema.String.check(Schema.isMaxCodePoints(5000)),
+          ),
+          representative_declaration: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                date: Schema.optionalKey(
+                  Schema.Number.annotate({ format: "unix-time" }).check(
+                    Schema.isInt(),
+                  ),
+                ),
+                ip: Schema.optionalKey(Schema.String),
+                user_agent: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "company_representative_declaration" }),
+          ),
+          structure: Schema.optionalKey(
+            Schema.Union([
+              Schema.Literal(""),
+              Schema.Literal("free_zone_establishment"),
+              Schema.Literal("free_zone_llc"),
+              Schema.Literal("government_instrumentality"),
+              Schema.Literal("governmental_unit"),
+              Schema.Literal("incorporated_non_profit"),
+              Schema.Literal("incorporated_partnership"),
+              Schema.Literal("limited_liability_partnership"),
+              Schema.Literal("llc"),
+              Schema.Literal("multi_member_llc"),
+              Schema.Literal("private_company"),
+              Schema.Literal("private_corporation"),
+              Schema.Literal("private_partnership"),
+              Schema.Literal("public_company"),
+              Schema.Literal("public_corporation"),
+              Schema.Literal("public_partnership"),
+              Schema.Literal("registered_charity"),
+              Schema.Literal("single_member_llc"),
+              Schema.Literal("sole_establishment"),
+              Schema.Literal("sole_proprietorship"),
+              Schema.Literal("tax_exempt_government_instrumentality"),
+              Schema.Literal("unincorporated_association"),
+              Schema.Literal("unincorporated_non_profit"),
+              Schema.Literal("unincorporated_partnership"),
+            ]),
+          ),
+          tax_id: Schema.optionalKey(
+            Schema.String.check(Schema.isMaxCodePoints(5000)),
+          ),
+          tax_id_registrar: Schema.optionalKey(
+            Schema.String.check(Schema.isMaxCodePoints(5000)),
+          ),
+          vat_id: Schema.optionalKey(
+            Schema.String.check(Schema.isMaxCodePoints(5000)),
+          ),
+          verification: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                document: Schema.optionalKey(
+                  Schema.StructWithRest(
+                    Schema.Struct({
+                      back: Schema.optionalKey(
+                        Schema.String.check(Schema.isMaxCodePoints(500)),
+                      ),
+                      front: Schema.optionalKey(
+                        Schema.String.check(Schema.isMaxCodePoints(500)),
+                      ),
+                    }),
+                    [
+                      Schema.Record(
+                        Schema.String,
+                        Schema.Json.annotate({ expected: "JSON value" }),
+                      ),
+                    ],
+                  ).annotate({ title: "verification_document_specs" }),
+                ),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "verification_specs" }),
+          ),
+        }),
+        [
+          Schema.Record(
+            Schema.String,
+            Schema.Json.annotate({ expected: "JSON value" }),
+          ),
+        ],
+      ).annotate({
+        title: "company_update_specs",
+        description:
+          "Information about the company or business. This field is available for any `business_type`. Once you create an [Account Link](/api/account_links) or [Account Session](/api/account_sessions), this property can only be updated for accounts where [controller.requirement_collection](/api/accounts/object#account_object-controller-requirement_collection) is `application`, which includes Custom accounts.",
+      }),
+    ),
+    default_currency: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          "Three-letter ISO currency code representing the default currency for the account. This must be a currency that [Stripe supports in the account's country](https://docs.stripe.com/payouts).",
+        format: "currency",
+      }),
+    ),
+    documents: Schema.optionalKey(
+      Schema.StructWithRest(
+        Schema.Struct({
+          bank_account_ownership_verification: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                files: Schema.optionalKey(
+                  Schema.Array(
+                    Schema.String.check(Schema.isMaxCodePoints(500)),
+                  ),
+                ),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "documents_param" }),
+          ),
+          company_license: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                files: Schema.optionalKey(
+                  Schema.Array(
+                    Schema.String.check(Schema.isMaxCodePoints(500)),
+                  ),
+                ),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "documents_param" }),
+          ),
+          company_memorandum_of_association: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                files: Schema.optionalKey(
+                  Schema.Array(
+                    Schema.String.check(Schema.isMaxCodePoints(500)),
+                  ),
+                ),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "documents_param" }),
+          ),
+          company_ministerial_decree: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                files: Schema.optionalKey(
+                  Schema.Array(
+                    Schema.String.check(Schema.isMaxCodePoints(500)),
+                  ),
+                ),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "documents_param" }),
+          ),
+          company_registration_verification: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                files: Schema.optionalKey(
+                  Schema.Array(
+                    Schema.String.check(Schema.isMaxCodePoints(500)),
+                  ),
+                ),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "documents_param" }),
+          ),
+          company_tax_id_verification: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                files: Schema.optionalKey(
+                  Schema.Array(
+                    Schema.String.check(Schema.isMaxCodePoints(500)),
+                  ),
+                ),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "documents_param" }),
+          ),
+          proof_of_address: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                files: Schema.optionalKey(
+                  Schema.Array(
+                    Schema.String.check(Schema.isMaxCodePoints(500)),
+                  ),
+                ),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "documents_param" }),
+          ),
+          proof_of_business_presence: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                files: Schema.optionalKey(
+                  Schema.Array(
+                    Schema.String.check(Schema.isMaxCodePoints(500)),
+                  ),
+                ),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "documents_param" }),
+          ),
+          proof_of_registration: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                files: Schema.optionalKey(
+                  Schema.Array(
+                    Schema.String.check(Schema.isMaxCodePoints(500)),
+                  ),
+                ),
+                signer: Schema.optionalKey(
+                  Schema.StructWithRest(
+                    Schema.Struct({
+                      person: Schema.optionalKey(
+                        Schema.String.check(Schema.isMaxCodePoints(5000)),
+                      ),
+                    }),
+                    [
+                      Schema.Record(
+                        Schema.String,
+                        Schema.Json.annotate({ expected: "JSON value" }),
+                      ),
+                    ],
+                  ).annotate({ title: "signer_name_param" }),
+                ),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "signer_param" }),
+          ),
+          proof_of_ultimate_beneficial_ownership: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                files: Schema.optionalKey(
+                  Schema.Array(
+                    Schema.String.check(Schema.isMaxCodePoints(500)),
+                  ),
+                ),
+                signer: Schema.optionalKey(
+                  Schema.StructWithRest(
+                    Schema.Struct({
+                      person: Schema.optionalKey(
+                        Schema.String.check(Schema.isMaxCodePoints(5000)),
+                      ),
+                    }),
+                    [
+                      Schema.Record(
+                        Schema.String,
+                        Schema.Json.annotate({ expected: "JSON value" }),
+                      ),
+                    ],
+                  ).annotate({ title: "signer_name_param" }),
+                ),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "signer_param" }),
+          ),
+        }),
+        [
+          Schema.Record(
+            Schema.String,
+            Schema.Json.annotate({ expected: "JSON value" }),
+          ),
+        ],
+      ).annotate({
+        title: "documents_specs_update",
+        description:
+          "Documents that may be submitted to satisfy various informational requests.",
+      }),
+    ),
+    email: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          "The email address of the account holder. This is only to make the account easier to identify to you. If [controller.requirement_collection](/api/accounts/object#account_object-controller-requirement_collection) is `application`, which includes Custom accounts, Stripe doesn't email the account without your consent.",
+      }).check(Schema.isMaxCodePoints(800)),
+    ),
+    expand: Schema.optionalKey(
+      Schema.Array(Schema.String.check(Schema.isMaxCodePoints(5000))).annotate({
+        description:
+          "Specifies which fields in the response should be expanded.",
+      }),
+    ),
+    external_account: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          "A card or bank account to attach to the account for receiving [payouts](/connect/bank-debit-card-payouts) (you won\u2019t be able to use it for top-ups). You can provide either a token, like the ones returned by [Stripe.js](/js), or a dictionary, as documented in the `external_account` parameter for [bank account](/api#account_create_bank_account) creation. <br><br>By default, providing an external account sets it as the new default external account for its currency, and deletes the old default if one exists. To add additional external accounts without replacing the existing default for the currency, use the [bank account](/api#account_create_bank_account) or [card creation](/api#account_create_card) APIs. After you create an [Account Link](/api/account_links) or [Account Session](/api/account_sessions), this property can only be updated for accounts where [controller.requirement_collection](/api/accounts/object#account_object-controller-requirement_collection) is `application`, which includes Custom accounts.",
+      }).check(Schema.isMaxCodePoints(5000)),
+    ),
+    groups: Schema.optionalKey(
+      Schema.StructWithRest(
+        Schema.Struct({
+          payments_pricing: Schema.optionalKey(
+            Schema.Union([
+              Schema.String.check(Schema.isMaxCodePoints(5000)),
+              Schema.Literal(""),
+            ]),
+          ),
+        }),
+        [
+          Schema.Record(
+            Schema.String,
+            Schema.Json.annotate({ expected: "JSON value" }),
+          ),
+        ],
+      ).annotate({
+        title: "account_groups_specs",
+        description:
+          "A hash of account group type to tokens. These are account groups this account should be added to.",
+      }),
+    ),
+    individual: Schema.optionalKey(
+      Schema.StructWithRest(
+        Schema.Struct({
+          address: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                city: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(100)),
+                ),
+                country: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                line1: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(200)),
+                ),
+                line2: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(200)),
+                ),
+                postal_code: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                state: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "address_specs" }),
+          ),
+          address_kana: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                city: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                country: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                line1: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                line2: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                postal_code: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                state: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                town: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "japan_address_kana_specs" }),
+          ),
+          address_kanji: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                city: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                country: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                line1: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                line2: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                postal_code: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                state: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                town: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "japan_address_kanji_specs" }),
+          ),
+          dob: Schema.optionalKey(
+            Schema.Union([
+              Schema.StructWithRest(
+                Schema.Struct({
+                  day: Schema.Number.check(Schema.isInt()),
+                  month: Schema.Number.check(Schema.isInt()),
+                  year: Schema.Number.check(Schema.isInt()),
+                }),
+                [
+                  Schema.Record(
+                    Schema.String,
+                    Schema.Json.annotate({ expected: "JSON value" }),
+                  ),
+                ],
+              ).annotate({ title: "date_of_birth_specs" }),
+              Schema.Literal(""),
+            ]),
+          ),
+          email: Schema.optionalKey(
+            Schema.String.check(Schema.isMaxCodePoints(800)),
+          ),
+          first_name: Schema.optionalKey(
+            Schema.String.check(Schema.isMaxCodePoints(100)),
+          ),
+          first_name_kana: Schema.optionalKey(
+            Schema.String.check(Schema.isMaxCodePoints(5000)),
+          ),
+          first_name_kanji: Schema.optionalKey(
+            Schema.String.check(Schema.isMaxCodePoints(5000)),
+          ),
+          full_name_aliases: Schema.optionalKey(
+            Schema.Union([
+              Schema.Array(Schema.String.check(Schema.isMaxCodePoints(300))),
+              Schema.Literal(""),
+            ]),
+          ),
+          gender: Schema.optionalKey(Schema.String),
+          id_number: Schema.optionalKey(
+            Schema.String.check(Schema.isMaxCodePoints(5000)),
+          ),
+          id_number_secondary: Schema.optionalKey(
+            Schema.String.check(Schema.isMaxCodePoints(5000)),
+          ),
+          last_name: Schema.optionalKey(
+            Schema.String.check(Schema.isMaxCodePoints(100)),
+          ),
+          last_name_kana: Schema.optionalKey(
+            Schema.String.check(Schema.isMaxCodePoints(5000)),
+          ),
+          last_name_kanji: Schema.optionalKey(
+            Schema.String.check(Schema.isMaxCodePoints(5000)),
+          ),
+          maiden_name: Schema.optionalKey(
+            Schema.String.check(Schema.isMaxCodePoints(5000)),
+          ),
+          metadata: Schema.optionalKey(
+            Schema.Union([
+              Schema.Record(Schema.String, Schema.String),
+              Schema.Literal(""),
+            ]),
+          ),
+          phone: Schema.optionalKey(Schema.String),
+          political_exposure: Schema.optionalKey(
+            Schema.Union([Schema.Literal("existing"), Schema.Literal("none")]),
+          ),
+          registered_address: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                city: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(100)),
+                ),
+                country: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                line1: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(200)),
+                ),
+                line2: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(200)),
+                ),
+                postal_code: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                state: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "address_specs" }),
+          ),
+          relationship: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                director: Schema.optionalKey(Schema.Boolean),
+                executive: Schema.optionalKey(Schema.Boolean),
+                owner: Schema.optionalKey(Schema.Boolean),
+                percent_ownership: Schema.optionalKey(
+                  Schema.Union([
+                    Schema.Number.check(Schema.isFinite()),
+                    Schema.Literal(""),
+                  ]),
+                ),
+                title: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "individual_relationship_specs" }),
+          ),
+          ssn_last_4: Schema.optionalKey(
+            Schema.String.check(Schema.isMaxCodePoints(5000)),
+          ),
+          verification: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                additional_document: Schema.optionalKey(
+                  Schema.StructWithRest(
+                    Schema.Struct({
+                      back: Schema.optionalKey(
+                        Schema.String.check(Schema.isMaxCodePoints(500)),
+                      ),
+                      front: Schema.optionalKey(
+                        Schema.String.check(Schema.isMaxCodePoints(500)),
+                      ),
+                    }),
+                    [
+                      Schema.Record(
+                        Schema.String,
+                        Schema.Json.annotate({ expected: "JSON value" }),
+                      ),
+                    ],
+                  ).annotate({ title: "person_verification_document_specs" }),
+                ),
+                document: Schema.optionalKey(
+                  Schema.StructWithRest(
+                    Schema.Struct({
+                      back: Schema.optionalKey(
+                        Schema.String.check(Schema.isMaxCodePoints(500)),
+                      ),
+                      front: Schema.optionalKey(
+                        Schema.String.check(Schema.isMaxCodePoints(500)),
+                      ),
+                    }),
+                    [
+                      Schema.Record(
+                        Schema.String,
+                        Schema.Json.annotate({ expected: "JSON value" }),
+                      ),
+                    ],
+                  ).annotate({ title: "person_verification_document_specs" }),
+                ),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "person_verification_specs" }),
+          ),
+        }),
+        [
+          Schema.Record(
+            Schema.String,
+            Schema.Json.annotate({ expected: "JSON value" }),
+          ),
+        ],
+      ).annotate({
+        title: "individual_update_specs",
+        description:
+          "Information about the person represented by the account. This field is null unless `business_type` is set to `individual`. Once you create an [Account Link](/api/account_links) or [Account Session](/api/account_sessions), this property can only be updated for accounts where [controller.requirement_collection](/api/accounts/object#account_object-controller-requirement_collection) is `application`, which includes Custom accounts.",
+      }),
+    ),
+    metadata: Schema.optionalKey(
+      Schema.Union([
+        Schema.Record(Schema.String, Schema.String),
+        Schema.Literal(""),
+      ]).annotate({
+        description:
+          "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
+      }),
+    ),
+    settings: Schema.optionalKey(
+      Schema.StructWithRest(
+        Schema.Struct({
+          bacs_debit_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                display_name: Schema.optionalKey(Schema.String),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "bacs_debit_payments_specs" }),
+          ),
+          branding: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                icon: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                logo: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                primary_color: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+                secondary_color: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "branding_settings_specs" }),
+          ),
+          card_issuing: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                tos_acceptance: Schema.optionalKey(
+                  Schema.StructWithRest(
+                    Schema.Struct({
+                      date: Schema.optionalKey(
+                        Schema.Number.annotate({ format: "unix-time" }).check(
+                          Schema.isInt(),
+                        ),
+                      ),
+                      ip: Schema.optionalKey(Schema.String),
+                      user_agent: Schema.optionalKey(
+                        Schema.Union([
+                          Schema.String.check(Schema.isMaxCodePoints(5000)),
+                          Schema.Literal(""),
+                        ]),
+                      ),
+                    }),
+                    [
+                      Schema.Record(
+                        Schema.String,
+                        Schema.Json.annotate({ expected: "JSON value" }),
+                      ),
+                    ],
+                  ).annotate({ title: "settings_terms_of_service_specs" }),
+                ),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "card_issuing_settings_specs" }),
+          ),
+          card_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                decline_on: Schema.optionalKey(
+                  Schema.StructWithRest(
+                    Schema.Struct({
+                      avs_failure: Schema.optionalKey(Schema.Boolean),
+                      cvc_failure: Schema.optionalKey(Schema.Boolean),
+                    }),
+                    [
+                      Schema.Record(
+                        Schema.String,
+                        Schema.Json.annotate({ expected: "JSON value" }),
+                      ),
+                    ],
+                  ).annotate({ title: "decline_charge_on_specs" }),
+                ),
+                statement_descriptor_prefix: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(10)),
+                ),
+                statement_descriptor_prefix_kana: Schema.optionalKey(
+                  Schema.Union([
+                    Schema.String.check(Schema.isMaxCodePoints(10)),
+                    Schema.Literal(""),
+                  ]),
+                ),
+                statement_descriptor_prefix_kanji: Schema.optionalKey(
+                  Schema.Union([
+                    Schema.String.check(Schema.isMaxCodePoints(10)),
+                    Schema.Literal(""),
+                  ]),
+                ),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "card_payments_settings_specs" }),
+          ),
+          invoices: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                default_account_tax_ids: Schema.optionalKey(
+                  Schema.Union([
+                    Schema.Array(
+                      Schema.String.check(Schema.isMaxCodePoints(5000)),
                     ),
-                    in_development: Schema.optionalKey(
+                    Schema.Literal(""),
+                  ]),
+                ),
+                hosted_payment_method_save: Schema.optionalKey(
+                  Schema.Union([
+                    Schema.Literal("always"),
+                    Schema.Literal("never"),
+                    Schema.Literal("offer"),
+                  ]),
+                ),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "invoices_settings_specs" }),
+          ),
+          payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                statement_descriptor: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(22)),
+                ),
+                statement_descriptor_kana: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(22)),
+                ),
+                statement_descriptor_kanji: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(22)),
+                ),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "payments_settings_specs" }),
+          ),
+          payouts: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                debit_negative_balances: Schema.optionalKey(Schema.Boolean),
+                schedule: Schema.optionalKey(
+                  Schema.StructWithRest(
+                    Schema.Struct({
+                      delay_days: Schema.optionalKey(
+                        Schema.Union([
+                          Schema.Literal("minimum"),
+                          Schema.Number.check(Schema.isInt()),
+                        ]),
+                      ),
+                      interval: Schema.optionalKey(
+                        Schema.Union([
+                          Schema.Literal("daily"),
+                          Schema.Literal("manual"),
+                          Schema.Literal("monthly"),
+                          Schema.Literal("weekly"),
+                        ]),
+                      ),
+                      monthly_anchor: Schema.optionalKey(
+                        Schema.Number.check(Schema.isInt()),
+                      ),
+                      monthly_payout_days: Schema.optionalKey(
+                        Schema.Array(Schema.Number.check(Schema.isInt())),
+                      ),
+                      weekly_anchor: Schema.optionalKey(
+                        Schema.Union([
+                          Schema.Literal("friday"),
+                          Schema.Literal("monday"),
+                          Schema.Literal("saturday"),
+                          Schema.Literal("sunday"),
+                          Schema.Literal("thursday"),
+                          Schema.Literal("tuesday"),
+                          Schema.Literal("wednesday"),
+                        ]),
+                      ),
+                      weekly_payout_days: Schema.optionalKey(
+                        Schema.Array(
+                          Schema.Union([
+                            Schema.Literal("friday"),
+                            Schema.Literal("monday"),
+                            Schema.Literal("thursday"),
+                            Schema.Literal("tuesday"),
+                            Schema.Literal("wednesday"),
+                          ]),
+                        ),
+                      ),
+                    }),
+                    [
+                      Schema.Record(
+                        Schema.String,
+                        Schema.Json.annotate({ expected: "JSON value" }),
+                      ),
+                    ],
+                  ).annotate({ title: "transfer_schedule_specs" }),
+                ),
+                statement_descriptor: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(22)),
+                ),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "payout_settings_specs" }),
+          ),
+          paypay_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                additional_files: Schema.optionalKey(
+                  Schema.Array(
+                    Schema.String.check(Schema.isMaxCodePoints(5000)),
+                  ),
+                ),
+                goods_type: Schema.optionalKey(
+                  Schema.Union([
+                    Schema.Literal("digital_content"),
+                    Schema.Literal("other"),
+                  ]),
+                ),
+                site: Schema.optionalKey(
+                  Schema.StructWithRest(
+                    Schema.Struct({
+                      accessible: Schema.optionalKey(
+                        Schema.Record(
+                          Schema.String,
+                          Schema.Json.annotate({ expected: "JSON value" }),
+                        ).annotate({ title: "paypay_site_accessible_specs" }),
+                      ),
+                      in_development: Schema.optionalKey(
+                        Schema.StructWithRest(
+                          Schema.Struct({
+                            password: Schema.String.check(
+                              Schema.isMaxCodePoints(5000),
+                            ),
+                            username: Schema.optionalKey(
+                              Schema.String.check(Schema.isMaxCodePoints(5000)),
+                            ),
+                          }),
+                          [
+                            Schema.Record(
+                              Schema.String,
+                              Schema.Json.annotate({ expected: "JSON value" }),
+                            ),
+                          ],
+                        ).annotate({
+                          title: "paypay_site_in_development_specs",
+                        }),
+                      ),
+                      restricted: Schema.optionalKey(
+                        Schema.StructWithRest(
+                          Schema.Struct({
+                            payment_flow_file: Schema.optionalKey(
+                              Schema.String.check(Schema.isMaxCodePoints(5000)),
+                            ),
+                          }),
+                          [
+                            Schema.Record(
+                              Schema.String,
+                              Schema.Json.annotate({ expected: "JSON value" }),
+                            ),
+                          ],
+                        ).annotate({ title: "paypay_site_restricted_specs" }),
+                      ),
+                      type: Schema.optionalKey(
+                        Schema.Union([
+                          Schema.Literal("accessible"),
+                          Schema.Literal("in_development"),
+                          Schema.Literal("restricted"),
+                        ]),
+                      ),
+                    }),
+                    [
+                      Schema.Record(
+                        Schema.String,
+                        Schema.Json.annotate({ expected: "JSON value" }),
+                      ),
+                    ],
+                  ).annotate({ title: "paypay_site_specs" }),
+                ),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "paypay_payments_settings_specs" }),
+          ),
+          sepa_debit_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                creditor_id: Schema.optionalKey(Schema.String),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "sepa_debit_payments_specs" }),
+          ),
+          treasury: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                tos_acceptance: Schema.optionalKey(
+                  Schema.StructWithRest(
+                    Schema.Struct({
+                      date: Schema.optionalKey(
+                        Schema.Number.annotate({ format: "unix-time" }).check(
+                          Schema.isInt(),
+                        ),
+                      ),
+                      ip: Schema.optionalKey(Schema.String),
+                      user_agent: Schema.optionalKey(
+                        Schema.Union([
+                          Schema.String.check(Schema.isMaxCodePoints(5000)),
+                          Schema.Literal(""),
+                        ]),
+                      ),
+                    }),
+                    [
+                      Schema.Record(
+                        Schema.String,
+                        Schema.Json.annotate({ expected: "JSON value" }),
+                      ),
+                    ],
+                  ).annotate({ title: "settings_terms_of_service_specs" }),
+                ),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "treasury_settings_specs" }),
+          ),
+        }),
+        [
+          Schema.Record(
+            Schema.String,
+            Schema.Json.annotate({ expected: "JSON value" }),
+          ),
+        ],
+      ).annotate({
+        title: "settings_specs_update",
+        description:
+          "Options for customizing how the account functions within Stripe.",
+      }),
+    ),
+    tos_acceptance: Schema.optionalKey(
+      Schema.StructWithRest(
+        Schema.Struct({
+          date: Schema.optionalKey(
+            Schema.Number.annotate({ format: "unix-time" }).check(
+              Schema.isInt(),
+            ),
+          ),
+          ip: Schema.optionalKey(Schema.String),
+          service_agreement: Schema.optionalKey(
+            Schema.String.check(Schema.isMaxCodePoints(5000)),
+          ),
+          user_agent: Schema.optionalKey(
+            Schema.String.check(Schema.isMaxCodePoints(5000)),
+          ),
+        }),
+        [
+          Schema.Record(
+            Schema.String,
+            Schema.Json.annotate({ expected: "JSON value" }),
+          ),
+        ],
+      ).annotate({
+        title: "tos_acceptance_specs",
+        description:
+          "Details on the account's acceptance of the [Stripe Services Agreement](/connect/updating-accounts#tos-acceptance). This property can only be updated for accounts where [controller.requirement_collection](/api/accounts/object#account_object-controller-requirement_collection) is `application`, which includes Custom accounts. This property defaults to a `full` service agreement when empty.",
+      }),
+    ),
+    account: Schema.String.check(Schema.isMaxCodePoints(5000)),
+  }),
+);
+export type PostAccountsAccountInput = typeof PostAccountsAccountInput.Type;
+export const DeleteAccountsAccountInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    account: Schema.String.check(Schema.isMaxCodePoints(5000)),
+  }),
+);
+export type DeleteAccountsAccountInput = typeof DeleteAccountsAccountInput.Type;
+export const PostAccountsAccountBankAccountsInput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      bank_account: Schema.optionalKey(
+        Schema.Union([
+          Schema.StructWithRest(
+            Schema.Struct({
+              account_holder_name: Schema.optionalKey(
+                Schema.String.check(Schema.isMaxCodePoints(5000)),
+              ),
+              account_holder_type: Schema.optionalKey(
+                Schema.Union([
+                  Schema.Literal("company"),
+                  Schema.Literal("individual"),
+                ]),
+              ),
+              account_number: Schema.String.check(Schema.isMaxCodePoints(5000)),
+              account_type: Schema.optionalKey(
+                Schema.Union([
+                  Schema.Literal("checking"),
+                  Schema.Literal("futsu"),
+                  Schema.Literal("savings"),
+                  Schema.Literal("toza"),
+                ]),
+              ),
+              country: Schema.String.check(Schema.isMaxCodePoints(5000)),
+              currency: Schema.optionalKey(
+                Schema.String.annotate({ format: "currency" }),
+              ),
+              documents: Schema.optionalKey(
+                Schema.StructWithRest(
+                  Schema.Struct({
+                    bank_account_ownership_verification: Schema.optionalKey(
                       Schema.StructWithRest(
                         Schema.Struct({
-                          password: Schema.String.check(
-                            Schema.isMaxCodePoints(5000).annotate({
-                              expected:
-                                "a string with at most 5000 code points",
-                            }),
-                          ),
-                          username: Schema.optionalKey(
-                            Schema.String.check(
-                              Schema.isMaxCodePoints(5000).annotate({
-                                expected:
-                                  "a string with at most 5000 code points",
-                              }),
+                          files: Schema.optionalKey(
+                            Schema.Array(
+                              Schema.String.check(Schema.isMaxCodePoints(500)),
                             ),
                           ),
                         }),
@@ -7794,34 +5043,7 @@ export const PostAccountsAccountInput = Schema.Struct({
                             Schema.Json.annotate({ expected: "JSON value" }),
                           ),
                         ],
-                      ).annotate({ title: "paypay_site_in_development_specs" }),
-                    ),
-                    restricted: Schema.optionalKey(
-                      Schema.StructWithRest(
-                        Schema.Struct({
-                          payment_flow_file: Schema.optionalKey(
-                            Schema.String.check(
-                              Schema.isMaxCodePoints(5000).annotate({
-                                expected:
-                                  "a string with at most 5000 code points",
-                              }),
-                            ),
-                          ),
-                        }),
-                        [
-                          Schema.Record(
-                            Schema.String,
-                            Schema.Json.annotate({ expected: "JSON value" }),
-                          ),
-                        ],
-                      ).annotate({ title: "paypay_site_restricted_specs" }),
-                    ),
-                    type: Schema.optionalKey(
-                      Schema.Literals([
-                        "accessible",
-                        "in_development",
-                        "restricted",
-                      ]),
+                      ).annotate({ title: "documents_param" }),
                     ),
                   }),
                   [
@@ -7830,7 +5052,11 @@ export const PostAccountsAccountInput = Schema.Struct({
                       Schema.Json.annotate({ expected: "JSON value" }),
                     ),
                   ],
-                ).annotate({ title: "paypay_site_specs" }),
+                ).annotate({ title: "external_account_documents_param" }),
+              ),
+              object: Schema.optionalKey(Schema.Literal("bank_account")),
+              routing_number: Schema.optionalKey(
+                Schema.String.check(Schema.isMaxCodePoints(5000)),
               ),
             }),
             [
@@ -7839,371 +5065,1072 @@ export const PostAccountsAccountInput = Schema.Struct({
                 Schema.Json.annotate({ expected: "JSON value" }),
               ),
             ],
-          ).annotate({ title: "paypay_payments_settings_specs" }),
+          ).annotate({ title: "external_account_payout_bank_account" }),
+          Schema.String.check(Schema.isMaxCodePoints(5000)),
+        ]).annotate({
+          description:
+            "Either a token, like the ones returned by [Stripe.js](https://stripe.com/docs/js), or a dictionary containing a user's bank account details.",
+        }),
+      ),
+      default_for_currency: Schema.optionalKey(
+        Schema.Boolean.annotate({
+          description:
+            "When set to true, or if this is the first external account added in this currency, this account becomes the default external account for its currency.",
+        }),
+      ),
+      expand: Schema.optionalKey(
+        Schema.Array(
+          Schema.String.check(Schema.isMaxCodePoints(5000)),
+        ).annotate({
+          description:
+            "Specifies which fields in the response should be expanded.",
+        }),
+      ),
+      external_account: Schema.optionalKey(
+        Schema.String.annotate({
+          description:
+            "A token, like the ones returned by [Stripe.js](https://docs.stripe.com/js) or a dictionary containing a user's external account details (with the options shown below). Please refer to full [documentation](https://stripe.com/docs/api/external_accounts) instead.",
+        }).check(Schema.isMaxCodePoints(5000)),
+      ),
+      metadata: Schema.optionalKey(
+        Schema.Record(Schema.String, Schema.String).annotate({
+          description:
+            "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
+        }),
+      ),
+      account: Schema.String.check(Schema.isMaxCodePoints(5000)),
+    }),
+  );
+export type PostAccountsAccountBankAccountsInput =
+  typeof PostAccountsAccountBankAccountsInput.Type;
+export const GetAccountsAccountBankAccountsIdInput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      account: Schema.String.check(Schema.isMaxCodePoints(5000)),
+      expand: Schema.optionalKey(
+        Schema.Array(Schema.String.check(Schema.isMaxCodePoints(5000))),
+      ),
+      id: Schema.String,
+    }),
+  );
+export type GetAccountsAccountBankAccountsIdInput =
+  typeof GetAccountsAccountBankAccountsIdInput.Type;
+export const PostAccountsAccountBankAccountsIdInput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      account_holder_name: Schema.optionalKey(
+        Schema.String.annotate({
+          description:
+            "The name of the person or business that owns the bank account.",
+        }).check(Schema.isMaxCodePoints(5000)),
+      ),
+      account_holder_type: Schema.optionalKey(
+        Schema.Union([
+          Schema.Literal(""),
+          Schema.Literal("company"),
+          Schema.Literal("individual"),
+        ]).annotate({
+          description:
+            "The type of entity that holds the account. This can be either `individual` or `company`.",
+        }),
+      ),
+      account_type: Schema.optionalKey(
+        Schema.Union([
+          Schema.Literal("checking"),
+          Schema.Literal("futsu"),
+          Schema.Literal("savings"),
+          Schema.Literal("toza"),
+        ]).annotate({
+          description:
+            "The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.",
+        }),
+      ),
+      address_city: Schema.optionalKey(
+        Schema.String.annotate({
+          description: "City/District/Suburb/Town/Village.",
+        }).check(Schema.isMaxCodePoints(5000)),
+      ),
+      address_country: Schema.optionalKey(
+        Schema.String.annotate({
+          description:
+            "Billing address country, if provided when creating card.",
+        }).check(Schema.isMaxCodePoints(5000)),
+      ),
+      address_line1: Schema.optionalKey(
+        Schema.String.annotate({
+          description: "Address line 1 (Street address/PO Box/Company name).",
+        }).check(Schema.isMaxCodePoints(5000)),
+      ),
+      address_line2: Schema.optionalKey(
+        Schema.String.annotate({
+          description: "Address line 2 (Apartment/Suite/Unit/Building).",
+        }).check(Schema.isMaxCodePoints(5000)),
+      ),
+      address_state: Schema.optionalKey(
+        Schema.String.annotate({
+          description: "State/County/Province/Region.",
+        }).check(Schema.isMaxCodePoints(5000)),
+      ),
+      address_zip: Schema.optionalKey(
+        Schema.String.annotate({ description: "ZIP or postal code." }).check(
+          Schema.isMaxCodePoints(5000),
         ),
-        sepa_debit_payments: Schema.optionalKey(
+      ),
+      default_for_currency: Schema.optionalKey(
+        Schema.Boolean.annotate({
+          description:
+            "When set to true, this becomes the default external account for its currency.",
+        }),
+      ),
+      documents: Schema.optionalKey(
+        Schema.StructWithRest(
+          Schema.Struct({
+            bank_account_ownership_verification: Schema.optionalKey(
+              Schema.StructWithRest(
+                Schema.Struct({
+                  files: Schema.optionalKey(
+                    Schema.Array(
+                      Schema.String.check(Schema.isMaxCodePoints(500)),
+                    ),
+                  ),
+                }),
+                [
+                  Schema.Record(
+                    Schema.String,
+                    Schema.Json.annotate({ expected: "JSON value" }),
+                  ),
+                ],
+              ).annotate({ title: "documents_param" }),
+            ),
+          }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({
+          title: "external_account_documents_param",
+          description:
+            "Documents that may be submitted to satisfy various informational requests.",
+        }),
+      ),
+      exp_month: Schema.optionalKey(
+        Schema.String.annotate({
+          description:
+            "Two digit number representing the card\u2019s expiration month.",
+        }).check(Schema.isMaxCodePoints(5000)),
+      ),
+      exp_year: Schema.optionalKey(
+        Schema.String.annotate({
+          description:
+            "Four digit number representing the card\u2019s expiration year.",
+        }).check(Schema.isMaxCodePoints(5000)),
+      ),
+      expand: Schema.optionalKey(
+        Schema.Array(
+          Schema.String.check(Schema.isMaxCodePoints(5000)),
+        ).annotate({
+          description:
+            "Specifies which fields in the response should be expanded.",
+        }),
+      ),
+      metadata: Schema.optionalKey(
+        Schema.Union([
+          Schema.Record(Schema.String, Schema.String),
+          Schema.Literal(""),
+        ]).annotate({
+          description:
+            "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
+        }),
+      ),
+      name: Schema.optionalKey(
+        Schema.String.annotate({ description: "Cardholder name." }).check(
+          Schema.isMaxCodePoints(5000),
+        ),
+      ),
+      account: Schema.String.check(Schema.isMaxCodePoints(5000)),
+      id: Schema.String,
+    }),
+  );
+export type PostAccountsAccountBankAccountsIdInput =
+  typeof PostAccountsAccountBankAccountsIdInput.Type;
+export const DeleteAccountsAccountBankAccountsIdInput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      account: Schema.String.check(Schema.isMaxCodePoints(5000)),
+      id: Schema.String,
+    }),
+  );
+export type DeleteAccountsAccountBankAccountsIdInput =
+  typeof DeleteAccountsAccountBankAccountsIdInput.Type;
+export const GetAccountsAccountCapabilitiesInput = GetAccountsAccountInput;
+export type GetAccountsAccountCapabilitiesInput =
+  typeof GetAccountsAccountCapabilitiesInput.Type;
+export const GetAccountsAccountCapabilitiesCapabilityInput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      account: Schema.String.check(Schema.isMaxCodePoints(5000)),
+      capability: Schema.String,
+      expand: Schema.optionalKey(
+        Schema.Array(Schema.String.check(Schema.isMaxCodePoints(5000))),
+      ),
+    }),
+  );
+export type GetAccountsAccountCapabilitiesCapabilityInput =
+  typeof GetAccountsAccountCapabilitiesCapabilityInput.Type;
+export const PostAccountsAccountCapabilitiesCapabilityInput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      expand: Schema.optionalKey(
+        Schema.Array(
+          Schema.String.check(Schema.isMaxCodePoints(5000)),
+        ).annotate({
+          description:
+            "Specifies which fields in the response should be expanded.",
+        }),
+      ),
+      requested: Schema.optionalKey(
+        Schema.Boolean.annotate({
+          description:
+            "To request a new capability for an account, pass true. There can be a delay before the requested capability becomes active. If the capability has any activation requirements, the response includes them in the `requirements` arrays.\n\nIf a capability isn't permanent, you can remove it from the account by passing false. Some capabilities are permanent after they've been requested. Attempting to remove a permanent capability returns an error.",
+        }),
+      ),
+      account: Schema.String.check(Schema.isMaxCodePoints(5000)),
+      capability: Schema.String,
+    }),
+  );
+export type PostAccountsAccountCapabilitiesCapabilityInput =
+  typeof PostAccountsAccountCapabilitiesCapabilityInput.Type;
+export const GetAccountsAccountExternalAccountsInput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      account: Schema.String.check(Schema.isMaxCodePoints(5000)),
+      ending_before: Schema.optionalKey(Schema.String),
+      expand: Schema.optionalKey(
+        Schema.Array(Schema.String.check(Schema.isMaxCodePoints(5000))),
+      ),
+      limit: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+      object: Schema.optionalKey(
+        Schema.Union([Schema.Literal("bank_account"), Schema.Literal("card")]),
+      ),
+      starting_after: Schema.optionalKey(Schema.String),
+    }),
+  );
+export type GetAccountsAccountExternalAccountsInput =
+  typeof GetAccountsAccountExternalAccountsInput.Type;
+export const PostAccountsAccountExternalAccountsInput =
+  PostAccountsAccountBankAccountsInput;
+export type PostAccountsAccountExternalAccountsInput =
+  typeof PostAccountsAccountExternalAccountsInput.Type;
+export const GetAccountsAccountExternalAccountsIdInput =
+  GetAccountsAccountBankAccountsIdInput;
+export type GetAccountsAccountExternalAccountsIdInput =
+  typeof GetAccountsAccountExternalAccountsIdInput.Type;
+export const PostAccountsAccountExternalAccountsIdInput =
+  PostAccountsAccountBankAccountsIdInput;
+export type PostAccountsAccountExternalAccountsIdInput =
+  typeof PostAccountsAccountExternalAccountsIdInput.Type;
+export const DeleteAccountsAccountExternalAccountsIdInput =
+  DeleteAccountsAccountBankAccountsIdInput;
+export type DeleteAccountsAccountExternalAccountsIdInput =
+  typeof DeleteAccountsAccountExternalAccountsIdInput.Type;
+export const PostAccountsAccountLoginLinksInput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      expand: Schema.optionalKey(
+        Schema.Array(
+          Schema.String.check(Schema.isMaxCodePoints(5000)),
+        ).annotate({
+          description:
+            "Specifies which fields in the response should be expanded.",
+        }),
+      ),
+      account: Schema.String.check(Schema.isMaxCodePoints(5000)),
+    }),
+  );
+export type PostAccountsAccountLoginLinksInput =
+  typeof PostAccountsAccountLoginLinksInput.Type;
+export const GetAccountsAccountPeopleInput = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      account: Schema.String.check(Schema.isMaxCodePoints(5000)),
+      ending_before: Schema.optionalKey(
+        Schema.String.check(Schema.isMaxCodePoints(5000)),
+      ),
+      expand: Schema.optionalKey(
+        Schema.Array(Schema.String.check(Schema.isMaxCodePoints(5000))),
+      ),
+      limit: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+      relationship: Schema.optionalKey(
+        Schema.StructWithRest(
+          Schema.Struct({
+            authorizer: Schema.optionalKey(Schema.Boolean),
+            director: Schema.optionalKey(Schema.Boolean),
+            executive: Schema.optionalKey(Schema.Boolean),
+            legal_guardian: Schema.optionalKey(Schema.Boolean),
+            owner: Schema.optionalKey(Schema.Boolean),
+            representative: Schema.optionalKey(Schema.Boolean),
+          }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({ title: "all_people_relationship_specs" }),
+      ),
+      starting_after: Schema.optionalKey(
+        Schema.String.check(Schema.isMaxCodePoints(5000)),
+      ),
+    }),
+);
+export type GetAccountsAccountPeopleInput =
+  typeof GetAccountsAccountPeopleInput.Type;
+export const PostAccountsAccountPeopleInput = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      additional_tos_acceptances: Schema.optionalKey(
+        Schema.StructWithRest(
+          Schema.Struct({
+            account: Schema.optionalKey(
+              Schema.StructWithRest(
+                Schema.Struct({
+                  date: Schema.optionalKey(
+                    Schema.Number.annotate({ format: "unix-time" }).check(
+                      Schema.isInt(),
+                    ),
+                  ),
+                  ip: Schema.optionalKey(Schema.String),
+                  user_agent: Schema.optionalKey(
+                    Schema.Union([
+                      Schema.String.check(Schema.isMaxCodePoints(5000)),
+                      Schema.Literal(""),
+                    ]),
+                  ),
+                }),
+                [
+                  Schema.Record(
+                    Schema.String,
+                    Schema.Json.annotate({ expected: "JSON value" }),
+                  ),
+                ],
+              ).annotate({ title: "settings_terms_of_service_specs" }),
+            ),
+          }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({
+          title: "person_additional_tos_acceptances_specs",
+          description:
+            "Details on the legal guardian's or authorizer's acceptance of the required Stripe agreements.",
+        }),
+      ),
+      address: Schema.optionalKey(
+        Schema.StructWithRest(
+          Schema.Struct({
+            city: Schema.optionalKey(
+              Schema.String.check(Schema.isMaxCodePoints(100)),
+            ),
+            country: Schema.optionalKey(
+              Schema.String.check(Schema.isMaxCodePoints(5000)),
+            ),
+            line1: Schema.optionalKey(
+              Schema.String.check(Schema.isMaxCodePoints(200)),
+            ),
+            line2: Schema.optionalKey(
+              Schema.String.check(Schema.isMaxCodePoints(200)),
+            ),
+            postal_code: Schema.optionalKey(
+              Schema.String.check(Schema.isMaxCodePoints(5000)),
+            ),
+            state: Schema.optionalKey(
+              Schema.String.check(Schema.isMaxCodePoints(5000)),
+            ),
+          }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({
+          title: "legal_entity_and_kyc_address_specs",
+          description: "The person's address.",
+        }),
+      ),
+      address_kana: Schema.optionalKey(
+        Schema.StructWithRest(
+          Schema.Struct({
+            city: Schema.optionalKey(
+              Schema.String.check(Schema.isMaxCodePoints(5000)),
+            ),
+            country: Schema.optionalKey(
+              Schema.String.check(Schema.isMaxCodePoints(5000)),
+            ),
+            line1: Schema.optionalKey(
+              Schema.String.check(Schema.isMaxCodePoints(5000)),
+            ),
+            line2: Schema.optionalKey(
+              Schema.String.check(Schema.isMaxCodePoints(5000)),
+            ),
+            postal_code: Schema.optionalKey(
+              Schema.String.check(Schema.isMaxCodePoints(5000)),
+            ),
+            state: Schema.optionalKey(
+              Schema.String.check(Schema.isMaxCodePoints(5000)),
+            ),
+            town: Schema.optionalKey(
+              Schema.String.check(Schema.isMaxCodePoints(5000)),
+            ),
+          }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({
+          title: "japan_address_kana_specs",
+          description:
+            "The Kana variation of the person's address (Japan only).",
+        }),
+      ),
+      address_kanji: Schema.optionalKey(
+        Schema.StructWithRest(
+          Schema.Struct({
+            city: Schema.optionalKey(
+              Schema.String.check(Schema.isMaxCodePoints(5000)),
+            ),
+            country: Schema.optionalKey(
+              Schema.String.check(Schema.isMaxCodePoints(5000)),
+            ),
+            line1: Schema.optionalKey(
+              Schema.String.check(Schema.isMaxCodePoints(5000)),
+            ),
+            line2: Schema.optionalKey(
+              Schema.String.check(Schema.isMaxCodePoints(5000)),
+            ),
+            postal_code: Schema.optionalKey(
+              Schema.String.check(Schema.isMaxCodePoints(5000)),
+            ),
+            state: Schema.optionalKey(
+              Schema.String.check(Schema.isMaxCodePoints(5000)),
+            ),
+            town: Schema.optionalKey(
+              Schema.String.check(Schema.isMaxCodePoints(5000)),
+            ),
+          }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({
+          title: "japan_address_kanji_specs",
+          description:
+            "The Kanji variation of the person's address (Japan only).",
+        }),
+      ),
+      dob: Schema.optionalKey(
+        Schema.Union([
           Schema.StructWithRest(
-            Schema.Struct({ creditor_id: Schema.optionalKey(Schema.String) }),
+            Schema.Struct({
+              day: Schema.Number.check(Schema.isInt()),
+              month: Schema.Number.check(Schema.isInt()),
+              year: Schema.Number.check(Schema.isInt()),
+            }),
             [
               Schema.Record(
                 Schema.String,
                 Schema.Json.annotate({ expected: "JSON value" }),
               ),
             ],
-          ).annotate({ title: "sepa_debit_payments_specs" }),
-        ),
-        treasury: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              tos_acceptance: Schema.optionalKey(
-                Schema.StructWithRest(
-                  Schema.Struct({
-                    date: Schema.optionalKey(
-                      Schema.Number.annotate({ format: "unix-time" }).check(
-                        Schema.isInt().annotate({ expected: "an integer" }),
-                      ),
-                    ),
-                    ip: Schema.optionalKey(Schema.String),
-                    user_agent: Schema.optionalKey(
+          ).annotate({ title: "date_of_birth_specs" }),
+          Schema.Literal(""),
+        ]).annotate({ description: "The person's date of birth." }),
+      ),
+      documents: Schema.optionalKey(
+        Schema.StructWithRest(
+          Schema.Struct({
+            company_authorization: Schema.optionalKey(
+              Schema.StructWithRest(
+                Schema.Struct({
+                  files: Schema.optionalKey(
+                    Schema.Array(
                       Schema.Union([
-                        Schema.String.check(
-                          Schema.isMaxCodePoints(5000).annotate({
-                            expected: "a string with at most 5000 code points",
-                          }),
-                        ),
+                        Schema.String.check(Schema.isMaxCodePoints(500)),
                         Schema.Literal(""),
                       ]),
                     ),
-                  }),
-                  [
-                    Schema.Record(
-                      Schema.String,
-                      Schema.Json.annotate({ expected: "JSON value" }),
+                  ),
+                }),
+                [
+                  Schema.Record(
+                    Schema.String,
+                    Schema.Json.annotate({ expected: "JSON value" }),
+                  ),
+                ],
+              ).annotate({ title: "documents_param" }),
+            ),
+            passport: Schema.optionalKey(
+              Schema.StructWithRest(
+                Schema.Struct({
+                  files: Schema.optionalKey(
+                    Schema.Array(
+                      Schema.Union([
+                        Schema.String.check(Schema.isMaxCodePoints(500)),
+                        Schema.Literal(""),
+                      ]),
                     ),
-                  ],
-                ).annotate({ title: "settings_terms_of_service_specs" }),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "treasury_settings_specs" }),
-        ),
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      title: "settings_specs_update",
-      description:
-        "Options for customizing how the account functions within Stripe.",
-    }),
-  ),
-  tos_acceptance: Schema.optionalKey(
-    Schema.StructWithRest(
-      Schema.Struct({
-        date: Schema.optionalKey(
-          Schema.Number.annotate({ format: "unix-time" }).check(
-            Schema.isInt().annotate({ expected: "an integer" }),
-          ),
-        ),
-        ip: Schema.optionalKey(Schema.String),
-        service_agreement: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        user_agent: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      title: "tos_acceptance_specs",
-      description:
-        "Details on the account's acceptance of the [Stripe Services Agreement](/connect/updating-accounts#tos-acceptance). This property can only be updated for accounts where [controller.requirement_collection](/api/accounts/object#account_object-controller-requirement_collection) is `application`, which includes Custom accounts. This property defaults to a `full` service agreement when empty.",
-    }),
-  ),
-  account: Schema.String.check(
-    Schema.isMaxCodePoints(5000).annotate({
-      expected: "a string with at most 5000 code points",
-    }),
-  ),
-});
-export const PostAccountsAccountOutput = Stripeaccount;
-export const PostAccountsAccountError = Stripeerror;
-export const DeleteAccountsAccountInput = Schema.Struct({
-  account: Schema.String.check(
-    Schema.isMaxCodePoints(5000).annotate({
-      expected: "a string with at most 5000 code points",
-    }),
-  ),
-});
-export const DeleteAccountsAccountOutput = Stripedeleted_account;
-export const DeleteAccountsAccountError = Stripeerror;
-export const PostAccountsAccountBankAccountsInput = Schema.Struct({
-  bank_account: Schema.optionalKey(
-    Schema.Union([
-      Schema.StructWithRest(
-        Schema.Struct({
-          account_holder_name: Schema.optionalKey(
-            Schema.String.check(
-              Schema.isMaxCodePoints(5000).annotate({
-                expected: "a string with at most 5000 code points",
-              }),
+                  ),
+                }),
+                [
+                  Schema.Record(
+                    Schema.String,
+                    Schema.Json.annotate({ expected: "JSON value" }),
+                  ),
+                ],
+              ).annotate({ title: "documents_param" }),
             ),
-          ),
-          account_holder_type: Schema.optionalKey(
-            Schema.Literals(["company", "individual"]),
-          ),
-          account_number: Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-          account_type: Schema.optionalKey(
-            Schema.Literals(["checking", "futsu", "savings", "toza"]),
-          ),
-          country: Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-          currency: Schema.optionalKey(
-            Schema.String.annotate({ format: "currency" }),
-          ),
-          documents: Schema.optionalKey(
-            Schema.StructWithRest(
-              Schema.Struct({
-                bank_account_ownership_verification: Schema.optionalKey(
-                  Schema.StructWithRest(
-                    Schema.Struct({
-                      files: Schema.optionalKey(
-                        Schema.Array(
-                          Schema.String.check(
-                            Schema.isMaxCodePoints(500).annotate({
-                              expected: "a string with at most 500 code points",
-                            }),
-                          ),
+            visa: Schema.optionalKey(
+              Schema.StructWithRest(
+                Schema.Struct({
+                  files: Schema.optionalKey(
+                    Schema.Array(
+                      Schema.Union([
+                        Schema.String.check(Schema.isMaxCodePoints(500)),
+                        Schema.Literal(""),
+                      ]),
+                    ),
+                  ),
+                }),
+                [
+                  Schema.Record(
+                    Schema.String,
+                    Schema.Json.annotate({ expected: "JSON value" }),
+                  ),
+                ],
+              ).annotate({ title: "documents_param" }),
+            ),
+          }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({
+          title: "person_documents_specs",
+          description:
+            "Documents that may be submitted to satisfy various informational requests.",
+        }),
+      ),
+      email: Schema.optionalKey(
+        Schema.String.annotate({
+          description: "The person's email address.",
+        }).check(Schema.isMaxCodePoints(800)),
+      ),
+      expand: Schema.optionalKey(
+        Schema.Array(
+          Schema.String.check(Schema.isMaxCodePoints(5000)),
+        ).annotate({
+          description:
+            "Specifies which fields in the response should be expanded.",
+        }),
+      ),
+      first_name: Schema.optionalKey(
+        Schema.String.annotate({
+          description: "The person's first name.",
+        }).check(Schema.isMaxCodePoints(5000)),
+      ),
+      first_name_kana: Schema.optionalKey(
+        Schema.String.annotate({
+          description:
+            "The Kana variation of the person's first name (Japan only).",
+        }).check(Schema.isMaxCodePoints(5000)),
+      ),
+      first_name_kanji: Schema.optionalKey(
+        Schema.String.annotate({
+          description:
+            "The Kanji variation of the person's first name (Japan only).",
+        }).check(Schema.isMaxCodePoints(5000)),
+      ),
+      full_name_aliases: Schema.optionalKey(
+        Schema.Union([
+          Schema.Array(Schema.String.check(Schema.isMaxCodePoints(5000))),
+          Schema.Literal(""),
+        ]).annotate({
+          description:
+            "A list of alternate names or aliases that the person is known by.",
+        }),
+      ),
+      gender: Schema.optionalKey(
+        Schema.String.annotate({
+          description:
+            'The person\'s gender (International regulations require either "male" or "female").',
+        }),
+      ),
+      id_number: Schema.optionalKey(
+        Schema.String.annotate({
+          description:
+            "The person's ID number, as appropriate for their country. For example, a social security number in the U.S., social insurance number in Canada, etc. Instead of the number itself, you can also provide a [PII token provided by Stripe.js](https://docs.stripe.com/js/tokens/create_token?type=pii).\n\nChanging this value for the account's representative requires that the account re-accept the [terms of service](/api/accounts/object#account_object-tos_acceptance).",
+        }).check(Schema.isMaxCodePoints(5000)),
+      ),
+      id_number_secondary: Schema.optionalKey(
+        Schema.String.annotate({
+          description:
+            "The person's secondary ID number, as appropriate for their country, will be used for enhanced verification checks. In Thailand, this would be the laser code found on the back of an ID card. Instead of the number itself, you can also provide a [PII token provided by Stripe.js](https://docs.stripe.com/js/tokens/create_token?type=pii).\n\nChanging this value for the account's representative requires that the account re-accept the [terms of service](/api/accounts/object#account_object-tos_acceptance).",
+        }).check(Schema.isMaxCodePoints(5000)),
+      ),
+      last_name: Schema.optionalKey(
+        Schema.String.annotate({
+          description: "The person's last name.",
+        }).check(Schema.isMaxCodePoints(5000)),
+      ),
+      last_name_kana: Schema.optionalKey(
+        Schema.String.annotate({
+          description:
+            "The Kana variation of the person's last name (Japan only).",
+        }).check(Schema.isMaxCodePoints(5000)),
+      ),
+      last_name_kanji: Schema.optionalKey(
+        Schema.String.annotate({
+          description:
+            "The Kanji variation of the person's last name (Japan only).",
+        }).check(Schema.isMaxCodePoints(5000)),
+      ),
+      maiden_name: Schema.optionalKey(
+        Schema.String.annotate({
+          description: "The person's maiden name.",
+        }).check(Schema.isMaxCodePoints(5000)),
+      ),
+      metadata: Schema.optionalKey(
+        Schema.Union([
+          Schema.Record(Schema.String, Schema.String),
+          Schema.Literal(""),
+        ]).annotate({
+          description:
+            "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
+        }),
+      ),
+      nationality: Schema.optionalKey(
+        Schema.String.annotate({
+          description:
+            'The country where the person is a national. Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)), or "XX" if unavailable.',
+        }).check(Schema.isMaxCodePoints(5000)),
+      ),
+      person_token: Schema.optionalKey(
+        Schema.String.annotate({
+          description:
+            "A [person token](https://docs.stripe.com/connect/account-tokens), used to securely provide details to the person.",
+        }).check(Schema.isMaxCodePoints(5000)),
+      ),
+      phone: Schema.optionalKey(
+        Schema.String.annotate({ description: "The person's phone number." }),
+      ),
+      political_exposure: Schema.optionalKey(
+        Schema.Union([
+          Schema.Literal("existing"),
+          Schema.Literal("none"),
+        ]).annotate({
+          description:
+            "Indicates if the person or any of their representatives, family members, or other closely related persons, declares that they hold or have held an important public job or function, in any jurisdiction.",
+        }),
+      ),
+      registered_address: Schema.optionalKey(
+        Schema.StructWithRest(
+          Schema.Struct({
+            city: Schema.optionalKey(
+              Schema.String.check(Schema.isMaxCodePoints(100)),
+            ),
+            country: Schema.optionalKey(
+              Schema.String.check(Schema.isMaxCodePoints(5000)),
+            ),
+            line1: Schema.optionalKey(
+              Schema.String.check(Schema.isMaxCodePoints(200)),
+            ),
+            line2: Schema.optionalKey(
+              Schema.String.check(Schema.isMaxCodePoints(200)),
+            ),
+            postal_code: Schema.optionalKey(
+              Schema.String.check(Schema.isMaxCodePoints(5000)),
+            ),
+            state: Schema.optionalKey(
+              Schema.String.check(Schema.isMaxCodePoints(5000)),
+            ),
+          }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({
+          title: "address_specs",
+          description: "The person's registered address.",
+        }),
+      ),
+      relationship: Schema.optionalKey(
+        Schema.StructWithRest(
+          Schema.Struct({
+            authorizer: Schema.optionalKey(Schema.Boolean),
+            director: Schema.optionalKey(Schema.Boolean),
+            executive: Schema.optionalKey(Schema.Boolean),
+            legal_guardian: Schema.optionalKey(Schema.Boolean),
+            owner: Schema.optionalKey(Schema.Boolean),
+            percent_ownership: Schema.optionalKey(
+              Schema.Union([
+                Schema.Number.check(Schema.isFinite()),
+                Schema.Literal(""),
+              ]),
+            ),
+            representative: Schema.optionalKey(Schema.Boolean),
+            title: Schema.optionalKey(
+              Schema.String.check(Schema.isMaxCodePoints(5000)),
+            ),
+          }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({
+          title: "relationship_specs",
+          description:
+            "The relationship that this person has with the account's legal entity.",
+        }),
+      ),
+      ssn_last_4: Schema.optionalKey(
+        Schema.String.annotate({
+          description:
+            "The last four digits of the person's Social Security number (U.S. only).\n\nChanging this value for the account's representative requires that the account re-accept the [terms of service](/api/accounts/object#account_object-tos_acceptance).",
+        }),
+      ),
+      us_cfpb_data: Schema.optionalKey(
+        Schema.StructWithRest(
+          Schema.Struct({
+            ethnicity_details: Schema.optionalKey(
+              Schema.StructWithRest(
+                Schema.Struct({
+                  ethnicity: Schema.optionalKey(
+                    Schema.Array(
+                      Schema.Union([
+                        Schema.Literal("cuban"),
+                        Schema.Literal("hispanic_or_latino"),
+                        Schema.Literal("mexican"),
+                        Schema.Literal("not_hispanic_or_latino"),
+                        Schema.Literal("other_hispanic_or_latino"),
+                        Schema.Literal("prefer_not_to_answer"),
+                        Schema.Literal("puerto_rican"),
+                      ]),
+                    ),
+                  ),
+                  ethnicity_other: Schema.optionalKey(
+                    Schema.String.check(Schema.isMaxCodePoints(5000)),
+                  ),
+                }),
+                [
+                  Schema.Record(
+                    Schema.String,
+                    Schema.Json.annotate({ expected: "JSON value" }),
+                  ),
+                ],
+              ).annotate({ title: "us_cfpb_ethnicity_details_specs" }),
+            ),
+            race_details: Schema.optionalKey(
+              Schema.StructWithRest(
+                Schema.Struct({
+                  race: Schema.optionalKey(
+                    Schema.Array(
+                      Schema.Union([
+                        Schema.Literal("african_american"),
+                        Schema.Literal("american_indian_or_alaska_native"),
+                        Schema.Literal("asian"),
+                        Schema.Literal("asian_indian"),
+                        Schema.Literal("black_or_african_american"),
+                        Schema.Literal("chinese"),
+                        Schema.Literal("ethiopian"),
+                        Schema.Literal("filipino"),
+                        Schema.Literal("guamanian_or_chamorro"),
+                        Schema.Literal("haitian"),
+                        Schema.Literal("jamaican"),
+                        Schema.Literal("japanese"),
+                        Schema.Literal("korean"),
+                        Schema.Literal("native_hawaiian"),
+                        Schema.Literal(
+                          "native_hawaiian_or_other_pacific_islander",
                         ),
-                      ),
-                    }),
-                    [
-                      Schema.Record(
-                        Schema.String,
-                        Schema.Json.annotate({ expected: "JSON value" }),
-                      ),
-                    ],
-                  ).annotate({ title: "documents_param" }),
-                ),
-              }),
-              [
-                Schema.Record(
-                  Schema.String,
-                  Schema.Json.annotate({ expected: "JSON value" }),
-                ),
-              ],
-            ).annotate({ title: "external_account_documents_param" }),
-          ),
-          object: Schema.optionalKey(Schema.Literal("bank_account")),
-          routing_number: Schema.optionalKey(
-            Schema.String.check(
-              Schema.isMaxCodePoints(5000).annotate({
-                expected: "a string with at most 5000 code points",
-              }),
+                        Schema.Literal("nigerian"),
+                        Schema.Literal("other_asian"),
+                        Schema.Literal("other_black_or_african_american"),
+                        Schema.Literal("other_pacific_islander"),
+                        Schema.Literal("prefer_not_to_answer"),
+                        Schema.Literal("samoan"),
+                        Schema.Literal("somali"),
+                        Schema.Literal("vietnamese"),
+                        Schema.Literal("white"),
+                      ]),
+                    ),
+                  ),
+                  race_other: Schema.optionalKey(
+                    Schema.String.check(Schema.isMaxCodePoints(5000)),
+                  ),
+                }),
+                [
+                  Schema.Record(
+                    Schema.String,
+                    Schema.Json.annotate({ expected: "JSON value" }),
+                  ),
+                ],
+              ).annotate({ title: "us_cfpb_race_details_specs" }),
             ),
-          ),
-        }),
-        [
-          Schema.Record(
-            Schema.String,
-            Schema.Json.annotate({ expected: "JSON value" }),
-          ),
-        ],
-      ).annotate({ title: "external_account_payout_bank_account" }),
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
-        }),
-      ),
-    ]).annotate({
-      description:
-        "Either a token, like the ones returned by [Stripe.js](https://stripe.com/docs/js), or a dictionary containing a user's bank account details.",
-    }),
-  ),
-  default_for_currency: Schema.optionalKey(
-    Schema.Boolean.annotate({
-      description:
-        "When set to true, or if this is the first external account added in this currency, this account becomes the default external account for its currency.",
-    }),
-  ),
-  expand: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
+            self_identified_gender: Schema.optionalKey(
+              Schema.String.check(Schema.isMaxCodePoints(5000)),
+            ),
+          }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({
+          title: "us_cfpb_data_specs",
+          description: "Demographic data related to the person.",
         }),
       ),
-    ).annotate({
-      description: "Specifies which fields in the response should be expanded.",
-    }),
-  ),
-  external_account: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "A token, like the ones returned by [Stripe.js](https://docs.stripe.com/js) or a dictionary containing a user's external account details (with the options shown below). Please refer to full [documentation](https://stripe.com/docs/api/external_accounts) instead.",
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  metadata: Schema.optionalKey(
-    Schema.Record(Schema.String, Schema.String).annotate({
-      description:
-        "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
-    }),
-  ),
-  account: Schema.String.check(
-    Schema.isMaxCodePoints(5000).annotate({
-      expected: "a string with at most 5000 code points",
-    }),
-  ),
-});
-export const PostAccountsAccountBankAccountsOutput = Stripeexternal_account;
-export const PostAccountsAccountBankAccountsError = Stripeerror;
-export const GetAccountsAccountBankAccountsIdInput = Schema.Struct({
-  account: Schema.String.check(
-    Schema.isMaxCodePoints(5000).annotate({
-      expected: "a string with at most 5000 code points",
-    }),
-  ),
-  expand: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
+      verification: Schema.optionalKey(
+        Schema.StructWithRest(
+          Schema.Struct({
+            additional_document: Schema.optionalKey(
+              Schema.StructWithRest(
+                Schema.Struct({
+                  back: Schema.optionalKey(
+                    Schema.String.check(Schema.isMaxCodePoints(500)),
+                  ),
+                  front: Schema.optionalKey(
+                    Schema.String.check(Schema.isMaxCodePoints(500)),
+                  ),
+                }),
+                [
+                  Schema.Record(
+                    Schema.String,
+                    Schema.Json.annotate({ expected: "JSON value" }),
+                  ),
+                ],
+              ).annotate({ title: "person_verification_document_specs" }),
+            ),
+            document: Schema.optionalKey(
+              Schema.StructWithRest(
+                Schema.Struct({
+                  back: Schema.optionalKey(
+                    Schema.String.check(Schema.isMaxCodePoints(500)),
+                  ),
+                  front: Schema.optionalKey(
+                    Schema.String.check(Schema.isMaxCodePoints(500)),
+                  ),
+                }),
+                [
+                  Schema.Record(
+                    Schema.String,
+                    Schema.Json.annotate({ expected: "JSON value" }),
+                  ),
+                ],
+              ).annotate({ title: "person_verification_document_specs" }),
+            ),
+          }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({
+          title: "person_verification_specs",
+          description: "The person's verification status.",
         }),
       ),
-    ),
-  ),
-  id: Schema.String,
-});
-export const GetAccountsAccountBankAccountsIdOutput = Stripeexternal_account;
-export const GetAccountsAccountBankAccountsIdError = Stripeerror;
-export const PostAccountsAccountBankAccountsIdInput = Schema.Struct({
-  account_holder_name: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "The name of the person or business that owns the bank account.",
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  account_holder_type: Schema.optionalKey(
-    Schema.Literals(["", "company", "individual"]).annotate({
-      description:
-        "The type of entity that holds the account. This can be either `individual` or `company`.",
+      account: Schema.String.check(Schema.isMaxCodePoints(5000)),
     }),
-  ),
-  account_type: Schema.optionalKey(
-    Schema.Literals(["checking", "futsu", "savings", "toza"]).annotate({
-      description:
-        "The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.",
+);
+export type PostAccountsAccountPeopleInput =
+  typeof PostAccountsAccountPeopleInput.Type;
+export const GetAccountsAccountPeoplePersonInput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      account: Schema.String.check(Schema.isMaxCodePoints(5000)),
+      expand: Schema.optionalKey(
+        Schema.Array(Schema.String.check(Schema.isMaxCodePoints(5000))),
+      ),
+      person: Schema.String.check(Schema.isMaxCodePoints(5000)),
     }),
-  ),
-  address_city: Schema.optionalKey(
-    Schema.String.annotate({
-      description: "City/District/Suburb/Town/Village.",
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  address_country: Schema.optionalKey(
-    Schema.String.annotate({
-      description: "Billing address country, if provided when creating card.",
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  address_line1: Schema.optionalKey(
-    Schema.String.annotate({
-      description: "Address line 1 (Street address/PO Box/Company name).",
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  address_line2: Schema.optionalKey(
-    Schema.String.annotate({
-      description: "Address line 2 (Apartment/Suite/Unit/Building).",
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  address_state: Schema.optionalKey(
-    Schema.String.annotate({
-      description: "State/County/Province/Region.",
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  address_zip: Schema.optionalKey(
-    Schema.String.annotate({ description: "ZIP or postal code." }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  default_for_currency: Schema.optionalKey(
-    Schema.Boolean.annotate({
-      description:
-        "When set to true, this becomes the default external account for its currency.",
-    }),
-  ),
-  documents: Schema.optionalKey(
-    Schema.StructWithRest(
-      Schema.Struct({
-        bank_account_ownership_verification: Schema.optionalKey(
+  );
+export type GetAccountsAccountPeoplePersonInput =
+  typeof GetAccountsAccountPeoplePersonInput.Type;
+export const PostAccountsAccountPeoplePersonInput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      additional_tos_acceptances: Schema.optionalKey(
+        Schema.StructWithRest(
+          Schema.Struct({
+            account: Schema.optionalKey(
+              Schema.StructWithRest(
+                Schema.Struct({
+                  date: Schema.optionalKey(
+                    Schema.Number.annotate({ format: "unix-time" }).check(
+                      Schema.isInt(),
+                    ),
+                  ),
+                  ip: Schema.optionalKey(Schema.String),
+                  user_agent: Schema.optionalKey(
+                    Schema.Union([
+                      Schema.String.check(Schema.isMaxCodePoints(5000)),
+                      Schema.Literal(""),
+                    ]),
+                  ),
+                }),
+                [
+                  Schema.Record(
+                    Schema.String,
+                    Schema.Json.annotate({ expected: "JSON value" }),
+                  ),
+                ],
+              ).annotate({ title: "settings_terms_of_service_specs" }),
+            ),
+          }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({
+          title: "person_additional_tos_acceptances_specs",
+          description:
+            "Details on the legal guardian's or authorizer's acceptance of the required Stripe agreements.",
+        }),
+      ),
+      address: Schema.optionalKey(
+        Schema.StructWithRest(
+          Schema.Struct({
+            city: Schema.optionalKey(
+              Schema.String.check(Schema.isMaxCodePoints(100)),
+            ),
+            country: Schema.optionalKey(
+              Schema.String.check(Schema.isMaxCodePoints(5000)),
+            ),
+            line1: Schema.optionalKey(
+              Schema.String.check(Schema.isMaxCodePoints(200)),
+            ),
+            line2: Schema.optionalKey(
+              Schema.String.check(Schema.isMaxCodePoints(200)),
+            ),
+            postal_code: Schema.optionalKey(
+              Schema.String.check(Schema.isMaxCodePoints(5000)),
+            ),
+            state: Schema.optionalKey(
+              Schema.String.check(Schema.isMaxCodePoints(5000)),
+            ),
+          }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({
+          title: "legal_entity_and_kyc_address_specs",
+          description: "The person's address.",
+        }),
+      ),
+      address_kana: Schema.optionalKey(
+        Schema.StructWithRest(
+          Schema.Struct({
+            city: Schema.optionalKey(
+              Schema.String.check(Schema.isMaxCodePoints(5000)),
+            ),
+            country: Schema.optionalKey(
+              Schema.String.check(Schema.isMaxCodePoints(5000)),
+            ),
+            line1: Schema.optionalKey(
+              Schema.String.check(Schema.isMaxCodePoints(5000)),
+            ),
+            line2: Schema.optionalKey(
+              Schema.String.check(Schema.isMaxCodePoints(5000)),
+            ),
+            postal_code: Schema.optionalKey(
+              Schema.String.check(Schema.isMaxCodePoints(5000)),
+            ),
+            state: Schema.optionalKey(
+              Schema.String.check(Schema.isMaxCodePoints(5000)),
+            ),
+            town: Schema.optionalKey(
+              Schema.String.check(Schema.isMaxCodePoints(5000)),
+            ),
+          }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({
+          title: "japan_address_kana_specs",
+          description:
+            "The Kana variation of the person's address (Japan only).",
+        }),
+      ),
+      address_kanji: Schema.optionalKey(
+        Schema.StructWithRest(
+          Schema.Struct({
+            city: Schema.optionalKey(
+              Schema.String.check(Schema.isMaxCodePoints(5000)),
+            ),
+            country: Schema.optionalKey(
+              Schema.String.check(Schema.isMaxCodePoints(5000)),
+            ),
+            line1: Schema.optionalKey(
+              Schema.String.check(Schema.isMaxCodePoints(5000)),
+            ),
+            line2: Schema.optionalKey(
+              Schema.String.check(Schema.isMaxCodePoints(5000)),
+            ),
+            postal_code: Schema.optionalKey(
+              Schema.String.check(Schema.isMaxCodePoints(5000)),
+            ),
+            state: Schema.optionalKey(
+              Schema.String.check(Schema.isMaxCodePoints(5000)),
+            ),
+            town: Schema.optionalKey(
+              Schema.String.check(Schema.isMaxCodePoints(5000)),
+            ),
+          }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({
+          title: "japan_address_kanji_specs",
+          description:
+            "The Kanji variation of the person's address (Japan only).",
+        }),
+      ),
+      dob: Schema.optionalKey(
+        Schema.Union([
           Schema.StructWithRest(
             Schema.Struct({
-              files: Schema.optionalKey(
-                Schema.Array(
-                  Schema.String.check(
-                    Schema.isMaxCodePoints(500).annotate({
-                      expected: "a string with at most 500 code points",
-                    }),
-                  ),
-                ),
-              ),
+              day: Schema.Number.check(Schema.isInt()),
+              month: Schema.Number.check(Schema.isInt()),
+              year: Schema.Number.check(Schema.isInt()),
             }),
             [
               Schema.Record(
@@ -8211,616 +6138,527 @@ export const PostAccountsAccountBankAccountsIdInput = Schema.Struct({
                 Schema.Json.annotate({ expected: "JSON value" }),
               ),
             ],
-          ).annotate({ title: "documents_param" }),
-        ),
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      title: "external_account_documents_param",
-      description:
-        "Documents that may be submitted to satisfy various informational requests.",
-    }),
-  ),
-  exp_month: Schema.optionalKey(
-    Schema.String.annotate({
-      description: "Two digit number representing the card’s expiration month.",
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  exp_year: Schema.optionalKey(
-    Schema.String.annotate({
-      description: "Four digit number representing the card’s expiration year.",
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  expand: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
+          ).annotate({ title: "date_of_birth_specs" }),
+          Schema.Literal(""),
+        ]).annotate({ description: "The person's date of birth." }),
+      ),
+      documents: Schema.optionalKey(
+        Schema.StructWithRest(
+          Schema.Struct({
+            company_authorization: Schema.optionalKey(
+              Schema.StructWithRest(
+                Schema.Struct({
+                  files: Schema.optionalKey(
+                    Schema.Array(
+                      Schema.Union([
+                        Schema.String.check(Schema.isMaxCodePoints(500)),
+                        Schema.Literal(""),
+                      ]),
+                    ),
+                  ),
+                }),
+                [
+                  Schema.Record(
+                    Schema.String,
+                    Schema.Json.annotate({ expected: "JSON value" }),
+                  ),
+                ],
+              ).annotate({ title: "documents_param" }),
+            ),
+            passport: Schema.optionalKey(
+              Schema.StructWithRest(
+                Schema.Struct({
+                  files: Schema.optionalKey(
+                    Schema.Array(
+                      Schema.Union([
+                        Schema.String.check(Schema.isMaxCodePoints(500)),
+                        Schema.Literal(""),
+                      ]),
+                    ),
+                  ),
+                }),
+                [
+                  Schema.Record(
+                    Schema.String,
+                    Schema.Json.annotate({ expected: "JSON value" }),
+                  ),
+                ],
+              ).annotate({ title: "documents_param" }),
+            ),
+            visa: Schema.optionalKey(
+              Schema.StructWithRest(
+                Schema.Struct({
+                  files: Schema.optionalKey(
+                    Schema.Array(
+                      Schema.Union([
+                        Schema.String.check(Schema.isMaxCodePoints(500)),
+                        Schema.Literal(""),
+                      ]),
+                    ),
+                  ),
+                }),
+                [
+                  Schema.Record(
+                    Schema.String,
+                    Schema.Json.annotate({ expected: "JSON value" }),
+                  ),
+                ],
+              ).annotate({ title: "documents_param" }),
+            ),
+          }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({
+          title: "person_documents_specs",
+          description:
+            "Documents that may be submitted to satisfy various informational requests.",
         }),
       ),
-    ).annotate({
-      description: "Specifies which fields in the response should be expanded.",
+      email: Schema.optionalKey(
+        Schema.String.annotate({
+          description: "The person's email address.",
+        }).check(Schema.isMaxCodePoints(800)),
+      ),
+      expand: Schema.optionalKey(
+        Schema.Array(
+          Schema.String.check(Schema.isMaxCodePoints(5000)),
+        ).annotate({
+          description:
+            "Specifies which fields in the response should be expanded.",
+        }),
+      ),
+      first_name: Schema.optionalKey(
+        Schema.String.annotate({
+          description: "The person's first name.",
+        }).check(Schema.isMaxCodePoints(5000)),
+      ),
+      first_name_kana: Schema.optionalKey(
+        Schema.String.annotate({
+          description:
+            "The Kana variation of the person's first name (Japan only).",
+        }).check(Schema.isMaxCodePoints(5000)),
+      ),
+      first_name_kanji: Schema.optionalKey(
+        Schema.String.annotate({
+          description:
+            "The Kanji variation of the person's first name (Japan only).",
+        }).check(Schema.isMaxCodePoints(5000)),
+      ),
+      full_name_aliases: Schema.optionalKey(
+        Schema.Union([
+          Schema.Array(Schema.String.check(Schema.isMaxCodePoints(5000))),
+          Schema.Literal(""),
+        ]).annotate({
+          description:
+            "A list of alternate names or aliases that the person is known by.",
+        }),
+      ),
+      gender: Schema.optionalKey(
+        Schema.String.annotate({
+          description:
+            'The person\'s gender (International regulations require either "male" or "female").',
+        }),
+      ),
+      id_number: Schema.optionalKey(
+        Schema.String.annotate({
+          description:
+            "The person's ID number, as appropriate for their country. For example, a social security number in the U.S., social insurance number in Canada, etc. Instead of the number itself, you can also provide a [PII token provided by Stripe.js](https://docs.stripe.com/js/tokens/create_token?type=pii).\n\nChanging this value for the account's representative requires that the account re-accept the [terms of service](/api/accounts/object#account_object-tos_acceptance).",
+        }).check(Schema.isMaxCodePoints(5000)),
+      ),
+      id_number_secondary: Schema.optionalKey(
+        Schema.String.annotate({
+          description:
+            "The person's secondary ID number, as appropriate for their country, will be used for enhanced verification checks. In Thailand, this would be the laser code found on the back of an ID card. Instead of the number itself, you can also provide a [PII token provided by Stripe.js](https://docs.stripe.com/js/tokens/create_token?type=pii).\n\nChanging this value for the account's representative requires that the account re-accept the [terms of service](/api/accounts/object#account_object-tos_acceptance).",
+        }).check(Schema.isMaxCodePoints(5000)),
+      ),
+      last_name: Schema.optionalKey(
+        Schema.String.annotate({
+          description: "The person's last name.",
+        }).check(Schema.isMaxCodePoints(5000)),
+      ),
+      last_name_kana: Schema.optionalKey(
+        Schema.String.annotate({
+          description:
+            "The Kana variation of the person's last name (Japan only).",
+        }).check(Schema.isMaxCodePoints(5000)),
+      ),
+      last_name_kanji: Schema.optionalKey(
+        Schema.String.annotate({
+          description:
+            "The Kanji variation of the person's last name (Japan only).",
+        }).check(Schema.isMaxCodePoints(5000)),
+      ),
+      maiden_name: Schema.optionalKey(
+        Schema.String.annotate({
+          description: "The person's maiden name.",
+        }).check(Schema.isMaxCodePoints(5000)),
+      ),
+      metadata: Schema.optionalKey(
+        Schema.Union([
+          Schema.Record(Schema.String, Schema.String),
+          Schema.Literal(""),
+        ]).annotate({
+          description:
+            "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
+        }),
+      ),
+      nationality: Schema.optionalKey(
+        Schema.String.annotate({
+          description:
+            'The country where the person is a national. Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)), or "XX" if unavailable.',
+        }).check(Schema.isMaxCodePoints(5000)),
+      ),
+      person_token: Schema.optionalKey(
+        Schema.String.annotate({
+          description:
+            "A [person token](https://docs.stripe.com/connect/account-tokens), used to securely provide details to the person.",
+        }).check(Schema.isMaxCodePoints(5000)),
+      ),
+      phone: Schema.optionalKey(
+        Schema.String.annotate({ description: "The person's phone number." }),
+      ),
+      political_exposure: Schema.optionalKey(
+        Schema.Union([
+          Schema.Literal("existing"),
+          Schema.Literal("none"),
+        ]).annotate({
+          description:
+            "Indicates if the person or any of their representatives, family members, or other closely related persons, declares that they hold or have held an important public job or function, in any jurisdiction.",
+        }),
+      ),
+      registered_address: Schema.optionalKey(
+        Schema.StructWithRest(
+          Schema.Struct({
+            city: Schema.optionalKey(
+              Schema.String.check(Schema.isMaxCodePoints(100)),
+            ),
+            country: Schema.optionalKey(
+              Schema.String.check(Schema.isMaxCodePoints(5000)),
+            ),
+            line1: Schema.optionalKey(
+              Schema.String.check(Schema.isMaxCodePoints(200)),
+            ),
+            line2: Schema.optionalKey(
+              Schema.String.check(Schema.isMaxCodePoints(200)),
+            ),
+            postal_code: Schema.optionalKey(
+              Schema.String.check(Schema.isMaxCodePoints(5000)),
+            ),
+            state: Schema.optionalKey(
+              Schema.String.check(Schema.isMaxCodePoints(5000)),
+            ),
+          }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({
+          title: "address_specs",
+          description: "The person's registered address.",
+        }),
+      ),
+      relationship: Schema.optionalKey(
+        Schema.StructWithRest(
+          Schema.Struct({
+            authorizer: Schema.optionalKey(Schema.Boolean),
+            director: Schema.optionalKey(Schema.Boolean),
+            executive: Schema.optionalKey(Schema.Boolean),
+            legal_guardian: Schema.optionalKey(Schema.Boolean),
+            owner: Schema.optionalKey(Schema.Boolean),
+            percent_ownership: Schema.optionalKey(
+              Schema.Union([
+                Schema.Number.check(Schema.isFinite()),
+                Schema.Literal(""),
+              ]),
+            ),
+            representative: Schema.optionalKey(Schema.Boolean),
+            title: Schema.optionalKey(
+              Schema.String.check(Schema.isMaxCodePoints(5000)),
+            ),
+          }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({
+          title: "relationship_specs",
+          description:
+            "The relationship that this person has with the account's legal entity.",
+        }),
+      ),
+      ssn_last_4: Schema.optionalKey(
+        Schema.String.annotate({
+          description:
+            "The last four digits of the person's Social Security number (U.S. only).\n\nChanging this value for the account's representative requires that the account re-accept the [terms of service](/api/accounts/object#account_object-tos_acceptance).",
+        }),
+      ),
+      us_cfpb_data: Schema.optionalKey(
+        Schema.StructWithRest(
+          Schema.Struct({
+            ethnicity_details: Schema.optionalKey(
+              Schema.StructWithRest(
+                Schema.Struct({
+                  ethnicity: Schema.optionalKey(
+                    Schema.Array(
+                      Schema.Union([
+                        Schema.Literal("cuban"),
+                        Schema.Literal("hispanic_or_latino"),
+                        Schema.Literal("mexican"),
+                        Schema.Literal("not_hispanic_or_latino"),
+                        Schema.Literal("other_hispanic_or_latino"),
+                        Schema.Literal("prefer_not_to_answer"),
+                        Schema.Literal("puerto_rican"),
+                      ]),
+                    ),
+                  ),
+                  ethnicity_other: Schema.optionalKey(
+                    Schema.String.check(Schema.isMaxCodePoints(5000)),
+                  ),
+                }),
+                [
+                  Schema.Record(
+                    Schema.String,
+                    Schema.Json.annotate({ expected: "JSON value" }),
+                  ),
+                ],
+              ).annotate({ title: "us_cfpb_ethnicity_details_specs" }),
+            ),
+            race_details: Schema.optionalKey(
+              Schema.StructWithRest(
+                Schema.Struct({
+                  race: Schema.optionalKey(
+                    Schema.Array(
+                      Schema.Union([
+                        Schema.Literal("african_american"),
+                        Schema.Literal("american_indian_or_alaska_native"),
+                        Schema.Literal("asian"),
+                        Schema.Literal("asian_indian"),
+                        Schema.Literal("black_or_african_american"),
+                        Schema.Literal("chinese"),
+                        Schema.Literal("ethiopian"),
+                        Schema.Literal("filipino"),
+                        Schema.Literal("guamanian_or_chamorro"),
+                        Schema.Literal("haitian"),
+                        Schema.Literal("jamaican"),
+                        Schema.Literal("japanese"),
+                        Schema.Literal("korean"),
+                        Schema.Literal("native_hawaiian"),
+                        Schema.Literal(
+                          "native_hawaiian_or_other_pacific_islander",
+                        ),
+                        Schema.Literal("nigerian"),
+                        Schema.Literal("other_asian"),
+                        Schema.Literal("other_black_or_african_american"),
+                        Schema.Literal("other_pacific_islander"),
+                        Schema.Literal("prefer_not_to_answer"),
+                        Schema.Literal("samoan"),
+                        Schema.Literal("somali"),
+                        Schema.Literal("vietnamese"),
+                        Schema.Literal("white"),
+                      ]),
+                    ),
+                  ),
+                  race_other: Schema.optionalKey(
+                    Schema.String.check(Schema.isMaxCodePoints(5000)),
+                  ),
+                }),
+                [
+                  Schema.Record(
+                    Schema.String,
+                    Schema.Json.annotate({ expected: "JSON value" }),
+                  ),
+                ],
+              ).annotate({ title: "us_cfpb_race_details_specs" }),
+            ),
+            self_identified_gender: Schema.optionalKey(
+              Schema.String.check(Schema.isMaxCodePoints(5000)),
+            ),
+          }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({
+          title: "us_cfpb_data_specs",
+          description: "Demographic data related to the person.",
+        }),
+      ),
+      verification: Schema.optionalKey(
+        Schema.StructWithRest(
+          Schema.Struct({
+            additional_document: Schema.optionalKey(
+              Schema.StructWithRest(
+                Schema.Struct({
+                  back: Schema.optionalKey(
+                    Schema.String.check(Schema.isMaxCodePoints(500)),
+                  ),
+                  front: Schema.optionalKey(
+                    Schema.String.check(Schema.isMaxCodePoints(500)),
+                  ),
+                }),
+                [
+                  Schema.Record(
+                    Schema.String,
+                    Schema.Json.annotate({ expected: "JSON value" }),
+                  ),
+                ],
+              ).annotate({ title: "person_verification_document_specs" }),
+            ),
+            document: Schema.optionalKey(
+              Schema.StructWithRest(
+                Schema.Struct({
+                  back: Schema.optionalKey(
+                    Schema.String.check(Schema.isMaxCodePoints(500)),
+                  ),
+                  front: Schema.optionalKey(
+                    Schema.String.check(Schema.isMaxCodePoints(500)),
+                  ),
+                }),
+                [
+                  Schema.Record(
+                    Schema.String,
+                    Schema.Json.annotate({ expected: "JSON value" }),
+                  ),
+                ],
+              ).annotate({ title: "person_verification_document_specs" }),
+            ),
+          }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({
+          title: "person_verification_specs",
+          description: "The person's verification status.",
+        }),
+      ),
+      account: Schema.String.check(Schema.isMaxCodePoints(5000)),
+      person: Schema.String.check(Schema.isMaxCodePoints(5000)),
     }),
-  ),
-  metadata: Schema.optionalKey(
-    Schema.Union([
-      Schema.Record(Schema.String, Schema.String),
-      Schema.Literal(""),
-    ]).annotate({
-      description:
-        "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
+  );
+export type PostAccountsAccountPeoplePersonInput =
+  typeof PostAccountsAccountPeoplePersonInput.Type;
+export const DeleteAccountsAccountPeoplePersonInput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      account: Schema.String.check(Schema.isMaxCodePoints(5000)),
+      person: Schema.String.check(Schema.isMaxCodePoints(5000)),
     }),
-  ),
-  name: Schema.optionalKey(
-    Schema.String.annotate({ description: "Cardholder name." }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
+  );
+export type DeleteAccountsAccountPeoplePersonInput =
+  typeof DeleteAccountsAccountPeoplePersonInput.Type;
+export const GetAccountsAccountPersonsInput = GetAccountsAccountPeopleInput;
+export type GetAccountsAccountPersonsInput =
+  typeof GetAccountsAccountPersonsInput.Type;
+export const PostAccountsAccountPersonsInput = PostAccountsAccountPeopleInput;
+export type PostAccountsAccountPersonsInput =
+  typeof PostAccountsAccountPersonsInput.Type;
+export const GetAccountsAccountPersonsPersonInput =
+  GetAccountsAccountPeoplePersonInput;
+export type GetAccountsAccountPersonsPersonInput =
+  typeof GetAccountsAccountPersonsPersonInput.Type;
+export const PostAccountsAccountPersonsPersonInput =
+  PostAccountsAccountPeoplePersonInput;
+export type PostAccountsAccountPersonsPersonInput =
+  typeof PostAccountsAccountPersonsPersonInput.Type;
+export const DeleteAccountsAccountPersonsPersonInput =
+  DeleteAccountsAccountPeoplePersonInput;
+export type DeleteAccountsAccountPersonsPersonInput =
+  typeof DeleteAccountsAccountPersonsPersonInput.Type;
+export const PostAccountsAccountRejectInput = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      expand: Schema.optionalKey(
+        Schema.Array(
+          Schema.String.check(Schema.isMaxCodePoints(5000)),
+        ).annotate({
+          description:
+            "Specifies which fields in the response should be expanded.",
+        }),
+      ),
+      payouts_action: Schema.optionalKey(
+        Schema.Union([
+          Schema.Literal("none"),
+          Schema.Literal("pause"),
+        ]).annotate({
+          description:
+            "Whether to pause payouts on the account as part of the rejection. Defaults to `pause`. Use `none` to leave payouts enabled.",
+        }),
+      ),
+      reason: Schema.Union([
+        Schema.Literal("credit"),
+        Schema.Literal("fraud_no_intent_to_fulfill"),
+        Schema.Literal("fraud_other"),
+        Schema.Literal("fraud_payment_method_casher"),
+        Schema.Literal("fraud_payment_method_tester"),
+        Schema.Literal("other"),
+        Schema.Literal("terms_of_service"),
+      ]).annotate({
+        description:
+          "The reason for rejecting the account. Can be `fraud_payment_method_casher`, `fraud_payment_method_tester`, `fraud_no_intent_to_fulfill`, `fraud_other`, `credit`, `terms_of_service`, or `other`.",
       }),
-    ),
-  ),
-  account: Schema.String.check(
-    Schema.isMaxCodePoints(5000).annotate({
-      expected: "a string with at most 5000 code points",
+      account: Schema.String.check(Schema.isMaxCodePoints(5000)),
     }),
-  ),
-  id: Schema.String,
-});
-export const PostAccountsAccountBankAccountsIdOutput = Stripeexternal_account;
-export const PostAccountsAccountBankAccountsIdError = Stripeerror;
-export const DeleteAccountsAccountBankAccountsIdInput = Schema.Struct({
-  account: Schema.String.check(
-    Schema.isMaxCodePoints(5000).annotate({
-      expected: "a string with at most 5000 code points",
-    }),
-  ),
-  id: Schema.String,
-});
+);
+export type PostAccountsAccountRejectInput =
+  typeof PostAccountsAccountRejectInput.Type;
+export const PostAccountsAccountUnrejectInput =
+  PostAccountsAccountLoginLinksInput;
+export type PostAccountsAccountUnrejectInput =
+  typeof PostAccountsAccountUnrejectInput.Type;
+export const DeleteAccountsAccountOutput = /* @__PURE__ */ initializeSchema(
+  () => Stripedeleted_account,
+);
+export type DeleteAccountsAccountOutput =
+  typeof DeleteAccountsAccountOutput.Type;
+export const PostAccountsAccountLoginLinksOutput =
+  /* @__PURE__ */ initializeSchema(() => Stripelogin_link);
+export type PostAccountsAccountLoginLinksOutput =
+  typeof PostAccountsAccountLoginLinksOutput.Type;
+export const DeleteAccountsAccountPeoplePersonOutput =
+  /* @__PURE__ */ initializeSchema(() => Stripedeleted_person);
+export type DeleteAccountsAccountPeoplePersonOutput =
+  typeof DeleteAccountsAccountPeoplePersonOutput.Type;
+export const DeleteAccountsAccountPersonsPersonOutput =
+  DeleteAccountsAccountPeoplePersonOutput;
+export type DeleteAccountsAccountPersonsPersonOutput =
+  typeof DeleteAccountsAccountPersonsPersonOutput.Type;
 export const DeleteAccountsAccountBankAccountsIdOutput =
-  Stripedeleted_external_account;
-export const DeleteAccountsAccountBankAccountsIdError = Stripeerror;
-export const GetAccountsAccountCapabilitiesInput = Schema.Struct({
-  account: Schema.String.check(
-    Schema.isMaxCodePoints(5000).annotate({
-      expected: "a string with at most 5000 code points",
-    }),
-  ),
-  expand: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
-        }),
-      ),
-    ),
-  ),
-});
-export const GetAccountsAccountCapabilitiesOutput = Schema.StructWithRest(
-  Schema.Struct({
-    data: Schema.Array(Stripecapability),
-    has_more: Schema.Boolean.annotate({
-      description:
-        "True if this list has another page of items after this one that can be fetched.",
-    }),
-    object: Schema.Literal("list").annotate({
-      description:
-        "String representing the object's type. Objects of the same type share the same value. Always has the value `list`.",
-    }),
-    url: Schema.String.annotate({
-      description: "The URL where this list can be accessed.",
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-).annotate({ title: "ListAccountCapability", description: "" });
-export const GetAccountsAccountCapabilitiesError = Stripeerror;
-export const GetAccountsAccountCapabilitiesCapabilityInput = Schema.Struct({
-  account: Schema.String.check(
-    Schema.isMaxCodePoints(5000).annotate({
-      expected: "a string with at most 5000 code points",
-    }),
-  ),
-  capability: Schema.String,
-  expand: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
-        }),
-      ),
-    ),
-  ),
-});
-export const GetAccountsAccountCapabilitiesCapabilityOutput = Stripecapability;
-export const GetAccountsAccountCapabilitiesCapabilityError = Stripeerror;
-export const PostAccountsAccountCapabilitiesCapabilityInput = Schema.Struct({
-  expand: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
-        }),
-      ),
-    ).annotate({
-      description: "Specifies which fields in the response should be expanded.",
-    }),
-  ),
-  requested: Schema.optionalKey(
-    Schema.Boolean.annotate({
-      description:
-        "To request a new capability for an account, pass true. There can be a delay before the requested capability becomes active. If the capability has any activation requirements, the response includes them in the `requirements` arrays.\n\nIf a capability isn't permanent, you can remove it from the account by passing false. Some capabilities are permanent after they've been requested. Attempting to remove a permanent capability returns an error.",
-    }),
-  ),
-  account: Schema.String.check(
-    Schema.isMaxCodePoints(5000).annotate({
-      expected: "a string with at most 5000 code points",
-    }),
-  ),
-  capability: Schema.String,
-});
-export const PostAccountsAccountCapabilitiesCapabilityOutput = Stripecapability;
-export const PostAccountsAccountCapabilitiesCapabilityError = Stripeerror;
-export const GetAccountsAccountExternalAccountsInput = Schema.Struct({
-  account: Schema.String.check(
-    Schema.isMaxCodePoints(5000).annotate({
-      expected: "a string with at most 5000 code points",
-    }),
-  ),
-  ending_before: Schema.optionalKey(Schema.String),
-  expand: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
-        }),
-      ),
-    ),
-  ),
-  limit: Schema.optionalKey(Schema.Int),
-  object: Schema.optionalKey(Schema.Literals(["bank_account", "card"])),
-  starting_after: Schema.optionalKey(Schema.String),
-});
-export const GetAccountsAccountExternalAccountsOutput = Schema.StructWithRest(
-  Schema.Struct({
-    data: Schema.Array(
-      Schema.Union([Stripebank_account, Stripecard]).annotate({
-        title: "Polymorphic",
-      }),
-    ).annotate({
-      description:
-        "The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.",
-    }),
-    has_more: Schema.Boolean.annotate({
-      description:
-        "True if this list has another page of items after this one that can be fetched.",
-    }),
-    object: Schema.Literal("list").annotate({
-      description:
-        "String representing the object's type. Objects of the same type share the same value. Always has the value `list`.",
-    }),
-    url: Schema.String.annotate({
-      description: "The URL where this list can be accessed.",
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-).annotate({ title: "ExternalAccountList", description: "" });
-export const GetAccountsAccountExternalAccountsError = Stripeerror;
-export const PostAccountsAccountExternalAccountsInput = Schema.Struct({
-  bank_account: Schema.optionalKey(
-    Schema.Union([
-      Schema.StructWithRest(
-        Schema.Struct({
-          account_holder_name: Schema.optionalKey(
-            Schema.String.check(
-              Schema.isMaxCodePoints(5000).annotate({
-                expected: "a string with at most 5000 code points",
-              }),
-            ),
-          ),
-          account_holder_type: Schema.optionalKey(
-            Schema.Literals(["company", "individual"]),
-          ),
-          account_number: Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-          account_type: Schema.optionalKey(
-            Schema.Literals(["checking", "futsu", "savings", "toza"]),
-          ),
-          country: Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-          currency: Schema.optionalKey(
-            Schema.String.annotate({ format: "currency" }),
-          ),
-          documents: Schema.optionalKey(
-            Schema.StructWithRest(
-              Schema.Struct({
-                bank_account_ownership_verification: Schema.optionalKey(
-                  Schema.StructWithRest(
-                    Schema.Struct({
-                      files: Schema.optionalKey(
-                        Schema.Array(
-                          Schema.String.check(
-                            Schema.isMaxCodePoints(500).annotate({
-                              expected: "a string with at most 500 code points",
-                            }),
-                          ),
-                        ),
-                      ),
-                    }),
-                    [
-                      Schema.Record(
-                        Schema.String,
-                        Schema.Json.annotate({ expected: "JSON value" }),
-                      ),
-                    ],
-                  ).annotate({ title: "documents_param" }),
-                ),
-              }),
-              [
-                Schema.Record(
-                  Schema.String,
-                  Schema.Json.annotate({ expected: "JSON value" }),
-                ),
-              ],
-            ).annotate({ title: "external_account_documents_param" }),
-          ),
-          object: Schema.optionalKey(Schema.Literal("bank_account")),
-          routing_number: Schema.optionalKey(
-            Schema.String.check(
-              Schema.isMaxCodePoints(5000).annotate({
-                expected: "a string with at most 5000 code points",
-              }),
-            ),
-          ),
-        }),
-        [
-          Schema.Record(
-            Schema.String,
-            Schema.Json.annotate({ expected: "JSON value" }),
-          ),
-        ],
-      ).annotate({ title: "external_account_payout_bank_account" }),
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
-        }),
-      ),
-    ]).annotate({
-      description:
-        "Either a token, like the ones returned by [Stripe.js](https://stripe.com/docs/js), or a dictionary containing a user's bank account details.",
-    }),
-  ),
-  default_for_currency: Schema.optionalKey(
-    Schema.Boolean.annotate({
-      description:
-        "When set to true, or if this is the first external account added in this currency, this account becomes the default external account for its currency.",
-    }),
-  ),
-  expand: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
-        }),
-      ),
-    ).annotate({
-      description: "Specifies which fields in the response should be expanded.",
-    }),
-  ),
-  external_account: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "A token, like the ones returned by [Stripe.js](https://docs.stripe.com/js) or a dictionary containing a user's external account details (with the options shown below). Please refer to full [documentation](https://stripe.com/docs/api/external_accounts) instead.",
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  metadata: Schema.optionalKey(
-    Schema.Record(Schema.String, Schema.String).annotate({
-      description:
-        "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
-    }),
-  ),
-  account: Schema.String.check(
-    Schema.isMaxCodePoints(5000).annotate({
-      expected: "a string with at most 5000 code points",
-    }),
-  ),
-});
-export const PostAccountsAccountExternalAccountsOutput = Stripeexternal_account;
-export const PostAccountsAccountExternalAccountsError = Stripeerror;
-export const GetAccountsAccountExternalAccountsIdInput = Schema.Struct({
-  account: Schema.String.check(
-    Schema.isMaxCodePoints(5000).annotate({
-      expected: "a string with at most 5000 code points",
-    }),
-  ),
-  expand: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
-        }),
-      ),
-    ),
-  ),
-  id: Schema.String,
-});
-export const GetAccountsAccountExternalAccountsIdOutput =
-  Stripeexternal_account;
-export const GetAccountsAccountExternalAccountsIdError = Stripeerror;
-export const PostAccountsAccountExternalAccountsIdInput = Schema.Struct({
-  account_holder_name: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "The name of the person or business that owns the bank account.",
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  account_holder_type: Schema.optionalKey(
-    Schema.Literals(["", "company", "individual"]).annotate({
-      description:
-        "The type of entity that holds the account. This can be either `individual` or `company`.",
-    }),
-  ),
-  account_type: Schema.optionalKey(
-    Schema.Literals(["checking", "futsu", "savings", "toza"]).annotate({
-      description:
-        "The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.",
-    }),
-  ),
-  address_city: Schema.optionalKey(
-    Schema.String.annotate({
-      description: "City/District/Suburb/Town/Village.",
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  address_country: Schema.optionalKey(
-    Schema.String.annotate({
-      description: "Billing address country, if provided when creating card.",
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  address_line1: Schema.optionalKey(
-    Schema.String.annotate({
-      description: "Address line 1 (Street address/PO Box/Company name).",
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  address_line2: Schema.optionalKey(
-    Schema.String.annotate({
-      description: "Address line 2 (Apartment/Suite/Unit/Building).",
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  address_state: Schema.optionalKey(
-    Schema.String.annotate({
-      description: "State/County/Province/Region.",
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  address_zip: Schema.optionalKey(
-    Schema.String.annotate({ description: "ZIP or postal code." }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  default_for_currency: Schema.optionalKey(
-    Schema.Boolean.annotate({
-      description:
-        "When set to true, this becomes the default external account for its currency.",
-    }),
-  ),
-  documents: Schema.optionalKey(
-    Schema.StructWithRest(
-      Schema.Struct({
-        bank_account_ownership_verification: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              files: Schema.optionalKey(
-                Schema.Array(
-                  Schema.String.check(
-                    Schema.isMaxCodePoints(500).annotate({
-                      expected: "a string with at most 500 code points",
-                    }),
-                  ),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "documents_param" }),
-        ),
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      title: "external_account_documents_param",
-      description:
-        "Documents that may be submitted to satisfy various informational requests.",
-    }),
-  ),
-  exp_month: Schema.optionalKey(
-    Schema.String.annotate({
-      description: "Two digit number representing the card’s expiration month.",
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  exp_year: Schema.optionalKey(
-    Schema.String.annotate({
-      description: "Four digit number representing the card’s expiration year.",
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  expand: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
-        }),
-      ),
-    ).annotate({
-      description: "Specifies which fields in the response should be expanded.",
-    }),
-  ),
-  metadata: Schema.optionalKey(
-    Schema.Union([
-      Schema.Record(Schema.String, Schema.String),
-      Schema.Literal(""),
-    ]).annotate({
-      description:
-        "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
-    }),
-  ),
-  name: Schema.optionalKey(
-    Schema.String.annotate({ description: "Cardholder name." }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  account: Schema.String.check(
-    Schema.isMaxCodePoints(5000).annotate({
-      expected: "a string with at most 5000 code points",
-    }),
-  ),
-  id: Schema.String,
-});
-export const PostAccountsAccountExternalAccountsIdOutput =
-  Stripeexternal_account;
-export const PostAccountsAccountExternalAccountsIdError = Stripeerror;
-export const DeleteAccountsAccountExternalAccountsIdInput = Schema.Struct({
-  account: Schema.String.check(
-    Schema.isMaxCodePoints(5000).annotate({
-      expected: "a string with at most 5000 code points",
-    }),
-  ),
-  id: Schema.String,
-});
+  /* @__PURE__ */ initializeSchema(() => Stripedeleted_external_account);
+export type DeleteAccountsAccountBankAccountsIdOutput =
+  typeof DeleteAccountsAccountBankAccountsIdOutput.Type;
 export const DeleteAccountsAccountExternalAccountsIdOutput =
-  Stripedeleted_external_account;
-export const DeleteAccountsAccountExternalAccountsIdError = Stripeerror;
-export const PostAccountsAccountLoginLinksInput = Schema.Struct({
-  expand: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
+  DeleteAccountsAccountBankAccountsIdOutput;
+export type DeleteAccountsAccountExternalAccountsIdOutput =
+  typeof DeleteAccountsAccountExternalAccountsIdOutput.Type;
+export const GetAccountsAccountPeopleOutput = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.StructWithRest(
+      Schema.Struct({
+        data: Schema.Array(Stripeperson),
+        has_more: Schema.Boolean.annotate({
+          description:
+            "True if this list has another page of items after this one that can be fetched.",
         }),
-      ),
-    ).annotate({
-      description: "Specifies which fields in the response should be expanded.",
-    }),
-  ),
-  account: Schema.String.check(
-    Schema.isMaxCodePoints(5000).annotate({
-      expected: "a string with at most 5000 code points",
-    }),
-  ),
-});
-export const PostAccountsAccountLoginLinksOutput = Stripelogin_link;
-export const PostAccountsAccountLoginLinksError = Stripeerror;
-export const GetAccountsAccountPeopleInput = Schema.Struct({
-  account: Schema.String.check(
-    Schema.isMaxCodePoints(5000).annotate({
-      expected: "a string with at most 5000 code points",
-    }),
-  ),
-  ending_before: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  expand: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
+        object: Schema.Literal("list").annotate({
+          description:
+            "String representing the object's type. Objects of the same type share the same value. Always has the value `list`.",
         }),
-      ),
-    ),
-  ),
-  limit: Schema.optionalKey(Schema.Int),
-  relationship: Schema.optionalKey(
-    Schema.StructWithRest(
-      Schema.Struct({
-        authorizer: Schema.optionalKey(Schema.Boolean),
-        director: Schema.optionalKey(Schema.Boolean),
-        executive: Schema.optionalKey(Schema.Boolean),
-        legal_guardian: Schema.optionalKey(Schema.Boolean),
-        owner: Schema.optionalKey(Schema.Boolean),
-        representative: Schema.optionalKey(Schema.Boolean),
+        url: Schema.String.annotate({
+          description: "The URL where this list can be accessed.",
+        }).check(Schema.isMaxCodePoints(5000)),
       }),
       [
         Schema.Record(
@@ -8828,2508 +6666,237 @@ export const GetAccountsAccountPeopleInput = Schema.Struct({
           Schema.Json.annotate({ expected: "JSON value" }),
         ),
       ],
-    ).annotate({ title: "all_people_relationship_specs" }),
-  ),
-  starting_after: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-});
-export const GetAccountsAccountPeopleOutput = Schema.StructWithRest(
-  Schema.Struct({
-    data: Schema.Array(Stripeperson),
-    has_more: Schema.Boolean.annotate({
-      description:
-        "True if this list has another page of items after this one that can be fetched.",
-    }),
-    object: Schema.Literal("list").annotate({
-      description:
-        "String representing the object's type. Objects of the same type share the same value. Always has the value `list`.",
-    }),
-    url: Schema.String.annotate({
-      description: "The URL where this list can be accessed.",
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-).annotate({ title: "PersonList", description: "" });
-export const GetAccountsAccountPeopleError = Stripeerror;
-export const PostAccountsAccountPeopleInput = Schema.Struct({
-  additional_tos_acceptances: Schema.optionalKey(
+    ).annotate({ title: "PersonList", description: "" }),
+);
+export type GetAccountsAccountPeopleOutput =
+  typeof GetAccountsAccountPeopleOutput.Type;
+export const PostAccountsAccountPeopleOutput = /* @__PURE__ */ initializeSchema(
+  () => Stripeperson,
+);
+export type PostAccountsAccountPeopleOutput =
+  typeof PostAccountsAccountPeopleOutput.Type;
+export const GetAccountsAccountPeoplePersonOutput =
+  PostAccountsAccountPeopleOutput;
+export type GetAccountsAccountPeoplePersonOutput =
+  typeof GetAccountsAccountPeoplePersonOutput.Type;
+export const PostAccountsAccountPeoplePersonOutput =
+  PostAccountsAccountPeopleOutput;
+export type PostAccountsAccountPeoplePersonOutput =
+  typeof PostAccountsAccountPeoplePersonOutput.Type;
+export const GetAccountsAccountPersonsOutput = GetAccountsAccountPeopleOutput;
+export type GetAccountsAccountPersonsOutput =
+  typeof GetAccountsAccountPersonsOutput.Type;
+export const PostAccountsAccountPersonsOutput = PostAccountsAccountPeopleOutput;
+export type PostAccountsAccountPersonsOutput =
+  typeof PostAccountsAccountPersonsOutput.Type;
+export const GetAccountsAccountPersonsPersonOutput =
+  PostAccountsAccountPeopleOutput;
+export type GetAccountsAccountPersonsPersonOutput =
+  typeof GetAccountsAccountPersonsPersonOutput.Type;
+export const PostAccountsAccountPersonsPersonOutput =
+  PostAccountsAccountPeopleOutput;
+export type PostAccountsAccountPersonsPersonOutput =
+  typeof PostAccountsAccountPersonsPersonOutput.Type;
+export const GetAccountsError = /* @__PURE__ */ initializeSchema(
+  () => Stripeerror,
+);
+export type GetAccountsError = typeof GetAccountsError.Type;
+export const PostAccountsError = GetAccountsError;
+export type PostAccountsError = typeof PostAccountsError.Type;
+export const GetAccountsAccountError = GetAccountsError;
+export type GetAccountsAccountError = typeof GetAccountsAccountError.Type;
+export const PostAccountsAccountError = GetAccountsError;
+export type PostAccountsAccountError = typeof PostAccountsAccountError.Type;
+export const DeleteAccountsAccountError = GetAccountsError;
+export type DeleteAccountsAccountError = typeof DeleteAccountsAccountError.Type;
+export const PostAccountsAccountBankAccountsError = GetAccountsError;
+export type PostAccountsAccountBankAccountsError =
+  typeof PostAccountsAccountBankAccountsError.Type;
+export const GetAccountsAccountBankAccountsIdError = GetAccountsError;
+export type GetAccountsAccountBankAccountsIdError =
+  typeof GetAccountsAccountBankAccountsIdError.Type;
+export const PostAccountsAccountBankAccountsIdError = GetAccountsError;
+export type PostAccountsAccountBankAccountsIdError =
+  typeof PostAccountsAccountBankAccountsIdError.Type;
+export const DeleteAccountsAccountBankAccountsIdError = GetAccountsError;
+export type DeleteAccountsAccountBankAccountsIdError =
+  typeof DeleteAccountsAccountBankAccountsIdError.Type;
+export const GetAccountsAccountCapabilitiesError = GetAccountsError;
+export type GetAccountsAccountCapabilitiesError =
+  typeof GetAccountsAccountCapabilitiesError.Type;
+export const GetAccountsAccountCapabilitiesCapabilityError = GetAccountsError;
+export type GetAccountsAccountCapabilitiesCapabilityError =
+  typeof GetAccountsAccountCapabilitiesCapabilityError.Type;
+export const PostAccountsAccountCapabilitiesCapabilityError = GetAccountsError;
+export type PostAccountsAccountCapabilitiesCapabilityError =
+  typeof PostAccountsAccountCapabilitiesCapabilityError.Type;
+export const GetAccountsAccountExternalAccountsError = GetAccountsError;
+export type GetAccountsAccountExternalAccountsError =
+  typeof GetAccountsAccountExternalAccountsError.Type;
+export const PostAccountsAccountExternalAccountsError = GetAccountsError;
+export type PostAccountsAccountExternalAccountsError =
+  typeof PostAccountsAccountExternalAccountsError.Type;
+export const GetAccountsAccountExternalAccountsIdError = GetAccountsError;
+export type GetAccountsAccountExternalAccountsIdError =
+  typeof GetAccountsAccountExternalAccountsIdError.Type;
+export const PostAccountsAccountExternalAccountsIdError = GetAccountsError;
+export type PostAccountsAccountExternalAccountsIdError =
+  typeof PostAccountsAccountExternalAccountsIdError.Type;
+export const DeleteAccountsAccountExternalAccountsIdError = GetAccountsError;
+export type DeleteAccountsAccountExternalAccountsIdError =
+  typeof DeleteAccountsAccountExternalAccountsIdError.Type;
+export const PostAccountsAccountLoginLinksError = GetAccountsError;
+export type PostAccountsAccountLoginLinksError =
+  typeof PostAccountsAccountLoginLinksError.Type;
+export const GetAccountsAccountPeopleError = GetAccountsError;
+export type GetAccountsAccountPeopleError =
+  typeof GetAccountsAccountPeopleError.Type;
+export const PostAccountsAccountPeopleError = GetAccountsError;
+export type PostAccountsAccountPeopleError =
+  typeof PostAccountsAccountPeopleError.Type;
+export const GetAccountsAccountPeoplePersonError = GetAccountsError;
+export type GetAccountsAccountPeoplePersonError =
+  typeof GetAccountsAccountPeoplePersonError.Type;
+export const PostAccountsAccountPeoplePersonError = GetAccountsError;
+export type PostAccountsAccountPeoplePersonError =
+  typeof PostAccountsAccountPeoplePersonError.Type;
+export const DeleteAccountsAccountPeoplePersonError = GetAccountsError;
+export type DeleteAccountsAccountPeoplePersonError =
+  typeof DeleteAccountsAccountPeoplePersonError.Type;
+export const GetAccountsAccountPersonsError = GetAccountsError;
+export type GetAccountsAccountPersonsError =
+  typeof GetAccountsAccountPersonsError.Type;
+export const PostAccountsAccountPersonsError = GetAccountsError;
+export type PostAccountsAccountPersonsError =
+  typeof PostAccountsAccountPersonsError.Type;
+export const GetAccountsAccountPersonsPersonError = GetAccountsError;
+export type GetAccountsAccountPersonsPersonError =
+  typeof GetAccountsAccountPersonsPersonError.Type;
+export const PostAccountsAccountPersonsPersonError = GetAccountsError;
+export type PostAccountsAccountPersonsPersonError =
+  typeof PostAccountsAccountPersonsPersonError.Type;
+export const DeleteAccountsAccountPersonsPersonError = GetAccountsError;
+export type DeleteAccountsAccountPersonsPersonError =
+  typeof DeleteAccountsAccountPersonsPersonError.Type;
+export const PostAccountsAccountRejectError = GetAccountsError;
+export type PostAccountsAccountRejectError =
+  typeof PostAccountsAccountRejectError.Type;
+export const PostAccountsAccountUnrejectError = GetAccountsError;
+export type PostAccountsAccountUnrejectError =
+  typeof PostAccountsAccountUnrejectError.Type;
+export const GetAccountsAccountExternalAccountsOutput =
+  /* @__PURE__ */ initializeSchema(() =>
     Schema.StructWithRest(
       Schema.Struct({
-        account: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              date: Schema.optionalKey(
-                Schema.Number.annotate({ format: "unix-time" }).check(
-                  Schema.isInt().annotate({ expected: "an integer" }),
-                ),
-              ),
-              ip: Schema.optionalKey(Schema.String),
-              user_agent: Schema.optionalKey(
-                Schema.Union([
-                  Schema.String.check(
-                    Schema.isMaxCodePoints(5000).annotate({
-                      expected: "a string with at most 5000 code points",
-                    }),
-                  ),
-                  Schema.Literal(""),
-                ]),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "settings_terms_of_service_specs" }),
-        ),
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      title: "person_additional_tos_acceptances_specs",
-      description:
-        "Details on the legal guardian's or authorizer's acceptance of the required Stripe agreements.",
-    }),
-  ),
-  address: Schema.optionalKey(
-    Schema.StructWithRest(
-      Schema.Struct({
-        city: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(100).annotate({
-              expected: "a string with at most 100 code points",
-            }),
-          ),
-        ),
-        country: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        line1: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(200).annotate({
-              expected: "a string with at most 200 code points",
-            }),
-          ),
-        ),
-        line2: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(200).annotate({
-              expected: "a string with at most 200 code points",
-            }),
-          ),
-        ),
-        postal_code: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        state: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      title: "legal_entity_and_kyc_address_specs",
-      description: "The person's address.",
-    }),
-  ),
-  address_kana: Schema.optionalKey(
-    Schema.StructWithRest(
-      Schema.Struct({
-        city: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        country: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        line1: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        line2: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        postal_code: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        state: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        town: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      title: "japan_address_kana_specs",
-      description: "The Kana variation of the person's address (Japan only).",
-    }),
-  ),
-  address_kanji: Schema.optionalKey(
-    Schema.StructWithRest(
-      Schema.Struct({
-        city: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        country: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        line1: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        line2: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        postal_code: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        state: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        town: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      title: "japan_address_kanji_specs",
-      description: "The Kanji variation of the person's address (Japan only).",
-    }),
-  ),
-  dob: Schema.optionalKey(
-    Schema.Union([
-      Schema.StructWithRest(
-        Schema.Struct({ day: Schema.Int, month: Schema.Int, year: Schema.Int }),
-        [
-          Schema.Record(
-            Schema.String,
-            Schema.Json.annotate({ expected: "JSON value" }),
-          ),
-        ],
-      ).annotate({ title: "date_of_birth_specs" }),
-      Schema.Literal(""),
-    ]).annotate({ description: "The person's date of birth." }),
-  ),
-  documents: Schema.optionalKey(
-    Schema.StructWithRest(
-      Schema.Struct({
-        company_authorization: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              files: Schema.optionalKey(
-                Schema.Array(
-                  Schema.Union([
-                    Schema.String.check(
-                      Schema.isMaxCodePoints(500).annotate({
-                        expected: "a string with at most 500 code points",
-                      }),
-                    ),
-                    Schema.Literal(""),
-                  ]),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "documents_param" }),
-        ),
-        passport: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              files: Schema.optionalKey(
-                Schema.Array(
-                  Schema.Union([
-                    Schema.String.check(
-                      Schema.isMaxCodePoints(500).annotate({
-                        expected: "a string with at most 500 code points",
-                      }),
-                    ),
-                    Schema.Literal(""),
-                  ]),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "documents_param" }),
-        ),
-        visa: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              files: Schema.optionalKey(
-                Schema.Array(
-                  Schema.Union([
-                    Schema.String.check(
-                      Schema.isMaxCodePoints(500).annotate({
-                        expected: "a string with at most 500 code points",
-                      }),
-                    ),
-                    Schema.Literal(""),
-                  ]),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "documents_param" }),
-        ),
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      title: "person_documents_specs",
-      description:
-        "Documents that may be submitted to satisfy various informational requests.",
-    }),
-  ),
-  email: Schema.optionalKey(
-    Schema.String.annotate({
-      description: "The person's email address.",
-    }).check(
-      Schema.isMaxCodePoints(800).annotate({
-        expected: "a string with at most 800 code points",
-      }),
-    ),
-  ),
-  expand: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
-        }),
-      ),
-    ).annotate({
-      description: "Specifies which fields in the response should be expanded.",
-    }),
-  ),
-  first_name: Schema.optionalKey(
-    Schema.String.annotate({ description: "The person's first name." }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  first_name_kana: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "The Kana variation of the person's first name (Japan only).",
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  first_name_kanji: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "The Kanji variation of the person's first name (Japan only).",
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  full_name_aliases: Schema.optionalKey(
-    Schema.Union([
-      Schema.Array(
-        Schema.String.check(
-          Schema.isMaxCodePoints(5000).annotate({
-            expected: "a string with at most 5000 code points",
+        data: Schema.Array(
+          Schema.Union([Stripebank_account, Stripecard]).annotate({
+            title: "Polymorphic",
           }),
-        ),
-      ),
-      Schema.Literal(""),
-    ]).annotate({
-      description:
-        "A list of alternate names or aliases that the person is known by.",
-    }),
-  ),
-  gender: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        'The person\'s gender (International regulations require either "male" or "female").',
-    }),
-  ),
-  id_number: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "The person's ID number, as appropriate for their country. For example, a social security number in the U.S., social insurance number in Canada, etc. Instead of the number itself, you can also provide a [PII token provided by Stripe.js](https://docs.stripe.com/js/tokens/create_token?type=pii).\n\nChanging this value for the account's representative requires that the account re-accept the [terms of service](/api/accounts/object#account_object-tos_acceptance).",
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  id_number_secondary: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "The person's secondary ID number, as appropriate for their country, will be used for enhanced verification checks. In Thailand, this would be the laser code found on the back of an ID card. Instead of the number itself, you can also provide a [PII token provided by Stripe.js](https://docs.stripe.com/js/tokens/create_token?type=pii).\n\nChanging this value for the account's representative requires that the account re-accept the [terms of service](/api/accounts/object#account_object-tos_acceptance).",
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  last_name: Schema.optionalKey(
-    Schema.String.annotate({ description: "The person's last name." }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  last_name_kana: Schema.optionalKey(
-    Schema.String.annotate({
-      description: "The Kana variation of the person's last name (Japan only).",
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  last_name_kanji: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "The Kanji variation of the person's last name (Japan only).",
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  maiden_name: Schema.optionalKey(
-    Schema.String.annotate({ description: "The person's maiden name." }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  metadata: Schema.optionalKey(
-    Schema.Union([
-      Schema.Record(Schema.String, Schema.String),
-      Schema.Literal(""),
-    ]).annotate({
-      description:
-        "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
-    }),
-  ),
-  nationality: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        'The country where the person is a national. Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)), or "XX" if unavailable.',
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  person_token: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "A [person token](https://docs.stripe.com/connect/account-tokens), used to securely provide details to the person.",
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  phone: Schema.optionalKey(
-    Schema.String.annotate({ description: "The person's phone number." }),
-  ),
-  political_exposure: Schema.optionalKey(
-    Schema.Literals(["existing", "none"]).annotate({
-      description:
-        "Indicates if the person or any of their representatives, family members, or other closely related persons, declares that they hold or have held an important public job or function, in any jurisdiction.",
-    }),
-  ),
-  registered_address: Schema.optionalKey(
-    Schema.StructWithRest(
-      Schema.Struct({
-        city: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(100).annotate({
-              expected: "a string with at most 100 code points",
-            }),
-          ),
-        ),
-        country: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        line1: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(200).annotate({
-              expected: "a string with at most 200 code points",
-            }),
-          ),
-        ),
-        line2: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(200).annotate({
-              expected: "a string with at most 200 code points",
-            }),
-          ),
-        ),
-        postal_code: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        state: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      title: "address_specs",
-      description: "The person's registered address.",
-    }),
-  ),
-  relationship: Schema.optionalKey(
-    Schema.StructWithRest(
-      Schema.Struct({
-        authorizer: Schema.optionalKey(Schema.Boolean),
-        director: Schema.optionalKey(Schema.Boolean),
-        executive: Schema.optionalKey(Schema.Boolean),
-        legal_guardian: Schema.optionalKey(Schema.Boolean),
-        owner: Schema.optionalKey(Schema.Boolean),
-        percent_ownership: Schema.optionalKey(
-          Schema.Union([Schema.Finite, Schema.Literal("")]),
-        ),
-        representative: Schema.optionalKey(Schema.Boolean),
-        title: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      title: "relationship_specs",
-      description:
-        "The relationship that this person has with the account's legal entity.",
-    }),
-  ),
-  ssn_last_4: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "The last four digits of the person's Social Security number (U.S. only).\n\nChanging this value for the account's representative requires that the account re-accept the [terms of service](/api/accounts/object#account_object-tos_acceptance).",
-    }),
-  ),
-  us_cfpb_data: Schema.optionalKey(
-    Schema.StructWithRest(
-      Schema.Struct({
-        ethnicity_details: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              ethnicity: Schema.optionalKey(
-                Schema.Array(
-                  Schema.Literals([
-                    "cuban",
-                    "hispanic_or_latino",
-                    "mexican",
-                    "not_hispanic_or_latino",
-                    "other_hispanic_or_latino",
-                    "prefer_not_to_answer",
-                    "puerto_rican",
-                  ]),
-                ),
-              ),
-              ethnicity_other: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "us_cfpb_ethnicity_details_specs" }),
-        ),
-        race_details: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              race: Schema.optionalKey(
-                Schema.Array(
-                  Schema.Literals([
-                    "african_american",
-                    "american_indian_or_alaska_native",
-                    "asian",
-                    "asian_indian",
-                    "black_or_african_american",
-                    "chinese",
-                    "ethiopian",
-                    "filipino",
-                    "guamanian_or_chamorro",
-                    "haitian",
-                    "jamaican",
-                    "japanese",
-                    "korean",
-                    "native_hawaiian",
-                    "native_hawaiian_or_other_pacific_islander",
-                    "nigerian",
-                    "other_asian",
-                    "other_black_or_african_american",
-                    "other_pacific_islander",
-                    "prefer_not_to_answer",
-                    "samoan",
-                    "somali",
-                    "vietnamese",
-                    "white",
-                  ]),
-                ),
-              ),
-              race_other: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "us_cfpb_race_details_specs" }),
-        ),
-        self_identified_gender: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      title: "us_cfpb_data_specs",
-      description: "Demographic data related to the person.",
-    }),
-  ),
-  verification: Schema.optionalKey(
-    Schema.StructWithRest(
-      Schema.Struct({
-        additional_document: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              back: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(500).annotate({
-                    expected: "a string with at most 500 code points",
-                  }),
-                ),
-              ),
-              front: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(500).annotate({
-                    expected: "a string with at most 500 code points",
-                  }),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "person_verification_document_specs" }),
-        ),
-        document: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              back: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(500).annotate({
-                    expected: "a string with at most 500 code points",
-                  }),
-                ),
-              ),
-              front: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(500).annotate({
-                    expected: "a string with at most 500 code points",
-                  }),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "person_verification_document_specs" }),
-        ),
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      title: "person_verification_specs",
-      description: "The person's verification status.",
-    }),
-  ),
-  account: Schema.String.check(
-    Schema.isMaxCodePoints(5000).annotate({
-      expected: "a string with at most 5000 code points",
-    }),
-  ),
-});
-export const PostAccountsAccountPeopleOutput = Stripeperson;
-export const PostAccountsAccountPeopleError = Stripeerror;
-export const GetAccountsAccountPeoplePersonInput = Schema.Struct({
-  account: Schema.String.check(
-    Schema.isMaxCodePoints(5000).annotate({
-      expected: "a string with at most 5000 code points",
-    }),
-  ),
-  expand: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
+        ).annotate({
+          description:
+            "The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.",
         }),
-      ),
-    ),
-  ),
-  person: Schema.String.check(
-    Schema.isMaxCodePoints(5000).annotate({
-      expected: "a string with at most 5000 code points",
-    }),
-  ),
-});
-export const GetAccountsAccountPeoplePersonOutput = Stripeperson;
-export const GetAccountsAccountPeoplePersonError = Stripeerror;
-export const PostAccountsAccountPeoplePersonInput = Schema.Struct({
-  additional_tos_acceptances: Schema.optionalKey(
-    Schema.StructWithRest(
-      Schema.Struct({
-        account: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              date: Schema.optionalKey(
-                Schema.Number.annotate({ format: "unix-time" }).check(
-                  Schema.isInt().annotate({ expected: "an integer" }),
-                ),
-              ),
-              ip: Schema.optionalKey(Schema.String),
-              user_agent: Schema.optionalKey(
-                Schema.Union([
-                  Schema.String.check(
-                    Schema.isMaxCodePoints(5000).annotate({
-                      expected: "a string with at most 5000 code points",
-                    }),
-                  ),
-                  Schema.Literal(""),
-                ]),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "settings_terms_of_service_specs" }),
-        ),
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      title: "person_additional_tos_acceptances_specs",
-      description:
-        "Details on the legal guardian's or authorizer's acceptance of the required Stripe agreements.",
-    }),
-  ),
-  address: Schema.optionalKey(
-    Schema.StructWithRest(
-      Schema.Struct({
-        city: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(100).annotate({
-              expected: "a string with at most 100 code points",
-            }),
-          ),
-        ),
-        country: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        line1: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(200).annotate({
-              expected: "a string with at most 200 code points",
-            }),
-          ),
-        ),
-        line2: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(200).annotate({
-              expected: "a string with at most 200 code points",
-            }),
-          ),
-        ),
-        postal_code: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        state: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      title: "legal_entity_and_kyc_address_specs",
-      description: "The person's address.",
-    }),
-  ),
-  address_kana: Schema.optionalKey(
-    Schema.StructWithRest(
-      Schema.Struct({
-        city: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        country: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        line1: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        line2: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        postal_code: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        state: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        town: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      title: "japan_address_kana_specs",
-      description: "The Kana variation of the person's address (Japan only).",
-    }),
-  ),
-  address_kanji: Schema.optionalKey(
-    Schema.StructWithRest(
-      Schema.Struct({
-        city: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        country: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        line1: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        line2: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        postal_code: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        state: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        town: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      title: "japan_address_kanji_specs",
-      description: "The Kanji variation of the person's address (Japan only).",
-    }),
-  ),
-  dob: Schema.optionalKey(
-    Schema.Union([
-      Schema.StructWithRest(
-        Schema.Struct({ day: Schema.Int, month: Schema.Int, year: Schema.Int }),
-        [
-          Schema.Record(
-            Schema.String,
-            Schema.Json.annotate({ expected: "JSON value" }),
-          ),
-        ],
-      ).annotate({ title: "date_of_birth_specs" }),
-      Schema.Literal(""),
-    ]).annotate({ description: "The person's date of birth." }),
-  ),
-  documents: Schema.optionalKey(
-    Schema.StructWithRest(
-      Schema.Struct({
-        company_authorization: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              files: Schema.optionalKey(
-                Schema.Array(
-                  Schema.Union([
-                    Schema.String.check(
-                      Schema.isMaxCodePoints(500).annotate({
-                        expected: "a string with at most 500 code points",
-                      }),
-                    ),
-                    Schema.Literal(""),
-                  ]),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "documents_param" }),
-        ),
-        passport: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              files: Schema.optionalKey(
-                Schema.Array(
-                  Schema.Union([
-                    Schema.String.check(
-                      Schema.isMaxCodePoints(500).annotate({
-                        expected: "a string with at most 500 code points",
-                      }),
-                    ),
-                    Schema.Literal(""),
-                  ]),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "documents_param" }),
-        ),
-        visa: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              files: Schema.optionalKey(
-                Schema.Array(
-                  Schema.Union([
-                    Schema.String.check(
-                      Schema.isMaxCodePoints(500).annotate({
-                        expected: "a string with at most 500 code points",
-                      }),
-                    ),
-                    Schema.Literal(""),
-                  ]),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "documents_param" }),
-        ),
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      title: "person_documents_specs",
-      description:
-        "Documents that may be submitted to satisfy various informational requests.",
-    }),
-  ),
-  email: Schema.optionalKey(
-    Schema.String.annotate({
-      description: "The person's email address.",
-    }).check(
-      Schema.isMaxCodePoints(800).annotate({
-        expected: "a string with at most 800 code points",
-      }),
-    ),
-  ),
-  expand: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
+        has_more: Schema.Boolean.annotate({
+          description:
+            "True if this list has another page of items after this one that can be fetched.",
         }),
-      ),
-    ).annotate({
-      description: "Specifies which fields in the response should be expanded.",
-    }),
-  ),
-  first_name: Schema.optionalKey(
-    Schema.String.annotate({ description: "The person's first name." }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  first_name_kana: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "The Kana variation of the person's first name (Japan only).",
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  first_name_kanji: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "The Kanji variation of the person's first name (Japan only).",
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  full_name_aliases: Schema.optionalKey(
-    Schema.Union([
-      Schema.Array(
-        Schema.String.check(
-          Schema.isMaxCodePoints(5000).annotate({
-            expected: "a string with at most 5000 code points",
-          }),
-        ),
-      ),
-      Schema.Literal(""),
-    ]).annotate({
-      description:
-        "A list of alternate names or aliases that the person is known by.",
-    }),
-  ),
-  gender: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        'The person\'s gender (International regulations require either "male" or "female").',
-    }),
-  ),
-  id_number: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "The person's ID number, as appropriate for their country. For example, a social security number in the U.S., social insurance number in Canada, etc. Instead of the number itself, you can also provide a [PII token provided by Stripe.js](https://docs.stripe.com/js/tokens/create_token?type=pii).\n\nChanging this value for the account's representative requires that the account re-accept the [terms of service](/api/accounts/object#account_object-tos_acceptance).",
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  id_number_secondary: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "The person's secondary ID number, as appropriate for their country, will be used for enhanced verification checks. In Thailand, this would be the laser code found on the back of an ID card. Instead of the number itself, you can also provide a [PII token provided by Stripe.js](https://docs.stripe.com/js/tokens/create_token?type=pii).\n\nChanging this value for the account's representative requires that the account re-accept the [terms of service](/api/accounts/object#account_object-tos_acceptance).",
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  last_name: Schema.optionalKey(
-    Schema.String.annotate({ description: "The person's last name." }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  last_name_kana: Schema.optionalKey(
-    Schema.String.annotate({
-      description: "The Kana variation of the person's last name (Japan only).",
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  last_name_kanji: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "The Kanji variation of the person's last name (Japan only).",
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  maiden_name: Schema.optionalKey(
-    Schema.String.annotate({ description: "The person's maiden name." }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  metadata: Schema.optionalKey(
-    Schema.Union([
-      Schema.Record(Schema.String, Schema.String),
-      Schema.Literal(""),
-    ]).annotate({
-      description:
-        "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
-    }),
-  ),
-  nationality: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        'The country where the person is a national. Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)), or "XX" if unavailable.',
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  person_token: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "A [person token](https://docs.stripe.com/connect/account-tokens), used to securely provide details to the person.",
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  phone: Schema.optionalKey(
-    Schema.String.annotate({ description: "The person's phone number." }),
-  ),
-  political_exposure: Schema.optionalKey(
-    Schema.Literals(["existing", "none"]).annotate({
-      description:
-        "Indicates if the person or any of their representatives, family members, or other closely related persons, declares that they hold or have held an important public job or function, in any jurisdiction.",
-    }),
-  ),
-  registered_address: Schema.optionalKey(
-    Schema.StructWithRest(
-      Schema.Struct({
-        city: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(100).annotate({
-              expected: "a string with at most 100 code points",
-            }),
-          ),
-        ),
-        country: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        line1: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(200).annotate({
-              expected: "a string with at most 200 code points",
-            }),
-          ),
-        ),
-        line2: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(200).annotate({
-              expected: "a string with at most 200 code points",
-            }),
-          ),
-        ),
-        postal_code: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        state: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      title: "address_specs",
-      description: "The person's registered address.",
-    }),
-  ),
-  relationship: Schema.optionalKey(
-    Schema.StructWithRest(
-      Schema.Struct({
-        authorizer: Schema.optionalKey(Schema.Boolean),
-        director: Schema.optionalKey(Schema.Boolean),
-        executive: Schema.optionalKey(Schema.Boolean),
-        legal_guardian: Schema.optionalKey(Schema.Boolean),
-        owner: Schema.optionalKey(Schema.Boolean),
-        percent_ownership: Schema.optionalKey(
-          Schema.Union([Schema.Finite, Schema.Literal("")]),
-        ),
-        representative: Schema.optionalKey(Schema.Boolean),
-        title: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      title: "relationship_specs",
-      description:
-        "The relationship that this person has with the account's legal entity.",
-    }),
-  ),
-  ssn_last_4: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "The last four digits of the person's Social Security number (U.S. only).\n\nChanging this value for the account's representative requires that the account re-accept the [terms of service](/api/accounts/object#account_object-tos_acceptance).",
-    }),
-  ),
-  us_cfpb_data: Schema.optionalKey(
-    Schema.StructWithRest(
-      Schema.Struct({
-        ethnicity_details: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              ethnicity: Schema.optionalKey(
-                Schema.Array(
-                  Schema.Literals([
-                    "cuban",
-                    "hispanic_or_latino",
-                    "mexican",
-                    "not_hispanic_or_latino",
-                    "other_hispanic_or_latino",
-                    "prefer_not_to_answer",
-                    "puerto_rican",
-                  ]),
-                ),
-              ),
-              ethnicity_other: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "us_cfpb_ethnicity_details_specs" }),
-        ),
-        race_details: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              race: Schema.optionalKey(
-                Schema.Array(
-                  Schema.Literals([
-                    "african_american",
-                    "american_indian_or_alaska_native",
-                    "asian",
-                    "asian_indian",
-                    "black_or_african_american",
-                    "chinese",
-                    "ethiopian",
-                    "filipino",
-                    "guamanian_or_chamorro",
-                    "haitian",
-                    "jamaican",
-                    "japanese",
-                    "korean",
-                    "native_hawaiian",
-                    "native_hawaiian_or_other_pacific_islander",
-                    "nigerian",
-                    "other_asian",
-                    "other_black_or_african_american",
-                    "other_pacific_islander",
-                    "prefer_not_to_answer",
-                    "samoan",
-                    "somali",
-                    "vietnamese",
-                    "white",
-                  ]),
-                ),
-              ),
-              race_other: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "us_cfpb_race_details_specs" }),
-        ),
-        self_identified_gender: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      title: "us_cfpb_data_specs",
-      description: "Demographic data related to the person.",
-    }),
-  ),
-  verification: Schema.optionalKey(
-    Schema.StructWithRest(
-      Schema.Struct({
-        additional_document: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              back: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(500).annotate({
-                    expected: "a string with at most 500 code points",
-                  }),
-                ),
-              ),
-              front: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(500).annotate({
-                    expected: "a string with at most 500 code points",
-                  }),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "person_verification_document_specs" }),
-        ),
-        document: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              back: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(500).annotate({
-                    expected: "a string with at most 500 code points",
-                  }),
-                ),
-              ),
-              front: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(500).annotate({
-                    expected: "a string with at most 500 code points",
-                  }),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "person_verification_document_specs" }),
-        ),
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      title: "person_verification_specs",
-      description: "The person's verification status.",
-    }),
-  ),
-  account: Schema.String.check(
-    Schema.isMaxCodePoints(5000).annotate({
-      expected: "a string with at most 5000 code points",
-    }),
-  ),
-  person: Schema.String.check(
-    Schema.isMaxCodePoints(5000).annotate({
-      expected: "a string with at most 5000 code points",
-    }),
-  ),
-});
-export const PostAccountsAccountPeoplePersonOutput = Stripeperson;
-export const PostAccountsAccountPeoplePersonError = Stripeerror;
-export const DeleteAccountsAccountPeoplePersonInput = Schema.Struct({
-  account: Schema.String.check(
-    Schema.isMaxCodePoints(5000).annotate({
-      expected: "a string with at most 5000 code points",
-    }),
-  ),
-  person: Schema.String.check(
-    Schema.isMaxCodePoints(5000).annotate({
-      expected: "a string with at most 5000 code points",
-    }),
-  ),
-});
-export const DeleteAccountsAccountPeoplePersonOutput = Stripedeleted_person;
-export const DeleteAccountsAccountPeoplePersonError = Stripeerror;
-export const GetAccountsAccountPersonsInput = Schema.Struct({
-  account: Schema.String.check(
-    Schema.isMaxCodePoints(5000).annotate({
-      expected: "a string with at most 5000 code points",
-    }),
-  ),
-  ending_before: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  expand: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
+        object: Schema.Literal("list").annotate({
+          description:
+            "String representing the object's type. Objects of the same type share the same value. Always has the value `list`.",
         }),
+        url: Schema.String.annotate({
+          description: "The URL where this list can be accessed.",
+        }).check(Schema.isMaxCodePoints(5000)),
+      }),
+      [
+        Schema.Record(
+          Schema.String,
+          Schema.Json.annotate({ expected: "JSON value" }),
+        ),
+      ],
+    ).annotate({ title: "ExternalAccountList", description: "" }),
+  );
+export type GetAccountsAccountExternalAccountsOutput =
+  typeof GetAccountsAccountExternalAccountsOutput.Type;
+export const GetAccountsOutput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.StructWithRest(
+    Schema.Struct({
+      data: Schema.Array(Stripeaccount),
+      has_more: Schema.Boolean.annotate({
+        description:
+          "True if this list has another page of items after this one that can be fetched.",
+      }),
+      object: Schema.Literal("list").annotate({
+        description:
+          "String representing the object's type. Objects of the same type share the same value. Always has the value `list`.",
+      }),
+      url: Schema.String.annotate({
+        description: "The URL where this list can be accessed.",
+      }).check(Schema.isMaxCodePoints(5000), schemaPattern),
+    }),
+    [
+      Schema.Record(
+        Schema.String,
+        Schema.Json.annotate({ expected: "JSON value" }),
       ),
-    ),
-  ),
-  limit: Schema.optionalKey(Schema.Int),
-  relationship: Schema.optionalKey(
+    ],
+  ).annotate({ title: "AccountList", description: "" }),
+);
+export type GetAccountsOutput = typeof GetAccountsOutput.Type;
+export const PostAccountsOutput = /* @__PURE__ */ initializeSchema(
+  () => Stripeaccount,
+);
+export type PostAccountsOutput = typeof PostAccountsOutput.Type;
+export const GetAccountsAccountOutput = PostAccountsOutput;
+export type GetAccountsAccountOutput = typeof GetAccountsAccountOutput.Type;
+export const PostAccountsAccountOutput = PostAccountsOutput;
+export type PostAccountsAccountOutput = typeof PostAccountsAccountOutput.Type;
+export const PostAccountsAccountRejectOutput = PostAccountsOutput;
+export type PostAccountsAccountRejectOutput =
+  typeof PostAccountsAccountRejectOutput.Type;
+export const PostAccountsAccountUnrejectOutput = PostAccountsOutput;
+export type PostAccountsAccountUnrejectOutput =
+  typeof PostAccountsAccountUnrejectOutput.Type;
+export const PostAccountsAccountBankAccountsOutput =
+  /* @__PURE__ */ initializeSchema(() => Stripeexternal_account);
+export type PostAccountsAccountBankAccountsOutput =
+  typeof PostAccountsAccountBankAccountsOutput.Type;
+export const GetAccountsAccountBankAccountsIdOutput =
+  PostAccountsAccountBankAccountsOutput;
+export type GetAccountsAccountBankAccountsIdOutput =
+  typeof GetAccountsAccountBankAccountsIdOutput.Type;
+export const PostAccountsAccountBankAccountsIdOutput =
+  PostAccountsAccountBankAccountsOutput;
+export type PostAccountsAccountBankAccountsIdOutput =
+  typeof PostAccountsAccountBankAccountsIdOutput.Type;
+export const PostAccountsAccountExternalAccountsOutput =
+  PostAccountsAccountBankAccountsOutput;
+export type PostAccountsAccountExternalAccountsOutput =
+  typeof PostAccountsAccountExternalAccountsOutput.Type;
+export const GetAccountsAccountExternalAccountsIdOutput =
+  PostAccountsAccountBankAccountsOutput;
+export type GetAccountsAccountExternalAccountsIdOutput =
+  typeof GetAccountsAccountExternalAccountsIdOutput.Type;
+export const PostAccountsAccountExternalAccountsIdOutput =
+  PostAccountsAccountBankAccountsOutput;
+export type PostAccountsAccountExternalAccountsIdOutput =
+  typeof PostAccountsAccountExternalAccountsIdOutput.Type;
+export const GetAccountsAccountCapabilitiesOutput =
+  /* @__PURE__ */ initializeSchema(() =>
     Schema.StructWithRest(
       Schema.Struct({
-        authorizer: Schema.optionalKey(Schema.Boolean),
-        director: Schema.optionalKey(Schema.Boolean),
-        executive: Schema.optionalKey(Schema.Boolean),
-        legal_guardian: Schema.optionalKey(Schema.Boolean),
-        owner: Schema.optionalKey(Schema.Boolean),
-        representative: Schema.optionalKey(Schema.Boolean),
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({ title: "all_people_relationship_specs" }),
-  ),
-  starting_after: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-});
-export const GetAccountsAccountPersonsOutput = Schema.StructWithRest(
-  Schema.Struct({
-    data: Schema.Array(Stripeperson),
-    has_more: Schema.Boolean.annotate({
-      description:
-        "True if this list has another page of items after this one that can be fetched.",
-    }),
-    object: Schema.Literal("list").annotate({
-      description:
-        "String representing the object's type. Objects of the same type share the same value. Always has the value `list`.",
-    }),
-    url: Schema.String.annotate({
-      description: "The URL where this list can be accessed.",
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-).annotate({ title: "PersonList", description: "" });
-export const GetAccountsAccountPersonsError = Stripeerror;
-export const PostAccountsAccountPersonsInput = Schema.Struct({
-  additional_tos_acceptances: Schema.optionalKey(
-    Schema.StructWithRest(
-      Schema.Struct({
-        account: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              date: Schema.optionalKey(
-                Schema.Number.annotate({ format: "unix-time" }).check(
-                  Schema.isInt().annotate({ expected: "an integer" }),
-                ),
-              ),
-              ip: Schema.optionalKey(Schema.String),
-              user_agent: Schema.optionalKey(
-                Schema.Union([
-                  Schema.String.check(
-                    Schema.isMaxCodePoints(5000).annotate({
-                      expected: "a string with at most 5000 code points",
-                    }),
-                  ),
-                  Schema.Literal(""),
-                ]),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "settings_terms_of_service_specs" }),
-        ),
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      title: "person_additional_tos_acceptances_specs",
-      description:
-        "Details on the legal guardian's or authorizer's acceptance of the required Stripe agreements.",
-    }),
-  ),
-  address: Schema.optionalKey(
-    Schema.StructWithRest(
-      Schema.Struct({
-        city: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(100).annotate({
-              expected: "a string with at most 100 code points",
-            }),
-          ),
-        ),
-        country: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        line1: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(200).annotate({
-              expected: "a string with at most 200 code points",
-            }),
-          ),
-        ),
-        line2: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(200).annotate({
-              expected: "a string with at most 200 code points",
-            }),
-          ),
-        ),
-        postal_code: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        state: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      title: "legal_entity_and_kyc_address_specs",
-      description: "The person's address.",
-    }),
-  ),
-  address_kana: Schema.optionalKey(
-    Schema.StructWithRest(
-      Schema.Struct({
-        city: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        country: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        line1: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        line2: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        postal_code: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        state: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        town: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      title: "japan_address_kana_specs",
-      description: "The Kana variation of the person's address (Japan only).",
-    }),
-  ),
-  address_kanji: Schema.optionalKey(
-    Schema.StructWithRest(
-      Schema.Struct({
-        city: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        country: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        line1: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        line2: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        postal_code: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        state: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        town: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      title: "japan_address_kanji_specs",
-      description: "The Kanji variation of the person's address (Japan only).",
-    }),
-  ),
-  dob: Schema.optionalKey(
-    Schema.Union([
-      Schema.StructWithRest(
-        Schema.Struct({ day: Schema.Int, month: Schema.Int, year: Schema.Int }),
-        [
-          Schema.Record(
-            Schema.String,
-            Schema.Json.annotate({ expected: "JSON value" }),
-          ),
-        ],
-      ).annotate({ title: "date_of_birth_specs" }),
-      Schema.Literal(""),
-    ]).annotate({ description: "The person's date of birth." }),
-  ),
-  documents: Schema.optionalKey(
-    Schema.StructWithRest(
-      Schema.Struct({
-        company_authorization: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              files: Schema.optionalKey(
-                Schema.Array(
-                  Schema.Union([
-                    Schema.String.check(
-                      Schema.isMaxCodePoints(500).annotate({
-                        expected: "a string with at most 500 code points",
-                      }),
-                    ),
-                    Schema.Literal(""),
-                  ]),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "documents_param" }),
-        ),
-        passport: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              files: Schema.optionalKey(
-                Schema.Array(
-                  Schema.Union([
-                    Schema.String.check(
-                      Schema.isMaxCodePoints(500).annotate({
-                        expected: "a string with at most 500 code points",
-                      }),
-                    ),
-                    Schema.Literal(""),
-                  ]),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "documents_param" }),
-        ),
-        visa: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              files: Schema.optionalKey(
-                Schema.Array(
-                  Schema.Union([
-                    Schema.String.check(
-                      Schema.isMaxCodePoints(500).annotate({
-                        expected: "a string with at most 500 code points",
-                      }),
-                    ),
-                    Schema.Literal(""),
-                  ]),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "documents_param" }),
-        ),
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      title: "person_documents_specs",
-      description:
-        "Documents that may be submitted to satisfy various informational requests.",
-    }),
-  ),
-  email: Schema.optionalKey(
-    Schema.String.annotate({
-      description: "The person's email address.",
-    }).check(
-      Schema.isMaxCodePoints(800).annotate({
-        expected: "a string with at most 800 code points",
-      }),
-    ),
-  ),
-  expand: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
+        data: Schema.Array(Stripecapability),
+        has_more: Schema.Boolean.annotate({
+          description:
+            "True if this list has another page of items after this one that can be fetched.",
         }),
-      ),
-    ).annotate({
-      description: "Specifies which fields in the response should be expanded.",
-    }),
-  ),
-  first_name: Schema.optionalKey(
-    Schema.String.annotate({ description: "The person's first name." }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  first_name_kana: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "The Kana variation of the person's first name (Japan only).",
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  first_name_kanji: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "The Kanji variation of the person's first name (Japan only).",
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  full_name_aliases: Schema.optionalKey(
-    Schema.Union([
-      Schema.Array(
-        Schema.String.check(
-          Schema.isMaxCodePoints(5000).annotate({
-            expected: "a string with at most 5000 code points",
-          }),
-        ),
-      ),
-      Schema.Literal(""),
-    ]).annotate({
-      description:
-        "A list of alternate names or aliases that the person is known by.",
-    }),
-  ),
-  gender: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        'The person\'s gender (International regulations require either "male" or "female").',
-    }),
-  ),
-  id_number: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "The person's ID number, as appropriate for their country. For example, a social security number in the U.S., social insurance number in Canada, etc. Instead of the number itself, you can also provide a [PII token provided by Stripe.js](https://docs.stripe.com/js/tokens/create_token?type=pii).\n\nChanging this value for the account's representative requires that the account re-accept the [terms of service](/api/accounts/object#account_object-tos_acceptance).",
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  id_number_secondary: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "The person's secondary ID number, as appropriate for their country, will be used for enhanced verification checks. In Thailand, this would be the laser code found on the back of an ID card. Instead of the number itself, you can also provide a [PII token provided by Stripe.js](https://docs.stripe.com/js/tokens/create_token?type=pii).\n\nChanging this value for the account's representative requires that the account re-accept the [terms of service](/api/accounts/object#account_object-tos_acceptance).",
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  last_name: Schema.optionalKey(
-    Schema.String.annotate({ description: "The person's last name." }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  last_name_kana: Schema.optionalKey(
-    Schema.String.annotate({
-      description: "The Kana variation of the person's last name (Japan only).",
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  last_name_kanji: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "The Kanji variation of the person's last name (Japan only).",
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  maiden_name: Schema.optionalKey(
-    Schema.String.annotate({ description: "The person's maiden name." }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  metadata: Schema.optionalKey(
-    Schema.Union([
-      Schema.Record(Schema.String, Schema.String),
-      Schema.Literal(""),
-    ]).annotate({
-      description:
-        "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
-    }),
-  ),
-  nationality: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        'The country where the person is a national. Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)), or "XX" if unavailable.',
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  person_token: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "A [person token](https://docs.stripe.com/connect/account-tokens), used to securely provide details to the person.",
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  phone: Schema.optionalKey(
-    Schema.String.annotate({ description: "The person's phone number." }),
-  ),
-  political_exposure: Schema.optionalKey(
-    Schema.Literals(["existing", "none"]).annotate({
-      description:
-        "Indicates if the person or any of their representatives, family members, or other closely related persons, declares that they hold or have held an important public job or function, in any jurisdiction.",
-    }),
-  ),
-  registered_address: Schema.optionalKey(
-    Schema.StructWithRest(
-      Schema.Struct({
-        city: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(100).annotate({
-              expected: "a string with at most 100 code points",
-            }),
-          ),
-        ),
-        country: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        line1: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(200).annotate({
-              expected: "a string with at most 200 code points",
-            }),
-          ),
-        ),
-        line2: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(200).annotate({
-              expected: "a string with at most 200 code points",
-            }),
-          ),
-        ),
-        postal_code: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        state: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      title: "address_specs",
-      description: "The person's registered address.",
-    }),
-  ),
-  relationship: Schema.optionalKey(
-    Schema.StructWithRest(
-      Schema.Struct({
-        authorizer: Schema.optionalKey(Schema.Boolean),
-        director: Schema.optionalKey(Schema.Boolean),
-        executive: Schema.optionalKey(Schema.Boolean),
-        legal_guardian: Schema.optionalKey(Schema.Boolean),
-        owner: Schema.optionalKey(Schema.Boolean),
-        percent_ownership: Schema.optionalKey(
-          Schema.Union([Schema.Finite, Schema.Literal("")]),
-        ),
-        representative: Schema.optionalKey(Schema.Boolean),
-        title: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      title: "relationship_specs",
-      description:
-        "The relationship that this person has with the account's legal entity.",
-    }),
-  ),
-  ssn_last_4: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "The last four digits of the person's Social Security number (U.S. only).\n\nChanging this value for the account's representative requires that the account re-accept the [terms of service](/api/accounts/object#account_object-tos_acceptance).",
-    }),
-  ),
-  us_cfpb_data: Schema.optionalKey(
-    Schema.StructWithRest(
-      Schema.Struct({
-        ethnicity_details: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              ethnicity: Schema.optionalKey(
-                Schema.Array(
-                  Schema.Literals([
-                    "cuban",
-                    "hispanic_or_latino",
-                    "mexican",
-                    "not_hispanic_or_latino",
-                    "other_hispanic_or_latino",
-                    "prefer_not_to_answer",
-                    "puerto_rican",
-                  ]),
-                ),
-              ),
-              ethnicity_other: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "us_cfpb_ethnicity_details_specs" }),
-        ),
-        race_details: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              race: Schema.optionalKey(
-                Schema.Array(
-                  Schema.Literals([
-                    "african_american",
-                    "american_indian_or_alaska_native",
-                    "asian",
-                    "asian_indian",
-                    "black_or_african_american",
-                    "chinese",
-                    "ethiopian",
-                    "filipino",
-                    "guamanian_or_chamorro",
-                    "haitian",
-                    "jamaican",
-                    "japanese",
-                    "korean",
-                    "native_hawaiian",
-                    "native_hawaiian_or_other_pacific_islander",
-                    "nigerian",
-                    "other_asian",
-                    "other_black_or_african_american",
-                    "other_pacific_islander",
-                    "prefer_not_to_answer",
-                    "samoan",
-                    "somali",
-                    "vietnamese",
-                    "white",
-                  ]),
-                ),
-              ),
-              race_other: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "us_cfpb_race_details_specs" }),
-        ),
-        self_identified_gender: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      title: "us_cfpb_data_specs",
-      description: "Demographic data related to the person.",
-    }),
-  ),
-  verification: Schema.optionalKey(
-    Schema.StructWithRest(
-      Schema.Struct({
-        additional_document: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              back: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(500).annotate({
-                    expected: "a string with at most 500 code points",
-                  }),
-                ),
-              ),
-              front: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(500).annotate({
-                    expected: "a string with at most 500 code points",
-                  }),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "person_verification_document_specs" }),
-        ),
-        document: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              back: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(500).annotate({
-                    expected: "a string with at most 500 code points",
-                  }),
-                ),
-              ),
-              front: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(500).annotate({
-                    expected: "a string with at most 500 code points",
-                  }),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "person_verification_document_specs" }),
-        ),
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      title: "person_verification_specs",
-      description: "The person's verification status.",
-    }),
-  ),
-  account: Schema.String.check(
-    Schema.isMaxCodePoints(5000).annotate({
-      expected: "a string with at most 5000 code points",
-    }),
-  ),
-});
-export const PostAccountsAccountPersonsOutput = Stripeperson;
-export const PostAccountsAccountPersonsError = Stripeerror;
-export const GetAccountsAccountPersonsPersonInput = Schema.Struct({
-  account: Schema.String.check(
-    Schema.isMaxCodePoints(5000).annotate({
-      expected: "a string with at most 5000 code points",
-    }),
-  ),
-  expand: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
+        object: Schema.Literal("list").annotate({
+          description:
+            "String representing the object's type. Objects of the same type share the same value. Always has the value `list`.",
         }),
-      ),
-    ),
-  ),
-  person: Schema.String.check(
-    Schema.isMaxCodePoints(5000).annotate({
-      expected: "a string with at most 5000 code points",
-    }),
-  ),
-});
-export const GetAccountsAccountPersonsPersonOutput = Stripeperson;
-export const GetAccountsAccountPersonsPersonError = Stripeerror;
-export const PostAccountsAccountPersonsPersonInput = Schema.Struct({
-  additional_tos_acceptances: Schema.optionalKey(
-    Schema.StructWithRest(
-      Schema.Struct({
-        account: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              date: Schema.optionalKey(
-                Schema.Number.annotate({ format: "unix-time" }).check(
-                  Schema.isInt().annotate({ expected: "an integer" }),
-                ),
-              ),
-              ip: Schema.optionalKey(Schema.String),
-              user_agent: Schema.optionalKey(
-                Schema.Union([
-                  Schema.String.check(
-                    Schema.isMaxCodePoints(5000).annotate({
-                      expected: "a string with at most 5000 code points",
-                    }),
-                  ),
-                  Schema.Literal(""),
-                ]),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "settings_terms_of_service_specs" }),
-        ),
+        url: Schema.String.annotate({
+          description: "The URL where this list can be accessed.",
+        }).check(Schema.isMaxCodePoints(5000)),
       }),
       [
         Schema.Record(
@@ -11337,808 +6904,19 @@ export const PostAccountsAccountPersonsPersonInput = Schema.Struct({
           Schema.Json.annotate({ expected: "JSON value" }),
         ),
       ],
-    ).annotate({
-      title: "person_additional_tos_acceptances_specs",
-      description:
-        "Details on the legal guardian's or authorizer's acceptance of the required Stripe agreements.",
-    }),
-  ),
-  address: Schema.optionalKey(
-    Schema.StructWithRest(
-      Schema.Struct({
-        city: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(100).annotate({
-              expected: "a string with at most 100 code points",
-            }),
-          ),
-        ),
-        country: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        line1: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(200).annotate({
-              expected: "a string with at most 200 code points",
-            }),
-          ),
-        ),
-        line2: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(200).annotate({
-              expected: "a string with at most 200 code points",
-            }),
-          ),
-        ),
-        postal_code: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        state: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      title: "legal_entity_and_kyc_address_specs",
-      description: "The person's address.",
-    }),
-  ),
-  address_kana: Schema.optionalKey(
-    Schema.StructWithRest(
-      Schema.Struct({
-        city: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        country: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        line1: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        line2: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        postal_code: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        state: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        town: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      title: "japan_address_kana_specs",
-      description: "The Kana variation of the person's address (Japan only).",
-    }),
-  ),
-  address_kanji: Schema.optionalKey(
-    Schema.StructWithRest(
-      Schema.Struct({
-        city: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        country: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        line1: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        line2: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        postal_code: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        state: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        town: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      title: "japan_address_kanji_specs",
-      description: "The Kanji variation of the person's address (Japan only).",
-    }),
-  ),
-  dob: Schema.optionalKey(
-    Schema.Union([
-      Schema.StructWithRest(
-        Schema.Struct({ day: Schema.Int, month: Schema.Int, year: Schema.Int }),
-        [
-          Schema.Record(
-            Schema.String,
-            Schema.Json.annotate({ expected: "JSON value" }),
-          ),
-        ],
-      ).annotate({ title: "date_of_birth_specs" }),
-      Schema.Literal(""),
-    ]).annotate({ description: "The person's date of birth." }),
-  ),
-  documents: Schema.optionalKey(
-    Schema.StructWithRest(
-      Schema.Struct({
-        company_authorization: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              files: Schema.optionalKey(
-                Schema.Array(
-                  Schema.Union([
-                    Schema.String.check(
-                      Schema.isMaxCodePoints(500).annotate({
-                        expected: "a string with at most 500 code points",
-                      }),
-                    ),
-                    Schema.Literal(""),
-                  ]),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "documents_param" }),
-        ),
-        passport: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              files: Schema.optionalKey(
-                Schema.Array(
-                  Schema.Union([
-                    Schema.String.check(
-                      Schema.isMaxCodePoints(500).annotate({
-                        expected: "a string with at most 500 code points",
-                      }),
-                    ),
-                    Schema.Literal(""),
-                  ]),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "documents_param" }),
-        ),
-        visa: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              files: Schema.optionalKey(
-                Schema.Array(
-                  Schema.Union([
-                    Schema.String.check(
-                      Schema.isMaxCodePoints(500).annotate({
-                        expected: "a string with at most 500 code points",
-                      }),
-                    ),
-                    Schema.Literal(""),
-                  ]),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "documents_param" }),
-        ),
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      title: "person_documents_specs",
-      description:
-        "Documents that may be submitted to satisfy various informational requests.",
-    }),
-  ),
-  email: Schema.optionalKey(
-    Schema.String.annotate({
-      description: "The person's email address.",
-    }).check(
-      Schema.isMaxCodePoints(800).annotate({
-        expected: "a string with at most 800 code points",
-      }),
-    ),
-  ),
-  expand: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
-        }),
-      ),
-    ).annotate({
-      description: "Specifies which fields in the response should be expanded.",
-    }),
-  ),
-  first_name: Schema.optionalKey(
-    Schema.String.annotate({ description: "The person's first name." }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  first_name_kana: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "The Kana variation of the person's first name (Japan only).",
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  first_name_kanji: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "The Kanji variation of the person's first name (Japan only).",
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  full_name_aliases: Schema.optionalKey(
-    Schema.Union([
-      Schema.Array(
-        Schema.String.check(
-          Schema.isMaxCodePoints(5000).annotate({
-            expected: "a string with at most 5000 code points",
-          }),
-        ),
-      ),
-      Schema.Literal(""),
-    ]).annotate({
-      description:
-        "A list of alternate names or aliases that the person is known by.",
-    }),
-  ),
-  gender: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        'The person\'s gender (International regulations require either "male" or "female").',
-    }),
-  ),
-  id_number: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "The person's ID number, as appropriate for their country. For example, a social security number in the U.S., social insurance number in Canada, etc. Instead of the number itself, you can also provide a [PII token provided by Stripe.js](https://docs.stripe.com/js/tokens/create_token?type=pii).\n\nChanging this value for the account's representative requires that the account re-accept the [terms of service](/api/accounts/object#account_object-tos_acceptance).",
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  id_number_secondary: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "The person's secondary ID number, as appropriate for their country, will be used for enhanced verification checks. In Thailand, this would be the laser code found on the back of an ID card. Instead of the number itself, you can also provide a [PII token provided by Stripe.js](https://docs.stripe.com/js/tokens/create_token?type=pii).\n\nChanging this value for the account's representative requires that the account re-accept the [terms of service](/api/accounts/object#account_object-tos_acceptance).",
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  last_name: Schema.optionalKey(
-    Schema.String.annotate({ description: "The person's last name." }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  last_name_kana: Schema.optionalKey(
-    Schema.String.annotate({
-      description: "The Kana variation of the person's last name (Japan only).",
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  last_name_kanji: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "The Kanji variation of the person's last name (Japan only).",
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  maiden_name: Schema.optionalKey(
-    Schema.String.annotate({ description: "The person's maiden name." }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  metadata: Schema.optionalKey(
-    Schema.Union([
-      Schema.Record(Schema.String, Schema.String),
-      Schema.Literal(""),
-    ]).annotate({
-      description:
-        "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
-    }),
-  ),
-  nationality: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        'The country where the person is a national. Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)), or "XX" if unavailable.',
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  person_token: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "A [person token](https://docs.stripe.com/connect/account-tokens), used to securely provide details to the person.",
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  phone: Schema.optionalKey(
-    Schema.String.annotate({ description: "The person's phone number." }),
-  ),
-  political_exposure: Schema.optionalKey(
-    Schema.Literals(["existing", "none"]).annotate({
-      description:
-        "Indicates if the person or any of their representatives, family members, or other closely related persons, declares that they hold or have held an important public job or function, in any jurisdiction.",
-    }),
-  ),
-  registered_address: Schema.optionalKey(
-    Schema.StructWithRest(
-      Schema.Struct({
-        city: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(100).annotate({
-              expected: "a string with at most 100 code points",
-            }),
-          ),
-        ),
-        country: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        line1: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(200).annotate({
-              expected: "a string with at most 200 code points",
-            }),
-          ),
-        ),
-        line2: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(200).annotate({
-              expected: "a string with at most 200 code points",
-            }),
-          ),
-        ),
-        postal_code: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        state: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      title: "address_specs",
-      description: "The person's registered address.",
-    }),
-  ),
-  relationship: Schema.optionalKey(
-    Schema.StructWithRest(
-      Schema.Struct({
-        authorizer: Schema.optionalKey(Schema.Boolean),
-        director: Schema.optionalKey(Schema.Boolean),
-        executive: Schema.optionalKey(Schema.Boolean),
-        legal_guardian: Schema.optionalKey(Schema.Boolean),
-        owner: Schema.optionalKey(Schema.Boolean),
-        percent_ownership: Schema.optionalKey(
-          Schema.Union([Schema.Finite, Schema.Literal("")]),
-        ),
-        representative: Schema.optionalKey(Schema.Boolean),
-        title: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      title: "relationship_specs",
-      description:
-        "The relationship that this person has with the account's legal entity.",
-    }),
-  ),
-  ssn_last_4: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "The last four digits of the person's Social Security number (U.S. only).\n\nChanging this value for the account's representative requires that the account re-accept the [terms of service](/api/accounts/object#account_object-tos_acceptance).",
-    }),
-  ),
-  us_cfpb_data: Schema.optionalKey(
-    Schema.StructWithRest(
-      Schema.Struct({
-        ethnicity_details: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              ethnicity: Schema.optionalKey(
-                Schema.Array(
-                  Schema.Literals([
-                    "cuban",
-                    "hispanic_or_latino",
-                    "mexican",
-                    "not_hispanic_or_latino",
-                    "other_hispanic_or_latino",
-                    "prefer_not_to_answer",
-                    "puerto_rican",
-                  ]),
-                ),
-              ),
-              ethnicity_other: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "us_cfpb_ethnicity_details_specs" }),
-        ),
-        race_details: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              race: Schema.optionalKey(
-                Schema.Array(
-                  Schema.Literals([
-                    "african_american",
-                    "american_indian_or_alaska_native",
-                    "asian",
-                    "asian_indian",
-                    "black_or_african_american",
-                    "chinese",
-                    "ethiopian",
-                    "filipino",
-                    "guamanian_or_chamorro",
-                    "haitian",
-                    "jamaican",
-                    "japanese",
-                    "korean",
-                    "native_hawaiian",
-                    "native_hawaiian_or_other_pacific_islander",
-                    "nigerian",
-                    "other_asian",
-                    "other_black_or_african_american",
-                    "other_pacific_islander",
-                    "prefer_not_to_answer",
-                    "samoan",
-                    "somali",
-                    "vietnamese",
-                    "white",
-                  ]),
-                ),
-              ),
-              race_other: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "us_cfpb_race_details_specs" }),
-        ),
-        self_identified_gender: Schema.optionalKey(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      title: "us_cfpb_data_specs",
-      description: "Demographic data related to the person.",
-    }),
-  ),
-  verification: Schema.optionalKey(
-    Schema.StructWithRest(
-      Schema.Struct({
-        additional_document: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              back: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(500).annotate({
-                    expected: "a string with at most 500 code points",
-                  }),
-                ),
-              ),
-              front: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(500).annotate({
-                    expected: "a string with at most 500 code points",
-                  }),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "person_verification_document_specs" }),
-        ),
-        document: Schema.optionalKey(
-          Schema.StructWithRest(
-            Schema.Struct({
-              back: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(500).annotate({
-                    expected: "a string with at most 500 code points",
-                  }),
-                ),
-              ),
-              front: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(500).annotate({
-                    expected: "a string with at most 500 code points",
-                  }),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "person_verification_document_specs" }),
-        ),
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      title: "person_verification_specs",
-      description: "The person's verification status.",
-    }),
-  ),
-  account: Schema.String.check(
-    Schema.isMaxCodePoints(5000).annotate({
-      expected: "a string with at most 5000 code points",
-    }),
-  ),
-  person: Schema.String.check(
-    Schema.isMaxCodePoints(5000).annotate({
-      expected: "a string with at most 5000 code points",
-    }),
-  ),
-});
-export const PostAccountsAccountPersonsPersonOutput = Stripeperson;
-export const PostAccountsAccountPersonsPersonError = Stripeerror;
-export const DeleteAccountsAccountPersonsPersonInput = Schema.Struct({
-  account: Schema.String.check(
-    Schema.isMaxCodePoints(5000).annotate({
-      expected: "a string with at most 5000 code points",
-    }),
-  ),
-  person: Schema.String.check(
-    Schema.isMaxCodePoints(5000).annotate({
-      expected: "a string with at most 5000 code points",
-    }),
-  ),
-});
-export const DeleteAccountsAccountPersonsPersonOutput = Stripedeleted_person;
-export const DeleteAccountsAccountPersonsPersonError = Stripeerror;
-export const PostAccountsAccountRejectInput = Schema.Struct({
-  expand: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
-        }),
-      ),
-    ).annotate({
-      description: "Specifies which fields in the response should be expanded.",
-    }),
-  ),
-  payouts_action: Schema.optionalKey(
-    Schema.Literals(["none", "pause"]).annotate({
-      description:
-        "Whether to pause payouts on the account as part of the rejection. Defaults to `pause`. Use `none` to leave payouts enabled.",
-    }),
-  ),
-  reason: Schema.Literals([
-    "credit",
-    "fraud_no_intent_to_fulfill",
-    "fraud_other",
-    "fraud_payment_method_casher",
-    "fraud_payment_method_tester",
-    "other",
-    "terms_of_service",
-  ]).annotate({
-    description:
-      "The reason for rejecting the account. Can be `fraud_payment_method_casher`, `fraud_payment_method_tester`, `fraud_no_intent_to_fulfill`, `fraud_other`, `credit`, `terms_of_service`, or `other`.",
-  }),
-  account: Schema.String.check(
-    Schema.isMaxCodePoints(5000).annotate({
-      expected: "a string with at most 5000 code points",
-    }),
-  ),
-});
-export const PostAccountsAccountRejectOutput = Stripeaccount;
-export const PostAccountsAccountRejectError = Stripeerror;
-export const PostAccountsAccountUnrejectInput = Schema.Struct({
-  expand: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
-        }),
-      ),
-    ).annotate({
-      description: "Specifies which fields in the response should be expanded.",
-    }),
-  ),
-  account: Schema.String.check(
-    Schema.isMaxCodePoints(5000).annotate({
-      expected: "a string with at most 5000 code points",
-    }),
-  ),
-});
-export const PostAccountsAccountUnrejectOutput = Stripeaccount;
-export const PostAccountsAccountUnrejectError = Stripeerror;
+    ).annotate({ title: "ListAccountCapability", description: "" }),
+  );
+export type GetAccountsAccountCapabilitiesOutput =
+  typeof GetAccountsAccountCapabilitiesOutput.Type;
+export const GetAccountsAccountCapabilitiesCapabilityOutput =
+  /* @__PURE__ */ initializeSchema(() => Stripecapability);
+export type GetAccountsAccountCapabilitiesCapabilityOutput =
+  typeof GetAccountsAccountCapabilitiesCapabilityOutput.Type;
+export const PostAccountsAccountCapabilitiesCapabilityOutput =
+  GetAccountsAccountCapabilitiesCapabilityOutput;
+export type PostAccountsAccountCapabilitiesCapabilityOutput =
+  typeof PostAccountsAccountCapabilitiesCapabilityOutput.Type;
+
 /**
  * The GetAccountsOperation value selects the schemas
  * that validate requests and decode responses for this API version.
@@ -12797,7 +7575,7 @@ export const PostAccountsAccountUnrejectOperation: StripeOperation & {
  * The makeV1AccountsClient Effect obtains the application's StripeClient service.
  * Its result exposes functions with the contracts fixed by this specification.
  */
-export const makeV1AccountsClient = Effect.gen(function* () {
+export const makeV1AccountsClient = /* @__PURE__ */ Effect.gen(function* () {
   const client = yield* StripeClient;
   /**
    * The GetAccounts function validates its request before it invokes Stripe.

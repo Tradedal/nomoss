@@ -14,8 +14,8 @@ import type {
 } from "../../tools/codegen/resourceSchemas.js";
 import { schemaCompilationLayer } from "../../tools/codegen/schemaCompilation.js";
 import { stripeModuleEmissionLayer } from "../../tools/stripe/generator/generatorLayer.js";
-import { stripeOperationBindingsLayer } from "../../tools/stripe/generator/stripeOperationBindings.js";
-import { stripeSchemaCompilerLayer } from "../../tools/stripe/generator/stripeSchemaCompiler.js";
+import { stripeSchemaCompilerLayer } from "../../tools/stripe/generator/schemas/stripeSchemaCompiler.js";
+import { stripeOperationBindingsLayer } from "../../tools/stripe/generator/source/stripeOperationBindings.js";
 import type { StripeOpenApiSource } from "../../tools/stripe/model.js";
 
 export const resourceCatalogTestLayer = resourceCatalogServicesLayer.pipe(

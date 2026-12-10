@@ -16,14 +16,14 @@ import {
   VariableDeclarationKind,
   type VariableStatementStructure,
 } from "ts-morph";
-import type { ResourceOutputCatalog } from "../../codegen/resourceSchemas.js";
+import type { ResourceOutputCatalog } from "../../../codegen/resourceSchemas.js";
 import {
   access,
   constant,
   identifier,
   literal,
   print,
-} from "../../codegen/typeScriptNodes.js";
+} from "../../../codegen/typeScriptNodes.js";
 
 const factory = ts.factory;
 
@@ -35,7 +35,7 @@ const factory = ts.factory;
  * creation secrets that those properties must retain after later observations.
  */
 export class StripeResourceDeclarations extends Context.Service<StripeResourceDeclarations>()(
-  "nomoss/tools/stripe/generator/stripeResourceDeclarations",
+  "nomoss/tools/stripe/generator/resources/stripeResourceDeclarations",
   {
     make: Effect.sync(() => {
       /**

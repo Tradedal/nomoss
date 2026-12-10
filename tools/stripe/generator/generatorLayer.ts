@@ -3,21 +3,21 @@ import { operationCatalogsLayer } from "../../codegen/operationCatalogs.js";
 import { resourceCatalogServicesLayer } from "../../codegen/resourceCatalogLayers.js";
 import { resourceDeclarationsLayer } from "../../codegen/resourceDeclarations.js";
 import { schemaCompilationLayer } from "../../codegen/schemaCompilation.js";
-import { stripeAnnotationsLayer } from "./stripeAnnotations.js";
-import { stripeCatalogEmitterLayer } from "./stripeCatalogEmitter.js";
-import { stripeClientEmitterLayer } from "./stripeClientEmitter.js";
+import { stripeCatalogEmitterLayer } from "./modules/stripeCatalogEmitter.js";
+import { stripeClientEmitterLayer } from "./modules/stripeClientEmitter.js";
+import { stripeModuleEmitterLayer } from "./modules/stripeModuleEmitter.js";
+import { stripeModulePublisherLayer } from "./modules/stripeModulePublisher.js";
+import { stripeResourceBindingsEmitterLayer } from "./resources/stripeResourceBindingsEmitter.js";
+import { stripeResourceClientEmitterLayer } from "./resources/stripeResourceClientEmitter.js";
+import { StripeResourceDeclarationCompiler } from "./resources/stripeResourceDeclarationCompiler.js";
+import { stripeResourceDeclarationsLayer } from "./resources/stripeResourceDeclarations.js";
+import { stripeResourceInputsLayer } from "./resources/stripeResourceInputs.js";
+import { stripeAnnotationsLayer } from "./schemas/stripeAnnotations.js";
+import { stripeSchemaCompilerLayer } from "./schemas/stripeSchemaCompiler.js";
+import { stripeSchemaEmitterLayer } from "./schemas/stripeSchemaEmitter.js";
+import { stripeOperationBindingsLayer } from "./source/stripeOperationBindings.js";
+import { stripeSourceLoaderLayer } from "./source/stripeSourceLoader.js";
 import { StripeClientGenerator } from "./stripeClientGenerator.js";
-import { stripeModuleEmitterLayer } from "./stripeModuleEmitter.js";
-import { stripeModulePublisherLayer } from "./stripeModulePublisher.js";
-import { stripeOperationBindingsLayer } from "./stripeOperationBindings.js";
-import { stripeResourceBindingsEmitterLayer } from "./stripeResourceBindingsEmitter.js";
-import { stripeResourceClientEmitterLayer } from "./stripeResourceClientEmitter.js";
-import { StripeResourceDeclarationCompiler } from "./stripeResourceDeclarationCompiler.js";
-import { stripeResourceDeclarationsLayer } from "./stripeResourceDeclarations.js";
-import { stripeResourceInputsLayer } from "./stripeResourceInputs.js";
-import { stripeSchemaCompilerLayer } from "./stripeSchemaCompiler.js";
-import { stripeSchemaEmitterLayer } from "./stripeSchemaEmitter.js";
-import { stripeSourceLoaderLayer } from "./stripeSourceLoader.js";
 
 const resourceEmissionLayer = stripeResourceBindingsEmitterLayer.pipe(
   Layer.provideMerge(
@@ -45,7 +45,6 @@ export const stripeModuleEmissionLayer = stripeModuleEmitterLayer.pipe(
           Layer.mergeAll(stripeSchemaEmitterLayer, stripeAnnotationsLayer),
         ),
       ),
-      stripeSchemaEmitterLayer,
       stripeClientEmitterLayer,
       stripeCatalogEmitterLayer,
     ),
