@@ -1,16 +1,18 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// Generated from the CloudFormation Registry resource schema. Do not edit.
+// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
-
 export interface AWSUserPoolGroupProps {
   readonly Description?: string;
   readonly GroupName?: string;
@@ -30,7 +32,6 @@ export interface AWSUserPoolGroupProps {
       }>
     | string;
 }
-
 export const AWSUserPoolGroupResourceSchema =
   ResourceSchemaAnnotationSchema.make({
     provider: "aws",
@@ -44,7 +45,6 @@ export const AWSUserPoolGroupResourceSchema =
     },
     primaryIdentifier: ["/properties/UserPoolId", "/properties/GroupName"],
   });
-
 export const AWSUserPoolGroupPropsSchema = annotateResourceSchema(
   Schema.Struct({
     Description: Schema.optionalKey(
@@ -109,17 +109,14 @@ export const AWSUserPoolGroupPropsSchema = annotateResourceSchema(
   }),
   AWSUserPoolGroupResourceSchema,
 );
-
 export interface AWSUserPoolGroupOutputs {
   readonly UserPoolId: string;
   readonly GroupName?: string;
 }
-
 export const AWSUserPoolGroupOutputsSchema = Schema.Struct({
   UserPoolId: Schema.String,
   GroupName: Schema.optionalKey(Schema.String),
 });
-
 export interface AWSUserPoolGroupRequest {
   readonly Description?: string;
   readonly GroupName?: string;
@@ -127,7 +124,6 @@ export interface AWSUserPoolGroupRequest {
   readonly RoleArn?: string;
   readonly UserPoolId: string;
 }
-
 export const AWSUserPoolGroupRequestSchema = Schema.Struct({
   Description: Schema.optionalKey(
     Schema.String.check(
@@ -147,20 +143,17 @@ export const AWSUserPoolGroupRequestSchema = Schema.Struct({
   RoleArn: Schema.optionalKey(Schema.String),
   UserPoolId: Schema.String,
 });
-
 /**
  * The AWSUserPoolGroupRelationshipIssues array lists inputs that can use several outputs
  * from one source type. Each input retains its provider value until a reviewed
  * mapping chooses an output.
  */
 export const AWSUserPoolGroupRelationshipIssues = [];
-
 export const AWSUserPoolGroupResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("cognito"),
   resource: Schema.Literal("userpoolgroup"),
 });
-
 /**
  * The AWSUserPoolGroupResource class retains its owning stack across declarations.
  * Applied output properties are ordinary values maintained by the lifecycle.
@@ -186,7 +179,6 @@ export class AWSUserPoolGroupResource<
       },
     });
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -201,7 +193,6 @@ export class AWSUserPoolGroupResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -216,8 +207,20 @@ export class AWSUserPoolGroupResource<
       );
     return value;
   }
+  /**
+   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
+   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   */
+  output<Name extends keyof typeof AWSUserPoolGroupOutputsSchema.fields>(
+    name: Name,
+  ) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSUserPoolGroupOutputsSchema.fields[name]),
+    );
+  }
 }
-
 /**
  * Callers must validate properties before constructing the declaration.
  * Compatible resources can depend on it before apply supplies provider values.
@@ -230,10 +233,8 @@ export function createAWSUserPoolGroupDeclaration<Props>(
 ): AWSUserPoolGroupResource<Props> {
   const resource: AWSUserPoolGroupResource<Props> =
     new AWSUserPoolGroupResource<Props>(key, props, binding);
-
   return resource;
 }
-
 /**
  * The AWSUserPoolGroup resource factory registers a validated declaration in the
  * stack graph. Its outputs become available after apply saves the resource.
@@ -241,25 +242,19 @@ export function createAWSUserPoolGroupDeclaration<Props>(
 export const AWSUserPoolGroup = Effect.fn("AWSUserPoolGroup")(
   function* (input: { logicalId: string; props: AWSUserPoolGroupProps }) {
     const graph = yield* ResourceGraphBuilder;
-
     const key: ResourceKey = { logicalId: input.logicalId };
-
     const declaration = yield* graph.resource(key);
-
     const props = yield* Schema.decodeEffect(AWSUserPoolGroupPropsSchema)(
       input.props,
     );
-
     yield* declaration.registerEntity(AWSUserPoolGroupResourceTypeSchema, {
       propsSchema: AWSUserPoolGroupPropsSchema,
       requestSchema: AWSUserPoolGroupRequestSchema,
       outputsSchema: AWSUserPoolGroupOutputsSchema,
       props,
     });
-
     const resource: AWSUserPoolGroupResource =
       createAWSUserPoolGroupDeclaration(key, props, declaration.outputs);
-
     return resource;
   },
 );

@@ -1,11 +1,14 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// Generated from the CloudFormation Registry resource schema. Do not edit.
+// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -15,7 +18,6 @@ interface Matcher {
   readonly GrpcCode?: string;
   readonly HttpCode?: string;
 }
-
 const Matcher = Schema.Struct({
   GrpcCode: Schema.optionalKey(
     Schema.String.annotate({
@@ -30,7 +32,6 @@ const Matcher = Schema.Struct({
     }),
   ),
 }).annotate({ identifier: "Matcher" });
-
 interface TargetDescription {
   readonly AvailabilityZone?: string;
   readonly Id:
@@ -53,7 +54,6 @@ interface TargetDescription {
   readonly Port?: number;
   readonly QuicServerId?: string;
 }
-
 const TargetDescription = Schema.Struct({
   AvailabilityZone: Schema.optionalKey(
     Schema.String.annotate({
@@ -130,12 +130,10 @@ const TargetDescription = Schema.Struct({
     }),
   ),
 }).annotate({ identifier: "TargetDescription" });
-
 interface TargetGroupAttribute {
   readonly Value?: string;
   readonly Key?: string;
 }
-
 const TargetGroupAttribute = Schema.Struct({
   Value: Schema.optionalKey(
     Schema.String.annotate({ description: "The name of the attribute." }),
@@ -144,38 +142,30 @@ const TargetGroupAttribute = Schema.Struct({
     Schema.String.annotate({ description: "The value of the attribute." }),
   ),
 }).annotate({ identifier: "TargetGroupAttribute" });
-
 type ResourceInputItems = globalThis.ReadonlyArray<TargetGroupAttribute>;
-
 const ResourceInputItems = Schema.Array(TargetGroupAttribute)
   .annotate({ description: "The attributes." })
   .check(
     Schema.isUnique().annotate({ expected: "an array with unique items" }),
   );
-
 interface Tag {
   readonly Value: string;
   readonly Key: string;
 }
-
 const Tag = Schema.Struct({
   Value: Schema.String.annotate({ description: "The key name of the tag. " }),
   Key: Schema.String.annotate({ description: "The value for the tag. " }),
 }).annotate({ identifier: "Tag" });
-
 type ResourceInputItems_1 = globalThis.ReadonlyArray<Tag>;
-
 const ResourceInputItems_1 = Schema.Array(Tag).annotate({
   description: "The tags.",
 });
-
 interface TargetDescription_1 {
   readonly AvailabilityZone?: string;
   readonly Id: string;
   readonly Port?: number;
   readonly QuicServerId?: string;
 }
-
 const TargetDescription_1 = Schema.Struct({
   AvailabilityZone: Schema.optionalKey(
     Schema.String.annotate({
@@ -200,7 +190,6 @@ const TargetDescription_1 = Schema.Struct({
     }),
   ),
 }).annotate({ identifier: "TargetDescription_1" });
-
 export interface AWSTargetGroupProps {
   readonly IpAddressType?: string;
   readonly HealthCheckIntervalSeconds?: number;
@@ -229,7 +218,6 @@ export interface AWSTargetGroupProps {
   readonly Tags?: ResourceInputItems_1;
   readonly TargetControlPort?: number;
 }
-
 export const AWSTargetGroupResourceSchema = ResourceSchemaAnnotationSchema.make(
   {
     provider: "aws",
@@ -252,7 +240,6 @@ export const AWSTargetGroupResourceSchema = ResourceSchemaAnnotationSchema.make(
     primaryIdentifier: ["/properties/TargetGroupArn"],
   },
 );
-
 export const AWSTargetGroupPropsSchema = annotateResourceSchema(
   Schema.Struct({
     IpAddressType: Schema.optionalKey(
@@ -382,14 +369,12 @@ export const AWSTargetGroupPropsSchema = annotateResourceSchema(
   }),
   AWSTargetGroupResourceSchema,
 );
-
 export interface AWSTargetGroupOutputs {
   readonly LoadBalancerArns?: globalThis.ReadonlyArray<string>;
   readonly TargetGroupArn?: string;
   readonly TargetGroupName?: string;
   readonly TargetGroupFullName?: string;
 }
-
 export const AWSTargetGroupOutputsSchema = Schema.Struct({
   LoadBalancerArns: Schema.optionalKey(
     Schema.Array(Schema.String).annotate({
@@ -409,7 +394,6 @@ export const AWSTargetGroupOutputsSchema = Schema.Struct({
     }),
   ),
 });
-
 export interface AWSTargetGroupRequest {
   readonly IpAddressType?: string;
   readonly HealthCheckIntervalSeconds?: number;
@@ -432,7 +416,6 @@ export interface AWSTargetGroupRequest {
   readonly Tags?: ResourceInputItems_1;
   readonly TargetControlPort?: number;
 }
-
 export const AWSTargetGroupRequestSchema = Schema.Struct({
   IpAddressType: Schema.optionalKey(
     Schema.String.annotate({
@@ -537,7 +520,6 @@ export const AWSTargetGroupRequestSchema = Schema.Struct({
     }).check(Schema.isInt().annotate({ expected: "an integer" })),
   ),
 });
-
 /**
  * The AWSTargetGroupRelationshipIssues array lists inputs that can use several outputs
  * from one source type. Each input retains its provider value until a reviewed
@@ -552,13 +534,11 @@ export const AWSTargetGroupRelationshipIssues = [
       "Choose one of the permitted source properties before using a resource reference",
   },
 ];
-
 export const AWSTargetGroupResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("elasticloadbalancingv2"),
   resource: Schema.Literal("targetgroup"),
 });
-
 /**
  * The AWSTargetGroupResource class retains its owning stack across declarations.
  * Applied output properties are ordinary values maintained by the lifecycle.
@@ -584,7 +564,6 @@ export class AWSTargetGroupResource<
       },
     });
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -599,7 +578,6 @@ export class AWSTargetGroupResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -614,7 +592,6 @@ export class AWSTargetGroupResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -629,7 +606,6 @@ export class AWSTargetGroupResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -646,8 +622,20 @@ export class AWSTargetGroupResource<
       );
     return value;
   }
+  /**
+   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
+   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   */
+  output<Name extends keyof typeof AWSTargetGroupOutputsSchema.fields>(
+    name: Name,
+  ) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSTargetGroupOutputsSchema.fields[name]),
+    );
+  }
 }
-
 /**
  * Callers must validate properties before constructing the declaration.
  * Compatible resources can depend on it before apply supplies provider values.
@@ -660,10 +648,8 @@ export function createAWSTargetGroupDeclaration<Props>(
 ): AWSTargetGroupResource<Props> {
   const resource: AWSTargetGroupResource<Props> =
     new AWSTargetGroupResource<Props>(key, props, binding);
-
   return resource;
 }
-
 /**
  * The AWSTargetGroup resource factory registers a validated declaration in the
  * stack graph. Its outputs become available after apply saves the resource.
@@ -673,27 +659,21 @@ export const AWSTargetGroup = Effect.fn("AWSTargetGroup")(function* (input: {
   props: AWSTargetGroupProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-
   const key: ResourceKey = { logicalId: input.logicalId };
-
   const declaration = yield* graph.resource(key);
-
   const props = yield* Schema.decodeEffect(AWSTargetGroupPropsSchema)(
     input.props,
   );
-
   yield* declaration.registerEntity(AWSTargetGroupResourceTypeSchema, {
     propsSchema: AWSTargetGroupPropsSchema,
     requestSchema: AWSTargetGroupRequestSchema,
     outputsSchema: AWSTargetGroupOutputsSchema,
     props,
   });
-
   const resource: AWSTargetGroupResource = createAWSTargetGroupDeclaration(
     key,
     props,
     declaration.outputs,
   );
-
   return resource;
 });

@@ -1,29 +1,31 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// Generated from the CloudFormation Registry resource schema. Do not edit.
+// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
+  type ResourceInputJson,
+  ResourceInputJsonSchema,
   type ResourceKey,
+  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
+const resourcePattern_1 = Schema.isPattern(new globalThis.RegExp(".*", "u"));
 type ResourceInputAlternatives = "STANDARD" | "EXPRESS";
-
 const ResourceInputAlternatives = Schema.Literals(["STANDARD", "EXPRESS"]);
-
 type ResourceInputAlternatives_1 = "ALL" | "ERROR" | "FATAL" | "OFF";
-
 const ResourceInputAlternatives_1 = Schema.Literals([
   "ALL",
   "ERROR",
   "FATAL",
   "OFF",
 ]);
-
 interface CloudWatchLogsLogGroup {
   readonly LogGroupArn?:
     | ResourceEntity<{
@@ -33,7 +35,6 @@ interface CloudWatchLogsLogGroup {
       }>
     | string;
 }
-
 const CloudWatchLogsLogGroup = Schema.Struct({
   LogGroupArn: Schema.optionalKey(
     Schema.Union([
@@ -67,21 +68,17 @@ const CloudWatchLogsLogGroup = Schema.Struct({
     ]),
   ),
 }).annotate({ identifier: "CloudWatchLogsLogGroup" });
-
 interface LogDestination {
   readonly CloudWatchLogsLogGroup?: CloudWatchLogsLogGroup;
 }
-
 const LogDestination = Schema.Struct({
   CloudWatchLogsLogGroup: Schema.optionalKey(CloudWatchLogsLogGroup),
 }).annotate({ identifier: "LogDestination" });
-
 interface LoggingConfiguration {
   readonly Level?: ResourceInputAlternatives_1;
   readonly IncludeExecutionData?: boolean;
   readonly Destinations?: globalThis.ReadonlyArray<LogDestination>;
 }
-
 const LoggingConfiguration = Schema.Struct({
   Level: Schema.optionalKey(ResourceInputAlternatives_1),
   IncludeExecutionData: Schema.optionalKey(Schema.Boolean),
@@ -93,21 +90,17 @@ const LoggingConfiguration = Schema.Struct({
     ),
   ),
 }).annotate({ identifier: "LoggingConfiguration" });
-
 interface TracingConfiguration {
   readonly Enabled?: boolean;
 }
-
 const TracingConfiguration = Schema.Struct({
   Enabled: Schema.optionalKey(Schema.Boolean),
 }).annotate({ identifier: "TracingConfiguration" });
-
 interface EncryptionConfiguration {
   readonly KmsKeyId?: string;
   readonly KmsDataKeyReusePeriodSeconds?: number;
   readonly Type: "CUSTOMER_MANAGED_KMS_KEY" | "AWS_OWNED_KEY";
 }
-
 const EncryptionConfiguration = Schema.Struct({
   KmsKeyId: Schema.optionalKey(
     Schema.String.check(
@@ -133,28 +126,22 @@ const EncryptionConfiguration = Schema.Struct({
   ),
   Type: Schema.Literals(["CUSTOMER_MANAGED_KMS_KEY", "AWS_OWNED_KEY"]),
 }).annotate({ identifier: "EncryptionConfiguration" });
-
 interface S3Location {
   readonly Bucket: string;
   readonly Key: string;
   readonly Version?: string;
 }
-
 const S3Location = Schema.Struct({
   Bucket: Schema.String,
   Key: Schema.String,
   Version: Schema.optionalKey(Schema.String),
 }).annotate({ identifier: "S3Location" });
-
 interface DefinitionSubstitutions {
   readonly [x: string]: string | number | boolean;
 }
-
 const DefinitionSubstitutions = Schema.Record(
   Schema.String.check(
-    Schema.isPattern(new globalThis.RegExp(".*", "u")).annotate({
-      expected: "a string matching the RegExp .*",
-    }),
+    resourcePattern_1.annotate({ expected: "a string matching the RegExp .*" }),
   ),
   Schema.Union([Schema.String, Schema.Int, Schema.Boolean]),
 ).check(
@@ -163,26 +150,19 @@ const DefinitionSubstitutions = Schema.Record(
     identifier: "DefinitionSubstitutions",
   }),
 );
-
 interface Definition {
-  readonly [x: string]: Schema.Json;
+  readonly [x: string]: ResourceInputJson;
 }
-
-const Definition = Schema.Record(
-  Schema.String,
-  Schema.Json.annotate({ expected: "JSON value" }),
-).check(
+const Definition = Schema.Record(Schema.String, ResourceInputJsonSchema).check(
   Schema.isMinProperties(1).annotate({
     expected: "a value with at least 1 entry",
     identifier: "Definition",
   }),
 );
-
 interface TagsEntry {
   readonly Key: string;
   readonly Value: string;
 }
-
 const TagsEntry = Schema.Struct({
   Key: Schema.String.check(
     Schema.isMinLength(1).annotate({
@@ -203,15 +183,11 @@ const TagsEntry = Schema.Struct({
     }),
   ),
 }).annotate({ identifier: "TagsEntry" });
-
 type ResourceInputItems = globalThis.ReadonlyArray<TagsEntry>;
-
 const ResourceInputItems = Schema.Array(TagsEntry);
-
 interface CloudWatchLogsLogGroup_1 {
   readonly LogGroupArn?: string;
 }
-
 const CloudWatchLogsLogGroup_1 = Schema.Struct({
   LogGroupArn: Schema.optionalKey(
     Schema.String.check(
@@ -225,21 +201,17 @@ const CloudWatchLogsLogGroup_1 = Schema.Struct({
     ),
   ),
 }).annotate({ identifier: "CloudWatchLogsLogGroup_1" });
-
 interface LogDestination_1 {
   readonly CloudWatchLogsLogGroup?: CloudWatchLogsLogGroup_1;
 }
-
 const LogDestination_1 = Schema.Struct({
   CloudWatchLogsLogGroup: Schema.optionalKey(CloudWatchLogsLogGroup_1),
 }).annotate({ identifier: "LogDestination_1" });
-
 interface LoggingConfiguration_1 {
   readonly Level?: ResourceInputAlternatives_1;
   readonly IncludeExecutionData?: boolean;
   readonly Destinations?: globalThis.ReadonlyArray<LogDestination_1>;
 }
-
 const LoggingConfiguration_1 = Schema.Struct({
   Level: Schema.optionalKey(ResourceInputAlternatives_1),
   IncludeExecutionData: Schema.optionalKey(Schema.Boolean),
@@ -251,7 +223,18 @@ const LoggingConfiguration_1 = Schema.Struct({
     ),
   ),
 }).annotate({ identifier: "LoggingConfiguration_1" });
-
+interface Definition_1 {
+  readonly [x: string]: Schema.Json;
+}
+const Definition_1 = Schema.Record(
+  Schema.String,
+  Schema.Json.annotate({ expected: "JSON value" }),
+).check(
+  Schema.isMinProperties(1).annotate({
+    expected: "a value with at least 1 entry",
+    identifier: "Definition_1",
+  }),
+);
 export interface AWSStateMachineProps {
   readonly DefinitionString?:
     | ResourceEntity<{
@@ -302,7 +285,6 @@ export interface AWSStateMachineProps {
   readonly Definition?: Definition;
   readonly Tags?: ResourceInputItems;
 }
-
 export const AWSStateMachineResourceSchema =
   ResourceSchemaAnnotationSchema.make({
     provider: "aws",
@@ -316,7 +298,6 @@ export const AWSStateMachineResourceSchema =
     },
     primaryIdentifier: ["/properties/Arn"],
   });
-
 export const AWSStateMachinePropsSchema = annotateResourceSchema(
   Schema.Struct({
     DefinitionString: Schema.optionalKey(
@@ -481,13 +462,11 @@ export const AWSStateMachinePropsSchema = annotateResourceSchema(
   }),
   AWSStateMachineResourceSchema,
 );
-
 export interface AWSStateMachineOutputs {
   readonly Arn?: string;
   readonly Name?: string;
   readonly StateMachineRevisionId?: string;
 }
-
 export const AWSStateMachineOutputsSchema = Schema.Struct({
   Arn: Schema.optionalKey(
     Schema.String.check(
@@ -523,7 +502,6 @@ export const AWSStateMachineOutputsSchema = Schema.Struct({
     ),
   ),
 });
-
 export interface AWSStateMachineRequest {
   readonly DefinitionString?: string;
   readonly RoleArn: string;
@@ -534,10 +512,9 @@ export interface AWSStateMachineRequest {
   readonly EncryptionConfiguration?: EncryptionConfiguration;
   readonly DefinitionS3Location?: S3Location;
   readonly DefinitionSubstitutions?: DefinitionSubstitutions;
-  readonly Definition?: Definition;
+  readonly Definition?: Definition_1;
   readonly Tags?: ResourceInputItems;
 }
-
 export const AWSStateMachineRequestSchema = Schema.Struct({
   DefinitionString: Schema.optionalKey(
     Schema.String.check(
@@ -576,10 +553,9 @@ export const AWSStateMachineRequestSchema = Schema.Struct({
   EncryptionConfiguration: Schema.optionalKey(EncryptionConfiguration),
   DefinitionS3Location: Schema.optionalKey(S3Location),
   DefinitionSubstitutions: Schema.optionalKey(DefinitionSubstitutions),
-  Definition: Schema.optionalKey(Definition),
+  Definition: Schema.optionalKey(Definition_1),
   Tags: Schema.optionalKey(ResourceInputItems),
 });
-
 /**
  * The AWSStateMachineRelationshipIssues array lists inputs that can use several outputs
  * from one source type. Each input retains its provider value until a reviewed
@@ -601,13 +577,11 @@ export const AWSStateMachineRelationshipIssues = [
       "Choose one of the permitted source properties before using a resource reference",
   },
 ];
-
 export const AWSStateMachineResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("stepfunctions"),
   resource: Schema.Literal("statemachine"),
 });
-
 /**
  * The AWSStateMachineResource class retains its owning stack across declarations.
  * Applied output properties are ordinary values maintained by the lifecycle.
@@ -633,7 +607,6 @@ export class AWSStateMachineResource<
       },
     });
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -648,7 +621,6 @@ export class AWSStateMachineResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -663,7 +635,6 @@ export class AWSStateMachineResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -680,8 +651,20 @@ export class AWSStateMachineResource<
       );
     return value;
   }
+  /**
+   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
+   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   */
+  output<Name extends keyof typeof AWSStateMachineOutputsSchema.fields>(
+    name: Name,
+  ) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSStateMachineOutputsSchema.fields[name]),
+    );
+  }
 }
-
 /**
  * Callers must validate properties before constructing the declaration.
  * Compatible resources can depend on it before apply supplies provider values.
@@ -694,10 +677,8 @@ export function createAWSStateMachineDeclaration<Props>(
 ): AWSStateMachineResource<Props> {
   const resource: AWSStateMachineResource<Props> =
     new AWSStateMachineResource<Props>(key, props, binding);
-
   return resource;
 }
-
 /**
  * The AWSStateMachine resource factory registers a validated declaration in the
  * stack graph. Its outputs become available after apply saves the resource.
@@ -707,27 +688,21 @@ export const AWSStateMachine = Effect.fn("AWSStateMachine")(function* (input: {
   props: AWSStateMachineProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-
   const key: ResourceKey = { logicalId: input.logicalId };
-
   const declaration = yield* graph.resource(key);
-
   const props = yield* Schema.decodeEffect(AWSStateMachinePropsSchema)(
     input.props,
   );
-
   yield* declaration.registerEntity(AWSStateMachineResourceTypeSchema, {
     propsSchema: AWSStateMachinePropsSchema,
     requestSchema: AWSStateMachineRequestSchema,
     outputsSchema: AWSStateMachineOutputsSchema,
     props,
   });
-
   const resource: AWSStateMachineResource = createAWSStateMachineDeclaration(
     key,
     props,
     declaration.outputs,
   );
-
   return resource;
 });

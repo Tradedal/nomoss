@@ -1,73 +1,34 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// Generated from the CloudFormation Registry resource schema. Do not edit.
+// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
+  type ResourceInputJson,
+  ResourceInputJsonSchema,
   type ResourceKey,
+  ResourceOutput,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
-interface ResourceInputProperties {
+const resourcePattern_1 = Schema.isPattern(
+  new globalThis.RegExp("^([^:*\\/]+\\/?)*[^:*\\/]+$", "u"),
+);
+const resourcePattern_2 = Schema.isPattern(
+  new globalThis.RegExp("[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+", "u"),
+);
+export interface AWSResourcePolicyProps {
   readonly PolicyName: string;
   readonly PolicyDocument:
     | string
     | {
-        readonly [x: string]: Schema.Json;
+        readonly [x: string]: ResourceInputJson;
       };
 }
-
-const ResourceInputProperties = Schema.Struct({
-  PolicyName: Schema.String.annotate({
-    description: "A name for resource policy",
-  })
-    .check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-    .check(
-      Schema.isMaxCodePoints(255).annotate({
-        expected: "a string with at most 255 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^([^:*\\/]+\\/?)*[^:*\\/]+$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^([^:*\\/]+\\/?)*[^:*\\/]+$",
-      }),
-    ),
-  PolicyDocument: Schema.Union([
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(5120).annotate({
-          expected: "a string with at most 5120 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp [\\u0009\\u000A\\u000D\\u0020-\\u00FF]+",
-        }),
-      ),
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ]).annotate({ description: "The policy document" }),
-});
-
-export type AWSResourcePolicyProps = ResourceInputProperties;
-
 export const AWSResourcePolicyResourceSchema =
   ResourceSchemaAnnotationSchema.make({
     provider: "aws",
@@ -81,16 +42,51 @@ export const AWSResourcePolicyResourceSchema =
     },
     primaryIdentifier: ["/properties/PolicyName"],
   });
-
 export const AWSResourcePolicyPropsSchema = annotateResourceSchema(
-  ResourceInputProperties,
+  Schema.Struct({
+    PolicyName: Schema.String.annotate({
+      description: "A name for resource policy",
+    })
+      .check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+      )
+      .check(
+        Schema.isMaxCodePoints(255).annotate({
+          expected: "a string with at most 255 code points",
+        }),
+      )
+      .check(
+        resourcePattern_1.annotate({
+          expected: "a string matching the RegExp ^([^:*\\/]+\\/?)*[^:*\\/]+$",
+        }),
+      ),
+    PolicyDocument: Schema.Union([
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+      )
+        .check(
+          Schema.isMaxCodePoints(5120).annotate({
+            expected: "a string with at most 5120 code points",
+          }),
+        )
+        .check(
+          resourcePattern_2.annotate({
+            expected:
+              "a string matching the RegExp [\\u0009\\u000A\\u000D\\u0020-\\u00FF]+",
+          }),
+        ),
+      Schema.Record(Schema.String, ResourceInputJsonSchema),
+    ]).annotate({ description: "The policy document" }),
+  }),
   AWSResourcePolicyResourceSchema,
 );
-
 export interface AWSResourcePolicyOutputs {
   readonly PolicyName: string;
 }
-
 export const AWSResourcePolicyOutputsSchema = Schema.Struct({
   PolicyName: Schema.String.annotate({
     description: "A name for resource policy",
@@ -106,31 +102,72 @@ export const AWSResourcePolicyOutputsSchema = Schema.Struct({
       }),
     )
     .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^([^:*\\/]+\\/?)*[^:*\\/]+$", "u"),
-      ).annotate({
+      resourcePattern_1.annotate({
         expected: "a string matching the RegExp ^([^:*\\/]+\\/?)*[^:*\\/]+$",
       }),
     ),
 });
-
-export type AWSResourcePolicyRequest = ResourceInputProperties;
-
-export const AWSResourcePolicyRequestSchema = ResourceInputProperties;
-
+export interface AWSResourcePolicyRequest {
+  readonly PolicyName: string;
+  readonly PolicyDocument:
+    | string
+    | {
+        readonly [x: string]: Schema.Json;
+      };
+}
+export const AWSResourcePolicyRequestSchema = Schema.Struct({
+  PolicyName: Schema.String.annotate({
+    description: "A name for resource policy",
+  })
+    .check(
+      Schema.isMinLength(1).annotate({
+        expected: "a value with a length of at least 1",
+      }),
+    )
+    .check(
+      Schema.isMaxCodePoints(255).annotate({
+        expected: "a string with at most 255 code points",
+      }),
+    )
+    .check(
+      resourcePattern_1.annotate({
+        expected: "a string matching the RegExp ^([^:*\\/]+\\/?)*[^:*\\/]+$",
+      }),
+    ),
+  PolicyDocument: Schema.Union([
+    Schema.String.check(
+      Schema.isMinLength(1).annotate({
+        expected: "a value with a length of at least 1",
+      }),
+    )
+      .check(
+        Schema.isMaxCodePoints(5120).annotate({
+          expected: "a string with at most 5120 code points",
+        }),
+      )
+      .check(
+        resourcePattern_2.annotate({
+          expected:
+            "a string matching the RegExp [\\u0009\\u000A\\u000D\\u0020-\\u00FF]+",
+        }),
+      ),
+    Schema.Record(
+      Schema.String,
+      Schema.Json.annotate({ expected: "JSON value" }),
+    ),
+  ]).annotate({ description: "The policy document" }),
+});
 /**
  * The AWSResourcePolicyRelationshipIssues array lists inputs that can use several outputs
  * from one source type. Each input retains its provider value until a reviewed
  * mapping chooses an output.
  */
 export const AWSResourcePolicyRelationshipIssues = [];
-
 export const AWSResourcePolicyResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("logs"),
   resource: Schema.Literal("resourcepolicy"),
 });
-
 /**
  * The AWSResourcePolicyResource class retains its owning stack across declarations.
  * Applied output properties are ordinary values maintained by the lifecycle.
@@ -156,7 +193,6 @@ export class AWSResourcePolicyResource<
       },
     });
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -171,8 +207,20 @@ export class AWSResourcePolicyResource<
       );
     return value;
   }
+  /**
+   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
+   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   */
+  output<Name extends keyof typeof AWSResourcePolicyOutputsSchema.fields>(
+    name: Name,
+  ) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSResourcePolicyOutputsSchema.fields[name]),
+    );
+  }
 }
-
 /**
  * Callers must validate properties before constructing the declaration.
  * Compatible resources can depend on it before apply supplies provider values.
@@ -185,10 +233,8 @@ export function createAWSResourcePolicyDeclaration<Props>(
 ): AWSResourcePolicyResource<Props> {
   const resource: AWSResourcePolicyResource<Props> =
     new AWSResourcePolicyResource<Props>(key, props, binding);
-
   return resource;
 }
-
 /**
  * The AWSResourcePolicy resource factory registers a validated declaration in the
  * stack graph. Its outputs become available after apply saves the resource.
@@ -196,25 +242,19 @@ export function createAWSResourcePolicyDeclaration<Props>(
 export const AWSResourcePolicy = Effect.fn("AWSResourcePolicy")(
   function* (input: { logicalId: string; props: AWSResourcePolicyProps }) {
     const graph = yield* ResourceGraphBuilder;
-
     const key: ResourceKey = { logicalId: input.logicalId };
-
     const declaration = yield* graph.resource(key);
-
     const props = yield* Schema.decodeEffect(AWSResourcePolicyPropsSchema)(
       input.props,
     );
-
     yield* declaration.registerEntity(AWSResourcePolicyResourceTypeSchema, {
       propsSchema: AWSResourcePolicyPropsSchema,
       requestSchema: AWSResourcePolicyRequestSchema,
       outputsSchema: AWSResourcePolicyOutputsSchema,
       props,
     });
-
     const resource: AWSResourcePolicyResource =
       createAWSResourcePolicyDeclaration(key, props, declaration.outputs);
-
     return resource;
   },
 );

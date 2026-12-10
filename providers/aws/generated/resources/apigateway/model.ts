@@ -1,30 +1,20 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// Generated from the CloudFormation Registry resource schema. Do not edit.
+// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
+  type ResourceInputJson,
+  ResourceInputJsonSchema,
   type ResourceKey,
+  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
-
-type ResourceInputAlternatives =
-  | {
-      readonly [x: string]: Schema.Json;
-    }
-  | string;
-
-const ResourceInputAlternatives = Schema.Union([
-  Schema.Record(
-    Schema.String,
-    Schema.Json.annotate({ expected: "JSON value" }),
-  ),
-  Schema.String,
-]).annotate({ description: "" });
-
 export interface AWSModelProps {
   readonly ContentType?: string;
   readonly Description?: string;
@@ -36,9 +26,12 @@ export interface AWSModelProps {
         readonly resource: "restapi";
       }>
     | string;
-  readonly Schema?: ResourceInputAlternatives;
+  readonly Schema?:
+    | {
+        readonly [x: string]: ResourceInputJson;
+      }
+    | string;
 }
-
 export const AWSModelResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
   service: "apigateway",
@@ -51,7 +44,6 @@ export const AWSModelResourceSchema = ResourceSchemaAnnotationSchema.make({
   },
   primaryIdentifier: ["/properties/RestApiId", "/properties/Name"],
 });
-
 export const AWSModelPropsSchema = annotateResourceSchema(
   Schema.Struct({
     ContentType: Schema.optionalKey(
@@ -87,16 +79,19 @@ export const AWSModelPropsSchema = annotateResourceSchema(
       ]),
       Schema.String.annotate({ description: "" }),
     ]),
-    Schema: Schema.optionalKey(ResourceInputAlternatives),
+    Schema: Schema.optionalKey(
+      Schema.Union([
+        Schema.Record(Schema.String, ResourceInputJsonSchema),
+        Schema.String,
+      ]).annotate({ description: "" }),
+    ),
   }),
   AWSModelResourceSchema,
 );
-
 export interface AWSModelOutputs {
   readonly RestApiId: string;
   readonly Name?: string;
 }
-
 export const AWSModelOutputsSchema = Schema.Struct({
   RestApiId: Schema.String.annotate({ description: "" }),
   Name: Schema.optionalKey(
@@ -106,15 +101,17 @@ export const AWSModelOutputsSchema = Schema.Struct({
     }),
   ),
 });
-
 export interface AWSModelRequest {
   readonly ContentType?: string;
   readonly Description?: string;
   readonly Name?: string;
   readonly RestApiId: string;
-  readonly Schema?: ResourceInputAlternatives;
+  readonly Schema?:
+    | {
+        readonly [x: string]: Schema.Json;
+      }
+    | string;
 }
-
 export const AWSModelRequestSchema = Schema.Struct({
   ContentType: Schema.optionalKey(Schema.String.annotate({ description: "" })),
   Description: Schema.optionalKey(Schema.String.annotate({ description: "" })),
@@ -125,22 +122,27 @@ export const AWSModelRequestSchema = Schema.Struct({
     }),
   ),
   RestApiId: Schema.String.annotate({ description: "" }),
-  Schema: Schema.optionalKey(ResourceInputAlternatives),
+  Schema: Schema.optionalKey(
+    Schema.Union([
+      Schema.Record(
+        Schema.String,
+        Schema.Json.annotate({ expected: "JSON value" }),
+      ),
+      Schema.String,
+    ]).annotate({ description: "" }),
+  ),
 });
-
 /**
  * The AWSModelRelationshipIssues array lists inputs that can use several outputs
  * from one source type. Each input retains its provider value until a reviewed
  * mapping chooses an output.
  */
 export const AWSModelRelationshipIssues = [];
-
 export const AWSModelResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("apigateway"),
   resource: Schema.Literal("model"),
 });
-
 /**
  * The AWSModelResource class retains its owning stack across declarations.
  * Applied output properties are ordinary values maintained by the lifecycle.
@@ -164,7 +166,6 @@ export class AWSModelResource<Props = AWSModelProps> extends ResourceEntity<{
       },
     });
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -179,7 +180,6 @@ export class AWSModelResource<Props = AWSModelProps> extends ResourceEntity<{
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -194,8 +194,18 @@ export class AWSModelResource<Props = AWSModelProps> extends ResourceEntity<{
       );
     return value;
   }
+  /**
+   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
+   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   */
+  output<Name extends keyof typeof AWSModelOutputsSchema.fields>(name: Name) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSModelOutputsSchema.fields[name]),
+    );
+  }
 }
-
 /**
  * Callers must validate properties before constructing the declaration.
  * Compatible resources can depend on it before apply supplies provider values.
@@ -211,10 +221,8 @@ export function createAWSModelDeclaration<Props>(
     props,
     binding,
   );
-
   return resource;
 }
-
 /**
  * The AWSModel resource factory registers a validated declaration in the
  * stack graph. Its outputs become available after apply saves the resource.
@@ -224,25 +232,19 @@ export const AWSModel = Effect.fn("AWSModel")(function* (input: {
   props: AWSModelProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-
   const key: ResourceKey = { logicalId: input.logicalId };
-
   const declaration = yield* graph.resource(key);
-
   const props = yield* Schema.decodeEffect(AWSModelPropsSchema)(input.props);
-
   yield* declaration.registerEntity(AWSModelResourceTypeSchema, {
     propsSchema: AWSModelPropsSchema,
     requestSchema: AWSModelRequestSchema,
     outputsSchema: AWSModelOutputsSchema,
     props,
   });
-
   const resource: AWSModelResource = createAWSModelDeclaration(
     key,
     props,
     declaration.outputs,
   );
-
   return resource;
 });

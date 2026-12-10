@@ -1,86 +1,26 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// Generated from the CloudFormation Registry resource schema. Do not edit.
+// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
+  type ResourceInputJson,
+  ResourceInputJsonSchema,
   type ResourceKey,
+  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
-
-type ResourceInputAlternatives =
-  | {
-      readonly [x: string]: Schema.Json;
-    }
-  | string;
-
-const ResourceInputAlternatives = Schema.Union([
-  Schema.Record(
-    Schema.String,
-    Schema.Json.annotate({ expected: "JSON value" }),
-  ),
-  Schema.String,
-]).annotate({
-  description:
-    "Specifies whether Amazon SNS resends the notification to the subscription when a message's attribute changes.",
-});
-
-type ResourceInputAlternatives_1 =
-  | {
-      readonly [x: string]: Schema.Json;
-    }
-  | string;
-
-const ResourceInputAlternatives_1 = Schema.Union([
-  Schema.Record(
-    Schema.String,
-    Schema.Json.annotate({ expected: "JSON value" }),
-  ),
-  Schema.String,
-]).annotate({
-  description:
-    "The filter policy JSON assigned to the subscription. Enables the subscriber to filter out unwanted messages.",
-});
-
-type ResourceInputAlternatives_2 =
-  | {
-      readonly [x: string]: Schema.Json;
-    }
-  | string;
-
-const ResourceInputAlternatives_2 = Schema.Union([
-  Schema.Record(
-    Schema.String,
-    Schema.Json.annotate({ expected: "JSON value" }),
-  ),
-  Schema.String,
-]).annotate({
-  description:
-    "When specified, sends undeliverable messages to the specified Amazon SQS dead-letter queue. Messages that can't be delivered due to client errors are held in the dead-letter queue for further analysis or reprocessing.",
-});
-
-type ResourceInputAlternatives_3 =
-  | {
-      readonly [x: string]: Schema.Json;
-    }
-  | string;
-
-const ResourceInputAlternatives_3 = Schema.Union([
-  Schema.Record(
-    Schema.String,
-    Schema.Json.annotate({ expected: "JSON value" }),
-  ),
-  Schema.String,
-]).annotate({
-  description:
-    "The delivery policy JSON assigned to the subscription. Enables the subscriber to define the message delivery retry strategy in the case of an HTTP/S endpoint subscribed to the topic.",
-});
-
 export interface AWSSubscriptionProps {
-  readonly ReplayPolicy?: ResourceInputAlternatives;
+  readonly ReplayPolicy?:
+    | {
+        readonly [x: string]: ResourceInputJson;
+      }
+    | string;
   readonly RawMessageDelivery?: boolean;
   readonly Endpoint?:
     | ResourceEntity<{
@@ -109,7 +49,11 @@ export interface AWSSubscriptionProps {
         readonly resource: "version";
       }>
     | string;
-  readonly FilterPolicy?: ResourceInputAlternatives_1;
+  readonly FilterPolicy?:
+    | {
+        readonly [x: string]: ResourceInputJson;
+      }
+    | string;
   readonly TopicArn:
     | ResourceEntity<{
         readonly provider: "aws";
@@ -117,8 +61,16 @@ export interface AWSSubscriptionProps {
         readonly resource: "topic";
       }>
     | string;
-  readonly RedrivePolicy?: ResourceInputAlternatives_2;
-  readonly DeliveryPolicy?: ResourceInputAlternatives_3;
+  readonly RedrivePolicy?:
+    | {
+        readonly [x: string]: ResourceInputJson;
+      }
+    | string;
+  readonly DeliveryPolicy?:
+    | {
+        readonly [x: string]: ResourceInputJson;
+      }
+    | string;
   readonly Region?: string;
   readonly SubscriptionRoleArn?:
     | ResourceEntity<{
@@ -130,7 +82,6 @@ export interface AWSSubscriptionProps {
   readonly FilterPolicyScope?: string;
   readonly Protocol: string;
 }
-
 export const AWSSubscriptionResourceSchema =
   ResourceSchemaAnnotationSchema.make({
     provider: "aws",
@@ -144,10 +95,17 @@ export const AWSSubscriptionResourceSchema =
     },
     primaryIdentifier: ["/properties/Arn"],
   });
-
 export const AWSSubscriptionPropsSchema = annotateResourceSchema(
   Schema.Struct({
-    ReplayPolicy: Schema.optionalKey(ResourceInputAlternatives),
+    ReplayPolicy: Schema.optionalKey(
+      Schema.Union([
+        Schema.Record(Schema.String, ResourceInputJsonSchema),
+        Schema.String,
+      ]).annotate({
+        description:
+          "Specifies whether Amazon SNS resends the notification to the subscription when a message's attribute changes.",
+      }),
+    ),
     RawMessageDelivery: Schema.optionalKey(
       Schema.Boolean.annotate({
         description:
@@ -244,7 +202,15 @@ export const AWSSubscriptionPropsSchema = annotateResourceSchema(
         }),
       ]),
     ),
-    FilterPolicy: Schema.optionalKey(ResourceInputAlternatives_1),
+    FilterPolicy: Schema.optionalKey(
+      Schema.Union([
+        Schema.Record(Schema.String, ResourceInputJsonSchema),
+        Schema.String,
+      ]).annotate({
+        description:
+          "The filter policy JSON assigned to the subscription. Enables the subscriber to filter out unwanted messages.",
+      }),
+    ),
     TopicArn: Schema.Union([
       Schema.Union([
         ResourceReferenceSchema(
@@ -268,8 +234,24 @@ export const AWSSubscriptionPropsSchema = annotateResourceSchema(
         description: "The ARN of the topic to subscribe to.",
       }),
     ]),
-    RedrivePolicy: Schema.optionalKey(ResourceInputAlternatives_2),
-    DeliveryPolicy: Schema.optionalKey(ResourceInputAlternatives_3),
+    RedrivePolicy: Schema.optionalKey(
+      Schema.Union([
+        Schema.Record(Schema.String, ResourceInputJsonSchema),
+        Schema.String,
+      ]).annotate({
+        description:
+          "When specified, sends undeliverable messages to the specified Amazon SQS dead-letter queue. Messages that can't be delivered due to client errors are held in the dead-letter queue for further analysis or reprocessing.",
+      }),
+    ),
+    DeliveryPolicy: Schema.optionalKey(
+      Schema.Union([
+        Schema.Record(Schema.String, ResourceInputJsonSchema),
+        Schema.String,
+      ]).annotate({
+        description:
+          "The delivery policy JSON assigned to the subscription. Enables the subscriber to define the message delivery retry strategy in the case of an HTTP/S endpoint subscribed to the topic.",
+      }),
+    ),
     Region: Schema.optionalKey(
       Schema.String.annotate({
         description:
@@ -314,33 +296,56 @@ export const AWSSubscriptionPropsSchema = annotateResourceSchema(
   }),
   AWSSubscriptionResourceSchema,
 );
-
 export interface AWSSubscriptionOutputs {
   readonly Arn?: string;
 }
-
 export const AWSSubscriptionOutputsSchema = Schema.Struct({
   Arn: Schema.optionalKey(
     Schema.String.annotate({ description: "Arn of the subscription" }),
   ),
 });
-
 export interface AWSSubscriptionRequest {
-  readonly ReplayPolicy?: ResourceInputAlternatives;
+  readonly ReplayPolicy?:
+    | {
+        readonly [x: string]: Schema.Json;
+      }
+    | string;
   readonly RawMessageDelivery?: boolean;
   readonly Endpoint?: string;
-  readonly FilterPolicy?: ResourceInputAlternatives_1;
+  readonly FilterPolicy?:
+    | {
+        readonly [x: string]: Schema.Json;
+      }
+    | string;
   readonly TopicArn: string;
-  readonly RedrivePolicy?: ResourceInputAlternatives_2;
-  readonly DeliveryPolicy?: ResourceInputAlternatives_3;
+  readonly RedrivePolicy?:
+    | {
+        readonly [x: string]: Schema.Json;
+      }
+    | string;
+  readonly DeliveryPolicy?:
+    | {
+        readonly [x: string]: Schema.Json;
+      }
+    | string;
   readonly Region?: string;
   readonly SubscriptionRoleArn?: string;
   readonly FilterPolicyScope?: string;
   readonly Protocol: string;
 }
-
 export const AWSSubscriptionRequestSchema = Schema.Struct({
-  ReplayPolicy: Schema.optionalKey(ResourceInputAlternatives),
+  ReplayPolicy: Schema.optionalKey(
+    Schema.Union([
+      Schema.Record(
+        Schema.String,
+        Schema.Json.annotate({ expected: "JSON value" }),
+      ),
+      Schema.String,
+    ]).annotate({
+      description:
+        "Specifies whether Amazon SNS resends the notification to the subscription when a message's attribute changes.",
+    }),
+  ),
   RawMessageDelivery: Schema.optionalKey(
     Schema.Boolean.annotate({
       description:
@@ -353,12 +358,45 @@ export const AWSSubscriptionRequestSchema = Schema.Struct({
         "The subscription's endpoint. The endpoint value depends on the protocol that you specify. ",
     }),
   ),
-  FilterPolicy: Schema.optionalKey(ResourceInputAlternatives_1),
+  FilterPolicy: Schema.optionalKey(
+    Schema.Union([
+      Schema.Record(
+        Schema.String,
+        Schema.Json.annotate({ expected: "JSON value" }),
+      ),
+      Schema.String,
+    ]).annotate({
+      description:
+        "The filter policy JSON assigned to the subscription. Enables the subscriber to filter out unwanted messages.",
+    }),
+  ),
   TopicArn: Schema.String.annotate({
     description: "The ARN of the topic to subscribe to.",
   }),
-  RedrivePolicy: Schema.optionalKey(ResourceInputAlternatives_2),
-  DeliveryPolicy: Schema.optionalKey(ResourceInputAlternatives_3),
+  RedrivePolicy: Schema.optionalKey(
+    Schema.Union([
+      Schema.Record(
+        Schema.String,
+        Schema.Json.annotate({ expected: "JSON value" }),
+      ),
+      Schema.String,
+    ]).annotate({
+      description:
+        "When specified, sends undeliverable messages to the specified Amazon SQS dead-letter queue. Messages that can't be delivered due to client errors are held in the dead-letter queue for further analysis or reprocessing.",
+    }),
+  ),
+  DeliveryPolicy: Schema.optionalKey(
+    Schema.Union([
+      Schema.Record(
+        Schema.String,
+        Schema.Json.annotate({ expected: "JSON value" }),
+      ),
+      Schema.String,
+    ]).annotate({
+      description:
+        "The delivery policy JSON assigned to the subscription. Enables the subscriber to define the message delivery retry strategy in the case of an HTTP/S endpoint subscribed to the topic.",
+    }),
+  ),
   Region: Schema.optionalKey(
     Schema.String.annotate({
       description:
@@ -381,20 +419,17 @@ export const AWSSubscriptionRequestSchema = Schema.Struct({
     description: "The subscription's protocol.",
   }),
 });
-
 /**
  * The AWSSubscriptionRelationshipIssues array lists inputs that can use several outputs
  * from one source type. Each input retains its provider value until a reviewed
  * mapping chooses an output.
  */
 export const AWSSubscriptionRelationshipIssues = [];
-
 export const AWSSubscriptionResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("sns"),
   resource: Schema.Literal("subscription"),
 });
-
 /**
  * The AWSSubscriptionResource class retains its owning stack across declarations.
  * Applied output properties are ordinary values maintained by the lifecycle.
@@ -420,7 +455,6 @@ export class AWSSubscriptionResource<
       },
     });
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -435,8 +469,20 @@ export class AWSSubscriptionResource<
       );
     return value;
   }
+  /**
+   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
+   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   */
+  output<Name extends keyof typeof AWSSubscriptionOutputsSchema.fields>(
+    name: Name,
+  ) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSSubscriptionOutputsSchema.fields[name]),
+    );
+  }
 }
-
 /**
  * Callers must validate properties before constructing the declaration.
  * Compatible resources can depend on it before apply supplies provider values.
@@ -449,10 +495,8 @@ export function createAWSSubscriptionDeclaration<Props>(
 ): AWSSubscriptionResource<Props> {
   const resource: AWSSubscriptionResource<Props> =
     new AWSSubscriptionResource<Props>(key, props, binding);
-
   return resource;
 }
-
 /**
  * The AWSSubscription resource factory registers a validated declaration in the
  * stack graph. Its outputs become available after apply saves the resource.
@@ -462,27 +506,21 @@ export const AWSSubscription = Effect.fn("AWSSubscription")(function* (input: {
   props: AWSSubscriptionProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-
   const key: ResourceKey = { logicalId: input.logicalId };
-
   const declaration = yield* graph.resource(key);
-
   const props = yield* Schema.decodeEffect(AWSSubscriptionPropsSchema)(
     input.props,
   );
-
   yield* declaration.registerEntity(AWSSubscriptionResourceTypeSchema, {
     propsSchema: AWSSubscriptionPropsSchema,
     requestSchema: AWSSubscriptionRequestSchema,
     outputsSchema: AWSSubscriptionOutputsSchema,
     props,
   });
-
   const resource: AWSSubscriptionResource = createAWSSubscriptionDeclaration(
     key,
     props,
     declaration.outputs,
   );
-
   return resource;
 });

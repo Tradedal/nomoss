@@ -1,16 +1,18 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// Generated from the CloudFormation Registry resource schema. Do not edit.
+// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
-
 export interface AWSSecurityGroupEgressProps {
   readonly CidrIp?: string;
   readonly CidrIpv6?: string;
@@ -34,7 +36,6 @@ export interface AWSSecurityGroupEgressProps {
       }>
     | string;
 }
-
 export const AWSSecurityGroupEgressResourceSchema =
   ResourceSchemaAnnotationSchema.make({
     provider: "aws",
@@ -57,7 +58,6 @@ export const AWSSecurityGroupEgressResourceSchema =
     },
     primaryIdentifier: ["/properties/Id"],
   });
-
 export const AWSSecurityGroupEgressPropsSchema = annotateResourceSchema(
   Schema.Struct({
     CidrIp: Schema.optionalKey(
@@ -153,15 +153,12 @@ export const AWSSecurityGroupEgressPropsSchema = annotateResourceSchema(
   }),
   AWSSecurityGroupEgressResourceSchema,
 );
-
 export interface AWSSecurityGroupEgressOutputs {
   readonly Id?: string;
 }
-
 export const AWSSecurityGroupEgressOutputsSchema = Schema.Struct({
   Id: Schema.optionalKey(Schema.String.annotate({ description: "" })),
 });
-
 export interface AWSSecurityGroupEgressRequest {
   readonly CidrIp?: string;
   readonly CidrIpv6?: string;
@@ -173,7 +170,6 @@ export interface AWSSecurityGroupEgressRequest {
   readonly DestinationPrefixListId?: string;
   readonly GroupId: string;
 }
-
 export const AWSSecurityGroupEgressRequestSchema = Schema.Struct({
   CidrIp: Schema.optionalKey(
     Schema.String.annotate({
@@ -226,20 +222,17 @@ export const AWSSecurityGroupEgressRequestSchema = Schema.Struct({
       "The ID of the security group. You must specify either the security group ID or the security group name in the request. For security groups in a nondefault VPC, you must specify the security group ID.",
   }),
 });
-
 /**
  * The AWSSecurityGroupEgressRelationshipIssues array lists inputs that can use several outputs
  * from one source type. Each input retains its provider value until a reviewed
  * mapping chooses an output.
  */
 export const AWSSecurityGroupEgressRelationshipIssues = [];
-
 export const AWSSecurityGroupEgressResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("ec2"),
   resource: Schema.Literal("securitygroupegress"),
 });
-
 /**
  * The AWSSecurityGroupEgressResource class retains its owning stack across declarations.
  * Applied output properties are ordinary values maintained by the lifecycle.
@@ -265,7 +258,6 @@ export class AWSSecurityGroupEgressResource<
       },
     });
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -280,8 +272,20 @@ export class AWSSecurityGroupEgressResource<
       );
     return value;
   }
+  /**
+   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
+   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   */
+  output<Name extends keyof typeof AWSSecurityGroupEgressOutputsSchema.fields>(
+    name: Name,
+  ) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSSecurityGroupEgressOutputsSchema.fields[name]),
+    );
+  }
 }
-
 /**
  * Callers must validate properties before constructing the declaration.
  * Compatible resources can depend on it before apply supplies provider values.
@@ -294,10 +298,8 @@ export function createAWSSecurityGroupEgressDeclaration<Props>(
 ): AWSSecurityGroupEgressResource<Props> {
   const resource: AWSSecurityGroupEgressResource<Props> =
     new AWSSecurityGroupEgressResource<Props>(key, props, binding);
-
   return resource;
 }
-
 /**
  * The AWSSecurityGroupEgress resource factory registers a validated declaration in the
  * stack graph. Its outputs become available after apply saves the resource.
@@ -305,15 +307,11 @@ export function createAWSSecurityGroupEgressDeclaration<Props>(
 export const AWSSecurityGroupEgress = Effect.fn("AWSSecurityGroupEgress")(
   function* (input: { logicalId: string; props: AWSSecurityGroupEgressProps }) {
     const graph = yield* ResourceGraphBuilder;
-
     const key: ResourceKey = { logicalId: input.logicalId };
-
     const declaration = yield* graph.resource(key);
-
     const props = yield* Schema.decodeEffect(AWSSecurityGroupEgressPropsSchema)(
       input.props,
     );
-
     yield* declaration.registerEntity(
       AWSSecurityGroupEgressResourceTypeSchema,
       {
@@ -323,10 +321,8 @@ export const AWSSecurityGroupEgress = Effect.fn("AWSSecurityGroupEgress")(
         props,
       },
     );
-
     const resource: AWSSecurityGroupEgressResource =
       createAWSSecurityGroupEgressDeclaration(key, props, declaration.outputs);
-
     return resource;
   },
 );

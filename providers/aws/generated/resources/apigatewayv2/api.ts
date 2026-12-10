@@ -1,35 +1,29 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// Generated from the CloudFormation Registry resource schema. Do not edit.
+// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
+  type ResourceInputJson,
+  ResourceInputJsonSchema,
   type ResourceKey,
+  ResourceOutput,
+  ResourceOutputSchema,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
-interface ResourceInputProperties {
-  readonly [x: string]: Schema.Json;
-}
-
-const ResourceInputProperties = Schema.Record(
-  Schema.String,
-  Schema.Json.annotate({ expected: "JSON value" }),
-).annotate({
-  description:
-    "The OpenAPI definition. Supported only for HTTP APIs. To import an HTTP API, you must specify a ``Body`` or ``BodyS3Location``. If you specify a ``Body`` or ``BodyS3Location``, don't specify CloudFormation resources such as ``AWS::ApiGatewayV2::Authorizer`` or ``AWS::ApiGatewayV2::Route``. API Gateway doesn't support the combination of OpenAPI and CloudFormation resources.",
-});
-
+const resourcePattern_1 = Schema.isPattern(new globalThis.RegExp(".*", "u"));
 interface BodyS3Location {
   readonly Etag?: string;
   readonly Bucket?: string;
   readonly Version?: string;
   readonly Key?: string;
 }
-
 const BodyS3Location = Schema.Struct({
   Etag: Schema.optionalKey(
     Schema.String.annotate({ description: "The Etag of the S3 object." }),
@@ -54,7 +48,6 @@ const BodyS3Location = Schema.Struct({
     "The ``BodyS3Location`` property specifies an S3 location from which to import an OpenAPI definition. Supported only for HTTP APIs.",
   identifier: "BodyS3Location",
 });
-
 interface Cors {
   readonly AllowOrigins?: globalThis.ReadonlyArray<string>;
   readonly AllowCredentials?: boolean;
@@ -63,7 +56,6 @@ interface Cors {
   readonly MaxAge?: number;
   readonly AllowMethods?: globalThis.ReadonlyArray<string>;
 }
-
 const Cors = Schema.Struct({
   AllowOrigins: Schema.optionalKey(
     Schema.Array(Schema.String).annotate({
@@ -106,29 +98,20 @@ const Cors = Schema.Struct({
     "The ``Cors`` property specifies a CORS configuration for an API. Supported only for HTTP APIs. See [Configuring CORS](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-cors.html) for more information.",
   identifier: "Cors",
 });
-
-interface ResourceInputProperties_1 {
-  readonly [x: string]: string;
-}
-
-const ResourceInputProperties_1 = Schema.Record(
-  Schema.String.check(
-    Schema.isPattern(new globalThis.RegExp(".*", "u")).annotate({
-      expected: "a string matching the RegExp .*",
-    }),
-  ),
-  Schema.String,
-).annotate({
-  description:
-    "The collection of tags. Each tag element is associated with a given resource.",
-});
-
 export interface AWSApiProps {
   readonly RouteSelectionExpression?: string;
-  readonly Body?: ResourceInputProperties;
+  readonly Body?: {
+    readonly [x: string]: ResourceInputJson;
+  };
   readonly BodyS3Location?: BodyS3Location;
   readonly BasePath?: string;
-  readonly CredentialsArn?: string;
+  readonly CredentialsArn?:
+    | ResourceEntity<{
+        readonly provider: "aws";
+        readonly service: "iam";
+        readonly resource: "role";
+      }>
+    | string;
   readonly CorsConfiguration?: Cors;
   readonly RouteKey?: string;
   readonly Target?:
@@ -145,11 +128,12 @@ export interface AWSApiProps {
   readonly Name?: string;
   readonly Version?: string;
   readonly ProtocolType?: string;
-  readonly Tags?: ResourceInputProperties_1;
+  readonly Tags?: {
+    readonly [x: string]: string | ResourceOutput<string>;
+  };
   readonly ApiKeySelectionExpression?: string;
   readonly IpAddressType?: string;
 }
-
 export const AWSApiResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
   service: "apigatewayv2",
@@ -162,7 +146,6 @@ export const AWSApiResourceSchema = ResourceSchemaAnnotationSchema.make({
   },
   primaryIdentifier: ["/properties/ApiId"],
 });
-
 export const AWSApiPropsSchema = annotateResourceSchema(
   Schema.Struct({
     RouteSelectionExpression: Schema.optionalKey(
@@ -170,7 +153,12 @@ export const AWSApiPropsSchema = annotateResourceSchema(
         description: `The route selection expression for the API. For HTTP APIs, the \`\`routeSelectionExpression\`\` must be \`\`\${request.method} \${request.path}\`\`. If not provided, this will be the default for HTTP APIs. This property is required for WebSocket APIs.`,
       }),
     ),
-    Body: Schema.optionalKey(ResourceInputProperties),
+    Body: Schema.optionalKey(
+      Schema.Record(Schema.String, ResourceInputJsonSchema).annotate({
+        description:
+          "The OpenAPI definition. Supported only for HTTP APIs. To import an HTTP API, you must specify a ``Body`` or ``BodyS3Location``. If you specify a ``Body`` or ``BodyS3Location``, don't specify CloudFormation resources such as ``AWS::ApiGatewayV2::Authorizer`` or ``AWS::ApiGatewayV2::Route``. API Gateway doesn't support the combination of OpenAPI and CloudFormation resources.",
+      }),
+    ),
     BodyS3Location: Schema.optionalKey(BodyS3Location),
     BasePath: Schema.optionalKey(
       Schema.String.annotate({
@@ -179,10 +167,30 @@ export const AWSApiPropsSchema = annotateResourceSchema(
       }),
     ),
     CredentialsArn: Schema.optionalKey(
-      Schema.String.annotate({
-        description:
-          "This property is part of quick create. It specifies the credentials required for the integration, if any. For a Lambda integration, three options are available. To specify an IAM Role for API Gateway to assume, use the role's Amazon Resource Name (ARN). To require that the caller's identity be passed through from the request, specify ``arn:aws:iam::*:user/*``. To use resource-based permissions on supported AWS services, specify ``null``. Currently, this property is not used for HTTP integrations. Supported only for HTTP APIs.",
-      }),
+      Schema.Union([
+        Schema.Union([
+          ResourceReferenceSchema(
+            Schema.Struct({
+              provider: Schema.Literal("aws"),
+              service: Schema.Literal("iam"),
+              resource: Schema.Literal("role"),
+            }),
+            {
+              value: null,
+              outputs: [
+                {
+                  source: ["Arn"],
+                  target: [],
+                },
+              ],
+            },
+          ).annotate({ expected: "ResourceEntity" }),
+        ]),
+        Schema.String.annotate({
+          description:
+            "This property is part of quick create. It specifies the credentials required for the integration, if any. For a Lambda integration, three options are available. To specify an IAM Role for API Gateway to assume, use the role's Amazon Resource Name (ARN). To require that the caller's identity be passed through from the request, specify ``arn:aws:iam::*:user/*``. To use resource-based permissions on supported AWS services, specify ``null``. Currently, this property is not used for HTTP integrations. Supported only for HTTP APIs.",
+        }),
+      ]),
     ),
     CorsConfiguration: Schema.optionalKey(Cors),
     RouteKey: Schema.optionalKey(
@@ -255,7 +263,24 @@ export const AWSApiPropsSchema = annotateResourceSchema(
           "The API protocol. Valid values are ``WEBSOCKET`` or ``HTTP``. Required unless you specify an OpenAPI definition for ``Body`` or ``S3BodyLocation``.",
       }),
     ),
-    Tags: Schema.optionalKey(ResourceInputProperties_1),
+    Tags: Schema.optionalKey(
+      Schema.Record(
+        Schema.String.check(
+          resourcePattern_1.annotate({
+            expected: "a string matching the RegExp .*",
+          }),
+        ),
+        Schema.Union([
+          Schema.String,
+          ResourceOutputSchema(Schema.String).annotate({
+            expected: "ResourceOutput",
+          }),
+        ]),
+      ).annotate({
+        description:
+          "The collection of tags. Each tag element is associated with a given resource.",
+      }),
+    ),
     ApiKeySelectionExpression: Schema.optionalKey(
       Schema.String.annotate({
         description:
@@ -271,20 +296,19 @@ export const AWSApiPropsSchema = annotateResourceSchema(
   }),
   AWSApiResourceSchema,
 );
-
 export interface AWSApiOutputs {
   readonly ApiId?: string;
   readonly ApiEndpoint?: string;
 }
-
 export const AWSApiOutputsSchema = Schema.Struct({
   ApiId: Schema.optionalKey(Schema.String.annotate({ description: "" })),
   ApiEndpoint: Schema.optionalKey(Schema.String.annotate({ description: "" })),
 });
-
 export interface AWSApiRequest {
   readonly RouteSelectionExpression?: string;
-  readonly Body?: ResourceInputProperties;
+  readonly Body?: {
+    readonly [x: string]: Schema.Json;
+  };
   readonly BodyS3Location?: BodyS3Location;
   readonly BasePath?: string;
   readonly CredentialsArn?: string;
@@ -298,18 +322,27 @@ export interface AWSApiRequest {
   readonly Name?: string;
   readonly Version?: string;
   readonly ProtocolType?: string;
-  readonly Tags?: ResourceInputProperties_1;
+  readonly Tags?: {
+    readonly [x: string]: string;
+  };
   readonly ApiKeySelectionExpression?: string;
   readonly IpAddressType?: string;
 }
-
 export const AWSApiRequestSchema = Schema.Struct({
   RouteSelectionExpression: Schema.optionalKey(
     Schema.String.annotate({
       description: `The route selection expression for the API. For HTTP APIs, the \`\`routeSelectionExpression\`\` must be \`\`\${request.method} \${request.path}\`\`. If not provided, this will be the default for HTTP APIs. This property is required for WebSocket APIs.`,
     }),
   ),
-  Body: Schema.optionalKey(ResourceInputProperties),
+  Body: Schema.optionalKey(
+    Schema.Record(
+      Schema.String,
+      Schema.Json.annotate({ expected: "JSON value" }),
+    ).annotate({
+      description:
+        "The OpenAPI definition. Supported only for HTTP APIs. To import an HTTP API, you must specify a ``Body`` or ``BodyS3Location``. If you specify a ``Body`` or ``BodyS3Location``, don't specify CloudFormation resources such as ``AWS::ApiGatewayV2::Authorizer`` or ``AWS::ApiGatewayV2::Route``. API Gateway doesn't support the combination of OpenAPI and CloudFormation resources.",
+    }),
+  ),
   BodyS3Location: Schema.optionalKey(BodyS3Location),
   BasePath: Schema.optionalKey(
     Schema.String.annotate({
@@ -374,7 +407,19 @@ export const AWSApiRequestSchema = Schema.Struct({
         "The API protocol. Valid values are ``WEBSOCKET`` or ``HTTP``. Required unless you specify an OpenAPI definition for ``Body`` or ``S3BodyLocation``.",
     }),
   ),
-  Tags: Schema.optionalKey(ResourceInputProperties_1),
+  Tags: Schema.optionalKey(
+    Schema.Record(
+      Schema.String.check(
+        resourcePattern_1.annotate({
+          expected: "a string matching the RegExp .*",
+        }),
+      ),
+      Schema.String,
+    ).annotate({
+      description:
+        "The collection of tags. Each tag element is associated with a given resource.",
+    }),
+  ),
   ApiKeySelectionExpression: Schema.optionalKey(
     Schema.String.annotate({
       description:
@@ -388,20 +433,17 @@ export const AWSApiRequestSchema = Schema.Struct({
     }),
   ),
 });
-
 /**
  * The AWSApiRelationshipIssues array lists inputs that can use several outputs
  * from one source type. Each input retains its provider value until a reviewed
  * mapping chooses an output.
  */
 export const AWSApiRelationshipIssues = [];
-
 export const AWSApiResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("apigatewayv2"),
   resource: Schema.Literal("api"),
 });
-
 /**
  * The AWSApiResource class retains its owning stack across declarations.
  * Applied output properties are ordinary values maintained by the lifecycle.
@@ -425,7 +467,6 @@ export class AWSApiResource<Props = AWSApiProps> extends ResourceEntity<{
       },
     });
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -439,7 +480,6 @@ export class AWSApiResource<Props = AWSApiProps> extends ResourceEntity<{
     );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -454,8 +494,18 @@ export class AWSApiResource<Props = AWSApiProps> extends ResourceEntity<{
       );
     return value;
   }
+  /**
+   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
+   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   */
+  output<Name extends keyof typeof AWSApiOutputsSchema.fields>(name: Name) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSApiOutputsSchema.fields[name]),
+    );
+  }
 }
-
 /**
  * Callers must validate properties before constructing the declaration.
  * Compatible resources can depend on it before apply supplies provider values.
@@ -471,10 +521,8 @@ export function createAWSApiDeclaration<Props>(
     props,
     binding,
   );
-
   return resource;
 }
-
 /**
  * The AWSApi resource factory registers a validated declaration in the
  * stack graph. Its outputs become available after apply saves the resource.
@@ -484,25 +532,19 @@ export const AWSApi = Effect.fn("AWSApi")(function* (input: {
   props: AWSApiProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-
   const key: ResourceKey = { logicalId: input.logicalId };
-
   const declaration = yield* graph.resource(key);
-
   const props = yield* Schema.decodeEffect(AWSApiPropsSchema)(input.props);
-
   yield* declaration.registerEntity(AWSApiResourceTypeSchema, {
     propsSchema: AWSApiPropsSchema,
     requestSchema: AWSApiRequestSchema,
     outputsSchema: AWSApiOutputsSchema,
     props,
   });
-
   const resource: AWSApiResource = createAWSApiDeclaration(
     key,
     props,
     declaration.outputs,
   );
-
   return resource;
 });

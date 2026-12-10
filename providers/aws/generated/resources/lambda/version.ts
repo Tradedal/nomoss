@@ -1,19 +1,33 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// Generated from the CloudFormation Registry resource schema. Do not edit.
+// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceOutput,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
+const resourcePattern_1 = Schema.isPattern(
+  new globalThis.RegExp(
+    "^arn:(aws[a-zA-Z-]*):lambda:(eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}::runtime:.+$",
+    "u",
+  ),
+);
+const resourcePattern_2 = Schema.isPattern(
+  new globalThis.RegExp(
+    "^(arn:(aws[a-zA-Z-]*)?:lambda:)?((eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:)?(\\d{12}:)?(function:)?([a-zA-Z0-9-_]+)(:(\\$LATEST|[a-zA-Z0-9-_]+))?$",
+    "u",
+  ),
+);
 interface ProvisionedConcurrencyConfiguration {
   readonly ProvisionedConcurrentExecutions: number;
 }
-
 const ProvisionedConcurrencyConfiguration = Schema.Struct({
   ProvisionedConcurrentExecutions: Schema.Number.annotate({
     description:
@@ -24,12 +38,10 @@ const ProvisionedConcurrencyConfiguration = Schema.Struct({
     "A provisioned concurrency configuration for a function's version.",
   identifier: "ProvisionedConcurrencyConfiguration",
 });
-
 interface RuntimePolicy {
   readonly RuntimeVersionArn?: string;
   readonly UpdateRuntimeOn: string;
 }
-
 const RuntimePolicy = Schema.Struct({
   RuntimeVersionArn: Schema.optionalKey(
     Schema.String.annotate({
@@ -47,12 +59,7 @@ const RuntimePolicy = Schema.Struct({
         }),
       )
       .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^arn:(aws[a-zA-Z-]*):lambda:(eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}::runtime:.+$",
-            "u",
-          ),
-        ).annotate({
+        resourcePattern_1.annotate({
           expected:
             "a string matching the RegExp ^arn:(aws[a-zA-Z-]*):lambda:(eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}::runtime:.+$",
         }),
@@ -65,12 +72,10 @@ const RuntimePolicy = Schema.Struct({
   description: "Runtime Management Config of a function.",
   identifier: "RuntimePolicy",
 });
-
 interface FunctionScalingConfig {
   readonly MinExecutionEnvironments?: number;
   readonly MaxExecutionEnvironments?: number;
 }
-
 const FunctionScalingConfig = Schema.Struct({
   MinExecutionEnvironments: Schema.optionalKey(
     Schema.Number.annotate({
@@ -101,7 +106,6 @@ const FunctionScalingConfig = Schema.Struct({
     "Configuration that defines the scaling behavior for a Lambda Managed Instances function, including the minimum and maximum number of execution environments that can be provisioned.",
   identifier: "FunctionScalingConfig",
 });
-
 interface ResourceInputProperties {
   readonly CodeSha256?: string;
   readonly Description?: string;
@@ -110,7 +114,6 @@ interface ResourceInputProperties {
   readonly RuntimePolicy?: RuntimePolicy;
   readonly FunctionScalingConfig?: FunctionScalingConfig;
 }
-
 const ResourceInputProperties = Schema.Struct({
   CodeSha256: Schema.optionalKey(
     Schema.String.annotate({
@@ -148,12 +151,7 @@ const ResourceInputProperties = Schema.Struct({
       }),
     )
     .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^(arn:(aws[a-zA-Z-]*)?:lambda:)?((eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:)?(\\d{12}:)?(function:)?([a-zA-Z0-9-_]+)(:(\\$LATEST|[a-zA-Z0-9-_]+))?$",
-          "u",
-        ),
-      ).annotate({
+      resourcePattern_2.annotate({
         expected:
           "a string matching the RegExp ^(arn:(aws[a-zA-Z-]*)?:lambda:)?((eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:)?(\\d{12}:)?(function:)?([a-zA-Z0-9-_]+)(:(\\$LATEST|[a-zA-Z0-9-_]+))?$",
       }),
@@ -164,9 +162,7 @@ const ResourceInputProperties = Schema.Struct({
   RuntimePolicy: Schema.optionalKey(RuntimePolicy),
   FunctionScalingConfig: Schema.optionalKey(FunctionScalingConfig),
 });
-
 export type AWSVersionProps = ResourceInputProperties;
-
 export const AWSVersionResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
   service: "lambda",
@@ -185,40 +181,29 @@ export const AWSVersionResourceSchema = ResourceSchemaAnnotationSchema.make({
   },
   primaryIdentifier: ["/properties/FunctionArn"],
 });
-
 export const AWSVersionPropsSchema = annotateResourceSchema(
   ResourceInputProperties,
   AWSVersionResourceSchema,
 );
-
 export interface AWSVersionOutputs {
   readonly Version?: string;
   readonly FunctionArn?: string;
 }
-
 export const AWSVersionOutputsSchema = Schema.Struct({
   Version: Schema.optionalKey(
     Schema.String.annotate({ description: "The version number." }),
   ),
   FunctionArn: Schema.optionalKey(
     Schema.String.annotate({ description: "The ARN of the version." }).check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^(arn:(aws[a-zA-Z-]*)?:lambda:)?((eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:)?(\\d{12}:)?(function:)?([a-zA-Z0-9-_]+)(:(\\$LATEST|[a-zA-Z0-9-_]+))?$",
-          "u",
-        ),
-      ).annotate({
+      resourcePattern_2.annotate({
         expected:
           "a string matching the RegExp ^(arn:(aws[a-zA-Z-]*)?:lambda:)?((eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:)?(\\d{12}:)?(function:)?([a-zA-Z0-9-_]+)(:(\\$LATEST|[a-zA-Z0-9-_]+))?$",
       }),
     ),
   ),
 });
-
 export type AWSVersionRequest = ResourceInputProperties;
-
 export const AWSVersionRequestSchema = ResourceInputProperties;
-
 /**
  * The AWSVersionRelationshipIssues array lists inputs that can use several outputs
  * from one source type. Each input retains its provider value until a reviewed
@@ -233,13 +218,11 @@ export const AWSVersionRelationshipIssues = [
       "Choose one of the permitted source properties before using a resource reference",
   },
 ];
-
 export const AWSVersionResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("lambda"),
   resource: Schema.Literal("version"),
 });
-
 /**
  * The AWSVersionResource class retains its owning stack across declarations.
  * Applied output properties are ordinary values maintained by the lifecycle.
@@ -265,7 +248,6 @@ export class AWSVersionResource<
       },
     });
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -280,7 +262,6 @@ export class AWSVersionResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -295,8 +276,18 @@ export class AWSVersionResource<
       );
     return value;
   }
+  /**
+   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
+   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   */
+  output<Name extends keyof typeof AWSVersionOutputsSchema.fields>(name: Name) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSVersionOutputsSchema.fields[name]),
+    );
+  }
 }
-
 /**
  * Callers must validate properties before constructing the declaration.
  * Compatible resources can depend on it before apply supplies provider values.
@@ -312,10 +303,8 @@ export function createAWSVersionDeclaration<Props>(
     props,
     binding,
   );
-
   return resource;
 }
-
 /**
  * The AWSVersion resource factory registers a validated declaration in the
  * stack graph. Its outputs become available after apply saves the resource.
@@ -325,25 +314,19 @@ export const AWSVersion = Effect.fn("AWSVersion")(function* (input: {
   props: AWSVersionProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-
   const key: ResourceKey = { logicalId: input.logicalId };
-
   const declaration = yield* graph.resource(key);
-
   const props = yield* Schema.decodeEffect(AWSVersionPropsSchema)(input.props);
-
   yield* declaration.registerEntity(AWSVersionResourceTypeSchema, {
     propsSchema: AWSVersionPropsSchema,
     requestSchema: AWSVersionRequestSchema,
     outputsSchema: AWSVersionOutputsSchema,
     props,
   });
-
   const resource: AWSVersionResource = createAWSVersionDeclaration(
     key,
     props,
     declaration.outputs,
   );
-
   return resource;
 });

@@ -1,11 +1,14 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// Generated from the CloudFormation Registry resource schema. Do not edit.
+// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceOutput,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -14,7 +17,6 @@ interface RoutingConfigurationVersion {
   readonly StateMachineVersionArn: string;
   readonly Weight: number;
 }
-
 const RoutingConfigurationVersion = Schema.Struct({
   StateMachineVersionArn: Schema.String.annotate({
     description:
@@ -46,10 +48,8 @@ const RoutingConfigurationVersion = Schema.Struct({
       }),
     ),
 }).annotate({ identifier: "RoutingConfigurationVersion" });
-
 type RoutingConfiguration =
   globalThis.ReadonlyArray<RoutingConfigurationVersion>;
-
 const RoutingConfiguration = Schema.Array(RoutingConfigurationVersion)
   .annotate({
     description:
@@ -71,7 +71,6 @@ const RoutingConfiguration = Schema.Array(RoutingConfigurationVersion)
       identifier: "RoutingConfiguration",
     }),
   );
-
 interface DeploymentPreference {
   readonly StateMachineVersionArn: string;
   readonly Type: "LINEAR" | "ALL_AT_ONCE" | "CANARY";
@@ -79,7 +78,6 @@ interface DeploymentPreference {
   readonly Interval?: number;
   readonly Alarms?: globalThis.ReadonlyArray<string>;
 }
-
 const DeploymentPreference = Schema.Struct({
   StateMachineVersionArn: Schema.String.check(
     Schema.isMinLength(1).annotate({
@@ -161,7 +159,6 @@ const DeploymentPreference = Schema.Struct({
   description: "The settings to enable gradual state machine deployments.",
   identifier: "DeploymentPreference",
 });
-
 interface ResourceInputProperties {
   readonly StateMachineArn?: string;
   readonly Name?: string;
@@ -169,7 +166,6 @@ interface ResourceInputProperties {
   readonly RoutingConfiguration?: RoutingConfiguration;
   readonly DeploymentPreference?: DeploymentPreference;
 }
-
 const ResourceInputProperties = Schema.Struct({
   StateMachineArn: Schema.optionalKey(
     Schema.String.check(
@@ -213,9 +209,7 @@ const ResourceInputProperties = Schema.Struct({
   RoutingConfiguration: Schema.optionalKey(RoutingConfiguration),
   DeploymentPreference: Schema.optionalKey(DeploymentPreference),
 });
-
 export type AWSStateMachineAliasProps = ResourceInputProperties;
-
 export const AWSStateMachineAliasResourceSchema =
   ResourceSchemaAnnotationSchema.make({
     provider: "aws",
@@ -229,16 +223,13 @@ export const AWSStateMachineAliasResourceSchema =
     },
     primaryIdentifier: ["/properties/Arn"],
   });
-
 export const AWSStateMachineAliasPropsSchema = annotateResourceSchema(
   ResourceInputProperties,
   AWSStateMachineAliasResourceSchema,
 );
-
 export interface AWSStateMachineAliasOutputs {
   readonly Arn?: string;
 }
-
 export const AWSStateMachineAliasOutputsSchema = Schema.Struct({
   Arn: Schema.optionalKey(
     Schema.String.annotate({ description: "The ARN of the alias." })
@@ -254,24 +245,19 @@ export const AWSStateMachineAliasOutputsSchema = Schema.Struct({
       ),
   ),
 });
-
 export type AWSStateMachineAliasRequest = ResourceInputProperties;
-
 export const AWSStateMachineAliasRequestSchema = ResourceInputProperties;
-
 /**
  * The AWSStateMachineAliasRelationshipIssues array lists inputs that can use several outputs
  * from one source type. Each input retains its provider value until a reviewed
  * mapping chooses an output.
  */
 export const AWSStateMachineAliasRelationshipIssues = [];
-
 export const AWSStateMachineAliasResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("stepfunctions"),
   resource: Schema.Literal("statemachinealias"),
 });
-
 /**
  * The AWSStateMachineAliasResource class retains its owning stack across declarations.
  * Applied output properties are ordinary values maintained by the lifecycle.
@@ -297,7 +283,6 @@ export class AWSStateMachineAliasResource<
       },
     });
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -312,8 +297,20 @@ export class AWSStateMachineAliasResource<
       );
     return value;
   }
+  /**
+   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
+   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   */
+  output<Name extends keyof typeof AWSStateMachineAliasOutputsSchema.fields>(
+    name: Name,
+  ) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSStateMachineAliasOutputsSchema.fields[name]),
+    );
+  }
 }
-
 /**
  * Callers must validate properties before constructing the declaration.
  * Compatible resources can depend on it before apply supplies provider values.
@@ -326,10 +323,8 @@ export function createAWSStateMachineAliasDeclaration<Props>(
 ): AWSStateMachineAliasResource<Props> {
   const resource: AWSStateMachineAliasResource<Props> =
     new AWSStateMachineAliasResource<Props>(key, props, binding);
-
   return resource;
 }
-
 /**
  * The AWSStateMachineAlias resource factory registers a validated declaration in the
  * stack graph. Its outputs become available after apply saves the resource.
@@ -337,25 +332,19 @@ export function createAWSStateMachineAliasDeclaration<Props>(
 export const AWSStateMachineAlias = Effect.fn("AWSStateMachineAlias")(
   function* (input: { logicalId: string; props: AWSStateMachineAliasProps }) {
     const graph = yield* ResourceGraphBuilder;
-
     const key: ResourceKey = { logicalId: input.logicalId };
-
     const declaration = yield* graph.resource(key);
-
     const props = yield* Schema.decodeEffect(AWSStateMachineAliasPropsSchema)(
       input.props,
     );
-
     yield* declaration.registerEntity(AWSStateMachineAliasResourceTypeSchema, {
       propsSchema: AWSStateMachineAliasPropsSchema,
       requestSchema: AWSStateMachineAliasRequestSchema,
       outputsSchema: AWSStateMachineAliasOutputsSchema,
       props,
     });
-
     const resource: AWSStateMachineAliasResource =
       createAWSStateMachineAliasDeclaration(key, props, declaration.outputs);
-
     return resource;
   },
 );

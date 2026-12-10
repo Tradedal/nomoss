@@ -1,16 +1,74 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// Generated from the CloudFormation Registry resource schema. Do not edit.
+// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
+const resourcePattern_1 = Schema.isPattern(
+  new globalThis.RegExp(
+    "^$|kafka:\\/\\/([^.]([a-zA-Z0-9\\-_.]{0,248}))|arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\\-])+:((eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1})?:(\\d{12})?:(.*)",
+    "u",
+  ),
+);
+const resourcePattern_2 = Schema.isPattern(new globalThis.RegExp(".*", "u"));
+const resourcePattern_3 = Schema.isPattern(
+  new globalThis.RegExp("^[^.]([a-zA-Z0-9\\-_.]+)", "u"),
+);
+const resourcePattern_4 = Schema.isPattern(
+  new globalThis.RegExp("[\\s\\S]*", "u"),
+);
+const resourcePattern_5 = Schema.isPattern(
+  new globalThis.RegExp("[a-zA-Z0-9-\\/*:_+=.@-]*", "u"),
+);
+const resourcePattern_6 = Schema.isPattern(
+  new globalThis.RegExp(
+    "^(([a-zA-Z0-9]|[a-zA-Z0-9][a-zA-Z0-9\\-]*[a-zA-Z0-9])\\.)*([A-Za-z0-9]|[A-Za-z0-9][A-Za-z0-9\\-]*[A-Za-z0-9]):[0-9]{1,5}",
+    "u",
+  ),
+);
+const resourcePattern_7 = Schema.isPattern(
+  new globalThis.RegExp(
+    "arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\\-])+:((eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1})?:(\\d{12})?:(.*)",
+    "u",
+  ),
+);
+const resourcePattern_8 = Schema.isPattern(
+  new globalThis.RegExp("[a-zA-Z0-9-/*:_+=.@-]*", "u"),
+);
+const resourcePattern_9 = Schema.isPattern(
+  new globalThis.RegExp("(arn:(aws[a-zA-Z-]*)?:[a-z0-9-.]+:.*)|()", "u"),
+);
+const resourcePattern_10 = Schema.isPattern(
+  new globalThis.RegExp(
+    "(arn:(aws[a-zA-Z-]*)?:lambda:)?((eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:)?(\\d{12}:)?(function:)?([a-zA-Z0-9-_]+)(:(\\$LATEST(\\.PUBLISHED)?|[a-zA-Z0-9-_]+))?",
+    "u",
+  ),
+);
+const resourcePattern_11 = Schema.isPattern(
+  new globalThis.RegExp("(LATEST|TRIM_HORIZON|AT_TIMESTAMP)+", "u"),
+);
+const resourcePattern_12 = Schema.isPattern(
+  new globalThis.RegExp(
+    "[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}",
+    "u",
+  ),
+);
+const resourcePattern_13 = Schema.isPattern(
+  new globalThis.RegExp(
+    "arn:(aws[a-zA-Z-]*)?:lambda:(eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:\\d{12}:event-source-mapping:[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}",
+    "u",
+  ),
+);
 interface OnFailure {
   readonly Destination?:
     | ResourceEntity<{
@@ -25,7 +83,6 @@ interface OnFailure {
       }>
     | string;
 }
-
 const OnFailure = Schema.Struct({
   Destination: Schema.optionalKey(
     Schema.Union([
@@ -78,12 +135,7 @@ const OnFailure = Schema.Struct({
           }),
         )
         .check(
-          Schema.isPattern(
-            new globalThis.RegExp(
-              "^$|kafka:\\/\\/([^.]([a-zA-Z0-9\\-_.]{0,248}))|arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\\-])+:((eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1})?:(\\d{12})?:(.*)",
-              "u",
-            ),
-          ).annotate({
+          resourcePattern_1.annotate({
             expected:
               "a string matching the RegExp ^$|kafka:\\/\\/([^.]([a-zA-Z0-9\\-_.]{0,248}))|arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\\-])+:((eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1})?:(\\d{12})?:(.*)",
           }),
@@ -95,11 +147,9 @@ const OnFailure = Schema.Struct({
     "A destination for events that failed processing. For more information, see [Adding a destination](https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-retain-records.html#invocation-async-destinations).",
   identifier: "OnFailure",
 });
-
 interface DestinationConfig {
   readonly OnFailure?: OnFailure;
 }
-
 const DestinationConfig = Schema.Struct({
   OnFailure: Schema.optionalKey(OnFailure),
 }).annotate({
@@ -107,11 +157,9 @@ const DestinationConfig = Schema.Struct({
     "A configuration object that specifies the destination of an event after Lambda processes it. For more information, see [Adding a destination](https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-retain-records.html#invocation-async-destinations).",
   identifier: "DestinationConfig",
 });
-
 interface Filter {
   readonly Pattern?: string;
 }
-
 const Filter = Schema.Struct({
   Pattern: Schema.optionalKey(
     Schema.String.annotate({
@@ -129,7 +177,7 @@ const Filter = Schema.Struct({
         }),
       )
       .check(
-        Schema.isPattern(new globalThis.RegExp(".*", "u")).annotate({
+        resourcePattern_2.annotate({
           expected: "a string matching the RegExp .*",
         }),
       ),
@@ -139,11 +187,9 @@ const Filter = Schema.Struct({
     "A structure within a ``FilterCriteria`` object that defines an event filtering pattern.",
   identifier: "Filter",
 });
-
 interface FilterCriteria {
   readonly Filters?: globalThis.ReadonlyArray<Filter>;
 }
-
 const FilterCriteria = Schema.Struct({
   Filters: Schema.optionalKey(
     Schema.Array(Filter)
@@ -166,12 +212,10 @@ const FilterCriteria = Schema.Struct({
   description: "An object that contains the filters for an event source.",
   identifier: "FilterCriteria",
 });
-
 interface Tag {
   readonly Key: string;
   readonly Value?: string;
 }
-
 const Tag = Schema.Struct({
   Key: Schema.String.annotate({ description: "The key for this tag." })
     .check(
@@ -202,9 +246,7 @@ const Tag = Schema.Struct({
     "A [tag](https://docs.aws.amazon.com/lambda/latest/dg/tagging.html) to apply to the event source mapping.",
   identifier: "Tag",
 });
-
 type ResourceInputItems = globalThis.ReadonlyArray<Tag>;
-
 const ResourceInputItems = Schema.Array(Tag)
   .annotate({
     description:
@@ -213,9 +255,7 @@ const ResourceInputItems = Schema.Array(Tag)
   .check(
     Schema.isUnique().annotate({ expected: "an array with unique items" }),
   );
-
 type ResourceInputItems_1 = globalThis.ReadonlyArray<string>;
-
 const ResourceInputItems_1 = Schema.Array(
   Schema.String.check(
     Schema.isMinLength(1).annotate({
@@ -228,9 +268,7 @@ const ResourceInputItems_1 = Schema.Array(
       }),
     )
     .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[^.]([a-zA-Z0-9\\-_.]+)", "u"),
-      ).annotate({
+      resourcePattern_3.annotate({
         expected: "a string matching the RegExp ^[^.]([a-zA-Z0-9\\-_.]+)",
       }),
     ),
@@ -249,9 +287,7 @@ const ResourceInputItems_1 = Schema.Array(
   .check(
     Schema.isUnique().annotate({ expected: "an array with unique items" }),
   );
-
 type ResourceInputItems_2 = globalThis.ReadonlyArray<string>;
-
 const ResourceInputItems_2 = Schema.Array(
   Schema.String.check(
     Schema.isMinLength(1).annotate({
@@ -264,7 +300,7 @@ const ResourceInputItems_2 = Schema.Array(
       }),
     )
     .check(
-      Schema.isPattern(new globalThis.RegExp("[\\s\\S]*", "u")).annotate({
+      resourcePattern_4.annotate({
         expected: "a string matching the RegExp [\\s\\S]*",
       }),
     ),
@@ -286,7 +322,6 @@ const ResourceInputItems_2 = Schema.Array(
   .check(
     Schema.isUnique().annotate({ expected: "an array with unique items" }),
   );
-
 interface SourceAccessConfiguration {
   readonly Type?:
     | "BASIC_AUTH"
@@ -299,7 +334,6 @@ interface SourceAccessConfiguration {
     | "SERVER_ROOT_CA_CERTIFICATE";
   readonly URI?: string;
 }
-
 const SourceAccessConfiguration = Schema.Struct({
   Type: Schema.optionalKey(
     Schema.Literals([
@@ -332,9 +366,7 @@ const SourceAccessConfiguration = Schema.Struct({
         }),
       )
       .check(
-        Schema.isPattern(
-          new globalThis.RegExp("[a-zA-Z0-9-\\/*:_+=.@-]*", "u"),
-        ).annotate({
+        resourcePattern_5.annotate({
           expected: "a string matching the RegExp [a-zA-Z0-9-\\/*:_+=.@-]*",
         }),
       ),
@@ -344,9 +376,7 @@ const SourceAccessConfiguration = Schema.Struct({
     "An array of the authentication protocol, VPC components, or virtual host to secure and define your event source.",
   identifier: "SourceAccessConfiguration",
 });
-
 type ResourceInputItems_3 = globalThis.ReadonlyArray<SourceAccessConfiguration>;
-
 const ResourceInputItems_3 = Schema.Array(SourceAccessConfiguration)
   .annotate({
     description:
@@ -365,9 +395,7 @@ const ResourceInputItems_3 = Schema.Array(SourceAccessConfiguration)
   .check(
     Schema.isUnique().annotate({ expected: "an array with unique items" }),
   );
-
 type ResourceInputItems_4 = globalThis.ReadonlyArray<"ReportBatchItemFailures">;
-
 const ResourceInputItems_4 = Schema.Array(
   Schema.Literal("ReportBatchItemFailures"),
 )
@@ -378,11 +406,9 @@ const ResourceInputItems_4 = Schema.Array(
   .check(
     Schema.isUnique().annotate({ expected: "an array with unique items" }),
   );
-
 interface Endpoints {
   readonly KafkaBootstrapServers?: globalThis.ReadonlyArray<string>;
 }
-
 const Endpoints = Schema.Struct({
   KafkaBootstrapServers: Schema.optionalKey(
     Schema.Array(
@@ -398,12 +424,7 @@ const Endpoints = Schema.Struct({
           }),
         )
         .check(
-          Schema.isPattern(
-            new globalThis.RegExp(
-              "^(([a-zA-Z0-9]|[a-zA-Z0-9][a-zA-Z0-9\\-]*[a-zA-Z0-9])\\.)*([A-Za-z0-9]|[A-Za-z0-9][A-Za-z0-9\\-]*[A-Za-z0-9]):[0-9]{1,5}",
-              "u",
-            ),
-          ).annotate({
+          resourcePattern_6.annotate({
             expected:
               "a string matching the RegExp ^(([a-zA-Z0-9]|[a-zA-Z0-9][a-zA-Z0-9\\-]*[a-zA-Z0-9])\\.)*([A-Za-z0-9]|[A-Za-z0-9][A-Za-z0-9\\-]*[A-Za-z0-9]):[0-9]{1,5}",
           }),
@@ -432,20 +453,16 @@ const Endpoints = Schema.Struct({
     'The list of bootstrap servers for your Kafka brokers in the following format: ``"KafkaBootstrapServers": ["abc.xyz.com:xxxx","abc2.xyz.com:xxxx"]``.',
   identifier: "Endpoints",
 });
-
 interface SelfManagedEventSource {
   readonly Endpoints?: Endpoints;
 }
-
 const SelfManagedEventSource = Schema.Struct({
   Endpoints: Schema.optionalKey(Endpoints),
 }).annotate({
   description: "The self-managed Apache Kafka cluster for your event source.",
   identifier: "SelfManagedEventSource",
 });
-
 type ConsumerGroupId = string;
-
 const ConsumerGroupId = Schema.String.annotate({
   description: "The identifier for the Kafka Consumer Group to join.",
 })
@@ -460,14 +477,11 @@ const ConsumerGroupId = Schema.String.annotate({
     }),
   )
   .check(
-    Schema.isPattern(
-      new globalThis.RegExp("[a-zA-Z0-9-\\/*:_+=.@-]*", "u"),
-    ).annotate({
+    resourcePattern_5.annotate({
       expected: "a string matching the RegExp [a-zA-Z0-9-\\/*:_+=.@-]*",
       identifier: "ConsumerGroupId",
     }),
   );
-
 interface SchemaRegistryAccessConfig {
   readonly Type?:
     | "BASIC_AUTH"
@@ -475,7 +489,6 @@ interface SchemaRegistryAccessConfig {
     | "SERVER_ROOT_CA_CERTIFICATE";
   readonly URI?: string;
 }
-
 const SchemaRegistryAccessConfig = Schema.Struct({
   Type: Schema.optionalKey(
     Schema.Literals([
@@ -503,12 +516,7 @@ const SchemaRegistryAccessConfig = Schema.Struct({
         }),
       )
       .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\\-])+:((eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1})?:(\\d{12})?:(.*)",
-            "u",
-          ),
-        ).annotate({
+        resourcePattern_7.annotate({
           expected:
             "a string matching the RegExp arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\\-])+:((eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1})?:(\\d{12})?:(.*)",
         }),
@@ -519,11 +527,9 @@ const SchemaRegistryAccessConfig = Schema.Struct({
     "Specific access configuration settings that tell Lambda how to authenticate with your schema registry.\n If you're working with an GLU schema registry, don't provide authentication details in this object. Instead, ensure that your execution role has the required permissions for Lambda to access your cluster.\n If you're working with a Confluent schema registry, choose the authentication method in the ``Type`` field, and provide the ASMlong secret ARN in the ``URI`` field.",
   identifier: "SchemaRegistryAccessConfig",
 });
-
 interface SchemaValidationConfig {
   readonly Attribute?: "KEY" | "VALUE";
 }
-
 const SchemaValidationConfig = Schema.Struct({
   Attribute: Schema.optionalKey(
     Schema.Literals(["KEY", "VALUE"]).annotate({
@@ -536,14 +542,12 @@ const SchemaValidationConfig = Schema.Struct({
     "Specific schema validation configuration settings that tell Lambda the message attributes you want to validate and filter using your schema registry.",
   identifier: "SchemaValidationConfig",
 });
-
 interface SchemaRegistryConfig {
   readonly SchemaRegistryURI?: string;
   readonly EventRecordFormat?: "JSON" | "SOURCE";
   readonly AccessConfigs?: globalThis.ReadonlyArray<SchemaRegistryAccessConfig>;
   readonly SchemaValidationConfigs?: globalThis.ReadonlyArray<SchemaValidationConfig>;
 }
-
 const SchemaRegistryConfig = Schema.Struct({
   SchemaRegistryURI: Schema.optionalKey(
     Schema.String.annotate({
@@ -561,9 +565,7 @@ const SchemaRegistryConfig = Schema.Struct({
         }),
       )
       .check(
-        Schema.isPattern(
-          new globalThis.RegExp("[a-zA-Z0-9-/*:_+=.@-]*", "u"),
-        ).annotate({
+        resourcePattern_8.annotate({
           expected: "a string matching the RegExp [a-zA-Z0-9-/*:_+=.@-]*",
         }),
       ),
@@ -613,12 +615,10 @@ const SchemaRegistryConfig = Schema.Struct({
   description: "Specific configuration settings for a Kafka schema registry.",
   identifier: "SchemaRegistryConfig",
 });
-
 interface AmazonManagedKafkaEventSourceConfig {
   readonly ConsumerGroupId?: ConsumerGroupId;
   readonly SchemaRegistryConfig?: SchemaRegistryConfig;
 }
-
 const AmazonManagedKafkaEventSourceConfig = Schema.Struct({
   ConsumerGroupId: Schema.optionalKey(ConsumerGroupId),
   SchemaRegistryConfig: Schema.optionalKey(SchemaRegistryConfig),
@@ -627,12 +627,10 @@ const AmazonManagedKafkaEventSourceConfig = Schema.Struct({
     "Specific configuration settings for an Amazon Managed Streaming for Apache Kafka (Amazon MSK) event source.",
   identifier: "AmazonManagedKafkaEventSourceConfig",
 });
-
 interface SelfManagedKafkaEventSourceConfig {
   readonly ConsumerGroupId?: ConsumerGroupId;
   readonly SchemaRegistryConfig?: SchemaRegistryConfig;
 }
-
 const SelfManagedKafkaEventSourceConfig = Schema.Struct({
   ConsumerGroupId: Schema.optionalKey(ConsumerGroupId),
   SchemaRegistryConfig: Schema.optionalKey(SchemaRegistryConfig),
@@ -641,9 +639,7 @@ const SelfManagedKafkaEventSourceConfig = Schema.Struct({
     "Specific configuration settings for a self-managed Apache Kafka event source.",
   identifier: "SelfManagedKafkaEventSourceConfig",
 });
-
 type MaximumConcurrency = number;
-
 const MaximumConcurrency = Schema.Number.annotate({
   description:
     "The maximum number of concurrent functions that an event source can invoke.",
@@ -660,11 +656,9 @@ const MaximumConcurrency = Schema.Number.annotate({
       identifier: "MaximumConcurrency",
     }),
   );
-
 interface ScalingConfig {
   readonly MaximumConcurrency?: MaximumConcurrency;
 }
-
 const ScalingConfig = Schema.Struct({
   MaximumConcurrency: Schema.optionalKey(MaximumConcurrency),
 }).annotate({
@@ -672,13 +666,11 @@ const ScalingConfig = Schema.Struct({
     "(Amazon SQS only) The scaling configuration for the event source. To remove the configuration, pass an empty value.",
   identifier: "ScalingConfig",
 });
-
 interface DocumentDBEventSourceConfig {
   readonly DatabaseName?: string;
   readonly CollectionName?: string;
   readonly FullDocument?: "UpdateLookup" | "Default";
 }
-
 const DocumentDBEventSourceConfig = Schema.Struct({
   DatabaseName: Schema.optionalKey(
     Schema.String.annotate({
@@ -722,13 +714,11 @@ const DocumentDBEventSourceConfig = Schema.Struct({
   description: "Specific configuration settings for a DocumentDB event source.",
   identifier: "DocumentDBEventSourceConfig",
 });
-
 interface ProvisionedPollerConfig {
   readonly MinimumPollers?: number;
   readonly MaximumPollers?: number;
   readonly PollerGroupName?: string;
 }
-
 const ProvisionedPollerConfig = Schema.Struct({
   MinimumPollers: Schema.optionalKey(
     Schema.Number.annotate({
@@ -782,13 +772,11 @@ const ProvisionedPollerConfig = Schema.Struct({
     "The [provisioned mode](https://docs.aws.amazon.com/lambda/latest/dg/invocation-eventsourcemapping.html#invocation-eventsourcemapping-provisioned-mode) configuration for the event source. Use Provisioned Mode to customize the minimum and maximum number of event pollers for your event source.",
   identifier: "ProvisionedPollerConfig",
 });
-
 interface MetricsConfig {
   readonly Metrics?: globalThis.ReadonlyArray<
     "EventCount" | "ErrorCount" | "KafkaMetrics"
   >;
 }
-
 const MetricsConfig = Schema.Struct({
   Metrics: Schema.optionalKey(
     Schema.Array(Schema.Literals(["EventCount", "ErrorCount", "KafkaMetrics"]))
@@ -815,11 +803,9 @@ const MetricsConfig = Schema.Struct({
     "The metrics configuration for your event source. Use this configuration object to define which metrics you want your event source mapping to produce.",
   identifier: "MetricsConfig",
 });
-
 interface LoggingConfig {
   readonly SystemLogLevel?: "DEBUG" | "INFO" | "WARN";
 }
-
 const LoggingConfig = Schema.Struct({
   SystemLogLevel: Schema.optionalKey(
     Schema.Literals(["DEBUG", "INFO", "WARN"]).annotate({
@@ -831,11 +817,9 @@ const LoggingConfig = Schema.Struct({
   description: "The function's Amazon CloudWatch Logs configuration settings.",
   identifier: "LoggingConfig",
 });
-
 interface OnFailure_1 {
   readonly Destination?: string;
 }
-
 const OnFailure_1 = Schema.Struct({
   Destination: Schema.optionalKey(
     Schema.String.annotate({
@@ -853,12 +837,7 @@ const OnFailure_1 = Schema.Struct({
         }),
       )
       .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^$|kafka:\\/\\/([^.]([a-zA-Z0-9\\-_.]{0,248}))|arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\\-])+:((eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1})?:(\\d{12})?:(.*)",
-            "u",
-          ),
-        ).annotate({
+        resourcePattern_1.annotate({
           expected:
             "a string matching the RegExp ^$|kafka:\\/\\/([^.]([a-zA-Z0-9\\-_.]{0,248}))|arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\\-])+:((eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1})?:(\\d{12})?:(.*)",
         }),
@@ -869,11 +848,9 @@ const OnFailure_1 = Schema.Struct({
     "A destination for events that failed processing. For more information, see [Adding a destination](https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-retain-records.html#invocation-async-destinations).",
   identifier: "OnFailure_1",
 });
-
 interface DestinationConfig_1 {
   readonly OnFailure?: OnFailure_1;
 }
-
 const DestinationConfig_1 = Schema.Struct({
   OnFailure: Schema.optionalKey(OnFailure_1),
 }).annotate({
@@ -881,7 +858,6 @@ const DestinationConfig_1 = Schema.Struct({
     "A configuration object that specifies the destination of an event after Lambda processes it. For more information, see [Adding a destination](https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-retain-records.html#invocation-async-destinations).",
   identifier: "DestinationConfig_1",
 });
-
 export interface AWSEventSourceMappingProps {
   readonly BatchSize?: number;
   readonly BisectBatchOnFunctionError?: boolean;
@@ -949,7 +925,6 @@ export interface AWSEventSourceMappingProps {
   readonly MetricsConfig?: MetricsConfig;
   readonly LoggingConfig?: LoggingConfig;
 }
-
 export const AWSEventSourceMappingResourceSchema =
   ResourceSchemaAnnotationSchema.make({
     provider: "aws",
@@ -968,7 +943,6 @@ export const AWSEventSourceMappingResourceSchema =
     },
     primaryIdentifier: ["/properties/Id"],
   });
-
 export const AWSEventSourceMappingPropsSchema = annotateResourceSchema(
   Schema.Struct({
     BatchSize: Schema.optionalKey(
@@ -1100,12 +1074,7 @@ export const AWSEventSourceMappingPropsSchema = annotateResourceSchema(
             }),
           )
           .check(
-            Schema.isPattern(
-              new globalThis.RegExp(
-                "arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\\-])+:((eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1})?:(\\d{12})?:(.*)",
-                "u",
-              ),
-            ).annotate({
+            resourcePattern_7.annotate({
               expected:
                 "a string matching the RegExp arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\\-])+:((eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1})?:(\\d{12})?:(.*)",
             }),
@@ -1129,12 +1098,7 @@ export const AWSEventSourceMappingPropsSchema = annotateResourceSchema(
           }),
         )
         .check(
-          Schema.isPattern(
-            new globalThis.RegExp(
-              "(arn:(aws[a-zA-Z-]*)?:[a-z0-9-.]+:.*)|()",
-              "u",
-            ),
-          ).annotate({
+          resourcePattern_9.annotate({
             expected:
               "a string matching the RegExp (arn:(aws[a-zA-Z-]*)?:[a-z0-9-.]+:.*)|()",
           }),
@@ -1190,12 +1154,7 @@ export const AWSEventSourceMappingPropsSchema = annotateResourceSchema(
           }),
         )
         .check(
-          Schema.isPattern(
-            new globalThis.RegExp(
-              "(arn:(aws[a-zA-Z-]*)?:lambda:)?((eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:)?(\\d{12}:)?(function:)?([a-zA-Z0-9-_]+)(:(\\$LATEST(\\.PUBLISHED)?|[a-zA-Z0-9-_]+))?",
-              "u",
-            ),
-          ).annotate({
+          resourcePattern_10.annotate({
             expected:
               "a string matching the RegExp (arn:(aws[a-zA-Z-]*)?:lambda:)?((eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:)?(\\d{12}:)?(function:)?([a-zA-Z0-9-_]+)(:(\\$LATEST(\\.PUBLISHED)?|[a-zA-Z0-9-_]+))?",
           }),
@@ -1285,9 +1244,7 @@ export const AWSEventSourceMappingPropsSchema = annotateResourceSchema(
           }),
         )
         .check(
-          Schema.isPattern(
-            new globalThis.RegExp("(LATEST|TRIM_HORIZON|AT_TIMESTAMP)+", "u"),
-          ).annotate({
+          resourcePattern_11.annotate({
             expected:
               "a string matching the RegExp (LATEST|TRIM_HORIZON|AT_TIMESTAMP)+",
           }),
@@ -1338,12 +1295,10 @@ export const AWSEventSourceMappingPropsSchema = annotateResourceSchema(
   }),
   AWSEventSourceMappingResourceSchema,
 );
-
 export interface AWSEventSourceMappingOutputs {
   readonly Id?: string;
   readonly EventSourceMappingArn?: string;
 }
-
 export const AWSEventSourceMappingOutputsSchema = Schema.Struct({
   Id: Schema.optionalKey(
     Schema.String.annotate({ description: "" })
@@ -1358,12 +1313,7 @@ export const AWSEventSourceMappingOutputsSchema = Schema.Struct({
         }),
       )
       .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}",
-            "u",
-          ),
-        ).annotate({
+        resourcePattern_12.annotate({
           expected:
             "a string matching the RegExp [a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}",
         }),
@@ -1382,19 +1332,13 @@ export const AWSEventSourceMappingOutputsSchema = Schema.Struct({
         }),
       )
       .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "arn:(aws[a-zA-Z-]*)?:lambda:(eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:\\d{12}:event-source-mapping:[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}",
-            "u",
-          ),
-        ).annotate({
+        resourcePattern_13.annotate({
           expected:
             "a string matching the RegExp arn:(aws[a-zA-Z-]*)?:lambda:(eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:\\d{12}:event-source-mapping:[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}",
         }),
       ),
   ),
 });
-
 export interface AWSEventSourceMappingRequest {
   readonly BatchSize?: number;
   readonly BisectBatchOnFunctionError?: boolean;
@@ -1425,7 +1369,6 @@ export interface AWSEventSourceMappingRequest {
   readonly MetricsConfig?: MetricsConfig;
   readonly LoggingConfig?: LoggingConfig;
 }
-
 export const AWSEventSourceMappingRequestSchema = Schema.Struct({
   BatchSize: Schema.optionalKey(
     Schema.Number.annotate({
@@ -1473,12 +1416,7 @@ export const AWSEventSourceMappingRequestSchema = Schema.Struct({
         }),
       )
       .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\\-])+:((eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1})?:(\\d{12})?:(.*)",
-            "u",
-          ),
-        ).annotate({
+        resourcePattern_7.annotate({
           expected:
             "a string matching the RegExp arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\\-])+:((eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1})?:(\\d{12})?:(.*)",
         }),
@@ -1501,12 +1439,7 @@ export const AWSEventSourceMappingRequestSchema = Schema.Struct({
         }),
       )
       .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "(arn:(aws[a-zA-Z-]*)?:[a-z0-9-.]+:.*)|()",
-            "u",
-          ),
-        ).annotate({
+        resourcePattern_9.annotate({
           expected:
             "a string matching the RegExp (arn:(aws[a-zA-Z-]*)?:[a-z0-9-.]+:.*)|()",
         }),
@@ -1527,12 +1460,7 @@ export const AWSEventSourceMappingRequestSchema = Schema.Struct({
       }),
     )
     .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "(arn:(aws[a-zA-Z-]*)?:lambda:)?((eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:)?(\\d{12}:)?(function:)?([a-zA-Z0-9-_]+)(:(\\$LATEST(\\.PUBLISHED)?|[a-zA-Z0-9-_]+))?",
-          "u",
-        ),
-      ).annotate({
+      resourcePattern_10.annotate({
         expected:
           "a string matching the RegExp (arn:(aws[a-zA-Z-]*)?:lambda:)?((eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:)?(\\d{12}:)?(function:)?([a-zA-Z0-9-_]+)(:(\\$LATEST(\\.PUBLISHED)?|[a-zA-Z0-9-_]+))?",
       }),
@@ -1621,9 +1549,7 @@ export const AWSEventSourceMappingRequestSchema = Schema.Struct({
         }),
       )
       .check(
-        Schema.isPattern(
-          new globalThis.RegExp("(LATEST|TRIM_HORIZON|AT_TIMESTAMP)+", "u"),
-        ).annotate({
+        resourcePattern_11.annotate({
           expected:
             "a string matching the RegExp (LATEST|TRIM_HORIZON|AT_TIMESTAMP)+",
         }),
@@ -1670,7 +1596,6 @@ export const AWSEventSourceMappingRequestSchema = Schema.Struct({
   MetricsConfig: Schema.optionalKey(MetricsConfig),
   LoggingConfig: Schema.optionalKey(LoggingConfig),
 });
-
 /**
  * The AWSEventSourceMappingRelationshipIssues array lists inputs that can use several outputs
  * from one source type. Each input retains its provider value until a reviewed
@@ -1685,13 +1610,11 @@ export const AWSEventSourceMappingRelationshipIssues = [
       "Choose one of the permitted source properties before using a resource reference",
   },
 ];
-
 export const AWSEventSourceMappingResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("lambda"),
   resource: Schema.Literal("eventsourcemapping"),
 });
-
 /**
  * The AWSEventSourceMappingResource class retains its owning stack across declarations.
  * Applied output properties are ordinary values maintained by the lifecycle.
@@ -1717,7 +1640,6 @@ export class AWSEventSourceMappingResource<
       },
     });
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -1732,7 +1654,6 @@ export class AWSEventSourceMappingResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -1749,8 +1670,20 @@ export class AWSEventSourceMappingResource<
       );
     return value;
   }
+  /**
+   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
+   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   */
+  output<Name extends keyof typeof AWSEventSourceMappingOutputsSchema.fields>(
+    name: Name,
+  ) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSEventSourceMappingOutputsSchema.fields[name]),
+    );
+  }
 }
-
 /**
  * Callers must validate properties before constructing the declaration.
  * Compatible resources can depend on it before apply supplies provider values.
@@ -1763,10 +1696,8 @@ export function createAWSEventSourceMappingDeclaration<Props>(
 ): AWSEventSourceMappingResource<Props> {
   const resource: AWSEventSourceMappingResource<Props> =
     new AWSEventSourceMappingResource<Props>(key, props, binding);
-
   return resource;
 }
-
 /**
  * The AWSEventSourceMapping resource factory registers a validated declaration in the
  * stack graph. Its outputs become available after apply saves the resource.
@@ -1774,25 +1705,19 @@ export function createAWSEventSourceMappingDeclaration<Props>(
 export const AWSEventSourceMapping = Effect.fn("AWSEventSourceMapping")(
   function* (input: { logicalId: string; props: AWSEventSourceMappingProps }) {
     const graph = yield* ResourceGraphBuilder;
-
     const key: ResourceKey = { logicalId: input.logicalId };
-
     const declaration = yield* graph.resource(key);
-
     const props = yield* Schema.decodeEffect(AWSEventSourceMappingPropsSchema)(
       input.props,
     );
-
     yield* declaration.registerEntity(AWSEventSourceMappingResourceTypeSchema, {
       propsSchema: AWSEventSourceMappingPropsSchema,
       requestSchema: AWSEventSourceMappingRequestSchema,
       outputsSchema: AWSEventSourceMappingOutputsSchema,
       props,
     });
-
     const resource: AWSEventSourceMappingResource =
       createAWSEventSourceMappingDeclaration(key, props, declaration.outputs);
-
     return resource;
   },
 );

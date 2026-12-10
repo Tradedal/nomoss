@@ -52,13 +52,21 @@ export const identifier = (name: string) => {
  */
 export const namedImport = (
   module: string,
-  names: ReadonlyArray<string>,
+  names: ReadonlyArray<
+    string | { readonly name: string; readonly alias: string }
+  >,
   typeOnly = false,
 ) => {
   const factory = ts.factory;
   const bindings = factory.createNamedImports(
     Arr.map(names, (name) =>
-      factory.createImportSpecifier(false, undefined, identifier(name)),
+      typeof name === "string"
+        ? factory.createImportSpecifier(false, undefined, identifier(name))
+        : factory.createImportSpecifier(
+            false,
+            identifier(name.name),
+            identifier(name.alias),
+          ),
     ),
   );
 
@@ -148,6 +156,19 @@ export const call = (
   return expression;
 };
 
+export const regularExpression = (pattern: {
+  readonly source: string;
+  readonly flags: string;
+}) =>
+  ts.factory.createNewExpression(
+    ts.factory.createPropertyAccessExpression(
+      identifier("globalThis"),
+      "RegExp",
+    ),
+    undefined,
+    [literal(pattern.source), literal(pattern.flags)],
+  );
+
 /**
  * The constant helper lets an emitter give an operation's final value an
  * explicit domain type. Its statement can appear inside the operation's
@@ -191,6 +212,7 @@ export const yieldAll = (value: ts.Expression) => {
 export const expressionArrow = (
   name: string | ts.Identifier | undefined,
   expression: ts.Expression,
+  type?: ts.TypeNode,
 ) => {
   const body = Match.value(expression).pipe(
     Match.when(
@@ -211,7 +233,7 @@ export const expressionArrow = (
     undefined,
     undefined,
     parameters,
-    undefined,
+    type,
     undefined,
     body,
   );

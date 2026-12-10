@@ -1,11 +1,14 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// Generated from the CloudFormation Registry resource schema. Do not edit.
+// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -15,18 +18,14 @@ interface TagsEntry {
   readonly Value: string;
   readonly Key: string;
 }
-
 const TagsEntry = Schema.Struct({
   Value: Schema.String,
   Key: Schema.String,
 }).annotate({ identifier: "TagsEntry" });
-
 type ResourceInputItems = globalThis.ReadonlyArray<TagsEntry>;
-
 const ResourceInputItems = Schema.Array(TagsEntry).annotate({
   description: "Tags associated with the resource.",
 });
-
 export interface AWSSchemaProps {
   readonly Type: string;
   readonly Description?: string;
@@ -41,7 +40,6 @@ export interface AWSSchemaProps {
   readonly SchemaName?: string;
   readonly Tags?: ResourceInputItems;
 }
-
 export const AWSSchemaResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
   service: "eventschemas",
@@ -54,7 +52,6 @@ export const AWSSchemaResourceSchema = ResourceSchemaAnnotationSchema.make({
   },
   primaryIdentifier: ["/properties/SchemaArn"],
 });
-
 export const AWSSchemaPropsSchema = annotateResourceSchema(
   Schema.Struct({
     Type: Schema.String.annotate({
@@ -97,14 +94,12 @@ export const AWSSchemaPropsSchema = annotateResourceSchema(
   }),
   AWSSchemaResourceSchema,
 );
-
 export interface AWSSchemaOutputs {
   readonly SchemaArn?: string;
   readonly LastModified?: string;
   readonly VersionCreatedDate?: string;
   readonly SchemaVersion?: string;
 }
-
 export const AWSSchemaOutputsSchema = Schema.Struct({
   SchemaArn: Schema.optionalKey(
     Schema.String.annotate({ description: "The ARN of the schema." }),
@@ -125,7 +120,6 @@ export const AWSSchemaOutputsSchema = Schema.Struct({
     }),
   ),
 });
-
 export interface AWSSchemaRequest {
   readonly Type: string;
   readonly Description?: string;
@@ -134,7 +128,6 @@ export interface AWSSchemaRequest {
   readonly SchemaName?: string;
   readonly Tags?: ResourceInputItems;
 }
-
 export const AWSSchemaRequestSchema = Schema.Struct({
   Type: Schema.String.annotate({
     description:
@@ -154,20 +147,17 @@ export const AWSSchemaRequestSchema = Schema.Struct({
   ),
   Tags: Schema.optionalKey(ResourceInputItems),
 });
-
 /**
  * The AWSSchemaRelationshipIssues array lists inputs that can use several outputs
  * from one source type. Each input retains its provider value until a reviewed
  * mapping chooses an output.
  */
 export const AWSSchemaRelationshipIssues = [];
-
 export const AWSSchemaResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("eventschemas"),
   resource: Schema.Literal("schema"),
 });
-
 /**
  * The AWSSchemaResource class retains its owning stack across declarations.
  * Applied output properties are ordinary values maintained by the lifecycle.
@@ -191,7 +181,6 @@ export class AWSSchemaResource<Props = AWSSchemaProps> extends ResourceEntity<{
       },
     });
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -206,7 +195,6 @@ export class AWSSchemaResource<Props = AWSSchemaProps> extends ResourceEntity<{
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -221,7 +209,6 @@ export class AWSSchemaResource<Props = AWSSchemaProps> extends ResourceEntity<{
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -236,7 +223,6 @@ export class AWSSchemaResource<Props = AWSSchemaProps> extends ResourceEntity<{
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -251,8 +237,18 @@ export class AWSSchemaResource<Props = AWSSchemaProps> extends ResourceEntity<{
       );
     return value;
   }
+  /**
+   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
+   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   */
+  output<Name extends keyof typeof AWSSchemaOutputsSchema.fields>(name: Name) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSSchemaOutputsSchema.fields[name]),
+    );
+  }
 }
-
 /**
  * Callers must validate properties before constructing the declaration.
  * Compatible resources can depend on it before apply supplies provider values.
@@ -268,10 +264,8 @@ export function createAWSSchemaDeclaration<Props>(
     props,
     binding,
   );
-
   return resource;
 }
-
 /**
  * The AWSSchema resource factory registers a validated declaration in the
  * stack graph. Its outputs become available after apply saves the resource.
@@ -281,25 +275,19 @@ export const AWSSchema = Effect.fn("AWSSchema")(function* (input: {
   props: AWSSchemaProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-
   const key: ResourceKey = { logicalId: input.logicalId };
-
   const declaration = yield* graph.resource(key);
-
   const props = yield* Schema.decodeEffect(AWSSchemaPropsSchema)(input.props);
-
   yield* declaration.registerEntity(AWSSchemaResourceTypeSchema, {
     propsSchema: AWSSchemaPropsSchema,
     requestSchema: AWSSchemaRequestSchema,
     outputsSchema: AWSSchemaOutputsSchema,
     props,
   });
-
   const resource: AWSSchemaResource = createAWSSchemaDeclaration(
     key,
     props,
     declaration.outputs,
   );
-
   return resource;
 });

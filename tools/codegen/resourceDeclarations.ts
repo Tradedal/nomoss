@@ -1,5 +1,6 @@
 import {
   Array as Arr,
+  Boolean as Bool,
   Context,
   Effect,
   Layer,
@@ -57,6 +58,7 @@ export class ResourceDeclarations extends Context.Service<ResourceDeclarations>(
         propsType: ts.TypeNode,
         providerId: ProviderId,
         outputBindingModule: string,
+        options: { readonly outputReferences?: boolean } = {},
       ) {
         const [provider, service, name] = Str.split(resource.typeName, "::");
 
@@ -211,7 +213,7 @@ export class ResourceDeclarations extends Context.Service<ResourceDeclarations>(
           },
         );
 
-        module.addClass({
+        const declarationClass = module.addClass({
           isExported: true,
           name: `${provider}${name}Resource`,
           typeParameters: [{ name: "Props", default: print(propsType) }],
@@ -260,6 +262,67 @@ export class ResourceDeclarations extends Context.Service<ResourceDeclarations>(
             },
           ],
           getAccessors: fields,
+        });
+
+        Bool.match(fields.length > 0 && options.outputReferences === true, {
+          onFalse: () => undefined,
+          onTrue: () => {
+            Bool.match(
+              module
+                .getImportDeclarations()
+                .some((declaration) =>
+                  declaration
+                    .getNamedImports()
+                    .some((item) => item.getName() === "ResourceOutput"),
+                ),
+              {
+                onTrue: () => undefined,
+                onFalse: () =>
+                  module.addImportDeclaration({
+                    moduleSpecifier: "nomoss/core/resource/model",
+                    namedImports: ["ResourceOutput"],
+                  }),
+              },
+            );
+
+            const outputsSchema = `${provider}${name}OutputsSchema`;
+            const selectedSchema = factory.createElementAccessExpression(
+              access(outputsSchema, "fields"),
+              identifier("name"),
+            );
+            const reference = factory.createNewExpression(
+              identifier("ResourceOutput"),
+              undefined,
+              [
+                access(factory.createThis(), "key"),
+                identifier("name"),
+                call(access("Schema", "toType"), [selectedSchema]),
+              ],
+            );
+            declarationClass.addMethod({
+              name: "output",
+              typeParameters: [
+                {
+                  name: "Name",
+                  constraint: `keyof typeof ${outputsSchema}.fields`,
+                },
+              ],
+              parameters: [{ name: "name", type: "Name" }],
+              docs: [
+                {
+                  description:
+                    "Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.",
+                  tags: [
+                    {
+                      tagName: "see",
+                      text: "refs/effect/packages/effect/src/SchemaAST.ts (toType)",
+                    },
+                  ],
+                },
+              ],
+              statements: [print(factory.createReturnStatement(reference))],
+            });
+          },
         });
 
         const declaration = module.addFunction({

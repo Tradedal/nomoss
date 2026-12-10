@@ -1,11 +1,14 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// Generated from the CloudFormation Registry resource schema. Do not edit.
+// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -21,7 +24,6 @@ interface LoadBalancerAttribute {
     | string;
   readonly Key?: string;
 }
-
 const LoadBalancerAttribute = Schema.Struct({
   Value: Schema.optionalKey(
     Schema.Union([
@@ -57,11 +59,9 @@ const LoadBalancerAttribute = Schema.Struct({
     "Specifies an attribute for an Application Load Balancer, a Network Load Balancer, or a Gateway Load Balancer.",
   identifier: "LoadBalancerAttribute",
 });
-
 interface MinimumLoadBalancerCapacity {
   readonly CapacityUnits: number;
 }
-
 const MinimumLoadBalancerCapacity = Schema.Struct({
   CapacityUnits: Schema.Number.annotate({
     description: "The number of capacity units.",
@@ -70,25 +70,20 @@ const MinimumLoadBalancerCapacity = Schema.Struct({
   description: "The minimum capacity for a load balancer.",
   identifier: "MinimumLoadBalancerCapacity",
 });
-
 interface Tag {
   readonly Value?: string;
   readonly Key: string;
 }
-
 const Tag = Schema.Struct({
   Value: Schema.optionalKey(
     Schema.String.annotate({ description: "The value of the tag." }),
   ),
   Key: Schema.String.annotate({ description: "The key of the tag." }),
 }).annotate({ description: "Information about a tag.", identifier: "Tag" });
-
 type ResourceInputItems = globalThis.ReadonlyArray<Tag>;
-
 const ResourceInputItems = Schema.Array(Tag).annotate({
   description: "The tags to assign to the load balancer.",
 });
-
 interface SubnetMapping {
   readonly SubnetId:
     | ResourceEntity<{
@@ -102,7 +97,6 @@ interface SubnetMapping {
   readonly IPv6Address?: string;
   readonly SourceNatIpv6Prefix?: string;
 }
-
 const SubnetMapping = Schema.Struct({
   SubnetId: Schema.Union([
     Schema.Union([
@@ -152,12 +146,10 @@ const SubnetMapping = Schema.Struct({
   description: "Specifies a subnet for a load balancer.",
   identifier: "SubnetMapping",
 });
-
 interface LoadBalancerAttribute_1 {
   readonly Value?: string;
   readonly Key?: string;
 }
-
 const LoadBalancerAttribute_1 = Schema.Struct({
   Value: Schema.optionalKey(
     Schema.String.annotate({ description: "The value of the attribute." }),
@@ -173,7 +165,6 @@ const LoadBalancerAttribute_1 = Schema.Struct({
     "Specifies an attribute for an Application Load Balancer, a Network Load Balancer, or a Gateway Load Balancer.",
   identifier: "LoadBalancerAttribute_1",
 });
-
 interface SubnetMapping_1 {
   readonly SubnetId: string;
   readonly AllocationId?: string;
@@ -181,7 +172,6 @@ interface SubnetMapping_1 {
   readonly IPv6Address?: string;
   readonly SourceNatIpv6Prefix?: string;
 }
-
 const SubnetMapping_1 = Schema.Struct({
   SubnetId: Schema.String.annotate({ description: "The ID of the subnet." }),
   AllocationId: Schema.optionalKey(
@@ -211,7 +201,6 @@ const SubnetMapping_1 = Schema.Struct({
   description: "Specifies a subnet for a load balancer.",
   identifier: "SubnetMapping_1",
 });
-
 export interface AWSLoadBalancerProps {
   readonly IpAddressType?: string;
   readonly EnablePrefixForIpv6SourceNat?: string;
@@ -242,7 +231,6 @@ export interface AWSLoadBalancerProps {
   readonly EnforceSecurityGroupInboundRulesOnPrivateLinkTraffic?: string;
   readonly Ipv4IpamPoolId?: string;
 }
-
 export const AWSLoadBalancerResourceSchema =
   ResourceSchemaAnnotationSchema.make({
     provider: "aws",
@@ -256,7 +244,6 @@ export const AWSLoadBalancerResourceSchema =
     },
     primaryIdentifier: ["/properties/LoadBalancerArn"],
   });
-
 export const AWSLoadBalancerPropsSchema = annotateResourceSchema(
   Schema.Struct({
     IpAddressType: Schema.optionalKey(
@@ -403,7 +390,6 @@ export const AWSLoadBalancerPropsSchema = annotateResourceSchema(
   }),
   AWSLoadBalancerResourceSchema,
 );
-
 export interface AWSLoadBalancerOutputs {
   readonly LoadBalancerName?: string;
   readonly LoadBalancerFullName?: string;
@@ -411,7 +397,6 @@ export interface AWSLoadBalancerOutputs {
   readonly LoadBalancerArn?: string;
   readonly DNSName?: string;
 }
-
 export const AWSLoadBalancerOutputsSchema = Schema.Struct({
   LoadBalancerName: Schema.optionalKey(
     Schema.String.annotate({ description: "" }),
@@ -427,7 +412,6 @@ export const AWSLoadBalancerOutputsSchema = Schema.Struct({
   ),
   DNSName: Schema.optionalKey(Schema.String.annotate({ description: "" })),
 });
-
 export interface AWSLoadBalancerRequest {
   readonly IpAddressType?: string;
   readonly EnablePrefixForIpv6SourceNat?: string;
@@ -444,7 +428,6 @@ export interface AWSLoadBalancerRequest {
   readonly EnforceSecurityGroupInboundRulesOnPrivateLinkTraffic?: string;
   readonly Ipv4IpamPoolId?: string;
 }
-
 export const AWSLoadBalancerRequestSchema = Schema.Struct({
   IpAddressType: Schema.optionalKey(
     Schema.String.annotate({
@@ -533,20 +516,17 @@ export const AWSLoadBalancerRequestSchema = Schema.Struct({
     Schema.String.annotate({ description: "The ID of the IPv4 IPAM pool." }),
   ),
 });
-
 /**
  * The AWSLoadBalancerRelationshipIssues array lists inputs that can use several outputs
  * from one source type. Each input retains its provider value until a reviewed
  * mapping chooses an output.
  */
 export const AWSLoadBalancerRelationshipIssues = [];
-
 export const AWSLoadBalancerResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("elasticloadbalancingv2"),
   resource: Schema.Literal("loadbalancer"),
 });
-
 /**
  * The AWSLoadBalancerResource class retains its owning stack across declarations.
  * Applied output properties are ordinary values maintained by the lifecycle.
@@ -572,7 +552,6 @@ export class AWSLoadBalancerResource<
       },
     });
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -589,7 +568,6 @@ export class AWSLoadBalancerResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -606,7 +584,6 @@ export class AWSLoadBalancerResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -623,7 +600,6 @@ export class AWSLoadBalancerResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -638,7 +614,6 @@ export class AWSLoadBalancerResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -653,8 +628,20 @@ export class AWSLoadBalancerResource<
       );
     return value;
   }
+  /**
+   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
+   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   */
+  output<Name extends keyof typeof AWSLoadBalancerOutputsSchema.fields>(
+    name: Name,
+  ) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSLoadBalancerOutputsSchema.fields[name]),
+    );
+  }
 }
-
 /**
  * Callers must validate properties before constructing the declaration.
  * Compatible resources can depend on it before apply supplies provider values.
@@ -667,10 +654,8 @@ export function createAWSLoadBalancerDeclaration<Props>(
 ): AWSLoadBalancerResource<Props> {
   const resource: AWSLoadBalancerResource<Props> =
     new AWSLoadBalancerResource<Props>(key, props, binding);
-
   return resource;
 }
-
 /**
  * The AWSLoadBalancer resource factory registers a validated declaration in the
  * stack graph. Its outputs become available after apply saves the resource.
@@ -680,27 +665,21 @@ export const AWSLoadBalancer = Effect.fn("AWSLoadBalancer")(function* (input: {
   props: AWSLoadBalancerProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-
   const key: ResourceKey = { logicalId: input.logicalId };
-
   const declaration = yield* graph.resource(key);
-
   const props = yield* Schema.decodeEffect(AWSLoadBalancerPropsSchema)(
     input.props,
   );
-
   yield* declaration.registerEntity(AWSLoadBalancerResourceTypeSchema, {
     propsSchema: AWSLoadBalancerPropsSchema,
     requestSchema: AWSLoadBalancerRequestSchema,
     outputsSchema: AWSLoadBalancerOutputsSchema,
     props,
   });
-
   const resource: AWSLoadBalancerResource = createAWSLoadBalancerDeclaration(
     key,
     props,
     declaration.outputs,
   );
-
   return resource;
 });

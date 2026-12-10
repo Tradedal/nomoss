@@ -1,28 +1,34 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// Generated from the CloudFormation Registry resource schema. Do not edit.
+// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceOutput,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
+const resourcePattern_1 = Schema.isPattern(
+  new globalThis.RegExp("^(none|whitelist|allExcept|all)$", "u"),
+);
+const resourcePattern_2 = Schema.isPattern(
+  new globalThis.RegExp("^(none|whitelist)$", "u"),
+);
 interface CookiesConfig {
   readonly CookieBehavior: string;
   readonly Cookies?: globalThis.ReadonlyArray<string>;
 }
-
 const CookiesConfig = Schema.Struct({
   CookieBehavior: Schema.String.annotate({
     description:
       "Determines whether any cookies in viewer requests are included in the cache key and in requests that CloudFront sends to the origin. Valid values are:\n  +  ``none`` – No cookies in viewer requests are included in the cache key or in requests that CloudFront sends to the origin. Even when this field is set to ``none``, any cookies that are listed in an ``OriginRequestPolicy``*are* included in origin requests.\n  +  ``whitelist`` – Only the cookies in viewer requests that are listed in the ``CookieNames`` type are included in the cache key and in requests that CloudFront sends to the origin.\n  +  ``allExcept`` – All cookies in viewer requests are included in the cache key and in requests that CloudFront sends to the origin, *except* for those that are listed in the ``CookieNames`` type, which are not included.\n  +  ``all`` – All cookies in viewer requests are included in the cache key and in requests that CloudFront sends to the origin.",
   }).check(
-    Schema.isPattern(
-      new globalThis.RegExp("^(none|whitelist|allExcept|all)$", "u"),
-    ).annotate({
+    resourcePattern_1.annotate({
       expected: "a string matching the RegExp ^(none|whitelist|allExcept|all)$",
     }),
   ),
@@ -36,20 +42,18 @@ const CookiesConfig = Schema.Struct({
     "An object that determines whether any cookies in viewer requests (and if so, which cookies) are included in the cache key and in requests that CloudFront sends to the origin.",
   identifier: "CookiesConfig",
 });
-
 interface HeadersConfig {
   readonly HeaderBehavior: string;
   readonly Headers?: globalThis.ReadonlyArray<string>;
 }
-
 const HeadersConfig = Schema.Struct({
   HeaderBehavior: Schema.String.annotate({
     description:
       "Determines whether any HTTP headers are included in the cache key and in requests that CloudFront sends to the origin. Valid values are:\n  +  ``none`` – No HTTP headers are included in the cache key or in requests that CloudFront sends to the origin. Even when this field is set to ``none``, any headers that are listed in an ``OriginRequestPolicy``*are* included in origin requests.\n  +  ``whitelist`` – Only the HTTP headers that are listed in the ``Headers`` type are included in the cache key and in requests that CloudFront sends to the origin.",
   }).check(
-    Schema.isPattern(new globalThis.RegExp("^(none|whitelist)$", "u")).annotate(
-      { expected: "a string matching the RegExp ^(none|whitelist)$" },
-    ),
+    resourcePattern_2.annotate({
+      expected: "a string matching the RegExp ^(none|whitelist)$",
+    }),
   ),
   Headers: Schema.optionalKey(
     Schema.Array(Schema.String).annotate({
@@ -61,20 +65,16 @@ const HeadersConfig = Schema.Struct({
     "An object that determines whether any HTTP headers (and if so, which headers) are included in the cache key and in requests that CloudFront sends to the origin.",
   identifier: "HeadersConfig",
 });
-
 interface QueryStringsConfig {
   readonly QueryStringBehavior: string;
   readonly QueryStrings?: globalThis.ReadonlyArray<string>;
 }
-
 const QueryStringsConfig = Schema.Struct({
   QueryStringBehavior: Schema.String.annotate({
     description:
       "Determines whether any URL query strings in viewer requests are included in the cache key and in requests that CloudFront sends to the origin. Valid values are:\n  +  ``none`` – No query strings in viewer requests are included in the cache key or in requests that CloudFront sends to the origin. Even when this field is set to ``none``, any query strings that are listed in an ``OriginRequestPolicy``*are* included in origin requests.\n  +  ``whitelist`` – Only the query strings in viewer requests that are listed in the ``QueryStringNames`` type are included in the cache key and in requests that CloudFront sends to the origin.\n  +  ``allExcept`` – All query strings in viewer requests are included in the cache key and in requests that CloudFront sends to the origin, *except* those that are listed in the ``QueryStringNames`` type, which are not included.\n  +  ``all`` – All query strings in viewer requests are included in the cache key and in requests that CloudFront sends to the origin.",
   }).check(
-    Schema.isPattern(
-      new globalThis.RegExp("^(none|whitelist|allExcept|all)$", "u"),
-    ).annotate({
+    resourcePattern_1.annotate({
       expected: "a string matching the RegExp ^(none|whitelist|allExcept|all)$",
     }),
   ),
@@ -88,7 +88,6 @@ const QueryStringsConfig = Schema.Struct({
     "An object that determines whether any URL query strings in viewer requests (and if so, which query strings) are included in the cache key and in requests that CloudFront sends to the origin.",
   identifier: "QueryStringsConfig",
 });
-
 interface ParametersInCacheKeyAndForwardedToOrigin {
   readonly CookiesConfig: CookiesConfig;
   readonly EnableAcceptEncodingBrotli?: boolean;
@@ -96,7 +95,6 @@ interface ParametersInCacheKeyAndForwardedToOrigin {
   readonly HeadersConfig: HeadersConfig;
   readonly QueryStringsConfig: QueryStringsConfig;
 }
-
 const ParametersInCacheKeyAndForwardedToOrigin = Schema.Struct({
   CookiesConfig: CookiesConfig,
   EnableAcceptEncodingBrotli: Schema.optionalKey(
@@ -116,7 +114,6 @@ const ParametersInCacheKeyAndForwardedToOrigin = Schema.Struct({
     "This object determines the values that CloudFront includes in the cache key. These values can include HTTP headers, cookies, and URL query strings. CloudFront uses the cache key to find an object in its cache that it can return to the viewer.\n The headers, cookies, and query strings that are included in the cache key are also included in requests that CloudFront sends to the origin. CloudFront sends a request when it can't find an object in its cache that matches the request's cache key. If you want to send values to the origin but *not* include them in the cache key, use ``OriginRequestPolicy``.",
   identifier: "ParametersInCacheKeyAndForwardedToOrigin",
 });
-
 interface CachePolicyConfig {
   readonly Comment?: string;
   readonly DefaultTTL: number;
@@ -125,7 +122,6 @@ interface CachePolicyConfig {
   readonly Name: string;
   readonly ParametersInCacheKeyAndForwardedToOrigin: ParametersInCacheKeyAndForwardedToOrigin;
 }
-
 const CachePolicyConfig = Schema.Struct({
   Comment: Schema.optionalKey(
     Schema.String.annotate({
@@ -188,17 +184,13 @@ const CachePolicyConfig = Schema.Struct({
     "A cache policy configuration.\n This configuration determines the following:\n  +  The values that CloudFront includes in the cache key. These values can include HTTP headers, cookies, and URL query strings. CloudFront uses the cache key to find an object in its cache that it can return to the viewer.\n  +  The default, minimum, and maximum time to live (TTL) values that you want objects to stay in the CloudFront cache.\n  If your minimum TTL is greater than 0, CloudFront will cache content for at least the duration specified in the cache policy's minimum TTL, even if the ``Cache-Control: no-cache``, ``no-store``, or ``private`` directives are present in the origin headers.\n   \n The headers, cookies, and query strings that are included in the cache key are also included in requests that CloudFront sends to the origin. CloudFront sends a request when it can't find a valid object in its cache that matches the request's cache key. If you want to send values to the origin but *not* include them in the cache key, use ``OriginRequestPolicy``.",
   identifier: "CachePolicyConfig",
 });
-
 interface ResourceInputProperties {
   readonly CachePolicyConfig: CachePolicyConfig;
 }
-
 const ResourceInputProperties = Schema.Struct({
   CachePolicyConfig: CachePolicyConfig,
 });
-
 export type AWSCachePolicyProps = ResourceInputProperties;
-
 export const AWSCachePolicyResourceSchema = ResourceSchemaAnnotationSchema.make(
   {
     provider: "aws",
@@ -209,41 +201,33 @@ export const AWSCachePolicyResourceSchema = ResourceSchemaAnnotationSchema.make(
     primaryIdentifier: ["/properties/Id"],
   },
 );
-
 export const AWSCachePolicyPropsSchema = annotateResourceSchema(
   ResourceInputProperties,
   AWSCachePolicyResourceSchema,
 );
-
 export interface AWSCachePolicyOutputs {
   readonly Id?: string;
   readonly LastModifiedTime?: string;
 }
-
 export const AWSCachePolicyOutputsSchema = Schema.Struct({
   Id: Schema.optionalKey(Schema.String.annotate({ description: "" })),
   LastModifiedTime: Schema.optionalKey(
     Schema.String.annotate({ description: "" }),
   ),
 });
-
 export type AWSCachePolicyRequest = ResourceInputProperties;
-
 export const AWSCachePolicyRequestSchema = ResourceInputProperties;
-
 /**
  * The AWSCachePolicyRelationshipIssues array lists inputs that can use several outputs
  * from one source type. Each input retains its provider value until a reviewed
  * mapping chooses an output.
  */
 export const AWSCachePolicyRelationshipIssues = [];
-
 export const AWSCachePolicyResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("cloudfront"),
   resource: Schema.Literal("cachepolicy"),
 });
-
 /**
  * The AWSCachePolicyResource class retains its owning stack across declarations.
  * Applied output properties are ordinary values maintained by the lifecycle.
@@ -269,7 +253,6 @@ export class AWSCachePolicyResource<
       },
     });
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -284,7 +267,6 @@ export class AWSCachePolicyResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -299,8 +281,20 @@ export class AWSCachePolicyResource<
       );
     return value;
   }
+  /**
+   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
+   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   */
+  output<Name extends keyof typeof AWSCachePolicyOutputsSchema.fields>(
+    name: Name,
+  ) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSCachePolicyOutputsSchema.fields[name]),
+    );
+  }
 }
-
 /**
  * Callers must validate properties before constructing the declaration.
  * Compatible resources can depend on it before apply supplies provider values.
@@ -313,10 +307,8 @@ export function createAWSCachePolicyDeclaration<Props>(
 ): AWSCachePolicyResource<Props> {
   const resource: AWSCachePolicyResource<Props> =
     new AWSCachePolicyResource<Props>(key, props, binding);
-
   return resource;
 }
-
 /**
  * The AWSCachePolicy resource factory registers a validated declaration in the
  * stack graph. Its outputs become available after apply saves the resource.
@@ -326,27 +318,21 @@ export const AWSCachePolicy = Effect.fn("AWSCachePolicy")(function* (input: {
   props: AWSCachePolicyProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-
   const key: ResourceKey = { logicalId: input.logicalId };
-
   const declaration = yield* graph.resource(key);
-
   const props = yield* Schema.decodeEffect(AWSCachePolicyPropsSchema)(
     input.props,
   );
-
   yield* declaration.registerEntity(AWSCachePolicyResourceTypeSchema, {
     propsSchema: AWSCachePolicyPropsSchema,
     requestSchema: AWSCachePolicyRequestSchema,
     outputsSchema: AWSCachePolicyOutputsSchema,
     props,
   });
-
   const resource: AWSCachePolicyResource = createAWSCachePolicyDeclaration(
     key,
     props,
     declaration.outputs,
   );
-
   return resource;
 });

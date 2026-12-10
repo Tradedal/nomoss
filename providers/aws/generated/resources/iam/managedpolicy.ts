@@ -1,33 +1,20 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// Generated from the CloudFormation Registry resource schema. Do not edit.
+// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
+  type ResourceInputJson,
+  ResourceInputJsonSchema,
   type ResourceKey,
+  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
-
-type ResourceInputAlternatives =
-  | {
-      readonly [x: string]: Schema.Json;
-    }
-  | string;
-
-const ResourceInputAlternatives = Schema.Union([
-  Schema.Record(
-    Schema.String,
-    Schema.Json.annotate({ expected: "JSON value" }),
-  ),
-  Schema.String,
-]).annotate({
-  description:
-    "The JSON policy document that you want to use as the content for the new policy.\n You must provide policies in JSON format in IAM. However, for CFN templates formatted in YAML, you can provide the policy in JSON or YAML format. CFN always converts a YAML policy to JSON format before submitting it to IAM.\n The maximum length of the policy document that you can pass in this operation, including whitespace, is listed below. To view the maximum character counts of a managed policy with no whitespaces, see [IAM and character quotas](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_iam-quotas.html#reference_iam-quotas-entity-length).\n To learn more about JSON policy grammar, see [Grammar of the IAM JSON policy language](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_grammar.html) in the *IAM User Guide*. \n The [regex pattern](https://docs.aws.amazon.com/http://wikipedia.org/wiki/regex) used to validate this parameter is a string of characters consisting of the following:\n  +  Any printable ASCII character ranging from the space character (``\\u0020``) through the end of the ASCII character range\n  +  The printable characters in the Basic Latin and Latin-1 Supplement character set (through ``\\u00FF``)\n  +  The special characters tab (``\\u0009``), line feed (``\\u000A``), and carriage return (``\\u000D``)",
-});
-
 export interface AWSManagedPolicyProps {
   readonly Description?: string;
   readonly Groups?: globalThis.ReadonlyArray<
@@ -40,7 +27,11 @@ export interface AWSManagedPolicyProps {
   >;
   readonly ManagedPolicyName?: string;
   readonly Path?: string;
-  readonly PolicyDocument: ResourceInputAlternatives;
+  readonly PolicyDocument:
+    | {
+        readonly [x: string]: ResourceInputJson;
+      }
+    | string;
   readonly Roles?: globalThis.ReadonlyArray<
     | ResourceEntity<{
         readonly provider: "aws";
@@ -58,7 +49,6 @@ export interface AWSManagedPolicyProps {
     | string
   >;
 }
-
 export const AWSManagedPolicyResourceSchema =
   ResourceSchemaAnnotationSchema.make({
     provider: "aws",
@@ -72,7 +62,6 @@ export const AWSManagedPolicyResourceSchema =
     },
     primaryIdentifier: ["/properties/PolicyArn"],
   });
-
 export const AWSManagedPolicyPropsSchema = annotateResourceSchema(
   Schema.Struct({
     Description: Schema.optionalKey(
@@ -127,7 +116,13 @@ export const AWSManagedPolicyPropsSchema = annotateResourceSchema(
           "The path for the policy.\n For more information about paths, see [IAM identifiers](https://docs.aws.amazon.com/IAM/latest/UserGuide/Using_Identifiers.html) in the *IAM User Guide*.\n This parameter is optional. If it is not included, it defaults to a slash (/).\n This parameter allows (through its [regex pattern](https://docs.aws.amazon.com/http://wikipedia.org/wiki/regex)) a string of characters consisting of either a forward slash (/) by itself or a string that must begin and end with forward slashes. In addition, it can contain any ASCII character from the ! (``\\u0021``) through the DEL character (``\\u007F``), including most punctuation characters, digits, and upper and lowercased letters.\n  You cannot use an asterisk (*) in the path name.",
       }),
     ),
-    PolicyDocument: ResourceInputAlternatives,
+    PolicyDocument: Schema.Union([
+      Schema.Record(Schema.String, ResourceInputJsonSchema),
+      Schema.String,
+    ]).annotate({
+      description:
+        "The JSON policy document that you want to use as the content for the new policy.\n You must provide policies in JSON format in IAM. However, for CFN templates formatted in YAML, you can provide the policy in JSON or YAML format. CFN always converts a YAML policy to JSON format before submitting it to IAM.\n The maximum length of the policy document that you can pass in this operation, including whitespace, is listed below. To view the maximum character counts of a managed policy with no whitespaces, see [IAM and character quotas](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_iam-quotas.html#reference_iam-quotas-entity-length).\n To learn more about JSON policy grammar, see [Grammar of the IAM JSON policy language](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_grammar.html) in the *IAM User Guide*. \n The [regex pattern](https://docs.aws.amazon.com/http://wikipedia.org/wiki/regex) used to validate this parameter is a string of characters consisting of the following:\n  +  Any printable ASCII character ranging from the space character (``\\u0020``) through the end of the ASCII character range\n  +  The printable characters in the Basic Latin and Latin-1 Supplement character set (through ``\\u00FF``)\n  +  The special characters tab (``\\u0009``), line feed (``\\u000A``), and carriage return (``\\u000D``)",
+    }),
     Roles: Schema.optionalKey(
       Schema.Array(
         Schema.Union([
@@ -199,7 +194,6 @@ export const AWSManagedPolicyPropsSchema = annotateResourceSchema(
   }),
   AWSManagedPolicyResourceSchema,
 );
-
 export interface AWSManagedPolicyOutputs {
   readonly PolicyArn?: string;
   readonly AttachmentCount?: number;
@@ -210,7 +204,6 @@ export interface AWSManagedPolicyOutputs {
   readonly PolicyId?: string;
   readonly UpdateDate?: string;
 }
-
 export const AWSManagedPolicyOutputsSchema = Schema.Struct({
   PolicyArn: Schema.optionalKey(Schema.String.annotate({ description: "" })),
   AttachmentCount: Schema.optionalKey(
@@ -233,17 +226,19 @@ export const AWSManagedPolicyOutputsSchema = Schema.Struct({
   PolicyId: Schema.optionalKey(Schema.String.annotate({ description: "" })),
   UpdateDate: Schema.optionalKey(Schema.String.annotate({ description: "" })),
 });
-
 export interface AWSManagedPolicyRequest {
   readonly Description?: string;
   readonly Groups?: globalThis.ReadonlyArray<string>;
   readonly ManagedPolicyName?: string;
   readonly Path?: string;
-  readonly PolicyDocument: ResourceInputAlternatives;
+  readonly PolicyDocument:
+    | {
+        readonly [x: string]: Schema.Json;
+      }
+    | string;
   readonly Roles?: globalThis.ReadonlyArray<string>;
   readonly Users?: globalThis.ReadonlyArray<string>;
 }
-
 export const AWSManagedPolicyRequestSchema = Schema.Struct({
   Description: Schema.optionalKey(
     Schema.String.annotate({
@@ -273,7 +268,16 @@ export const AWSManagedPolicyRequestSchema = Schema.Struct({
         "The path for the policy.\n For more information about paths, see [IAM identifiers](https://docs.aws.amazon.com/IAM/latest/UserGuide/Using_Identifiers.html) in the *IAM User Guide*.\n This parameter is optional. If it is not included, it defaults to a slash (/).\n This parameter allows (through its [regex pattern](https://docs.aws.amazon.com/http://wikipedia.org/wiki/regex)) a string of characters consisting of either a forward slash (/) by itself or a string that must begin and end with forward slashes. In addition, it can contain any ASCII character from the ! (``\\u0021``) through the DEL character (``\\u007F``), including most punctuation characters, digits, and upper and lowercased letters.\n  You cannot use an asterisk (*) in the path name.",
     }),
   ),
-  PolicyDocument: ResourceInputAlternatives,
+  PolicyDocument: Schema.Union([
+    Schema.Record(
+      Schema.String,
+      Schema.Json.annotate({ expected: "JSON value" }),
+    ),
+    Schema.String,
+  ]).annotate({
+    description:
+      "The JSON policy document that you want to use as the content for the new policy.\n You must provide policies in JSON format in IAM. However, for CFN templates formatted in YAML, you can provide the policy in JSON or YAML format. CFN always converts a YAML policy to JSON format before submitting it to IAM.\n The maximum length of the policy document that you can pass in this operation, including whitespace, is listed below. To view the maximum character counts of a managed policy with no whitespaces, see [IAM and character quotas](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_iam-quotas.html#reference_iam-quotas-entity-length).\n To learn more about JSON policy grammar, see [Grammar of the IAM JSON policy language](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_grammar.html) in the *IAM User Guide*. \n The [regex pattern](https://docs.aws.amazon.com/http://wikipedia.org/wiki/regex) used to validate this parameter is a string of characters consisting of the following:\n  +  Any printable ASCII character ranging from the space character (``\\u0020``) through the end of the ASCII character range\n  +  The printable characters in the Basic Latin and Latin-1 Supplement character set (through ``\\u00FF``)\n  +  The special characters tab (``\\u0009``), line feed (``\\u000A``), and carriage return (``\\u000D``)",
+  }),
   Roles: Schema.optionalKey(
     Schema.Array(Schema.String)
       .annotate({
@@ -295,20 +299,17 @@ export const AWSManagedPolicyRequestSchema = Schema.Struct({
       ),
   ),
 });
-
 /**
  * The AWSManagedPolicyRelationshipIssues array lists inputs that can use several outputs
  * from one source type. Each input retains its provider value until a reviewed
  * mapping chooses an output.
  */
 export const AWSManagedPolicyRelationshipIssues = [];
-
 export const AWSManagedPolicyResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("iam"),
   resource: Schema.Literal("managedpolicy"),
 });
-
 /**
  * The AWSManagedPolicyResource class retains its owning stack across declarations.
  * Applied output properties are ordinary values maintained by the lifecycle.
@@ -334,7 +335,6 @@ export class AWSManagedPolicyResource<
       },
     });
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -349,7 +349,6 @@ export class AWSManagedPolicyResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -366,7 +365,6 @@ export class AWSManagedPolicyResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -381,7 +379,6 @@ export class AWSManagedPolicyResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -398,7 +395,6 @@ export class AWSManagedPolicyResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -413,7 +409,6 @@ export class AWSManagedPolicyResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -430,7 +425,6 @@ export class AWSManagedPolicyResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -445,7 +439,6 @@ export class AWSManagedPolicyResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -460,8 +453,20 @@ export class AWSManagedPolicyResource<
       );
     return value;
   }
+  /**
+   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
+   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   */
+  output<Name extends keyof typeof AWSManagedPolicyOutputsSchema.fields>(
+    name: Name,
+  ) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSManagedPolicyOutputsSchema.fields[name]),
+    );
+  }
 }
-
 /**
  * Callers must validate properties before constructing the declaration.
  * Compatible resources can depend on it before apply supplies provider values.
@@ -474,10 +479,8 @@ export function createAWSManagedPolicyDeclaration<Props>(
 ): AWSManagedPolicyResource<Props> {
   const resource: AWSManagedPolicyResource<Props> =
     new AWSManagedPolicyResource<Props>(key, props, binding);
-
   return resource;
 }
-
 /**
  * The AWSManagedPolicy resource factory registers a validated declaration in the
  * stack graph. Its outputs become available after apply saves the resource.
@@ -485,25 +488,19 @@ export function createAWSManagedPolicyDeclaration<Props>(
 export const AWSManagedPolicy = Effect.fn("AWSManagedPolicy")(
   function* (input: { logicalId: string; props: AWSManagedPolicyProps }) {
     const graph = yield* ResourceGraphBuilder;
-
     const key: ResourceKey = { logicalId: input.logicalId };
-
     const declaration = yield* graph.resource(key);
-
     const props = yield* Schema.decodeEffect(AWSManagedPolicyPropsSchema)(
       input.props,
     );
-
     yield* declaration.registerEntity(AWSManagedPolicyResourceTypeSchema, {
       propsSchema: AWSManagedPolicyPropsSchema,
       requestSchema: AWSManagedPolicyRequestSchema,
       outputsSchema: AWSManagedPolicyOutputsSchema,
       props,
     });
-
     const resource: AWSManagedPolicyResource =
       createAWSManagedPolicyDeclaration(key, props, declaration.outputs);
-
     return resource;
   },
 );

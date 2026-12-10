@@ -1,16 +1,28 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// Generated from the CloudFormation Registry resource schema. Do not edit.
+// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
+const resourcePattern_1 = Schema.isPattern(
+  new globalThis.RegExp("^$|^[a-zA-Z]{1}(?:-?[a-zA-Z0-9]){0,62}$", "u"),
+);
+const resourcePattern_2 = Schema.isPattern(
+  new globalThis.RegExp("^[a-zA-Z]{1}(?:-?[a-zA-Z0-9]){0,62}$", "u"),
+);
+const resourcePattern_3 = Schema.isPattern(
+  new globalThis.RegExp("^[a-zA-Z]{1}[a-zA-Z0-9_]*$", "u"),
+);
 interface DBClusterRole {
   readonly FeatureName?: string;
   readonly RoleArn:
@@ -21,7 +33,6 @@ interface DBClusterRole {
       }>
     | string;
 }
-
 const DBClusterRole = Schema.Struct({
   FeatureName: Schema.optionalKey(
     Schema.String.annotate({
@@ -58,9 +69,7 @@ const DBClusterRole = Schema.Struct({
     "Describes an AWS Identity and Access Management (IAM) role that is associated with a DB cluster.",
   identifier: "DBClusterRole",
 });
-
 type ResourceInputItems = globalThis.ReadonlyArray<string>;
-
 const ResourceInputItems = Schema.Array(Schema.String)
   .annotate({
     description:
@@ -69,9 +78,7 @@ const ResourceInputItems = Schema.Array(Schema.String)
   .check(
     Schema.isUnique().annotate({ expected: "an array with unique items" }),
   );
-
 type ResourceInputItems_1 = globalThis.ReadonlyArray<string>;
-
 const ResourceInputItems_1 = Schema.Array(Schema.String)
   .annotate({
     description:
@@ -80,7 +87,6 @@ const ResourceInputItems_1 = Schema.Array(Schema.String)
   .check(
     Schema.isUnique().annotate({ expected: "an array with unique items" }),
   );
-
 interface MasterUserSecret {
   readonly SecretArn?: string;
   readonly KmsKeyId?:
@@ -91,7 +97,6 @@ interface MasterUserSecret {
       }>
     | string;
 }
-
 const MasterUserSecret = Schema.Struct({
   SecretArn: Schema.optionalKey(
     Schema.String.annotate({
@@ -130,13 +135,11 @@ const MasterUserSecret = Schema.Struct({
     "The ``MasterUserSecret`` return value specifies the secret managed by RDS in AWS Secrets Manager for the master user password.\n For more information, see [Password management with Secrets Manager](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-secrets-manager.html) in the *Amazon RDS User Guide* and [Password management with Secrets Manager](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/rds-secrets-manager.html) in the *Amazon Aurora User Guide.*",
   identifier: "MasterUserSecret",
 });
-
 interface ServerlessV2ScalingConfiguration {
   readonly MinCapacity?: number;
   readonly MaxCapacity?: number;
   readonly SecondsUntilAutoPause?: number;
 }
-
 const ServerlessV2ScalingConfiguration = Schema.Struct({
   MinCapacity: Schema.optionalKey(
     Schema.Number.annotate({
@@ -161,7 +164,6 @@ const ServerlessV2ScalingConfiguration = Schema.Struct({
     "The ``ServerlessV2ScalingConfiguration`` property type specifies the scaling configuration of an Aurora Serverless V2 DB cluster. For more information, see [Using Amazon Aurora Serverless v2](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.html) in the *Amazon Aurora User Guide*.\n If you have an Aurora cluster, you must set this attribute before you add a DB instance that uses the ``db.serverless`` DB instance class. For more information, see [Clusters that use Aurora Serverless v2 must have a capacity range specified](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.requirements.html#aurora-serverless-v2.requirements.capacity-range) in the *Amazon Aurora User Guide*.\n This property is only supported for Aurora Serverless v2. For Aurora Serverless v1, use the ``ScalingConfiguration`` property.\n Valid for: Aurora Serverless v2 DB clusters",
   identifier: "ServerlessV2ScalingConfiguration",
 });
-
 interface ScalingConfiguration {
   readonly AutoPause?: boolean;
   readonly MaxCapacity?: number;
@@ -170,7 +172,6 @@ interface ScalingConfiguration {
   readonly SecondsUntilAutoPause?: number;
   readonly TimeoutAction?: string;
 }
-
 const ScalingConfiguration = Schema.Struct({
   AutoPause: Schema.optionalKey(
     Schema.Boolean.annotate({
@@ -213,12 +214,10 @@ const ScalingConfiguration = Schema.Struct({
     "The ``ScalingConfiguration`` property type specifies the scaling configuration of an Aurora Serverless v1 DB cluster. \n For more information, see [Using Amazon Aurora Serverless](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless.html) in the *Amazon Aurora User Guide*.\n This property is only supported for Aurora Serverless v1. For Aurora Serverless v2, Use the ``ServerlessV2ScalingConfiguration`` property.\n Valid for: Aurora Serverless v1 DB clusters only",
   identifier: "ScalingConfiguration",
 });
-
 interface Tag {
   readonly Key: string;
   readonly Value?: string;
 }
-
 const Tag = Schema.Struct({
   Key: Schema.String.annotate({
     description:
@@ -255,9 +254,7 @@ const Tag = Schema.Struct({
     "Metadata assigned to an Amazon RDS resource consisting of a key-value pair.\n For more information, see [Tagging Amazon RDS resources](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_Tagging.html) in the *Amazon RDS User Guide* or [Tagging Amazon Aurora and Amazon RDS resources](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/USER_Tagging.html) in the *Amazon Aurora User Guide*.",
   identifier: "Tag",
 });
-
 type ResourceInputItems_2 = globalThis.ReadonlyArray<Tag>;
-
 const ResourceInputItems_2 = Schema.Array(Tag)
   .annotate({
     description:
@@ -271,12 +268,10 @@ const ResourceInputItems_2 = Schema.Array(Tag)
   .check(
     Schema.isUnique().annotate({ expected: "an array with unique items" }),
   );
-
 interface Endpoint {
   readonly Address?: string;
   readonly Port?: string;
 }
-
 const Endpoint = Schema.Struct({
   Address: Schema.optionalKey(
     Schema.String.annotate({
@@ -295,11 +290,9 @@ const Endpoint = Schema.Struct({
     "The ``Endpoint`` return value specifies the connection endpoint for the primary instance of the DB cluster.",
   identifier: "Endpoint",
 });
-
 interface ReadEndpoint {
   readonly Address?: string;
 }
-
 const ReadEndpoint = Schema.Struct({
   Address: Schema.optionalKey(
     Schema.String.annotate({
@@ -311,12 +304,10 @@ const ReadEndpoint = Schema.Struct({
     "The ``ReadEndpoint`` return value specifies the reader endpoint for the DB cluster.\n The reader endpoint for a DB cluster load-balances connections across the Aurora Replicas that are available in a DB cluster. As clients request new connections to the reader endpoint, Aurora distributes the connection requests among the Aurora Replicas in the DB cluster. This functionality can help balance your read workload across multiple Aurora Replicas in your DB cluster.\n If a failover occurs, and the Aurora Replica that you are connected to is promoted to be the primary instance, your connection is dropped. To continue sending your read workload to other Aurora Replicas in the cluster, you can then reconnect to the reader endpoint.\n For more information about Aurora endpoints, see [Amazon Aurora connection management](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.Endpoints.html) in the *Amazon Aurora User Guide*.",
   identifier: "ReadEndpoint",
 });
-
 interface DBClusterRole_1 {
   readonly FeatureName?: string;
   readonly RoleArn: string;
 }
-
 const DBClusterRole_1 = Schema.Struct({
   FeatureName: Schema.optionalKey(
     Schema.String.annotate({
@@ -333,12 +324,10 @@ const DBClusterRole_1 = Schema.Struct({
     "Describes an AWS Identity and Access Management (IAM) role that is associated with a DB cluster.",
   identifier: "DBClusterRole_1",
 });
-
 interface MasterUserSecret_1 {
   readonly SecretArn?: string;
   readonly KmsKeyId?: string;
 }
-
 const MasterUserSecret_1 = Schema.Struct({
   SecretArn: Schema.optionalKey(
     Schema.String.annotate({
@@ -357,7 +346,6 @@ const MasterUserSecret_1 = Schema.Struct({
     "The ``MasterUserSecret`` return value specifies the secret managed by RDS in AWS Secrets Manager for the master user password.\n For more information, see [Password management with Secrets Manager](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-secrets-manager.html) in the *Amazon RDS User Guide* and [Password management with Secrets Manager](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/rds-secrets-manager.html) in the *Amazon Aurora User Guide.*",
   identifier: "MasterUserSecret_1",
 });
-
 export interface AWSDBClusterProps {
   readonly AllocatedStorage?: number;
   readonly AssociatedRoles?: globalThis.ReadonlyArray<DBClusterRole>;
@@ -446,7 +434,6 @@ export interface AWSDBClusterProps {
     | string
   >;
 }
-
 export const AWSDBClusterResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
   service: "rds",
@@ -477,7 +464,6 @@ export const AWSDBClusterResourceSchema = ResourceSchemaAnnotationSchema.make({
   },
   primaryIdentifier: ["/properties/DBClusterIdentifier"],
 });
-
 export const AWSDBClusterPropsSchema = annotateResourceSchema(
   Schema.Struct({
     AllocatedStorage: Schema.optionalKey(
@@ -603,12 +589,7 @@ export const AWSDBClusterPropsSchema = annotateResourceSchema(
             }),
           )
           .check(
-            Schema.isPattern(
-              new globalThis.RegExp(
-                "^$|^[a-zA-Z]{1}(?:-?[a-zA-Z0-9]){0,62}$",
-                "u",
-              ),
-            ).annotate({
+            resourcePattern_1.annotate({
               expected:
                 "a string matching the RegExp ^$|^[a-zA-Z]{1}(?:-?[a-zA-Z0-9]){0,62}$",
             }),
@@ -631,9 +612,7 @@ export const AWSDBClusterPropsSchema = annotateResourceSchema(
           }),
         )
         .check(
-          Schema.isPattern(
-            new globalThis.RegExp("^[a-zA-Z]{1}(?:-?[a-zA-Z0-9]){0,62}$", "u"),
-          ).annotate({
+          resourcePattern_2.annotate({
             expected:
               "a string matching the RegExp ^[a-zA-Z]{1}(?:-?[a-zA-Z0-9]){0,62}$",
           }),
@@ -799,9 +778,7 @@ export const AWSDBClusterPropsSchema = annotateResourceSchema(
           }),
         )
         .check(
-          Schema.isPattern(
-            new globalThis.RegExp("^[a-zA-Z]{1}[a-zA-Z0-9_]*$", "u"),
-          ).annotate({
+          resourcePattern_3.annotate({
             expected: "a string matching the RegExp ^[a-zA-Z]{1}[a-zA-Z0-9_]*$",
           }),
         ),
@@ -975,7 +952,6 @@ export const AWSDBClusterPropsSchema = annotateResourceSchema(
   }),
   AWSDBClusterResourceSchema,
 );
-
 export interface AWSDBClusterOutputs {
   readonly DBClusterArn?: string;
   readonly DBClusterResourceId?: string;
@@ -985,7 +961,6 @@ export interface AWSDBClusterOutputs {
   readonly StorageThroughput?: number;
   readonly DBClusterIdentifier?: string;
 }
-
 export const AWSDBClusterOutputsSchema = Schema.Struct({
   DBClusterArn: Schema.optionalKey(Schema.String.annotate({ description: "" })),
   DBClusterResourceId: Schema.optionalKey(
@@ -1017,16 +992,13 @@ export const AWSDBClusterOutputsSchema = Schema.Struct({
         }),
       )
       .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[a-zA-Z]{1}(?:-?[a-zA-Z0-9]){0,62}$", "u"),
-        ).annotate({
+        resourcePattern_2.annotate({
           expected:
             "a string matching the RegExp ^[a-zA-Z]{1}(?:-?[a-zA-Z0-9]){0,62}$",
         }),
       ),
   ),
 });
-
 export interface AWSDBClusterRequest {
   readonly AllocatedStorage?: number;
   readonly AssociatedRoles?: globalThis.ReadonlyArray<DBClusterRole_1>;
@@ -1090,7 +1062,6 @@ export interface AWSDBClusterRequest {
   readonly UseLatestRestorableTime?: boolean;
   readonly VpcSecurityGroupIds?: globalThis.ReadonlyArray<string>;
 }
-
 export const AWSDBClusterRequestSchema = Schema.Struct({
   AllocatedStorage: Schema.optionalKey(
     Schema.Number.annotate({
@@ -1194,9 +1165,7 @@ export const AWSDBClusterRequestSchema = Schema.Struct({
         }),
       )
       .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^$|^[a-zA-Z]{1}(?:-?[a-zA-Z0-9]){0,62}$", "u"),
-        ).annotate({
+        resourcePattern_1.annotate({
           expected:
             "a string matching the RegExp ^$|^[a-zA-Z]{1}(?:-?[a-zA-Z0-9]){0,62}$",
         }),
@@ -1218,9 +1187,7 @@ export const AWSDBClusterRequestSchema = Schema.Struct({
         }),
       )
       .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[a-zA-Z]{1}(?:-?[a-zA-Z0-9]){0,62}$", "u"),
-        ).annotate({
+        resourcePattern_2.annotate({
           expected:
             "a string matching the RegExp ^[a-zA-Z]{1}(?:-?[a-zA-Z0-9]){0,62}$",
         }),
@@ -1346,9 +1313,7 @@ export const AWSDBClusterRequestSchema = Schema.Struct({
         }),
       )
       .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[a-zA-Z]{1}[a-zA-Z0-9_]*$", "u"),
-        ).annotate({
+        resourcePattern_3.annotate({
           expected: "a string matching the RegExp ^[a-zA-Z]{1}[a-zA-Z0-9_]*$",
         }),
       ),
@@ -1496,7 +1461,6 @@ export const AWSDBClusterRequestSchema = Schema.Struct({
       ),
   ),
 });
-
 /**
  * The AWSDBClusterRelationshipIssues array lists inputs that can use several outputs
  * from one source type. Each input retains its provider value until a reviewed
@@ -1511,13 +1475,11 @@ export const AWSDBClusterRelationshipIssues = [
       "Choose one of the permitted source properties before using a resource reference",
   },
 ];
-
 export const AWSDBClusterResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("rds"),
   resource: Schema.Literal("dbcluster"),
 });
-
 /**
  * The AWSDBClusterResource class retains its owning stack across declarations.
  * Applied output properties are ordinary values maintained by the lifecycle.
@@ -1543,7 +1505,6 @@ export class AWSDBClusterResource<
       },
     });
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -1558,7 +1519,6 @@ export class AWSDBClusterResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -1575,7 +1535,6 @@ export class AWSDBClusterResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -1590,7 +1549,6 @@ export class AWSDBClusterResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -1605,7 +1563,6 @@ export class AWSDBClusterResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -1622,7 +1579,6 @@ export class AWSDBClusterResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -1637,7 +1593,6 @@ export class AWSDBClusterResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -1654,8 +1609,20 @@ export class AWSDBClusterResource<
       );
     return value;
   }
+  /**
+   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
+   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   */
+  output<Name extends keyof typeof AWSDBClusterOutputsSchema.fields>(
+    name: Name,
+  ) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSDBClusterOutputsSchema.fields[name]),
+    );
+  }
 }
-
 /**
  * Callers must validate properties before constructing the declaration.
  * Compatible resources can depend on it before apply supplies provider values.
@@ -1671,10 +1638,8 @@ export function createAWSDBClusterDeclaration<Props>(
     props,
     binding,
   );
-
   return resource;
 }
-
 /**
  * The AWSDBCluster resource factory registers a validated declaration in the
  * stack graph. Its outputs become available after apply saves the resource.
@@ -1684,27 +1649,21 @@ export const AWSDBCluster = Effect.fn("AWSDBCluster")(function* (input: {
   props: AWSDBClusterProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-
   const key: ResourceKey = { logicalId: input.logicalId };
-
   const declaration = yield* graph.resource(key);
-
   const props = yield* Schema.decodeEffect(AWSDBClusterPropsSchema)(
     input.props,
   );
-
   yield* declaration.registerEntity(AWSDBClusterResourceTypeSchema, {
     propsSchema: AWSDBClusterPropsSchema,
     requestSchema: AWSDBClusterRequestSchema,
     outputsSchema: AWSDBClusterOutputsSchema,
     props,
   });
-
   const resource: AWSDBClusterResource = createAWSDBClusterDeclaration(
     key,
     props,
     declaration.outputs,
   );
-
   return resource;
 });

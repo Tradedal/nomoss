@@ -1,11 +1,16 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// Generated from the CloudFormation Registry resource schema. Do not edit.
+// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
+  type ResourceInputJson,
+  ResourceInputJsonSchema,
   type ResourceKey,
+  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -15,7 +20,6 @@ interface OnDemandThroughput {
   readonly MaxReadRequestUnits?: number;
   readonly MaxWriteRequestUnits?: number;
 }
-
 const OnDemandThroughput = Schema.Struct({
   MaxReadRequestUnits: Schema.optionalKey(
     Schema.Number.annotate({
@@ -46,9 +50,7 @@ const OnDemandThroughput = Schema.Struct({
     "Sets the maximum number of read and write units for the specified on-demand table. If you use this property, you must specify ``MaxReadRequestUnits``, ``MaxWriteRequestUnits``, or both.",
   identifier: "OnDemandThroughput",
 });
-
 type ResourceInputAlternatives = string | string | string;
-
 const ResourceInputAlternatives = Schema.Union([
   Schema.String.annotate({
     description:
@@ -63,7 +65,6 @@ const ResourceInputAlternatives = Schema.Union([
       "The KMS key that should be used for the KMS encryption. To specify a key, use its key ID, Amazon Resource Name (ARN), alias name, or alias ARN. Note that you should only provide this parameter if the key is different from the default DynamoDB key ``alias/aws/dynamodb``.",
   }),
 ]);
-
 interface SSESpecification {
   readonly SSEEnabled: boolean;
   readonly SSEType?: string;
@@ -75,7 +76,6 @@ interface SSESpecification {
       }>
     | ResourceInputAlternatives;
 }
-
 const SSESpecification = Schema.Struct({
   SSEEnabled: Schema.Boolean.annotate({
     description:
@@ -114,9 +114,7 @@ const SSESpecification = Schema.Struct({
   description: "Represents the settings used to enable server-side encryption.",
   identifier: "SSESpecification",
 });
-
 type ResourceInputAlternatives_1 = "MICROSECOND" | "MILLISECOND";
-
 const ResourceInputAlternatives_1 = Schema.Literals([
   "MICROSECOND",
   "MILLISECOND",
@@ -124,7 +122,6 @@ const ResourceInputAlternatives_1 = Schema.Literals([
   description:
     "The precision for the time and date that the stream was created.",
 });
-
 interface KinesisStreamSpecification {
   readonly ApproximateCreationDateTimePrecision?: ResourceInputAlternatives_1;
   readonly StreamArn:
@@ -135,7 +132,6 @@ interface KinesisStreamSpecification {
       }>
     | string;
 }
-
 const KinesisStreamSpecification = Schema.Struct({
   ApproximateCreationDateTimePrecision: Schema.optionalKey(
     ResourceInputAlternatives_1,
@@ -169,17 +165,15 @@ const KinesisStreamSpecification = Schema.Struct({
     "The Kinesis Data Streams configuration for the specified table.",
   identifier: "KinesisStreamSpecification",
 });
-
 interface ResourcePolicy {
   readonly PolicyDocument: {
-    readonly [x: string]: Schema.Json;
+    readonly [x: string]: ResourceInputJson;
   };
 }
-
 const ResourcePolicy = Schema.Struct({
   PolicyDocument: Schema.Record(
     Schema.String,
-    Schema.Json.annotate({ expected: "JSON value" }),
+    ResourceInputJsonSchema,
   ).annotate({
     description:
       "A resource-based policy document that contains permissions to add to the specified DDB table, index, or both. In a CFNshort template, you can provide the policy in JSON or YAML format because CFNshort converts YAML to JSON before submitting it to DDB. For more information about resource-based policies, see [Using resource-based policies for](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/access-control-resource-based.html) and [Resource-based policy examples](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/rbac-examples.html).",
@@ -189,12 +183,10 @@ const ResourcePolicy = Schema.Struct({
     "Creates or updates a resource-based policy document that contains the permissions for DDB resources, such as a table, its indexes, and stream. Resource-based policies let you define access permissions by specifying who has access to each resource, and the actions they are allowed to perform on each resource.\n In a CFNshort template, you can provide the policy in JSON or YAML format because CFNshort converts YAML to JSON before submitting it to DDB. For more information about resource-based policies, see [Using resource-based policies for](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/access-control-resource-based.html) and [Resource-based policy examples](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/rbac-examples.html).\n While defining resource-based policies in your CFNshort templates, the following considerations apply:\n  +  The maximum size supported for a resource-based policy document in JSON format is 20 KB. DDB counts whitespaces when calculating the size of a policy against this limit. \n  +  Resource-based policies don't support [drift detection](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-drift.html#). If you update a policy outside of the CFNshort stack template, you'll need to update the CFNshort stack with the changes.\n  +  Resource-based policies don't support out-of-band changes. If you add, update, or delete a policy outside of the CFNshort template, the change won't be overwritten if there are no changes to the policy within the template.\n For example, say that your template contains a resource-based policy, which you later update outside of the template. If you don't make any changes to the policy in the template, the updated policy in DDB won’t be synced with the policy in the template.\n Conversely, say that your template doesn’t contain a resource-based policy, but you add a policy outside of the template. This policy won’t be removed from DDB as long as you don’t add it to the template. When you add a policy to the template and update the stack, the existing policy in DDB will be updated to match the one defined in the template.\n  \n For a full list of all considerations, see [Resource-based policy considerations](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/rbac-considerations.html).",
   identifier: "ResourcePolicy",
 });
-
 interface StreamSpecification {
   readonly StreamViewType: string;
   readonly ResourcePolicy?: ResourcePolicy;
 }
-
 const StreamSpecification = Schema.Struct({
   StreamViewType: Schema.String.annotate({
     description:
@@ -206,12 +198,10 @@ const StreamSpecification = Schema.Struct({
     "Represents the DynamoDB Streams configuration for a table in DynamoDB.",
   identifier: "StreamSpecification",
 });
-
 interface ContributorInsightsSpecification {
   readonly Mode?: "ACCESSED_AND_THROTTLED_KEYS" | "THROTTLED_KEYS";
   readonly Enabled: boolean;
 }
-
 const ContributorInsightsSpecification = Schema.Struct({
   Mode: Schema.optionalKey(
     Schema.Literals(["ACCESSED_AND_THROTTLED_KEYS", "THROTTLED_KEYS"]).annotate(
@@ -230,13 +220,11 @@ const ContributorInsightsSpecification = Schema.Struct({
     "Configures contributor insights settings for a table or one of its indexes.",
   identifier: "ContributorInsightsSpecification",
 });
-
 interface S3BucketSource {
   readonly S3Bucket: string;
   readonly S3KeyPrefix?: string;
   readonly S3BucketOwner?: string;
 }
-
 const S3BucketSource = Schema.Struct({
   S3Bucket: Schema.String.annotate({
     description: "The S3 bucket that is being imported from.",
@@ -257,12 +245,10 @@ const S3BucketSource = Schema.Struct({
   description: "The S3 bucket that is being imported from.",
   identifier: "S3BucketSource",
 });
-
 interface Csv {
   readonly Delimiter?: string;
   readonly HeaderList?: globalThis.ReadonlyArray<string>;
 }
-
 const Csv = Schema.Struct({
   Delimiter: Schema.optionalKey(
     Schema.String.annotate({
@@ -285,11 +271,9 @@ const Csv = Schema.Struct({
     "The options for imported source files in CSV format. The values are Delimiter and HeaderList.",
   identifier: "Csv",
 });
-
 interface InputFormatOptions {
   readonly Csv?: Csv;
 }
-
 const InputFormatOptions = Schema.Struct({
   Csv: Schema.optionalKey(Csv),
 }).annotate({
@@ -297,14 +281,12 @@ const InputFormatOptions = Schema.Struct({
     "The format options for the data that was imported into the target table. There is one value, CsvOption.",
   identifier: "InputFormatOptions",
 });
-
 interface ImportSourceSpecification {
   readonly S3BucketSource: S3BucketSource;
   readonly InputFormat: string;
   readonly InputFormatOptions?: InputFormatOptions;
   readonly InputCompressionType?: string;
 }
-
 const ImportSourceSpecification = Schema.Struct({
   S3BucketSource: S3BucketSource,
   InputFormat: Schema.String.annotate({
@@ -323,7 +305,6 @@ const ImportSourceSpecification = Schema.Struct({
     "Specifies the properties of data being imported from the S3 bucket source to the table.",
   identifier: "ImportSourceSpecification",
 });
-
 type PointInTimeRecoverySpecification =
   | {
       readonly PointInTimeRecoveryEnabled?: boolean;
@@ -333,7 +314,6 @@ type PointInTimeRecoverySpecification =
       readonly PointInTimeRecoveryEnabled: boolean;
       readonly RecoveryPeriodInDays?: number;
     };
-
 const PointInTimeRecoverySpecification = Schema.Union([
   Schema.Struct({
     PointInTimeRecoveryEnabled: Schema.optionalKey(
@@ -394,12 +374,10 @@ const PointInTimeRecoverySpecification = Schema.Union([
     description: "The settings used to enable point in time recovery.",
   }),
 ]).annotate({ identifier: "PointInTimeRecoverySpecification" });
-
 interface ProvisionedThroughput {
   readonly WriteCapacityUnits: number;
   readonly ReadCapacityUnits: number;
 }
-
 const ProvisionedThroughput = Schema.Struct({
   WriteCapacityUnits: Schema.Number.annotate({
     description:
@@ -414,7 +392,6 @@ const ProvisionedThroughput = Schema.Struct({
     "Throughput for the specified table, which consists of values for ``ReadCapacityUnits`` and ``WriteCapacityUnits``. For more information about the contents of a provisioned throughput structure, see [Table ProvisionedThroughput](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_ProvisionedThroughput.html).",
   identifier: "ProvisionedThroughput",
 });
-
 type WarmThroughput =
   | {
       readonly ReadUnitsPerSecond: number;
@@ -424,7 +401,6 @@ type WarmThroughput =
       readonly WriteUnitsPerSecond: number;
       readonly ReadUnitsPerSecond?: number;
     };
-
 const WarmThroughput = Schema.Union([
   Schema.Struct({
     ReadUnitsPerSecond: Schema.Number.annotate({
@@ -481,12 +457,10 @@ const WarmThroughput = Schema.Union([
       "Provides visibility into the number of read and write operations your table or secondary index can instantaneously support. The settings can be modified using the ``UpdateTable`` operation to meet the throughput requirements of an upcoming peak event.",
   }),
 ]).annotate({ identifier: "WarmThroughput" });
-
 interface AttributeDefinition {
   readonly AttributeType: string;
   readonly AttributeName: string;
 }
-
 const AttributeDefinition = Schema.Struct({
   AttributeType: Schema.String.annotate({
     description:
@@ -500,9 +474,7 @@ const AttributeDefinition = Schema.Struct({
     "Represents an attribute for describing the schema for the table and indexes.",
   identifier: "AttributeDefinition",
 });
-
 type ResourceInputItems = globalThis.ReadonlyArray<AttributeDefinition>;
-
 const ResourceInputItems = Schema.Array(AttributeDefinition)
   .annotate({
     description:
@@ -511,12 +483,10 @@ const ResourceInputItems = Schema.Array(AttributeDefinition)
   .check(
     Schema.isUnique().annotate({ expected: "an array with unique items" }),
   );
-
 interface Projection {
   readonly NonKeyAttributes?: globalThis.ReadonlyArray<string>;
   readonly ProjectionType?: string;
 }
-
 const Projection = Schema.Struct({
   NonKeyAttributes: Schema.optionalKey(
     Schema.Array(Schema.String).annotate({
@@ -535,12 +505,10 @@ const Projection = Schema.Struct({
     "Represents attributes that are copied (projected) from the table into an index. These are in addition to the primary key attributes and index key attributes, which are automatically projected.",
   identifier: "Projection",
 });
-
 interface KeySchema {
   readonly KeyType: string;
   readonly AttributeName: string;
 }
-
 const KeySchema = Schema.Struct({
   KeyType: Schema.String.annotate({
     description:
@@ -554,7 +522,6 @@ const KeySchema = Schema.Struct({
     "Represents *a single element* of a key schema. A key schema specifies the attributes that make up the primary key of a table, or the key attributes of an index.\n A ``KeySchemaElement`` represents exactly one attribute of the primary key. For example, a simple primary key would be represented by one ``KeySchemaElement`` (for the partition key). A composite primary key would require one ``KeySchemaElement`` for the partition key, and another ``KeySchemaElement`` for the sort key.\n A ``KeySchemaElement`` must be a scalar, top-level attribute (not a nested attribute). The data type must be one of String, Number, or Binary. The attribute cannot be nested within a List or a Map.",
   identifier: "KeySchema",
 });
-
 interface GlobalSecondaryIndex {
   readonly IndexName: string;
   readonly OnDemandThroughput?: OnDemandThroughput;
@@ -564,7 +531,6 @@ interface GlobalSecondaryIndex {
   readonly KeySchema: globalThis.ReadonlyArray<KeySchema>;
   readonly WarmThroughput?: WarmThroughput;
 }
-
 const GlobalSecondaryIndex = Schema.Struct({
   IndexName: Schema.String.annotate({
     description:
@@ -589,20 +555,34 @@ const GlobalSecondaryIndex = Schema.Struct({
   description: "Represents the properties of a global secondary index.",
   identifier: "GlobalSecondaryIndex",
 });
-
 type ResourceInputItems_1 = globalThis.ReadonlyArray<GlobalSecondaryIndex>;
-
 const ResourceInputItems_1 = Schema.Array(GlobalSecondaryIndex).annotate({
   description:
     "Global secondary indexes to be created on the table. You can create up to 20 global secondary indexes.\n  If you update a table to include a new global secondary index, CFNlong initiates the index creation and then proceeds with the stack update. CFNlong doesn't wait for the index to complete creation because the backfilling phase can take a long time, depending on the size of the table. You can't use the index or update the table until the index's status is ``ACTIVE``. You can track its status by using the DynamoDB [DescribeTable](https://docs.aws.amazon.com/cli/latest/reference/dynamodb/describe-table.html) command.\n If you add or delete an index during an update, we recommend that you don't update any other resources. If your stack fails to update and is rolled back while adding a new index, you must manually delete the index. \n Updates are not supported. The following are exceptions:\n  +  If you update either the contributor insights specification or the provisioned throughput values of global secondary indexes, you can update the table without interruption.\n  +  You can delete or add one global secondary index without interruption. If you do both in the same update (for example, by changing the index's logical ID), the update fails.",
 });
-
+interface ResourcePolicy_1 {
+  readonly PolicyDocument: {
+    readonly [x: string]: ResourceInputJson;
+  };
+}
+const ResourcePolicy_1 = Schema.Struct({
+  PolicyDocument: Schema.Record(
+    Schema.String,
+    ResourceInputJsonSchema,
+  ).annotate({
+    description:
+      "A resource-based policy document that contains permissions to add to the specified DDB table, index, or both. In a CFNshort template, you can provide the policy in JSON or YAML format because CFNshort converts YAML to JSON before submitting it to DDB. For more information about resource-based policies, see [Using resource-based policies for](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/access-control-resource-based.html) and [Resource-based policy examples](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/rbac-examples.html).",
+  }),
+}).annotate({
+  description:
+    "Creates or updates a resource-based policy document that contains the permissions for DDB resources, such as a table, its indexes, and stream. Resource-based policies let you define access permissions by specifying who has access to each resource, and the actions they are allowed to perform on each resource.\n In a CFNshort template, you can provide the policy in JSON or YAML format because CFNshort converts YAML to JSON before submitting it to DDB. For more information about resource-based policies, see [Using resource-based policies for](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/access-control-resource-based.html) and [Resource-based policy examples](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/rbac-examples.html).\n While defining resource-based policies in your CFNshort templates, the following considerations apply:\n  +  The maximum size supported for a resource-based policy document in JSON format is 20 KB. DDB counts whitespaces when calculating the size of a policy against this limit. \n  +  Resource-based policies don't support [drift detection](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-drift.html#). If you update a policy outside of the CFNshort stack template, you'll need to update the CFNshort stack with the changes.\n  +  Resource-based policies don't support out-of-band changes. If you add, update, or delete a policy outside of the CFNshort template, the change won't be overwritten if there are no changes to the policy within the template.\n For example, say that your template contains a resource-based policy, which you later update outside of the template. If you don't make any changes to the policy in the template, the updated policy in DDB won’t be synced with the policy in the template.\n Conversely, say that your template doesn’t contain a resource-based policy, but you add a policy outside of the template. This policy won’t be removed from DDB as long as you don’t add it to the template. When you add a policy to the template and update the stack, the existing policy in DDB will be updated to match the one defined in the template.\n  \n For a full list of all considerations, see [Resource-based policy considerations](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/rbac-considerations.html).",
+  identifier: "ResourcePolicy_1",
+});
 interface LocalSecondaryIndex {
   readonly IndexName: string;
   readonly Projection: Projection;
   readonly KeySchema: globalThis.ReadonlyArray<KeySchema>;
 }
-
 const LocalSecondaryIndex = Schema.Struct({
   IndexName: Schema.String.annotate({
     description:
@@ -622,41 +602,19 @@ const LocalSecondaryIndex = Schema.Struct({
     "Represents the properties of a local secondary index. A local secondary index can only be created when its parent table is created.",
   identifier: "LocalSecondaryIndex",
 });
-
 type ResourceInputItems_2 = globalThis.ReadonlyArray<LocalSecondaryIndex>;
-
 const ResourceInputItems_2 = Schema.Array(LocalSecondaryIndex).annotate({
   description:
     "Local secondary indexes to be created on the table. You can create up to 5 local secondary indexes. Each index is scoped to a given hash key value. The size of each hash key can be up to 10 gigabytes.",
 });
-
-type ResourceInputAlternatives_2 =
-  | globalThis.ReadonlyArray<KeySchema>
-  | {
-      readonly [x: string]: Schema.Json;
-    };
-
-const ResourceInputAlternatives_2 = Schema.Union(
-  [
-    Schema.Array(KeySchema).check(
-      Schema.isUnique().annotate({ expected: "an array with unique items" }),
-    ),
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-  { mode: "oneOf" },
-).annotate({
-  description:
-    "Specifies the attributes that make up the primary key for the table. The attributes in the ``KeySchema`` property must also be defined in the ``AttributeDefinitions`` property.",
-});
-
+type ResourceInputItems_3 = globalThis.ReadonlyArray<KeySchema>;
+const ResourceInputItems_3 = Schema.Array(KeySchema).check(
+  Schema.isUnique().annotate({ expected: "an array with unique items" }),
+);
 interface Tag {
   readonly Value: string;
   readonly Key: string;
 }
-
 const Tag = Schema.Struct({
   Value: Schema.String.annotate({
     description:
@@ -671,19 +629,15 @@ const Tag = Schema.Struct({
     "Describes a tag. A tag is a key-value pair. You can add up to 50 tags to a single DynamoDB table. \n AWS-assigned tag names and values are automatically assigned the ``aws:`` prefix, which the user cannot assign. AWS-assigned tag names do not count towards the tag limit of 50. User-assigned tag names have the prefix ``user:`` in the Cost Allocation Report. You cannot backdate the application of a tag.\n For an overview on tagging DynamoDB resources, see [Tagging for DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Tagging.html) in the *Amazon DynamoDB Developer Guide*.",
   identifier: "Tag",
 });
-
-type ResourceInputItems_3 = globalThis.ReadonlyArray<Tag>;
-
-const ResourceInputItems_3 = Schema.Array(Tag).annotate({
+type ResourceInputItems_4 = globalThis.ReadonlyArray<Tag>;
+const ResourceInputItems_4 = Schema.Array(Tag).annotate({
   description:
     "An array of key-value pairs to apply to this resource.\n For more information, see [Tag](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-resource-tags.html).",
 });
-
 interface TimeToLiveSpecification {
   readonly Enabled: boolean;
   readonly AttributeName?: string;
 }
-
 const TimeToLiveSpecification = Schema.Struct({
   Enabled: Schema.Boolean.annotate({
     description:
@@ -700,13 +654,11 @@ const TimeToLiveSpecification = Schema.Struct({
     "Represents the settings used to enable or disable Time to Live (TTL) for the specified table.",
   identifier: "TimeToLiveSpecification",
 });
-
 interface SSESpecification_1 {
   readonly SSEEnabled: boolean;
   readonly SSEType?: string;
   readonly KMSMasterKeyId?: ResourceInputAlternatives;
 }
-
 const SSESpecification_1 = Schema.Struct({
   SSEEnabled: Schema.Boolean.annotate({
     description:
@@ -723,12 +675,10 @@ const SSESpecification_1 = Schema.Struct({
   description: "Represents the settings used to enable server-side encryption.",
   identifier: "SSESpecification_1",
 });
-
 interface KinesisStreamSpecification_1 {
   readonly ApproximateCreationDateTimePrecision?: ResourceInputAlternatives_1;
   readonly StreamArn: string;
 }
-
 const KinesisStreamSpecification_1 = Schema.Struct({
   ApproximateCreationDateTimePrecision: Schema.optionalKey(
     ResourceInputAlternatives_1,
@@ -742,7 +692,39 @@ const KinesisStreamSpecification_1 = Schema.Struct({
     "The Kinesis Data Streams configuration for the specified table.",
   identifier: "KinesisStreamSpecification_1",
 });
-
+interface ResourcePolicy_2 {
+  readonly PolicyDocument: {
+    readonly [x: string]: Schema.Json;
+  };
+}
+const ResourcePolicy_2 = Schema.Struct({
+  PolicyDocument: Schema.Record(
+    Schema.String,
+    Schema.Json.annotate({ expected: "JSON value" }),
+  ).annotate({
+    description:
+      "A resource-based policy document that contains permissions to add to the specified DDB table, index, or both. In a CFNshort template, you can provide the policy in JSON or YAML format because CFNshort converts YAML to JSON before submitting it to DDB. For more information about resource-based policies, see [Using resource-based policies for](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/access-control-resource-based.html) and [Resource-based policy examples](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/rbac-examples.html).",
+  }),
+}).annotate({
+  description:
+    "Creates or updates a resource-based policy document that contains the permissions for DDB resources, such as a table, its indexes, and stream. Resource-based policies let you define access permissions by specifying who has access to each resource, and the actions they are allowed to perform on each resource.\n In a CFNshort template, you can provide the policy in JSON or YAML format because CFNshort converts YAML to JSON before submitting it to DDB. For more information about resource-based policies, see [Using resource-based policies for](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/access-control-resource-based.html) and [Resource-based policy examples](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/rbac-examples.html).\n While defining resource-based policies in your CFNshort templates, the following considerations apply:\n  +  The maximum size supported for a resource-based policy document in JSON format is 20 KB. DDB counts whitespaces when calculating the size of a policy against this limit. \n  +  Resource-based policies don't support [drift detection](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-drift.html#). If you update a policy outside of the CFNshort stack template, you'll need to update the CFNshort stack with the changes.\n  +  Resource-based policies don't support out-of-band changes. If you add, update, or delete a policy outside of the CFNshort template, the change won't be overwritten if there are no changes to the policy within the template.\n For example, say that your template contains a resource-based policy, which you later update outside of the template. If you don't make any changes to the policy in the template, the updated policy in DDB won’t be synced with the policy in the template.\n Conversely, say that your template doesn’t contain a resource-based policy, but you add a policy outside of the template. This policy won’t be removed from DDB as long as you don’t add it to the template. When you add a policy to the template and update the stack, the existing policy in DDB will be updated to match the one defined in the template.\n  \n For a full list of all considerations, see [Resource-based policy considerations](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/rbac-considerations.html).",
+  identifier: "ResourcePolicy_2",
+});
+interface StreamSpecification_1 {
+  readonly StreamViewType: string;
+  readonly ResourcePolicy?: ResourcePolicy_2;
+}
+const StreamSpecification_1 = Schema.Struct({
+  StreamViewType: Schema.String.annotate({
+    description:
+      "When an item in the table is modified, ``StreamViewType`` determines what information is written to the stream for this table. Valid values for ``StreamViewType`` are:\n  +  ``KEYS_ONLY`` - Only the key attributes of the modified item are written to the stream.\n  +  ``NEW_IMAGE`` - The entire item, as it appears after it was modified, is written to the stream.\n  +  ``OLD_IMAGE`` - The entire item, as it appeared before it was modified, is written to the stream.\n  +  ``NEW_AND_OLD_IMAGES`` - Both the new and the old item images of the item are written to the stream.",
+  }),
+  ResourcePolicy: Schema.optionalKey(ResourcePolicy_2),
+}).annotate({
+  description:
+    "Represents the DynamoDB Streams configuration for a table in DynamoDB.",
+  identifier: "StreamSpecification_1",
+});
 export interface AWSTableProps {
   readonly OnDemandThroughput?: OnDemandThroughput;
   readonly SSESpecification?: SSESpecification;
@@ -757,15 +739,18 @@ export interface AWSTableProps {
   readonly AttributeDefinitions?: ResourceInputItems;
   readonly GlobalSecondaryIndexes?: ResourceInputItems_1;
   readonly BillingMode?: string;
-  readonly ResourcePolicy?: ResourcePolicy;
+  readonly ResourcePolicy?: ResourcePolicy_1;
   readonly LocalSecondaryIndexes?: ResourceInputItems_2;
-  readonly KeySchema: ResourceInputAlternatives_2;
+  readonly KeySchema:
+    | ResourceInputItems_3
+    | {
+        readonly [x: string]: ResourceInputJson;
+      };
   readonly DeletionProtectionEnabled?: boolean;
   readonly TableClass?: string;
-  readonly Tags?: ResourceInputItems_3;
+  readonly Tags?: ResourceInputItems_4;
   readonly TimeToLiveSpecification?: TimeToLiveSpecification;
 }
-
 export const AWSTableResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
   service: "dynamodb",
@@ -778,7 +763,6 @@ export const AWSTableResourceSchema = ResourceSchemaAnnotationSchema.make({
   },
   primaryIdentifier: ["/properties/TableName"],
 });
-
 export const AWSTablePropsSchema = annotateResourceSchema(
   Schema.Struct({
     OnDemandThroughput: Schema.optionalKey(OnDemandThroughput),
@@ -808,9 +792,18 @@ export const AWSTablePropsSchema = annotateResourceSchema(
           "Specify how you are charged for read and write throughput and how you manage capacity.\n Valid values include:\n  +  ``PAY_PER_REQUEST`` - We recommend using ``PAY_PER_REQUEST`` for most DynamoDB workloads. ``PAY_PER_REQUEST`` sets the billing mode to [On-demand capacity mode](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/on-demand-capacity-mode.html). \n  +  ``PROVISIONED`` - We recommend using ``PROVISIONED`` for steady workloads with predictable growth where capacity requirements can be reliably forecasted. ``PROVISIONED`` sets the billing mode to [Provisioned capacity mode](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/provisioned-capacity-mode.html).\n  \n If not specified, the default is ``PROVISIONED``.",
       }),
     ),
-    ResourcePolicy: Schema.optionalKey(ResourcePolicy),
+    ResourcePolicy: Schema.optionalKey(ResourcePolicy_1),
     LocalSecondaryIndexes: Schema.optionalKey(ResourceInputItems_2),
-    KeySchema: ResourceInputAlternatives_2,
+    KeySchema: Schema.Union(
+      [
+        ResourceInputItems_3,
+        Schema.Record(Schema.String, ResourceInputJsonSchema),
+      ],
+      { mode: "oneOf" },
+    ).annotate({
+      description:
+        "Specifies the attributes that make up the primary key for the table. The attributes in the ``KeySchema`` property must also be defined in the ``AttributeDefinitions`` property.",
+    }),
     DeletionProtectionEnabled: Schema.optionalKey(
       Schema.Boolean.annotate({
         description:
@@ -823,18 +816,16 @@ export const AWSTablePropsSchema = annotateResourceSchema(
           "The table class of the new table. Valid values are ``STANDARD`` and ``STANDARD_INFREQUENT_ACCESS``.",
       }),
     ),
-    Tags: Schema.optionalKey(ResourceInputItems_3),
+    Tags: Schema.optionalKey(ResourceInputItems_4),
     TimeToLiveSpecification: Schema.optionalKey(TimeToLiveSpecification),
   }),
   AWSTableResourceSchema,
 );
-
 export interface AWSTableOutputs {
   readonly Arn?: string;
   readonly StreamArn?: string;
   readonly TableName?: string;
 }
-
 export const AWSTableOutputsSchema = Schema.Struct({
   Arn: Schema.optionalKey(Schema.String.annotate({ description: "" })),
   StreamArn: Schema.optionalKey(Schema.String.annotate({ description: "" })),
@@ -845,12 +836,11 @@ export const AWSTableOutputsSchema = Schema.Struct({
     }),
   ),
 });
-
 export interface AWSTableRequest {
   readonly OnDemandThroughput?: OnDemandThroughput;
   readonly SSESpecification?: SSESpecification_1;
   readonly KinesisStreamSpecification?: KinesisStreamSpecification_1;
-  readonly StreamSpecification?: StreamSpecification;
+  readonly StreamSpecification?: StreamSpecification_1;
   readonly ContributorInsightsSpecification?: ContributorInsightsSpecification;
   readonly ImportSourceSpecification?: ImportSourceSpecification;
   readonly PointInTimeRecoverySpecification?: PointInTimeRecoverySpecification;
@@ -860,20 +850,23 @@ export interface AWSTableRequest {
   readonly AttributeDefinitions?: ResourceInputItems;
   readonly GlobalSecondaryIndexes?: ResourceInputItems_1;
   readonly BillingMode?: string;
-  readonly ResourcePolicy?: ResourcePolicy;
+  readonly ResourcePolicy?: ResourcePolicy_2;
   readonly LocalSecondaryIndexes?: ResourceInputItems_2;
-  readonly KeySchema: ResourceInputAlternatives_2;
+  readonly KeySchema:
+    | ResourceInputItems_3
+    | {
+        readonly [x: string]: Schema.Json;
+      };
   readonly DeletionProtectionEnabled?: boolean;
   readonly TableClass?: string;
-  readonly Tags?: ResourceInputItems_3;
+  readonly Tags?: ResourceInputItems_4;
   readonly TimeToLiveSpecification?: TimeToLiveSpecification;
 }
-
 export const AWSTableRequestSchema = Schema.Struct({
   OnDemandThroughput: Schema.optionalKey(OnDemandThroughput),
   SSESpecification: Schema.optionalKey(SSESpecification_1),
   KinesisStreamSpecification: Schema.optionalKey(KinesisStreamSpecification_1),
-  StreamSpecification: Schema.optionalKey(StreamSpecification),
+  StreamSpecification: Schema.optionalKey(StreamSpecification_1),
   ContributorInsightsSpecification: Schema.optionalKey(
     ContributorInsightsSpecification,
   ),
@@ -897,9 +890,21 @@ export const AWSTableRequestSchema = Schema.Struct({
         "Specify how you are charged for read and write throughput and how you manage capacity.\n Valid values include:\n  +  ``PAY_PER_REQUEST`` - We recommend using ``PAY_PER_REQUEST`` for most DynamoDB workloads. ``PAY_PER_REQUEST`` sets the billing mode to [On-demand capacity mode](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/on-demand-capacity-mode.html). \n  +  ``PROVISIONED`` - We recommend using ``PROVISIONED`` for steady workloads with predictable growth where capacity requirements can be reliably forecasted. ``PROVISIONED`` sets the billing mode to [Provisioned capacity mode](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/provisioned-capacity-mode.html).\n  \n If not specified, the default is ``PROVISIONED``.",
     }),
   ),
-  ResourcePolicy: Schema.optionalKey(ResourcePolicy),
+  ResourcePolicy: Schema.optionalKey(ResourcePolicy_2),
   LocalSecondaryIndexes: Schema.optionalKey(ResourceInputItems_2),
-  KeySchema: ResourceInputAlternatives_2,
+  KeySchema: Schema.Union(
+    [
+      ResourceInputItems_3,
+      Schema.Record(
+        Schema.String,
+        Schema.Json.annotate({ expected: "JSON value" }),
+      ),
+    ],
+    { mode: "oneOf" },
+  ).annotate({
+    description:
+      "Specifies the attributes that make up the primary key for the table. The attributes in the ``KeySchema`` property must also be defined in the ``AttributeDefinitions`` property.",
+  }),
   DeletionProtectionEnabled: Schema.optionalKey(
     Schema.Boolean.annotate({
       description:
@@ -912,10 +917,9 @@ export const AWSTableRequestSchema = Schema.Struct({
         "The table class of the new table. Valid values are ``STANDARD`` and ``STANDARD_INFREQUENT_ACCESS``.",
     }),
   ),
-  Tags: Schema.optionalKey(ResourceInputItems_3),
+  Tags: Schema.optionalKey(ResourceInputItems_4),
   TimeToLiveSpecification: Schema.optionalKey(TimeToLiveSpecification),
 });
-
 /**
  * The AWSTableRelationshipIssues array lists inputs that can use several outputs
  * from one source type. Each input retains its provider value until a reviewed
@@ -930,13 +934,11 @@ export const AWSTableRelationshipIssues = [
       "Choose one of the permitted source properties before using a resource reference",
   },
 ];
-
 export const AWSTableResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("dynamodb"),
   resource: Schema.Literal("table"),
 });
-
 /**
  * The AWSTableResource class retains its owning stack across declarations.
  * Applied output properties are ordinary values maintained by the lifecycle.
@@ -960,7 +962,6 @@ export class AWSTableResource<Props = AWSTableProps> extends ResourceEntity<{
       },
     });
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -974,7 +975,6 @@ export class AWSTableResource<Props = AWSTableProps> extends ResourceEntity<{
     );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -989,7 +989,6 @@ export class AWSTableResource<Props = AWSTableProps> extends ResourceEntity<{
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -1004,8 +1003,18 @@ export class AWSTableResource<Props = AWSTableProps> extends ResourceEntity<{
       );
     return value;
   }
+  /**
+   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
+   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   */
+  output<Name extends keyof typeof AWSTableOutputsSchema.fields>(name: Name) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSTableOutputsSchema.fields[name]),
+    );
+  }
 }
-
 /**
  * Callers must validate properties before constructing the declaration.
  * Compatible resources can depend on it before apply supplies provider values.
@@ -1021,10 +1030,8 @@ export function createAWSTableDeclaration<Props>(
     props,
     binding,
   );
-
   return resource;
 }
-
 /**
  * The AWSTable resource factory registers a validated declaration in the
  * stack graph. Its outputs become available after apply saves the resource.
@@ -1034,25 +1041,19 @@ export const AWSTable = Effect.fn("AWSTable")(function* (input: {
   props: AWSTableProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-
   const key: ResourceKey = { logicalId: input.logicalId };
-
   const declaration = yield* graph.resource(key);
-
   const props = yield* Schema.decodeEffect(AWSTablePropsSchema)(input.props);
-
   yield* declaration.registerEntity(AWSTableResourceTypeSchema, {
     propsSchema: AWSTablePropsSchema,
     requestSchema: AWSTableRequestSchema,
     outputsSchema: AWSTableOutputsSchema,
     props,
   });
-
   const resource: AWSTableResource = createAWSTableDeclaration(
     key,
     props,
     declaration.outputs,
   );
-
   return resource;
 });

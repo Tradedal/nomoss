@@ -1,15 +1,27 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// Generated from the CloudFormation Registry resource schema. Do not edit.
+// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceOutput,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
+const resourcePattern_1 = Schema.isPattern(
+  new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{3,50}$", "u"),
+);
+const resourcePattern_2 = Schema.isPattern(
+  new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{3,128}$", "u"),
+);
+const resourcePattern_3 = Schema.isPattern(
+  new globalThis.RegExp("^[a-zA-Z0-9_\\-:/]{20,128}$", "u"),
+);
 interface PatchFilter {
   readonly Values?: globalThis.ReadonlyArray<string>;
   readonly Key?:
@@ -33,7 +45,6 @@ interface PatchFilter {
     | "SEVERITY"
     | "VERSION";
 }
-
 const PatchFilter = Schema.Struct({
   Values: Schema.optionalKey(
     Schema.Array(
@@ -85,11 +96,9 @@ const PatchFilter = Schema.Struct({
   description: "Defines which patches should be included in a patch baseline.",
   identifier: "PatchFilter",
 });
-
 interface PatchFilterGroup {
   readonly PatchFilters?: globalThis.ReadonlyArray<PatchFilter>;
 }
-
 const PatchFilterGroup = Schema.Struct({
   PatchFilters: Schema.optionalKey(
     Schema.Array(PatchFilter)
@@ -108,7 +117,6 @@ const PatchFilterGroup = Schema.Struct({
   description: "The patch filter group that defines the criteria for the rule.",
   identifier: "PatchFilterGroup",
 });
-
 interface Rule {
   readonly ApproveUntilDate?: string;
   readonly EnableNonSecurity?: boolean;
@@ -122,7 +130,6 @@ interface Rule {
     | "MEDIUM"
     | "UNSPECIFIED";
 }
-
 const Rule = Schema.Struct({
   ApproveUntilDate: Schema.optionalKey(
     Schema.String.check(
@@ -162,11 +169,9 @@ const Rule = Schema.Struct({
   description: "Defines an approval rule for a patch baseline.",
   identifier: "Rule",
 });
-
 interface RuleGroup {
   readonly PatchRules?: globalThis.ReadonlyArray<Rule>;
 }
-
 const RuleGroup = Schema.Struct({
   PatchRules: Schema.optionalKey(
     Schema.Array(Rule)
@@ -186,13 +191,11 @@ const RuleGroup = Schema.Struct({
     "A set of rules defining the approval rules for a patch baseline.",
   identifier: "RuleGroup",
 });
-
 interface PatchSource {
   readonly Products?: globalThis.ReadonlyArray<string>;
   readonly Configuration?: string;
   readonly Name?: string;
 }
-
 const PatchSource = Schema.Struct({
   Products: Schema.optionalKey(
     Schema.Array(
@@ -230,9 +233,7 @@ const PatchSource = Schema.Struct({
   ),
   Name: Schema.optionalKey(
     Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{3,50}$", "u"),
-      ).annotate({
+      resourcePattern_1.annotate({
         expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{3,50}$",
       }),
     ),
@@ -242,12 +243,10 @@ const PatchSource = Schema.Struct({
     "Information about the patches to use to update the instances, including target operating systems and source repository. Applies to Linux instances only.",
   identifier: "PatchSource",
 });
-
 interface Tag {
   readonly Key: string;
   readonly Value: string;
 }
-
 const Tag = Schema.Struct({
   Key: Schema.String.check(
     Schema.isMinLength(1).annotate({
@@ -271,7 +270,6 @@ const Tag = Schema.Struct({
   description: "Metadata that you assign to your AWS resources.",
   identifier: "Tag",
 });
-
 interface ResourceInputProperties {
   readonly DefaultBaseline?: boolean;
   readonly OperatingSystem?:
@@ -312,7 +310,6 @@ interface ResourceInputProperties {
     | "COMPLIANT";
   readonly Tags?: globalThis.ReadonlyArray<Tag>;
 }
-
 const ResourceInputProperties = Schema.Struct({
   DefaultBaseline: Schema.optionalKey(
     Schema.Boolean.annotate({
@@ -389,9 +386,7 @@ const ResourceInputProperties = Schema.Struct({
       }),
     )
     .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{3,128}$", "u"),
-      ).annotate({
+      resourcePattern_2.annotate({
         expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{3,128}$",
       }),
     ),
@@ -513,9 +508,7 @@ const ResourceInputProperties = Schema.Struct({
       ),
   ),
 });
-
 export type AWSPatchBaselineProps = ResourceInputProperties;
-
 export const AWSPatchBaselineResourceSchema =
   ResourceSchemaAnnotationSchema.make({
     provider: "aws",
@@ -529,16 +522,13 @@ export const AWSPatchBaselineResourceSchema =
     },
     primaryIdentifier: ["/properties/Id"],
   });
-
 export const AWSPatchBaselinePropsSchema = annotateResourceSchema(
   ResourceInputProperties,
   AWSPatchBaselineResourceSchema,
 );
-
 export interface AWSPatchBaselineOutputs {
   readonly Id?: string;
 }
-
 export const AWSPatchBaselineOutputsSchema = Schema.Struct({
   Id: Schema.optionalKey(
     Schema.String.annotate({ description: "The ID of the patch baseline." })
@@ -553,32 +543,25 @@ export const AWSPatchBaselineOutputsSchema = Schema.Struct({
         }),
       )
       .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[a-zA-Z0-9_\\-:/]{20,128}$", "u"),
-        ).annotate({
+        resourcePattern_3.annotate({
           expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-:/]{20,128}$",
         }),
       ),
   ),
 });
-
 export type AWSPatchBaselineRequest = ResourceInputProperties;
-
 export const AWSPatchBaselineRequestSchema = ResourceInputProperties;
-
 /**
  * The AWSPatchBaselineRelationshipIssues array lists inputs that can use several outputs
  * from one source type. Each input retains its provider value until a reviewed
  * mapping chooses an output.
  */
 export const AWSPatchBaselineRelationshipIssues = [];
-
 export const AWSPatchBaselineResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("ssm"),
   resource: Schema.Literal("patchbaseline"),
 });
-
 /**
  * The AWSPatchBaselineResource class retains its owning stack across declarations.
  * Applied output properties are ordinary values maintained by the lifecycle.
@@ -604,7 +587,6 @@ export class AWSPatchBaselineResource<
       },
     });
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -619,8 +601,20 @@ export class AWSPatchBaselineResource<
       );
     return value;
   }
+  /**
+   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
+   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   */
+  output<Name extends keyof typeof AWSPatchBaselineOutputsSchema.fields>(
+    name: Name,
+  ) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSPatchBaselineOutputsSchema.fields[name]),
+    );
+  }
 }
-
 /**
  * Callers must validate properties before constructing the declaration.
  * Compatible resources can depend on it before apply supplies provider values.
@@ -633,10 +627,8 @@ export function createAWSPatchBaselineDeclaration<Props>(
 ): AWSPatchBaselineResource<Props> {
   const resource: AWSPatchBaselineResource<Props> =
     new AWSPatchBaselineResource<Props>(key, props, binding);
-
   return resource;
 }
-
 /**
  * The AWSPatchBaseline resource factory registers a validated declaration in the
  * stack graph. Its outputs become available after apply saves the resource.
@@ -644,25 +636,19 @@ export function createAWSPatchBaselineDeclaration<Props>(
 export const AWSPatchBaseline = Effect.fn("AWSPatchBaseline")(
   function* (input: { logicalId: string; props: AWSPatchBaselineProps }) {
     const graph = yield* ResourceGraphBuilder;
-
     const key: ResourceKey = { logicalId: input.logicalId };
-
     const declaration = yield* graph.resource(key);
-
     const props = yield* Schema.decodeEffect(AWSPatchBaselinePropsSchema)(
       input.props,
     );
-
     yield* declaration.registerEntity(AWSPatchBaselineResourceTypeSchema, {
       propsSchema: AWSPatchBaselinePropsSchema,
       requestSchema: AWSPatchBaselineRequestSchema,
       outputsSchema: AWSPatchBaselineOutputsSchema,
       props,
     });
-
     const resource: AWSPatchBaselineResource =
       createAWSPatchBaselineDeclaration(key, props, declaration.outputs);
-
     return resource;
   },
 );

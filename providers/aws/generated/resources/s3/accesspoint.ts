@@ -1,5 +1,7 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// Generated from the CloudFormation Registry resource schema. Do not edit.
+// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
@@ -8,11 +10,18 @@ import {
   type ResourceInputJson,
   ResourceInputJsonSchema,
   type ResourceKey,
+  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
+const resourcePattern_1 = Schema.isPattern(
+  new globalThis.RegExp("^[a-z0-9]([a-z0-9\\-]*[a-z0-9])?$", "u"),
+);
+const resourcePattern_2 = Schema.isPattern(
+  new globalThis.RegExp("^\\d{12}$", "u"),
+);
 type ResourceInputAlternatives =
   | ResourceEntity<{
       readonly provider: "aws";
@@ -20,7 +29,6 @@ type ResourceInputAlternatives =
       readonly resource: "vpc";
     }>
   | string;
-
 const ResourceInputAlternatives = Schema.Union([
   Schema.Union([
     ResourceReferenceSchema(
@@ -55,13 +63,11 @@ const ResourceInputAlternatives = Schema.Union([
       }),
     ),
 ]);
-
 type VpcConfiguration = {
   readonly VpcId?: ResourceInputAlternatives;
 } & {
   readonly [x: string]: ResourceInputJson | ResourceInputAlternatives;
 };
-
 const VpcConfiguration = Schema.StructWithRest(
   Schema.Struct({ VpcId: Schema.optionalKey(ResourceInputAlternatives) }),
   [
@@ -75,8 +81,109 @@ const VpcConfiguration = Schema.StructWithRest(
     "The Virtual Private Cloud (VPC) configuration for a bucket access point.",
   identifier: "VpcConfiguration",
 });
-
 type PublicAccessBlockConfiguration = {
+  readonly BlockPublicAcls?: boolean;
+  readonly IgnorePublicAcls?: boolean;
+  readonly BlockPublicPolicy?: boolean;
+  readonly RestrictPublicBuckets?: boolean;
+} & {
+  readonly [x: string]: ResourceInputJson;
+};
+const PublicAccessBlockConfiguration = Schema.StructWithRest(
+  Schema.Struct({
+    BlockPublicAcls: Schema.optionalKey(
+      Schema.Boolean.annotate({
+        description:
+          "Specifies whether Amazon S3 should block public access control lists (ACLs) for buckets in this account. Setting this element to TRUE causes the following behavior:\n- PUT Bucket acl and PUT Object acl calls fail if the specified ACL is public.\n - PUT Object calls fail if the request includes a public ACL.\n. - PUT Bucket calls fail if the request includes a public ACL.\nEnabling this setting doesn't affect existing policies or ACLs.",
+      }),
+    ),
+    IgnorePublicAcls: Schema.optionalKey(
+      Schema.Boolean.annotate({
+        description:
+          "Specifies whether Amazon S3 should ignore public ACLs for buckets in this account. Setting this element to TRUE causes Amazon S3 to ignore all public ACLs on buckets in this account and any objects that they contain. Enabling this setting doesn't affect the persistence of any existing ACLs and doesn't prevent new public ACLs from being set.",
+      }),
+    ),
+    BlockPublicPolicy: Schema.optionalKey(
+      Schema.Boolean.annotate({
+        description:
+          "Specifies whether Amazon S3 should block public bucket policies for buckets in this account. Setting this element to TRUE causes Amazon S3 to reject calls to PUT Bucket policy if the specified bucket policy allows public access. Enabling this setting doesn't affect existing bucket policies.",
+      }),
+    ),
+    RestrictPublicBuckets: Schema.optionalKey(
+      Schema.Boolean.annotate({
+        description:
+          "Specifies whether Amazon S3 should restrict public bucket policies for this bucket. Setting this element to TRUE restricts access to this bucket to only AWS services and authorized users within this account if the bucket has a public policy.\nEnabling this setting doesn't affect previously stored bucket policies, except that public and cross-account access within any public bucket policy, including non-public delegation to specific accounts, is blocked.",
+      }),
+    ),
+  }),
+  [Schema.Record(Schema.String, ResourceInputJsonSchema)],
+).annotate({ identifier: "PublicAccessBlockConfiguration" });
+interface Tag {
+  readonly Key: string;
+  readonly Value: string;
+}
+const Tag = Schema.Struct({
+  Key: Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+  ).check(
+    Schema.isMaxCodePoints(128).annotate({
+      expected: "a string with at most 128 code points",
+    }),
+  ),
+  Value: Schema.String.check(
+    Schema.isMaxCodePoints(256).annotate({
+      expected: "a string with at most 256 code points",
+    }),
+  ),
+}).annotate({ identifier: "Tag" });
+type ResourceInputItems = globalThis.ReadonlyArray<Tag>;
+const ResourceInputItems = Schema.Array(Tag).annotate({
+  description:
+    "An arbitrary set of tags (key-value pairs) for this S3 Access Point.",
+});
+type Arn = string;
+const Arn = Schema.String.annotate({
+  description: "the Amazon Resource Name (ARN) of the specified accesspoint.",
+  identifier: "Arn",
+});
+type VpcConfiguration_1 = {
+  readonly VpcId?: string;
+} & {
+  readonly [x: string]: Schema.Json;
+};
+const VpcConfiguration_1 = Schema.StructWithRest(
+  Schema.Struct({
+    VpcId: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          "If this field is specified, this access point will only allow connections from the specified VPC ID.",
+      })
+        .check(
+          Schema.isMinLength(1).annotate({
+            expected: "a value with a length of at least 1",
+          }),
+        )
+        .check(
+          Schema.isMaxCodePoints(1024).annotate({
+            expected: "a string with at most 1024 code points",
+          }),
+        ),
+    ),
+  }),
+  [
+    Schema.Record(
+      Schema.String,
+      Schema.Json.annotate({ expected: "JSON value" }),
+    ),
+  ],
+).annotate({
+  description:
+    "The Virtual Private Cloud (VPC) configuration for a bucket access point.",
+  identifier: "VpcConfiguration_1",
+});
+type PublicAccessBlockConfiguration_1 = {
   readonly BlockPublicAcls?: boolean;
   readonly IgnorePublicAcls?: boolean;
   readonly BlockPublicPolicy?: boolean;
@@ -84,8 +191,7 @@ type PublicAccessBlockConfiguration = {
 } & {
   readonly [x: string]: Schema.Json;
 };
-
-const PublicAccessBlockConfiguration = Schema.StructWithRest(
+const PublicAccessBlockConfiguration_1 = Schema.StructWithRest(
   Schema.Struct({
     BlockPublicAcls: Schema.optionalKey(
       Schema.Boolean.annotate({
@@ -118,93 +224,7 @@ const PublicAccessBlockConfiguration = Schema.StructWithRest(
       Schema.Json.annotate({ expected: "JSON value" }),
     ),
   ],
-).annotate({ identifier: "PublicAccessBlockConfiguration" });
-
-interface ResourceInputProperties {
-  readonly [x: string]: Schema.Json;
-}
-
-const ResourceInputProperties = Schema.Record(
-  Schema.String,
-  Schema.Json.annotate({ expected: "JSON value" }),
-).annotate({
-  description:
-    "The Access Point Policy you want to apply to this access point.",
-});
-
-interface Tag {
-  readonly Key: string;
-  readonly Value: string;
-}
-
-const Tag = Schema.Struct({
-  Key: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(128).annotate({
-      expected: "a string with at most 128 code points",
-    }),
-  ),
-  Value: Schema.String.check(
-    Schema.isMaxCodePoints(256).annotate({
-      expected: "a string with at most 256 code points",
-    }),
-  ),
-}).annotate({ identifier: "Tag" });
-
-type ResourceInputItems = globalThis.ReadonlyArray<Tag>;
-
-const ResourceInputItems = Schema.Array(Tag).annotate({
-  description:
-    "An arbitrary set of tags (key-value pairs) for this S3 Access Point.",
-});
-
-type Arn = string;
-
-const Arn = Schema.String.annotate({
-  description: "the Amazon Resource Name (ARN) of the specified accesspoint.",
-  identifier: "Arn",
-});
-
-type VpcConfiguration_1 = {
-  readonly VpcId?: string;
-} & {
-  readonly [x: string]: Schema.Json;
-};
-
-const VpcConfiguration_1 = Schema.StructWithRest(
-  Schema.Struct({
-    VpcId: Schema.optionalKey(
-      Schema.String.annotate({
-        description:
-          "If this field is specified, this access point will only allow connections from the specified VPC ID.",
-      })
-        .check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-        )
-        .check(
-          Schema.isMaxCodePoints(1024).annotate({
-            expected: "a string with at most 1024 code points",
-          }),
-        ),
-    ),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-).annotate({
-  description:
-    "The Virtual Private Cloud (VPC) configuration for a bucket access point.",
-  identifier: "VpcConfiguration_1",
-});
-
+).annotate({ identifier: "PublicAccessBlockConfiguration_1" });
 export interface AWSAccessPointProps {
   readonly Name?: string;
   readonly Bucket:
@@ -217,10 +237,11 @@ export interface AWSAccessPointProps {
   readonly BucketAccountId?: string;
   readonly VpcConfiguration?: VpcConfiguration;
   readonly PublicAccessBlockConfiguration?: PublicAccessBlockConfiguration;
-  readonly Policy?: ResourceInputProperties;
+  readonly Policy?: {
+    readonly [x: string]: ResourceInputJson;
+  };
   readonly Tags?: ResourceInputItems;
 }
-
 export const AWSAccessPointResourceSchema = ResourceSchemaAnnotationSchema.make(
   {
     provider: "aws",
@@ -240,7 +261,6 @@ export const AWSAccessPointResourceSchema = ResourceSchemaAnnotationSchema.make(
     primaryIdentifier: ["/properties/Name"],
   },
 );
-
 export const AWSAccessPointPropsSchema = annotateResourceSchema(
   Schema.Struct({
     Name: Schema.optionalKey(
@@ -259,9 +279,7 @@ export const AWSAccessPointPropsSchema = annotateResourceSchema(
           }),
         )
         .check(
-          Schema.isPattern(
-            new globalThis.RegExp("^[a-z0-9]([a-z0-9\\-]*[a-z0-9])?$", "u"),
-          ).annotate({
+          resourcePattern_1.annotate({
             expected:
               "a string matching the RegExp ^[a-z0-9]([a-z0-9\\-]*[a-z0-9])?$",
           }),
@@ -312,7 +330,7 @@ export const AWSAccessPointPropsSchema = annotateResourceSchema(
           }),
         )
         .check(
-          Schema.isPattern(new globalThis.RegExp("^\\d{12}$", "u")).annotate({
+          resourcePattern_2.annotate({
             expected: "a string matching the RegExp ^\\d{12}$",
           }),
         ),
@@ -321,19 +339,22 @@ export const AWSAccessPointPropsSchema = annotateResourceSchema(
     PublicAccessBlockConfiguration: Schema.optionalKey(
       PublicAccessBlockConfiguration,
     ),
-    Policy: Schema.optionalKey(ResourceInputProperties),
+    Policy: Schema.optionalKey(
+      Schema.Record(Schema.String, ResourceInputJsonSchema).annotate({
+        description:
+          "The Access Point Policy you want to apply to this access point.",
+      }),
+    ),
     Tags: Schema.optionalKey(ResourceInputItems),
   }),
   AWSAccessPointResourceSchema,
 );
-
 export interface AWSAccessPointOutputs {
   readonly Alias?: string;
   readonly NetworkOrigin?: "Internet" | "VPC";
   readonly Arn?: Arn;
   readonly Name?: string;
 }
-
 export const AWSAccessPointOutputsSchema = Schema.Struct({
   Alias: Schema.optionalKey(
     Schema.String.annotate({
@@ -351,9 +372,7 @@ export const AWSAccessPointOutputsSchema = Schema.Struct({
         }),
       )
       .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[a-z0-9]([a-z0-9\\-]*[a-z0-9])?$", "u"),
-        ).annotate({
+        resourcePattern_1.annotate({
           expected:
             "a string matching the RegExp ^[a-z0-9]([a-z0-9\\-]*[a-z0-9])?$",
         }),
@@ -382,26 +401,24 @@ export const AWSAccessPointOutputsSchema = Schema.Struct({
         }),
       )
       .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[a-z0-9]([a-z0-9\\-]*[a-z0-9])?$", "u"),
-        ).annotate({
+        resourcePattern_1.annotate({
           expected:
             "a string matching the RegExp ^[a-z0-9]([a-z0-9\\-]*[a-z0-9])?$",
         }),
       ),
   ),
 });
-
 export interface AWSAccessPointRequest {
   readonly Name?: string;
   readonly Bucket: string;
   readonly BucketAccountId?: string;
   readonly VpcConfiguration?: VpcConfiguration_1;
-  readonly PublicAccessBlockConfiguration?: PublicAccessBlockConfiguration;
-  readonly Policy?: ResourceInputProperties;
+  readonly PublicAccessBlockConfiguration?: PublicAccessBlockConfiguration_1;
+  readonly Policy?: {
+    readonly [x: string]: Schema.Json;
+  };
   readonly Tags?: ResourceInputItems;
 }
-
 export const AWSAccessPointRequestSchema = Schema.Struct({
   Name: Schema.optionalKey(
     Schema.String.annotate({
@@ -419,9 +436,7 @@ export const AWSAccessPointRequestSchema = Schema.Struct({
         }),
       )
       .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[a-z0-9]([a-z0-9\\-]*[a-z0-9])?$", "u"),
-        ).annotate({
+        resourcePattern_1.annotate({
           expected:
             "a string matching the RegExp ^[a-z0-9]([a-z0-9\\-]*[a-z0-9])?$",
         }),
@@ -452,32 +467,37 @@ export const AWSAccessPointRequestSchema = Schema.Struct({
         }),
       )
       .check(
-        Schema.isPattern(new globalThis.RegExp("^\\d{12}$", "u")).annotate({
+        resourcePattern_2.annotate({
           expected: "a string matching the RegExp ^\\d{12}$",
         }),
       ),
   ),
   VpcConfiguration: Schema.optionalKey(VpcConfiguration_1),
   PublicAccessBlockConfiguration: Schema.optionalKey(
-    PublicAccessBlockConfiguration,
+    PublicAccessBlockConfiguration_1,
   ),
-  Policy: Schema.optionalKey(ResourceInputProperties),
+  Policy: Schema.optionalKey(
+    Schema.Record(
+      Schema.String,
+      Schema.Json.annotate({ expected: "JSON value" }),
+    ).annotate({
+      description:
+        "The Access Point Policy you want to apply to this access point.",
+    }),
+  ),
   Tags: Schema.optionalKey(ResourceInputItems),
 });
-
 /**
  * The AWSAccessPointRelationshipIssues array lists inputs that can use several outputs
  * from one source type. Each input retains its provider value until a reviewed
  * mapping chooses an output.
  */
 export const AWSAccessPointRelationshipIssues = [];
-
 export const AWSAccessPointResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("s3"),
   resource: Schema.Literal("accesspoint"),
 });
-
 /**
  * The AWSAccessPointResource class retains its owning stack across declarations.
  * Applied output properties are ordinary values maintained by the lifecycle.
@@ -503,7 +523,6 @@ export class AWSAccessPointResource<
       },
     });
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -518,7 +537,6 @@ export class AWSAccessPointResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -533,7 +551,6 @@ export class AWSAccessPointResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -548,7 +565,6 @@ export class AWSAccessPointResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -563,8 +579,20 @@ export class AWSAccessPointResource<
       );
     return value;
   }
+  /**
+   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
+   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   */
+  output<Name extends keyof typeof AWSAccessPointOutputsSchema.fields>(
+    name: Name,
+  ) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSAccessPointOutputsSchema.fields[name]),
+    );
+  }
 }
-
 /**
  * Callers must validate properties before constructing the declaration.
  * Compatible resources can depend on it before apply supplies provider values.
@@ -577,10 +605,8 @@ export function createAWSAccessPointDeclaration<Props>(
 ): AWSAccessPointResource<Props> {
   const resource: AWSAccessPointResource<Props> =
     new AWSAccessPointResource<Props>(key, props, binding);
-
   return resource;
 }
-
 /**
  * The AWSAccessPoint resource factory registers a validated declaration in the
  * stack graph. Its outputs become available after apply saves the resource.
@@ -590,27 +616,21 @@ export const AWSAccessPoint = Effect.fn("AWSAccessPoint")(function* (input: {
   props: AWSAccessPointProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-
   const key: ResourceKey = { logicalId: input.logicalId };
-
   const declaration = yield* graph.resource(key);
-
   const props = yield* Schema.decodeEffect(AWSAccessPointPropsSchema)(
     input.props,
   );
-
   yield* declaration.registerEntity(AWSAccessPointResourceTypeSchema, {
     propsSchema: AWSAccessPointPropsSchema,
     requestSchema: AWSAccessPointRequestSchema,
     outputsSchema: AWSAccessPointOutputsSchema,
     props,
   });
-
   const resource: AWSAccessPointResource = createAWSAccessPointDeclaration(
     key,
     props,
     declaration.outputs,
   );
-
   return resource;
 });

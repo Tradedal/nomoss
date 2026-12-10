@@ -1,131 +1,290 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// Generated from the CloudFormation Registry resource schema. Do not edit.
+// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceOutput,
+  ResourceOutputSchema,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
+const resourcePattern_1 = Schema.isPattern(
+  new globalThis.RegExp(
+    "^(?!\\s*$).+|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
+    "u",
+  ),
+);
+const resourcePattern_2 = Schema.isPattern(
+  new globalThis.RegExp(
+    "^[!#$%&'*+-.^_`|~0-9a-zA-Z]+|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
+    "u",
+  ),
+);
+const resourcePattern_3 = Schema.isPattern(
+  new globalThis.RegExp(
+    "^[ \\t]*[\\x20-\\x7E]+([ \\t]+[\\x20-\\x7E]+)*[ \\t]*|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
+    "u",
+  ),
+);
+const resourcePattern_4 = Schema.isPattern(
+  new globalThis.RegExp(
+    "^[^\\x00-\\x1F\\x7F]+|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
+    "u",
+  ),
+);
+const resourcePattern_5 = Schema.isPattern(
+  new globalThis.RegExp(
+    "^[^\\x00-\\x09\\x0B\\x0C\\x0E-\\x1F\\x7F]+|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
+    "u",
+  ),
+);
+const resourcePattern_6 = Schema.isPattern(
+  new globalThis.RegExp(
+    "^(^arn:aws([a-z]|-)*:firehose:([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}):(\\d{12}):deliverystream\\/.+)$",
+    "u",
+  ),
+);
+const resourcePattern_7 = Schema.isPattern(
+  new globalThis.RegExp(
+    "^(^arn:aws([a-z]|-)*:logs:([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}):(\\d{12}):log-group:.+)$",
+    "u",
+  ),
+);
+const resourcePattern_8 = Schema.isPattern(
+  new globalThis.RegExp(
+    "^arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\\-]+):([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1})?:(\\d{12})?:(.+)$",
+    "u",
+  ),
+);
+const resourcePattern_9 = Schema.isPattern(
+  new globalThis.RegExp(
+    "^(^arn:aws([a-z]|-)*:secretsmanager:([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}):(\\d{12}):secret:.+)$",
+    "u",
+  ),
+);
+const resourcePattern_10 = Schema.isPattern(
+  new globalThis.RegExp("^[\\s\\S]*$", "u"),
+);
+const resourcePattern_11 = Schema.isPattern(
+  new globalThis.RegExp("^[a-zA-Z0-9-\\/*:_+=.@-]*$", "u"),
+);
+const resourcePattern_12 = Schema.isPattern(
+  new globalThis.RegExp("^[^.]([a-zA-Z0-9\\-_.]+)$", "u"),
+);
+const resourcePattern_13 = Schema.isPattern(
+  new globalThis.RegExp("^subnet-[0-9a-z]*$", "u"),
+);
+const resourcePattern_14 = Schema.isPattern(
+  new globalThis.RegExp("^sg-[0-9a-zA-Z]*$", "u"),
+);
+const resourcePattern_15 = Schema.isPattern(
+  new globalThis.RegExp(
+    "^(([a-zA-Z0-9]|[a-zA-Z0-9][a-zA-Z0-9\\-]*[a-zA-Z0-9])\\.)*([A-Za-z0-9]|[A-Za-z0-9][A-Za-z0-9\\-]*[A-Za-z0-9]):[0-9]{1,5}$",
+    "u",
+  ),
+);
+const resourcePattern_16 = Schema.isPattern(new globalThis.RegExp(".+", "u"));
+const resourcePattern_17 = Schema.isPattern(
+  new globalThis.RegExp(
+    "^subnet-[0-9a-z]*|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
+    "u",
+  ),
+);
+const resourcePattern_18 = Schema.isPattern(
+  new globalThis.RegExp(
+    "^sg-[0-9a-zA-Z]*|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
+    "u",
+  ),
+);
+const resourcePattern_19 = Schema.isPattern(
+  new globalThis.RegExp(
+    "^arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\\-]+):([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1})?:(\\d{12})?:(.+)|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
+    "u",
+  ),
+);
+const resourcePattern_20 = Schema.isPattern(
+  new globalThis.RegExp(
+    "^(^arn:aws([a-z]|-)*:secretsmanager:([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}):(\\d{12}):secret:.+)|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
+    "u",
+  ),
+);
+const resourcePattern_21 = Schema.isPattern(
+  new globalThis.RegExp(
+    "^[a-zA-Z0-9](-*[a-zA-Z0-9])*|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
+    "u",
+  ),
+);
+const resourcePattern_22 = Schema.isPattern(
+  new globalThis.RegExp("^[A-Za-z0-9\\-]+[\\.][A-Za-z0-9\\-]+$", "u"),
+);
+const resourcePattern_23 = Schema.isPattern(
+  new globalThis.RegExp(
+    "(?=[/\\.\\-_A-Za-z0-9]+)((?!aws\\.).*)|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)",
+    "u",
+  ),
+);
+const resourcePattern_24 = Schema.isPattern(
+  new globalThis.RegExp("^\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*$", "u"),
+);
+const resourcePattern_25 = Schema.isPattern(
+  new globalThis.RegExp("^\\$(\\.[\\w_-]+(\\[(\\d+|\\*)\\])*)*$", "u"),
+);
+const resourcePattern_26 = Schema.isPattern(new globalThis.RegExp("^.*$", "u"));
+const resourcePattern_27 = Schema.isPattern(
+  new globalThis.RegExp(
+    "^$|arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\\-]+):([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1})?:(\\d{12})?:(.+)$",
+    "u",
+  ),
+);
+const resourcePattern_28 = Schema.isPattern(
+  new globalThis.RegExp("^[\\.\\-_A-Za-z0-9]+$", "u"),
+);
+const resourcePattern_29 = Schema.isPattern(
+  new globalThis.RegExp(
+    "^arn:(aws[a-zA-Z-]*)?:iam::\\d{12}:role\\/?[a-zA-Z0-9+=,.@\\-_/]+$",
+    "u",
+  ),
+);
+const resourcePattern_30 = Schema.isPattern(
+  new globalThis.RegExp(
+    "^smk:\\/\\/(([a-zA-Z0-9]|[a-zA-Z0-9][a-zA-Z0-9\\-]*[a-zA-Z0-9])\\.)*([A-Za-z0-9]|[A-Za-z0-9][A-Za-z0-9\\-]*[A-Za-z0-9]):[0-9]{1,5}|arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\\-]+):([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1})?:(\\d{12})?:(.+)$",
+    "u",
+  ),
+);
+const resourcePattern_31 = Schema.isPattern(
+  new globalThis.RegExp(
+    "^arn:aws([a-z]|-)*:([a-zA-Z0-9\\-]+):([a-z]|\\d|-)*:([0-9]{12})?:(.+)$",
+    "u",
+  ),
+);
 type RequestedPipeState = "RUNNING" | "STOPPED";
-
 const RequestedPipeState = Schema.Literals(["RUNNING", "STOPPED"]).annotate({
   identifier: "RequestedPipeState",
 });
-
+type ResourceInputItems = globalThis.ReadonlyArray<string>;
+const ResourceInputItems = Schema.Array(
+  Schema.String.check(
+    resourcePattern_1.annotate({
+      expected:
+        "a string matching the RegExp ^(?!\\s*$).+|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
+    }),
+  ),
+);
 interface HeaderParametersMap {
-  readonly [x: string]: string;
+  readonly [x: string]: string | ResourceOutput<string>;
 }
-
 const HeaderParametersMap = Schema.Record(
   Schema.String.check(
-    Schema.isPattern(
-      new globalThis.RegExp(
-        "^[!#$%&'*+-.^_`|~0-9a-zA-Z]+|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
-        "u",
-      ),
-    ).annotate({
+    resourcePattern_2.annotate({
       expected:
         "a string matching the RegExp ^[!#$%&'*+-.^_`|~0-9a-zA-Z]+|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
     }),
   ),
-  Schema.String.check(
-    Schema.isMinCodePoints(0).annotate({
-      expected: "a string with at least 0 code points",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(512).annotate({
-        expected: "a string with at most 512 code points",
+  Schema.Union([
+    Schema.String.check(
+      Schema.isMinCodePoints(0).annotate({
+        expected: "a string with at least 0 code points",
       }),
     )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^[ \\t]*[\\x20-\\x7E]+([ \\t]+[\\x20-\\x7E]+)*[ \\t]*|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
-          "u",
+      .check(
+        Schema.isMaxCodePoints(512).annotate({
+          expected: "a string with at most 512 code points",
+        }),
+      )
+      .check(
+        resourcePattern_3.annotate({
+          expected:
+            "a string matching the RegExp ^[ \\t]*[\\x20-\\x7E]+([ \\t]+[\\x20-\\x7E]+)*[ \\t]*|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
+        }),
+      ),
+    ResourceOutputSchema(
+      Schema.String.check(
+        Schema.isMinCodePoints(0).annotate({
+          expected: "a string with at least 0 code points",
+        }),
+      )
+        .check(
+          Schema.isMaxCodePoints(512).annotate({
+            expected: "a string with at most 512 code points",
+          }),
+        )
+        .check(
+          resourcePattern_3.annotate({
+            expected:
+              "a string matching the RegExp ^[ \\t]*[\\x20-\\x7E]+([ \\t]+[\\x20-\\x7E]+)*[ \\t]*|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
+          }),
         ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^[ \\t]*[\\x20-\\x7E]+([ \\t]+[\\x20-\\x7E]+)*[ \\t]*|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
-      }),
-    ),
+    ).annotate({ expected: "ResourceOutput" }),
+  ]),
 ).annotate({ identifier: "HeaderParametersMap" });
-
 interface QueryStringParametersMap {
-  readonly [x: string]: string;
+  readonly [x: string]: string | ResourceOutput<string>;
 }
-
 const QueryStringParametersMap = Schema.Record(
   Schema.String.check(
-    Schema.isPattern(
-      new globalThis.RegExp(
-        "^[^\\x00-\\x1F\\x7F]+|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
-        "u",
-      ),
-    ).annotate({
+    resourcePattern_4.annotate({
       expected:
         "a string matching the RegExp ^[^\\x00-\\x1F\\x7F]+|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
     }),
   ),
-  Schema.String.check(
-    Schema.isMinCodePoints(0).annotate({
-      expected: "a string with at least 0 code points",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(512).annotate({
-        expected: "a string with at most 512 code points",
+  Schema.Union([
+    Schema.String.check(
+      Schema.isMinCodePoints(0).annotate({
+        expected: "a string with at least 0 code points",
       }),
     )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^[^\\x00-\\x09\\x0B\\x0C\\x0E-\\x1F\\x7F]+|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
-          "u",
+      .check(
+        Schema.isMaxCodePoints(512).annotate({
+          expected: "a string with at most 512 code points",
+        }),
+      )
+      .check(
+        resourcePattern_5.annotate({
+          expected:
+            "a string matching the RegExp ^[^\\x00-\\x09\\x0B\\x0C\\x0E-\\x1F\\x7F]+|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
+        }),
+      ),
+    ResourceOutputSchema(
+      Schema.String.check(
+        Schema.isMinCodePoints(0).annotate({
+          expected: "a string with at least 0 code points",
+        }),
+      )
+        .check(
+          Schema.isMaxCodePoints(512).annotate({
+            expected: "a string with at most 512 code points",
+          }),
+        )
+        .check(
+          resourcePattern_5.annotate({
+            expected:
+              "a string matching the RegExp ^[^\\x00-\\x09\\x0B\\x0C\\x0E-\\x1F\\x7F]+|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
+          }),
         ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^[^\\x00-\\x09\\x0B\\x0C\\x0E-\\x1F\\x7F]+|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
-      }),
-    ),
+    ).annotate({ expected: "ResourceOutput" }),
+  ]),
 ).annotate({ identifier: "QueryStringParametersMap" });
-
 interface PipeEnrichmentHttpParameters {
-  readonly PathParameterValues?: globalThis.ReadonlyArray<string>;
+  readonly PathParameterValues?: ResourceInputItems;
   readonly HeaderParameters?: HeaderParametersMap;
   readonly QueryStringParameters?: QueryStringParametersMap;
 }
-
 const PipeEnrichmentHttpParameters = Schema.Struct({
-  PathParameterValues: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^(?!\\s*$).+|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^(?!\\s*$).+|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
-        }),
-      ),
-    ),
-  ),
+  PathParameterValues: Schema.optionalKey(ResourceInputItems),
   HeaderParameters: Schema.optionalKey(HeaderParametersMap),
   QueryStringParameters: Schema.optionalKey(QueryStringParametersMap),
 }).annotate({ identifier: "PipeEnrichmentHttpParameters" });
-
 interface PipeEnrichmentParameters {
   readonly InputTemplate?: string;
   readonly HttpParameters?: PipeEnrichmentHttpParameters;
 }
-
 const PipeEnrichmentParameters = Schema.Struct({
   InputTemplate: Schema.optionalKey(
     Schema.String.check(
@@ -140,31 +299,25 @@ const PipeEnrichmentParameters = Schema.Struct({
   ),
   HttpParameters: Schema.optionalKey(PipeEnrichmentHttpParameters),
 }).annotate({ identifier: "PipeEnrichmentParameters" });
-
 type S3OutputFormat = "json" | "plain" | "w3c";
-
 const S3OutputFormat = Schema.Literals(["json", "plain", "w3c"]).annotate({
   identifier: "S3OutputFormat",
 });
-
 interface S3LogDestination {
   readonly BucketName?: string;
   readonly Prefix?: string;
   readonly BucketOwner?: string;
   readonly OutputFormat?: S3OutputFormat;
 }
-
 const S3LogDestination = Schema.Struct({
   BucketName: Schema.optionalKey(Schema.String),
   Prefix: Schema.optionalKey(Schema.String),
   BucketOwner: Schema.optionalKey(Schema.String),
   OutputFormat: Schema.optionalKey(S3OutputFormat),
 }).annotate({ identifier: "S3LogDestination" });
-
 interface FirehoseLogDestination {
   readonly DeliveryStreamArn?: string;
 }
-
 const FirehoseLogDestination = Schema.Struct({
   DeliveryStreamArn: Schema.optionalKey(
     Schema.String.check(
@@ -178,23 +331,16 @@ const FirehoseLogDestination = Schema.Struct({
         }),
       )
       .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^(^arn:aws([a-z]|-)*:firehose:([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}):(\\d{12}):deliverystream\\/.+)$",
-            "u",
-          ),
-        ).annotate({
+        resourcePattern_6.annotate({
           expected:
             "a string matching the RegExp ^(^arn:aws([a-z]|-)*:firehose:([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}):(\\d{12}):deliverystream\\/.+)$",
         }),
       ),
   ),
 }).annotate({ identifier: "FirehoseLogDestination" });
-
 interface CloudwatchLogsLogDestination {
   readonly LogGroupArn?: string;
 }
-
 const CloudwatchLogsLogDestination = Schema.Struct({
   LogGroupArn: Schema.optionalKey(
     Schema.String.check(
@@ -208,31 +354,21 @@ const CloudwatchLogsLogDestination = Schema.Struct({
         }),
       )
       .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^(^arn:aws([a-z]|-)*:logs:([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}):(\\d{12}):log-group:.+)$",
-            "u",
-          ),
-        ).annotate({
+        resourcePattern_7.annotate({
           expected:
             "a string matching the RegExp ^(^arn:aws([a-z]|-)*:logs:([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}):(\\d{12}):log-group:.+)$",
         }),
       ),
   ),
 }).annotate({ identifier: "CloudwatchLogsLogDestination" });
-
 type LogLevel = "OFF" | "ERROR" | "INFO" | "TRACE";
-
 const LogLevel = Schema.Literals(["OFF", "ERROR", "INFO", "TRACE"]).annotate({
   identifier: "LogLevel",
 });
-
 type IncludeExecutionDataOption = "ALL";
-
 const IncludeExecutionDataOption = Schema.Literal("ALL").annotate({
   identifier: "IncludeExecutionDataOption",
 });
-
 interface PipeLogConfiguration {
   readonly S3LogDestination?: S3LogDestination;
   readonly FirehoseLogDestination?: FirehoseLogDestination;
@@ -240,7 +376,6 @@ interface PipeLogConfiguration {
   readonly Level?: LogLevel;
   readonly IncludeExecutionData?: globalThis.ReadonlyArray<IncludeExecutionDataOption>;
 }
-
 const PipeLogConfiguration = Schema.Struct({
   S3LogDestination: Schema.optionalKey(S3LogDestination),
   FirehoseLogDestination: Schema.optionalKey(FirehoseLogDestination),
@@ -254,11 +389,9 @@ const PipeLogConfiguration = Schema.Struct({
     ),
   ),
 }).annotate({ identifier: "PipeLogConfiguration" });
-
 interface Filter {
   readonly Pattern?: string;
 }
-
 const Filter = Schema.Struct({
   Pattern: Schema.optionalKey(
     Schema.String.check(
@@ -272,11 +405,9 @@ const Filter = Schema.Struct({
     ),
   ),
 }).annotate({ identifier: "Filter" });
-
 interface FilterCriteria {
   readonly Filters?: globalThis.ReadonlyArray<Filter>;
 }
-
 const FilterCriteria = Schema.Struct({
   Filters: Schema.optionalKey(
     Schema.Array(Filter)
@@ -292,7 +423,6 @@ const FilterCriteria = Schema.Struct({
       ),
   ),
 }).annotate({ identifier: "FilterCriteria" });
-
 interface DeadLetterConfig {
   readonly Arn?:
     | ResourceEntity<{
@@ -302,7 +432,6 @@ interface DeadLetterConfig {
       }>
     | string;
 }
-
 const DeadLetterConfig = Schema.Struct({
   Arn: Schema.optionalKey(
     Schema.Union([
@@ -335,12 +464,7 @@ const DeadLetterConfig = Schema.Struct({
           }),
         )
         .check(
-          Schema.isPattern(
-            new globalThis.RegExp(
-              "^arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\\-]+):([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1})?:(\\d{12})?:(.+)$",
-              "u",
-            ),
-          ).annotate({
+          resourcePattern_8.annotate({
             expected:
               "a string matching the RegExp ^arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\\-]+):([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1})?:(\\d{12})?:(.+)$",
           }),
@@ -348,21 +472,16 @@ const DeadLetterConfig = Schema.Struct({
     ]),
   ),
 }).annotate({ identifier: "DeadLetterConfig" });
-
 type OnPartialBatchItemFailureStreams = "AUTOMATIC_BISECT";
-
 const OnPartialBatchItemFailureStreams = Schema.Literal(
   "AUTOMATIC_BISECT",
 ).annotate({ identifier: "OnPartialBatchItemFailureStreams" });
-
 type KinesisStreamStartPosition = "TRIM_HORIZON" | "LATEST" | "AT_TIMESTAMP";
-
 const KinesisStreamStartPosition = Schema.Literals([
   "TRIM_HORIZON",
   "LATEST",
   "AT_TIMESTAMP",
 ]).annotate({ identifier: "KinesisStreamStartPosition" });
-
 interface PipeSourceKinesisStreamParameters {
   readonly BatchSize?: number;
   readonly DeadLetterConfig?: DeadLetterConfig;
@@ -374,7 +493,6 @@ interface PipeSourceKinesisStreamParameters {
   readonly StartingPosition: KinesisStreamStartPosition;
   readonly StartingPositionTimestamp?: string;
 }
-
 const PipeSourceKinesisStreamParameters = Schema.Struct({
   BatchSize: Schema.optionalKey(
     Schema.Int.check(
@@ -440,7 +558,6 @@ const PipeSourceKinesisStreamParameters = Schema.Struct({
     Schema.String.annotate({ format: "date-time" }),
   ),
 }).annotate({ identifier: "PipeSourceKinesisStreamParameters" });
-
 interface DeadLetterConfig_1 {
   readonly Arn?:
     | ResourceEntity<{
@@ -450,7 +567,6 @@ interface DeadLetterConfig_1 {
       }>
     | string;
 }
-
 const DeadLetterConfig_1 = Schema.Struct({
   Arn: Schema.optionalKey(
     Schema.Union([
@@ -483,12 +599,7 @@ const DeadLetterConfig_1 = Schema.Struct({
           }),
         )
         .check(
-          Schema.isPattern(
-            new globalThis.RegExp(
-              "^arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\\-]+):([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1})?:(\\d{12})?:(.+)$",
-              "u",
-            ),
-          ).annotate({
+          resourcePattern_8.annotate({
             expected:
               "a string matching the RegExp ^arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\\-]+):([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1})?:(\\d{12})?:(.+)$",
           }),
@@ -496,14 +607,11 @@ const DeadLetterConfig_1 = Schema.Struct({
     ]),
   ),
 }).annotate({ identifier: "DeadLetterConfig_1" });
-
 type DynamoDBStreamStartPosition = "TRIM_HORIZON" | "LATEST";
-
 const DynamoDBStreamStartPosition = Schema.Literals([
   "TRIM_HORIZON",
   "LATEST",
 ]).annotate({ identifier: "DynamoDBStreamStartPosition" });
-
 interface PipeSourceDynamoDBStreamParameters {
   readonly BatchSize?: number;
   readonly DeadLetterConfig?: DeadLetterConfig_1;
@@ -514,7 +622,6 @@ interface PipeSourceDynamoDBStreamParameters {
   readonly ParallelizationFactor?: number;
   readonly StartingPosition: DynamoDBStreamStartPosition;
 }
-
 const PipeSourceDynamoDBStreamParameters = Schema.Struct({
   BatchSize: Schema.optionalKey(
     Schema.Int.check(
@@ -577,12 +684,10 @@ const PipeSourceDynamoDBStreamParameters = Schema.Struct({
   ),
   StartingPosition: DynamoDBStreamStartPosition,
 }).annotate({ identifier: "PipeSourceDynamoDBStreamParameters" });
-
 interface PipeSourceSqsQueueParameters {
   readonly BatchSize?: number;
   readonly MaximumBatchingWindowInSeconds?: number;
 }
-
 const PipeSourceSqsQueueParameters = Schema.Struct({
   BatchSize: Schema.optionalKey(
     Schema.Int.check(
@@ -607,11 +712,9 @@ const PipeSourceSqsQueueParameters = Schema.Struct({
     ),
   ),
 }).annotate({ identifier: "PipeSourceSqsQueueParameters" });
-
 interface MQBrokerAccessCredentials {
   readonly BasicAuth: string;
 }
-
 const MQBrokerAccessCredentials = Schema.Union(
   [
     Schema.Struct({
@@ -630,12 +733,7 @@ const MQBrokerAccessCredentials = Schema.Union(
           }),
         )
         .check(
-          Schema.isPattern(
-            new globalThis.RegExp(
-              "^(^arn:aws([a-z]|-)*:secretsmanager:([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}):(\\d{12}):secret:.+)$",
-              "u",
-            ),
-          ).annotate({
+          resourcePattern_9.annotate({
             expected:
               "a string matching the RegExp ^(^arn:aws([a-z]|-)*:secretsmanager:([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}):(\\d{12}):secret:.+)$",
           }),
@@ -644,14 +742,12 @@ const MQBrokerAccessCredentials = Schema.Union(
   ],
   { mode: "oneOf" },
 ).annotate({ identifier: "MQBrokerAccessCredentials" });
-
 interface PipeSourceActiveMQBrokerParameters {
   readonly Credentials: MQBrokerAccessCredentials;
   readonly QueueName: string;
   readonly BatchSize?: number;
   readonly MaximumBatchingWindowInSeconds?: number;
 }
-
 const PipeSourceActiveMQBrokerParameters = Schema.Struct({
   Credentials: MQBrokerAccessCredentials,
   QueueName: Schema.String.check(
@@ -665,7 +761,7 @@ const PipeSourceActiveMQBrokerParameters = Schema.Struct({
       }),
     )
     .check(
-      Schema.isPattern(new globalThis.RegExp("^[\\s\\S]*$", "u")).annotate({
+      resourcePattern_10.annotate({
         expected: "a string matching the RegExp ^[\\s\\S]*$",
       }),
     ),
@@ -692,7 +788,6 @@ const PipeSourceActiveMQBrokerParameters = Schema.Struct({
     ),
   ),
 }).annotate({ identifier: "PipeSourceActiveMQBrokerParameters" });
-
 interface PipeSourceRabbitMQBrokerParameters {
   readonly Credentials: MQBrokerAccessCredentials;
   readonly QueueName: string;
@@ -700,7 +795,6 @@ interface PipeSourceRabbitMQBrokerParameters {
   readonly BatchSize?: number;
   readonly MaximumBatchingWindowInSeconds?: number;
 }
-
 const PipeSourceRabbitMQBrokerParameters = Schema.Struct({
   Credentials: MQBrokerAccessCredentials,
   QueueName: Schema.String.check(
@@ -714,7 +808,7 @@ const PipeSourceRabbitMQBrokerParameters = Schema.Struct({
       }),
     )
     .check(
-      Schema.isPattern(new globalThis.RegExp("^[\\s\\S]*$", "u")).annotate({
+      resourcePattern_10.annotate({
         expected: "a string matching the RegExp ^[\\s\\S]*$",
       }),
     ),
@@ -730,9 +824,7 @@ const PipeSourceRabbitMQBrokerParameters = Schema.Struct({
         }),
       )
       .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[a-zA-Z0-9-\\/*:_+=.@-]*$", "u"),
-        ).annotate({
+        resourcePattern_11.annotate({
           expected: "a string matching the RegExp ^[a-zA-Z0-9-\\/*:_+=.@-]*$",
         }),
       ),
@@ -760,13 +852,10 @@ const PipeSourceRabbitMQBrokerParameters = Schema.Struct({
     ),
   ),
 }).annotate({ identifier: "PipeSourceRabbitMQBrokerParameters" });
-
 type MSKStartPosition = "TRIM_HORIZON" | "LATEST";
-
 const MSKStartPosition = Schema.Literals(["TRIM_HORIZON", "LATEST"]).annotate({
   identifier: "MSKStartPosition",
 });
-
 type MSKAccessCredentials =
   | {
       readonly SaslScram512Auth: string;
@@ -774,7 +863,6 @@ type MSKAccessCredentials =
   | {
       readonly ClientCertificateTlsAuth: string;
     };
-
 const MSKAccessCredentials = Schema.Union(
   [
     Schema.Struct({
@@ -793,12 +881,7 @@ const MSKAccessCredentials = Schema.Union(
           }),
         )
         .check(
-          Schema.isPattern(
-            new globalThis.RegExp(
-              "^(^arn:aws([a-z]|-)*:secretsmanager:([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}):(\\d{12}):secret:.+)$",
-              "u",
-            ),
-          ).annotate({
+          resourcePattern_9.annotate({
             expected:
               "a string matching the RegExp ^(^arn:aws([a-z]|-)*:secretsmanager:([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}):(\\d{12}):secret:.+)$",
           }),
@@ -820,12 +903,7 @@ const MSKAccessCredentials = Schema.Union(
           }),
         )
         .check(
-          Schema.isPattern(
-            new globalThis.RegExp(
-              "^(^arn:aws([a-z]|-)*:secretsmanager:([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}):(\\d{12}):secret:.+)$",
-              "u",
-            ),
-          ).annotate({
+          resourcePattern_9.annotate({
             expected:
               "a string matching the RegExp ^(^arn:aws([a-z]|-)*:secretsmanager:([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}):(\\d{12}):secret:.+)$",
           }),
@@ -834,7 +912,6 @@ const MSKAccessCredentials = Schema.Union(
   ],
   { mode: "oneOf" },
 ).annotate({ identifier: "MSKAccessCredentials" });
-
 interface PipeSourceManagedStreamingKafkaParameters {
   readonly TopicName: string;
   readonly StartingPosition?: MSKStartPosition;
@@ -843,7 +920,6 @@ interface PipeSourceManagedStreamingKafkaParameters {
   readonly ConsumerGroupID?: string;
   readonly Credentials?: MSKAccessCredentials;
 }
-
 const PipeSourceManagedStreamingKafkaParameters = Schema.Struct({
   TopicName: Schema.String.check(
     Schema.isMinLength(1).annotate({
@@ -856,9 +932,7 @@ const PipeSourceManagedStreamingKafkaParameters = Schema.Struct({
       }),
     )
     .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[^.]([a-zA-Z0-9\\-_.]+)$", "u"),
-      ).annotate({
+      resourcePattern_12.annotate({
         expected: "a string matching the RegExp ^[^.]([a-zA-Z0-9\\-_.]+)$",
       }),
     ),
@@ -897,23 +971,18 @@ const PipeSourceManagedStreamingKafkaParameters = Schema.Struct({
         }),
       )
       .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[a-zA-Z0-9-\\/*:_+=.@-]*$", "u"),
-        ).annotate({
+        resourcePattern_11.annotate({
           expected: "a string matching the RegExp ^[a-zA-Z0-9-\\/*:_+=.@-]*$",
         }),
       ),
   ),
   Credentials: Schema.optionalKey(MSKAccessCredentials),
 }).annotate({ identifier: "PipeSourceManagedStreamingKafkaParameters" });
-
 type SelfManagedKafkaStartPosition = "TRIM_HORIZON" | "LATEST";
-
 const SelfManagedKafkaStartPosition = Schema.Literals([
   "TRIM_HORIZON",
   "LATEST",
 ]).annotate({ identifier: "SelfManagedKafkaStartPosition" });
-
 type SelfManagedKafkaAccessConfigurationCredentials =
   | {
       readonly BasicAuth: string;
@@ -927,7 +996,6 @@ type SelfManagedKafkaAccessConfigurationCredentials =
   | {
       readonly ClientCertificateTlsAuth: string;
     };
-
 const SelfManagedKafkaAccessConfigurationCredentials = Schema.Union(
   [
     Schema.Struct({
@@ -946,12 +1014,7 @@ const SelfManagedKafkaAccessConfigurationCredentials = Schema.Union(
           }),
         )
         .check(
-          Schema.isPattern(
-            new globalThis.RegExp(
-              "^(^arn:aws([a-z]|-)*:secretsmanager:([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}):(\\d{12}):secret:.+)$",
-              "u",
-            ),
-          ).annotate({
+          resourcePattern_9.annotate({
             expected:
               "a string matching the RegExp ^(^arn:aws([a-z]|-)*:secretsmanager:([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}):(\\d{12}):secret:.+)$",
           }),
@@ -973,12 +1036,7 @@ const SelfManagedKafkaAccessConfigurationCredentials = Schema.Union(
           }),
         )
         .check(
-          Schema.isPattern(
-            new globalThis.RegExp(
-              "^(^arn:aws([a-z]|-)*:secretsmanager:([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}):(\\d{12}):secret:.+)$",
-              "u",
-            ),
-          ).annotate({
+          resourcePattern_9.annotate({
             expected:
               "a string matching the RegExp ^(^arn:aws([a-z]|-)*:secretsmanager:([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}):(\\d{12}):secret:.+)$",
           }),
@@ -1000,12 +1058,7 @@ const SelfManagedKafkaAccessConfigurationCredentials = Schema.Union(
           }),
         )
         .check(
-          Schema.isPattern(
-            new globalThis.RegExp(
-              "^(^arn:aws([a-z]|-)*:secretsmanager:([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}):(\\d{12}):secret:.+)$",
-              "u",
-            ),
-          ).annotate({
+          resourcePattern_9.annotate({
             expected:
               "a string matching the RegExp ^(^arn:aws([a-z]|-)*:secretsmanager:([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}):(\\d{12}):secret:.+)$",
           }),
@@ -1027,12 +1080,7 @@ const SelfManagedKafkaAccessConfigurationCredentials = Schema.Union(
           }),
         )
         .check(
-          Schema.isPattern(
-            new globalThis.RegExp(
-              "^(^arn:aws([a-z]|-)*:secretsmanager:([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}):(\\d{12}):secret:.+)$",
-              "u",
-            ),
-          ).annotate({
+          resourcePattern_9.annotate({
             expected:
               "a string matching the RegExp ^(^arn:aws([a-z]|-)*:secretsmanager:([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}):(\\d{12}):secret:.+)$",
           }),
@@ -1041,12 +1089,10 @@ const SelfManagedKafkaAccessConfigurationCredentials = Schema.Union(
   ],
   { mode: "oneOf" },
 ).annotate({ identifier: "SelfManagedKafkaAccessConfigurationCredentials" });
-
 interface SelfManagedKafkaAccessConfigurationVpc {
   readonly Subnets?: globalThis.ReadonlyArray<string>;
   readonly SecurityGroup?: globalThis.ReadonlyArray<string>;
 }
-
 const SelfManagedKafkaAccessConfigurationVpc = Schema.Struct({
   Subnets: Schema.optionalKey(
     Schema.Array(
@@ -1061,9 +1107,7 @@ const SelfManagedKafkaAccessConfigurationVpc = Schema.Struct({
           }),
         )
         .check(
-          Schema.isPattern(
-            new globalThis.RegExp("^subnet-[0-9a-z]*$", "u"),
-          ).annotate({
+          resourcePattern_13.annotate({
             expected: "a string matching the RegExp ^subnet-[0-9a-z]*$",
           }),
         ),
@@ -1093,9 +1137,7 @@ const SelfManagedKafkaAccessConfigurationVpc = Schema.Struct({
           }),
         )
         .check(
-          Schema.isPattern(
-            new globalThis.RegExp("^sg-[0-9a-zA-Z]*$", "u"),
-          ).annotate({
+          resourcePattern_14.annotate({
             expected: "a string matching the RegExp ^sg-[0-9a-zA-Z]*$",
           }),
         ),
@@ -1113,7 +1155,6 @@ const SelfManagedKafkaAccessConfigurationVpc = Schema.Struct({
       ),
   ),
 }).annotate({ identifier: "SelfManagedKafkaAccessConfigurationVpc" });
-
 interface PipeSourceSelfManagedKafkaParameters {
   readonly TopicName: string;
   readonly StartingPosition?: SelfManagedKafkaStartPosition;
@@ -1125,7 +1166,6 @@ interface PipeSourceSelfManagedKafkaParameters {
   readonly ServerRootCaCertificate?: string;
   readonly Vpc?: SelfManagedKafkaAccessConfigurationVpc;
 }
-
 const PipeSourceSelfManagedKafkaParameters = Schema.Struct({
   TopicName: Schema.String.check(
     Schema.isMinLength(1).annotate({
@@ -1138,9 +1178,7 @@ const PipeSourceSelfManagedKafkaParameters = Schema.Struct({
       }),
     )
     .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[^.]([a-zA-Z0-9\\-_.]+)$", "u"),
-      ).annotate({
+      resourcePattern_12.annotate({
         expected: "a string matching the RegExp ^[^.]([a-zA-Z0-9\\-_.]+)$",
       }),
     ),
@@ -1158,12 +1196,7 @@ const PipeSourceSelfManagedKafkaParameters = Schema.Struct({
           }),
         )
         .check(
-          Schema.isPattern(
-            new globalThis.RegExp(
-              "^(([a-zA-Z0-9]|[a-zA-Z0-9][a-zA-Z0-9\\-]*[a-zA-Z0-9])\\.)*([A-Za-z0-9]|[A-Za-z0-9][A-Za-z0-9\\-]*[A-Za-z0-9]):[0-9]{1,5}$",
-              "u",
-            ),
-          ).annotate({
+          resourcePattern_15.annotate({
             expected:
               "a string matching the RegExp ^(([a-zA-Z0-9]|[a-zA-Z0-9][a-zA-Z0-9\\-]*[a-zA-Z0-9])\\.)*([A-Za-z0-9]|[A-Za-z0-9][A-Za-z0-9\\-]*[A-Za-z0-9]):[0-9]{1,5}$",
           }),
@@ -1214,9 +1247,7 @@ const PipeSourceSelfManagedKafkaParameters = Schema.Struct({
         }),
       )
       .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[a-zA-Z0-9-\\/*:_+=.@-]*$", "u"),
-        ).annotate({
+        resourcePattern_11.annotate({
           expected: "a string matching the RegExp ^[a-zA-Z0-9-\\/*:_+=.@-]*$",
         }),
       ),
@@ -1240,12 +1271,7 @@ const PipeSourceSelfManagedKafkaParameters = Schema.Struct({
         }),
       )
       .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^(^arn:aws([a-z]|-)*:secretsmanager:([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}):(\\d{12}):secret:.+)$",
-            "u",
-          ),
-        ).annotate({
+        resourcePattern_9.annotate({
           expected:
             "a string matching the RegExp ^(^arn:aws([a-z]|-)*:secretsmanager:([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}):(\\d{12}):secret:.+)$",
         }),
@@ -1253,7 +1279,6 @@ const PipeSourceSelfManagedKafkaParameters = Schema.Struct({
   ),
   Vpc: Schema.optionalKey(SelfManagedKafkaAccessConfigurationVpc),
 }).annotate({ identifier: "PipeSourceSelfManagedKafkaParameters" });
-
 interface PipeSourceParameters {
   readonly FilterCriteria?: FilterCriteria;
   readonly KinesisStreamParameters?: PipeSourceKinesisStreamParameters;
@@ -1264,7 +1289,6 @@ interface PipeSourceParameters {
   readonly ManagedStreamingKafkaParameters?: PipeSourceManagedStreamingKafkaParameters;
   readonly SelfManagedKafkaParameters?: PipeSourceSelfManagedKafkaParameters;
 }
-
 const PipeSourceParameters = Schema.Struct({
   FilterCriteria: Schema.optionalKey(FilterCriteria),
   KinesisStreamParameters: Schema.optionalKey(
@@ -1287,26 +1311,37 @@ const PipeSourceParameters = Schema.Struct({
     PipeSourceSelfManagedKafkaParameters,
   ),
 }).annotate({ identifier: "PipeSourceParameters" });
-
 interface TagMap {
-  readonly [x: string]: string;
+  readonly [x: string]: string | ResourceOutput<string>;
 }
-
 const TagMap = Schema.Record(
   Schema.String.check(
-    Schema.isPattern(new globalThis.RegExp(".+", "u")).annotate({
+    resourcePattern_16.annotate({
       expected: "a string matching the RegExp .+",
     }),
   ),
-  Schema.String.check(
-    Schema.isMinCodePoints(0).annotate({
-      expected: "a string with at least 0 code points",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(256).annotate({
-      expected: "a string with at most 256 code points",
-    }),
-  ),
+  Schema.Union([
+    Schema.String.check(
+      Schema.isMinCodePoints(0).annotate({
+        expected: "a string with at least 0 code points",
+      }),
+    ).check(
+      Schema.isMaxCodePoints(256).annotate({
+        expected: "a string with at most 256 code points",
+      }),
+    ),
+    ResourceOutputSchema(
+      Schema.String.check(
+        Schema.isMinCodePoints(0).annotate({
+          expected: "a string with at least 0 code points",
+        }),
+      ).check(
+        Schema.isMaxCodePoints(256).annotate({
+          expected: "a string with at most 256 code points",
+        }),
+      ),
+    ).annotate({ expected: "ResourceOutput" }),
+  ]),
 )
   .check(
     Schema.isMinProperties(1).annotate({
@@ -1319,34 +1354,26 @@ const TagMap = Schema.Record(
       identifier: "TagMap",
     }),
   );
-
 type PipeTargetInvocationType = "REQUEST_RESPONSE" | "FIRE_AND_FORGET";
-
 const PipeTargetInvocationType = Schema.Literals([
   "REQUEST_RESPONSE",
   "FIRE_AND_FORGET",
 ]).annotate({ identifier: "PipeTargetInvocationType" });
-
 interface PipeTargetLambdaFunctionParameters {
   readonly InvocationType?: PipeTargetInvocationType;
 }
-
 const PipeTargetLambdaFunctionParameters = Schema.Struct({
   InvocationType: Schema.optionalKey(PipeTargetInvocationType),
 }).annotate({ identifier: "PipeTargetLambdaFunctionParameters" });
-
 interface PipeTargetStateMachineParameters {
   readonly InvocationType?: PipeTargetInvocationType;
 }
-
 const PipeTargetStateMachineParameters = Schema.Struct({
   InvocationType: Schema.optionalKey(PipeTargetInvocationType),
 }).annotate({ identifier: "PipeTargetStateMachineParameters" });
-
 interface PipeTargetKinesisStreamParameters {
   readonly PartitionKey: string;
 }
-
 const PipeTargetKinesisStreamParameters = Schema.Struct({
   PartitionKey: Schema.String.check(
     Schema.isMinCodePoints(0).annotate({
@@ -1358,25 +1385,19 @@ const PipeTargetKinesisStreamParameters = Schema.Struct({
     }),
   ),
 }).annotate({ identifier: "PipeTargetKinesisStreamParameters" });
-
 type LaunchType = "EC2" | "FARGATE" | "EXTERNAL";
-
 const LaunchType = Schema.Literals(["EC2", "FARGATE", "EXTERNAL"]).annotate({
   identifier: "LaunchType",
 });
-
 type AssignPublicIp = "ENABLED" | "DISABLED";
-
 const AssignPublicIp = Schema.Literals(["ENABLED", "DISABLED"]).annotate({
   identifier: "AssignPublicIp",
 });
-
 interface AwsVpcConfiguration {
   readonly Subnets: globalThis.ReadonlyArray<string>;
   readonly SecurityGroups?: globalThis.ReadonlyArray<string>;
   readonly AssignPublicIp?: AssignPublicIp;
 }
-
 const AwsVpcConfiguration = Schema.Struct({
   Subnets: Schema.Array(
     Schema.String.check(
@@ -1390,12 +1411,7 @@ const AwsVpcConfiguration = Schema.Struct({
         }),
       )
       .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^subnet-[0-9a-z]*|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
-            "u",
-          ),
-        ).annotate({
+        resourcePattern_17.annotate({
           expected:
             "a string matching the RegExp ^subnet-[0-9a-z]*|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
         }),
@@ -1424,12 +1440,7 @@ const AwsVpcConfiguration = Schema.Struct({
           }),
         )
         .check(
-          Schema.isPattern(
-            new globalThis.RegExp(
-              "^sg-[0-9a-zA-Z]*|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
-              "u",
-            ),
-          ).annotate({
+          resourcePattern_18.annotate({
             expected:
               "a string matching the RegExp ^sg-[0-9a-zA-Z]*|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
           }),
@@ -1448,21 +1459,17 @@ const AwsVpcConfiguration = Schema.Struct({
   ),
   AssignPublicIp: Schema.optionalKey(AssignPublicIp),
 }).annotate({ identifier: "AwsVpcConfiguration" });
-
 interface NetworkConfiguration {
   readonly AwsvpcConfiguration?: AwsVpcConfiguration;
 }
-
 const NetworkConfiguration = Schema.Struct({
   AwsvpcConfiguration: Schema.optionalKey(AwsVpcConfiguration),
 }).annotate({ identifier: "NetworkConfiguration" });
-
 interface CapacityProviderStrategyItem {
   readonly CapacityProvider: string;
   readonly Weight?: number;
   readonly Base?: number;
 }
-
 const CapacityProviderStrategyItem = Schema.Struct({
   CapacityProvider: Schema.String.check(
     Schema.isMinLength(1).annotate({
@@ -1496,19 +1503,15 @@ const CapacityProviderStrategyItem = Schema.Struct({
     ),
   ),
 }).annotate({ identifier: "CapacityProviderStrategyItem" });
-
 type PlacementConstraintType = "distinctInstance" | "memberOf";
-
 const PlacementConstraintType = Schema.Literals([
   "distinctInstance",
   "memberOf",
 ]).annotate({ identifier: "PlacementConstraintType" });
-
 interface PlacementConstraint {
   readonly Type?: PlacementConstraintType;
   readonly Expression?: string;
 }
-
 const PlacementConstraint = Schema.Struct({
   Type: Schema.optionalKey(PlacementConstraintType),
   Expression: Schema.optionalKey(
@@ -1523,20 +1526,16 @@ const PlacementConstraint = Schema.Struct({
     ),
   ),
 }).annotate({ identifier: "PlacementConstraint" });
-
 type PlacementStrategyType = "random" | "spread" | "binpack";
-
 const PlacementStrategyType = Schema.Literals([
   "random",
   "spread",
   "binpack",
 ]).annotate({ identifier: "PlacementStrategyType" });
-
 interface PlacementStrategy {
   readonly Type?: PlacementStrategyType;
   readonly Field?: string;
 }
-
 const PlacementStrategy = Schema.Struct({
   Type: Schema.optionalKey(PlacementStrategyType),
   Field: Schema.optionalKey(
@@ -1551,56 +1550,43 @@ const PlacementStrategy = Schema.Struct({
     ),
   ),
 }).annotate({ identifier: "PlacementStrategy" });
-
 type PropagateTags = "TASK_DEFINITION";
-
 const PropagateTags = Schema.Literal("TASK_DEFINITION").annotate({
   identifier: "PropagateTags",
 });
-
 interface EcsEnvironmentVariable {
   readonly Name?: string;
   readonly Value?: string;
 }
-
 const EcsEnvironmentVariable = Schema.Struct({
   Name: Schema.optionalKey(Schema.String),
   Value: Schema.optionalKey(Schema.String),
 }).annotate({ identifier: "EcsEnvironmentVariable" });
-
 type EcsEnvironmentFileType = "s3";
-
 const EcsEnvironmentFileType = Schema.Literal("s3").annotate({
   identifier: "EcsEnvironmentFileType",
 });
-
 interface EcsEnvironmentFile {
   readonly Type: EcsEnvironmentFileType;
   readonly Value: string;
 }
-
 const EcsEnvironmentFile = Schema.Struct({
   Type: EcsEnvironmentFileType,
   Value: Schema.String,
 }).annotate({ identifier: "EcsEnvironmentFile" });
-
 type EcsResourceRequirementType = "GPU" | "InferenceAccelerator";
-
 const EcsResourceRequirementType = Schema.Literals([
   "GPU",
   "InferenceAccelerator",
 ]).annotate({ identifier: "EcsResourceRequirementType" });
-
 interface EcsResourceRequirement {
   readonly Type: EcsResourceRequirementType;
   readonly Value: string;
 }
-
 const EcsResourceRequirement = Schema.Struct({
   Type: EcsResourceRequirementType,
   Value: Schema.String,
 }).annotate({ identifier: "EcsResourceRequirement" });
-
 interface EcsContainerOverride {
   readonly Command?: globalThis.ReadonlyArray<string>;
   readonly Cpu?: number;
@@ -1611,7 +1597,6 @@ interface EcsContainerOverride {
   readonly Name?: string;
   readonly ResourceRequirements?: globalThis.ReadonlyArray<EcsResourceRequirement>;
 }
-
 const EcsContainerOverride = Schema.Struct({
   Command: Schema.optionalKey(Schema.Array(Schema.String)),
   Cpu: Schema.optionalKey(Schema.Int),
@@ -1624,11 +1609,9 @@ const EcsContainerOverride = Schema.Struct({
     Schema.Array(EcsResourceRequirement),
   ),
 }).annotate({ identifier: "EcsContainerOverride" });
-
 interface EcsEphemeralStorage {
   readonly SizeInGiB: number;
 }
-
 const EcsEphemeralStorage = Schema.Struct({
   SizeInGiB: Schema.Int.check(
     Schema.isGreaterThanOrEqualTo(21).annotate({
@@ -1640,17 +1623,14 @@ const EcsEphemeralStorage = Schema.Struct({
     }),
   ),
 }).annotate({ identifier: "EcsEphemeralStorage" });
-
 interface EcsInferenceAcceleratorOverride {
   readonly DeviceName?: string;
   readonly DeviceType?: string;
 }
-
 const EcsInferenceAcceleratorOverride = Schema.Struct({
   DeviceName: Schema.optionalKey(Schema.String),
   DeviceType: Schema.optionalKey(Schema.String),
 }).annotate({ identifier: "EcsInferenceAcceleratorOverride" });
-
 interface EcsTaskOverride {
   readonly ContainerOverrides?: globalThis.ReadonlyArray<EcsContainerOverride>;
   readonly Cpu?: string;
@@ -1660,7 +1640,6 @@ interface EcsTaskOverride {
   readonly Memory?: string;
   readonly TaskRoleArn?: string;
 }
-
 const EcsTaskOverride = Schema.Struct({
   ContainerOverrides: Schema.optionalKey(Schema.Array(EcsContainerOverride)),
   Cpu: Schema.optionalKey(Schema.String),
@@ -1677,12 +1656,7 @@ const EcsTaskOverride = Schema.Struct({
         }),
       )
       .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\\-]+):([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1})?:(\\d{12})?:(.+)|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
-            "u",
-          ),
-        ).annotate({
+        resourcePattern_19.annotate({
           expected:
             "a string matching the RegExp ^arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\\-]+):([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1})?:(\\d{12})?:(.+)|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
         }),
@@ -1704,24 +1678,17 @@ const EcsTaskOverride = Schema.Struct({
         }),
       )
       .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\\-]+):([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1})?:(\\d{12})?:(.+)|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
-            "u",
-          ),
-        ).annotate({
+        resourcePattern_19.annotate({
           expected:
             "a string matching the RegExp ^arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\\-]+):([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1})?:(\\d{12})?:(.+)|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
         }),
       ),
   ),
 }).annotate({ identifier: "EcsTaskOverride" });
-
 interface Tag {
   readonly Key: string;
   readonly Value: string;
 }
-
 const Tag = Schema.Struct({
   Key: Schema.String.check(
     Schema.isMinLength(1).annotate({
@@ -1742,7 +1709,6 @@ const Tag = Schema.Struct({
     }),
   ),
 }).annotate({ identifier: "Tag" });
-
 interface PipeTargetEcsTaskParameters {
   readonly TaskDefinitionArn: string;
   readonly TaskCount?: number;
@@ -1760,7 +1726,6 @@ interface PipeTargetEcsTaskParameters {
   readonly Overrides?: EcsTaskOverride;
   readonly Tags?: globalThis.ReadonlyArray<Tag>;
 }
-
 const PipeTargetEcsTaskParameters = Schema.Struct({
   TaskDefinitionArn: Schema.String.check(
     Schema.isMinLength(1).annotate({
@@ -1773,12 +1738,7 @@ const PipeTargetEcsTaskParameters = Schema.Struct({
       }),
     )
     .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\\-]+):([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1})?:(\\d{12})?:(.+)|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
-          "u",
-        ),
-      ).annotate({
+      resourcePattern_19.annotate({
         expected:
           "a string matching the RegExp ^arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\\-]+):([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1})?:(\\d{12})?:(.+)|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
       }),
@@ -1850,11 +1810,9 @@ const PipeTargetEcsTaskParameters = Schema.Struct({
   Overrides: Schema.optionalKey(EcsTaskOverride),
   Tags: Schema.optionalKey(Schema.Array(Tag)),
 }).annotate({ identifier: "PipeTargetEcsTaskParameters" });
-
 interface BatchArrayProperties {
   readonly Size?: number;
 }
-
 const BatchArrayProperties = Schema.Struct({
   Size: Schema.optionalKey(
     Schema.Int.check(
@@ -1868,11 +1826,9 @@ const BatchArrayProperties = Schema.Struct({
     ),
   ),
 }).annotate({ identifier: "BatchArrayProperties" });
-
 interface BatchRetryStrategy {
   readonly Attempts?: number;
 }
-
 const BatchRetryStrategy = Schema.Struct({
   Attempts: Schema.optionalKey(
     Schema.Int.check(
@@ -1886,42 +1842,34 @@ const BatchRetryStrategy = Schema.Struct({
     ),
   ),
 }).annotate({ identifier: "BatchRetryStrategy" });
-
 interface BatchEnvironmentVariable {
   readonly Name?: string;
   readonly Value?: string;
 }
-
 const BatchEnvironmentVariable = Schema.Struct({
   Name: Schema.optionalKey(Schema.String),
   Value: Schema.optionalKey(Schema.String),
 }).annotate({ identifier: "BatchEnvironmentVariable" });
-
 type BatchResourceRequirementType = "GPU" | "MEMORY" | "VCPU";
-
 const BatchResourceRequirementType = Schema.Literals([
   "GPU",
   "MEMORY",
   "VCPU",
 ]).annotate({ identifier: "BatchResourceRequirementType" });
-
 interface BatchResourceRequirement {
   readonly Type: BatchResourceRequirementType;
   readonly Value: string;
 }
-
 const BatchResourceRequirement = Schema.Struct({
   Type: BatchResourceRequirementType,
   Value: Schema.String,
 }).annotate({ identifier: "BatchResourceRequirement" });
-
 interface BatchContainerOverrides {
   readonly Command?: globalThis.ReadonlyArray<string>;
   readonly Environment?: globalThis.ReadonlyArray<BatchEnvironmentVariable>;
   readonly InstanceType?: string;
   readonly ResourceRequirements?: globalThis.ReadonlyArray<BatchResourceRequirement>;
 }
-
 const BatchContainerOverrides = Schema.Struct({
   Command: Schema.optionalKey(Schema.Array(Schema.String)),
   Environment: Schema.optionalKey(Schema.Array(BatchEnvironmentVariable)),
@@ -1930,74 +1878,69 @@ const BatchContainerOverrides = Schema.Struct({
     Schema.Array(BatchResourceRequirement),
   ),
 }).annotate({ identifier: "BatchContainerOverrides" });
-
 type BatchJobDependencyType = "N_TO_N" | "SEQUENTIAL";
-
 const BatchJobDependencyType = Schema.Literals([
   "N_TO_N",
   "SEQUENTIAL",
 ]).annotate({ identifier: "BatchJobDependencyType" });
-
 interface BatchJobDependency {
   readonly JobId?: string;
   readonly Type?: BatchJobDependencyType;
 }
-
 const BatchJobDependency = Schema.Struct({
   JobId: Schema.optionalKey(Schema.String),
   Type: Schema.optionalKey(BatchJobDependencyType),
 }).annotate({ identifier: "BatchJobDependency" });
-
+type ResourceInputItems_1 = globalThis.ReadonlyArray<BatchJobDependency>;
+const ResourceInputItems_1 = Schema.Array(BatchJobDependency)
+  .check(
+    Schema.isMinLength(0).annotate({
+      expected: "a value with a length of at least 0",
+    }),
+  )
+  .check(
+    Schema.isMaxLength(20).annotate({
+      expected: "a value with a length of at most 20",
+    }),
+  );
 interface BatchParametersMap {
-  readonly [x: string]: string;
+  readonly [x: string]: string | ResourceOutput<string>;
 }
-
 const BatchParametersMap = Schema.Record(
   Schema.String.check(
-    Schema.isPattern(new globalThis.RegExp(".+", "u")).annotate({
+    resourcePattern_16.annotate({
       expected: "a string matching the RegExp .+",
     }),
   ),
-  Schema.String,
+  Schema.Union([
+    Schema.String,
+    ResourceOutputSchema(Schema.String).annotate({
+      expected: "ResourceOutput",
+    }),
+  ]),
 ).annotate({ identifier: "BatchParametersMap" });
-
 interface PipeTargetBatchJobParameters {
   readonly JobDefinition: string;
   readonly JobName: string;
   readonly ArrayProperties?: BatchArrayProperties;
   readonly RetryStrategy?: BatchRetryStrategy;
   readonly ContainerOverrides?: BatchContainerOverrides;
-  readonly DependsOn?: globalThis.ReadonlyArray<BatchJobDependency>;
+  readonly DependsOn?: ResourceInputItems_1;
   readonly Parameters?: BatchParametersMap;
 }
-
 const PipeTargetBatchJobParameters = Schema.Struct({
   JobDefinition: Schema.String,
   JobName: Schema.String,
   ArrayProperties: Schema.optionalKey(BatchArrayProperties),
   RetryStrategy: Schema.optionalKey(BatchRetryStrategy),
   ContainerOverrides: Schema.optionalKey(BatchContainerOverrides),
-  DependsOn: Schema.optionalKey(
-    Schema.Array(BatchJobDependency)
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(20).annotate({
-          expected: "a value with a length of at most 20",
-        }),
-      ),
-  ),
+  DependsOn: Schema.optionalKey(ResourceInputItems_1),
   Parameters: Schema.optionalKey(BatchParametersMap),
 }).annotate({ identifier: "PipeTargetBatchJobParameters" });
-
 interface PipeTargetSqsQueueParameters {
   readonly MessageGroupId?: string;
   readonly MessageDeduplicationId?: string;
 }
-
 const PipeTargetSqsQueueParameters = Schema.Struct({
   MessageGroupId: Schema.optionalKey(
     Schema.String.check(
@@ -2022,33 +1965,119 @@ const PipeTargetSqsQueueParameters = Schema.Struct({
     ),
   ),
 }).annotate({ identifier: "PipeTargetSqsQueueParameters" });
-
-interface PipeTargetHttpParameters {
-  readonly PathParameterValues?: globalThis.ReadonlyArray<string>;
-  readonly HeaderParameters?: HeaderParametersMap;
-  readonly QueryStringParameters?: QueryStringParametersMap;
+type ResourceInputItems_2 = globalThis.ReadonlyArray<string>;
+const ResourceInputItems_2 = Schema.Array(
+  Schema.String.check(
+    resourcePattern_1.annotate({
+      expected:
+        "a string matching the RegExp ^(?!\\s*$).+|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
+    }),
+  ),
+);
+interface HeaderParametersMap_1 {
+  readonly [x: string]: string | ResourceOutput<string>;
 }
-
-const PipeTargetHttpParameters = Schema.Struct({
-  PathParameterValues: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^(?!\\s*$).+|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
-            "u",
-          ),
-        ).annotate({
+const HeaderParametersMap_1 = Schema.Record(
+  Schema.String.check(
+    resourcePattern_2.annotate({
+      expected:
+        "a string matching the RegExp ^[!#$%&'*+-.^_`|~0-9a-zA-Z]+|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
+    }),
+  ),
+  Schema.Union([
+    Schema.String.check(
+      Schema.isMinCodePoints(0).annotate({
+        expected: "a string with at least 0 code points",
+      }),
+    )
+      .check(
+        Schema.isMaxCodePoints(512).annotate({
+          expected: "a string with at most 512 code points",
+        }),
+      )
+      .check(
+        resourcePattern_3.annotate({
           expected:
-            "a string matching the RegExp ^(?!\\s*$).+|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
+            "a string matching the RegExp ^[ \\t]*[\\x20-\\x7E]+([ \\t]+[\\x20-\\x7E]+)*[ \\t]*|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
         }),
       ),
-    ),
+    ResourceOutputSchema(
+      Schema.String.check(
+        Schema.isMinCodePoints(0).annotate({
+          expected: "a string with at least 0 code points",
+        }),
+      )
+        .check(
+          Schema.isMaxCodePoints(512).annotate({
+            expected: "a string with at most 512 code points",
+          }),
+        )
+        .check(
+          resourcePattern_3.annotate({
+            expected:
+              "a string matching the RegExp ^[ \\t]*[\\x20-\\x7E]+([ \\t]+[\\x20-\\x7E]+)*[ \\t]*|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
+          }),
+        ),
+    ).annotate({ expected: "ResourceOutput" }),
+  ]),
+).annotate({ identifier: "HeaderParametersMap_1" });
+interface QueryStringParametersMap_1 {
+  readonly [x: string]: string | ResourceOutput<string>;
+}
+const QueryStringParametersMap_1 = Schema.Record(
+  Schema.String.check(
+    resourcePattern_4.annotate({
+      expected:
+        "a string matching the RegExp ^[^\\x00-\\x1F\\x7F]+|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
+    }),
   ),
-  HeaderParameters: Schema.optionalKey(HeaderParametersMap),
-  QueryStringParameters: Schema.optionalKey(QueryStringParametersMap),
+  Schema.Union([
+    Schema.String.check(
+      Schema.isMinCodePoints(0).annotate({
+        expected: "a string with at least 0 code points",
+      }),
+    )
+      .check(
+        Schema.isMaxCodePoints(512).annotate({
+          expected: "a string with at most 512 code points",
+        }),
+      )
+      .check(
+        resourcePattern_5.annotate({
+          expected:
+            "a string matching the RegExp ^[^\\x00-\\x09\\x0B\\x0C\\x0E-\\x1F\\x7F]+|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
+        }),
+      ),
+    ResourceOutputSchema(
+      Schema.String.check(
+        Schema.isMinCodePoints(0).annotate({
+          expected: "a string with at least 0 code points",
+        }),
+      )
+        .check(
+          Schema.isMaxCodePoints(512).annotate({
+            expected: "a string with at most 512 code points",
+          }),
+        )
+        .check(
+          resourcePattern_5.annotate({
+            expected:
+              "a string matching the RegExp ^[^\\x00-\\x09\\x0B\\x0C\\x0E-\\x1F\\x7F]+|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
+          }),
+        ),
+    ).annotate({ expected: "ResourceOutput" }),
+  ]),
+).annotate({ identifier: "QueryStringParametersMap_1" });
+interface PipeTargetHttpParameters {
+  readonly PathParameterValues?: ResourceInputItems_2;
+  readonly HeaderParameters?: HeaderParametersMap_1;
+  readonly QueryStringParameters?: QueryStringParametersMap_1;
+}
+const PipeTargetHttpParameters = Schema.Struct({
+  PathParameterValues: Schema.optionalKey(ResourceInputItems_2),
+  HeaderParameters: Schema.optionalKey(HeaderParametersMap_1),
+  QueryStringParameters: Schema.optionalKey(QueryStringParametersMap_1),
 }).annotate({ identifier: "PipeTargetHttpParameters" });
-
 interface PipeTargetRedshiftDataParameters {
   readonly SecretManagerArn?: string;
   readonly Database: string;
@@ -2057,7 +2086,6 @@ interface PipeTargetRedshiftDataParameters {
   readonly WithEvent?: boolean;
   readonly Sqls: globalThis.ReadonlyArray<string>;
 }
-
 const PipeTargetRedshiftDataParameters = Schema.Struct({
   SecretManagerArn: Schema.optionalKey(
     Schema.String.annotate({
@@ -2075,12 +2103,7 @@ const PipeTargetRedshiftDataParameters = Schema.Struct({
         }),
       )
       .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^(^arn:aws([a-z]|-)*:secretsmanager:([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}):(\\d{12}):secret:.+)|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
-            "u",
-          ),
-        ).annotate({
+        resourcePattern_20.annotate({
           expected:
             "a string matching the RegExp ^(^arn:aws([a-z]|-)*:secretsmanager:([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}):(\\d{12}):secret:.+)|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
         }),
@@ -2152,12 +2175,10 @@ const PipeTargetRedshiftDataParameters = Schema.Struct({
       }),
     ),
 }).annotate({ identifier: "PipeTargetRedshiftDataParameters" });
-
 interface SageMakerPipelineParameter {
   readonly Name: string;
   readonly Value: string;
 }
-
 const SageMakerPipelineParameter = Schema.Struct({
   Name: Schema.String.check(
     Schema.isMinLength(1).annotate({
@@ -2170,12 +2191,7 @@ const SageMakerPipelineParameter = Schema.Struct({
       }),
     )
     .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^[a-zA-Z0-9](-*[a-zA-Z0-9])*|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
-          "u",
-        ),
-      ).annotate({
+      resourcePattern_21.annotate({
         expected:
           "a string matching the RegExp ^[a-zA-Z0-9](-*[a-zA-Z0-9])*|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
       }),
@@ -2190,11 +2206,9 @@ const SageMakerPipelineParameter = Schema.Struct({
     }),
   ),
 }).annotate({ identifier: "SageMakerPipelineParameter" });
-
 interface PipeTargetSageMakerPipelineParameters {
   readonly PipelineParameterList?: globalThis.ReadonlyArray<SageMakerPipelineParameter>;
 }
-
 const PipeTargetSageMakerPipelineParameters = Schema.Struct({
   PipelineParameterList: Schema.optionalKey(
     Schema.Array(SageMakerPipelineParameter)
@@ -2210,7 +2224,6 @@ const PipeTargetSageMakerPipelineParameters = Schema.Struct({
       ),
   ),
 }).annotate({ identifier: "PipeTargetSageMakerPipelineParameters" });
-
 interface PipeTargetEventBridgeEventBusParameters {
   readonly EndpointId?: string;
   readonly DetailType?: string;
@@ -2218,7 +2231,6 @@ interface PipeTargetEventBridgeEventBusParameters {
   readonly Resources?: globalThis.ReadonlyArray<string>;
   readonly Time?: string;
 }
-
 const PipeTargetEventBridgeEventBusParameters = Schema.Struct({
   EndpointId: Schema.optionalKey(
     Schema.String.check(
@@ -2232,9 +2244,7 @@ const PipeTargetEventBridgeEventBusParameters = Schema.Struct({
         }),
       )
       .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[A-Za-z0-9\\-]+[\\.][A-Za-z0-9\\-]+$", "u"),
-        ).annotate({
+        resourcePattern_22.annotate({
           expected:
             "a string matching the RegExp ^[A-Za-z0-9\\-]+[\\.][A-Za-z0-9\\-]+$",
         }),
@@ -2263,12 +2273,7 @@ const PipeTargetEventBridgeEventBusParameters = Schema.Struct({
         }),
       )
       .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "(?=[/\\.\\-_A-Za-z0-9]+)((?!aws\\.).*)|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)",
-            "u",
-          ),
-        ).annotate({
+        resourcePattern_23.annotate({
           expected:
             "a string matching the RegExp (?=[/\\.\\-_A-Za-z0-9]+)((?!aws\\.).*)|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)",
         }),
@@ -2287,12 +2292,7 @@ const PipeTargetEventBridgeEventBusParameters = Schema.Struct({
           }),
         )
         .check(
-          Schema.isPattern(
-            new globalThis.RegExp(
-              "^arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\\-]+):([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1})?:(\\d{12})?:(.+)|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
-              "u",
-            ),
-          ).annotate({
+          resourcePattern_19.annotate({
             expected:
               "a string matching the RegExp ^arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\\-]+):([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1})?:(\\d{12})?:(.+)|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
           }),
@@ -2321,21 +2321,17 @@ const PipeTargetEventBridgeEventBusParameters = Schema.Struct({
         }),
       )
       .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*$", "u"),
-        ).annotate({
+        resourcePattern_24.annotate({
           expected:
             "a string matching the RegExp ^\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*$",
         }),
       ),
   ),
 }).annotate({ identifier: "PipeTargetEventBridgeEventBusParameters" });
-
 interface PipeTargetCloudWatchLogsParameters {
   readonly LogStreamName?: string;
   readonly Timestamp?: string;
 }
-
 const PipeTargetCloudWatchLogsParameters = Schema.Struct({
   LogStreamName: Schema.optionalKey(
     Schema.String.check(
@@ -2360,47 +2356,37 @@ const PipeTargetCloudWatchLogsParameters = Schema.Struct({
         }),
       )
       .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^\\$(\\.[\\w_-]+(\\[(\\d+|\\*)\\])*)*$", "u"),
-        ).annotate({
+        resourcePattern_25.annotate({
           expected:
             "a string matching the RegExp ^\\$(\\.[\\w_-]+(\\[(\\d+|\\*)\\])*)*$",
         }),
       ),
   ),
 }).annotate({ identifier: "PipeTargetCloudWatchLogsParameters" });
-
 type EpochTimeUnit =
   | "MILLISECONDS"
   | "SECONDS"
   | "MICROSECONDS"
   | "NANOSECONDS";
-
 const EpochTimeUnit = Schema.Literals([
   "MILLISECONDS",
   "SECONDS",
   "MICROSECONDS",
   "NANOSECONDS",
 ]).annotate({ identifier: "EpochTimeUnit" });
-
 type TimeFieldType = "EPOCH" | "TIMESTAMP_FORMAT";
-
 const TimeFieldType = Schema.Literals(["EPOCH", "TIMESTAMP_FORMAT"]).annotate({
   identifier: "TimeFieldType",
 });
-
 type DimensionValueType = "VARCHAR";
-
 const DimensionValueType = Schema.Literal("VARCHAR").annotate({
   identifier: "DimensionValueType",
 });
-
 interface DimensionMapping {
   readonly DimensionValue: string;
   readonly DimensionValueType: DimensionValueType;
   readonly DimensionName: string;
 }
-
 const DimensionMapping = Schema.Struct({
   DimensionValue: Schema.String.check(
     Schema.isMinLength(1).annotate({
@@ -2422,14 +2408,12 @@ const DimensionMapping = Schema.Struct({
     }),
   ),
 }).annotate({ identifier: "DimensionMapping" });
-
 type MeasureValueType =
   | "DOUBLE"
   | "BIGINT"
   | "VARCHAR"
   | "BOOLEAN"
   | "TIMESTAMP";
-
 const MeasureValueType = Schema.Literals([
   "DOUBLE",
   "BIGINT",
@@ -2437,13 +2421,11 @@ const MeasureValueType = Schema.Literals([
   "BOOLEAN",
   "TIMESTAMP",
 ]).annotate({ identifier: "MeasureValueType" });
-
 interface SingleMeasureMapping {
   readonly MeasureValue: string;
   readonly MeasureValueType: MeasureValueType;
   readonly MeasureName: string;
 }
-
 const SingleMeasureMapping = Schema.Struct({
   MeasureValue: Schema.String.check(
     Schema.isMinLength(1).annotate({
@@ -2465,13 +2447,11 @@ const SingleMeasureMapping = Schema.Struct({
     }),
   ),
 }).annotate({ identifier: "SingleMeasureMapping" });
-
 interface MultiMeasureAttributeMapping {
   readonly MeasureValue: string;
   readonly MeasureValueType: MeasureValueType;
   readonly MultiMeasureAttributeName: string;
 }
-
 const MultiMeasureAttributeMapping = Schema.Struct({
   MeasureValue: Schema.String.check(
     Schema.isMinLength(1).annotate({
@@ -2493,12 +2473,10 @@ const MultiMeasureAttributeMapping = Schema.Struct({
     }),
   ),
 }).annotate({ identifier: "MultiMeasureAttributeMapping" });
-
 interface MultiMeasureMapping {
   readonly MultiMeasureName: string;
   readonly MultiMeasureAttributeMappings: globalThis.ReadonlyArray<MultiMeasureAttributeMapping>;
 }
-
 const MultiMeasureMapping = Schema.Struct({
   MultiMeasureName: Schema.String.check(
     Schema.isMinLength(1).annotate({
@@ -2521,7 +2499,6 @@ const MultiMeasureMapping = Schema.Struct({
       }),
     ),
 }).annotate({ identifier: "MultiMeasureMapping" });
-
 interface PipeTargetTimestreamParameters {
   readonly TimeValue: string;
   readonly EpochTimeUnit?: EpochTimeUnit;
@@ -2532,7 +2509,6 @@ interface PipeTargetTimestreamParameters {
   readonly SingleMeasureMappings?: globalThis.ReadonlyArray<SingleMeasureMapping>;
   readonly MultiMeasureMappings?: globalThis.ReadonlyArray<MultiMeasureMapping>;
 }
-
 const PipeTargetTimestreamParameters = Schema.Struct({
   TimeValue: Schema.String.check(
     Schema.isMinLength(1).annotate({
@@ -2603,7 +2579,6 @@ const PipeTargetTimestreamParameters = Schema.Struct({
       ),
   ),
 }).annotate({ identifier: "PipeTargetTimestreamParameters" });
-
 interface PipeTargetParameters {
   readonly InputTemplate?: string;
   readonly LambdaFunctionParameters?: PipeTargetLambdaFunctionParameters;
@@ -2619,7 +2594,6 @@ interface PipeTargetParameters {
   readonly CloudWatchLogsParameters?: PipeTargetCloudWatchLogsParameters;
   readonly TimestreamParameters?: PipeTargetTimestreamParameters;
 }
-
 const PipeTargetParameters = Schema.Struct({
   InputTemplate: Schema.optionalKey(
     Schema.String.check(
@@ -2657,7 +2631,6 @@ const PipeTargetParameters = Schema.Struct({
   ),
   TimestreamParameters: Schema.optionalKey(PipeTargetTimestreamParameters),
 }).annotate({ identifier: "PipeTargetParameters" });
-
 type PipeState =
   | "RUNNING"
   | "STOPPED"
@@ -2674,7 +2647,6 @@ type PipeState =
   | "CREATE_ROLLBACK_FAILED"
   | "DELETE_ROLLBACK_FAILED"
   | "UPDATE_ROLLBACK_FAILED";
-
 const PipeState = Schema.Literals([
   "RUNNING",
   "STOPPED",
@@ -2692,11 +2664,91 @@ const PipeState = Schema.Literals([
   "DELETE_ROLLBACK_FAILED",
   "UPDATE_ROLLBACK_FAILED",
 ]).annotate({ identifier: "PipeState" });
-
+interface HeaderParametersMap_2 {
+  readonly [x: string]: string;
+}
+const HeaderParametersMap_2 = Schema.Record(
+  Schema.String.check(
+    resourcePattern_2.annotate({
+      expected:
+        "a string matching the RegExp ^[!#$%&'*+-.^_`|~0-9a-zA-Z]+|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
+    }),
+  ),
+  Schema.String.check(
+    Schema.isMinCodePoints(0).annotate({
+      expected: "a string with at least 0 code points",
+    }),
+  )
+    .check(
+      Schema.isMaxCodePoints(512).annotate({
+        expected: "a string with at most 512 code points",
+      }),
+    )
+    .check(
+      resourcePattern_3.annotate({
+        expected:
+          "a string matching the RegExp ^[ \\t]*[\\x20-\\x7E]+([ \\t]+[\\x20-\\x7E]+)*[ \\t]*|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
+      }),
+    ),
+).annotate({ identifier: "HeaderParametersMap_2" });
+interface QueryStringParametersMap_2 {
+  readonly [x: string]: string;
+}
+const QueryStringParametersMap_2 = Schema.Record(
+  Schema.String.check(
+    resourcePattern_4.annotate({
+      expected:
+        "a string matching the RegExp ^[^\\x00-\\x1F\\x7F]+|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
+    }),
+  ),
+  Schema.String.check(
+    Schema.isMinCodePoints(0).annotate({
+      expected: "a string with at least 0 code points",
+    }),
+  )
+    .check(
+      Schema.isMaxCodePoints(512).annotate({
+        expected: "a string with at most 512 code points",
+      }),
+    )
+    .check(
+      resourcePattern_5.annotate({
+        expected:
+          "a string matching the RegExp ^[^\\x00-\\x09\\x0B\\x0C\\x0E-\\x1F\\x7F]+|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
+      }),
+    ),
+).annotate({ identifier: "QueryStringParametersMap_2" });
+interface PipeEnrichmentHttpParameters_1 {
+  readonly PathParameterValues?: ResourceInputItems;
+  readonly HeaderParameters?: HeaderParametersMap_2;
+  readonly QueryStringParameters?: QueryStringParametersMap_2;
+}
+const PipeEnrichmentHttpParameters_1 = Schema.Struct({
+  PathParameterValues: Schema.optionalKey(ResourceInputItems),
+  HeaderParameters: Schema.optionalKey(HeaderParametersMap_2),
+  QueryStringParameters: Schema.optionalKey(QueryStringParametersMap_2),
+}).annotate({ identifier: "PipeEnrichmentHttpParameters_1" });
+interface PipeEnrichmentParameters_1 {
+  readonly InputTemplate?: string;
+  readonly HttpParameters?: PipeEnrichmentHttpParameters_1;
+}
+const PipeEnrichmentParameters_1 = Schema.Struct({
+  InputTemplate: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isMinCodePoints(0).annotate({
+        expected: "a string with at least 0 code points",
+      }),
+    ).check(
+      Schema.isMaxCodePoints(8192).annotate({
+        expected: "a string with at most 8192 code points",
+      }),
+    ),
+  ),
+  HttpParameters: Schema.optionalKey(PipeEnrichmentHttpParameters_1),
+}).annotate({ identifier: "PipeEnrichmentParameters_1" });
 interface DeadLetterConfig_2 {
   readonly Arn?: string;
 }
-
 const DeadLetterConfig_2 = Schema.Struct({
   Arn: Schema.optionalKey(
     Schema.String.check(
@@ -2710,19 +2762,13 @@ const DeadLetterConfig_2 = Schema.Struct({
         }),
       )
       .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\\-]+):([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1})?:(\\d{12})?:(.+)$",
-            "u",
-          ),
-        ).annotate({
+        resourcePattern_8.annotate({
           expected:
             "a string matching the RegExp ^arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\\-]+):([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1})?:(\\d{12})?:(.+)$",
         }),
       ),
   ),
 }).annotate({ identifier: "DeadLetterConfig_2" });
-
 interface PipeSourceKinesisStreamParameters_1 {
   readonly BatchSize?: number;
   readonly DeadLetterConfig?: DeadLetterConfig_2;
@@ -2734,7 +2780,6 @@ interface PipeSourceKinesisStreamParameters_1 {
   readonly StartingPosition: KinesisStreamStartPosition;
   readonly StartingPositionTimestamp?: string;
 }
-
 const PipeSourceKinesisStreamParameters_1 = Schema.Struct({
   BatchSize: Schema.optionalKey(
     Schema.Int.check(
@@ -2800,7 +2845,6 @@ const PipeSourceKinesisStreamParameters_1 = Schema.Struct({
     Schema.String.annotate({ format: "date-time" }),
   ),
 }).annotate({ identifier: "PipeSourceKinesisStreamParameters_1" });
-
 interface PipeSourceDynamoDBStreamParameters_1 {
   readonly BatchSize?: number;
   readonly DeadLetterConfig?: DeadLetterConfig_2;
@@ -2811,7 +2855,6 @@ interface PipeSourceDynamoDBStreamParameters_1 {
   readonly ParallelizationFactor?: number;
   readonly StartingPosition: DynamoDBStreamStartPosition;
 }
-
 const PipeSourceDynamoDBStreamParameters_1 = Schema.Struct({
   BatchSize: Schema.optionalKey(
     Schema.Int.check(
@@ -2874,7 +2917,6 @@ const PipeSourceDynamoDBStreamParameters_1 = Schema.Struct({
   ),
   StartingPosition: DynamoDBStreamStartPosition,
 }).annotate({ identifier: "PipeSourceDynamoDBStreamParameters_1" });
-
 interface PipeSourceParameters_1 {
   readonly FilterCriteria?: FilterCriteria;
   readonly KinesisStreamParameters?: PipeSourceKinesisStreamParameters_1;
@@ -2885,7 +2927,6 @@ interface PipeSourceParameters_1 {
   readonly ManagedStreamingKafkaParameters?: PipeSourceManagedStreamingKafkaParameters;
   readonly SelfManagedKafkaParameters?: PipeSourceSelfManagedKafkaParameters;
 }
-
 const PipeSourceParameters_1 = Schema.Struct({
   FilterCriteria: Schema.optionalKey(FilterCriteria),
   KinesisStreamParameters: Schema.optionalKey(
@@ -2908,7 +2949,127 @@ const PipeSourceParameters_1 = Schema.Struct({
     PipeSourceSelfManagedKafkaParameters,
   ),
 }).annotate({ identifier: "PipeSourceParameters_1" });
-
+interface TagMap_1 {
+  readonly [x: string]: string;
+}
+const TagMap_1 = Schema.Record(
+  Schema.String.check(
+    resourcePattern_16.annotate({
+      expected: "a string matching the RegExp .+",
+    }),
+  ),
+  Schema.String.check(
+    Schema.isMinCodePoints(0).annotate({
+      expected: "a string with at least 0 code points",
+    }),
+  ).check(
+    Schema.isMaxCodePoints(256).annotate({
+      expected: "a string with at most 256 code points",
+    }),
+  ),
+)
+  .check(
+    Schema.isMinProperties(1).annotate({
+      expected: "a value with at least 1 entry",
+    }),
+  )
+  .check(
+    Schema.isMaxProperties(50).annotate({
+      expected: "a value with at most 50 entries",
+      identifier: "TagMap_1",
+    }),
+  );
+interface BatchParametersMap_1 {
+  readonly [x: string]: string;
+}
+const BatchParametersMap_1 = Schema.Record(
+  Schema.String.check(
+    resourcePattern_16.annotate({
+      expected: "a string matching the RegExp .+",
+    }),
+  ),
+  Schema.String,
+).annotate({ identifier: "BatchParametersMap_1" });
+interface PipeTargetBatchJobParameters_1 {
+  readonly JobDefinition: string;
+  readonly JobName: string;
+  readonly ArrayProperties?: BatchArrayProperties;
+  readonly RetryStrategy?: BatchRetryStrategy;
+  readonly ContainerOverrides?: BatchContainerOverrides;
+  readonly DependsOn?: ResourceInputItems_1;
+  readonly Parameters?: BatchParametersMap_1;
+}
+const PipeTargetBatchJobParameters_1 = Schema.Struct({
+  JobDefinition: Schema.String,
+  JobName: Schema.String,
+  ArrayProperties: Schema.optionalKey(BatchArrayProperties),
+  RetryStrategy: Schema.optionalKey(BatchRetryStrategy),
+  ContainerOverrides: Schema.optionalKey(BatchContainerOverrides),
+  DependsOn: Schema.optionalKey(ResourceInputItems_1),
+  Parameters: Schema.optionalKey(BatchParametersMap_1),
+}).annotate({ identifier: "PipeTargetBatchJobParameters_1" });
+interface PipeTargetHttpParameters_1 {
+  readonly PathParameterValues?: ResourceInputItems_2;
+  readonly HeaderParameters?: HeaderParametersMap_2;
+  readonly QueryStringParameters?: QueryStringParametersMap_2;
+}
+const PipeTargetHttpParameters_1 = Schema.Struct({
+  PathParameterValues: Schema.optionalKey(ResourceInputItems_2),
+  HeaderParameters: Schema.optionalKey(HeaderParametersMap_2),
+  QueryStringParameters: Schema.optionalKey(QueryStringParametersMap_2),
+}).annotate({ identifier: "PipeTargetHttpParameters_1" });
+interface PipeTargetParameters_1 {
+  readonly InputTemplate?: string;
+  readonly LambdaFunctionParameters?: PipeTargetLambdaFunctionParameters;
+  readonly StepFunctionStateMachineParameters?: PipeTargetStateMachineParameters;
+  readonly KinesisStreamParameters?: PipeTargetKinesisStreamParameters;
+  readonly EcsTaskParameters?: PipeTargetEcsTaskParameters;
+  readonly BatchJobParameters?: PipeTargetBatchJobParameters_1;
+  readonly SqsQueueParameters?: PipeTargetSqsQueueParameters;
+  readonly HttpParameters?: PipeTargetHttpParameters_1;
+  readonly RedshiftDataParameters?: PipeTargetRedshiftDataParameters;
+  readonly SageMakerPipelineParameters?: PipeTargetSageMakerPipelineParameters;
+  readonly EventBridgeEventBusParameters?: PipeTargetEventBridgeEventBusParameters;
+  readonly CloudWatchLogsParameters?: PipeTargetCloudWatchLogsParameters;
+  readonly TimestreamParameters?: PipeTargetTimestreamParameters;
+}
+const PipeTargetParameters_1 = Schema.Struct({
+  InputTemplate: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isMinCodePoints(0).annotate({
+        expected: "a string with at least 0 code points",
+      }),
+    ).check(
+      Schema.isMaxCodePoints(8192).annotate({
+        expected: "a string with at most 8192 code points",
+      }),
+    ),
+  ),
+  LambdaFunctionParameters: Schema.optionalKey(
+    PipeTargetLambdaFunctionParameters,
+  ),
+  StepFunctionStateMachineParameters: Schema.optionalKey(
+    PipeTargetStateMachineParameters,
+  ),
+  KinesisStreamParameters: Schema.optionalKey(
+    PipeTargetKinesisStreamParameters,
+  ),
+  EcsTaskParameters: Schema.optionalKey(PipeTargetEcsTaskParameters),
+  BatchJobParameters: Schema.optionalKey(PipeTargetBatchJobParameters_1),
+  SqsQueueParameters: Schema.optionalKey(PipeTargetSqsQueueParameters),
+  HttpParameters: Schema.optionalKey(PipeTargetHttpParameters_1),
+  RedshiftDataParameters: Schema.optionalKey(PipeTargetRedshiftDataParameters),
+  SageMakerPipelineParameters: Schema.optionalKey(
+    PipeTargetSageMakerPipelineParameters,
+  ),
+  EventBridgeEventBusParameters: Schema.optionalKey(
+    PipeTargetEventBridgeEventBusParameters,
+  ),
+  CloudWatchLogsParameters: Schema.optionalKey(
+    PipeTargetCloudWatchLogsParameters,
+  ),
+  TimestreamParameters: Schema.optionalKey(PipeTargetTimestreamParameters),
+}).annotate({ identifier: "PipeTargetParameters_1" });
 export interface AWSPipeProps {
   readonly Description?: string;
   readonly DesiredState?: RequestedPipeState;
@@ -2988,7 +3149,6 @@ export interface AWSPipeProps {
     | string;
   readonly TargetParameters?: PipeTargetParameters;
 }
-
 export const AWSPipeResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
   service: "pipes",
@@ -3033,7 +3193,6 @@ export const AWSPipeResourceSchema = ResourceSchemaAnnotationSchema.make({
   },
   primaryIdentifier: ["/properties/Name"],
 });
-
 export const AWSPipePropsSchema = annotateResourceSchema(
   Schema.Struct({
     Description: Schema.optionalKey(
@@ -3048,7 +3207,7 @@ export const AWSPipePropsSchema = annotateResourceSchema(
           }),
         )
         .check(
-          Schema.isPattern(new globalThis.RegExp("^.*$", "u")).annotate({
+          resourcePattern_26.annotate({
             expected: "a string matching the RegExp ^.*$",
           }),
         ),
@@ -3085,12 +3244,7 @@ export const AWSPipePropsSchema = annotateResourceSchema(
             }),
           )
           .check(
-            Schema.isPattern(
-              new globalThis.RegExp(
-                "^$|arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\\-]+):([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1})?:(\\d{12})?:(.+)$",
-                "u",
-              ),
-            ).annotate({
+            resourcePattern_27.annotate({
               expected:
                 "a string matching the RegExp ^$|arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\\-]+):([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1})?:(\\d{12})?:(.+)$",
             }),
@@ -3122,9 +3276,7 @@ export const AWSPipePropsSchema = annotateResourceSchema(
           }),
         )
         .check(
-          Schema.isPattern(
-            new globalThis.RegExp("^[\\.\\-_A-Za-z0-9]+$", "u"),
-          ).annotate({
+          resourcePattern_28.annotate({
             expected: "a string matching the RegExp ^[\\.\\-_A-Za-z0-9]+$",
           }),
         ),
@@ -3159,12 +3311,7 @@ export const AWSPipePropsSchema = annotateResourceSchema(
           }),
         )
         .check(
-          Schema.isPattern(
-            new globalThis.RegExp(
-              "^arn:(aws[a-zA-Z-]*)?:iam::\\d{12}:role\\/?[a-zA-Z0-9+=,.@\\-_/]+$",
-              "u",
-            ),
-          ).annotate({
+          resourcePattern_29.annotate({
             expected:
               "a string matching the RegExp ^arn:(aws[a-zA-Z-]*)?:iam::\\d{12}:role\\/?[a-zA-Z0-9+=,.@\\-_/]+$",
           }),
@@ -3232,12 +3379,7 @@ export const AWSPipePropsSchema = annotateResourceSchema(
           }),
         )
         .check(
-          Schema.isPattern(
-            new globalThis.RegExp(
-              "^smk:\\/\\/(([a-zA-Z0-9]|[a-zA-Z0-9][a-zA-Z0-9\\-]*[a-zA-Z0-9])\\.)*([A-Za-z0-9]|[A-Za-z0-9][A-Za-z0-9\\-]*[A-Za-z0-9]):[0-9]{1,5}|arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\\-]+):([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1})?:(\\d{12})?:(.+)$",
-              "u",
-            ),
-          ).annotate({
+          resourcePattern_30.annotate({
             expected:
               "a string matching the RegExp ^smk:\\/\\/(([a-zA-Z0-9]|[a-zA-Z0-9][a-zA-Z0-9\\-]*[a-zA-Z0-9])\\.)*([A-Za-z0-9]|[A-Za-z0-9][A-Za-z0-9\\-]*[A-Za-z0-9]):[0-9]{1,5}|arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\\-]+):([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1})?:(\\d{12})?:(.+)$",
           }),
@@ -3371,12 +3513,7 @@ export const AWSPipePropsSchema = annotateResourceSchema(
           }),
         )
         .check(
-          Schema.isPattern(
-            new globalThis.RegExp(
-              "^arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\\-]+):([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1})?:(\\d{12})?:(.+)$",
-              "u",
-            ),
-          ).annotate({
+          resourcePattern_8.annotate({
             expected:
               "a string matching the RegExp ^arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\\-]+):([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1})?:(\\d{12})?:(.+)$",
           }),
@@ -3386,7 +3523,6 @@ export const AWSPipePropsSchema = annotateResourceSchema(
   }),
   AWSPipeResourceSchema,
 );
-
 export interface AWSPipeOutputs {
   readonly Arn?: string;
   readonly CreationTime?: string;
@@ -3395,7 +3531,6 @@ export interface AWSPipeOutputs {
   readonly StateReason?: string;
   readonly Name?: string;
 }
-
 export const AWSPipeOutputsSchema = Schema.Struct({
   Arn: Schema.optionalKey(
     Schema.String.check(
@@ -3409,12 +3544,7 @@ export const AWSPipeOutputsSchema = Schema.Struct({
         }),
       )
       .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^arn:aws([a-z]|-)*:([a-zA-Z0-9\\-]+):([a-z]|\\d|-)*:([0-9]{12})?:(.+)$",
-            "u",
-          ),
-        ).annotate({
+        resourcePattern_31.annotate({
           expected:
             "a string matching the RegExp ^arn:aws([a-z]|-)*:([a-zA-Z0-9\\-]+):([a-z]|\\d|-)*:([0-9]{12})?:(.+)$",
         }),
@@ -3439,7 +3569,7 @@ export const AWSPipeOutputsSchema = Schema.Struct({
         }),
       )
       .check(
-        Schema.isPattern(new globalThis.RegExp("^.*$", "u")).annotate({
+        resourcePattern_26.annotate({
           expected: "a string matching the RegExp ^.*$",
         }),
       ),
@@ -3456,31 +3586,27 @@ export const AWSPipeOutputsSchema = Schema.Struct({
         }),
       )
       .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[\\.\\-_A-Za-z0-9]+$", "u"),
-        ).annotate({
+        resourcePattern_28.annotate({
           expected: "a string matching the RegExp ^[\\.\\-_A-Za-z0-9]+$",
         }),
       ),
   ),
 });
-
 export interface AWSPipeRequest {
   readonly Description?: string;
   readonly DesiredState?: RequestedPipeState;
   readonly Enrichment?: string;
-  readonly EnrichmentParameters?: PipeEnrichmentParameters;
+  readonly EnrichmentParameters?: PipeEnrichmentParameters_1;
   readonly KmsKeyIdentifier?: string;
   readonly LogConfiguration?: PipeLogConfiguration;
   readonly Name?: string;
   readonly RoleArn: string;
   readonly Source: string;
   readonly SourceParameters?: PipeSourceParameters_1;
-  readonly Tags?: TagMap;
+  readonly Tags?: TagMap_1;
   readonly Target: string;
-  readonly TargetParameters?: PipeTargetParameters;
+  readonly TargetParameters?: PipeTargetParameters_1;
 }
-
 export const AWSPipeRequestSchema = Schema.Struct({
   Description: Schema.optionalKey(
     Schema.String.check(
@@ -3494,7 +3620,7 @@ export const AWSPipeRequestSchema = Schema.Struct({
         }),
       )
       .check(
-        Schema.isPattern(new globalThis.RegExp("^.*$", "u")).annotate({
+        resourcePattern_26.annotate({
           expected: "a string matching the RegExp ^.*$",
         }),
       ),
@@ -3512,18 +3638,13 @@ export const AWSPipeRequestSchema = Schema.Struct({
         }),
       )
       .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^$|arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\\-]+):([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1})?:(\\d{12})?:(.+)$",
-            "u",
-          ),
-        ).annotate({
+        resourcePattern_27.annotate({
           expected:
             "a string matching the RegExp ^$|arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\\-]+):([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1})?:(\\d{12})?:(.+)$",
         }),
       ),
   ),
-  EnrichmentParameters: Schema.optionalKey(PipeEnrichmentParameters),
+  EnrichmentParameters: Schema.optionalKey(PipeEnrichmentParameters_1),
   KmsKeyIdentifier: Schema.optionalKey(
     Schema.String.check(
       Schema.isMinCodePoints(0).annotate({
@@ -3548,9 +3669,7 @@ export const AWSPipeRequestSchema = Schema.Struct({
         }),
       )
       .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[\\.\\-_A-Za-z0-9]+$", "u"),
-        ).annotate({
+        resourcePattern_28.annotate({
           expected: "a string matching the RegExp ^[\\.\\-_A-Za-z0-9]+$",
         }),
       ),
@@ -3566,12 +3685,7 @@ export const AWSPipeRequestSchema = Schema.Struct({
       }),
     )
     .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^arn:(aws[a-zA-Z-]*)?:iam::\\d{12}:role\\/?[a-zA-Z0-9+=,.@\\-_/]+$",
-          "u",
-        ),
-      ).annotate({
+      resourcePattern_29.annotate({
         expected:
           "a string matching the RegExp ^arn:(aws[a-zA-Z-]*)?:iam::\\d{12}:role\\/?[a-zA-Z0-9+=,.@\\-_/]+$",
       }),
@@ -3587,18 +3701,13 @@ export const AWSPipeRequestSchema = Schema.Struct({
       }),
     )
     .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^smk:\\/\\/(([a-zA-Z0-9]|[a-zA-Z0-9][a-zA-Z0-9\\-]*[a-zA-Z0-9])\\.)*([A-Za-z0-9]|[A-Za-z0-9][A-Za-z0-9\\-]*[A-Za-z0-9]):[0-9]{1,5}|arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\\-]+):([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1})?:(\\d{12})?:(.+)$",
-          "u",
-        ),
-      ).annotate({
+      resourcePattern_30.annotate({
         expected:
           "a string matching the RegExp ^smk:\\/\\/(([a-zA-Z0-9]|[a-zA-Z0-9][a-zA-Z0-9\\-]*[a-zA-Z0-9])\\.)*([A-Za-z0-9]|[A-Za-z0-9][A-Za-z0-9\\-]*[A-Za-z0-9]):[0-9]{1,5}|arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\\-]+):([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1})?:(\\d{12})?:(.+)$",
       }),
     ),
   SourceParameters: Schema.optionalKey(PipeSourceParameters_1),
-  Tags: Schema.optionalKey(TagMap),
+  Tags: Schema.optionalKey(TagMap_1),
   Target: Schema.String.check(
     Schema.isMinLength(1).annotate({
       expected: "a value with a length of at least 1",
@@ -3610,32 +3719,24 @@ export const AWSPipeRequestSchema = Schema.Struct({
       }),
     )
     .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\\-]+):([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1})?:(\\d{12})?:(.+)$",
-          "u",
-        ),
-      ).annotate({
+      resourcePattern_8.annotate({
         expected:
           "a string matching the RegExp ^arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\\-]+):([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1})?:(\\d{12})?:(.+)$",
       }),
     ),
-  TargetParameters: Schema.optionalKey(PipeTargetParameters),
+  TargetParameters: Schema.optionalKey(PipeTargetParameters_1),
 });
-
 /**
  * The AWSPipeRelationshipIssues array lists inputs that can use several outputs
  * from one source type. Each input retains its provider value until a reviewed
  * mapping chooses an output.
  */
 export const AWSPipeRelationshipIssues = [];
-
 export const AWSPipeResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("pipes"),
   resource: Schema.Literal("pipe"),
 });
-
 /**
  * The AWSPipeResource class retains its owning stack across declarations.
  * Applied output properties are ordinary values maintained by the lifecycle.
@@ -3659,7 +3760,6 @@ export class AWSPipeResource<Props = AWSPipeProps> extends ResourceEntity<{
       },
     });
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -3673,7 +3773,6 @@ export class AWSPipeResource<Props = AWSPipeProps> extends ResourceEntity<{
     );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -3688,7 +3787,6 @@ export class AWSPipeResource<Props = AWSPipeProps> extends ResourceEntity<{
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -3703,7 +3801,6 @@ export class AWSPipeResource<Props = AWSPipeProps> extends ResourceEntity<{
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -3718,7 +3815,6 @@ export class AWSPipeResource<Props = AWSPipeProps> extends ResourceEntity<{
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -3733,7 +3829,6 @@ export class AWSPipeResource<Props = AWSPipeProps> extends ResourceEntity<{
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -3747,8 +3842,18 @@ export class AWSPipeResource<Props = AWSPipeProps> extends ResourceEntity<{
     );
     return value;
   }
+  /**
+   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
+   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   */
+  output<Name extends keyof typeof AWSPipeOutputsSchema.fields>(name: Name) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSPipeOutputsSchema.fields[name]),
+    );
+  }
 }
-
 /**
  * Callers must validate properties before constructing the declaration.
  * Compatible resources can depend on it before apply supplies provider values.
@@ -3764,10 +3869,8 @@ export function createAWSPipeDeclaration<Props>(
     props,
     binding,
   );
-
   return resource;
 }
-
 /**
  * The AWSPipe resource factory registers a validated declaration in the
  * stack graph. Its outputs become available after apply saves the resource.
@@ -3777,25 +3880,19 @@ export const AWSPipe = Effect.fn("AWSPipe")(function* (input: {
   props: AWSPipeProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-
   const key: ResourceKey = { logicalId: input.logicalId };
-
   const declaration = yield* graph.resource(key);
-
   const props = yield* Schema.decodeEffect(AWSPipePropsSchema)(input.props);
-
   yield* declaration.registerEntity(AWSPipeResourceTypeSchema, {
     propsSchema: AWSPipePropsSchema,
     requestSchema: AWSPipeRequestSchema,
     outputsSchema: AWSPipeOutputsSchema,
     props,
   });
-
   const resource: AWSPipeResource = createAWSPipeDeclaration(
     key,
     props,
     declaration.outputs,
   );
-
   return resource;
 });

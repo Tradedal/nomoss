@@ -1,11 +1,14 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// Generated from the CloudFormation Registry resource schema. Do not edit.
+// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -15,7 +18,6 @@ interface Tag {
   readonly Value: string;
   readonly Key: string;
 }
-
 const Tag = Schema.Struct({
   Value: Schema.String.annotate({ description: "The tag value." }),
   Key: Schema.String.annotate({ description: "The tag key." }),
@@ -24,13 +26,10 @@ const Tag = Schema.Struct({
     "Specifies a tag. For more information, see [Resource tags](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-resource-tags.html).",
   identifier: "Tag",
 });
-
 type ResourceInputItems = globalThis.ReadonlyArray<Tag>;
-
 const ResourceInputItems = Schema.Array(Tag).annotate({
   description: "Any tags assigned to the route table.",
 });
-
 export interface AWSRouteTableProps {
   readonly VpcId:
     | ResourceEntity<{
@@ -41,7 +40,6 @@ export interface AWSRouteTableProps {
     | string;
   readonly Tags?: ResourceInputItems;
 }
-
 export const AWSRouteTableResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
   service: "ec2",
@@ -54,7 +52,6 @@ export const AWSRouteTableResourceSchema = ResourceSchemaAnnotationSchema.make({
   },
   primaryIdentifier: ["/properties/RouteTableId"],
 });
-
 export const AWSRouteTablePropsSchema = annotateResourceSchema(
   Schema.Struct({
     VpcId: Schema.Union([
@@ -82,38 +79,31 @@ export const AWSRouteTablePropsSchema = annotateResourceSchema(
   }),
   AWSRouteTableResourceSchema,
 );
-
 export interface AWSRouteTableOutputs {
   readonly RouteTableId?: string;
 }
-
 export const AWSRouteTableOutputsSchema = Schema.Struct({
   RouteTableId: Schema.optionalKey(Schema.String.annotate({ description: "" })),
 });
-
 export interface AWSRouteTableRequest {
   readonly VpcId: string;
   readonly Tags?: ResourceInputItems;
 }
-
 export const AWSRouteTableRequestSchema = Schema.Struct({
   VpcId: Schema.String.annotate({ description: "The ID of the VPC." }),
   Tags: Schema.optionalKey(ResourceInputItems),
 });
-
 /**
  * The AWSRouteTableRelationshipIssues array lists inputs that can use several outputs
  * from one source type. Each input retains its provider value until a reviewed
  * mapping chooses an output.
  */
 export const AWSRouteTableRelationshipIssues = [];
-
 export const AWSRouteTableResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("ec2"),
   resource: Schema.Literal("routetable"),
 });
-
 /**
  * The AWSRouteTableResource class retains its owning stack across declarations.
  * Applied output properties are ordinary values maintained by the lifecycle.
@@ -139,7 +129,6 @@ export class AWSRouteTableResource<
       },
     });
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -154,8 +143,20 @@ export class AWSRouteTableResource<
       );
     return value;
   }
+  /**
+   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
+   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   */
+  output<Name extends keyof typeof AWSRouteTableOutputsSchema.fields>(
+    name: Name,
+  ) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSRouteTableOutputsSchema.fields[name]),
+    );
+  }
 }
-
 /**
  * Callers must validate properties before constructing the declaration.
  * Compatible resources can depend on it before apply supplies provider values.
@@ -168,10 +169,8 @@ export function createAWSRouteTableDeclaration<Props>(
 ): AWSRouteTableResource<Props> {
   const resource: AWSRouteTableResource<Props> =
     new AWSRouteTableResource<Props>(key, props, binding);
-
   return resource;
 }
-
 /**
  * The AWSRouteTable resource factory registers a validated declaration in the
  * stack graph. Its outputs become available after apply saves the resource.
@@ -181,27 +180,21 @@ export const AWSRouteTable = Effect.fn("AWSRouteTable")(function* (input: {
   props: AWSRouteTableProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-
   const key: ResourceKey = { logicalId: input.logicalId };
-
   const declaration = yield* graph.resource(key);
-
   const props = yield* Schema.decodeEffect(AWSRouteTablePropsSchema)(
     input.props,
   );
-
   yield* declaration.registerEntity(AWSRouteTableResourceTypeSchema, {
     propsSchema: AWSRouteTablePropsSchema,
     requestSchema: AWSRouteTableRequestSchema,
     outputsSchema: AWSRouteTableOutputsSchema,
     props,
   });
-
   const resource: AWSRouteTableResource = createAWSRouteTableDeclaration(
     key,
     props,
     declaration.outputs,
   );
-
   return resource;
 });
