@@ -4,8 +4,10 @@ import {
   Config,
   Context,
   Data,
+  Deferred,
   Effect,
   Equal,
+  Exit,
   Graph,
   HashMap,
   Layer,
@@ -14,6 +16,7 @@ import {
   Predicate,
   Result,
   Schema,
+  Semaphore,
   Struct,
 } from "effect";
 import { Assets, assetsLayer } from "../asset.js";
@@ -1364,15 +1367,84 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
       );
 
       /**
-       * The applyPlan service method executes the reviewed plan if its saved
-       * state still matches. Deletions run first. A provider failure stops later
-       * dependency batches. Independent actions in the current batch can
-       * finish and save their results. A completed update can already depend
-       * on a new resource, so later failures leave both resources available
-       * for the next plan.
+       * A subnet can use a VPC ID once the VPC operation records it in stack
+       * state. The subnet takes a permit only after that operation succeeds,
+       * so another resource can use the permit in the meantime. A failed
+       * operation prevents changes to resources that depend on it. Apply
+       * returns the error after independent branches finish.
        *
-       * @see ../../../refs/effect/packages/effect/src/Effect.ts (Effect.validate)
-       * @see ../../../refs/effect/packages/effect/src/Config.ts (Config.schema and Config.withDefault)
+       * @see ../../../refs/effect/packages/effect/src/Deferred.ts (await and succeed)
+       * @see ../../../refs/effect/packages/effect/src/Semaphore.ts (withPermit)
+       */
+      const applyReadyActions = Effect.fn(
+        "ResourceStackLifecycle.applyReadyActions",
+      )(function* (
+        desired: ResourceDependencyGraph,
+        stackName: string,
+        actions: ReadonlyArray<PlanActionValue>,
+        concurrency: number | "unbounded",
+      ) {
+        const scheduled = yield* Effect.forEach(actions, (action) =>
+          Deferred.make<boolean>().pipe(
+            Effect.map((completion) => ({ action, completion })),
+          ),
+        );
+
+        const completionByKey = HashMap.fromIterable(
+          Arr.map(
+            scheduled,
+            ({ action, completion }) =>
+              [action.node.key.logicalId, completion] as const,
+          ),
+        );
+
+        const permits = yield* Semaphore.make(
+          Match.value(concurrency).pipe(
+            Match.when("unbounded", () => Math.max(1, actions.length)),
+            Match.orElse((limit) => limit),
+          ),
+        );
+
+        const completed = yield* Effect.validate(
+          scheduled,
+          ({ action, completion }) => {
+            const prerequisites = Arr.flatMap(
+              action.node.dependencyLogicalIds ?? [],
+              (key) => HashMap.get(completionByKey, key).pipe(Option.toArray),
+            );
+
+            return executePlannedAction(desired, stackName, action).pipe(
+              Semaphore.withPermit(permits),
+              Effect.when(
+                Effect.forEach(prerequisites, Deferred.await).pipe(
+                  Effect.map(Arr.every((succeeded) => succeeded)),
+                ),
+              ),
+              Effect.onExit((exit) =>
+                Deferred.succeed(
+                  completion,
+                  Exit.isSuccess(exit) && Option.isSome(exit.value),
+                ),
+              ),
+            );
+          },
+          { concurrency: "unbounded" },
+        ).pipe(
+          Effect.catch((failures) =>
+            Effect.failCause(
+              Cause.fromReasons(Arr.map(failures, Cause.makeFailReason)),
+            ),
+          ),
+        );
+
+        return Arr.getSomes(completed);
+      });
+
+      /**
+       * The plan becomes invalid when stack state changes after review.
+       * Resources marked for deletion are removed before create and update
+       * operations start. A replacement that creates the new instance first
+       * can leave both instances in stack state after a later failure.
        */
       const applyPlan = Effect.fn("ResourceStackLifecycle.applyPlan")(
         function* (planned: ResourceApplyPlan) {
@@ -1402,23 +1474,13 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
             { discard: true },
           );
 
-          const appliedNodeBatches = yield* Effect.forEach(
-            plan.createOrUpdate,
-            (batch) =>
-              Effect.validate(
-                batch,
-                (action) => executePlannedAction(desired, stackName, action),
-                { concurrency },
-              ).pipe(
-                Effect.catch((failures) => {
-                  const reasons = Arr.map(failures, Cause.makeFailReason);
-
-                  return Effect.failCause(Cause.fromReasons(reasons));
-                }),
-              ),
+          const actions = Arr.flatten(plan.createOrUpdate);
+          const appliedNodes = yield* applyReadyActions(
+            desired,
+            stackName,
+            actions,
+            concurrency,
           );
-
-          const appliedNodes = Arr.flatten(appliedNodeBatches);
 
           const currentResources = new Map(
             Arr.map(state.resources, (node) => [node.key.logicalId, node]),
@@ -1428,11 +1490,10 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
             Arr.map(appliedNodes, (node) => [node.key.logicalId, node]),
           );
 
-          // Forward batches made confirmed successor outputs available
-          // to consumers. Retire replaced instances in reverse dependency
-          // order, so an old consumer releases the source it still uses.
+          // An old consumer can still hold a reference to the predecessor.
+          // Retire that consumer before removing the old source.
           const retirements = Arr.getSomes(
-            Arr.map(Arr.reverse(Arr.flatten(plan.createOrUpdate)), (action) =>
+            Arr.map(Arr.reverse(actions), (action) =>
               replacementRetirement(action).pipe(
                 Option.filter(() =>
                   Option.fromUndefinedOr(
@@ -1480,10 +1541,7 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
           const result: ResourceApplyResult = {
             stackName,
             plan,
-            applied:
-              Arr.flatten(plan.createOrUpdate).length +
-                Arr.flatten(plan.delete).length >
-              0,
+            applied: actions.length + Arr.flatten(plan.delete).length > 0,
             resources,
           };
 

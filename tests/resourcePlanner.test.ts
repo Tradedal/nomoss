@@ -1,6 +1,14 @@
 import { assert, it } from "@effect/vitest";
 import { Array as Arr, Effect, Graph, Struct } from "effect";
 import {
+  AWSApiRequestSchema,
+  AWSApiResourceSchema,
+} from "../providers/aws/generated/resources/apigatewayv2/api.js";
+import {
+  AWSApiMappingRequestSchema,
+  AWSApiMappingResourceSchema,
+} from "../providers/aws/generated/resources/apigatewayv2/apimapping.js";
+import {
   AWSRuleRequestSchema,
   AWSRuleResourceSchema,
 } from "../providers/aws/generated/resources/events/rule.js";
@@ -27,6 +35,91 @@ import {
   resourcePlannerLayer,
 } from "../src/core/stack/planner.js";
 import { ResourceStateSchema } from "../src/core/state/resourceState.js";
+
+it.effect(
+  "A route change plans an API update and leaves its domain mapping unchanged",
+  () =>
+    Effect.gen(function* () {
+      const planner = yield* ResourcePlanner;
+      const ApiId = "echo123";
+      const apiProps = AWSApiRequestSchema.make({
+        Name: "echo",
+        ProtocolType: "HTTP",
+        RouteKey: "POST /echo",
+        Target: "arn:aws:lambda:us-east-1:111122223333:function:echo",
+      });
+
+      const api = ResourceNodeSchema.make({
+        key: { logicalId: "EchoApi" },
+        schema: AWSApiResourceSchema,
+        props: apiProps,
+        outputs: { ApiId },
+      });
+
+      const dependency = {
+        property: ["ApiId"],
+        reference: {
+          _tag: "ResourceReference",
+          source: api.key,
+          resourceType: {
+            provider: "aws",
+            service: "apigatewayv2",
+            resource: "api",
+          },
+          mapping: {
+            value: null,
+            outputs: [{ source: ["ApiId"], target: [] }],
+          },
+        },
+      } as const;
+
+      const mapping = ResourceNodeSchema.make({
+        key: { logicalId: "Mapping" },
+        schema: AWSApiMappingResourceSchema,
+        props: AWSApiMappingRequestSchema.make({
+          ApiId,
+          DomainName: "echo.example.test",
+          Stage: "$default",
+        }),
+        outputs: {
+          ApiMappingId: "mapping123",
+          DomainName: "echo.example.test",
+        },
+        relationships: [dependency],
+      });
+
+      const graph = Graph.directed<ResourceNode, DependencyEdge>((graph) => {
+        const source = Graph.addNode(graph, {
+          ...api,
+          props: { ...apiProps, RouteKey: "POST /echo-v2" },
+        });
+
+        const target = Graph.addNode(graph, mapping);
+        Graph.addEdge(graph, source, target, {
+          kind: "relationship",
+          ...dependency,
+        });
+      });
+
+      const applied = [api, mapping];
+      const plan = yield* planner.planFromGraph(
+        "echo",
+        graph,
+        applied,
+        applied,
+        [],
+      );
+
+      assert.deepStrictEqual(
+        Arr.flatten(plan.createOrUpdate).map(({ _tag, node }) => [
+          _tag,
+          node.key.logicalId,
+        ]),
+        [["Update", "EchoApi"]],
+      );
+      assert.isEmpty(plan.delete);
+    }).pipe(Effect.provide(resourcePlannerLayer)),
+);
 
 it.effect(
   "A Route 53 plan shows replacement for a type or routing identifier change and an update for a TTL change",
