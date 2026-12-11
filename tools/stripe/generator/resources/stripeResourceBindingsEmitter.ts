@@ -1080,12 +1080,6 @@ export class StripeResourceBindingsEmitter extends Context.Service<StripeResourc
               ],
             ),
           );
-          ts.addSyntheticLeadingComment(
-            method,
-            ts.SyntaxKind.MultiLineCommentTrivia,
-            `*\n * The ${name} declaration method registers a managed resource and its\n * dependencies for the stack to apply. Relationship fields accept compatible\n * resource entities before their applied values exist. The returned entity\n * exposes output values after apply through the stack that owns the declaration.\n `,
-            true,
-          );
           return method;
         });
         module.addVariableStatement({
@@ -1097,13 +1091,10 @@ export class StripeResourceBindingsEmitter extends Context.Service<StripeResourc
                 writer
                   .newLine()
                   .writeLine(
-                    "The makeStripeResourceDeclarations Effect supplies the declaration methods",
+                    "The makeStripeResourceDeclarations Effect must run in the stack's graph.",
                   )
                   .writeLine(
-                    "used by StripeResources. Run it in the stack's shared graph so declarations",
-                  )
-                  .writeLine(
-                    "register schemas in the resource model that will validate applied outputs.",
+                    "Its methods register output schemas in the model that validates saved values.",
                   ),
             },
           ],

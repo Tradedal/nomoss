@@ -1,7 +1,6 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
-// Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// biome-ignore-all lint/complexity/useRegexLiterals: Registry patterns can contain control characters that Biome rejects in regex literals.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
@@ -19,51 +18,35 @@ const resourcePattern_1 = Schema.isPattern(
     "u",
   ),
 );
+
 const resourcePattern_2 = Schema.isPattern(
   new globalThis.RegExp(
     "^(arn:(aws[a-zA-Z-]*)?:lambda:)?((eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:)?(\\d{12}:)?(function:)?([a-zA-Z0-9-_]+)(:(\\$LATEST|[a-zA-Z0-9-_]+))?$",
     "u",
   ),
 );
-interface ProvisionedConcurrencyConfiguration {
-  readonly ProvisionedConcurrentExecutions: number;
-}
+
 const ProvisionedConcurrencyConfiguration = Schema.Struct({
   ProvisionedConcurrentExecutions: Schema.Number.annotate({
     description:
       "The amount of provisioned concurrency to allocate for the version.",
-  }).check(Schema.isInt().annotate({ expected: "an integer" })),
+  }).check(Schema.isInt()),
 }).annotate({
   description:
     "A provisioned concurrency configuration for a function's version.",
   identifier: "ProvisionedConcurrencyConfiguration",
 });
-interface RuntimePolicy {
-  readonly RuntimeVersionArn?: string;
-  readonly UpdateRuntimeOn: string;
-}
+
 const RuntimePolicy = Schema.Struct({
   RuntimeVersionArn: Schema.optionalKey(
     Schema.String.annotate({
       description:
         "The ARN of the runtime the function is configured to use. If the runtime update mode is manual, the ARN is returned, otherwise null is returned.",
-    })
-      .check(
-        Schema.isMinCodePoints(26).annotate({
-          expected: "a string with at least 26 code points",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(2048).annotate({
-          expected: "a string with at most 2048 code points",
-        }),
-      )
-      .check(
-        resourcePattern_1.annotate({
-          expected:
-            "a string matching the RegExp ^arn:(aws[a-zA-Z-]*):lambda:(eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}::runtime:.+$",
-        }),
-      ),
+    }).check(
+      Schema.isMinCodePoints(26),
+      Schema.isMaxCodePoints(2048),
+      resourcePattern_1,
+    ),
   ),
   UpdateRuntimeOn: Schema.String.annotate({
     description: "The runtime update mode.",
@@ -72,48 +55,26 @@ const RuntimePolicy = Schema.Struct({
   description: "Runtime Management Config of a function.",
   identifier: "RuntimePolicy",
 });
-interface FunctionScalingConfig {
-  readonly MinExecutionEnvironments?: number;
-  readonly MaxExecutionEnvironments?: number;
-}
+
 const FunctionScalingConfig = Schema.Struct({
   MinExecutionEnvironments: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "The minimum number of execution environments to maintain for the function.",
-    })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(0).annotate({
-          expected: "a value greater than or equal to 0",
-        }),
-      ),
+    }).check(Schema.isInt(), Schema.isGreaterThanOrEqualTo(0)),
   ),
   MaxExecutionEnvironments: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "The maximum number of execution environments that can be provisioned for the function.",
-    })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(0).annotate({
-          expected: "a value greater than or equal to 0",
-        }),
-      ),
+    }).check(Schema.isInt(), Schema.isGreaterThanOrEqualTo(0)),
   ),
 }).annotate({
   description:
     "Configuration that defines the scaling behavior for a Lambda Managed Instances function, including the minimum and maximum number of execution environments that can be provisioned.",
   identifier: "FunctionScalingConfig",
 });
-interface ResourceInputProperties {
-  readonly CodeSha256?: string;
-  readonly Description?: string;
-  readonly FunctionName: string;
-  readonly ProvisionedConcurrencyConfig?: ProvisionedConcurrencyConfiguration;
-  readonly RuntimePolicy?: RuntimePolicy;
-  readonly FunctionScalingConfig?: FunctionScalingConfig;
-}
+
 const ResourceInputProperties = Schema.Struct({
   CodeSha256: Schema.optionalKey(
     Schema.String.annotate({
@@ -125,44 +86,24 @@ const ResourceInputProperties = Schema.Struct({
     Schema.String.annotate({
       description:
         "A description for the version to override the description in the function configuration. Updates are not supported for this property.",
-    })
-      .check(
-        Schema.isMinCodePoints(0).annotate({
-          expected: "a string with at least 0 code points",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(256).annotate({
-          expected: "a string with at most 256 code points",
-        }),
-      ),
+    }).check(Schema.isMaxCodePoints(256)),
   ),
   FunctionName: Schema.String.annotate({
     description: "The name of the Lambda function.",
-  })
-    .check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-    .check(
-      Schema.isMaxCodePoints(140).annotate({
-        expected: "a string with at most 140 code points",
-      }),
-    )
-    .check(
-      resourcePattern_2.annotate({
-        expected:
-          "a string matching the RegExp ^(arn:(aws[a-zA-Z-]*)?:lambda:)?((eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:)?(\\d{12}:)?(function:)?([a-zA-Z0-9-_]+)(:(\\$LATEST|[a-zA-Z0-9-_]+))?$",
-      }),
-    ),
+  }).check(
+    Schema.isMinLength(1),
+    Schema.isMaxCodePoints(140),
+    resourcePattern_2,
+  ),
   ProvisionedConcurrencyConfig: Schema.optionalKey(
     ProvisionedConcurrencyConfiguration,
   ),
   RuntimePolicy: Schema.optionalKey(RuntimePolicy),
   FunctionScalingConfig: Schema.optionalKey(FunctionScalingConfig),
 });
-export type AWSVersionProps = ResourceInputProperties;
+
+export type AWSVersionProps = typeof AWSVersionPropsSchema.Type;
+
 export const AWSVersionResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
   service: "lambda",
@@ -181,33 +122,33 @@ export const AWSVersionResourceSchema = ResourceSchemaAnnotationSchema.make({
   },
   primaryIdentifier: ["/properties/FunctionArn"],
 });
+
 export const AWSVersionPropsSchema = annotateResourceSchema(
   ResourceInputProperties,
   AWSVersionResourceSchema,
 );
-export interface AWSVersionOutputs {
-  readonly Version?: string;
-  readonly FunctionArn?: string;
-}
+
+export type AWSVersionOutputs = typeof AWSVersionOutputsSchema.Type;
+
 export const AWSVersionOutputsSchema = Schema.Struct({
   Version: Schema.optionalKey(
     Schema.String.annotate({ description: "The version number." }),
   ),
   FunctionArn: Schema.optionalKey(
     Schema.String.annotate({ description: "The ARN of the version." }).check(
-      resourcePattern_2.annotate({
-        expected:
-          "a string matching the RegExp ^(arn:(aws[a-zA-Z-]*)?:lambda:)?((eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:)?(\\d{12}:)?(function:)?([a-zA-Z0-9-_]+)(:(\\$LATEST|[a-zA-Z0-9-_]+))?$",
-      }),
+      resourcePattern_2,
     ),
   ),
 });
-export type AWSVersionRequest = ResourceInputProperties;
+
+export type AWSVersionRequest = typeof AWSVersionRequestSchema.Type;
+
 export const AWSVersionRequestSchema = ResourceInputProperties;
+
 /**
- * The AWSVersionRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
+ * The AWSVersionRelationshipIssues constant lists ambiguous output choices.
+ * Pass the raw AWS value for each listed field, or select a source
+ * output in relationshipOverrides to enable resource references.
  */
 export const AWSVersionRelationshipIssues = [
   {
@@ -218,14 +159,16 @@ export const AWSVersionRelationshipIssues = [
       "Choose one of the permitted source properties before using a resource reference",
   },
 ];
+
 export const AWSVersionResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("lambda"),
   resource: Schema.Literal("version"),
 });
+
 /**
- * The AWSVersionResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSVersionResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSVersionResource<
   Props = AWSVersionProps,
@@ -249,8 +192,8 @@ export class AWSVersionResource<
     });
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The Version getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get Version(): Required<AWSVersionOutputs>["Version"] {
     const value: Required<AWSVersionOutputs>["Version"] =
@@ -263,8 +206,8 @@ export class AWSVersionResource<
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The FunctionArn getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get FunctionArn(): Required<AWSVersionOutputs>["FunctionArn"] {
     const value: Required<AWSVersionOutputs>["FunctionArn"] =
@@ -277,8 +220,11 @@ export class AWSVersionResource<
     return value;
   }
   /**
-   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
-   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
    */
   output<Name extends keyof typeof AWSVersionOutputsSchema.fields>(name: Name) {
     return new ResourceOutput(
@@ -288,10 +234,10 @@ export class AWSVersionResource<
     );
   }
 }
+
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSVersionDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSVersionDeclaration<Props>(
   key: ResourceKey,
@@ -305,10 +251,7 @@ export function createAWSVersionDeclaration<Props>(
   );
   return resource;
 }
-/**
- * The AWSVersion resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
+
 export const AWSVersion = Effect.fn("AWSVersion")(function* (input: {
   logicalId: string;
   props: AWSVersionProps;

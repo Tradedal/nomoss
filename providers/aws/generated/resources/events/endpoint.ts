@@ -1,7 +1,6 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
-// Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// biome-ignore-all lint/complexity/useRegexLiterals: Registry patterns can contain control characters that Biome rejects in regex literals.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
@@ -19,206 +18,139 @@ const resourcePattern_1 = Schema.isPattern(
     "u",
   ),
 );
+
 const resourcePattern_2 = Schema.isPattern(
   new globalThis.RegExp("^[\\-a-z0-9]+$", "u"),
 );
+
 const resourcePattern_3 = Schema.isPattern(
   new globalThis.RegExp(
     "^arn:aws[a-z-]*:events:[a-z]+-[a-z-]+-\\d+:\\d{12}:event-bus\\/[\\w.-]+$",
     "u",
   ),
 );
+
 const resourcePattern_4 = Schema.isPattern(
   new globalThis.RegExp("^[\\.\\-_A-Za-z0-9]+$", "u"),
 );
+
 const resourcePattern_5 = Schema.isPattern(
   new globalThis.RegExp(
     "^arn:aws[a-z-]*:iam::\\d{12}:role\\/[\\w+=,.@/-]+$",
     "u",
   ),
 );
+
 const resourcePattern_6 = Schema.isPattern(new globalThis.RegExp(".*", "u"));
+
 const resourcePattern_7 = Schema.isPattern(
   new globalThis.RegExp(
     "^arn:aws([a-z]|-)*:events:([a-z]|\\d|-)*:([0-9]{12})?:endpoint\\/[/\\.\\-_A-Za-z0-9]+$",
     "u",
   ),
 );
+
 const resourcePattern_8 = Schema.isPattern(
   new globalThis.RegExp("^[A-Za-z0-9\\-]+[\\.][A-Za-z0-9\\-]+$", "u"),
 );
+
 const resourcePattern_9 = Schema.isPattern(
   new globalThis.RegExp("^(https:\\/\\/)?[\\.\\-a-z0-9]+$", "u"),
 );
+
 const resourcePattern_10 = Schema.isPattern(new globalThis.RegExp("^.*$", "u"));
-type HealthCheck = string;
+
 const HealthCheck = Schema.String.check(
-  Schema.isMinLength(1).annotate({
-    expected: "a value with a length of at least 1",
+  Schema.isMinLength(1),
+  Schema.isMaxCodePoints(1600),
+  resourcePattern_1.annotate({
+    expected:
+      "a string matching the RegExp ^arn:aws([a-z]|-)*:route53:::healthcheck\\/[\\-a-z0-9]+$",
+    identifier: "HealthCheck",
   }),
-)
-  .check(
-    Schema.isMaxCodePoints(1600).annotate({
-      expected: "a string with at most 1600 code points",
-    }),
-  )
-  .check(
-    resourcePattern_1.annotate({
-      expected:
-        "a string matching the RegExp ^arn:aws([a-z]|-)*:route53:::healthcheck\\/[\\-a-z0-9]+$",
-      identifier: "HealthCheck",
-    }),
-  );
-interface Primary {
-  readonly HealthCheck: HealthCheck;
-}
+);
+
 const Primary = Schema.Struct({ HealthCheck: HealthCheck }).annotate({
   identifier: "Primary",
 });
-type Route = string;
+
 const Route = Schema.String.check(
-  Schema.isMinCodePoints(9).annotate({
-    expected: "a string with at least 9 code points",
+  Schema.isMinCodePoints(9),
+  Schema.isMaxCodePoints(20),
+  resourcePattern_2.annotate({
+    expected: "a string matching the RegExp ^[\\-a-z0-9]+$",
+    identifier: "Route",
   }),
-)
-  .check(
-    Schema.isMaxCodePoints(20).annotate({
-      expected: "a string with at most 20 code points",
-    }),
-  )
-  .check(
-    resourcePattern_2.annotate({
-      expected: "a string matching the RegExp ^[\\-a-z0-9]+$",
-      identifier: "Route",
-    }),
-  );
-interface Secondary {
-  readonly Route: Route;
-}
+);
+
 const Secondary = Schema.Struct({ Route: Route }).annotate({
   identifier: "Secondary",
 });
-interface FailoverConfig {
-  readonly Primary: Primary;
-  readonly Secondary: Secondary;
-}
+
 const FailoverConfig = Schema.Struct({
   Primary: Primary,
   Secondary: Secondary,
 }).annotate({ identifier: "FailoverConfig" });
-interface RoutingConfig {
-  readonly FailoverConfig: FailoverConfig;
-}
+
 const RoutingConfig = Schema.Struct({
   FailoverConfig: FailoverConfig,
 }).annotate({ identifier: "RoutingConfig" });
-type ReplicationState = "ENABLED" | "DISABLED";
+
 const ReplicationState = Schema.Literals(["ENABLED", "DISABLED"]).annotate({
   identifier: "ReplicationState",
 });
-interface ReplicationConfig {
-  readonly State: ReplicationState;
-}
+
 const ReplicationConfig = Schema.Struct({ State: ReplicationState }).annotate({
   identifier: "ReplicationConfig",
 });
-type EventBusArn = string;
+
 const EventBusArn = Schema.String.check(
-  Schema.isMinLength(1).annotate({
-    expected: "a value with a length of at least 1",
+  Schema.isMinLength(1),
+  Schema.isMaxCodePoints(512),
+  resourcePattern_3.annotate({
+    expected:
+      "a string matching the RegExp ^arn:aws[a-z-]*:events:[a-z]+-[a-z-]+-\\d+:\\d{12}:event-bus\\/[\\w.-]+$",
+    identifier: "EventBusArn",
   }),
-)
-  .check(
-    Schema.isMaxCodePoints(512).annotate({
-      expected: "a string with at most 512 code points",
-    }),
-  )
-  .check(
-    resourcePattern_3.annotate({
-      expected:
-        "a string matching the RegExp ^arn:aws[a-z-]*:events:[a-z]+-[a-z-]+-\\d+:\\d{12}:event-bus\\/[\\w.-]+$",
-      identifier: "EventBusArn",
-    }),
-  );
-interface EndpointEventBus {
-  readonly EventBusArn: EventBusArn;
-}
+);
+
 const EndpointEventBus = Schema.Struct({ EventBusArn: EventBusArn }).annotate({
   identifier: "EndpointEventBus",
 });
-type EventBuses = globalThis.ReadonlyArray<EndpointEventBus>;
-const EventBuses = Schema.Array(EndpointEventBus)
-  .check(
-    Schema.isMinLength(2).annotate({
-      expected: "a value with a length of at least 2",
-    }),
-  )
-  .check(
-    Schema.isMaxLength(2).annotate({
-      expected: "a value with a length of at most 2",
-      identifier: "EventBuses",
-    }),
-  );
-interface ResourceInputProperties {
-  readonly Name?: string;
-  readonly RoleArn?: string;
-  readonly Description?: string;
-  readonly RoutingConfig: RoutingConfig;
-  readonly ReplicationConfig?: ReplicationConfig;
-  readonly EventBuses: EventBuses;
-}
+
+const EventBuses = Schema.Array(EndpointEventBus).check(
+  Schema.isMinLength(2),
+  Schema.isMaxLength(2).annotate({
+    expected: "a value with a length of at most 2",
+    identifier: "EventBuses",
+  }),
+);
+
 const ResourceInputProperties = Schema.Struct({
   Name: Schema.optionalKey(
     Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
-        }),
-      )
-      .check(
-        resourcePattern_4.annotate({
-          expected: "a string matching the RegExp ^[\\.\\-_A-Za-z0-9]+$",
-        }),
-      ),
+      Schema.isMinLength(1),
+      Schema.isMaxCodePoints(64),
+      resourcePattern_4,
+    ),
   ),
   RoleArn: Schema.optionalKey(
     Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(256).annotate({
-          expected: "a string with at most 256 code points",
-        }),
-      )
-      .check(
-        resourcePattern_5.annotate({
-          expected:
-            "a string matching the RegExp ^arn:aws[a-z-]*:iam::\\d{12}:role\\/[\\w+=,.@/-]+$",
-        }),
-      ),
+      Schema.isMinLength(1),
+      Schema.isMaxCodePoints(256),
+      resourcePattern_5,
+    ),
   ),
   Description: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMaxCodePoints(512).annotate({
-        expected: "a string with at most 512 code points",
-      }),
-    ).check(
-      resourcePattern_6.annotate({
-        expected: "a string matching the RegExp .*",
-      }),
-    ),
+    Schema.String.check(Schema.isMaxCodePoints(512), resourcePattern_6),
   ),
   RoutingConfig: RoutingConfig,
   ReplicationConfig: Schema.optionalKey(ReplicationConfig),
   EventBuses: EventBuses,
 });
-export type AWSEndpointProps = ResourceInputProperties;
+
+export type AWSEndpointProps = typeof AWSEndpointPropsSchema.Type;
+
 export const AWSEndpointResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
   service: "events",
@@ -231,78 +163,35 @@ export const AWSEndpointResourceSchema = ResourceSchemaAnnotationSchema.make({
   },
   primaryIdentifier: ["/properties/Name"],
 });
+
 export const AWSEndpointPropsSchema = annotateResourceSchema(
   ResourceInputProperties,
   AWSEndpointResourceSchema,
 );
-export interface AWSEndpointOutputs {
-  readonly Arn?: string;
-  readonly EndpointId?: string;
-  readonly EndpointUrl?: string;
-  readonly State?:
-    | "ACTIVE"
-    | "CREATING"
-    | "UPDATING"
-    | "DELETING"
-    | "CREATE_FAILED"
-    | "UPDATE_FAILED";
-  readonly StateReason?: string;
-  readonly Name?: string;
-}
+
+export type AWSEndpointOutputs = typeof AWSEndpointOutputsSchema.Type;
+
 export const AWSEndpointOutputsSchema = Schema.Struct({
   Arn: Schema.optionalKey(
     Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(1600).annotate({
-          expected: "a string with at most 1600 code points",
-        }),
-      )
-      .check(
-        resourcePattern_7.annotate({
-          expected:
-            "a string matching the RegExp ^arn:aws([a-z]|-)*:events:([a-z]|\\d|-)*:([0-9]{12})?:endpoint\\/[/\\.\\-_A-Za-z0-9]+$",
-        }),
-      ),
+      Schema.isMinLength(1),
+      Schema.isMaxCodePoints(1600),
+      resourcePattern_7,
+    ),
   ),
   EndpointId: Schema.optionalKey(
     Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(50).annotate({
-          expected: "a string with at most 50 code points",
-        }),
-      )
-      .check(
-        resourcePattern_8.annotate({
-          expected:
-            "a string matching the RegExp ^[A-Za-z0-9\\-]+[\\.][A-Za-z0-9\\-]+$",
-        }),
-      ),
+      Schema.isMinLength(1),
+      Schema.isMaxCodePoints(50),
+      resourcePattern_8,
+    ),
   ),
   EndpointUrl: Schema.optionalKey(
     Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(256).annotate({
-          expected: "a string with at most 256 code points",
-        }),
-      )
-      .check(
-        resourcePattern_9.annotate({
-          expected:
-            "a string matching the RegExp ^(https:\\/\\/)?[\\.\\-a-z0-9]+$",
-        }),
-      ),
+      Schema.isMinLength(1),
+      Schema.isMaxCodePoints(256),
+      resourcePattern_9,
+    ),
   ),
   State: Schema.optionalKey(
     Schema.Literals([
@@ -316,55 +205,33 @@ export const AWSEndpointOutputsSchema = Schema.Struct({
   ),
   StateReason: Schema.optionalKey(
     Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(512).annotate({
-          expected: "a string with at most 512 code points",
-        }),
-      )
-      .check(
-        resourcePattern_10.annotate({
-          expected: "a string matching the RegExp ^.*$",
-        }),
-      ),
+      Schema.isMinLength(1),
+      Schema.isMaxCodePoints(512),
+      resourcePattern_10,
+    ),
   ),
   Name: Schema.optionalKey(
     Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
-        }),
-      )
-      .check(
-        resourcePattern_4.annotate({
-          expected: "a string matching the RegExp ^[\\.\\-_A-Za-z0-9]+$",
-        }),
-      ),
+      Schema.isMinLength(1),
+      Schema.isMaxCodePoints(64),
+      resourcePattern_4,
+    ),
   ),
 });
-export type AWSEndpointRequest = ResourceInputProperties;
+
+export type AWSEndpointRequest = typeof AWSEndpointRequestSchema.Type;
+
 export const AWSEndpointRequestSchema = ResourceInputProperties;
-/**
- * The AWSEndpointRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSEndpointRelationshipIssues = [];
+
 export const AWSEndpointResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("events"),
   resource: Schema.Literal("endpoint"),
 });
+
 /**
- * The AWSEndpointResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSEndpointResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSEndpointResource<
   Props = AWSEndpointProps,
@@ -388,8 +255,8 @@ export class AWSEndpointResource<
     });
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The Arn getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get Arn(): Required<AWSEndpointOutputs>["Arn"] {
     const value: Required<AWSEndpointOutputs>["Arn"] =
@@ -402,8 +269,8 @@ export class AWSEndpointResource<
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The EndpointId getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get EndpointId(): Required<AWSEndpointOutputs>["EndpointId"] {
     const value: Required<AWSEndpointOutputs>["EndpointId"] =
@@ -416,8 +283,8 @@ export class AWSEndpointResource<
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The EndpointUrl getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get EndpointUrl(): Required<AWSEndpointOutputs>["EndpointUrl"] {
     const value: Required<AWSEndpointOutputs>["EndpointUrl"] =
@@ -430,8 +297,8 @@ export class AWSEndpointResource<
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The State getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get State(): Required<AWSEndpointOutputs>["State"] {
     const value: Required<AWSEndpointOutputs>["State"] =
@@ -444,8 +311,8 @@ export class AWSEndpointResource<
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The StateReason getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get StateReason(): Required<AWSEndpointOutputs>["StateReason"] {
     const value: Required<AWSEndpointOutputs>["StateReason"] =
@@ -458,8 +325,8 @@ export class AWSEndpointResource<
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The Name getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get Name(): Required<AWSEndpointOutputs>["Name"] {
     const value: Required<AWSEndpointOutputs>["Name"] =
@@ -472,8 +339,11 @@ export class AWSEndpointResource<
     return value;
   }
   /**
-   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
-   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
    */
   output<Name extends keyof typeof AWSEndpointOutputsSchema.fields>(
     name: Name,
@@ -485,10 +355,10 @@ export class AWSEndpointResource<
     );
   }
 }
+
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSEndpointDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSEndpointDeclaration<Props>(
   key: ResourceKey,
@@ -502,10 +372,7 @@ export function createAWSEndpointDeclaration<Props>(
   );
   return resource;
 }
-/**
- * The AWSEndpoint resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
+
 export const AWSEndpoint = Effect.fn("AWSEndpoint")(function* (input: {
   logicalId: string;
   props: AWSEndpointProps;

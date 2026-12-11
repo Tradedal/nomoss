@@ -1,13 +1,11 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
-// Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// biome-ignore-all lint/complexity/useRegexLiterals: Registry patterns can contain control characters that Biome rejects in regex literals.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
-  type ResourceInputJson,
   ResourceInputJsonSchema,
   type ResourceKey,
   ResourceOutput,
@@ -18,12 +16,7 @@ import {
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 const resourcePattern_1 = Schema.isPattern(new globalThis.RegExp(".*", "u"));
-interface BodyS3Location {
-  readonly Etag?: string;
-  readonly Bucket?: string;
-  readonly Version?: string;
-  readonly Key?: string;
-}
+
 const BodyS3Location = Schema.Struct({
   Etag: Schema.optionalKey(
     Schema.String.annotate({ description: "The Etag of the S3 object." }),
@@ -48,14 +41,7 @@ const BodyS3Location = Schema.Struct({
     "The ``BodyS3Location`` property specifies an S3 location from which to import an OpenAPI definition. Supported only for HTTP APIs.",
   identifier: "BodyS3Location",
 });
-interface Cors {
-  readonly AllowOrigins?: globalThis.ReadonlyArray<string>;
-  readonly AllowCredentials?: boolean;
-  readonly ExposeHeaders?: globalThis.ReadonlyArray<string>;
-  readonly AllowHeaders?: globalThis.ReadonlyArray<string>;
-  readonly MaxAge?: number;
-  readonly AllowMethods?: globalThis.ReadonlyArray<string>;
-}
+
 const Cors = Schema.Struct({
   AllowOrigins: Schema.optionalKey(
     Schema.Array(Schema.String).annotate({
@@ -85,7 +71,7 @@ const Cors = Schema.Struct({
     Schema.Number.annotate({
       description:
         "The number of seconds that the browser should cache preflight request results. Supported only for HTTP APIs.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   AllowMethods: Schema.optionalKey(
     Schema.Array(Schema.String).annotate({
@@ -98,42 +84,9 @@ const Cors = Schema.Struct({
     "The ``Cors`` property specifies a CORS configuration for an API. Supported only for HTTP APIs. See [Configuring CORS](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-cors.html) for more information.",
   identifier: "Cors",
 });
-export interface AWSApiProps {
-  readonly RouteSelectionExpression?: string;
-  readonly Body?: {
-    readonly [x: string]: ResourceInputJson;
-  };
-  readonly BodyS3Location?: BodyS3Location;
-  readonly BasePath?: string;
-  readonly CredentialsArn?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "iam";
-        readonly resource: "role";
-      }>
-    | string;
-  readonly CorsConfiguration?: Cors;
-  readonly RouteKey?: string;
-  readonly Target?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "lambda";
-        readonly resource: "function";
-      }>
-    | string;
-  readonly FailOnWarnings?: boolean;
-  readonly Description?: string;
-  readonly DisableExecuteApiEndpoint?: boolean;
-  readonly DisableSchemaValidation?: boolean;
-  readonly Name?: string;
-  readonly Version?: string;
-  readonly ProtocolType?: string;
-  readonly Tags?: {
-    readonly [x: string]: string | ResourceOutput<string>;
-  };
-  readonly ApiKeySelectionExpression?: string;
-  readonly IpAddressType?: string;
-}
+
+export type AWSApiProps = typeof AWSApiPropsSchema.Type;
+
 export const AWSApiResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
   service: "apigatewayv2",
@@ -146,6 +99,7 @@ export const AWSApiResourceSchema = ResourceSchemaAnnotationSchema.make({
   },
   primaryIdentifier: ["/properties/ApiId"],
 });
+
 export const AWSApiPropsSchema = annotateResourceSchema(
   Schema.Struct({
     RouteSelectionExpression: Schema.optionalKey(
@@ -265,11 +219,7 @@ export const AWSApiPropsSchema = annotateResourceSchema(
     ),
     Tags: Schema.optionalKey(
       Schema.Record(
-        Schema.String.check(
-          resourcePattern_1.annotate({
-            expected: "a string matching the RegExp .*",
-          }),
-        ),
+        Schema.String.check(resourcePattern_1),
         Schema.Union([
           Schema.String,
           ResourceOutputSchema(Schema.String).annotate({
@@ -296,38 +246,16 @@ export const AWSApiPropsSchema = annotateResourceSchema(
   }),
   AWSApiResourceSchema,
 );
-export interface AWSApiOutputs {
-  readonly ApiId?: string;
-  readonly ApiEndpoint?: string;
-}
+
+export type AWSApiOutputs = typeof AWSApiOutputsSchema.Type;
+
 export const AWSApiOutputsSchema = Schema.Struct({
   ApiId: Schema.optionalKey(Schema.String.annotate({ description: "" })),
   ApiEndpoint: Schema.optionalKey(Schema.String.annotate({ description: "" })),
 });
-export interface AWSApiRequest {
-  readonly RouteSelectionExpression?: string;
-  readonly Body?: {
-    readonly [x: string]: Schema.Json;
-  };
-  readonly BodyS3Location?: BodyS3Location;
-  readonly BasePath?: string;
-  readonly CredentialsArn?: string;
-  readonly CorsConfiguration?: Cors;
-  readonly RouteKey?: string;
-  readonly Target?: string;
-  readonly FailOnWarnings?: boolean;
-  readonly Description?: string;
-  readonly DisableExecuteApiEndpoint?: boolean;
-  readonly DisableSchemaValidation?: boolean;
-  readonly Name?: string;
-  readonly Version?: string;
-  readonly ProtocolType?: string;
-  readonly Tags?: {
-    readonly [x: string]: string;
-  };
-  readonly ApiKeySelectionExpression?: string;
-  readonly IpAddressType?: string;
-}
+
+export type AWSApiRequest = typeof AWSApiRequestSchema.Type;
+
 export const AWSApiRequestSchema = Schema.Struct({
   RouteSelectionExpression: Schema.optionalKey(
     Schema.String.annotate({
@@ -409,11 +337,7 @@ export const AWSApiRequestSchema = Schema.Struct({
   ),
   Tags: Schema.optionalKey(
     Schema.Record(
-      Schema.String.check(
-        resourcePattern_1.annotate({
-          expected: "a string matching the RegExp .*",
-        }),
-      ),
+      Schema.String.check(resourcePattern_1),
       Schema.String,
     ).annotate({
       description:
@@ -433,20 +357,16 @@ export const AWSApiRequestSchema = Schema.Struct({
     }),
   ),
 });
-/**
- * The AWSApiRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSApiRelationshipIssues = [];
+
 export const AWSApiResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("apigatewayv2"),
   resource: Schema.Literal("api"),
 });
+
 /**
- * The AWSApiResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSApiResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSApiResource<Props = AWSApiProps> extends ResourceEntity<{
   readonly provider: "aws";
@@ -468,8 +388,8 @@ export class AWSApiResource<Props = AWSApiProps> extends ResourceEntity<{
     });
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The ApiId getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get ApiId(): Required<AWSApiOutputs>["ApiId"] {
     const value: Required<AWSApiOutputs>["ApiId"] = ResourceOutputBinding.value(
@@ -481,8 +401,8 @@ export class AWSApiResource<Props = AWSApiProps> extends ResourceEntity<{
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The ApiEndpoint getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get ApiEndpoint(): Required<AWSApiOutputs>["ApiEndpoint"] {
     const value: Required<AWSApiOutputs>["ApiEndpoint"] =
@@ -495,8 +415,11 @@ export class AWSApiResource<Props = AWSApiProps> extends ResourceEntity<{
     return value;
   }
   /**
-   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
-   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
    */
   output<Name extends keyof typeof AWSApiOutputsSchema.fields>(name: Name) {
     return new ResourceOutput(
@@ -506,10 +429,10 @@ export class AWSApiResource<Props = AWSApiProps> extends ResourceEntity<{
     );
   }
 }
+
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSApiDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSApiDeclaration<Props>(
   key: ResourceKey,
@@ -523,10 +446,7 @@ export function createAWSApiDeclaration<Props>(
   );
   return resource;
 }
-/**
- * The AWSApi resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
+
 export const AWSApi = Effect.fn("AWSApi")(function* (input: {
   logicalId: string;
   props: AWSApiProps;

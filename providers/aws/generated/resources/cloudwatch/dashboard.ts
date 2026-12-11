@@ -1,7 +1,5 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
-// Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
@@ -13,48 +11,20 @@ import {
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
-interface Tag {
-  readonly Key: string;
-  readonly Value: string;
-}
 const Tag = Schema.Struct({
   Key: Schema.String.annotate({
     description:
       "A unique identifier for the tag. The combination of tag keys and values can help you organize and categorize your resources.",
-  })
-    .check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-    .check(
-      Schema.isMaxCodePoints(128).annotate({
-        expected: "a string with at most 128 code points",
-      }),
-    ),
+  }).check(Schema.isMinLength(1), Schema.isMaxCodePoints(128)),
   Value: Schema.String.annotate({
     description: "The value for the specified tag key.",
-  })
-    .check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-    .check(
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
-    ),
+  }).check(Schema.isMinLength(1), Schema.isMaxCodePoints(256)),
 }).annotate({
   description:
     "Metadata that you can assign to a cloudwatch dashboard. Tags can help you organize and categorize your resources. You can also use them to scope user permissions, by granting a user permission to access or change only resources with certain tag values.",
   identifier: "Tag",
 });
-interface ResourceInputProperties {
-  readonly DashboardName?: string;
-  readonly DashboardBody: string;
-  readonly Tags?: globalThis.ReadonlyArray<Tag>;
-}
+
 const ResourceInputProperties = Schema.Struct({
   DashboardName: Schema.optionalKey(
     Schema.String.annotate({
@@ -72,17 +42,12 @@ const ResourceInputProperties = Schema.Struct({
         description:
           "A list of key-value pairs to associate with the cloudwatch dashboard. You can associate up to 50 tags with a dashboard",
       })
-      .check(
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      )
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
+      .check(Schema.isMaxLength(50), Schema.isUnique()),
   ),
 });
-export type AWSDashboardProps = ResourceInputProperties;
+
+export type AWSDashboardProps = typeof AWSDashboardPropsSchema.Type;
+
 export const AWSDashboardResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
   service: "cloudwatch",
@@ -95,13 +60,14 @@ export const AWSDashboardResourceSchema = ResourceSchemaAnnotationSchema.make({
   },
   primaryIdentifier: ["/properties/DashboardName"],
 });
+
 export const AWSDashboardPropsSchema = annotateResourceSchema(
   ResourceInputProperties,
   AWSDashboardResourceSchema,
 );
-export interface AWSDashboardOutputs {
-  readonly DashboardName?: string;
-}
+
+export type AWSDashboardOutputs = typeof AWSDashboardOutputsSchema.Type;
+
 export const AWSDashboardOutputsSchema = Schema.Struct({
   DashboardName: Schema.optionalKey(
     Schema.String.annotate({
@@ -110,22 +76,20 @@ export const AWSDashboardOutputsSchema = Schema.Struct({
     }),
   ),
 });
-export type AWSDashboardRequest = ResourceInputProperties;
+
+export type AWSDashboardRequest = typeof AWSDashboardRequestSchema.Type;
+
 export const AWSDashboardRequestSchema = ResourceInputProperties;
-/**
- * The AWSDashboardRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSDashboardRelationshipIssues = [];
+
 export const AWSDashboardResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("cloudwatch"),
   resource: Schema.Literal("dashboard"),
 });
+
 /**
- * The AWSDashboardResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSDashboardResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSDashboardResource<
   Props = AWSDashboardProps,
@@ -149,8 +113,8 @@ export class AWSDashboardResource<
     });
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The DashboardName getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get DashboardName(): Required<AWSDashboardOutputs>["DashboardName"] {
     const value: Required<AWSDashboardOutputs>["DashboardName"] =
@@ -163,8 +127,11 @@ export class AWSDashboardResource<
     return value;
   }
   /**
-   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
-   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
    */
   output<Name extends keyof typeof AWSDashboardOutputsSchema.fields>(
     name: Name,
@@ -176,10 +143,10 @@ export class AWSDashboardResource<
     );
   }
 }
+
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSDashboardDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSDashboardDeclaration<Props>(
   key: ResourceKey,
@@ -193,10 +160,7 @@ export function createAWSDashboardDeclaration<Props>(
   );
   return resource;
 }
-/**
- * The AWSDashboard resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
+
 export const AWSDashboard = Effect.fn("AWSDashboard")(function* (input: {
   logicalId: string;
   props: AWSDashboardProps;

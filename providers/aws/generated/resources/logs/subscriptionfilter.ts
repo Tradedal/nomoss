@@ -1,7 +1,5 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
-// Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
@@ -14,7 +12,6 @@ import {
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
-type ResourceInputAlternatives = "Random" | "ByLogStream";
 const ResourceInputAlternatives = Schema.Literals([
   "Random",
   "ByLogStream",
@@ -22,55 +19,15 @@ const ResourceInputAlternatives = Schema.Literals([
   description:
     "The method used to distribute log data to the destination, which can be either random or grouped by log stream.",
 });
-type ResourceInputItems = globalThis.ReadonlyArray<string>;
+
 const ResourceInputItems = Schema.Array(Schema.String).annotate({
   description:
     "The list of system fields that are included in the log events sent to the subscription destination. Returns the ``emitSystemFields`` value if it was specified when the subscription filter was created.",
 });
-export interface AWSSubscriptionFilterProps {
-  readonly FilterName?: string;
-  readonly DestinationArn:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "lambda";
-        readonly resource: "function";
-      }>
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "kinesis";
-        readonly resource: "stream";
-      }>
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "kinesisfirehose";
-        readonly resource: "deliverystream";
-      }>
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "lambda";
-        readonly resource: "alias";
-      }>
-    | string;
-  readonly FilterPattern: string;
-  readonly LogGroupName:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "logs";
-        readonly resource: "loggroup";
-      }>
-    | string;
-  readonly RoleArn?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "iam";
-        readonly resource: "role";
-      }>
-    | string;
-  readonly Distribution?: ResourceInputAlternatives;
-  readonly ApplyOnTransformedLogs?: boolean;
-  readonly FieldSelectionCriteria?: string;
-  readonly EmitSystemFields?: ResourceInputItems;
-}
+
+export type AWSSubscriptionFilterProps =
+  typeof AWSSubscriptionFilterPropsSchema.Type;
+
 export const AWSSubscriptionFilterResourceSchema =
   ResourceSchemaAnnotationSchema.make({
     provider: "aws",
@@ -84,6 +41,7 @@ export const AWSSubscriptionFilterResourceSchema =
     },
     primaryIdentifier: ["/properties/FilterName", "/properties/LogGroupName"],
   });
+
 export const AWSSubscriptionFilterPropsSchema = annotateResourceSchema(
   Schema.Struct({
     FilterName: Schema.optionalKey(
@@ -227,26 +185,16 @@ export const AWSSubscriptionFilterPropsSchema = annotateResourceSchema(
       Schema.String.annotate({
         description:
           "The filter expression that specifies which log events are processed by this subscription filter based on system fields. Returns the ``fieldSelectionCriteria`` value if it was specified when the subscription filter was created.",
-      })
-        .check(
-          Schema.isMinCodePoints(0).annotate({
-            expected: "a string with at least 0 code points",
-          }),
-        )
-        .check(
-          Schema.isMaxCodePoints(2000).annotate({
-            expected: "a string with at most 2000 code points",
-          }),
-        ),
+      }).check(Schema.isMaxCodePoints(2000)),
     ),
     EmitSystemFields: Schema.optionalKey(ResourceInputItems),
   }),
   AWSSubscriptionFilterResourceSchema,
 );
-export interface AWSSubscriptionFilterOutputs {
-  readonly FilterName?: string;
-  readonly LogGroupName: string;
-}
+
+export type AWSSubscriptionFilterOutputs =
+  typeof AWSSubscriptionFilterOutputsSchema.Type;
+
 export const AWSSubscriptionFilterOutputsSchema = Schema.Struct({
   FilterName: Schema.optionalKey(
     Schema.String.annotate({
@@ -258,17 +206,10 @@ export const AWSSubscriptionFilterOutputsSchema = Schema.Struct({
       "The log group to associate with the subscription filter. All log events that are uploaded to this log group are filtered and delivered to the specified AWS resource if the filter pattern matches the log events.",
   }),
 });
-export interface AWSSubscriptionFilterRequest {
-  readonly FilterName?: string;
-  readonly DestinationArn: string;
-  readonly FilterPattern: string;
-  readonly LogGroupName: string;
-  readonly RoleArn?: string;
-  readonly Distribution?: ResourceInputAlternatives;
-  readonly ApplyOnTransformedLogs?: boolean;
-  readonly FieldSelectionCriteria?: string;
-  readonly EmitSystemFields?: ResourceInputItems;
-}
+
+export type AWSSubscriptionFilterRequest =
+  typeof AWSSubscriptionFilterRequestSchema.Type;
+
 export const AWSSubscriptionFilterRequestSchema = Schema.Struct({
   FilterName: Schema.optionalKey(
     Schema.String.annotate({
@@ -303,34 +244,20 @@ export const AWSSubscriptionFilterRequestSchema = Schema.Struct({
     Schema.String.annotate({
       description:
         "The filter expression that specifies which log events are processed by this subscription filter based on system fields. Returns the ``fieldSelectionCriteria`` value if it was specified when the subscription filter was created.",
-    })
-      .check(
-        Schema.isMinCodePoints(0).annotate({
-          expected: "a string with at least 0 code points",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(2000).annotate({
-          expected: "a string with at most 2000 code points",
-        }),
-      ),
+    }).check(Schema.isMaxCodePoints(2000)),
   ),
   EmitSystemFields: Schema.optionalKey(ResourceInputItems),
 });
-/**
- * The AWSSubscriptionFilterRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSSubscriptionFilterRelationshipIssues = [];
+
 export const AWSSubscriptionFilterResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("logs"),
   resource: Schema.Literal("subscriptionfilter"),
 });
+
 /**
- * The AWSSubscriptionFilterResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSSubscriptionFilterResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSSubscriptionFilterResource<
   Props = AWSSubscriptionFilterProps,
@@ -354,8 +281,8 @@ export class AWSSubscriptionFilterResource<
     });
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The FilterName getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get FilterName(): Required<AWSSubscriptionFilterOutputs>["FilterName"] {
     const value: Required<AWSSubscriptionFilterOutputs>["FilterName"] =
@@ -370,8 +297,8 @@ export class AWSSubscriptionFilterResource<
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The LogGroupName getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get LogGroupName(): Required<AWSSubscriptionFilterOutputs>["LogGroupName"] {
     const value: Required<AWSSubscriptionFilterOutputs>["LogGroupName"] =
@@ -384,8 +311,11 @@ export class AWSSubscriptionFilterResource<
     return value;
   }
   /**
-   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
-   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
    */
   output<Name extends keyof typeof AWSSubscriptionFilterOutputsSchema.fields>(
     name: Name,
@@ -397,10 +327,10 @@ export class AWSSubscriptionFilterResource<
     );
   }
 }
+
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSSubscriptionFilterDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSSubscriptionFilterDeclaration<Props>(
   key: ResourceKey,
@@ -411,10 +341,7 @@ export function createAWSSubscriptionFilterDeclaration<Props>(
     new AWSSubscriptionFilterResource<Props>(key, props, binding);
   return resource;
 }
-/**
- * The AWSSubscriptionFilter resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
+
 export const AWSSubscriptionFilter = Effect.fn("AWSSubscriptionFilter")(
   function* (input: { logicalId: string; props: AWSSubscriptionFilterProps }) {
     const graph = yield* ResourceGraphBuilder;

@@ -1,7 +1,5 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
-// Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
@@ -13,29 +11,10 @@ import {
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
-export interface AWSVPCGatewayAttachmentProps {
-  readonly InternetGatewayId?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "ec2";
-        readonly resource: "internetgateway";
-      }>
-    | string;
-  readonly VpcId:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "ec2";
-        readonly resource: "vpc";
-      }>
-    | string;
-  readonly VpnGatewayId?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "ec2";
-        readonly resource: "vpngateway";
-      }>
-    | string;
-}
+
+export type AWSVPCGatewayAttachmentProps =
+  typeof AWSVPCGatewayAttachmentPropsSchema.Type;
+
 export const AWSVPCGatewayAttachmentResourceSchema =
   ResourceSchemaAnnotationSchema.make({
     provider: "aws",
@@ -49,6 +28,7 @@ export const AWSVPCGatewayAttachmentResourceSchema =
     },
     primaryIdentifier: ["/properties/AttachmentType", "/properties/VpcId"],
   });
+
 export const AWSVPCGatewayAttachmentPropsSchema = annotateResourceSchema(
   Schema.Struct({
     InternetGatewayId: Schema.optionalKey(
@@ -127,10 +107,10 @@ export const AWSVPCGatewayAttachmentPropsSchema = annotateResourceSchema(
   }),
   AWSVPCGatewayAttachmentResourceSchema,
 );
-export interface AWSVPCGatewayAttachmentOutputs {
-  readonly AttachmentType?: string;
-  readonly VpcId: string;
-}
+
+export type AWSVPCGatewayAttachmentOutputs =
+  typeof AWSVPCGatewayAttachmentOutputsSchema.Type;
+
 export const AWSVPCGatewayAttachmentOutputsSchema = Schema.Struct({
   AttachmentType: Schema.optionalKey(
     Schema.String.annotate({
@@ -140,11 +120,10 @@ export const AWSVPCGatewayAttachmentOutputsSchema = Schema.Struct({
   ),
   VpcId: Schema.String.annotate({ description: "The ID of the VPC." }),
 });
-export interface AWSVPCGatewayAttachmentRequest {
-  readonly InternetGatewayId?: string;
-  readonly VpcId: string;
-  readonly VpnGatewayId?: string;
-}
+
+export type AWSVPCGatewayAttachmentRequest =
+  typeof AWSVPCGatewayAttachmentRequestSchema.Type;
+
 export const AWSVPCGatewayAttachmentRequestSchema = Schema.Struct({
   InternetGatewayId: Schema.optionalKey(
     Schema.String.annotate({
@@ -160,20 +139,16 @@ export const AWSVPCGatewayAttachmentRequestSchema = Schema.Struct({
     }),
   ),
 });
-/**
- * The AWSVPCGatewayAttachmentRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSVPCGatewayAttachmentRelationshipIssues = [];
+
 export const AWSVPCGatewayAttachmentResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("ec2"),
   resource: Schema.Literal("vpcgatewayattachment"),
 });
+
 /**
- * The AWSVPCGatewayAttachmentResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSVPCGatewayAttachmentResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSVPCGatewayAttachmentResource<
   Props = AWSVPCGatewayAttachmentProps,
@@ -197,8 +172,8 @@ export class AWSVPCGatewayAttachmentResource<
     });
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The AttachmentType getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get AttachmentType(): Required<AWSVPCGatewayAttachmentOutputs>["AttachmentType"] {
     const value: Required<AWSVPCGatewayAttachmentOutputs>["AttachmentType"] =
@@ -213,8 +188,8 @@ export class AWSVPCGatewayAttachmentResource<
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The VpcId getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get VpcId(): Required<AWSVPCGatewayAttachmentOutputs>["VpcId"] {
     const value: Required<AWSVPCGatewayAttachmentOutputs>["VpcId"] =
@@ -227,8 +202,11 @@ export class AWSVPCGatewayAttachmentResource<
     return value;
   }
   /**
-   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
-   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
    */
   output<Name extends keyof typeof AWSVPCGatewayAttachmentOutputsSchema.fields>(
     name: Name,
@@ -240,10 +218,10 @@ export class AWSVPCGatewayAttachmentResource<
     );
   }
 }
+
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSVPCGatewayAttachmentDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSVPCGatewayAttachmentDeclaration<Props>(
   key: ResourceKey,
@@ -254,10 +232,7 @@ export function createAWSVPCGatewayAttachmentDeclaration<Props>(
     new AWSVPCGatewayAttachmentResource<Props>(key, props, binding);
   return resource;
 }
-/**
- * The AWSVPCGatewayAttachment resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
+
 export const AWSVPCGatewayAttachment = Effect.fn("AWSVPCGatewayAttachment")(
   function* (input: {
     logicalId: string;

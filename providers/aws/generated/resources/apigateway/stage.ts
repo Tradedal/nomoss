@@ -1,7 +1,6 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
-// Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// biome-ignore-all lint/complexity/useRegexLiterals: Registry patterns can contain control characters that Biome rejects in regex literals.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
@@ -18,16 +17,7 @@ import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBindin
 const resourcePattern_1 = Schema.isPattern(
   new globalThis.RegExp("[a-zA-Z0-9]+", "u"),
 );
-interface AccessLogSetting {
-  readonly DestinationArn?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "logs";
-        readonly resource: "loggroup";
-      }>
-    | string;
-  readonly Format?: string;
-}
+
 const AccessLogSetting = Schema.Struct({
   DestinationArn: Schema.optionalKey(
     Schema.Union([
@@ -66,20 +56,7 @@ const AccessLogSetting = Schema.Struct({
     "The ``AccessLogSetting`` property type specifies settings for logging access in this stage.\n ``AccessLogSetting`` is a property of the [AWS::ApiGateway::Stage](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-apigateway-stage.html) resource.",
   identifier: "AccessLogSetting",
 });
-interface CanarySetting {
-  readonly DeploymentId?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "apigateway";
-        readonly resource: "deployment";
-      }>
-    | string;
-  readonly PercentTraffic?: number;
-  readonly StageVariableOverrides?: {
-    readonly [x: string]: string | ResourceOutput<string>;
-  };
-  readonly UseStageCache?: boolean;
-}
+
 const CanarySetting = Schema.Struct({
   DeploymentId: Schema.optionalKey(
     Schema.Union([
@@ -105,26 +82,15 @@ const CanarySetting = Schema.Struct({
     ]),
   ),
   PercentTraffic: Schema.optionalKey(
-    Schema.Number.annotate({ description: "" })
-      .check(Schema.isFinite().annotate({ expected: "a finite number" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(0).annotate({
-          expected: "a value greater than or equal to 0",
-        }),
-      )
-      .check(
-        Schema.isLessThanOrEqualTo(100).annotate({
-          expected: "a value less than or equal to 100",
-        }),
-      ),
+    Schema.Number.annotate({ description: "" }).check(
+      Schema.isFinite(),
+      Schema.isGreaterThanOrEqualTo(0),
+      Schema.isLessThanOrEqualTo(100),
+    ),
   ),
   StageVariableOverrides: Schema.optionalKey(
     Schema.Record(
-      Schema.String.check(
-        resourcePattern_1.annotate({
-          expected: "a string matching the RegExp [a-zA-Z0-9]+",
-        }),
-      ),
+      Schema.String.check(resourcePattern_1),
       Schema.Union([
         Schema.String,
         ResourceOutputSchema(Schema.String).annotate({
@@ -137,26 +103,13 @@ const CanarySetting = Schema.Struct({
     Schema.Boolean.annotate({ description: "" }),
   ),
 }).annotate({ description: "", identifier: "CanarySetting" });
-interface MethodSetting {
-  readonly CacheDataEncrypted?: boolean;
-  readonly CacheTtlInSeconds?: number;
-  readonly CachingEnabled?: boolean;
-  readonly DataTraceEnabled?: boolean;
-  readonly HttpMethod?: string;
-  readonly LoggingLevel?: string;
-  readonly MetricsEnabled?: boolean;
-  readonly ResourcePath?: string;
-  readonly ThrottlingBurstLimit?: number;
-  readonly ThrottlingRateLimit?: number;
-}
+
 const MethodSetting = Schema.Struct({
   CacheDataEncrypted: Schema.optionalKey(
     Schema.Boolean.annotate({ description: "" }),
   ),
   CacheTtlInSeconds: Schema.optionalKey(
-    Schema.Number.annotate({ description: "" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-    ),
+    Schema.Number.annotate({ description: "" }).check(Schema.isInt()),
   ),
   CachingEnabled: Schema.optionalKey(
     Schema.Boolean.annotate({ description: "" }),
@@ -181,77 +134,43 @@ const MethodSetting = Schema.Struct({
     }),
   ),
   ThrottlingBurstLimit: Schema.optionalKey(
-    Schema.Number.annotate({ description: "" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(0).annotate({
-          expected: "a value greater than or equal to 0",
-        }),
-      ),
+    Schema.Number.annotate({ description: "" }).check(
+      Schema.isInt(),
+      Schema.isGreaterThanOrEqualTo(0),
+    ),
   ),
   ThrottlingRateLimit: Schema.optionalKey(
-    Schema.Number.annotate({ description: "" })
-      .check(Schema.isFinite().annotate({ expected: "a finite number" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(0).annotate({
-          expected: "a value greater than or equal to 0",
-        }),
-      ),
+    Schema.Number.annotate({ description: "" }).check(
+      Schema.isFinite(),
+      Schema.isGreaterThanOrEqualTo(0),
+    ),
   ),
 }).annotate({
   description:
     "The ``MethodSetting`` property type configures settings for all methods in a stage.\n The ``MethodSettings`` property of the ``AWS::ApiGateway::Stage`` resource contains a list of ``MethodSetting`` property types.",
   identifier: "MethodSetting",
 });
-type ResourceInputItems = globalThis.ReadonlyArray<MethodSetting>;
+
 const ResourceInputItems = Schema.Array(MethodSetting)
   .annotate({ description: "" })
-  .check(
-    Schema.isUnique().annotate({ expected: "an array with unique items" }),
-  );
-interface Tag {
-  readonly Key: string;
-  readonly Value: string;
-}
+  .check(Schema.isUnique());
+
 const Tag = Schema.Struct({
   Key: Schema.String.annotate({
     description:
       "A string you can use to assign a value. The combination of tag keys and values can help you organize and categorize your resources.",
-  })
-    .check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-    .check(
-      Schema.isMaxCodePoints(128).annotate({
-        expected: "a string with at most 128 code points",
-      }),
-    ),
+  }).check(Schema.isMinLength(1), Schema.isMaxCodePoints(128)),
   Value: Schema.String.annotate({
     description: "The value for the specified tag key.",
-  })
-    .check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    )
-    .check(
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
-    ),
+  }).check(Schema.isMaxCodePoints(256)),
 }).annotate({
   description:
     "An array of key-value pairs to apply to this resource.\n For more information, see [Tag](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-resource-tags.html).",
   identifier: "Tag",
 });
-type ResourceInputItems_1 = globalThis.ReadonlyArray<Tag>;
+
 const ResourceInputItems_1 = Schema.Array(Tag).annotate({ description: "" });
-interface AccessLogSetting_1 {
-  readonly DestinationArn?: string;
-  readonly Format?: string;
-}
+
 const AccessLogSetting_1 = Schema.Struct({
   DestinationArn: Schema.optionalKey(
     Schema.String.annotate({
@@ -270,37 +189,19 @@ const AccessLogSetting_1 = Schema.Struct({
     "The ``AccessLogSetting`` property type specifies settings for logging access in this stage.\n ``AccessLogSetting`` is a property of the [AWS::ApiGateway::Stage](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-apigateway-stage.html) resource.",
   identifier: "AccessLogSetting_1",
 });
-interface CanarySetting_1 {
-  readonly DeploymentId?: string;
-  readonly PercentTraffic?: number;
-  readonly StageVariableOverrides?: {
-    readonly [x: string]: string;
-  };
-  readonly UseStageCache?: boolean;
-}
+
 const CanarySetting_1 = Schema.Struct({
   DeploymentId: Schema.optionalKey(Schema.String.annotate({ description: "" })),
   PercentTraffic: Schema.optionalKey(
-    Schema.Number.annotate({ description: "" })
-      .check(Schema.isFinite().annotate({ expected: "a finite number" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(0).annotate({
-          expected: "a value greater than or equal to 0",
-        }),
-      )
-      .check(
-        Schema.isLessThanOrEqualTo(100).annotate({
-          expected: "a value less than or equal to 100",
-        }),
-      ),
+    Schema.Number.annotate({ description: "" }).check(
+      Schema.isFinite(),
+      Schema.isGreaterThanOrEqualTo(0),
+      Schema.isLessThanOrEqualTo(100),
+    ),
   ),
   StageVariableOverrides: Schema.optionalKey(
     Schema.Record(
-      Schema.String.check(
-        resourcePattern_1.annotate({
-          expected: "a string matching the RegExp [a-zA-Z0-9]+",
-        }),
-      ),
+      Schema.String.check(resourcePattern_1),
       Schema.String,
     ).annotate({ description: "" }),
   ),
@@ -308,47 +209,9 @@ const CanarySetting_1 = Schema.Struct({
     Schema.Boolean.annotate({ description: "" }),
   ),
 }).annotate({ description: "", identifier: "CanarySetting_1" });
-export interface AWSStageProps {
-  readonly AccessLogSetting?: AccessLogSetting;
-  readonly CacheClusterEnabled?: boolean;
-  readonly CacheClusterSize?: string;
-  readonly CanarySetting?: CanarySetting;
-  readonly ClientCertificateId?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "apigateway";
-        readonly resource: "clientcertificate";
-      }>
-    | string;
-  readonly DeploymentId?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "apigateway";
-        readonly resource: "deployment";
-      }>
-    | string;
-  readonly Description?: string;
-  readonly DocumentationVersion?: string;
-  readonly MethodSettings?: ResourceInputItems;
-  readonly RestApiId:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "apigateway";
-        readonly resource: "restapi";
-      }>
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "logs";
-        readonly resource: "loggroup";
-      }>
-    | string;
-  readonly StageName?: string;
-  readonly Tags?: ResourceInputItems_1;
-  readonly TracingEnabled?: boolean;
-  readonly Variables?: {
-    readonly [x: string]: string | ResourceOutput<string>;
-  };
-}
+
+export type AWSStageProps = typeof AWSStagePropsSchema.Type;
+
 export const AWSStageResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
   service: "apigateway",
@@ -361,6 +224,7 @@ export const AWSStageResourceSchema = ResourceSchemaAnnotationSchema.make({
   },
   primaryIdentifier: ["/properties/RestApiId", "/properties/StageName"],
 });
+
 export const AWSStagePropsSchema = annotateResourceSchema(
   Schema.Struct({
     AccessLogSetting: Schema.optionalKey(AccessLogSetting),
@@ -468,11 +332,7 @@ export const AWSStagePropsSchema = annotateResourceSchema(
     ),
     Variables: Schema.optionalKey(
       Schema.Record(
-        Schema.String.check(
-          resourcePattern_1.annotate({
-            expected: "a string matching the RegExp [a-zA-Z0-9]+",
-          }),
-        ),
+        Schema.String.check(resourcePattern_1),
         Schema.Union([
           Schema.String,
           ResourceOutputSchema(Schema.String).annotate({
@@ -487,32 +347,16 @@ export const AWSStagePropsSchema = annotateResourceSchema(
   }),
   AWSStageResourceSchema,
 );
-export interface AWSStageOutputs {
-  readonly RestApiId: string;
-  readonly StageName?: string;
-}
+
+export type AWSStageOutputs = typeof AWSStageOutputsSchema.Type;
+
 export const AWSStageOutputsSchema = Schema.Struct({
   RestApiId: Schema.String.annotate({ description: "" }),
   StageName: Schema.optionalKey(Schema.String.annotate({ description: "" })),
 });
-export interface AWSStageRequest {
-  readonly AccessLogSetting?: AccessLogSetting_1;
-  readonly CacheClusterEnabled?: boolean;
-  readonly CacheClusterSize?: string;
-  readonly CanarySetting?: CanarySetting_1;
-  readonly ClientCertificateId?: string;
-  readonly DeploymentId?: string;
-  readonly Description?: string;
-  readonly DocumentationVersion?: string;
-  readonly MethodSettings?: ResourceInputItems;
-  readonly RestApiId: string;
-  readonly StageName?: string;
-  readonly Tags?: ResourceInputItems_1;
-  readonly TracingEnabled?: boolean;
-  readonly Variables?: {
-    readonly [x: string]: string;
-  };
-}
+
+export type AWSStageRequest = typeof AWSStageRequestSchema.Type;
+
 export const AWSStageRequestSchema = Schema.Struct({
   AccessLogSetting: Schema.optionalKey(AccessLogSetting_1),
   CacheClusterEnabled: Schema.optionalKey(
@@ -539,11 +383,7 @@ export const AWSStageRequestSchema = Schema.Struct({
   ),
   Variables: Schema.optionalKey(
     Schema.Record(
-      Schema.String.check(
-        resourcePattern_1.annotate({
-          expected: "a string matching the RegExp [a-zA-Z0-9]+",
-        }),
-      ),
+      Schema.String.check(resourcePattern_1),
       Schema.String,
     ).annotate({
       description:
@@ -551,20 +391,16 @@ export const AWSStageRequestSchema = Schema.Struct({
     }),
   ),
 });
-/**
- * The AWSStageRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSStageRelationshipIssues = [];
+
 export const AWSStageResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("apigateway"),
   resource: Schema.Literal("stage"),
 });
+
 /**
- * The AWSStageResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSStageResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSStageResource<Props = AWSStageProps> extends ResourceEntity<{
   readonly provider: "aws";
@@ -586,8 +422,8 @@ export class AWSStageResource<Props = AWSStageProps> extends ResourceEntity<{
     });
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The RestApiId getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get RestApiId(): Required<AWSStageOutputs>["RestApiId"] {
     const value: Required<AWSStageOutputs>["RestApiId"] =
@@ -600,8 +436,8 @@ export class AWSStageResource<Props = AWSStageProps> extends ResourceEntity<{
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The StageName getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get StageName(): Required<AWSStageOutputs>["StageName"] {
     const value: Required<AWSStageOutputs>["StageName"] =
@@ -614,8 +450,11 @@ export class AWSStageResource<Props = AWSStageProps> extends ResourceEntity<{
     return value;
   }
   /**
-   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
-   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
    */
   output<Name extends keyof typeof AWSStageOutputsSchema.fields>(name: Name) {
     return new ResourceOutput(
@@ -625,10 +464,10 @@ export class AWSStageResource<Props = AWSStageProps> extends ResourceEntity<{
     );
   }
 }
+
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSStageDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSStageDeclaration<Props>(
   key: ResourceKey,
@@ -642,10 +481,7 @@ export function createAWSStageDeclaration<Props>(
   );
   return resource;
 }
-/**
- * The AWSStage resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
+
 export const AWSStage = Effect.fn("AWSStage")(function* (input: {
   logicalId: string;
   props: AWSStageProps;

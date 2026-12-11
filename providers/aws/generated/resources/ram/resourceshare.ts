@@ -1,7 +1,5 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
-// Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
@@ -13,10 +11,6 @@ import {
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
-interface ResourceShareConfiguration {
-  readonly ExclusiveAccountAccess?: boolean;
-  readonly RetainSharingOnAccountLeaveOrganization?: boolean;
-}
 const ResourceShareConfiguration = Schema.Struct({
   ExclusiveAccountAccess: Schema.optionalKey(
     Schema.Boolean.annotate({
@@ -33,10 +27,7 @@ const ResourceShareConfiguration = Schema.Struct({
   description: "The configuration for a resource share.",
   identifier: "ResourceShareConfiguration",
 });
-interface Tag {
-  readonly Value: string;
-  readonly Key: string;
-}
+
 const Tag = Schema.Struct({
   Value: Schema.String.annotate({
     description:
@@ -50,16 +41,7 @@ const Tag = Schema.Struct({
   description: "A key-value pair to associate with a resource.",
   identifier: "Tag",
 });
-interface ResourceInputProperties {
-  readonly ResourceShareConfiguration?: ResourceShareConfiguration;
-  readonly PermissionArns?: globalThis.ReadonlyArray<string>;
-  readonly Principals?: globalThis.ReadonlyArray<string>;
-  readonly Sources?: globalThis.ReadonlyArray<string>;
-  readonly Name: string;
-  readonly AllowExternalPrincipals?: boolean;
-  readonly ResourceArns?: globalThis.ReadonlyArray<string>;
-  readonly Tags?: globalThis.ReadonlyArray<Tag>;
-}
+
 const ResourceInputProperties = Schema.Struct({
   ResourceShareConfiguration: Schema.optionalKey(ResourceShareConfiguration),
   PermissionArns: Schema.optionalKey(
@@ -101,12 +83,12 @@ const ResourceInputProperties = Schema.Struct({
         description:
           "Specifies one or more tags to attach to the resource share itself. It doesn't attach the tags to the resources associated with the resource share.",
       })
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
+      .check(Schema.isUnique()),
   ),
 });
-export type AWSResourceShareProps = ResourceInputProperties;
+
+export type AWSResourceShareProps = typeof AWSResourceSharePropsSchema.Type;
+
 export const AWSResourceShareResourceSchema =
   ResourceSchemaAnnotationSchema.make({
     provider: "aws",
@@ -125,21 +107,14 @@ export const AWSResourceShareResourceSchema =
     },
     primaryIdentifier: ["/properties/Arn"],
   });
+
 export const AWSResourceSharePropsSchema = annotateResourceSchema(
   ResourceInputProperties,
   AWSResourceShareResourceSchema,
 );
-export interface AWSResourceShareOutputs {
-  readonly Arn?: string;
-  readonly Status?: "PENDING" | "ACTIVE" | "FAILED" | "DELETING" | "DELETED";
-  readonly CreationTime?: string;
-  readonly LastUpdatedTime?: string;
-  readonly FeatureSet?:
-    | "CREATED_FROM_POLICY"
-    | "PROMOTING_TO_STANDARD"
-    | "STANDARD";
-  readonly OwningAccountId?: string;
-}
+
+export type AWSResourceShareOutputs = typeof AWSResourceShareOutputsSchema.Type;
+
 export const AWSResourceShareOutputsSchema = Schema.Struct({
   Arn: Schema.optionalKey(Schema.String),
   Status: Schema.optionalKey(
@@ -177,22 +152,20 @@ export const AWSResourceShareOutputsSchema = Schema.Struct({
     }),
   ),
 });
-export type AWSResourceShareRequest = ResourceInputProperties;
+
+export type AWSResourceShareRequest = typeof AWSResourceShareRequestSchema.Type;
+
 export const AWSResourceShareRequestSchema = ResourceInputProperties;
-/**
- * The AWSResourceShareRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSResourceShareRelationshipIssues = [];
+
 export const AWSResourceShareResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("ram"),
   resource: Schema.Literal("resourceshare"),
 });
+
 /**
- * The AWSResourceShareResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSResourceShareResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSResourceShareResource<
   Props = AWSResourceShareProps,
@@ -216,8 +189,8 @@ export class AWSResourceShareResource<
     });
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The Arn getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get Arn(): Required<AWSResourceShareOutputs>["Arn"] {
     const value: Required<AWSResourceShareOutputs>["Arn"] =
@@ -230,8 +203,8 @@ export class AWSResourceShareResource<
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The Status getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get Status(): Required<AWSResourceShareOutputs>["Status"] {
     const value: Required<AWSResourceShareOutputs>["Status"] =
@@ -244,8 +217,8 @@ export class AWSResourceShareResource<
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The CreationTime getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get CreationTime(): Required<AWSResourceShareOutputs>["CreationTime"] {
     const value: Required<AWSResourceShareOutputs>["CreationTime"] =
@@ -258,8 +231,8 @@ export class AWSResourceShareResource<
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The LastUpdatedTime getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get LastUpdatedTime(): Required<AWSResourceShareOutputs>["LastUpdatedTime"] {
     const value: Required<AWSResourceShareOutputs>["LastUpdatedTime"] =
@@ -274,8 +247,8 @@ export class AWSResourceShareResource<
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The FeatureSet getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get FeatureSet(): Required<AWSResourceShareOutputs>["FeatureSet"] {
     const value: Required<AWSResourceShareOutputs>["FeatureSet"] =
@@ -288,8 +261,8 @@ export class AWSResourceShareResource<
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The OwningAccountId getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get OwningAccountId(): Required<AWSResourceShareOutputs>["OwningAccountId"] {
     const value: Required<AWSResourceShareOutputs>["OwningAccountId"] =
@@ -304,8 +277,11 @@ export class AWSResourceShareResource<
     return value;
   }
   /**
-   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
-   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
    */
   output<Name extends keyof typeof AWSResourceShareOutputsSchema.fields>(
     name: Name,
@@ -317,10 +293,10 @@ export class AWSResourceShareResource<
     );
   }
 }
+
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSResourceShareDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSResourceShareDeclaration<Props>(
   key: ResourceKey,
@@ -331,10 +307,7 @@ export function createAWSResourceShareDeclaration<Props>(
     new AWSResourceShareResource<Props>(key, props, binding);
   return resource;
 }
-/**
- * The AWSResourceShare resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
+
 export const AWSResourceShare = Effect.fn("AWSResourceShare")(
   function* (input: { logicalId: string; props: AWSResourceShareProps }) {
     const graph = yield* ResourceGraphBuilder;

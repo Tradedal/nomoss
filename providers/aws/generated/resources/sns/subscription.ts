@@ -1,13 +1,10 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
-// Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
-  type ResourceInputJson,
   ResourceInputJsonSchema,
   type ResourceKey,
   ResourceOutput,
@@ -15,73 +12,9 @@ import {
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
-export interface AWSSubscriptionProps {
-  readonly ReplayPolicy?:
-    | {
-        readonly [x: string]: ResourceInputJson;
-      }
-    | string;
-  readonly RawMessageDelivery?: boolean;
-  readonly Endpoint?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "sqs";
-        readonly resource: "queue";
-      }>
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "lambda";
-        readonly resource: "function";
-      }>
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "kinesisfirehose";
-        readonly resource: "deliverystream";
-      }>
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "lambda";
-        readonly resource: "alias";
-      }>
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "lambda";
-        readonly resource: "version";
-      }>
-    | string;
-  readonly FilterPolicy?:
-    | {
-        readonly [x: string]: ResourceInputJson;
-      }
-    | string;
-  readonly TopicArn:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "sns";
-        readonly resource: "topic";
-      }>
-    | string;
-  readonly RedrivePolicy?:
-    | {
-        readonly [x: string]: ResourceInputJson;
-      }
-    | string;
-  readonly DeliveryPolicy?:
-    | {
-        readonly [x: string]: ResourceInputJson;
-      }
-    | string;
-  readonly Region?: string;
-  readonly SubscriptionRoleArn?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "iam";
-        readonly resource: "role";
-      }>
-    | string;
-  readonly FilterPolicyScope?: string;
-  readonly Protocol: string;
-}
+
+export type AWSSubscriptionProps = typeof AWSSubscriptionPropsSchema.Type;
+
 export const AWSSubscriptionResourceSchema =
   ResourceSchemaAnnotationSchema.make({
     provider: "aws",
@@ -95,6 +28,7 @@ export const AWSSubscriptionResourceSchema =
     },
     primaryIdentifier: ["/properties/Arn"],
   });
+
 export const AWSSubscriptionPropsSchema = annotateResourceSchema(
   Schema.Struct({
     ReplayPolicy: Schema.optionalKey(
@@ -296,43 +230,17 @@ export const AWSSubscriptionPropsSchema = annotateResourceSchema(
   }),
   AWSSubscriptionResourceSchema,
 );
-export interface AWSSubscriptionOutputs {
-  readonly Arn?: string;
-}
+
+export type AWSSubscriptionOutputs = typeof AWSSubscriptionOutputsSchema.Type;
+
 export const AWSSubscriptionOutputsSchema = Schema.Struct({
   Arn: Schema.optionalKey(
     Schema.String.annotate({ description: "Arn of the subscription" }),
   ),
 });
-export interface AWSSubscriptionRequest {
-  readonly ReplayPolicy?:
-    | {
-        readonly [x: string]: Schema.Json;
-      }
-    | string;
-  readonly RawMessageDelivery?: boolean;
-  readonly Endpoint?: string;
-  readonly FilterPolicy?:
-    | {
-        readonly [x: string]: Schema.Json;
-      }
-    | string;
-  readonly TopicArn: string;
-  readonly RedrivePolicy?:
-    | {
-        readonly [x: string]: Schema.Json;
-      }
-    | string;
-  readonly DeliveryPolicy?:
-    | {
-        readonly [x: string]: Schema.Json;
-      }
-    | string;
-  readonly Region?: string;
-  readonly SubscriptionRoleArn?: string;
-  readonly FilterPolicyScope?: string;
-  readonly Protocol: string;
-}
+
+export type AWSSubscriptionRequest = typeof AWSSubscriptionRequestSchema.Type;
+
 export const AWSSubscriptionRequestSchema = Schema.Struct({
   ReplayPolicy: Schema.optionalKey(
     Schema.Union([
@@ -419,20 +327,16 @@ export const AWSSubscriptionRequestSchema = Schema.Struct({
     description: "The subscription's protocol.",
   }),
 });
-/**
- * The AWSSubscriptionRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSSubscriptionRelationshipIssues = [];
+
 export const AWSSubscriptionResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("sns"),
   resource: Schema.Literal("subscription"),
 });
+
 /**
- * The AWSSubscriptionResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSSubscriptionResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSSubscriptionResource<
   Props = AWSSubscriptionProps,
@@ -456,8 +360,8 @@ export class AWSSubscriptionResource<
     });
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The Arn getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get Arn(): Required<AWSSubscriptionOutputs>["Arn"] {
     const value: Required<AWSSubscriptionOutputs>["Arn"] =
@@ -470,8 +374,11 @@ export class AWSSubscriptionResource<
     return value;
   }
   /**
-   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
-   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
    */
   output<Name extends keyof typeof AWSSubscriptionOutputsSchema.fields>(
     name: Name,
@@ -483,10 +390,10 @@ export class AWSSubscriptionResource<
     );
   }
 }
+
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSSubscriptionDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSSubscriptionDeclaration<Props>(
   key: ResourceKey,
@@ -497,10 +404,7 @@ export function createAWSSubscriptionDeclaration<Props>(
     new AWSSubscriptionResource<Props>(key, props, binding);
   return resource;
 }
-/**
- * The AWSSubscription resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
+
 export const AWSSubscription = Effect.fn("AWSSubscription")(function* (input: {
   logicalId: string;
   props: AWSSubscriptionProps;

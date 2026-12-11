@@ -1,7 +1,6 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
-// Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// biome-ignore-all lint/complexity/useRegexLiterals: Registry patterns can contain control characters that Biome rejects in regex literals.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
@@ -16,100 +15,44 @@ import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBindin
 const resourcePattern_1 = Schema.isPattern(
   new globalThis.RegExp("[0-9A-Fa-f]{40}", "u"),
 );
-interface Tag {
-  readonly Value: string;
-  readonly Key: string;
-}
+
 const Tag = Schema.Struct({
   Value: Schema.String.annotate({
     description:
       "The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.",
-  })
-    .check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-    .check(
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
-    ),
+  }).check(Schema.isMinLength(1), Schema.isMaxCodePoints(256)),
   Key: Schema.String.annotate({
     description:
       "The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.",
-  })
-    .check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-    .check(
-      Schema.isMaxCodePoints(128).annotate({
-        expected: "a string with at most 128 code points",
-      }),
-    ),
+  }).check(Schema.isMinLength(1), Schema.isMaxCodePoints(128)),
 }).annotate({
   description: "A key-value pair to associate with a resource.",
   identifier: "Tag",
 });
-interface ResourceInputProperties {
-  readonly ClientIdList?: globalThis.ReadonlyArray<string>;
-  readonly Url?: string;
-  readonly ThumbprintList?: globalThis.ReadonlyArray<string>;
-  readonly Tags?: globalThis.ReadonlyArray<Tag>;
-}
+
 const ResourceInputProperties = Schema.Struct({
   ClientIdList: Schema.optionalKey(
     Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(255).annotate({
-          expected: "a string with at most 255 code points",
-        }),
-      ),
+      Schema.String.check(Schema.isMinLength(1), Schema.isMaxCodePoints(255)),
     ),
   ),
   Url: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(255).annotate({
-        expected: "a string with at most 255 code points",
-      }),
-    ),
+    Schema.String.check(Schema.isMinLength(1), Schema.isMaxCodePoints(255)),
   ),
   ThumbprintList: Schema.optionalKey(
     Schema.Array(
       Schema.String.check(
-        Schema.isMinCodePoints(40).annotate({
-          expected: "a string with at least 40 code points",
-        }),
-      )
-        .check(
-          Schema.isMaxCodePoints(40).annotate({
-            expected: "a string with at most 40 code points",
-          }),
-        )
-        .check(
-          resourcePattern_1.annotate({
-            expected: "a string matching the RegExp [0-9A-Fa-f]{40}",
-          }),
-        ),
-    ).check(
-      Schema.isMaxLength(5).annotate({
-        expected: "a value with a length of at most 5",
-      }),
-    ),
+        Schema.isMinCodePoints(40),
+        Schema.isMaxCodePoints(40),
+        resourcePattern_1,
+      ),
+    ).check(Schema.isMaxLength(5)),
   ),
   Tags: Schema.optionalKey(Schema.Array(Tag)),
 });
-export type AWSOIDCProviderProps = ResourceInputProperties;
+
+export type AWSOIDCProviderProps = typeof AWSOIDCProviderPropsSchema.Type;
+
 export const AWSOIDCProviderResourceSchema =
   ResourceSchemaAnnotationSchema.make({
     provider: "aws",
@@ -123,46 +66,35 @@ export const AWSOIDCProviderResourceSchema =
     },
     primaryIdentifier: ["/properties/Arn"],
   });
+
 export const AWSOIDCProviderPropsSchema = annotateResourceSchema(
   ResourceInputProperties,
   AWSOIDCProviderResourceSchema,
 );
-export interface AWSOIDCProviderOutputs {
-  readonly Arn?: string;
-}
+
+export type AWSOIDCProviderOutputs = typeof AWSOIDCProviderOutputsSchema.Type;
+
 export const AWSOIDCProviderOutputsSchema = Schema.Struct({
   Arn: Schema.optionalKey(
     Schema.String.annotate({
       description: "Amazon Resource Name (ARN) of the OIDC provider",
-    })
-      .check(
-        Schema.isMinCodePoints(20).annotate({
-          expected: "a string with at least 20 code points",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(2048).annotate({
-          expected: "a string with at most 2048 code points",
-        }),
-      ),
+    }).check(Schema.isMinCodePoints(20), Schema.isMaxCodePoints(2048)),
   ),
 });
-export type AWSOIDCProviderRequest = ResourceInputProperties;
+
+export type AWSOIDCProviderRequest = typeof AWSOIDCProviderRequestSchema.Type;
+
 export const AWSOIDCProviderRequestSchema = ResourceInputProperties;
-/**
- * The AWSOIDCProviderRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSOIDCProviderRelationshipIssues = [];
+
 export const AWSOIDCProviderResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("iam"),
   resource: Schema.Literal("oidcprovider"),
 });
+
 /**
- * The AWSOIDCProviderResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSOIDCProviderResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSOIDCProviderResource<
   Props = AWSOIDCProviderProps,
@@ -186,8 +118,8 @@ export class AWSOIDCProviderResource<
     });
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The Arn getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get Arn(): Required<AWSOIDCProviderOutputs>["Arn"] {
     const value: Required<AWSOIDCProviderOutputs>["Arn"] =
@@ -200,8 +132,11 @@ export class AWSOIDCProviderResource<
     return value;
   }
   /**
-   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
-   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
    */
   output<Name extends keyof typeof AWSOIDCProviderOutputsSchema.fields>(
     name: Name,
@@ -213,10 +148,10 @@ export class AWSOIDCProviderResource<
     );
   }
 }
+
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSOIDCProviderDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSOIDCProviderDeclaration<Props>(
   key: ResourceKey,
@@ -227,10 +162,7 @@ export function createAWSOIDCProviderDeclaration<Props>(
     new AWSOIDCProviderResource<Props>(key, props, binding);
   return resource;
 }
-/**
- * The AWSOIDCProvider resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
+
 export const AWSOIDCProvider = Effect.fn("AWSOIDCProvider")(function* (input: {
   logicalId: string;
   props: AWSOIDCProviderProps;

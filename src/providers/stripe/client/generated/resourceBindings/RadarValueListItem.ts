@@ -114,8 +114,8 @@ export const StripeRadarValueListItemResourceTypeSchema = Schema.Struct({
 });
 
 /**
- * The StripeRadarValueListItemResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The StripeRadarValueListItemResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class StripeRadarValueListItemResource<
   Props = StripeRadarValueListItemPropsEntity,
@@ -140,8 +140,8 @@ export class StripeRadarValueListItemResource<
   }
 
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The RadarValueListItemId getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get RadarValueListItemId(): Required<StripeRadarValueListItemOutputs>["RadarValueListItemId"] {
     const value: Required<StripeRadarValueListItemOutputs>["RadarValueListItemId"] =
@@ -156,9 +156,8 @@ export class StripeRadarValueListItemResource<
 }
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createStripeRadarValueListItemDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createStripeRadarValueListItemDeclaration<Props>(
   key: ResourceKey,

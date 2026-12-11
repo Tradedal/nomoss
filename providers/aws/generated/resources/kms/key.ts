@@ -1,13 +1,10 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
-// Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
-  type ResourceInputJson,
   ResourceInputJsonSchema,
   type ResourceKey,
   ResourceOutput,
@@ -15,11 +12,6 @@ import {
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
-type ResourceInputAlternatives =
-  | "ENCRYPT_DECRYPT"
-  | "SIGN_VERIFY"
-  | "GENERATE_VERIFY_MAC"
-  | "KEY_AGREEMENT";
 const ResourceInputAlternatives = Schema.Literals([
   "ENCRYPT_DECRYPT",
   "SIGN_VERIFY",
@@ -29,7 +21,7 @@ const ResourceInputAlternatives = Schema.Literals([
   description:
     "Determines the [cryptographic operations](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#cryptographic-operations) for which you can use the KMS key. The default value is ``ENCRYPT_DECRYPT``. This property is required for asymmetric KMS keys and HMAC KMS keys. You can't change the ``KeyUsage`` value after the KMS key is created.\n  If you change the value of the ``KeyUsage`` property on an existing KMS key, the update request fails, regardless of the value of the [UpdateReplacePolicy attribute](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-attribute-updatereplacepolicy.html). This prevents you from accidentally deleting a KMS key by changing an immutable property value.\n  Select only one valid value.\n  +  For symmetric encryption KMS keys, omit the parameter or specify ``ENCRYPT_DECRYPT``.\n  +  For HMAC KMS keys (symmetric), specify ``GENERATE_VERIFY_MAC``.\n  +  For asymmetric KMS keys with RSA key pairs, specify ``ENCRYPT_DECRYPT`` or ``SIGN_VERIFY``.\n  +  For asymmetric KMS keys with NIST-recommended elliptic curve key pairs, specify ``SIGN_VERIFY`` or ``KEY_AGREEMENT``.\n  +  For asymmetric KMS keys with ``ECC_SECG_P256K1`` key pairs, specify ``SIGN_VERIFY``.\n  +  For asymmetric KMS keys with ML-DSA key pairs, specify ``SIGN_VERIFY``.\n  +  For asymmetric KMS keys with SM2 key pairs (China Regions only), specify ``ENCRYPT_DECRYPT``, ``SIGN_VERIFY``, or ``KEY_AGREEMENT``.",
 });
-type ResourceInputAlternatives_1 = "AWS_KMS" | "EXTERNAL";
+
 const ResourceInputAlternatives_1 = Schema.Literals([
   "AWS_KMS",
   "EXTERNAL",
@@ -37,24 +29,7 @@ const ResourceInputAlternatives_1 = Schema.Literals([
   description:
     "The source of the key material for the KMS key. You cannot change the origin after you create the KMS key. The default is ``AWS_KMS``, which means that KMS creates the key material.\n To [create a KMS key with no key material](https://docs.aws.amazon.com/kms/latest/developerguide/importing-keys-create-cmk.html) (for imported key material), set this value to ``EXTERNAL``. For more information about importing key material into KMS, see [Importing Key Material](https://docs.aws.amazon.com/kms/latest/developerguide/importing-keys.html) in the *Developer Guide*.\n You can ignore ``ENABLED`` when Origin is ``EXTERNAL``. When a KMS key with Origin ``EXTERNAL`` is created, the key state is ``PENDING_IMPORT`` and ``ENABLED`` is ``false``. After you import the key material, ``ENABLED`` updated to ``true``. The KMS key can then be used for Cryptographic Operations. \n   +  CFN doesn't support creating an ``Origin`` parameter of the ``AWS_CLOUDHSM`` or ``EXTERNAL_KEY_STORE`` values.\n  +  ``EXTERNAL`` is not supported for ML-DSA keys.",
 });
-type ResourceInputAlternatives_2 =
-  | "SYMMETRIC_DEFAULT"
-  | "RSA_2048"
-  | "RSA_3072"
-  | "RSA_4096"
-  | "ECC_NIST_P256"
-  | "ECC_NIST_P384"
-  | "ECC_NIST_P521"
-  | "ECC_SECG_P256K1"
-  | "HMAC_224"
-  | "HMAC_256"
-  | "HMAC_384"
-  | "HMAC_512"
-  | "SM2"
-  | "ML_DSA_44"
-  | "ML_DSA_65"
-  | "ML_DSA_87"
-  | "ECC_NIST_EDWARDS25519";
+
 const ResourceInputAlternatives_2 = Schema.Literals([
   "SYMMETRIC_DEFAULT",
   "RSA_2048",
@@ -77,71 +52,31 @@ const ResourceInputAlternatives_2 = Schema.Literals([
   description:
     "Specifies the type of KMS key to create. The default value, ``SYMMETRIC_DEFAULT``, creates a KMS key with a 256-bit symmetric key for encryption and decryption. In China Regions, ``SYMMETRIC_DEFAULT`` creates a 128-bit symmetric key that uses SM4 encryption. You can't change the ``KeySpec`` value after the KMS key is created. For help choosing a key spec for your KMS key, see [Choosing a KMS key type](https://docs.aws.amazon.com/kms/latest/developerguide/symm-asymm-choose.html) in the *Developer Guide*.\n The ``KeySpec`` property determines the type of key material in the KMS key and the algorithms that the KMS key supports. To further restrict the algorithms that can be used with the KMS key, use a condition key in its key policy or IAM policy. For more information, see [condition keys](https://docs.aws.amazon.com/kms/latest/developerguide/policy-conditions.html#conditions-kms) in the *Developer Guide*.\n  If you change the value of the ``KeySpec`` property on an existing KMS key, the update request fails, regardless of the value of the [UpdateReplacePolicy attribute](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-attribute-updatereplacepolicy.html). This prevents you from accidentally deleting a KMS key by changing an immutable property value.\n   [services that are integrated with](https://docs.aws.amazon.com/kms/features/#AWS_Service_Integration) use symmetric encryption KMS keys to protect your data. These services do not support encryption with asymmetric KMS keys. For help determining whether a KMS key is asymmetric, see [Identifying asymmetric KMS keys](https://docs.aws.amazon.com/kms/latest/developerguide/find-symm-asymm.html) in the *Developer Guide*.\n  KMS supports the following key specs for KMS keys:\n  +  Symmetric encryption key (default)\n  +  ``SYMMETRIC_DEFAULT`` (AES-256-GCM)\n  \n  +  HMAC keys (symmetric)\n  +   ``HMAC_224`` \n  +   ``HMAC_256`` \n  +   ``HMAC_384`` \n  +   ``HMAC_512`` \n  \n  +  Asymmetric RSA key pairs (encryption and decryption *or* signing and verification)\n  +   ``RSA_2048`` \n  +   ``RSA_3072`` \n  +   ``RSA_4096`` \n  \n  +  Asymmetric NIST-recommended elliptic curve key pairs (signing and verification *or* deriving shared secrets)\n  +  ``ECC_NIST_P256`` (secp256r1)\n  +  ``ECC_NIST_P384`` (secp384r1)\n  +  ``ECC_NIST_P521`` (secp521r1)\n  +  ``ECC_NIST_EDWARDS25519`` (ed25519) - signing and verification only\n  +  *Note:* For ECC_NIST_EDWARDS25519 KMS keys, the ED25519_SHA_512 signing algorithm requires [MessageType:RAW](https://docs.aws.amazon.com/kms/latest/APIReference/API_Sign.html#KMS-Sign-request-MessageType), while ED25519_PH_SHA_512 requires [MessageType:DIGEST](https://docs.aws.amazon.com/kms/latest/APIReference/API_Sign.html#KMS-Sign-request-MessageType). These message types cannot be used interchangeably.\n  \n  \n  +  Other asymmetric elliptic curve key pairs (signing and verification)\n  +  ``ECC_SECG_P256K1`` (secp256k1), commonly used for cryptocurrencies.\n  \n  +  Asymmetric ML-DSA key pairs (signing and verification)\n  +   ``ML_DSA_44`` \n  +   ``ML_DSA_65`` \n  +   ``ML_DSA_87`` \n  \n  +  SM2 key pairs (encryption and decryption *or* signing and verification *or* deriving shared secrets)\n  +  ``SM2`` (China Regions only)",
 });
-interface Tag {
-  readonly Key: string;
-  readonly Value: string;
-}
+
 const Tag = Schema.Struct({
   Key: Schema.String.annotate({
     description:
       "The key name of the tag. You can specify a value that's 1 to 128 Unicode characters in length and can't be prefixed with ``aws:``. digits, whitespace, ``_``, ``.``, ``:``, ``/``, ``=``, ``+``, ``@``, ``-``, and ``\"``.\n For more information, see [Tag](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-resource-tags.html).",
-  })
-    .check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-    .check(
-      Schema.isMaxCodePoints(128).annotate({
-        expected: "a string with at most 128 code points",
-      }),
-    ),
+  }).check(Schema.isMinLength(1), Schema.isMaxCodePoints(128)),
   Value: Schema.String.annotate({
     description:
       "The value for the tag. You can specify a value that's 1 to 256 characters in length. You can use any of the following characters: the set of Unicode letters, digits, whitespace, ``_``, ``.``, ``/``, ``=``, ``+``, and ``-``.\n For more information, see [Tag](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-resource-tags.html).",
-  })
-    .check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    )
-    .check(
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
-    ),
+  }).check(Schema.isMaxCodePoints(256)),
 }).annotate({
   description:
     "A key-value pair. A tag consists of a tag key and a tag value. Tag keys and tag values are both required, but tag values can be empty (null) strings.\n  Do not include confidential or sensitive information in this field. This field may be displayed in plaintext in CloudTrail logs and other output.\n  For information about the rules that apply to tag keys and tag values, see [User-Defined Tag Restrictions](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/allocation-tag-restrictions.html) in the *Billing and Cost Management User Guide*.",
   identifier: "Tag",
 });
-type ResourceInputItems = globalThis.ReadonlyArray<Tag>;
+
 const ResourceInputItems = Schema.Array(Tag)
   .annotate({
     description:
       "Assigns one or more tags to the replica key.\n  Tagging or untagging a KMS key can allow or deny permission to the KMS key. For details, see [ABAC for](https://docs.aws.amazon.com/kms/latest/developerguide/abac.html) in the *Developer Guide*.\n  For information about tags in KMS, see [Tagging keys](https://docs.aws.amazon.com/kms/latest/developerguide/tagging-keys.html) in the *Developer Guide*. For information about tags in CloudFormation, see [Tag](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-resource-tags.html).",
   })
-  .check(
-    Schema.isUnique().annotate({ expected: "an array with unique items" }),
-  );
-export interface AWSKeyProps {
-  readonly Description?: string;
-  readonly Enabled?: boolean;
-  readonly EnableKeyRotation?: boolean;
-  readonly KeyPolicy?:
-    | {
-        readonly [x: string]: ResourceInputJson;
-      }
-    | string;
-  readonly KeyUsage?: ResourceInputAlternatives;
-  readonly Origin?: ResourceInputAlternatives_1;
-  readonly KeySpec?: ResourceInputAlternatives_2;
-  readonly MultiRegion?: boolean;
-  readonly PendingWindowInDays?: number;
-  readonly Tags?: ResourceInputItems;
-  readonly BypassPolicyLockoutSafetyCheck?: boolean;
-  readonly RotationPeriodInDays?: number;
-}
+  .check(Schema.isUnique());
+
+export type AWSKeyProps = typeof AWSKeyPropsSchema.Type;
+
 export const AWSKeyResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
   service: "kms",
@@ -150,23 +85,14 @@ export const AWSKeyResourceSchema = ResourceSchemaAnnotationSchema.make({
   stateSecretOutputKeys: [],
   primaryIdentifier: ["/properties/KeyId"],
 });
+
 export const AWSKeyPropsSchema = annotateResourceSchema(
   Schema.Struct({
     Description: Schema.optionalKey(
       Schema.String.annotate({
         description:
           "A description of the KMS key. Use a description that helps you to distinguish this KMS key from others in the account, such as its intended use.",
-      })
-        .check(
-          Schema.isMinCodePoints(0).annotate({
-            expected: "a string with at least 0 code points",
-          }),
-        )
-        .check(
-          Schema.isMaxCodePoints(8192).annotate({
-            expected: "a string with at most 8192 code points",
-          }),
-        ),
+      }).check(Schema.isMaxCodePoints(8192)),
     ),
     Enabled: Schema.optionalKey(
       Schema.Boolean.annotate({
@@ -202,18 +128,11 @@ export const AWSKeyPropsSchema = annotateResourceSchema(
       Schema.Number.annotate({
         description:
           "Specifies the number of days in the waiting period before KMS deletes a KMS key that has been removed from a CloudFormation stack. Enter a value between 7 and 30 days. The default value is 30 days.\n When you remove a KMS key from a CloudFormation stack, KMS schedules the KMS key for deletion and starts the mandatory waiting period. The ``PendingWindowInDays`` property determines the length of waiting period. During the waiting period, the key state of KMS key is ``Pending Deletion`` or ``Pending Replica Deletion``, which prevents the KMS key from being used in cryptographic operations. When the waiting period expires, KMS permanently deletes the KMS key.\n KMS will not delete a [multi-Region primary key](https://docs.aws.amazon.com/kms/latest/developerguide/multi-region-keys-overview.html) that has replica keys. If you remove a multi-Region primary key from a CloudFormation stack, its key state changes to ``PendingReplicaDeletion`` so it cannot be replicated or used in cryptographic operations. This state can persist indefinitely. When the last of its replica keys is deleted, the key state of the primary key changes to ``PendingDeletion`` and the waiting period specified by ``PendingWindowInDays`` begins. When this waiting period expires, KMS deletes the primary key. For details, see [Deleting multi-Region keys](https://docs.aws.amazon.com/kms/latest/developerguide/multi-region-keys-delete.html) in the *Developer Guide*.\n You cannot use a CloudFormation template to cancel deletion of the KMS key after you remove it from the stack, regardless of the waiting period. If you specify a KMS key in your template, even one with the same name, CloudFormation creates a new KMS key. To cancel deletion of a KMS key, use the KMS console or the [CancelKeyDeletion](https://docs.aws.amazon.com/kms/latest/APIReference/API_CancelKeyDeletion.html) operation.\n For information about the ``Pending Deletion`` and ``Pending Replica Deletion`` key states, see [Key state: Effect on your KMS key](https://docs.aws.amazon.com/kms/latest/developerguide/key-state.html) in the *Developer Guide*. For more information about deleting KMS keys, see the [ScheduleKeyDeletion](https://docs.aws.amazon.com/kms/latest/APIReference/API_ScheduleKeyDeletion.html) operation in the *API Reference* and [Deleting KMS keys](https://docs.aws.amazon.com/kms/latest/developerguide/deleting-keys.html) in the *Developer Guide*.",
-      })
-        .check(Schema.isInt().annotate({ expected: "an integer" }))
-        .check(
-          Schema.isGreaterThanOrEqualTo(7).annotate({
-            expected: "a value greater than or equal to 7",
-          }),
-        )
-        .check(
-          Schema.isLessThanOrEqualTo(30).annotate({
-            expected: "a value less than or equal to 30",
-          }),
-        ),
+      }).check(
+        Schema.isInt(),
+        Schema.isGreaterThanOrEqualTo(7),
+        Schema.isLessThanOrEqualTo(30),
+      ),
     ),
     Tags: Schema.optionalKey(ResourceInputItems),
     BypassPolicyLockoutSafetyCheck: Schema.optionalKey(
@@ -226,64 +145,31 @@ export const AWSKeyPropsSchema = annotateResourceSchema(
       Schema.Number.annotate({
         description:
           "Specifies a custom period of time between each rotation date. If no value is specified, the default value is 365 days.\n The rotation period defines the number of days after you enable automatic key rotation that KMS will rotate your key material, and the number of days between each automatic rotation thereafter.\n You can use the [kms:RotationPeriodInDays](https://docs.aws.amazon.com/kms/latest/developerguide/conditions-kms.html#conditions-kms-rotation-period-in-days) condition key to further constrain the values that principals can specify in the ``RotationPeriodInDays`` parameter.\n For more information about rotating KMS keys and automatic rotation, see [Rotating keys](https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html) in the *Developer Guide*.",
-      })
-        .check(Schema.isInt().annotate({ expected: "an integer" }))
-        .check(
-          Schema.isGreaterThanOrEqualTo(90).annotate({
-            expected: "a value greater than or equal to 90",
-          }),
-        )
-        .check(
-          Schema.isLessThanOrEqualTo(2560).annotate({
-            expected: "a value less than or equal to 2560",
-          }),
-        ),
+      }).check(
+        Schema.isInt(),
+        Schema.isGreaterThanOrEqualTo(90),
+        Schema.isLessThanOrEqualTo(2560),
+      ),
     ),
   }),
   AWSKeyResourceSchema,
 );
-export interface AWSKeyOutputs {
-  readonly Arn?: string;
-  readonly KeyId?: string;
-}
+
+export type AWSKeyOutputs = typeof AWSKeyOutputsSchema.Type;
+
 export const AWSKeyOutputsSchema = Schema.Struct({
   Arn: Schema.optionalKey(Schema.String.annotate({ description: "" })),
   KeyId: Schema.optionalKey(Schema.String.annotate({ description: "" })),
 });
-export interface AWSKeyRequest {
-  readonly Description?: string;
-  readonly Enabled?: boolean;
-  readonly EnableKeyRotation?: boolean;
-  readonly KeyPolicy?:
-    | {
-        readonly [x: string]: Schema.Json;
-      }
-    | string;
-  readonly KeyUsage?: ResourceInputAlternatives;
-  readonly Origin?: ResourceInputAlternatives_1;
-  readonly KeySpec?: ResourceInputAlternatives_2;
-  readonly MultiRegion?: boolean;
-  readonly PendingWindowInDays?: number;
-  readonly Tags?: ResourceInputItems;
-  readonly BypassPolicyLockoutSafetyCheck?: boolean;
-  readonly RotationPeriodInDays?: number;
-}
+
+export type AWSKeyRequest = typeof AWSKeyRequestSchema.Type;
+
 export const AWSKeyRequestSchema = Schema.Struct({
   Description: Schema.optionalKey(
     Schema.String.annotate({
       description:
         "A description of the KMS key. Use a description that helps you to distinguish this KMS key from others in the account, such as its intended use.",
-    })
-      .check(
-        Schema.isMinCodePoints(0).annotate({
-          expected: "a string with at least 0 code points",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(8192).annotate({
-          expected: "a string with at most 8192 code points",
-        }),
-      ),
+    }).check(Schema.isMaxCodePoints(8192)),
   ),
   Enabled: Schema.optionalKey(
     Schema.Boolean.annotate({
@@ -322,18 +208,11 @@ export const AWSKeyRequestSchema = Schema.Struct({
     Schema.Number.annotate({
       description:
         "Specifies the number of days in the waiting period before KMS deletes a KMS key that has been removed from a CloudFormation stack. Enter a value between 7 and 30 days. The default value is 30 days.\n When you remove a KMS key from a CloudFormation stack, KMS schedules the KMS key for deletion and starts the mandatory waiting period. The ``PendingWindowInDays`` property determines the length of waiting period. During the waiting period, the key state of KMS key is ``Pending Deletion`` or ``Pending Replica Deletion``, which prevents the KMS key from being used in cryptographic operations. When the waiting period expires, KMS permanently deletes the KMS key.\n KMS will not delete a [multi-Region primary key](https://docs.aws.amazon.com/kms/latest/developerguide/multi-region-keys-overview.html) that has replica keys. If you remove a multi-Region primary key from a CloudFormation stack, its key state changes to ``PendingReplicaDeletion`` so it cannot be replicated or used in cryptographic operations. This state can persist indefinitely. When the last of its replica keys is deleted, the key state of the primary key changes to ``PendingDeletion`` and the waiting period specified by ``PendingWindowInDays`` begins. When this waiting period expires, KMS deletes the primary key. For details, see [Deleting multi-Region keys](https://docs.aws.amazon.com/kms/latest/developerguide/multi-region-keys-delete.html) in the *Developer Guide*.\n You cannot use a CloudFormation template to cancel deletion of the KMS key after you remove it from the stack, regardless of the waiting period. If you specify a KMS key in your template, even one with the same name, CloudFormation creates a new KMS key. To cancel deletion of a KMS key, use the KMS console or the [CancelKeyDeletion](https://docs.aws.amazon.com/kms/latest/APIReference/API_CancelKeyDeletion.html) operation.\n For information about the ``Pending Deletion`` and ``Pending Replica Deletion`` key states, see [Key state: Effect on your KMS key](https://docs.aws.amazon.com/kms/latest/developerguide/key-state.html) in the *Developer Guide*. For more information about deleting KMS keys, see the [ScheduleKeyDeletion](https://docs.aws.amazon.com/kms/latest/APIReference/API_ScheduleKeyDeletion.html) operation in the *API Reference* and [Deleting KMS keys](https://docs.aws.amazon.com/kms/latest/developerguide/deleting-keys.html) in the *Developer Guide*.",
-    })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(7).annotate({
-          expected: "a value greater than or equal to 7",
-        }),
-      )
-      .check(
-        Schema.isLessThanOrEqualTo(30).annotate({
-          expected: "a value less than or equal to 30",
-        }),
-      ),
+    }).check(
+      Schema.isInt(),
+      Schema.isGreaterThanOrEqualTo(7),
+      Schema.isLessThanOrEqualTo(30),
+    ),
   ),
   Tags: Schema.optionalKey(ResourceInputItems),
   BypassPolicyLockoutSafetyCheck: Schema.optionalKey(
@@ -346,34 +225,23 @@ export const AWSKeyRequestSchema = Schema.Struct({
     Schema.Number.annotate({
       description:
         "Specifies a custom period of time between each rotation date. If no value is specified, the default value is 365 days.\n The rotation period defines the number of days after you enable automatic key rotation that KMS will rotate your key material, and the number of days between each automatic rotation thereafter.\n You can use the [kms:RotationPeriodInDays](https://docs.aws.amazon.com/kms/latest/developerguide/conditions-kms.html#conditions-kms-rotation-period-in-days) condition key to further constrain the values that principals can specify in the ``RotationPeriodInDays`` parameter.\n For more information about rotating KMS keys and automatic rotation, see [Rotating keys](https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html) in the *Developer Guide*.",
-    })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(90).annotate({
-          expected: "a value greater than or equal to 90",
-        }),
-      )
-      .check(
-        Schema.isLessThanOrEqualTo(2560).annotate({
-          expected: "a value less than or equal to 2560",
-        }),
-      ),
+    }).check(
+      Schema.isInt(),
+      Schema.isGreaterThanOrEqualTo(90),
+      Schema.isLessThanOrEqualTo(2560),
+    ),
   ),
 });
-/**
- * The AWSKeyRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSKeyRelationshipIssues = [];
+
 export const AWSKeyResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("kms"),
   resource: Schema.Literal("key"),
 });
+
 /**
- * The AWSKeyResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSKeyResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSKeyResource<Props = AWSKeyProps> extends ResourceEntity<{
   readonly provider: "aws";
@@ -395,8 +263,8 @@ export class AWSKeyResource<Props = AWSKeyProps> extends ResourceEntity<{
     });
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The Arn getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get Arn(): Required<AWSKeyOutputs>["Arn"] {
     const value: Required<AWSKeyOutputs>["Arn"] = ResourceOutputBinding.value(
@@ -408,8 +276,8 @@ export class AWSKeyResource<Props = AWSKeyProps> extends ResourceEntity<{
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The KeyId getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get KeyId(): Required<AWSKeyOutputs>["KeyId"] {
     const value: Required<AWSKeyOutputs>["KeyId"] = ResourceOutputBinding.value(
@@ -421,8 +289,11 @@ export class AWSKeyResource<Props = AWSKeyProps> extends ResourceEntity<{
     return value;
   }
   /**
-   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
-   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
    */
   output<Name extends keyof typeof AWSKeyOutputsSchema.fields>(name: Name) {
     return new ResourceOutput(
@@ -432,10 +303,10 @@ export class AWSKeyResource<Props = AWSKeyProps> extends ResourceEntity<{
     );
   }
 }
+
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSKeyDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSKeyDeclaration<Props>(
   key: ResourceKey,
@@ -449,10 +320,7 @@ export function createAWSKeyDeclaration<Props>(
   );
   return resource;
 }
-/**
- * The AWSKey resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
+
 export const AWSKey = Effect.fn("AWSKey")(function* (input: {
   logicalId: string;
   props: AWSKeyProps;

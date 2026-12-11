@@ -1,7 +1,6 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
-// Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// biome-ignore-all lint/complexity/useRegexLiterals: Registry patterns can contain control characters that Biome rejects in regex literals.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
@@ -18,21 +17,11 @@ import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBindin
 const resourcePattern_1 = Schema.isPattern(
   new globalThis.RegExp("[a-zA-Z0-9]+", "u"),
 );
-interface CanarySetting {
-  readonly StageVariableOverrides?: {
-    readonly [x: string]: string | ResourceOutput<string>;
-  };
-  readonly PercentTraffic?: number;
-  readonly UseStageCache?: boolean;
-}
+
 const CanarySetting = Schema.Struct({
   StageVariableOverrides: Schema.optionalKey(
     Schema.Record(
-      Schema.String.check(
-        resourcePattern_1.annotate({
-          expected: "a string matching the RegExp [a-zA-Z0-9]+",
-        }),
-      ),
+      Schema.String.check(resourcePattern_1),
       Schema.Union([
         Schema.String,
         ResourceOutputSchema(Schema.String).annotate({
@@ -42,9 +31,7 @@ const CanarySetting = Schema.Struct({
     ).annotate({ description: "" }),
   ),
   PercentTraffic: Schema.optionalKey(
-    Schema.Number.annotate({ description: "" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
-    ),
+    Schema.Number.annotate({ description: "" }).check(Schema.isFinite()),
   ),
   UseStageCache: Schema.optionalKey(
     Schema.Boolean.annotate({ description: "" }),
@@ -54,23 +41,10 @@ const CanarySetting = Schema.Struct({
     "The ``CanarySetting`` property type specifies settings for the canary deployment in this stage.\n ``CanarySetting`` is a property of the [StageDescription](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-apigateway-deployment-stagedescription.html) property type.",
   identifier: "CanarySetting",
 });
-interface MethodSetting {
-  readonly CacheTtlInSeconds?: number;
-  readonly LoggingLevel?: string;
-  readonly ResourcePath?: string;
-  readonly CacheDataEncrypted?: boolean;
-  readonly DataTraceEnabled?: boolean;
-  readonly ThrottlingBurstLimit?: number;
-  readonly CachingEnabled?: boolean;
-  readonly MetricsEnabled?: boolean;
-  readonly HttpMethod?: string;
-  readonly ThrottlingRateLimit?: number;
-}
+
 const MethodSetting = Schema.Struct({
   CacheTtlInSeconds: Schema.optionalKey(
-    Schema.Number.annotate({ description: "" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-    ),
+    Schema.Number.annotate({ description: "" }).check(Schema.isInt()),
   ),
   LoggingLevel: Schema.optionalKey(Schema.String.annotate({ description: "" })),
   ResourcePath: Schema.optionalKey(
@@ -86,9 +60,7 @@ const MethodSetting = Schema.Struct({
     Schema.Boolean.annotate({ description: "" }),
   ),
   ThrottlingBurstLimit: Schema.optionalKey(
-    Schema.Number.annotate({ description: "" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-    ),
+    Schema.Number.annotate({ description: "" }).check(Schema.isInt()),
   ),
   CachingEnabled: Schema.optionalKey(
     Schema.Boolean.annotate({ description: "" }),
@@ -100,27 +72,20 @@ const MethodSetting = Schema.Struct({
     Schema.String.annotate({ description: "The HTTP method." }),
   ),
   ThrottlingRateLimit: Schema.optionalKey(
-    Schema.Number.annotate({ description: "" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
-    ),
+    Schema.Number.annotate({ description: "" }).check(Schema.isFinite()),
   ),
 }).annotate({
   description:
     "The ``MethodSetting`` property type configures settings for all methods in a stage.\n The ``MethodSettings`` property of the [Amazon API Gateway Deployment StageDescription](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-apigateway-deployment-stagedescription.html) property type contains a list of ``MethodSetting`` property types.",
   identifier: "MethodSetting",
 });
-type ResourceInputItems = globalThis.ReadonlyArray<MethodSetting>;
+
 const ResourceInputItems = Schema.Array(MethodSetting)
   .annotate({
     description: "Configures settings for all of the stage's methods.",
   })
-  .check(
-    Schema.isUnique().annotate({ expected: "an array with unique items" }),
-  );
-interface AccessLogSetting {
-  readonly Format?: string;
-  readonly DestinationArn?: string;
-}
+  .check(Schema.isUnique());
+
 const AccessLogSetting = Schema.Struct({
   Format: Schema.optionalKey(Schema.String.annotate({ description: "" })),
   DestinationArn: Schema.optionalKey(
@@ -131,10 +96,7 @@ const AccessLogSetting = Schema.Struct({
     "The ``AccessLogSetting`` property type specifies settings for logging access in this stage.\n ``AccessLogSetting`` is a property of the [StageDescription](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-apigateway-deployment-stagedescription.html) property type.",
   identifier: "AccessLogSetting",
 });
-interface Tag {
-  readonly Value: string;
-  readonly Key: string;
-}
+
 const Tag = Schema.Struct({
   Value: Schema.String.annotate({
     description: "The value for the specified tag key.",
@@ -148,40 +110,18 @@ const Tag = Schema.Struct({
     "An array of key-value pairs to apply to this resource.\n For more information, see [Tag](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-resource-tags.html).",
   identifier: "Tag",
 });
-type ResourceInputItems_1 = globalThis.ReadonlyArray<Tag>;
+
 const ResourceInputItems_1 = Schema.Array(Tag).annotate({
   description:
     "An array of arbitrary tags (key-value pairs) to associate with the stage.",
 });
-interface StageDescription {
-  readonly CacheTtlInSeconds?: number;
-  readonly Description?: string;
-  readonly LoggingLevel?: string;
-  readonly CanarySetting?: CanarySetting;
-  readonly ThrottlingRateLimit?: number;
-  readonly ClientCertificateId?: string;
-  readonly Variables?: {
-    readonly [x: string]: string | ResourceOutput<string>;
-  };
-  readonly DocumentationVersion?: string;
-  readonly CacheDataEncrypted?: boolean;
-  readonly DataTraceEnabled?: boolean;
-  readonly ThrottlingBurstLimit?: number;
-  readonly CachingEnabled?: boolean;
-  readonly TracingEnabled?: boolean;
-  readonly MethodSettings?: ResourceInputItems;
-  readonly AccessLogSetting?: AccessLogSetting;
-  readonly CacheClusterSize?: string;
-  readonly MetricsEnabled?: boolean;
-  readonly Tags?: ResourceInputItems_1;
-  readonly CacheClusterEnabled?: boolean;
-}
+
 const StageDescription = Schema.Struct({
   CacheTtlInSeconds: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "The time-to-live (TTL) period, in seconds, that specifies how long API Gateway caches responses.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   Description: Schema.optionalKey(
     Schema.String.annotate({
@@ -199,7 +139,7 @@ const StageDescription = Schema.Struct({
     Schema.Number.annotate({
       description:
         "The target request steady-state rate limit. For more information, see [Manage API Request Throttling](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html) in the *API Gateway Developer Guide*.",
-    }).check(Schema.isFinite().annotate({ expected: "a finite number" })),
+    }).check(Schema.isFinite()),
   ),
   ClientCertificateId: Schema.optionalKey(
     Schema.String.annotate({
@@ -209,11 +149,7 @@ const StageDescription = Schema.Struct({
   ),
   Variables: Schema.optionalKey(
     Schema.Record(
-      Schema.String.check(
-        resourcePattern_1.annotate({
-          expected: "a string matching the RegExp [a-zA-Z0-9]+",
-        }),
-      ),
+      Schema.String.check(resourcePattern_1),
       Schema.Union([
         Schema.String,
         ResourceOutputSchema(Schema.String).annotate({
@@ -245,7 +181,7 @@ const StageDescription = Schema.Struct({
     Schema.Number.annotate({
       description:
         "The target request burst rate limit. This allows more requests through for a period of time than the target rate limit. For more information, see [Manage API Request Throttling](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html) in the *API Gateway Developer Guide*.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   CachingEnabled: Schema.optionalKey(
     Schema.Boolean.annotate({
@@ -282,21 +218,11 @@ const StageDescription = Schema.Struct({
     "``StageDescription`` is a property of the [AWS::ApiGateway::Deployment](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-apigateway-deployment.html) resource that configures a deployment stage.",
   identifier: "StageDescription",
 });
-interface DeploymentCanarySettings {
-  readonly StageVariableOverrides?: {
-    readonly [x: string]: string | ResourceOutput<string>;
-  };
-  readonly PercentTraffic?: number;
-  readonly UseStageCache?: boolean;
-}
+
 const DeploymentCanarySettings = Schema.Struct({
   StageVariableOverrides: Schema.optionalKey(
     Schema.Record(
-      Schema.String.check(
-        resourcePattern_1.annotate({
-          expected: "a string matching the RegExp [a-zA-Z0-9]+",
-        }),
-      ),
+      Schema.String.check(resourcePattern_1),
       Schema.Union([
         Schema.String,
         ResourceOutputSchema(Schema.String).annotate({
@@ -306,9 +232,7 @@ const DeploymentCanarySettings = Schema.Struct({
     ).annotate({ description: "" }),
   ),
   PercentTraffic: Schema.optionalKey(
-    Schema.Number.annotate({ description: "" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
-    ),
+    Schema.Number.annotate({ description: "" }).check(Schema.isFinite()),
   ),
   UseStageCache: Schema.optionalKey(
     Schema.Boolean.annotate({ description: "" }),
@@ -318,28 +242,16 @@ const DeploymentCanarySettings = Schema.Struct({
     "The ``DeploymentCanarySettings`` property type specifies settings for the canary deployment.",
   identifier: "DeploymentCanarySettings",
 });
-interface CanarySetting_1 {
-  readonly StageVariableOverrides?: {
-    readonly [x: string]: string;
-  };
-  readonly PercentTraffic?: number;
-  readonly UseStageCache?: boolean;
-}
+
 const CanarySetting_1 = Schema.Struct({
   StageVariableOverrides: Schema.optionalKey(
     Schema.Record(
-      Schema.String.check(
-        resourcePattern_1.annotate({
-          expected: "a string matching the RegExp [a-zA-Z0-9]+",
-        }),
-      ),
+      Schema.String.check(resourcePattern_1),
       Schema.String,
     ).annotate({ description: "" }),
   ),
   PercentTraffic: Schema.optionalKey(
-    Schema.Number.annotate({ description: "" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
-    ),
+    Schema.Number.annotate({ description: "" }).check(Schema.isFinite()),
   ),
   UseStageCache: Schema.optionalKey(
     Schema.Boolean.annotate({ description: "" }),
@@ -349,35 +261,13 @@ const CanarySetting_1 = Schema.Struct({
     "The ``CanarySetting`` property type specifies settings for the canary deployment in this stage.\n ``CanarySetting`` is a property of the [StageDescription](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-apigateway-deployment-stagedescription.html) property type.",
   identifier: "CanarySetting_1",
 });
-interface StageDescription_1 {
-  readonly CacheTtlInSeconds?: number;
-  readonly Description?: string;
-  readonly LoggingLevel?: string;
-  readonly CanarySetting?: CanarySetting_1;
-  readonly ThrottlingRateLimit?: number;
-  readonly ClientCertificateId?: string;
-  readonly Variables?: {
-    readonly [x: string]: string;
-  };
-  readonly DocumentationVersion?: string;
-  readonly CacheDataEncrypted?: boolean;
-  readonly DataTraceEnabled?: boolean;
-  readonly ThrottlingBurstLimit?: number;
-  readonly CachingEnabled?: boolean;
-  readonly TracingEnabled?: boolean;
-  readonly MethodSettings?: ResourceInputItems;
-  readonly AccessLogSetting?: AccessLogSetting;
-  readonly CacheClusterSize?: string;
-  readonly MetricsEnabled?: boolean;
-  readonly Tags?: ResourceInputItems_1;
-  readonly CacheClusterEnabled?: boolean;
-}
+
 const StageDescription_1 = Schema.Struct({
   CacheTtlInSeconds: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "The time-to-live (TTL) period, in seconds, that specifies how long API Gateway caches responses.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   Description: Schema.optionalKey(
     Schema.String.annotate({
@@ -395,7 +285,7 @@ const StageDescription_1 = Schema.Struct({
     Schema.Number.annotate({
       description:
         "The target request steady-state rate limit. For more information, see [Manage API Request Throttling](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html) in the *API Gateway Developer Guide*.",
-    }).check(Schema.isFinite().annotate({ expected: "a finite number" })),
+    }).check(Schema.isFinite()),
   ),
   ClientCertificateId: Schema.optionalKey(
     Schema.String.annotate({
@@ -405,11 +295,7 @@ const StageDescription_1 = Schema.Struct({
   ),
   Variables: Schema.optionalKey(
     Schema.Record(
-      Schema.String.check(
-        resourcePattern_1.annotate({
-          expected: "a string matching the RegExp [a-zA-Z0-9]+",
-        }),
-      ),
+      Schema.String.check(resourcePattern_1),
       Schema.String,
     ).annotate({
       description:
@@ -436,7 +322,7 @@ const StageDescription_1 = Schema.Struct({
     Schema.Number.annotate({
       description:
         "The target request burst rate limit. This allows more requests through for a period of time than the target rate limit. For more information, see [Manage API Request Throttling](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html) in the *API Gateway Developer Guide*.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   CachingEnabled: Schema.optionalKey(
     Schema.Boolean.annotate({
@@ -473,28 +359,16 @@ const StageDescription_1 = Schema.Struct({
     "``StageDescription`` is a property of the [AWS::ApiGateway::Deployment](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-apigateway-deployment.html) resource that configures a deployment stage.",
   identifier: "StageDescription_1",
 });
-interface DeploymentCanarySettings_1 {
-  readonly StageVariableOverrides?: {
-    readonly [x: string]: string;
-  };
-  readonly PercentTraffic?: number;
-  readonly UseStageCache?: boolean;
-}
+
 const DeploymentCanarySettings_1 = Schema.Struct({
   StageVariableOverrides: Schema.optionalKey(
     Schema.Record(
-      Schema.String.check(
-        resourcePattern_1.annotate({
-          expected: "a string matching the RegExp [a-zA-Z0-9]+",
-        }),
-      ),
+      Schema.String.check(resourcePattern_1),
       Schema.String,
     ).annotate({ description: "" }),
   ),
   PercentTraffic: Schema.optionalKey(
-    Schema.Number.annotate({ description: "" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
-    ),
+    Schema.Number.annotate({ description: "" }).check(Schema.isFinite()),
   ),
   UseStageCache: Schema.optionalKey(
     Schema.Boolean.annotate({ description: "" }),
@@ -504,19 +378,9 @@ const DeploymentCanarySettings_1 = Schema.Struct({
     "The ``DeploymentCanarySettings`` property type specifies settings for the canary deployment.",
   identifier: "DeploymentCanarySettings_1",
 });
-export interface AWSDeploymentProps {
-  readonly Description?: string;
-  readonly StageDescription?: StageDescription;
-  readonly StageName?: string;
-  readonly RestApiId:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "apigateway";
-        readonly resource: "restapi";
-      }>
-    | string;
-  readonly DeploymentCanarySettings?: DeploymentCanarySettings;
-}
+
+export type AWSDeploymentProps = typeof AWSDeploymentPropsSchema.Type;
+
 export const AWSDeploymentResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
   service: "apigateway",
@@ -529,6 +393,7 @@ export const AWSDeploymentResourceSchema = ResourceSchemaAnnotationSchema.make({
   },
   primaryIdentifier: ["/properties/DeploymentId", "/properties/RestApiId"],
 });
+
 export const AWSDeploymentPropsSchema = annotateResourceSchema(
   Schema.Struct({
     Description: Schema.optionalKey(
@@ -561,21 +426,16 @@ export const AWSDeploymentPropsSchema = annotateResourceSchema(
   }),
   AWSDeploymentResourceSchema,
 );
-export interface AWSDeploymentOutputs {
-  readonly DeploymentId?: string;
-  readonly RestApiId: string;
-}
+
+export type AWSDeploymentOutputs = typeof AWSDeploymentOutputsSchema.Type;
+
 export const AWSDeploymentOutputsSchema = Schema.Struct({
   DeploymentId: Schema.optionalKey(Schema.String.annotate({ description: "" })),
   RestApiId: Schema.String.annotate({ description: "" }),
 });
-export interface AWSDeploymentRequest {
-  readonly Description?: string;
-  readonly StageDescription?: StageDescription_1;
-  readonly StageName?: string;
-  readonly RestApiId: string;
-  readonly DeploymentCanarySettings?: DeploymentCanarySettings_1;
-}
+
+export type AWSDeploymentRequest = typeof AWSDeploymentRequestSchema.Type;
+
 export const AWSDeploymentRequestSchema = Schema.Struct({
   Description: Schema.optionalKey(Schema.String.annotate({ description: "" })),
   StageDescription: Schema.optionalKey(StageDescription_1),
@@ -583,20 +443,16 @@ export const AWSDeploymentRequestSchema = Schema.Struct({
   RestApiId: Schema.String.annotate({ description: "" }),
   DeploymentCanarySettings: Schema.optionalKey(DeploymentCanarySettings_1),
 });
-/**
- * The AWSDeploymentRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSDeploymentRelationshipIssues = [];
+
 export const AWSDeploymentResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("apigateway"),
   resource: Schema.Literal("deployment"),
 });
+
 /**
- * The AWSDeploymentResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSDeploymentResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSDeploymentResource<
   Props = AWSDeploymentProps,
@@ -620,8 +476,8 @@ export class AWSDeploymentResource<
     });
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The DeploymentId getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get DeploymentId(): Required<AWSDeploymentOutputs>["DeploymentId"] {
     const value: Required<AWSDeploymentOutputs>["DeploymentId"] =
@@ -634,8 +490,8 @@ export class AWSDeploymentResource<
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The RestApiId getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get RestApiId(): Required<AWSDeploymentOutputs>["RestApiId"] {
     const value: Required<AWSDeploymentOutputs>["RestApiId"] =
@@ -648,8 +504,11 @@ export class AWSDeploymentResource<
     return value;
   }
   /**
-   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
-   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
    */
   output<Name extends keyof typeof AWSDeploymentOutputsSchema.fields>(
     name: Name,
@@ -661,10 +520,10 @@ export class AWSDeploymentResource<
     );
   }
 }
+
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSDeploymentDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSDeploymentDeclaration<Props>(
   key: ResourceKey,
@@ -675,10 +534,7 @@ export function createAWSDeploymentDeclaration<Props>(
     new AWSDeploymentResource<Props>(key, props, binding);
   return resource;
 }
-/**
- * The AWSDeployment resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
+
 export const AWSDeployment = Effect.fn("AWSDeployment")(function* (input: {
   logicalId: string;
   props: AWSDeploymentProps;

@@ -1,13 +1,10 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
-// Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
-  type ResourceInputJson,
   ResourceInputJsonSchema,
   type ResourceKey,
   ResourceOutput,
@@ -15,40 +12,9 @@ import {
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
-export interface AWSManagedPolicyProps {
-  readonly Description?: string;
-  readonly Groups?: globalThis.ReadonlyArray<
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "iam";
-        readonly resource: "group";
-      }>
-    | string
-  >;
-  readonly ManagedPolicyName?: string;
-  readonly Path?: string;
-  readonly PolicyDocument:
-    | {
-        readonly [x: string]: ResourceInputJson;
-      }
-    | string;
-  readonly Roles?: globalThis.ReadonlyArray<
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "iam";
-        readonly resource: "role";
-      }>
-    | string
-  >;
-  readonly Users?: globalThis.ReadonlyArray<
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "iam";
-        readonly resource: "user";
-      }>
-    | string
-  >;
-}
+
+export type AWSManagedPolicyProps = typeof AWSManagedPolicyPropsSchema.Type;
+
 export const AWSManagedPolicyResourceSchema =
   ResourceSchemaAnnotationSchema.make({
     provider: "aws",
@@ -62,6 +28,7 @@ export const AWSManagedPolicyResourceSchema =
     },
     primaryIdentifier: ["/properties/PolicyArn"],
   });
+
 export const AWSManagedPolicyPropsSchema = annotateResourceSchema(
   Schema.Struct({
     Description: Schema.optionalKey(
@@ -98,11 +65,7 @@ export const AWSManagedPolicyPropsSchema = annotateResourceSchema(
           description:
             "The name (friendly name, not ARN) of the group to attach the policy to.\n This parameter allows (through its [regex pattern](https://docs.aws.amazon.com/http://wikipedia.org/wiki/regex)) a string of characters consisting of upper and lowercase alphanumeric characters with no spaces. You can also include any of the following characters: _+=,.@-",
         })
-        .check(
-          Schema.isUnique().annotate({
-            expected: "an array with unique items",
-          }),
-        ),
+        .check(Schema.isUnique()),
     ),
     ManagedPolicyName: Schema.optionalKey(
       Schema.String.annotate({
@@ -151,11 +114,7 @@ export const AWSManagedPolicyPropsSchema = annotateResourceSchema(
           description:
             "The name (friendly name, not ARN) of the role to attach the policy to.\n This parameter allows (per its [regex pattern](https://docs.aws.amazon.com/http://wikipedia.org/wiki/regex)) a string of characters consisting of upper and lowercase alphanumeric characters with no spaces. You can also include any of the following characters: _+=,.@-\n  If an external policy (such as ``AWS::IAM::Policy`` or ``AWS::IAM::ManagedPolicy``) has a ``Ref`` to a role and if a resource (such as ``AWS::ECS::Service``) also has a ``Ref`` to the same role, add a ``DependsOn`` attribute to the resource to make the resource depend on the external policy. This dependency ensures that the role's policy is available throughout the resource's lifecycle. For example, when you delete a stack with an ``AWS::ECS::Service`` resource, the ``DependsOn`` attribute ensures that CFN deletes the ``AWS::ECS::Service`` resource before deleting its role's policy.",
         })
-        .check(
-          Schema.isUnique().annotate({
-            expected: "an array with unique items",
-          }),
-        ),
+        .check(Schema.isUnique()),
     ),
     Users: Schema.optionalKey(
       Schema.Array(
@@ -185,31 +144,18 @@ export const AWSManagedPolicyPropsSchema = annotateResourceSchema(
           description:
             "The name (friendly name, not ARN) of the IAM user to attach the policy to.\n This parameter allows (through its [regex pattern](https://docs.aws.amazon.com/http://wikipedia.org/wiki/regex)) a string of characters consisting of upper and lowercase alphanumeric characters with no spaces. You can also include any of the following characters: _+=,.@-",
         })
-        .check(
-          Schema.isUnique().annotate({
-            expected: "an array with unique items",
-          }),
-        ),
+        .check(Schema.isUnique()),
     ),
   }),
   AWSManagedPolicyResourceSchema,
 );
-export interface AWSManagedPolicyOutputs {
-  readonly PolicyArn?: string;
-  readonly AttachmentCount?: number;
-  readonly CreateDate?: string;
-  readonly DefaultVersionId?: string;
-  readonly IsAttachable?: boolean;
-  readonly PermissionsBoundaryUsageCount?: number;
-  readonly PolicyId?: string;
-  readonly UpdateDate?: string;
-}
+
+export type AWSManagedPolicyOutputs = typeof AWSManagedPolicyOutputsSchema.Type;
+
 export const AWSManagedPolicyOutputsSchema = Schema.Struct({
   PolicyArn: Schema.optionalKey(Schema.String.annotate({ description: "" })),
   AttachmentCount: Schema.optionalKey(
-    Schema.Number.annotate({ description: "" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-    ),
+    Schema.Number.annotate({ description: "" }).check(Schema.isInt()),
   ),
   CreateDate: Schema.optionalKey(Schema.String.annotate({ description: "" })),
   DefaultVersionId: Schema.optionalKey(
@@ -219,26 +165,14 @@ export const AWSManagedPolicyOutputsSchema = Schema.Struct({
     Schema.Boolean.annotate({ description: "" }),
   ),
   PermissionsBoundaryUsageCount: Schema.optionalKey(
-    Schema.Number.annotate({ description: "" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-    ),
+    Schema.Number.annotate({ description: "" }).check(Schema.isInt()),
   ),
   PolicyId: Schema.optionalKey(Schema.String.annotate({ description: "" })),
   UpdateDate: Schema.optionalKey(Schema.String.annotate({ description: "" })),
 });
-export interface AWSManagedPolicyRequest {
-  readonly Description?: string;
-  readonly Groups?: globalThis.ReadonlyArray<string>;
-  readonly ManagedPolicyName?: string;
-  readonly Path?: string;
-  readonly PolicyDocument:
-    | {
-        readonly [x: string]: Schema.Json;
-      }
-    | string;
-  readonly Roles?: globalThis.ReadonlyArray<string>;
-  readonly Users?: globalThis.ReadonlyArray<string>;
-}
+
+export type AWSManagedPolicyRequest = typeof AWSManagedPolicyRequestSchema.Type;
+
 export const AWSManagedPolicyRequestSchema = Schema.Struct({
   Description: Schema.optionalKey(
     Schema.String.annotate({
@@ -252,9 +186,7 @@ export const AWSManagedPolicyRequestSchema = Schema.Struct({
         description:
           "The name (friendly name, not ARN) of the group to attach the policy to.\n This parameter allows (through its [regex pattern](https://docs.aws.amazon.com/http://wikipedia.org/wiki/regex)) a string of characters consisting of upper and lowercase alphanumeric characters with no spaces. You can also include any of the following characters: _+=,.@-",
       })
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
+      .check(Schema.isUnique()),
   ),
   ManagedPolicyName: Schema.optionalKey(
     Schema.String.annotate({
@@ -284,9 +216,7 @@ export const AWSManagedPolicyRequestSchema = Schema.Struct({
         description:
           "The name (friendly name, not ARN) of the role to attach the policy to.\n This parameter allows (per its [regex pattern](https://docs.aws.amazon.com/http://wikipedia.org/wiki/regex)) a string of characters consisting of upper and lowercase alphanumeric characters with no spaces. You can also include any of the following characters: _+=,.@-\n  If an external policy (such as ``AWS::IAM::Policy`` or ``AWS::IAM::ManagedPolicy``) has a ``Ref`` to a role and if a resource (such as ``AWS::ECS::Service``) also has a ``Ref`` to the same role, add a ``DependsOn`` attribute to the resource to make the resource depend on the external policy. This dependency ensures that the role's policy is available throughout the resource's lifecycle. For example, when you delete a stack with an ``AWS::ECS::Service`` resource, the ``DependsOn`` attribute ensures that CFN deletes the ``AWS::ECS::Service`` resource before deleting its role's policy.",
       })
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
+      .check(Schema.isUnique()),
   ),
   Users: Schema.optionalKey(
     Schema.Array(Schema.String)
@@ -294,25 +224,19 @@ export const AWSManagedPolicyRequestSchema = Schema.Struct({
         description:
           "The name (friendly name, not ARN) of the IAM user to attach the policy to.\n This parameter allows (through its [regex pattern](https://docs.aws.amazon.com/http://wikipedia.org/wiki/regex)) a string of characters consisting of upper and lowercase alphanumeric characters with no spaces. You can also include any of the following characters: _+=,.@-",
       })
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
+      .check(Schema.isUnique()),
   ),
 });
-/**
- * The AWSManagedPolicyRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSManagedPolicyRelationshipIssues = [];
+
 export const AWSManagedPolicyResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("iam"),
   resource: Schema.Literal("managedpolicy"),
 });
+
 /**
- * The AWSManagedPolicyResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSManagedPolicyResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSManagedPolicyResource<
   Props = AWSManagedPolicyProps,
@@ -336,8 +260,8 @@ export class AWSManagedPolicyResource<
     });
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The PolicyArn getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get PolicyArn(): Required<AWSManagedPolicyOutputs>["PolicyArn"] {
     const value: Required<AWSManagedPolicyOutputs>["PolicyArn"] =
@@ -350,8 +274,8 @@ export class AWSManagedPolicyResource<
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The AttachmentCount getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get AttachmentCount(): Required<AWSManagedPolicyOutputs>["AttachmentCount"] {
     const value: Required<AWSManagedPolicyOutputs>["AttachmentCount"] =
@@ -366,8 +290,8 @@ export class AWSManagedPolicyResource<
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The CreateDate getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get CreateDate(): Required<AWSManagedPolicyOutputs>["CreateDate"] {
     const value: Required<AWSManagedPolicyOutputs>["CreateDate"] =
@@ -380,8 +304,8 @@ export class AWSManagedPolicyResource<
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The DefaultVersionId getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get DefaultVersionId(): Required<AWSManagedPolicyOutputs>["DefaultVersionId"] {
     const value: Required<AWSManagedPolicyOutputs>["DefaultVersionId"] =
@@ -396,8 +320,8 @@ export class AWSManagedPolicyResource<
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The IsAttachable getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get IsAttachable(): Required<AWSManagedPolicyOutputs>["IsAttachable"] {
     const value: Required<AWSManagedPolicyOutputs>["IsAttachable"] =
@@ -410,8 +334,8 @@ export class AWSManagedPolicyResource<
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The PermissionsBoundaryUsageCount getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get PermissionsBoundaryUsageCount(): Required<AWSManagedPolicyOutputs>["PermissionsBoundaryUsageCount"] {
     const value: Required<AWSManagedPolicyOutputs>["PermissionsBoundaryUsageCount"] =
@@ -426,8 +350,8 @@ export class AWSManagedPolicyResource<
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The PolicyId getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get PolicyId(): Required<AWSManagedPolicyOutputs>["PolicyId"] {
     const value: Required<AWSManagedPolicyOutputs>["PolicyId"] =
@@ -440,8 +364,8 @@ export class AWSManagedPolicyResource<
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The UpdateDate getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get UpdateDate(): Required<AWSManagedPolicyOutputs>["UpdateDate"] {
     const value: Required<AWSManagedPolicyOutputs>["UpdateDate"] =
@@ -454,8 +378,11 @@ export class AWSManagedPolicyResource<
     return value;
   }
   /**
-   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
-   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
    */
   output<Name extends keyof typeof AWSManagedPolicyOutputsSchema.fields>(
     name: Name,
@@ -467,10 +394,10 @@ export class AWSManagedPolicyResource<
     );
   }
 }
+
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSManagedPolicyDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSManagedPolicyDeclaration<Props>(
   key: ResourceKey,
@@ -481,10 +408,7 @@ export function createAWSManagedPolicyDeclaration<Props>(
     new AWSManagedPolicyResource<Props>(key, props, binding);
   return resource;
 }
-/**
- * The AWSManagedPolicy resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
+
 export const AWSManagedPolicy = Effect.fn("AWSManagedPolicy")(
   function* (input: { logicalId: string; props: AWSManagedPolicyProps }) {
     const graph = yield* ResourceGraphBuilder;

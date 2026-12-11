@@ -60,13 +60,18 @@ export const namedImport = (
   const factory = ts.factory;
   const bindings = factory.createNamedImports(
     Arr.map(names, (name) =>
-      typeof name === "string"
-        ? factory.createImportSpecifier(false, undefined, identifier(name))
-        : factory.createImportSpecifier(
+      Match.value(name).pipe(
+        Match.when(Match.string, (name) =>
+          factory.createImportSpecifier(false, undefined, identifier(name)),
+        ),
+        Match.orElse(({ name, alias }) =>
+          factory.createImportSpecifier(
             false,
-            identifier(name.name),
-            identifier(name.alias),
+            identifier(name),
+            identifier(alias),
           ),
+        ),
+      ),
     ),
   );
 

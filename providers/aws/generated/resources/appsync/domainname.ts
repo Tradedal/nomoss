@@ -1,7 +1,6 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
-// Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// biome-ignore-all lint/complexity/useRegexLiterals: Registry patterns can contain control characters that Biome rejects in regex literals.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
@@ -16,67 +15,41 @@ import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBindin
 const resourcePattern_1 = Schema.isPattern(
   new globalThis.RegExp("^(?!aws:)[ a-zA-Z+-=._:/]+$", "u"),
 );
+
 const resourcePattern_2 = Schema.isPattern(
   new globalThis.RegExp("^[\\s\\w+-=\\.:/@]*$", "u"),
 );
+
 const resourcePattern_3 = Schema.isPattern(
   new globalThis.RegExp("^(\\*[a-z\\d-]*\\.)?([a-z\\d-]+\\.)+[a-z\\d-]+$", "u"),
 );
+
 const resourcePattern_4 = Schema.isPattern(
   new globalThis.RegExp(
     "^arn:[a-z-]*:acm:[a-z0-9-]*:\\d{12}:certificate\\/[0-9A-Za-z_/-]*$",
     "u",
   ),
 );
-interface Tag {
-  readonly Key: string;
-  readonly Value: string;
-}
+
 const Tag = Schema.Struct({
   Key: Schema.String.annotate({
     description:
       "A string used to identify this tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.",
-  })
-    .check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-    .check(
-      Schema.isMaxCodePoints(128).annotate({
-        expected: "a string with at most 128 code points",
-      }),
-    )
-    .check(
-      resourcePattern_1.annotate({
-        expected: "a string matching the RegExp ^(?!aws:)[ a-zA-Z+-=._:/]+$",
-      }),
-    ),
+  }).check(
+    Schema.isMinLength(1),
+    Schema.isMaxCodePoints(128),
+    resourcePattern_1,
+  ),
   Value: Schema.String.annotate({
     description:
       "A string containing the value for this tag. You can specify a maximum of 256 characters for a tag value.",
-  })
-    .check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    )
-    .check(
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
-    )
-    .check(
-      resourcePattern_2.annotate({
-        expected: "a string matching the RegExp ^[\\s\\w+-=\\.:/@]*$",
-      }),
-    ),
+  }).check(Schema.isMaxCodePoints(256), resourcePattern_2),
 }).annotate({
   description:
     "An arbitrary set of tags (key-value pairs) for this Domain Name.",
   identifier: "Tag",
 });
-type Tags = globalThis.ReadonlyArray<Tag>;
+
 const Tags = Schema.Array(Tag)
   .annotate({
     description:
@@ -88,59 +61,26 @@ const Tags = Schema.Array(Tag)
       identifier: "Tags",
     }),
   );
-interface ResourceInputProperties {
-  readonly DomainName: string;
-  readonly Description?: string;
-  readonly CertificateArn: string;
-  readonly Tags?: Tags;
-}
+
 const ResourceInputProperties = Schema.Struct({
   DomainName: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(253).annotate({
-        expected: "a string with at most 253 code points",
-      }),
-    )
-    .check(
-      resourcePattern_3.annotate({
-        expected:
-          "a string matching the RegExp ^(\\*[a-z\\d-]*\\.)?([a-z\\d-]+\\.)+[a-z\\d-]+$",
-      }),
-    ),
+    Schema.isMinLength(1),
+    Schema.isMaxCodePoints(253),
+    resourcePattern_3,
+  ),
   Description: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(255).annotate({
-        expected: "a string with at most 255 code points",
-      }),
-    ),
+    Schema.String.check(Schema.isMaxCodePoints(255)),
   ),
   CertificateArn: Schema.String.check(
-    Schema.isMinCodePoints(3).annotate({
-      expected: "a string with at least 3 code points",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
-    )
-    .check(
-      resourcePattern_4.annotate({
-        expected:
-          "a string matching the RegExp ^arn:[a-z-]*:acm:[a-z0-9-]*:\\d{12}:certificate\\/[0-9A-Za-z_/-]*$",
-      }),
-    ),
+    Schema.isMinCodePoints(3),
+    Schema.isMaxCodePoints(2048),
+    resourcePattern_4,
+  ),
   Tags: Schema.optionalKey(Tags),
 });
-export type AWSDomainNameProps = ResourceInputProperties;
+
+export type AWSDomainNameProps = typeof AWSDomainNamePropsSchema.Type;
+
 export const AWSDomainNameResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
   service: "appsync",
@@ -153,16 +93,14 @@ export const AWSDomainNameResourceSchema = ResourceSchemaAnnotationSchema.make({
   },
   primaryIdentifier: ["/properties/DomainName"],
 });
+
 export const AWSDomainNamePropsSchema = annotateResourceSchema(
   ResourceInputProperties,
   AWSDomainNameResourceSchema,
 );
-export interface AWSDomainNameOutputs {
-  readonly AppSyncDomainName?: string;
-  readonly HostedZoneId?: string;
-  readonly DomainNameArn?: string;
-  readonly DomainName: string;
-}
+
+export type AWSDomainNameOutputs = typeof AWSDomainNameOutputsSchema.Type;
+
 export const AWSDomainNameOutputsSchema = Schema.Struct({
   AppSyncDomainName: Schema.optionalKey(Schema.String),
   HostedZoneId: Schema.optionalKey(Schema.String),
@@ -172,38 +110,25 @@ export const AWSDomainNameOutputsSchema = Schema.Struct({
     }),
   ),
   DomainName: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(253).annotate({
-        expected: "a string with at most 253 code points",
-      }),
-    )
-    .check(
-      resourcePattern_3.annotate({
-        expected:
-          "a string matching the RegExp ^(\\*[a-z\\d-]*\\.)?([a-z\\d-]+\\.)+[a-z\\d-]+$",
-      }),
-    ),
+    Schema.isMinLength(1),
+    Schema.isMaxCodePoints(253),
+    resourcePattern_3,
+  ),
 });
-export type AWSDomainNameRequest = ResourceInputProperties;
+
+export type AWSDomainNameRequest = typeof AWSDomainNameRequestSchema.Type;
+
 export const AWSDomainNameRequestSchema = ResourceInputProperties;
-/**
- * The AWSDomainNameRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSDomainNameRelationshipIssues = [];
+
 export const AWSDomainNameResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("appsync"),
   resource: Schema.Literal("domainname"),
 });
+
 /**
- * The AWSDomainNameResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSDomainNameResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSDomainNameResource<
   Props = AWSDomainNameProps,
@@ -227,8 +152,8 @@ export class AWSDomainNameResource<
     });
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The AppSyncDomainName getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get AppSyncDomainName(): Required<AWSDomainNameOutputs>["AppSyncDomainName"] {
     const value: Required<AWSDomainNameOutputs>["AppSyncDomainName"] =
@@ -241,8 +166,8 @@ export class AWSDomainNameResource<
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The HostedZoneId getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get HostedZoneId(): Required<AWSDomainNameOutputs>["HostedZoneId"] {
     const value: Required<AWSDomainNameOutputs>["HostedZoneId"] =
@@ -255,8 +180,8 @@ export class AWSDomainNameResource<
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The DomainNameArn getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get DomainNameArn(): Required<AWSDomainNameOutputs>["DomainNameArn"] {
     const value: Required<AWSDomainNameOutputs>["DomainNameArn"] =
@@ -269,8 +194,8 @@ export class AWSDomainNameResource<
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The DomainName getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get DomainName(): Required<AWSDomainNameOutputs>["DomainName"] {
     const value: Required<AWSDomainNameOutputs>["DomainName"] =
@@ -283,8 +208,11 @@ export class AWSDomainNameResource<
     return value;
   }
   /**
-   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
-   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
    */
   output<Name extends keyof typeof AWSDomainNameOutputsSchema.fields>(
     name: Name,
@@ -296,10 +224,10 @@ export class AWSDomainNameResource<
     );
   }
 }
+
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSDomainNameDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSDomainNameDeclaration<Props>(
   key: ResourceKey,
@@ -310,10 +238,7 @@ export function createAWSDomainNameDeclaration<Props>(
     new AWSDomainNameResource<Props>(key, props, binding);
   return resource;
 }
-/**
- * The AWSDomainName resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
+
 export const AWSDomainName = Effect.fn("AWSDomainName")(function* (input: {
   logicalId: string;
   props: AWSDomainNameProps;

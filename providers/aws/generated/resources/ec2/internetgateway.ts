@@ -1,7 +1,5 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
-// Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
@@ -13,35 +11,20 @@ import {
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
-interface Tag {
-  readonly Key: string;
-  readonly Value: string;
-}
 const Tag = Schema.Struct({
-  Key: Schema.String.annotate({ description: "The tag key." })
-    .check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-    .check(
-      Schema.isMaxCodePoints(128).annotate({
-        expected: "a string with at most 128 code points",
-      }),
-    ),
+  Key: Schema.String.annotate({ description: "The tag key." }).check(
+    Schema.isMinLength(1),
+    Schema.isMaxCodePoints(128),
+  ),
   Value: Schema.String.annotate({ description: "The tag value." }).check(
-    Schema.isMaxCodePoints(256).annotate({
-      expected: "a string with at most 256 code points",
-    }),
+    Schema.isMaxCodePoints(256),
   ),
 }).annotate({
   description:
     "Specifies a tag. For more information, see [Resource tags](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-resource-tags.html).",
   identifier: "Tag",
 });
-interface ResourceInputProperties {
-  readonly Tags?: globalThis.ReadonlyArray<Tag>;
-}
+
 const ResourceInputProperties = Schema.Struct({
   Tags: Schema.optionalKey(
     Schema.Array(Tag).annotate({
@@ -49,7 +32,9 @@ const ResourceInputProperties = Schema.Struct({
     }),
   ),
 });
-export type AWSInternetGatewayProps = ResourceInputProperties;
+
+export type AWSInternetGatewayProps = typeof AWSInternetGatewayPropsSchema.Type;
+
 export const AWSInternetGatewayResourceSchema =
   ResourceSchemaAnnotationSchema.make({
     provider: "aws",
@@ -59,34 +44,35 @@ export const AWSInternetGatewayResourceSchema =
     stateSecretOutputKeys: [],
     primaryIdentifier: ["/properties/InternetGatewayId"],
   });
+
 export const AWSInternetGatewayPropsSchema = annotateResourceSchema(
   ResourceInputProperties,
   AWSInternetGatewayResourceSchema,
 );
-export interface AWSInternetGatewayOutputs {
-  readonly InternetGatewayId?: string;
-}
+
+export type AWSInternetGatewayOutputs =
+  typeof AWSInternetGatewayOutputsSchema.Type;
+
 export const AWSInternetGatewayOutputsSchema = Schema.Struct({
   InternetGatewayId: Schema.optionalKey(
     Schema.String.annotate({ description: "" }),
   ),
 });
-export type AWSInternetGatewayRequest = ResourceInputProperties;
+
+export type AWSInternetGatewayRequest =
+  typeof AWSInternetGatewayRequestSchema.Type;
+
 export const AWSInternetGatewayRequestSchema = ResourceInputProperties;
-/**
- * The AWSInternetGatewayRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSInternetGatewayRelationshipIssues = [];
+
 export const AWSInternetGatewayResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("ec2"),
   resource: Schema.Literal("internetgateway"),
 });
+
 /**
- * The AWSInternetGatewayResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSInternetGatewayResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSInternetGatewayResource<
   Props = AWSInternetGatewayProps,
@@ -110,8 +96,8 @@ export class AWSInternetGatewayResource<
     });
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The InternetGatewayId getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get InternetGatewayId(): Required<AWSInternetGatewayOutputs>["InternetGatewayId"] {
     const value: Required<AWSInternetGatewayOutputs>["InternetGatewayId"] =
@@ -126,8 +112,11 @@ export class AWSInternetGatewayResource<
     return value;
   }
   /**
-   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
-   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
    */
   output<Name extends keyof typeof AWSInternetGatewayOutputsSchema.fields>(
     name: Name,
@@ -139,10 +128,10 @@ export class AWSInternetGatewayResource<
     );
   }
 }
+
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSInternetGatewayDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSInternetGatewayDeclaration<Props>(
   key: ResourceKey,
@@ -153,10 +142,7 @@ export function createAWSInternetGatewayDeclaration<Props>(
     new AWSInternetGatewayResource<Props>(key, props, binding);
   return resource;
 }
-/**
- * The AWSInternetGateway resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
+
 export const AWSInternetGateway = Effect.fn("AWSInternetGateway")(
   function* (input: { logicalId: string; props: AWSInternetGatewayProps }) {
     const graph = yield* ResourceGraphBuilder;

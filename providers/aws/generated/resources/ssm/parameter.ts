@@ -1,7 +1,6 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
-// Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// biome-ignore-all lint/complexity/useRegexLiterals: Registry patterns can contain control characters that Biome rejects in regex literals.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
@@ -17,13 +16,14 @@ import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBindin
 const resourcePattern_1 = Schema.isPattern(
   new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$", "u"),
 );
+
 const resourcePattern_2 = Schema.isPattern(
   new globalThis.RegExp(
     "arn:aws(-[a-z0-9-]+)*:ssm:[a-z0-9-]+:[0-9]{12}:parameter\\/.+",
     "u",
   ),
 );
-type ResourceInputAlternatives = "String" | "StringList";
+
 const ResourceInputAlternatives = Schema.Literals([
   "String",
   "StringList",
@@ -31,16 +31,13 @@ const ResourceInputAlternatives = Schema.Literals([
   description:
     "The type of parameter.\n  Parameters of type ``SecureString`` are not supported by CFNlong.",
 });
-type ResourceInputAlternatives_1 =
-  | "Standard"
-  | "Advanced"
-  | "Intelligent-Tiering";
+
 const ResourceInputAlternatives_1 = Schema.Literals([
   "Standard",
   "Advanced",
   "Intelligent-Tiering",
 ]).annotate({ description: "The parameter tier." });
-type ResourceInputAlternatives_2 = "text" | "aws:ec2:image";
+
 const ResourceInputAlternatives_2 = Schema.Literals([
   "text",
   "aws:ec2:image",
@@ -48,19 +45,9 @@ const ResourceInputAlternatives_2 = Schema.Literals([
   description:
     "The data type of the parameter, such as ``text`` or ``aws:ec2:image``. The default is ``text``.",
 });
-export interface AWSParameterProps {
-  readonly Type: ResourceInputAlternatives;
-  readonly Value: string;
-  readonly Description?: string;
-  readonly Policies?: string;
-  readonly AllowedPattern?: string;
-  readonly Tier?: ResourceInputAlternatives_1;
-  readonly Tags?: {
-    readonly [x: string]: string | ResourceOutput<string>;
-  };
-  readonly DataType?: ResourceInputAlternatives_2;
-  readonly Name?: string;
-}
+
+export type AWSParameterProps = typeof AWSParameterPropsSchema.Type;
+
 export const AWSParameterResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
   service: "ssm",
@@ -73,6 +60,7 @@ export const AWSParameterResourceSchema = ResourceSchemaAnnotationSchema.make({
   },
   primaryIdentifier: ["/properties/Name"],
 });
+
 export const AWSParameterPropsSchema = annotateResourceSchema(
   Schema.Struct({
     Type: ResourceInputAlternatives,
@@ -100,12 +88,7 @@ export const AWSParameterPropsSchema = annotateResourceSchema(
     Tier: Schema.optionalKey(ResourceInputAlternatives_1),
     Tags: Schema.optionalKey(
       Schema.Record(
-        Schema.String.check(
-          resourcePattern_1.annotate({
-            expected:
-              "a string matching the RegExp ^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$",
-          }),
-        ),
+        Schema.String.check(resourcePattern_1),
         Schema.Union([
           Schema.String,
           ResourceOutputSchema(Schema.String).annotate({
@@ -127,18 +110,12 @@ export const AWSParameterPropsSchema = annotateResourceSchema(
   }),
   AWSParameterResourceSchema,
 );
-export interface AWSParameterOutputs {
-  readonly Arn?: string;
-  readonly Name?: string;
-}
+
+export type AWSParameterOutputs = typeof AWSParameterOutputsSchema.Type;
+
 export const AWSParameterOutputsSchema = Schema.Struct({
   Arn: Schema.optionalKey(
-    Schema.String.annotate({ description: "" }).check(
-      resourcePattern_2.annotate({
-        expected:
-          "a string matching the RegExp arn:aws(-[a-z0-9-]+)*:ssm:[a-z0-9-]+:[0-9]{12}:parameter\\/.+",
-      }),
-    ),
+    Schema.String.annotate({ description: "" }).check(resourcePattern_2),
   ),
   Name: Schema.optionalKey(
     Schema.String.annotate({
@@ -147,19 +124,9 @@ export const AWSParameterOutputsSchema = Schema.Struct({
     }),
   ),
 });
-export interface AWSParameterRequest {
-  readonly Type: ResourceInputAlternatives;
-  readonly Value: string;
-  readonly Description?: string;
-  readonly Policies?: string;
-  readonly AllowedPattern?: string;
-  readonly Tier?: ResourceInputAlternatives_1;
-  readonly Tags?: {
-    readonly [x: string]: string;
-  };
-  readonly DataType?: ResourceInputAlternatives_2;
-  readonly Name?: string;
-}
+
+export type AWSParameterRequest = typeof AWSParameterRequestSchema.Type;
+
 export const AWSParameterRequestSchema = Schema.Struct({
   Type: ResourceInputAlternatives,
   Value: Schema.String.annotate({
@@ -184,12 +151,7 @@ export const AWSParameterRequestSchema = Schema.Struct({
   Tier: Schema.optionalKey(ResourceInputAlternatives_1),
   Tags: Schema.optionalKey(
     Schema.Record(
-      Schema.String.check(
-        resourcePattern_1.annotate({
-          expected:
-            "a string matching the RegExp ^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$",
-        }),
-      ),
+      Schema.String.check(resourcePattern_1),
       Schema.String,
     ).annotate({
       description:
@@ -204,20 +166,16 @@ export const AWSParameterRequestSchema = Schema.Struct({
     }),
   ),
 });
-/**
- * The AWSParameterRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSParameterRelationshipIssues = [];
+
 export const AWSParameterResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("ssm"),
   resource: Schema.Literal("parameter"),
 });
+
 /**
- * The AWSParameterResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSParameterResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSParameterResource<
   Props = AWSParameterProps,
@@ -241,8 +199,8 @@ export class AWSParameterResource<
     });
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The Arn getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get Arn(): Required<AWSParameterOutputs>["Arn"] {
     const value: Required<AWSParameterOutputs>["Arn"] =
@@ -255,8 +213,8 @@ export class AWSParameterResource<
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The Name getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get Name(): Required<AWSParameterOutputs>["Name"] {
     const value: Required<AWSParameterOutputs>["Name"] =
@@ -269,8 +227,11 @@ export class AWSParameterResource<
     return value;
   }
   /**
-   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
-   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
    */
   output<Name extends keyof typeof AWSParameterOutputsSchema.fields>(
     name: Name,
@@ -282,10 +243,10 @@ export class AWSParameterResource<
     );
   }
 }
+
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSParameterDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSParameterDeclaration<Props>(
   key: ResourceKey,
@@ -299,10 +260,7 @@ export function createAWSParameterDeclaration<Props>(
   );
   return resource;
 }
-/**
- * The AWSParameter resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
+
 export const AWSParameter = Effect.fn("AWSParameter")(function* (input: {
   logicalId: string;
   props: AWSParameterProps;

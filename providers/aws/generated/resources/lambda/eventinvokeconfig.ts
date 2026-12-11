@@ -1,7 +1,6 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
-// Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// biome-ignore-all lint/complexity/useRegexLiterals: Registry patterns can contain control characters that Biome rejects in regex literals.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
@@ -20,37 +19,21 @@ const resourcePattern_1 = Schema.isPattern(
     "u",
   ),
 );
+
 const resourcePattern_2 = Schema.isPattern(
   new globalThis.RegExp(
     "^(arn:(aws[a-zA-Z-]*)?:lambda:)?([a-z]+(-[a-z]+)+-\\d{1}:)?(\\d{12}:)?(function:)?([a-zA-Z0-9-_]+)(:(\\$LATEST(\\.PUBLISHED)?|[a-zA-Z0-9-_]+))?$",
     "u",
   ),
 );
+
 const resourcePattern_3 = Schema.isPattern(
   new globalThis.RegExp(
     "^\\$(LATEST(\\.PUBLISHED)?)|[a-zA-Z0-9$_-]{1,129}$",
     "u",
   ),
 );
-interface OnFailure {
-  readonly Destination:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "sqs";
-        readonly resource: "queue";
-      }>
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "lambda";
-        readonly resource: "function";
-      }>
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "sns";
-        readonly resource: "topic";
-      }>
-    | string;
-}
+
 const OnFailure = Schema.Struct({
   Destination: Schema.Union([
     Schema.Union([
@@ -106,47 +89,13 @@ const OnFailure = Schema.Struct({
     Schema.String.annotate({
       description:
         "The Amazon Resource Name (ARN) of the destination resource.",
-    })
-      .check(
-        Schema.isMinCodePoints(0).annotate({
-          expected: "a string with at least 0 code points",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(350).annotate({
-          expected: "a string with at most 350 code points",
-        }),
-      )
-      .check(
-        resourcePattern_1.annotate({
-          expected:
-            "a string matching the RegExp ^$|arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\\-])+:([a-z]+(-[a-z]+)+-\\d{1})?:(\\d{12})?:(.*)",
-        }),
-      ),
+    }).check(Schema.isMaxCodePoints(350), resourcePattern_1),
   ]),
 }).annotate({
   description: "The destination configuration for failed invocations.",
   identifier: "OnFailure",
 });
-interface OnSuccess {
-  readonly Destination:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "events";
-        readonly resource: "eventbus";
-      }>
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "sqs";
-        readonly resource: "queue";
-      }>
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "sns";
-        readonly resource: "topic";
-      }>
-    | string;
-}
+
 const OnSuccess = Schema.Struct({
   Destination: Schema.Union([
     Schema.Union([
@@ -202,32 +151,13 @@ const OnSuccess = Schema.Struct({
     Schema.String.annotate({
       description:
         "The Amazon Resource Name (ARN) of the destination resource.",
-    })
-      .check(
-        Schema.isMinCodePoints(0).annotate({
-          expected: "a string with at least 0 code points",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(350).annotate({
-          expected: "a string with at most 350 code points",
-        }),
-      )
-      .check(
-        resourcePattern_1.annotate({
-          expected:
-            "a string matching the RegExp ^$|arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\\-])+:([a-z]+(-[a-z]+)+-\\d{1})?:(\\d{12})?:(.*)",
-        }),
-      ),
+    }).check(Schema.isMaxCodePoints(350), resourcePattern_1),
   ]),
 }).annotate({
   description: "The destination configuration for successful invocations.",
   identifier: "OnSuccess",
 });
-interface DestinationConfig {
-  readonly OnFailure?: OnFailure;
-  readonly OnSuccess?: OnSuccess;
-}
+
 const DestinationConfig = Schema.Struct({
   OnFailure: Schema.optionalKey(OnFailure),
   OnSuccess: Schema.optionalKey(OnSuccess),
@@ -236,64 +166,25 @@ const DestinationConfig = Schema.Struct({
     "A destination for events after they have been sent to a function for processing.",
   identifier: "DestinationConfig",
 });
-interface OnFailure_1 {
-  readonly Destination: string;
-}
+
 const OnFailure_1 = Schema.Struct({
   Destination: Schema.String.annotate({
     description: "The Amazon Resource Name (ARN) of the destination resource.",
-  })
-    .check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    )
-    .check(
-      Schema.isMaxCodePoints(350).annotate({
-        expected: "a string with at most 350 code points",
-      }),
-    )
-    .check(
-      resourcePattern_1.annotate({
-        expected:
-          "a string matching the RegExp ^$|arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\\-])+:([a-z]+(-[a-z]+)+-\\d{1})?:(\\d{12})?:(.*)",
-      }),
-    ),
+  }).check(Schema.isMaxCodePoints(350), resourcePattern_1),
 }).annotate({
   description: "The destination configuration for failed invocations.",
   identifier: "OnFailure_1",
 });
-interface OnSuccess_1 {
-  readonly Destination: string;
-}
+
 const OnSuccess_1 = Schema.Struct({
   Destination: Schema.String.annotate({
     description: "The Amazon Resource Name (ARN) of the destination resource.",
-  })
-    .check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    )
-    .check(
-      Schema.isMaxCodePoints(350).annotate({
-        expected: "a string with at most 350 code points",
-      }),
-    )
-    .check(
-      resourcePattern_1.annotate({
-        expected:
-          "a string matching the RegExp ^$|arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\\-])+:([a-z]+(-[a-z]+)+-\\d{1})?:(\\d{12})?:(.*)",
-      }),
-    ),
+  }).check(Schema.isMaxCodePoints(350), resourcePattern_1),
 }).annotate({
   description: "The destination configuration for successful invocations.",
   identifier: "OnSuccess_1",
 });
-interface DestinationConfig_1 {
-  readonly OnFailure?: OnFailure_1;
-  readonly OnSuccess?: OnSuccess_1;
-}
+
 const DestinationConfig_1 = Schema.Struct({
   OnFailure: Schema.optionalKey(OnFailure_1),
   OnSuccess: Schema.optionalKey(OnSuccess_1),
@@ -302,25 +193,10 @@ const DestinationConfig_1 = Schema.Struct({
     "A destination for events after they have been sent to a function for processing.",
   identifier: "DestinationConfig_1",
 });
-export interface AWSEventInvokeConfigProps {
-  readonly DestinationConfig?: DestinationConfig;
-  readonly FunctionName:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "lambda";
-        readonly resource: "function";
-      }>
-    | string;
-  readonly MaximumEventAgeInSeconds?: number;
-  readonly MaximumRetryAttempts?: number;
-  readonly Qualifier:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "lambda";
-        readonly resource: "version";
-      }>
-    | string;
-}
+
+export type AWSEventInvokeConfigProps =
+  typeof AWSEventInvokeConfigPropsSchema.Type;
+
 export const AWSEventInvokeConfigResourceSchema =
   ResourceSchemaAnnotationSchema.make({
     provider: "aws",
@@ -334,6 +210,7 @@ export const AWSEventInvokeConfigResourceSchema =
     },
     primaryIdentifier: ["/properties/FunctionName", "/properties/Qualifier"],
   });
+
 export const AWSEventInvokeConfigPropsSchema = annotateResourceSchema(
   Schema.Struct({
     DestinationConfig: Schema.optionalKey(DestinationConfig),
@@ -358,46 +235,27 @@ export const AWSEventInvokeConfigPropsSchema = annotateResourceSchema(
       ]),
       Schema.String.annotate({
         description: "The name of the Lambda function.",
-      }).check(
-        resourcePattern_2.annotate({
-          expected:
-            "a string matching the RegExp ^(arn:(aws[a-zA-Z-]*)?:lambda:)?([a-z]+(-[a-z]+)+-\\d{1}:)?(\\d{12}:)?(function:)?([a-zA-Z0-9-_]+)(:(\\$LATEST(\\.PUBLISHED)?|[a-zA-Z0-9-_]+))?$",
-        }),
-      ),
+      }).check(resourcePattern_2),
     ]),
     MaximumEventAgeInSeconds: Schema.optionalKey(
       Schema.Number.annotate({
         description:
           "The maximum age of a request that Lambda sends to a function for processing.",
-      })
-        .check(Schema.isInt().annotate({ expected: "an integer" }))
-        .check(
-          Schema.isGreaterThanOrEqualTo(60).annotate({
-            expected: "a value greater than or equal to 60",
-          }),
-        )
-        .check(
-          Schema.isLessThanOrEqualTo(21600).annotate({
-            expected: "a value less than or equal to 21600",
-          }),
-        ),
+      }).check(
+        Schema.isInt(),
+        Schema.isGreaterThanOrEqualTo(60),
+        Schema.isLessThanOrEqualTo(21600),
+      ),
     ),
     MaximumRetryAttempts: Schema.optionalKey(
       Schema.Number.annotate({
         description:
           "The maximum number of times to retry when the function returns an error.",
-      })
-        .check(Schema.isInt().annotate({ expected: "an integer" }))
-        .check(
-          Schema.isGreaterThanOrEqualTo(0).annotate({
-            expected: "a value greater than or equal to 0",
-          }),
-        )
-        .check(
-          Schema.isLessThanOrEqualTo(2).annotate({
-            expected: "a value less than or equal to 2",
-          }),
-        ),
+      }).check(
+        Schema.isInt(),
+        Schema.isGreaterThanOrEqualTo(0),
+        Schema.isLessThanOrEqualTo(2),
+      ),
     ),
     Qualifier: Schema.Union([
       Schema.Union([
@@ -420,112 +278,66 @@ export const AWSEventInvokeConfigPropsSchema = annotateResourceSchema(
       ]),
       Schema.String.annotate({
         description: "The identifier of a version or alias.",
-      }).check(
-        resourcePattern_3.annotate({
-          expected:
-            "a string matching the RegExp ^\\$(LATEST(\\.PUBLISHED)?)|[a-zA-Z0-9$_-]{1,129}$",
-        }),
-      ),
+      }).check(resourcePattern_3),
     ]),
   }),
   AWSEventInvokeConfigResourceSchema,
 );
-export interface AWSEventInvokeConfigOutputs {
-  readonly FunctionName: string;
-  readonly Qualifier: string;
-}
+
+export type AWSEventInvokeConfigOutputs =
+  typeof AWSEventInvokeConfigOutputsSchema.Type;
+
 export const AWSEventInvokeConfigOutputsSchema = Schema.Struct({
   FunctionName: Schema.String.annotate({
     description: "The name of the Lambda function.",
-  }).check(
-    resourcePattern_2.annotate({
-      expected:
-        "a string matching the RegExp ^(arn:(aws[a-zA-Z-]*)?:lambda:)?([a-z]+(-[a-z]+)+-\\d{1}:)?(\\d{12}:)?(function:)?([a-zA-Z0-9-_]+)(:(\\$LATEST(\\.PUBLISHED)?|[a-zA-Z0-9-_]+))?$",
-    }),
-  ),
+  }).check(resourcePattern_2),
   Qualifier: Schema.String.annotate({
     description: "The identifier of a version or alias.",
-  }).check(
-    resourcePattern_3.annotate({
-      expected:
-        "a string matching the RegExp ^\\$(LATEST(\\.PUBLISHED)?)|[a-zA-Z0-9$_-]{1,129}$",
-    }),
-  ),
+  }).check(resourcePattern_3),
 });
-export interface AWSEventInvokeConfigRequest {
-  readonly DestinationConfig?: DestinationConfig_1;
-  readonly FunctionName: string;
-  readonly MaximumEventAgeInSeconds?: number;
-  readonly MaximumRetryAttempts?: number;
-  readonly Qualifier: string;
-}
+
+export type AWSEventInvokeConfigRequest =
+  typeof AWSEventInvokeConfigRequestSchema.Type;
+
 export const AWSEventInvokeConfigRequestSchema = Schema.Struct({
   DestinationConfig: Schema.optionalKey(DestinationConfig_1),
   FunctionName: Schema.String.annotate({
     description: "The name of the Lambda function.",
-  }).check(
-    resourcePattern_2.annotate({
-      expected:
-        "a string matching the RegExp ^(arn:(aws[a-zA-Z-]*)?:lambda:)?([a-z]+(-[a-z]+)+-\\d{1}:)?(\\d{12}:)?(function:)?([a-zA-Z0-9-_]+)(:(\\$LATEST(\\.PUBLISHED)?|[a-zA-Z0-9-_]+))?$",
-    }),
-  ),
+  }).check(resourcePattern_2),
   MaximumEventAgeInSeconds: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "The maximum age of a request that Lambda sends to a function for processing.",
-    })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(60).annotate({
-          expected: "a value greater than or equal to 60",
-        }),
-      )
-      .check(
-        Schema.isLessThanOrEqualTo(21600).annotate({
-          expected: "a value less than or equal to 21600",
-        }),
-      ),
+    }).check(
+      Schema.isInt(),
+      Schema.isGreaterThanOrEqualTo(60),
+      Schema.isLessThanOrEqualTo(21600),
+    ),
   ),
   MaximumRetryAttempts: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "The maximum number of times to retry when the function returns an error.",
-    })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(0).annotate({
-          expected: "a value greater than or equal to 0",
-        }),
-      )
-      .check(
-        Schema.isLessThanOrEqualTo(2).annotate({
-          expected: "a value less than or equal to 2",
-        }),
-      ),
+    }).check(
+      Schema.isInt(),
+      Schema.isGreaterThanOrEqualTo(0),
+      Schema.isLessThanOrEqualTo(2),
+    ),
   ),
   Qualifier: Schema.String.annotate({
     description: "The identifier of a version or alias.",
-  }).check(
-    resourcePattern_3.annotate({
-      expected:
-        "a string matching the RegExp ^\\$(LATEST(\\.PUBLISHED)?)|[a-zA-Z0-9$_-]{1,129}$",
-    }),
-  ),
+  }).check(resourcePattern_3),
 });
-/**
- * The AWSEventInvokeConfigRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSEventInvokeConfigRelationshipIssues = [];
+
 export const AWSEventInvokeConfigResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("lambda"),
   resource: Schema.Literal("eventinvokeconfig"),
 });
+
 /**
- * The AWSEventInvokeConfigResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSEventInvokeConfigResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSEventInvokeConfigResource<
   Props = AWSEventInvokeConfigProps,
@@ -549,8 +361,8 @@ export class AWSEventInvokeConfigResource<
     });
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The FunctionName getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get FunctionName(): Required<AWSEventInvokeConfigOutputs>["FunctionName"] {
     const value: Required<AWSEventInvokeConfigOutputs>["FunctionName"] =
@@ -563,8 +375,8 @@ export class AWSEventInvokeConfigResource<
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The Qualifier getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get Qualifier(): Required<AWSEventInvokeConfigOutputs>["Qualifier"] {
     const value: Required<AWSEventInvokeConfigOutputs>["Qualifier"] =
@@ -577,8 +389,11 @@ export class AWSEventInvokeConfigResource<
     return value;
   }
   /**
-   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
-   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
    */
   output<Name extends keyof typeof AWSEventInvokeConfigOutputsSchema.fields>(
     name: Name,
@@ -590,10 +405,10 @@ export class AWSEventInvokeConfigResource<
     );
   }
 }
+
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSEventInvokeConfigDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSEventInvokeConfigDeclaration<Props>(
   key: ResourceKey,
@@ -604,10 +419,7 @@ export function createAWSEventInvokeConfigDeclaration<Props>(
     new AWSEventInvokeConfigResource<Props>(key, props, binding);
   return resource;
 }
-/**
- * The AWSEventInvokeConfig resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
+
 export const AWSEventInvokeConfig = Effect.fn("AWSEventInvokeConfig")(
   function* (input: { logicalId: string; props: AWSEventInvokeConfigProps }) {
     const graph = yield* ResourceGraphBuilder;

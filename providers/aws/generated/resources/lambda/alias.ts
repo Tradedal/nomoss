@@ -1,7 +1,5 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
-// Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
@@ -14,28 +12,22 @@ import {
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
-interface ProvisionedConcurrencyConfiguration {
-  readonly ProvisionedConcurrentExecutions: number;
-}
 const ProvisionedConcurrencyConfiguration = Schema.Struct({
   ProvisionedConcurrentExecutions: Schema.Number.annotate({
     description:
       "The amount of provisioned concurrency to allocate for the alias.",
-  }).check(Schema.isInt().annotate({ expected: "an integer" })),
+  }).check(Schema.isInt()),
 }).annotate({
   description:
     "A provisioned concurrency configuration for a function's alias.",
   identifier: "ProvisionedConcurrencyConfiguration",
 });
-interface VersionWeight {
-  readonly FunctionWeight: number;
-  readonly FunctionVersion: string;
-}
+
 const VersionWeight = Schema.Struct({
   FunctionWeight: Schema.Number.annotate({
     description:
       "The percentage of traffic that the alias routes to the second version.",
-  }).check(Schema.isFinite().annotate({ expected: "a finite number" })),
+  }).check(Schema.isFinite()),
   FunctionVersion: Schema.String.annotate({
     description: "The qualifier of the second version.",
   }),
@@ -43,9 +35,7 @@ const VersionWeight = Schema.Struct({
   description: "The traffic-shifting configuration of a Lambda function alias.",
   identifier: "VersionWeight",
 });
-interface AliasRoutingConfiguration {
-  readonly AdditionalVersionWeights?: globalThis.ReadonlyArray<VersionWeight>;
-}
+
 const AliasRoutingConfiguration = Schema.Struct({
   AdditionalVersionWeights: Schema.optionalKey(
     Schema.Array(VersionWeight)
@@ -53,34 +43,15 @@ const AliasRoutingConfiguration = Schema.Struct({
         description:
           "The second version, and the percentage of traffic that's routed to it.",
       })
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
+      .check(Schema.isUnique()),
   ),
 }).annotate({
   description: "The traffic-shifting configuration of a Lambda function alias.",
   identifier: "AliasRoutingConfiguration",
 });
-export interface AWSAliasProps {
-  readonly FunctionName:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "lambda";
-        readonly resource: "function";
-      }>
-    | string;
-  readonly ProvisionedConcurrencyConfig?: ProvisionedConcurrencyConfiguration;
-  readonly Description?: string;
-  readonly FunctionVersion:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "lambda";
-        readonly resource: "version";
-      }>
-    | string;
-  readonly RoutingConfig?: AliasRoutingConfiguration;
-  readonly Name: string;
-}
+
+export type AWSAliasProps = typeof AWSAliasPropsSchema.Type;
+
 export const AWSAliasResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
   service: "lambda",
@@ -93,6 +64,7 @@ export const AWSAliasResourceSchema = ResourceSchemaAnnotationSchema.make({
   },
   primaryIdentifier: ["/properties/AliasArn"],
 });
+
 export const AWSAliasPropsSchema = annotateResourceSchema(
   Schema.Struct({
     FunctionName: Schema.Union([
@@ -152,9 +124,9 @@ export const AWSAliasPropsSchema = annotateResourceSchema(
   }),
   AWSAliasResourceSchema,
 );
-export interface AWSAliasOutputs {
-  readonly AliasArn?: string;
-}
+
+export type AWSAliasOutputs = typeof AWSAliasOutputsSchema.Type;
+
 export const AWSAliasOutputsSchema = Schema.Struct({
   AliasArn: Schema.optionalKey(
     Schema.String.annotate({
@@ -162,14 +134,9 @@ export const AWSAliasOutputsSchema = Schema.Struct({
     }),
   ),
 });
-export interface AWSAliasRequest {
-  readonly FunctionName: string;
-  readonly ProvisionedConcurrencyConfig?: ProvisionedConcurrencyConfiguration;
-  readonly Description?: string;
-  readonly FunctionVersion: string;
-  readonly RoutingConfig?: AliasRoutingConfiguration;
-  readonly Name: string;
-}
+
+export type AWSAliasRequest = typeof AWSAliasRequestSchema.Type;
+
 export const AWSAliasRequestSchema = Schema.Struct({
   FunctionName: Schema.String.annotate({
     description: "The name of the Lambda function.",
@@ -186,20 +153,16 @@ export const AWSAliasRequestSchema = Schema.Struct({
   RoutingConfig: Schema.optionalKey(AliasRoutingConfiguration),
   Name: Schema.String.annotate({ description: "The name of the alias." }),
 });
-/**
- * The AWSAliasRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSAliasRelationshipIssues = [];
+
 export const AWSAliasResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("lambda"),
   resource: Schema.Literal("alias"),
 });
+
 /**
- * The AWSAliasResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSAliasResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSAliasResource<Props = AWSAliasProps> extends ResourceEntity<{
   readonly provider: "aws";
@@ -221,8 +184,8 @@ export class AWSAliasResource<Props = AWSAliasProps> extends ResourceEntity<{
     });
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The AliasArn getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get AliasArn(): Required<AWSAliasOutputs>["AliasArn"] {
     const value: Required<AWSAliasOutputs>["AliasArn"] =
@@ -235,8 +198,11 @@ export class AWSAliasResource<Props = AWSAliasProps> extends ResourceEntity<{
     return value;
   }
   /**
-   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
-   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
    */
   output<Name extends keyof typeof AWSAliasOutputsSchema.fields>(name: Name) {
     return new ResourceOutput(
@@ -246,10 +212,10 @@ export class AWSAliasResource<Props = AWSAliasProps> extends ResourceEntity<{
     );
   }
 }
+
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSAliasDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSAliasDeclaration<Props>(
   key: ResourceKey,
@@ -263,10 +229,7 @@ export function createAWSAliasDeclaration<Props>(
   );
   return resource;
 }
-/**
- * The AWSAlias resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
+
 export const AWSAlias = Effect.fn("AWSAlias")(function* (input: {
   logicalId: string;
   props: AWSAliasProps;
