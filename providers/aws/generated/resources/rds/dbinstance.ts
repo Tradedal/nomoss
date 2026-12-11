@@ -1,7 +1,6 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
-// Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// biome-ignore-all lint/complexity/useRegexLiterals: Registry patterns can contain control characters that Biome rejects in regex literals.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
@@ -17,19 +16,19 @@ import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBindin
 const resourcePattern_1 = Schema.isPattern(
   new globalThis.RegExp("^[0-9]*$", "u"),
 );
+
 const resourcePattern_2 = Schema.isPattern(
   new globalThis.RegExp("^$|^[a-zA-Z]{1}(?:-?[a-zA-Z0-9]){0,62}$", "u"),
 );
+
 const resourcePattern_3 = Schema.isPattern(
   new globalThis.RegExp("^[a-zA-Z][a-zA-Z0-9_]{0,127}$", "u"),
 );
+
 const resourcePattern_4 = Schema.isPattern(
   new globalThis.RegExp("^\\d*$", "u"),
 );
-interface DBInstanceRole {
-  readonly FeatureName: string;
-  readonly RoleArn: string;
-}
+
 const DBInstanceRole = Schema.Struct({
   FeatureName: Schema.String.annotate({
     description:
@@ -44,40 +43,29 @@ const DBInstanceRole = Schema.Struct({
     "Information about an AWS Identity and Access Management (IAM) role that is associated with a DB instance.",
   identifier: "DBInstanceRole",
 });
-type ResourceInputItems = globalThis.ReadonlyArray<DBInstanceRole>;
+
 const ResourceInputItems = Schema.Array(DBInstanceRole).annotate({
   description:
     "The IAMlong (IAM) roles associated with the DB instance. \n  *Amazon Aurora* \n Not applicable. The associated roles are managed by the DB cluster.",
 });
-type ResourceInputItems_1 = globalThis.ReadonlyArray<string>;
+
 const ResourceInputItems_1 = Schema.Array(Schema.String)
   .annotate({
     description:
       "A list of the DB security groups to assign to the DB instance. The list can include both the name of existing DB security groups or references to AWS::RDS::DBSecurityGroup resources created in the template.\n  If you set DBSecurityGroups, you must not set VPCSecurityGroups, and vice versa. Also, note that the DBSecurityGroups property exists only for backwards compatibility with older regions and is no longer recommended for providing security information to an RDS DB instance. Instead, use VPCSecurityGroups.\n  If you specify this property, AWS CloudFormation sends only the following properties (if specified) to Amazon RDS during create operations:\n  +   ``AllocatedStorage`` \n  +   ``AutoMinorVersionUpgrade`` \n  +   ``AvailabilityZone`` \n  +   ``BackupRetentionPeriod`` \n  +   ``CharacterSetName`` \n  +   ``DBInstanceClass`` \n  +   ``DBName`` \n  +   ``DBParameterGroupName`` \n  +   ``DBSecurityGroups`` \n  +   ``DBSubnetGroupName`` \n  +   ``Engine`` \n  +   ``EngineVersion`` \n  +   ``Iops`` \n  +   ``LicenseModel`` \n  +   ``MasterUsername`` \n  +   ``MasterUserPassword`` \n  +   ``MultiAZ`` \n  +   ``OptionGroupName`` \n  +   ``PreferredBackupWindow`` \n  +   ``PreferredMaintenanceWindow`` \n  \n All other properties are ignored. Specify a virtual private cloud (VPC) security group if you want to submit other properties, such as ``StorageType``, ``StorageEncrypted``, or ``KmsKeyId``. If you're already using the ``DBSecurityGroups`` property, you can't use these other properties by updating your DB instance to use a VPC security group. You must recreate the DB instance.",
   })
-  .check(
-    Schema.isUnique().annotate({ expected: "an array with unique items" }),
-  );
-type ResourceInputItems_2 = globalThis.ReadonlyArray<string>;
+  .check(Schema.isUnique());
+
 const ResourceInputItems_2 = Schema.Array(Schema.String).annotate({
   description:
     "The IPv4 DNS IP addresses of your primary and secondary Active Directory domain controllers.\n Constraints:\n  +  Two IP addresses must be provided. If there isn't a secondary domain controller, use the IP address of the primary domain controller for both entries in the list.\n  \n Example: ``123.124.125.126,234.235.236.237``",
 });
-type ResourceInputItems_3 = globalThis.ReadonlyArray<string>;
+
 const ResourceInputItems_3 = Schema.Array(Schema.String).annotate({
   description:
     "The list of log types that need to be enabled for exporting to CloudWatch Logs. The values in the list depend on the DB engine being used. For more information, see [Publishing Database Logs to Amazon CloudWatch Logs](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_LogAccess.html#USER_LogAccess.Procedural.UploadtoCloudWatch) in the *Amazon Relational Database Service User Guide*.\n  *Amazon Aurora* \n Not applicable. CloudWatch Logs exports are managed by the DB cluster. \n  *Db2* \n Valid values: ``diag.log``, ``notify.log``\n  *MariaDB* \n Valid values: ``audit``, ``error``, ``general``, ``slowquery``\n  *Microsoft SQL Server* \n Valid values: ``agent``, ``error``\n  *MySQL* \n Valid values: ``audit``, ``error``, ``general``, ``slowquery``\n  *Oracle* \n Valid values: ``alert``, ``audit``, ``listener``, ``trace``, ``oemagent``\n  *PostgreSQL* \n Valid values: ``postgresql``, ``upgrade``",
 });
-interface MasterUserSecret {
-  readonly SecretArn?: string;
-  readonly KmsKeyId?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "kms";
-        readonly resource: "key";
-      }>
-    | string;
-}
+
 const MasterUserSecret = Schema.Struct({
   SecretArn: Schema.optionalKey(
     Schema.String.annotate({
@@ -116,10 +104,7 @@ const MasterUserSecret = Schema.Struct({
     "The ``MasterUserSecret`` return value specifies the secret managed by RDS in AWS Secrets Manager for the master user password.\n For more information, see [Password management with Secrets Manager](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-secrets-manager.html) in the *Amazon RDS User Guide* and [Password management with Secrets Manager](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/rds-secrets-manager.html) in the *Amazon Aurora User Guide.*",
   identifier: "MasterUserSecret",
 });
-interface ProcessorFeature {
-  readonly Name?: "coreCount" | "threadsPerCore";
-  readonly Value?: string;
-}
+
 const ProcessorFeature = Schema.Struct({
   Name: Schema.optionalKey(
     Schema.Literals(["coreCount", "threadsPerCore"]).annotate({
@@ -137,63 +122,33 @@ const ProcessorFeature = Schema.Struct({
     "The ``ProcessorFeature`` property type specifies the processor features of a DB instance class.",
   identifier: "ProcessorFeature",
 });
-type ResourceInputItems_4 = globalThis.ReadonlyArray<ProcessorFeature>;
+
 const ResourceInputItems_4 = Schema.Array(ProcessorFeature).annotate({
   description:
     "The number of CPU cores and the number of threads per core for the DB instance class of the DB instance.\n This setting doesn't apply to Amazon Aurora or RDS Custom DB instances.",
 });
-interface Tag {
-  readonly Key: string;
-  readonly Value?: string;
-}
+
 const Tag = Schema.Struct({
   Key: Schema.String.annotate({
     description:
       "A key is the required name of the tag. The string value can be from 1 to 128 Unicode characters in length and can't be prefixed with ``aws:`` or ``rds:``. The string can only contain only the set of Unicode letters, digits, white-space, '_', '.', ':', '/', '=', '+', '-', '@' (Java regex: \"^([\\\\p{L}\\\\p{Z}\\\\p{N}_.:/=+\\\\-@]*)$\").",
-  })
-    .check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-    .check(
-      Schema.isMaxCodePoints(128).annotate({
-        expected: "a string with at most 128 code points",
-      }),
-    ),
+  }).check(Schema.isMinLength(1), Schema.isMaxCodePoints(128)),
   Value: Schema.optionalKey(
     Schema.String.annotate({
       description:
         "A value is the optional value of the tag. The string value can be from 1 to 256 Unicode characters in length and can't be prefixed with ``aws:`` or ``rds:``. The string can only contain only the set of Unicode letters, digits, white-space, '_', '.', ':', '/', '=', '+', '-', '@' (Java regex: \"^([\\\\p{L}\\\\p{Z}\\\\p{N}_.:/=+\\\\-@]*)$\").",
-    })
-      .check(
-        Schema.isMinCodePoints(0).annotate({
-          expected: "a string with at least 0 code points",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(256).annotate({
-          expected: "a string with at most 256 code points",
-        }),
-      ),
+    }).check(Schema.isMaxCodePoints(256)),
   ),
 }).annotate({
   description:
     "Metadata assigned to an Amazon RDS resource consisting of a key-value pair.\n For more information, see [Tagging Amazon RDS resources](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_Tagging.html) in the *Amazon RDS User Guide* or [Tagging Amazon Aurora and Amazon RDS resources](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/USER_Tagging.html) in the *Amazon Aurora User Guide*.",
   identifier: "Tag",
 });
-type ResourceInputItems_5 = globalThis.ReadonlyArray<Tag>;
+
 const ResourceInputItems_5 = Schema.Array(Tag).annotate({
   description: "Tags to assign to the DB instance.",
 });
-interface AdditionalStorageVolume {
-  readonly VolumeName?: string;
-  readonly StorageType?: string;
-  readonly AllocatedStorage?: string;
-  readonly Iops?: number;
-  readonly MaxAllocatedStorage?: number;
-  readonly StorageThroughput?: number;
-}
+
 const AdditionalStorageVolume = Schema.Struct({
   VolumeName: Schema.optionalKey(
     Schema.String.annotate({
@@ -211,44 +166,37 @@ const AdditionalStorageVolume = Schema.Struct({
     Schema.String.annotate({
       description:
         "The amount of storage allocated for the additional storage volume, in gibibytes (GiB). The minimum is 20 GiB. The maximum is 65,536 GiB (64 TiB).",
-    }).check(
-      resourcePattern_1.annotate({
-        expected: "a string matching the RegExp ^[0-9]*$",
-      }),
-    ),
+    }).check(resourcePattern_1),
   ),
   Iops: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "The number of I/O operations per second (IOPS) provisioned for the additional storage volume.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   MaxAllocatedStorage: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "The upper limit in gibibytes (GiB) to which RDS can automatically scale the storage of the additional storage volume.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   StorageThroughput: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "The storage throughput value for the additional storage volume, in mebibytes per second (MiBps). This setting applies only to the General Purpose SSD (``gp3``) storage type.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
 }).annotate({
   description:
     "Contains details about an additional storage volume for a DB instance. RDS support additional storage volumes for RDS for Oracle and RDS for SQL Server.",
   identifier: "AdditionalStorageVolume",
 });
-type ResourceInputItems_6 = globalThis.ReadonlyArray<AdditionalStorageVolume>;
+
 const ResourceInputItems_6 = Schema.Array(AdditionalStorageVolume).annotate({
   description:
     "The additional storage volumes associated with the DB instance. RDS supports additional storage volumes for RDS for Oracle and RDS for SQL Server.",
 });
-interface CertificateDetails {
-  readonly CAIdentifier?: string;
-  readonly ValidTill?: string;
-}
+
 const CertificateDetails = Schema.Struct({
   CAIdentifier: Schema.optionalKey(
     Schema.String.annotate({
@@ -268,11 +216,7 @@ const CertificateDetails = Schema.Struct({
     "The details of the DB instance’s server certificate.\n For more information, see [Using SSL/TLS to encrypt a connection to a DB instance](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.SSL.html) in the *Amazon RDS User Guide* and [Using SSL/TLS to encrypt a connection to a DB cluster](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/UsingWithRDS.SSL.html) in the *Amazon Aurora User Guide*.",
   identifier: "CertificateDetails",
 });
-interface Endpoint {
-  readonly Address?: string;
-  readonly Port?: string;
-  readonly HostedZoneId?: string;
-}
+
 const Endpoint = Schema.Struct({
   Address: Schema.optionalKey(
     Schema.String.annotate({
@@ -296,12 +240,7 @@ const Endpoint = Schema.Struct({
     "This data type represents the information you need to connect to an Amazon RDS DB instance. This data type is used as a response element in the following actions:\n  +   ``CreateDBInstance`` \n  +   ``DescribeDBInstances`` \n  +   ``DeleteDBInstance`` \n  \n For the data structure that represents Amazon Aurora DB cluster endpoints, see ``DBClusterEndpoint``.",
   identifier: "Endpoint",
 });
-interface DBInstanceStatusInfo {
-  readonly Message?: string;
-  readonly Normal?: boolean;
-  readonly Status?: string;
-  readonly StatusType?: string;
-}
+
 const DBInstanceStatusInfo = Schema.Struct({
   Message: Schema.optionalKey(
     Schema.String.annotate({
@@ -330,10 +269,7 @@ const DBInstanceStatusInfo = Schema.Struct({
   description: "Provides a list of status information for a DB instance.",
   identifier: "DBInstanceStatusInfo",
 });
-interface MasterUserSecret_1 {
-  readonly SecretArn?: string;
-  readonly KmsKeyId?: string;
-}
+
 const MasterUserSecret_1 = Schema.Struct({
   SecretArn: Schema.optionalKey(
     Schema.String.annotate({
@@ -352,128 +288,9 @@ const MasterUserSecret_1 = Schema.Struct({
     "The ``MasterUserSecret`` return value specifies the secret managed by RDS in AWS Secrets Manager for the master user password.\n For more information, see [Password management with Secrets Manager](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-secrets-manager.html) in the *Amazon RDS User Guide* and [Password management with Secrets Manager](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/rds-secrets-manager.html) in the *Amazon Aurora User Guide.*",
   identifier: "MasterUserSecret_1",
 });
-export interface AWSDBInstanceProps {
-  readonly AllocatedStorage?: string;
-  readonly AllowMajorVersionUpgrade?: boolean;
-  readonly AssociatedRoles?: ResourceInputItems;
-  readonly AutoMinorVersionUpgrade?: boolean;
-  readonly AutomaticBackupReplicationRegion?: string;
-  readonly AutomaticBackupReplicationKmsKeyId?: string;
-  readonly AutomaticBackupReplicationRetentionPeriod?: number;
-  readonly AvailabilityZone?: string;
-  readonly BackupRetentionPeriod?: number;
-  readonly BackupTarget?: string;
-  readonly CACertificateIdentifier?: string;
-  readonly CertificateRotationRestart?: boolean;
-  readonly CharacterSetName?: string;
-  readonly CopyTagsToSnapshot?: boolean;
-  readonly CustomIAMInstanceProfile?: string;
-  readonly DatabaseInsightsMode?: string;
-  readonly DBClusterIdentifier?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "rds";
-        readonly resource: "dbcluster";
-      }>
-    | string;
-  readonly DBClusterSnapshotIdentifier?: string;
-  readonly DBInstanceClass?: string;
-  readonly DBInstanceIdentifier?: string;
-  readonly DBName?: string;
-  readonly DBParameterGroupName?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "rds";
-        readonly resource: "dbparametergroup";
-      }>
-    | string;
-  readonly DBSecurityGroups?: ResourceInputItems_1;
-  readonly DBSnapshotIdentifier?: string;
-  readonly DBSubnetGroupName?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "rds";
-        readonly resource: "dbsubnetgroup";
-      }>
-    | string;
-  readonly DBSystemId?: string;
-  readonly DedicatedLogVolume?: boolean;
-  readonly DeleteAutomatedBackups?: boolean;
-  readonly DeletionProtection?: boolean;
-  readonly Domain?: string;
-  readonly DomainAuthSecretArn?: string;
-  readonly DomainDnsIps?: ResourceInputItems_2;
-  readonly DomainFqdn?: string;
-  readonly DomainIAMRoleName?: string;
-  readonly DomainOu?: string;
-  readonly EnableCloudwatchLogsExports?: ResourceInputItems_3;
-  readonly EnableIAMDatabaseAuthentication?: boolean;
-  readonly EnablePerformanceInsights?: boolean;
-  readonly Engine?: string;
-  readonly EngineLifecycleSupport?: string;
-  readonly EngineVersion?: string;
-  readonly ManageMasterUserPassword?: boolean;
-  readonly Iops?: number;
-  readonly KmsKeyId?: string;
-  readonly LicenseModel?: string;
-  readonly MasterUserAuthenticationType?: string;
-  readonly MasterUsername?: string;
-  readonly MasterUserPassword?: string;
-  readonly MasterUserSecret?: MasterUserSecret;
-  readonly MaxAllocatedStorage?: number;
-  readonly MonitoringInterval?: number;
-  readonly MonitoringRoleArn?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "iam";
-        readonly resource: "role";
-      }>
-    | string;
-  readonly MultiAZ?: boolean;
-  readonly NcharCharacterSetName?: string;
-  readonly NetworkType?: string;
-  readonly OptionGroupName?: string;
-  readonly PerformanceInsightsKMSKeyId?: string;
-  readonly PerformanceInsightsRetentionPeriod?: number;
-  readonly Port?: string;
-  readonly PreferredBackupWindow?: string;
-  readonly PreferredMaintenanceWindow?: string;
-  readonly ProcessorFeatures?: ResourceInputItems_4;
-  readonly PromotionTier?: number;
-  readonly PubliclyAccessible?: boolean;
-  readonly ReplicaMode?: string;
-  readonly RestoreTime?: string;
-  readonly SourceDBClusterIdentifier?: string;
-  readonly SourceDbiResourceId?: string;
-  readonly SourceDBInstanceAutomatedBackupsArn?: string;
-  readonly SourceDBInstanceIdentifier?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "rds";
-        readonly resource: "dbinstance";
-      }>
-    | string;
-  readonly SourceRegion?: string;
-  readonly StorageEncrypted?: boolean;
-  readonly StorageType?: string;
-  readonly StorageThroughput?: number;
-  readonly Tags?: ResourceInputItems_5;
-  readonly TdeCredentialArn?: string;
-  readonly TdeCredentialPassword?: string;
-  readonly Timezone?: string;
-  readonly UseDefaultProcessorFeatures?: boolean;
-  readonly UseLatestRestorableTime?: boolean;
-  readonly VPCSecurityGroups?: globalThis.ReadonlyArray<
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "ec2";
-        readonly resource: "securitygroup";
-      }>
-    | string
-  >;
-  readonly ApplyImmediately?: boolean;
-  readonly AdditionalStorageVolumes?: ResourceInputItems_6;
-}
+
+export type AWSDBInstanceProps = typeof AWSDBInstancePropsSchema.Type;
+
 export const AWSDBInstanceResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
   service: "rds",
@@ -501,17 +318,14 @@ export const AWSDBInstanceResourceSchema = ResourceSchemaAnnotationSchema.make({
   },
   primaryIdentifier: ["/properties/DBInstanceIdentifier"],
 });
+
 export const AWSDBInstancePropsSchema = annotateResourceSchema(
   Schema.Struct({
     AllocatedStorage: Schema.optionalKey(
       Schema.String.annotate({
         description:
           "The amount of storage in gibibytes (GiB) to be initially allocated for the database instance.\n  If any value is set in the ``Iops`` parameter, ``AllocatedStorage`` must be at least 100 GiB, which corresponds to the minimum Iops value of 1,000. If you increase the ``Iops`` value (in 1,000 IOPS increments), then you must also increase the ``AllocatedStorage`` value (in 100-GiB increments). \n   *Amazon Aurora* \n Not applicable. Aurora cluster volumes automatically grow as the amount of data in your database increases, though you are only charged for the space that you use in an Aurora cluster volume.\n  *Db2* \n Constraints to the amount of storage for each storage type are the following:\n  +  General Purpose (SSD) storage (gp3): Must be an integer from 20 to 64000.\n  +  Provisioned IOPS storage (io1): Must be an integer from 100 to 64000.\n  \n  *MySQL* \n Constraints to the amount of storage for each storage type are the following: \n  +  General Purpose (SSD) storage (gp2): Must be an integer from 20 to 65536.\n  +  Provisioned IOPS storage (io1): Must be an integer from 100 to 65536.\n  +  Magnetic storage (standard): Must be an integer from 5 to 3072.\n  \n  *MariaDB* \n Constraints to the amount of storage for each storage type are the following: \n  +  General Purpose (SSD) storage (gp2): Must be an integer from 20 to 65536.\n  +  Provisioned IOPS storage (io1): Must be an integer from 100 to 65536.\n  +  Magnetic storage (standard): Must be an integer from 5 to 3072.\n  \n  *PostgreSQL* \n Constraints to the amount of storage for each storage type are the following: \n  +  General Purpose (SSD) storage (gp2): Must be an integer from 20 to 65536.\n  +  Provisioned IOPS storage (io1): Must be an integer from 100 to 65536.\n  +  Magnetic storage (standard): Must be an integer from 5 to 3072.\n  \n  *Oracle* \n Constraints to the amount of storage for each storage type are the following: \n  +  General Purpose (SSD) storage (gp2): Must be an integer from 20 to 65536.\n  +  Provisioned IOPS storage (io1): Must be an integer from 100 to 65536.\n  +  Magnetic storage (standard): Must be an integer from 10 to 3072.\n  \n  *SQL Server* \n Constraints to the amount of storage for each storage type are the following: \n  +  General Purpose (SSD) storage (gp2):\n  +  Enterprise and Standard editions: Must be an integer from 20 to 16384.\n  +  Web and Express editions: Must be an integer from 20 to 16384.\n  \n  +  Provisioned IOPS storage (io1):\n  +  Enterprise and Standard editions: Must be an integer from 20 to 16384.\n  +  Web and Express editions: Must be an integer from 20 to 16384.\n  \n  +  Magnetic storage (standard):\n  +  Enterprise and Standard editions: Must be an integer from 20 to 1024.\n  +  Web and Express editions: Must be an integer from 20 to 1024.",
-      }).check(
-        resourcePattern_1.annotate({
-          expected: "a string matching the RegExp ^[0-9]*$",
-        }),
-      ),
+      }).check(resourcePattern_1),
     ),
     AllowMajorVersionUpgrade: Schema.optionalKey(
       Schema.Boolean.annotate({
@@ -541,13 +355,7 @@ export const AWSDBInstancePropsSchema = annotateResourceSchema(
       Schema.Number.annotate({
         description:
           "The retention period for automated backups in a different AWS Region. Use this parameter to set a unique retention period that only applies to cross-Region automated backups. To enable automated backups in a different Region, specify a positive value for the ``AutomaticBackupReplicationRegion`` parameter. \n If not specified, this parameter defaults to the value of the ``BackupRetentionPeriod`` parameter. The maximum allowed value is 35.",
-      })
-        .check(Schema.isInt().annotate({ expected: "an integer" }))
-        .check(
-          Schema.isGreaterThanOrEqualTo(1).annotate({
-            expected: "a value greater than or equal to 1",
-          }),
-        ),
+      }).check(Schema.isInt(), Schema.isGreaterThanOrEqualTo(1)),
     ),
     AvailabilityZone: Schema.optionalKey(
       Schema.String.annotate({
@@ -559,13 +367,7 @@ export const AWSDBInstancePropsSchema = annotateResourceSchema(
       Schema.Number.annotate({
         description:
           "The number of days for which automated backups are retained. Setting this parameter to a positive number enables backups. Setting this parameter to 0 disables automated backups.\n  *Amazon Aurora* \n Not applicable. The retention period for automated backups is managed by the DB cluster.\n Default: 1\n Constraints:\n  +  Must be a value from 0 to 35\n  +  Can't be set to 0 if the DB instance is a source to read replicas",
-      })
-        .check(Schema.isInt().annotate({ expected: "an integer" }))
-        .check(
-          Schema.isGreaterThanOrEqualTo(0).annotate({
-            expected: "a value greater than or equal to 0",
-          }),
-        ),
+      }).check(Schema.isInt(), Schema.isGreaterThanOrEqualTo(0)),
     ),
     BackupTarget: Schema.optionalKey(
       Schema.String.annotate({
@@ -651,23 +453,11 @@ export const AWSDBInstancePropsSchema = annotateResourceSchema(
       Schema.String.annotate({
         description:
           "A name for the DB instance. If you specify a name, AWS CloudFormation converts it to lowercase. If you don't specify a name, AWS CloudFormation generates a unique physical ID and uses that ID for the DB instance. For more information, see [Name Type](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-name.html).\n For information about constraints that apply to DB instance identifiers, see [Naming constraints in Amazon RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Limits.html#RDS_Limits.Constraints) in the *Amazon RDS User Guide*.\n  If you specify a name, you can't perform updates that require replacement of this resource. You can perform updates that require no or some interruption. If you must replace the resource, specify a new name.",
-      })
-        .check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-        )
-        .check(
-          Schema.isMaxCodePoints(63).annotate({
-            expected: "a string with at most 63 code points",
-          }),
-        )
-        .check(
-          resourcePattern_2.annotate({
-            expected:
-              "a string matching the RegExp ^$|^[a-zA-Z]{1}(?:-?[a-zA-Z0-9]){0,62}$",
-          }),
-        ),
+      }).check(
+        Schema.isMinLength(1),
+        Schema.isMaxCodePoints(63),
+        resourcePattern_2,
+      ),
     ),
     DBName: Schema.optionalKey(
       Schema.String.annotate({
@@ -830,7 +620,7 @@ export const AWSDBInstancePropsSchema = annotateResourceSchema(
       Schema.Number.annotate({
         description:
           "The number of I/O operations per second (IOPS) that the database provisions. The value must be equal to or greater than 1000. \n If you specify this property, you must follow the range of allowed ratios of your requested IOPS rate to the amount of storage that you allocate (IOPS to allocated storage). For example, you can provision an Oracle database instance with 1000 IOPS and 200 GiB of storage (a ratio of 5:1), or specify 2000 IOPS with 200 GiB of storage (a ratio of 10:1). For more information, see [Amazon RDS Provisioned IOPS Storage to Improve Performance](https://docs.aws.amazon.com/AmazonRDS/latest/DeveloperGuide/CHAP_Storage.html#USER_PIOPS) in the *Amazon RDS User Guide*.\n  If you specify ``io1`` for the ``StorageType`` property, then you must also specify the ``Iops`` property.\n  Constraints:\n  +  For RDS for Db2, MariaDB, MySQL, Oracle, and PostgreSQL - Must be a multiple between .5 and 50 of the storage amount for the DB instance.\n  +  For RDS for SQL Server - Must be a multiple between 1 and 50 of the storage amount for the DB instance.",
-      }).check(Schema.isInt().annotate({ expected: "an integer" })),
+      }).check(Schema.isInt()),
     ),
     KmsKeyId: Schema.optionalKey(
       Schema.String.annotate({
@@ -854,23 +644,11 @@ export const AWSDBInstancePropsSchema = annotateResourceSchema(
       Schema.String.annotate({
         description:
           "The master user name for the DB instance.\n  If you specify the ``SourceDBInstanceIdentifier`` or ``DBSnapshotIdentifier`` property, don't specify this property. The value is inherited from the source DB instance or snapshot.\n When migrating a self-managed Db2 database, we recommend that you use the same master username as your self-managed Db2 instance name.\n   *Amazon Aurora* \n Not applicable. The name for the master user is managed by the DB cluster. \n  *RDS for Db2* \n Constraints:\n  +  Must be 1 to 16 letters or numbers.\n  +  First character must be a letter.\n  +  Can't be a reserved word for the chosen database engine.\n  \n  *RDS for MariaDB* \n Constraints:\n  +  Must be 1 to 16 letters or numbers.\n  +  Can't be a reserved word for the chosen database engine.\n  \n  *RDS for Microsoft SQL Server* \n Constraints:\n  +  Must be 1 to 128 letters or numbers.\n  +  First character must be a letter.\n  +  Can't be a reserved word for the chosen database engine.\n  \n  *RDS for MySQL* \n Constraints:\n  +  Must be 1 to 16 letters or numbers.\n  +  First character must be a letter.\n  +  Can't be a reserved word for the chosen database engine.\n  \n  *RDS for Oracle* \n Constraints:\n  +  Must be 1 to 30 letters or numbers.\n  +  First character must be a letter.\n  +  Can't be a reserved word for the chosen database engine.\n  \n  *RDS for PostgreSQL* \n Constraints:\n  +  Must be 1 to 63 letters or numbers.\n  +  First character must be a letter.\n  +  Can't be a reserved word for the chosen database engine.",
-      })
-        .check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-        )
-        .check(
-          Schema.isMaxCodePoints(128).annotate({
-            expected: "a string with at most 128 code points",
-          }),
-        )
-        .check(
-          resourcePattern_3.annotate({
-            expected:
-              "a string matching the RegExp ^[a-zA-Z][a-zA-Z0-9_]{0,127}$",
-          }),
-        ),
+      }).check(
+        Schema.isMinLength(1),
+        Schema.isMaxCodePoints(128),
+        resourcePattern_3,
+      ),
     ),
     MasterUserPassword: Schema.optionalKey(
       Schema.String.annotate({
@@ -883,13 +661,13 @@ export const AWSDBInstancePropsSchema = annotateResourceSchema(
       Schema.Number.annotate({
         description:
           "The upper limit in gibibytes (GiB) to which Amazon RDS can automatically scale the storage of the DB instance.\n For more information about this setting, including limitations that apply to it, see [Managing capacity automatically with Amazon RDS storage autoscaling](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIOPS.StorageTypes.html#USER_PIOPS.Autoscaling) in the *Amazon RDS User Guide*.\n This setting doesn't apply to the following DB instances:\n  +  Amazon Aurora (Storage is managed by the DB cluster.)\n  +  RDS Custom",
-      }).check(Schema.isInt().annotate({ expected: "an integer" })),
+      }).check(Schema.isInt()),
     ),
     MonitoringInterval: Schema.optionalKey(
       Schema.Number.annotate({
         description:
           "The interval, in seconds, between points when Enhanced Monitoring metrics are collected for the DB instance. To disable collection of Enhanced Monitoring metrics, specify ``0``.\n If ``MonitoringRoleArn`` is specified, then you must set ``MonitoringInterval`` to a value other than ``0``.\n This setting doesn't apply to RDS Custom DB instances.\n Valid Values: ``0 | 1 | 5 | 10 | 15 | 30 | 60``\n Default: ``0``",
-      }).check(Schema.isInt().annotate({ expected: "an integer" })),
+      }).check(Schema.isInt()),
     ),
     MonitoringRoleArn: Schema.optionalKey(
       Schema.Union([
@@ -951,17 +729,13 @@ export const AWSDBInstancePropsSchema = annotateResourceSchema(
       Schema.Number.annotate({
         description:
           "The number of days to retain Performance Insights data. When creating a DB instance without enabling Performance Insights, you can't specify the parameter ``PerformanceInsightsRetentionPeriod``.\n This setting doesn't apply to RDS Custom DB instances.\n Valid Values:\n  +   ``7`` \n  +  *month* * 31, where *month* is a number of months from 1-23. Examples: ``93`` (3 months * 31), ``341`` (11 months * 31), ``589`` (19 months * 31)\n  +   ``731`` \n  \n Default: ``7`` days\n If you specify a retention period that isn't valid, such as ``94``, Amazon RDS returns an error.",
-      }).check(Schema.isInt().annotate({ expected: "an integer" })),
+      }).check(Schema.isInt()),
     ),
     Port: Schema.optionalKey(
       Schema.String.annotate({
         description:
           "The port number on which the database accepts connections.\n This setting doesn't apply to Aurora DB instances. The port number is managed by the cluster.\n Valid Values: ``1150-65535``\n Default:\n  +  RDS for Db2 - ``50000``\n  +  RDS for MariaDB - ``3306``\n  +  RDS for Microsoft SQL Server - ``1433``\n  +  RDS for MySQL - ``3306``\n  +  RDS for Oracle - ``1521``\n  +  RDS for PostgreSQL - ``5432``\n  \n Constraints:\n  +  For RDS for Microsoft SQL Server, the value can't be ``1234``, ``1434``, ``3260``, ``3343``, ``3389``, ``47001``, or ``49152-49156``.",
-      }).check(
-        resourcePattern_4.annotate({
-          expected: "a string matching the RegExp ^\\d*$",
-        }),
-      ),
+      }).check(resourcePattern_4),
     ),
     PreferredBackupWindow: Schema.optionalKey(
       Schema.String.annotate({
@@ -980,13 +754,7 @@ export const AWSDBInstancePropsSchema = annotateResourceSchema(
       Schema.Number.annotate({
         description:
           "The order of priority in which an Aurora Replica is promoted to the primary instance after a failure of the existing primary instance. For more information, see [Fault Tolerance for an Aurora DB Cluster](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Concepts.AuroraHighAvailability.html#Aurora.Managing.FaultTolerance) in the *Amazon Aurora User Guide*.\n This setting doesn't apply to RDS Custom DB instances.\n Default: ``1``\n Valid Values: ``0 - 15``",
-      })
-        .check(Schema.isInt().annotate({ expected: "an integer" }))
-        .check(
-          Schema.isGreaterThanOrEqualTo(0).annotate({
-            expected: "a value greater than or equal to 0",
-          }),
-        ),
+      }).check(Schema.isInt(), Schema.isGreaterThanOrEqualTo(0)),
     ),
     PubliclyAccessible: Schema.optionalKey(
       Schema.Boolean.annotate({
@@ -1073,7 +841,7 @@ export const AWSDBInstancePropsSchema = annotateResourceSchema(
       Schema.Number.annotate({
         description:
           "Specifies the storage throughput value, in mebibyte per second (MiBps), for the DB instance. This setting applies only to the ``gp3`` storage type. \n This setting doesn't apply to RDS Custom or Amazon Aurora.",
-      }).check(Schema.isInt().annotate({ expected: "an integer" })),
+      }).check(Schema.isInt()),
     ),
     Tags: Schema.optionalKey(ResourceInputItems_5),
     TdeCredentialArn: Schema.optionalKey(
@@ -1128,11 +896,7 @@ export const AWSDBInstancePropsSchema = annotateResourceSchema(
           description:
             "A list of the VPC security group IDs to assign to the DB instance. The list can include both the physical IDs of existing VPC security groups and references to [AWS::EC2::SecurityGroup](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-security-group.html) resources created in the template.\n If you plan to update the resource, don't specify VPC security groups in a shared VPC.\n  If you set ``VPCSecurityGroups``, you must not set [DBSecurityGroups](https://docs.aws.amazon.com//AWSCloudFormation/latest/UserGuide/aws-properties-rds-database-instance.html#cfn-rds-dbinstance-dbsecuritygroups), and vice versa.\n  You can migrate a DB instance in your stack from an RDS DB security group to a VPC security group, but keep the following in mind:\n  +  You can't revert to using an RDS security group after you establish a VPC security group membership.\n  +  When you migrate your DB instance to VPC security groups, if your stack update rolls back because the DB instance update fails or because an update fails in another AWS CloudFormation resource, the rollback fails because it can't revert to an RDS security group.\n  +  To use the properties that are available when you use a VPC security group, you must recreate the DB instance. If you don't, AWS CloudFormation submits only the property values that are listed in the [DBSecurityGroups](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-rds-database-instance.html#cfn-rds-dbinstance-dbsecuritygroups) property.\n  \n  To avoid this situation, migrate your DB instance to using VPC security groups only when that is the only change in your stack template. \n  *Amazon Aurora* \n Not applicable. The associated list of EC2 VPC security groups is managed by the DB cluster. If specified, the setting must match the DB cluster setting.",
         })
-        .check(
-          Schema.isUnique().annotate({
-            expected: "an array with unique items",
-          }),
-        ),
+        .check(Schema.isUnique()),
     ),
     ApplyImmediately: Schema.optionalKey(
       Schema.Boolean.annotate({
@@ -1144,25 +908,9 @@ export const AWSDBInstancePropsSchema = annotateResourceSchema(
   }),
   AWSDBInstanceResourceSchema,
 );
-export interface AWSDBInstanceOutputs {
-  readonly AutomaticRestartTime?: string;
-  readonly CertificateDetails?: CertificateDetails;
-  readonly Endpoint?: Endpoint;
-  readonly DbiResourceId?: string;
-  readonly DBInstanceArn?: string;
-  readonly DBInstanceStatus?: string;
-  readonly InstanceCreateTime?: string;
-  readonly IsStorageConfigUpgradeAvailable?: boolean;
-  readonly LatestRestorableTime?: string;
-  readonly ListenerEndpoint?: Endpoint;
-  readonly PercentProgress?: string;
-  readonly ReadReplicaDBClusterIdentifiers?: globalThis.ReadonlyArray<string>;
-  readonly ReadReplicaDBInstanceIdentifiers?: globalThis.ReadonlyArray<string>;
-  readonly ResumeFullAutomationModeTime?: string;
-  readonly SecondaryAvailabilityZone?: string;
-  readonly StatusInfos?: globalThis.ReadonlyArray<DBInstanceStatusInfo>;
-  readonly DBInstanceIdentifier?: string;
-}
+
+export type AWSDBInstanceOutputs = typeof AWSDBInstanceOutputsSchema.Type;
+
 export const AWSDBInstanceOutputsSchema = Schema.Struct({
   AutomaticRestartTime: Schema.optionalKey(
     Schema.String.annotate({ description: "" }),
@@ -1210,120 +958,22 @@ export const AWSDBInstanceOutputsSchema = Schema.Struct({
     Schema.String.annotate({
       description:
         "A name for the DB instance. If you specify a name, AWS CloudFormation converts it to lowercase. If you don't specify a name, AWS CloudFormation generates a unique physical ID and uses that ID for the DB instance. For more information, see [Name Type](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-name.html).\n For information about constraints that apply to DB instance identifiers, see [Naming constraints in Amazon RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Limits.html#RDS_Limits.Constraints) in the *Amazon RDS User Guide*.\n  If you specify a name, you can't perform updates that require replacement of this resource. You can perform updates that require no or some interruption. If you must replace the resource, specify a new name.",
-    })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(63).annotate({
-          expected: "a string with at most 63 code points",
-        }),
-      )
-      .check(
-        resourcePattern_2.annotate({
-          expected:
-            "a string matching the RegExp ^$|^[a-zA-Z]{1}(?:-?[a-zA-Z0-9]){0,62}$",
-        }),
-      ),
+    }).check(
+      Schema.isMinLength(1),
+      Schema.isMaxCodePoints(63),
+      resourcePattern_2,
+    ),
   ),
 });
-export interface AWSDBInstanceRequest {
-  readonly AllocatedStorage?: string;
-  readonly AllowMajorVersionUpgrade?: boolean;
-  readonly AssociatedRoles?: ResourceInputItems;
-  readonly AutoMinorVersionUpgrade?: boolean;
-  readonly AutomaticBackupReplicationRegion?: string;
-  readonly AutomaticBackupReplicationKmsKeyId?: string;
-  readonly AutomaticBackupReplicationRetentionPeriod?: number;
-  readonly AvailabilityZone?: string;
-  readonly BackupRetentionPeriod?: number;
-  readonly BackupTarget?: string;
-  readonly CACertificateIdentifier?: string;
-  readonly CertificateRotationRestart?: boolean;
-  readonly CharacterSetName?: string;
-  readonly CopyTagsToSnapshot?: boolean;
-  readonly CustomIAMInstanceProfile?: string;
-  readonly DatabaseInsightsMode?: string;
-  readonly DBClusterIdentifier?: string;
-  readonly DBClusterSnapshotIdentifier?: string;
-  readonly DBInstanceClass?: string;
-  readonly DBInstanceIdentifier?: string;
-  readonly DBName?: string;
-  readonly DBParameterGroupName?: string;
-  readonly DBSecurityGroups?: ResourceInputItems_1;
-  readonly DBSnapshotIdentifier?: string;
-  readonly DBSubnetGroupName?: string;
-  readonly DBSystemId?: string;
-  readonly DedicatedLogVolume?: boolean;
-  readonly DeleteAutomatedBackups?: boolean;
-  readonly DeletionProtection?: boolean;
-  readonly Domain?: string;
-  readonly DomainAuthSecretArn?: string;
-  readonly DomainDnsIps?: ResourceInputItems_2;
-  readonly DomainFqdn?: string;
-  readonly DomainIAMRoleName?: string;
-  readonly DomainOu?: string;
-  readonly EnableCloudwatchLogsExports?: ResourceInputItems_3;
-  readonly EnableIAMDatabaseAuthentication?: boolean;
-  readonly EnablePerformanceInsights?: boolean;
-  readonly Engine?: string;
-  readonly EngineLifecycleSupport?: string;
-  readonly EngineVersion?: string;
-  readonly ManageMasterUserPassword?: boolean;
-  readonly Iops?: number;
-  readonly KmsKeyId?: string;
-  readonly LicenseModel?: string;
-  readonly MasterUserAuthenticationType?: string;
-  readonly MasterUsername?: string;
-  readonly MasterUserPassword?: string;
-  readonly MasterUserSecret?: MasterUserSecret_1;
-  readonly MaxAllocatedStorage?: number;
-  readonly MonitoringInterval?: number;
-  readonly MonitoringRoleArn?: string;
-  readonly MultiAZ?: boolean;
-  readonly NcharCharacterSetName?: string;
-  readonly NetworkType?: string;
-  readonly OptionGroupName?: string;
-  readonly PerformanceInsightsKMSKeyId?: string;
-  readonly PerformanceInsightsRetentionPeriod?: number;
-  readonly Port?: string;
-  readonly PreferredBackupWindow?: string;
-  readonly PreferredMaintenanceWindow?: string;
-  readonly ProcessorFeatures?: ResourceInputItems_4;
-  readonly PromotionTier?: number;
-  readonly PubliclyAccessible?: boolean;
-  readonly ReplicaMode?: string;
-  readonly RestoreTime?: string;
-  readonly SourceDBClusterIdentifier?: string;
-  readonly SourceDbiResourceId?: string;
-  readonly SourceDBInstanceAutomatedBackupsArn?: string;
-  readonly SourceDBInstanceIdentifier?: string;
-  readonly SourceRegion?: string;
-  readonly StorageEncrypted?: boolean;
-  readonly StorageType?: string;
-  readonly StorageThroughput?: number;
-  readonly Tags?: ResourceInputItems_5;
-  readonly TdeCredentialArn?: string;
-  readonly TdeCredentialPassword?: string;
-  readonly Timezone?: string;
-  readonly UseDefaultProcessorFeatures?: boolean;
-  readonly UseLatestRestorableTime?: boolean;
-  readonly VPCSecurityGroups?: globalThis.ReadonlyArray<string>;
-  readonly ApplyImmediately?: boolean;
-  readonly AdditionalStorageVolumes?: ResourceInputItems_6;
-}
+
+export type AWSDBInstanceRequest = typeof AWSDBInstanceRequestSchema.Type;
+
 export const AWSDBInstanceRequestSchema = Schema.Struct({
   AllocatedStorage: Schema.optionalKey(
     Schema.String.annotate({
       description:
         "The amount of storage in gibibytes (GiB) to be initially allocated for the database instance.\n  If any value is set in the ``Iops`` parameter, ``AllocatedStorage`` must be at least 100 GiB, which corresponds to the minimum Iops value of 1,000. If you increase the ``Iops`` value (in 1,000 IOPS increments), then you must also increase the ``AllocatedStorage`` value (in 100-GiB increments). \n   *Amazon Aurora* \n Not applicable. Aurora cluster volumes automatically grow as the amount of data in your database increases, though you are only charged for the space that you use in an Aurora cluster volume.\n  *Db2* \n Constraints to the amount of storage for each storage type are the following:\n  +  General Purpose (SSD) storage (gp3): Must be an integer from 20 to 64000.\n  +  Provisioned IOPS storage (io1): Must be an integer from 100 to 64000.\n  \n  *MySQL* \n Constraints to the amount of storage for each storage type are the following: \n  +  General Purpose (SSD) storage (gp2): Must be an integer from 20 to 65536.\n  +  Provisioned IOPS storage (io1): Must be an integer from 100 to 65536.\n  +  Magnetic storage (standard): Must be an integer from 5 to 3072.\n  \n  *MariaDB* \n Constraints to the amount of storage for each storage type are the following: \n  +  General Purpose (SSD) storage (gp2): Must be an integer from 20 to 65536.\n  +  Provisioned IOPS storage (io1): Must be an integer from 100 to 65536.\n  +  Magnetic storage (standard): Must be an integer from 5 to 3072.\n  \n  *PostgreSQL* \n Constraints to the amount of storage for each storage type are the following: \n  +  General Purpose (SSD) storage (gp2): Must be an integer from 20 to 65536.\n  +  Provisioned IOPS storage (io1): Must be an integer from 100 to 65536.\n  +  Magnetic storage (standard): Must be an integer from 5 to 3072.\n  \n  *Oracle* \n Constraints to the amount of storage for each storage type are the following: \n  +  General Purpose (SSD) storage (gp2): Must be an integer from 20 to 65536.\n  +  Provisioned IOPS storage (io1): Must be an integer from 100 to 65536.\n  +  Magnetic storage (standard): Must be an integer from 10 to 3072.\n  \n  *SQL Server* \n Constraints to the amount of storage for each storage type are the following: \n  +  General Purpose (SSD) storage (gp2):\n  +  Enterprise and Standard editions: Must be an integer from 20 to 16384.\n  +  Web and Express editions: Must be an integer from 20 to 16384.\n  \n  +  Provisioned IOPS storage (io1):\n  +  Enterprise and Standard editions: Must be an integer from 20 to 16384.\n  +  Web and Express editions: Must be an integer from 20 to 16384.\n  \n  +  Magnetic storage (standard):\n  +  Enterprise and Standard editions: Must be an integer from 20 to 1024.\n  +  Web and Express editions: Must be an integer from 20 to 1024.",
-    }).check(
-      resourcePattern_1.annotate({
-        expected: "a string matching the RegExp ^[0-9]*$",
-      }),
-    ),
+    }).check(resourcePattern_1),
   ),
   AllowMajorVersionUpgrade: Schema.optionalKey(
     Schema.Boolean.annotate({
@@ -1353,13 +1003,7 @@ export const AWSDBInstanceRequestSchema = Schema.Struct({
     Schema.Number.annotate({
       description:
         "The retention period for automated backups in a different AWS Region. Use this parameter to set a unique retention period that only applies to cross-Region automated backups. To enable automated backups in a different Region, specify a positive value for the ``AutomaticBackupReplicationRegion`` parameter. \n If not specified, this parameter defaults to the value of the ``BackupRetentionPeriod`` parameter. The maximum allowed value is 35.",
-    })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
-        }),
-      ),
+    }).check(Schema.isInt(), Schema.isGreaterThanOrEqualTo(1)),
   ),
   AvailabilityZone: Schema.optionalKey(
     Schema.String.annotate({
@@ -1371,13 +1015,7 @@ export const AWSDBInstanceRequestSchema = Schema.Struct({
     Schema.Number.annotate({
       description:
         "The number of days for which automated backups are retained. Setting this parameter to a positive number enables backups. Setting this parameter to 0 disables automated backups.\n  *Amazon Aurora* \n Not applicable. The retention period for automated backups is managed by the DB cluster.\n Default: 1\n Constraints:\n  +  Must be a value from 0 to 35\n  +  Can't be set to 0 if the DB instance is a source to read replicas",
-    })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(0).annotate({
-          expected: "a value greater than or equal to 0",
-        }),
-      ),
+    }).check(Schema.isInt(), Schema.isGreaterThanOrEqualTo(0)),
   ),
   BackupTarget: Schema.optionalKey(
     Schema.String.annotate({
@@ -1443,23 +1081,11 @@ export const AWSDBInstanceRequestSchema = Schema.Struct({
     Schema.String.annotate({
       description:
         "A name for the DB instance. If you specify a name, AWS CloudFormation converts it to lowercase. If you don't specify a name, AWS CloudFormation generates a unique physical ID and uses that ID for the DB instance. For more information, see [Name Type](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-name.html).\n For information about constraints that apply to DB instance identifiers, see [Naming constraints in Amazon RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Limits.html#RDS_Limits.Constraints) in the *Amazon RDS User Guide*.\n  If you specify a name, you can't perform updates that require replacement of this resource. You can perform updates that require no or some interruption. If you must replace the resource, specify a new name.",
-    })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(63).annotate({
-          expected: "a string with at most 63 code points",
-        }),
-      )
-      .check(
-        resourcePattern_2.annotate({
-          expected:
-            "a string matching the RegExp ^$|^[a-zA-Z]{1}(?:-?[a-zA-Z0-9]){0,62}$",
-        }),
-      ),
+    }).check(
+      Schema.isMinLength(1),
+      Schema.isMaxCodePoints(63),
+      resourcePattern_2,
+    ),
   ),
   DBName: Schema.optionalKey(
     Schema.String.annotate({
@@ -1582,7 +1208,7 @@ export const AWSDBInstanceRequestSchema = Schema.Struct({
     Schema.Number.annotate({
       description:
         "The number of I/O operations per second (IOPS) that the database provisions. The value must be equal to or greater than 1000. \n If you specify this property, you must follow the range of allowed ratios of your requested IOPS rate to the amount of storage that you allocate (IOPS to allocated storage). For example, you can provision an Oracle database instance with 1000 IOPS and 200 GiB of storage (a ratio of 5:1), or specify 2000 IOPS with 200 GiB of storage (a ratio of 10:1). For more information, see [Amazon RDS Provisioned IOPS Storage to Improve Performance](https://docs.aws.amazon.com/AmazonRDS/latest/DeveloperGuide/CHAP_Storage.html#USER_PIOPS) in the *Amazon RDS User Guide*.\n  If you specify ``io1`` for the ``StorageType`` property, then you must also specify the ``Iops`` property.\n  Constraints:\n  +  For RDS for Db2, MariaDB, MySQL, Oracle, and PostgreSQL - Must be a multiple between .5 and 50 of the storage amount for the DB instance.\n  +  For RDS for SQL Server - Must be a multiple between 1 and 50 of the storage amount for the DB instance.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   KmsKeyId: Schema.optionalKey(
     Schema.String.annotate({
@@ -1606,23 +1232,11 @@ export const AWSDBInstanceRequestSchema = Schema.Struct({
     Schema.String.annotate({
       description:
         "The master user name for the DB instance.\n  If you specify the ``SourceDBInstanceIdentifier`` or ``DBSnapshotIdentifier`` property, don't specify this property. The value is inherited from the source DB instance or snapshot.\n When migrating a self-managed Db2 database, we recommend that you use the same master username as your self-managed Db2 instance name.\n   *Amazon Aurora* \n Not applicable. The name for the master user is managed by the DB cluster. \n  *RDS for Db2* \n Constraints:\n  +  Must be 1 to 16 letters or numbers.\n  +  First character must be a letter.\n  +  Can't be a reserved word for the chosen database engine.\n  \n  *RDS for MariaDB* \n Constraints:\n  +  Must be 1 to 16 letters or numbers.\n  +  Can't be a reserved word for the chosen database engine.\n  \n  *RDS for Microsoft SQL Server* \n Constraints:\n  +  Must be 1 to 128 letters or numbers.\n  +  First character must be a letter.\n  +  Can't be a reserved word for the chosen database engine.\n  \n  *RDS for MySQL* \n Constraints:\n  +  Must be 1 to 16 letters or numbers.\n  +  First character must be a letter.\n  +  Can't be a reserved word for the chosen database engine.\n  \n  *RDS for Oracle* \n Constraints:\n  +  Must be 1 to 30 letters or numbers.\n  +  First character must be a letter.\n  +  Can't be a reserved word for the chosen database engine.\n  \n  *RDS for PostgreSQL* \n Constraints:\n  +  Must be 1 to 63 letters or numbers.\n  +  First character must be a letter.\n  +  Can't be a reserved word for the chosen database engine.",
-    })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        resourcePattern_3.annotate({
-          expected:
-            "a string matching the RegExp ^[a-zA-Z][a-zA-Z0-9_]{0,127}$",
-        }),
-      ),
+    }).check(
+      Schema.isMinLength(1),
+      Schema.isMaxCodePoints(128),
+      resourcePattern_3,
+    ),
   ),
   MasterUserPassword: Schema.optionalKey(
     Schema.String.annotate({
@@ -1635,13 +1249,13 @@ export const AWSDBInstanceRequestSchema = Schema.Struct({
     Schema.Number.annotate({
       description:
         "The upper limit in gibibytes (GiB) to which Amazon RDS can automatically scale the storage of the DB instance.\n For more information about this setting, including limitations that apply to it, see [Managing capacity automatically with Amazon RDS storage autoscaling](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIOPS.StorageTypes.html#USER_PIOPS.Autoscaling) in the *Amazon RDS User Guide*.\n This setting doesn't apply to the following DB instances:\n  +  Amazon Aurora (Storage is managed by the DB cluster.)\n  +  RDS Custom",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   MonitoringInterval: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "The interval, in seconds, between points when Enhanced Monitoring metrics are collected for the DB instance. To disable collection of Enhanced Monitoring metrics, specify ``0``.\n If ``MonitoringRoleArn`` is specified, then you must set ``MonitoringInterval`` to a value other than ``0``.\n This setting doesn't apply to RDS Custom DB instances.\n Valid Values: ``0 | 1 | 5 | 10 | 15 | 30 | 60``\n Default: ``0``",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   MonitoringRoleArn: Schema.optionalKey(
     Schema.String.annotate({
@@ -1683,17 +1297,13 @@ export const AWSDBInstanceRequestSchema = Schema.Struct({
     Schema.Number.annotate({
       description:
         "The number of days to retain Performance Insights data. When creating a DB instance without enabling Performance Insights, you can't specify the parameter ``PerformanceInsightsRetentionPeriod``.\n This setting doesn't apply to RDS Custom DB instances.\n Valid Values:\n  +   ``7`` \n  +  *month* * 31, where *month* is a number of months from 1-23. Examples: ``93`` (3 months * 31), ``341`` (11 months * 31), ``589`` (19 months * 31)\n  +   ``731`` \n  \n Default: ``7`` days\n If you specify a retention period that isn't valid, such as ``94``, Amazon RDS returns an error.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   Port: Schema.optionalKey(
     Schema.String.annotate({
       description:
         "The port number on which the database accepts connections.\n This setting doesn't apply to Aurora DB instances. The port number is managed by the cluster.\n Valid Values: ``1150-65535``\n Default:\n  +  RDS for Db2 - ``50000``\n  +  RDS for MariaDB - ``3306``\n  +  RDS for Microsoft SQL Server - ``1433``\n  +  RDS for MySQL - ``3306``\n  +  RDS for Oracle - ``1521``\n  +  RDS for PostgreSQL - ``5432``\n  \n Constraints:\n  +  For RDS for Microsoft SQL Server, the value can't be ``1234``, ``1434``, ``3260``, ``3343``, ``3389``, ``47001``, or ``49152-49156``.",
-    }).check(
-      resourcePattern_4.annotate({
-        expected: "a string matching the RegExp ^\\d*$",
-      }),
-    ),
+    }).check(resourcePattern_4),
   ),
   PreferredBackupWindow: Schema.optionalKey(
     Schema.String.annotate({
@@ -1712,13 +1322,7 @@ export const AWSDBInstanceRequestSchema = Schema.Struct({
     Schema.Number.annotate({
       description:
         "The order of priority in which an Aurora Replica is promoted to the primary instance after a failure of the existing primary instance. For more information, see [Fault Tolerance for an Aurora DB Cluster](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Concepts.AuroraHighAvailability.html#Aurora.Managing.FaultTolerance) in the *Amazon Aurora User Guide*.\n This setting doesn't apply to RDS Custom DB instances.\n Default: ``1``\n Valid Values: ``0 - 15``",
-    })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(0).annotate({
-          expected: "a value greater than or equal to 0",
-        }),
-      ),
+    }).check(Schema.isInt(), Schema.isGreaterThanOrEqualTo(0)),
   ),
   PubliclyAccessible: Schema.optionalKey(
     Schema.Boolean.annotate({
@@ -1785,7 +1389,7 @@ export const AWSDBInstanceRequestSchema = Schema.Struct({
     Schema.Number.annotate({
       description:
         "Specifies the storage throughput value, in mebibyte per second (MiBps), for the DB instance. This setting applies only to the ``gp3`` storage type. \n This setting doesn't apply to RDS Custom or Amazon Aurora.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   Tags: Schema.optionalKey(ResourceInputItems_5),
   TdeCredentialArn: Schema.optionalKey(
@@ -1818,9 +1422,7 @@ export const AWSDBInstanceRequestSchema = Schema.Struct({
         description:
           "A list of the VPC security group IDs to assign to the DB instance. The list can include both the physical IDs of existing VPC security groups and references to [AWS::EC2::SecurityGroup](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-security-group.html) resources created in the template.\n If you plan to update the resource, don't specify VPC security groups in a shared VPC.\n  If you set ``VPCSecurityGroups``, you must not set [DBSecurityGroups](https://docs.aws.amazon.com//AWSCloudFormation/latest/UserGuide/aws-properties-rds-database-instance.html#cfn-rds-dbinstance-dbsecuritygroups), and vice versa.\n  You can migrate a DB instance in your stack from an RDS DB security group to a VPC security group, but keep the following in mind:\n  +  You can't revert to using an RDS security group after you establish a VPC security group membership.\n  +  When you migrate your DB instance to VPC security groups, if your stack update rolls back because the DB instance update fails or because an update fails in another AWS CloudFormation resource, the rollback fails because it can't revert to an RDS security group.\n  +  To use the properties that are available when you use a VPC security group, you must recreate the DB instance. If you don't, AWS CloudFormation submits only the property values that are listed in the [DBSecurityGroups](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-rds-database-instance.html#cfn-rds-dbinstance-dbsecuritygroups) property.\n  \n  To avoid this situation, migrate your DB instance to using VPC security groups only when that is the only change in your stack template. \n  *Amazon Aurora* \n Not applicable. The associated list of EC2 VPC security groups is managed by the DB cluster. If specified, the setting must match the DB cluster setting.",
       })
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
+      .check(Schema.isUnique()),
   ),
   ApplyImmediately: Schema.optionalKey(
     Schema.Boolean.annotate({
@@ -1830,10 +1432,11 @@ export const AWSDBInstanceRequestSchema = Schema.Struct({
   ),
   AdditionalStorageVolumes: Schema.optionalKey(ResourceInputItems_6),
 });
+
 /**
- * The AWSDBInstanceRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
+ * The AWSDBInstanceRelationshipIssues constant lists ambiguous output choices.
+ * Pass the raw AWS value for each listed field, or select a source
+ * output in relationshipOverrides to enable resource references.
  */
 export const AWSDBInstanceRelationshipIssues = [
   {
@@ -1851,14 +1454,16 @@ export const AWSDBInstanceRelationshipIssues = [
       "Choose one of the permitted source properties before using a resource reference",
   },
 ];
+
 export const AWSDBInstanceResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("rds"),
   resource: Schema.Literal("dbinstance"),
 });
+
 /**
- * The AWSDBInstanceResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSDBInstanceResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSDBInstanceResource<
   Props = AWSDBInstanceProps,
@@ -1882,8 +1487,8 @@ export class AWSDBInstanceResource<
     });
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The AutomaticRestartTime getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get AutomaticRestartTime(): Required<AWSDBInstanceOutputs>["AutomaticRestartTime"] {
     const value: Required<AWSDBInstanceOutputs>["AutomaticRestartTime"] =
@@ -1898,8 +1503,8 @@ export class AWSDBInstanceResource<
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The CertificateDetails getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get CertificateDetails(): Required<AWSDBInstanceOutputs>["CertificateDetails"] {
     const value: Required<AWSDBInstanceOutputs>["CertificateDetails"] =
@@ -1914,8 +1519,8 @@ export class AWSDBInstanceResource<
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The Endpoint getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get Endpoint(): Required<AWSDBInstanceOutputs>["Endpoint"] {
     const value: Required<AWSDBInstanceOutputs>["Endpoint"] =
@@ -1928,8 +1533,8 @@ export class AWSDBInstanceResource<
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The DbiResourceId getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get DbiResourceId(): Required<AWSDBInstanceOutputs>["DbiResourceId"] {
     const value: Required<AWSDBInstanceOutputs>["DbiResourceId"] =
@@ -1942,8 +1547,8 @@ export class AWSDBInstanceResource<
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The DBInstanceArn getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get DBInstanceArn(): Required<AWSDBInstanceOutputs>["DBInstanceArn"] {
     const value: Required<AWSDBInstanceOutputs>["DBInstanceArn"] =
@@ -1956,8 +1561,8 @@ export class AWSDBInstanceResource<
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The DBInstanceStatus getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get DBInstanceStatus(): Required<AWSDBInstanceOutputs>["DBInstanceStatus"] {
     const value: Required<AWSDBInstanceOutputs>["DBInstanceStatus"] =
@@ -1970,8 +1575,8 @@ export class AWSDBInstanceResource<
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The InstanceCreateTime getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get InstanceCreateTime(): Required<AWSDBInstanceOutputs>["InstanceCreateTime"] {
     const value: Required<AWSDBInstanceOutputs>["InstanceCreateTime"] =
@@ -1986,8 +1591,8 @@ export class AWSDBInstanceResource<
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The IsStorageConfigUpgradeAvailable getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get IsStorageConfigUpgradeAvailable(): Required<AWSDBInstanceOutputs>["IsStorageConfigUpgradeAvailable"] {
     const value: Required<AWSDBInstanceOutputs>["IsStorageConfigUpgradeAvailable"] =
@@ -2002,8 +1607,8 @@ export class AWSDBInstanceResource<
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The LatestRestorableTime getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get LatestRestorableTime(): Required<AWSDBInstanceOutputs>["LatestRestorableTime"] {
     const value: Required<AWSDBInstanceOutputs>["LatestRestorableTime"] =
@@ -2018,8 +1623,8 @@ export class AWSDBInstanceResource<
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The ListenerEndpoint getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get ListenerEndpoint(): Required<AWSDBInstanceOutputs>["ListenerEndpoint"] {
     const value: Required<AWSDBInstanceOutputs>["ListenerEndpoint"] =
@@ -2032,8 +1637,8 @@ export class AWSDBInstanceResource<
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The PercentProgress getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get PercentProgress(): Required<AWSDBInstanceOutputs>["PercentProgress"] {
     const value: Required<AWSDBInstanceOutputs>["PercentProgress"] =
@@ -2046,8 +1651,8 @@ export class AWSDBInstanceResource<
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The ReadReplicaDBClusterIdentifiers getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get ReadReplicaDBClusterIdentifiers(): Required<AWSDBInstanceOutputs>["ReadReplicaDBClusterIdentifiers"] {
     const value: Required<AWSDBInstanceOutputs>["ReadReplicaDBClusterIdentifiers"] =
@@ -2062,8 +1667,8 @@ export class AWSDBInstanceResource<
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The ReadReplicaDBInstanceIdentifiers getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get ReadReplicaDBInstanceIdentifiers(): Required<AWSDBInstanceOutputs>["ReadReplicaDBInstanceIdentifiers"] {
     const value: Required<AWSDBInstanceOutputs>["ReadReplicaDBInstanceIdentifiers"] =
@@ -2078,8 +1683,8 @@ export class AWSDBInstanceResource<
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The ResumeFullAutomationModeTime getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get ResumeFullAutomationModeTime(): Required<AWSDBInstanceOutputs>["ResumeFullAutomationModeTime"] {
     const value: Required<AWSDBInstanceOutputs>["ResumeFullAutomationModeTime"] =
@@ -2094,8 +1699,8 @@ export class AWSDBInstanceResource<
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The SecondaryAvailabilityZone getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get SecondaryAvailabilityZone(): Required<AWSDBInstanceOutputs>["SecondaryAvailabilityZone"] {
     const value: Required<AWSDBInstanceOutputs>["SecondaryAvailabilityZone"] =
@@ -2110,8 +1715,8 @@ export class AWSDBInstanceResource<
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The StatusInfos getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get StatusInfos(): Required<AWSDBInstanceOutputs>["StatusInfos"] {
     const value: Required<AWSDBInstanceOutputs>["StatusInfos"] =
@@ -2124,8 +1729,8 @@ export class AWSDBInstanceResource<
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The DBInstanceIdentifier getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get DBInstanceIdentifier(): Required<AWSDBInstanceOutputs>["DBInstanceIdentifier"] {
     const value: Required<AWSDBInstanceOutputs>["DBInstanceIdentifier"] =
@@ -2140,8 +1745,11 @@ export class AWSDBInstanceResource<
     return value;
   }
   /**
-   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
-   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
    */
   output<Name extends keyof typeof AWSDBInstanceOutputsSchema.fields>(
     name: Name,
@@ -2153,10 +1761,10 @@ export class AWSDBInstanceResource<
     );
   }
 }
+
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSDBInstanceDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSDBInstanceDeclaration<Props>(
   key: ResourceKey,
@@ -2167,10 +1775,7 @@ export function createAWSDBInstanceDeclaration<Props>(
     new AWSDBInstanceResource<Props>(key, props, binding);
   return resource;
 }
-/**
- * The AWSDBInstance resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
+
 export const AWSDBInstance = Effect.fn("AWSDBInstance")(function* (input: {
   logicalId: string;
   props: AWSDBInstanceProps;

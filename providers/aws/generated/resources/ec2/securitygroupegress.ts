@@ -1,7 +1,5 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
-// Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
@@ -13,29 +11,10 @@ import {
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
-export interface AWSSecurityGroupEgressProps {
-  readonly CidrIp?: string;
-  readonly CidrIpv6?: string;
-  readonly Description?: string;
-  readonly FromPort?: number;
-  readonly ToPort?: number;
-  readonly IpProtocol: string;
-  readonly DestinationSecurityGroupId?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "ec2";
-        readonly resource: "securitygroup";
-      }>
-    | string;
-  readonly DestinationPrefixListId?: string;
-  readonly GroupId:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "ec2";
-        readonly resource: "securitygroup";
-      }>
-    | string;
-}
+
+export type AWSSecurityGroupEgressProps =
+  typeof AWSSecurityGroupEgressPropsSchema.Type;
+
 export const AWSSecurityGroupEgressResourceSchema =
   ResourceSchemaAnnotationSchema.make({
     provider: "aws",
@@ -58,6 +37,7 @@ export const AWSSecurityGroupEgressResourceSchema =
     },
     primaryIdentifier: ["/properties/Id"],
   });
+
 export const AWSSecurityGroupEgressPropsSchema = annotateResourceSchema(
   Schema.Struct({
     CidrIp: Schema.optionalKey(
@@ -82,13 +62,13 @@ export const AWSSecurityGroupEgressPropsSchema = annotateResourceSchema(
       Schema.Number.annotate({
         description:
           "If the protocol is TCP or UDP, this is the start of the port range. If the protocol is ICMP or ICMPv6, this is the ICMP type or -1 (all ICMP types).",
-      }).check(Schema.isInt().annotate({ expected: "an integer" })),
+      }).check(Schema.isInt()),
     ),
     ToPort: Schema.optionalKey(
       Schema.Number.annotate({
         description:
           "If the protocol is TCP or UDP, this is the end of the port range. If the protocol is ICMP or ICMPv6, this is the ICMP code or -1 (all ICMP codes). If the start port is -1 (all ICMP types), then the end port must be -1 (all ICMP codes).",
-      }).check(Schema.isInt().annotate({ expected: "an integer" })),
+      }).check(Schema.isInt()),
     ),
     IpProtocol: Schema.String.annotate({
       description:
@@ -153,23 +133,17 @@ export const AWSSecurityGroupEgressPropsSchema = annotateResourceSchema(
   }),
   AWSSecurityGroupEgressResourceSchema,
 );
-export interface AWSSecurityGroupEgressOutputs {
-  readonly Id?: string;
-}
+
+export type AWSSecurityGroupEgressOutputs =
+  typeof AWSSecurityGroupEgressOutputsSchema.Type;
+
 export const AWSSecurityGroupEgressOutputsSchema = Schema.Struct({
   Id: Schema.optionalKey(Schema.String.annotate({ description: "" })),
 });
-export interface AWSSecurityGroupEgressRequest {
-  readonly CidrIp?: string;
-  readonly CidrIpv6?: string;
-  readonly Description?: string;
-  readonly FromPort?: number;
-  readonly ToPort?: number;
-  readonly IpProtocol: string;
-  readonly DestinationSecurityGroupId?: string;
-  readonly DestinationPrefixListId?: string;
-  readonly GroupId: string;
-}
+
+export type AWSSecurityGroupEgressRequest =
+  typeof AWSSecurityGroupEgressRequestSchema.Type;
+
 export const AWSSecurityGroupEgressRequestSchema = Schema.Struct({
   CidrIp: Schema.optionalKey(
     Schema.String.annotate({
@@ -193,13 +167,13 @@ export const AWSSecurityGroupEgressRequestSchema = Schema.Struct({
     Schema.Number.annotate({
       description:
         "If the protocol is TCP or UDP, this is the start of the port range. If the protocol is ICMP or ICMPv6, this is the ICMP type or -1 (all ICMP types).",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   ToPort: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "If the protocol is TCP or UDP, this is the end of the port range. If the protocol is ICMP or ICMPv6, this is the ICMP code or -1 (all ICMP codes). If the start port is -1 (all ICMP types), then the end port must be -1 (all ICMP codes).",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   IpProtocol: Schema.String.annotate({
     description:
@@ -222,20 +196,16 @@ export const AWSSecurityGroupEgressRequestSchema = Schema.Struct({
       "The ID of the security group. You must specify either the security group ID or the security group name in the request. For security groups in a nondefault VPC, you must specify the security group ID.",
   }),
 });
-/**
- * The AWSSecurityGroupEgressRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSSecurityGroupEgressRelationshipIssues = [];
+
 export const AWSSecurityGroupEgressResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("ec2"),
   resource: Schema.Literal("securitygroupegress"),
 });
+
 /**
- * The AWSSecurityGroupEgressResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSSecurityGroupEgressResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSSecurityGroupEgressResource<
   Props = AWSSecurityGroupEgressProps,
@@ -259,8 +229,8 @@ export class AWSSecurityGroupEgressResource<
     });
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The Id getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get Id(): Required<AWSSecurityGroupEgressOutputs>["Id"] {
     const value: Required<AWSSecurityGroupEgressOutputs>["Id"] =
@@ -273,8 +243,11 @@ export class AWSSecurityGroupEgressResource<
     return value;
   }
   /**
-   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
-   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
    */
   output<Name extends keyof typeof AWSSecurityGroupEgressOutputsSchema.fields>(
     name: Name,
@@ -286,10 +259,10 @@ export class AWSSecurityGroupEgressResource<
     );
   }
 }
+
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSSecurityGroupEgressDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSSecurityGroupEgressDeclaration<Props>(
   key: ResourceKey,
@@ -300,10 +273,7 @@ export function createAWSSecurityGroupEgressDeclaration<Props>(
     new AWSSecurityGroupEgressResource<Props>(key, props, binding);
   return resource;
 }
-/**
- * The AWSSecurityGroupEgress resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
+
 export const AWSSecurityGroupEgress = Effect.fn("AWSSecurityGroupEgress")(
   function* (input: { logicalId: string; props: AWSSecurityGroupEgressProps }) {
     const graph = yield* ResourceGraphBuilder;

@@ -1,13 +1,10 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
-// Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
-  type ResourceInputJson,
   ResourceInputJsonSchema,
   type ResourceKey,
   ResourceOutput,
@@ -15,19 +12,9 @@ import {
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
-export interface AWSRolePolicyProps {
-  readonly PolicyDocument: {
-    readonly [x: string]: ResourceInputJson;
-  };
-  readonly PolicyName: string;
-  readonly RoleName:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "iam";
-        readonly resource: "role";
-      }>
-    | string;
-}
+
+export type AWSRolePolicyProps = typeof AWSRolePolicyPropsSchema.Type;
+
 export const AWSRolePolicyResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
   service: "iam",
@@ -40,6 +27,7 @@ export const AWSRolePolicyResourceSchema = ResourceSchemaAnnotationSchema.make({
   },
   primaryIdentifier: ["/properties/PolicyName", "/properties/RoleName"],
 });
+
 export const AWSRolePolicyPropsSchema = annotateResourceSchema(
   Schema.Struct({
     PolicyDocument: Schema.Record(
@@ -80,10 +68,9 @@ export const AWSRolePolicyPropsSchema = annotateResourceSchema(
   }),
   AWSRolePolicyResourceSchema,
 );
-export interface AWSRolePolicyOutputs {
-  readonly PolicyName: string;
-  readonly RoleName: string;
-}
+
+export type AWSRolePolicyOutputs = typeof AWSRolePolicyOutputsSchema.Type;
+
 export const AWSRolePolicyOutputsSchema = Schema.Struct({
   PolicyName: Schema.String.annotate({
     description:
@@ -94,13 +81,9 @@ export const AWSRolePolicyOutputsSchema = Schema.Struct({
       "The name of the role to associate the policy with.\n This parameter allows (through its [regex pattern](https://docs.aws.amazon.com/http://wikipedia.org/wiki/regex)) a string of characters consisting of upper and lowercase alphanumeric characters with no spaces. You can also include any of the following characters: _+=,.@-",
   }),
 });
-export interface AWSRolePolicyRequest {
-  readonly PolicyDocument: {
-    readonly [x: string]: Schema.Json;
-  };
-  readonly PolicyName: string;
-  readonly RoleName: string;
-}
+
+export type AWSRolePolicyRequest = typeof AWSRolePolicyRequestSchema.Type;
+
 export const AWSRolePolicyRequestSchema = Schema.Struct({
   PolicyDocument: Schema.Record(
     Schema.String,
@@ -118,20 +101,16 @@ export const AWSRolePolicyRequestSchema = Schema.Struct({
       "The name of the role to associate the policy with.\n This parameter allows (through its [regex pattern](https://docs.aws.amazon.com/http://wikipedia.org/wiki/regex)) a string of characters consisting of upper and lowercase alphanumeric characters with no spaces. You can also include any of the following characters: _+=,.@-",
   }),
 });
-/**
- * The AWSRolePolicyRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSRolePolicyRelationshipIssues = [];
+
 export const AWSRolePolicyResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("iam"),
   resource: Schema.Literal("rolepolicy"),
 });
+
 /**
- * The AWSRolePolicyResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSRolePolicyResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSRolePolicyResource<
   Props = AWSRolePolicyProps,
@@ -155,8 +134,8 @@ export class AWSRolePolicyResource<
     });
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The PolicyName getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get PolicyName(): Required<AWSRolePolicyOutputs>["PolicyName"] {
     const value: Required<AWSRolePolicyOutputs>["PolicyName"] =
@@ -169,8 +148,8 @@ export class AWSRolePolicyResource<
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The RoleName getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get RoleName(): Required<AWSRolePolicyOutputs>["RoleName"] {
     const value: Required<AWSRolePolicyOutputs>["RoleName"] =
@@ -183,8 +162,11 @@ export class AWSRolePolicyResource<
     return value;
   }
   /**
-   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
-   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
    */
   output<Name extends keyof typeof AWSRolePolicyOutputsSchema.fields>(
     name: Name,
@@ -196,10 +178,10 @@ export class AWSRolePolicyResource<
     );
   }
 }
+
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSRolePolicyDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSRolePolicyDeclaration<Props>(
   key: ResourceKey,
@@ -210,10 +192,7 @@ export function createAWSRolePolicyDeclaration<Props>(
     new AWSRolePolicyResource<Props>(key, props, binding);
   return resource;
 }
-/**
- * The AWSRolePolicy resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
+
 export const AWSRolePolicy = Effect.fn("AWSRolePolicy")(function* (input: {
   logicalId: string;
   props: AWSRolePolicyProps;

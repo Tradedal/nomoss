@@ -139,8 +139,8 @@ export const StripeV1AccountResourceTypeSchema = Schema.Struct({
 });
 
 /**
- * The StripeV1AccountResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The StripeV1AccountResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class StripeV1AccountResource<
   Props = StripeV1AccountPropsEntity,
@@ -165,8 +165,8 @@ export class StripeV1AccountResource<
   }
 
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The V1AccountId getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get V1AccountId(): Required<StripeV1AccountOutputs>["V1AccountId"] {
     const value: Required<StripeV1AccountOutputs>["V1AccountId"] =
@@ -181,9 +181,8 @@ export class StripeV1AccountResource<
 }
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createStripeV1AccountDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createStripeV1AccountDeclaration<Props>(
   key: ResourceKey,

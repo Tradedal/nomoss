@@ -116,8 +116,8 @@ export const StripeOutboundPaymentResourceTypeSchema = Schema.Struct({
 });
 
 /**
- * The StripeOutboundPaymentResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The StripeOutboundPaymentResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class StripeOutboundPaymentResource<
   Props = StripeOutboundPaymentPropsEntity,
@@ -142,8 +142,8 @@ export class StripeOutboundPaymentResource<
   }
 
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The OutboundPaymentId getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get OutboundPaymentId(): Required<StripeOutboundPaymentOutputs>["OutboundPaymentId"] {
     const value: Required<StripeOutboundPaymentOutputs>["OutboundPaymentId"] =
@@ -158,9 +158,8 @@ export class StripeOutboundPaymentResource<
 }
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createStripeOutboundPaymentDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createStripeOutboundPaymentDeclaration<Props>(
   key: ResourceKey,

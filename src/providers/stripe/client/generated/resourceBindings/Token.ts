@@ -108,8 +108,8 @@ export const StripeTokenResourceTypeSchema = Schema.Struct({
 });
 
 /**
- * The StripeTokenResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The StripeTokenResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class StripeTokenResource<
   Props = StripeTokenPropsEntity,
@@ -134,8 +134,8 @@ export class StripeTokenResource<
   }
 
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The TokenId getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get TokenId(): Required<StripeTokenOutputs>["TokenId"] {
     const value: Required<StripeTokenOutputs>["TokenId"] =
@@ -150,9 +150,8 @@ export class StripeTokenResource<
 }
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createStripeTokenDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createStripeTokenDeclaration<Props>(
   key: ResourceKey,

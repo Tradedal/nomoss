@@ -147,8 +147,8 @@ export const StripePaymentMethodDomainResourceTypeSchema = Schema.Struct({
 });
 
 /**
- * The StripePaymentMethodDomainResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The StripePaymentMethodDomainResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class StripePaymentMethodDomainResource<
   Props = StripePaymentMethodDomainPropsEntity,
@@ -173,8 +173,8 @@ export class StripePaymentMethodDomainResource<
   }
 
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The PaymentMethodDomainId getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get PaymentMethodDomainId(): Required<StripePaymentMethodDomainOutputs>["PaymentMethodDomainId"] {
     const value: Required<StripePaymentMethodDomainOutputs>["PaymentMethodDomainId"] =
@@ -189,9 +189,8 @@ export class StripePaymentMethodDomainResource<
 }
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createStripePaymentMethodDomainDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createStripePaymentMethodDomainDeclaration<Props>(
   key: ResourceKey,

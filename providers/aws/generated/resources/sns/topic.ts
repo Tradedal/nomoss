@@ -1,13 +1,10 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
-// Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
-  type ResourceInputJson,
   ResourceInputJsonSchema,
   type ResourceKey,
   ResourceOutput,
@@ -16,21 +13,6 @@ import {
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
-interface Subscription {
-  readonly Endpoint:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "lambda";
-        readonly resource: "function";
-      }>
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "sqs";
-        readonly resource: "queue";
-      }>
-    | string;
-  readonly Protocol: string;
-}
 const Subscription = Schema.Struct({
   Endpoint: Schema.Union([
     Schema.Union([
@@ -81,10 +63,7 @@ const Subscription = Schema.Struct({
     "``Subscription`` is an embedded property that describes the subscription endpoints of an SNS topic.\n  For full control over subscription behavior (for example, delivery policy, filtering, raw message delivery, and cross-region subscriptions), use the [AWS::SNS::Subscription](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-sns-subscription.html) resource.",
   identifier: "Subscription",
 });
-interface Tag {
-  readonly Key: string;
-  readonly Value: string;
-}
+
 const Tag = Schema.Struct({
   Key: Schema.String.annotate({
     description: "The required key portion of the tag.",
@@ -96,17 +75,12 @@ const Tag = Schema.Struct({
   description: "The list of tags to be added to the specified topic.",
   identifier: "Tag",
 });
-type ResourceInputItems = globalThis.ReadonlyArray<Tag>;
+
 const ResourceInputItems = Schema.Array(Tag).annotate({
   description:
     "The list of tags to add to a new topic.\n  To be able to tag a topic on creation, you must have the ``sns:CreateTopic`` and ``sns:TagResource`` permissions.",
 });
-interface LoggingConfig {
-  readonly Protocol: "http/s" | "sqs" | "lambda" | "firehose" | "application";
-  readonly SuccessFeedbackRoleArn?: string;
-  readonly SuccessFeedbackSampleRate?: string;
-  readonly FailureFeedbackRoleArn?: string;
-}
+
 const LoggingConfig = Schema.Struct({
   Protocol: Schema.Literals([
     "http/s",
@@ -141,19 +115,14 @@ const LoggingConfig = Schema.Struct({
     "The ``LoggingConfig`` property type specifies the ``Delivery`` status logging configuration for an [AWS::SNS::Topic](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-sns-topic.html).",
   identifier: "LoggingConfig",
 });
-type ResourceInputItems_1 = globalThis.ReadonlyArray<LoggingConfig>;
+
 const ResourceInputItems_1 = Schema.Array(LoggingConfig)
   .annotate({
     description:
       "The ``DeliveryStatusLogging`` configuration enables you to log the delivery status of messages sent from your Amazon SNS topic to subscribed endpoints with the following supported delivery protocols:\n  +  HTTP \n  +  Amazon Kinesis Data Firehose\n  +   AWS Lambda\n  +  Platform application endpoint\n  +  Amazon Simple Queue Service\n  \n Once configured, log entries are sent to Amazon CloudWatch Logs.",
   })
-  .check(
-    Schema.isUnique().annotate({ expected: "an array with unique items" }),
-  );
-interface Subscription_1 {
-  readonly Endpoint: string;
-  readonly Protocol: string;
-}
+  .check(Schema.isUnique());
+
 const Subscription_1 = Schema.Struct({
   Endpoint: Schema.String.annotate({
     description:
@@ -168,31 +137,9 @@ const Subscription_1 = Schema.Struct({
     "``Subscription`` is an embedded property that describes the subscription endpoints of an SNS topic.\n  For full control over subscription behavior (for example, delivery policy, filtering, raw message delivery, and cross-region subscriptions), use the [AWS::SNS::Subscription](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-sns-subscription.html) resource.",
   identifier: "Subscription_1",
 });
-export interface AWSTopicProps {
-  readonly DisplayName?: string;
-  readonly KmsMasterKeyId?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "kms";
-        readonly resource: "alias";
-      }>
-    | string;
-  readonly DataProtectionPolicy?: {
-    readonly [x: string]: ResourceInputJson;
-  };
-  readonly Subscription?: globalThis.ReadonlyArray<Subscription>;
-  readonly FifoTopic?: boolean;
-  readonly ContentBasedDeduplication?: boolean;
-  readonly ArchivePolicy?: {
-    readonly [x: string]: ResourceInputJson;
-  };
-  readonly FifoThroughputScope?: string;
-  readonly Tags?: ResourceInputItems;
-  readonly TopicName?: string;
-  readonly SignatureVersion?: string;
-  readonly TracingConfig?: string;
-  readonly DeliveryStatusLogging?: ResourceInputItems_1;
-}
+
+export type AWSTopicProps = typeof AWSTopicPropsSchema.Type;
+
 export const AWSTopicResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
   service: "sns",
@@ -205,6 +152,7 @@ export const AWSTopicResourceSchema = ResourceSchemaAnnotationSchema.make({
   },
   primaryIdentifier: ["/properties/TopicArn"],
 });
+
 export const AWSTopicPropsSchema = annotateResourceSchema(
   Schema.Struct({
     DisplayName: Schema.optionalKey(
@@ -294,31 +242,15 @@ export const AWSTopicPropsSchema = annotateResourceSchema(
   }),
   AWSTopicResourceSchema,
 );
-export interface AWSTopicOutputs {
-  readonly TopicArn?: string;
-}
+
+export type AWSTopicOutputs = typeof AWSTopicOutputsSchema.Type;
+
 export const AWSTopicOutputsSchema = Schema.Struct({
   TopicArn: Schema.optionalKey(Schema.String.annotate({ description: "" })),
 });
-export interface AWSTopicRequest {
-  readonly DisplayName?: string;
-  readonly KmsMasterKeyId?: string;
-  readonly DataProtectionPolicy?: {
-    readonly [x: string]: Schema.Json;
-  };
-  readonly Subscription?: globalThis.ReadonlyArray<Subscription_1>;
-  readonly FifoTopic?: boolean;
-  readonly ContentBasedDeduplication?: boolean;
-  readonly ArchivePolicy?: {
-    readonly [x: string]: Schema.Json;
-  };
-  readonly FifoThroughputScope?: string;
-  readonly Tags?: ResourceInputItems;
-  readonly TopicName?: string;
-  readonly SignatureVersion?: string;
-  readonly TracingConfig?: string;
-  readonly DeliveryStatusLogging?: ResourceInputItems_1;
-}
+
+export type AWSTopicRequest = typeof AWSTopicRequestSchema.Type;
+
 export const AWSTopicRequestSchema = Schema.Struct({
   DisplayName: Schema.optionalKey(
     Schema.String.annotate({
@@ -391,10 +323,11 @@ export const AWSTopicRequestSchema = Schema.Struct({
   ),
   DeliveryStatusLogging: Schema.optionalKey(ResourceInputItems_1),
 });
+
 /**
- * The AWSTopicRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
+ * The AWSTopicRelationshipIssues constant lists ambiguous output choices.
+ * Pass the raw AWS value for each listed field, or select a source
+ * output in relationshipOverrides to enable resource references.
  */
 export const AWSTopicRelationshipIssues = [
   {
@@ -405,14 +338,16 @@ export const AWSTopicRelationshipIssues = [
       "Choose one of the permitted source properties before using a resource reference",
   },
 ];
+
 export const AWSTopicResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("sns"),
   resource: Schema.Literal("topic"),
 });
+
 /**
- * The AWSTopicResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSTopicResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSTopicResource<Props = AWSTopicProps> extends ResourceEntity<{
   readonly provider: "aws";
@@ -434,8 +369,8 @@ export class AWSTopicResource<Props = AWSTopicProps> extends ResourceEntity<{
     });
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The TopicArn getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get TopicArn(): Required<AWSTopicOutputs>["TopicArn"] {
     const value: Required<AWSTopicOutputs>["TopicArn"] =
@@ -448,8 +383,11 @@ export class AWSTopicResource<Props = AWSTopicProps> extends ResourceEntity<{
     return value;
   }
   /**
-   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
-   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
    */
   output<Name extends keyof typeof AWSTopicOutputsSchema.fields>(name: Name) {
     return new ResourceOutput(
@@ -459,10 +397,10 @@ export class AWSTopicResource<Props = AWSTopicProps> extends ResourceEntity<{
     );
   }
 }
+
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSTopicDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSTopicDeclaration<Props>(
   key: ResourceKey,
@@ -476,10 +414,7 @@ export function createAWSTopicDeclaration<Props>(
   );
   return resource;
 }
-/**
- * The AWSTopic resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
+
 export const AWSTopic = Effect.fn("AWSTopic")(function* (input: {
   logicalId: string;
   props: AWSTopicProps;

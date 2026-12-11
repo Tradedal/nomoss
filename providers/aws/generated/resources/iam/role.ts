@@ -1,13 +1,10 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
-// Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
-  type ResourceInputJson,
   ResourceInputJsonSchema,
   type ResourceKey,
   ResourceOutput,
@@ -16,14 +13,6 @@ import {
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
-interface Policy {
-  readonly PolicyDocument:
-    | string
-    | {
-        readonly [x: string]: ResourceInputJson;
-      };
-  readonly PolicyName: string;
-}
 const Policy = Schema.Struct({
   PolicyDocument: Schema.Union([
     Schema.String,
@@ -40,10 +29,7 @@ const Policy = Schema.Struct({
     "Contains information about an attached policy.\n An attached policy is a managed policy that has been attached to a user, group, or role.\n For more information about managed policies, refer to [Managed Policies and Inline Policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/policies-managed-vs-inline.html) in the *User Guide*.",
   identifier: "Policy",
 });
-interface Tag {
-  readonly Key: string;
-  readonly Value: string;
-}
+
 const Tag = Schema.Struct({
   Key: Schema.String.annotate({
     description:
@@ -58,19 +44,12 @@ const Tag = Schema.Struct({
     "A structure that represents user-provided metadata that can be associated with an IAM resource. For more information about tagging, see [Tagging IAM resources](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html) in the *IAM User Guide*.",
   identifier: "Tag",
 });
-type ResourceInputItems = globalThis.ReadonlyArray<Tag>;
+
 const ResourceInputItems = Schema.Array(Tag).annotate({
   description:
     "A list of tags that are attached to the role. For more information about tagging, see [Tagging IAM resources](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html) in the *IAM User Guide*.",
 });
-interface Policy_1 {
-  readonly PolicyDocument:
-    | string
-    | {
-        readonly [x: string]: Schema.Json;
-      };
-  readonly PolicyName: string;
-}
+
 const Policy_1 = Schema.Struct({
   PolicyDocument: Schema.Union([
     Schema.String,
@@ -90,34 +69,9 @@ const Policy_1 = Schema.Struct({
     "Contains information about an attached policy.\n An attached policy is a managed policy that has been attached to a user, group, or role.\n For more information about managed policies, refer to [Managed Policies and Inline Policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/policies-managed-vs-inline.html) in the *User Guide*.",
   identifier: "Policy_1",
 });
-export interface AWSRoleProps {
-  readonly AssumeRolePolicyDocument:
-    | {
-        readonly [x: string]: ResourceInputJson;
-      }
-    | string;
-  readonly Description?: string;
-  readonly ManagedPolicyArns?: globalThis.ReadonlyArray<
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "iam";
-        readonly resource: "managedpolicy";
-      }>
-    | string
-  >;
-  readonly MaxSessionDuration?: number;
-  readonly Path?: string;
-  readonly PermissionsBoundary?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "iam";
-        readonly resource: "managedpolicy";
-      }>
-    | string;
-  readonly Policies?: globalThis.ReadonlyArray<Policy>;
-  readonly RoleName?: string;
-  readonly Tags?: ResourceInputItems;
-}
+
+export type AWSRoleProps = typeof AWSRolePropsSchema.Type;
+
 export const AWSRoleResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
   service: "iam",
@@ -130,6 +84,7 @@ export const AWSRoleResourceSchema = ResourceSchemaAnnotationSchema.make({
   },
   primaryIdentifier: ["/properties/RoleName"],
 });
+
 export const AWSRolePropsSchema = annotateResourceSchema(
   Schema.Struct({
     AssumeRolePolicyDocument: Schema.Union([
@@ -172,17 +127,13 @@ export const AWSRolePropsSchema = annotateResourceSchema(
           description:
             "A list of Amazon Resource Names (ARNs) of the IAM managed policies that you want to attach to the role.\n For more information about ARNs, see [Amazon Resource Names (ARNs) and Service Namespaces](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html) in the *General Reference*.",
         })
-        .check(
-          Schema.isUnique().annotate({
-            expected: "an array with unique items",
-          }),
-        ),
+        .check(Schema.isUnique()),
     ),
     MaxSessionDuration: Schema.optionalKey(
       Schema.Number.annotate({
         description:
           "The maximum session duration (in seconds) that you want to set for the specified role. If you do not specify a value for this setting, the default value of one hour is applied. This setting can have a value from 1 hour to 12 hours.\n Anyone who assumes the role from the CLI or API can use the ``DurationSeconds`` API parameter or the ``duration-seconds``CLI parameter to request a longer session. The ``MaxSessionDuration`` setting determines the maximum duration that can be requested using the ``DurationSeconds`` parameter. If users don't specify a value for the ``DurationSeconds`` parameter, their security credentials are valid for one hour by default. This applies when you use the ``AssumeRole*`` API operations or the ``assume-role*``CLI operations but does not apply when you use those operations to create a console URL. For more information, see [Using IAM roles](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use.html) in the *IAM User Guide*.",
-      }).check(Schema.isInt().annotate({ expected: "an integer" })),
+      }).check(Schema.isInt()),
     ),
     Path: Schema.optionalKey(
       Schema.String.annotate({
@@ -232,11 +183,9 @@ export const AWSRolePropsSchema = annotateResourceSchema(
   }),
   AWSRoleResourceSchema,
 );
-export interface AWSRoleOutputs {
-  readonly Arn?: string;
-  readonly RoleId?: string;
-  readonly RoleName?: string;
-}
+
+export type AWSRoleOutputs = typeof AWSRoleOutputsSchema.Type;
+
 export const AWSRoleOutputsSchema = Schema.Struct({
   Arn: Schema.optionalKey(Schema.String.annotate({ description: "" })),
   RoleId: Schema.optionalKey(Schema.String.annotate({ description: "" })),
@@ -247,21 +196,9 @@ export const AWSRoleOutputsSchema = Schema.Struct({
     }),
   ),
 });
-export interface AWSRoleRequest {
-  readonly AssumeRolePolicyDocument:
-    | {
-        readonly [x: string]: Schema.Json;
-      }
-    | string;
-  readonly Description?: string;
-  readonly ManagedPolicyArns?: globalThis.ReadonlyArray<string>;
-  readonly MaxSessionDuration?: number;
-  readonly Path?: string;
-  readonly PermissionsBoundary?: string;
-  readonly Policies?: globalThis.ReadonlyArray<Policy_1>;
-  readonly RoleName?: string;
-  readonly Tags?: ResourceInputItems;
-}
+
+export type AWSRoleRequest = typeof AWSRoleRequestSchema.Type;
+
 export const AWSRoleRequestSchema = Schema.Struct({
   AssumeRolePolicyDocument: Schema.Union([
     Schema.Record(
@@ -284,15 +221,13 @@ export const AWSRoleRequestSchema = Schema.Struct({
         description:
           "A list of Amazon Resource Names (ARNs) of the IAM managed policies that you want to attach to the role.\n For more information about ARNs, see [Amazon Resource Names (ARNs) and Service Namespaces](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html) in the *General Reference*.",
       })
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
+      .check(Schema.isUnique()),
   ),
   MaxSessionDuration: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "The maximum session duration (in seconds) that you want to set for the specified role. If you do not specify a value for this setting, the default value of one hour is applied. This setting can have a value from 1 hour to 12 hours.\n Anyone who assumes the role from the CLI or API can use the ``DurationSeconds`` API parameter or the ``duration-seconds``CLI parameter to request a longer session. The ``MaxSessionDuration`` setting determines the maximum duration that can be requested using the ``DurationSeconds`` parameter. If users don't specify a value for the ``DurationSeconds`` parameter, their security credentials are valid for one hour by default. This applies when you use the ``AssumeRole*`` API operations or the ``assume-role*``CLI operations but does not apply when you use those operations to create a console URL. For more information, see [Using IAM roles](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use.html) in the *IAM User Guide*.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   Path: Schema.optionalKey(
     Schema.String.annotate({
@@ -320,20 +255,16 @@ export const AWSRoleRequestSchema = Schema.Struct({
   ),
   Tags: Schema.optionalKey(ResourceInputItems),
 });
-/**
- * The AWSRoleRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSRoleRelationshipIssues = [];
+
 export const AWSRoleResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("iam"),
   resource: Schema.Literal("role"),
 });
+
 /**
- * The AWSRoleResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSRoleResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSRoleResource<Props = AWSRoleProps> extends ResourceEntity<{
   readonly provider: "aws";
@@ -355,8 +286,8 @@ export class AWSRoleResource<Props = AWSRoleProps> extends ResourceEntity<{
     });
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The Arn getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get Arn(): Required<AWSRoleOutputs>["Arn"] {
     const value: Required<AWSRoleOutputs>["Arn"] = ResourceOutputBinding.value(
@@ -368,8 +299,8 @@ export class AWSRoleResource<Props = AWSRoleProps> extends ResourceEntity<{
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The RoleId getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get RoleId(): Required<AWSRoleOutputs>["RoleId"] {
     const value: Required<AWSRoleOutputs>["RoleId"] =
@@ -382,8 +313,8 @@ export class AWSRoleResource<Props = AWSRoleProps> extends ResourceEntity<{
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The RoleName getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get RoleName(): Required<AWSRoleOutputs>["RoleName"] {
     const value: Required<AWSRoleOutputs>["RoleName"] =
@@ -396,8 +327,11 @@ export class AWSRoleResource<Props = AWSRoleProps> extends ResourceEntity<{
     return value;
   }
   /**
-   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
-   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
    */
   output<Name extends keyof typeof AWSRoleOutputsSchema.fields>(name: Name) {
     return new ResourceOutput(
@@ -407,10 +341,10 @@ export class AWSRoleResource<Props = AWSRoleProps> extends ResourceEntity<{
     );
   }
 }
+
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSRoleDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSRoleDeclaration<Props>(
   key: ResourceKey,
@@ -424,10 +358,7 @@ export function createAWSRoleDeclaration<Props>(
   );
   return resource;
 }
-/**
- * The AWSRole resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
+
 export const AWSRole = Effect.fn("AWSRole")(function* (input: {
   logicalId: string;
   props: AWSRoleProps;

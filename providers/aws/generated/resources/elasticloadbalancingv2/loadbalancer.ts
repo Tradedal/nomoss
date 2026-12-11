@@ -1,7 +1,5 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
-// Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
@@ -14,16 +12,6 @@ import {
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
-interface LoadBalancerAttribute {
-  readonly Value?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "s3";
-        readonly resource: "bucket";
-      }>
-    | string;
-  readonly Key?: string;
-}
 const LoadBalancerAttribute = Schema.Struct({
   Value: Schema.optionalKey(
     Schema.Union([
@@ -59,44 +47,27 @@ const LoadBalancerAttribute = Schema.Struct({
     "Specifies an attribute for an Application Load Balancer, a Network Load Balancer, or a Gateway Load Balancer.",
   identifier: "LoadBalancerAttribute",
 });
-interface MinimumLoadBalancerCapacity {
-  readonly CapacityUnits: number;
-}
+
 const MinimumLoadBalancerCapacity = Schema.Struct({
   CapacityUnits: Schema.Number.annotate({
     description: "The number of capacity units.",
-  }).check(Schema.isInt().annotate({ expected: "an integer" })),
+  }).check(Schema.isInt()),
 }).annotate({
   description: "The minimum capacity for a load balancer.",
   identifier: "MinimumLoadBalancerCapacity",
 });
-interface Tag {
-  readonly Value?: string;
-  readonly Key: string;
-}
+
 const Tag = Schema.Struct({
   Value: Schema.optionalKey(
     Schema.String.annotate({ description: "The value of the tag." }),
   ),
   Key: Schema.String.annotate({ description: "The key of the tag." }),
 }).annotate({ description: "Information about a tag.", identifier: "Tag" });
-type ResourceInputItems = globalThis.ReadonlyArray<Tag>;
+
 const ResourceInputItems = Schema.Array(Tag).annotate({
   description: "The tags to assign to the load balancer.",
 });
-interface SubnetMapping {
-  readonly SubnetId:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "ec2";
-        readonly resource: "subnet";
-      }>
-    | string;
-  readonly AllocationId?: string;
-  readonly PrivateIPv4Address?: string;
-  readonly IPv6Address?: string;
-  readonly SourceNatIpv6Prefix?: string;
-}
+
 const SubnetMapping = Schema.Struct({
   SubnetId: Schema.Union([
     Schema.Union([
@@ -146,10 +117,7 @@ const SubnetMapping = Schema.Struct({
   description: "Specifies a subnet for a load balancer.",
   identifier: "SubnetMapping",
 });
-interface LoadBalancerAttribute_1 {
-  readonly Value?: string;
-  readonly Key?: string;
-}
+
 const LoadBalancerAttribute_1 = Schema.Struct({
   Value: Schema.optionalKey(
     Schema.String.annotate({ description: "The value of the attribute." }),
@@ -165,13 +133,7 @@ const LoadBalancerAttribute_1 = Schema.Struct({
     "Specifies an attribute for an Application Load Balancer, a Network Load Balancer, or a Gateway Load Balancer.",
   identifier: "LoadBalancerAttribute_1",
 });
-interface SubnetMapping_1 {
-  readonly SubnetId: string;
-  readonly AllocationId?: string;
-  readonly PrivateIPv4Address?: string;
-  readonly IPv6Address?: string;
-  readonly SourceNatIpv6Prefix?: string;
-}
+
 const SubnetMapping_1 = Schema.Struct({
   SubnetId: Schema.String.annotate({ description: "The ID of the subnet." }),
   AllocationId: Schema.optionalKey(
@@ -201,36 +163,9 @@ const SubnetMapping_1 = Schema.Struct({
   description: "Specifies a subnet for a load balancer.",
   identifier: "SubnetMapping_1",
 });
-export interface AWSLoadBalancerProps {
-  readonly IpAddressType?: string;
-  readonly EnablePrefixForIpv6SourceNat?: string;
-  readonly SecurityGroups?: globalThis.ReadonlyArray<
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "ec2";
-        readonly resource: "securitygroup";
-      }>
-    | string
-  >;
-  readonly LoadBalancerAttributes?: globalThis.ReadonlyArray<LoadBalancerAttribute>;
-  readonly MinimumLoadBalancerCapacity?: MinimumLoadBalancerCapacity;
-  readonly EnableCapacityReservationProvisionStabilize?: boolean;
-  readonly Scheme?: string;
-  readonly Name?: string;
-  readonly Subnets?: globalThis.ReadonlyArray<
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "ec2";
-        readonly resource: "subnet";
-      }>
-    | string
-  >;
-  readonly Type?: string;
-  readonly Tags?: ResourceInputItems;
-  readonly SubnetMappings?: globalThis.ReadonlyArray<SubnetMapping>;
-  readonly EnforceSecurityGroupInboundRulesOnPrivateLinkTraffic?: string;
-  readonly Ipv4IpamPoolId?: string;
-}
+
+export type AWSLoadBalancerProps = typeof AWSLoadBalancerPropsSchema.Type;
+
 export const AWSLoadBalancerResourceSchema =
   ResourceSchemaAnnotationSchema.make({
     provider: "aws",
@@ -244,6 +179,7 @@ export const AWSLoadBalancerResourceSchema =
     },
     primaryIdentifier: ["/properties/LoadBalancerArn"],
   });
+
 export const AWSLoadBalancerPropsSchema = annotateResourceSchema(
   Schema.Struct({
     IpAddressType: Schema.optionalKey(
@@ -286,11 +222,7 @@ export const AWSLoadBalancerPropsSchema = annotateResourceSchema(
           description:
             "[Application Load Balancers and Network Load Balancers] The IDs of the security groups for the load balancer.",
         })
-        .check(
-          Schema.isUnique().annotate({
-            expected: "an array with unique items",
-          }),
-        ),
+        .check(Schema.isUnique()),
     ),
     LoadBalancerAttributes: Schema.optionalKey(
       Schema.Array(LoadBalancerAttribute)
@@ -298,11 +230,7 @@ export const AWSLoadBalancerPropsSchema = annotateResourceSchema(
           description:
             "The load balancer attributes. Attributes that you do not modify retain their current values.",
         })
-        .check(
-          Schema.isUnique().annotate({
-            expected: "an array with unique items",
-          }),
-        ),
+        .check(Schema.isUnique()),
     ),
     MinimumLoadBalancerCapacity: Schema.optionalKey(
       MinimumLoadBalancerCapacity,
@@ -353,11 +281,7 @@ export const AWSLoadBalancerPropsSchema = annotateResourceSchema(
           description:
             "The IDs of the subnets. You can specify only one subnet per Availability Zone. You must specify either subnets or subnet mappings, but not both. To specify an Elastic IP address, specify subnet mappings instead of subnets.\n [Application Load Balancers] You must specify subnets from at least two Availability Zones.\n [Application Load Balancers on Outposts] You must specify one Outpost subnet.\n [Application Load Balancers on Local Zones] You can specify subnets from one or more Local Zones.\n [Network Load Balancers and Gateway Load Balancers] You can specify subnets from one or more Availability Zones.",
         })
-        .check(
-          Schema.isUnique().annotate({
-            expected: "an array with unique items",
-          }),
-        ),
+        .check(Schema.isUnique()),
     ),
     Type: Schema.optionalKey(
       Schema.String.annotate({
@@ -372,11 +296,7 @@ export const AWSLoadBalancerPropsSchema = annotateResourceSchema(
           description:
             "The IDs of the subnets. You can specify only one subnet per Availability Zone. You must specify either subnets or subnet mappings, but not both.\n [Application Load Balancers] You must specify subnets from at least two Availability Zones. You can't specify Elastic IP addresses for your subnets.\n [Application Load Balancers on Outposts] You must specify one Outpost subnet.\n [Application Load Balancers on Local Zones] You can specify subnets from one or more Local Zones.\n [Network Load Balancers] You can specify subnets from one or more Availability Zones. You can specify one Elastic IP address per subnet if you need static IP addresses for your internet-facing load balancer. For internal load balancers, you can specify one private IP address per subnet from the IPv4 range of the subnet. For internet-facing load balancer, you can specify one IPv6 address per subnet.\n [Gateway Load Balancers] You can specify subnets from one or more Availability Zones. You can't specify Elastic IP addresses for your subnets.",
         })
-        .check(
-          Schema.isUnique().annotate({
-            expected: "an array with unique items",
-          }),
-        ),
+        .check(Schema.isUnique()),
     ),
     EnforceSecurityGroupInboundRulesOnPrivateLinkTraffic: Schema.optionalKey(
       Schema.String.annotate({
@@ -390,13 +310,9 @@ export const AWSLoadBalancerPropsSchema = annotateResourceSchema(
   }),
   AWSLoadBalancerResourceSchema,
 );
-export interface AWSLoadBalancerOutputs {
-  readonly LoadBalancerName?: string;
-  readonly LoadBalancerFullName?: string;
-  readonly CanonicalHostedZoneID?: string;
-  readonly LoadBalancerArn?: string;
-  readonly DNSName?: string;
-}
+
+export type AWSLoadBalancerOutputs = typeof AWSLoadBalancerOutputsSchema.Type;
+
 export const AWSLoadBalancerOutputsSchema = Schema.Struct({
   LoadBalancerName: Schema.optionalKey(
     Schema.String.annotate({ description: "" }),
@@ -412,22 +328,9 @@ export const AWSLoadBalancerOutputsSchema = Schema.Struct({
   ),
   DNSName: Schema.optionalKey(Schema.String.annotate({ description: "" })),
 });
-export interface AWSLoadBalancerRequest {
-  readonly IpAddressType?: string;
-  readonly EnablePrefixForIpv6SourceNat?: string;
-  readonly SecurityGroups?: globalThis.ReadonlyArray<string>;
-  readonly LoadBalancerAttributes?: globalThis.ReadonlyArray<LoadBalancerAttribute_1>;
-  readonly MinimumLoadBalancerCapacity?: MinimumLoadBalancerCapacity;
-  readonly EnableCapacityReservationProvisionStabilize?: boolean;
-  readonly Scheme?: string;
-  readonly Name?: string;
-  readonly Subnets?: globalThis.ReadonlyArray<string>;
-  readonly Type?: string;
-  readonly Tags?: ResourceInputItems;
-  readonly SubnetMappings?: globalThis.ReadonlyArray<SubnetMapping_1>;
-  readonly EnforceSecurityGroupInboundRulesOnPrivateLinkTraffic?: string;
-  readonly Ipv4IpamPoolId?: string;
-}
+
+export type AWSLoadBalancerRequest = typeof AWSLoadBalancerRequestSchema.Type;
+
 export const AWSLoadBalancerRequestSchema = Schema.Struct({
   IpAddressType: Schema.optionalKey(
     Schema.String.annotate({
@@ -447,9 +350,7 @@ export const AWSLoadBalancerRequestSchema = Schema.Struct({
         description:
           "[Application Load Balancers and Network Load Balancers] The IDs of the security groups for the load balancer.",
       })
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
+      .check(Schema.isUnique()),
   ),
   LoadBalancerAttributes: Schema.optionalKey(
     Schema.Array(LoadBalancerAttribute_1)
@@ -457,9 +358,7 @@ export const AWSLoadBalancerRequestSchema = Schema.Struct({
         description:
           "The load balancer attributes. Attributes that you do not modify retain their current values.",
       })
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
+      .check(Schema.isUnique()),
   ),
   MinimumLoadBalancerCapacity: Schema.optionalKey(MinimumLoadBalancerCapacity),
   EnableCapacityReservationProvisionStabilize: Schema.optionalKey(
@@ -486,9 +385,7 @@ export const AWSLoadBalancerRequestSchema = Schema.Struct({
         description:
           "The IDs of the subnets. You can specify only one subnet per Availability Zone. You must specify either subnets or subnet mappings, but not both. To specify an Elastic IP address, specify subnet mappings instead of subnets.\n [Application Load Balancers] You must specify subnets from at least two Availability Zones.\n [Application Load Balancers on Outposts] You must specify one Outpost subnet.\n [Application Load Balancers on Local Zones] You can specify subnets from one or more Local Zones.\n [Network Load Balancers and Gateway Load Balancers] You can specify subnets from one or more Availability Zones.",
       })
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
+      .check(Schema.isUnique()),
   ),
   Type: Schema.optionalKey(
     Schema.String.annotate({
@@ -502,9 +399,7 @@ export const AWSLoadBalancerRequestSchema = Schema.Struct({
         description:
           "The IDs of the subnets. You can specify only one subnet per Availability Zone. You must specify either subnets or subnet mappings, but not both.\n [Application Load Balancers] You must specify subnets from at least two Availability Zones. You can't specify Elastic IP addresses for your subnets.\n [Application Load Balancers on Outposts] You must specify one Outpost subnet.\n [Application Load Balancers on Local Zones] You can specify subnets from one or more Local Zones.\n [Network Load Balancers] You can specify subnets from one or more Availability Zones. You can specify one Elastic IP address per subnet if you need static IP addresses for your internet-facing load balancer. For internal load balancers, you can specify one private IP address per subnet from the IPv4 range of the subnet. For internet-facing load balancer, you can specify one IPv6 address per subnet.\n [Gateway Load Balancers] You can specify subnets from one or more Availability Zones. You can't specify Elastic IP addresses for your subnets.",
       })
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
+      .check(Schema.isUnique()),
   ),
   EnforceSecurityGroupInboundRulesOnPrivateLinkTraffic: Schema.optionalKey(
     Schema.String.annotate({
@@ -516,20 +411,16 @@ export const AWSLoadBalancerRequestSchema = Schema.Struct({
     Schema.String.annotate({ description: "The ID of the IPv4 IPAM pool." }),
   ),
 });
-/**
- * The AWSLoadBalancerRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSLoadBalancerRelationshipIssues = [];
+
 export const AWSLoadBalancerResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("elasticloadbalancingv2"),
   resource: Schema.Literal("loadbalancer"),
 });
+
 /**
- * The AWSLoadBalancerResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSLoadBalancerResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSLoadBalancerResource<
   Props = AWSLoadBalancerProps,
@@ -553,8 +444,8 @@ export class AWSLoadBalancerResource<
     });
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The LoadBalancerName getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get LoadBalancerName(): Required<AWSLoadBalancerOutputs>["LoadBalancerName"] {
     const value: Required<AWSLoadBalancerOutputs>["LoadBalancerName"] =
@@ -569,8 +460,8 @@ export class AWSLoadBalancerResource<
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The LoadBalancerFullName getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get LoadBalancerFullName(): Required<AWSLoadBalancerOutputs>["LoadBalancerFullName"] {
     const value: Required<AWSLoadBalancerOutputs>["LoadBalancerFullName"] =
@@ -585,8 +476,8 @@ export class AWSLoadBalancerResource<
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The CanonicalHostedZoneID getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get CanonicalHostedZoneID(): Required<AWSLoadBalancerOutputs>["CanonicalHostedZoneID"] {
     const value: Required<AWSLoadBalancerOutputs>["CanonicalHostedZoneID"] =
@@ -601,8 +492,8 @@ export class AWSLoadBalancerResource<
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The LoadBalancerArn getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get LoadBalancerArn(): Required<AWSLoadBalancerOutputs>["LoadBalancerArn"] {
     const value: Required<AWSLoadBalancerOutputs>["LoadBalancerArn"] =
@@ -615,8 +506,8 @@ export class AWSLoadBalancerResource<
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The DNSName getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get DNSName(): Required<AWSLoadBalancerOutputs>["DNSName"] {
     const value: Required<AWSLoadBalancerOutputs>["DNSName"] =
@@ -629,8 +520,11 @@ export class AWSLoadBalancerResource<
     return value;
   }
   /**
-   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
-   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
    */
   output<Name extends keyof typeof AWSLoadBalancerOutputsSchema.fields>(
     name: Name,
@@ -642,10 +536,10 @@ export class AWSLoadBalancerResource<
     );
   }
 }
+
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSLoadBalancerDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSLoadBalancerDeclaration<Props>(
   key: ResourceKey,
@@ -656,10 +550,7 @@ export function createAWSLoadBalancerDeclaration<Props>(
     new AWSLoadBalancerResource<Props>(key, props, binding);
   return resource;
 }
-/**
- * The AWSLoadBalancer resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
+
 export const AWSLoadBalancer = Effect.fn("AWSLoadBalancer")(function* (input: {
   logicalId: string;
   props: AWSLoadBalancerProps;

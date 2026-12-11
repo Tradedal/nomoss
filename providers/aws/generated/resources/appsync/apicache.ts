@@ -1,7 +1,5 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
-// Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
@@ -13,15 +11,6 @@ import {
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
-interface ResourceInputProperties {
-  readonly Type: string;
-  readonly TransitEncryptionEnabled?: boolean;
-  readonly HealthMetricsConfig?: string;
-  readonly AtRestEncryptionEnabled?: boolean;
-  readonly ApiId: string;
-  readonly ApiCachingBehavior: string;
-  readonly Ttl: number;
-}
 const ResourceInputProperties = Schema.Struct({
   Type: Schema.String,
   TransitEncryptionEnabled: Schema.optionalKey(Schema.Boolean),
@@ -31,7 +20,9 @@ const ResourceInputProperties = Schema.Struct({
   ApiCachingBehavior: Schema.String,
   Ttl: Schema.Finite,
 });
-export type AWSApiCacheProps = ResourceInputProperties;
+
+export type AWSApiCacheProps = typeof AWSApiCachePropsSchema.Type;
+
 export const AWSApiCacheResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
   service: "appsync",
@@ -44,32 +35,31 @@ export const AWSApiCacheResourceSchema = ResourceSchemaAnnotationSchema.make({
   },
   primaryIdentifier: ["/properties/Id"],
 });
+
 export const AWSApiCachePropsSchema = annotateResourceSchema(
   ResourceInputProperties,
   AWSApiCacheResourceSchema,
 );
-export interface AWSApiCacheOutputs {
-  readonly Id?: string;
-}
+
+export type AWSApiCacheOutputs = typeof AWSApiCacheOutputsSchema.Type;
+
 export const AWSApiCacheOutputsSchema = Schema.Struct({
   Id: Schema.optionalKey(Schema.String),
 });
-export type AWSApiCacheRequest = ResourceInputProperties;
+
+export type AWSApiCacheRequest = typeof AWSApiCacheRequestSchema.Type;
+
 export const AWSApiCacheRequestSchema = ResourceInputProperties;
-/**
- * The AWSApiCacheRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSApiCacheRelationshipIssues = [];
+
 export const AWSApiCacheResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("appsync"),
   resource: Schema.Literal("apicache"),
 });
+
 /**
- * The AWSApiCacheResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSApiCacheResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSApiCacheResource<
   Props = AWSApiCacheProps,
@@ -93,8 +83,8 @@ export class AWSApiCacheResource<
     });
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The Id getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get Id(): Required<AWSApiCacheOutputs>["Id"] {
     const value: Required<AWSApiCacheOutputs>["Id"] =
@@ -107,8 +97,11 @@ export class AWSApiCacheResource<
     return value;
   }
   /**
-   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
-   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
    */
   output<Name extends keyof typeof AWSApiCacheOutputsSchema.fields>(
     name: Name,
@@ -120,10 +113,10 @@ export class AWSApiCacheResource<
     );
   }
 }
+
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSApiCacheDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSApiCacheDeclaration<Props>(
   key: ResourceKey,
@@ -137,10 +130,7 @@ export function createAWSApiCacheDeclaration<Props>(
   );
   return resource;
 }
-/**
- * The AWSApiCache resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
+
 export const AWSApiCache = Effect.fn("AWSApiCache")(function* (input: {
   logicalId: string;
   props: AWSApiCacheProps;
