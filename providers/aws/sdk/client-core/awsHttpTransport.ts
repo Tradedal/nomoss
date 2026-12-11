@@ -1,3 +1,4 @@
+import * as Context from "effect/Context";
 import * as Digest from "effect/crypto/Digest";
 import * as Effect from "effect/Effect";
 import * as Headers from "effect/http/Headers";
@@ -22,6 +23,17 @@ type AwsTransportOperation = AwsHttpOperation & {
     | Pick<NonNullable<AwsOperation["restXml"]>, "query">
     | undefined;
 };
+
+/**
+ * A caller can limit a mutation to one HTTP attempt when the provider
+ * cannot deduplicate it. After an uncertain response, the caller can check
+ * whether the first attempt took effect before deciding what to do next.
+ *
+ * @see ../../../../refs/effect/packages/effect/src/Context.ts (Reference)
+ */
+export const AwsSingleAttempt = Context.Reference("@nomoss/aws/singleAttempt", {
+  defaultValue: () => false,
+});
 
 const prepareTarget = (
   operation: Pick<AwsHttpOperation, "path">,
@@ -138,6 +150,7 @@ export const makeAwsHttpTransport = /* @__PURE__ */ Effect.gen(function* () {
     input: Readonly<Record<string, unknown>>,
   ) {
     const settings = yield* configuration.resolveConfiguration();
+    const singleAttempt = yield* AwsSingleAttempt;
     const address = yield* resolveAwsAddress(
       service,
       settings,
@@ -149,8 +162,12 @@ export const makeAwsHttpTransport = /* @__PURE__ */ Effect.gen(function* () {
         const signed = operation.unsigned
           ? Effect.succeed(request)
           : sign(service, address, request);
-        const attempts =
-          request.body._tag === "Stream" ? 1 : settings.maxAttempts;
+        const attempts = Match.value(
+          request.body._tag === "Stream" || singleAttempt,
+        ).pipe(
+          Match.when(true, () => 1),
+          Match.orElse(() => settings.maxAttempts),
+        );
 
         return signed.pipe(
           Effect.flatMap((prepared) =>

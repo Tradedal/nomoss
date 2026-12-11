@@ -1232,6 +1232,10 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ec2-eip.json",
+      "management": {
+        "module": "ec2/elasticIp",
+        "export": "ElasticIpPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "5535ce5ff4d5d78345875558140cfedf2e200114c7d9817b728948bf2521ab8c"
     },
@@ -1256,6 +1260,10 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ec2-natgateway.json",
+      "management": {
+        "module": "ec2/natGateway",
+        "export": "NatGatewayPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "6c4bdaf68dc379e8ccdbc9d4f81616f6e3522a601322fe4b6b8337c2c7a08ca6"
     },
