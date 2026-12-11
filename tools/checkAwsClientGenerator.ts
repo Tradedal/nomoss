@@ -10,9 +10,9 @@ import {
 } from "effect";
 import { Node, Project } from "ts-morph";
 
-// The codec source pattern flags member access such as `Schema.Struct` and
-// `AwsXml.element` inside literals. An import name such as `Schema` is allowed.
-const codecSource = /\b(?:Schema|AwsXml)\s*\./;
+// The codec source pattern flags member access such as `Schema.Struct` inside
+// literals. The .ts suffix in a reference to Schema.ts does not name an export.
+const codecSource = /\b(?:Schema|AwsXml)\s*\.(?!ts\b)/;
 
 /**
  * Each allowance covers the existing accesses in one reviewed operation.

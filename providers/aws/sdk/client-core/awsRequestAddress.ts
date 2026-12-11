@@ -10,8 +10,8 @@ import * as Str from "effect/String";
 import * as Tuple from "effect/Tuple";
 import type { AwsClientConfiguration } from "./awsClientConfig.js";
 import {
-  AwsRequestError,
   type AwsHttpOperation,
+  AwsRequestError,
   type AwsServiceDefinition,
 } from "./awsClientModel.js";
 import { awsPartitions } from "./generated/partitions.js";
@@ -71,19 +71,24 @@ const hostMember = Schema.String.check(Schema.isPattern(hostMemberPattern));
 export const dnsLabel = /^[a-z\d](?:[a-z\d-]{0,61}[a-z\d])?$/i;
 
 /**
- * The hostLabels schema checks the complete hostname before signing. A
- * valid fragment can form an invalid DNS label when joined to a literal.
+ * The hostLabel schema validates one DNS label after Smithy substitutions.
+ * A valid input fragment can produce an invalid label when joined to a literal.
  */
 export const hostLabel = Schema.String.check(Schema.isPattern(dnsLabel));
 const hostLabels = Schema.Array(hostLabel);
 
+/**
+ * The partitionFor helper selects a partition only for regions listed in the
+ * generated rules. Route lookup can use that partition's fallback if it has
+ * no entry for the exact region.
+ */
 export const partitionFor = (region: string) =>
   Arr.findFirst(awsPartitions, ({ regions }) => Arr.contains(regions, region));
 
 /**
- * The resolveRoute method fails before signing when no rule result covers
- * the requested operation, region, and settings. A partition entry covers
- * every known region in the partition for its listed operations.
+ * The resolveRoute operation selects the generated rules for the service and
+ * operation before it looks up the request region. It fails before signing
+ * if neither the region nor its partition supplies a route for the settings.
  *
  * @see ../../../../refs/smithy/docs/source-2.0/additional-specs/rules-engine/parameters.rst (staticContextParams)
  */
@@ -93,6 +98,7 @@ const resolveRoute = Effect.fn("AwsHttpTransport.resolveRoute")(function* (
   settings: AwsClientConfiguration,
   input: Readonly<Record<string, unknown>> = {},
 ) {
+  // biome-ignore lint/plugin/prevent-dynamic-imports: Only S3 address resolution needs S3 route rules.
   yield* Effect.promise(() => import("./awsS3Address.js")).pipe(
     Effect.flatMap(({ validateS3ControlAddress }) =>
       validateS3ControlAddress(operation, input),
@@ -141,6 +147,7 @@ const resolveRoute = Effect.fn("AwsHttpTransport.resolveRoute")(function* (
 
   const selected = yield* Match.value(selection).pipe(
     Match.tag("Bucket", (selection) =>
+      // biome-ignore lint/plugin/prevent-dynamic-imports: Only S3 address resolution needs S3 route rules.
       Effect.promise(() => import("./awsS3Address.js")).pipe(
         Effect.flatMap(({ selectBucketAddress }) =>
           selectBucketAddress(selection, input, settings),
@@ -148,6 +155,7 @@ const resolveRoute = Effect.fn("AwsHttpTransport.resolveRoute")(function* (
       ),
     ),
     Match.tag("Account", (selection) =>
+      // biome-ignore lint/plugin/prevent-dynamic-imports: Only S3 Control account routing needs S3 address rules.
       Effect.promise(() => import("./awsS3Address.js")).pipe(
         Effect.flatMap(({ selectAccountAddress }) =>
           selectAccountAddress(selection, input, settings),
@@ -220,10 +228,11 @@ const resolveRoute = Effect.fn("AwsHttpTransport.resolveRoute")(function* (
 });
 
 /**
- * The resolveHostname method accepts a Smithy host prefix and an
- * existing hostname. An empty label or an invalid hostname fails
- * before signing. Smithy's hostPrefix client rules require the expanded
- * prefix to join the existing host without adding a separator.
+ * The resolveHostname operation joins the expanded Smithy prefix directly
+ * to the existing host. A missing or invalid input label, or an invalid
+ * label in the combined host, fails before signing.
+ *
+ * @see ../../../../refs/smithy/docs/source-2.0/spec/endpoint-traits.rst (endpoint trait)
  */
 const resolveHostname = Effect.fn("AwsHttpTransport.resolveHostname")(
   function* (
@@ -262,7 +271,7 @@ const resolveHostname = Effect.fn("AwsHttpTransport.resolveHostname")(
 );
 
 /**
- * The resolveAddress method returns the URL and signing settings for
+ * The resolveAwsAddress operation returns the URL and signing settings for
  * a request. A custom URL requires a route that permits overrides.
  * When the route specifies a signing region, the signer uses that
  * region even when the request uses a different regional address.

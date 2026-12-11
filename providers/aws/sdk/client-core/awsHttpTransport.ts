@@ -4,6 +4,7 @@ import * as Effect from "effect/Effect";
 import * as Headers from "effect/http/Headers";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
+import * as Layer from "effect/Layer";
 import * as Match from "effect/Match";
 import * as Option from "effect/Option";
 import { AwsClientConfig } from "./awsClientConfig.js";
@@ -14,8 +15,11 @@ import type {
 } from "./awsClientModel.js";
 import { AwsSigningCredentials } from "./awsCredentialSession.js";
 import { type AwsAddress, resolveAwsAddress } from "./awsRequestAddress.js";
-import { AwsRequestSigner } from "./awsRequestSigner.js";
-import { AwsResponseDecoder } from "./awsResponseDecoder.js";
+import { AwsRequestSigner, awsRequestSignerLayer } from "./awsRequestSigner.js";
+import {
+  AwsResponseDecoder,
+  awsResponseDecoderLayer,
+} from "./awsResponseDecoder.js";
 import { AwsRetryPolicy } from "./awsRetryPolicy.js";
 
 type AwsTransportOperation = AwsHttpOperation & {
@@ -25,9 +29,9 @@ type AwsTransportOperation = AwsHttpOperation & {
 };
 
 /**
- * A caller can limit a mutation to one HTTP attempt when the provider
- * cannot deduplicate it. After an uncertain response, the caller can check
- * whether the first attempt took effect before deciding what to do next.
+ * The AwsSingleAttempt reference lets a caller limit a mutation to one HTTP
+ * attempt when AWS cannot deduplicate it. After an uncertain response, the
+ * caller can check the resource state before it retries.
  *
  * @see ../../../../refs/effect/packages/effect/src/Context.ts (Reference)
  */
@@ -47,17 +51,20 @@ const prepareTarget = (
       const [, , ...segments] = relative.url.split("/");
       const path = segments.join("/");
 
-      return path === ""
-        ? HttpClientRequest.setUrl(relative, address.url)
-        : relative.pipe(
+      return Match.value(path).pipe(
+        Match.when("", () => HttpClientRequest.setUrl(relative, address.url)),
+        Match.orElse((path) =>
+          relative.pipe(
             HttpClientRequest.setUrl(`/${path}`),
             HttpClientRequest.prependUrl(address.url),
-          );
+          ),
+        ),
+      );
     }),
     Match.orElse(() => HttpClientRequest.prependUrl(relative, address.url)),
   );
 
-export const makeAwsHttpTransport = /* @__PURE__ */ Effect.gen(function* () {
+const makeAwsHttpTransport = /* @__PURE__ */ Effect.gen(function* () {
   const configuration = yield* AwsClientConfig;
   const http = yield* HttpClient.HttpClient;
   const signer = yield* AwsRequestSigner;
@@ -65,6 +72,14 @@ export const makeAwsHttpTransport = /* @__PURE__ */ Effect.gen(function* () {
   const retry = yield* AwsRetryPolicy;
   const digest = yield* Digest.Digest;
 
+  /**
+   * The prepareRequest function completes an operation's address, headers,
+   * and body integrity checks before signing. Retried requests use those same
+   * values even if a credential refresh changes the signature.
+   *
+   * @see ../../../../refs/effect/packages/effect/src/http/HttpClient.ts (makeWith)
+   * @see ../../../../refs/smithy/docs/source-2.0/aws/aws-core.rst (httpChecksum)
+   */
   const prepareRequest =
     (operation: AwsTransportOperation, address: AwsAddress) =>
     (request: HttpClientRequest.HttpClientRequest) =>
@@ -72,6 +87,7 @@ export const makeAwsHttpTransport = /* @__PURE__ */ Effect.gen(function* () {
         Option.match({
           onNone: () => Effect.succeed(request),
           onSome: (index) =>
+            // biome-ignore lint/plugin/prevent-dynamic-imports: Only operations with greedy labels need this path encoder.
             Effect.promise(() => import("./awsGreedyLabel.js")).pipe(
               Effect.flatMap(({ encodeGreedyLabel }) =>
                 encodeGreedyLabel(request, index),
@@ -97,6 +113,7 @@ export const makeAwsHttpTransport = /* @__PURE__ */ Effect.gen(function* () {
             Option.match({
               onNone: () => Effect.succeed(prepared),
               onSome: (checksum) =>
+                // biome-ignore lint/plugin/prevent-dynamic-imports: Only operations that compute a checksum need the checksum module.
                 Effect.promise(() => import("./awsRequestChecksum.js")).pipe(
                   Effect.flatMap(({ includeAwsChecksum }) =>
                     includeAwsChecksum(prepared, operation, checksum, digest),
@@ -120,6 +137,7 @@ export const makeAwsHttpTransport = /* @__PURE__ */ Effect.gen(function* () {
     const signing = yield* Option.match(address.s3Express, {
       onNone: () => Effect.succeed({ credentials }),
       onSome: (target) =>
+        // biome-ignore lint/plugin/prevent-dynamic-imports: Only S3 Express requests need session signing.
         Effect.promise(() => import("./awsS3ExpressSession.js")).pipe(
           Effect.flatMap(({ resolveS3ExpressSigning }) =>
             resolveS3ExpressSigning(target, credentials),
@@ -138,9 +156,10 @@ export const makeAwsHttpTransport = /* @__PURE__ */ Effect.gen(function* () {
   });
 
   /**
-   * Request preparation happens once. Each attempt acquires signing keys
-   * again, and a streamed request gets one attempt because its body may have
-   * been consumed before the failure.
+   * The forOperation service method binds a client to the AWS address and
+   * retry limit selected for the input. It acquires current signing keys on
+   * each attempt. A streamed body gets one attempt because a failed send
+   * can leave the stream partially consumed.
    *
    * @see ../../../../refs/effect/packages/effect/src/http/HttpClient.ts (makeWith)
    */
@@ -159,9 +178,6 @@ export const makeAwsHttpTransport = /* @__PURE__ */ Effect.gen(function* () {
     );
     const client = HttpClient.makeWith(
       Effect.flatMap((request: HttpClientRequest.HttpClientRequest) => {
-        const signed = operation.unsigned
-          ? Effect.succeed(request)
-          : sign(service, address, request);
         const attempts = Match.value(
           request.body._tag === "Stream" || singleAttempt,
         ).pipe(
@@ -169,10 +185,10 @@ export const makeAwsHttpTransport = /* @__PURE__ */ Effect.gen(function* () {
           Match.orElse(() => settings.maxAttempts),
         );
 
-        return signed.pipe(
-          Effect.flatMap((prepared) =>
-            http.postprocess(Effect.succeed(prepared)),
-          ),
+        return Match.value(operation.unsigned).pipe(
+          Match.when(true, () => Effect.succeed(request)),
+          Match.orElse(() => sign(service, address, request)),
+          Effect.flatMap((signed) => http.postprocess(Effect.succeed(signed))),
           Effect.filterOrElse(
             (response) => response.status < 300,
             (response) =>
@@ -191,3 +207,41 @@ export const makeAwsHttpTransport = /* @__PURE__ */ Effect.gen(function* () {
 
   return { forOperation };
 });
+
+/**
+ * The AwsHttpTransport service binds an already modeled operation to the
+ * AWS address and credentials supplied by the application. A protocol client
+ * can read a successful response in its own scope. If AWS rejects the
+ * request, the transport decodes the rejection before deciding whether to retry.
+ *
+ * @see ../../../../refs/effect/packages/effect/src/http/HttpClient.ts (makeWith and withScope)
+ */
+export class AwsHttpTransport extends Context.Service<AwsHttpTransport>()(
+  "@nomoss/aws/sdk/client-core/awsHttpTransport",
+  { make: makeAwsHttpTransport },
+) {
+  /**
+   * The makeLayer factory lets callers use distinct AWS settings or an
+   * independent HTTP client. Builds in the same Effect scope and memo map
+   * still share the signer, rejection decoder, and retry policy.
+   *
+   * @see ../../../../refs/effect/packages/effect/src/Layer.ts (provide and MemoMap)
+   */
+  static readonly makeLayer = () =>
+    Layer.effect(AwsHttpTransport, AwsHttpTransport.make).pipe(
+      Layer.provide([
+        awsResponseDecoderLayer,
+        awsRequestSignerLayer,
+        Digest.layerWebCrypto,
+        AwsRetryPolicy.layer,
+      ]),
+    );
+
+  /**
+   * The layer property lets transport consumers share one AWS configuration
+   * and HTTP client for the lifetime of the Layer.
+   *
+   * @see ../../../../refs/effect/packages/effect/src/Layer.ts (effect)
+   */
+  static readonly layer = /* @__PURE__ */ AwsHttpTransport.makeLayer();
+}

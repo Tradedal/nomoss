@@ -6,12 +6,12 @@ import {
   join,
   match as matchArray,
 } from "effect/Array";
-import { flatMap, map } from "effect/Effect";
+import { flatMap, map, promise } from "effect/Effect";
 import {
   exhaustive,
-  orElse,
   string as matchString,
   value as matchValue,
+  orElse,
   when,
 } from "effect/Match";
 import { isObject } from "effect/Predicate";
@@ -19,28 +19,71 @@ import { fromEntries, toEntries } from "effect/Record";
 import {
   type Codec,
   type Decoder,
+  decodeTo,
+  encodeTo,
+  encodeUnknownEffect,
   Record as RecordSchema,
   String as StringSchema,
   type StringTree,
   type TreeRecord,
-  Unknown as UnknownSchema,
-  decodeTo,
-  encodeTo,
-  encodeUnknownEffect,
   toCodecStringTree,
+  Unknown as UnknownSchema,
 } from "effect/Schema";
 import { isVoid } from "effect/SchemaAST";
 import { forbidden, forbiddenEncoding, transform } from "effect/SchemaGetter";
 import { startsWith, substring } from "effect/String";
 import { make as tuple } from "effect/Tuple";
 import type { AwsHttpOperation } from "./awsClientModel.js";
-import { awsQueryRequestRuntime } from "./awsQueryClient.js";
+import { AwsClient } from "./awsClientService.js";
 import {
   AwsXmlDocument,
   awsXmlElement,
   readEc2QueryErrorDocument,
   readWrappedRestXmlErrorDocument,
 } from "./awsXmlDocument.js";
+
+/**
+ * The awsQueryRequestRuntime effect loads the form request encoder for
+ * operations that use AWS Query or EC2 Query.
+ *
+ * @see ../../../../refs/effect/packages/effect/src/Effect.ts (promise)
+ */
+const awsQueryRequestRuntime = /* @__PURE__ */ promise(
+  // biome-ignore lint/plugin/prevent-dynamic-imports: Only AWS Query calls need the form request codec.
+  () => import("./awsQueryRequest.js"),
+);
+
+/**
+ * The awsQueryOperationClient effect binds a named Query call to the transport
+ * supplied by the application. Binding an individual call loads only the
+ * request implementation needed for that call.
+ *
+ * @see ../../../../refs/effect/packages/effect/src/Effect.ts (promise and flatMap)
+ */
+export const awsQueryOperationClient = /* @__PURE__ */ flatMap(
+  AwsClient,
+  (client) =>
+    awsQueryRequestRuntime.pipe(
+      map(({ makeAwsQueryOperationClient }) =>
+        makeAwsQueryOperationClient(client),
+      ),
+    ),
+);
+
+/**
+ * The awsQueryClient effect binds a full Query client to the application's
+ * transport. Its page streams retain the caller's filters while following
+ * continuation tokens from the service.
+ *
+ * @see ../../../../refs/smithy/docs/source-2.0/spec/behavior-traits.rst (paginated)
+ * @see ../../../../refs/effect/packages/effect/src/Effect.ts (promise and flatMap)
+ */
+export const awsQueryClient = /* @__PURE__ */ flatMap(AwsClient, (client) =>
+  // biome-ignore lint/plugin/prevent-dynamic-imports: Only full Query clients load the paginator.
+  promise(() => import("./awsQueryPagination.js")).pipe(
+    map(({ makeAwsQueryClient }) => makeAwsQueryClient(client)),
+  ),
+);
 
 type FormField = readonly [string, string];
 export type QueryProtocol = "awsQuery" | "ec2Query";

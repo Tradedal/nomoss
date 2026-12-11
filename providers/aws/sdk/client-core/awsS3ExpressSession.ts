@@ -42,8 +42,9 @@ export const resolveS3ExpressSigning = Effect.fnUntraced(function* (
 });
 
 /**
- * Each S3 client acquires a session cache on its first request to a directory
- * bucket. The cache uses the generated CreateSession operation for that client.
+ * The makeS3ExpressSessions factory defers the cache until the client's
+ * first directory bucket request. The cache uses that client's generated
+ * CreateSession operation.
  *
  * @see ../../../../refs/effect/packages/effect/src/Effect.ts (cached)
  */
@@ -53,6 +54,7 @@ export const makeS3ExpressSessions = (
   >[0],
 ) =>
   Effect.cached(
+    // biome-ignore lint/plugin/prevent-dynamic-imports: Only S3 Express clients need the session cache.
     Effect.promise(() => import("./awsS3ExpressSessionCache.js")).pipe(
       Effect.flatMap(({ makeS3ExpressSessionCache }) =>
         makeS3ExpressSessionCache(createSession),

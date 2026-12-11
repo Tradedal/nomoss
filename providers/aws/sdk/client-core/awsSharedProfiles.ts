@@ -25,14 +25,15 @@ export const AwsSharedProfile = /* @__PURE__ */ Schema.Struct({
 });
 
 /**
- * Request settings and credential discovery use the same rules for shared
- * files. Each load sees the files as saved at that point, and profile lookups
- * from that load use the same contents through the whole role chain.
+ * The AwsSharedProfiles service gives request settings and credential discovery
+ * the same view of AWS profile files. Each load reads the current files once,
+ * so a role chain uses one set of profile values.
  */
 export class AwsSharedProfiles extends Context.Service<AwsSharedProfiles>()(
   "@nomoss/aws/sdk/client-core/awsSharedProfiles",
   {
     make: (homeDirectory: () => string) =>
+      // biome-ignore lint/plugin/prevent-dynamic-imports: Only a shared profile lookup needs the profile reader.
       Effect.promise(() => import("./awsSharedProfileReader.js")).pipe(
         Effect.flatMap(({ makeAwsSharedProfileReader }) =>
           makeAwsSharedProfileReader(homeDirectory),

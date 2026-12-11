@@ -46,8 +46,8 @@ const restJsonErrorCode = (identifier: string) => {
 };
 
 /**
- * An AWS rejection can arrive with HTTP 200
- * because the server accepted the request before rejecting the stream.
+ * The awsEventError function reports a rejection that arrived after AWS
+ * accepted the stream with HTTP 200.
  * The application may already have written records, so automatic retry
  * could deliver them again. For a modeled exception, the operation can
  * apply its error schema to the preserved bytes.
@@ -115,10 +115,16 @@ export class AwsResponseDecoder extends Context.Service<AwsResponseDecoder>()(
           const text = yield* response.text;
           const readErrorDocument =
             operation.readErrorDocument ?? readJsonErrorDocument;
-          const document = readErrorDocument(text);
-          const { fields, requestId } = Effect.isEffect(document)
-            ? yield* document
-            : document;
+          type ErrorDocument = ReturnType<typeof readErrorDocument>;
+          const { fields, requestId } = yield* Match.value(
+            readErrorDocument(text),
+          ).pipe(
+            Match.when(
+              (document: ErrorDocument) => "fields" in document,
+              (document) => Effect.succeed(document),
+            ),
+            Match.orElse((document) => document),
+          );
           const header = (name: string) => Headers.get(response.headers, name);
           const field = (name: string) =>
             Option.liftPredicate(fields[name], Schema.is(Schema.String));
