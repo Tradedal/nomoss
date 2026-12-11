@@ -1,77 +1,28 @@
+import * as Arr from "effect/Array";
+import * as Context from "effect/Context";
+import * as Effect from "effect/Effect";
+import * as Headers from "effect/http/Headers";
+import type * as HttpClientResponse from "effect/http/HttpClientResponse";
+import * as Layer from "effect/Layer";
+import * as Match from "effect/Match";
+import * as Option from "effect/Option";
+import * as Schema from "effect/Schema";
+import * as Str from "effect/String";
+import * as Struct from "effect/Struct";
 import {
-  Array as Arr,
-  Context,
-  Effect,
-  Layer,
-  Match,
-  Option,
-  Schema,
-  String as Str,
-  Struct,
-} from "effect";
-import { Headers, type HttpClientResponse } from "effect/http";
-import {
+  type AwsErrorDocumentReader,
   type AwsHttpOperation,
   type AwsServiceDefinition,
   AwsServiceError,
 } from "./awsClientModel.js";
-import { AwsXmlDocument } from "./awsRestXmlCodecs.js";
-
-/**
- * The AwsErrorDocument type keeps a wrapped REST XML request ID available
- * for reporting while the modeled error schema receives only the Error element.
- */
-interface AwsErrorDocument {
-  readonly fields: Schema.JsonObject;
-  readonly requestId?: string;
-}
-
-/**
- * The RestXmlError schema retains the members inside Error for the modeled
- * decoder. A request ID on the surrounding element also identifies the call.
- *
- * @see AWS REST XML, "Error response serialization".
- */
-const RestXmlError = Schema.Struct({
-  Error: Schema.JsonObject,
-  RequestId: Schema.optionalKey(Schema.String),
-});
-
-/**
- * The WrappedRestXmlError schema requires the ErrorResponse element used
- * by default. Services with noErrorWrapping use the Error element at the root.
- *
- * @see AWS REST XML, "Error response serialization".
- */
-const WrappedRestXmlError = Schema.Struct({ ErrorResponse: RestXmlError });
-
-/**
- * The Ec2QueryError schema keeps the outer RequestID with the rejection.
- * An error such as InvalidVpcID.NotFound can identify a missing VPC even
- * when the operation's Smithy model declares no error for that code.
- *
- * @see ../../../../refs/smithy/docs/source-2.0/aws/protocols/aws-ec2-query-protocol.rst (Operation error serialization)
- * @see ../../../../refs/effect/packages/effect/src/Schema.ts (ArrayEnsure)
- */
-const Ec2QueryError = Schema.Struct({
-  Response: Schema.Struct({
-    Errors: Schema.Struct({ Error: Schema.ArrayEnsure(Schema.JsonObject) }),
-    RequestID: Schema.optionalKey(Schema.String),
-  }),
-});
 
 const readJsonError = Schema.decodeUnknownOption(
   Schema.fromJsonString(Schema.JsonObject),
 );
-const readRestXmlError = Schema.decodeUnknownOption(
-  AwsXmlDocument.pipe(Schema.decodeTo(RestXmlError)),
-);
-const readWrappedRestXmlError = Schema.decodeUnknownOption(
-  AwsXmlDocument.pipe(Schema.decodeTo(WrappedRestXmlError)),
-);
-const readEc2QueryError = Schema.decodeUnknownOption(
-  AwsXmlDocument.pipe(Schema.decodeTo(Ec2QueryError)),
-);
+
+const readJsonErrorDocument: AwsErrorDocumentReader = (text) => ({
+  fields: Option.getOrElse(readJsonError(text), () => ({})),
+});
 
 /**
  * The QueryErrorHeader schema accepts AWS's migration alias only with its
@@ -95,6 +46,46 @@ const restJsonErrorCode = (identifier: string) => {
 };
 
 /**
+ * The awsEventError function reports a rejection that arrived after AWS
+ * accepted the stream with HTTP 200.
+ * The application may already have written records, so automatic retry
+ * could deliver them again. For a modeled exception, the operation can
+ * apply its error schema to the preserved bytes.
+ *
+ * @see ../../../../refs/smithy/docs/source-2.0/aws/amazon-eventstream.rst (Modeled Error Events and Unmodeled Error Events)
+ */
+export const awsEventError = (
+  service: AwsServiceDefinition,
+  operation: string,
+  response: HttpClientResponse.HttpClientResponse,
+  event: {
+    readonly code: string;
+    readonly message: string;
+    readonly payload?: Uint8Array;
+  },
+) => {
+  const requestId = Option.firstSomeOf([
+    Headers.get(response.headers, "x-amzn-requestid"),
+    Headers.get(response.headers, "x-amz-request-id"),
+  ]);
+
+  const rejection: AwsServiceError = new AwsServiceError({
+    service: service.service,
+    operation,
+    code: event.code,
+    statusCode: response.status,
+    message: event.message,
+    requestId: Option.getOrUndefined(requestId),
+    retryAfter: undefined,
+    retryable: false,
+    details: null,
+    eventPayload: event.payload,
+  });
+
+  return rejection;
+};
+
+/**
  * The AwsResponseDecoder service lets a caller distinguish a modeled AWS
  * rejection from a failure reading the response. Once the body is available,
  * the HTTP status and headers remain usable even if the document is invalid.
@@ -104,112 +95,16 @@ export class AwsResponseDecoder extends Context.Service<AwsResponseDecoder>()(
   {
     make: Effect.sync(() => {
       /**
-       * The decodeRestXmlErrorDocument method preserves a request ID on
-       * the wrapper without passing that wrapper to a modeled error schema.
-       * The service's noErrorWrapping trait determines the root to read.
-       */
-      const decodeRestXmlErrorDocument = (
-        service: AwsServiceDefinition,
-        text: string,
-      ): AwsErrorDocument => {
-        const envelope = Match.value(service.restXml?.noErrorWrapping).pipe(
-          Match.when(true, () => readRestXmlError(text)),
-          Match.orElse(() =>
-            Option.map(
-              readWrappedRestXmlError(text),
-              ({ ErrorResponse }) => ErrorResponse,
-            ),
-          ),
-        );
-
-        return Option.match(envelope, {
-          onNone: () => ({ fields: {} }),
-          onSome: ({ Error: fields, RequestId: requestId }) => ({
-            fields,
-            requestId,
-          }),
-        });
-      };
-
-      /**
-       * The decodeErrorDocument helper gives error classification the AWS
-       * fields and any request ID carried by the XML envelope. For EC2,
-       * the first Error supplies the rejection and the outer RequestID
-       * identifies the call. If the body cannot be decoded, classification
-       * can still use the HTTP status and headers.
-       *
-       * @see ../../../../refs/smithy/docs/source-2.0/aws/protocols/aws-ec2-query-protocol.rst (Operation error serialization)
-       * @see ../../../../refs/distilled/packages/aws/src/protocols/ec2-query.ts (deserializeError)
-       */
-      const decodeErrorDocument = (
-        service: AwsServiceDefinition,
-        text: string,
-      ): AwsErrorDocument =>
-        Match.value(service.protocol).pipe(
-          Match.when(Match.is("restXml", "awsQuery"), () =>
-            decodeRestXmlErrorDocument(service, text),
-          ),
-          Match.when("ec2Query", () =>
-            Option.match(readEc2QueryError(text), {
-              onNone: () => ({ fields: {} }),
-              onSome: ({ Response: { Errors, RequestID: requestId } }) => ({
-                fields: Option.getOrElse(Arr.head(Errors.Error), () => ({})),
-                requestId,
-              }),
-            }),
-          ),
-          Match.orElse(() => ({
-            fields: Option.getOrElse(readJsonError(text), () => ({})),
-          })),
-        );
-
-      /**
-       * The eventError method can report an AWS rejection with HTTP 200
-       * because the server accepted the request before rejecting the stream.
-       * The application may already have written records, so automatic retry
-       * could deliver them again. For a modeled exception, the operation can
-       * apply its error schema to the preserved bytes.
-       *
-       * @see Smithy Amazon Event Stream, Modeled Error Events and Unmodeled Error Events.
-       */
-      const eventError = (
-        service: AwsServiceDefinition,
-        operation: string,
-        response: HttpClientResponse.HttpClientResponse,
-        event: {
-          readonly code: string;
-          readonly message: string;
-          readonly payload?: Uint8Array;
-        },
-      ) => {
-        const requestId = Option.firstSomeOf([
-          Headers.get(response.headers, "x-amzn-requestid"),
-          Headers.get(response.headers, "x-amz-request-id"),
-        ]);
-
-        const rejection: AwsServiceError = new AwsServiceError({
-          service: service.service,
-          operation,
-          code: event.code,
-          statusCode: response.status,
-          message: event.message,
-          requestId: Option.getOrUndefined(requestId),
-          retryAfter: undefined,
-          retryable: false,
-          details: null,
-          eventPayload: event.payload,
-        });
-
-        return rejection;
-      };
-
-      /**
        * The decodeError method reads the response once. A recognized code
        * selects the generated error schema; invalid modeled members fail
        * validation. The returned AWS rejection carries the status and retry
        * hint for the caller's retry policy.
        *
+       * REST JSON treats a null optional member as absent in an error body
+       * just as it does in a successful response.
+       *
        * @see Effect HttpIncomingMessage.text and Schema.decodeEffect.
+       * @see ../../../../refs/smithy/smithy-aws-protocol-tests/model/restJson1/json-structs.smithy (RestJsonDoesntDeserializeNullStructureValues)
        */
       const decodeError = Effect.fn("AwsResponseDecoder.decodeError")(
         function* (
@@ -218,7 +113,18 @@ export class AwsResponseDecoder extends Context.Service<AwsResponseDecoder>()(
           response: HttpClientResponse.HttpClientResponse,
         ) {
           const text = yield* response.text;
-          const { fields, requestId } = decodeErrorDocument(service, text);
+          const readErrorDocument =
+            operation.readErrorDocument ?? readJsonErrorDocument;
+          type ErrorDocument = ReturnType<typeof readErrorDocument>;
+          const { fields, requestId } = yield* Match.value(
+            readErrorDocument(text),
+          ).pipe(
+            Match.when(
+              (document: ErrorDocument) => "fields" in document,
+              (document) => Effect.succeed(document),
+            ),
+            Match.orElse((document) => document),
+          );
           const header = (name: string) => Headers.get(response.headers, name);
           const field = (name: string) =>
             Option.liftPredicate(fields[name], Schema.is(Schema.String));
@@ -273,7 +179,12 @@ export class AwsResponseDecoder extends Context.Service<AwsResponseDecoder>()(
             Match.orElse(() => fields),
           );
           const details = yield* Option.match(modeled, {
-            onSome: (error) => Schema.decodeEffect(error.schema)(modeledFields),
+            onSome: (error) =>
+              Match.value(service.protocol).pipe(
+                Match.when("restJson1", () => Schema.toCodecJson(error.schema)),
+                Match.orElse(() => error.schema),
+                (schema) => Schema.decodeUnknownEffect(schema)(modeledFields),
+              ),
             onNone: () => Effect.succeed(fields),
           });
 
@@ -315,7 +226,7 @@ export class AwsResponseDecoder extends Context.Service<AwsResponseDecoder>()(
 
       return {
         decodeError,
-        eventError,
+        eventError: awsEventError,
       };
     }),
   },

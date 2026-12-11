@@ -20,11 +20,11 @@ import {
 import { Digest } from "effect/crypto";
 import { HttpClient, HttpClientResponse } from "effect/http";
 import { TestClock } from "effect/testing";
+import { awsSharedProfilesLayer } from "../../providers/aws/sdk/credentials/awsClientConfig.js";
 import {
   AwsIdentityCenter,
   IdentityCenterProfile,
 } from "../../providers/aws/sdk/credentials/awsIdentityCenter.js";
-import { awsSharedProfilesLayer } from "../../providers/aws/sdk/credentials/awsSharedProfilesLayer.js";
 
 const platform = Layer.mergeAll(
   NodeFileSystem.layer,

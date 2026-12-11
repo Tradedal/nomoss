@@ -187,13 +187,16 @@ export class SubnetRouteTableAssociationPolicy extends Context.Service<SubnetRou
           .pipe(Effect.catchIf(missingAssociation, () => Effect.void)),
       );
 
-      const { execute } = ResourceLifecycle.execute(
-        ResourceLifecycle.commands({
-          Create: create,
-          Read: read,
-          Update: ResourceLifecycle.unsupported,
-          Destroy: destroy,
-        }),
+      const execute = Effect.fn("ResourceLifecycle.execute")(
+        ResourceLifecycle.commandAction,
+        Effect.flatMap(
+          ResourceLifecycle.commands({
+            Create: create,
+            Read: read,
+            Update: ResourceLifecycle.unsupported,
+            Destroy: destroy,
+          }),
+        ),
       );
 
       return { create, read, destroy, execute };

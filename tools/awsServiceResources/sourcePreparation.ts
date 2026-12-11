@@ -3,6 +3,7 @@ import {
   Context,
   Effect,
   FileSystem,
+  JsonPointer,
   Layer,
   Option,
   Record,
@@ -17,6 +18,7 @@ import {
   awsResourceMetadataImporterLayer,
 } from "../awsResources/awsResourceMetadata.js";
 import { ResourceCatalogs } from "../codegen/resourceCatalogs.js";
+import { ResourceSourceInvalid } from "../codegen/resourceErrors.js";
 import type { ResourceSource } from "../codegen/resourceSchemas.js";
 import {
   SourceCorrections,
@@ -212,7 +214,7 @@ export class AwsServiceResourceSources extends Context.Service<AwsServiceResourc
         // across the selection so declarations can refer to one another.
         const resources = yield* Effect.forEach(
           metadata.resources,
-          (resource, index) => {
+          Effect.fnUntraced(function* (resource, index) {
             const definition = resource.definition;
             const selected = source.resources[index];
 
@@ -232,25 +234,47 @@ export class AwsServiceResourceSources extends Context.Service<AwsServiceResourc
               ),
             );
 
-            return catalogs
-              .buildCatalog(
-                catalogSource,
-                definition,
-                outputPaths,
-                selected.projectNestedProperties,
-              )
-              .pipe(
-                Effect.map((outputCatalog) => ({
-                  definition,
-                  outputCatalog,
-                  metadata,
-                  management: selected.management,
-                  stateSecretOutputKeys: selected.stateSecretOutputKeys ?? [],
-                  relationshipValuePrefixes:
-                    selected.relationshipValuePrefixes ?? {},
-                })),
-              );
-          },
+            const stableOutputs = selected.stableOutputsOnUpdate ?? [];
+
+            yield* Effect.forEach(
+              stableOutputs,
+              (key) =>
+                Effect.fail(
+                  new ResourceSourceInvalid({
+                    typeName: definition.typeName,
+                    message: `Stable output "${key}" must be a generated output`,
+                  }),
+                ).pipe(
+                  Effect.when(
+                    Effect.succeed(
+                      !Arr.contains(
+                        outputPaths,
+                        `/properties/${JsonPointer.escapeToken(key)}`,
+                      ),
+                    ),
+                  ),
+                ),
+              { discard: true },
+            );
+
+            const outputCatalog = yield* catalogs.buildCatalog(
+              catalogSource,
+              definition,
+              outputPaths,
+              selected.projectNestedProperties,
+            );
+
+            return {
+              definition,
+              outputCatalog,
+              metadata,
+              management: selected.management,
+              stateSecretOutputKeys: selected.stateSecretOutputKeys ?? [],
+              stableOutputsOnUpdate: selected.stableOutputsOnUpdate,
+              relationshipValuePrefixes:
+                selected.relationshipValuePrefixes ?? {},
+            };
+          }),
         );
 
         return { source, resources, metadata };

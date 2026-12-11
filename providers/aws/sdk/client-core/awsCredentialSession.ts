@@ -1,5 +1,15 @@
-import { Context, Option, Schema } from "effect";
-import { AwsCredentials, AwsSessionToken } from "./awsClientConfig.js";
+import * as Clock from "effect/Clock";
+import * as Context from "effect/Context";
+import * as Effect from "effect/Effect";
+import * as Exit from "effect/Exit";
+import { flow } from "effect/Function";
+import * as Option from "effect/Option";
+import * as Schema from "effect/Schema";
+import {
+  AwsClientConfigurationError,
+  AwsCredentials,
+  AwsSessionToken,
+} from "./awsClientConfig.js";
 
 /**
  * STS and S3 CreateSession return an expiration and session token with each
@@ -7,18 +17,19 @@ import { AwsCredentials, AwsSessionToken } from "./awsClientConfig.js";
  *
  * @see ../../../../refs/aws-api-models/models/s3/service/2006-03-01/s3-2006-03-01.json (SessionCredentials)
  */
-export const AwsSessionCredentials = AwsCredentials.mapFields((fields) => ({
-  ...fields,
-  sessionToken: AwsSessionToken,
-  expiration: Schema.DateFromString,
-})).pipe(
-  Schema.encodeKeys({
-    accessKeyId: "AccessKeyId",
-    secretAccessKey: "SecretAccessKey",
-    sessionToken: "SessionToken",
-    expiration: "Expiration",
-  }),
-);
+export const AwsSessionCredentials =
+  /* @__PURE__ */ /* @__PURE__ */ AwsCredentials.mapFields((fields) => ({
+    ...fields,
+    sessionToken: AwsSessionToken,
+    expiration: Schema.DateFromString,
+  })).pipe(
+    Schema.encodeKeys({
+      accessKeyId: "AccessKeyId",
+      secretAccessKey: "SecretAccessKey",
+      sessionToken: "SessionToken",
+      expiration: "Expiration",
+    }),
+  );
 
 /**
  * A credential exchange can use the same principal that requested it, even
@@ -31,10 +42,9 @@ export const AwsSigningCredentials = Context.Reference<
 >("@nomoss/aws/signing-credentials", { defaultValue: Option.none });
 
 /**
- * The credentialSessionTtl function leaves time to renew credentials before
- * AWS rejects the session. Short sessions remain reusable for half their
- * remaining lifetime. Static credentials are read again after one minute
- * so a provider can pick up keys rotated outside the application.
+ * Short sessions remain reusable for half their remaining lifetime so
+ * callers can renew them before expiration. Static keys are read again
+ * after one minute to pick up changes made outside the application.
  */
 export const credentialSessionTtl = (
   credentials: AwsCredentials,
@@ -47,3 +57,38 @@ export const credentialSessionTtl = (
     ),
     Option.getOrElse(() => 60_000),
   );
+
+/**
+ * Concurrent signers share one acquisition, and failed acquisitions can be
+ * retried on the next request. A provider that returns an expired session
+ * fails before its credentials are used to sign.
+ *
+ * @see ../../../../refs/effect/packages/effect/src/Effect.ts (cachedWithTTL)
+ */
+export const cacheCredentialSession = /* @__PURE__ */ flow(
+  Effect.flatMap((credentials: AwsCredentials) =>
+    Clock.currentTimeMillis.pipe(
+      Effect.map((now) => ({
+        credentials,
+        ttl: credentialSessionTtl(credentials, now),
+      })),
+      Effect.filterOrFail(
+        ({ ttl }) => ttl > 0,
+        () =>
+          new AwsClientConfigurationError({
+            message:
+              "The selected AWS credential source returned an expired session.",
+          }),
+      ),
+    ),
+  ),
+  (session) =>
+    Effect.cachedWithTTL(
+      session,
+      Exit.match({ onSuccess: ({ ttl }) => ttl, onFailure: () => 0 }),
+    ).pipe(
+      Effect.map((cachedSession) =>
+        cachedSession.pipe(Effect.map(({ credentials }) => credentials)),
+      ),
+    ),
+);

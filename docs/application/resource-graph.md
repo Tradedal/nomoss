@@ -16,11 +16,11 @@ CloudFormation Registry governs AWS resource properties and outputs. Smithy gove
 
 Provider metadata defines which source types a property accepts and how their applied outputs supply its value at the destination path. The application supplies only the entity. A request can require several source outputs or a structured value.
 
-Direct and nested references follow the same rules. Nomoss records a dependency and saves a reference to the source. The source's own properties stay with its declaration.
+Direct and nested references follow the same rules. At an input that accepts a selected output, `resource.output("FieldName")` identifies the source and the specific field the application needs. Nomoss records the dependency from the reference at that input. The source's own properties stay with its declaration.
 
 After the source applies, Nomoss validates its state and resolves the dependent request. A mutation proceeds only if the source exists, its type is compatible, and the resolved values satisfy the provider operation schema. [output contract](resource-outputs.md)
 
-An explicit prerequisite orders operations that share no output value. The planner and executor read these prerequisites and entity dependencies from the same Effect directed graph.
+Use an explicit prerequisite when a resource must be ready before another operation and the dependent request consumes none of its outputs. The planner and executor read prerequisites, entity relationships, and selected outputs from the same Effect directed graph.
 
 ## Prepared stacks and plans
 

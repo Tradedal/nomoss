@@ -1,27 +1,8 @@
-import {
-  Cache,
-  Clock,
-  Context,
-  Data,
-  Effect,
-  Exit,
-  Match,
-  Option,
-  Schema,
-} from "effect";
+import * as Context from "effect/Context";
+import * as Effect from "effect/Effect";
+import * as Option from "effect/Option";
 import type { AwsCredentials } from "./awsClientConfig.js";
-import { AwsRequestError, AwsServiceError } from "./awsClientModel.js";
-import {
-  AwsSessionCredentials,
-  AwsSigningCredentials,
-  credentialSessionTtl,
-} from "./awsCredentialSession.js";
-
-class S3ExpressSessionKey extends Data.Class<{
-  readonly bucket: string;
-  readonly origin: string;
-  readonly accessKeyId: AwsCredentials["accessKeyId"];
-}> {}
+import { AwsRequestError, type AwsServiceError } from "./awsClientModel.js";
 
 export interface S3ExpressSessionProvider {
   readonly resolve: (
@@ -42,81 +23,49 @@ export const S3ExpressSessions = Context.Reference<
   Option.Option<S3ExpressSessionProvider>
 >("@nomoss/aws/s3-express-sessions", { defaultValue: Option.none });
 
+export const resolveS3ExpressSigning = Effect.fnUntraced(function* (
+  target: Parameters<S3ExpressSessionProvider["resolve"]>[0],
+  source: AwsCredentials,
+) {
+  const provider = yield* S3ExpressSessions;
+  const session = yield* Effect.fromOption(
+    provider,
+    () =>
+      new AwsRequestError({
+        message:
+          "The S3 client needs its generated CreateSession operation to sign this request",
+      }),
+  );
+  const credentials = yield* session.resolve(target, source);
+
+  return { credentials, authScheme: "sigv4-s3express" as const };
+});
+
 /**
- * Concurrent requests for the same bucket, origin, and AWS access key share
- * a CreateSession call. A failed exchange is eligible to run again on the
- * next request, and a session is renewed before its expiration.
+ * The makeS3ExpressSessions factory defers the cache until the client's
+ * first directory bucket request. The cache uses that client's generated
+ * CreateSession operation.
  *
- * @see ../../../../refs/aws-sdk-js-v3/packages-internal/middleware-sdk-s3/src/submodules/s3/middleware-s3-express/classes/S3ExpressIdentityProviderImpl.ts (getS3ExpressIdentity)
- * @see ../../../../refs/effect/packages/effect/src/Cache.ts (makeWith and get)
+ * @see ../../../../refs/effect/packages/effect/src/Effect.ts (cached)
  */
 export const makeS3ExpressSessions = (
-  createSession: (input: {
-    readonly Bucket: string;
-  }) => Effect.Effect<
-    { readonly Credentials: typeof AwsSessionCredentials.Encoded },
-    Error
-  >,
+  createSession: Parameters<
+    typeof import("./awsS3ExpressSessionCache.js").makeS3ExpressSessionCache
+  >[0],
 ) =>
-  Cache.makeWith(
-    Effect.fnUntraced(function* ({ bucket }: S3ExpressSessionKey) {
-      const { Credentials } = yield* createSession({ Bucket: bucket }).pipe(
-        Effect.mapError((error) =>
-          Match.value(error).pipe(
-            Match.when(Match.instanceOf(AwsServiceError), (error) => error),
-            Match.orElse(
-              () =>
-                new AwsRequestError({
-                  message:
-                    "S3 CreateSession could not obtain credentials for the directory bucket",
-                }),
-            ),
-          ),
-        ),
-      );
-      const credentials = yield* Schema.decodeEffect(AwsSessionCredentials)(
-        Credentials,
-      ).pipe(
-        Effect.mapError(
-          () =>
-            new AwsRequestError({
-              message: "S3 CreateSession returned invalid credentials",
-            }),
-        ),
-      );
-      const now = yield* Clock.currentTimeMillis;
-      const ttl = credentialSessionTtl(credentials, now);
-
-      return yield* Effect.succeed({ credentials, ttl }).pipe(
-        Effect.filterOrFail(
-          ({ ttl }) => ttl > 0,
-          () =>
-            new AwsRequestError({
-              message: "S3 CreateSession returned expired credentials",
-            }),
-        ),
-      );
-    }),
-    {
-      capacity: 100,
-      timeToLive: Exit.match({
-        onSuccess: ({ ttl }) => ttl,
-        onFailure: () => 0,
-      }),
-    },
+  Effect.cached(
+    // biome-ignore lint/plugin/prevent-dynamic-imports: Only S3 Express clients need the session cache.
+    Effect.promise(() => import("./awsS3ExpressSessionCache.js")).pipe(
+      Effect.flatMap(({ makeS3ExpressSessionCache }) =>
+        makeS3ExpressSessionCache(createSession),
+      ),
+    ),
   ).pipe(
     Effect.map(
       (cache): S3ExpressSessionProvider => ({
         resolve: (target, source) =>
-          Cache.get(
-            cache,
-            new S3ExpressSessionKey({
-              ...target,
-              accessKeyId: source.accessKeyId,
-            }),
-          ).pipe(
-            Effect.provideService(AwsSigningCredentials, Option.some(source)),
-            Effect.map(({ credentials }) => credentials),
+          cache.pipe(
+            Effect.flatMap((provider) => provider.resolve(target, source)),
           ),
       }),
     ),

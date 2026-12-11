@@ -1,19 +1,20 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// biome-ignore-all lint/complexity/useRegexLiterals: Registry patterns can contain control characters that Biome rejects in regex literals.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
+  ResourceInputJsonSchema,
   type ResourceKey,
+  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
-interface ParameterConstraints {
-  readonly Required: boolean;
-}
+const resourcePattern_1 = Schema.isPattern(new globalThis.RegExp("^.+$", "u"));
 
 const ParameterConstraints = Schema.Struct({
   Required: Schema.Boolean.annotate({
@@ -24,61 +25,16 @@ const ParameterConstraints = Schema.Struct({
   identifier: "ParameterConstraints",
 });
 
-type RouteParameters =
-  | null
-  | string
-  | number
-  | boolean
-  | {
-      readonly [x: string]: ParameterConstraints;
-    }
-  | globalThis.ReadonlyArray<Schema.Json>;
-
 const RouteParameters = Schema.Union([
   Schema.Null,
   Schema.String,
   Schema.Finite,
   Schema.Boolean,
-  Schema.Record(
-    Schema.String.check(
-      Schema.isPattern(new globalThis.RegExp("^.+$", "u")).annotate({
-        expected: "a string matching the RegExp ^.+$",
-      }),
-    ),
-    ParameterConstraints,
-  ),
+  Schema.Record(Schema.String.check(resourcePattern_1), ParameterConstraints),
   Schema.Array(Schema.Json.annotate({ expected: "JSON value" })),
 ]).annotate({ identifier: "RouteParameters" });
 
-interface ResourceInputProperties {
-  readonly [x: string]: Schema.Json;
-}
-
-const ResourceInputProperties = Schema.Record(
-  Schema.String,
-  Schema.Json.annotate({ expected: "JSON value" }),
-).annotate({ description: "The response models for the route response." });
-
-export interface AWSRouteResponseProps {
-  readonly RouteResponseKey: string;
-  readonly ResponseParameters?: RouteParameters;
-  readonly RouteId:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "apigatewayv2";
-        readonly resource: "route";
-      }>
-    | string;
-  readonly ModelSelectionExpression?: string;
-  readonly ApiId:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "apigatewayv2";
-        readonly resource: "api";
-      }>
-    | string;
-  readonly ResponseModels?: ResourceInputProperties;
-}
+export type AWSRouteResponseProps = typeof AWSRouteResponsePropsSchema.Type;
 
 export const AWSRouteResponseResourceSchema =
   ResourceSchemaAnnotationSchema.make({
@@ -152,16 +108,16 @@ export const AWSRouteResponsePropsSchema = annotateResourceSchema(
       ]),
       Schema.String.annotate({ description: "The API identifier." }),
     ]),
-    ResponseModels: Schema.optionalKey(ResourceInputProperties),
+    ResponseModels: Schema.optionalKey(
+      Schema.Record(Schema.String, ResourceInputJsonSchema).annotate({
+        description: "The response models for the route response.",
+      }),
+    ),
   }),
   AWSRouteResponseResourceSchema,
 );
 
-export interface AWSRouteResponseOutputs {
-  readonly RouteResponseId?: string;
-  readonly ApiId: string;
-  readonly RouteId: string;
-}
+export type AWSRouteResponseOutputs = typeof AWSRouteResponseOutputsSchema.Type;
 
 export const AWSRouteResponseOutputsSchema = Schema.Struct({
   RouteResponseId: Schema.optionalKey(
@@ -171,14 +127,7 @@ export const AWSRouteResponseOutputsSchema = Schema.Struct({
   RouteId: Schema.String.annotate({ description: "The route ID." }),
 });
 
-export interface AWSRouteResponseRequest {
-  readonly RouteResponseKey: string;
-  readonly ResponseParameters?: RouteParameters;
-  readonly RouteId: string;
-  readonly ModelSelectionExpression?: string;
-  readonly ApiId: string;
-  readonly ResponseModels?: ResourceInputProperties;
-}
+export type AWSRouteResponseRequest = typeof AWSRouteResponseRequestSchema.Type;
 
 export const AWSRouteResponseRequestSchema = Schema.Struct({
   RouteResponseKey: Schema.String.annotate({
@@ -193,15 +142,13 @@ export const AWSRouteResponseRequestSchema = Schema.Struct({
     }),
   ),
   ApiId: Schema.String.annotate({ description: "The API identifier." }),
-  ResponseModels: Schema.optionalKey(ResourceInputProperties),
+  ResponseModels: Schema.optionalKey(
+    Schema.Record(
+      Schema.String,
+      Schema.Json.annotate({ expected: "JSON value" }),
+    ).annotate({ description: "The response models for the route response." }),
+  ),
 });
-
-/**
- * The AWSRouteResponseRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSRouteResponseRelationshipIssues = [];
 
 export const AWSRouteResponseResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
@@ -210,8 +157,8 @@ export const AWSRouteResponseResourceTypeSchema = Schema.Struct({
 });
 
 /**
- * The AWSRouteResponseResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSRouteResponseResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSRouteResponseResource<
   Props = AWSRouteResponseProps,
@@ -234,10 +181,9 @@ export class AWSRouteResponseResource<
       },
     });
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The RouteResponseId getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get RouteResponseId(): Required<AWSRouteResponseOutputs>["RouteResponseId"] {
     const value: Required<AWSRouteResponseOutputs>["RouteResponseId"] =
@@ -251,10 +197,9 @@ export class AWSRouteResponseResource<
       );
     return value;
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The ApiId getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get ApiId(): Required<AWSRouteResponseOutputs>["ApiId"] {
     const value: Required<AWSRouteResponseOutputs>["ApiId"] =
@@ -266,10 +211,9 @@ export class AWSRouteResponseResource<
       );
     return value;
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The RouteId getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get RouteId(): Required<AWSRouteResponseOutputs>["RouteId"] {
     const value: Required<AWSRouteResponseOutputs>["RouteId"] =
@@ -281,12 +225,27 @@ export class AWSRouteResponseResource<
       );
     return value;
   }
+  /**
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   */
+  output<Name extends keyof typeof AWSRouteResponseOutputsSchema.fields>(
+    name: Name,
+  ) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSRouteResponseOutputsSchema.fields[name]),
+    );
+  }
 }
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSRouteResponseDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSRouteResponseDeclaration<Props>(
   key: ResourceKey,
@@ -295,36 +254,25 @@ export function createAWSRouteResponseDeclaration<Props>(
 ): AWSRouteResponseResource<Props> {
   const resource: AWSRouteResponseResource<Props> =
     new AWSRouteResponseResource<Props>(key, props, binding);
-
   return resource;
 }
 
-/**
- * The AWSRouteResponse resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
 export const AWSRouteResponse = Effect.fn("AWSRouteResponse")(
   function* (input: { logicalId: string; props: AWSRouteResponseProps }) {
     const graph = yield* ResourceGraphBuilder;
-
     const key: ResourceKey = { logicalId: input.logicalId };
-
     const declaration = yield* graph.resource(key);
-
     const props = yield* Schema.decodeEffect(AWSRouteResponsePropsSchema)(
       input.props,
     );
-
     yield* declaration.registerEntity(AWSRouteResponseResourceTypeSchema, {
       propsSchema: AWSRouteResponsePropsSchema,
       requestSchema: AWSRouteResponseRequestSchema,
       outputsSchema: AWSRouteResponseOutputsSchema,
       props,
     });
-
     const resource: AWSRouteResponseResource =
       createAWSRouteResponseDeclaration(key, props, declaration.outputs);
-
     return resource;
   },
 );

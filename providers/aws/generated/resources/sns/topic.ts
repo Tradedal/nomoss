@@ -1,43 +1,17 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
+  ResourceInputJsonSchema,
   type ResourceKey,
+  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
-
-interface ResourceInputProperties {
-  readonly [x: string]: Schema.Json;
-}
-
-const ResourceInputProperties = Schema.Record(
-  Schema.String,
-  Schema.Json.annotate({ expected: "JSON value" }),
-).annotate({
-  description:
-    "The body of the policy document you want to use for this topic.\n You can only add one policy per topic.\n The policy must be in JSON string format.\n Length Constraints: Maximum length of 30,720.",
-});
-
-interface Subscription {
-  readonly Endpoint:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "lambda";
-        readonly resource: "function";
-      }>
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "sqs";
-        readonly resource: "queue";
-      }>
-    | string;
-  readonly Protocol: string;
-}
 
 const Subscription = Schema.Struct({
   Endpoint: Schema.Union([
@@ -90,23 +64,6 @@ const Subscription = Schema.Struct({
   identifier: "Subscription",
 });
 
-interface ResourceInputProperties_1 {
-  readonly [x: string]: Schema.Json;
-}
-
-const ResourceInputProperties_1 = Schema.Record(
-  Schema.String,
-  Schema.Json.annotate({ expected: "JSON value" }),
-).annotate({
-  description:
-    "The archive policy determines the number of days SNS retains messages. You can set a retention period from 1 to 365 days.",
-});
-
-interface Tag {
-  readonly Key: string;
-  readonly Value: string;
-}
-
 const Tag = Schema.Struct({
   Key: Schema.String.annotate({
     description: "The required key portion of the tag.",
@@ -119,19 +76,10 @@ const Tag = Schema.Struct({
   identifier: "Tag",
 });
 
-type ResourceInputItems = globalThis.ReadonlyArray<Tag>;
-
 const ResourceInputItems = Schema.Array(Tag).annotate({
   description:
     "The list of tags to add to a new topic.\n  To be able to tag a topic on creation, you must have the ``sns:CreateTopic`` and ``sns:TagResource`` permissions.",
 });
-
-interface LoggingConfig {
-  readonly Protocol: "http/s" | "sqs" | "lambda" | "firehose" | "application";
-  readonly SuccessFeedbackRoleArn?: string;
-  readonly SuccessFeedbackSampleRate?: string;
-  readonly FailureFeedbackRoleArn?: string;
-}
 
 const LoggingConfig = Schema.Struct({
   Protocol: Schema.Literals([
@@ -168,21 +116,12 @@ const LoggingConfig = Schema.Struct({
   identifier: "LoggingConfig",
 });
 
-type ResourceInputItems_1 = globalThis.ReadonlyArray<LoggingConfig>;
-
 const ResourceInputItems_1 = Schema.Array(LoggingConfig)
   .annotate({
     description:
       "The ``DeliveryStatusLogging`` configuration enables you to log the delivery status of messages sent from your Amazon SNS topic to subscribed endpoints with the following supported delivery protocols:\n  +  HTTP \n  +  Amazon Kinesis Data Firehose\n  +   AWS Lambda\n  +  Platform application endpoint\n  +  Amazon Simple Queue Service\n  \n Once configured, log entries are sent to Amazon CloudWatch Logs.",
   })
-  .check(
-    Schema.isUnique().annotate({ expected: "an array with unique items" }),
-  );
-
-interface Subscription_1 {
-  readonly Endpoint: string;
-  readonly Protocol: string;
-}
+  .check(Schema.isUnique());
 
 const Subscription_1 = Schema.Struct({
   Endpoint: Schema.String.annotate({
@@ -199,27 +138,7 @@ const Subscription_1 = Schema.Struct({
   identifier: "Subscription_1",
 });
 
-export interface AWSTopicProps {
-  readonly DisplayName?: string;
-  readonly KmsMasterKeyId?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "kms";
-        readonly resource: "alias";
-      }>
-    | string;
-  readonly DataProtectionPolicy?: ResourceInputProperties;
-  readonly Subscription?: globalThis.ReadonlyArray<Subscription>;
-  readonly FifoTopic?: boolean;
-  readonly ContentBasedDeduplication?: boolean;
-  readonly ArchivePolicy?: ResourceInputProperties_1;
-  readonly FifoThroughputScope?: string;
-  readonly Tags?: ResourceInputItems;
-  readonly TopicName?: string;
-  readonly SignatureVersion?: string;
-  readonly TracingConfig?: string;
-  readonly DeliveryStatusLogging?: ResourceInputItems_1;
-}
+export type AWSTopicProps = typeof AWSTopicPropsSchema.Type;
 
 export const AWSTopicResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
@@ -268,7 +187,12 @@ export const AWSTopicPropsSchema = annotateResourceSchema(
         }),
       ]),
     ),
-    DataProtectionPolicy: Schema.optionalKey(ResourceInputProperties),
+    DataProtectionPolicy: Schema.optionalKey(
+      Schema.Record(Schema.String, ResourceInputJsonSchema).annotate({
+        description:
+          "The body of the policy document you want to use for this topic.\n You can only add one policy per topic.\n The policy must be in JSON string format.\n Length Constraints: Maximum length of 30,720.",
+      }),
+    ),
     Subscription: Schema.optionalKey(
       Schema.Array(Subscription).annotate({
         description:
@@ -286,7 +210,12 @@ export const AWSTopicPropsSchema = annotateResourceSchema(
           "Enables content-based deduplication for FIFO topics.\n  +  By default, ``ContentBasedDeduplication`` is set to ``false``. If you create a FIFO topic and this attribute is ``false``, you must specify a value for the ``MessageDeduplicationId`` parameter for the [Publish](https://docs.aws.amazon.com/sns/latest/api/API_Publish.html) action. \n  +  When you set ``ContentBasedDeduplication`` to ``true``, SNS uses a SHA-256 hash to generate the ``MessageDeduplicationId`` using the body of the message (but not the attributes of the message).\n (Optional) To override the generated value, you can specify a value for the the ``MessageDeduplicationId`` parameter for the ``Publish`` action.",
       }),
     ),
-    ArchivePolicy: Schema.optionalKey(ResourceInputProperties_1),
+    ArchivePolicy: Schema.optionalKey(
+      Schema.Record(Schema.String, ResourceInputJsonSchema).annotate({
+        description:
+          "The archive policy determines the number of days SNS retains messages. You can set a retention period from 1 to 365 days.",
+      }),
+    ),
     FifoThroughputScope: Schema.optionalKey(
       Schema.String.annotate({ description: "" }),
     ),
@@ -314,29 +243,13 @@ export const AWSTopicPropsSchema = annotateResourceSchema(
   AWSTopicResourceSchema,
 );
 
-export interface AWSTopicOutputs {
-  readonly TopicArn?: string;
-}
+export type AWSTopicOutputs = typeof AWSTopicOutputsSchema.Type;
 
 export const AWSTopicOutputsSchema = Schema.Struct({
   TopicArn: Schema.optionalKey(Schema.String.annotate({ description: "" })),
 });
 
-export interface AWSTopicRequest {
-  readonly DisplayName?: string;
-  readonly KmsMasterKeyId?: string;
-  readonly DataProtectionPolicy?: ResourceInputProperties;
-  readonly Subscription?: globalThis.ReadonlyArray<Subscription_1>;
-  readonly FifoTopic?: boolean;
-  readonly ContentBasedDeduplication?: boolean;
-  readonly ArchivePolicy?: ResourceInputProperties_1;
-  readonly FifoThroughputScope?: string;
-  readonly Tags?: ResourceInputItems;
-  readonly TopicName?: string;
-  readonly SignatureVersion?: string;
-  readonly TracingConfig?: string;
-  readonly DeliveryStatusLogging?: ResourceInputItems_1;
-}
+export type AWSTopicRequest = typeof AWSTopicRequestSchema.Type;
 
 export const AWSTopicRequestSchema = Schema.Struct({
   DisplayName: Schema.optionalKey(
@@ -351,7 +264,15 @@ export const AWSTopicRequestSchema = Schema.Struct({
         "The ID of an AWS managed customer master key (CMK) for SNS or a custom CMK. For more information, see [Key terms](https://docs.aws.amazon.com/sns/latest/dg/sns-server-side-encryption.html#sse-key-terms). For more examples, see ``KeyId`` in the *API Reference*.\n This property applies only to [server-side-encryption](https://docs.aws.amazon.com/sns/latest/dg/sns-server-side-encryption.html).",
     }),
   ),
-  DataProtectionPolicy: Schema.optionalKey(ResourceInputProperties),
+  DataProtectionPolicy: Schema.optionalKey(
+    Schema.Record(
+      Schema.String,
+      Schema.Json.annotate({ expected: "JSON value" }),
+    ).annotate({
+      description:
+        "The body of the policy document you want to use for this topic.\n You can only add one policy per topic.\n The policy must be in JSON string format.\n Length Constraints: Maximum length of 30,720.",
+    }),
+  ),
   Subscription: Schema.optionalKey(
     Schema.Array(Subscription_1).annotate({
       description:
@@ -369,7 +290,15 @@ export const AWSTopicRequestSchema = Schema.Struct({
         "Enables content-based deduplication for FIFO topics.\n  +  By default, ``ContentBasedDeduplication`` is set to ``false``. If you create a FIFO topic and this attribute is ``false``, you must specify a value for the ``MessageDeduplicationId`` parameter for the [Publish](https://docs.aws.amazon.com/sns/latest/api/API_Publish.html) action. \n  +  When you set ``ContentBasedDeduplication`` to ``true``, SNS uses a SHA-256 hash to generate the ``MessageDeduplicationId`` using the body of the message (but not the attributes of the message).\n (Optional) To override the generated value, you can specify a value for the the ``MessageDeduplicationId`` parameter for the ``Publish`` action.",
     }),
   ),
-  ArchivePolicy: Schema.optionalKey(ResourceInputProperties_1),
+  ArchivePolicy: Schema.optionalKey(
+    Schema.Record(
+      Schema.String,
+      Schema.Json.annotate({ expected: "JSON value" }),
+    ).annotate({
+      description:
+        "The archive policy determines the number of days SNS retains messages. You can set a retention period from 1 to 365 days.",
+    }),
+  ),
   FifoThroughputScope: Schema.optionalKey(
     Schema.String.annotate({ description: "" }),
   ),
@@ -396,9 +325,9 @@ export const AWSTopicRequestSchema = Schema.Struct({
 });
 
 /**
- * The AWSTopicRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
+ * The AWSTopicRelationshipIssues constant lists ambiguous output choices.
+ * Pass the raw AWS value for each listed field, or select a source
+ * output in relationshipOverrides to enable resource references.
  */
 export const AWSTopicRelationshipIssues = [
   {
@@ -417,8 +346,8 @@ export const AWSTopicResourceTypeSchema = Schema.Struct({
 });
 
 /**
- * The AWSTopicResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSTopicResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSTopicResource<Props = AWSTopicProps> extends ResourceEntity<{
   readonly provider: "aws";
@@ -439,10 +368,9 @@ export class AWSTopicResource<Props = AWSTopicProps> extends ResourceEntity<{
       },
     });
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The TopicArn getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get TopicArn(): Required<AWSTopicOutputs>["TopicArn"] {
     const value: Required<AWSTopicOutputs>["TopicArn"] =
@@ -454,12 +382,25 @@ export class AWSTopicResource<Props = AWSTopicProps> extends ResourceEntity<{
       );
     return value;
   }
+  /**
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   */
+  output<Name extends keyof typeof AWSTopicOutputsSchema.fields>(name: Name) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSTopicOutputsSchema.fields[name]),
+    );
+  }
 }
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSTopicDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSTopicDeclaration<Props>(
   key: ResourceKey,
@@ -471,38 +412,27 @@ export function createAWSTopicDeclaration<Props>(
     props,
     binding,
   );
-
   return resource;
 }
 
-/**
- * The AWSTopic resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
 export const AWSTopic = Effect.fn("AWSTopic")(function* (input: {
   logicalId: string;
   props: AWSTopicProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-
   const key: ResourceKey = { logicalId: input.logicalId };
-
   const declaration = yield* graph.resource(key);
-
   const props = yield* Schema.decodeEffect(AWSTopicPropsSchema)(input.props);
-
   yield* declaration.registerEntity(AWSTopicResourceTypeSchema, {
     propsSchema: AWSTopicPropsSchema,
     requestSchema: AWSTopicRequestSchema,
     outputsSchema: AWSTopicOutputsSchema,
     props,
   });
-
   const resource: AWSTopicResource = createAWSTopicDeclaration(
     key,
     props,
     declaration.outputs,
   );
-
   return resource;
 });

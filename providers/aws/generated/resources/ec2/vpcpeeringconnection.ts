@@ -1,20 +1,16 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
-
-interface Tag {
-  readonly Value: string;
-  readonly Key: string;
-}
 
 const Tag = Schema.Struct({
   Value: Schema.String.annotate({
@@ -30,31 +26,10 @@ const Tag = Schema.Struct({
   identifier: "Tag",
 });
 
-type ResourceInputItems = globalThis.ReadonlyArray<Tag>;
-
 const ResourceInputItems = Schema.Array(Tag);
 
-export interface AWSVPCPeeringConnectionProps {
-  readonly PeerRoleArn?: string;
-  readonly VpcId:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "ec2";
-        readonly resource: "vpc";
-      }>
-    | string;
-  readonly PeerVpcId:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "ec2";
-        readonly resource: "vpc";
-      }>
-    | string;
-  readonly AssumeRoleRegion?: string;
-  readonly PeerRegion?: string;
-  readonly PeerOwnerId?: string;
-  readonly Tags?: ResourceInputItems;
-}
+export type AWSVPCPeeringConnectionProps =
+  typeof AWSVPCPeeringConnectionPropsSchema.Type;
 
 export const AWSVPCPeeringConnectionResourceSchema =
   ResourceSchemaAnnotationSchema.make({
@@ -152,23 +127,15 @@ export const AWSVPCPeeringConnectionPropsSchema = annotateResourceSchema(
   AWSVPCPeeringConnectionResourceSchema,
 );
 
-export interface AWSVPCPeeringConnectionOutputs {
-  readonly Id?: string;
-}
+export type AWSVPCPeeringConnectionOutputs =
+  typeof AWSVPCPeeringConnectionOutputsSchema.Type;
 
 export const AWSVPCPeeringConnectionOutputsSchema = Schema.Struct({
   Id: Schema.optionalKey(Schema.String),
 });
 
-export interface AWSVPCPeeringConnectionRequest {
-  readonly PeerRoleArn?: string;
-  readonly VpcId: string;
-  readonly PeerVpcId: string;
-  readonly AssumeRoleRegion?: string;
-  readonly PeerRegion?: string;
-  readonly PeerOwnerId?: string;
-  readonly Tags?: ResourceInputItems;
-}
+export type AWSVPCPeeringConnectionRequest =
+  typeof AWSVPCPeeringConnectionRequestSchema.Type;
 
 export const AWSVPCPeeringConnectionRequestSchema = Schema.Struct({
   PeerRoleArn: Schema.optionalKey(
@@ -202,13 +169,6 @@ export const AWSVPCPeeringConnectionRequestSchema = Schema.Struct({
   Tags: Schema.optionalKey(ResourceInputItems),
 });
 
-/**
- * The AWSVPCPeeringConnectionRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSVPCPeeringConnectionRelationshipIssues = [];
-
 export const AWSVPCPeeringConnectionResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("ec2"),
@@ -216,8 +176,8 @@ export const AWSVPCPeeringConnectionResourceTypeSchema = Schema.Struct({
 });
 
 /**
- * The AWSVPCPeeringConnectionResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSVPCPeeringConnectionResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSVPCPeeringConnectionResource<
   Props = AWSVPCPeeringConnectionProps,
@@ -240,10 +200,9 @@ export class AWSVPCPeeringConnectionResource<
       },
     });
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The Id getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get Id(): Required<AWSVPCPeeringConnectionOutputs>["Id"] {
     const value: Required<AWSVPCPeeringConnectionOutputs>["Id"] =
@@ -255,12 +214,27 @@ export class AWSVPCPeeringConnectionResource<
       );
     return value;
   }
+  /**
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   */
+  output<Name extends keyof typeof AWSVPCPeeringConnectionOutputsSchema.fields>(
+    name: Name,
+  ) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSVPCPeeringConnectionOutputsSchema.fields[name]),
+    );
+  }
 }
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSVPCPeeringConnectionDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSVPCPeeringConnectionDeclaration<Props>(
   key: ResourceKey,
@@ -269,29 +243,20 @@ export function createAWSVPCPeeringConnectionDeclaration<Props>(
 ): AWSVPCPeeringConnectionResource<Props> {
   const resource: AWSVPCPeeringConnectionResource<Props> =
     new AWSVPCPeeringConnectionResource<Props>(key, props, binding);
-
   return resource;
 }
 
-/**
- * The AWSVPCPeeringConnection resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
 export const AWSVPCPeeringConnection = Effect.fn("AWSVPCPeeringConnection")(
   function* (input: {
     logicalId: string;
     props: AWSVPCPeeringConnectionProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
-
     const key: ResourceKey = { logicalId: input.logicalId };
-
     const declaration = yield* graph.resource(key);
-
     const props = yield* Schema.decodeEffect(
       AWSVPCPeeringConnectionPropsSchema,
     )(input.props);
-
     yield* declaration.registerEntity(
       AWSVPCPeeringConnectionResourceTypeSchema,
       {
@@ -301,10 +266,8 @@ export const AWSVPCPeeringConnection = Effect.fn("AWSVPCPeeringConnection")(
         props,
       },
     );
-
     const resource: AWSVPCPeeringConnectionResource =
       createAWSVPCPeeringConnectionDeclaration(key, props, declaration.outputs);
-
     return resource;
   },
 );

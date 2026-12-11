@@ -1,5935 +1,3978 @@
 // Generated from Smithy's official OpenAPI transformation. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// biome-ignore-all lint/complexity/useRegexLiterals: Smithy patterns can include control characters such as tabs and newlines.
 
-import { Schema } from "effect";
+import { apply } from "effect/Function";
+import * as Schema from "effect/Schema";
 
-export type BuildNotDeleted = {
-  readonly id?: string;
-  readonly statusCode?: string;
-};
+const initializeSchema = /* @__PURE__ */ apply(undefined);
 
-export const BuildNotDeleted = Schema.Struct({
-  id: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
+const schemaPattern = /* @__PURE__ */ initializeSchema(() =>
+  Schema.isPattern(
+    new globalThis.RegExp("^[A-Za-z0-9][A-Za-z0-9\\-_]{1,127}$", "u"),
   ),
-  statusCode: Schema.optionalKey(Schema.String),
-}).annotate({ identifier: "BuildNotDeleted" });
+);
 
-export type StatusType =
-  | "SUCCEEDED"
-  | "FAILED"
-  | "FAULT"
-  | "TIMED_OUT"
-  | "IN_PROGRESS"
-  | "STOPPED";
-
-export const StatusType = Schema.Literals([
-  "SUCCEEDED",
-  "FAILED",
-  "FAULT",
-  "TIMED_OUT",
-  "IN_PROGRESS",
-  "STOPPED",
-]).annotate({ identifier: "StatusType" });
-
-export type BuildBatchPhaseType =
-  | "SUBMITTED"
-  | "DOWNLOAD_BATCHSPEC"
-  | "IN_PROGRESS"
-  | "COMBINE_ARTIFACTS"
-  | "SUCCEEDED"
-  | "FAILED"
-  | "STOPPED";
-
-export const BuildBatchPhaseType = Schema.Literals([
-  "SUBMITTED",
-  "DOWNLOAD_BATCHSPEC",
-  "IN_PROGRESS",
-  "COMBINE_ARTIFACTS",
-  "SUCCEEDED",
-  "FAILED",
-  "STOPPED",
-]).annotate({ identifier: "BuildBatchPhaseType" });
-
-export type PhaseContext = {
-  readonly statusCode?: string;
-  readonly message?: string;
-};
-
-export const PhaseContext = Schema.Struct({
-  statusCode: Schema.optionalKey(Schema.String),
-  message: Schema.optionalKey(Schema.String),
-}).annotate({ identifier: "PhaseContext" });
-
-export type BuildBatchPhase = {
-  readonly phaseType?: BuildBatchPhaseType;
-  readonly phaseStatus?: StatusType;
-  readonly startTime?: number;
-  readonly endTime?: number;
-  readonly durationInSeconds?: number;
-  readonly contexts?: globalThis.ReadonlyArray<PhaseContext>;
-};
-
-export const BuildBatchPhase = Schema.Struct({
-  phaseType: Schema.optionalKey(BuildBatchPhaseType),
-  phaseStatus: Schema.optionalKey(StatusType),
-  startTime: Schema.optionalKey(
-    Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
-    ),
+const schemaPattern_2 = /* @__PURE__ */ initializeSchema(() =>
+  Schema.isPattern(
+    new globalThis.RegExp("^[A-Za-z0-9][A-Za-z0-9\\-_]{1,149}$", "u"),
   ),
-  endTime: Schema.optionalKey(
-    Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
-    ),
+);
+
+const schemaPattern_3 = /* @__PURE__ */ initializeSchema(() =>
+  Schema.isPattern(
+    new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}_.:/=@+\\-]*)$", "u"),
   ),
-  durationInSeconds: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int64" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-    ),
+);
+
+export const InvalidInputException = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    message: Schema.optionalKey(Schema.String),
+  }),
+);
+
+export type InvalidInputException = typeof InvalidInputException.Type;
+
+export const AccountLimitExceededException = InvalidInputException;
+
+export type AccountLimitExceededException =
+  typeof AccountLimitExceededException.Type;
+
+export const ResourceAlreadyExistsException = InvalidInputException;
+
+export type ResourceAlreadyExistsException =
+  typeof ResourceAlreadyExistsException.Type;
+
+export const OAuthProviderException = InvalidInputException;
+
+export type OAuthProviderException = typeof OAuthProviderException.Type;
+
+export const ResourceNotFoundException = InvalidInputException;
+
+export type ResourceNotFoundException = typeof ResourceNotFoundException.Type;
+
+export const ListCuratedEnvironmentImagesInput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Record(Schema.String, Schema.Never),
+  );
+
+export type ListCuratedEnvironmentImagesInput =
+  typeof ListCuratedEnvironmentImagesInput.Type;
+
+export const ListSourceCredentialsInput = ListCuratedEnvironmentImagesInput;
+
+export type ListSourceCredentialsInput = typeof ListSourceCredentialsInput.Type;
+
+export const AccountSuspendedException = InvalidInputException;
+
+export type AccountSuspendedException = typeof AccountSuspendedException.Type;
+
+export const NonEmptyString = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      identifier: "NonEmptyString",
+      expected: "a value with a length of at least 1",
+    }),
   ),
-  contexts: Schema.optionalKey(Schema.Array(PhaseContext)),
-}).annotate({ identifier: "BuildBatchPhase" });
+);
 
-export type SourceType =
-  | "CODECOMMIT"
-  | "CODEPIPELINE"
-  | "GITHUB"
-  | "GITLAB"
-  | "GITLAB_SELF_MANAGED"
-  | "S3"
-  | "BITBUCKET"
-  | "GITHUB_ENTERPRISE"
-  | "NO_SOURCE";
+export type NonEmptyString = typeof NonEmptyString.Type;
 
-export const SourceType = Schema.Literals([
-  "CODECOMMIT",
-  "CODEPIPELINE",
-  "GITHUB",
-  "GITLAB",
-  "GITLAB_SELF_MANAGED",
-  "S3",
-  "BITBUCKET",
-  "GITHUB_ENTERPRISE",
-  "NO_SOURCE",
-]).annotate({ identifier: "SourceType" });
+export const FleetName = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinCodePoints(2).annotate({
+      expected: "a string with at least 2 code points",
+    }),
+    Schema.isMaxCodePoints(128).annotate({
+      expected: "a string with at most 128 code points",
+    }),
+    schemaPattern.annotate({ identifier: "FleetName" }),
+  ),
+);
 
-export type GitSubmodulesConfig = { readonly fetchSubmodules: boolean };
+export type FleetName = typeof FleetName.Type;
 
-export const GitSubmodulesConfig = Schema.Struct({
-  fetchSubmodules: Schema.Boolean,
-}).annotate({ identifier: "GitSubmodulesConfig" });
+export const EnvironmentType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("WINDOWS_CONTAINER"),
+    Schema.Literal("LINUX_CONTAINER"),
+    Schema.Literal("LINUX_GPU_CONTAINER"),
+    Schema.Literal("ARM_CONTAINER"),
+    Schema.Literal("WINDOWS_SERVER_2019_CONTAINER"),
+    Schema.Literal("WINDOWS_SERVER_2022_CONTAINER"),
+    Schema.Literal("LINUX_LAMBDA_CONTAINER"),
+    Schema.Literal("ARM_LAMBDA_CONTAINER"),
+    Schema.Literal("LINUX_EC2"),
+    Schema.Literal("ARM_EC2"),
+    Schema.Literal("WINDOWS_EC2"),
+    Schema.Literal("MAC_ARM"),
+  ]).annotate({ identifier: "EnvironmentType" }),
+);
 
-export type SourceAuthType = "OAUTH" | "CODECONNECTIONS" | "SECRETS_MANAGER";
+export type EnvironmentType = typeof EnvironmentType.Type;
 
-export const SourceAuthType = Schema.Literals([
-  "OAUTH",
-  "CODECONNECTIONS",
-  "SECRETS_MANAGER",
-]).annotate({ identifier: "SourceAuthType" });
+export const ComputeType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("BUILD_GENERAL1_SMALL"),
+    Schema.Literal("BUILD_GENERAL1_MEDIUM"),
+    Schema.Literal("BUILD_GENERAL1_LARGE"),
+    Schema.Literal("BUILD_GENERAL1_XLARGE"),
+    Schema.Literal("BUILD_GENERAL1_2XLARGE"),
+    Schema.Literal("BUILD_LAMBDA_1GB"),
+    Schema.Literal("BUILD_LAMBDA_2GB"),
+    Schema.Literal("BUILD_LAMBDA_4GB"),
+    Schema.Literal("BUILD_LAMBDA_8GB"),
+    Schema.Literal("BUILD_LAMBDA_10GB"),
+    Schema.Literal("ATTRIBUTE_BASED_COMPUTE"),
+    Schema.Literal("CUSTOM_INSTANCE_TYPE"),
+  ]).annotate({ identifier: "ComputeType" }),
+);
 
-export type SourceAuth = {
-  readonly type: SourceAuthType;
-  readonly resource?: string;
-};
+export type ComputeType = typeof ComputeType.Type;
 
-export const SourceAuth = Schema.Struct({
-  type: SourceAuthType,
-  resource: Schema.optionalKey(Schema.String),
-}).annotate({ identifier: "SourceAuth" });
+export const FleetOverflowBehavior = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([Schema.Literal("QUEUE"), Schema.Literal("ON_DEMAND")]).annotate(
+    { identifier: "FleetOverflowBehavior" },
+  ),
+);
 
-export type BuildStatusConfig = {
-  readonly context?: string;
-  readonly targetUrl?: string;
-};
+export type FleetOverflowBehavior = typeof FleetOverflowBehavior.Type;
 
-export const BuildStatusConfig = Schema.Struct({
-  context: Schema.optionalKey(Schema.String),
-  targetUrl: Schema.optionalKey(Schema.String),
-}).annotate({ identifier: "BuildStatusConfig" });
+export const ProjectName = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinCodePoints(2).annotate({
+      expected: "a string with at least 2 code points",
+    }),
+    Schema.isMaxCodePoints(150).annotate({
+      expected: "a string with at most 150 code points",
+    }),
+    schemaPattern_2.annotate({ identifier: "ProjectName" }),
+  ),
+);
 
-export type ProjectSource = {
-  readonly type: SourceType;
-  readonly location?: string;
-  readonly gitCloneDepth?: number;
-  readonly gitSubmodulesConfig?: GitSubmodulesConfig;
-  readonly buildspec?: string;
-  readonly auth?: SourceAuth;
-  readonly reportBuildStatus?: boolean;
-  readonly buildStatusConfig?: BuildStatusConfig;
-  readonly insecureSsl?: boolean;
-  readonly sourceIdentifier?: string;
-};
+export type ProjectName = typeof ProjectName.Type;
 
-export const ProjectSource = Schema.Struct({
-  type: SourceType,
-  location: Schema.optionalKey(Schema.String),
-  gitCloneDepth: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
+export const ProjectDescription = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinCodePoints(0).annotate({
+      expected: "a string with at least 0 code points",
+    }),
+    Schema.isMaxCodePoints(255).annotate({
+      identifier: "ProjectDescription",
+      expected: "a string with at most 255 code points",
+    }),
+  ),
+);
+
+export type ProjectDescription = typeof ProjectDescription.Type;
+
+export const ProjectSourceVersion = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    sourceIdentifier: Schema.String,
+    sourceVersion: Schema.String,
+  }).annotate({ identifier: "ProjectSourceVersion" }),
+);
+
+export type ProjectSourceVersion = typeof ProjectSourceVersion.Type;
+
+export const ReportGroupName = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinCodePoints(2).annotate({
+      expected: "a string with at least 2 code points",
+    }),
+    Schema.isMaxCodePoints(128).annotate({
+      identifier: "ReportGroupName",
+      expected: "a string with at most 128 code points",
+    }),
+  ),
+);
+
+export type ReportGroupName = typeof ReportGroupName.Type;
+
+export const ReportType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("TEST"),
+    Schema.Literal("CODE_COVERAGE"),
+  ]).annotate({ identifier: "ReportType" }),
+);
+
+export type ReportType = typeof ReportType.Type;
+
+export const WebhookBuildType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("BUILD"),
+    Schema.Literal("BUILD_BATCH"),
+    Schema.Literal("RUNNER_BUILDKITE_BUILD"),
+  ]).annotate({ identifier: "WebhookBuildType" }),
+);
+
+export type WebhookBuildType = typeof WebhookBuildType.Type;
+
+export const SortOrderType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("ASCENDING"),
+    Schema.Literal("DESCENDING"),
+  ]).annotate({ identifier: "SortOrderType" }),
+);
+
+export type SortOrderType = typeof SortOrderType.Type;
+
+export const ReportCodeCoverageSortByType = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Union([
+      Schema.Literal("LINE_COVERAGE_PERCENTAGE"),
+      Schema.Literal("FILE_PATH"),
+    ]).annotate({ identifier: "ReportCodeCoverageSortByType" }),
+);
+
+export type ReportCodeCoverageSortByType =
+  typeof ReportCodeCoverageSortByType.Type;
+
+export const TestCaseFilter = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    status: Schema.optionalKey(Schema.String),
+    keyword: Schema.optionalKey(Schema.String),
+  }).annotate({ identifier: "TestCaseFilter" }),
+);
+
+export type TestCaseFilter = typeof TestCaseFilter.Type;
+
+export const ReportGroupTrendFieldType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("PASS_RATE"),
+    Schema.Literal("DURATION"),
+    Schema.Literal("TOTAL"),
+    Schema.Literal("LINE_COVERAGE"),
+    Schema.Literal("LINES_COVERED"),
+    Schema.Literal("LINES_MISSED"),
+    Schema.Literal("BRANCH_COVERAGE"),
+    Schema.Literal("BRANCHES_COVERED"),
+    Schema.Literal("BRANCHES_MISSED"),
+  ]).annotate({ identifier: "ReportGroupTrendFieldType" }),
+);
+
+export type ReportGroupTrendFieldType = typeof ReportGroupTrendFieldType.Type;
+
+export const ReportGroupTrendStats = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    average: Schema.optionalKey(Schema.String),
+    max: Schema.optionalKey(Schema.String),
+    min: Schema.optionalKey(Schema.String),
+  }).annotate({ identifier: "ReportGroupTrendStats" }),
+);
+
+export type ReportGroupTrendStats = typeof ReportGroupTrendStats.Type;
+
+export const SensitiveNonEmptyString = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.annotate({ format: "password" }).check(
+    Schema.isMinLength(1).annotate({
+      identifier: "SensitiveNonEmptyString",
+      expected: "a value with a length of at least 1",
+    }),
+  ),
+);
+
+export type SensitiveNonEmptyString = typeof SensitiveNonEmptyString.Type;
+
+export const ServerType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("GITHUB"),
+    Schema.Literal("BITBUCKET"),
+    Schema.Literal("GITHUB_ENTERPRISE"),
+    Schema.Literal("GITLAB"),
+    Schema.Literal("GITLAB_SELF_MANAGED"),
+  ]).annotate({ identifier: "ServerType" }),
+);
+
+export type ServerType = typeof ServerType.Type;
+
+export const AuthType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("OAUTH"),
+    Schema.Literal("BASIC_AUTH"),
+    Schema.Literal("PERSONAL_ACCESS_TOKEN"),
+    Schema.Literal("CODECONNECTIONS"),
+    Schema.Literal("SECRETS_MANAGER"),
+  ]).annotate({ identifier: "AuthType" }),
+);
+
+export type AuthType = typeof AuthType.Type;
+
+export const FleetSortByType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("NAME"),
+    Schema.Literal("CREATED_TIME"),
+    Schema.Literal("LAST_MODIFIED_TIME"),
+  ]).annotate({ identifier: "FleetSortByType" }),
+);
+
+export type FleetSortByType = typeof FleetSortByType.Type;
+
+export const ProjectSortByType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("NAME"),
+    Schema.Literal("CREATED_TIME"),
+    Schema.Literal("LAST_MODIFIED_TIME"),
+  ]).annotate({ identifier: "ProjectSortByType" }),
+);
+
+export type ProjectSortByType = typeof ProjectSortByType.Type;
+
+export const ReportGroupSortByType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("NAME"),
+    Schema.Literal("CREATED_TIME"),
+    Schema.Literal("LAST_MODIFIED_TIME"),
+  ]).annotate({ identifier: "ReportGroupSortByType" }),
+);
+
+export type ReportGroupSortByType = typeof ReportGroupSortByType.Type;
+
+export const SharedResourceSortByType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("ARN"),
+    Schema.Literal("MODIFIED_TIME"),
+  ]).annotate({ identifier: "SharedResourceSortByType" }),
+);
+
+export type SharedResourceSortByType = typeof SharedResourceSortByType.Type;
+
+export const RetryBuildBatchType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("RETRY_ALL_BUILDS"),
+    Schema.Literal("RETRY_FAILED_BUILDS"),
+  ]).annotate({ identifier: "RetryBuildBatchType" }),
+);
+
+export type RetryBuildBatchType = typeof RetryBuildBatchType.Type;
+
+export const SourceType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("CODECOMMIT"),
+    Schema.Literal("CODEPIPELINE"),
+    Schema.Literal("GITHUB"),
+    Schema.Literal("GITLAB"),
+    Schema.Literal("GITLAB_SELF_MANAGED"),
+    Schema.Literal("S3"),
+    Schema.Literal("BITBUCKET"),
+    Schema.Literal("GITHUB_ENTERPRISE"),
+    Schema.Literal("NO_SOURCE"),
+  ]).annotate({ identifier: "SourceType" }),
+);
+
+export type SourceType = typeof SourceType.Type;
+
+export const GitSubmodulesConfig = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    fetchSubmodules: Schema.Boolean,
+  }).annotate({ identifier: "GitSubmodulesConfig" }),
+);
+
+export type GitSubmodulesConfig = typeof GitSubmodulesConfig.Type;
+
+export const BuildStatusConfig = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    context: Schema.optionalKey(Schema.String),
+    targetUrl: Schema.optionalKey(Schema.String),
+  }).annotate({ identifier: "BuildStatusConfig" }),
+);
+
+export type BuildStatusConfig = typeof BuildStatusConfig.Type;
+
+export const ImagePullCredentialsType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("CODEBUILD"),
+    Schema.Literal("SERVICE_ROLE"),
+  ]).annotate({ identifier: "ImagePullCredentialsType" }),
+);
+
+export type ImagePullCredentialsType = typeof ImagePullCredentialsType.Type;
+
+export const ProjectFleet = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    fleetArn: Schema.optionalKey(Schema.String),
+  }).annotate({ identifier: "ProjectFleet" }),
+);
+
+export type ProjectFleet = typeof ProjectFleet.Type;
+
+export const HostKernel = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("LINUX_KERNEL_4"),
+    Schema.Literal("LINUX_KERNEL_6"),
+    Schema.Literal("LINUX_KERNEL_LATEST"),
+  ]).annotate({ identifier: "HostKernel" }),
+);
+
+export type HostKernel = typeof HostKernel.Type;
+
+export const CommandType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Literal("SHELL").annotate({ identifier: "CommandType" }),
+);
+
+export type CommandType = typeof CommandType.Type;
+
+export const SSMSession = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    sessionId: Schema.optionalKey(Schema.String),
+    tokenValue: Schema.optionalKey(Schema.String),
+    streamUrl: Schema.optionalKey(Schema.String),
+  }).annotate({ identifier: "SSMSession" }),
+);
+
+export type SSMSession = typeof SSMSession.Type;
+
+export const ProjectVisibilityType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("PUBLIC_READ"),
+    Schema.Literal("PRIVATE"),
+  ]).annotate({ identifier: "ProjectVisibilityType" }),
+);
+
+export type ProjectVisibilityType = typeof ProjectVisibilityType.Type;
+
+export const StatusType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("SUCCEEDED"),
+    Schema.Literal("FAILED"),
+    Schema.Literal("FAULT"),
+    Schema.Literal("TIMED_OUT"),
+    Schema.Literal("IN_PROGRESS"),
+    Schema.Literal("STOPPED"),
+  ]).annotate({ identifier: "StatusType" }),
+);
+
+export type StatusType = typeof StatusType.Type;
+
+export const AutoRetryConfig = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    autoRetryLimit: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+      ),
+    ),
+    autoRetryNumber: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+      ),
+    ),
+    nextAutoRetry: Schema.optionalKey(Schema.String),
+    previousAutoRetry: Schema.optionalKey(Schema.String),
+  }).annotate({ identifier: "AutoRetryConfig" }),
+);
+
+export type AutoRetryConfig = typeof AutoRetryConfig.Type;
+
+export const ProjectBadge = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    badgeEnabled: Schema.optionalKey(
+      Schema.Boolean.annotate({ default: false }),
+    ),
+    badgeRequestUrl: Schema.optionalKey(Schema.String),
+  }).annotate({ identifier: "ProjectBadge" }),
+);
+
+export type ProjectBadge = typeof ProjectBadge.Type;
+
+export const ReportGroupStatusType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([Schema.Literal("ACTIVE"), Schema.Literal("DELETING")]).annotate(
+    { identifier: "ReportGroupStatusType" },
+  ),
+);
+
+export type ReportGroupStatusType = typeof ReportGroupStatusType.Type;
+
+export const ReportStatusType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("GENERATING"),
+    Schema.Literal("SUCCEEDED"),
+    Schema.Literal("FAILED"),
+    Schema.Literal("INCOMPLETE"),
+    Schema.Literal("DELETING"),
+  ]).annotate({ identifier: "ReportStatusType" }),
+);
+
+export type ReportStatusType = typeof ReportStatusType.Type;
+
+export const CodeCoverageReportSummary = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    lineCoveragePercentage: Schema.optionalKey(
+      Schema.Number.annotate({ format: "double" }).check(
+        Schema.isFinite().annotate({ expected: "a finite number" }),
+        Schema.isGreaterThanOrEqualTo(0).annotate({
+          expected: "a value greater than or equal to 0",
+        }),
+        Schema.isLessThanOrEqualTo(100).annotate({
+          expected: "a value less than or equal to 100",
+        }),
+      ),
+    ),
+    linesCovered: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
         Schema.isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
       ),
+    ),
+    linesMissed: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+        Schema.isGreaterThanOrEqualTo(0).annotate({
+          expected: "a value greater than or equal to 0",
+        }),
+      ),
+    ),
+    branchCoveragePercentage: Schema.optionalKey(
+      Schema.Number.annotate({ format: "double" }).check(
+        Schema.isFinite().annotate({ expected: "a finite number" }),
+        Schema.isGreaterThanOrEqualTo(0).annotate({
+          expected: "a value greater than or equal to 0",
+        }),
+        Schema.isLessThanOrEqualTo(100).annotate({
+          expected: "a value less than or equal to 100",
+        }),
+      ),
+    ),
+    branchesCovered: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+        Schema.isGreaterThanOrEqualTo(0).annotate({
+          expected: "a value greater than or equal to 0",
+        }),
+      ),
+    ),
+    branchesMissed: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+        Schema.isGreaterThanOrEqualTo(0).annotate({
+          expected: "a value greater than or equal to 0",
+        }),
+      ),
+    ),
+  }).annotate({ identifier: "CodeCoverageReportSummary" }),
+);
+
+export type CodeCoverageReportSummary = typeof CodeCoverageReportSummary.Type;
+
+export const MachineType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([Schema.Literal("GENERAL"), Schema.Literal("NVME")]).annotate({
+    identifier: "MachineType",
+  }),
+);
+
+export type MachineType = typeof MachineType.Type;
+
+export const FleetScalingType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Literal("TARGET_TRACKING_SCALING").annotate({
+    identifier: "FleetScalingType",
+  }),
+);
+
+export type FleetScalingType = typeof FleetScalingType.Type;
+
+export const FleetProxyRuleBehavior = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("ALLOW_ALL"),
+    Schema.Literal("DENY_ALL"),
+  ]).annotate({ identifier: "FleetProxyRuleBehavior" }),
+);
+
+export type FleetProxyRuleBehavior = typeof FleetProxyRuleBehavior.Type;
+
+export const KeyInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+    Schema.isMaxCodePoints(127).annotate({
+      expected: "a string with at most 127 code points",
+    }),
+    schemaPattern_3.annotate({ identifier: "KeyInput" }),
   ),
-  gitSubmodulesConfig: Schema.optionalKey(GitSubmodulesConfig),
-  buildspec: Schema.optionalKey(Schema.String),
-  auth: Schema.optionalKey(SourceAuth),
-  reportBuildStatus: Schema.optionalKey(Schema.Boolean),
-  buildStatusConfig: Schema.optionalKey(BuildStatusConfig),
-  insecureSsl: Schema.optionalKey(Schema.Boolean),
-  sourceIdentifier: Schema.optionalKey(Schema.String),
-}).annotate({ identifier: "ProjectSource" });
+);
 
-export type ProjectSourceVersion = {
-  readonly sourceIdentifier: string;
-  readonly sourceVersion: string;
-};
+export type KeyInput = typeof KeyInput.Type;
 
-export const ProjectSourceVersion = Schema.Struct({
-  sourceIdentifier: Schema.String,
-  sourceVersion: Schema.String,
-}).annotate({ identifier: "ProjectSourceVersion" });
+export const ValueInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinCodePoints(0).annotate({
+      expected: "a string with at least 0 code points",
+    }),
+    Schema.isMaxCodePoints(255).annotate({
+      expected: "a string with at most 255 code points",
+    }),
+    schemaPattern_3.annotate({ identifier: "ValueInput" }),
+  ),
+);
 
-export type BucketOwnerAccess = "NONE" | "READ_ONLY" | "FULL";
+export type ValueInput = typeof ValueInput.Type;
 
-export const BucketOwnerAccess = Schema.Literals([
-  "NONE",
-  "READ_ONLY",
-  "FULL",
-]).annotate({ identifier: "BucketOwnerAccess" });
+export const ArtifactsType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("CODEPIPELINE"),
+    Schema.Literal("S3"),
+    Schema.Literal("NO_ARTIFACTS"),
+  ]).annotate({ identifier: "ArtifactsType" }),
+);
 
-export type BuildArtifacts = {
-  readonly location?: string;
-  readonly sha256sum?: string;
-  readonly md5sum?: string;
-  readonly overrideArtifactName?: boolean;
-  readonly encryptionDisabled?: boolean;
-  readonly artifactIdentifier?: string;
-  readonly bucketOwnerAccess?: BucketOwnerAccess;
-};
+export type ArtifactsType = typeof ArtifactsType.Type;
 
-export const BuildArtifacts = Schema.Struct({
-  location: Schema.optionalKey(Schema.String),
-  sha256sum: Schema.optionalKey(Schema.String),
-  md5sum: Schema.optionalKey(Schema.String),
-  overrideArtifactName: Schema.optionalKey(Schema.Boolean),
-  encryptionDisabled: Schema.optionalKey(Schema.Boolean),
-  artifactIdentifier: Schema.optionalKey(Schema.String),
-  bucketOwnerAccess: Schema.optionalKey(BucketOwnerAccess),
-}).annotate({ identifier: "BuildArtifacts" });
+export const ArtifactNamespace = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([Schema.Literal("NONE"), Schema.Literal("BUILD_ID")]).annotate({
+    identifier: "ArtifactNamespace",
+  }),
+);
 
-export type CacheType = "NO_CACHE" | "S3" | "LOCAL";
+export type ArtifactNamespace = typeof ArtifactNamespace.Type;
 
-export const CacheType = Schema.Literals(["NO_CACHE", "S3", "LOCAL"]).annotate({
-  identifier: "CacheType",
-});
+export const ArtifactPackaging = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([Schema.Literal("NONE"), Schema.Literal("ZIP")]).annotate({
+    identifier: "ArtifactPackaging",
+  }),
+);
 
-export type CacheMode =
-  | "LOCAL_DOCKER_LAYER_CACHE"
-  | "LOCAL_SOURCE_CACHE"
-  | "LOCAL_CUSTOM_CACHE";
+export type ArtifactPackaging = typeof ArtifactPackaging.Type;
 
-export const CacheMode = Schema.Literals([
-  "LOCAL_DOCKER_LAYER_CACHE",
-  "LOCAL_SOURCE_CACHE",
-  "LOCAL_CUSTOM_CACHE",
-]).annotate({ identifier: "CacheMode" });
+export const BucketOwnerAccess = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("NONE"),
+    Schema.Literal("READ_ONLY"),
+    Schema.Literal("FULL"),
+  ]).annotate({ identifier: "BucketOwnerAccess" }),
+);
 
-export type ProjectCache = {
-  readonly type: CacheType;
-  readonly location?: string;
-  readonly modes?: globalThis.ReadonlyArray<CacheMode>;
-  readonly cacheNamespace?: string;
-};
+export type BucketOwnerAccess = typeof BucketOwnerAccess.Type;
 
-export const ProjectCache = Schema.Struct({
-  type: CacheType,
-  location: Schema.optionalKey(Schema.String),
-  modes: Schema.optionalKey(Schema.Array(CacheMode)),
-  cacheNamespace: Schema.optionalKey(Schema.String),
-}).annotate({ identifier: "ProjectCache" });
+export const CacheType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("NO_CACHE"),
+    Schema.Literal("S3"),
+    Schema.Literal("LOCAL"),
+  ]).annotate({ identifier: "CacheType" }),
+);
 
-export type EnvironmentType =
-  | "WINDOWS_CONTAINER"
-  | "LINUX_CONTAINER"
-  | "LINUX_GPU_CONTAINER"
-  | "ARM_CONTAINER"
-  | "WINDOWS_SERVER_2019_CONTAINER"
-  | "WINDOWS_SERVER_2022_CONTAINER"
-  | "LINUX_LAMBDA_CONTAINER"
-  | "ARM_LAMBDA_CONTAINER"
-  | "LINUX_EC2"
-  | "ARM_EC2"
-  | "WINDOWS_EC2"
-  | "MAC_ARM";
+export type CacheType = typeof CacheType.Type;
 
-export const EnvironmentType = Schema.Literals([
-  "WINDOWS_CONTAINER",
-  "LINUX_CONTAINER",
-  "LINUX_GPU_CONTAINER",
-  "ARM_CONTAINER",
-  "WINDOWS_SERVER_2019_CONTAINER",
-  "WINDOWS_SERVER_2022_CONTAINER",
-  "LINUX_LAMBDA_CONTAINER",
-  "ARM_LAMBDA_CONTAINER",
-  "LINUX_EC2",
-  "ARM_EC2",
-  "WINDOWS_EC2",
-  "MAC_ARM",
-]).annotate({ identifier: "EnvironmentType" });
+export const CacheMode = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("LOCAL_DOCKER_LAYER_CACHE"),
+    Schema.Literal("LOCAL_SOURCE_CACHE"),
+    Schema.Literal("LOCAL_CUSTOM_CACHE"),
+  ]).annotate({ identifier: "CacheMode" }),
+);
 
-export type ComputeType =
-  | "BUILD_GENERAL1_SMALL"
-  | "BUILD_GENERAL1_MEDIUM"
-  | "BUILD_GENERAL1_LARGE"
-  | "BUILD_GENERAL1_XLARGE"
-  | "BUILD_GENERAL1_2XLARGE"
-  | "BUILD_LAMBDA_1GB"
-  | "BUILD_LAMBDA_2GB"
-  | "BUILD_LAMBDA_4GB"
-  | "BUILD_LAMBDA_8GB"
-  | "BUILD_LAMBDA_10GB"
-  | "ATTRIBUTE_BASED_COMPUTE"
-  | "CUSTOM_INSTANCE_TYPE";
+export type CacheMode = typeof CacheMode.Type;
 
-export const ComputeType = Schema.Literals([
-  "BUILD_GENERAL1_SMALL",
-  "BUILD_GENERAL1_MEDIUM",
-  "BUILD_GENERAL1_LARGE",
-  "BUILD_GENERAL1_XLARGE",
-  "BUILD_GENERAL1_2XLARGE",
-  "BUILD_LAMBDA_1GB",
-  "BUILD_LAMBDA_2GB",
-  "BUILD_LAMBDA_4GB",
-  "BUILD_LAMBDA_8GB",
-  "BUILD_LAMBDA_10GB",
-  "ATTRIBUTE_BASED_COMPUTE",
-  "CUSTOM_INSTANCE_TYPE",
-]).annotate({ identifier: "ComputeType" });
+export const FileSystemType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Literal("EFS").annotate({ identifier: "FileSystemType" }),
+);
 
-export type MachineType = "GENERAL" | "NVME";
+export type FileSystemType = typeof FileSystemType.Type;
 
-export const MachineType = Schema.Literals(["GENERAL", "NVME"]).annotate({
-  identifier: "MachineType",
-});
+export const BatchReportModeType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("REPORT_INDIVIDUAL_BUILDS"),
+    Schema.Literal("REPORT_AGGREGATED_BATCH"),
+  ]).annotate({ identifier: "BatchReportModeType" }),
+);
 
-export type ComputeConfiguration = {
-  readonly vCpu?: number;
-  readonly memory?: number;
-  readonly disk?: number;
-  readonly machineType?: MachineType;
-  readonly instanceType?: string;
-};
+export type BatchReportModeType = typeof BatchReportModeType.Type;
 
-export const ComputeConfiguration = Schema.Struct({
-  vCpu: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int64" }).check(
+export const ReportExportConfigType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([Schema.Literal("S3"), Schema.Literal("NO_EXPORT")]).annotate({
+    identifier: "ReportExportConfigType",
+  }),
+);
+
+export type ReportExportConfigType = typeof ReportExportConfigType.Type;
+
+export const WebhookFilterType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("EVENT"),
+    Schema.Literal("BASE_REF"),
+    Schema.Literal("HEAD_REF"),
+    Schema.Literal("ACTOR_ACCOUNT_ID"),
+    Schema.Literal("FILE_PATH"),
+    Schema.Literal("COMMIT_MESSAGE"),
+    Schema.Literal("WORKFLOW_NAME"),
+    Schema.Literal("TAG_NAME"),
+    Schema.Literal("RELEASE_NAME"),
+    Schema.Literal("REPOSITORY_NAME"),
+    Schema.Literal("ORGANIZATION_NAME"),
+  ]).annotate({ identifier: "WebhookFilterType" }),
+);
+
+export type WebhookFilterType = typeof WebhookFilterType.Type;
+
+export const WebhookScopeType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("GITHUB_ORGANIZATION"),
+    Schema.Literal("GITHUB_GLOBAL"),
+    Schema.Literal("GITLAB_GROUP"),
+  ]).annotate({ identifier: "WebhookScopeType" }),
+);
+
+export type WebhookScopeType = typeof WebhookScopeType.Type;
+
+export const PullRequestBuildCommentApproval = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Union([
+      Schema.Literal("DISABLED"),
+      Schema.Literal("ALL_PULL_REQUESTS"),
+      Schema.Literal("FORK_PULL_REQUESTS"),
+    ]).annotate({ identifier: "PullRequestBuildCommentApproval" }),
+);
+
+export type PullRequestBuildCommentApproval =
+  typeof PullRequestBuildCommentApproval.Type;
+
+export const PullRequestBuildApproverRole = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Union([
+      Schema.Literal("GITHUB_READ"),
+      Schema.Literal("GITHUB_TRIAGE"),
+      Schema.Literal("GITHUB_WRITE"),
+      Schema.Literal("GITHUB_MAINTAIN"),
+      Schema.Literal("GITHUB_ADMIN"),
+      Schema.Literal("GITLAB_GUEST"),
+      Schema.Literal("GITLAB_PLANNER"),
+      Schema.Literal("GITLAB_REPORTER"),
+      Schema.Literal("GITLAB_DEVELOPER"),
+      Schema.Literal("GITLAB_MAINTAINER"),
+      Schema.Literal("GITLAB_OWNER"),
+      Schema.Literal("BITBUCKET_READ"),
+      Schema.Literal("BITBUCKET_WRITE"),
+      Schema.Literal("BITBUCKET_ADMIN"),
+    ]).annotate({ identifier: "PullRequestBuildApproverRole" }),
+);
+
+export type PullRequestBuildApproverRole =
+  typeof PullRequestBuildApproverRole.Type;
+
+export const WebhookStatus = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("CREATING"),
+    Schema.Literal("CREATE_FAILED"),
+    Schema.Literal("ACTIVE"),
+    Schema.Literal("DELETING"),
+  ]).annotate({ identifier: "WebhookStatus" }),
+);
+
+export type WebhookStatus = typeof WebhookStatus.Type;
+
+export const PlatformType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("DEBIAN"),
+    Schema.Literal("AMAZON_LINUX"),
+    Schema.Literal("UBUNTU"),
+    Schema.Literal("WINDOWS_SERVER"),
+  ]).annotate({ identifier: "PlatformType" }),
+);
+
+export type PlatformType = typeof PlatformType.Type;
+
+export const EnvironmentVariableType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("PLAINTEXT"),
+    Schema.Literal("PARAMETER_STORE"),
+    Schema.Literal("SECRETS_MANAGER"),
+  ]).annotate({ identifier: "EnvironmentVariableType" }),
+);
+
+export type EnvironmentVariableType = typeof EnvironmentVariableType.Type;
+
+export const SourceAuthType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("OAUTH"),
+    Schema.Literal("CODECONNECTIONS"),
+    Schema.Literal("SECRETS_MANAGER"),
+  ]).annotate({ identifier: "SourceAuthType" }),
+);
+
+export type SourceAuthType = typeof SourceAuthType.Type;
+
+export const CredentialProviderType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Literal("SECRETS_MANAGER").annotate({
+    identifier: "CredentialProviderType",
+  }),
+);
+
+export type CredentialProviderType = typeof CredentialProviderType.Type;
+
+export const BuildBatchPhaseType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("SUBMITTED"),
+    Schema.Literal("DOWNLOAD_BATCHSPEC"),
+    Schema.Literal("IN_PROGRESS"),
+    Schema.Literal("COMBINE_ARTIFACTS"),
+    Schema.Literal("SUCCEEDED"),
+    Schema.Literal("FAILED"),
+    Schema.Literal("STOPPED"),
+  ]).annotate({ identifier: "BuildBatchPhaseType" }),
+);
+
+export type BuildBatchPhaseType = typeof BuildBatchPhaseType.Type;
+
+export const PhaseContext = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    statusCode: Schema.optionalKey(Schema.String),
+    message: Schema.optionalKey(Schema.String),
+  }).annotate({ identifier: "PhaseContext" }),
+);
+
+export type PhaseContext = typeof PhaseContext.Type;
+
+export const BuildPhaseType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("SUBMITTED"),
+    Schema.Literal("QUEUED"),
+    Schema.Literal("PROVISIONING"),
+    Schema.Literal("DOWNLOAD_SOURCE"),
+    Schema.Literal("INSTALL"),
+    Schema.Literal("PRE_BUILD"),
+    Schema.Literal("BUILD"),
+    Schema.Literal("POST_BUILD"),
+    Schema.Literal("UPLOAD_ARTIFACTS"),
+    Schema.Literal("FINALIZING"),
+    Schema.Literal("COMPLETED"),
+  ]).annotate({ identifier: "BuildPhaseType" }),
+);
+
+export type BuildPhaseType = typeof BuildPhaseType.Type;
+
+export const FleetStatusCode = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("CREATING"),
+    Schema.Literal("UPDATING"),
+    Schema.Literal("ROTATING"),
+    Schema.Literal("PENDING_DELETION"),
+    Schema.Literal("DELETING"),
+    Schema.Literal("CREATE_FAILED"),
+    Schema.Literal("UPDATE_ROLLBACK_FAILED"),
+    Schema.Literal("ACTIVE"),
+  ]).annotate({ identifier: "FleetStatusCode" }),
+);
+
+export type FleetStatusCode = typeof FleetStatusCode.Type;
+
+export const FleetContextCode = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("CREATE_FAILED"),
+    Schema.Literal("UPDATE_FAILED"),
+    Schema.Literal("ACTION_REQUIRED"),
+    Schema.Literal("PENDING_DELETION"),
+    Schema.Literal("INSUFFICIENT_CAPACITY"),
+  ]).annotate({ identifier: "FleetContextCode" }),
+);
+
+export type FleetContextCode = typeof FleetContextCode.Type;
+
+export const ReportStatusCounts = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Record(
+    Schema.String,
+    Schema.Number.annotate({ format: "int32" }).check(
       Schema.isInt().annotate({ expected: "an integer" }),
     ),
+  ).check(
+    Schema.isPropertyNames(Schema.String).annotate({
+      identifier: "ReportStatusCounts",
+      expected: "an object with property names matching the schema",
+    }),
   ),
-  memory: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int64" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-    ),
-  ),
-  disk: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int64" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-    ),
-  ),
-  machineType: Schema.optionalKey(MachineType),
-  instanceType: Schema.optionalKey(
-    Schema.String.check(
+);
+
+export type ReportStatusCounts = typeof ReportStatusCounts.Type;
+
+export const FleetScalingMetricType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Literal("FLEET_UTILIZATION_RATE").annotate({
+    identifier: "FleetScalingMetricType",
+  }),
+);
+
+export type FleetScalingMetricType = typeof FleetScalingMetricType.Type;
+
+export const FleetProxyRuleType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([Schema.Literal("DOMAIN"), Schema.Literal("IP")]).annotate({
+    identifier: "FleetProxyRuleType",
+  }),
+);
+
+export type FleetProxyRuleType = typeof FleetProxyRuleType.Type;
+
+export const FleetProxyRuleEffectType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([Schema.Literal("ALLOW"), Schema.Literal("DENY")]).annotate({
+    identifier: "FleetProxyRuleEffectType",
+  }),
+);
+
+export type FleetProxyRuleEffectType = typeof FleetProxyRuleEffectType.Type;
+
+export const DockerServerStatus = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    status: Schema.optionalKey(Schema.String),
+    message: Schema.optionalKey(Schema.String),
+  }).annotate({ identifier: "DockerServerStatus" }),
+);
+
+export type DockerServerStatus = typeof DockerServerStatus.Type;
+
+export const LogsConfigStatusType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("ENABLED"),
+    Schema.Literal("DISABLED"),
+  ]).annotate({ identifier: "LogsConfigStatusType" }),
+);
+
+export type LogsConfigStatusType = typeof LogsConfigStatusType.Type;
+
+export const ReportPackagingType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([Schema.Literal("ZIP"), Schema.Literal("NONE")]).annotate({
+    identifier: "ReportPackagingType",
+  }),
+);
+
+export type ReportPackagingType = typeof ReportPackagingType.Type;
+
+export const LanguageType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("JAVA"),
+    Schema.Literal("PYTHON"),
+    Schema.Literal("NODE_JS"),
+    Schema.Literal("RUBY"),
+    Schema.Literal("GOLANG"),
+    Schema.Literal("DOCKER"),
+    Schema.Literal("ANDROID"),
+    Schema.Literal("DOTNET"),
+    Schema.Literal("BASE"),
+    Schema.Literal("PHP"),
+  ]).annotate({ identifier: "LanguageType" }),
+);
+
+export type LanguageType = typeof LanguageType.Type;
+
+export const EnvironmentImage = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    name: Schema.optionalKey(Schema.String),
+    description: Schema.optionalKey(Schema.String),
+    versions: Schema.optionalKey(Schema.Array(Schema.String)),
+  }).annotate({ identifier: "EnvironmentImage" }),
+);
+
+export type EnvironmentImage = typeof EnvironmentImage.Type;
+
+export const BatchDeleteBuildsInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    ids: Schema.Array(NonEmptyString).check(
       Schema.isMinLength(1).annotate({
         expected: "a value with a length of at least 1",
       }),
+      Schema.isMaxLength(100).annotate({
+        expected: "a value with a length of at most 100",
+      }),
     ),
-  ),
-}).annotate({ identifier: "ComputeConfiguration" });
+  }),
+);
 
-export type ProjectFleet = { readonly fleetArn?: string };
+export type BatchDeleteBuildsInput = typeof BatchDeleteBuildsInput.Type;
 
-export const ProjectFleet = Schema.Struct({
-  fleetArn: Schema.optionalKey(Schema.String),
-}).annotate({ identifier: "ProjectFleet" });
+export const BatchGetBuildBatchesInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    ids: Schema.Array(NonEmptyString).check(
+      Schema.isMinLength(0).annotate({
+        expected: "a value with a length of at least 0",
+      }),
+      Schema.isMaxLength(100).annotate({
+        expected: "a value with a length of at most 100",
+      }),
+    ),
+  }),
+);
 
-export type EnvironmentVariableType =
-  | "PLAINTEXT"
-  | "PARAMETER_STORE"
-  | "SECRETS_MANAGER";
+export type BatchGetBuildBatchesInput = typeof BatchGetBuildBatchesInput.Type;
 
-export const EnvironmentVariableType = Schema.Literals([
-  "PLAINTEXT",
-  "PARAMETER_STORE",
-  "SECRETS_MANAGER",
-]).annotate({ identifier: "EnvironmentVariableType" });
+export const BatchGetBuildsInput = BatchDeleteBuildsInput;
 
-export type EnvironmentVariable = {
-  readonly name: string;
-  readonly value: string;
-  readonly type?: EnvironmentVariableType;
-};
+export type BatchGetBuildsInput = typeof BatchGetBuildsInput.Type;
 
-export const EnvironmentVariable = Schema.Struct({
-  name: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ),
-  value: Schema.String,
-  type: Schema.optionalKey(EnvironmentVariableType),
-}).annotate({ identifier: "EnvironmentVariable" });
-
-export type CredentialProviderType = "SECRETS_MANAGER";
-
-export const CredentialProviderType = Schema.Literal(
-  "SECRETS_MANAGER",
-).annotate({ identifier: "CredentialProviderType" });
-
-export type RegistryCredential = {
-  readonly credential: string;
-  readonly credentialProvider: CredentialProviderType;
-};
-
-export const RegistryCredential = Schema.Struct({
-  credential: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ),
-  credentialProvider: CredentialProviderType,
-}).annotate({ identifier: "RegistryCredential" });
-
-export type ImagePullCredentialsType = "CODEBUILD" | "SERVICE_ROLE";
-
-export const ImagePullCredentialsType = Schema.Literals([
-  "CODEBUILD",
-  "SERVICE_ROLE",
-]).annotate({ identifier: "ImagePullCredentialsType" });
-
-export type DockerServerStatus = {
-  readonly status?: string;
-  readonly message?: string;
-};
-
-export const DockerServerStatus = Schema.Struct({
-  status: Schema.optionalKey(Schema.String),
-  message: Schema.optionalKey(Schema.String),
-}).annotate({ identifier: "DockerServerStatus" });
-
-export type DockerServer = {
-  readonly computeType: ComputeType;
-  readonly securityGroupIds?: globalThis.ReadonlyArray<string>;
-  readonly status?: DockerServerStatus;
-};
-
-export const DockerServer = Schema.Struct({
-  computeType: ComputeType,
-  securityGroupIds: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
+export const BatchGetCommandExecutionsInput = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      sandboxId: NonEmptyString,
+      commandExecutionIds: Schema.Array(NonEmptyString).check(
         Schema.isMinLength(1).annotate({
           expected: "a value with a length of at least 1",
         }),
-      ),
-    )
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(5).annotate({
-          expected: "a value with a length of at most 5",
+        Schema.isMaxLength(100).annotate({
+          expected: "a value with a length of at most 100",
         }),
       ),
-  ),
-  status: Schema.optionalKey(DockerServerStatus),
-}).annotate({ identifier: "DockerServer" });
-
-export type HostKernel =
-  | "LINUX_KERNEL_4"
-  | "LINUX_KERNEL_6"
-  | "LINUX_KERNEL_LATEST";
-
-export const HostKernel = Schema.Literals([
-  "LINUX_KERNEL_4",
-  "LINUX_KERNEL_6",
-  "LINUX_KERNEL_LATEST",
-]).annotate({ identifier: "HostKernel" });
-
-export type ProjectEnvironment = {
-  readonly type: EnvironmentType;
-  readonly image: string;
-  readonly computeType: ComputeType;
-  readonly computeConfiguration?: ComputeConfiguration;
-  readonly fleet?: ProjectFleet;
-  readonly environmentVariables?: globalThis.ReadonlyArray<EnvironmentVariable>;
-  readonly privilegedMode?: boolean;
-  readonly certificate?: string;
-  readonly registryCredential?: RegistryCredential;
-  readonly imagePullCredentialsType?: ImagePullCredentialsType;
-  readonly dockerServer?: DockerServer;
-  readonly hostKernel?: HostKernel;
-};
-
-export const ProjectEnvironment = Schema.Struct({
-  type: EnvironmentType,
-  image: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
     }),
-  ),
-  computeType: ComputeType,
-  computeConfiguration: Schema.optionalKey(ComputeConfiguration),
-  fleet: Schema.optionalKey(ProjectFleet),
-  environmentVariables: Schema.optionalKey(Schema.Array(EnvironmentVariable)),
-  privilegedMode: Schema.optionalKey(Schema.Boolean),
-  certificate: Schema.optionalKey(Schema.String),
-  registryCredential: Schema.optionalKey(RegistryCredential),
-  imagePullCredentialsType: Schema.optionalKey(ImagePullCredentialsType),
-  dockerServer: Schema.optionalKey(DockerServer),
-  hostKernel: Schema.optionalKey(HostKernel),
-}).annotate({ identifier: "ProjectEnvironment" });
+);
 
-export type LogsConfigStatusType = "ENABLED" | "DISABLED";
+export type BatchGetCommandExecutionsInput =
+  typeof BatchGetCommandExecutionsInput.Type;
 
-export const LogsConfigStatusType = Schema.Literals([
-  "ENABLED",
-  "DISABLED",
-]).annotate({ identifier: "LogsConfigStatusType" });
-
-export type CloudWatchLogsConfig = {
-  readonly status: LogsConfigStatusType;
-  readonly groupName?: string;
-  readonly streamName?: string;
-};
-
-export const CloudWatchLogsConfig = Schema.Struct({
-  status: LogsConfigStatusType,
-  groupName: Schema.optionalKey(Schema.String),
-  streamName: Schema.optionalKey(Schema.String),
-}).annotate({ identifier: "CloudWatchLogsConfig" });
-
-export type S3LogsConfig = {
-  readonly status: LogsConfigStatusType;
-  readonly location?: string;
-  readonly encryptionDisabled?: boolean;
-  readonly bucketOwnerAccess?: BucketOwnerAccess;
-};
-
-export const S3LogsConfig = Schema.Struct({
-  status: LogsConfigStatusType,
-  location: Schema.optionalKey(Schema.String),
-  encryptionDisabled: Schema.optionalKey(Schema.Boolean),
-  bucketOwnerAccess: Schema.optionalKey(BucketOwnerAccess),
-}).annotate({ identifier: "S3LogsConfig" });
-
-export type LogsConfig = {
-  readonly cloudWatchLogs?: CloudWatchLogsConfig;
-  readonly s3Logs?: S3LogsConfig;
-};
-
-export const LogsConfig = Schema.Struct({
-  cloudWatchLogs: Schema.optionalKey(CloudWatchLogsConfig),
-  s3Logs: Schema.optionalKey(S3LogsConfig),
-}).annotate({ identifier: "LogsConfig" });
-
-export type VpcConfig = {
-  readonly vpcId?: string;
-  readonly subnets?: globalThis.ReadonlyArray<string>;
-  readonly securityGroupIds?: globalThis.ReadonlyArray<string>;
-};
-
-export const VpcConfig = Schema.Struct({
-  vpcId: Schema.optionalKey(
-    Schema.String.check(
+export const BatchGetFleetsInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    names: Schema.Array(NonEmptyString).check(
       Schema.isMinLength(1).annotate({
         expected: "a value with a length of at least 1",
       }),
+      Schema.isMaxLength(100).annotate({
+        expected: "a value with a length of at most 100",
+      }),
     ),
-  ),
-  subnets: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ),
-    )
-      .check(
+  }),
+);
+
+export type BatchGetFleetsInput = typeof BatchGetFleetsInput.Type;
+
+export const BatchGetProjectsInput = BatchGetFleetsInput;
+
+export type BatchGetProjectsInput = typeof BatchGetProjectsInput.Type;
+
+export const BatchGetReportGroupsInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    reportGroupArns: Schema.Array(NonEmptyString).check(
+      Schema.isMinLength(1).annotate({
+        expected: "a value with a length of at least 1",
+      }),
+      Schema.isMaxLength(100).annotate({
+        expected: "a value with a length of at most 100",
+      }),
+    ),
+  }),
+);
+
+export type BatchGetReportGroupsInput = typeof BatchGetReportGroupsInput.Type;
+
+export const BatchGetReportsInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    reportArns: Schema.Array(NonEmptyString).check(
+      Schema.isMinLength(1).annotate({
+        expected: "a value with a length of at least 1",
+      }),
+      Schema.isMaxLength(100).annotate({
+        expected: "a value with a length of at most 100",
+      }),
+    ),
+  }),
+);
+
+export type BatchGetReportsInput = typeof BatchGetReportsInput.Type;
+
+export const BatchGetSandboxesInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    ids: Schema.Array(NonEmptyString),
+  }),
+);
+
+export type BatchGetSandboxesInput = typeof BatchGetSandboxesInput.Type;
+
+export const DeleteBuildBatchInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    id: NonEmptyString,
+  }),
+);
+
+export type DeleteBuildBatchInput = typeof DeleteBuildBatchInput.Type;
+
+export const DeleteFleetInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    arn: NonEmptyString,
+  }),
+);
+
+export type DeleteFleetInput = typeof DeleteFleetInput.Type;
+
+export const DeleteProjectInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    name: NonEmptyString,
+  }),
+);
+
+export type DeleteProjectInput = typeof DeleteProjectInput.Type;
+
+export const DeleteReportInput = DeleteFleetInput;
+
+export type DeleteReportInput = typeof DeleteReportInput.Type;
+
+export const DeleteReportGroupInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    arn: NonEmptyString,
+    deleteReports: Schema.optionalKey(
+      Schema.Boolean.annotate({ default: false }),
+    ),
+  }),
+);
+
+export type DeleteReportGroupInput = typeof DeleteReportGroupInput.Type;
+
+export const DeleteResourcePolicyInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    resourceArn: NonEmptyString,
+  }),
+);
+
+export type DeleteResourcePolicyInput = typeof DeleteResourcePolicyInput.Type;
+
+export const DeleteSourceCredentialsInput = DeleteFleetInput;
+
+export type DeleteSourceCredentialsInput =
+  typeof DeleteSourceCredentialsInput.Type;
+
+export const DeleteSourceCredentialsOutput = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      arn: Schema.optionalKey(NonEmptyString),
+    }),
+);
+
+export type DeleteSourceCredentialsOutput =
+  typeof DeleteSourceCredentialsOutput.Type;
+
+export const GetResourcePolicyInput = DeleteResourcePolicyInput;
+
+export type GetResourcePolicyInput = typeof GetResourcePolicyInput.Type;
+
+export const GetResourcePolicyOutput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    policy: Schema.optionalKey(NonEmptyString),
+  }),
+);
+
+export type GetResourcePolicyOutput = typeof GetResourcePolicyOutput.Type;
+
+export const ImportSourceCredentialsOutput = DeleteSourceCredentialsOutput;
+
+export type ImportSourceCredentialsOutput =
+  typeof ImportSourceCredentialsOutput.Type;
+
+export const InvalidateProjectCacheInput = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      projectName: NonEmptyString,
+    }),
+);
+
+export type InvalidateProjectCacheInput =
+  typeof InvalidateProjectCacheInput.Type;
+
+export const ListBuildBatchesOutput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    ids: Schema.optionalKey(
+      Schema.Array(NonEmptyString).check(
         Schema.isMinLength(0).annotate({
           expected: "a value with a length of at least 0",
         }),
-      )
-      .check(
+        Schema.isMaxLength(100).annotate({
+          expected: "a value with a length of at most 100",
+        }),
+      ),
+    ),
+    nextToken: Schema.optionalKey(Schema.String),
+  }),
+);
+
+export type ListBuildBatchesOutput = typeof ListBuildBatchesOutput.Type;
+
+export const ListBuildBatchesForProjectOutput = ListBuildBatchesOutput;
+
+export type ListBuildBatchesForProjectOutput =
+  typeof ListBuildBatchesForProjectOutput.Type;
+
+export const ListBuildsOutput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    ids: Schema.optionalKey(
+      Schema.Array(NonEmptyString).check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+        Schema.isMaxLength(100).annotate({
+          expected: "a value with a length of at most 100",
+        }),
+      ),
+    ),
+    nextToken: Schema.optionalKey(Schema.String),
+  }),
+);
+
+export type ListBuildsOutput = typeof ListBuildsOutput.Type;
+
+export const ListBuildsForProjectOutput = ListBuildsOutput;
+
+export type ListBuildsForProjectOutput = typeof ListBuildsForProjectOutput.Type;
+
+export const ListFleetsOutput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    nextToken: Schema.optionalKey(Schema.String),
+    fleets: Schema.optionalKey(
+      Schema.Array(NonEmptyString).check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+        Schema.isMaxLength(100).annotate({
+          expected: "a value with a length of at most 100",
+        }),
+      ),
+    ),
+  }),
+);
+
+export type ListFleetsOutput = typeof ListFleetsOutput.Type;
+
+export const ListProjectsOutput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    nextToken: Schema.optionalKey(Schema.String),
+    projects: Schema.optionalKey(
+      Schema.Array(NonEmptyString).check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+        Schema.isMaxLength(100).annotate({
+          expected: "a value with a length of at most 100",
+        }),
+      ),
+    ),
+  }),
+);
+
+export type ListProjectsOutput = typeof ListProjectsOutput.Type;
+
+export const ListReportGroupsOutput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    nextToken: Schema.optionalKey(Schema.String),
+    reportGroups: Schema.optionalKey(
+      Schema.Array(NonEmptyString).check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+        Schema.isMaxLength(100).annotate({
+          expected: "a value with a length of at most 100",
+        }),
+      ),
+    ),
+  }),
+);
+
+export type ListReportGroupsOutput = typeof ListReportGroupsOutput.Type;
+
+export const ListReportsOutput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    nextToken: Schema.optionalKey(Schema.String),
+    reports: Schema.optionalKey(
+      Schema.Array(NonEmptyString).check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+        Schema.isMaxLength(100).annotate({
+          expected: "a value with a length of at most 100",
+        }),
+      ),
+    ),
+  }),
+);
+
+export type ListReportsOutput = typeof ListReportsOutput.Type;
+
+export const ListReportsForReportGroupOutput = ListReportsOutput;
+
+export type ListReportsForReportGroupOutput =
+  typeof ListReportsForReportGroupOutput.Type;
+
+export const ListSandboxesOutput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    ids: Schema.optionalKey(Schema.Array(NonEmptyString)),
+    nextToken: Schema.optionalKey(Schema.String),
+  }),
+);
+
+export type ListSandboxesOutput = typeof ListSandboxesOutput.Type;
+
+export const ListSandboxesForProjectOutput = ListSandboxesOutput;
+
+export type ListSandboxesForProjectOutput =
+  typeof ListSandboxesForProjectOutput.Type;
+
+export const ListSharedProjectsOutput = ListProjectsOutput;
+
+export type ListSharedProjectsOutput = typeof ListSharedProjectsOutput.Type;
+
+export const ListSharedReportGroupsOutput = ListReportGroupsOutput;
+
+export type ListSharedReportGroupsOutput =
+  typeof ListSharedReportGroupsOutput.Type;
+
+export const PutResourcePolicyInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    policy: NonEmptyString,
+    resourceArn: NonEmptyString,
+  }),
+);
+
+export type PutResourcePolicyInput = typeof PutResourcePolicyInput.Type;
+
+export const PutResourcePolicyOutput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    resourceArn: Schema.optionalKey(NonEmptyString),
+  }),
+);
+
+export type PutResourcePolicyOutput = typeof PutResourcePolicyOutput.Type;
+
+export const RetryBuildInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    id: Schema.optionalKey(NonEmptyString),
+    idempotencyToken: Schema.optionalKey(Schema.String),
+  }),
+);
+
+export type RetryBuildInput = typeof RetryBuildInput.Type;
+
+export const StartSandboxInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    projectName: Schema.optionalKey(NonEmptyString),
+    idempotencyToken: Schema.optionalKey(
+      Schema.String.annotate({ format: "password" }),
+    ),
+  }),
+);
+
+export type StartSandboxInput = typeof StartSandboxInput.Type;
+
+export const StartSandboxConnectionInput = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      sandboxId: NonEmptyString,
+    }),
+);
+
+export type StartSandboxConnectionInput =
+  typeof StartSandboxConnectionInput.Type;
+
+export const StopBuildInput = DeleteBuildBatchInput;
+
+export type StopBuildInput = typeof StopBuildInput.Type;
+
+export const StopBuildBatchInput = DeleteBuildBatchInput;
+
+export type StopBuildBatchInput = typeof StopBuildBatchInput.Type;
+
+export const StopSandboxInput = DeleteBuildBatchInput;
+
+export type StopSandboxInput = typeof StopSandboxInput.Type;
+
+export const BuildNotDeleted = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    id: Schema.optionalKey(NonEmptyString),
+    statusCode: Schema.optionalKey(Schema.String),
+  }).annotate({ identifier: "BuildNotDeleted" }),
+);
+
+export type BuildNotDeleted = typeof BuildNotDeleted.Type;
+
+export const VpcConfig = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    vpcId: Schema.optionalKey(NonEmptyString),
+    subnets: Schema.optionalKey(
+      Schema.Array(NonEmptyString).check(
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
+        }),
         Schema.isMaxLength(16).annotate({
           expected: "a value with a length of at most 16",
         }),
       ),
-  ),
-  securityGroupIds: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ),
-    )
-      .check(
+    ),
+    securityGroupIds: Schema.optionalKey(
+      Schema.Array(NonEmptyString).check(
         Schema.isMinLength(0).annotate({
           expected: "a value with a length of at least 0",
         }),
-      )
-      .check(
         Schema.isMaxLength(5).annotate({
           expected: "a value with a length of at most 5",
         }),
       ),
-  ),
-}).annotate({ identifier: "VpcConfig" });
-
-export type FileSystemType = "EFS";
-
-export const FileSystemType = Schema.Literal("EFS").annotate({
-  identifier: "FileSystemType",
-});
-
-export type ProjectFileSystemLocation = {
-  readonly type?: FileSystemType;
-  readonly location?: string;
-  readonly mountPoint?: string;
-  readonly identifier?: string;
-  readonly mountOptions?: string;
-};
-
-export const ProjectFileSystemLocation = Schema.Struct({
-  type: Schema.optionalKey(FileSystemType),
-  location: Schema.optionalKey(Schema.String),
-  mountPoint: Schema.optionalKey(Schema.String),
-  identifier: Schema.optionalKey(Schema.String),
-  mountOptions: Schema.optionalKey(Schema.String),
-}).annotate({ identifier: "ProjectFileSystemLocation" });
-
-export type BatchRestrictions = {
-  readonly maximumBuildsAllowed?: number;
-  readonly computeTypesAllowed?: globalThis.ReadonlyArray<string>;
-  readonly fleetsAllowed?: globalThis.ReadonlyArray<string>;
-};
-
-export const BatchRestrictions = Schema.Struct({
-  maximumBuildsAllowed: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
     ),
-  ),
-  computeTypesAllowed: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ),
-    ),
-  ),
-  fleetsAllowed: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ),
-    ),
-  ),
-}).annotate({ identifier: "BatchRestrictions" });
-
-export type BatchReportModeType =
-  | "REPORT_INDIVIDUAL_BUILDS"
-  | "REPORT_AGGREGATED_BATCH";
-
-export const BatchReportModeType = Schema.Literals([
-  "REPORT_INDIVIDUAL_BUILDS",
-  "REPORT_AGGREGATED_BATCH",
-]).annotate({ identifier: "BatchReportModeType" });
-
-export type ProjectBuildBatchConfig = {
-  readonly serviceRole?: string;
-  readonly combineArtifacts?: boolean;
-  readonly restrictions?: BatchRestrictions;
-  readonly timeoutInMins?: number;
-  readonly batchReportMode?: BatchReportModeType;
-};
-
-export const ProjectBuildBatchConfig = Schema.Struct({
-  serviceRole: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  ),
-  combineArtifacts: Schema.optionalKey(Schema.Boolean),
-  restrictions: Schema.optionalKey(BatchRestrictions),
-  timeoutInMins: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-    ),
-  ),
-  batchReportMode: Schema.optionalKey(BatchReportModeType),
-}).annotate({ identifier: "ProjectBuildBatchConfig" });
-
-export type ArtifactsType = "CODEPIPELINE" | "S3" | "NO_ARTIFACTS";
-
-export const ArtifactsType = Schema.Literals([
-  "CODEPIPELINE",
-  "S3",
-  "NO_ARTIFACTS",
-]).annotate({ identifier: "ArtifactsType" });
-
-export type ResolvedArtifact = {
-  readonly type?: ArtifactsType;
-  readonly location?: string;
-  readonly identifier?: string;
-};
-
-export const ResolvedArtifact = Schema.Struct({
-  type: Schema.optionalKey(ArtifactsType),
-  location: Schema.optionalKey(Schema.String),
-  identifier: Schema.optionalKey(Schema.String),
-}).annotate({ identifier: "ResolvedArtifact" });
-
-export type BuildSummary = {
-  readonly arn?: string;
-  readonly requestedOn?: number;
-  readonly buildStatus?: StatusType;
-  readonly primaryArtifact?: ResolvedArtifact;
-  readonly secondaryArtifacts?: globalThis.ReadonlyArray<ResolvedArtifact>;
-};
-
-export const BuildSummary = Schema.Struct({
-  arn: Schema.optionalKey(Schema.String),
-  requestedOn: Schema.optionalKey(
-    Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
-    ),
-  ),
-  buildStatus: Schema.optionalKey(StatusType),
-  primaryArtifact: Schema.optionalKey(ResolvedArtifact),
-  secondaryArtifacts: Schema.optionalKey(Schema.Array(ResolvedArtifact)),
-}).annotate({ identifier: "BuildSummary" });
-
-export type BuildGroup = {
-  readonly identifier?: string;
-  readonly dependsOn?: globalThis.ReadonlyArray<string>;
-  readonly ignoreFailure?: boolean;
-  readonly currentBuildSummary?: BuildSummary;
-  readonly priorBuildSummaryList?: globalThis.ReadonlyArray<BuildSummary>;
-};
-
-export const BuildGroup = Schema.Struct({
-  identifier: Schema.optionalKey(Schema.String),
-  dependsOn: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ),
-    ),
-  ),
-  ignoreFailure: Schema.optionalKey(
-    Schema.Boolean.annotate({ default: false }),
-  ),
-  currentBuildSummary: Schema.optionalKey(BuildSummary),
-  priorBuildSummaryList: Schema.optionalKey(Schema.Array(BuildSummary)),
-}).annotate({ identifier: "BuildGroup" });
-
-export type BuildBatch = {
-  readonly id?: string;
-  readonly arn?: string;
-  readonly startTime?: number;
-  readonly endTime?: number;
-  readonly currentPhase?: string;
-  readonly buildBatchStatus?: StatusType;
-  readonly sourceVersion?: string;
-  readonly resolvedSourceVersion?: string;
-  readonly projectName?: string;
-  readonly phases?: globalThis.ReadonlyArray<BuildBatchPhase>;
-  readonly source?: ProjectSource;
-  readonly secondarySources?: globalThis.ReadonlyArray<ProjectSource>;
-  readonly secondarySourceVersions?: globalThis.ReadonlyArray<ProjectSourceVersion>;
-  readonly artifacts?: BuildArtifacts;
-  readonly secondaryArtifacts?: globalThis.ReadonlyArray<BuildArtifacts>;
-  readonly cache?: ProjectCache;
-  readonly environment?: ProjectEnvironment;
-  readonly serviceRole?: string;
-  readonly logConfig?: LogsConfig;
-  readonly buildTimeoutInMinutes?: number;
-  readonly queuedTimeoutInMinutes?: number;
-  readonly complete?: boolean;
-  readonly initiator?: string;
-  readonly vpcConfig?: VpcConfig;
-  readonly encryptionKey?: string;
-  readonly buildBatchNumber?: number;
-  readonly fileSystemLocations?: globalThis.ReadonlyArray<ProjectFileSystemLocation>;
-  readonly buildBatchConfig?: ProjectBuildBatchConfig;
-  readonly buildGroups?: globalThis.ReadonlyArray<BuildGroup>;
-  readonly debugSessionEnabled?: boolean;
-  readonly reportArns?: globalThis.ReadonlyArray<string>;
-};
-
-export const BuildBatch = Schema.Struct({
-  id: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  ),
-  arn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  ),
-  startTime: Schema.optionalKey(
-    Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
-    ),
-  ),
-  endTime: Schema.optionalKey(
-    Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
-    ),
-  ),
-  currentPhase: Schema.optionalKey(Schema.String),
-  buildBatchStatus: Schema.optionalKey(StatusType),
-  sourceVersion: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  ),
-  resolvedSourceVersion: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  ),
-  projectName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  ),
-  phases: Schema.optionalKey(Schema.Array(BuildBatchPhase)),
-  source: Schema.optionalKey(ProjectSource),
-  secondarySources: Schema.optionalKey(
-    Schema.Array(ProjectSource)
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(12).annotate({
-          expected: "a value with a length of at most 12",
-        }),
-      ),
-  ),
-  secondarySourceVersions: Schema.optionalKey(
-    Schema.Array(ProjectSourceVersion)
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(12).annotate({
-          expected: "a value with a length of at most 12",
-        }),
-      ),
-  ),
-  artifacts: Schema.optionalKey(BuildArtifacts),
-  secondaryArtifacts: Schema.optionalKey(
-    Schema.Array(BuildArtifacts)
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(12).annotate({
-          expected: "a value with a length of at most 12",
-        }),
-      ),
-  ),
-  cache: Schema.optionalKey(ProjectCache),
-  environment: Schema.optionalKey(ProjectEnvironment),
-  serviceRole: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  ),
-  logConfig: Schema.optionalKey(LogsConfig),
-  buildTimeoutInMinutes: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-    ),
-  ),
-  queuedTimeoutInMinutes: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-    ),
-  ),
-  complete: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
-  initiator: Schema.optionalKey(Schema.String),
-  vpcConfig: Schema.optionalKey(VpcConfig),
-  encryptionKey: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  ),
-  buildBatchNumber: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int64" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-    ),
-  ),
-  fileSystemLocations: Schema.optionalKey(
-    Schema.Array(ProjectFileSystemLocation),
-  ),
-  buildBatchConfig: Schema.optionalKey(ProjectBuildBatchConfig),
-  buildGroups: Schema.optionalKey(Schema.Array(BuildGroup)),
-  debugSessionEnabled: Schema.optionalKey(Schema.Boolean),
-  reportArns: Schema.optionalKey(Schema.Array(Schema.String)),
-}).annotate({ identifier: "BuildBatch" });
-
-export type BuildPhaseType =
-  | "SUBMITTED"
-  | "QUEUED"
-  | "PROVISIONING"
-  | "DOWNLOAD_SOURCE"
-  | "INSTALL"
-  | "PRE_BUILD"
-  | "BUILD"
-  | "POST_BUILD"
-  | "UPLOAD_ARTIFACTS"
-  | "FINALIZING"
-  | "COMPLETED";
-
-export const BuildPhaseType = Schema.Literals([
-  "SUBMITTED",
-  "QUEUED",
-  "PROVISIONING",
-  "DOWNLOAD_SOURCE",
-  "INSTALL",
-  "PRE_BUILD",
-  "BUILD",
-  "POST_BUILD",
-  "UPLOAD_ARTIFACTS",
-  "FINALIZING",
-  "COMPLETED",
-]).annotate({ identifier: "BuildPhaseType" });
-
-export type BuildPhase = {
-  readonly phaseType?: BuildPhaseType;
-  readonly phaseStatus?: StatusType;
-  readonly startTime?: number;
-  readonly endTime?: number;
-  readonly durationInSeconds?: number;
-  readonly contexts?: globalThis.ReadonlyArray<PhaseContext>;
-};
-
-export const BuildPhase = Schema.Struct({
-  phaseType: Schema.optionalKey(BuildPhaseType),
-  phaseStatus: Schema.optionalKey(StatusType),
-  startTime: Schema.optionalKey(
-    Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
-    ),
-  ),
-  endTime: Schema.optionalKey(
-    Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
-    ),
-  ),
-  durationInSeconds: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int64" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-    ),
-  ),
-  contexts: Schema.optionalKey(Schema.Array(PhaseContext)),
-}).annotate({ identifier: "BuildPhase" });
-
-export type LogsLocation = {
-  readonly groupName?: string;
-  readonly streamName?: string;
-  readonly deepLink?: string;
-  readonly s3DeepLink?: string;
-  readonly cloudWatchLogsArn?: string;
-  readonly s3LogsArn?: string;
-  readonly cloudWatchLogs?: CloudWatchLogsConfig;
-  readonly s3Logs?: S3LogsConfig;
-};
-
-export const LogsLocation = Schema.Struct({
-  groupName: Schema.optionalKey(Schema.String),
-  streamName: Schema.optionalKey(Schema.String),
-  deepLink: Schema.optionalKey(Schema.String),
-  s3DeepLink: Schema.optionalKey(Schema.String),
-  cloudWatchLogsArn: Schema.optionalKey(Schema.String),
-  s3LogsArn: Schema.optionalKey(Schema.String),
-  cloudWatchLogs: Schema.optionalKey(CloudWatchLogsConfig),
-  s3Logs: Schema.optionalKey(S3LogsConfig),
-}).annotate({ identifier: "LogsLocation" });
-
-export type NetworkInterface = {
-  readonly subnetId?: string;
-  readonly networkInterfaceId?: string;
-};
-
-export const NetworkInterface = Schema.Struct({
-  subnetId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  ),
-  networkInterfaceId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  ),
-}).annotate({ identifier: "NetworkInterface" });
-
-export type ExportedEnvironmentVariable = {
-  readonly name?: string;
-  readonly value?: string;
-};
-
-export const ExportedEnvironmentVariable = Schema.Struct({
-  name: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  ),
-  value: Schema.optionalKey(Schema.String),
-}).annotate({ identifier: "ExportedEnvironmentVariable" });
-
-export type DebugSession = {
-  readonly sessionEnabled?: boolean;
-  readonly sessionTarget?: string;
-};
-
-export const DebugSession = Schema.Struct({
-  sessionEnabled: Schema.optionalKey(Schema.Boolean),
-  sessionTarget: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  ),
-}).annotate({ identifier: "DebugSession" });
-
-export type AutoRetryConfig = {
-  readonly autoRetryLimit?: number;
-  readonly autoRetryNumber?: number;
-  readonly nextAutoRetry?: string;
-  readonly previousAutoRetry?: string;
-};
-
-export const AutoRetryConfig = Schema.Struct({
-  autoRetryLimit: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-    ),
-  ),
-  autoRetryNumber: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-    ),
-  ),
-  nextAutoRetry: Schema.optionalKey(Schema.String),
-  previousAutoRetry: Schema.optionalKey(Schema.String),
-}).annotate({ identifier: "AutoRetryConfig" });
-
-export type Build = {
-  readonly id?: string;
-  readonly arn?: string;
-  readonly buildNumber?: number;
-  readonly startTime?: number;
-  readonly endTime?: number;
-  readonly currentPhase?: string;
-  readonly buildStatus?: StatusType;
-  readonly sourceVersion?: string;
-  readonly resolvedSourceVersion?: string;
-  readonly projectName?: string;
-  readonly phases?: globalThis.ReadonlyArray<BuildPhase>;
-  readonly source?: ProjectSource;
-  readonly secondarySources?: globalThis.ReadonlyArray<ProjectSource>;
-  readonly secondarySourceVersions?: globalThis.ReadonlyArray<ProjectSourceVersion>;
-  readonly artifacts?: BuildArtifacts;
-  readonly secondaryArtifacts?: globalThis.ReadonlyArray<BuildArtifacts>;
-  readonly cache?: ProjectCache;
-  readonly environment?: ProjectEnvironment;
-  readonly serviceRole?: string;
-  readonly logs?: LogsLocation;
-  readonly timeoutInMinutes?: number;
-  readonly queuedTimeoutInMinutes?: number;
-  readonly buildComplete?: boolean;
-  readonly initiator?: string;
-  readonly vpcConfig?: VpcConfig;
-  readonly networkInterface?: NetworkInterface;
-  readonly encryptionKey?: string;
-  readonly exportedEnvironmentVariables?: globalThis.ReadonlyArray<ExportedEnvironmentVariable>;
-  readonly reportArns?: globalThis.ReadonlyArray<string>;
-  readonly fileSystemLocations?: globalThis.ReadonlyArray<ProjectFileSystemLocation>;
-  readonly debugSession?: DebugSession;
-  readonly buildBatchArn?: string;
-  readonly autoRetryConfig?: AutoRetryConfig;
-};
-
-export const Build = Schema.Struct({
-  id: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  ),
-  arn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  ),
-  buildNumber: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int64" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-    ),
-  ),
-  startTime: Schema.optionalKey(
-    Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
-    ),
-  ),
-  endTime: Schema.optionalKey(
-    Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
-    ),
-  ),
-  currentPhase: Schema.optionalKey(Schema.String),
-  buildStatus: Schema.optionalKey(StatusType),
-  sourceVersion: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  ),
-  resolvedSourceVersion: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  ),
-  projectName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  ),
-  phases: Schema.optionalKey(Schema.Array(BuildPhase)),
-  source: Schema.optionalKey(ProjectSource),
-  secondarySources: Schema.optionalKey(
-    Schema.Array(ProjectSource)
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(12).annotate({
-          expected: "a value with a length of at most 12",
-        }),
-      ),
-  ),
-  secondarySourceVersions: Schema.optionalKey(
-    Schema.Array(ProjectSourceVersion)
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(12).annotate({
-          expected: "a value with a length of at most 12",
-        }),
-      ),
-  ),
-  artifacts: Schema.optionalKey(BuildArtifacts),
-  secondaryArtifacts: Schema.optionalKey(
-    Schema.Array(BuildArtifacts)
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(12).annotate({
-          expected: "a value with a length of at most 12",
-        }),
-      ),
-  ),
-  cache: Schema.optionalKey(ProjectCache),
-  environment: Schema.optionalKey(ProjectEnvironment),
-  serviceRole: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  ),
-  logs: Schema.optionalKey(LogsLocation),
-  timeoutInMinutes: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-    ),
-  ),
-  queuedTimeoutInMinutes: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-    ),
-  ),
-  buildComplete: Schema.optionalKey(
-    Schema.Boolean.annotate({ default: false }),
-  ),
-  initiator: Schema.optionalKey(Schema.String),
-  vpcConfig: Schema.optionalKey(VpcConfig),
-  networkInterface: Schema.optionalKey(NetworkInterface),
-  encryptionKey: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  ),
-  exportedEnvironmentVariables: Schema.optionalKey(
-    Schema.Array(ExportedEnvironmentVariable),
-  ),
-  reportArns: Schema.optionalKey(Schema.Array(Schema.String)),
-  fileSystemLocations: Schema.optionalKey(
-    Schema.Array(ProjectFileSystemLocation),
-  ),
-  debugSession: Schema.optionalKey(DebugSession),
-  buildBatchArn: Schema.optionalKey(Schema.String),
-  autoRetryConfig: Schema.optionalKey(AutoRetryConfig),
-}).annotate({ identifier: "Build" });
-
-export type CommandType = "SHELL";
-
-export const CommandType = Schema.Literal("SHELL").annotate({
-  identifier: "CommandType",
-});
-
-export type CommandExecution = {
-  readonly id?: string;
-  readonly sandboxId?: string;
-  readonly submitTime?: number;
-  readonly startTime?: number;
-  readonly endTime?: number;
-  readonly status?: string;
-  readonly command?: string;
-  readonly type?: CommandType;
-  readonly exitCode?: string;
-  readonly standardOutputContent?: string;
-  readonly standardErrContent?: string;
-  readonly logs?: LogsLocation;
-  readonly sandboxArn?: string;
-};
-
-export const CommandExecution = Schema.Struct({
-  id: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  ),
-  sandboxId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  ),
-  submitTime: Schema.optionalKey(
-    Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
-    ),
-  ),
-  startTime: Schema.optionalKey(
-    Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
-    ),
-  ),
-  endTime: Schema.optionalKey(
-    Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
-    ),
-  ),
-  status: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  ),
-  command: Schema.optionalKey(
-    Schema.String.annotate({ format: "password" }).check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  ),
-  type: Schema.optionalKey(CommandType),
-  exitCode: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  ),
-  standardOutputContent: Schema.optionalKey(
-    Schema.String.annotate({ format: "password" }).check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  ),
-  standardErrContent: Schema.optionalKey(
-    Schema.String.annotate({ format: "password" }).check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  ),
-  logs: Schema.optionalKey(LogsLocation),
-  sandboxArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  ),
-}).annotate({ identifier: "CommandExecution" });
-
-export type FleetStatusCode =
-  | "CREATING"
-  | "UPDATING"
-  | "ROTATING"
-  | "PENDING_DELETION"
-  | "DELETING"
-  | "CREATE_FAILED"
-  | "UPDATE_ROLLBACK_FAILED"
-  | "ACTIVE";
-
-export const FleetStatusCode = Schema.Literals([
-  "CREATING",
-  "UPDATING",
-  "ROTATING",
-  "PENDING_DELETION",
-  "DELETING",
-  "CREATE_FAILED",
-  "UPDATE_ROLLBACK_FAILED",
-  "ACTIVE",
-]).annotate({ identifier: "FleetStatusCode" });
-
-export type FleetContextCode =
-  | "CREATE_FAILED"
-  | "UPDATE_FAILED"
-  | "ACTION_REQUIRED"
-  | "PENDING_DELETION"
-  | "INSUFFICIENT_CAPACITY";
-
-export const FleetContextCode = Schema.Literals([
-  "CREATE_FAILED",
-  "UPDATE_FAILED",
-  "ACTION_REQUIRED",
-  "PENDING_DELETION",
-  "INSUFFICIENT_CAPACITY",
-]).annotate({ identifier: "FleetContextCode" });
-
-export type FleetStatus = {
-  readonly statusCode?: FleetStatusCode;
-  readonly context?: FleetContextCode;
-  readonly message?: string;
-};
-
-export const FleetStatus = Schema.Struct({
-  statusCode: Schema.optionalKey(FleetStatusCode),
-  context: Schema.optionalKey(FleetContextCode),
-  message: Schema.optionalKey(Schema.String),
-}).annotate({ identifier: "FleetStatus" });
-
-export type FleetScalingType = "TARGET_TRACKING_SCALING";
-
-export const FleetScalingType = Schema.Literal(
-  "TARGET_TRACKING_SCALING",
-).annotate({ identifier: "FleetScalingType" });
-
-export type FleetScalingMetricType = "FLEET_UTILIZATION_RATE";
-
-export const FleetScalingMetricType = Schema.Literal(
-  "FLEET_UTILIZATION_RATE",
-).annotate({ identifier: "FleetScalingMetricType" });
-
-export type TargetTrackingScalingConfiguration = {
-  readonly metricType?: FleetScalingMetricType;
-  readonly targetValue?: number;
-};
-
-export const TargetTrackingScalingConfiguration = Schema.Struct({
-  metricType: Schema.optionalKey(FleetScalingMetricType),
-  targetValue: Schema.optionalKey(
-    Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
-    ),
-  ),
-}).annotate({ identifier: "TargetTrackingScalingConfiguration" });
-
-export type ScalingConfigurationOutput = {
-  readonly scalingType?: FleetScalingType;
-  readonly targetTrackingScalingConfigs?: globalThis.ReadonlyArray<TargetTrackingScalingConfiguration>;
-  readonly maxCapacity?: number;
-  readonly desiredCapacity?: number;
-};
-
-export const ScalingConfigurationOutput = Schema.Struct({
-  scalingType: Schema.optionalKey(FleetScalingType),
-  targetTrackingScalingConfigs: Schema.optionalKey(
-    Schema.Array(TargetTrackingScalingConfiguration),
-  ),
-  maxCapacity: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-    ),
-  ),
-  desiredCapacity: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-    ),
-  ),
-}).annotate({ identifier: "ScalingConfigurationOutput" });
-
-export type FleetOverflowBehavior = "QUEUE" | "ON_DEMAND";
-
-export const FleetOverflowBehavior = Schema.Literals([
-  "QUEUE",
-  "ON_DEMAND",
-]).annotate({ identifier: "FleetOverflowBehavior" });
-
-export type FleetProxyRuleBehavior = "ALLOW_ALL" | "DENY_ALL";
-
-export const FleetProxyRuleBehavior = Schema.Literals([
-  "ALLOW_ALL",
-  "DENY_ALL",
-]).annotate({ identifier: "FleetProxyRuleBehavior" });
-
-export type FleetProxyRuleType = "DOMAIN" | "IP";
-
-export const FleetProxyRuleType = Schema.Literals(["DOMAIN", "IP"]).annotate({
-  identifier: "FleetProxyRuleType",
-});
-
-export type FleetProxyRuleEffectType = "ALLOW" | "DENY";
-
-export const FleetProxyRuleEffectType = Schema.Literals([
-  "ALLOW",
-  "DENY",
-]).annotate({ identifier: "FleetProxyRuleEffectType" });
-
-export type FleetProxyRule = {
-  readonly type: FleetProxyRuleType;
-  readonly effect: FleetProxyRuleEffectType;
-  readonly entities: globalThis.ReadonlyArray<string>;
-};
-
-export const FleetProxyRule = Schema.Struct({
-  type: FleetProxyRuleType,
-  effect: FleetProxyRuleEffectType,
-  entities: Schema.Array(Schema.String)
-    .check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-    .check(
-      Schema.isMaxLength(100).annotate({
-        expected: "a value with a length of at most 100",
-      }),
-    ),
-}).annotate({ identifier: "FleetProxyRule" });
-
-export type ProxyConfiguration = {
-  readonly defaultBehavior?: FleetProxyRuleBehavior;
-  readonly orderedProxyRules?: globalThis.ReadonlyArray<FleetProxyRule>;
-};
-
-export const ProxyConfiguration = Schema.Struct({
-  defaultBehavior: Schema.optionalKey(FleetProxyRuleBehavior),
-  orderedProxyRules: Schema.optionalKey(
-    Schema.Array(FleetProxyRule)
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(100).annotate({
-          expected: "a value with a length of at most 100",
-        }),
-      ),
-  ),
-}).annotate({ identifier: "ProxyConfiguration" });
-
-export type Tag = { readonly key?: string; readonly value?: string };
-
-export const Tag = Schema.Struct({
-  key: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(127).annotate({
-          expected: "a string with at most 127 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}_.:/=@+\\-]*)$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([\\p{L}\\p{Z}\\p{N}_.:/=@+\\-]*)$",
-        }),
-      ),
-  ),
-  value: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(255).annotate({
-          expected: "a string with at most 255 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}_.:/=@+\\-]*)$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([\\p{L}\\p{Z}\\p{N}_.:/=@+\\-]*)$",
-        }),
-      ),
-  ),
-}).annotate({ identifier: "Tag" });
-
-export type Fleet = {
-  readonly arn?: string;
-  readonly name?: string;
-  readonly id?: string;
-  readonly created?: number;
-  readonly lastModified?: number;
-  readonly status?: FleetStatus;
-  readonly baseCapacity?: number;
-  readonly environmentType?: EnvironmentType;
-  readonly computeType?: ComputeType;
-  readonly computeConfiguration?: ComputeConfiguration;
-  readonly scalingConfiguration?: ScalingConfigurationOutput;
-  readonly overflowBehavior?: FleetOverflowBehavior;
-  readonly vpcConfig?: VpcConfig;
-  readonly proxyConfiguration?: ProxyConfiguration;
-  readonly imageId?: string;
-  readonly fleetServiceRole?: string;
-  readonly tags?: globalThis.ReadonlyArray<Tag>;
-};
-
-export const Fleet = Schema.Struct({
-  arn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  ),
-  name: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(2).annotate({
-        expected: "a string with at least 2 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[A-Za-z0-9][A-Za-z0-9\\-_]{1,127}$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^[A-Za-z0-9][A-Za-z0-9\\-_]{1,127}$",
-        }),
-      ),
-  ),
-  id: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  ),
-  created: Schema.optionalKey(
-    Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
-    ),
-  ),
-  lastModified: Schema.optionalKey(
-    Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
-    ),
-  ),
-  status: Schema.optionalKey(FleetStatus),
-  baseCapacity: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-    ),
-  ),
-  environmentType: Schema.optionalKey(EnvironmentType),
-  computeType: Schema.optionalKey(ComputeType),
-  computeConfiguration: Schema.optionalKey(ComputeConfiguration),
-  scalingConfiguration: Schema.optionalKey(ScalingConfigurationOutput),
-  overflowBehavior: Schema.optionalKey(FleetOverflowBehavior),
-  vpcConfig: Schema.optionalKey(VpcConfig),
-  proxyConfiguration: Schema.optionalKey(ProxyConfiguration),
-  imageId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  ),
-  fleetServiceRole: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  ),
-  tags: Schema.optionalKey(
-    Schema.Array(Tag)
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      ),
-  ),
-}).annotate({ identifier: "Fleet" });
-
-export type ArtifactNamespace = "NONE" | "BUILD_ID";
-
-export const ArtifactNamespace = Schema.Literals(["NONE", "BUILD_ID"]).annotate(
-  { identifier: "ArtifactNamespace" },
+  }).annotate({ identifier: "VpcConfig" }),
 );
 
-export type ArtifactPackaging = "NONE" | "ZIP";
+export type VpcConfig = typeof VpcConfig.Type;
 
-export const ArtifactPackaging = Schema.Literals(["NONE", "ZIP"]).annotate({
-  identifier: "ArtifactPackaging",
-});
-
-export type ProjectArtifacts = {
-  readonly type: ArtifactsType;
-  readonly location?: string;
-  readonly path?: string;
-  readonly namespaceType?: ArtifactNamespace;
-  readonly name?: string;
-  readonly packaging?: ArtifactPackaging;
-  readonly overrideArtifactName?: boolean;
-  readonly encryptionDisabled?: boolean;
-  readonly artifactIdentifier?: string;
-  readonly bucketOwnerAccess?: BucketOwnerAccess;
-};
-
-export const ProjectArtifacts = Schema.Struct({
-  type: ArtifactsType,
-  location: Schema.optionalKey(Schema.String),
-  path: Schema.optionalKey(Schema.String),
-  namespaceType: Schema.optionalKey(ArtifactNamespace),
-  name: Schema.optionalKey(Schema.String),
-  packaging: Schema.optionalKey(ArtifactPackaging),
-  overrideArtifactName: Schema.optionalKey(Schema.Boolean),
-  encryptionDisabled: Schema.optionalKey(Schema.Boolean),
-  artifactIdentifier: Schema.optionalKey(Schema.String),
-  bucketOwnerAccess: Schema.optionalKey(BucketOwnerAccess),
-}).annotate({ identifier: "ProjectArtifacts" });
-
-export type WebhookFilterType =
-  | "EVENT"
-  | "BASE_REF"
-  | "HEAD_REF"
-  | "ACTOR_ACCOUNT_ID"
-  | "FILE_PATH"
-  | "COMMIT_MESSAGE"
-  | "WORKFLOW_NAME"
-  | "TAG_NAME"
-  | "RELEASE_NAME"
-  | "REPOSITORY_NAME"
-  | "ORGANIZATION_NAME";
-
-export const WebhookFilterType = Schema.Literals([
-  "EVENT",
-  "BASE_REF",
-  "HEAD_REF",
-  "ACTOR_ACCOUNT_ID",
-  "FILE_PATH",
-  "COMMIT_MESSAGE",
-  "WORKFLOW_NAME",
-  "TAG_NAME",
-  "RELEASE_NAME",
-  "REPOSITORY_NAME",
-  "ORGANIZATION_NAME",
-]).annotate({ identifier: "WebhookFilterType" });
-
-export type WebhookFilter = {
-  readonly type: WebhookFilterType;
-  readonly pattern: string;
-  readonly excludeMatchedPattern?: boolean;
-};
-
-export const WebhookFilter = Schema.Struct({
-  type: WebhookFilterType,
-  pattern: Schema.String,
-  excludeMatchedPattern: Schema.optionalKey(Schema.Boolean),
-}).annotate({ identifier: "WebhookFilter" });
-
-export type WebhookBuildType =
-  | "BUILD"
-  | "BUILD_BATCH"
-  | "RUNNER_BUILDKITE_BUILD";
-
-export const WebhookBuildType = Schema.Literals([
-  "BUILD",
-  "BUILD_BATCH",
-  "RUNNER_BUILDKITE_BUILD",
-]).annotate({ identifier: "WebhookBuildType" });
-
-export type WebhookScopeType =
-  | "GITHUB_ORGANIZATION"
-  | "GITHUB_GLOBAL"
-  | "GITLAB_GROUP";
-
-export const WebhookScopeType = Schema.Literals([
-  "GITHUB_ORGANIZATION",
-  "GITHUB_GLOBAL",
-  "GITLAB_GROUP",
-]).annotate({ identifier: "WebhookScopeType" });
-
-export type ScopeConfiguration = {
-  readonly name: string;
-  readonly domain?: string;
-  readonly scope: WebhookScopeType;
-};
-
-export const ScopeConfiguration = Schema.Struct({
-  name: Schema.String,
-  domain: Schema.optionalKey(Schema.String),
-  scope: WebhookScopeType,
-}).annotate({ identifier: "ScopeConfiguration" });
-
-export type WebhookStatus =
-  | "CREATING"
-  | "CREATE_FAILED"
-  | "ACTIVE"
-  | "DELETING";
-
-export const WebhookStatus = Schema.Literals([
-  "CREATING",
-  "CREATE_FAILED",
-  "ACTIVE",
-  "DELETING",
-]).annotate({ identifier: "WebhookStatus" });
-
-export type PullRequestBuildCommentApproval =
-  | "DISABLED"
-  | "ALL_PULL_REQUESTS"
-  | "FORK_PULL_REQUESTS";
-
-export const PullRequestBuildCommentApproval = Schema.Literals([
-  "DISABLED",
-  "ALL_PULL_REQUESTS",
-  "FORK_PULL_REQUESTS",
-]).annotate({ identifier: "PullRequestBuildCommentApproval" });
-
-export type PullRequestBuildApproverRole =
-  | "GITHUB_READ"
-  | "GITHUB_TRIAGE"
-  | "GITHUB_WRITE"
-  | "GITHUB_MAINTAIN"
-  | "GITHUB_ADMIN"
-  | "GITLAB_GUEST"
-  | "GITLAB_PLANNER"
-  | "GITLAB_REPORTER"
-  | "GITLAB_DEVELOPER"
-  | "GITLAB_MAINTAINER"
-  | "GITLAB_OWNER"
-  | "BITBUCKET_READ"
-  | "BITBUCKET_WRITE"
-  | "BITBUCKET_ADMIN";
-
-export const PullRequestBuildApproverRole = Schema.Literals([
-  "GITHUB_READ",
-  "GITHUB_TRIAGE",
-  "GITHUB_WRITE",
-  "GITHUB_MAINTAIN",
-  "GITHUB_ADMIN",
-  "GITLAB_GUEST",
-  "GITLAB_PLANNER",
-  "GITLAB_REPORTER",
-  "GITLAB_DEVELOPER",
-  "GITLAB_MAINTAINER",
-  "GITLAB_OWNER",
-  "BITBUCKET_READ",
-  "BITBUCKET_WRITE",
-  "BITBUCKET_ADMIN",
-]).annotate({ identifier: "PullRequestBuildApproverRole" });
-
-export type PullRequestBuildPolicy = {
-  readonly requiresCommentApproval: PullRequestBuildCommentApproval;
-  readonly approverRoles?: globalThis.ReadonlyArray<PullRequestBuildApproverRole>;
-};
-
-export const PullRequestBuildPolicy = Schema.Struct({
-  requiresCommentApproval: PullRequestBuildCommentApproval,
-  approverRoles: Schema.optionalKey(Schema.Array(PullRequestBuildApproverRole)),
-}).annotate({ identifier: "PullRequestBuildPolicy" });
-
-export type Webhook = {
-  readonly url?: string;
-  readonly payloadUrl?: string;
-  readonly secret?: string;
-  readonly branchFilter?: string;
-  readonly filterGroups?: globalThis.ReadonlyArray<
-    globalThis.ReadonlyArray<WebhookFilter>
-  >;
-  readonly buildType?: WebhookBuildType;
-  readonly manualCreation?: boolean;
-  readonly lastModifiedSecret?: number;
-  readonly scopeConfiguration?: ScopeConfiguration;
-  readonly status?: WebhookStatus;
-  readonly statusMessage?: string;
-  readonly pullRequestBuildPolicy?: PullRequestBuildPolicy;
-};
-
-export const Webhook = Schema.Struct({
-  url: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  ),
-  payloadUrl: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  ),
-  secret: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  ),
-  branchFilter: Schema.optionalKey(Schema.String),
-  filterGroups: Schema.optionalKey(Schema.Array(Schema.Array(WebhookFilter))),
-  buildType: Schema.optionalKey(WebhookBuildType),
-  manualCreation: Schema.optionalKey(Schema.Boolean),
-  lastModifiedSecret: Schema.optionalKey(
-    Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
-    ),
-  ),
-  scopeConfiguration: Schema.optionalKey(ScopeConfiguration),
-  status: Schema.optionalKey(WebhookStatus),
-  statusMessage: Schema.optionalKey(Schema.String),
-  pullRequestBuildPolicy: Schema.optionalKey(PullRequestBuildPolicy),
-}).annotate({ identifier: "Webhook" });
-
-export type ProjectBadge = {
-  readonly badgeEnabled?: boolean;
-  readonly badgeRequestUrl?: string;
-};
-
-export const ProjectBadge = Schema.Struct({
-  badgeEnabled: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
-  badgeRequestUrl: Schema.optionalKey(Schema.String),
-}).annotate({ identifier: "ProjectBadge" });
-
-export type ProjectVisibilityType = "PUBLIC_READ" | "PRIVATE";
-
-export const ProjectVisibilityType = Schema.Literals([
-  "PUBLIC_READ",
-  "PRIVATE",
-]).annotate({ identifier: "ProjectVisibilityType" });
-
-export type Project = {
-  readonly name?: string;
-  readonly arn?: string;
-  readonly description?: string;
-  readonly source?: ProjectSource;
-  readonly secondarySources?: globalThis.ReadonlyArray<ProjectSource>;
-  readonly sourceVersion?: string;
-  readonly secondarySourceVersions?: globalThis.ReadonlyArray<ProjectSourceVersion>;
-  readonly artifacts?: ProjectArtifacts;
-  readonly secondaryArtifacts?: globalThis.ReadonlyArray<ProjectArtifacts>;
-  readonly cache?: ProjectCache;
-  readonly environment?: ProjectEnvironment;
-  readonly serviceRole?: string;
-  readonly timeoutInMinutes?: number;
-  readonly queuedTimeoutInMinutes?: number;
-  readonly encryptionKey?: string;
-  readonly tags?: globalThis.ReadonlyArray<Tag>;
-  readonly created?: number;
-  readonly lastModified?: number;
-  readonly webhook?: Webhook;
-  readonly vpcConfig?: VpcConfig;
-  readonly badge?: ProjectBadge;
-  readonly logsConfig?: LogsConfig;
-  readonly fileSystemLocations?: globalThis.ReadonlyArray<ProjectFileSystemLocation>;
-  readonly buildBatchConfig?: ProjectBuildBatchConfig;
-  readonly concurrentBuildLimit?: number;
-  readonly projectVisibility?: ProjectVisibilityType;
-  readonly publicProjectAlias?: string;
-  readonly resourceAccessRole?: string;
-  readonly autoRetryLimit?: number;
-};
-
-export const Project = Schema.Struct({
-  name: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(2).annotate({
-        expected: "a string with at least 2 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(150).annotate({
-          expected: "a string with at most 150 code points",
+export const CodeCoverage = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    id: Schema.optionalKey(NonEmptyString),
+    reportARN: Schema.optionalKey(NonEmptyString),
+    filePath: Schema.optionalKey(NonEmptyString),
+    lineCoveragePercentage: Schema.optionalKey(
+      Schema.Number.annotate({ format: "double" }).check(
+        Schema.isFinite().annotate({ expected: "a finite number" }),
+        Schema.isGreaterThanOrEqualTo(0).annotate({
+          expected: "a value greater than or equal to 0",
         }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[A-Za-z0-9][A-Za-z0-9\\-_]{1,149}$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^[A-Za-z0-9][A-Za-z0-9\\-_]{1,149}$",
+        Schema.isLessThanOrEqualTo(100).annotate({
+          expected: "a value less than or equal to 100",
         }),
       ),
-  ),
-  arn: Schema.optionalKey(Schema.String),
-  description: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(255).annotate({
-        expected: "a string with at most 255 code points",
-      }),
     ),
-  ),
-  source: Schema.optionalKey(ProjectSource),
-  secondarySources: Schema.optionalKey(
-    Schema.Array(ProjectSource)
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(12).annotate({
-          expected: "a value with a length of at most 12",
+    linesCovered: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+        Schema.isGreaterThanOrEqualTo(0).annotate({
+          expected: "a value greater than or equal to 0",
         }),
       ),
-  ),
-  sourceVersion: Schema.optionalKey(Schema.String),
-  secondarySourceVersions: Schema.optionalKey(
-    Schema.Array(ProjectSourceVersion)
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(12).annotate({
-          expected: "a value with a length of at most 12",
+    ),
+    linesMissed: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+        Schema.isGreaterThanOrEqualTo(0).annotate({
+          expected: "a value greater than or equal to 0",
         }),
       ),
-  ),
-  artifacts: Schema.optionalKey(ProjectArtifacts),
-  secondaryArtifacts: Schema.optionalKey(
-    Schema.Array(ProjectArtifacts)
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
+    ),
+    branchCoveragePercentage: Schema.optionalKey(
+      Schema.Number.annotate({ format: "double" }).check(
+        Schema.isFinite().annotate({ expected: "a finite number" }),
+        Schema.isGreaterThanOrEqualTo(0).annotate({
+          expected: "a value greater than or equal to 0",
         }),
-      )
-      .check(
-        Schema.isMaxLength(12).annotate({
-          expected: "a value with a length of at most 12",
+        Schema.isLessThanOrEqualTo(100).annotate({
+          expected: "a value less than or equal to 100",
         }),
       ),
-  ),
-  cache: Schema.optionalKey(ProjectCache),
-  environment: Schema.optionalKey(ProjectEnvironment),
-  serviceRole: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
     ),
-  ),
-  timeoutInMinutes: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(5).annotate({
-          expected: "a value greater than or equal to 5",
-        }),
-      )
-      .check(
-        Schema.isLessThanOrEqualTo(2160).annotate({
-          expected: "a value less than or equal to 2160",
+    branchesCovered: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+        Schema.isGreaterThanOrEqualTo(0).annotate({
+          expected: "a value greater than or equal to 0",
         }),
       ),
-  ),
-  queuedTimeoutInMinutes: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(5).annotate({
-          expected: "a value greater than or equal to 5",
-        }),
-      )
-      .check(
-        Schema.isLessThanOrEqualTo(480).annotate({
-          expected: "a value less than or equal to 480",
+    ),
+    branchesMissed: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+        Schema.isGreaterThanOrEqualTo(0).annotate({
+          expected: "a value greater than or equal to 0",
         }),
       ),
-  ),
-  encryptionKey: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
     ),
-  ),
-  tags: Schema.optionalKey(
-    Schema.Array(Tag)
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
+    expired: Schema.optionalKey(
+      Schema.Number.annotate({ format: "double" }).check(
+        Schema.isFinite().annotate({ expected: "a finite number" }),
       ),
-  ),
-  created: Schema.optionalKey(
-    Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
     ),
-  ),
-  lastModified: Schema.optionalKey(
-    Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
-    ),
-  ),
-  webhook: Schema.optionalKey(Webhook),
-  vpcConfig: Schema.optionalKey(VpcConfig),
-  badge: Schema.optionalKey(ProjectBadge),
-  logsConfig: Schema.optionalKey(LogsConfig),
-  fileSystemLocations: Schema.optionalKey(
-    Schema.Array(ProjectFileSystemLocation),
-  ),
-  buildBatchConfig: Schema.optionalKey(ProjectBuildBatchConfig),
-  concurrentBuildLimit: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-    ),
-  ),
-  projectVisibility: Schema.optionalKey(ProjectVisibilityType),
-  publicProjectAlias: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  ),
-  resourceAccessRole: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  ),
-  autoRetryLimit: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-    ),
-  ),
-}).annotate({ identifier: "Project" });
+  }).annotate({ identifier: "CodeCoverage" }),
+);
 
-export type ReportType = "TEST" | "CODE_COVERAGE";
+export type CodeCoverage = typeof CodeCoverage.Type;
 
-export const ReportType = Schema.Literals(["TEST", "CODE_COVERAGE"]).annotate({
-  identifier: "ReportType",
-});
-
-export type ReportExportConfigType = "S3" | "NO_EXPORT";
-
-export const ReportExportConfigType = Schema.Literals([
-  "S3",
-  "NO_EXPORT",
-]).annotate({ identifier: "ReportExportConfigType" });
-
-export type ReportPackagingType = "ZIP" | "NONE";
-
-export const ReportPackagingType = Schema.Literals(["ZIP", "NONE"]).annotate({
-  identifier: "ReportPackagingType",
-});
-
-export type S3ReportExportConfig = {
-  readonly bucket?: string;
-  readonly bucketOwner?: string;
-  readonly path?: string;
-  readonly packaging?: ReportPackagingType;
-  readonly encryptionKey?: string;
-  readonly encryptionDisabled?: boolean;
-};
-
-export const S3ReportExportConfig = Schema.Struct({
-  bucket: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  ),
-  bucketOwner: Schema.optionalKey(Schema.String),
-  path: Schema.optionalKey(Schema.String),
-  packaging: Schema.optionalKey(ReportPackagingType),
-  encryptionKey: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  ),
-  encryptionDisabled: Schema.optionalKey(Schema.Boolean),
-}).annotate({ identifier: "S3ReportExportConfig" });
-
-export type ReportExportConfig = {
-  readonly exportConfigType?: ReportExportConfigType;
-  readonly s3Destination?: S3ReportExportConfig;
-};
-
-export const ReportExportConfig = Schema.Struct({
-  exportConfigType: Schema.optionalKey(ReportExportConfigType),
-  s3Destination: Schema.optionalKey(S3ReportExportConfig),
-}).annotate({ identifier: "ReportExportConfig" });
-
-export type ReportGroupStatusType = "ACTIVE" | "DELETING";
-
-export const ReportGroupStatusType = Schema.Literals([
-  "ACTIVE",
-  "DELETING",
-]).annotate({ identifier: "ReportGroupStatusType" });
-
-export type ReportGroup = {
-  readonly arn?: string;
-  readonly name?: string;
-  readonly type?: ReportType;
-  readonly exportConfig?: ReportExportConfig;
-  readonly created?: number;
-  readonly lastModified?: number;
-  readonly tags?: globalThis.ReadonlyArray<Tag>;
-  readonly status?: ReportGroupStatusType;
-};
-
-export const ReportGroup = Schema.Struct({
-  arn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  ),
-  name: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(2).annotate({
-        expected: "a string with at least 2 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(128).annotate({
-        expected: "a string with at most 128 code points",
-      }),
-    ),
-  ),
-  type: Schema.optionalKey(ReportType),
-  exportConfig: Schema.optionalKey(ReportExportConfig),
-  created: Schema.optionalKey(
-    Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
-    ),
-  ),
-  lastModified: Schema.optionalKey(
-    Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
-    ),
-  ),
-  tags: Schema.optionalKey(
-    Schema.Array(Tag)
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
+export const TestCase = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    reportArn: Schema.optionalKey(NonEmptyString),
+    testRawDataPath: Schema.optionalKey(Schema.String),
+    prefix: Schema.optionalKey(Schema.String),
+    name: Schema.optionalKey(Schema.String),
+    status: Schema.optionalKey(Schema.String),
+    durationInNanoSeconds: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int64" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
       ),
-  ),
-  status: Schema.optionalKey(ReportGroupStatusType),
-}).annotate({ identifier: "ReportGroup" });
+    ),
+    message: Schema.optionalKey(Schema.String),
+    expired: Schema.optionalKey(
+      Schema.Number.annotate({ format: "double" }).check(
+        Schema.isFinite().annotate({ expected: "a finite number" }),
+      ),
+    ),
+    testSuiteName: Schema.optionalKey(Schema.String),
+  }).annotate({ identifier: "TestCase" }),
+);
 
-export type ReportStatusType =
-  | "GENERATING"
-  | "SUCCEEDED"
-  | "FAILED"
-  | "INCOMPLETE"
-  | "DELETING";
+export type TestCase = typeof TestCase.Type;
 
-export const ReportStatusType = Schema.Literals([
-  "GENERATING",
-  "SUCCEEDED",
-  "FAILED",
-  "INCOMPLETE",
-  "DELETING",
-]).annotate({ identifier: "ReportStatusType" });
+export const ReportWithRawData = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    reportArn: Schema.optionalKey(NonEmptyString),
+    data: Schema.optionalKey(Schema.String),
+  }).annotate({ identifier: "ReportWithRawData" }),
+);
 
-export type ReportStatusCounts = { readonly [x: string]: number };
+export type ReportWithRawData = typeof ReportWithRawData.Type;
 
-export const ReportStatusCounts = Schema.Record(
-  Schema.String,
-  Schema.Number.annotate({ format: "int32" }).check(
-    Schema.isInt().annotate({ expected: "an integer" }),
-  ),
-).check(
-  Schema.isPropertyNames(Schema.String).annotate({
-    expected: "an object with property names matching the schema",
-    identifier: "ReportStatusCounts",
+export const NetworkInterface = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    subnetId: Schema.optionalKey(NonEmptyString),
+    networkInterfaceId: Schema.optionalKey(NonEmptyString),
+  }).annotate({ identifier: "NetworkInterface" }),
+);
+
+export type NetworkInterface = typeof NetworkInterface.Type;
+
+export const ExportedEnvironmentVariable = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      name: Schema.optionalKey(NonEmptyString),
+      value: Schema.optionalKey(Schema.String),
+    }).annotate({ identifier: "ExportedEnvironmentVariable" }),
+);
+
+export type ExportedEnvironmentVariable =
+  typeof ExportedEnvironmentVariable.Type;
+
+export const DebugSession = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    sessionEnabled: Schema.optionalKey(Schema.Boolean),
+    sessionTarget: Schema.optionalKey(NonEmptyString),
+  }).annotate({ identifier: "DebugSession" }),
+);
+
+export type DebugSession = typeof DebugSession.Type;
+
+export const BatchRestrictions = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    maximumBuildsAllowed: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+      ),
+    ),
+    computeTypesAllowed: Schema.optionalKey(Schema.Array(NonEmptyString)),
+    fleetsAllowed: Schema.optionalKey(Schema.Array(NonEmptyString)),
+  }).annotate({ identifier: "BatchRestrictions" }),
+);
+
+export type BatchRestrictions = typeof BatchRestrictions.Type;
+
+export const DeleteWebhookInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    projectName: ProjectName,
   }),
 );
 
-export type TestReportSummary = {
-  readonly total: number;
-  readonly statusCounts: ReportStatusCounts;
-  readonly durationInNanoSeconds: number;
-};
-
-export const TestReportSummary = Schema.Struct({
-  total: Schema.Number.annotate({ format: "int32" }).check(
-    Schema.isInt().annotate({ expected: "an integer" }),
-  ),
-  statusCounts: ReportStatusCounts,
-  durationInNanoSeconds: Schema.Number.annotate({ format: "int64" }).check(
-    Schema.isInt().annotate({ expected: "an integer" }),
-  ),
-}).annotate({ identifier: "TestReportSummary" });
-
-export type CodeCoverageReportSummary = {
-  readonly lineCoveragePercentage?: number;
-  readonly linesCovered?: number;
-  readonly linesMissed?: number;
-  readonly branchCoveragePercentage?: number;
-  readonly branchesCovered?: number;
-  readonly branchesMissed?: number;
-};
-
-export const CodeCoverageReportSummary = Schema.Struct({
-  lineCoveragePercentage: Schema.optionalKey(
-    Schema.Number.annotate({ format: "double" })
-      .check(Schema.isFinite().annotate({ expected: "a finite number" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(0).annotate({
-          expected: "a value greater than or equal to 0",
-        }),
-      )
-      .check(
-        Schema.isLessThanOrEqualTo(100).annotate({
-          expected: "a value less than or equal to 100",
-        }),
-      ),
-  ),
-  linesCovered: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(0).annotate({
-          expected: "a value greater than or equal to 0",
-        }),
-      ),
-  ),
-  linesMissed: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(0).annotate({
-          expected: "a value greater than or equal to 0",
-        }),
-      ),
-  ),
-  branchCoveragePercentage: Schema.optionalKey(
-    Schema.Number.annotate({ format: "double" })
-      .check(Schema.isFinite().annotate({ expected: "a finite number" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(0).annotate({
-          expected: "a value greater than or equal to 0",
-        }),
-      )
-      .check(
-        Schema.isLessThanOrEqualTo(100).annotate({
-          expected: "a value less than or equal to 100",
-        }),
-      ),
-  ),
-  branchesCovered: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(0).annotate({
-          expected: "a value greater than or equal to 0",
-        }),
-      ),
-  ),
-  branchesMissed: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(0).annotate({
-          expected: "a value greater than or equal to 0",
-        }),
-      ),
-  ),
-}).annotate({ identifier: "CodeCoverageReportSummary" });
-
-export type Report = {
-  readonly arn?: string;
-  readonly type?: ReportType;
-  readonly name?: string;
-  readonly reportGroupArn?: string;
-  readonly executionId?: string;
-  readonly status?: ReportStatusType;
-  readonly created?: number;
-  readonly expired?: number;
-  readonly exportConfig?: ReportExportConfig;
-  readonly truncated?: boolean;
-  readonly testSummary?: TestReportSummary;
-  readonly codeCoverageSummary?: CodeCoverageReportSummary;
-};
-
-export const Report = Schema.Struct({
-  arn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  ),
-  type: Schema.optionalKey(ReportType),
-  name: Schema.optionalKey(Schema.String),
-  reportGroupArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  ),
-  executionId: Schema.optionalKey(Schema.String),
-  status: Schema.optionalKey(ReportStatusType),
-  created: Schema.optionalKey(
-    Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
-    ),
-  ),
-  expired: Schema.optionalKey(
-    Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
-    ),
-  ),
-  exportConfig: Schema.optionalKey(ReportExportConfig),
-  truncated: Schema.optionalKey(Schema.Boolean),
-  testSummary: Schema.optionalKey(TestReportSummary),
-  codeCoverageSummary: Schema.optionalKey(CodeCoverageReportSummary),
-}).annotate({ identifier: "Report" });
-
-export type SandboxSessionPhase = {
-  readonly phaseType?: string;
-  readonly phaseStatus?: StatusType;
-  readonly startTime?: number;
-  readonly endTime?: number;
-  readonly durationInSeconds?: number;
-  readonly contexts?: globalThis.ReadonlyArray<PhaseContext>;
-};
-
-export const SandboxSessionPhase = Schema.Struct({
-  phaseType: Schema.optionalKey(Schema.String),
-  phaseStatus: Schema.optionalKey(StatusType),
-  startTime: Schema.optionalKey(
-    Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
-    ),
-  ),
-  endTime: Schema.optionalKey(
-    Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
-    ),
-  ),
-  durationInSeconds: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int64" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-    ),
-  ),
-  contexts: Schema.optionalKey(Schema.Array(PhaseContext)),
-}).annotate({ identifier: "SandboxSessionPhase" });
-
-export type SandboxSession = {
-  readonly id?: string;
-  readonly status?: string;
-  readonly startTime?: number;
-  readonly endTime?: number;
-  readonly currentPhase?: string;
-  readonly phases?: globalThis.ReadonlyArray<SandboxSessionPhase>;
-  readonly resolvedSourceVersion?: string;
-  readonly logs?: LogsLocation;
-  readonly networkInterface?: NetworkInterface;
-};
-
-export const SandboxSession = Schema.Struct({
-  id: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  ),
-  status: Schema.optionalKey(Schema.String),
-  startTime: Schema.optionalKey(
-    Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
-    ),
-  ),
-  endTime: Schema.optionalKey(
-    Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
-    ),
-  ),
-  currentPhase: Schema.optionalKey(Schema.String),
-  phases: Schema.optionalKey(Schema.Array(SandboxSessionPhase)),
-  resolvedSourceVersion: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  ),
-  logs: Schema.optionalKey(LogsLocation),
-  networkInterface: Schema.optionalKey(NetworkInterface),
-}).annotate({ identifier: "SandboxSession" });
-
-export type Sandbox = {
-  readonly id?: string;
-  readonly arn?: string;
-  readonly projectName?: string;
-  readonly requestTime?: number;
-  readonly startTime?: number;
-  readonly endTime?: number;
-  readonly status?: string;
-  readonly source?: ProjectSource;
-  readonly sourceVersion?: string;
-  readonly secondarySources?: globalThis.ReadonlyArray<ProjectSource>;
-  readonly secondarySourceVersions?: globalThis.ReadonlyArray<ProjectSourceVersion>;
-  readonly environment?: ProjectEnvironment;
-  readonly fileSystemLocations?: globalThis.ReadonlyArray<ProjectFileSystemLocation>;
-  readonly timeoutInMinutes?: number;
-  readonly queuedTimeoutInMinutes?: number;
-  readonly vpcConfig?: VpcConfig;
-  readonly logConfig?: LogsConfig;
-  readonly encryptionKey?: string;
-  readonly serviceRole?: string;
-  readonly currentSession?: SandboxSession;
-};
-
-export const Sandbox = Schema.Struct({
-  id: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  ),
-  arn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  ),
-  projectName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  ),
-  requestTime: Schema.optionalKey(
-    Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
-    ),
-  ),
-  startTime: Schema.optionalKey(
-    Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
-    ),
-  ),
-  endTime: Schema.optionalKey(
-    Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
-    ),
-  ),
-  status: Schema.optionalKey(Schema.String),
-  source: Schema.optionalKey(ProjectSource),
-  sourceVersion: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  ),
-  secondarySources: Schema.optionalKey(
-    Schema.Array(ProjectSource)
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(12).annotate({
-          expected: "a value with a length of at most 12",
-        }),
-      ),
-  ),
-  secondarySourceVersions: Schema.optionalKey(
-    Schema.Array(ProjectSourceVersion)
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(12).annotate({
-          expected: "a value with a length of at most 12",
-        }),
-      ),
-  ),
-  environment: Schema.optionalKey(ProjectEnvironment),
-  fileSystemLocations: Schema.optionalKey(
-    Schema.Array(ProjectFileSystemLocation),
-  ),
-  timeoutInMinutes: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-    ),
-  ),
-  queuedTimeoutInMinutes: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-    ),
-  ),
-  vpcConfig: Schema.optionalKey(VpcConfig),
-  logConfig: Schema.optionalKey(LogsConfig),
-  encryptionKey: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  ),
-  serviceRole: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  ),
-  currentSession: Schema.optionalKey(SandboxSession),
-}).annotate({ identifier: "Sandbox" });
-
-export type ScalingConfigurationInput = {
-  readonly scalingType?: FleetScalingType;
-  readonly targetTrackingScalingConfigs?: globalThis.ReadonlyArray<TargetTrackingScalingConfiguration>;
-  readonly maxCapacity?: number;
-};
-
-export const ScalingConfigurationInput = Schema.Struct({
-  scalingType: Schema.optionalKey(FleetScalingType),
-  targetTrackingScalingConfigs: Schema.optionalKey(
-    Schema.Array(TargetTrackingScalingConfiguration),
-  ),
-  maxCapacity: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-    ),
-  ),
-}).annotate({ identifier: "ScalingConfigurationInput" });
-
-export type SortOrderType = "ASCENDING" | "DESCENDING";
-
-export const SortOrderType = Schema.Literals([
-  "ASCENDING",
-  "DESCENDING",
-]).annotate({ identifier: "SortOrderType" });
-
-export type ReportCodeCoverageSortByType =
-  | "LINE_COVERAGE_PERCENTAGE"
-  | "FILE_PATH";
-
-export const ReportCodeCoverageSortByType = Schema.Literals([
-  "LINE_COVERAGE_PERCENTAGE",
-  "FILE_PATH",
-]).annotate({ identifier: "ReportCodeCoverageSortByType" });
-
-export type CodeCoverage = {
-  readonly id?: string;
-  readonly reportARN?: string;
-  readonly filePath?: string;
-  readonly lineCoveragePercentage?: number;
-  readonly linesCovered?: number;
-  readonly linesMissed?: number;
-  readonly branchCoveragePercentage?: number;
-  readonly branchesCovered?: number;
-  readonly branchesMissed?: number;
-  readonly expired?: number;
-};
-
-export const CodeCoverage = Schema.Struct({
-  id: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  ),
-  reportARN: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  ),
-  filePath: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  ),
-  lineCoveragePercentage: Schema.optionalKey(
-    Schema.Number.annotate({ format: "double" })
-      .check(Schema.isFinite().annotate({ expected: "a finite number" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(0).annotate({
-          expected: "a value greater than or equal to 0",
-        }),
-      )
-      .check(
-        Schema.isLessThanOrEqualTo(100).annotate({
-          expected: "a value less than or equal to 100",
-        }),
-      ),
-  ),
-  linesCovered: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(0).annotate({
-          expected: "a value greater than or equal to 0",
-        }),
-      ),
-  ),
-  linesMissed: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(0).annotate({
-          expected: "a value greater than or equal to 0",
-        }),
-      ),
-  ),
-  branchCoveragePercentage: Schema.optionalKey(
-    Schema.Number.annotate({ format: "double" })
-      .check(Schema.isFinite().annotate({ expected: "a finite number" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(0).annotate({
-          expected: "a value greater than or equal to 0",
-        }),
-      )
-      .check(
-        Schema.isLessThanOrEqualTo(100).annotate({
-          expected: "a value less than or equal to 100",
-        }),
-      ),
-  ),
-  branchesCovered: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(0).annotate({
-          expected: "a value greater than or equal to 0",
-        }),
-      ),
-  ),
-  branchesMissed: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(0).annotate({
-          expected: "a value greater than or equal to 0",
-        }),
-      ),
-  ),
-  expired: Schema.optionalKey(
-    Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
-    ),
-  ),
-}).annotate({ identifier: "CodeCoverage" });
-
-export type TestCaseFilter = {
-  readonly status?: string;
-  readonly keyword?: string;
-};
-
-export const TestCaseFilter = Schema.Struct({
-  status: Schema.optionalKey(Schema.String),
-  keyword: Schema.optionalKey(Schema.String),
-}).annotate({ identifier: "TestCaseFilter" });
-
-export type TestCase = {
-  readonly reportArn?: string;
-  readonly testRawDataPath?: string;
-  readonly prefix?: string;
-  readonly name?: string;
-  readonly status?: string;
-  readonly durationInNanoSeconds?: number;
-  readonly message?: string;
-  readonly expired?: number;
-  readonly testSuiteName?: string;
-};
-
-export const TestCase = Schema.Struct({
-  reportArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  ),
-  testRawDataPath: Schema.optionalKey(Schema.String),
-  prefix: Schema.optionalKey(Schema.String),
-  name: Schema.optionalKey(Schema.String),
-  status: Schema.optionalKey(Schema.String),
-  durationInNanoSeconds: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int64" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-    ),
-  ),
-  message: Schema.optionalKey(Schema.String),
-  expired: Schema.optionalKey(
-    Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
-    ),
-  ),
-  testSuiteName: Schema.optionalKey(Schema.String),
-}).annotate({ identifier: "TestCase" });
-
-export type ReportGroupTrendFieldType =
-  | "PASS_RATE"
-  | "DURATION"
-  | "TOTAL"
-  | "LINE_COVERAGE"
-  | "LINES_COVERED"
-  | "LINES_MISSED"
-  | "BRANCH_COVERAGE"
-  | "BRANCHES_COVERED"
-  | "BRANCHES_MISSED";
-
-export const ReportGroupTrendFieldType = Schema.Literals([
-  "PASS_RATE",
-  "DURATION",
-  "TOTAL",
-  "LINE_COVERAGE",
-  "LINES_COVERED",
-  "LINES_MISSED",
-  "BRANCH_COVERAGE",
-  "BRANCHES_COVERED",
-  "BRANCHES_MISSED",
-]).annotate({ identifier: "ReportGroupTrendFieldType" });
-
-export type ReportGroupTrendStats = {
-  readonly average?: string;
-  readonly max?: string;
-  readonly min?: string;
-};
-
-export const ReportGroupTrendStats = Schema.Struct({
-  average: Schema.optionalKey(Schema.String),
-  max: Schema.optionalKey(Schema.String),
-  min: Schema.optionalKey(Schema.String),
-}).annotate({ identifier: "ReportGroupTrendStats" });
-
-export type ReportWithRawData = {
-  readonly reportArn?: string;
-  readonly data?: string;
-};
-
-export const ReportWithRawData = Schema.Struct({
-  reportArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  ),
-  data: Schema.optionalKey(Schema.String),
-}).annotate({ identifier: "ReportWithRawData" });
-
-export type ServerType =
-  | "GITHUB"
-  | "BITBUCKET"
-  | "GITHUB_ENTERPRISE"
-  | "GITLAB"
-  | "GITLAB_SELF_MANAGED";
-
-export const ServerType = Schema.Literals([
-  "GITHUB",
-  "BITBUCKET",
-  "GITHUB_ENTERPRISE",
-  "GITLAB",
-  "GITLAB_SELF_MANAGED",
-]).annotate({ identifier: "ServerType" });
-
-export type AuthType =
-  | "OAUTH"
-  | "BASIC_AUTH"
-  | "PERSONAL_ACCESS_TOKEN"
-  | "CODECONNECTIONS"
-  | "SECRETS_MANAGER";
-
-export const AuthType = Schema.Literals([
-  "OAUTH",
-  "BASIC_AUTH",
-  "PERSONAL_ACCESS_TOKEN",
-  "CODECONNECTIONS",
-  "SECRETS_MANAGER",
-]).annotate({ identifier: "AuthType" });
-
-export type BuildBatchFilter = { readonly status?: StatusType };
-
-export const BuildBatchFilter = Schema.Struct({
-  status: Schema.optionalKey(StatusType),
-}).annotate({ identifier: "BuildBatchFilter" });
-
-export type PlatformType =
-  | "DEBIAN"
-  | "AMAZON_LINUX"
-  | "UBUNTU"
-  | "WINDOWS_SERVER";
-
-export const PlatformType = Schema.Literals([
-  "DEBIAN",
-  "AMAZON_LINUX",
-  "UBUNTU",
-  "WINDOWS_SERVER",
-]).annotate({ identifier: "PlatformType" });
-
-export type LanguageType =
-  | "JAVA"
-  | "PYTHON"
-  | "NODE_JS"
-  | "RUBY"
-  | "GOLANG"
-  | "DOCKER"
-  | "ANDROID"
-  | "DOTNET"
-  | "BASE"
-  | "PHP";
-
-export const LanguageType = Schema.Literals([
-  "JAVA",
-  "PYTHON",
-  "NODE_JS",
-  "RUBY",
-  "GOLANG",
-  "DOCKER",
-  "ANDROID",
-  "DOTNET",
-  "BASE",
-  "PHP",
-]).annotate({ identifier: "LanguageType" });
-
-export type EnvironmentImage = {
-  readonly name?: string;
-  readonly description?: string;
-  readonly versions?: globalThis.ReadonlyArray<string>;
-};
-
-export const EnvironmentImage = Schema.Struct({
-  name: Schema.optionalKey(Schema.String),
-  description: Schema.optionalKey(Schema.String),
-  versions: Schema.optionalKey(Schema.Array(Schema.String)),
-}).annotate({ identifier: "EnvironmentImage" });
-
-export type EnvironmentLanguage = {
-  readonly language?: LanguageType;
-  readonly images?: globalThis.ReadonlyArray<EnvironmentImage>;
-};
-
-export const EnvironmentLanguage = Schema.Struct({
-  language: Schema.optionalKey(LanguageType),
-  images: Schema.optionalKey(Schema.Array(EnvironmentImage)),
-}).annotate({ identifier: "EnvironmentLanguage" });
-
-export type EnvironmentPlatform = {
-  readonly platform?: PlatformType;
-  readonly languages?: globalThis.ReadonlyArray<EnvironmentLanguage>;
-};
-
-export const EnvironmentPlatform = Schema.Struct({
-  platform: Schema.optionalKey(PlatformType),
-  languages: Schema.optionalKey(Schema.Array(EnvironmentLanguage)),
-}).annotate({ identifier: "EnvironmentPlatform" });
-
-export type FleetSortByType = "NAME" | "CREATED_TIME" | "LAST_MODIFIED_TIME";
-
-export const FleetSortByType = Schema.Literals([
-  "NAME",
-  "CREATED_TIME",
-  "LAST_MODIFIED_TIME",
-]).annotate({ identifier: "FleetSortByType" });
-
-export type ProjectSortByType = "NAME" | "CREATED_TIME" | "LAST_MODIFIED_TIME";
-
-export const ProjectSortByType = Schema.Literals([
-  "NAME",
-  "CREATED_TIME",
-  "LAST_MODIFIED_TIME",
-]).annotate({ identifier: "ProjectSortByType" });
-
-export type ReportGroupSortByType =
-  | "NAME"
-  | "CREATED_TIME"
-  | "LAST_MODIFIED_TIME";
-
-export const ReportGroupSortByType = Schema.Literals([
-  "NAME",
-  "CREATED_TIME",
-  "LAST_MODIFIED_TIME",
-]).annotate({ identifier: "ReportGroupSortByType" });
-
-export type ReportFilter = { readonly status?: ReportStatusType };
-
-export const ReportFilter = Schema.Struct({
-  status: Schema.optionalKey(ReportStatusType),
-}).annotate({ identifier: "ReportFilter" });
-
-export type SharedResourceSortByType = "ARN" | "MODIFIED_TIME";
-
-export const SharedResourceSortByType = Schema.Literals([
-  "ARN",
-  "MODIFIED_TIME",
-]).annotate({ identifier: "SharedResourceSortByType" });
-
-export type SourceCredentialsInfo = {
-  readonly arn?: string;
-  readonly serverType?: ServerType;
-  readonly authType?: AuthType;
-  readonly resource?: string;
-};
-
-export const SourceCredentialsInfo = Schema.Struct({
-  arn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  ),
-  serverType: Schema.optionalKey(ServerType),
-  authType: Schema.optionalKey(AuthType),
-  resource: Schema.optionalKey(Schema.String),
-}).annotate({ identifier: "SourceCredentialsInfo" });
-
-export type RetryBuildBatchType = "RETRY_ALL_BUILDS" | "RETRY_FAILED_BUILDS";
-
-export const RetryBuildBatchType = Schema.Literals([
-  "RETRY_ALL_BUILDS",
-  "RETRY_FAILED_BUILDS",
-]).annotate({ identifier: "RetryBuildBatchType" });
-
-export type SSMSession = {
-  readonly sessionId?: string;
-  readonly tokenValue?: string;
-  readonly streamUrl?: string;
-};
-
-export const SSMSession = Schema.Struct({
-  sessionId: Schema.optionalKey(Schema.String),
-  tokenValue: Schema.optionalKey(Schema.String),
-  streamUrl: Schema.optionalKey(Schema.String),
-}).annotate({ identifier: "SSMSession" });
-
-export type BatchDeleteBuildsInput = {
-  readonly ids: globalThis.ReadonlyArray<string>;
-};
-
-export const BatchDeleteBuildsInput = Schema.Struct({
-  ids: Schema.Array(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  )
-    .check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-    .check(
-      Schema.isMaxLength(100).annotate({
-        expected: "a value with a length of at most 100",
-      }),
-    ),
-});
-
-export type BatchDeleteBuildsOutput = {
-  readonly buildsDeleted?: globalThis.ReadonlyArray<string>;
-  readonly buildsNotDeleted?: globalThis.ReadonlyArray<BuildNotDeleted>;
-};
-
-export const BatchDeleteBuildsOutput = Schema.Struct({
-  buildsDeleted: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ),
-    )
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(100).annotate({
-          expected: "a value with a length of at most 100",
-        }),
-      ),
-  ),
-  buildsNotDeleted: Schema.optionalKey(Schema.Array(BuildNotDeleted)),
-});
-
-export type InvalidInputException = { readonly message?: string };
-
-export const InvalidInputException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
-
-export type BatchGetBuildBatchesInput = {
-  readonly ids: globalThis.ReadonlyArray<string>;
-};
-
-export const BatchGetBuildBatchesInput = Schema.Struct({
-  ids: Schema.Array(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  )
-    .check(
-      Schema.isMinLength(0).annotate({
-        expected: "a value with a length of at least 0",
-      }),
-    )
-    .check(
-      Schema.isMaxLength(100).annotate({
-        expected: "a value with a length of at most 100",
-      }),
-    ),
-});
-
-export type BatchGetBuildBatchesOutput = {
-  readonly buildBatches?: globalThis.ReadonlyArray<BuildBatch>;
-  readonly buildBatchesNotFound?: globalThis.ReadonlyArray<string>;
-};
-
-export const BatchGetBuildBatchesOutput = Schema.Struct({
-  buildBatches: Schema.optionalKey(
-    Schema.Array(BuildBatch)
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(100).annotate({
-          expected: "a value with a length of at most 100",
-        }),
-      ),
-  ),
-  buildBatchesNotFound: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ),
-    )
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(100).annotate({
-          expected: "a value with a length of at most 100",
-        }),
-      ),
-  ),
-});
-
-export type BatchGetBuildsInput = {
-  readonly ids: globalThis.ReadonlyArray<string>;
-};
-
-export const BatchGetBuildsInput = Schema.Struct({
-  ids: Schema.Array(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  )
-    .check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-    .check(
-      Schema.isMaxLength(100).annotate({
-        expected: "a value with a length of at most 100",
-      }),
-    ),
-});
-
-export type BatchGetBuildsOutput = {
-  readonly builds?: globalThis.ReadonlyArray<Build>;
-  readonly buildsNotFound?: globalThis.ReadonlyArray<string>;
-};
-
-export const BatchGetBuildsOutput = Schema.Struct({
-  builds: Schema.optionalKey(Schema.Array(Build)),
-  buildsNotFound: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ),
-    )
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(100).annotate({
-          expected: "a value with a length of at most 100",
-        }),
-      ),
-  ),
-});
-
-export type BatchGetCommandExecutionsInput = {
-  readonly sandboxId: string;
-  readonly commandExecutionIds: globalThis.ReadonlyArray<string>;
-};
-
-export const BatchGetCommandExecutionsInput = Schema.Struct({
-  sandboxId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ),
-  commandExecutionIds: Schema.Array(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  )
-    .check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-    .check(
-      Schema.isMaxLength(100).annotate({
-        expected: "a value with a length of at most 100",
-      }),
-    ),
-});
-
-export type BatchGetCommandExecutionsOutput = {
-  readonly commandExecutions?: globalThis.ReadonlyArray<CommandExecution>;
-  readonly commandExecutionsNotFound?: globalThis.ReadonlyArray<string>;
-};
-
-export const BatchGetCommandExecutionsOutput = Schema.Struct({
-  commandExecutions: Schema.optionalKey(Schema.Array(CommandExecution)),
-  commandExecutionsNotFound: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ),
-    )
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(100).annotate({
-          expected: "a value with a length of at most 100",
-        }),
-      ),
-  ),
-});
-
-export type BatchGetFleetsInput = {
-  readonly names: globalThis.ReadonlyArray<string>;
-};
-
-export const BatchGetFleetsInput = Schema.Struct({
-  names: Schema.Array(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  )
-    .check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-    .check(
-      Schema.isMaxLength(100).annotate({
-        expected: "a value with a length of at most 100",
-      }),
-    ),
-});
-
-export type BatchGetFleetsOutput = {
-  readonly fleets?: globalThis.ReadonlyArray<Fleet>;
-  readonly fleetsNotFound?: globalThis.ReadonlyArray<string>;
-};
-
-export const BatchGetFleetsOutput = Schema.Struct({
-  fleets: Schema.optionalKey(
-    Schema.Array(Fleet)
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(100).annotate({
-          expected: "a value with a length of at most 100",
-        }),
-      ),
-  ),
-  fleetsNotFound: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ),
-    )
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(100).annotate({
-          expected: "a value with a length of at most 100",
-        }),
-      ),
-  ),
-});
-
-export type BatchGetProjectsInput = {
-  readonly names: globalThis.ReadonlyArray<string>;
-};
-
-export const BatchGetProjectsInput = Schema.Struct({
-  names: Schema.Array(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  )
-    .check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-    .check(
-      Schema.isMaxLength(100).annotate({
-        expected: "a value with a length of at most 100",
-      }),
-    ),
-});
-
-export type BatchGetProjectsOutput = {
-  readonly projects?: globalThis.ReadonlyArray<Project>;
-  readonly projectsNotFound?: globalThis.ReadonlyArray<string>;
-};
-
-export const BatchGetProjectsOutput = Schema.Struct({
-  projects: Schema.optionalKey(Schema.Array(Project)),
-  projectsNotFound: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ),
-    )
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(100).annotate({
-          expected: "a value with a length of at most 100",
-        }),
-      ),
-  ),
-});
-
-export type BatchGetReportGroupsInput = {
-  readonly reportGroupArns: globalThis.ReadonlyArray<string>;
-};
-
-export const BatchGetReportGroupsInput = Schema.Struct({
-  reportGroupArns: Schema.Array(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  )
-    .check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-    .check(
-      Schema.isMaxLength(100).annotate({
-        expected: "a value with a length of at most 100",
-      }),
-    ),
-});
-
-export type BatchGetReportGroupsOutput = {
-  readonly reportGroups?: globalThis.ReadonlyArray<ReportGroup>;
-  readonly reportGroupsNotFound?: globalThis.ReadonlyArray<string>;
-};
-
-export const BatchGetReportGroupsOutput = Schema.Struct({
-  reportGroups: Schema.optionalKey(
-    Schema.Array(ReportGroup)
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(100).annotate({
-          expected: "a value with a length of at most 100",
-        }),
-      ),
-  ),
-  reportGroupsNotFound: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ),
-    )
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(100).annotate({
-          expected: "a value with a length of at most 100",
-        }),
-      ),
-  ),
-});
-
-export type BatchGetReportsInput = {
-  readonly reportArns: globalThis.ReadonlyArray<string>;
-};
-
-export const BatchGetReportsInput = Schema.Struct({
-  reportArns: Schema.Array(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  )
-    .check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-    .check(
-      Schema.isMaxLength(100).annotate({
-        expected: "a value with a length of at most 100",
-      }),
-    ),
-});
-
-export type BatchGetReportsOutput = {
-  readonly reports?: globalThis.ReadonlyArray<Report>;
-  readonly reportsNotFound?: globalThis.ReadonlyArray<string>;
-};
-
-export const BatchGetReportsOutput = Schema.Struct({
-  reports: Schema.optionalKey(
-    Schema.Array(Report)
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(100).annotate({
-          expected: "a value with a length of at most 100",
-        }),
-      ),
-  ),
-  reportsNotFound: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ),
-    )
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(100).annotate({
-          expected: "a value with a length of at most 100",
-        }),
-      ),
-  ),
-});
-
-export type BatchGetSandboxesInput = {
-  readonly ids: globalThis.ReadonlyArray<string>;
-};
-
-export const BatchGetSandboxesInput = Schema.Struct({
-  ids: Schema.Array(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  ),
-});
-
-export type BatchGetSandboxesOutput = {
-  readonly sandboxes?: globalThis.ReadonlyArray<Sandbox>;
-  readonly sandboxesNotFound?: globalThis.ReadonlyArray<string>;
-};
-
-export const BatchGetSandboxesOutput = Schema.Struct({
-  sandboxes: Schema.optionalKey(Schema.Array(Sandbox)),
-  sandboxesNotFound: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ),
-    ),
-  ),
-});
-
-export type CreateFleetInput = {
-  readonly name: string;
-  readonly baseCapacity: number;
-  readonly environmentType: EnvironmentType;
-  readonly computeType: ComputeType;
-  readonly computeConfiguration?: ComputeConfiguration;
-  readonly scalingConfiguration?: ScalingConfigurationInput;
-  readonly overflowBehavior?: FleetOverflowBehavior;
-  readonly vpcConfig?: VpcConfig;
-  readonly proxyConfiguration?: ProxyConfiguration;
-  readonly imageId?: string;
-  readonly fleetServiceRole?: string;
-  readonly tags?: globalThis.ReadonlyArray<Tag>;
-};
-
-export const CreateFleetInput = Schema.Struct({
-  name: Schema.String.check(
-    Schema.isMinCodePoints(2).annotate({
-      expected: "a string with at least 2 code points",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(128).annotate({
-        expected: "a string with at most 128 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[A-Za-z0-9][A-Za-z0-9\\-_]{1,127}$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^[A-Za-z0-9][A-Za-z0-9\\-_]{1,127}$",
-      }),
-    ),
-  baseCapacity: Schema.Number.annotate({ format: "int32" }).check(
-    Schema.isInt().annotate({ expected: "an integer" }),
-  ),
-  environmentType: EnvironmentType,
-  computeType: ComputeType,
-  computeConfiguration: Schema.optionalKey(ComputeConfiguration),
-  scalingConfiguration: Schema.optionalKey(ScalingConfigurationInput),
-  overflowBehavior: Schema.optionalKey(FleetOverflowBehavior),
-  vpcConfig: Schema.optionalKey(VpcConfig),
-  proxyConfiguration: Schema.optionalKey(ProxyConfiguration),
-  imageId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  ),
-  fleetServiceRole: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  ),
-  tags: Schema.optionalKey(
-    Schema.Array(Tag)
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      ),
-  ),
-});
-
-export type CreateFleetOutput = { readonly fleet?: Fleet };
-
-export const CreateFleetOutput = Schema.Struct({
-  fleet: Schema.optionalKey(Fleet),
-});
-
-export type AccountLimitExceededException = { readonly message?: string };
-
-export const AccountLimitExceededException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
-
-export type ResourceAlreadyExistsException = { readonly message?: string };
-
-export const ResourceAlreadyExistsException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
-
-export type CreateProjectInput = {
-  readonly name: string;
-  readonly description?: string;
-  readonly source: ProjectSource;
-  readonly secondarySources?: globalThis.ReadonlyArray<ProjectSource>;
-  readonly sourceVersion?: string;
-  readonly secondarySourceVersions?: globalThis.ReadonlyArray<ProjectSourceVersion>;
-  readonly artifacts: ProjectArtifacts;
-  readonly secondaryArtifacts?: globalThis.ReadonlyArray<ProjectArtifacts>;
-  readonly cache?: ProjectCache;
-  readonly environment: ProjectEnvironment;
-  readonly serviceRole: string;
-  readonly timeoutInMinutes?: number;
-  readonly queuedTimeoutInMinutes?: number;
-  readonly encryptionKey?: string;
-  readonly tags?: globalThis.ReadonlyArray<Tag>;
-  readonly vpcConfig?: VpcConfig;
-  readonly badgeEnabled?: boolean;
-  readonly logsConfig?: LogsConfig;
-  readonly fileSystemLocations?: globalThis.ReadonlyArray<ProjectFileSystemLocation>;
-  readonly buildBatchConfig?: ProjectBuildBatchConfig;
-  readonly concurrentBuildLimit?: number;
-  readonly autoRetryLimit?: number;
-};
-
-export const CreateProjectInput = Schema.Struct({
-  name: Schema.String.check(
-    Schema.isMinCodePoints(2).annotate({
-      expected: "a string with at least 2 code points",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(150).annotate({
-        expected: "a string with at most 150 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[A-Za-z0-9][A-Za-z0-9\\-_]{1,149}$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^[A-Za-z0-9][A-Za-z0-9\\-_]{1,149}$",
-      }),
-    ),
-  description: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(255).annotate({
-        expected: "a string with at most 255 code points",
-      }),
-    ),
-  ),
-  source: ProjectSource,
-  secondarySources: Schema.optionalKey(
-    Schema.Array(ProjectSource)
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(12).annotate({
-          expected: "a value with a length of at most 12",
-        }),
-      ),
-  ),
-  sourceVersion: Schema.optionalKey(Schema.String),
-  secondarySourceVersions: Schema.optionalKey(
-    Schema.Array(ProjectSourceVersion)
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(12).annotate({
-          expected: "a value with a length of at most 12",
-        }),
-      ),
-  ),
-  artifacts: ProjectArtifacts,
-  secondaryArtifacts: Schema.optionalKey(
-    Schema.Array(ProjectArtifacts)
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(12).annotate({
-          expected: "a value with a length of at most 12",
-        }),
-      ),
-  ),
-  cache: Schema.optionalKey(ProjectCache),
-  environment: ProjectEnvironment,
-  serviceRole: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ),
-  timeoutInMinutes: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(5).annotate({
-          expected: "a value greater than or equal to 5",
-        }),
-      )
-      .check(
-        Schema.isLessThanOrEqualTo(2160).annotate({
-          expected: "a value less than or equal to 2160",
-        }),
-      ),
-  ),
-  queuedTimeoutInMinutes: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(5).annotate({
-          expected: "a value greater than or equal to 5",
-        }),
-      )
-      .check(
-        Schema.isLessThanOrEqualTo(480).annotate({
-          expected: "a value less than or equal to 480",
-        }),
-      ),
-  ),
-  encryptionKey: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  ),
-  tags: Schema.optionalKey(
-    Schema.Array(Tag)
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      ),
-  ),
-  vpcConfig: Schema.optionalKey(VpcConfig),
-  badgeEnabled: Schema.optionalKey(Schema.Boolean),
-  logsConfig: Schema.optionalKey(LogsConfig),
-  fileSystemLocations: Schema.optionalKey(
-    Schema.Array(ProjectFileSystemLocation),
-  ),
-  buildBatchConfig: Schema.optionalKey(ProjectBuildBatchConfig),
-  concurrentBuildLimit: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-    ),
-  ),
-  autoRetryLimit: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-    ),
-  ),
-});
-
-export type CreateProjectOutput = { readonly project?: Project };
-
-export const CreateProjectOutput = Schema.Struct({
-  project: Schema.optionalKey(Project),
-});
-
-export type CreateReportGroupInput = {
-  readonly name: string;
-  readonly type: ReportType;
-  readonly exportConfig: ReportExportConfig;
-  readonly tags?: globalThis.ReadonlyArray<Tag>;
-};
-
-export const CreateReportGroupInput = Schema.Struct({
-  name: Schema.String.check(
-    Schema.isMinCodePoints(2).annotate({
-      expected: "a string with at least 2 code points",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(128).annotate({
-      expected: "a string with at most 128 code points",
-    }),
-  ),
-  type: ReportType,
-  exportConfig: ReportExportConfig,
-  tags: Schema.optionalKey(
-    Schema.Array(Tag)
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      ),
-  ),
-});
-
-export type CreateReportGroupOutput = { readonly reportGroup?: ReportGroup };
-
-export const CreateReportGroupOutput = Schema.Struct({
-  reportGroup: Schema.optionalKey(ReportGroup),
-});
-
-export type CreateWebhookInput = {
-  readonly projectName: string;
-  readonly branchFilter?: string;
-  readonly filterGroups?: globalThis.ReadonlyArray<
-    globalThis.ReadonlyArray<WebhookFilter>
-  >;
-  readonly buildType?: WebhookBuildType;
-  readonly manualCreation?: boolean;
-  readonly scopeConfiguration?: ScopeConfiguration;
-  readonly pullRequestBuildPolicy?: PullRequestBuildPolicy;
-};
-
-export const CreateWebhookInput = Schema.Struct({
-  projectName: Schema.String.check(
-    Schema.isMinCodePoints(2).annotate({
-      expected: "a string with at least 2 code points",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(150).annotate({
-        expected: "a string with at most 150 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[A-Za-z0-9][A-Za-z0-9\\-_]{1,149}$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^[A-Za-z0-9][A-Za-z0-9\\-_]{1,149}$",
-      }),
-    ),
-  branchFilter: Schema.optionalKey(Schema.String),
-  filterGroups: Schema.optionalKey(Schema.Array(Schema.Array(WebhookFilter))),
-  buildType: Schema.optionalKey(WebhookBuildType),
-  manualCreation: Schema.optionalKey(Schema.Boolean),
-  scopeConfiguration: Schema.optionalKey(ScopeConfiguration),
-  pullRequestBuildPolicy: Schema.optionalKey(PullRequestBuildPolicy),
-});
-
-export type CreateWebhookOutput = { readonly webhook?: Webhook };
-
-export const CreateWebhookOutput = Schema.Struct({
-  webhook: Schema.optionalKey(Webhook),
-});
-
-export type OAuthProviderException = { readonly message?: string };
-
-export const OAuthProviderException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
-
-export type ResourceNotFoundException = { readonly message?: string };
-
-export const ResourceNotFoundException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
-
-export type DeleteBuildBatchInput = { readonly id: string };
-
-export const DeleteBuildBatchInput = Schema.Struct({
-  id: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ),
-});
-
-export type DeleteBuildBatchOutput = {
-  readonly statusCode?: string;
-  readonly buildsDeleted?: globalThis.ReadonlyArray<string>;
-  readonly buildsNotDeleted?: globalThis.ReadonlyArray<BuildNotDeleted>;
-};
-
-export const DeleteBuildBatchOutput = Schema.Struct({
-  statusCode: Schema.optionalKey(Schema.String),
-  buildsDeleted: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ),
-    )
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(100).annotate({
-          expected: "a value with a length of at most 100",
-        }),
-      ),
-  ),
-  buildsNotDeleted: Schema.optionalKey(Schema.Array(BuildNotDeleted)),
-});
-
-export type DeleteFleetInput = { readonly arn: string };
-
-export const DeleteFleetInput = Schema.Struct({
-  arn: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ),
-});
-
-export type DeleteProjectInput = { readonly name: string };
-
-export const DeleteProjectInput = Schema.Struct({
-  name: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ),
-});
-
-export type DeleteReportInput = { readonly arn: string };
-
-export const DeleteReportInput = Schema.Struct({
-  arn: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ),
-});
-
-export type DeleteReportGroupInput = {
-  readonly arn: string;
-  readonly deleteReports?: boolean;
-};
-
-export const DeleteReportGroupInput = Schema.Struct({
-  arn: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ),
-  deleteReports: Schema.optionalKey(
-    Schema.Boolean.annotate({ default: false }),
-  ),
-});
-
-export type DeleteResourcePolicyInput = { readonly resourceArn: string };
-
-export const DeleteResourcePolicyInput = Schema.Struct({
-  resourceArn: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ),
-});
-
-export type DeleteSourceCredentialsInput = { readonly arn: string };
-
-export const DeleteSourceCredentialsInput = Schema.Struct({
-  arn: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ),
-});
-
-export type DeleteSourceCredentialsOutput = { readonly arn?: string };
-
-export const DeleteSourceCredentialsOutput = Schema.Struct({
-  arn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  ),
-});
-
-export type DeleteWebhookInput = { readonly projectName: string };
-
-export const DeleteWebhookInput = Schema.Struct({
-  projectName: Schema.String.check(
-    Schema.isMinCodePoints(2).annotate({
-      expected: "a string with at least 2 code points",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(150).annotate({
-        expected: "a string with at most 150 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[A-Za-z0-9][A-Za-z0-9\\-_]{1,149}$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^[A-Za-z0-9][A-Za-z0-9\\-_]{1,149}$",
-      }),
-    ),
-});
-
-export type DescribeCodeCoveragesInput = {
-  readonly reportArn: string;
-  readonly nextToken?: string;
-  readonly maxResults?: number;
-  readonly sortOrder?: SortOrderType;
-  readonly sortBy?: ReportCodeCoverageSortByType;
-  readonly minLineCoveragePercentage?: number;
-  readonly maxLineCoveragePercentage?: number;
-};
-
-export const DescribeCodeCoveragesInput = Schema.Struct({
-  reportArn: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ),
-  nextToken: Schema.optionalKey(Schema.String),
-  maxResults: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
-        }),
-      )
-      .check(
-        Schema.isLessThanOrEqualTo(100).annotate({
-          expected: "a value less than or equal to 100",
-        }),
-      ),
-  ),
-  sortOrder: Schema.optionalKey(SortOrderType),
-  sortBy: Schema.optionalKey(ReportCodeCoverageSortByType),
-  minLineCoveragePercentage: Schema.optionalKey(
-    Schema.Number.annotate({ format: "double" })
-      .check(Schema.isFinite().annotate({ expected: "a finite number" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(0).annotate({
-          expected: "a value greater than or equal to 0",
-        }),
-      )
-      .check(
-        Schema.isLessThanOrEqualTo(100).annotate({
-          expected: "a value less than or equal to 100",
-        }),
-      ),
-  ),
-  maxLineCoveragePercentage: Schema.optionalKey(
-    Schema.Number.annotate({ format: "double" })
-      .check(Schema.isFinite().annotate({ expected: "a finite number" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(0).annotate({
-          expected: "a value greater than or equal to 0",
-        }),
-      )
-      .check(
-        Schema.isLessThanOrEqualTo(100).annotate({
-          expected: "a value less than or equal to 100",
-        }),
-      ),
-  ),
-});
-
-export type DescribeCodeCoveragesOutput = {
-  readonly nextToken?: string;
-  readonly codeCoverages?: globalThis.ReadonlyArray<CodeCoverage>;
-};
-
-export const DescribeCodeCoveragesOutput = Schema.Struct({
-  nextToken: Schema.optionalKey(Schema.String),
-  codeCoverages: Schema.optionalKey(Schema.Array(CodeCoverage)),
-});
-
-export type DescribeTestCasesInput = {
-  readonly reportArn: string;
-  readonly nextToken?: string;
-  readonly maxResults?: number;
-  readonly filter?: TestCaseFilter;
-};
-
-export const DescribeTestCasesInput = Schema.Struct({
-  reportArn: Schema.String,
-  nextToken: Schema.optionalKey(Schema.String),
-  maxResults: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
-        }),
-      )
-      .check(
-        Schema.isLessThanOrEqualTo(100).annotate({
-          expected: "a value less than or equal to 100",
-        }),
-      ),
-  ),
-  filter: Schema.optionalKey(TestCaseFilter),
-});
-
-export type DescribeTestCasesOutput = {
-  readonly nextToken?: string;
-  readonly testCases?: globalThis.ReadonlyArray<TestCase>;
-};
-
-export const DescribeTestCasesOutput = Schema.Struct({
-  nextToken: Schema.optionalKey(Schema.String),
-  testCases: Schema.optionalKey(Schema.Array(TestCase)),
-});
-
-export type GetReportGroupTrendInput = {
-  readonly reportGroupArn: string;
-  readonly numOfReports?: number;
-  readonly trendField: ReportGroupTrendFieldType;
-};
-
-export const GetReportGroupTrendInput = Schema.Struct({
-  reportGroupArn: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ),
-  numOfReports: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
-        }),
-      )
-      .check(
-        Schema.isLessThanOrEqualTo(100).annotate({
-          expected: "a value less than or equal to 100",
-        }),
-      ),
-  ),
-  trendField: ReportGroupTrendFieldType,
-});
-
-export type GetReportGroupTrendOutput = {
-  readonly stats?: ReportGroupTrendStats;
-  readonly rawData?: globalThis.ReadonlyArray<ReportWithRawData>;
-};
-
-export const GetReportGroupTrendOutput = Schema.Struct({
-  stats: Schema.optionalKey(ReportGroupTrendStats),
-  rawData: Schema.optionalKey(Schema.Array(ReportWithRawData)),
-});
-
-export type GetResourcePolicyInput = { readonly resourceArn: string };
-
-export const GetResourcePolicyInput = Schema.Struct({
-  resourceArn: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ),
-});
-
-export type GetResourcePolicyOutput = { readonly policy?: string };
-
-export const GetResourcePolicyOutput = Schema.Struct({
-  policy: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  ),
-});
-
-export type ImportSourceCredentialsInput = {
-  readonly username?: string;
-  readonly token: string;
-  readonly serverType: ServerType;
-  readonly authType: AuthType;
-  readonly shouldOverwrite?: boolean;
-};
-
-export const ImportSourceCredentialsInput = Schema.Struct({
-  username: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  ),
-  token: Schema.String.annotate({ format: "password" }).check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ),
-  serverType: ServerType,
-  authType: AuthType,
-  shouldOverwrite: Schema.optionalKey(Schema.Boolean),
-});
-
-export type ImportSourceCredentialsOutput = { readonly arn?: string };
-
-export const ImportSourceCredentialsOutput = Schema.Struct({
-  arn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  ),
-});
-
-export type InvalidateProjectCacheInput = { readonly projectName: string };
-
-export const InvalidateProjectCacheInput = Schema.Struct({
-  projectName: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ),
-});
-
-export type ListBuildBatchesInput = {
-  readonly filter?: BuildBatchFilter;
-  readonly maxResults?: number;
-  readonly sortOrder?: SortOrderType;
-  readonly nextToken?: string;
-};
-
-export const ListBuildBatchesInput = Schema.Struct({
-  filter: Schema.optionalKey(BuildBatchFilter),
-  maxResults: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
-        }),
-      )
-      .check(
-        Schema.isLessThanOrEqualTo(100).annotate({
-          expected: "a value less than or equal to 100",
-        }),
-      ),
-  ),
-  sortOrder: Schema.optionalKey(SortOrderType),
-  nextToken: Schema.optionalKey(Schema.String),
-});
-
-export type ListBuildBatchesOutput = {
-  readonly ids?: globalThis.ReadonlyArray<string>;
-  readonly nextToken?: string;
-};
-
-export const ListBuildBatchesOutput = Schema.Struct({
-  ids: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ),
-    )
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(100).annotate({
-          expected: "a value with a length of at most 100",
-        }),
-      ),
-  ),
-  nextToken: Schema.optionalKey(Schema.String),
-});
-
-export type ListBuildBatchesForProjectInput = {
-  readonly projectName?: string;
-  readonly filter?: BuildBatchFilter;
-  readonly maxResults?: number;
-  readonly sortOrder?: SortOrderType;
-  readonly nextToken?: string;
-};
-
-export const ListBuildBatchesForProjectInput = Schema.Struct({
-  projectName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  ),
-  filter: Schema.optionalKey(BuildBatchFilter),
-  maxResults: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
-        }),
-      )
-      .check(
-        Schema.isLessThanOrEqualTo(100).annotate({
-          expected: "a value less than or equal to 100",
-        }),
-      ),
-  ),
-  sortOrder: Schema.optionalKey(SortOrderType),
-  nextToken: Schema.optionalKey(Schema.String),
-});
-
-export type ListBuildBatchesForProjectOutput = {
-  readonly ids?: globalThis.ReadonlyArray<string>;
-  readonly nextToken?: string;
-};
-
-export const ListBuildBatchesForProjectOutput = Schema.Struct({
-  ids: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ),
-    )
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(100).annotate({
-          expected: "a value with a length of at most 100",
-        }),
-      ),
-  ),
-  nextToken: Schema.optionalKey(Schema.String),
-});
-
-export type ListBuildsInput = {
-  readonly sortOrder?: SortOrderType;
-  readonly nextToken?: string;
-};
-
-export const ListBuildsInput = Schema.Struct({
-  sortOrder: Schema.optionalKey(SortOrderType),
-  nextToken: Schema.optionalKey(Schema.String),
-});
-
-export type ListBuildsOutput = {
-  readonly ids?: globalThis.ReadonlyArray<string>;
-  readonly nextToken?: string;
-};
-
-export const ListBuildsOutput = Schema.Struct({
-  ids: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ),
-    )
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(100).annotate({
-          expected: "a value with a length of at most 100",
-        }),
-      ),
-  ),
-  nextToken: Schema.optionalKey(Schema.String),
-});
-
-export type ListBuildsForProjectInput = {
-  readonly projectName: string;
-  readonly sortOrder?: SortOrderType;
-  readonly nextToken?: string;
-};
-
-export const ListBuildsForProjectInput = Schema.Struct({
-  projectName: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ),
-  sortOrder: Schema.optionalKey(SortOrderType),
-  nextToken: Schema.optionalKey(Schema.String),
-});
-
-export type ListBuildsForProjectOutput = {
-  readonly ids?: globalThis.ReadonlyArray<string>;
-  readonly nextToken?: string;
-};
-
-export const ListBuildsForProjectOutput = Schema.Struct({
-  ids: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ),
-    )
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(100).annotate({
-          expected: "a value with a length of at most 100",
-        }),
-      ),
-  ),
-  nextToken: Schema.optionalKey(Schema.String),
-});
-
-export type ListCommandExecutionsForSandboxInput = {
-  readonly sandboxId: string;
-  readonly maxResults?: number;
-  readonly sortOrder?: SortOrderType;
-  readonly nextToken?: string;
-};
-
-export const ListCommandExecutionsForSandboxInput = Schema.Struct({
-  sandboxId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ),
-  maxResults: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
-        }),
-      )
-      .check(
-        Schema.isLessThanOrEqualTo(100).annotate({
-          expected: "a value less than or equal to 100",
-        }),
-      ),
-  ),
-  sortOrder: Schema.optionalKey(SortOrderType),
-  nextToken: Schema.optionalKey(Schema.String.annotate({ format: "password" })),
-});
-
-export type ListCommandExecutionsForSandboxOutput = {
-  readonly commandExecutions?: globalThis.ReadonlyArray<CommandExecution>;
-  readonly nextToken?: string;
-};
-
-export const ListCommandExecutionsForSandboxOutput = Schema.Struct({
-  commandExecutions: Schema.optionalKey(Schema.Array(CommandExecution)),
-  nextToken: Schema.optionalKey(Schema.String),
-});
-
-export type ListCuratedEnvironmentImagesInput = { readonly [x: string]: never };
-
-export const ListCuratedEnvironmentImagesInput = Schema.Record(
-  Schema.String,
-  Schema.Never,
+export type DeleteWebhookInput = typeof DeleteWebhookInput.Type;
+
+export const ListBuildsInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    sortOrder: Schema.optionalKey(SortOrderType),
+    nextToken: Schema.optionalKey(Schema.String),
+  }),
 );
 
-export type ListCuratedEnvironmentImagesOutput = {
-  readonly platforms?: globalThis.ReadonlyArray<EnvironmentPlatform>;
-};
+export type ListBuildsInput = typeof ListBuildsInput.Type;
 
-export const ListCuratedEnvironmentImagesOutput = Schema.Struct({
-  platforms: Schema.optionalKey(Schema.Array(EnvironmentPlatform)),
-});
-
-export type ListFleetsInput = {
-  readonly nextToken?: string;
-  readonly maxResults?: number;
-  readonly sortOrder?: SortOrderType;
-  readonly sortBy?: FleetSortByType;
-};
-
-export const ListFleetsInput = Schema.Struct({
-  nextToken: Schema.optionalKey(Schema.String.annotate({ format: "password" })),
-  maxResults: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
-        }),
-      )
-      .check(
-        Schema.isLessThanOrEqualTo(100).annotate({
-          expected: "a value less than or equal to 100",
-        }),
-      ),
-  ),
-  sortOrder: Schema.optionalKey(SortOrderType),
-  sortBy: Schema.optionalKey(FleetSortByType),
-});
-
-export type ListFleetsOutput = {
-  readonly nextToken?: string;
-  readonly fleets?: globalThis.ReadonlyArray<string>;
-};
-
-export const ListFleetsOutput = Schema.Struct({
-  nextToken: Schema.optionalKey(Schema.String),
-  fleets: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ),
-    )
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(100).annotate({
-          expected: "a value with a length of at most 100",
-        }),
-      ),
-  ),
-});
-
-export type ListProjectsInput = {
-  readonly sortBy?: ProjectSortByType;
-  readonly sortOrder?: SortOrderType;
-  readonly nextToken?: string;
-};
-
-export const ListProjectsInput = Schema.Struct({
-  sortBy: Schema.optionalKey(ProjectSortByType),
-  sortOrder: Schema.optionalKey(SortOrderType),
-  nextToken: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  ),
-});
-
-export type ListProjectsOutput = {
-  readonly nextToken?: string;
-  readonly projects?: globalThis.ReadonlyArray<string>;
-};
-
-export const ListProjectsOutput = Schema.Struct({
-  nextToken: Schema.optionalKey(Schema.String),
-  projects: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ),
-    )
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(100).annotate({
-          expected: "a value with a length of at most 100",
-        }),
-      ),
-  ),
-});
-
-export type ListReportGroupsInput = {
-  readonly sortOrder?: SortOrderType;
-  readonly sortBy?: ReportGroupSortByType;
-  readonly nextToken?: string;
-  readonly maxResults?: number;
-};
-
-export const ListReportGroupsInput = Schema.Struct({
-  sortOrder: Schema.optionalKey(SortOrderType),
-  sortBy: Schema.optionalKey(ReportGroupSortByType),
-  nextToken: Schema.optionalKey(Schema.String),
-  maxResults: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
-        }),
-      )
-      .check(
-        Schema.isLessThanOrEqualTo(100).annotate({
-          expected: "a value less than or equal to 100",
-        }),
-      ),
-  ),
-});
-
-export type ListReportGroupsOutput = {
-  readonly nextToken?: string;
-  readonly reportGroups?: globalThis.ReadonlyArray<string>;
-};
-
-export const ListReportGroupsOutput = Schema.Struct({
-  nextToken: Schema.optionalKey(Schema.String),
-  reportGroups: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ),
-    )
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(100).annotate({
-          expected: "a value with a length of at most 100",
-        }),
-      ),
-  ),
-});
-
-export type ListReportsInput = {
-  readonly sortOrder?: SortOrderType;
-  readonly nextToken?: string;
-  readonly maxResults?: number;
-  readonly filter?: ReportFilter;
-};
-
-export const ListReportsInput = Schema.Struct({
-  sortOrder: Schema.optionalKey(SortOrderType),
-  nextToken: Schema.optionalKey(Schema.String),
-  maxResults: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
-        }),
-      )
-      .check(
-        Schema.isLessThanOrEqualTo(100).annotate({
-          expected: "a value less than or equal to 100",
-        }),
-      ),
-  ),
-  filter: Schema.optionalKey(ReportFilter),
-});
-
-export type ListReportsOutput = {
-  readonly nextToken?: string;
-  readonly reports?: globalThis.ReadonlyArray<string>;
-};
-
-export const ListReportsOutput = Schema.Struct({
-  nextToken: Schema.optionalKey(Schema.String),
-  reports: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ),
-    )
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(100).annotate({
-          expected: "a value with a length of at most 100",
-        }),
-      ),
-  ),
-});
-
-export type ListReportsForReportGroupInput = {
-  readonly reportGroupArn: string;
-  readonly nextToken?: string;
-  readonly sortOrder?: SortOrderType;
-  readonly maxResults?: number;
-  readonly filter?: ReportFilter;
-};
-
-export const ListReportsForReportGroupInput = Schema.Struct({
-  reportGroupArn: Schema.String,
-  nextToken: Schema.optionalKey(Schema.String),
-  sortOrder: Schema.optionalKey(SortOrderType),
-  maxResults: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
-        }),
-      )
-      .check(
-        Schema.isLessThanOrEqualTo(100).annotate({
-          expected: "a value less than or equal to 100",
-        }),
-      ),
-  ),
-  filter: Schema.optionalKey(ReportFilter),
-});
-
-export type ListReportsForReportGroupOutput = {
-  readonly nextToken?: string;
-  readonly reports?: globalThis.ReadonlyArray<string>;
-};
-
-export const ListReportsForReportGroupOutput = Schema.Struct({
-  nextToken: Schema.optionalKey(Schema.String),
-  reports: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ),
-    )
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(100).annotate({
-          expected: "a value with a length of at most 100",
-        }),
-      ),
-  ),
-});
-
-export type ListSandboxesInput = {
-  readonly maxResults?: number;
-  readonly sortOrder?: SortOrderType;
-  readonly nextToken?: string;
-};
-
-export const ListSandboxesInput = Schema.Struct({
-  maxResults: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
-        }),
-      )
-      .check(
-        Schema.isLessThanOrEqualTo(100).annotate({
-          expected: "a value less than or equal to 100",
-        }),
-      ),
-  ),
-  sortOrder: Schema.optionalKey(SortOrderType),
-  nextToken: Schema.optionalKey(Schema.String),
-});
-
-export type ListSandboxesOutput = {
-  readonly ids?: globalThis.ReadonlyArray<string>;
-  readonly nextToken?: string;
-};
-
-export const ListSandboxesOutput = Schema.Struct({
-  ids: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ),
-    ),
-  ),
-  nextToken: Schema.optionalKey(Schema.String),
-});
-
-export type ListSandboxesForProjectInput = {
-  readonly projectName: string;
-  readonly maxResults?: number;
-  readonly sortOrder?: SortOrderType;
-  readonly nextToken?: string;
-};
-
-export const ListSandboxesForProjectInput = Schema.Struct({
-  projectName: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ),
-  maxResults: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
-        }),
-      )
-      .check(
-        Schema.isLessThanOrEqualTo(100).annotate({
-          expected: "a value less than or equal to 100",
-        }),
-      ),
-  ),
-  sortOrder: Schema.optionalKey(SortOrderType),
-  nextToken: Schema.optionalKey(Schema.String.annotate({ format: "password" })),
-});
-
-export type ListSandboxesForProjectOutput = {
-  readonly ids?: globalThis.ReadonlyArray<string>;
-  readonly nextToken?: string;
-};
-
-export const ListSandboxesForProjectOutput = Schema.Struct({
-  ids: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ),
-    ),
-  ),
-  nextToken: Schema.optionalKey(Schema.String),
-});
-
-export type ListSharedProjectsInput = {
-  readonly sortBy?: SharedResourceSortByType;
-  readonly sortOrder?: SortOrderType;
-  readonly maxResults?: number;
-  readonly nextToken?: string;
-};
-
-export const ListSharedProjectsInput = Schema.Struct({
-  sortBy: Schema.optionalKey(SharedResourceSortByType),
-  sortOrder: Schema.optionalKey(SortOrderType),
-  maxResults: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
-        }),
-      )
-      .check(
-        Schema.isLessThanOrEqualTo(100).annotate({
-          expected: "a value less than or equal to 100",
-        }),
-      ),
-  ),
-  nextToken: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  ),
-});
-
-export type ListSharedProjectsOutput = {
-  readonly nextToken?: string;
-  readonly projects?: globalThis.ReadonlyArray<string>;
-};
-
-export const ListSharedProjectsOutput = Schema.Struct({
-  nextToken: Schema.optionalKey(Schema.String),
-  projects: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ),
-    )
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(100).annotate({
-          expected: "a value with a length of at most 100",
-        }),
-      ),
-  ),
-});
-
-export type ListSharedReportGroupsInput = {
-  readonly sortOrder?: SortOrderType;
-  readonly sortBy?: SharedResourceSortByType;
-  readonly nextToken?: string;
-  readonly maxResults?: number;
-};
-
-export const ListSharedReportGroupsInput = Schema.Struct({
-  sortOrder: Schema.optionalKey(SortOrderType),
-  sortBy: Schema.optionalKey(SharedResourceSortByType),
-  nextToken: Schema.optionalKey(Schema.String),
-  maxResults: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
-        }),
-      )
-      .check(
-        Schema.isLessThanOrEqualTo(100).annotate({
-          expected: "a value less than or equal to 100",
-        }),
-      ),
-  ),
-});
-
-export type ListSharedReportGroupsOutput = {
-  readonly nextToken?: string;
-  readonly reportGroups?: globalThis.ReadonlyArray<string>;
-};
-
-export const ListSharedReportGroupsOutput = Schema.Struct({
-  nextToken: Schema.optionalKey(Schema.String),
-  reportGroups: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ),
-    )
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(100).annotate({
-          expected: "a value with a length of at most 100",
-        }),
-      ),
-  ),
-});
-
-export type ListSourceCredentialsInput = { readonly [x: string]: never };
-
-export const ListSourceCredentialsInput = Schema.Record(
-  Schema.String,
-  Schema.Never,
+export const ListBuildsForProjectInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    projectName: NonEmptyString,
+    sortOrder: Schema.optionalKey(SortOrderType),
+    nextToken: Schema.optionalKey(Schema.String),
+  }),
 );
 
-export type ListSourceCredentialsOutput = {
-  readonly sourceCredentialsInfos?: globalThis.ReadonlyArray<SourceCredentialsInfo>;
-};
+export type ListBuildsForProjectInput = typeof ListBuildsForProjectInput.Type;
 
-export const ListSourceCredentialsOutput = Schema.Struct({
-  sourceCredentialsInfos: Schema.optionalKey(
-    Schema.Array(SourceCredentialsInfo),
-  ),
-});
-
-export type PutResourcePolicyInput = {
-  readonly policy: string;
-  readonly resourceArn: string;
-};
-
-export const PutResourcePolicyInput = Schema.Struct({
-  policy: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
+export const ListCommandExecutionsForSandboxInput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      sandboxId: NonEmptyString,
+      maxResults: Schema.optionalKey(
+        Schema.Number.annotate({ format: "int32" }).check(
+          Schema.isInt().annotate({ expected: "an integer" }),
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+          Schema.isLessThanOrEqualTo(100).annotate({
+            expected: "a value less than or equal to 100",
+          }),
+        ),
+      ),
+      sortOrder: Schema.optionalKey(SortOrderType),
+      nextToken: Schema.optionalKey(
+        Schema.String.annotate({ format: "password" }),
+      ),
     }),
-  ),
-  resourceArn: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
+  );
+
+export type ListCommandExecutionsForSandboxInput =
+  typeof ListCommandExecutionsForSandboxInput.Type;
+
+export const ListSandboxesInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    maxResults: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+        Schema.isLessThanOrEqualTo(100).annotate({
+          expected: "a value less than or equal to 100",
+        }),
+      ),
+    ),
+    sortOrder: Schema.optionalKey(SortOrderType),
+    nextToken: Schema.optionalKey(Schema.String),
+  }),
+);
+
+export type ListSandboxesInput = typeof ListSandboxesInput.Type;
+
+export const ListSandboxesForProjectInput = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      projectName: NonEmptyString,
+      maxResults: Schema.optionalKey(
+        Schema.Number.annotate({ format: "int32" }).check(
+          Schema.isInt().annotate({ expected: "an integer" }),
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+          Schema.isLessThanOrEqualTo(100).annotate({
+            expected: "a value less than or equal to 100",
+          }),
+        ),
+      ),
+      sortOrder: Schema.optionalKey(SortOrderType),
+      nextToken: Schema.optionalKey(
+        Schema.String.annotate({ format: "password" }),
+      ),
     }),
-  ),
-});
+);
 
-export type PutResourcePolicyOutput = { readonly resourceArn?: string };
+export type ListSandboxesForProjectInput =
+  typeof ListSandboxesForProjectInput.Type;
 
-export const PutResourcePolicyOutput = Schema.Struct({
-  resourceArn: Schema.optionalKey(
-    Schema.String.check(
+export const DescribeCodeCoveragesInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    reportArn: NonEmptyString,
+    nextToken: Schema.optionalKey(Schema.String),
+    maxResults: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+        Schema.isLessThanOrEqualTo(100).annotate({
+          expected: "a value less than or equal to 100",
+        }),
+      ),
+    ),
+    sortOrder: Schema.optionalKey(SortOrderType),
+    sortBy: Schema.optionalKey(ReportCodeCoverageSortByType),
+    minLineCoveragePercentage: Schema.optionalKey(
+      Schema.Number.annotate({ format: "double" }).check(
+        Schema.isFinite().annotate({ expected: "a finite number" }),
+        Schema.isGreaterThanOrEqualTo(0).annotate({
+          expected: "a value greater than or equal to 0",
+        }),
+        Schema.isLessThanOrEqualTo(100).annotate({
+          expected: "a value less than or equal to 100",
+        }),
+      ),
+    ),
+    maxLineCoveragePercentage: Schema.optionalKey(
+      Schema.Number.annotate({ format: "double" }).check(
+        Schema.isFinite().annotate({ expected: "a finite number" }),
+        Schema.isGreaterThanOrEqualTo(0).annotate({
+          expected: "a value greater than or equal to 0",
+        }),
+        Schema.isLessThanOrEqualTo(100).annotate({
+          expected: "a value less than or equal to 100",
+        }),
+      ),
+    ),
+  }),
+);
+
+export type DescribeCodeCoveragesInput = typeof DescribeCodeCoveragesInput.Type;
+
+export const DescribeTestCasesInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    reportArn: Schema.String,
+    nextToken: Schema.optionalKey(Schema.String),
+    maxResults: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+        Schema.isLessThanOrEqualTo(100).annotate({
+          expected: "a value less than or equal to 100",
+        }),
+      ),
+    ),
+    filter: Schema.optionalKey(TestCaseFilter),
+  }),
+);
+
+export type DescribeTestCasesInput = typeof DescribeTestCasesInput.Type;
+
+export const GetReportGroupTrendInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    reportGroupArn: NonEmptyString,
+    numOfReports: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+        Schema.isLessThanOrEqualTo(100).annotate({
+          expected: "a value less than or equal to 100",
+        }),
+      ),
+    ),
+    trendField: ReportGroupTrendFieldType,
+  }),
+);
+
+export type GetReportGroupTrendInput = typeof GetReportGroupTrendInput.Type;
+
+export const ImportSourceCredentialsInput = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      username: Schema.optionalKey(NonEmptyString),
+      token: SensitiveNonEmptyString,
+      serverType: ServerType,
+      authType: AuthType,
+      shouldOverwrite: Schema.optionalKey(Schema.Boolean),
+    }),
+);
+
+export type ImportSourceCredentialsInput =
+  typeof ImportSourceCredentialsInput.Type;
+
+export const SourceCredentialsInfo = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    arn: Schema.optionalKey(NonEmptyString),
+    serverType: Schema.optionalKey(ServerType),
+    authType: Schema.optionalKey(AuthType),
+    resource: Schema.optionalKey(Schema.String),
+  }).annotate({ identifier: "SourceCredentialsInfo" }),
+);
+
+export type SourceCredentialsInfo = typeof SourceCredentialsInfo.Type;
+
+export const ListFleetsInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    nextToken: Schema.optionalKey(
+      Schema.String.annotate({ format: "password" }),
+    ),
+    maxResults: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+        Schema.isLessThanOrEqualTo(100).annotate({
+          expected: "a value less than or equal to 100",
+        }),
+      ),
+    ),
+    sortOrder: Schema.optionalKey(SortOrderType),
+    sortBy: Schema.optionalKey(FleetSortByType),
+  }),
+);
+
+export type ListFleetsInput = typeof ListFleetsInput.Type;
+
+export const ListProjectsInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    sortBy: Schema.optionalKey(ProjectSortByType),
+    sortOrder: Schema.optionalKey(SortOrderType),
+    nextToken: Schema.optionalKey(NonEmptyString),
+  }),
+);
+
+export type ListProjectsInput = typeof ListProjectsInput.Type;
+
+export const ListReportGroupsInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    sortOrder: Schema.optionalKey(SortOrderType),
+    sortBy: Schema.optionalKey(ReportGroupSortByType),
+    nextToken: Schema.optionalKey(Schema.String),
+    maxResults: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+        Schema.isLessThanOrEqualTo(100).annotate({
+          expected: "a value less than or equal to 100",
+        }),
+      ),
+    ),
+  }),
+);
+
+export type ListReportGroupsInput = typeof ListReportGroupsInput.Type;
+
+export const ListSharedProjectsInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    sortBy: Schema.optionalKey(SharedResourceSortByType),
+    sortOrder: Schema.optionalKey(SortOrderType),
+    maxResults: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+        Schema.isLessThanOrEqualTo(100).annotate({
+          expected: "a value less than or equal to 100",
+        }),
+      ),
+    ),
+    nextToken: Schema.optionalKey(NonEmptyString),
+  }),
+);
+
+export type ListSharedProjectsInput = typeof ListSharedProjectsInput.Type;
+
+export const ListSharedReportGroupsInput = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      sortOrder: Schema.optionalKey(SortOrderType),
+      sortBy: Schema.optionalKey(SharedResourceSortByType),
+      nextToken: Schema.optionalKey(Schema.String),
+      maxResults: Schema.optionalKey(
+        Schema.Number.annotate({ format: "int32" }).check(
+          Schema.isInt().annotate({ expected: "an integer" }),
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+          Schema.isLessThanOrEqualTo(100).annotate({
+            expected: "a value less than or equal to 100",
+          }),
+        ),
+      ),
+    }),
+);
+
+export type ListSharedReportGroupsInput =
+  typeof ListSharedReportGroupsInput.Type;
+
+export const RetryBuildBatchInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    id: Schema.optionalKey(NonEmptyString),
+    idempotencyToken: Schema.optionalKey(Schema.String),
+    retryType: Schema.optionalKey(RetryBuildBatchType),
+  }),
+);
+
+export type RetryBuildBatchInput = typeof RetryBuildBatchInput.Type;
+
+export const StartCommandExecutionInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    sandboxId: NonEmptyString,
+    command: SensitiveNonEmptyString,
+    type: Schema.optionalKey(CommandType),
+  }),
+);
+
+export type StartCommandExecutionInput = typeof StartCommandExecutionInput.Type;
+
+export const StartSandboxConnectionOutput = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      ssmSession: Schema.optionalKey(SSMSession),
+    }),
+);
+
+export type StartSandboxConnectionOutput =
+  typeof StartSandboxConnectionOutput.Type;
+
+export const UpdateProjectVisibilityInput = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      projectArn: NonEmptyString,
+      projectVisibility: ProjectVisibilityType,
+      resourceAccessRole: Schema.optionalKey(NonEmptyString),
+    }),
+);
+
+export type UpdateProjectVisibilityInput =
+  typeof UpdateProjectVisibilityInput.Type;
+
+export const UpdateProjectVisibilityOutput = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      projectArn: Schema.optionalKey(NonEmptyString),
+      publicProjectAlias: Schema.optionalKey(NonEmptyString),
+      projectVisibility: Schema.optionalKey(ProjectVisibilityType),
+    }),
+);
+
+export type UpdateProjectVisibilityOutput =
+  typeof UpdateProjectVisibilityOutput.Type;
+
+export const BuildBatchFilter = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    status: Schema.optionalKey(StatusType),
+  }).annotate({ identifier: "BuildBatchFilter" }),
+);
+
+export type BuildBatchFilter = typeof BuildBatchFilter.Type;
+
+export const ReportFilter = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    status: Schema.optionalKey(ReportStatusType),
+  }).annotate({ identifier: "ReportFilter" }),
+);
+
+export type ReportFilter = typeof ReportFilter.Type;
+
+export const ComputeConfiguration = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    vCpu: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int64" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+      ),
+    ),
+    memory: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int64" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+      ),
+    ),
+    disk: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int64" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+      ),
+    ),
+    machineType: Schema.optionalKey(MachineType),
+    instanceType: Schema.optionalKey(NonEmptyString),
+  }).annotate({ identifier: "ComputeConfiguration" }),
+);
+
+export type ComputeConfiguration = typeof ComputeConfiguration.Type;
+
+export const Tag = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    key: Schema.optionalKey(KeyInput),
+    value: Schema.optionalKey(ValueInput),
+  }).annotate({ identifier: "Tag" }),
+);
+
+export type Tag = typeof Tag.Type;
+
+export const ResolvedArtifact = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    type: Schema.optionalKey(ArtifactsType),
+    location: Schema.optionalKey(Schema.String),
+    identifier: Schema.optionalKey(Schema.String),
+  }).annotate({ identifier: "ResolvedArtifact" }),
+);
+
+export type ResolvedArtifact = typeof ResolvedArtifact.Type;
+
+export const ProjectArtifacts = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    type: ArtifactsType,
+    location: Schema.optionalKey(Schema.String),
+    path: Schema.optionalKey(Schema.String),
+    namespaceType: Schema.optionalKey(ArtifactNamespace),
+    name: Schema.optionalKey(Schema.String),
+    packaging: Schema.optionalKey(ArtifactPackaging),
+    overrideArtifactName: Schema.optionalKey(Schema.Boolean),
+    encryptionDisabled: Schema.optionalKey(Schema.Boolean),
+    artifactIdentifier: Schema.optionalKey(Schema.String),
+    bucketOwnerAccess: Schema.optionalKey(BucketOwnerAccess),
+  }).annotate({ identifier: "ProjectArtifacts" }),
+);
+
+export type ProjectArtifacts = typeof ProjectArtifacts.Type;
+
+export const BuildArtifacts = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    location: Schema.optionalKey(Schema.String),
+    sha256sum: Schema.optionalKey(Schema.String),
+    md5sum: Schema.optionalKey(Schema.String),
+    overrideArtifactName: Schema.optionalKey(Schema.Boolean),
+    encryptionDisabled: Schema.optionalKey(Schema.Boolean),
+    artifactIdentifier: Schema.optionalKey(Schema.String),
+    bucketOwnerAccess: Schema.optionalKey(BucketOwnerAccess),
+  }).annotate({ identifier: "BuildArtifacts" }),
+);
+
+export type BuildArtifacts = typeof BuildArtifacts.Type;
+
+export const ProjectCache = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    type: CacheType,
+    location: Schema.optionalKey(Schema.String),
+    modes: Schema.optionalKey(Schema.Array(CacheMode)),
+    cacheNamespace: Schema.optionalKey(Schema.String),
+  }).annotate({ identifier: "ProjectCache" }),
+);
+
+export type ProjectCache = typeof ProjectCache.Type;
+
+export const ProjectFileSystemLocation = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    type: Schema.optionalKey(FileSystemType),
+    location: Schema.optionalKey(Schema.String),
+    mountPoint: Schema.optionalKey(Schema.String),
+    identifier: Schema.optionalKey(Schema.String),
+    mountOptions: Schema.optionalKey(Schema.String),
+  }).annotate({ identifier: "ProjectFileSystemLocation" }),
+);
+
+export type ProjectFileSystemLocation = typeof ProjectFileSystemLocation.Type;
+
+export const WebhookFilter = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    type: WebhookFilterType,
+    pattern: Schema.String,
+    excludeMatchedPattern: Schema.optionalKey(Schema.Boolean),
+  }).annotate({ identifier: "WebhookFilter" }),
+);
+
+export type WebhookFilter = typeof WebhookFilter.Type;
+
+export const ScopeConfiguration = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    name: Schema.String,
+    domain: Schema.optionalKey(Schema.String),
+    scope: WebhookScopeType,
+  }).annotate({ identifier: "ScopeConfiguration" }),
+);
+
+export type ScopeConfiguration = typeof ScopeConfiguration.Type;
+
+export const PullRequestBuildPolicy = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    requiresCommentApproval: PullRequestBuildCommentApproval,
+    approverRoles: Schema.optionalKey(
+      Schema.Array(PullRequestBuildApproverRole),
+    ),
+  }).annotate({ identifier: "PullRequestBuildPolicy" }),
+);
+
+export type PullRequestBuildPolicy = typeof PullRequestBuildPolicy.Type;
+
+export const EnvironmentVariable = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    name: NonEmptyString,
+    value: Schema.String,
+    type: Schema.optionalKey(EnvironmentVariableType),
+  }).annotate({ identifier: "EnvironmentVariable" }),
+);
+
+export type EnvironmentVariable = typeof EnvironmentVariable.Type;
+
+export const SourceAuth = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    type: SourceAuthType,
+    resource: Schema.optionalKey(Schema.String),
+  }).annotate({ identifier: "SourceAuth" }),
+);
+
+export type SourceAuth = typeof SourceAuth.Type;
+
+export const RegistryCredential = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    credential: NonEmptyString,
+    credentialProvider: CredentialProviderType,
+  }).annotate({ identifier: "RegistryCredential" }),
+);
+
+export type RegistryCredential = typeof RegistryCredential.Type;
+
+export const BuildBatchPhase = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    phaseType: Schema.optionalKey(BuildBatchPhaseType),
+    phaseStatus: Schema.optionalKey(StatusType),
+    startTime: Schema.optionalKey(
+      Schema.Number.annotate({ format: "double" }).check(
+        Schema.isFinite().annotate({ expected: "a finite number" }),
+      ),
+    ),
+    endTime: Schema.optionalKey(
+      Schema.Number.annotate({ format: "double" }).check(
+        Schema.isFinite().annotate({ expected: "a finite number" }),
+      ),
+    ),
+    durationInSeconds: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int64" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+      ),
+    ),
+    contexts: Schema.optionalKey(Schema.Array(PhaseContext)),
+  }).annotate({ identifier: "BuildBatchPhase" }),
+);
+
+export type BuildBatchPhase = typeof BuildBatchPhase.Type;
+
+export const SandboxSessionPhase = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    phaseType: Schema.optionalKey(Schema.String),
+    phaseStatus: Schema.optionalKey(StatusType),
+    startTime: Schema.optionalKey(
+      Schema.Number.annotate({ format: "double" }).check(
+        Schema.isFinite().annotate({ expected: "a finite number" }),
+      ),
+    ),
+    endTime: Schema.optionalKey(
+      Schema.Number.annotate({ format: "double" }).check(
+        Schema.isFinite().annotate({ expected: "a finite number" }),
+      ),
+    ),
+    durationInSeconds: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int64" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+      ),
+    ),
+    contexts: Schema.optionalKey(Schema.Array(PhaseContext)),
+  }).annotate({ identifier: "SandboxSessionPhase" }),
+);
+
+export type SandboxSessionPhase = typeof SandboxSessionPhase.Type;
+
+export const BuildPhase = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    phaseType: Schema.optionalKey(BuildPhaseType),
+    phaseStatus: Schema.optionalKey(StatusType),
+    startTime: Schema.optionalKey(
+      Schema.Number.annotate({ format: "double" }).check(
+        Schema.isFinite().annotate({ expected: "a finite number" }),
+      ),
+    ),
+    endTime: Schema.optionalKey(
+      Schema.Number.annotate({ format: "double" }).check(
+        Schema.isFinite().annotate({ expected: "a finite number" }),
+      ),
+    ),
+    durationInSeconds: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int64" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+      ),
+    ),
+    contexts: Schema.optionalKey(Schema.Array(PhaseContext)),
+  }).annotate({ identifier: "BuildPhase" }),
+);
+
+export type BuildPhase = typeof BuildPhase.Type;
+
+export const FleetStatus = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    statusCode: Schema.optionalKey(FleetStatusCode),
+    context: Schema.optionalKey(FleetContextCode),
+    message: Schema.optionalKey(Schema.String),
+  }).annotate({ identifier: "FleetStatus" }),
+);
+
+export type FleetStatus = typeof FleetStatus.Type;
+
+export const TestReportSummary = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    total: Schema.Number.annotate({ format: "int32" }).check(
+      Schema.isInt().annotate({ expected: "an integer" }),
+    ),
+    statusCounts: ReportStatusCounts,
+    durationInNanoSeconds: Schema.Number.annotate({ format: "int64" }).check(
+      Schema.isInt().annotate({ expected: "an integer" }),
+    ),
+  }).annotate({ identifier: "TestReportSummary" }),
+);
+
+export type TestReportSummary = typeof TestReportSummary.Type;
+
+export const TargetTrackingScalingConfiguration =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      metricType: Schema.optionalKey(FleetScalingMetricType),
+      targetValue: Schema.optionalKey(
+        Schema.Number.annotate({ format: "double" }).check(
+          Schema.isFinite().annotate({ expected: "a finite number" }),
+        ),
+      ),
+    }).annotate({ identifier: "TargetTrackingScalingConfiguration" }),
+  );
+
+export type TargetTrackingScalingConfiguration =
+  typeof TargetTrackingScalingConfiguration.Type;
+
+export const FleetProxyRule = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    type: FleetProxyRuleType,
+    effect: FleetProxyRuleEffectType,
+    entities: Schema.Array(Schema.String).check(
       Schema.isMinLength(1).annotate({
         expected: "a value with a length of at least 1",
       }),
-    ),
-  ),
-});
-
-export type RetryBuildInput = {
-  readonly id?: string;
-  readonly idempotencyToken?: string;
-};
-
-export const RetryBuildInput = Schema.Struct({
-  id: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
+      Schema.isMaxLength(100).annotate({
+        expected: "a value with a length of at most 100",
       }),
     ),
-  ),
-  idempotencyToken: Schema.optionalKey(Schema.String),
-});
+  }).annotate({ identifier: "FleetProxyRule" }),
+);
 
-export type RetryBuildOutput = { readonly build?: Build };
+export type FleetProxyRule = typeof FleetProxyRule.Type;
 
-export const RetryBuildOutput = Schema.Struct({
-  build: Schema.optionalKey(Build),
-});
-
-export type RetryBuildBatchInput = {
-  readonly id?: string;
-  readonly idempotencyToken?: string;
-  readonly retryType?: RetryBuildBatchType;
-};
-
-export const RetryBuildBatchInput = Schema.Struct({
-  id: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
+export const DockerServer = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    computeType: ComputeType,
+    securityGroupIds: Schema.optionalKey(
+      Schema.Array(NonEmptyString).check(
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
+        }),
+        Schema.isMaxLength(5).annotate({
+          expected: "a value with a length of at most 5",
+        }),
+      ),
     ),
-  ),
-  idempotencyToken: Schema.optionalKey(Schema.String),
-  retryType: Schema.optionalKey(RetryBuildBatchType),
-});
+    status: Schema.optionalKey(DockerServerStatus),
+  }).annotate({ identifier: "DockerServer" }),
+);
 
-export type RetryBuildBatchOutput = { readonly buildBatch?: BuildBatch };
+export type DockerServer = typeof DockerServer.Type;
 
-export const RetryBuildBatchOutput = Schema.Struct({
-  buildBatch: Schema.optionalKey(BuildBatch),
-});
+export const CloudWatchLogsConfig = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    status: LogsConfigStatusType,
+    groupName: Schema.optionalKey(Schema.String),
+    streamName: Schema.optionalKey(Schema.String),
+  }).annotate({ identifier: "CloudWatchLogsConfig" }),
+);
 
-export type StartBuildInput = {
-  readonly projectName: string;
-  readonly secondarySourcesOverride?: globalThis.ReadonlyArray<ProjectSource>;
-  readonly secondarySourcesVersionOverride?: globalThis.ReadonlyArray<ProjectSourceVersion>;
-  readonly sourceVersion?: string;
-  readonly artifactsOverride?: ProjectArtifacts;
-  readonly secondaryArtifactsOverride?: globalThis.ReadonlyArray<ProjectArtifacts>;
-  readonly environmentVariablesOverride?: globalThis.ReadonlyArray<EnvironmentVariable>;
-  readonly sourceTypeOverride?: SourceType;
-  readonly sourceLocationOverride?: string;
-  readonly sourceAuthOverride?: SourceAuth;
-  readonly gitCloneDepthOverride?: number;
-  readonly gitSubmodulesConfigOverride?: GitSubmodulesConfig;
-  readonly buildspecOverride?: string;
-  readonly insecureSslOverride?: boolean;
-  readonly reportBuildStatusOverride?: boolean;
-  readonly buildStatusConfigOverride?: BuildStatusConfig;
-  readonly environmentTypeOverride?: EnvironmentType;
-  readonly imageOverride?: string;
-  readonly computeTypeOverride?: ComputeType;
-  readonly certificateOverride?: string;
-  readonly cacheOverride?: ProjectCache;
-  readonly serviceRoleOverride?: string;
-  readonly privilegedModeOverride?: boolean;
-  readonly timeoutInMinutesOverride?: number;
-  readonly queuedTimeoutInMinutesOverride?: number;
-  readonly encryptionKeyOverride?: string;
-  readonly idempotencyToken?: string;
-  readonly logsConfigOverride?: LogsConfig;
-  readonly registryCredentialOverride?: RegistryCredential;
-  readonly imagePullCredentialsTypeOverride?: ImagePullCredentialsType;
-  readonly debugSessionEnabled?: boolean;
-  readonly fleetOverride?: ProjectFleet;
-  readonly autoRetryLimitOverride?: number;
-  readonly hostKernelOverride?: HostKernel;
-};
+export type CloudWatchLogsConfig = typeof CloudWatchLogsConfig.Type;
 
-export const StartBuildInput = Schema.Struct({
-  projectName: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
+export const S3LogsConfig = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    status: LogsConfigStatusType,
+    location: Schema.optionalKey(Schema.String),
+    encryptionDisabled: Schema.optionalKey(Schema.Boolean),
+    bucketOwnerAccess: Schema.optionalKey(BucketOwnerAccess),
+  }).annotate({ identifier: "S3LogsConfig" }),
+);
+
+export type S3LogsConfig = typeof S3LogsConfig.Type;
+
+export const S3ReportExportConfig = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    bucket: Schema.optionalKey(NonEmptyString),
+    bucketOwner: Schema.optionalKey(Schema.String),
+    path: Schema.optionalKey(Schema.String),
+    packaging: Schema.optionalKey(ReportPackagingType),
+    encryptionKey: Schema.optionalKey(NonEmptyString),
+    encryptionDisabled: Schema.optionalKey(Schema.Boolean),
+  }).annotate({ identifier: "S3ReportExportConfig" }),
+);
+
+export type S3ReportExportConfig = typeof S3ReportExportConfig.Type;
+
+export const EnvironmentLanguage = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    language: Schema.optionalKey(LanguageType),
+    images: Schema.optionalKey(Schema.Array(EnvironmentImage)),
+  }).annotate({ identifier: "EnvironmentLanguage" }),
+);
+
+export type EnvironmentLanguage = typeof EnvironmentLanguage.Type;
+
+export const BatchDeleteBuildsOutput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    buildsDeleted: Schema.optionalKey(
+      Schema.Array(NonEmptyString).check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+        Schema.isMaxLength(100).annotate({
+          expected: "a value with a length of at most 100",
+        }),
+      ),
+    ),
+    buildsNotDeleted: Schema.optionalKey(Schema.Array(BuildNotDeleted)),
+  }),
+);
+
+export type BatchDeleteBuildsOutput = typeof BatchDeleteBuildsOutput.Type;
+
+export const DeleteBuildBatchOutput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    statusCode: Schema.optionalKey(Schema.String),
+    buildsDeleted: Schema.optionalKey(
+      Schema.Array(NonEmptyString).check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+        Schema.isMaxLength(100).annotate({
+          expected: "a value with a length of at most 100",
+        }),
+      ),
+    ),
+    buildsNotDeleted: Schema.optionalKey(Schema.Array(BuildNotDeleted)),
+  }),
+);
+
+export type DeleteBuildBatchOutput = typeof DeleteBuildBatchOutput.Type;
+
+export const DescribeCodeCoveragesOutput = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      nextToken: Schema.optionalKey(Schema.String),
+      codeCoverages: Schema.optionalKey(Schema.Array(CodeCoverage)),
     }),
-  ),
-  secondarySourcesOverride: Schema.optionalKey(
-    Schema.Array(ProjectSource)
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
+);
+
+export type DescribeCodeCoveragesOutput =
+  typeof DescribeCodeCoveragesOutput.Type;
+
+export const DescribeTestCasesOutput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    nextToken: Schema.optionalKey(Schema.String),
+    testCases: Schema.optionalKey(Schema.Array(TestCase)),
+  }),
+);
+
+export type DescribeTestCasesOutput = typeof DescribeTestCasesOutput.Type;
+
+export const GetReportGroupTrendOutput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    stats: Schema.optionalKey(ReportGroupTrendStats),
+    rawData: Schema.optionalKey(Schema.Array(ReportWithRawData)),
+  }),
+);
+
+export type GetReportGroupTrendOutput = typeof GetReportGroupTrendOutput.Type;
+
+export const ProjectBuildBatchConfig = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    serviceRole: Schema.optionalKey(NonEmptyString),
+    combineArtifacts: Schema.optionalKey(Schema.Boolean),
+    restrictions: Schema.optionalKey(BatchRestrictions),
+    timeoutInMins: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+      ),
+    ),
+    batchReportMode: Schema.optionalKey(BatchReportModeType),
+  }).annotate({ identifier: "ProjectBuildBatchConfig" }),
+);
+
+export type ProjectBuildBatchConfig = typeof ProjectBuildBatchConfig.Type;
+
+export const ListSourceCredentialsOutput = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      sourceCredentialsInfos: Schema.optionalKey(
+        Schema.Array(SourceCredentialsInfo),
+      ),
+    }),
+);
+
+export type ListSourceCredentialsOutput =
+  typeof ListSourceCredentialsOutput.Type;
+
+export const ListBuildBatchesInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    filter: Schema.optionalKey(BuildBatchFilter),
+    maxResults: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
         }),
-      )
-      .check(
-        Schema.isMaxLength(12).annotate({
-          expected: "a value with a length of at most 12",
+        Schema.isLessThanOrEqualTo(100).annotate({
+          expected: "a value less than or equal to 100",
         }),
       ),
-  ),
-  secondarySourcesVersionOverride: Schema.optionalKey(
-    Schema.Array(ProjectSourceVersion)
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
+    ),
+    sortOrder: Schema.optionalKey(SortOrderType),
+    nextToken: Schema.optionalKey(Schema.String),
+  }),
+);
+
+export type ListBuildBatchesInput = typeof ListBuildBatchesInput.Type;
+
+export const ListBuildBatchesForProjectInput = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      projectName: Schema.optionalKey(NonEmptyString),
+      filter: Schema.optionalKey(BuildBatchFilter),
+      maxResults: Schema.optionalKey(
+        Schema.Number.annotate({ format: "int32" }).check(
+          Schema.isInt().annotate({ expected: "an integer" }),
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+          Schema.isLessThanOrEqualTo(100).annotate({
+            expected: "a value less than or equal to 100",
+          }),
+        ),
+      ),
+      sortOrder: Schema.optionalKey(SortOrderType),
+      nextToken: Schema.optionalKey(Schema.String),
+    }),
+);
+
+export type ListBuildBatchesForProjectInput =
+  typeof ListBuildBatchesForProjectInput.Type;
+
+export const ListReportsInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    sortOrder: Schema.optionalKey(SortOrderType),
+    nextToken: Schema.optionalKey(Schema.String),
+    maxResults: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
         }),
-      )
-      .check(
-        Schema.isMaxLength(12).annotate({
-          expected: "a value with a length of at most 12",
+        Schema.isLessThanOrEqualTo(100).annotate({
+          expected: "a value less than or equal to 100",
         }),
       ),
-  ),
-  sourceVersion: Schema.optionalKey(Schema.String),
-  artifactsOverride: Schema.optionalKey(ProjectArtifacts),
-  secondaryArtifactsOverride: Schema.optionalKey(
-    Schema.Array(ProjectArtifacts)
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(12).annotate({
-          expected: "a value with a length of at most 12",
-        }),
+    ),
+    filter: Schema.optionalKey(ReportFilter),
+  }),
+);
+
+export type ListReportsInput = typeof ListReportsInput.Type;
+
+export const ListReportsForReportGroupInput = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      reportGroupArn: Schema.String,
+      nextToken: Schema.optionalKey(Schema.String),
+      sortOrder: Schema.optionalKey(SortOrderType),
+      maxResults: Schema.optionalKey(
+        Schema.Number.annotate({ format: "int32" }).check(
+          Schema.isInt().annotate({ expected: "an integer" }),
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+          Schema.isLessThanOrEqualTo(100).annotate({
+            expected: "a value less than or equal to 100",
+          }),
+        ),
       ),
-  ),
-  environmentVariablesOverride: Schema.optionalKey(
-    Schema.Array(EnvironmentVariable),
-  ),
-  sourceTypeOverride: Schema.optionalKey(SourceType),
-  sourceLocationOverride: Schema.optionalKey(Schema.String),
-  sourceAuthOverride: Schema.optionalKey(SourceAuth),
-  gitCloneDepthOverride: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
+      filter: Schema.optionalKey(ReportFilter),
+    }),
+);
+
+export type ListReportsForReportGroupInput =
+  typeof ListReportsForReportGroupInput.Type;
+
+export const BuildSummary = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    arn: Schema.optionalKey(Schema.String),
+    requestedOn: Schema.optionalKey(
+      Schema.Number.annotate({ format: "double" }).check(
+        Schema.isFinite().annotate({ expected: "a finite number" }),
+      ),
+    ),
+    buildStatus: Schema.optionalKey(StatusType),
+    primaryArtifact: Schema.optionalKey(ResolvedArtifact),
+    secondaryArtifacts: Schema.optionalKey(Schema.Array(ResolvedArtifact)),
+  }).annotate({ identifier: "BuildSummary" }),
+);
+
+export type BuildSummary = typeof BuildSummary.Type;
+
+export const CreateWebhookInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    projectName: ProjectName,
+    branchFilter: Schema.optionalKey(Schema.String),
+    filterGroups: Schema.optionalKey(Schema.Array(Schema.Array(WebhookFilter))),
+    buildType: Schema.optionalKey(WebhookBuildType),
+    manualCreation: Schema.optionalKey(Schema.Boolean),
+    scopeConfiguration: Schema.optionalKey(ScopeConfiguration),
+    pullRequestBuildPolicy: Schema.optionalKey(PullRequestBuildPolicy),
+  }),
+);
+
+export type CreateWebhookInput = typeof CreateWebhookInput.Type;
+
+export const UpdateWebhookInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    projectName: ProjectName,
+    branchFilter: Schema.optionalKey(Schema.String),
+    rotateSecret: Schema.optionalKey(
+      Schema.Boolean.annotate({ default: false }),
+    ),
+    filterGroups: Schema.optionalKey(Schema.Array(Schema.Array(WebhookFilter))),
+    buildType: Schema.optionalKey(WebhookBuildType),
+    pullRequestBuildPolicy: Schema.optionalKey(PullRequestBuildPolicy),
+  }),
+);
+
+export type UpdateWebhookInput = typeof UpdateWebhookInput.Type;
+
+export const Webhook = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    url: Schema.optionalKey(NonEmptyString),
+    payloadUrl: Schema.optionalKey(NonEmptyString),
+    secret: Schema.optionalKey(NonEmptyString),
+    branchFilter: Schema.optionalKey(Schema.String),
+    filterGroups: Schema.optionalKey(Schema.Array(Schema.Array(WebhookFilter))),
+    buildType: Schema.optionalKey(WebhookBuildType),
+    manualCreation: Schema.optionalKey(Schema.Boolean),
+    lastModifiedSecret: Schema.optionalKey(
+      Schema.Number.annotate({ format: "double" }).check(
+        Schema.isFinite().annotate({ expected: "a finite number" }),
+      ),
+    ),
+    scopeConfiguration: Schema.optionalKey(ScopeConfiguration),
+    status: Schema.optionalKey(WebhookStatus),
+    statusMessage: Schema.optionalKey(Schema.String),
+    pullRequestBuildPolicy: Schema.optionalKey(PullRequestBuildPolicy),
+  }).annotate({ identifier: "Webhook" }),
+);
+
+export type Webhook = typeof Webhook.Type;
+
+export const ProjectSource = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    type: SourceType,
+    location: Schema.optionalKey(Schema.String),
+    gitCloneDepth: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
         Schema.isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
       ),
-  ),
-  gitSubmodulesConfigOverride: Schema.optionalKey(GitSubmodulesConfig),
-  buildspecOverride: Schema.optionalKey(Schema.String),
-  insecureSslOverride: Schema.optionalKey(Schema.Boolean),
-  reportBuildStatusOverride: Schema.optionalKey(Schema.Boolean),
-  buildStatusConfigOverride: Schema.optionalKey(BuildStatusConfig),
-  environmentTypeOverride: Schema.optionalKey(EnvironmentType),
-  imageOverride: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
     ),
-  ),
-  computeTypeOverride: Schema.optionalKey(ComputeType),
-  certificateOverride: Schema.optionalKey(Schema.String),
-  cacheOverride: Schema.optionalKey(ProjectCache),
-  serviceRoleOverride: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
+    gitSubmodulesConfig: Schema.optionalKey(GitSubmodulesConfig),
+    buildspec: Schema.optionalKey(Schema.String),
+    auth: Schema.optionalKey(SourceAuth),
+    reportBuildStatus: Schema.optionalKey(Schema.Boolean),
+    buildStatusConfig: Schema.optionalKey(BuildStatusConfig),
+    insecureSsl: Schema.optionalKey(Schema.Boolean),
+    sourceIdentifier: Schema.optionalKey(Schema.String),
+  }).annotate({ identifier: "ProjectSource" }),
+);
+
+export type ProjectSource = typeof ProjectSource.Type;
+
+export const ScalingConfigurationInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    scalingType: Schema.optionalKey(FleetScalingType),
+    targetTrackingScalingConfigs: Schema.optionalKey(
+      Schema.Array(TargetTrackingScalingConfiguration),
     ),
-  ),
-  privilegedModeOverride: Schema.optionalKey(Schema.Boolean),
-  timeoutInMinutesOverride: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
+    maxCapacity: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+      ),
+    ),
+  }).annotate({ identifier: "ScalingConfigurationInput" }),
+);
+
+export type ScalingConfigurationInput = typeof ScalingConfigurationInput.Type;
+
+export const ScalingConfigurationOutput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    scalingType: Schema.optionalKey(FleetScalingType),
+    targetTrackingScalingConfigs: Schema.optionalKey(
+      Schema.Array(TargetTrackingScalingConfiguration),
+    ),
+    maxCapacity: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+      ),
+    ),
+    desiredCapacity: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+      ),
+    ),
+  }).annotate({ identifier: "ScalingConfigurationOutput" }),
+);
+
+export type ScalingConfigurationOutput = typeof ScalingConfigurationOutput.Type;
+
+export const ProxyConfiguration = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    defaultBehavior: Schema.optionalKey(FleetProxyRuleBehavior),
+    orderedProxyRules: Schema.optionalKey(
+      Schema.Array(FleetProxyRule).check(
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
+        }),
+        Schema.isMaxLength(100).annotate({
+          expected: "a value with a length of at most 100",
+        }),
+      ),
+    ),
+  }).annotate({ identifier: "ProxyConfiguration" }),
+);
+
+export type ProxyConfiguration = typeof ProxyConfiguration.Type;
+
+export const ProjectEnvironment = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    type: EnvironmentType,
+    image: NonEmptyString,
+    computeType: ComputeType,
+    computeConfiguration: Schema.optionalKey(ComputeConfiguration),
+    fleet: Schema.optionalKey(ProjectFleet),
+    environmentVariables: Schema.optionalKey(Schema.Array(EnvironmentVariable)),
+    privilegedMode: Schema.optionalKey(Schema.Boolean),
+    certificate: Schema.optionalKey(Schema.String),
+    registryCredential: Schema.optionalKey(RegistryCredential),
+    imagePullCredentialsType: Schema.optionalKey(ImagePullCredentialsType),
+    dockerServer: Schema.optionalKey(DockerServer),
+    hostKernel: Schema.optionalKey(HostKernel),
+  }).annotate({ identifier: "ProjectEnvironment" }),
+);
+
+export type ProjectEnvironment = typeof ProjectEnvironment.Type;
+
+export const LogsConfig = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    cloudWatchLogs: Schema.optionalKey(CloudWatchLogsConfig),
+    s3Logs: Schema.optionalKey(S3LogsConfig),
+  }).annotate({ identifier: "LogsConfig" }),
+);
+
+export type LogsConfig = typeof LogsConfig.Type;
+
+export const LogsLocation = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    groupName: Schema.optionalKey(Schema.String),
+    streamName: Schema.optionalKey(Schema.String),
+    deepLink: Schema.optionalKey(Schema.String),
+    s3DeepLink: Schema.optionalKey(Schema.String),
+    cloudWatchLogsArn: Schema.optionalKey(Schema.String),
+    s3LogsArn: Schema.optionalKey(Schema.String),
+    cloudWatchLogs: Schema.optionalKey(CloudWatchLogsConfig),
+    s3Logs: Schema.optionalKey(S3LogsConfig),
+  }).annotate({ identifier: "LogsLocation" }),
+);
+
+export type LogsLocation = typeof LogsLocation.Type;
+
+export const ReportExportConfig = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    exportConfigType: Schema.optionalKey(ReportExportConfigType),
+    s3Destination: Schema.optionalKey(S3ReportExportConfig),
+  }).annotate({ identifier: "ReportExportConfig" }),
+);
+
+export type ReportExportConfig = typeof ReportExportConfig.Type;
+
+export const EnvironmentPlatform = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    platform: Schema.optionalKey(PlatformType),
+    languages: Schema.optionalKey(Schema.Array(EnvironmentLanguage)),
+  }).annotate({ identifier: "EnvironmentPlatform" }),
+);
+
+export type EnvironmentPlatform = typeof EnvironmentPlatform.Type;
+
+export const BuildGroup = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    identifier: Schema.optionalKey(Schema.String),
+    dependsOn: Schema.optionalKey(Schema.Array(NonEmptyString)),
+    ignoreFailure: Schema.optionalKey(
+      Schema.Boolean.annotate({ default: false }),
+    ),
+    currentBuildSummary: Schema.optionalKey(BuildSummary),
+    priorBuildSummaryList: Schema.optionalKey(Schema.Array(BuildSummary)),
+  }).annotate({ identifier: "BuildGroup" }),
+);
+
+export type BuildGroup = typeof BuildGroup.Type;
+
+export const CreateWebhookOutput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    webhook: Schema.optionalKey(Webhook),
+  }),
+);
+
+export type CreateWebhookOutput = typeof CreateWebhookOutput.Type;
+
+export const UpdateWebhookOutput = CreateWebhookOutput;
+
+export type UpdateWebhookOutput = typeof UpdateWebhookOutput.Type;
+
+export const CreateFleetInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    name: FleetName,
+    baseCapacity: Schema.Number.annotate({ format: "int32" }).check(
+      Schema.isInt().annotate({ expected: "an integer" }),
+    ),
+    environmentType: EnvironmentType,
+    computeType: ComputeType,
+    computeConfiguration: Schema.optionalKey(ComputeConfiguration),
+    scalingConfiguration: Schema.optionalKey(ScalingConfigurationInput),
+    overflowBehavior: Schema.optionalKey(FleetOverflowBehavior),
+    vpcConfig: Schema.optionalKey(VpcConfig),
+    proxyConfiguration: Schema.optionalKey(ProxyConfiguration),
+    imageId: Schema.optionalKey(NonEmptyString),
+    fleetServiceRole: Schema.optionalKey(NonEmptyString),
+    tags: Schema.optionalKey(
+      Schema.Array(Tag).check(
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
+        }),
+        Schema.isMaxLength(50).annotate({
+          expected: "a value with a length of at most 50",
+        }),
+      ),
+    ),
+  }),
+);
+
+export type CreateFleetInput = typeof CreateFleetInput.Type;
+
+export const UpdateFleetInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    arn: NonEmptyString,
+    baseCapacity: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+      ),
+    ),
+    environmentType: Schema.optionalKey(EnvironmentType),
+    computeType: Schema.optionalKey(ComputeType),
+    computeConfiguration: Schema.optionalKey(ComputeConfiguration),
+    scalingConfiguration: Schema.optionalKey(ScalingConfigurationInput),
+    overflowBehavior: Schema.optionalKey(FleetOverflowBehavior),
+    vpcConfig: Schema.optionalKey(VpcConfig),
+    proxyConfiguration: Schema.optionalKey(ProxyConfiguration),
+    imageId: Schema.optionalKey(NonEmptyString),
+    fleetServiceRole: Schema.optionalKey(NonEmptyString),
+    tags: Schema.optionalKey(
+      Schema.Array(Tag).check(
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
+        }),
+        Schema.isMaxLength(50).annotate({
+          expected: "a value with a length of at most 50",
+        }),
+      ),
+    ),
+  }),
+);
+
+export type UpdateFleetInput = typeof UpdateFleetInput.Type;
+
+export const Fleet = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    arn: Schema.optionalKey(NonEmptyString),
+    name: Schema.optionalKey(FleetName),
+    id: Schema.optionalKey(NonEmptyString),
+    created: Schema.optionalKey(
+      Schema.Number.annotate({ format: "double" }).check(
+        Schema.isFinite().annotate({ expected: "a finite number" }),
+      ),
+    ),
+    lastModified: Schema.optionalKey(
+      Schema.Number.annotate({ format: "double" }).check(
+        Schema.isFinite().annotate({ expected: "a finite number" }),
+      ),
+    ),
+    status: Schema.optionalKey(FleetStatus),
+    baseCapacity: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+      ),
+    ),
+    environmentType: Schema.optionalKey(EnvironmentType),
+    computeType: Schema.optionalKey(ComputeType),
+    computeConfiguration: Schema.optionalKey(ComputeConfiguration),
+    scalingConfiguration: Schema.optionalKey(ScalingConfigurationOutput),
+    overflowBehavior: Schema.optionalKey(FleetOverflowBehavior),
+    vpcConfig: Schema.optionalKey(VpcConfig),
+    proxyConfiguration: Schema.optionalKey(ProxyConfiguration),
+    imageId: Schema.optionalKey(NonEmptyString),
+    fleetServiceRole: Schema.optionalKey(NonEmptyString),
+    tags: Schema.optionalKey(
+      Schema.Array(Tag).check(
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
+        }),
+        Schema.isMaxLength(50).annotate({
+          expected: "a value with a length of at most 50",
+        }),
+      ),
+    ),
+  }).annotate({ identifier: "Fleet" }),
+);
+
+export type Fleet = typeof Fleet.Type;
+
+export const CreateProjectInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    name: ProjectName,
+    description: Schema.optionalKey(ProjectDescription),
+    source: ProjectSource,
+    secondarySources: Schema.optionalKey(
+      Schema.Array(ProjectSource).check(
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
+        }),
+        Schema.isMaxLength(12).annotate({
+          expected: "a value with a length of at most 12",
+        }),
+      ),
+    ),
+    sourceVersion: Schema.optionalKey(Schema.String),
+    secondarySourceVersions: Schema.optionalKey(
+      Schema.Array(ProjectSourceVersion).check(
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
+        }),
+        Schema.isMaxLength(12).annotate({
+          expected: "a value with a length of at most 12",
+        }),
+      ),
+    ),
+    artifacts: ProjectArtifacts,
+    secondaryArtifacts: Schema.optionalKey(
+      Schema.Array(ProjectArtifacts).check(
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
+        }),
+        Schema.isMaxLength(12).annotate({
+          expected: "a value with a length of at most 12",
+        }),
+      ),
+    ),
+    cache: Schema.optionalKey(ProjectCache),
+    environment: ProjectEnvironment,
+    serviceRole: NonEmptyString,
+    timeoutInMinutes: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
         Schema.isGreaterThanOrEqualTo(5).annotate({
           expected: "a value greater than or equal to 5",
         }),
-      )
-      .check(
         Schema.isLessThanOrEqualTo(2160).annotate({
           expected: "a value less than or equal to 2160",
         }),
       ),
-  ),
-  queuedTimeoutInMinutesOverride: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
+    ),
+    queuedTimeoutInMinutes: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
         Schema.isGreaterThanOrEqualTo(5).annotate({
           expected: "a value greater than or equal to 5",
         }),
-      )
-      .check(
         Schema.isLessThanOrEqualTo(480).annotate({
           expected: "a value less than or equal to 480",
         }),
       ),
-  ),
-  encryptionKeyOverride: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
     ),
-  ),
-  idempotencyToken: Schema.optionalKey(Schema.String),
-  logsConfigOverride: Schema.optionalKey(LogsConfig),
-  registryCredentialOverride: Schema.optionalKey(RegistryCredential),
-  imagePullCredentialsTypeOverride: Schema.optionalKey(
-    ImagePullCredentialsType,
-  ),
-  debugSessionEnabled: Schema.optionalKey(Schema.Boolean),
-  fleetOverride: Schema.optionalKey(ProjectFleet),
-  autoRetryLimitOverride: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
+    encryptionKey: Schema.optionalKey(NonEmptyString),
+    tags: Schema.optionalKey(
+      Schema.Array(Tag).check(
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
+        }),
+        Schema.isMaxLength(50).annotate({
+          expected: "a value with a length of at most 50",
+        }),
+      ),
     ),
-  ),
-  hostKernelOverride: Schema.optionalKey(HostKernel),
-});
+    vpcConfig: Schema.optionalKey(VpcConfig),
+    badgeEnabled: Schema.optionalKey(Schema.Boolean),
+    logsConfig: Schema.optionalKey(LogsConfig),
+    fileSystemLocations: Schema.optionalKey(
+      Schema.Array(ProjectFileSystemLocation),
+    ),
+    buildBatchConfig: Schema.optionalKey(ProjectBuildBatchConfig),
+    concurrentBuildLimit: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+      ),
+    ),
+    autoRetryLimit: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+      ),
+    ),
+  }),
+);
 
-export type StartBuildOutput = { readonly build?: Build };
+export type CreateProjectInput = typeof CreateProjectInput.Type;
 
-export const StartBuildOutput = Schema.Struct({
-  build: Schema.optionalKey(Build),
-});
-
-export type StartBuildBatchInput = {
-  readonly projectName: string;
-  readonly secondarySourcesOverride?: globalThis.ReadonlyArray<ProjectSource>;
-  readonly secondarySourcesVersionOverride?: globalThis.ReadonlyArray<ProjectSourceVersion>;
-  readonly sourceVersion?: string;
-  readonly artifactsOverride?: ProjectArtifacts;
-  readonly secondaryArtifactsOverride?: globalThis.ReadonlyArray<ProjectArtifacts>;
-  readonly environmentVariablesOverride?: globalThis.ReadonlyArray<EnvironmentVariable>;
-  readonly sourceTypeOverride?: SourceType;
-  readonly sourceLocationOverride?: string;
-  readonly sourceAuthOverride?: SourceAuth;
-  readonly gitCloneDepthOverride?: number;
-  readonly gitSubmodulesConfigOverride?: GitSubmodulesConfig;
-  readonly buildspecOverride?: string;
-  readonly insecureSslOverride?: boolean;
-  readonly reportBuildBatchStatusOverride?: boolean;
-  readonly environmentTypeOverride?: EnvironmentType;
-  readonly imageOverride?: string;
-  readonly computeTypeOverride?: ComputeType;
-  readonly certificateOverride?: string;
-  readonly cacheOverride?: ProjectCache;
-  readonly serviceRoleOverride?: string;
-  readonly privilegedModeOverride?: boolean;
-  readonly buildTimeoutInMinutesOverride?: number;
-  readonly queuedTimeoutInMinutesOverride?: number;
-  readonly encryptionKeyOverride?: string;
-  readonly idempotencyToken?: string;
-  readonly logsConfigOverride?: LogsConfig;
-  readonly registryCredentialOverride?: RegistryCredential;
-  readonly imagePullCredentialsTypeOverride?: ImagePullCredentialsType;
-  readonly buildBatchConfigOverride?: ProjectBuildBatchConfig;
-  readonly debugSessionEnabled?: boolean;
-};
-
-export const StartBuildBatchInput = Schema.Struct({
-  projectName: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ),
-  secondarySourcesOverride: Schema.optionalKey(
-    Schema.Array(ProjectSource)
-      .check(
+export const StartBuildInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    projectName: NonEmptyString,
+    secondarySourcesOverride: Schema.optionalKey(
+      Schema.Array(ProjectSource).check(
         Schema.isMinLength(0).annotate({
           expected: "a value with a length of at least 0",
         }),
-      )
-      .check(
         Schema.isMaxLength(12).annotate({
           expected: "a value with a length of at most 12",
         }),
       ),
-  ),
-  secondarySourcesVersionOverride: Schema.optionalKey(
-    Schema.Array(ProjectSourceVersion)
-      .check(
+    ),
+    secondarySourcesVersionOverride: Schema.optionalKey(
+      Schema.Array(ProjectSourceVersion).check(
         Schema.isMinLength(0).annotate({
           expected: "a value with a length of at least 0",
         }),
-      )
-      .check(
         Schema.isMaxLength(12).annotate({
           expected: "a value with a length of at most 12",
         }),
       ),
-  ),
-  sourceVersion: Schema.optionalKey(Schema.String),
-  artifactsOverride: Schema.optionalKey(ProjectArtifacts),
-  secondaryArtifactsOverride: Schema.optionalKey(
-    Schema.Array(ProjectArtifacts)
-      .check(
+    ),
+    sourceVersion: Schema.optionalKey(Schema.String),
+    artifactsOverride: Schema.optionalKey(ProjectArtifacts),
+    secondaryArtifactsOverride: Schema.optionalKey(
+      Schema.Array(ProjectArtifacts).check(
         Schema.isMinLength(0).annotate({
           expected: "a value with a length of at least 0",
         }),
-      )
-      .check(
         Schema.isMaxLength(12).annotate({
           expected: "a value with a length of at most 12",
         }),
       ),
-  ),
-  environmentVariablesOverride: Schema.optionalKey(
-    Schema.Array(EnvironmentVariable),
-  ),
-  sourceTypeOverride: Schema.optionalKey(SourceType),
-  sourceLocationOverride: Schema.optionalKey(Schema.String),
-  sourceAuthOverride: Schema.optionalKey(SourceAuth),
-  gitCloneDepthOverride: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
+    ),
+    environmentVariablesOverride: Schema.optionalKey(
+      Schema.Array(EnvironmentVariable),
+    ),
+    sourceTypeOverride: Schema.optionalKey(SourceType),
+    sourceLocationOverride: Schema.optionalKey(Schema.String),
+    sourceAuthOverride: Schema.optionalKey(SourceAuth),
+    gitCloneDepthOverride: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
         Schema.isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
       ),
-  ),
-  gitSubmodulesConfigOverride: Schema.optionalKey(GitSubmodulesConfig),
-  buildspecOverride: Schema.optionalKey(Schema.String),
-  insecureSslOverride: Schema.optionalKey(Schema.Boolean),
-  reportBuildBatchStatusOverride: Schema.optionalKey(Schema.Boolean),
-  environmentTypeOverride: Schema.optionalKey(EnvironmentType),
-  imageOverride: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
     ),
-  ),
-  computeTypeOverride: Schema.optionalKey(ComputeType),
-  certificateOverride: Schema.optionalKey(Schema.String),
-  cacheOverride: Schema.optionalKey(ProjectCache),
-  serviceRoleOverride: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  ),
-  privilegedModeOverride: Schema.optionalKey(Schema.Boolean),
-  buildTimeoutInMinutesOverride: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
+    gitSubmodulesConfigOverride: Schema.optionalKey(GitSubmodulesConfig),
+    buildspecOverride: Schema.optionalKey(Schema.String),
+    insecureSslOverride: Schema.optionalKey(Schema.Boolean),
+    reportBuildStatusOverride: Schema.optionalKey(Schema.Boolean),
+    buildStatusConfigOverride: Schema.optionalKey(BuildStatusConfig),
+    environmentTypeOverride: Schema.optionalKey(EnvironmentType),
+    imageOverride: Schema.optionalKey(NonEmptyString),
+    computeTypeOverride: Schema.optionalKey(ComputeType),
+    certificateOverride: Schema.optionalKey(Schema.String),
+    cacheOverride: Schema.optionalKey(ProjectCache),
+    serviceRoleOverride: Schema.optionalKey(NonEmptyString),
+    privilegedModeOverride: Schema.optionalKey(Schema.Boolean),
+    timeoutInMinutesOverride: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
         Schema.isGreaterThanOrEqualTo(5).annotate({
           expected: "a value greater than or equal to 5",
         }),
-      )
-      .check(
         Schema.isLessThanOrEqualTo(2160).annotate({
           expected: "a value less than or equal to 2160",
         }),
       ),
-  ),
-  queuedTimeoutInMinutesOverride: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
+    ),
+    queuedTimeoutInMinutesOverride: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
         Schema.isGreaterThanOrEqualTo(5).annotate({
           expected: "a value greater than or equal to 5",
         }),
-      )
-      .check(
         Schema.isLessThanOrEqualTo(480).annotate({
           expected: "a value less than or equal to 480",
         }),
       ),
-  ),
-  encryptionKeyOverride: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
     ),
-  ),
-  idempotencyToken: Schema.optionalKey(Schema.String),
-  logsConfigOverride: Schema.optionalKey(LogsConfig),
-  registryCredentialOverride: Schema.optionalKey(RegistryCredential),
-  imagePullCredentialsTypeOverride: Schema.optionalKey(
-    ImagePullCredentialsType,
-  ),
-  buildBatchConfigOverride: Schema.optionalKey(ProjectBuildBatchConfig),
-  debugSessionEnabled: Schema.optionalKey(Schema.Boolean),
-});
-
-export type StartBuildBatchOutput = { readonly buildBatch?: BuildBatch };
-
-export const StartBuildBatchOutput = Schema.Struct({
-  buildBatch: Schema.optionalKey(BuildBatch),
-});
-
-export type StartCommandExecutionInput = {
-  readonly sandboxId: string;
-  readonly command: string;
-  readonly type?: CommandType;
-};
-
-export const StartCommandExecutionInput = Schema.Struct({
-  sandboxId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ),
-  command: Schema.String.annotate({ format: "password" }).check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ),
-  type: Schema.optionalKey(CommandType),
-});
-
-export type StartCommandExecutionOutput = {
-  readonly commandExecution?: CommandExecution;
-};
-
-export const StartCommandExecutionOutput = Schema.Struct({
-  commandExecution: Schema.optionalKey(CommandExecution),
-});
-
-export type StartSandboxInput = {
-  readonly projectName?: string;
-  readonly idempotencyToken?: string;
-};
-
-export const StartSandboxInput = Schema.Struct({
-  projectName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
+    encryptionKeyOverride: Schema.optionalKey(NonEmptyString),
+    idempotencyToken: Schema.optionalKey(Schema.String),
+    logsConfigOverride: Schema.optionalKey(LogsConfig),
+    registryCredentialOverride: Schema.optionalKey(RegistryCredential),
+    imagePullCredentialsTypeOverride: Schema.optionalKey(
+      ImagePullCredentialsType,
     ),
-  ),
-  idempotencyToken: Schema.optionalKey(
-    Schema.String.annotate({ format: "password" }),
-  ),
-});
-
-export type StartSandboxOutput = { readonly sandbox?: Sandbox };
-
-export const StartSandboxOutput = Schema.Struct({
-  sandbox: Schema.optionalKey(Sandbox),
-});
-
-export type AccountSuspendedException = { readonly message?: string };
-
-export const AccountSuspendedException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
-
-export type StartSandboxConnectionInput = { readonly sandboxId: string };
-
-export const StartSandboxConnectionInput = Schema.Struct({
-  sandboxId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ),
-});
-
-export type StartSandboxConnectionOutput = { readonly ssmSession?: SSMSession };
-
-export const StartSandboxConnectionOutput = Schema.Struct({
-  ssmSession: Schema.optionalKey(SSMSession),
-});
-
-export type StopBuildInput = { readonly id: string };
-
-export const StopBuildInput = Schema.Struct({
-  id: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ),
-});
-
-export type StopBuildOutput = { readonly build?: Build };
-
-export const StopBuildOutput = Schema.Struct({
-  build: Schema.optionalKey(Build),
-});
-
-export type StopBuildBatchInput = { readonly id: string };
-
-export const StopBuildBatchInput = Schema.Struct({
-  id: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ),
-});
-
-export type StopBuildBatchOutput = { readonly buildBatch?: BuildBatch };
-
-export const StopBuildBatchOutput = Schema.Struct({
-  buildBatch: Schema.optionalKey(BuildBatch),
-});
-
-export type StopSandboxInput = { readonly id: string };
-
-export const StopSandboxInput = Schema.Struct({
-  id: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ),
-});
-
-export type StopSandboxOutput = { readonly sandbox?: Sandbox };
-
-export const StopSandboxOutput = Schema.Struct({
-  sandbox: Schema.optionalKey(Sandbox),
-});
-
-export type UpdateFleetInput = {
-  readonly arn: string;
-  readonly baseCapacity?: number;
-  readonly environmentType?: EnvironmentType;
-  readonly computeType?: ComputeType;
-  readonly computeConfiguration?: ComputeConfiguration;
-  readonly scalingConfiguration?: ScalingConfigurationInput;
-  readonly overflowBehavior?: FleetOverflowBehavior;
-  readonly vpcConfig?: VpcConfig;
-  readonly proxyConfiguration?: ProxyConfiguration;
-  readonly imageId?: string;
-  readonly fleetServiceRole?: string;
-  readonly tags?: globalThis.ReadonlyArray<Tag>;
-};
-
-export const UpdateFleetInput = Schema.Struct({
-  arn: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ),
-  baseCapacity: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-    ),
-  ),
-  environmentType: Schema.optionalKey(EnvironmentType),
-  computeType: Schema.optionalKey(ComputeType),
-  computeConfiguration: Schema.optionalKey(ComputeConfiguration),
-  scalingConfiguration: Schema.optionalKey(ScalingConfigurationInput),
-  overflowBehavior: Schema.optionalKey(FleetOverflowBehavior),
-  vpcConfig: Schema.optionalKey(VpcConfig),
-  proxyConfiguration: Schema.optionalKey(ProxyConfiguration),
-  imageId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  ),
-  fleetServiceRole: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  ),
-  tags: Schema.optionalKey(
-    Schema.Array(Tag)
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
+    debugSessionEnabled: Schema.optionalKey(Schema.Boolean),
+    fleetOverride: Schema.optionalKey(ProjectFleet),
+    autoRetryLimitOverride: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
       ),
-  ),
-});
-
-export type UpdateFleetOutput = { readonly fleet?: Fleet };
-
-export const UpdateFleetOutput = Schema.Struct({
-  fleet: Schema.optionalKey(Fleet),
-});
-
-export type UpdateProjectInput = {
-  readonly name: string;
-  readonly description?: string;
-  readonly source?: ProjectSource;
-  readonly secondarySources?: globalThis.ReadonlyArray<ProjectSource>;
-  readonly sourceVersion?: string;
-  readonly secondarySourceVersions?: globalThis.ReadonlyArray<ProjectSourceVersion>;
-  readonly artifacts?: ProjectArtifacts;
-  readonly secondaryArtifacts?: globalThis.ReadonlyArray<ProjectArtifacts>;
-  readonly cache?: ProjectCache;
-  readonly environment?: ProjectEnvironment;
-  readonly serviceRole?: string;
-  readonly timeoutInMinutes?: number;
-  readonly queuedTimeoutInMinutes?: number;
-  readonly encryptionKey?: string;
-  readonly tags?: globalThis.ReadonlyArray<Tag>;
-  readonly vpcConfig?: VpcConfig;
-  readonly badgeEnabled?: boolean;
-  readonly logsConfig?: LogsConfig;
-  readonly fileSystemLocations?: globalThis.ReadonlyArray<ProjectFileSystemLocation>;
-  readonly buildBatchConfig?: ProjectBuildBatchConfig;
-  readonly concurrentBuildLimit?: number;
-  readonly autoRetryLimit?: number;
-};
-
-export const UpdateProjectInput = Schema.Struct({
-  name: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ),
-  description: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(255).annotate({
-        expected: "a string with at most 255 code points",
-      }),
     ),
-  ),
-  source: Schema.optionalKey(ProjectSource),
-  secondarySources: Schema.optionalKey(
-    Schema.Array(ProjectSource)
-      .check(
+    hostKernelOverride: Schema.optionalKey(HostKernel),
+  }),
+);
+
+export type StartBuildInput = typeof StartBuildInput.Type;
+
+export const StartBuildBatchInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    projectName: NonEmptyString,
+    secondarySourcesOverride: Schema.optionalKey(
+      Schema.Array(ProjectSource).check(
         Schema.isMinLength(0).annotate({
           expected: "a value with a length of at least 0",
         }),
-      )
-      .check(
         Schema.isMaxLength(12).annotate({
           expected: "a value with a length of at most 12",
         }),
       ),
-  ),
-  sourceVersion: Schema.optionalKey(Schema.String),
-  secondarySourceVersions: Schema.optionalKey(
-    Schema.Array(ProjectSourceVersion)
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(12).annotate({
-          expected: "a value with a length of at most 12",
-        }),
-      ),
-  ),
-  artifacts: Schema.optionalKey(ProjectArtifacts),
-  secondaryArtifacts: Schema.optionalKey(
-    Schema.Array(ProjectArtifacts)
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(12).annotate({
-          expected: "a value with a length of at most 12",
-        }),
-      ),
-  ),
-  cache: Schema.optionalKey(ProjectCache),
-  environment: Schema.optionalKey(ProjectEnvironment),
-  serviceRole: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
     ),
-  ),
-  timeoutInMinutes: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
+    secondarySourcesVersionOverride: Schema.optionalKey(
+      Schema.Array(ProjectSourceVersion).check(
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
+        }),
+        Schema.isMaxLength(12).annotate({
+          expected: "a value with a length of at most 12",
+        }),
+      ),
+    ),
+    sourceVersion: Schema.optionalKey(Schema.String),
+    artifactsOverride: Schema.optionalKey(ProjectArtifacts),
+    secondaryArtifactsOverride: Schema.optionalKey(
+      Schema.Array(ProjectArtifacts).check(
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
+        }),
+        Schema.isMaxLength(12).annotate({
+          expected: "a value with a length of at most 12",
+        }),
+      ),
+    ),
+    environmentVariablesOverride: Schema.optionalKey(
+      Schema.Array(EnvironmentVariable),
+    ),
+    sourceTypeOverride: Schema.optionalKey(SourceType),
+    sourceLocationOverride: Schema.optionalKey(Schema.String),
+    sourceAuthOverride: Schema.optionalKey(SourceAuth),
+    gitCloneDepthOverride: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+        Schema.isGreaterThanOrEqualTo(0).annotate({
+          expected: "a value greater than or equal to 0",
+        }),
+      ),
+    ),
+    gitSubmodulesConfigOverride: Schema.optionalKey(GitSubmodulesConfig),
+    buildspecOverride: Schema.optionalKey(Schema.String),
+    insecureSslOverride: Schema.optionalKey(Schema.Boolean),
+    reportBuildBatchStatusOverride: Schema.optionalKey(Schema.Boolean),
+    environmentTypeOverride: Schema.optionalKey(EnvironmentType),
+    imageOverride: Schema.optionalKey(NonEmptyString),
+    computeTypeOverride: Schema.optionalKey(ComputeType),
+    certificateOverride: Schema.optionalKey(Schema.String),
+    cacheOverride: Schema.optionalKey(ProjectCache),
+    serviceRoleOverride: Schema.optionalKey(NonEmptyString),
+    privilegedModeOverride: Schema.optionalKey(Schema.Boolean),
+    buildTimeoutInMinutesOverride: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
         Schema.isGreaterThanOrEqualTo(5).annotate({
           expected: "a value greater than or equal to 5",
         }),
-      )
-      .check(
         Schema.isLessThanOrEqualTo(2160).annotate({
           expected: "a value less than or equal to 2160",
         }),
       ),
-  ),
-  queuedTimeoutInMinutes: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
+    ),
+    queuedTimeoutInMinutesOverride: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
         Schema.isGreaterThanOrEqualTo(5).annotate({
           expected: "a value greater than or equal to 5",
         }),
-      )
-      .check(
         Schema.isLessThanOrEqualTo(480).annotate({
           expected: "a value less than or equal to 480",
         }),
       ),
-  ),
-  encryptionKey: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
     ),
-  ),
-  tags: Schema.optionalKey(
-    Schema.Array(Tag)
-      .check(
+    encryptionKeyOverride: Schema.optionalKey(NonEmptyString),
+    idempotencyToken: Schema.optionalKey(Schema.String),
+    logsConfigOverride: Schema.optionalKey(LogsConfig),
+    registryCredentialOverride: Schema.optionalKey(RegistryCredential),
+    imagePullCredentialsTypeOverride: Schema.optionalKey(
+      ImagePullCredentialsType,
+    ),
+    buildBatchConfigOverride: Schema.optionalKey(ProjectBuildBatchConfig),
+    debugSessionEnabled: Schema.optionalKey(Schema.Boolean),
+  }),
+);
+
+export type StartBuildBatchInput = typeof StartBuildBatchInput.Type;
+
+export const UpdateProjectInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    name: NonEmptyString,
+    description: Schema.optionalKey(ProjectDescription),
+    source: Schema.optionalKey(ProjectSource),
+    secondarySources: Schema.optionalKey(
+      Schema.Array(ProjectSource).check(
         Schema.isMinLength(0).annotate({
           expected: "a value with a length of at least 0",
         }),
-      )
-      .check(
+        Schema.isMaxLength(12).annotate({
+          expected: "a value with a length of at most 12",
+        }),
+      ),
+    ),
+    sourceVersion: Schema.optionalKey(Schema.String),
+    secondarySourceVersions: Schema.optionalKey(
+      Schema.Array(ProjectSourceVersion).check(
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
+        }),
+        Schema.isMaxLength(12).annotate({
+          expected: "a value with a length of at most 12",
+        }),
+      ),
+    ),
+    artifacts: Schema.optionalKey(ProjectArtifacts),
+    secondaryArtifacts: Schema.optionalKey(
+      Schema.Array(ProjectArtifacts).check(
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
+        }),
+        Schema.isMaxLength(12).annotate({
+          expected: "a value with a length of at most 12",
+        }),
+      ),
+    ),
+    cache: Schema.optionalKey(ProjectCache),
+    environment: Schema.optionalKey(ProjectEnvironment),
+    serviceRole: Schema.optionalKey(NonEmptyString),
+    timeoutInMinutes: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+        Schema.isGreaterThanOrEqualTo(5).annotate({
+          expected: "a value greater than or equal to 5",
+        }),
+        Schema.isLessThanOrEqualTo(2160).annotate({
+          expected: "a value less than or equal to 2160",
+        }),
+      ),
+    ),
+    queuedTimeoutInMinutes: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+        Schema.isGreaterThanOrEqualTo(5).annotate({
+          expected: "a value greater than or equal to 5",
+        }),
+        Schema.isLessThanOrEqualTo(480).annotate({
+          expected: "a value less than or equal to 480",
+        }),
+      ),
+    ),
+    encryptionKey: Schema.optionalKey(NonEmptyString),
+    tags: Schema.optionalKey(
+      Schema.Array(Tag).check(
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
+        }),
         Schema.isMaxLength(50).annotate({
           expected: "a value with a length of at most 50",
         }),
       ),
-  ),
-  vpcConfig: Schema.optionalKey(VpcConfig),
-  badgeEnabled: Schema.optionalKey(Schema.Boolean),
-  logsConfig: Schema.optionalKey(LogsConfig),
-  fileSystemLocations: Schema.optionalKey(
-    Schema.Array(ProjectFileSystemLocation),
-  ),
-  buildBatchConfig: Schema.optionalKey(ProjectBuildBatchConfig),
-  concurrentBuildLimit: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
     ),
-  ),
-  autoRetryLimit: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
+    vpcConfig: Schema.optionalKey(VpcConfig),
+    badgeEnabled: Schema.optionalKey(Schema.Boolean),
+    logsConfig: Schema.optionalKey(LogsConfig),
+    fileSystemLocations: Schema.optionalKey(
+      Schema.Array(ProjectFileSystemLocation),
     ),
-  ),
-});
-
-export type UpdateProjectOutput = { readonly project?: Project };
-
-export const UpdateProjectOutput = Schema.Struct({
-  project: Schema.optionalKey(Project),
-});
-
-export type UpdateProjectVisibilityInput = {
-  readonly projectArn: string;
-  readonly projectVisibility: ProjectVisibilityType;
-  readonly resourceAccessRole?: string;
-};
-
-export const UpdateProjectVisibilityInput = Schema.Struct({
-  projectArn: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ),
-  projectVisibility: ProjectVisibilityType,
-  resourceAccessRole: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
+    buildBatchConfig: Schema.optionalKey(ProjectBuildBatchConfig),
+    concurrentBuildLimit: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+      ),
     ),
-  ),
-});
-
-export type UpdateProjectVisibilityOutput = {
-  readonly projectArn?: string;
-  readonly publicProjectAlias?: string;
-  readonly projectVisibility?: ProjectVisibilityType;
-};
-
-export const UpdateProjectVisibilityOutput = Schema.Struct({
-  projectArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
+    autoRetryLimit: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+      ),
     ),
-  ),
-  publicProjectAlias: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  ),
-  projectVisibility: Schema.optionalKey(ProjectVisibilityType),
-});
+  }),
+);
 
-export type UpdateReportGroupInput = {
-  readonly arn: string;
-  readonly exportConfig?: ReportExportConfig;
-  readonly tags?: globalThis.ReadonlyArray<Tag>;
-};
+export type UpdateProjectInput = typeof UpdateProjectInput.Type;
 
-export const UpdateReportGroupInput = Schema.Struct({
-  arn: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ),
-  exportConfig: Schema.optionalKey(ReportExportConfig),
-  tags: Schema.optionalKey(
-    Schema.Array(Tag)
-      .check(
+export const Project = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    name: Schema.optionalKey(ProjectName),
+    arn: Schema.optionalKey(Schema.String),
+    description: Schema.optionalKey(ProjectDescription),
+    source: Schema.optionalKey(ProjectSource),
+    secondarySources: Schema.optionalKey(
+      Schema.Array(ProjectSource).check(
         Schema.isMinLength(0).annotate({
           expected: "a value with a length of at least 0",
         }),
-      )
-      .check(
+        Schema.isMaxLength(12).annotate({
+          expected: "a value with a length of at most 12",
+        }),
+      ),
+    ),
+    sourceVersion: Schema.optionalKey(Schema.String),
+    secondarySourceVersions: Schema.optionalKey(
+      Schema.Array(ProjectSourceVersion).check(
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
+        }),
+        Schema.isMaxLength(12).annotate({
+          expected: "a value with a length of at most 12",
+        }),
+      ),
+    ),
+    artifacts: Schema.optionalKey(ProjectArtifacts),
+    secondaryArtifacts: Schema.optionalKey(
+      Schema.Array(ProjectArtifacts).check(
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
+        }),
+        Schema.isMaxLength(12).annotate({
+          expected: "a value with a length of at most 12",
+        }),
+      ),
+    ),
+    cache: Schema.optionalKey(ProjectCache),
+    environment: Schema.optionalKey(ProjectEnvironment),
+    serviceRole: Schema.optionalKey(NonEmptyString),
+    timeoutInMinutes: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+        Schema.isGreaterThanOrEqualTo(5).annotate({
+          expected: "a value greater than or equal to 5",
+        }),
+        Schema.isLessThanOrEqualTo(2160).annotate({
+          expected: "a value less than or equal to 2160",
+        }),
+      ),
+    ),
+    queuedTimeoutInMinutes: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+        Schema.isGreaterThanOrEqualTo(5).annotate({
+          expected: "a value greater than or equal to 5",
+        }),
+        Schema.isLessThanOrEqualTo(480).annotate({
+          expected: "a value less than or equal to 480",
+        }),
+      ),
+    ),
+    encryptionKey: Schema.optionalKey(NonEmptyString),
+    tags: Schema.optionalKey(
+      Schema.Array(Tag).check(
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
+        }),
         Schema.isMaxLength(50).annotate({
           expected: "a value with a length of at most 50",
         }),
       ),
-  ),
-});
-
-export type UpdateReportGroupOutput = { readonly reportGroup?: ReportGroup };
-
-export const UpdateReportGroupOutput = Schema.Struct({
-  reportGroup: Schema.optionalKey(ReportGroup),
-});
-
-export type UpdateWebhookInput = {
-  readonly projectName: string;
-  readonly branchFilter?: string;
-  readonly rotateSecret?: boolean;
-  readonly filterGroups?: globalThis.ReadonlyArray<
-    globalThis.ReadonlyArray<WebhookFilter>
-  >;
-  readonly buildType?: WebhookBuildType;
-  readonly pullRequestBuildPolicy?: PullRequestBuildPolicy;
-};
-
-export const UpdateWebhookInput = Schema.Struct({
-  projectName: Schema.String.check(
-    Schema.isMinCodePoints(2).annotate({
-      expected: "a string with at least 2 code points",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(150).annotate({
-        expected: "a string with at most 150 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[A-Za-z0-9][A-Za-z0-9\\-_]{1,149}$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^[A-Za-z0-9][A-Za-z0-9\\-_]{1,149}$",
-      }),
     ),
-  branchFilter: Schema.optionalKey(Schema.String),
-  rotateSecret: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
-  filterGroups: Schema.optionalKey(Schema.Array(Schema.Array(WebhookFilter))),
-  buildType: Schema.optionalKey(WebhookBuildType),
-  pullRequestBuildPolicy: Schema.optionalKey(PullRequestBuildPolicy),
-});
+    created: Schema.optionalKey(
+      Schema.Number.annotate({ format: "double" }).check(
+        Schema.isFinite().annotate({ expected: "a finite number" }),
+      ),
+    ),
+    lastModified: Schema.optionalKey(
+      Schema.Number.annotate({ format: "double" }).check(
+        Schema.isFinite().annotate({ expected: "a finite number" }),
+      ),
+    ),
+    webhook: Schema.optionalKey(Webhook),
+    vpcConfig: Schema.optionalKey(VpcConfig),
+    badge: Schema.optionalKey(ProjectBadge),
+    logsConfig: Schema.optionalKey(LogsConfig),
+    fileSystemLocations: Schema.optionalKey(
+      Schema.Array(ProjectFileSystemLocation),
+    ),
+    buildBatchConfig: Schema.optionalKey(ProjectBuildBatchConfig),
+    concurrentBuildLimit: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+      ),
+    ),
+    projectVisibility: Schema.optionalKey(ProjectVisibilityType),
+    publicProjectAlias: Schema.optionalKey(NonEmptyString),
+    resourceAccessRole: Schema.optionalKey(NonEmptyString),
+    autoRetryLimit: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+      ),
+    ),
+  }).annotate({ identifier: "Project" }),
+);
 
-export type UpdateWebhookOutput = { readonly webhook?: Webhook };
+export type Project = typeof Project.Type;
 
-export const UpdateWebhookOutput = Schema.Struct({
-  webhook: Schema.optionalKey(Webhook),
-});
+export const Build = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    id: Schema.optionalKey(NonEmptyString),
+    arn: Schema.optionalKey(NonEmptyString),
+    buildNumber: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int64" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+      ),
+    ),
+    startTime: Schema.optionalKey(
+      Schema.Number.annotate({ format: "double" }).check(
+        Schema.isFinite().annotate({ expected: "a finite number" }),
+      ),
+    ),
+    endTime: Schema.optionalKey(
+      Schema.Number.annotate({ format: "double" }).check(
+        Schema.isFinite().annotate({ expected: "a finite number" }),
+      ),
+    ),
+    currentPhase: Schema.optionalKey(Schema.String),
+    buildStatus: Schema.optionalKey(StatusType),
+    sourceVersion: Schema.optionalKey(NonEmptyString),
+    resolvedSourceVersion: Schema.optionalKey(NonEmptyString),
+    projectName: Schema.optionalKey(NonEmptyString),
+    phases: Schema.optionalKey(Schema.Array(BuildPhase)),
+    source: Schema.optionalKey(ProjectSource),
+    secondarySources: Schema.optionalKey(
+      Schema.Array(ProjectSource).check(
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
+        }),
+        Schema.isMaxLength(12).annotate({
+          expected: "a value with a length of at most 12",
+        }),
+      ),
+    ),
+    secondarySourceVersions: Schema.optionalKey(
+      Schema.Array(ProjectSourceVersion).check(
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
+        }),
+        Schema.isMaxLength(12).annotate({
+          expected: "a value with a length of at most 12",
+        }),
+      ),
+    ),
+    artifacts: Schema.optionalKey(BuildArtifacts),
+    secondaryArtifacts: Schema.optionalKey(
+      Schema.Array(BuildArtifacts).check(
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
+        }),
+        Schema.isMaxLength(12).annotate({
+          expected: "a value with a length of at most 12",
+        }),
+      ),
+    ),
+    cache: Schema.optionalKey(ProjectCache),
+    environment: Schema.optionalKey(ProjectEnvironment),
+    serviceRole: Schema.optionalKey(NonEmptyString),
+    logs: Schema.optionalKey(LogsLocation),
+    timeoutInMinutes: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+      ),
+    ),
+    queuedTimeoutInMinutes: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+      ),
+    ),
+    buildComplete: Schema.optionalKey(
+      Schema.Boolean.annotate({ default: false }),
+    ),
+    initiator: Schema.optionalKey(Schema.String),
+    vpcConfig: Schema.optionalKey(VpcConfig),
+    networkInterface: Schema.optionalKey(NetworkInterface),
+    encryptionKey: Schema.optionalKey(NonEmptyString),
+    exportedEnvironmentVariables: Schema.optionalKey(
+      Schema.Array(ExportedEnvironmentVariable),
+    ),
+    reportArns: Schema.optionalKey(Schema.Array(Schema.String)),
+    fileSystemLocations: Schema.optionalKey(
+      Schema.Array(ProjectFileSystemLocation),
+    ),
+    debugSession: Schema.optionalKey(DebugSession),
+    buildBatchArn: Schema.optionalKey(Schema.String),
+    autoRetryConfig: Schema.optionalKey(AutoRetryConfig),
+  }).annotate({ identifier: "Build" }),
+);
+
+export type Build = typeof Build.Type;
+
+export const CommandExecution = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    id: Schema.optionalKey(NonEmptyString),
+    sandboxId: Schema.optionalKey(NonEmptyString),
+    submitTime: Schema.optionalKey(
+      Schema.Number.annotate({ format: "double" }).check(
+        Schema.isFinite().annotate({ expected: "a finite number" }),
+      ),
+    ),
+    startTime: Schema.optionalKey(
+      Schema.Number.annotate({ format: "double" }).check(
+        Schema.isFinite().annotate({ expected: "a finite number" }),
+      ),
+    ),
+    endTime: Schema.optionalKey(
+      Schema.Number.annotate({ format: "double" }).check(
+        Schema.isFinite().annotate({ expected: "a finite number" }),
+      ),
+    ),
+    status: Schema.optionalKey(NonEmptyString),
+    command: Schema.optionalKey(SensitiveNonEmptyString),
+    type: Schema.optionalKey(CommandType),
+    exitCode: Schema.optionalKey(NonEmptyString),
+    standardOutputContent: Schema.optionalKey(SensitiveNonEmptyString),
+    standardErrContent: Schema.optionalKey(SensitiveNonEmptyString),
+    logs: Schema.optionalKey(LogsLocation),
+    sandboxArn: Schema.optionalKey(NonEmptyString),
+  }).annotate({ identifier: "CommandExecution" }),
+);
+
+export type CommandExecution = typeof CommandExecution.Type;
+
+export const SandboxSession = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    id: Schema.optionalKey(NonEmptyString),
+    status: Schema.optionalKey(Schema.String),
+    startTime: Schema.optionalKey(
+      Schema.Number.annotate({ format: "double" }).check(
+        Schema.isFinite().annotate({ expected: "a finite number" }),
+      ),
+    ),
+    endTime: Schema.optionalKey(
+      Schema.Number.annotate({ format: "double" }).check(
+        Schema.isFinite().annotate({ expected: "a finite number" }),
+      ),
+    ),
+    currentPhase: Schema.optionalKey(Schema.String),
+    phases: Schema.optionalKey(Schema.Array(SandboxSessionPhase)),
+    resolvedSourceVersion: Schema.optionalKey(NonEmptyString),
+    logs: Schema.optionalKey(LogsLocation),
+    networkInterface: Schema.optionalKey(NetworkInterface),
+  }).annotate({ identifier: "SandboxSession" }),
+);
+
+export type SandboxSession = typeof SandboxSession.Type;
+
+export const CreateReportGroupInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    name: ReportGroupName,
+    type: ReportType,
+    exportConfig: ReportExportConfig,
+    tags: Schema.optionalKey(
+      Schema.Array(Tag).check(
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
+        }),
+        Schema.isMaxLength(50).annotate({
+          expected: "a value with a length of at most 50",
+        }),
+      ),
+    ),
+  }),
+);
+
+export type CreateReportGroupInput = typeof CreateReportGroupInput.Type;
+
+export const UpdateReportGroupInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    arn: NonEmptyString,
+    exportConfig: Schema.optionalKey(ReportExportConfig),
+    tags: Schema.optionalKey(
+      Schema.Array(Tag).check(
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
+        }),
+        Schema.isMaxLength(50).annotate({
+          expected: "a value with a length of at most 50",
+        }),
+      ),
+    ),
+  }),
+);
+
+export type UpdateReportGroupInput = typeof UpdateReportGroupInput.Type;
+
+export const ReportGroup = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    arn: Schema.optionalKey(NonEmptyString),
+    name: Schema.optionalKey(ReportGroupName),
+    type: Schema.optionalKey(ReportType),
+    exportConfig: Schema.optionalKey(ReportExportConfig),
+    created: Schema.optionalKey(
+      Schema.Number.annotate({ format: "double" }).check(
+        Schema.isFinite().annotate({ expected: "a finite number" }),
+      ),
+    ),
+    lastModified: Schema.optionalKey(
+      Schema.Number.annotate({ format: "double" }).check(
+        Schema.isFinite().annotate({ expected: "a finite number" }),
+      ),
+    ),
+    tags: Schema.optionalKey(
+      Schema.Array(Tag).check(
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
+        }),
+        Schema.isMaxLength(50).annotate({
+          expected: "a value with a length of at most 50",
+        }),
+      ),
+    ),
+    status: Schema.optionalKey(ReportGroupStatusType),
+  }).annotate({ identifier: "ReportGroup" }),
+);
+
+export type ReportGroup = typeof ReportGroup.Type;
+
+export const Report = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    arn: Schema.optionalKey(NonEmptyString),
+    type: Schema.optionalKey(ReportType),
+    name: Schema.optionalKey(Schema.String),
+    reportGroupArn: Schema.optionalKey(NonEmptyString),
+    executionId: Schema.optionalKey(Schema.String),
+    status: Schema.optionalKey(ReportStatusType),
+    created: Schema.optionalKey(
+      Schema.Number.annotate({ format: "double" }).check(
+        Schema.isFinite().annotate({ expected: "a finite number" }),
+      ),
+    ),
+    expired: Schema.optionalKey(
+      Schema.Number.annotate({ format: "double" }).check(
+        Schema.isFinite().annotate({ expected: "a finite number" }),
+      ),
+    ),
+    exportConfig: Schema.optionalKey(ReportExportConfig),
+    truncated: Schema.optionalKey(Schema.Boolean),
+    testSummary: Schema.optionalKey(TestReportSummary),
+    codeCoverageSummary: Schema.optionalKey(CodeCoverageReportSummary),
+  }).annotate({ identifier: "Report" }),
+);
+
+export type Report = typeof Report.Type;
+
+export const ListCuratedEnvironmentImagesOutput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      platforms: Schema.optionalKey(Schema.Array(EnvironmentPlatform)),
+    }),
+  );
+
+export type ListCuratedEnvironmentImagesOutput =
+  typeof ListCuratedEnvironmentImagesOutput.Type;
+
+export const BuildBatch = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    id: Schema.optionalKey(NonEmptyString),
+    arn: Schema.optionalKey(NonEmptyString),
+    startTime: Schema.optionalKey(
+      Schema.Number.annotate({ format: "double" }).check(
+        Schema.isFinite().annotate({ expected: "a finite number" }),
+      ),
+    ),
+    endTime: Schema.optionalKey(
+      Schema.Number.annotate({ format: "double" }).check(
+        Schema.isFinite().annotate({ expected: "a finite number" }),
+      ),
+    ),
+    currentPhase: Schema.optionalKey(Schema.String),
+    buildBatchStatus: Schema.optionalKey(StatusType),
+    sourceVersion: Schema.optionalKey(NonEmptyString),
+    resolvedSourceVersion: Schema.optionalKey(NonEmptyString),
+    projectName: Schema.optionalKey(NonEmptyString),
+    phases: Schema.optionalKey(Schema.Array(BuildBatchPhase)),
+    source: Schema.optionalKey(ProjectSource),
+    secondarySources: Schema.optionalKey(
+      Schema.Array(ProjectSource).check(
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
+        }),
+        Schema.isMaxLength(12).annotate({
+          expected: "a value with a length of at most 12",
+        }),
+      ),
+    ),
+    secondarySourceVersions: Schema.optionalKey(
+      Schema.Array(ProjectSourceVersion).check(
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
+        }),
+        Schema.isMaxLength(12).annotate({
+          expected: "a value with a length of at most 12",
+        }),
+      ),
+    ),
+    artifacts: Schema.optionalKey(BuildArtifacts),
+    secondaryArtifacts: Schema.optionalKey(
+      Schema.Array(BuildArtifacts).check(
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
+        }),
+        Schema.isMaxLength(12).annotate({
+          expected: "a value with a length of at most 12",
+        }),
+      ),
+    ),
+    cache: Schema.optionalKey(ProjectCache),
+    environment: Schema.optionalKey(ProjectEnvironment),
+    serviceRole: Schema.optionalKey(NonEmptyString),
+    logConfig: Schema.optionalKey(LogsConfig),
+    buildTimeoutInMinutes: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+      ),
+    ),
+    queuedTimeoutInMinutes: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+      ),
+    ),
+    complete: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
+    initiator: Schema.optionalKey(Schema.String),
+    vpcConfig: Schema.optionalKey(VpcConfig),
+    encryptionKey: Schema.optionalKey(NonEmptyString),
+    buildBatchNumber: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int64" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+      ),
+    ),
+    fileSystemLocations: Schema.optionalKey(
+      Schema.Array(ProjectFileSystemLocation),
+    ),
+    buildBatchConfig: Schema.optionalKey(ProjectBuildBatchConfig),
+    buildGroups: Schema.optionalKey(Schema.Array(BuildGroup)),
+    debugSessionEnabled: Schema.optionalKey(Schema.Boolean),
+    reportArns: Schema.optionalKey(Schema.Array(Schema.String)),
+  }).annotate({ identifier: "BuildBatch" }),
+);
+
+export type BuildBatch = typeof BuildBatch.Type;
+
+export const BatchGetFleetsOutput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    fleets: Schema.optionalKey(
+      Schema.Array(Fleet).check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+        Schema.isMaxLength(100).annotate({
+          expected: "a value with a length of at most 100",
+        }),
+      ),
+    ),
+    fleetsNotFound: Schema.optionalKey(
+      Schema.Array(NonEmptyString).check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+        Schema.isMaxLength(100).annotate({
+          expected: "a value with a length of at most 100",
+        }),
+      ),
+    ),
+  }),
+);
+
+export type BatchGetFleetsOutput = typeof BatchGetFleetsOutput.Type;
+
+export const CreateFleetOutput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    fleet: Schema.optionalKey(Fleet),
+  }),
+);
+
+export type CreateFleetOutput = typeof CreateFleetOutput.Type;
+
+export const UpdateFleetOutput = CreateFleetOutput;
+
+export type UpdateFleetOutput = typeof UpdateFleetOutput.Type;
+
+export const BatchGetProjectsOutput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    projects: Schema.optionalKey(Schema.Array(Project)),
+    projectsNotFound: Schema.optionalKey(
+      Schema.Array(NonEmptyString).check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+        Schema.isMaxLength(100).annotate({
+          expected: "a value with a length of at most 100",
+        }),
+      ),
+    ),
+  }),
+);
+
+export type BatchGetProjectsOutput = typeof BatchGetProjectsOutput.Type;
+
+export const CreateProjectOutput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    project: Schema.optionalKey(Project),
+  }),
+);
+
+export type CreateProjectOutput = typeof CreateProjectOutput.Type;
+
+export const UpdateProjectOutput = CreateProjectOutput;
+
+export type UpdateProjectOutput = typeof UpdateProjectOutput.Type;
+
+export const BatchGetBuildsOutput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    builds: Schema.optionalKey(Schema.Array(Build)),
+    buildsNotFound: Schema.optionalKey(
+      Schema.Array(NonEmptyString).check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+        Schema.isMaxLength(100).annotate({
+          expected: "a value with a length of at most 100",
+        }),
+      ),
+    ),
+  }),
+);
+
+export type BatchGetBuildsOutput = typeof BatchGetBuildsOutput.Type;
+
+export const RetryBuildOutput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    build: Schema.optionalKey(Build),
+  }),
+);
+
+export type RetryBuildOutput = typeof RetryBuildOutput.Type;
+
+export const StartBuildOutput = RetryBuildOutput;
+
+export type StartBuildOutput = typeof StartBuildOutput.Type;
+
+export const StopBuildOutput = RetryBuildOutput;
+
+export type StopBuildOutput = typeof StopBuildOutput.Type;
+
+export const BatchGetCommandExecutionsOutput = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      commandExecutions: Schema.optionalKey(Schema.Array(CommandExecution)),
+      commandExecutionsNotFound: Schema.optionalKey(
+        Schema.Array(NonEmptyString).check(
+          Schema.isMinLength(1).annotate({
+            expected: "a value with a length of at least 1",
+          }),
+          Schema.isMaxLength(100).annotate({
+            expected: "a value with a length of at most 100",
+          }),
+        ),
+      ),
+    }),
+);
+
+export type BatchGetCommandExecutionsOutput =
+  typeof BatchGetCommandExecutionsOutput.Type;
+
+export const ListCommandExecutionsForSandboxOutput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      commandExecutions: Schema.optionalKey(Schema.Array(CommandExecution)),
+      nextToken: Schema.optionalKey(Schema.String),
+    }),
+  );
+
+export type ListCommandExecutionsForSandboxOutput =
+  typeof ListCommandExecutionsForSandboxOutput.Type;
+
+export const StartCommandExecutionOutput = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      commandExecution: Schema.optionalKey(CommandExecution),
+    }),
+);
+
+export type StartCommandExecutionOutput =
+  typeof StartCommandExecutionOutput.Type;
+
+export const Sandbox = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    id: Schema.optionalKey(NonEmptyString),
+    arn: Schema.optionalKey(NonEmptyString),
+    projectName: Schema.optionalKey(NonEmptyString),
+    requestTime: Schema.optionalKey(
+      Schema.Number.annotate({ format: "double" }).check(
+        Schema.isFinite().annotate({ expected: "a finite number" }),
+      ),
+    ),
+    startTime: Schema.optionalKey(
+      Schema.Number.annotate({ format: "double" }).check(
+        Schema.isFinite().annotate({ expected: "a finite number" }),
+      ),
+    ),
+    endTime: Schema.optionalKey(
+      Schema.Number.annotate({ format: "double" }).check(
+        Schema.isFinite().annotate({ expected: "a finite number" }),
+      ),
+    ),
+    status: Schema.optionalKey(Schema.String),
+    source: Schema.optionalKey(ProjectSource),
+    sourceVersion: Schema.optionalKey(NonEmptyString),
+    secondarySources: Schema.optionalKey(
+      Schema.Array(ProjectSource).check(
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
+        }),
+        Schema.isMaxLength(12).annotate({
+          expected: "a value with a length of at most 12",
+        }),
+      ),
+    ),
+    secondarySourceVersions: Schema.optionalKey(
+      Schema.Array(ProjectSourceVersion).check(
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
+        }),
+        Schema.isMaxLength(12).annotate({
+          expected: "a value with a length of at most 12",
+        }),
+      ),
+    ),
+    environment: Schema.optionalKey(ProjectEnvironment),
+    fileSystemLocations: Schema.optionalKey(
+      Schema.Array(ProjectFileSystemLocation),
+    ),
+    timeoutInMinutes: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+      ),
+    ),
+    queuedTimeoutInMinutes: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+      ),
+    ),
+    vpcConfig: Schema.optionalKey(VpcConfig),
+    logConfig: Schema.optionalKey(LogsConfig),
+    encryptionKey: Schema.optionalKey(NonEmptyString),
+    serviceRole: Schema.optionalKey(NonEmptyString),
+    currentSession: Schema.optionalKey(SandboxSession),
+  }).annotate({ identifier: "Sandbox" }),
+);
+
+export type Sandbox = typeof Sandbox.Type;
+
+export const BatchGetReportGroupsOutput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    reportGroups: Schema.optionalKey(
+      Schema.Array(ReportGroup).check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+        Schema.isMaxLength(100).annotate({
+          expected: "a value with a length of at most 100",
+        }),
+      ),
+    ),
+    reportGroupsNotFound: Schema.optionalKey(
+      Schema.Array(NonEmptyString).check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+        Schema.isMaxLength(100).annotate({
+          expected: "a value with a length of at most 100",
+        }),
+      ),
+    ),
+  }),
+);
+
+export type BatchGetReportGroupsOutput = typeof BatchGetReportGroupsOutput.Type;
+
+export const CreateReportGroupOutput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    reportGroup: Schema.optionalKey(ReportGroup),
+  }),
+);
+
+export type CreateReportGroupOutput = typeof CreateReportGroupOutput.Type;
+
+export const UpdateReportGroupOutput = CreateReportGroupOutput;
+
+export type UpdateReportGroupOutput = typeof UpdateReportGroupOutput.Type;
+
+export const BatchGetReportsOutput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    reports: Schema.optionalKey(
+      Schema.Array(Report).check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+        Schema.isMaxLength(100).annotate({
+          expected: "a value with a length of at most 100",
+        }),
+      ),
+    ),
+    reportsNotFound: Schema.optionalKey(
+      Schema.Array(NonEmptyString).check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+        Schema.isMaxLength(100).annotate({
+          expected: "a value with a length of at most 100",
+        }),
+      ),
+    ),
+  }),
+);
+
+export type BatchGetReportsOutput = typeof BatchGetReportsOutput.Type;
+
+export const BatchGetBuildBatchesOutput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    buildBatches: Schema.optionalKey(
+      Schema.Array(BuildBatch).check(
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
+        }),
+        Schema.isMaxLength(100).annotate({
+          expected: "a value with a length of at most 100",
+        }),
+      ),
+    ),
+    buildBatchesNotFound: Schema.optionalKey(
+      Schema.Array(NonEmptyString).check(
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
+        }),
+        Schema.isMaxLength(100).annotate({
+          expected: "a value with a length of at most 100",
+        }),
+      ),
+    ),
+  }),
+);
+
+export type BatchGetBuildBatchesOutput = typeof BatchGetBuildBatchesOutput.Type;
+
+export const RetryBuildBatchOutput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    buildBatch: Schema.optionalKey(BuildBatch),
+  }),
+);
+
+export type RetryBuildBatchOutput = typeof RetryBuildBatchOutput.Type;
+
+export const StartBuildBatchOutput = RetryBuildBatchOutput;
+
+export type StartBuildBatchOutput = typeof StartBuildBatchOutput.Type;
+
+export const StopBuildBatchOutput = RetryBuildBatchOutput;
+
+export type StopBuildBatchOutput = typeof StopBuildBatchOutput.Type;
+
+export const BatchGetSandboxesOutput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    sandboxes: Schema.optionalKey(Schema.Array(Sandbox)),
+    sandboxesNotFound: Schema.optionalKey(Schema.Array(NonEmptyString)),
+  }),
+);
+
+export type BatchGetSandboxesOutput = typeof BatchGetSandboxesOutput.Type;
+
+export const StartSandboxOutput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    sandbox: Schema.optionalKey(Sandbox),
+  }),
+);
+
+export type StartSandboxOutput = typeof StartSandboxOutput.Type;
+
+export const StopSandboxOutput = StartSandboxOutput;
+
+export type StopSandboxOutput = typeof StopSandboxOutput.Type;

@@ -1,44 +1,18 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
-export interface AWSApiMappingProps {
-  readonly DomainName:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "apigatewayv2";
-        readonly resource: "domainname";
-      }>
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "apigateway";
-        readonly resource: "domainname";
-      }>
-    | string;
-  readonly Stage: string;
-  readonly ApiMappingKey?: string;
-  readonly ApiId:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "apigatewayv2";
-        readonly resource: "api";
-      }>
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "apigateway";
-        readonly resource: "restapi";
-      }>
-    | string;
-}
+export type AWSApiMappingProps = typeof AWSApiMappingPropsSchema.Type;
 
 export const AWSApiMappingResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
@@ -92,7 +66,27 @@ export const AWSApiMappingPropsSchema = annotateResourceSchema(
       ]),
       Schema.String.annotate({ description: "The domain name." }),
     ]),
-    Stage: Schema.String.annotate({ description: "The API stage." }),
+    Stage: Schema.Union([
+      Schema.Union([
+        ResourceReferenceSchema(
+          Schema.Struct({
+            provider: Schema.Literal("aws"),
+            service: Schema.Literal("apigatewayv2"),
+            resource: Schema.Literal("stage"),
+          }),
+          {
+            value: null,
+            outputs: [
+              {
+                source: ["StageName"],
+                target: [],
+              },
+            ],
+          },
+        ).annotate({ expected: "ResourceEntity" }),
+      ]),
+      Schema.String.annotate({ description: "The API stage." }),
+    ]),
     ApiMappingKey: Schema.optionalKey(
       Schema.String.annotate({ description: "The API mapping key." }),
     ),
@@ -137,22 +131,14 @@ export const AWSApiMappingPropsSchema = annotateResourceSchema(
   AWSApiMappingResourceSchema,
 );
 
-export interface AWSApiMappingOutputs {
-  readonly ApiMappingId?: string;
-  readonly DomainName: string;
-}
+export type AWSApiMappingOutputs = typeof AWSApiMappingOutputsSchema.Type;
 
 export const AWSApiMappingOutputsSchema = Schema.Struct({
   ApiMappingId: Schema.optionalKey(Schema.String.annotate({ description: "" })),
   DomainName: Schema.String.annotate({ description: "The domain name." }),
 });
 
-export interface AWSApiMappingRequest {
-  readonly DomainName: string;
-  readonly Stage: string;
-  readonly ApiMappingKey?: string;
-  readonly ApiId: string;
-}
+export type AWSApiMappingRequest = typeof AWSApiMappingRequestSchema.Type;
 
 export const AWSApiMappingRequestSchema = Schema.Struct({
   DomainName: Schema.String.annotate({ description: "The domain name." }),
@@ -163,13 +149,6 @@ export const AWSApiMappingRequestSchema = Schema.Struct({
   ApiId: Schema.String.annotate({ description: "The API identifier." }),
 });
 
-/**
- * The AWSApiMappingRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSApiMappingRelationshipIssues = [];
-
 export const AWSApiMappingResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("apigatewayv2"),
@@ -177,8 +156,8 @@ export const AWSApiMappingResourceTypeSchema = Schema.Struct({
 });
 
 /**
- * The AWSApiMappingResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSApiMappingResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSApiMappingResource<
   Props = AWSApiMappingProps,
@@ -201,10 +180,9 @@ export class AWSApiMappingResource<
       },
     });
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The ApiMappingId getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get ApiMappingId(): Required<AWSApiMappingOutputs>["ApiMappingId"] {
     const value: Required<AWSApiMappingOutputs>["ApiMappingId"] =
@@ -216,10 +194,9 @@ export class AWSApiMappingResource<
       );
     return value;
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The DomainName getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get DomainName(): Required<AWSApiMappingOutputs>["DomainName"] {
     const value: Required<AWSApiMappingOutputs>["DomainName"] =
@@ -231,12 +208,27 @@ export class AWSApiMappingResource<
       );
     return value;
   }
+  /**
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   */
+  output<Name extends keyof typeof AWSApiMappingOutputsSchema.fields>(
+    name: Name,
+  ) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSApiMappingOutputsSchema.fields[name]),
+    );
+  }
 }
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSApiMappingDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSApiMappingDeclaration<Props>(
   key: ResourceKey,
@@ -245,40 +237,29 @@ export function createAWSApiMappingDeclaration<Props>(
 ): AWSApiMappingResource<Props> {
   const resource: AWSApiMappingResource<Props> =
     new AWSApiMappingResource<Props>(key, props, binding);
-
   return resource;
 }
 
-/**
- * The AWSApiMapping resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
 export const AWSApiMapping = Effect.fn("AWSApiMapping")(function* (input: {
   logicalId: string;
   props: AWSApiMappingProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-
   const key: ResourceKey = { logicalId: input.logicalId };
-
   const declaration = yield* graph.resource(key);
-
   const props = yield* Schema.decodeEffect(AWSApiMappingPropsSchema)(
     input.props,
   );
-
   yield* declaration.registerEntity(AWSApiMappingResourceTypeSchema, {
     propsSchema: AWSApiMappingPropsSchema,
     requestSchema: AWSApiMappingRequestSchema,
     outputsSchema: AWSApiMappingOutputsSchema,
     props,
   });
-
   const resource: AWSApiMappingResource = createAWSApiMappingDeclaration(
     key,
     props,
     declaration.outputs,
   );
-
   return resource;
 });

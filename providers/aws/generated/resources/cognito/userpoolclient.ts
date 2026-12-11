@@ -1,29 +1,21 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
+  ResourceInputJsonSchema,
   type ResourceKey,
+  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
-type ResourceInputItems = globalThis.ReadonlyArray<string>;
-
 const ResourceInputItems = Schema.Array(Schema.String);
 
-type ResourceInputItems_1 = globalThis.ReadonlyArray<string>;
-
 const ResourceInputItems_1 = Schema.Array(Schema.String);
-
-interface TokenValidityUnits {
-  readonly AccessToken?: string;
-  readonly IdToken?: string;
-  readonly RefreshToken?: string;
-}
 
 const TokenValidityUnits = Schema.Struct({
   AccessToken: Schema.optionalKey(Schema.String),
@@ -31,73 +23,32 @@ const TokenValidityUnits = Schema.Struct({
   RefreshToken: Schema.optionalKey(Schema.String),
 }).annotate({ identifier: "TokenValidityUnits" });
 
-type RefreshTokenRotation = {
-  readonly Feature?: "ENABLED" | "DISABLED";
-  readonly RetryGracePeriodSeconds?: number;
-} & {
-  readonly [x: string]: Schema.Json;
-};
+const ResourceInputAlternatives = Schema.Literals(["ENABLED", "DISABLED"]);
 
 const RefreshTokenRotation = Schema.StructWithRest(
   Schema.Struct({
-    Feature: Schema.optionalKey(Schema.Literals(["ENABLED", "DISABLED"])),
+    Feature: Schema.optionalKey(ResourceInputAlternatives),
     RetryGracePeriodSeconds: Schema.optionalKey(
       Schema.Int.check(
-        Schema.isGreaterThanOrEqualTo(0).annotate({
-          expected: "a value greater than or equal to 0",
-        }),
-      ).check(
-        Schema.isLessThanOrEqualTo(60).annotate({
-          expected: "a value less than or equal to 60",
-        }),
+        Schema.isGreaterThanOrEqualTo(0),
+        Schema.isLessThanOrEqualTo(60),
       ),
     ),
   }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
+  [Schema.Record(Schema.String, ResourceInputJsonSchema)],
 ).annotate({ identifier: "RefreshTokenRotation" });
-
-type ResourceInputItems_2 = globalThis.ReadonlyArray<string>;
 
 const ResourceInputItems_2 = Schema.Array(Schema.String);
 
-type ResourceInputItems_3 = globalThis.ReadonlyArray<string>;
-
 const ResourceInputItems_3 = Schema.Array(Schema.String);
-
-type ResourceInputItems_4 = globalThis.ReadonlyArray<string>;
 
 const ResourceInputItems_4 = Schema.Array(Schema.String);
 
-type ResourceInputItems_5 = globalThis.ReadonlyArray<string>;
-
 const ResourceInputItems_5 = Schema.Array(Schema.String);
-
-type ResourceInputItems_6 = globalThis.ReadonlyArray<string>;
 
 const ResourceInputItems_6 = Schema.Array(Schema.String);
 
-type ResourceInputItems_7 = globalThis.ReadonlyArray<string>;
-
 const ResourceInputItems_7 = Schema.Array(Schema.String);
-
-interface AnalyticsConfiguration {
-  readonly ApplicationArn?: string;
-  readonly ApplicationId?: string;
-  readonly ExternalId?: string;
-  readonly RoleArn?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "iam";
-        readonly resource: "role";
-      }>
-    | string;
-  readonly UserDataShared?: boolean;
-}
 
 const AnalyticsConfiguration = Schema.Struct({
   ApplicationArn: Schema.optionalKey(Schema.String),
@@ -129,13 +80,23 @@ const AnalyticsConfiguration = Schema.Struct({
   UserDataShared: Schema.optionalKey(Schema.Boolean),
 }).annotate({ identifier: "AnalyticsConfiguration" });
 
-interface AnalyticsConfiguration_1 {
-  readonly ApplicationArn?: string;
-  readonly ApplicationId?: string;
-  readonly ExternalId?: string;
-  readonly RoleArn?: string;
-  readonly UserDataShared?: boolean;
-}
+const RefreshTokenRotation_1 = Schema.StructWithRest(
+  Schema.Struct({
+    Feature: Schema.optionalKey(ResourceInputAlternatives),
+    RetryGracePeriodSeconds: Schema.optionalKey(
+      Schema.Int.check(
+        Schema.isGreaterThanOrEqualTo(0),
+        Schema.isLessThanOrEqualTo(60),
+      ),
+    ),
+  }),
+  [
+    Schema.Record(
+      Schema.String,
+      Schema.Json.annotate({ expected: "JSON value" }),
+    ),
+  ],
+).annotate({ identifier: "RefreshTokenRotation_1" });
 
 const AnalyticsConfiguration_1 = Schema.Struct({
   ApplicationArn: Schema.optionalKey(Schema.String),
@@ -145,37 +106,7 @@ const AnalyticsConfiguration_1 = Schema.Struct({
   UserDataShared: Schema.optionalKey(Schema.Boolean),
 }).annotate({ identifier: "AnalyticsConfiguration_1" });
 
-export interface AWSUserPoolClientProps {
-  readonly ClientName?: string;
-  readonly ExplicitAuthFlows?: ResourceInputItems;
-  readonly GenerateSecret?: boolean;
-  readonly ReadAttributes?: ResourceInputItems_1;
-  readonly AuthSessionValidity?: number;
-  readonly RefreshTokenValidity?: number;
-  readonly AccessTokenValidity?: number;
-  readonly IdTokenValidity?: number;
-  readonly TokenValidityUnits?: TokenValidityUnits;
-  readonly RefreshTokenRotation?: RefreshTokenRotation;
-  readonly UserPoolId:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "cognito";
-        readonly resource: "userpool";
-      }>
-    | string;
-  readonly WriteAttributes?: ResourceInputItems_2;
-  readonly AllowedOAuthFlows?: ResourceInputItems_3;
-  readonly AllowedOAuthFlowsUserPoolClient?: boolean;
-  readonly AllowedOAuthScopes?: ResourceInputItems_4;
-  readonly CallbackURLs?: ResourceInputItems_5;
-  readonly DefaultRedirectURI?: string;
-  readonly LogoutURLs?: ResourceInputItems_6;
-  readonly SupportedIdentityProviders?: ResourceInputItems_7;
-  readonly AnalyticsConfiguration?: AnalyticsConfiguration;
-  readonly PreventUserExistenceErrors?: string;
-  readonly EnableTokenRevocation?: boolean;
-  readonly EnablePropagateAdditionalUserContextData?: boolean;
-}
+export type AWSUserPoolClientProps = typeof AWSUserPoolClientPropsSchema.Type;
 
 export const AWSUserPoolClientResourceSchema =
   ResourceSchemaAnnotationSchema.make({
@@ -183,7 +114,7 @@ export const AWSUserPoolClientResourceSchema =
     service: "cognito",
     resource: "userpoolclient",
     operation: "create",
-    stateSecretOutputKeys: [],
+    stateSecretOutputKeys: ["ClientSecret"],
     replacement: {
       order: "createBeforeDestroy",
       properties: [["GenerateSecret"], ["UserPoolId"]],
@@ -194,61 +125,33 @@ export const AWSUserPoolClientResourceSchema =
 export const AWSUserPoolClientPropsSchema = annotateResourceSchema(
   Schema.Struct({
     ClientName: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      ),
+      Schema.String.check(Schema.isMinLength(1), Schema.isMaxCodePoints(128)),
     ),
     ExplicitAuthFlows: Schema.optionalKey(ResourceInputItems),
     GenerateSecret: Schema.optionalKey(Schema.Boolean),
     ReadAttributes: Schema.optionalKey(ResourceInputItems_1),
     AuthSessionValidity: Schema.optionalKey(
       Schema.Int.check(
-        Schema.isGreaterThanOrEqualTo(3).annotate({
-          expected: "a value greater than or equal to 3",
-        }),
-      ).check(
-        Schema.isLessThanOrEqualTo(15).annotate({
-          expected: "a value less than or equal to 15",
-        }),
+        Schema.isGreaterThanOrEqualTo(3),
+        Schema.isLessThanOrEqualTo(15),
       ),
     ),
     RefreshTokenValidity: Schema.optionalKey(
       Schema.Int.check(
-        Schema.isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
-        }),
-      ).check(
-        Schema.isLessThanOrEqualTo(315360000).annotate({
-          expected: "a value less than or equal to 315360000",
-        }),
+        Schema.isGreaterThanOrEqualTo(1),
+        Schema.isLessThanOrEqualTo(315360000),
       ),
     ),
     AccessTokenValidity: Schema.optionalKey(
       Schema.Int.check(
-        Schema.isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
-        }),
-      ).check(
-        Schema.isLessThanOrEqualTo(86400).annotate({
-          expected: "a value less than or equal to 86400",
-        }),
+        Schema.isGreaterThanOrEqualTo(1),
+        Schema.isLessThanOrEqualTo(86400),
       ),
     ),
     IdTokenValidity: Schema.optionalKey(
       Schema.Int.check(
-        Schema.isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
-        }),
-      ).check(
-        Schema.isLessThanOrEqualTo(86400).annotate({
-          expected: "a value less than or equal to 86400",
-        }),
+        Schema.isGreaterThanOrEqualTo(1),
+        Schema.isLessThanOrEqualTo(86400),
       ),
     ),
     TokenValidityUnits: Schema.optionalKey(TokenValidityUnits),
@@ -292,12 +195,8 @@ export const AWSUserPoolClientPropsSchema = annotateResourceSchema(
   AWSUserPoolClientResourceSchema,
 );
 
-export interface AWSUserPoolClientOutputs {
-  readonly ClientSecret?: string;
-  readonly Name?: string;
-  readonly ClientId?: string;
-  readonly UserPoolId: string;
-}
+export type AWSUserPoolClientOutputs =
+  typeof AWSUserPoolClientOutputsSchema.Type;
 
 export const AWSUserPoolClientOutputsSchema = Schema.Struct({
   ClientSecret: Schema.optionalKey(Schema.String),
@@ -306,93 +205,42 @@ export const AWSUserPoolClientOutputsSchema = Schema.Struct({
   UserPoolId: Schema.String,
 });
 
-export interface AWSUserPoolClientRequest {
-  readonly ClientName?: string;
-  readonly ExplicitAuthFlows?: ResourceInputItems;
-  readonly GenerateSecret?: boolean;
-  readonly ReadAttributes?: ResourceInputItems_1;
-  readonly AuthSessionValidity?: number;
-  readonly RefreshTokenValidity?: number;
-  readonly AccessTokenValidity?: number;
-  readonly IdTokenValidity?: number;
-  readonly TokenValidityUnits?: TokenValidityUnits;
-  readonly RefreshTokenRotation?: RefreshTokenRotation;
-  readonly UserPoolId: string;
-  readonly WriteAttributes?: ResourceInputItems_2;
-  readonly AllowedOAuthFlows?: ResourceInputItems_3;
-  readonly AllowedOAuthFlowsUserPoolClient?: boolean;
-  readonly AllowedOAuthScopes?: ResourceInputItems_4;
-  readonly CallbackURLs?: ResourceInputItems_5;
-  readonly DefaultRedirectURI?: string;
-  readonly LogoutURLs?: ResourceInputItems_6;
-  readonly SupportedIdentityProviders?: ResourceInputItems_7;
-  readonly AnalyticsConfiguration?: AnalyticsConfiguration_1;
-  readonly PreventUserExistenceErrors?: string;
-  readonly EnableTokenRevocation?: boolean;
-  readonly EnablePropagateAdditionalUserContextData?: boolean;
-}
+export type AWSUserPoolClientRequest =
+  typeof AWSUserPoolClientRequestSchema.Type;
 
 export const AWSUserPoolClientRequestSchema = Schema.Struct({
   ClientName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(128).annotate({
-        expected: "a string with at most 128 code points",
-      }),
-    ),
+    Schema.String.check(Schema.isMinLength(1), Schema.isMaxCodePoints(128)),
   ),
   ExplicitAuthFlows: Schema.optionalKey(ResourceInputItems),
   GenerateSecret: Schema.optionalKey(Schema.Boolean),
   ReadAttributes: Schema.optionalKey(ResourceInputItems_1),
   AuthSessionValidity: Schema.optionalKey(
     Schema.Int.check(
-      Schema.isGreaterThanOrEqualTo(3).annotate({
-        expected: "a value greater than or equal to 3",
-      }),
-    ).check(
-      Schema.isLessThanOrEqualTo(15).annotate({
-        expected: "a value less than or equal to 15",
-      }),
+      Schema.isGreaterThanOrEqualTo(3),
+      Schema.isLessThanOrEqualTo(15),
     ),
   ),
   RefreshTokenValidity: Schema.optionalKey(
     Schema.Int.check(
-      Schema.isGreaterThanOrEqualTo(1).annotate({
-        expected: "a value greater than or equal to 1",
-      }),
-    ).check(
-      Schema.isLessThanOrEqualTo(315360000).annotate({
-        expected: "a value less than or equal to 315360000",
-      }),
+      Schema.isGreaterThanOrEqualTo(1),
+      Schema.isLessThanOrEqualTo(315360000),
     ),
   ),
   AccessTokenValidity: Schema.optionalKey(
     Schema.Int.check(
-      Schema.isGreaterThanOrEqualTo(1).annotate({
-        expected: "a value greater than or equal to 1",
-      }),
-    ).check(
-      Schema.isLessThanOrEqualTo(86400).annotate({
-        expected: "a value less than or equal to 86400",
-      }),
+      Schema.isGreaterThanOrEqualTo(1),
+      Schema.isLessThanOrEqualTo(86400),
     ),
   ),
   IdTokenValidity: Schema.optionalKey(
     Schema.Int.check(
-      Schema.isGreaterThanOrEqualTo(1).annotate({
-        expected: "a value greater than or equal to 1",
-      }),
-    ).check(
-      Schema.isLessThanOrEqualTo(86400).annotate({
-        expected: "a value less than or equal to 86400",
-      }),
+      Schema.isGreaterThanOrEqualTo(1),
+      Schema.isLessThanOrEqualTo(86400),
     ),
   ),
   TokenValidityUnits: Schema.optionalKey(TokenValidityUnits),
-  RefreshTokenRotation: Schema.optionalKey(RefreshTokenRotation),
+  RefreshTokenRotation: Schema.optionalKey(RefreshTokenRotation_1),
   UserPoolId: Schema.String,
   WriteAttributes: Schema.optionalKey(ResourceInputItems_2),
   AllowedOAuthFlows: Schema.optionalKey(ResourceInputItems_3),
@@ -408,13 +256,6 @@ export const AWSUserPoolClientRequestSchema = Schema.Struct({
   EnablePropagateAdditionalUserContextData: Schema.optionalKey(Schema.Boolean),
 });
 
-/**
- * The AWSUserPoolClientRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSUserPoolClientRelationshipIssues = [];
-
 export const AWSUserPoolClientResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("cognito"),
@@ -422,8 +263,8 @@ export const AWSUserPoolClientResourceTypeSchema = Schema.Struct({
 });
 
 /**
- * The AWSUserPoolClientResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSUserPoolClientResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSUserPoolClientResource<
   Props = AWSUserPoolClientProps,
@@ -446,10 +287,9 @@ export class AWSUserPoolClientResource<
       },
     });
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The ClientSecret getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get ClientSecret(): Required<AWSUserPoolClientOutputs>["ClientSecret"] {
     const value: Required<AWSUserPoolClientOutputs>["ClientSecret"] =
@@ -461,10 +301,9 @@ export class AWSUserPoolClientResource<
       );
     return value;
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The Name getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get Name(): Required<AWSUserPoolClientOutputs>["Name"] {
     const value: Required<AWSUserPoolClientOutputs>["Name"] =
@@ -476,10 +315,9 @@ export class AWSUserPoolClientResource<
       );
     return value;
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The ClientId getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get ClientId(): Required<AWSUserPoolClientOutputs>["ClientId"] {
     const value: Required<AWSUserPoolClientOutputs>["ClientId"] =
@@ -491,10 +329,9 @@ export class AWSUserPoolClientResource<
       );
     return value;
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The UserPoolId getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get UserPoolId(): Required<AWSUserPoolClientOutputs>["UserPoolId"] {
     const value: Required<AWSUserPoolClientOutputs>["UserPoolId"] =
@@ -506,12 +343,27 @@ export class AWSUserPoolClientResource<
       );
     return value;
   }
+  /**
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   */
+  output<Name extends keyof typeof AWSUserPoolClientOutputsSchema.fields>(
+    name: Name,
+  ) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSUserPoolClientOutputsSchema.fields[name]),
+    );
+  }
 }
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSUserPoolClientDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSUserPoolClientDeclaration<Props>(
   key: ResourceKey,
@@ -520,36 +372,25 @@ export function createAWSUserPoolClientDeclaration<Props>(
 ): AWSUserPoolClientResource<Props> {
   const resource: AWSUserPoolClientResource<Props> =
     new AWSUserPoolClientResource<Props>(key, props, binding);
-
   return resource;
 }
 
-/**
- * The AWSUserPoolClient resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
 export const AWSUserPoolClient = Effect.fn("AWSUserPoolClient")(
   function* (input: { logicalId: string; props: AWSUserPoolClientProps }) {
     const graph = yield* ResourceGraphBuilder;
-
     const key: ResourceKey = { logicalId: input.logicalId };
-
     const declaration = yield* graph.resource(key);
-
     const props = yield* Schema.decodeEffect(AWSUserPoolClientPropsSchema)(
       input.props,
     );
-
     yield* declaration.registerEntity(AWSUserPoolClientResourceTypeSchema, {
       propsSchema: AWSUserPoolClientPropsSchema,
       requestSchema: AWSUserPoolClientRequestSchema,
       outputsSchema: AWSUserPoolClientOutputsSchema,
       props,
     });
-
     const resource: AWSUserPoolClientResource =
       createAWSUserPoolClientDeclaration(key, props, declaration.outputs);
-
     return resource;
   },
 );

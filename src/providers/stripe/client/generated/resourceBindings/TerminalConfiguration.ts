@@ -147,8 +147,8 @@ export const StripeTerminalConfigurationResourceTypeSchema = Schema.Struct({
 });
 
 /**
- * The StripeTerminalConfigurationResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The StripeTerminalConfigurationResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class StripeTerminalConfigurationResource<
   Props = StripeTerminalConfigurationPropsEntity,
@@ -173,8 +173,8 @@ export class StripeTerminalConfigurationResource<
   }
 
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The TerminalConfigurationId getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get TerminalConfigurationId(): Required<StripeTerminalConfigurationOutputs>["TerminalConfigurationId"] {
     const value: Required<StripeTerminalConfigurationOutputs>["TerminalConfigurationId"] =
@@ -189,9 +189,8 @@ export class StripeTerminalConfigurationResource<
 }
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createStripeTerminalConfigurationDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createStripeTerminalConfigurationDeclaration<Props>(
   key: ResourceKey,

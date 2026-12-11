@@ -1,45 +1,23 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// biome-ignore-all lint/complexity/useRegexLiterals: Registry patterns can contain control characters that Biome rejects in regex literals.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
+  ResourceInputJsonSchema,
   type ResourceKey,
+  ResourceOutput,
+  ResourceOutputSchema,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
-type ResourceInputAlternatives =
-  | {
-      readonly [x: string]: Schema.Json;
-    }
-  | string;
-
-const ResourceInputAlternatives = Schema.Union([
-  Schema.Record(
-    Schema.String,
-    Schema.Json.annotate({ expected: "JSON value" }),
-  ),
-  Schema.String,
-]).annotate({
-  description:
-    'A policy document that contains the permissions for the ``RestApi`` resource. To set the ARN for the policy, use the ``!Join`` intrinsic function with ``""`` as delimiter and values of ``"execute-api:/"`` and ``"*"``.',
-});
-
-interface S3Location {
-  readonly Bucket?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "s3";
-        readonly resource: "bucket";
-      }>
-    | string;
-  readonly ETag?: string;
-  readonly Version?: string;
-  readonly Key?: string;
-}
+const resourcePattern_1 = Schema.isPattern(
+  new globalThis.RegExp("[a-zA-Z0-9]+", "u"),
+);
 
 const S3Location = Schema.Struct({
   Bucket: Schema.optionalKey(
@@ -91,52 +69,13 @@ const S3Location = Schema.Struct({
   identifier: "S3Location",
 });
 
-type ResourceInputAlternatives_1 =
-  | {
-      readonly [x: string]: string;
-    }
-  | string;
-
-const ResourceInputAlternatives_1 = Schema.Union([
-  Schema.Record(
-    Schema.String.check(
-      Schema.isPattern(new globalThis.RegExp("[a-zA-Z0-9]+", "u")).annotate({
-        expected: "a string matching the RegExp [a-zA-Z0-9]+",
-      }),
-    ),
-    Schema.String,
-  ),
-  Schema.String,
-]).annotate({ description: "" });
-
-type ResourceInputItems = globalThis.ReadonlyArray<string>;
-
 const ResourceInputItems = Schema.Array(Schema.String)
   .annotate({ description: "" })
-  .check(
-    Schema.isUnique().annotate({ expected: "an array with unique items" }),
-  );
-
-type ResourceInputItems_1 = globalThis.ReadonlyArray<string>;
+  .check(Schema.isUnique());
 
 const ResourceInputItems_1 = Schema.Array(Schema.String)
   .annotate({ description: "" })
-  .check(
-    Schema.isUnique().annotate({ expected: "an array with unique items" }),
-  );
-
-interface EndpointConfiguration {
-  readonly IpAddressType?: string;
-  readonly Types?: ResourceInputItems_1;
-  readonly VpcEndpointIds?: globalThis.ReadonlyArray<
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "ec2";
-        readonly resource: "vpcendpoint";
-      }>
-    | string
-  >;
-}
+  .check(Schema.isUnique());
 
 const EndpointConfiguration = Schema.Struct({
   IpAddressType: Schema.optionalKey(
@@ -168,37 +107,13 @@ const EndpointConfiguration = Schema.Struct({
       ]),
     )
       .annotate({ description: "" })
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
+      .check(Schema.isUnique()),
   ),
 }).annotate({
   description:
     "The ``EndpointConfiguration`` property type specifies the endpoint types and IP address types of a REST API.\n ``EndpointConfiguration`` is a property of the [AWS::ApiGateway::RestApi](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-apigateway-restapi.html) resource.",
   identifier: "EndpointConfiguration",
 });
-
-type ResourceInputAlternatives_2 =
-  | {
-      readonly [x: string]: Schema.Json;
-    }
-  | string;
-
-const ResourceInputAlternatives_2 = Schema.Union([
-  Schema.Record(
-    Schema.String,
-    Schema.Json.annotate({ expected: "JSON value" }),
-  ),
-  Schema.String,
-]).annotate({
-  description:
-    "An OpenAPI specification that defines a set of RESTful APIs in JSON format. For YAML templates, you can also provide the specification in YAML format.",
-});
-
-interface Tag {
-  readonly Value: string;
-  readonly Key: string;
-}
 
 const Tag = Schema.Struct({
   Value: Schema.String.annotate({
@@ -214,16 +129,7 @@ const Tag = Schema.Struct({
   identifier: "Tag",
 });
 
-type ResourceInputItems_2 = globalThis.ReadonlyArray<Tag>;
-
 const ResourceInputItems_2 = Schema.Array(Tag).annotate({ description: "" });
-
-interface S3Location_1 {
-  readonly Bucket?: string;
-  readonly ETag?: string;
-  readonly Version?: string;
-  readonly Key?: string;
-}
 
 const S3Location_1 = Schema.Struct({
   Bucket: Schema.optionalKey(
@@ -255,12 +161,6 @@ const S3Location_1 = Schema.Struct({
   identifier: "S3Location_1",
 });
 
-interface EndpointConfiguration_1 {
-  readonly IpAddressType?: string;
-  readonly Types?: ResourceInputItems_1;
-  readonly VpcEndpointIds?: globalThis.ReadonlyArray<string>;
-}
-
 const EndpointConfiguration_1 = Schema.Struct({
   IpAddressType: Schema.optionalKey(
     Schema.String.annotate({ description: "" }),
@@ -269,9 +169,7 @@ const EndpointConfiguration_1 = Schema.Struct({
   VpcEndpointIds: Schema.optionalKey(
     Schema.Array(Schema.String)
       .annotate({ description: "" })
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
+      .check(Schema.isUnique()),
   ),
 }).annotate({
   description:
@@ -279,31 +177,7 @@ const EndpointConfiguration_1 = Schema.Struct({
   identifier: "EndpointConfiguration_1",
 });
 
-export interface AWSRestApiProps {
-  readonly Policy?: ResourceInputAlternatives;
-  readonly BodyS3Location?: S3Location;
-  readonly Description?: string;
-  readonly MinimumCompressionSize?: number;
-  readonly Parameters?: ResourceInputAlternatives_1;
-  readonly CloneFrom?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "apigateway";
-        readonly resource: "restapi";
-      }>
-    | string;
-  readonly Mode?: string;
-  readonly DisableExecuteApiEndpoint?: boolean;
-  readonly FailOnWarnings?: boolean;
-  readonly BinaryMediaTypes?: ResourceInputItems;
-  readonly Name?: string;
-  readonly SecurityPolicy?: string;
-  readonly ApiKeySourceType?: string;
-  readonly EndpointConfiguration?: EndpointConfiguration;
-  readonly Body?: ResourceInputAlternatives_2;
-  readonly Tags?: ResourceInputItems_2;
-  readonly EndpointAccessMode?: string;
-}
+export type AWSRestApiProps = typeof AWSRestApiPropsSchema.Type;
 
 export const AWSRestApiResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
@@ -316,17 +190,36 @@ export const AWSRestApiResourceSchema = ResourceSchemaAnnotationSchema.make({
 
 export const AWSRestApiPropsSchema = annotateResourceSchema(
   Schema.Struct({
-    Policy: Schema.optionalKey(ResourceInputAlternatives),
+    Policy: Schema.optionalKey(
+      Schema.Union([
+        Schema.Record(Schema.String, ResourceInputJsonSchema),
+        Schema.String,
+      ]).annotate({
+        description:
+          'A policy document that contains the permissions for the ``RestApi`` resource. To set the ARN for the policy, use the ``!Join`` intrinsic function with ``""`` as delimiter and values of ``"execute-api:/"`` and ``"*"``.',
+      }),
+    ),
     BodyS3Location: Schema.optionalKey(S3Location),
     Description: Schema.optionalKey(
       Schema.String.annotate({ description: "" }),
     ),
     MinimumCompressionSize: Schema.optionalKey(
-      Schema.Number.annotate({ description: "" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+      Schema.Number.annotate({ description: "" }).check(Schema.isInt()),
     ),
-    Parameters: Schema.optionalKey(ResourceInputAlternatives_1),
+    Parameters: Schema.optionalKey(
+      Schema.Union([
+        Schema.Record(
+          Schema.String.check(resourcePattern_1),
+          Schema.Union([
+            Schema.String,
+            ResourceOutputSchema(Schema.String).annotate({
+              expected: "ResourceOutput",
+            }),
+          ]),
+        ),
+        Schema.String,
+      ]).annotate({ description: "" }),
+    ),
     CloneFrom: Schema.optionalKey(
       Schema.Union([
         Schema.Union([
@@ -376,7 +269,15 @@ export const AWSRestApiPropsSchema = annotateResourceSchema(
       Schema.String.annotate({ description: "" }),
     ),
     EndpointConfiguration: Schema.optionalKey(EndpointConfiguration),
-    Body: Schema.optionalKey(ResourceInputAlternatives_2),
+    Body: Schema.optionalKey(
+      Schema.Union([
+        Schema.Record(Schema.String, ResourceInputJsonSchema),
+        Schema.String,
+      ]).annotate({
+        description:
+          "An OpenAPI specification that defines a set of RESTful APIs in JSON format. For YAML templates, you can also provide the specification in YAML format.",
+      }),
+    ),
     Tags: Schema.optionalKey(ResourceInputItems_2),
     EndpointAccessMode: Schema.optionalKey(
       Schema.String.annotate({ description: "" }),
@@ -385,10 +286,7 @@ export const AWSRestApiPropsSchema = annotateResourceSchema(
   AWSRestApiResourceSchema,
 );
 
-export interface AWSRestApiOutputs {
-  readonly RestApiId?: string;
-  readonly RootResourceId?: string;
-}
+export type AWSRestApiOutputs = typeof AWSRestApiOutputsSchema.Type;
 
 export const AWSRestApiOutputsSchema = Schema.Struct({
   RestApiId: Schema.optionalKey(Schema.String.annotate({ description: "" })),
@@ -397,36 +295,32 @@ export const AWSRestApiOutputsSchema = Schema.Struct({
   ),
 });
 
-export interface AWSRestApiRequest {
-  readonly Policy?: ResourceInputAlternatives;
-  readonly BodyS3Location?: S3Location_1;
-  readonly Description?: string;
-  readonly MinimumCompressionSize?: number;
-  readonly Parameters?: ResourceInputAlternatives_1;
-  readonly CloneFrom?: string;
-  readonly Mode?: string;
-  readonly DisableExecuteApiEndpoint?: boolean;
-  readonly FailOnWarnings?: boolean;
-  readonly BinaryMediaTypes?: ResourceInputItems;
-  readonly Name?: string;
-  readonly SecurityPolicy?: string;
-  readonly ApiKeySourceType?: string;
-  readonly EndpointConfiguration?: EndpointConfiguration_1;
-  readonly Body?: ResourceInputAlternatives_2;
-  readonly Tags?: ResourceInputItems_2;
-  readonly EndpointAccessMode?: string;
-}
+export type AWSRestApiRequest = typeof AWSRestApiRequestSchema.Type;
 
 export const AWSRestApiRequestSchema = Schema.Struct({
-  Policy: Schema.optionalKey(ResourceInputAlternatives),
+  Policy: Schema.optionalKey(
+    Schema.Union([
+      Schema.Record(
+        Schema.String,
+        Schema.Json.annotate({ expected: "JSON value" }),
+      ),
+      Schema.String,
+    ]).annotate({
+      description:
+        'A policy document that contains the permissions for the ``RestApi`` resource. To set the ARN for the policy, use the ``!Join`` intrinsic function with ``""`` as delimiter and values of ``"execute-api:/"`` and ``"*"``.',
+    }),
+  ),
   BodyS3Location: Schema.optionalKey(S3Location_1),
   Description: Schema.optionalKey(Schema.String.annotate({ description: "" })),
   MinimumCompressionSize: Schema.optionalKey(
-    Schema.Number.annotate({ description: "" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-    ),
+    Schema.Number.annotate({ description: "" }).check(Schema.isInt()),
   ),
-  Parameters: Schema.optionalKey(ResourceInputAlternatives_1),
+  Parameters: Schema.optionalKey(
+    Schema.Union([
+      Schema.Record(Schema.String.check(resourcePattern_1), Schema.String),
+      Schema.String,
+    ]).annotate({ description: "" }),
+  ),
   CloneFrom: Schema.optionalKey(Schema.String.annotate({ description: "" })),
   Mode: Schema.optionalKey(
     Schema.String.annotate({
@@ -454,19 +348,23 @@ export const AWSRestApiRequestSchema = Schema.Struct({
     Schema.String.annotate({ description: "" }),
   ),
   EndpointConfiguration: Schema.optionalKey(EndpointConfiguration_1),
-  Body: Schema.optionalKey(ResourceInputAlternatives_2),
+  Body: Schema.optionalKey(
+    Schema.Union([
+      Schema.Record(
+        Schema.String,
+        Schema.Json.annotate({ expected: "JSON value" }),
+      ),
+      Schema.String,
+    ]).annotate({
+      description:
+        "An OpenAPI specification that defines a set of RESTful APIs in JSON format. For YAML templates, you can also provide the specification in YAML format.",
+    }),
+  ),
   Tags: Schema.optionalKey(ResourceInputItems_2),
   EndpointAccessMode: Schema.optionalKey(
     Schema.String.annotate({ description: "" }),
   ),
 });
-
-/**
- * The AWSRestApiRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSRestApiRelationshipIssues = [];
 
 export const AWSRestApiResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
@@ -475,8 +373,8 @@ export const AWSRestApiResourceTypeSchema = Schema.Struct({
 });
 
 /**
- * The AWSRestApiResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSRestApiResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSRestApiResource<
   Props = AWSRestApiProps,
@@ -499,10 +397,9 @@ export class AWSRestApiResource<
       },
     });
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The RestApiId getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get RestApiId(): Required<AWSRestApiOutputs>["RestApiId"] {
     const value: Required<AWSRestApiOutputs>["RestApiId"] =
@@ -514,10 +411,9 @@ export class AWSRestApiResource<
       );
     return value;
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The RootResourceId getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get RootResourceId(): Required<AWSRestApiOutputs>["RootResourceId"] {
     const value: Required<AWSRestApiOutputs>["RootResourceId"] =
@@ -529,12 +425,25 @@ export class AWSRestApiResource<
       );
     return value;
   }
+  /**
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   */
+  output<Name extends keyof typeof AWSRestApiOutputsSchema.fields>(name: Name) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSRestApiOutputsSchema.fields[name]),
+    );
+  }
 }
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSRestApiDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSRestApiDeclaration<Props>(
   key: ResourceKey,
@@ -546,38 +455,27 @@ export function createAWSRestApiDeclaration<Props>(
     props,
     binding,
   );
-
   return resource;
 }
 
-/**
- * The AWSRestApi resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
 export const AWSRestApi = Effect.fn("AWSRestApi")(function* (input: {
   logicalId: string;
   props: AWSRestApiProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-
   const key: ResourceKey = { logicalId: input.logicalId };
-
   const declaration = yield* graph.resource(key);
-
   const props = yield* Schema.decodeEffect(AWSRestApiPropsSchema)(input.props);
-
   yield* declaration.registerEntity(AWSRestApiResourceTypeSchema, {
     propsSchema: AWSRestApiPropsSchema,
     requestSchema: AWSRestApiRequestSchema,
     outputsSchema: AWSRestApiOutputsSchema,
     props,
   });
-
   const resource: AWSRestApiResource = createAWSRestApiDeclaration(
     key,
     props,
     declaration.outputs,
   );
-
   return resource;
 });

@@ -1,45 +1,38 @@
-import {
-  Clock,
-  Context,
-  DateTime,
-  Effect,
-  Match,
-  Number as Num,
-  Option,
-  Random,
-  Schedule,
-  Schema,
-} from "effect";
-
-import { HttpClientError } from "effect/http";
+import * as Clock from "effect/Clock";
+import * as Context from "effect/Context";
+import * as DateTime from "effect/DateTime";
+import * as Duration from "effect/Duration";
+import * as Effect from "effect/Effect";
+import * as HttpClientError from "effect/http/HttpClientError";
+import * as Layer from "effect/Layer";
+import * as Match from "effect/Match";
+import * as Num from "effect/Number";
+import * as Option from "effect/Option";
+import * as Random from "effect/Random";
+import * as Schedule from "effect/Schedule";
+import * as Schema from "effect/Schema";
 import { AwsServiceError } from "./awsClientModel.js";
 
-export interface AwsRetryContext {
-  readonly attempt: number;
-  readonly retryAfter: string | undefined;
-}
-
-/**
- * The AwsRetryPolicy service lets a caller honor an AWS retry hint while
- * retaining control of attempt limits and cancellation.
- */
 export class AwsRetryPolicy extends Context.Service<AwsRetryPolicy>()(
   "@nomoss/aws/sdk/client-core/awsRetryPolicy",
   {
     make: Effect.sync(() => {
       /**
-       * The retryDelay service method returns the wait in milliseconds for
-       * an attempt. A valid Retry-After value can extend the usual backoff.
+       * Apply full jitter to the capped exponential delay. A valid
+       * Retry-After value sets a minimum wait even when it exceeds the cap.
+       *
+       * @see ../../../../refs/effect/packages/effect/src/Schedule.ts (modifyDelay)
+       * @see ../../../../refs/effect/packages/effect/src/Random.ts (nextBetween)
        */
       const retryDelay = Effect.fn("AwsRetryPolicy.retryDelay")(function* (
-        context: AwsRetryContext,
+        duration: Duration.Duration,
+        retryAfter: string | undefined,
       ) {
         const now = yield* Clock.currentTimeMillis;
-        const jitter = yield* Random.next;
-        const backoff =
-          jitter * Num.min(20_000, 100 * 2 ** (context.attempt - 1));
+        const capped = Duration.min(duration, Duration.seconds(20));
+        const backoff = yield* Random.nextBetween(0, Duration.toMillis(capped));
 
-        const providerDelay = Option.fromUndefinedOr(context.retryAfter).pipe(
+        const providerDelay = Option.fromUndefinedOr(retryAfter).pipe(
           Option.flatMap((hint) =>
             Option.match(Schema.decodeOption(Schema.FiniteFromString)(hint), {
               onSome: (seconds) => Option.some(seconds * 1000),
@@ -63,7 +56,8 @@ export class AwsRetryPolicy extends Context.Service<AwsRetryPolicy>()(
        * rejection can ask the caller to wait longer through Retry-After.
        */
       const schedule = (maxAttempts: number) =>
-        Schedule.recurs(maxAttempts - 1).pipe(
+        Schedule.exponential("100 millis").pipe(
+          Schedule.upTo({ times: maxAttempts - 1 }),
           // Schedule.map evaluates a returned AwsServiceError as a failure.
           // Its plain retry fields let Schedule.while decide whether to retry.
           Schedule.map(({ input }) =>
@@ -83,12 +77,14 @@ export class AwsRetryPolicy extends Context.Service<AwsRetryPolicy>()(
             ),
           ),
           Schedule.while(({ output }) => output.retryable),
-          Schedule.addDelay(({ attempt, output }) =>
-            retryDelay({ attempt, retryAfter: output.retryAfter }),
+          Schedule.modifyDelay(({ duration, output }) =>
+            retryDelay(duration, output.retryAfter),
           ),
         );
 
-      return { retryDelay, schedule };
+      return { schedule };
     }),
   },
-) {}
+) {
+  static readonly layer = Layer.effect(AwsRetryPolicy, AwsRetryPolicy.make);
+}

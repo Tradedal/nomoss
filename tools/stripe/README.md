@@ -71,6 +71,8 @@ Check the [resource command rules](#execute-resource-commands) before relying on
 
 ## Compose resource generation
 
+The [client generator](generator/stripeClientGenerator.ts) coordinates source preparation, compilation, and publication. [Source services](generator/source) load the pinned specification and resolve operation bindings. [Schema services](generator/schemas) compile models and assign their generated definitions. [Resource services](generator/resources) produce declaration inputs, resource bindings, and dispatch code. [Module services](generator/modules) assemble client and catalog files, resolve their imports, and publish the checked output. [generatorLayer.ts](generator/generatorLayer.ts) connects these services for the compiler commands.
+
 To build a resource catalog in a generation program, provide [resourceCatalogServicesLayer](../codegen/resourceCatalogLayers.ts) with Effect.provide and call [ResourceCatalogs.buildDiscoveredCatalog](../codegen/resourceCatalogs.ts) with the corrected OperationCatalog and reviewed hints. Pass an existing schema graph when several generation steps need the same definitions. Inspect each returned resource's operations for executable bindings and bindingIssues for operations or relationships that still need a selection.
 
 Call buildOpenApiCatalog when you have explicitly selected an OpenAPI resource and need its output fields, saved identity, and operations validated together. Use buildCatalog for a CloudFormation Registry definition or prepared ResourceDefinition. Pass the resulting output metadata to emitCatalog to add it to a TypeScript module.
@@ -98,11 +100,11 @@ After regeneration, check that generated clients follow the discovered resource 
 
 ### Review generated contracts
 
-Check that a shared model or operation contract uses the same name for its type and schema. Effect's `CodeDocument` supplies both expressions and the `Schema.suspend` callbacks for recursive references. If you change normalization or compilation, preserve the provider's descriptions and constraints in both outputs.
+The client generator lowers request, response, error, and resource output schemas together through Effect's `SchemaRepresentation.toRepresentations`. The [shared schema emitter](../codegen/schemaEmitter.ts) emits schema initializers and payload types. It reuses repeated validators within a module and shares pattern declarations across modules. Resource declaration inputs compile separately because their annotation callbacks describe how an input resolves a reference to another resource.
 
 Configure modelModules and defaultModelModule in the source manifest to choose which module under generated/models owns each shared schema. For example, paymentMethods.ts groups wallet schemas with the other payment method models. Use clientNames to override a client name for a discovered operation path. These naming and module options apply to the complete discovery result, so review their effect across all generated consumers. Operations sharing a client belong to that client's module. Creation and update keep separate input contracts because they can accept different requests even when their responses use the same model.
 
-Preserve Schema.suspend when a shared model imports another model module or refers to a later declaration in the same file. JavaScript may otherwise evaluate a schema before its declaration has initialized. StripeModuleEmitter and StripeSchemaEmitter defer those shared-model initializers while retaining Effect's compiled schema and public type. Declaration input modules keep their own initialization rules, and schemas used to construct output references retain the concrete Struct fields that those references require.
+The shared emitter uses `Schema.suspend` for recursive references and for shared models that read other model declarations during initialization. The suspension lets a model wait until its dependencies have initialized, including when two model modules import each other. Resource output schemas keep their concrete Struct fields because resource declarations use those fields to construct output references.
 
 Preserve the generated names that callers import. The `Stripe` prefix identifies provider models, and `StripeResourceInput` identifies schemas that accept unresolved resource references. Resource registration and lifecycle code import the catalog property and output schemas by their `Schema` names and use the corresponding payload types.
 

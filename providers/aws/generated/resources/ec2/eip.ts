@@ -1,20 +1,16 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
-
-interface Tag {
-  readonly Key: string;
-  readonly Value: string;
-}
 
 const Tag = Schema.Struct({
   Key: Schema.String.annotate({ description: "The tag key." }),
@@ -25,29 +21,12 @@ const Tag = Schema.Struct({
   identifier: "Tag",
 });
 
-type ResourceInputItems = globalThis.ReadonlyArray<Tag>;
-
 const ResourceInputItems = Schema.Array(Tag).annotate({
   description:
     "Any tags assigned to the Elastic IP address.\n  Updates to the ``Tags`` property may require *some interruptions*. Updates on an EIP reassociates the address on its associated resource.",
 });
 
-export interface AWSEIPProps {
-  readonly Domain?: string;
-  readonly NetworkBorderGroup?: string;
-  readonly TransferAddress?: string;
-  readonly InstanceId?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "ec2";
-        readonly resource: "instance";
-      }>
-    | string;
-  readonly PublicIpv4Pool?: string;
-  readonly IpamPoolId?: string;
-  readonly Address?: string;
-  readonly Tags?: ResourceInputItems;
-}
+export type AWSEIPProps = typeof AWSEIPPropsSchema.Type;
 
 export const AWSEIPResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
@@ -126,26 +105,14 @@ export const AWSEIPPropsSchema = annotateResourceSchema(
   AWSEIPResourceSchema,
 );
 
-export interface AWSEIPOutputs {
-  readonly PublicIp?: string;
-  readonly AllocationId?: string;
-}
+export type AWSEIPOutputs = typeof AWSEIPOutputsSchema.Type;
 
 export const AWSEIPOutputsSchema = Schema.Struct({
   PublicIp: Schema.optionalKey(Schema.String.annotate({ description: "" })),
   AllocationId: Schema.optionalKey(Schema.String.annotate({ description: "" })),
 });
 
-export interface AWSEIPRequest {
-  readonly Domain?: string;
-  readonly NetworkBorderGroup?: string;
-  readonly TransferAddress?: string;
-  readonly InstanceId?: string;
-  readonly PublicIpv4Pool?: string;
-  readonly IpamPoolId?: string;
-  readonly Address?: string;
-  readonly Tags?: ResourceInputItems;
-}
+export type AWSEIPRequest = typeof AWSEIPRequestSchema.Type;
 
 export const AWSEIPRequestSchema = Schema.Struct({
   Domain: Schema.optionalKey(
@@ -183,13 +150,6 @@ export const AWSEIPRequestSchema = Schema.Struct({
   Tags: Schema.optionalKey(ResourceInputItems),
 });
 
-/**
- * The AWSEIPRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSEIPRelationshipIssues = [];
-
 export const AWSEIPResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("ec2"),
@@ -197,8 +157,8 @@ export const AWSEIPResourceTypeSchema = Schema.Struct({
 });
 
 /**
- * The AWSEIPResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSEIPResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSEIPResource<Props = AWSEIPProps> extends ResourceEntity<{
   readonly provider: "aws";
@@ -219,10 +179,9 @@ export class AWSEIPResource<Props = AWSEIPProps> extends ResourceEntity<{
       },
     });
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The PublicIp getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get PublicIp(): Required<AWSEIPOutputs>["PublicIp"] {
     const value: Required<AWSEIPOutputs>["PublicIp"] =
@@ -234,10 +193,9 @@ export class AWSEIPResource<Props = AWSEIPProps> extends ResourceEntity<{
       );
     return value;
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The AllocationId getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get AllocationId(): Required<AWSEIPOutputs>["AllocationId"] {
     const value: Required<AWSEIPOutputs>["AllocationId"] =
@@ -249,12 +207,25 @@ export class AWSEIPResource<Props = AWSEIPProps> extends ResourceEntity<{
       );
     return value;
   }
+  /**
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   */
+  output<Name extends keyof typeof AWSEIPOutputsSchema.fields>(name: Name) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSEIPOutputsSchema.fields[name]),
+    );
+  }
 }
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSEIPDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSEIPDeclaration<Props>(
   key: ResourceKey,
@@ -266,38 +237,27 @@ export function createAWSEIPDeclaration<Props>(
     props,
     binding,
   );
-
   return resource;
 }
 
-/**
- * The AWSEIP resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
 export const AWSEIP = Effect.fn("AWSEIP")(function* (input: {
   logicalId: string;
   props: AWSEIPProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-
   const key: ResourceKey = { logicalId: input.logicalId };
-
   const declaration = yield* graph.resource(key);
-
   const props = yield* Schema.decodeEffect(AWSEIPPropsSchema)(input.props);
-
   yield* declaration.registerEntity(AWSEIPResourceTypeSchema, {
     propsSchema: AWSEIPPropsSchema,
     requestSchema: AWSEIPRequestSchema,
     outputsSchema: AWSEIPOutputsSchema,
     props,
   });
-
   const resource: AWSEIPResource = createAWSEIPDeclaration(
     key,
     props,
     declaration.outputs,
   );
-
   return resource;
 });

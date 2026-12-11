@@ -113,7 +113,10 @@ const makeResourceLifecycle = Effect.gen(function* () {
       });
 
       const observations = (node: ResourceNode) =>
-        Stream.fromEffectSchedule(read(node), stabilization.schedule).pipe(
+        Stream.fromEffectSchedule(
+          read(node),
+          stabilization.observationSchedule,
+        ).pipe(
           Stream.filterMap(Filter.fromPredicateOption((observed) => observed)),
         );
 
@@ -268,7 +271,7 @@ const makeResourceLifecycle = Effect.gen(function* () {
        * Stream.filter or Stream.filterEffect before confirming the update.
        *
        * @see ../../../docs/application/resource-operations.md (Update a resource)
-       * @see ../../../refs/effect/packages/effect/src/Stream.ts (fromEffectSchedule and filterEffect)
+       * @see ../../../refs/effect/packages/effect/src/Stream.ts (filter and filterEffect)
        */
       const observeUpdate = (
         node: ResourceNode,
@@ -336,44 +339,38 @@ export class ResourceLifecycle extends Context.Service<ResourceLifecycle>()(
 
   static commands = Match.typeTags<LifecycleCommand>();
 
-  // CLEANUP_Q [manual-effect-channels] Resolve the command action here and compose the registered handler with Effect.flatMap.
-  static execute<E, R>(
-    run: (
-      action: LifecycleCommand,
-    ) => Effect.Effect<ResourceCommandResult, E, R>,
-  ) {
-    const execute = Effect.fn("ResourceLifecycle.execute")(
-      (command: ResourceCommand) => {
-        const action = Match.value(command).pipe(
-          Match.tag("Apply", ({ decision }) => decision),
-          Match.orElse((direct) => direct),
-        );
-
-        const lifecycleAction = Match.value(action).pipe(
-          Match.tag("Read", "Create", "Destroy", (supported) => supported),
-          Match.tag("Delete", ({ node, pendingUpdate }) =>
-            ResourceCommand.Destroy({ node, pendingUpdate }),
-          ),
-          Match.when(
-            { _tag: "Update", current: Match.defined },
-            ({ node, current }): ResourceUpdate => ({
-              _tag: "Update",
-              node,
-              current,
-              command,
-            }),
-          ),
-          Match.option,
-        );
-
-        return Effect.fromOption(
-          lifecycleAction,
-          () => new ResourceCommandUnsupported({ command }),
-        ).pipe(Effect.flatMap(run));
-      },
+  /**
+   * Resolve reviewed and direct commands before invoking the provider handler.
+   * Removal uses the saved identity and keeps a pending update available so
+   * the handler can clean up any changes made before the update stopped.
+   */
+  static commandAction(command: ResourceCommand) {
+    const action = Match.value(command).pipe(
+      Match.tag("Apply", ({ decision }) => decision),
+      Match.orElse((direct) => direct),
     );
 
-    return { execute };
+    const lifecycleAction = Match.value(action).pipe(
+      Match.tag("Read", "Create", "Destroy", (supported) => supported),
+      Match.tag("Delete", ({ node, pendingUpdate }) =>
+        ResourceCommand.Destroy({ node, pendingUpdate }),
+      ),
+      Match.when(
+        { _tag: "Update", current: Match.defined },
+        ({ node, current }): ResourceUpdate => ({
+          _tag: "Update",
+          node,
+          current,
+          command,
+        }),
+      ),
+      Match.option,
+    );
+
+    return Effect.fromOption(
+      lifecycleAction,
+      () => new ResourceCommandUnsupported({ command }),
+    );
   }
 
   static unsupported({ command }: { readonly command: ResourceCommand }) {

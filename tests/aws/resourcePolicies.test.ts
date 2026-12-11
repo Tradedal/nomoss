@@ -4,7 +4,7 @@ import { Effect, Layer } from "effect";
 import { AWSRouteTable } from "../../providers/aws/generated/resources/ec2/routetable.js";
 import { AWSSubnet } from "../../providers/aws/generated/resources/ec2/subnet.js";
 import { AWSVPC } from "../../providers/aws/generated/resources/ec2/vpc.js";
-import { AWSQueue } from "../../providers/aws/generated/resources/sqs/queue.js";
+import { AWSQueuePolicy } from "../../providers/aws/generated/resources/sqs/queuepolicy.js";
 import { awsNativeStackLayer } from "../../providers/aws/runtime.js";
 import { ResourceCommandExecutionFailed } from "../../src/core/resource/resourceCommandPolicy.js";
 import {
@@ -130,16 +130,33 @@ it.effect(
 );
 
 it.effect(
-  "Applying a queue the AWS registry does not manage reports an unsupported command",
+  "Applying an SQS QueuePolicy reports that native management is unsupported",
   () =>
     Effect.gen(function* () {
       const stacks = yield* ResourceStackOperations;
       const stack = yield* stacks.Stack(
-        "unsupported-aws-queue",
-        AWSQueue({
-          logicalId: "Queue",
-          props: { QueueName: "unsupported-queue" },
-        }).pipe(Effect.map((queue) => () => queue.QueueUrl)),
+        "unsupported-aws-queue-policy",
+        AWSQueuePolicy({
+          logicalId: "QueuePolicy",
+          props: {
+            Queues: [
+              "https://sqs.us-east-1.amazonaws.com/111122223333/reports",
+            ],
+            PolicyDocument: {
+              Version: "2012-10-17",
+              Statement: [
+                {
+                  Effect: "Allow",
+                  Principal: {
+                    AWS: "arn:aws:iam::111122223333:role/report-writer",
+                  },
+                  Action: "sqs:SendMessage",
+                  Resource: "arn:aws:sqs:us-east-1:111122223333:reports",
+                },
+              ],
+            },
+          },
+        }).pipe(Effect.map((policy) => () => policy.Id)),
       );
 
       const failure = yield* stacks.apply(stack).pipe(

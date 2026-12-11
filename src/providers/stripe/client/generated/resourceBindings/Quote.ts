@@ -135,8 +135,8 @@ export const StripeQuoteResourceTypeSchema = Schema.Struct({
 });
 
 /**
- * The StripeQuoteResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The StripeQuoteResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class StripeQuoteResource<
   Props = StripeQuotePropsEntity,
@@ -161,8 +161,8 @@ export class StripeQuoteResource<
   }
 
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The QuoteId getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get QuoteId(): Required<StripeQuoteOutputs>["QuoteId"] {
     const value: Required<StripeQuoteOutputs>["QuoteId"] =
@@ -177,9 +177,8 @@ export class StripeQuoteResource<
 }
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createStripeQuoteDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createStripeQuoteDeclaration<Props>(
   key: ResourceKey,

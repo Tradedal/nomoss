@@ -1,41 +1,19 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
+  ResourceInputJsonSchema,
   type ResourceKey,
+  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
-interface ResourceInputProperties {
-  readonly [x: string]: Schema.Json;
-}
-
-const ResourceInputProperties = Schema.Record(
-  Schema.String,
-  Schema.Json.annotate({ expected: "JSON value" }),
-).annotate({
-  description:
-    "The schema for the model. For application/json models, this should be JSON schema draft 4 model.",
-});
-
-export interface AWSModelProps {
-  readonly Description?: string;
-  readonly ContentType?: string;
-  readonly Schema: ResourceInputProperties;
-  readonly ApiId:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "apigatewayv2";
-        readonly resource: "api";
-      }>
-    | string;
-  readonly Name: string;
-}
+export type AWSModelProps = typeof AWSModelPropsSchema.Type;
 
 export const AWSModelResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
@@ -61,7 +39,10 @@ export const AWSModelPropsSchema = annotateResourceSchema(
           'The content-type for the model, for example, "application/json".',
       }),
     ),
-    Schema: ResourceInputProperties,
+    Schema: Schema.Record(Schema.String, ResourceInputJsonSchema).annotate({
+      description:
+        "The schema for the model. For application/json models, this should be JSON schema draft 4 model.",
+    }),
     ApiId: Schema.Union([
       Schema.Union([
         ResourceReferenceSchema(
@@ -88,23 +69,14 @@ export const AWSModelPropsSchema = annotateResourceSchema(
   AWSModelResourceSchema,
 );
 
-export interface AWSModelOutputs {
-  readonly ModelId?: string;
-  readonly ApiId: string;
-}
+export type AWSModelOutputs = typeof AWSModelOutputsSchema.Type;
 
 export const AWSModelOutputsSchema = Schema.Struct({
   ModelId: Schema.optionalKey(Schema.String.annotate({ description: "" })),
   ApiId: Schema.String.annotate({ description: "The API identifier." }),
 });
 
-export interface AWSModelRequest {
-  readonly Description?: string;
-  readonly ContentType?: string;
-  readonly Schema: ResourceInputProperties;
-  readonly ApiId: string;
-  readonly Name: string;
-}
+export type AWSModelRequest = typeof AWSModelRequestSchema.Type;
 
 export const AWSModelRequestSchema = Schema.Struct({
   Description: Schema.optionalKey(
@@ -116,17 +88,16 @@ export const AWSModelRequestSchema = Schema.Struct({
         'The content-type for the model, for example, "application/json".',
     }),
   ),
-  Schema: ResourceInputProperties,
+  Schema: Schema.Record(
+    Schema.String,
+    Schema.Json.annotate({ expected: "JSON value" }),
+  ).annotate({
+    description:
+      "The schema for the model. For application/json models, this should be JSON schema draft 4 model.",
+  }),
   ApiId: Schema.String.annotate({ description: "The API identifier." }),
   Name: Schema.String.annotate({ description: "The name of the model." }),
 });
-
-/**
- * The AWSModelRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSModelRelationshipIssues = [];
 
 export const AWSModelResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
@@ -135,8 +106,8 @@ export const AWSModelResourceTypeSchema = Schema.Struct({
 });
 
 /**
- * The AWSModelResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSModelResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSModelResource<Props = AWSModelProps> extends ResourceEntity<{
   readonly provider: "aws";
@@ -157,10 +128,9 @@ export class AWSModelResource<Props = AWSModelProps> extends ResourceEntity<{
       },
     });
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The ModelId getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get ModelId(): Required<AWSModelOutputs>["ModelId"] {
     const value: Required<AWSModelOutputs>["ModelId"] =
@@ -172,10 +142,9 @@ export class AWSModelResource<Props = AWSModelProps> extends ResourceEntity<{
       );
     return value;
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The ApiId getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get ApiId(): Required<AWSModelOutputs>["ApiId"] {
     const value: Required<AWSModelOutputs>["ApiId"] =
@@ -187,12 +156,25 @@ export class AWSModelResource<Props = AWSModelProps> extends ResourceEntity<{
       );
     return value;
   }
+  /**
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   */
+  output<Name extends keyof typeof AWSModelOutputsSchema.fields>(name: Name) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSModelOutputsSchema.fields[name]),
+    );
+  }
 }
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSModelDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSModelDeclaration<Props>(
   key: ResourceKey,
@@ -204,38 +186,27 @@ export function createAWSModelDeclaration<Props>(
     props,
     binding,
   );
-
   return resource;
 }
 
-/**
- * The AWSModel resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
 export const AWSModel = Effect.fn("AWSModel")(function* (input: {
   logicalId: string;
   props: AWSModelProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-
   const key: ResourceKey = { logicalId: input.logicalId };
-
   const declaration = yield* graph.resource(key);
-
   const props = yield* Schema.decodeEffect(AWSModelPropsSchema)(input.props);
-
   yield* declaration.registerEntity(AWSModelResourceTypeSchema, {
     propsSchema: AWSModelPropsSchema,
     requestSchema: AWSModelRequestSchema,
     outputsSchema: AWSModelOutputsSchema,
     props,
   });
-
   const resource: AWSModelResource = createAWSModelDeclaration(
     key,
     props,
     declaration.outputs,
   );
-
   return resource;
 });

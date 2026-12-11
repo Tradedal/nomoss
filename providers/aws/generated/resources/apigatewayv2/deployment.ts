@@ -1,27 +1,18 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
-export interface AWSDeploymentProps {
-  readonly Description?: string;
-  readonly StageName?: string;
-  readonly ApiId:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "apigatewayv2";
-        readonly resource: "api";
-      }>
-    | string;
-}
+export type AWSDeploymentProps = typeof AWSDeploymentPropsSchema.Type;
 
 export const AWSDeploymentResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
@@ -74,21 +65,14 @@ export const AWSDeploymentPropsSchema = annotateResourceSchema(
   AWSDeploymentResourceSchema,
 );
 
-export interface AWSDeploymentOutputs {
-  readonly DeploymentId?: string;
-  readonly ApiId: string;
-}
+export type AWSDeploymentOutputs = typeof AWSDeploymentOutputsSchema.Type;
 
 export const AWSDeploymentOutputsSchema = Schema.Struct({
   DeploymentId: Schema.optionalKey(Schema.String.annotate({ description: "" })),
   ApiId: Schema.String.annotate({ description: "The API identifier." }),
 });
 
-export interface AWSDeploymentRequest {
-  readonly Description?: string;
-  readonly StageName?: string;
-  readonly ApiId: string;
-}
+export type AWSDeploymentRequest = typeof AWSDeploymentRequestSchema.Type;
 
 export const AWSDeploymentRequestSchema = Schema.Struct({
   Description: Schema.optionalKey(
@@ -105,13 +89,6 @@ export const AWSDeploymentRequestSchema = Schema.Struct({
   ApiId: Schema.String.annotate({ description: "The API identifier." }),
 });
 
-/**
- * The AWSDeploymentRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSDeploymentRelationshipIssues = [];
-
 export const AWSDeploymentResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("apigatewayv2"),
@@ -119,8 +96,8 @@ export const AWSDeploymentResourceTypeSchema = Schema.Struct({
 });
 
 /**
- * The AWSDeploymentResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSDeploymentResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSDeploymentResource<
   Props = AWSDeploymentProps,
@@ -143,10 +120,9 @@ export class AWSDeploymentResource<
       },
     });
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The DeploymentId getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get DeploymentId(): Required<AWSDeploymentOutputs>["DeploymentId"] {
     const value: Required<AWSDeploymentOutputs>["DeploymentId"] =
@@ -158,10 +134,9 @@ export class AWSDeploymentResource<
       );
     return value;
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The ApiId getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get ApiId(): Required<AWSDeploymentOutputs>["ApiId"] {
     const value: Required<AWSDeploymentOutputs>["ApiId"] =
@@ -173,12 +148,27 @@ export class AWSDeploymentResource<
       );
     return value;
   }
+  /**
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   */
+  output<Name extends keyof typeof AWSDeploymentOutputsSchema.fields>(
+    name: Name,
+  ) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSDeploymentOutputsSchema.fields[name]),
+    );
+  }
 }
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSDeploymentDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSDeploymentDeclaration<Props>(
   key: ResourceKey,
@@ -187,40 +177,29 @@ export function createAWSDeploymentDeclaration<Props>(
 ): AWSDeploymentResource<Props> {
   const resource: AWSDeploymentResource<Props> =
     new AWSDeploymentResource<Props>(key, props, binding);
-
   return resource;
 }
 
-/**
- * The AWSDeployment resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
 export const AWSDeployment = Effect.fn("AWSDeployment")(function* (input: {
   logicalId: string;
   props: AWSDeploymentProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-
   const key: ResourceKey = { logicalId: input.logicalId };
-
   const declaration = yield* graph.resource(key);
-
   const props = yield* Schema.decodeEffect(AWSDeploymentPropsSchema)(
     input.props,
   );
-
   yield* declaration.registerEntity(AWSDeploymentResourceTypeSchema, {
     propsSchema: AWSDeploymentPropsSchema,
     requestSchema: AWSDeploymentRequestSchema,
     outputsSchema: AWSDeploymentOutputsSchema,
     props,
   });
-
   const resource: AWSDeploymentResource = createAWSDeploymentDeclaration(
     key,
     props,
     declaration.outputs,
   );
-
   return resource;
 });

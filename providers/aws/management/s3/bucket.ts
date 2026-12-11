@@ -431,15 +431,18 @@ export class S3BucketPolicy extends Context.Service<S3BucketPolicy>()(
        * The execute service method keeps the stack command available on
        * failures, including when it requests an unsupported action.
        *
-       * @see ../../../../src/core/resource/resourceLifecycle.ts (ResourceLifecycle.execute)
+       * @see ../../../../src/core/resource/resourceLifecycle.ts (commandAction)
        */
-      const { execute } = ResourceLifecycle.execute(
-        ResourceLifecycle.commands({
-          Create: create,
-          Read: read,
-          Update: update,
-          Destroy: destroy,
-        }),
+      const execute = Effect.fn("ResourceLifecycle.execute")(
+        ResourceLifecycle.commandAction,
+        Effect.flatMap(
+          ResourceLifecycle.commands({
+            Create: create,
+            Read: read,
+            Update: update,
+            Destroy: destroy,
+          }),
+        ),
       );
 
       return { create, read, update, destroy, execute };

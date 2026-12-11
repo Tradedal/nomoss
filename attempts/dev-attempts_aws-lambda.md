@@ -22,6 +22,7 @@ The [Function policy](../providers/aws/management/lambda/functionPolicy.ts) uses
 
 - [x] The [live reports stack](../tests/aws/native/lambda/function.integration.test.ts) deployed inline source, updated code at the same ARN, and restored the default environment and text logging. It confirmed that a renamed function served the report before teardown cleared its saved state. Lambda can return a different revision after an update settles, so the policy confirms the requested values and successful status using a fresh read. Writes still carry the last observed revision.
 - [x] The [tag test](../tests/aws/lambdaFunctionLifecycle.test.ts) confirms the stack removes its own tags and preserves external tags. The [read and destroy tests](../tests/aws/lambdaFunctionRead.test.ts) retain ownership when a read returns a different identity and permit removal once the identity matches.
+- [x] A stack can [connect an EventBridge rule to a Lambda function](../providers/aws/eventBridgeLambda.ts). The [live report test](../tests/aws/native/lambda/eventBridge.integration.test.ts) delivered both payload versions to the same function, then removed the rule and invocation permission while keeping the function available.
 
 ## Tasks
 
@@ -50,10 +51,11 @@ These cases concern a change that was interrupted or superseded by another write
 
 These resources extend what a stack can deploy around a function. They have separate lifecycles from the function's own properties.
 
-- [ ] Let a stack grant, change, and remove an invocation permission without altering unrelated policy statements. Verify Function and Permission together with the declared execution role and key.
+- [ ] Verify that a different EventBridge rule cannot invoke a function through the scoped permission and that removing the connection preserves any permission added outside the stack.
 - [ ] Manage the S3 asset for a ZIP larger than 50 MiB. Keep the archive available while the function uses it and remove it during teardown. This is the asset's lifecycle. Deployment from an existing S3 archive is part of the Function rewrite.
 - [ ] Let a stack publish versions, move aliases between them, consume a declared layer version, and revoke access to a layer while preserving other grants. Manage Version, Alias, LayerVersion, and LayerVersionPermission through their own policies.
-- [ ] Let a stack connect an event source, set asynchronous invocation behavior, and publish a function URL. Add EventSourceMapping, EventInvokeConfig, and Url policies.
+- [ ] Connect an SQS queue to Lambda through an event source mapping. Give the function's execution role access to consume messages from that queue and confirm the function receives a message. Use the [CDK SQS event source](../refs/aws-cdk/packages/aws-cdk-lib/aws-lambda-event-sources/lib/sqs.ts) for the division between polling configuration and queue access.
+- [ ] Add native management for function URLs. [Asynchronous invocation settings](dev-attempts_aws-lambda-async-invocation.md) have their own tracker.
 - [ ] Let a stack enforce trusted code through CodeSigningConfig and the associated Signer resources. Verify that Lambda accepts trusted code and rejects untrusted code.
 - [ ] Manage CapacityProvider, MicrovmImage, and NetworkConnector so applications can declare the capacity, image, and network resources their functions depend on. Review all 13 Lambda types against the [coverage criteria](../docs/application/aws-resource-coverage.md#lambda) before closing that milestone.
 

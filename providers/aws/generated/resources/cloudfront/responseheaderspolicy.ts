@@ -1,18 +1,27 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// biome-ignore-all lint/complexity/useRegexLiterals: Registry patterns can contain control characters that Biome rejects in regex literals.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceOutput,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
-interface AccessControlAllowHeaders {
-  readonly Items: globalThis.ReadonlyArray<string>;
-}
+const resourcePattern_1 = Schema.isPattern(
+  new globalThis.RegExp("^(DENY|SAMEORIGIN)$", "u"),
+);
+
+const resourcePattern_2 = Schema.isPattern(
+  new globalThis.RegExp(
+    "^(no-referrer|no-referrer-when-downgrade|origin|origin-when-cross-origin|same-origin|strict-origin|strict-origin-when-cross-origin|unsafe-url)$",
+    "u",
+  ),
+);
 
 const AccessControlAllowHeaders = Schema.Struct({
   Items: Schema.Array(Schema.String).annotate({
@@ -25,10 +34,6 @@ const AccessControlAllowHeaders = Schema.Struct({
   identifier: "AccessControlAllowHeaders",
 });
 
-interface AccessControlAllowMethods {
-  readonly Items: globalThis.ReadonlyArray<string>;
-}
-
 const AccessControlAllowMethods = Schema.Struct({
   Items: Schema.Array(Schema.String).annotate({
     description:
@@ -39,10 +44,6 @@ const AccessControlAllowMethods = Schema.Struct({
     "A list of HTTP methods that CloudFront includes as values for the ``Access-Control-Allow-Methods`` HTTP response header.\n For more information about the ``Access-Control-Allow-Methods`` HTTP response header, see [Access-Control-Allow-Methods](https://docs.aws.amazon.com/https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Access-Control-Allow-Methods) in the MDN Web Docs.",
   identifier: "AccessControlAllowMethods",
 });
-
-interface AccessControlAllowOrigins {
-  readonly Items: globalThis.ReadonlyArray<string>;
-}
 
 const AccessControlAllowOrigins = Schema.Struct({
   Items: Schema.Array(Schema.String).annotate({
@@ -55,10 +56,6 @@ const AccessControlAllowOrigins = Schema.Struct({
   identifier: "AccessControlAllowOrigins",
 });
 
-interface AccessControlExposeHeaders {
-  readonly Items: globalThis.ReadonlyArray<string>;
-}
-
 const AccessControlExposeHeaders = Schema.Struct({
   Items: Schema.Array(Schema.String).annotate({
     description:
@@ -69,16 +66,6 @@ const AccessControlExposeHeaders = Schema.Struct({
     "A list of HTTP headers that CloudFront includes as values for the ``Access-Control-Expose-Headers`` HTTP response header.\n For more information about the ``Access-Control-Expose-Headers`` HTTP response header, see [Access-Control-Expose-Headers](https://docs.aws.amazon.com/https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Access-Control-Expose-Headers) in the MDN Web Docs.",
   identifier: "AccessControlExposeHeaders",
 });
-
-interface CorsConfig {
-  readonly AccessControlAllowCredentials: boolean;
-  readonly AccessControlAllowHeaders: AccessControlAllowHeaders;
-  readonly AccessControlAllowMethods: AccessControlAllowMethods;
-  readonly AccessControlAllowOrigins: AccessControlAllowOrigins;
-  readonly AccessControlExposeHeaders?: AccessControlExposeHeaders;
-  readonly AccessControlMaxAgeSec?: number;
-  readonly OriginOverride: boolean;
-}
 
 const CorsConfig = Schema.Struct({
   AccessControlAllowCredentials: Schema.Boolean.annotate({
@@ -93,7 +80,7 @@ const CorsConfig = Schema.Struct({
     Schema.Number.annotate({
       description:
         "A number that CloudFront uses as the value for the ``Access-Control-Max-Age`` HTTP response header.\n For more information about the ``Access-Control-Max-Age`` HTTP response header, see [Access-Control-Max-Age](https://docs.aws.amazon.com/https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Access-Control-Max-Age) in the MDN Web Docs.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   OriginOverride: Schema.Boolean.annotate({
     description:
@@ -104,12 +91,6 @@ const CorsConfig = Schema.Struct({
     "A configuration for a set of HTTP response headers that are used for cross-origin resource sharing (CORS). CloudFront adds these headers to HTTP responses that it sends for CORS requests that match a cache behavior associated with this response headers policy.\n For more information about CORS, see [Cross-Origin Resource Sharing (CORS)](https://docs.aws.amazon.com/https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS) in the MDN Web Docs.",
   identifier: "CorsConfig",
 });
-
-interface CustomHeader {
-  readonly Header: string;
-  readonly Override: boolean;
-  readonly Value: string;
-}
 
 const CustomHeader = Schema.Struct({
   Header: Schema.String.annotate({
@@ -128,10 +109,6 @@ const CustomHeader = Schema.Struct({
   identifier: "CustomHeader",
 });
 
-interface CustomHeadersConfig {
-  readonly Items: globalThis.ReadonlyArray<CustomHeader>;
-}
-
 const CustomHeadersConfig = Schema.Struct({
   Items: Schema.Array(CustomHeader).annotate({
     description: "The list of HTTP response headers and their values.",
@@ -142,10 +119,6 @@ const CustomHeadersConfig = Schema.Struct({
   identifier: "CustomHeadersConfig",
 });
 
-interface RemoveHeader {
-  readonly Header: string;
-}
-
 const RemoveHeader = Schema.Struct({
   Header: Schema.String.annotate({ description: "The HTTP header name." }),
 }).annotate({
@@ -154,26 +127,15 @@ const RemoveHeader = Schema.Struct({
   identifier: "RemoveHeader",
 });
 
-interface RemoveHeadersConfig {
-  readonly Items: globalThis.ReadonlyArray<RemoveHeader>;
-}
-
 const RemoveHeadersConfig = Schema.Struct({
   Items: Schema.Array(RemoveHeader)
     .annotate({ description: "The list of HTTP header names." })
-    .check(
-      Schema.isUnique().annotate({ expected: "an array with unique items" }),
-    ),
+    .check(Schema.isUnique()),
 }).annotate({
   description:
     "A list of HTTP header names that CloudFront removes from HTTP responses to requests that match the cache behavior that this response headers policy is attached to.",
   identifier: "RemoveHeadersConfig",
 });
-
-interface ContentSecurityPolicy {
-  readonly ContentSecurityPolicy: string;
-  readonly Override: boolean;
-}
 
 const ContentSecurityPolicy = Schema.Struct({
   ContentSecurityPolicy: Schema.String.annotate({
@@ -190,10 +152,6 @@ const ContentSecurityPolicy = Schema.Struct({
   identifier: "ContentSecurityPolicy",
 });
 
-interface ContentTypeOptions {
-  readonly Override: boolean;
-}
-
 const ContentTypeOptions = Schema.Struct({
   Override: Schema.Boolean.annotate({
     description:
@@ -205,22 +163,11 @@ const ContentTypeOptions = Schema.Struct({
   identifier: "ContentTypeOptions",
 });
 
-interface FrameOptions {
-  readonly FrameOption: string;
-  readonly Override: boolean;
-}
-
 const FrameOptions = Schema.Struct({
   FrameOption: Schema.String.annotate({
     description:
       "The value of the ``X-Frame-Options`` HTTP response header. Valid values are ``DENY`` and ``SAMEORIGIN``.\n For more information about these values, see [X-Frame-Options](https://docs.aws.amazon.com/https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Frame-Options) in the MDN Web Docs.",
-  }).check(
-    Schema.isPattern(
-      new globalThis.RegExp("^(DENY|SAMEORIGIN)$", "u"),
-    ).annotate({
-      expected: "a string matching the RegExp ^(DENY|SAMEORIGIN)$",
-    }),
-  ),
+  }).check(resourcePattern_1),
   Override: Schema.Boolean.annotate({
     description:
       "A Boolean that determines whether CloudFront overrides the ``X-Frame-Options`` HTTP response header received from the origin with the one specified in this response headers policy.",
@@ -231,11 +178,6 @@ const FrameOptions = Schema.Struct({
   identifier: "FrameOptions",
 });
 
-interface ReferrerPolicy {
-  readonly Override: boolean;
-  readonly ReferrerPolicy: string;
-}
-
 const ReferrerPolicy = Schema.Struct({
   Override: Schema.Boolean.annotate({
     description:
@@ -244,35 +186,18 @@ const ReferrerPolicy = Schema.Struct({
   ReferrerPolicy: Schema.String.annotate({
     description:
       "Determines whether CloudFront includes the ``Referrer-Policy`` HTTP response header and the header's value.\n For more information about the ``Referrer-Policy`` HTTP response header, see [Referrer-Policy](https://docs.aws.amazon.com/https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Referrer-Policy) in the MDN Web Docs.",
-  }).check(
-    Schema.isPattern(
-      new globalThis.RegExp(
-        "^(no-referrer|no-referrer-when-downgrade|origin|origin-when-cross-origin|same-origin|strict-origin|strict-origin-when-cross-origin|unsafe-url)$",
-        "u",
-      ),
-    ).annotate({
-      expected:
-        "a string matching the RegExp ^(no-referrer|no-referrer-when-downgrade|origin|origin-when-cross-origin|same-origin|strict-origin|strict-origin-when-cross-origin|unsafe-url)$",
-    }),
-  ),
+  }).check(resourcePattern_2),
 }).annotate({
   description:
     "Determines whether CloudFront includes the ``Referrer-Policy`` HTTP response header and the header's value.\n For more information about the ``Referrer-Policy`` HTTP response header, see [Referrer-Policy](https://docs.aws.amazon.com/https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Referrer-Policy) in the MDN Web Docs.",
   identifier: "ReferrerPolicy",
 });
 
-interface StrictTransportSecurity {
-  readonly AccessControlMaxAgeSec: number;
-  readonly IncludeSubdomains?: boolean;
-  readonly Override: boolean;
-  readonly Preload?: boolean;
-}
-
 const StrictTransportSecurity = Schema.Struct({
   AccessControlMaxAgeSec: Schema.Number.annotate({
     description:
       "A number that CloudFront uses as the value for the ``max-age`` directive in the ``Strict-Transport-Security`` HTTP response header.",
-  }).check(Schema.isInt().annotate({ expected: "an integer" })),
+  }).check(Schema.isInt()),
   IncludeSubdomains: Schema.optionalKey(
     Schema.Boolean.annotate({
       description:
@@ -294,13 +219,6 @@ const StrictTransportSecurity = Schema.Struct({
     "Determines whether CloudFront includes the ``Strict-Transport-Security`` HTTP response header and the header's value.\n For more information about the ``Strict-Transport-Security`` HTTP response header, see [Strict-Transport-Security](https://docs.aws.amazon.com/https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Strict-Transport-Security) in the MDN Web Docs.",
   identifier: "StrictTransportSecurity",
 });
-
-interface XSSProtection {
-  readonly ModeBlock?: boolean;
-  readonly Override: boolean;
-  readonly Protection: boolean;
-  readonly ReportUri?: string;
-}
 
 const XSSProtection = Schema.Struct({
   ModeBlock: Schema.optionalKey(
@@ -329,15 +247,6 @@ const XSSProtection = Schema.Struct({
   identifier: "XSSProtection",
 });
 
-interface SecurityHeadersConfig {
-  readonly ContentSecurityPolicy?: ContentSecurityPolicy;
-  readonly ContentTypeOptions?: ContentTypeOptions;
-  readonly FrameOptions?: FrameOptions;
-  readonly ReferrerPolicy?: ReferrerPolicy;
-  readonly StrictTransportSecurity?: StrictTransportSecurity;
-  readonly XSSProtection?: XSSProtection;
-}
-
 const SecurityHeadersConfig = Schema.Struct({
   ContentSecurityPolicy: Schema.optionalKey(ContentSecurityPolicy),
   ContentTypeOptions: Schema.optionalKey(ContentTypeOptions),
@@ -351,11 +260,6 @@ const SecurityHeadersConfig = Schema.Struct({
   identifier: "SecurityHeadersConfig",
 });
 
-interface ServerTimingHeadersConfig {
-  readonly Enabled: boolean;
-  readonly SamplingRate?: number;
-}
-
 const ServerTimingHeadersConfig = Schema.Struct({
   Enabled: Schema.Boolean.annotate({
     description:
@@ -365,39 +269,18 @@ const ServerTimingHeadersConfig = Schema.Struct({
     Schema.Number.annotate({
       description:
         "A number 0–100 (inclusive) that specifies the percentage of responses that you want CloudFront to add the ``Server-Timing`` header to. When you set the sampling rate to 100, CloudFront adds the ``Server-Timing`` header to the HTTP response for every request that matches the cache behavior that this response headers policy is attached to. When you set it to 50, CloudFront adds the header to 50% of the responses for requests that match the cache behavior. You can set the sampling rate to any number 0–100 with up to four decimal places.",
-    })
-      .check(Schema.isFinite().annotate({ expected: "a finite number" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(0).annotate({
-          expected: "a value greater than or equal to 0",
-        }),
-      )
-      .check(
-        Schema.isLessThanOrEqualTo(100).annotate({
-          expected: "a value less than or equal to 100",
-        }),
-      )
-      .check(
-        Schema.isMultipleOf(0.0001).annotate({
-          expected: "a value that is a multiple of 0.0001",
-        }),
-      ),
+    }).check(
+      Schema.isFinite(),
+      Schema.isGreaterThanOrEqualTo(0),
+      Schema.isLessThanOrEqualTo(100),
+      Schema.isMultipleOf(0.0001),
+    ),
   ),
 }).annotate({
   description:
     "A configuration for enabling the ``Server-Timing`` header in HTTP responses sent from CloudFront.",
   identifier: "ServerTimingHeadersConfig",
 });
-
-interface ResponseHeadersPolicyConfig {
-  readonly Comment?: string;
-  readonly CorsConfig?: CorsConfig;
-  readonly CustomHeadersConfig?: CustomHeadersConfig;
-  readonly Name: string;
-  readonly RemoveHeadersConfig?: RemoveHeadersConfig;
-  readonly SecurityHeadersConfig?: SecurityHeadersConfig;
-  readonly ServerTimingHeadersConfig?: ServerTimingHeadersConfig;
-}
 
 const ResponseHeadersPolicyConfig = Schema.Struct({
   Comment: Schema.optionalKey(
@@ -421,15 +304,12 @@ const ResponseHeadersPolicyConfig = Schema.Struct({
   identifier: "ResponseHeadersPolicyConfig",
 });
 
-interface ResourceInputProperties {
-  readonly ResponseHeadersPolicyConfig: ResponseHeadersPolicyConfig;
-}
-
 const ResourceInputProperties = Schema.Struct({
   ResponseHeadersPolicyConfig: ResponseHeadersPolicyConfig,
 });
 
-export type AWSResponseHeadersPolicyProps = ResourceInputProperties;
+export type AWSResponseHeadersPolicyProps =
+  typeof AWSResponseHeadersPolicyPropsSchema.Type;
 
 export const AWSResponseHeadersPolicyResourceSchema =
   ResourceSchemaAnnotationSchema.make({
@@ -446,10 +326,8 @@ export const AWSResponseHeadersPolicyPropsSchema = annotateResourceSchema(
   AWSResponseHeadersPolicyResourceSchema,
 );
 
-export interface AWSResponseHeadersPolicyOutputs {
-  readonly Id?: string;
-  readonly LastModifiedTime?: string;
-}
+export type AWSResponseHeadersPolicyOutputs =
+  typeof AWSResponseHeadersPolicyOutputsSchema.Type;
 
 export const AWSResponseHeadersPolicyOutputsSchema = Schema.Struct({
   Id: Schema.optionalKey(Schema.String.annotate({ description: "" })),
@@ -458,16 +336,10 @@ export const AWSResponseHeadersPolicyOutputsSchema = Schema.Struct({
   ),
 });
 
-export type AWSResponseHeadersPolicyRequest = ResourceInputProperties;
+export type AWSResponseHeadersPolicyRequest =
+  typeof AWSResponseHeadersPolicyRequestSchema.Type;
 
 export const AWSResponseHeadersPolicyRequestSchema = ResourceInputProperties;
-
-/**
- * The AWSResponseHeadersPolicyRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSResponseHeadersPolicyRelationshipIssues = [];
 
 export const AWSResponseHeadersPolicyResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
@@ -476,8 +348,8 @@ export const AWSResponseHeadersPolicyResourceTypeSchema = Schema.Struct({
 });
 
 /**
- * The AWSResponseHeadersPolicyResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSResponseHeadersPolicyResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSResponseHeadersPolicyResource<
   Props = AWSResponseHeadersPolicyProps,
@@ -500,10 +372,9 @@ export class AWSResponseHeadersPolicyResource<
       },
     });
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The Id getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get Id(): Required<AWSResponseHeadersPolicyOutputs>["Id"] {
     const value: Required<AWSResponseHeadersPolicyOutputs>["Id"] =
@@ -515,10 +386,9 @@ export class AWSResponseHeadersPolicyResource<
       );
     return value;
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The LastModifiedTime getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get LastModifiedTime(): Required<AWSResponseHeadersPolicyOutputs>["LastModifiedTime"] {
     const value: Required<AWSResponseHeadersPolicyOutputs>["LastModifiedTime"] =
@@ -532,12 +402,27 @@ export class AWSResponseHeadersPolicyResource<
       );
     return value;
   }
+  /**
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   */
+  output<
+    Name extends keyof typeof AWSResponseHeadersPolicyOutputsSchema.fields,
+  >(name: Name) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSResponseHeadersPolicyOutputsSchema.fields[name]),
+    );
+  }
 }
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSResponseHeadersPolicyDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSResponseHeadersPolicyDeclaration<Props>(
   key: ResourceKey,
@@ -546,29 +431,20 @@ export function createAWSResponseHeadersPolicyDeclaration<Props>(
 ): AWSResponseHeadersPolicyResource<Props> {
   const resource: AWSResponseHeadersPolicyResource<Props> =
     new AWSResponseHeadersPolicyResource<Props>(key, props, binding);
-
   return resource;
 }
 
-/**
- * The AWSResponseHeadersPolicy resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
 export const AWSResponseHeadersPolicy = Effect.fn("AWSResponseHeadersPolicy")(
   function* (input: {
     logicalId: string;
     props: AWSResponseHeadersPolicyProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
-
     const key: ResourceKey = { logicalId: input.logicalId };
-
     const declaration = yield* graph.resource(key);
-
     const props = yield* Schema.decodeEffect(
       AWSResponseHeadersPolicyPropsSchema,
     )(input.props);
-
     yield* declaration.registerEntity(
       AWSResponseHeadersPolicyResourceTypeSchema,
       {
@@ -578,14 +454,12 @@ export const AWSResponseHeadersPolicy = Effect.fn("AWSResponseHeadersPolicy")(
         props,
       },
     );
-
     const resource: AWSResponseHeadersPolicyResource =
       createAWSResponseHeadersPolicyDeclaration(
         key,
         props,
         declaration.outputs,
       );
-
     return resource;
   },
 );

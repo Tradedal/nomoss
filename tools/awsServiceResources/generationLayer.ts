@@ -9,9 +9,10 @@ import { AwsOperationDefinition } from "../awsCloudControl/operationDefinition.j
 import { AwsRestXmlModelReader } from "../awsCloudControl/restXmlModelReader.js";
 import { AwsRestXmlResponseDefinition } from "../awsCloudControl/restXmlResponseDefinition.js";
 import { resourceCatalogServicesLayer } from "../codegen/resourceCatalogLayers.js";
+import { schemaEmitterLayer } from "../codegen/schemaEmitter.js";
 import { sourceCorrectionsLayer } from "../codegen/sourceCorrections.js";
 import { specificationSourcesLayer } from "../codegen/specificationSources.js";
-import { typeScriptModulePublisherLayer } from "../typeScriptModulePublisher.js";
+import { typeScriptModulePublisherLayer } from "../codegen/typeScriptModulePublisher.js";
 import { AwsServiceClientGeneration } from "./clientGeneration.js";
 import { AwsCredentialClientGeneration } from "./credentialClientGeneration.js";
 import { AwsServiceOperationGeneration } from "./operationGeneration.js";
@@ -33,7 +34,8 @@ const clientModuleDefinitionLayer = Layer.effect(
   AwsClientModuleDefinition,
   AwsClientModuleDefinition.make,
 ).pipe(
-  Layer.provide(
+  Layer.provide([
+    schemaEmitterLayer,
     Layer.mergeAll(
       Layer.effect(AwsHttpRequestDefinition, AwsHttpRequestDefinition.make),
       Layer.effect(
@@ -45,7 +47,7 @@ const clientModuleDefinitionLayer = Layer.effect(
         Layer.effect(AwsOperationDefinition, AwsOperationDefinition.make),
       ),
     ),
-  ),
+  ]),
 );
 
 const operationConversionLayer = Layer.effect(

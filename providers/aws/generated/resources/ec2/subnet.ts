@@ -1,21 +1,16 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
-
-interface ResourceInputProperties {
-  readonly HostnameType?: string;
-  readonly EnableResourceNameDnsARecord?: boolean;
-  readonly EnableResourceNameDnsAAAARecord?: boolean;
-}
 
 const ResourceInputProperties = Schema.Struct({
   HostnameType: Schema.optionalKey(Schema.String),
@@ -26,11 +21,6 @@ const ResourceInputProperties = Schema.Struct({
     "The hostname type for EC2 instances launched into this subnet and how DNS A and AAAA record queries to the instances should be handled. For more information, see [Amazon EC2 instance hostname types](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-naming.html) in the *User Guide*.\n Available options:\n  +  EnableResourceNameDnsAAAARecord (true | false)\n  +  EnableResourceNameDnsARecord (true | false)\n  +  HostnameType (ip-name | resource-name)",
 });
 
-interface Tag {
-  readonly Value: string;
-  readonly Key: string;
-}
-
 const Tag = Schema.Struct({
   Value: Schema.String.annotate({ description: "The tag value." }),
   Key: Schema.String.annotate({ description: "The tag key." }),
@@ -40,37 +30,11 @@ const Tag = Schema.Struct({
   identifier: "Tag",
 });
 
-type ResourceInputItems = globalThis.ReadonlyArray<Tag>;
-
 const ResourceInputItems = Schema.Array(Tag).annotate({
   description: "Any tags assigned to the subnet.",
 });
 
-export interface AWSSubnetProps {
-  readonly AssignIpv6AddressOnCreation?: boolean;
-  readonly VpcId:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "ec2";
-        readonly resource: "vpc";
-      }>
-    | string;
-  readonly MapPublicIpOnLaunch?: boolean;
-  readonly EnableLniAtDeviceIndex?: number;
-  readonly AvailabilityZone?: string;
-  readonly AvailabilityZoneId?: string;
-  readonly CidrBlock?: string;
-  readonly Ipv6CidrBlock?: string;
-  readonly OutpostArn?: string;
-  readonly Ipv6Native?: boolean;
-  readonly EnableDns64?: boolean;
-  readonly PrivateDnsNameOptionsOnLaunch?: ResourceInputProperties;
-  readonly Tags?: ResourceInputItems;
-  readonly Ipv4IpamPoolId?: string;
-  readonly Ipv4NetmaskLength?: number;
-  readonly Ipv6IpamPoolId?: string;
-  readonly Ipv6NetmaskLength?: number;
-}
+export type AWSSubnetProps = typeof AWSSubnetPropsSchema.Type;
 
 export const AWSSubnetResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
@@ -138,7 +102,7 @@ export const AWSSubnetPropsSchema = annotateResourceSchema(
       Schema.Number.annotate({
         description:
           "Indicates the device position for local network interfaces in this subnet. For example, ``1`` indicates local network interfaces in this subnet are the secondary network interface (eth1).",
-      }).check(Schema.isInt().annotate({ expected: "an integer" })),
+      }).check(Schema.isInt()),
     ),
     AvailabilityZone: Schema.optionalKey(
       Schema.String.annotate({
@@ -188,7 +152,7 @@ export const AWSSubnetPropsSchema = annotateResourceSchema(
     Ipv4NetmaskLength: Schema.optionalKey(
       Schema.Number.annotate({
         description: "An IPv4 netmask length for the subnet.",
-      }).check(Schema.isInt().annotate({ expected: "an integer" })),
+      }).check(Schema.isInt()),
     ),
     Ipv6IpamPoolId: Schema.optionalKey(
       Schema.String.annotate({
@@ -198,20 +162,13 @@ export const AWSSubnetPropsSchema = annotateResourceSchema(
     Ipv6NetmaskLength: Schema.optionalKey(
       Schema.Number.annotate({
         description: "An IPv6 netmask length for the subnet.",
-      }).check(Schema.isInt().annotate({ expected: "an integer" })),
+      }).check(Schema.isInt()),
     ),
   }),
   AWSSubnetResourceSchema,
 );
 
-export interface AWSSubnetOutputs {
-  readonly NetworkAclAssociationId?: string;
-  readonly SubnetId?: string;
-  readonly Ipv6CidrBlocks?: globalThis.ReadonlyArray<string>;
-  readonly BlockPublicAccessStates?: {
-    readonly InternetGatewayBlockMode?: string;
-  };
-}
+export type AWSSubnetOutputs = typeof AWSSubnetOutputsSchema.Type;
 
 export const AWSSubnetOutputsSchema = Schema.Struct({
   NetworkAclAssociationId: Schema.optionalKey(
@@ -233,25 +190,7 @@ export const AWSSubnetOutputsSchema = Schema.Struct({
   ),
 });
 
-export interface AWSSubnetRequest {
-  readonly AssignIpv6AddressOnCreation?: boolean;
-  readonly VpcId: string;
-  readonly MapPublicIpOnLaunch?: boolean;
-  readonly EnableLniAtDeviceIndex?: number;
-  readonly AvailabilityZone?: string;
-  readonly AvailabilityZoneId?: string;
-  readonly CidrBlock?: string;
-  readonly Ipv6CidrBlock?: string;
-  readonly OutpostArn?: string;
-  readonly Ipv6Native?: boolean;
-  readonly EnableDns64?: boolean;
-  readonly PrivateDnsNameOptionsOnLaunch?: ResourceInputProperties;
-  readonly Tags?: ResourceInputItems;
-  readonly Ipv4IpamPoolId?: string;
-  readonly Ipv4NetmaskLength?: number;
-  readonly Ipv6IpamPoolId?: string;
-  readonly Ipv6NetmaskLength?: number;
-}
+export type AWSSubnetRequest = typeof AWSSubnetRequestSchema.Type;
 
 export const AWSSubnetRequestSchema = Schema.Struct({
   AssignIpv6AddressOnCreation: Schema.optionalKey(
@@ -274,7 +213,7 @@ export const AWSSubnetRequestSchema = Schema.Struct({
     Schema.Number.annotate({
       description:
         "Indicates the device position for local network interfaces in this subnet. For example, ``1`` indicates local network interfaces in this subnet are the secondary network interface (eth1).",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   AvailabilityZone: Schema.optionalKey(
     Schema.String.annotate({
@@ -324,7 +263,7 @@ export const AWSSubnetRequestSchema = Schema.Struct({
   Ipv4NetmaskLength: Schema.optionalKey(
     Schema.Number.annotate({
       description: "An IPv4 netmask length for the subnet.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   Ipv6IpamPoolId: Schema.optionalKey(
     Schema.String.annotate({
@@ -334,16 +273,9 @@ export const AWSSubnetRequestSchema = Schema.Struct({
   Ipv6NetmaskLength: Schema.optionalKey(
     Schema.Number.annotate({
       description: "An IPv6 netmask length for the subnet.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
 });
-
-/**
- * The AWSSubnetRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSSubnetRelationshipIssues = [];
 
 export const AWSSubnetResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
@@ -352,8 +284,8 @@ export const AWSSubnetResourceTypeSchema = Schema.Struct({
 });
 
 /**
- * The AWSSubnetResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSSubnetResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSSubnetResource<Props = AWSSubnetProps> extends ResourceEntity<{
   readonly provider: "aws";
@@ -374,10 +306,9 @@ export class AWSSubnetResource<Props = AWSSubnetProps> extends ResourceEntity<{
       },
     });
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The NetworkAclAssociationId getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get NetworkAclAssociationId(): Required<AWSSubnetOutputs>["NetworkAclAssociationId"] {
     const value: Required<AWSSubnetOutputs>["NetworkAclAssociationId"] =
@@ -391,10 +322,9 @@ export class AWSSubnetResource<Props = AWSSubnetProps> extends ResourceEntity<{
       );
     return value;
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The SubnetId getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get SubnetId(): Required<AWSSubnetOutputs>["SubnetId"] {
     const value: Required<AWSSubnetOutputs>["SubnetId"] =
@@ -406,10 +336,9 @@ export class AWSSubnetResource<Props = AWSSubnetProps> extends ResourceEntity<{
       );
     return value;
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The Ipv6CidrBlocks getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get Ipv6CidrBlocks(): Required<AWSSubnetOutputs>["Ipv6CidrBlocks"] {
     const value: Required<AWSSubnetOutputs>["Ipv6CidrBlocks"] =
@@ -421,10 +350,9 @@ export class AWSSubnetResource<Props = AWSSubnetProps> extends ResourceEntity<{
       );
     return value;
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The BlockPublicAccessStates getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get BlockPublicAccessStates(): Required<AWSSubnetOutputs>["BlockPublicAccessStates"] {
     const value: Required<AWSSubnetOutputs>["BlockPublicAccessStates"] =
@@ -438,12 +366,25 @@ export class AWSSubnetResource<Props = AWSSubnetProps> extends ResourceEntity<{
       );
     return value;
   }
+  /**
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   */
+  output<Name extends keyof typeof AWSSubnetOutputsSchema.fields>(name: Name) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSSubnetOutputsSchema.fields[name]),
+    );
+  }
 }
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSSubnetDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSSubnetDeclaration<Props>(
   key: ResourceKey,
@@ -455,38 +396,27 @@ export function createAWSSubnetDeclaration<Props>(
     props,
     binding,
   );
-
   return resource;
 }
 
-/**
- * The AWSSubnet resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
 export const AWSSubnet = Effect.fn("AWSSubnet")(function* (input: {
   logicalId: string;
   props: AWSSubnetProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-
   const key: ResourceKey = { logicalId: input.logicalId };
-
   const declaration = yield* graph.resource(key);
-
   const props = yield* Schema.decodeEffect(AWSSubnetPropsSchema)(input.props);
-
   yield* declaration.registerEntity(AWSSubnetResourceTypeSchema, {
     propsSchema: AWSSubnetPropsSchema,
     requestSchema: AWSSubnetRequestSchema,
     outputsSchema: AWSSubnetOutputsSchema,
     props,
   });
-
   const resource: AWSSubnetResource = createAWSSubnetDeclaration(
     key,
     props,
     declaration.outputs,
   );
-
   return resource;
 });

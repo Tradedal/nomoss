@@ -28,7 +28,7 @@ yarn generate:aws-resources tools/awsServiceResources/sources/resources.json pro
 
 ## Resolve resource relationships
 
-When a property accepts a reference to another resource, Nomoss needs to know which output to use. The relationship metadata identifies that output so the stack can deploy the referenced resource first and pass its value in the request. If the generated module lists an ambiguous choice in its `RelationshipIssues` export, check which output AWS accepts at that property. Record the reviewed choice in the manifest's `relationshipOverrides` and regenerate. The declaration generator prints the location of its import report in the system temporary directory.
+When a property accepts a resource reference, Nomoss uses a selected output from that resource as the value it sends to AWS. The generator emits `RelationshipIssues` only when the catalog lists several possible outputs from the same resource type for a field. For example, a Lambda version's `FunctionName` field may have both the function name and ARN as candidates. Pass the value directly or select an output in the manifest's `relationshipOverrides` and regenerate.
 
 ## Generate AWS service clients
 

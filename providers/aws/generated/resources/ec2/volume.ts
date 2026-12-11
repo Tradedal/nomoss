@@ -1,19 +1,15 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceOutput,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
-
-interface Tag {
-  readonly Key: string;
-  readonly Value: string;
-}
 
 const Tag = Schema.Struct({
   Key: Schema.String.annotate({ description: "The tag key." }),
@@ -23,24 +19,6 @@ const Tag = Schema.Struct({
     "Specifies a tag. For more information, see [Resource tags](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-resource-tags.html).",
   identifier: "Tag",
 });
-
-interface ResourceInputProperties {
-  readonly MultiAttachEnabled?: boolean;
-  readonly KmsKeyId?: string;
-  readonly Encrypted?: boolean;
-  readonly Size?: number;
-  readonly AutoEnableIO?: boolean;
-  readonly OutpostArn?: string;
-  readonly AvailabilityZone?: string;
-  readonly AvailabilityZoneId?: string;
-  readonly Throughput?: number;
-  readonly Iops?: number;
-  readonly SnapshotId?: string;
-  readonly SourceVolumeId?: string;
-  readonly VolumeType?: string;
-  readonly Tags?: globalThis.ReadonlyArray<Tag>;
-  readonly VolumeInitializationRate?: number;
-}
 
 const ResourceInputProperties = Schema.Struct({
   MultiAttachEnabled: Schema.optionalKey(
@@ -65,7 +43,7 @@ const ResourceInputProperties = Schema.Struct({
     Schema.Number.annotate({
       description:
         "The size of the volume, in GiBs.\n  +  Required for new empty volumes.\n  +  Optional for volumes created from snapshots and volume copies. In this case, the size defaults to the size of the snapshot or source volume. You can optionally specify a size that is equal to or larger than the size of the source snapshot or volume.\n  \n Supported volume sizes:\n  +  gp2: ``1 - 16,384`` GiB\n  +  gp3: ``1 - 65,536`` GiB\n  +  io1: ``4 - 16,384`` GiB\n  +  io2: ``4 - 65,536`` GiB\n  +  st1 and sc1: ``125 - 16,384`` GiB\n  +  standard: ``1 - 1024`` GiB",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   AutoEnableIO: Schema.optionalKey(
     Schema.Boolean.annotate({
@@ -95,13 +73,13 @@ const ResourceInputProperties = Schema.Struct({
     Schema.Number.annotate({
       description:
         "The throughput to provision for a volume, with a maximum of 2,000 MiB/s.\n This parameter is valid only for ``gp3`` volumes. The default value is 125.\n Valid Range: Minimum value of 125. Maximum value of 2000.\n The maximum ratio of throughput to IOPS is 0.25 MiB/s per IOPS. For example, a volume with 3,000 IOPS can have a maximum throughput of 750 MiB/s (3,000 x 0.25).",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   Iops: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "The number of I/O operations per second (IOPS) to provision for the volume. Required for ``io1`` and ``io2`` volumes. Optional for ``gp3`` volumes. Omit for all other volume types. \n Valid ranges:\n  +  gp3: ``3,000``(*default*)``- 80,000`` IOPS\n  +  io1: ``100 - 64,000`` IOPS\n  +  io2: ``100 - 256,000`` IOPS\n  \n  [Instances built on the Nitro System](https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html) can support up to 256,000 IOPS. Other instances can support up to 32,000 IOPS.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   SnapshotId: Schema.optionalKey(
     Schema.String.annotate({
@@ -130,11 +108,11 @@ const ResourceInputProperties = Schema.Struct({
     Schema.Number.annotate({
       description:
         "Specifies the Amazon EBS Provisioned Rate for Volume Initialization (volume initialization rate), in MiB/s, at which to download the snapshot blocks from Amazon S3 to the volume. This is also known as *volume initialization*. Specifying a volume initialization rate ensures that the volume is initialized at a predictable and consistent rate after creation.\n This parameter is supported only for volumes created from snapshots. Omit this parameter if:\n  +  You want to create the volume using fast snapshot restore. You must specify a snapshot that is enabled for fast snapshot restore. In this case, the volume is fully initialized at creation.\n  If you specify a snapshot that is enabled for fast snapshot restore and a volume initialization rate, the volume will be initialized at the specified rate instead of fast snapshot restore.\n   +  You want to create a volume that is initialized at the default rate.\n  \n For more information, see [Initialize Amazon EBS volumes](https://docs.aws.amazon.com/ebs/latest/userguide/initalize-volume.html) in the *Amazon EC2 User Guide*.\n Valid range: 100 - 300 MiB/s",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
 });
 
-export type AWSVolumeProps = ResourceInputProperties;
+export type AWSVolumeProps = typeof AWSVolumePropsSchema.Type;
 
 export const AWSVolumeResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
@@ -150,24 +128,15 @@ export const AWSVolumePropsSchema = annotateResourceSchema(
   AWSVolumeResourceSchema,
 );
 
-export interface AWSVolumeOutputs {
-  readonly VolumeId?: string;
-}
+export type AWSVolumeOutputs = typeof AWSVolumeOutputsSchema.Type;
 
 export const AWSVolumeOutputsSchema = Schema.Struct({
   VolumeId: Schema.optionalKey(Schema.String.annotate({ description: "" })),
 });
 
-export type AWSVolumeRequest = ResourceInputProperties;
+export type AWSVolumeRequest = typeof AWSVolumeRequestSchema.Type;
 
 export const AWSVolumeRequestSchema = ResourceInputProperties;
-
-/**
- * The AWSVolumeRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSVolumeRelationshipIssues = [];
 
 export const AWSVolumeResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
@@ -176,8 +145,8 @@ export const AWSVolumeResourceTypeSchema = Schema.Struct({
 });
 
 /**
- * The AWSVolumeResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSVolumeResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSVolumeResource<Props = AWSVolumeProps> extends ResourceEntity<{
   readonly provider: "aws";
@@ -198,10 +167,9 @@ export class AWSVolumeResource<Props = AWSVolumeProps> extends ResourceEntity<{
       },
     });
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The VolumeId getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get VolumeId(): Required<AWSVolumeOutputs>["VolumeId"] {
     const value: Required<AWSVolumeOutputs>["VolumeId"] =
@@ -213,12 +181,25 @@ export class AWSVolumeResource<Props = AWSVolumeProps> extends ResourceEntity<{
       );
     return value;
   }
+  /**
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   */
+  output<Name extends keyof typeof AWSVolumeOutputsSchema.fields>(name: Name) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSVolumeOutputsSchema.fields[name]),
+    );
+  }
 }
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSVolumeDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSVolumeDeclaration<Props>(
   key: ResourceKey,
@@ -230,38 +211,27 @@ export function createAWSVolumeDeclaration<Props>(
     props,
     binding,
   );
-
   return resource;
 }
 
-/**
- * The AWSVolume resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
 export const AWSVolume = Effect.fn("AWSVolume")(function* (input: {
   logicalId: string;
   props: AWSVolumeProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-
   const key: ResourceKey = { logicalId: input.logicalId };
-
   const declaration = yield* graph.resource(key);
-
   const props = yield* Schema.decodeEffect(AWSVolumePropsSchema)(input.props);
-
   yield* declaration.registerEntity(AWSVolumeResourceTypeSchema, {
     propsSchema: AWSVolumePropsSchema,
     requestSchema: AWSVolumeRequestSchema,
     outputsSchema: AWSVolumeOutputsSchema,
     props,
   });
-
   const resource: AWSVolumeResource = createAWSVolumeDeclaration(
     key,
     props,
     declaration.outputs,
   );
-
   return resource;
 });
