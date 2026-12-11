@@ -343,211 +343,200 @@ export class StackWorkflowRenderer extends Context.Service<StackWorkflowRenderer
       });
 
       /**
-       * The watchProgress service method redraws resource rows on an
-       * interactive terminal and appends lifecycle records to redirected
-       * output while running the supplied operation. It drains the remaining
-       * events before printing totals from completed execution outcomes. The
-       * elapsed time includes execution and the final progress writes. Planning
-       * and the summary's own output occur outside that measurement.
+       * Open the progress writer in the same scope as stack execution. The
+       * writer redraws interactive terminal rows or appends events to redirected
+       * output. Closing the scope drains the remaining events. The returned
+       * callback reports the completed outcomes after that drain.
        *
        * @see ../../../refs/effect/packages/effect/src/cli/TerminalCapabilities.ts (canAnimate)
        * @see ../../../refs/effect/packages/effect/src/Stream.ts (Stream.runForEach and Stream.merge)
        * @see ../../../refs/effect/packages/effect/src/Effect.ts (Effect.forkScoped and Effect.addFinalizer)
-       * @see ../../../node_modules/effect/src/Stream.ts (tap)
-       * @see ../../../node_modules/effect/src/Effect.ts (scoped and timed)
        */
-      // CLEANUP_Q [manual-effect-channels] Compose the scoped writer with the command's inferred Effect before timing the run.
       const watchProgress = Effect.fn("StackWorkflowRenderer.watchProgress")(
-        function* <A extends ResourceApplyResult | ResourceDestroyResult, E, R>(
-          stackName: string,
-          operation: Effect.Effect<A, E, R>,
-        ) {
+        function* (stackName: string) {
           const completed = yield* Ref.make<
             Readonly<Record<string, ResourceProgress>>
           >({});
 
-          const [duration, result] = yield* Effect.gen(function* () {
-            const { canAnimate } =
-              yield* TerminalCapabilities.TerminalCapabilities;
+          const { canAnimate } =
+            yield* TerminalCapabilities.TerminalCapabilities;
 
-            const availableTerminal = yield* Effect.serviceOption(
-              Terminal.Terminal,
+          const availableTerminal = yield* Effect.serviceOption(
+            Terminal.Terminal,
+          );
+
+          const terminal = Option.filter(availableTerminal, () => canAnimate);
+
+          const { updates, close } = yield* progress.subscribe(stackName);
+
+          const recordCompletion = Effect.fnUntraced(function* (
+            event: ResourceProgress,
+          ) {
+            yield* Ref.update(
+              completed,
+              Record.set(event.node.key.logicalId, event),
+            ).pipe(Effect.when(Effect.succeed(event.status === "completed")));
+          });
+
+          const recordedUpdates = updates.pipe(Stream.tap(recordCompletion));
+
+          const rows = yield* Ref.make<
+            Readonly<Record<string, ResourceProgress>>
+          >({});
+          const displayed = yield* Ref.make(0);
+
+          const label = (event: ResourceProgress, now: number) => {
+            const elapsed = Match.value(event.status).pipe(
+              Match.when("running", () => now - event.startedAt),
+              Match.orElse(() => event.updatedAt - event.startedAt),
             );
 
-            const terminal = Option.filter(availableTerminal, () => canAnimate);
+            const seconds = Math.floor(Math.max(0, elapsed) / 1000);
 
-            const { updates, close } = yield* progress.subscribe(stackName);
+            const message = Option.fromUndefinedOr(event.message).pipe(
+              Option.map((message) => `  ${message}`),
+              Option.getOrElse(() => ""),
+            );
 
-            const recordCompletion = Effect.fnUntraced(function* (
-              event: ResourceProgress,
-            ) {
-              yield* Ref.update(
-                completed,
-                Record.set(event.node.key.logicalId, event),
-              ).pipe(Effect.when(Effect.succeed(event.status === "completed")));
-            });
+            const resource = model.resourceLabel(event.node);
 
-            const recordedUpdates = updates.pipe(Stream.tap(recordCompletion));
-
-            const rows = yield* Ref.make<
-              Readonly<Record<string, ResourceProgress>>
-            >({});
-            const displayed = yield* Ref.make(0);
-
-            const label = (event: ResourceProgress, now: number) => {
-              const elapsed = Match.value(event.status).pipe(
-                Match.when("running", () => now - event.startedAt),
-                Match.orElse(() => event.updatedAt - event.startedAt),
-              );
-
-              const seconds = Math.floor(Math.max(0, elapsed) / 1000);
-
-              const message = Option.fromUndefinedOr(event.message).pipe(
-                Option.map((message) => `  ${message}`),
-                Option.getOrElse(() => ""),
-              );
-
-              const resource = model.resourceLabel(event.node);
-
-              return Match.value(event.status).pipe(
-                Match.when("completed", () => {
-                  const action = Match.value(event.operation).pipe(
-                    Match.when("Create", () => "created"),
-                    Match.when("Update", () => "updated"),
-                    Match.when("Replace", () => "replaced"),
-                    Match.when("Delete", () => "deleted"),
-                    Match.when("Destroy", () => "destroyed"),
-                    Match.when("NoOp", () => "unchanged"),
-                    Match.exhaustive,
-                  );
-
-                  const identifier = renderResourceIdentifier(event.node);
-                  const identity = Option.liftPredicate(
-                    identifier,
-                    Str.isNonEmpty,
-                  ).pipe(
-                    Option.map((value) => `  ${value}`),
-                    Option.getOrElse(() => ""),
-                  );
-
-                  return `  ✓ ${resource}  ${action}  ${seconds}s${identity}`;
-                }),
-                Match.orElse(
-                  (status) =>
-                    `  ${resource}  ${event.operation.toLowerCase()} ${status}  ${seconds}s${message}`,
-                ),
-              );
-            };
-
-            const redraw = Effect.fnUntraced(function* (
-              output: Terminal.Terminal,
-              settled: Option.Option<ResourceProgress>,
-            ) {
-              const columns = yield* output.columns;
-              const height = yield* output.rows;
-
-              const now = yield* Clock.currentTimeMillis;
-
-              const current = yield* Ref.get(rows);
-              const previous = yield* Ref.get(displayed);
-
-              const formatLine = (event: ResourceProgress) => {
-                const sanitized = label(event, now).replace(/\p{Cc}/gu, " ");
-
-                return Str.takeLeft(sanitized, Math.max(1, columns - 1));
-              };
-
-              const active = Arr.map(
-                Arr.takeRight(Record.values(current), Math.max(1, height - 1)),
-                formatLine,
-              );
-
-              const completed = Arr.map(Option.toArray(settled), formatLine);
-              const lines = Arr.appendAll(completed, active);
-
-              const rewind = Match.value(previous).pipe(
-                Match.when(0, () => ""),
-                Match.orElse(
-                  (count) =>
-                    `\u001b[${Math.min(count, height - 1)}A\r\u001b[0J`,
-                ),
-              );
-
-              yield* output
-                .display(`${rewind}${Arr.join(lines, "\n")}\n`)
-                .pipe(
-                  Effect.ignore,
-                  Effect.when(Effect.succeed(Arr.isArrayNonEmpty(lines))),
+            return Match.value(event.status).pipe(
+              Match.when("completed", () => {
+                const action = Match.value(event.operation).pipe(
+                  Match.when("Create", () => "created"),
+                  Match.when("Update", () => "updated"),
+                  Match.when("Replace", () => "replaced"),
+                  Match.when("Delete", () => "deleted"),
+                  Match.when("Destroy", () => "destroyed"),
+                  Match.when("NoOp", () => "unchanged"),
+                  Match.exhaustive,
                 );
 
-              yield* Ref.set(displayed, active.length);
-            });
+                const identifier = renderResourceIdentifier(event.node);
+                const identity = Option.liftPredicate(
+                  identifier,
+                  Str.isNonEmpty,
+                ).pipe(
+                  Option.map((value) => `  ${value}`),
+                  Option.getOrElse(() => ""),
+                );
 
-            const appendProgress = recordedUpdates.pipe(
-              Stream.runForEach((event) =>
-                Console.log(label(event, event.updatedAt)),
+                return `  ✓ ${resource}  ${action}  ${seconds}s${identity}`;
+              }),
+              Match.orElse(
+                (status) =>
+                  `  ${resource}  ${event.operation.toLowerCase()} ${status}  ${seconds}s${message}`,
+              ),
+            );
+          };
+
+          const redraw = Effect.fnUntraced(function* (
+            output: Terminal.Terminal,
+            settled: Option.Option<ResourceProgress>,
+          ) {
+            const columns = yield* output.columns;
+            const height = yield* output.rows;
+
+            const now = yield* Clock.currentTimeMillis;
+
+            const current = yield* Ref.get(rows);
+            const previous = yield* Ref.get(displayed);
+
+            const formatLine = (event: ResourceProgress) => {
+              const sanitized = label(event, now).replace(/\p{Cc}/gu, " ");
+
+              return Str.takeLeft(sanitized, Math.max(1, columns - 1));
+            };
+
+            const active = Arr.map(
+              Arr.takeRight(Record.values(current), Math.max(1, height - 1)),
+              formatLine,
+            );
+
+            const completed = Arr.map(Option.toArray(settled), formatLine);
+            const lines = Arr.appendAll(completed, active);
+
+            const rewind = Match.value(previous).pipe(
+              Match.when(0, () => ""),
+              Match.orElse(
+                (count) => `\u001b[${Math.min(count, height - 1)}A\r\u001b[0J`,
               ),
             );
 
-            const renderProgress = (output: Terminal.Terminal) =>
-              recordedUpdates.pipe(
-                Stream.map(Option.some),
-                Stream.merge(
-                  Stream.tick("1 second").pipe(
-                    Stream.map(() => Option.none<ResourceProgress>()),
-                  ),
-                  { haltStrategy: "left" },
-                ),
-                Stream.runForEach(
-                  Effect.fnUntraced(function* (update) {
-                    yield* Option.match(update, {
-                      onNone: () => Effect.void,
-                      onSome: (event) =>
-                        Ref.update(rows, (current) =>
-                          Match.value(event.status).pipe(
-                            Match.when("running", () =>
-                              Record.set(
-                                current,
-                                event.node.key.logicalId,
-                                event,
-                              ),
-                            ),
-                            Match.orElse(() =>
-                              Record.remove(current, event.node.key.logicalId),
-                            ),
-                          ),
-                        ),
-                    });
-
-                    const settled = Option.filter(
-                      update,
-                      (event) => event.status !== "running",
-                    );
-
-                    yield* redraw(output, settled);
-                  }),
-                ),
+            yield* output
+              .display(`${rewind}${Arr.join(lines, "\n")}\n`)
+              .pipe(
+                Effect.ignore,
+                Effect.when(Effect.succeed(Arr.isArrayNonEmpty(lines))),
               );
 
-            const writer = yield* Option.match(terminal, {
-              onNone: () => appendProgress,
-              onSome: renderProgress,
-            }).pipe(Effect.forkScoped);
+            yield* Ref.set(displayed, active.length);
+          });
 
-            yield* Effect.addFinalizer(() =>
-              close.pipe(Effect.andThen(() => Fiber.join(writer))),
-            );
-
-            return yield* operation;
-          }).pipe(Effect.scoped, Effect.timed);
-
-          yield* renderSummary(
-            result,
-            duration,
-            Record.values(yield* Ref.get(completed)),
+          const appendProgress = recordedUpdates.pipe(
+            Stream.runForEach((event) =>
+              Console.log(label(event, event.updatedAt)),
+            ),
           );
 
-          return result;
+          const renderProgress = (output: Terminal.Terminal) =>
+            recordedUpdates.pipe(
+              Stream.map(Option.some),
+              Stream.merge(
+                Stream.tick("1 second").pipe(
+                  Stream.map(() => Option.none<ResourceProgress>()),
+                ),
+                { haltStrategy: "left" },
+              ),
+              Stream.runForEach(
+                Effect.fnUntraced(function* (update) {
+                  yield* Option.match(update, {
+                    onNone: () => Effect.void,
+                    onSome: (event) =>
+                      Ref.update(rows, (current) =>
+                        Match.value(event.status).pipe(
+                          Match.when("running", () =>
+                            Record.set(
+                              current,
+                              event.node.key.logicalId,
+                              event,
+                            ),
+                          ),
+                          Match.orElse(() =>
+                            Record.remove(current, event.node.key.logicalId),
+                          ),
+                        ),
+                      ),
+                  });
+
+                  const settled = Option.filter(
+                    update,
+                    (event) => event.status !== "running",
+                  );
+
+                  yield* redraw(output, settled);
+                }),
+              ),
+            );
+
+          const writer = yield* Option.match(terminal, {
+            onNone: () => appendProgress,
+            onSome: renderProgress,
+          }).pipe(Effect.forkScoped);
+
+          yield* Effect.addFinalizer(() =>
+            close.pipe(Effect.andThen(() => Fiber.join(writer))),
+          );
+
+          return (
+            result: ResourceApplyResult | ResourceDestroyResult,
+            duration: Duration.Duration,
+          ) =>
+            Ref.get(completed).pipe(
+              Effect.flatMap((events) =>
+                renderSummary(result, duration, Record.values(events)),
+              ),
+            );
         },
       );
 
