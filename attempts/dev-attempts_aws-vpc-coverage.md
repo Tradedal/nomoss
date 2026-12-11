@@ -36,6 +36,8 @@ CloudFormation Registry schemas supply resource properties, saved identifiers, a
 
 The source is `feat/aws-vpc-routing-release` in the primary checkout, at implementation commit `c03e123b015bae7e2dd16f6414bb53472c1adb48`. The receiving branch is local `dev`. The private routing, EC2 replacement, stack lifecycle, and AWS client suites passed 43 local tests. The Effect typecheck and AWS generator guard passed, and the EC2 client and management catalog regenerated from the pinned sources. The routing case used modeled AWS responses.
 
+Local `dev` includes the VPC changes at merge commit `4a5884d0`. All 43 tests, the Effect type check, and the AWS generator check passed on the merge. The AWS integration account still needs to verify private subnet egress, isolated routing, and teardown.
+
 ## References
 
 - [AWS CDK Service Specification](../refs/aws-cdk-service-spec/README.md) describes which source documents supply the generated CDK contracts.
