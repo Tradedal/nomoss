@@ -661,7 +661,6 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
         protocol: AwsClientModel["service"]["protocol"],
         bindings: ReadonlyArray<ReturnType<typeof publicMethod>>,
         operationService: (operation: string) => ts.Identifier,
-        buffered: boolean,
       ) => {
         const session = Arr.findFirst(bindings, ({ session }) =>
           Option.isSome(session),
@@ -675,6 +674,18 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
             ),
           ),
         );
+
+        // Pagination adds a dedicated binder even when fetching one page uses
+        // the same binder as a buffered call. The client import must support
+        // both methods when Smithy's PaginatedIndex supplies the token fields.
+        // See ../../refs/smithy/docs/source-2.0/guides/building-codegen/using-the-semantic-model.rst
+        // (Get pagination information about an operation).
+        const importsSessionClient = Option.isSome(session);
+        const buffered =
+          !importsSessionClient &&
+          Arr.every(binders, (binder) => binder === "bindOperation");
+        const importsOperationClient =
+          !buffered && Arr.contains(binders, "bindOperation");
 
         const service = identifier(serviceIdentifier);
         const sessionProvider = identifier("sessions");
@@ -913,7 +924,7 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
           acquire(factory.createBlock(statements, true), session, true),
         );
 
-        return Arr.append(
+        const declarations = Arr.append(
           Arr.prependAll(
             Arr.map(named, ({ operation }) => operation),
             Arr.appendAll(query, Option.toArray(sessionContext)),
@@ -923,6 +934,13 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
             `The ${factoryName} Effect binds calls to the AWS region and credentials configured in the caller's runtime.`,
           ),
         );
+
+        return {
+          declarations,
+          buffered,
+          importsOperationClient,
+          importsSessionClient,
+        };
       };
 
       /**
@@ -1188,26 +1206,18 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
 
         const queryProtocol =
           service.protocol === "awsQuery" || service.protocol === "ec2Query";
-        // The method plan already accounts for pagination from Smithy's
-        // PaginatedIndex and the streamed payload and output bindings. Import
-        // the single call client when those methods need only buffered calls.
-        // See ../../refs/smithy/docs/source-2.0/guides/building-codegen/using-the-semantic-model.rst
-        // (Get pagination information about an operation).
-        const buffered = Arr.every(
-          plan.methods,
-          ({ binder, pages, session }) =>
-            binder === "bindOperation" &&
-            Option.isNone(pages) &&
-            Option.isNone(session),
-        );
-        const client = yield* Effect.try(() =>
+        const {
+          declarations: client,
+          buffered,
+          importsOperationClient,
+          importsSessionClient,
+        } = yield* Effect.try(() =>
           clientDeclarations(
             serviceName,
             serviceIdentifier,
             service.protocol,
             plan.methods,
             files.operationService,
-            buffered,
           ),
         );
         const declarations = Arr.flatten([
@@ -1215,12 +1225,6 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
           plan.declarations,
           client,
         ]);
-        const importsOperationClient =
-          !buffered &&
-          Arr.some(plan.methods, ({ binder }) => binder === "bindOperation");
-        const importsSessionClient = Arr.some(plan.methods, ({ session }) =>
-          Option.isSome(session),
-        );
         const clientName = Match.value({ queryProtocol, buffered }).pipe(
           Match.when(
             { queryProtocol: true, buffered: true },
