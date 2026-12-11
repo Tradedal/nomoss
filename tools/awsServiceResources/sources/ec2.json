@@ -4,29 +4,131 @@
     "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
     "sha256": "2a61258f48c9769ccd24ad8d0a439593334fbafcf2a82d49677d72a04747f85e",
     "serviceId": "com.amazonaws.ec2#AmazonEC2",
+    "corrections": [
+      {
+        "id": "ec2-attachment-status-available",
+        "reason": "EC2 returns available for an attached internet gateway. Correct the shared Smithy enum before projecting operations so the generated methods agree on the type.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.ec2#AttachmentStatus", "members"],
+        "expected": {
+          "attaching": { "target": "smithy.api#Unit", "traits": { "smithy.api#enumValue": "attaching" } },
+          "attached": { "target": "smithy.api#Unit", "traits": { "smithy.api#enumValue": "attached" } },
+          "detaching": { "target": "smithy.api#Unit", "traits": { "smithy.api#enumValue": "detaching" } },
+          "detached": { "target": "smithy.api#Unit", "traits": { "smithy.api#enumValue": "detached" } }
+        },
+        "value": {
+          "attaching": { "target": "smithy.api#Unit", "traits": { "smithy.api#enumValue": "attaching" } },
+          "attached": { "target": "smithy.api#Unit", "traits": { "smithy.api#enumValue": "attached" } },
+          "detaching": { "target": "smithy.api#Unit", "traits": { "smithy.api#enumValue": "detaching" } },
+          "detached": { "target": "smithy.api#Unit", "traits": { "smithy.api#enumValue": "detached" } },
+          "available": { "target": "smithy.api#Unit", "traits": { "smithy.api#enumValue": "available" } }
+        }
+      },
+      {
+        "id": "ec2-vpc-endpoint-state-pendingacceptance",
+        "reason": "EC2 Query returns pendingAcceptance for this VPC state.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.ec2#State", "members", "PendingAcceptance", "traits", "smithy.api#enumValue"],
+        "expected": "PendingAcceptance",
+        "value": "pendingAcceptance"
+      },
+      {
+        "id": "ec2-vpc-endpoint-state-pending",
+        "reason": "EC2 Query returns pending for this VPC state.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.ec2#State", "members", "Pending", "traits", "smithy.api#enumValue"],
+        "expected": "Pending",
+        "value": "pending"
+      },
+      {
+        "id": "ec2-vpc-endpoint-state-available",
+        "reason": "EC2 Query returns available for this VPC state.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.ec2#State", "members", "Available", "traits", "smithy.api#enumValue"],
+        "expected": "Available",
+        "value": "available"
+      },
+      {
+        "id": "ec2-vpc-endpoint-state-deleting",
+        "reason": "EC2 Query returns deleting for this VPC state.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.ec2#State", "members", "Deleting", "traits", "smithy.api#enumValue"],
+        "expected": "Deleting",
+        "value": "deleting"
+      },
+      {
+        "id": "ec2-vpc-endpoint-state-deleted",
+        "reason": "EC2 Query returns deleted for this VPC state.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.ec2#State", "members", "Deleted", "traits", "smithy.api#enumValue"],
+        "expected": "Deleted",
+        "value": "deleted"
+      },
+      {
+        "id": "ec2-vpc-endpoint-state-rejected",
+        "reason": "EC2 Query returns rejected for this VPC state.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.ec2#State", "members", "Rejected", "traits", "smithy.api#enumValue"],
+        "expected": "Rejected",
+        "value": "rejected"
+      },
+      {
+        "id": "ec2-vpc-endpoint-state-failed",
+        "reason": "EC2 Query returns failed for this VPC state.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.ec2#State", "members", "Failed", "traits", "smithy.api#enumValue"],
+        "expected": "Failed",
+        "value": "failed"
+      },
+      {
+        "id": "ec2-vpc-endpoint-state-expired",
+        "reason": "EC2 Query returns expired for this VPC state.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.ec2#State", "members", "Expired", "traits", "smithy.api#enumValue"],
+        "expected": "Expired",
+        "value": "expired"
+      },
+      {
+        "id": "ec2-vpc-endpoint-state-partial",
+        "reason": "EC2 Query returns partial for this VPC state.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.ec2#State", "members", "Partial", "traits", "smithy.api#enumValue"],
+        "expected": "Partial",
+        "value": "partial"
+      }
+    ],
     "operations": [
+      "AllocateAddress",
       "AssociateRouteTable",
       "AssociateSubnetCidrBlock",
       "AttachInternetGateway",
       "AttachVpnGateway",
       "CreateInternetGateway",
+      "CreateNatGateway",
       "CreateRoute",
       "CreateRouteTable",
       "CreateSubnet",
       "CreateTags",
       "CreateVpc",
+      "CreateVpcEndpoint",
       "DeleteInternetGateway",
+      "DeleteNatGateway",
       "DeleteRoute",
       "DeleteRouteTable",
       "DeleteSubnet",
       "DeleteTags",
       "DeleteVpc",
+      "DeleteVpcEndpoints",
+      "DescribeAddresses",
       "DescribeInternetGateways",
+      "DescribeNatGateways",
       "DescribeNetworkAcls",
+      "DescribeNetworkInterfaces",
       "DescribeRouteTables",
       "DescribeSecurityGroups",
       "DescribeSubnets",
       "DescribeVpcAttribute",
+      "DescribeVpcEndpoints",
       "DescribeVpcs",
       "DescribeVpnGateways",
       "DetachInternetGateway",
@@ -35,7 +137,9 @@
       "DisassociateSubnetCidrBlock",
       "ModifySubnetAttribute",
       "ModifyVpcAttribute",
+      "ModifyVpcEndpoint",
       "ModifyVpcTenancy",
+      "ReleaseAddress",
       "ReplaceRoute"
     ]
   }

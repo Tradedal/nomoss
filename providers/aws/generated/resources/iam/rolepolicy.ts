@@ -1,39 +1,19 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
+  ResourceInputJsonSchema,
   type ResourceKey,
+  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
-interface ResourceInputProperties {
-  readonly [x: string]: Schema.Json;
-}
-
-const ResourceInputProperties = Schema.Record(
-  Schema.String,
-  Schema.Json.annotate({ expected: "JSON value" }),
-).annotate({
-  description:
-    "The policy document.\n You must provide policies in JSON format in IAM. However, for CFN templates formatted in YAML, you can provide the policy in JSON or YAML format. CFN always converts a YAML policy to JSON format before submitting it to IAM.\n The [regex pattern](https://docs.aws.amazon.com/http://wikipedia.org/wiki/regex) used to validate this parameter is a string of characters consisting of the following:\n  +  Any printable ASCII character ranging from the space character (``\\u0020``) through the end of the ASCII character range\n  +  The printable characters in the Basic Latin and Latin-1 Supplement character set (through ``\\u00FF``)\n  +  The special characters tab (``\\u0009``), line feed (``\\u000A``), and carriage return (``\\u000D``)",
-});
-
-export interface AWSRolePolicyProps {
-  readonly PolicyDocument: ResourceInputProperties;
-  readonly PolicyName: string;
-  readonly RoleName:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "iam";
-        readonly resource: "role";
-      }>
-    | string;
-}
+export type AWSRolePolicyProps = typeof AWSRolePolicyPropsSchema.Type;
 
 export const AWSRolePolicyResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
@@ -50,7 +30,13 @@ export const AWSRolePolicyResourceSchema = ResourceSchemaAnnotationSchema.make({
 
 export const AWSRolePolicyPropsSchema = annotateResourceSchema(
   Schema.Struct({
-    PolicyDocument: ResourceInputProperties,
+    PolicyDocument: Schema.Record(
+      Schema.String,
+      ResourceInputJsonSchema,
+    ).annotate({
+      description:
+        "The policy document.\n You must provide policies in JSON format in IAM. However, for CFN templates formatted in YAML, you can provide the policy in JSON or YAML format. CFN always converts a YAML policy to JSON format before submitting it to IAM.\n The [regex pattern](https://docs.aws.amazon.com/http://wikipedia.org/wiki/regex) used to validate this parameter is a string of characters consisting of the following:\n  +  Any printable ASCII character ranging from the space character (``\\u0020``) through the end of the ASCII character range\n  +  The printable characters in the Basic Latin and Latin-1 Supplement character set (through ``\\u00FF``)\n  +  The special characters tab (``\\u0009``), line feed (``\\u000A``), and carriage return (``\\u000D``)",
+    }),
     PolicyName: Schema.String.annotate({
       description:
         "The name of the policy document.\n This parameter allows (through its [regex pattern](https://docs.aws.amazon.com/http://wikipedia.org/wiki/regex)) a string of characters consisting of upper and lowercase alphanumeric characters with no spaces. You can also include any of the following characters: _+=,.@-",
@@ -83,10 +69,7 @@ export const AWSRolePolicyPropsSchema = annotateResourceSchema(
   AWSRolePolicyResourceSchema,
 );
 
-export interface AWSRolePolicyOutputs {
-  readonly PolicyName: string;
-  readonly RoleName: string;
-}
+export type AWSRolePolicyOutputs = typeof AWSRolePolicyOutputsSchema.Type;
 
 export const AWSRolePolicyOutputsSchema = Schema.Struct({
   PolicyName: Schema.String.annotate({
@@ -99,14 +82,16 @@ export const AWSRolePolicyOutputsSchema = Schema.Struct({
   }),
 });
 
-export interface AWSRolePolicyRequest {
-  readonly PolicyDocument: ResourceInputProperties;
-  readonly PolicyName: string;
-  readonly RoleName: string;
-}
+export type AWSRolePolicyRequest = typeof AWSRolePolicyRequestSchema.Type;
 
 export const AWSRolePolicyRequestSchema = Schema.Struct({
-  PolicyDocument: ResourceInputProperties,
+  PolicyDocument: Schema.Record(
+    Schema.String,
+    Schema.Json.annotate({ expected: "JSON value" }),
+  ).annotate({
+    description:
+      "The policy document.\n You must provide policies in JSON format in IAM. However, for CFN templates formatted in YAML, you can provide the policy in JSON or YAML format. CFN always converts a YAML policy to JSON format before submitting it to IAM.\n The [regex pattern](https://docs.aws.amazon.com/http://wikipedia.org/wiki/regex) used to validate this parameter is a string of characters consisting of the following:\n  +  Any printable ASCII character ranging from the space character (``\\u0020``) through the end of the ASCII character range\n  +  The printable characters in the Basic Latin and Latin-1 Supplement character set (through ``\\u00FF``)\n  +  The special characters tab (``\\u0009``), line feed (``\\u000A``), and carriage return (``\\u000D``)",
+  }),
   PolicyName: Schema.String.annotate({
     description:
       "The name of the policy document.\n This parameter allows (through its [regex pattern](https://docs.aws.amazon.com/http://wikipedia.org/wiki/regex)) a string of characters consisting of upper and lowercase alphanumeric characters with no spaces. You can also include any of the following characters: _+=,.@-",
@@ -117,13 +102,6 @@ export const AWSRolePolicyRequestSchema = Schema.Struct({
   }),
 });
 
-/**
- * The AWSRolePolicyRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSRolePolicyRelationshipIssues = [];
-
 export const AWSRolePolicyResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("iam"),
@@ -131,8 +109,8 @@ export const AWSRolePolicyResourceTypeSchema = Schema.Struct({
 });
 
 /**
- * The AWSRolePolicyResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSRolePolicyResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSRolePolicyResource<
   Props = AWSRolePolicyProps,
@@ -155,10 +133,9 @@ export class AWSRolePolicyResource<
       },
     });
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The PolicyName getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get PolicyName(): Required<AWSRolePolicyOutputs>["PolicyName"] {
     const value: Required<AWSRolePolicyOutputs>["PolicyName"] =
@@ -170,10 +147,9 @@ export class AWSRolePolicyResource<
       );
     return value;
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The RoleName getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get RoleName(): Required<AWSRolePolicyOutputs>["RoleName"] {
     const value: Required<AWSRolePolicyOutputs>["RoleName"] =
@@ -185,12 +161,27 @@ export class AWSRolePolicyResource<
       );
     return value;
   }
+  /**
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   */
+  output<Name extends keyof typeof AWSRolePolicyOutputsSchema.fields>(
+    name: Name,
+  ) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSRolePolicyOutputsSchema.fields[name]),
+    );
+  }
 }
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSRolePolicyDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSRolePolicyDeclaration<Props>(
   key: ResourceKey,
@@ -199,40 +190,29 @@ export function createAWSRolePolicyDeclaration<Props>(
 ): AWSRolePolicyResource<Props> {
   const resource: AWSRolePolicyResource<Props> =
     new AWSRolePolicyResource<Props>(key, props, binding);
-
   return resource;
 }
 
-/**
- * The AWSRolePolicy resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
 export const AWSRolePolicy = Effect.fn("AWSRolePolicy")(function* (input: {
   logicalId: string;
   props: AWSRolePolicyProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-
   const key: ResourceKey = { logicalId: input.logicalId };
-
   const declaration = yield* graph.resource(key);
-
   const props = yield* Schema.decodeEffect(AWSRolePolicyPropsSchema)(
     input.props,
   );
-
   yield* declaration.registerEntity(AWSRolePolicyResourceTypeSchema, {
     propsSchema: AWSRolePolicyPropsSchema,
     requestSchema: AWSRolePolicyRequestSchema,
     outputsSchema: AWSRolePolicyOutputsSchema,
     props,
   });
-
   const resource: AWSRolePolicyResource = createAWSRolePolicyDeclaration(
     key,
     props,
     declaration.outputs,
   );
-
   return resource;
 });

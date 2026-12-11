@@ -1,54 +1,22 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
+  ResourceInputJsonSchema,
   type ResourceKey,
+  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
-interface AccessLogSettings {
-  readonly Format?: string;
-  readonly DestinationArn?: string;
-}
-
 const AccessLogSettings = Schema.Struct({
   Format: Schema.optionalKey(Schema.String),
   DestinationArn: Schema.optionalKey(Schema.String),
 }).annotate({ identifier: "AccessLogSettings" });
-
-interface ResourceInputProperties {
-  readonly [x: string]: Schema.Json;
-}
-
-const ResourceInputProperties = Schema.Record(
-  Schema.String,
-  Schema.Json.annotate({ expected: "JSON value" }),
-).annotate({ description: "Route settings for the stage." });
-
-interface ResourceInputProperties_1 {
-  readonly [x: string]: Schema.Json;
-}
-
-const ResourceInputProperties_1 = Schema.Record(
-  Schema.String,
-  Schema.Json.annotate({ expected: "JSON value" }),
-).annotate({
-  description:
-    "A map that defines the stage variables for a Stage. Variable names can have alphanumeric and underscore characters, and the values must match [A-Za-z0-9-._~:/?#&=,]+.",
-});
-
-interface RouteSettings {
-  readonly LoggingLevel?: string;
-  readonly DataTraceEnabled?: boolean;
-  readonly ThrottlingBurstLimit?: number;
-  readonly DetailedMetricsEnabled?: boolean;
-  readonly ThrottlingRateLimit?: number;
-}
 
 const RouteSettings = Schema.Struct({
   LoggingLevel: Schema.optionalKey(Schema.String),
@@ -58,37 +26,7 @@ const RouteSettings = Schema.Struct({
   ThrottlingRateLimit: Schema.optionalKey(Schema.Finite),
 }).annotate({ identifier: "RouteSettings" });
 
-interface ResourceInputProperties_2 {
-  readonly [x: string]: Schema.Json;
-}
-
-const ResourceInputProperties_2 = Schema.Record(
-  Schema.String,
-  Schema.Json.annotate({ expected: "JSON value" }),
-).annotate({
-  description:
-    "The collection of tags. Each tag element is associated with a given resource.",
-});
-
-export interface AWSStageProps {
-  readonly ClientCertificateId?: string;
-  readonly DeploymentId?: string;
-  readonly Description?: string;
-  readonly AutoDeploy?: boolean;
-  readonly AccessLogSettings?: AccessLogSettings;
-  readonly RouteSettings?: ResourceInputProperties;
-  readonly StageName: string;
-  readonly StageVariables?: ResourceInputProperties_1;
-  readonly ApiId:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "apigatewayv2";
-        readonly resource: "api";
-      }>
-    | string;
-  readonly DefaultRouteSettings?: RouteSettings;
-  readonly Tags?: ResourceInputProperties_2;
-}
+export type AWSStageProps = typeof AWSStagePropsSchema.Type;
 
 export const AWSStageResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
@@ -129,12 +67,21 @@ export const AWSStagePropsSchema = annotateResourceSchema(
       }),
     ),
     AccessLogSettings: Schema.optionalKey(AccessLogSettings),
-    RouteSettings: Schema.optionalKey(ResourceInputProperties),
+    RouteSettings: Schema.optionalKey(
+      Schema.Record(Schema.String, ResourceInputJsonSchema).annotate({
+        description: "Route settings for the stage.",
+      }),
+    ),
     StageName: Schema.String.annotate({
       description:
         "The stage name. Stage names can contain only alphanumeric characters, hyphens, and underscores, or be $default. Maximum length is 128 characters.",
     }),
-    StageVariables: Schema.optionalKey(ResourceInputProperties_1),
+    StageVariables: Schema.optionalKey(
+      Schema.Record(Schema.String, ResourceInputJsonSchema).annotate({
+        description:
+          "A map that defines the stage variables for a Stage. Variable names can have alphanumeric and underscore characters, and the values must match [A-Za-z0-9-._~:/?#&=,]+.",
+      }),
+    ),
     ApiId: Schema.Union([
       Schema.Union([
         ResourceReferenceSchema(
@@ -157,15 +104,17 @@ export const AWSStagePropsSchema = annotateResourceSchema(
       Schema.String.annotate({ description: "The API identifier." }),
     ]),
     DefaultRouteSettings: Schema.optionalKey(RouteSettings),
-    Tags: Schema.optionalKey(ResourceInputProperties_2),
+    Tags: Schema.optionalKey(
+      Schema.Record(Schema.String, ResourceInputJsonSchema).annotate({
+        description:
+          "The collection of tags. Each tag element is associated with a given resource.",
+      }),
+    ),
   }),
   AWSStageResourceSchema,
 );
 
-export interface AWSStageOutputs {
-  readonly ApiId: string;
-  readonly StageName: string;
-}
+export type AWSStageOutputs = typeof AWSStageOutputsSchema.Type;
 
 export const AWSStageOutputsSchema = Schema.Struct({
   ApiId: Schema.String.annotate({ description: "The API identifier." }),
@@ -175,19 +124,7 @@ export const AWSStageOutputsSchema = Schema.Struct({
   }),
 });
 
-export interface AWSStageRequest {
-  readonly ClientCertificateId?: string;
-  readonly DeploymentId?: string;
-  readonly Description?: string;
-  readonly AutoDeploy?: boolean;
-  readonly AccessLogSettings?: AccessLogSettings;
-  readonly RouteSettings?: ResourceInputProperties;
-  readonly StageName: string;
-  readonly StageVariables?: ResourceInputProperties_1;
-  readonly ApiId: string;
-  readonly DefaultRouteSettings?: RouteSettings;
-  readonly Tags?: ResourceInputProperties_2;
-}
+export type AWSStageRequest = typeof AWSStageRequestSchema.Type;
 
 export const AWSStageRequestSchema = Schema.Struct({
   ClientCertificateId: Schema.optionalKey(
@@ -214,23 +151,37 @@ export const AWSStageRequestSchema = Schema.Struct({
     }),
   ),
   AccessLogSettings: Schema.optionalKey(AccessLogSettings),
-  RouteSettings: Schema.optionalKey(ResourceInputProperties),
+  RouteSettings: Schema.optionalKey(
+    Schema.Record(
+      Schema.String,
+      Schema.Json.annotate({ expected: "JSON value" }),
+    ).annotate({ description: "Route settings for the stage." }),
+  ),
   StageName: Schema.String.annotate({
     description:
       "The stage name. Stage names can contain only alphanumeric characters, hyphens, and underscores, or be $default. Maximum length is 128 characters.",
   }),
-  StageVariables: Schema.optionalKey(ResourceInputProperties_1),
+  StageVariables: Schema.optionalKey(
+    Schema.Record(
+      Schema.String,
+      Schema.Json.annotate({ expected: "JSON value" }),
+    ).annotate({
+      description:
+        "A map that defines the stage variables for a Stage. Variable names can have alphanumeric and underscore characters, and the values must match [A-Za-z0-9-._~:/?#&=,]+.",
+    }),
+  ),
   ApiId: Schema.String.annotate({ description: "The API identifier." }),
   DefaultRouteSettings: Schema.optionalKey(RouteSettings),
-  Tags: Schema.optionalKey(ResourceInputProperties_2),
+  Tags: Schema.optionalKey(
+    Schema.Record(
+      Schema.String,
+      Schema.Json.annotate({ expected: "JSON value" }),
+    ).annotate({
+      description:
+        "The collection of tags. Each tag element is associated with a given resource.",
+    }),
+  ),
 });
-
-/**
- * The AWSStageRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSStageRelationshipIssues = [];
 
 export const AWSStageResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
@@ -239,8 +190,8 @@ export const AWSStageResourceTypeSchema = Schema.Struct({
 });
 
 /**
- * The AWSStageResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSStageResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSStageResource<Props = AWSStageProps> extends ResourceEntity<{
   readonly provider: "aws";
@@ -261,10 +212,9 @@ export class AWSStageResource<Props = AWSStageProps> extends ResourceEntity<{
       },
     });
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The ApiId getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get ApiId(): Required<AWSStageOutputs>["ApiId"] {
     const value: Required<AWSStageOutputs>["ApiId"] =
@@ -276,10 +226,9 @@ export class AWSStageResource<Props = AWSStageProps> extends ResourceEntity<{
       );
     return value;
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The StageName getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get StageName(): Required<AWSStageOutputs>["StageName"] {
     const value: Required<AWSStageOutputs>["StageName"] =
@@ -291,12 +240,25 @@ export class AWSStageResource<Props = AWSStageProps> extends ResourceEntity<{
       );
     return value;
   }
+  /**
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   */
+  output<Name extends keyof typeof AWSStageOutputsSchema.fields>(name: Name) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSStageOutputsSchema.fields[name]),
+    );
+  }
 }
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSStageDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSStageDeclaration<Props>(
   key: ResourceKey,
@@ -308,38 +270,27 @@ export function createAWSStageDeclaration<Props>(
     props,
     binding,
   );
-
   return resource;
 }
 
-/**
- * The AWSStage resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
 export const AWSStage = Effect.fn("AWSStage")(function* (input: {
   logicalId: string;
   props: AWSStageProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-
   const key: ResourceKey = { logicalId: input.logicalId };
-
   const declaration = yield* graph.resource(key);
-
   const props = yield* Schema.decodeEffect(AWSStagePropsSchema)(input.props);
-
   yield* declaration.registerEntity(AWSStageResourceTypeSchema, {
     propsSchema: AWSStagePropsSchema,
     requestSchema: AWSStageRequestSchema,
     outputsSchema: AWSStageOutputsSchema,
     props,
   });
-
   const resource: AWSStageResource = createAWSStageDeclaration(
     key,
     props,
     declaration.outputs,
   );
-
   return resource;
 });

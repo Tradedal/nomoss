@@ -1,70 +1,19 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
-export interface AWSSecurityGroupIngressProps {
-  readonly CidrIp?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "ec2";
-        readonly resource: "vpc";
-      }>
-    | string;
-  readonly CidrIpv6?: string;
-  readonly Description?: string;
-  readonly FromPort?: number;
-  readonly GroupId?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "ec2";
-        readonly resource: "securitygroup";
-      }>
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "ec2";
-        readonly resource: "vpc";
-      }>
-    | string;
-  readonly GroupName?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "ec2";
-        readonly resource: "securitygroup";
-      }>
-    | string;
-  readonly IpProtocol: string;
-  readonly SourcePrefixListId?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "ec2";
-        readonly resource: "prefixlist";
-      }>
-    | string;
-  readonly SourceSecurityGroupId?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "ec2";
-        readonly resource: "securitygroup";
-      }>
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "ec2";
-        readonly resource: "vpc";
-      }>
-    | string;
-  readonly SourceSecurityGroupName?: string;
-  readonly SourceSecurityGroupOwnerId?: string;
-  readonly ToPort?: number;
-}
+export type AWSSecurityGroupIngressProps =
+  typeof AWSSecurityGroupIngressPropsSchema.Type;
 
 export const AWSSecurityGroupIngressResourceSchema =
   ResourceSchemaAnnotationSchema.make({
@@ -130,7 +79,7 @@ export const AWSSecurityGroupIngressPropsSchema = annotateResourceSchema(
       Schema.Number.annotate({
         description:
           "The start of port range for the TCP and UDP protocols, or an ICMP/ICMPv6 type number. A value of -1 indicates all ICMP/ICMPv6 types. If you specify all ICMP/ICMPv6 types, you must specify all codes.\n\nUse this for ICMP and any protocol that uses ports.",
-      }).check(Schema.isInt().annotate({ expected: "an integer" })),
+      }).check(Schema.isInt()),
     ),
     GroupId: Schema.optionalKey(
       Schema.Union([
@@ -286,15 +235,14 @@ export const AWSSecurityGroupIngressPropsSchema = annotateResourceSchema(
       Schema.Number.annotate({
         description:
           "The end of port range for the TCP and UDP protocols, or an ICMP/ICMPv6 code. A value of -1 indicates all ICMP/ICMPv6 codes for the specified ICMP type. If you specify all ICMP/ICMPv6 types, you must specify all codes.\n\nUse this for ICMP and any protocol that uses ports.",
-      }).check(Schema.isInt().annotate({ expected: "an integer" })),
+      }).check(Schema.isInt()),
     ),
   }),
   AWSSecurityGroupIngressResourceSchema,
 );
 
-export interface AWSSecurityGroupIngressOutputs {
-  readonly Id?: string;
-}
+export type AWSSecurityGroupIngressOutputs =
+  typeof AWSSecurityGroupIngressOutputsSchema.Type;
 
 export const AWSSecurityGroupIngressOutputsSchema = Schema.Struct({
   Id: Schema.optionalKey(
@@ -302,20 +250,8 @@ export const AWSSecurityGroupIngressOutputsSchema = Schema.Struct({
   ),
 });
 
-export interface AWSSecurityGroupIngressRequest {
-  readonly CidrIp?: string;
-  readonly CidrIpv6?: string;
-  readonly Description?: string;
-  readonly FromPort?: number;
-  readonly GroupId?: string;
-  readonly GroupName?: string;
-  readonly IpProtocol: string;
-  readonly SourcePrefixListId?: string;
-  readonly SourceSecurityGroupId?: string;
-  readonly SourceSecurityGroupName?: string;
-  readonly SourceSecurityGroupOwnerId?: string;
-  readonly ToPort?: number;
-}
+export type AWSSecurityGroupIngressRequest =
+  typeof AWSSecurityGroupIngressRequestSchema.Type;
 
 export const AWSSecurityGroupIngressRequestSchema = Schema.Struct({
   CidrIp: Schema.optionalKey(
@@ -334,7 +270,7 @@ export const AWSSecurityGroupIngressRequestSchema = Schema.Struct({
     Schema.Number.annotate({
       description:
         "The start of port range for the TCP and UDP protocols, or an ICMP/ICMPv6 type number. A value of -1 indicates all ICMP/ICMPv6 types. If you specify all ICMP/ICMPv6 types, you must specify all codes.\n\nUse this for ICMP and any protocol that uses ports.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   GroupId: Schema.optionalKey(
     Schema.String.annotate({
@@ -376,16 +312,9 @@ export const AWSSecurityGroupIngressRequestSchema = Schema.Struct({
     Schema.Number.annotate({
       description:
         "The end of port range for the TCP and UDP protocols, or an ICMP/ICMPv6 code. A value of -1 indicates all ICMP/ICMPv6 codes for the specified ICMP type. If you specify all ICMP/ICMPv6 types, you must specify all codes.\n\nUse this for ICMP and any protocol that uses ports.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
 });
-
-/**
- * The AWSSecurityGroupIngressRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSSecurityGroupIngressRelationshipIssues = [];
 
 export const AWSSecurityGroupIngressResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
@@ -394,8 +323,8 @@ export const AWSSecurityGroupIngressResourceTypeSchema = Schema.Struct({
 });
 
 /**
- * The AWSSecurityGroupIngressResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSSecurityGroupIngressResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSSecurityGroupIngressResource<
   Props = AWSSecurityGroupIngressProps,
@@ -418,10 +347,9 @@ export class AWSSecurityGroupIngressResource<
       },
     });
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The Id getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get Id(): Required<AWSSecurityGroupIngressOutputs>["Id"] {
     const value: Required<AWSSecurityGroupIngressOutputs>["Id"] =
@@ -433,12 +361,27 @@ export class AWSSecurityGroupIngressResource<
       );
     return value;
   }
+  /**
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   */
+  output<Name extends keyof typeof AWSSecurityGroupIngressOutputsSchema.fields>(
+    name: Name,
+  ) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSSecurityGroupIngressOutputsSchema.fields[name]),
+    );
+  }
 }
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSSecurityGroupIngressDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSSecurityGroupIngressDeclaration<Props>(
   key: ResourceKey,
@@ -447,29 +390,20 @@ export function createAWSSecurityGroupIngressDeclaration<Props>(
 ): AWSSecurityGroupIngressResource<Props> {
   const resource: AWSSecurityGroupIngressResource<Props> =
     new AWSSecurityGroupIngressResource<Props>(key, props, binding);
-
   return resource;
 }
 
-/**
- * The AWSSecurityGroupIngress resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
 export const AWSSecurityGroupIngress = Effect.fn("AWSSecurityGroupIngress")(
   function* (input: {
     logicalId: string;
     props: AWSSecurityGroupIngressProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
-
     const key: ResourceKey = { logicalId: input.logicalId };
-
     const declaration = yield* graph.resource(key);
-
     const props = yield* Schema.decodeEffect(
       AWSSecurityGroupIngressPropsSchema,
     )(input.props);
-
     yield* declaration.registerEntity(
       AWSSecurityGroupIngressResourceTypeSchema,
       {
@@ -479,10 +413,8 @@ export const AWSSecurityGroupIngress = Effect.fn("AWSSecurityGroupIngress")(
         props,
       },
     );
-
     const resource: AWSSecurityGroupIngressResource =
       createAWSSecurityGroupIngressDeclaration(key, props, declaration.outputs);
-
     return resource;
   },
 );

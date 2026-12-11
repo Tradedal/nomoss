@@ -850,15 +850,18 @@ export class IamRolePolicy extends Context.Service<IamRolePolicy>()(
        * The execute service method accepts a command from the stack and keeps
        * that command on the failure when its action is unsupported.
        *
-       * @see ../../../../src/core/resource/resourceLifecycle.ts (ResourceLifecycle.execute)
+       * @see ../../../../src/core/resource/resourceLifecycle.ts (commandAction)
        */
-      const { execute } = ResourceLifecycle.execute(
-        ResourceLifecycle.commands({
-          Create: create,
-          Read: read,
-          Update: update,
-          Destroy: destroy,
-        }),
+      const execute = Effect.fn("ResourceLifecycle.execute")(
+        ResourceLifecycle.commandAction,
+        Effect.flatMap(
+          ResourceLifecycle.commands({
+            Create: create,
+            Read: read,
+            Update: update,
+            Destroy: destroy,
+          }),
+        ),
       );
 
       return { create, read, update, destroy, execute };

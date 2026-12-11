@@ -1,20 +1,13 @@
 import { NodeServices } from "@effect/platform-node";
 import { assert, describe, it } from "@effect/vitest";
 import { makeS3Client } from "@nomoss/aws/s3";
-import type { HeadBucketRequest } from "@nomoss/aws/s3/schemas";
+import type {
+  GetBucketAbacOutput,
+  HeadBucketRequest,
+} from "@nomoss/aws/s3/schemas";
 import { makeS3ControlClient } from "@nomoss/aws/s3-control";
 import type { ListTagsForResourceRequest } from "@nomoss/aws/s3-control/schemas";
-import {
-  Context,
-  Data,
-  Effect,
-  Exit,
-  Layer,
-  Match,
-  Schedule,
-  Schema,
-  Stream,
-} from "effect";
+import { Context, Effect, Exit, Layer, Match, Schema, Stream } from "effect";
 import { SecureRandom } from "effect/crypto";
 import { HttpClient, HttpClientResponse } from "effect/http";
 import { KeyValueStore } from "effect/persistence";
@@ -29,6 +22,7 @@ import {
   awsNativeStackLayer,
 } from "../../../../providers/aws/runtime.js";
 import { ResourceModel } from "../../../../src/core/resource/model.js";
+import { ResourceStabilization } from "../../../../src/core/resource/resourceStabilization.js";
 import { NomossTracingLive } from "../../../../src/core/runtime/tracing.js";
 import { ResourceOperationInProgress } from "../../../../src/core/stack/resourceStackLifecycle.js";
 import {
@@ -103,19 +97,16 @@ const readBucketControlTags = Effect.fn(
   "S3BucketIntegration.readBucketControlTags",
 )(function* (target: ListTagsForResourceRequest) {
   const control = yield* makeS3ControlClient;
+  const stabilization = yield* ResourceStabilization;
 
-  return yield* control.listTagsForResource(target).pipe(
-    Effect.retry({
-      schedule: Schedule.spaced("1 second"),
-      times: 10,
-      while: controlBucketNotVisible,
-    }),
-  );
+  return yield* control
+    .listTagsForResource(target)
+    .pipe(
+      Effect.retry(
+        stabilization.retrySchedule(controlBucketNotVisible, "10 seconds"),
+      ),
+    );
 });
-
-class BucketStillPresent extends Data.TaggedError("BucketStillPresent")<{
-  readonly bucket: string;
-}> {}
 
 /**
  * The waitForBucketDeletion function confirms provider cleanup after the
@@ -126,17 +117,12 @@ const waitForBucketDeletion = Effect.fn(
   "S3BucketIntegration.waitForBucketDeletion",
 )(function* (target: HeadBucketRequest) {
   const s3 = yield* makeS3Client;
+  const stabilization = yield* ResourceStabilization;
 
   yield* s3.headBucket(target).pipe(
-    Effect.flatMap(() =>
-      Effect.fail(new BucketStillPresent({ bucket: target.Bucket })),
-    ),
-    Effect.catchIf(missing, () => Effect.void),
-    Effect.retry({
-      schedule: Schedule.spaced("1 second"),
-      times: 10,
-      while: (failure) => failure instanceof BucketStillPresent,
-    }),
+    Effect.asSome,
+    Effect.catchIf(missing, () => Effect.succeedNone),
+    stabilization.waitForAbsence("10 seconds"),
   );
 });
 
@@ -777,13 +763,12 @@ describe("Stack recovery for S3 changes", () => {
           .pipe(Effect.provideService(DenyBucketRead, true), Effect.flip);
 
         const ownershipAfterDenial = yield* ownedBucketNames(stackName);
-        yield* s3.headBucket(target).pipe(
-          Effect.retry({
-            schedule: Schedule.spaced("1 second"),
-            times: 10,
-            while: missing,
-          }),
-        );
+        const stabilization = yield* ResourceStabilization;
+        yield* s3
+          .headBucket(target)
+          .pipe(
+            Effect.retry(stabilization.retrySchedule(missing, "10 seconds")),
+          );
 
         assert.nestedPropertyVal(denied, "cause.statusCode", 403);
         assert.deepStrictEqual(ownershipAfterDenial, [target.Bucket]);
@@ -981,14 +966,12 @@ describe("Stack recovery for S3 changes", () => {
         yield* stacks.apply(versionedArchive);
 
         const applied = yield* stacks.apply(replicated);
-
-        const current = yield* s3.getBucketReplication(target).pipe(
-          Effect.retry({
-            schedule: Schedule.spaced("1 second"),
-            times: 10,
-            while: missing,
-          }),
-        );
+        const stabilization = yield* ResourceStabilization;
+        const current = yield* s3
+          .getBucketReplication(target)
+          .pipe(
+            Effect.retry(stabilization.retrySchedule(missing, "10 seconds")),
+          );
         const replication = current.ReplicationConfiguration;
 
         assert.strictEqual(applied.outputs.BucketName, Bucket);
@@ -1150,13 +1133,15 @@ describe("Stack apply for bucket tags", () => {
           ChecksumAlgorithm: "SHA256",
         });
 
-        yield* s3.getBucketAbac(target).pipe(
-          Effect.repeat({
-            until: ({ AbacStatus }) => AbacStatus?.Status === "Enabled",
-            schedule: Schedule.spaced("1 second"),
-          }),
-          Effect.timeout("20 seconds"),
-        );
+        const stabilization = yield* ResourceStabilization;
+        yield* s3
+          .getBucketAbac(target)
+          .pipe(
+            stabilization.waitFor<GetBucketAbacOutput>(
+              ({ AbacStatus }) => AbacStatus?.Status === "Enabled",
+              "20 seconds",
+            ),
+          );
 
         const VersioningConfiguration = { Status: "Enabled" } as const;
         const invalidUpdate = yield* declare({

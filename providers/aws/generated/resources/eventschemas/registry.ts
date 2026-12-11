@@ -1,30 +1,20 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceOutput,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
-
-interface TagsEntry {
-  readonly Value: string;
-  readonly Key: string;
-}
 
 const TagsEntry = Schema.Struct({
   Value: Schema.String,
   Key: Schema.String,
 }).annotate({ identifier: "TagsEntry" });
-
-interface ResourceInputProperties {
-  readonly RegistryName?: string;
-  readonly Description?: string;
-  readonly Tags?: globalThis.ReadonlyArray<TagsEntry>;
-}
 
 const ResourceInputProperties = Schema.Struct({
   RegistryName: Schema.optionalKey(
@@ -42,7 +32,7 @@ const ResourceInputProperties = Schema.Struct({
   ),
 });
 
-export type AWSRegistryProps = ResourceInputProperties;
+export type AWSRegistryProps = typeof AWSRegistryPropsSchema.Type;
 
 export const AWSRegistryResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
@@ -62,9 +52,7 @@ export const AWSRegistryPropsSchema = annotateResourceSchema(
   AWSRegistryResourceSchema,
 );
 
-export interface AWSRegistryOutputs {
-  readonly RegistryArn?: string;
-}
+export type AWSRegistryOutputs = typeof AWSRegistryOutputsSchema.Type;
 
 export const AWSRegistryOutputsSchema = Schema.Struct({
   RegistryArn: Schema.optionalKey(
@@ -72,16 +60,9 @@ export const AWSRegistryOutputsSchema = Schema.Struct({
   ),
 });
 
-export type AWSRegistryRequest = ResourceInputProperties;
+export type AWSRegistryRequest = typeof AWSRegistryRequestSchema.Type;
 
 export const AWSRegistryRequestSchema = ResourceInputProperties;
-
-/**
- * The AWSRegistryRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSRegistryRelationshipIssues = [];
 
 export const AWSRegistryResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
@@ -90,8 +71,8 @@ export const AWSRegistryResourceTypeSchema = Schema.Struct({
 });
 
 /**
- * The AWSRegistryResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSRegistryResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSRegistryResource<
   Props = AWSRegistryProps,
@@ -114,10 +95,9 @@ export class AWSRegistryResource<
       },
     });
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The RegistryArn getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get RegistryArn(): Required<AWSRegistryOutputs>["RegistryArn"] {
     const value: Required<AWSRegistryOutputs>["RegistryArn"] =
@@ -129,12 +109,27 @@ export class AWSRegistryResource<
       );
     return value;
   }
+  /**
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   */
+  output<Name extends keyof typeof AWSRegistryOutputsSchema.fields>(
+    name: Name,
+  ) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSRegistryOutputsSchema.fields[name]),
+    );
+  }
 }
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSRegistryDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSRegistryDeclaration<Props>(
   key: ResourceKey,
@@ -146,38 +141,27 @@ export function createAWSRegistryDeclaration<Props>(
     props,
     binding,
   );
-
   return resource;
 }
 
-/**
- * The AWSRegistry resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
 export const AWSRegistry = Effect.fn("AWSRegistry")(function* (input: {
   logicalId: string;
   props: AWSRegistryProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-
   const key: ResourceKey = { logicalId: input.logicalId };
-
   const declaration = yield* graph.resource(key);
-
   const props = yield* Schema.decodeEffect(AWSRegistryPropsSchema)(input.props);
-
   yield* declaration.registerEntity(AWSRegistryResourceTypeSchema, {
     propsSchema: AWSRegistryPropsSchema,
     requestSchema: AWSRegistryRequestSchema,
     outputsSchema: AWSRegistryOutputsSchema,
     props,
   });
-
   const resource: AWSRegistryResource = createAWSRegistryDeclaration(
     key,
     props,
     declaration.outputs,
   );
-
   return resource;
 });

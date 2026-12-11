@@ -20,6 +20,23 @@ yield* stacks.requireAdoption(zone.key, {
 
 Nomoss refuses an existing claim by another stack. A successful claim adds only its ownership tags and saves the existing zone ID and name servers. Keep the adoption selection in the declaration for later applies. Run a new plan after adoption to confirm that the declaration requires no changes. Teardown still follows the resource's normal deletion rules.
 
+## Adopt an existing record set
+
+Release the record from its previous deployment with the DNS record retained. Declare the record with its current values, then call `requireAdoption` with its AWS account, hosted zone ID, fully qualified name, and record type. Include `setIdentifier` for a routed variant, such as one member of a weighted group.
+
+```ts
+yield* stacks.requireAdoption(mail.key, {
+  account: "123456789012",
+  hostedZoneId: "Z0123456789EXAMPLE",
+  name: "example.com.",
+  type: "MX",
+});
+```
+
+Adoption reads the record and saves its identity when the live values and routing settings match. It makes no DNS changes. Use the same state store for stacks that share a hosted zone and run one writer at a time. Nomoss checks that store for another owner before applying the claim. Keep the adoption selection in the declaration and run a new plan after adoption. An unchanged record needs no provider action.
+
+Include the alias target's DNS name, hosted zone ID, and target health setting on alias declarations. Use TTL and resource values on ordinary records. Nomoss can manage every Route 53 record type through the record set policy. Route 53 records created by Traffic Flow belong to the traffic policy instance and follow its own lifecycle. When removing a hosted zone, AWS deletes its default SOA and NS records with the zone.
+
 ## Read a saved resource
 
 A read uses the saved identity. Nomoss verifies the returned object before it refreshes its outputs. For a creation-only output such as a webhook signing secret, the resource retains the saved value if the read omits it. A failed read leaves the identity and outputs available for retry.

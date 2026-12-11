@@ -4,6 +4,24 @@
     "specification": "refs/aws-api-models/models/acm/service/2015-12-08/acm-2015-12-08.json",
     "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
     "sha256": "aa4c9286116cccb56d96061ae0a9a2b658d858575ed9b846c5c89283c90b62d0",
-    "serviceId": "com.amazonaws.acm#CertificateManager"
+    "serviceId": "com.amazonaws.acm#CertificateManager",
+    "corrections": [
+      {
+        "id": "acm-certificate-detail-key-algorithm-response",
+        "reason": "DescribeCertificate returned RSA-2048, which differs from the RSA_2048 request enum. Preserve the returned text in the response while keeping request validation.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.acm#CertificateDetail", "members", "KeyAlgorithm", "target"],
+        "expected": "com.amazonaws.acm#KeyAlgorithm",
+        "value": "smithy.api#String"
+      },
+      {
+        "id": "acm-certificate-summary-key-algorithm-response",
+        "reason": "ListCertificates returns the same RSA-2048 spelling. Smithy clients must accept unknown enum values on receipt.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.acm#CertificateSummary", "members", "KeyAlgorithm", "target"],
+        "expected": "com.amazonaws.acm#KeyAlgorithm",
+        "value": "smithy.api#String"
+      }
+    ]
   }
 }

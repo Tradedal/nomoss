@@ -1,24 +1,21 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
-type ResourceInputItems = globalThis.ReadonlyArray<string>;
-
 const ResourceInputItems = Schema.Array(Schema.String).annotate({
   description:
     "A list of compatible function runtimes. Used for filtering with ListLayers and ListLayerVersions.",
 });
-
-type ResourceInputAlternatives = "COPY" | "REFERENCE";
 
 const ResourceInputAlternatives = Schema.Literals([
   "COPY",
@@ -27,19 +24,6 @@ const ResourceInputAlternatives = Schema.Literals([
   description:
     "Specifies whether Lambda should copy the deployment package to its internal storage (COPY) or reference it directly from your S3 bucket (REFERENCE).",
 });
-
-interface Content {
-  readonly S3ObjectVersion?: string;
-  readonly S3Bucket:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "s3";
-        readonly resource: "bucket";
-      }>
-    | string;
-  readonly S3Key: string;
-  readonly S3ObjectStorageMode?: ResourceInputAlternatives;
-}
 
 const Content = Schema.Struct({
   S3ObjectVersion: Schema.optionalKey(
@@ -77,18 +61,9 @@ const Content = Schema.Struct({
   S3ObjectStorageMode: Schema.optionalKey(ResourceInputAlternatives),
 }).annotate({ identifier: "Content" });
 
-type ResourceInputItems_1 = globalThis.ReadonlyArray<string>;
-
 const ResourceInputItems_1 = Schema.Array(Schema.String).annotate({
   description: "A list of compatible instruction set architectures.",
 });
-
-interface Content_1 {
-  readonly S3ObjectVersion?: string;
-  readonly S3Bucket: string;
-  readonly S3Key: string;
-  readonly S3ObjectStorageMode?: ResourceInputAlternatives;
-}
 
 const Content_1 = Schema.Struct({
   S3ObjectVersion: Schema.optionalKey(
@@ -106,14 +81,7 @@ const Content_1 = Schema.Struct({
   S3ObjectStorageMode: Schema.optionalKey(ResourceInputAlternatives),
 }).annotate({ identifier: "Content_1" });
 
-export interface AWSLayerVersionProps {
-  readonly CompatibleRuntimes?: ResourceInputItems;
-  readonly LicenseInfo?: string;
-  readonly Description?: string;
-  readonly LayerName?: string;
-  readonly Content: Content;
-  readonly CompatibleArchitectures?: ResourceInputItems_1;
-}
+export type AWSLayerVersionProps = typeof AWSLayerVersionPropsSchema.Type;
 
 export const AWSLayerVersionResourceSchema =
   ResourceSchemaAnnotationSchema.make({
@@ -158,22 +126,13 @@ export const AWSLayerVersionPropsSchema = annotateResourceSchema(
   AWSLayerVersionResourceSchema,
 );
 
-export interface AWSLayerVersionOutputs {
-  readonly LayerVersionArn?: string;
-}
+export type AWSLayerVersionOutputs = typeof AWSLayerVersionOutputsSchema.Type;
 
 export const AWSLayerVersionOutputsSchema = Schema.Struct({
   LayerVersionArn: Schema.optionalKey(Schema.String),
 });
 
-export interface AWSLayerVersionRequest {
-  readonly CompatibleRuntimes?: ResourceInputItems;
-  readonly LicenseInfo?: string;
-  readonly Description?: string;
-  readonly LayerName?: string;
-  readonly Content: Content_1;
-  readonly CompatibleArchitectures?: ResourceInputItems_1;
-}
+export type AWSLayerVersionRequest = typeof AWSLayerVersionRequestSchema.Type;
 
 export const AWSLayerVersionRequestSchema = Schema.Struct({
   CompatibleRuntimes: Schema.optionalKey(ResourceInputItems),
@@ -192,13 +151,6 @@ export const AWSLayerVersionRequestSchema = Schema.Struct({
   CompatibleArchitectures: Schema.optionalKey(ResourceInputItems_1),
 });
 
-/**
- * The AWSLayerVersionRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSLayerVersionRelationshipIssues = [];
-
 export const AWSLayerVersionResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("lambda"),
@@ -206,8 +158,8 @@ export const AWSLayerVersionResourceTypeSchema = Schema.Struct({
 });
 
 /**
- * The AWSLayerVersionResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSLayerVersionResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSLayerVersionResource<
   Props = AWSLayerVersionProps,
@@ -230,10 +182,9 @@ export class AWSLayerVersionResource<
       },
     });
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The LayerVersionArn getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get LayerVersionArn(): Required<AWSLayerVersionOutputs>["LayerVersionArn"] {
     const value: Required<AWSLayerVersionOutputs>["LayerVersionArn"] =
@@ -245,12 +196,27 @@ export class AWSLayerVersionResource<
       );
     return value;
   }
+  /**
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   */
+  output<Name extends keyof typeof AWSLayerVersionOutputsSchema.fields>(
+    name: Name,
+  ) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSLayerVersionOutputsSchema.fields[name]),
+    );
+  }
 }
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSLayerVersionDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSLayerVersionDeclaration<Props>(
   key: ResourceKey,
@@ -259,40 +225,29 @@ export function createAWSLayerVersionDeclaration<Props>(
 ): AWSLayerVersionResource<Props> {
   const resource: AWSLayerVersionResource<Props> =
     new AWSLayerVersionResource<Props>(key, props, binding);
-
   return resource;
 }
 
-/**
- * The AWSLayerVersion resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
 export const AWSLayerVersion = Effect.fn("AWSLayerVersion")(function* (input: {
   logicalId: string;
   props: AWSLayerVersionProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-
   const key: ResourceKey = { logicalId: input.logicalId };
-
   const declaration = yield* graph.resource(key);
-
   const props = yield* Schema.decodeEffect(AWSLayerVersionPropsSchema)(
     input.props,
   );
-
   yield* declaration.registerEntity(AWSLayerVersionResourceTypeSchema, {
     propsSchema: AWSLayerVersionPropsSchema,
     requestSchema: AWSLayerVersionRequestSchema,
     outputsSchema: AWSLayerVersionOutputsSchema,
     props,
   });
-
   const resource: AWSLayerVersionResource = createAWSLayerVersionDeclaration(
     key,
     props,
     declaration.outputs,
   );
-
   return resource;
 });

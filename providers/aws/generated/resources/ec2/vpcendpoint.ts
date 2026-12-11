@@ -1,21 +1,17 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
+  ResourceInputJsonSchema,
   type ResourceKey,
+  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
-
-type ResourceInputAlternatives =
-  | "ipv4"
-  | "ipv6"
-  | "dualstack"
-  | "not-specified";
 
 const ResourceInputAlternatives = Schema.Literals([
   "ipv4",
@@ -23,25 +19,6 @@ const ResourceInputAlternatives = Schema.Literals([
   "dualstack",
   "not-specified",
 ]).annotate({ description: "The supported IP address types." });
-
-interface DnsOptionsSpecification {
-  readonly PrivateDnsOnlyForInboundResolverEndpoint?:
-    | "OnlyInboundResolver"
-    | "AllResolvers"
-    | "NotSpecified";
-  readonly PrivateDnsSpecifiedDomains?: globalThis.ReadonlyArray<string>;
-  readonly DnsRecordIpType?:
-    | "ipv4"
-    | "ipv6"
-    | "dualstack"
-    | "service-defined"
-    | "not-specified";
-  readonly PrivateDnsPreference?:
-    | "VERIFIED_DOMAINS_ONLY"
-    | "ALL_DOMAINS"
-    | "VERIFIED_DOMAINS_AND_SPECIFIED_DOMAINS"
-    | "SPECIFIED_DOMAINS_ONLY";
-}
 
 const DnsOptionsSpecification = Schema.Struct({
   PrivateDnsOnlyForInboundResolverEndpoint: Schema.optionalKey(
@@ -56,30 +33,13 @@ const DnsOptionsSpecification = Schema.Struct({
   ),
   PrivateDnsSpecifiedDomains: Schema.optionalKey(
     Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(255).annotate({
-          expected: "a string with at most 255 code points",
-        }),
-      ),
+      Schema.String.check(Schema.isMinLength(1), Schema.isMaxCodePoints(255)),
     )
       .annotate({
         description:
           "Indicates which of the private domains to create private hosted zones for and associate with the specified VPC. Only supported when private DNS is enabled and the private DNS preference is ``VERIFIED_DOMAINS_AND_SPECIFIED_DOMAINS`` or ``SPECIFIED_DOMAINS_ONLY``.",
       })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(10).annotate({
-          expected: "a value with a length of at most 10",
-        }),
-      ),
+      .check(Schema.isMinLength(1), Schema.isMaxLength(10)),
   ),
   DnsRecordIpType: Schema.optionalKey(
     Schema.Literals([
@@ -106,51 +66,19 @@ const DnsOptionsSpecification = Schema.Struct({
   identifier: "DnsOptionsSpecification",
 });
 
-type ResourceInputAlternatives_1 = string | string | string;
-
 const ResourceInputAlternatives_1 = Schema.Union([
   Schema.String,
   Schema.String,
   Schema.String,
 ]);
 
-type ResourceInputAlternatives_2 =
-  | string
-  | {
-      readonly [x: string]: Schema.Json;
-    };
-
-const ResourceInputAlternatives_2 = Schema.Union([
-  Schema.String,
-  Schema.Record(
-    Schema.String,
-    Schema.Json.annotate({ expected: "JSON value" }),
-  ),
-]).annotate({
-  description: `An endpoint policy, which controls access to the service from the VPC. The default endpoint policy allows full access to the service. Endpoint policies are supported only for gateway and interface endpoints.
- For CloudFormation templates in YAML, you can provide the policy in JSON or YAML format. For example, if you have a JSON policy, you can convert it to YAML before including it in the YAML template, and CFNlong converts the policy to JSON format before calling the API actions for privatelink. Alternatively, you can include the JSON directly in the YAML, as shown in the following \`\`Properties\`\` section:
- \`\`Properties: VpcEndpointType: 'Interface' ServiceName: !Sub 'com.amazonaws.\${AWS::Region}.logs' PolicyDocument: '{ "Version":"2012-10-17", "Statement": [{ "Effect":"Allow", "Principal":"*", "Action":["logs:Describe*","logs:Get*","logs:List*","logs:FilterLogEvents"], "Resource":"*" }] }'\`\``,
-});
-
-type ResourceInputAlternatives_3 =
-  | "Interface"
-  | "Gateway"
-  | "GatewayLoadBalancer"
-  | "ServiceNetwork"
-  | "Resource";
-
-const ResourceInputAlternatives_3 = Schema.Literals([
+const ResourceInputAlternatives_2 = Schema.Literals([
   "Interface",
   "Gateway",
   "GatewayLoadBalancer",
   "ServiceNetwork",
   "Resource",
 ]).annotate({ description: "The type of endpoint.\n Default: Gateway" });
-
-interface Tag {
-  readonly Value: string;
-  readonly Key: string;
-}
 
 const Tag = Schema.Struct({
   Value: Schema.String.annotate({
@@ -163,55 +91,11 @@ const Tag = Schema.Struct({
   }),
 }).annotate({ description: "Describes a tag.", identifier: "Tag" });
 
-type ResourceInputItems = globalThis.ReadonlyArray<Tag>;
-
 const ResourceInputItems = Schema.Array(Tag).annotate({
   description: "The tags to associate with the endpoint.",
 });
 
-export interface AWSVPCEndpointProps {
-  readonly PrivateDnsEnabled?: boolean;
-  readonly IpAddressType?: ResourceInputAlternatives;
-  readonly ServiceRegion?: string;
-  readonly DnsOptions?: DnsOptionsSpecification;
-  readonly ResourceConfigurationArn?: string;
-  readonly SecurityGroupIds?: globalThis.ReadonlyArray<
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "ec2";
-        readonly resource: "vpc";
-      }>
-    | ResourceInputAlternatives_1
-  >;
-  readonly SubnetIds?: globalThis.ReadonlyArray<
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "ec2";
-        readonly resource: "subnet";
-      }>
-    | string
-  >;
-  readonly ServiceNetworkArn?: string;
-  readonly VpcId:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "ec2";
-        readonly resource: "vpc";
-      }>
-    | string;
-  readonly RouteTableIds?: globalThis.ReadonlyArray<
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "ec2";
-        readonly resource: "routetable";
-      }>
-    | string
-  >;
-  readonly ServiceName?: string;
-  readonly PolicyDocument?: ResourceInputAlternatives_2;
-  readonly VpcEndpointType?: ResourceInputAlternatives_3;
-  readonly Tags?: ResourceInputItems;
-}
+export type AWSVPCEndpointProps = typeof AWSVPCEndpointPropsSchema.Type;
 
 export const AWSVPCEndpointResourceSchema = ResourceSchemaAnnotationSchema.make(
   {
@@ -284,11 +168,7 @@ export const AWSVPCEndpointPropsSchema = annotateResourceSchema(
           description:
             "The IDs of the security groups to associate with the endpoint network interfaces. If this parameter is not specified, we use the default security group for the VPC. Security groups are supported only for interface endpoints.",
         })
-        .check(
-          Schema.isUnique().annotate({
-            expected: "an array with unique items",
-          }),
-        ),
+        .check(Schema.isUnique()),
     ),
     SubnetIds: Schema.optionalKey(
       Schema.Array(
@@ -318,11 +198,7 @@ export const AWSVPCEndpointPropsSchema = annotateResourceSchema(
           description:
             "The IDs of the subnets in which to create endpoint network interfaces. You must specify this property for an interface endpoint or a Gateway Load Balancer endpoint. You can't specify this property for a gateway endpoint. For a Gateway Load Balancer endpoint, you can specify only one subnet.",
         })
-        .check(
-          Schema.isUnique().annotate({
-            expected: "an array with unique items",
-          }),
-        ),
+        .check(Schema.isUnique()),
     ),
     ServiceNetworkArn: Schema.optionalKey(
       Schema.String.annotate({
@@ -378,30 +254,30 @@ export const AWSVPCEndpointPropsSchema = annotateResourceSchema(
           description:
             "The IDs of the route tables. Routing is supported only for gateway endpoints.",
         })
-        .check(
-          Schema.isUnique().annotate({
-            expected: "an array with unique items",
-          }),
-        ),
+        .check(Schema.isUnique()),
     ),
     ServiceName: Schema.optionalKey(
       Schema.String.annotate({
         description: "The name of the endpoint service.",
       }),
     ),
-    PolicyDocument: Schema.optionalKey(ResourceInputAlternatives_2),
-    VpcEndpointType: Schema.optionalKey(ResourceInputAlternatives_3),
+    PolicyDocument: Schema.optionalKey(
+      Schema.Union([
+        Schema.String,
+        Schema.Record(Schema.String, ResourceInputJsonSchema),
+      ]).annotate({
+        description: `An endpoint policy, which controls access to the service from the VPC. The default endpoint policy allows full access to the service. Endpoint policies are supported only for gateway and interface endpoints.
+ For CloudFormation templates in YAML, you can provide the policy in JSON or YAML format. For example, if you have a JSON policy, you can convert it to YAML before including it in the YAML template, and CFNlong converts the policy to JSON format before calling the API actions for privatelink. Alternatively, you can include the JSON directly in the YAML, as shown in the following \`\`Properties\`\` section:
+ \`\`Properties: VpcEndpointType: 'Interface' ServiceName: !Sub 'com.amazonaws.\${AWS::Region}.logs' PolicyDocument: '{ "Version":"2012-10-17", "Statement": [{ "Effect":"Allow", "Principal":"*", "Action":["logs:Describe*","logs:Get*","logs:List*","logs:FilterLogEvents"], "Resource":"*" }] }'\`\``,
+      }),
+    ),
+    VpcEndpointType: Schema.optionalKey(ResourceInputAlternatives_2),
     Tags: Schema.optionalKey(ResourceInputItems),
   }),
   AWSVPCEndpointResourceSchema,
 );
 
-export interface AWSVPCEndpointOutputs {
-  readonly NetworkInterfaceIds?: globalThis.ReadonlyArray<string>;
-  readonly CreationTimestamp?: string;
-  readonly DnsEntries?: globalThis.ReadonlyArray<string>;
-  readonly Id?: string;
-}
+export type AWSVPCEndpointOutputs = typeof AWSVPCEndpointOutputsSchema.Type;
 
 export const AWSVPCEndpointOutputsSchema = Schema.Struct({
   NetworkInterfaceIds: Schema.optionalKey(
@@ -416,22 +292,7 @@ export const AWSVPCEndpointOutputsSchema = Schema.Struct({
   Id: Schema.optionalKey(Schema.String.annotate({ description: "" })),
 });
 
-export interface AWSVPCEndpointRequest {
-  readonly PrivateDnsEnabled?: boolean;
-  readonly IpAddressType?: ResourceInputAlternatives;
-  readonly ServiceRegion?: string;
-  readonly DnsOptions?: DnsOptionsSpecification;
-  readonly ResourceConfigurationArn?: string;
-  readonly SecurityGroupIds?: globalThis.ReadonlyArray<ResourceInputAlternatives_1>;
-  readonly SubnetIds?: globalThis.ReadonlyArray<string>;
-  readonly ServiceNetworkArn?: string;
-  readonly VpcId: string;
-  readonly RouteTableIds?: globalThis.ReadonlyArray<string>;
-  readonly ServiceName?: string;
-  readonly PolicyDocument?: ResourceInputAlternatives_2;
-  readonly VpcEndpointType?: ResourceInputAlternatives_3;
-  readonly Tags?: ResourceInputItems;
-}
+export type AWSVPCEndpointRequest = typeof AWSVPCEndpointRequestSchema.Type;
 
 export const AWSVPCEndpointRequestSchema = Schema.Struct({
   PrivateDnsEnabled: Schema.optionalKey(
@@ -457,9 +318,7 @@ export const AWSVPCEndpointRequestSchema = Schema.Struct({
         description:
           "The IDs of the security groups to associate with the endpoint network interfaces. If this parameter is not specified, we use the default security group for the VPC. Security groups are supported only for interface endpoints.",
       })
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
+      .check(Schema.isUnique()),
   ),
   SubnetIds: Schema.optionalKey(
     Schema.Array(Schema.String)
@@ -467,9 +326,7 @@ export const AWSVPCEndpointRequestSchema = Schema.Struct({
         description:
           "The IDs of the subnets in which to create endpoint network interfaces. You must specify this property for an interface endpoint or a Gateway Load Balancer endpoint. You can't specify this property for a gateway endpoint. For a Gateway Load Balancer endpoint, you can specify only one subnet.",
       })
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
+      .check(Schema.isUnique()),
   ),
   ServiceNetworkArn: Schema.optionalKey(
     Schema.String.annotate({
@@ -483,24 +340,34 @@ export const AWSVPCEndpointRequestSchema = Schema.Struct({
         description:
           "The IDs of the route tables. Routing is supported only for gateway endpoints.",
       })
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
+      .check(Schema.isUnique()),
   ),
   ServiceName: Schema.optionalKey(
     Schema.String.annotate({
       description: "The name of the endpoint service.",
     }),
   ),
-  PolicyDocument: Schema.optionalKey(ResourceInputAlternatives_2),
-  VpcEndpointType: Schema.optionalKey(ResourceInputAlternatives_3),
+  PolicyDocument: Schema.optionalKey(
+    Schema.Union([
+      Schema.String,
+      Schema.Record(
+        Schema.String,
+        Schema.Json.annotate({ expected: "JSON value" }),
+      ),
+    ]).annotate({
+      description: `An endpoint policy, which controls access to the service from the VPC. The default endpoint policy allows full access to the service. Endpoint policies are supported only for gateway and interface endpoints.
+ For CloudFormation templates in YAML, you can provide the policy in JSON or YAML format. For example, if you have a JSON policy, you can convert it to YAML before including it in the YAML template, and CFNlong converts the policy to JSON format before calling the API actions for privatelink. Alternatively, you can include the JSON directly in the YAML, as shown in the following \`\`Properties\`\` section:
+ \`\`Properties: VpcEndpointType: 'Interface' ServiceName: !Sub 'com.amazonaws.\${AWS::Region}.logs' PolicyDocument: '{ "Version":"2012-10-17", "Statement": [{ "Effect":"Allow", "Principal":"*", "Action":["logs:Describe*","logs:Get*","logs:List*","logs:FilterLogEvents"], "Resource":"*" }] }'\`\``,
+    }),
+  ),
+  VpcEndpointType: Schema.optionalKey(ResourceInputAlternatives_2),
   Tags: Schema.optionalKey(ResourceInputItems),
 });
 
 /**
- * The AWSVPCEndpointRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
+ * The AWSVPCEndpointRelationshipIssues constant lists ambiguous output choices.
+ * Pass the raw AWS value for each listed field, or select a source
+ * output in relationshipOverrides to enable resource references.
  */
 export const AWSVPCEndpointRelationshipIssues = [
   {
@@ -519,8 +386,8 @@ export const AWSVPCEndpointResourceTypeSchema = Schema.Struct({
 });
 
 /**
- * The AWSVPCEndpointResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSVPCEndpointResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSVPCEndpointResource<
   Props = AWSVPCEndpointProps,
@@ -543,10 +410,9 @@ export class AWSVPCEndpointResource<
       },
     });
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The NetworkInterfaceIds getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get NetworkInterfaceIds(): Required<AWSVPCEndpointOutputs>["NetworkInterfaceIds"] {
     const value: Required<AWSVPCEndpointOutputs>["NetworkInterfaceIds"] =
@@ -560,10 +426,9 @@ export class AWSVPCEndpointResource<
       );
     return value;
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The CreationTimestamp getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get CreationTimestamp(): Required<AWSVPCEndpointOutputs>["CreationTimestamp"] {
     const value: Required<AWSVPCEndpointOutputs>["CreationTimestamp"] =
@@ -577,10 +442,9 @@ export class AWSVPCEndpointResource<
       );
     return value;
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The DnsEntries getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get DnsEntries(): Required<AWSVPCEndpointOutputs>["DnsEntries"] {
     const value: Required<AWSVPCEndpointOutputs>["DnsEntries"] =
@@ -592,10 +456,9 @@ export class AWSVPCEndpointResource<
       );
     return value;
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The Id getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get Id(): Required<AWSVPCEndpointOutputs>["Id"] {
     const value: Required<AWSVPCEndpointOutputs>["Id"] =
@@ -607,12 +470,27 @@ export class AWSVPCEndpointResource<
       );
     return value;
   }
+  /**
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   */
+  output<Name extends keyof typeof AWSVPCEndpointOutputsSchema.fields>(
+    name: Name,
+  ) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSVPCEndpointOutputsSchema.fields[name]),
+    );
+  }
 }
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSVPCEndpointDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSVPCEndpointDeclaration<Props>(
   key: ResourceKey,
@@ -621,40 +499,29 @@ export function createAWSVPCEndpointDeclaration<Props>(
 ): AWSVPCEndpointResource<Props> {
   const resource: AWSVPCEndpointResource<Props> =
     new AWSVPCEndpointResource<Props>(key, props, binding);
-
   return resource;
 }
 
-/**
- * The AWSVPCEndpoint resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
 export const AWSVPCEndpoint = Effect.fn("AWSVPCEndpoint")(function* (input: {
   logicalId: string;
   props: AWSVPCEndpointProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-
   const key: ResourceKey = { logicalId: input.logicalId };
-
   const declaration = yield* graph.resource(key);
-
   const props = yield* Schema.decodeEffect(AWSVPCEndpointPropsSchema)(
     input.props,
   );
-
   yield* declaration.registerEntity(AWSVPCEndpointResourceTypeSchema, {
     propsSchema: AWSVPCEndpointPropsSchema,
     requestSchema: AWSVPCEndpointRequestSchema,
     outputsSchema: AWSVPCEndpointOutputsSchema,
     props,
   });
-
   const resource: AWSVPCEndpointResource = createAWSVPCEndpointDeclaration(
     key,
     props,
     declaration.outputs,
   );
-
   return resource;
 });

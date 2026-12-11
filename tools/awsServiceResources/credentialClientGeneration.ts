@@ -6,9 +6,9 @@ import {
   FileSystem,
   Schema,
 } from "effect";
-import { awsCredentialClients } from "../awsClientPackages.js";
 import { SpecificationFile } from "../codegen/sourceSchemas.js";
 import { SpecificationSources } from "../codegen/specificationSources.js";
+import { awsCredentialClients } from "./awsClientPackages.js";
 import { AwsServiceOperationGeneration } from "./operationGeneration.js";
 import { AwsPartitionGeneration } from "./partitionGeneration.js";
 

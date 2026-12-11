@@ -1,14 +1,19 @@
 import { assert, layer } from "@effect/vitest";
+import { AWSTable } from "@nomoss/aws/resources/dynamodb/table";
+import { AWSRole, AWSRoleRequestSchema } from "@nomoss/aws/resources/iam/role";
 import {
   AWSBucketOutputsSchema as BucketOutputsSchema,
   AWSBucketPropsSchema as BucketPropsSchema,
+  AWSBucketRequestSchema as BucketRequestSchema,
 } from "@nomoss/aws/resources/s3/bucket";
 import {
   AWSQueueOutputsSchema as QueueOutputsSchema,
   AWSQueuePropsSchema as QueuePropsSchema,
 } from "@nomoss/aws/resources/sqs/queue";
-import { Effect, Schema } from "effect";
+import { Effect, Graph, Layer, Option, Schema } from "effect";
 import { ResourceModel, ResourceOutput } from "../src/core/resource/model.js";
+import { resourceGraphBuilderLayer } from "../src/core/resource/resourceGraphBuilder.js";
+import { ResourceGraphStore } from "../src/core/resource/resourceGraphStore.js";
 import {
   ResourceOutputResolver,
   resourceOutputResolverLayer,
@@ -22,7 +27,7 @@ const queueInput = {
   outputs: { Arn: "arn:aws:sqs:us-east-1:123456789012:source-queue" },
 };
 
-layer(resourceOutputResolverLayer, {
+layer(Layer.mergeAll(resourceGraphBuilderLayer, resourceOutputResolverLayer), {
   buildPerTest: true,
 })("ResourceOutputResolver", (it) => {
   it.effect(
@@ -37,6 +42,7 @@ layer(resourceOutputResolverLayer, {
         const bucket = yield* model.nodeFromResource({
           key: { logicalId: "TaggedBucket" },
           propsSchema: BucketPropsSchema,
+          requestSchema: BucketRequestSchema,
           outputsSchema: BucketOutputsSchema,
           props: { Tags: [{ Key: "queue", Value: "pending" }] },
           outputs: {},
@@ -82,6 +88,101 @@ layer(resourceOutputResolverLayer, {
         });
         assert.strictEqual(resolved.cloudControlIdentifier, "managed-bucket");
         assert.deepStrictEqual(resolved.outputs, bucket.outputs);
+      }),
+  );
+
+  it.effect(
+    "The Items read role grants GetItem on the applied table's ARN",
+    () =>
+      Effect.gen(function* () {
+        const model = yield* ResourceModel;
+        const graph = yield* ResourceGraphStore;
+        const resolver = yield* ResourceOutputResolver;
+        const table = yield* AWSTable({
+          logicalId: "Items",
+          props: {
+            BillingMode: "PAY_PER_REQUEST",
+            AttributeDefinitions: [
+              { AttributeName: "itemId", AttributeType: "S" },
+            ],
+            KeySchema: [{ AttributeName: "itemId", KeyType: "HASH" }],
+          },
+        });
+        const role = yield* AWSRole({
+          logicalId: "ItemsReader",
+          props: {
+            AssumeRolePolicyDocument: {
+              Version: "2012-10-17",
+              Statement: [
+                {
+                  Effect: "Allow",
+                  Principal: { Service: "lambda.amazonaws.com" },
+                  Action: "sts:AssumeRole",
+                },
+              ],
+            },
+            Policies: [
+              {
+                PolicyName: "ReadItem",
+                PolicyDocument: {
+                  Version: "2012-10-17",
+                  Statement: [
+                    {
+                      Effect: "Allow",
+                      Action: "dynamodb:GetItem",
+                      Resource: table.output("Arn"),
+                    },
+                  ],
+                },
+              },
+            ],
+          },
+        });
+
+        const declaration = yield* graph.snapshot;
+        const declaredNode = (logicalId: string) =>
+          Graph.findNode(
+            declaration,
+            (node) => node.key.logicalId === logicalId,
+          ).pipe(
+            Option.flatMap((index) => Graph.getNode(declaration, index)),
+            Effect.fromOption,
+          );
+        const Arn =
+          "arn:aws:dynamodb:us-east-1:123456789012:table/items-allocated-by-aws";
+        const currentTable = yield* declaredNode(table.key.logicalId).pipe(
+          Effect.flatMap((node) =>
+            model.withOutputs(node, {
+              Arn,
+              TableName: "items-allocated-by-aws",
+            }),
+          ),
+        );
+        const roleNode = yield* declaredNode(role.key.logicalId);
+        const dependencies = yield* graph.dependencyEdgesOf(
+          declaration,
+          role.key,
+        );
+
+        const request = yield* resolver
+          .resolveNode(roleNode, [currentTable], dependencies)
+          .pipe(
+            Effect.flatMap((node) =>
+              model.decodeProps(node, AWSRoleRequestSchema),
+            ),
+          );
+
+        assert.deepEqual(request.Policies, [
+          {
+            PolicyName: "ReadItem",
+            PolicyDocument: {
+              Version: "2012-10-17",
+              Statement: [
+                { Effect: "Allow", Action: "dynamodb:GetItem", Resource: Arn },
+              ],
+            },
+          },
+        ]);
       }),
   );
 

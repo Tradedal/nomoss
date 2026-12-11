@@ -1,19 +1,15 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceOutput,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
-
-interface EndpointConfiguration {
-  readonly Types?: globalThis.ReadonlyArray<string>;
-  readonly IpAddressType?: string;
-}
 
 const EndpointConfiguration = Schema.Struct({
   Types: Schema.optionalKey(
@@ -28,11 +24,6 @@ const EndpointConfiguration = Schema.Struct({
   identifier: "EndpointConfiguration",
 });
 
-interface MutualTlsAuthentication {
-  readonly TruststoreUri?: string;
-  readonly TruststoreVersion?: string;
-}
-
 const MutualTlsAuthentication = Schema.Struct({
   TruststoreUri: Schema.optionalKey(
     Schema.String.annotate({ description: "" }),
@@ -41,11 +32,6 @@ const MutualTlsAuthentication = Schema.Struct({
     Schema.String.annotate({ description: "" }),
   ),
 }).annotate({ description: "", identifier: "MutualTlsAuthentication" });
-
-interface Tag {
-  readonly Key?: string;
-  readonly Value?: string;
-}
 
 const Tag = Schema.Struct({
   Key: Schema.optionalKey(
@@ -64,22 +50,6 @@ const Tag = Schema.Struct({
     "An array of key-value pairs to apply to this resource.\n For more information, see [Tag](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-resource-tags.html).",
   identifier: "Tag",
 });
-
-interface ResourceInputProperties {
-  readonly DomainName?: string;
-  readonly EndpointConfiguration?: EndpointConfiguration;
-  readonly MutualTlsAuthentication?: MutualTlsAuthentication;
-  readonly CertificateArn?: string;
-  readonly RegionalCertificateArn?: string;
-  readonly OwnershipVerificationCertificateArn?: string;
-  readonly SecurityPolicy?: string;
-  readonly EndpointAccessMode?: string;
-  readonly RoutingMode?:
-    | "BASE_PATH_MAPPING_ONLY"
-    | "ROUTING_RULE_THEN_BASE_PATH_MAPPING"
-    | "ROUTING_RULE_ONLY";
-  readonly Tags?: globalThis.ReadonlyArray<Tag>;
-}
 
 const ResourceInputProperties = Schema.Struct({
   DomainName: Schema.optionalKey(Schema.String.annotate({ description: "" })),
@@ -113,7 +83,7 @@ const ResourceInputProperties = Schema.Struct({
   Tags: Schema.optionalKey(Schema.Array(Tag).annotate({ description: "" })),
 });
 
-export type AWSDomainNameProps = ResourceInputProperties;
+export type AWSDomainNameProps = typeof AWSDomainNamePropsSchema.Type;
 
 export const AWSDomainNameResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
@@ -133,14 +103,7 @@ export const AWSDomainNamePropsSchema = annotateResourceSchema(
   AWSDomainNameResourceSchema,
 );
 
-export interface AWSDomainNameOutputs {
-  readonly DomainNameArn?: string;
-  readonly RegionalHostedZoneId?: string;
-  readonly DistributionDomainName?: string;
-  readonly RegionalDomainName?: string;
-  readonly DistributionHostedZoneId?: string;
-  readonly DomainName?: string;
-}
+export type AWSDomainNameOutputs = typeof AWSDomainNameOutputsSchema.Type;
 
 export const AWSDomainNameOutputsSchema = Schema.Struct({
   DomainNameArn: Schema.optionalKey(
@@ -161,16 +124,9 @@ export const AWSDomainNameOutputsSchema = Schema.Struct({
   DomainName: Schema.optionalKey(Schema.String.annotate({ description: "" })),
 });
 
-export type AWSDomainNameRequest = ResourceInputProperties;
+export type AWSDomainNameRequest = typeof AWSDomainNameRequestSchema.Type;
 
 export const AWSDomainNameRequestSchema = ResourceInputProperties;
-
-/**
- * The AWSDomainNameRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSDomainNameRelationshipIssues = [];
 
 export const AWSDomainNameResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
@@ -179,8 +135,8 @@ export const AWSDomainNameResourceTypeSchema = Schema.Struct({
 });
 
 /**
- * The AWSDomainNameResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSDomainNameResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSDomainNameResource<
   Props = AWSDomainNameProps,
@@ -203,10 +159,9 @@ export class AWSDomainNameResource<
       },
     });
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The DomainNameArn getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get DomainNameArn(): Required<AWSDomainNameOutputs>["DomainNameArn"] {
     const value: Required<AWSDomainNameOutputs>["DomainNameArn"] =
@@ -218,10 +173,9 @@ export class AWSDomainNameResource<
       );
     return value;
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The RegionalHostedZoneId getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get RegionalHostedZoneId(): Required<AWSDomainNameOutputs>["RegionalHostedZoneId"] {
     const value: Required<AWSDomainNameOutputs>["RegionalHostedZoneId"] =
@@ -235,10 +189,9 @@ export class AWSDomainNameResource<
       );
     return value;
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The DistributionDomainName getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get DistributionDomainName(): Required<AWSDomainNameOutputs>["DistributionDomainName"] {
     const value: Required<AWSDomainNameOutputs>["DistributionDomainName"] =
@@ -252,10 +205,9 @@ export class AWSDomainNameResource<
       );
     return value;
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The RegionalDomainName getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get RegionalDomainName(): Required<AWSDomainNameOutputs>["RegionalDomainName"] {
     const value: Required<AWSDomainNameOutputs>["RegionalDomainName"] =
@@ -269,10 +221,9 @@ export class AWSDomainNameResource<
       );
     return value;
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The DistributionHostedZoneId getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get DistributionHostedZoneId(): Required<AWSDomainNameOutputs>["DistributionHostedZoneId"] {
     const value: Required<AWSDomainNameOutputs>["DistributionHostedZoneId"] =
@@ -286,10 +237,9 @@ export class AWSDomainNameResource<
       );
     return value;
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The DomainName getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get DomainName(): Required<AWSDomainNameOutputs>["DomainName"] {
     const value: Required<AWSDomainNameOutputs>["DomainName"] =
@@ -301,12 +251,27 @@ export class AWSDomainNameResource<
       );
     return value;
   }
+  /**
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   */
+  output<Name extends keyof typeof AWSDomainNameOutputsSchema.fields>(
+    name: Name,
+  ) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSDomainNameOutputsSchema.fields[name]),
+    );
+  }
 }
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSDomainNameDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSDomainNameDeclaration<Props>(
   key: ResourceKey,
@@ -315,40 +280,29 @@ export function createAWSDomainNameDeclaration<Props>(
 ): AWSDomainNameResource<Props> {
   const resource: AWSDomainNameResource<Props> =
     new AWSDomainNameResource<Props>(key, props, binding);
-
   return resource;
 }
 
-/**
- * The AWSDomainName resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
 export const AWSDomainName = Effect.fn("AWSDomainName")(function* (input: {
   logicalId: string;
   props: AWSDomainNameProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-
   const key: ResourceKey = { logicalId: input.logicalId };
-
   const declaration = yield* graph.resource(key);
-
   const props = yield* Schema.decodeEffect(AWSDomainNamePropsSchema)(
     input.props,
   );
-
   yield* declaration.registerEntity(AWSDomainNameResourceTypeSchema, {
     propsSchema: AWSDomainNamePropsSchema,
     requestSchema: AWSDomainNameRequestSchema,
     outputsSchema: AWSDomainNameOutputsSchema,
     props,
   });
-
   const resource: AWSDomainNameResource = createAWSDomainNameDeclaration(
     key,
     props,
     declaration.outputs,
   );
-
   return resource;
 });

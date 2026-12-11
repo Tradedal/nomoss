@@ -1,7 +1,5 @@
-// This schema module comes from the selected resource contracts. Do not edit.
-
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's compiled regular expressions.
-import { Effect, Schema } from "effect";
+// biome-ignore-all lint/complexity/useRegexLiterals: Preserve the provider pattern source and flags.
+import { Effect, Function as Fn, Schema } from "effect";
 import { StripeClient } from "../stripeClient.js";
 import type { StripeOperation } from "../stripeClientModel.js";
 import { stripeApiBaseUrl, stripeApiVersion } from "./configuration.js";
@@ -23,96 +21,173 @@ import {
   Stripev2_error_unsupported_operation_with_managed_financial_account,
 } from "./models/v2Errors.js";
 
-export type GetV2MoneyManagementInboundTransfersInput = {
-  readonly created?: {
-    readonly gt?: string;
-    readonly gte?: string;
-    readonly lt?: string;
-    readonly lte?: string;
-  } & { readonly [x: string]: Schema.Json };
-  readonly limit?: number;
-  readonly page?: string;
-};
-export type GetV2MoneyManagementInboundTransfersOutput = {
-  readonly data: ReadonlyArray<Stripev2_money_management_inbound_transfer>;
-  readonly next_page_url: string | null;
-  readonly previous_page_url: string | null;
-} & { readonly [x: string]: Schema.Json };
+const initializeSchema = /* @__PURE__ */ Fn.apply(undefined);
+export const GetV2MoneyManagementInboundTransfersInput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      created: Schema.optionalKey(
+        Schema.StructWithRest(
+          Schema.Struct({
+            gt: Schema.optionalKey(
+              Schema.String.annotate({
+                description:
+                  "Filter for objects created after the specified timestamp.\nMust be an RFC 3339 date & time value, for example: 2022-09-18T13:22:00Z.",
+                format: "date-time",
+              }),
+            ),
+            gte: Schema.optionalKey(
+              Schema.String.annotate({
+                description:
+                  "Filter for objects created on or after the specified timestamp.\nMust be an RFC 3339 date & time value, for example: 2022-09-18T13:22:00Z.",
+                format: "date-time",
+              }),
+            ),
+            lt: Schema.optionalKey(
+              Schema.String.annotate({
+                description:
+                  "Filter for objects created before the specified timestamp.\nMust be an RFC 3339 date & time value, for example: 2022-09-18T13:22:00Z.",
+                format: "date-time",
+              }),
+            ),
+            lte: Schema.optionalKey(
+              Schema.String.annotate({
+                description:
+                  "Filter for objects created on or before the specified timestamp.\nMust be an RFC 3339 date & time value, for example: 2022-09-18T13:22:00Z.",
+                format: "date-time",
+              }),
+            ),
+          }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ),
+      ),
+      limit: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+      page: Schema.optionalKey(Schema.String),
+    }),
+  );
+export type GetV2MoneyManagementInboundTransfersInput =
+  typeof GetV2MoneyManagementInboundTransfersInput.Type;
+export const PostV2MoneyManagementInboundTransfersInput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      amount: Schema.StructWithRest(
+        Schema.Struct({
+          currency: Schema.String.annotate({
+            description:
+              "Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).",
+          }),
+          value: Schema.Number.annotate({
+            description:
+              "A non-negative integer representing how much to charge in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units).",
+          }).check(Schema.isInt()),
+        }),
+        [
+          Schema.Record(
+            Schema.String,
+            Schema.Json.annotate({ expected: "JSON value" }),
+          ),
+        ],
+      ).annotate({
+        description:
+          "The amount and currency to credit to the FinancialAccount.",
+      }),
+      description: Schema.optionalKey(
+        Schema.String.annotate({
+          description:
+            "An optional, freeform description field intended to store metadata.",
+        }),
+      ),
+      from: Schema.StructWithRest(
+        Schema.Struct({
+          currency: Schema.optionalKey(
+            Schema.String.annotate({
+              description:
+                "An optional currency field used to specify which currency is debited from the Payment Method.\nSince many Payment Methods support only one currency, this field is optional.",
+            }),
+          ),
+          payment_method: Schema.String.annotate({
+            description:
+              "ID of the verified bank account credential to debit for this InboundTransfer (for example, `usba_`), not a Payments API `pm_` PaymentMethod.",
+          }),
+        }),
+        [
+          Schema.Record(
+            Schema.String,
+            Schema.Json.annotate({ expected: "JSON value" }),
+          ),
+        ],
+      ).annotate({
+        description:
+          "The verified bank account credential to debit for this InboundTransfer.",
+      }),
+      to: Schema.StructWithRest(
+        Schema.Struct({
+          currency: Schema.String.annotate({
+            description: "The currency to credit to the FinancialAccount.",
+          }),
+          financial_account: Schema.String.annotate({
+            description: "The FinancialAccount that receives the funds.",
+          }),
+        }),
+        [
+          Schema.Record(
+            Schema.String,
+            Schema.Json.annotate({ expected: "JSON value" }),
+          ),
+        ],
+      ).annotate({
+        description:
+          "The FinancialAccount and currency to credit with the transferred funds.",
+      }),
+    }),
+  );
+export type PostV2MoneyManagementInboundTransfersInput =
+  typeof PostV2MoneyManagementInboundTransfersInput.Type;
+export const GetV2MoneyManagementInboundTransfersIdInput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      id: Schema.String,
+    }),
+  );
+export type GetV2MoneyManagementInboundTransfersIdInput =
+  typeof GetV2MoneyManagementInboundTransfersIdInput.Type;
+export const GetV2MoneyManagementInboundTransfersError =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Union([Stripev2_error_not_found, Stripev2_error], {
+      mode: "oneOf",
+    }),
+  );
 export type GetV2MoneyManagementInboundTransfersError =
-  | Stripev2_error_not_found
-  | Stripev2_error;
-export type PostV2MoneyManagementInboundTransfersInput = {
-  readonly amount: { readonly currency: string; readonly value: number } & {
-    readonly [x: string]: Schema.Json;
-  };
-  readonly description?: string;
-  readonly from: {
-    readonly currency?: string;
-    readonly payment_method: string;
-  } & { readonly [x: string]: Schema.Json };
-  readonly to: {
-    readonly currency: string;
-    readonly financial_account: string;
-  } & { readonly [x: string]: Schema.Json };
-};
-export type PostV2MoneyManagementInboundTransfersOutput =
-  Stripev2_money_management_inbound_transfer;
-export type PostV2MoneyManagementInboundTransfersError =
-  | Stripev2_error_financial_account_operation_unsupported_for_property
-  | Stripev2_error_financial_account_operation_unsupported_for_type
-  | Stripev2_error_idempotency_error
-  | Stripev2_error_inbound_transfer_from_closed_financial_account_unsupported
-  | Stripev2_error_inbound_transfer_from_payment_method_mandate_inactive
-  | Stripev2_error_inbound_transfer_from_payment_method_not_found
-  | Stripev2_error_inbound_transfer_from_payment_method_type_unsupported
-  | Stripev2_error_inbound_transfer_from_payment_method_unusable
-  | Stripev2_error_inbound_transfer_from_payment_method_unverified
-  | Stripev2_error_inbound_transfer_not_allowed
-  | Stripev2_error_inbound_transfer_to_financial_account_not_found
-  | Stripev2_error_not_found
-  | Stripev2_error_unsupported_operation_with_managed_financial_account
-  | Stripev2_error;
-export type GetV2MoneyManagementInboundTransfersIdInput = {
-  readonly id: string;
-};
-export type GetV2MoneyManagementInboundTransfersIdOutput =
-  Stripev2_money_management_inbound_transfer;
+  typeof GetV2MoneyManagementInboundTransfersError.Type;
+export const GetV2MoneyManagementInboundTransfersIdError =
+  GetV2MoneyManagementInboundTransfersError;
 export type GetV2MoneyManagementInboundTransfersIdError =
-  | Stripev2_error_not_found
-  | Stripev2_error;
-
-export const GetV2MoneyManagementInboundTransfersInput = Schema.Struct({
-  created: Schema.optionalKey(
+  typeof GetV2MoneyManagementInboundTransfersIdError.Type;
+export const GetV2MoneyManagementInboundTransfersOutput =
+  /* @__PURE__ */ initializeSchema(() =>
     Schema.StructWithRest(
       Schema.Struct({
-        gt: Schema.optionalKey(
+        data: Schema.Array(Stripev2_money_management_inbound_transfer).annotate(
+          { description: "The list of retrieved InboundTransfers." },
+        ),
+        next_page_url: Schema.Union([
           Schema.String.annotate({
             description:
-              "Filter for objects created after the specified timestamp.\nMust be an RFC 3339 date & time value, for example: 2022-09-18T13:22:00Z.",
-            format: "date-time",
+              "URL to fetch the next page of the list. If there are no more pages, the value is null.",
           }),
-        ),
-        gte: Schema.optionalKey(
+          Schema.Null,
+        ]),
+        previous_page_url: Schema.Union([
           Schema.String.annotate({
             description:
-              "Filter for objects created on or after the specified timestamp.\nMust be an RFC 3339 date & time value, for example: 2022-09-18T13:22:00Z.",
-            format: "date-time",
+              "URL to fetch the previous page of the list. If there are no previous pages, the value is null.",
           }),
-        ),
-        lt: Schema.optionalKey(
-          Schema.String.annotate({
-            description:
-              "Filter for objects created before the specified timestamp.\nMust be an RFC 3339 date & time value, for example: 2022-09-18T13:22:00Z.",
-            format: "date-time",
-          }),
-        ),
-        lte: Schema.optionalKey(
-          Schema.String.annotate({
-            description:
-              "Filter for objects created on or before the specified timestamp.\nMust be an RFC 3339 date & time value, for example: 2022-09-18T13:22:00Z.",
-            format: "date-time",
-          }),
-        ),
+          Schema.Null,
+        ]),
       }),
       [
         Schema.Record(
@@ -121,141 +196,46 @@ export const GetV2MoneyManagementInboundTransfersInput = Schema.Struct({
         ),
       ],
     ),
-  ),
-  limit: Schema.optionalKey(Schema.Int),
-  page: Schema.optionalKey(Schema.String),
-});
-export const GetV2MoneyManagementInboundTransfersOutput = Schema.StructWithRest(
-  Schema.Struct({
-    data: Schema.Array(Stripev2_money_management_inbound_transfer).annotate({
-      description: "The list of retrieved InboundTransfers.",
-    }),
-    next_page_url: Schema.Union([
-      Schema.String.annotate({
-        description:
-          "URL to fetch the next page of the list. If there are no more pages, the value is null.",
-      }),
-      Schema.Null,
-    ]),
-    previous_page_url: Schema.Union([
-      Schema.String.annotate({
-        description:
-          "URL to fetch the previous page of the list. If there are no previous pages, the value is null.",
-      }),
-      Schema.Null,
-    ]),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-export const GetV2MoneyManagementInboundTransfersError = Schema.Union(
-  [Stripev2_error_not_found, Stripev2_error],
-  { mode: "oneOf" },
-);
-export const PostV2MoneyManagementInboundTransfersInput = Schema.Struct({
-  amount: Schema.StructWithRest(
-    Schema.Struct({
-      currency: Schema.String.annotate({
-        description:
-          "Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).",
-      }),
-      value: Schema.Number.annotate({
-        description:
-          "A non-negative integer representing how much to charge in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units).",
-      }).check(Schema.isInt().annotate({ expected: "an integer" })),
-    }),
-    [
-      Schema.Record(
-        Schema.String,
-        Schema.Json.annotate({ expected: "JSON value" }),
-      ),
-    ],
-  ).annotate({
-    description: "The amount and currency to credit to the FinancialAccount.",
-  }),
-  description: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "An optional, freeform description field intended to store metadata.",
-    }),
-  ),
-  from: Schema.StructWithRest(
-    Schema.Struct({
-      currency: Schema.optionalKey(
-        Schema.String.annotate({
-          description:
-            "An optional currency field used to specify which currency is debited from the Payment Method.\nSince many Payment Methods support only one currency, this field is optional.",
-        }),
-      ),
-      payment_method: Schema.String.annotate({
-        description:
-          "ID of the verified bank account credential to debit for this InboundTransfer (for example, `usba_`), not a Payments API `pm_` PaymentMethod.",
-      }),
-    }),
-    [
-      Schema.Record(
-        Schema.String,
-        Schema.Json.annotate({ expected: "JSON value" }),
-      ),
-    ],
-  ).annotate({
-    description:
-      "The verified bank account credential to debit for this InboundTransfer.",
-  }),
-  to: Schema.StructWithRest(
-    Schema.Struct({
-      currency: Schema.String.annotate({
-        description: "The currency to credit to the FinancialAccount.",
-      }),
-      financial_account: Schema.String.annotate({
-        description: "The FinancialAccount that receives the funds.",
-      }),
-    }),
-    [
-      Schema.Record(
-        Schema.String,
-        Schema.Json.annotate({ expected: "JSON value" }),
-      ),
-    ],
-  ).annotate({
-    description:
-      "The FinancialAccount and currency to credit with the transferred funds.",
-  }),
-});
+  );
+export type GetV2MoneyManagementInboundTransfersOutput =
+  typeof GetV2MoneyManagementInboundTransfersOutput.Type;
 export const PostV2MoneyManagementInboundTransfersOutput =
-  Stripev2_money_management_inbound_transfer;
-export const PostV2MoneyManagementInboundTransfersError = Schema.Union(
-  [
-    Stripev2_error_financial_account_operation_unsupported_for_property,
-    Stripev2_error_financial_account_operation_unsupported_for_type,
-    Stripev2_error_idempotency_error,
-    Stripev2_error_inbound_transfer_from_closed_financial_account_unsupported,
-    Stripev2_error_inbound_transfer_from_payment_method_mandate_inactive,
-    Stripev2_error_inbound_transfer_from_payment_method_not_found,
-    Stripev2_error_inbound_transfer_from_payment_method_type_unsupported,
-    Stripev2_error_inbound_transfer_from_payment_method_unusable,
-    Stripev2_error_inbound_transfer_from_payment_method_unverified,
-    Stripev2_error_inbound_transfer_not_allowed,
-    Stripev2_error_inbound_transfer_to_financial_account_not_found,
-    Stripev2_error_not_found,
-    Stripev2_error_unsupported_operation_with_managed_financial_account,
-    Stripev2_error,
-  ],
-  { mode: "oneOf" },
-);
-export const GetV2MoneyManagementInboundTransfersIdInput = Schema.Struct({
-  id: Schema.String,
-});
+  /* @__PURE__ */ initializeSchema(
+    () => Stripev2_money_management_inbound_transfer,
+  );
+export type PostV2MoneyManagementInboundTransfersOutput =
+  typeof PostV2MoneyManagementInboundTransfersOutput.Type;
 export const GetV2MoneyManagementInboundTransfersIdOutput =
-  Stripev2_money_management_inbound_transfer;
-export const GetV2MoneyManagementInboundTransfersIdError = Schema.Union(
-  [Stripev2_error_not_found, Stripev2_error],
-  { mode: "oneOf" },
-);
+  PostV2MoneyManagementInboundTransfersOutput;
+export type GetV2MoneyManagementInboundTransfersIdOutput =
+  typeof GetV2MoneyManagementInboundTransfersIdOutput.Type;
+export const PostV2MoneyManagementInboundTransfersError =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Union(
+      [
+        Stripev2_error_financial_account_operation_unsupported_for_property,
+        Stripev2_error_financial_account_operation_unsupported_for_type,
+        Stripev2_error_idempotency_error,
+        Stripev2_error_inbound_transfer_from_closed_financial_account_unsupported,
+        Stripev2_error_inbound_transfer_from_payment_method_mandate_inactive,
+        Stripev2_error_inbound_transfer_from_payment_method_not_found,
+        Stripev2_error_inbound_transfer_from_payment_method_type_unsupported,
+        Stripev2_error_inbound_transfer_from_payment_method_unusable,
+        Stripev2_error_inbound_transfer_from_payment_method_unverified,
+        Stripev2_error_inbound_transfer_not_allowed,
+        Stripev2_error_inbound_transfer_to_financial_account_not_found,
+        Stripev2_error_not_found,
+        Stripev2_error_unsupported_operation_with_managed_financial_account,
+        Stripev2_error,
+      ],
+      {
+        mode: "oneOf",
+      },
+    ),
+  );
+export type PostV2MoneyManagementInboundTransfersError =
+  typeof PostV2MoneyManagementInboundTransfersError.Type;
+
 /**
  * The GetV2MoneyManagementInboundTransfersOperation value selects the schemas
  * that validate requests and decode responses for this API version.
@@ -323,8 +303,8 @@ export const GetV2MoneyManagementInboundTransfersIdOperation: StripeOperation & 
  * The makeMoneyManagementInboundTransfersClient Effect obtains the application's StripeClient service.
  * Its result exposes functions with the contracts fixed by this specification.
  */
-export const makeMoneyManagementInboundTransfersClient = Effect.gen(
-  function* () {
+export const makeMoneyManagementInboundTransfersClient =
+  /* @__PURE__ */ Effect.gen(function* () {
     const client = yield* StripeClient;
     /**
      * The GetV2MoneyManagementInboundTransfers function validates its request before it invokes Stripe.
@@ -376,5 +356,4 @@ export const makeMoneyManagementInboundTransfersClient = Effect.gen(
       PostV2MoneyManagementInboundTransfers,
       GetV2MoneyManagementInboundTransfersId,
     };
-  },
-);
+  });

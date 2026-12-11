@@ -10,9 +10,9 @@ import {
 } from "effect";
 import { Node, Project } from "ts-morph";
 
-// The codec source pattern flags member access such as `Schema.Struct` and
-// `AwsXml.element` inside literals. An import name such as `Schema` is allowed.
-const codecSource = /\b(?:Schema|AwsXml)\s*\./;
+// The codec source pattern flags member access such as `Schema.Struct` inside
+// literals. The .ts suffix in a reference to Schema.ts does not name an export.
+const codecSource = /\b(?:Schema|AwsXml)\s*\.(?!ts\b)/;
 
 /**
  * Each allowance covers the existing accesses in one reviewed operation.
@@ -20,14 +20,15 @@ const codecSource = /\b(?:Schema|AwsXml)\s*\./;
  * in that operation requires its own review.
  */
 const approvedSchemaAccesses: Readonly<Record<string, number>> = {
-  "tools/awsCloudControl/clientModelReader.ts:restJsonRepresentation:propertySignatures": 1,
-  "tools/awsCloudControl/clientModelReader.ts:binarySchema:propertySignatures": 1,
+  "tools/awsCloudControl/clientModelReader.ts:projectJsonSchema:propertySignatures": 1,
   "tools/awsCloudControl/clientModelReader.ts:projectStructure:propertySignatures": 1,
   "tools/awsCloudControl/clientModelReader.ts:prepare:types": 1,
   "tools/awsCloudControl/restXmlModelReader.ts:xmlSchemaMember:propertySignatures": 1,
   "tools/awsCloudControl/restXmlModelReader.ts:readEvent:propertySignatures": 1,
-  "tools/codegen/resourceInputSchemas.ts:transformResourcePaths:propertySignatures": 2,
+  "tools/codegen/resourceInputSchemas.ts:transformResourcePaths:propertySignatures": 1,
   "tools/codegen/resourceInputSchemas.ts:transformResourcePaths:types": 1,
+  "tools/codegen/schemaExpressionEmitter.ts:emitShape:propertySignatures": 1,
+  "tools/codegen/schemaExpressionEmitter.ts:emitShape:types": 1,
 };
 
 /**
@@ -119,8 +120,7 @@ class AwsClientGeneratorCheckError extends Data.TaggedError(
   "AwsClientGeneratorCheckError",
 )<{ readonly message: string }> {}
 
-Effect.gen(function* () {
-  const path = yield* Path.Path;
+Path.Path.use((path) => {
   const project = new Project({
     tsConfigFilePath: "tsconfig.json",
     skipAddingFilesFromTsConfig: true,
@@ -166,7 +166,7 @@ Effect.gen(function* () {
     return Arr.appendAll(rawCode, Arr.flatten(structuralWalks));
   });
 
-  yield* Effect.fail(
+  return Effect.fail(
     new AwsClientGeneratorCheckError({ message: violations.join("\n") }),
   ).pipe(Effect.when(Effect.succeed(Arr.isArrayNonEmpty(violations))));
 }).pipe(Effect.provide(NodePath.layer), NodeRuntime.runMain);

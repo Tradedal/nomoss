@@ -1,27 +1,21 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
-type ResourceInputItems = globalThis.ReadonlyArray<string>;
-
 const ResourceInputItems = Schema.Array(Schema.String).annotate({
   description:
     "The names of the security groups. For a nondefault VPC, you must use security group IDs instead.\n If you specify a network interface, you must specify any security groups as part of the network interface instead of using this parameter.",
 });
-
-interface Tag {
-  readonly Value: string;
-  readonly Key: string;
-}
 
 const Tag = Schema.Struct({
   Value: Schema.String.annotate({ description: "The tag value." }),
@@ -31,11 +25,6 @@ const Tag = Schema.Struct({
     "Specifies a tag. For more information, see [Resource tags](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-resource-tags.html).",
   identifier: "Tag",
 });
-
-interface TagSpecification {
-  readonly ResourceType?: string;
-  readonly Tags?: globalThis.ReadonlyArray<Tag>;
-}
 
 const TagSpecification = Schema.Struct({
   ResourceType: Schema.optionalKey(
@@ -55,16 +44,10 @@ const TagSpecification = Schema.Struct({
   identifier: "TagSpecification",
 });
 
-type ResourceInputItems_1 = globalThis.ReadonlyArray<TagSpecification>;
-
 const ResourceInputItems_1 = Schema.Array(TagSpecification).annotate({
   description:
     "The tags to apply to resources that are created during instance launch.\n To tag the launch template itself, use [TagSpecifications](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ec2-launchtemplate.html#cfn-ec2-launchtemplate-tagspecifications).",
 });
-
-interface NetworkPerformanceOptions {
-  readonly BandwidthWeighting?: string;
-}
 
 const NetworkPerformanceOptions = Schema.Struct({
   BandwidthWeighting: Schema.optionalKey(
@@ -78,19 +61,6 @@ const NetworkPerformanceOptions = Schema.Struct({
     "Contains settings for the network performance options for the instance.",
   identifier: "NetworkPerformanceOptions",
 });
-
-interface Ebs {
-  readonly SnapshotId?: string;
-  readonly VolumeType?: string;
-  readonly KmsKeyId?: string;
-  readonly Encrypted?: boolean;
-  readonly EbsCardIndex?: number;
-  readonly Throughput?: number;
-  readonly Iops?: number;
-  readonly VolumeInitializationRate?: number;
-  readonly VolumeSize?: number;
-  readonly DeleteOnTermination?: boolean;
-}
 
 const Ebs = Schema.Struct({
   SnapshotId: Schema.optionalKey(
@@ -115,33 +85,31 @@ const Ebs = Schema.Struct({
     }),
   ),
   EbsCardIndex: Schema.optionalKey(
-    Schema.Number.annotate({ description: "" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-    ),
+    Schema.Number.annotate({ description: "" }).check(Schema.isInt()),
   ),
   Throughput: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "The throughput to provision for a ``gp3`` volume, with a maximum of 2,000 MiB/s.\n Valid Range: Minimum value of 125. Maximum value of 2,000.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   Iops: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "The number of I/O operations per second (IOPS). For ``gp3``, ``io1``, and ``io2`` volumes, this represents the number of IOPS that are provisioned for the volume. For ``gp2`` volumes, this represents the baseline performance of the volume and the rate at which the volume accumulates I/O credits for bursting.\n The following are the supported values for each volume type:\n  +  ``gp3``: 3,000 - 80,000 IOPS\n  +  ``io1``: 100 - 64,000 IOPS\n  +  ``io2``: 100 - 256,000 IOPS\n  \n For ``io2`` volumes, you can achieve up to 256,000 IOPS on [instances built on the Nitro System](https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html). On other instances, you can achieve performance up to 32,000 IOPS.\n This parameter is supported for ``io1``, ``io2``, and ``gp3`` volumes only.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   VolumeInitializationRate: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "Specifies the Amazon EBS Provisioned Rate for Volume Initialization (volume initialization rate), in MiB/s, at which to download the snapshot blocks from Amazon S3 to the volume. This is also known as *volume initialization*. Specifying a volume initialization rate ensures that the volume is initialized at a predictable and consistent rate after creation.\n This parameter is supported only for volumes created from snapshots. Omit this parameter if:\n  +  You want to create the volume using fast snapshot restore. You must specify a snapshot that is enabled for fast snapshot restore. In this case, the volume is fully initialized at creation.\n  If you specify a snapshot that is enabled for fast snapshot restore and a volume initialization rate, the volume will be initialized at the specified rate instead of fast snapshot restore.\n   +  You want to create a volume that is initialized at the default rate.\n  \n For more information, see [Initialize Amazon EBS volumes](https://docs.aws.amazon.com/ebs/latest/userguide/initalize-volume.html) in the *Amazon EC2 User Guide*.\n Valid range: 100 - 300 MiB/s",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   VolumeSize: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "The size of the volume, in GiBs. You must specify either a snapshot ID or a volume size. The following are the supported volumes sizes for each volume type:\n  +  ``gp2``: 1 - 16,384 GiB\n  +  ``gp3``: 1 - 65,536 GiB\n  +  ``io1``: 4 - 16,384 GiB\n  +  ``io2``: 4 - 65,536 GiB\n  +  ``st1`` and ``sc1``: 125 - 16,384 GiB\n  +  ``standard``: 1 - 1024 GiB",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   DeleteOnTermination: Schema.optionalKey(
     Schema.Boolean.annotate({
@@ -154,13 +122,6 @@ const Ebs = Schema.Struct({
     "Parameters for a block device for an EBS volume in an Amazon EC2 launch template.\n ``Ebs`` is a property of [AWS::EC2::LaunchTemplate BlockDeviceMapping](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-launchtemplate-blockdevicemapping.html).",
   identifier: "Ebs",
 });
-
-interface BlockDeviceMapping {
-  readonly Ebs?: Ebs;
-  readonly NoDevice?: string;
-  readonly VirtualName?: string;
-  readonly DeviceName?: string;
-}
 
 const BlockDeviceMapping = Schema.Struct({
   Ebs: Schema.optionalKey(Ebs),
@@ -187,15 +148,9 @@ const BlockDeviceMapping = Schema.Struct({
   identifier: "BlockDeviceMapping",
 });
 
-type ResourceInputItems_2 = globalThis.ReadonlyArray<BlockDeviceMapping>;
-
 const ResourceInputItems_2 = Schema.Array(BlockDeviceMapping).annotate({
   description: "The block device mapping.",
 });
-
-interface MaintenanceOptions {
-  readonly AutoRecovery?: string;
-}
 
 const MaintenanceOptions = Schema.Struct({
   AutoRecovery: Schema.optionalKey(
@@ -208,17 +163,6 @@ const MaintenanceOptions = Schema.Struct({
   description: "The maintenance options of your instance.",
   identifier: "MaintenanceOptions",
 });
-
-interface IamInstanceProfile {
-  readonly Arn?: string;
-  readonly Name?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "iam";
-        readonly resource: "instanceprofile";
-      }>
-    | string;
-}
 
 const IamInstanceProfile = Schema.Struct({
   Arn: Schema.optionalKey(
@@ -256,24 +200,6 @@ const IamInstanceProfile = Schema.Struct({
     "Specifies an IAM instance profile, which is a container for an IAM role for your instance. You can use an IAM role to distribute your AWS credentials to your instances.\n If you are creating the launch template for use with an ASlong group, you can specify either the name or the ARN of the instance profile, but not both.\n ``IamInstanceProfile`` is a property of [AWS::EC2::LaunchTemplate LaunchTemplateData](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-launchtemplate-launchtemplatedata.html).",
   identifier: "IamInstanceProfile",
 });
-
-interface Placement {
-  readonly GroupName?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "ec2";
-        readonly resource: "placementgroup";
-      }>
-    | string;
-  readonly Tenancy?: string;
-  readonly SpreadDomain?: string;
-  readonly PartitionNumber?: number;
-  readonly AvailabilityZone?: string;
-  readonly Affinity?: string;
-  readonly HostId?: string;
-  readonly HostResourceGroupArn?: string;
-  readonly GroupId?: string;
-}
 
 const Placement = Schema.Struct({
   GroupName: Schema.optionalKey(
@@ -314,7 +240,7 @@ const Placement = Schema.Struct({
     Schema.Number.annotate({
       description:
         "The number of the partition the instance should launch in. Valid only if the placement group strategy is set to ``partition``.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   AvailabilityZone: Schema.optionalKey(
     Schema.String.annotate({
@@ -350,11 +276,6 @@ const Placement = Schema.Struct({
   identifier: "Placement",
 });
 
-interface PrivateIpAdd {
-  readonly PrivateIpAddress?: string;
-  readonly Primary?: boolean;
-}
-
 const PrivateIpAdd = Schema.Struct({
   PrivateIpAddress: Schema.optionalKey(
     Schema.String.annotate({ description: "The private IPv4 address." }),
@@ -371,15 +292,9 @@ const PrivateIpAdd = Schema.Struct({
   identifier: "PrivateIpAdd",
 });
 
-type ResourceInputItems_3 = globalThis.ReadonlyArray<PrivateIpAdd>;
-
 const ResourceInputItems_3 = Schema.Array(PrivateIpAdd).annotate({
   description: "One or more private IPv4 addresses.",
 });
-
-interface Ipv4PrefixSpecification {
-  readonly Ipv4Prefix?: string;
-}
 
 const Ipv4PrefixSpecification = Schema.Struct({
   Ipv4Prefix: Schema.optionalKey(
@@ -394,16 +309,10 @@ const Ipv4PrefixSpecification = Schema.Struct({
   identifier: "Ipv4PrefixSpecification",
 });
 
-type ResourceInputItems_4 = globalThis.ReadonlyArray<Ipv4PrefixSpecification>;
-
 const ResourceInputItems_4 = Schema.Array(Ipv4PrefixSpecification).annotate({
   description:
     "One or more IPv4 prefixes to be assigned to the network interface. You cannot use this option if you use the ``Ipv4PrefixCount`` option.",
 });
-
-interface Ipv6PrefixSpecification {
-  readonly Ipv6Prefix?: string;
-}
 
 const Ipv6PrefixSpecification = Schema.Struct({
   Ipv6Prefix: Schema.optionalKey(
@@ -415,16 +324,10 @@ const Ipv6PrefixSpecification = Schema.Struct({
   identifier: "Ipv6PrefixSpecification",
 });
 
-type ResourceInputItems_5 = globalThis.ReadonlyArray<Ipv6PrefixSpecification>;
-
 const ResourceInputItems_5 = Schema.Array(Ipv6PrefixSpecification).annotate({
   description:
     "One or more IPv6 prefixes to be assigned to the network interface. You cannot use this option if you use the ``Ipv6PrefixCount`` option.",
 });
-
-interface Ipv6Add {
-  readonly Ipv6Address?: string;
-}
 
 const Ipv6Add = Schema.Struct({
   Ipv6Address: Schema.optionalKey(
@@ -439,16 +342,10 @@ const Ipv6Add = Schema.Struct({
   identifier: "Ipv6Add",
 });
 
-type ResourceInputItems_6 = globalThis.ReadonlyArray<Ipv6Add>;
-
 const ResourceInputItems_6 = Schema.Array(Ipv6Add).annotate({
   description:
     "One or more specific IPv6 addresses from the IPv6 CIDR block range of your subnet. You can't use this option if you're specifying a number of IPv6 addresses.",
 });
-
-interface EnaSrdUdpSpecification {
-  readonly EnaSrdUdpEnabled?: boolean;
-}
 
 const EnaSrdUdpSpecification = Schema.Struct({
   EnaSrdUdpEnabled: Schema.optionalKey(
@@ -462,11 +359,6 @@ const EnaSrdUdpSpecification = Schema.Struct({
     "ENA Express is compatible with both TCP and UDP transport protocols. When it's enabled, TCP traffic automatically uses it. However, some UDP-based applications are designed to handle network packets that are out of order, without a need for retransmission, such as live video broadcasting or other near-real-time applications. For UDP traffic, you can specify whether to use ENA Express, based on your application environment needs.",
   identifier: "EnaSrdUdpSpecification",
 });
-
-interface EnaSrdSpecification {
-  readonly EnaSrdEnabled?: boolean;
-  readonly EnaSrdUdpSpecification?: EnaSrdUdpSpecification;
-}
 
 const EnaSrdSpecification = Schema.Struct({
   EnaSrdEnabled: Schema.optionalKey(
@@ -482,81 +374,30 @@ const EnaSrdSpecification = Schema.Struct({
   identifier: "EnaSrdSpecification",
 });
 
-interface ConnectionTrackingSpecification {
-  readonly UdpTimeout?: number;
-  readonly TcpEstablishedTimeout?: number;
-  readonly UdpStreamTimeout?: number;
-}
-
 const ConnectionTrackingSpecification = Schema.Struct({
   UdpTimeout: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "Timeout (in seconds) for idle UDP flows that have seen traffic only in a single direction or a single request-response transaction. Min: 30 seconds. Max: 60 seconds. Default: 30 seconds.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   TcpEstablishedTimeout: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "Timeout (in seconds) for idle TCP connections in an established state. Min: 60 seconds. Max: 432000 seconds (5 days). Default: 350 seconds for Nitro v6 instance types (excluding P6e-GB200); 432000 seconds for all other instance types (including P6e-GB200). Recommended: Less than 432000 seconds.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   UdpStreamTimeout: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "Timeout (in seconds) for idle UDP flows classified as streams which have seen more than one request-response transaction. Min: 60 seconds. Max: 180 seconds (3 minutes). Default: 180 seconds.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
 }).annotate({
   description:
     "A security group connection tracking specification that enables you to set the idle timeout for connection tracking on an Elastic network interface. For more information, see [Connection tracking timeouts](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html#connection-tracking-timeouts) in the *Amazon EC2 User Guide*.",
   identifier: "ConnectionTrackingSpecification",
 });
-
-interface NetworkInterface {
-  readonly Description?: string;
-  readonly PrivateIpAddress?: string;
-  readonly PrivateIpAddresses?: ResourceInputItems_3;
-  readonly SecondaryPrivateIpAddressCount?: number;
-  readonly Ipv6PrefixCount?: number;
-  readonly Ipv4Prefixes?: ResourceInputItems_4;
-  readonly DeviceIndex?: number;
-  readonly PrimaryIpv6?: boolean;
-  readonly Ipv4PrefixCount?: number;
-  readonly EnaQueueCount?: number;
-  readonly Ipv6Prefixes?: ResourceInputItems_5;
-  readonly SubnetId?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "ec2";
-        readonly resource: "subnet";
-      }>
-    | string;
-  readonly Ipv6Addresses?: ResourceInputItems_6;
-  readonly AssociatePublicIpAddress?: boolean;
-  readonly NetworkInterfaceId?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "ec2";
-        readonly resource: "networkinterface";
-      }>
-    | string;
-  readonly NetworkCardIndex?: number;
-  readonly InterfaceType?: string;
-  readonly AssociateCarrierIpAddress?: boolean;
-  readonly EnaSrdSpecification?: EnaSrdSpecification;
-  readonly Ipv6AddressCount?: number;
-  readonly Groups?: globalThis.ReadonlyArray<
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "ec2";
-        readonly resource: "securitygroup";
-      }>
-    | string
-  >;
-  readonly DeleteOnTermination?: boolean;
-  readonly ConnectionTrackingSpecification?: ConnectionTrackingSpecification;
-}
 
 const NetworkInterface = Schema.Struct({
   Description: Schema.optionalKey(
@@ -574,20 +415,20 @@ const NetworkInterface = Schema.Struct({
     Schema.Number.annotate({
       description:
         "The number of secondary private IPv4 addresses to assign to a network interface.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   Ipv6PrefixCount: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "The number of IPv6 prefixes to be automatically assigned to the network interface. You cannot use this option if you use the ``Ipv6Prefix`` option.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   Ipv4Prefixes: Schema.optionalKey(ResourceInputItems_4),
   DeviceIndex: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "The device index for the network interface attachment. The primary network interface has a device index of 0. If the network interface is of type ``interface``, you must specify a device index.\n If you create a launch template that includes secondary network interfaces but no primary network interface, and you specify it using the ``LaunchTemplate`` property of ``AWS::EC2::Instance``, then you must include a primary network interface using the ``NetworkInterfaces`` property of ``AWS::EC2::Instance``.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   PrimaryIpv6: Schema.optionalKey(
     Schema.Boolean.annotate({
@@ -599,12 +440,12 @@ const NetworkInterface = Schema.Struct({
     Schema.Number.annotate({
       description:
         "The number of IPv4 prefixes to be automatically assigned to the network interface. You cannot use this option if you use the ``Ipv4Prefix`` option.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   EnaQueueCount: Schema.optionalKey(
     Schema.Number.annotate({
       description: "The number of ENA queues to be created with the instance.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   Ipv6Prefixes: Schema.optionalKey(ResourceInputItems_5),
   SubnetId: Schema.optionalKey(
@@ -668,7 +509,7 @@ const NetworkInterface = Schema.Struct({
     Schema.Number.annotate({
       description:
         "The index of the network card. Some instance types support multiple network cards. The primary network interface must be assigned to network card index 0. The default is network card index 0.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   InterfaceType: Schema.optionalKey(
     Schema.String.annotate({
@@ -687,7 +528,7 @@ const NetworkInterface = Schema.Struct({
     Schema.Number.annotate({
       description:
         "The number of IPv6 addresses to assign to a network interface. Amazon EC2 automatically selects the IPv6 addresses from the subnet range. You can't use this option if specifying specific IPv6 addresses.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   Groups: Schema.optionalKey(
     Schema.Array(
@@ -729,10 +570,6 @@ const NetworkInterface = Schema.Struct({
   identifier: "NetworkInterface",
 });
 
-interface EnclaveOptions {
-  readonly Enabled?: boolean;
-}
-
 const EnclaveOptions = Schema.Struct({
   Enabled: Schema.optionalKey(
     Schema.Boolean.annotate({
@@ -745,10 +582,6 @@ const EnclaveOptions = Schema.Struct({
     "Indicates whether the instance is enabled for AWS Nitro Enclaves.",
   identifier: "EnclaveOptions",
 });
-
-interface Monitoring {
-  readonly Enabled?: boolean;
-}
 
 const Monitoring = Schema.Struct({
   Enabled: Schema.optionalKey(
@@ -763,10 +596,6 @@ const Monitoring = Schema.Struct({
   identifier: "Monitoring",
 });
 
-interface HibernationOptions {
-  readonly Configured?: boolean;
-}
-
 const HibernationOptions = Schema.Struct({
   Configured: Schema.optionalKey(
     Schema.Boolean.annotate({
@@ -780,20 +609,12 @@ const HibernationOptions = Schema.Struct({
   identifier: "HibernationOptions",
 });
 
-interface MetadataOptions {
-  readonly HttpPutResponseHopLimit?: number;
-  readonly HttpTokens?: string;
-  readonly HttpProtocolIpv6?: string;
-  readonly InstanceMetadataTags?: string;
-  readonly HttpEndpoint?: string;
-}
-
 const MetadataOptions = Schema.Struct({
   HttpPutResponseHopLimit: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "The desired HTTP PUT response hop limit for instance metadata requests. The larger the number, the further instance metadata requests can travel.\n Default: ``1``\n Possible values: Integers from 1 to 64",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   HttpTokens: Schema.optionalKey(
     Schema.String.annotate({
@@ -825,10 +646,6 @@ const MetadataOptions = Schema.Struct({
   identifier: "MetadataOptions",
 });
 
-interface LicenseSpecification {
-  readonly LicenseConfigurationArn?: string;
-}
-
 const LicenseSpecification = Schema.Struct({
   LicenseConfigurationArn: Schema.optionalKey(
     Schema.String.annotate({
@@ -842,25 +659,16 @@ const LicenseSpecification = Schema.Struct({
   identifier: "LicenseSpecification",
 });
 
-type ResourceInputItems_7 = globalThis.ReadonlyArray<LicenseSpecification>;
-
 const ResourceInputItems_7 = Schema.Array(LicenseSpecification).annotate({
   description: "The license configurations.",
 });
-
-interface CpuOptions {
-  readonly ThreadsPerCore?: number;
-  readonly AmdSevSnp?: "enabled" | "disabled";
-  readonly NestedVirtualization?: "enabled" | "disabled";
-  readonly CoreCount?: number;
-}
 
 const CpuOptions = Schema.Struct({
   ThreadsPerCore: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "The number of threads per CPU core. To disable multithreading for the instance, specify a value of ``1``. Otherwise, specify the default value of ``2``.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   AmdSevSnp: Schema.optionalKey(
     Schema.Literals(["enabled", "disabled"]).annotate({
@@ -877,19 +685,13 @@ const CpuOptions = Schema.Struct({
   CoreCount: Schema.optionalKey(
     Schema.Number.annotate({
       description: "The number of CPU cores for the instance.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
 }).annotate({
   description:
     "Specifies the CPU options for an instance. For more information, see [Optimize CPU options](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-optimize-cpu.html) in the *User Guide*.\n ``CpuOptions`` is a property of [AWS::EC2::LaunchTemplate LaunchTemplateData](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-launchtemplate-launchtemplatedata.html).",
   identifier: "CpuOptions",
 });
-
-interface PrivateDnsNameOptions {
-  readonly EnableResourceNameDnsARecord?: boolean;
-  readonly HostnameType?: string;
-  readonly EnableResourceNameDnsAAAARecord?: boolean;
-}
 
 const PrivateDnsNameOptions = Schema.Struct({
   EnableResourceNameDnsARecord: Schema.optionalKey(
@@ -916,14 +718,6 @@ const PrivateDnsNameOptions = Schema.Struct({
   identifier: "PrivateDnsNameOptions",
 });
 
-interface SpotOptions {
-  readonly SpotInstanceType?: string;
-  readonly InstanceInterruptionBehavior?: string;
-  readonly MaxPrice?: string;
-  readonly BlockDurationMinutes?: number;
-  readonly ValidUntil?: string;
-}
-
 const SpotOptions = Schema.Struct({
   SpotInstanceType: Schema.optionalKey(
     Schema.String.annotate({
@@ -945,7 +739,7 @@ const SpotOptions = Schema.Struct({
   ),
   BlockDurationMinutes: Schema.optionalKey(
     Schema.Number.annotate({ description: "Deprecated." }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
+      Schema.isInt(),
     ),
   ),
   ValidUntil: Schema.optionalKey(
@@ -960,11 +754,6 @@ const SpotOptions = Schema.Struct({
   identifier: "SpotOptions",
 });
 
-interface InstanceMarketOptions {
-  readonly SpotOptions?: SpotOptions;
-  readonly MarketType?: string;
-}
-
 const InstanceMarketOptions = Schema.Struct({
   SpotOptions: Schema.optionalKey(SpotOptions),
   MarketType: Schema.optionalKey(
@@ -976,115 +765,90 @@ const InstanceMarketOptions = Schema.Struct({
   identifier: "InstanceMarketOptions",
 });
 
-interface MemoryGiBPerVCpu {
-  readonly Min?: number;
-  readonly Max?: number;
-}
-
 const MemoryGiBPerVCpu = Schema.Struct({
   Min: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "The minimum amount of memory per vCPU, in GiB. To specify no minimum limit, omit this parameter.",
-    }).check(Schema.isFinite().annotate({ expected: "a finite number" })),
+    }).check(Schema.isFinite()),
   ),
   Max: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "The maximum amount of memory per vCPU, in GiB. To specify no maximum limit, omit this parameter.",
-    }).check(Schema.isFinite().annotate({ expected: "a finite number" })),
+    }).check(Schema.isFinite()),
   ),
 }).annotate({
   description: "The minimum and maximum amount of memory per vCPU, in GiB.",
   identifier: "MemoryGiBPerVCpu",
 });
 
-interface VCpuCount {
-  readonly Min?: number;
-  readonly Max?: number;
-}
-
 const VCpuCount = Schema.Struct({
   Min: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "The minimum number of vCPUs. To specify no minimum limit, specify ``0``.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   Max: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "The maximum number of vCPUs. To specify no maximum limit, omit this parameter.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
 }).annotate({
   description: "The minimum and maximum number of vCPUs.",
   identifier: "VCpuCount",
 });
 
-interface MemoryMiB {
-  readonly Min?: number;
-  readonly Max?: number;
-}
-
 const MemoryMiB = Schema.Struct({
   Min: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "The minimum amount of memory, in MiB. To specify no minimum limit, specify ``0``.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   Max: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "The maximum amount of memory, in MiB. To specify no maximum limit, omit this parameter.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
 }).annotate({
   description: "The minimum and maximum amount of memory, in MiB.",
   identifier: "MemoryMiB",
 });
 
-interface NetworkInterfaceCount {
-  readonly Min?: number;
-  readonly Max?: number;
-}
-
 const NetworkInterfaceCount = Schema.Struct({
   Min: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "The minimum number of network interfaces. To specify no minimum limit, omit this parameter.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   Max: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "The maximum number of network interfaces. To specify no maximum limit, omit this parameter.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
 }).annotate({
   description: "The minimum and maximum number of network interfaces.",
   identifier: "NetworkInterfaceCount",
 });
 
-interface AcceleratorCount {
-  readonly Min?: number;
-  readonly Max?: number;
-}
-
 const AcceleratorCount = Schema.Struct({
   Min: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "The minimum number of accelerators. To specify no minimum limit, omit this parameter.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   Max: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "The maximum number of accelerators. To specify no maximum limit, omit this parameter. To exclude accelerator-enabled instance types, set ``Max`` to ``0``.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
 }).annotate({
   description:
@@ -1092,33 +856,24 @@ const AcceleratorCount = Schema.Struct({
   identifier: "AcceleratorCount",
 });
 
-interface NetworkBandwidthGbps {
-  readonly Min?: number;
-  readonly Max?: number;
-}
-
 const NetworkBandwidthGbps = Schema.Struct({
   Min: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "The minimum amount of network bandwidth, in Gbps. If this parameter is not specified, there is no minimum limit.",
-    }).check(Schema.isFinite().annotate({ expected: "a finite number" })),
+    }).check(Schema.isFinite()),
   ),
   Max: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "The maximum amount of network bandwidth, in Gbps. To specify no maximum limit, omit this parameter.",
-    }).check(Schema.isFinite().annotate({ expected: "a finite number" })),
+    }).check(Schema.isFinite()),
   ),
 }).annotate({
   description:
     "The minimum and maximum amount of network bandwidth, in gigabits per second (Gbps).\n  Setting the minimum bandwidth does not guarantee that your instance will achieve the minimum bandwidth. Amazon EC2 will identify instance types that support the specified minimum bandwidth, but the actual bandwidth of your instance might go below the specified minimum at times. For more information, see [Available instance bandwidth](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-network-bandwidth.html#available-instance-bandwidth) in the *Amazon EC2 User Guide*.",
   identifier: "NetworkBandwidthGbps",
 });
-
-interface Reference {
-  readonly InstanceFamily?: string;
-}
 
 const Reference = Schema.Struct({
   InstanceFamily: Schema.optionalKey(
@@ -1133,8 +888,6 @@ const Reference = Schema.Struct({
   identifier: "Reference",
 });
 
-type References = globalThis.ReadonlyArray<Reference>;
-
 const References = Schema.Array(Reference)
   .annotate({
     description:
@@ -1147,10 +900,6 @@ const References = Schema.Array(Reference)
     }),
   );
 
-interface Cpu {
-  readonly References?: References;
-}
-
 const Cpu = Schema.Struct({
   References: Schema.optionalKey(References),
 }).annotate({
@@ -1158,10 +907,6 @@ const Cpu = Schema.Struct({
     "Specifies the CPU performance to consider when using an instance family as the baseline reference.",
   identifier: "Cpu",
 });
-
-interface BaselinePerformanceFactors {
-  readonly Cpu?: Cpu;
-}
 
 const BaselinePerformanceFactors = Schema.Struct({
   Cpu: Schema.optionalKey(Cpu),
@@ -1171,23 +916,18 @@ const BaselinePerformanceFactors = Schema.Struct({
   identifier: "BaselinePerformanceFactors",
 });
 
-interface BaselineEbsBandwidthMbps {
-  readonly Min?: number;
-  readonly Max?: number;
-}
-
 const BaselineEbsBandwidthMbps = Schema.Struct({
   Min: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "The minimum baseline bandwidth, in Mbps. To specify no minimum limit, omit this parameter.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   Max: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "The maximum baseline bandwidth, in Mbps. To specify no maximum limit, omit this parameter.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
 }).annotate({
   description:
@@ -1195,23 +935,18 @@ const BaselineEbsBandwidthMbps = Schema.Struct({
   identifier: "BaselineEbsBandwidthMbps",
 });
 
-interface AcceleratorTotalMemoryMiB {
-  readonly Min?: number;
-  readonly Max?: number;
-}
-
 const AcceleratorTotalMemoryMiB = Schema.Struct({
   Min: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "The minimum amount of accelerator memory, in MiB. To specify no minimum limit, omit this parameter.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   Max: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "The maximum amount of accelerator memory, in MiB. To specify no maximum limit, omit this parameter.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
 }).annotate({
   description:
@@ -1219,56 +954,23 @@ const AcceleratorTotalMemoryMiB = Schema.Struct({
   identifier: "AcceleratorTotalMemoryMiB",
 });
 
-interface TotalLocalStorageGB {
-  readonly Min?: number;
-  readonly Max?: number;
-}
-
 const TotalLocalStorageGB = Schema.Struct({
   Min: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "The minimum amount of total local storage, in GB. To specify no minimum limit, omit this parameter.",
-    }).check(Schema.isFinite().annotate({ expected: "a finite number" })),
+    }).check(Schema.isFinite()),
   ),
   Max: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "The maximum amount of total local storage, in GB. To specify no maximum limit, omit this parameter.",
-    }).check(Schema.isFinite().annotate({ expected: "a finite number" })),
+    }).check(Schema.isFinite()),
   ),
 }).annotate({
   description: "The minimum and maximum amount of total local storage, in GB.",
   identifier: "TotalLocalStorageGB",
 });
-
-interface InstanceRequirements {
-  readonly InstanceGenerations?: globalThis.ReadonlyArray<string>;
-  readonly MemoryGiBPerVCpu?: MemoryGiBPerVCpu;
-  readonly AcceleratorTypes?: globalThis.ReadonlyArray<string>;
-  readonly VCpuCount?: VCpuCount;
-  readonly AcceleratorManufacturers?: globalThis.ReadonlyArray<string>;
-  readonly LocalStorage?: string;
-  readonly CpuManufacturers?: globalThis.ReadonlyArray<string>;
-  readonly BareMetal?: string;
-  readonly RequireHibernateSupport?: boolean;
-  readonly MaxSpotPriceAsPercentageOfOptimalOnDemandPrice?: number;
-  readonly OnDemandMaxPricePercentageOverLowestPrice?: number;
-  readonly MemoryMiB?: MemoryMiB;
-  readonly LocalStorageTypes?: globalThis.ReadonlyArray<string>;
-  readonly NetworkInterfaceCount?: NetworkInterfaceCount;
-  readonly ExcludedInstanceTypes?: globalThis.ReadonlyArray<string>;
-  readonly AllowedInstanceTypes?: globalThis.ReadonlyArray<string>;
-  readonly AcceleratorCount?: AcceleratorCount;
-  readonly NetworkBandwidthGbps?: NetworkBandwidthGbps;
-  readonly BaselinePerformanceFactors?: BaselinePerformanceFactors;
-  readonly SpotMaxPricePercentageOverLowestPrice?: number;
-  readonly BaselineEbsBandwidthMbps?: BaselineEbsBandwidthMbps;
-  readonly AcceleratorNames?: globalThis.ReadonlyArray<string>;
-  readonly AcceleratorTotalMemoryMiB?: AcceleratorTotalMemoryMiB;
-  readonly BurstablePerformance?: string;
-  readonly TotalLocalStorageGB?: TotalLocalStorageGB;
-}
 
 const InstanceRequirements = Schema.Struct({
   InstanceGenerations: Schema.optionalKey(
@@ -1319,13 +1021,13 @@ const InstanceRequirements = Schema.Struct({
     Schema.Number.annotate({
       description:
         "[Price protection] The price protection threshold for Spot Instances, as a percentage of an identified On-Demand price. The identified On-Demand price is the price of the lowest priced current generation C, M, or R instance type with your specified attributes. If no current generation C, M, or R instance type matches your attributes, then the identified price is from the lowest priced current generation instance types, and failing that, from the lowest priced previous generation instance types that match your attributes. When Amazon EC2 selects instance types with your attributes, it will exclude instance types whose price exceeds your specified threshold.\n The parameter accepts an integer, which Amazon EC2 interprets as a percentage.\n If you set ``TargetCapacityUnitType`` to ``vcpu`` or ``memory-mib``, the price protection threshold is based on the per vCPU or per memory price instead of the per instance price.\n  Only one of ``SpotMaxPricePercentageOverLowestPrice`` or ``MaxSpotPriceAsPercentageOfOptimalOnDemandPrice`` can be specified. If you don't specify either, Amazon EC2 will automatically apply optimal price protection to consistently select from a wide range of instance types. To indicate no price protection threshold for Spot Instances, meaning you want to consider all instance types that match your attributes, include one of these parameters and specify a high value, such as ``999999``.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   OnDemandMaxPricePercentageOverLowestPrice: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "[Price protection] The price protection threshold for On-Demand Instances, as a percentage higher than an identified On-Demand price. The identified On-Demand price is the price of the lowest priced current generation C, M, or R instance type with your specified attributes. When Amazon EC2 selects instance types with your attributes, it will exclude instance types whose price exceeds your specified threshold.\n The parameter accepts an integer, which Amazon EC2 interprets as a percentage.\n To turn off price protection, specify a high value, such as ``999999``.\n This parameter is not supported for [GetSpotPlacementScores](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_GetSpotPlacementScores.html) and [GetInstanceTypesFromInstanceRequirements](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_GetInstanceTypesFromInstanceRequirements.html).\n  If you set ``TargetCapacityUnitType`` to ``vcpu`` or ``memory-mib``, the price protection threshold is applied based on the per-vCPU or per-memory price instead of the per-instance price.\n  Default: ``20``",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   MemoryMiB: Schema.optionalKey(MemoryMiB),
   LocalStorageTypes: Schema.optionalKey(
@@ -1358,7 +1060,7 @@ const InstanceRequirements = Schema.Struct({
     Schema.Number.annotate({
       description:
         "[Price protection] The price protection threshold for Spot Instances, as a percentage higher than an identified Spot price. The identified Spot price is the Spot price of the lowest priced current generation C, M, or R instance type with your specified attributes. If no current generation C, M, or R instance type matches your attributes, then the identified Spot price is from the lowest priced current generation instance types, and failing that, from the lowest priced previous generation instance types that match your attributes. When Amazon EC2 selects instance types with your attributes, it will exclude instance types whose Spot price exceeds your specified threshold.\n The parameter accepts an integer, which Amazon EC2 interprets as a percentage.\n If you set ``TargetCapacityUnitType`` to ``vcpu`` or ``memory-mib``, the price protection threshold is applied based on the per-vCPU or per-memory price instead of the per-instance price.\n This parameter is not supported for [GetSpotPlacementScores](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_GetSpotPlacementScores.html) and [GetInstanceTypesFromInstanceRequirements](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_GetInstanceTypesFromInstanceRequirements.html).\n  Only one of ``SpotMaxPricePercentageOverLowestPrice`` or ``MaxSpotPriceAsPercentageOfOptimalOnDemandPrice`` can be specified. If you don't specify either, Amazon EC2 will automatically apply optimal price protection to consistently select from a wide range of instance types. To indicate no price protection threshold for Spot Instances, meaning you want to consider all instance types that match your attributes, include one of these parameters and specify a high value, such as ``999999``.\n  Default: ``100``",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   BaselineEbsBandwidthMbps: Schema.optionalKey(BaselineEbsBandwidthMbps),
   AcceleratorNames: Schema.optionalKey(
@@ -1381,11 +1083,6 @@ const InstanceRequirements = Schema.Struct({
   identifier: "InstanceRequirements",
 });
 
-interface CapacityReservationTarget {
-  readonly CapacityReservationResourceGroupArn?: string;
-  readonly CapacityReservationId?: string;
-}
-
 const CapacityReservationTarget = Schema.Struct({
   CapacityReservationResourceGroupArn: Schema.optionalKey(
     Schema.String.annotate({
@@ -1405,11 +1102,6 @@ const CapacityReservationTarget = Schema.Struct({
   identifier: "CapacityReservationTarget",
 });
 
-interface CapacityReservationSpecification {
-  readonly CapacityReservationPreference?: string;
-  readonly CapacityReservationTarget?: CapacityReservationTarget;
-}
-
 const CapacityReservationSpecification = Schema.Struct({
   CapacityReservationPreference: Schema.optionalKey(
     Schema.String.annotate({
@@ -1424,10 +1116,6 @@ const CapacityReservationSpecification = Schema.Struct({
   identifier: "CapacityReservationSpecification",
 });
 
-interface CreditSpecification {
-  readonly CpuCredits?: string;
-}
-
 const CreditSpecification = Schema.Struct({
   CpuCredits: Schema.optionalKey(
     Schema.String.annotate({
@@ -1440,46 +1128,6 @@ const CreditSpecification = Schema.Struct({
     "Specifies the credit option for CPU usage of a T2, T3, or T3a instance.\n ``CreditSpecification`` is a property of [AWS::EC2::LaunchTemplate LaunchTemplateData](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-launchtemplate-launchtemplatedata.html).",
   identifier: "CreditSpecification",
 });
-
-interface LaunchTemplateData {
-  readonly SecurityGroups?: ResourceInputItems;
-  readonly TagSpecifications?: ResourceInputItems_1;
-  readonly NetworkPerformanceOptions?: NetworkPerformanceOptions;
-  readonly UserData?: string;
-  readonly BlockDeviceMappings?: ResourceInputItems_2;
-  readonly MaintenanceOptions?: MaintenanceOptions;
-  readonly IamInstanceProfile?: IamInstanceProfile;
-  readonly KernelId?: string;
-  readonly EbsOptimized?: boolean;
-  readonly Placement?: Placement;
-  readonly NetworkInterfaces?: globalThis.ReadonlyArray<NetworkInterface>;
-  readonly EnclaveOptions?: EnclaveOptions;
-  readonly ImageId?: string;
-  readonly InstanceType?: string;
-  readonly Monitoring?: Monitoring;
-  readonly HibernationOptions?: HibernationOptions;
-  readonly MetadataOptions?: MetadataOptions;
-  readonly LicenseSpecifications?: ResourceInputItems_7;
-  readonly InstanceInitiatedShutdownBehavior?: string;
-  readonly DisableApiStop?: boolean;
-  readonly CpuOptions?: CpuOptions;
-  readonly PrivateDnsNameOptions?: PrivateDnsNameOptions;
-  readonly SecurityGroupIds?: globalThis.ReadonlyArray<
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "ec2";
-        readonly resource: "securitygroup";
-      }>
-    | string
-  >;
-  readonly KeyName?: string;
-  readonly DisableApiTermination?: boolean;
-  readonly InstanceMarketOptions?: InstanceMarketOptions;
-  readonly InstanceRequirements?: InstanceRequirements;
-  readonly RamDiskId?: string;
-  readonly CapacityReservationSpecification?: CapacityReservationSpecification;
-  readonly CreditSpecification?: CreditSpecification;
-}
 
 const LaunchTemplateData = Schema.Struct({
   SecurityGroups: Schema.optionalKey(ResourceInputItems),
@@ -1601,11 +1249,6 @@ const LaunchTemplateData = Schema.Struct({
   identifier: "LaunchTemplateData",
 });
 
-interface LaunchTemplateTagSpecification {
-  readonly ResourceType?: string;
-  readonly Tags?: globalThis.ReadonlyArray<Tag>;
-}
-
 const LaunchTemplateTagSpecification = Schema.Struct({
   ResourceType: Schema.optionalKey(
     Schema.String.annotate({
@@ -1622,20 +1265,12 @@ const LaunchTemplateTagSpecification = Schema.Struct({
   identifier: "LaunchTemplateTagSpecification",
 });
 
-type ResourceInputItems_8 =
-  globalThis.ReadonlyArray<LaunchTemplateTagSpecification>;
-
 const ResourceInputItems_8 = Schema.Array(
   LaunchTemplateTagSpecification,
 ).annotate({
   description:
     "The tags to apply to the launch template on creation. To tag the launch template, the resource type must be ``launch-template``.\n To specify the tags for resources that are created during instance launch, use [TagSpecifications](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-launchtemplate-launchtemplatedata.html#cfn-ec2-launchtemplate-launchtemplatedata-tagspecifications).",
 });
-
-interface IamInstanceProfile_1 {
-  readonly Arn?: string;
-  readonly Name?: string;
-}
 
 const IamInstanceProfile_1 = Schema.Struct({
   Arn: Schema.optionalKey(
@@ -1653,18 +1288,6 @@ const IamInstanceProfile_1 = Schema.Struct({
     "Specifies an IAM instance profile, which is a container for an IAM role for your instance. You can use an IAM role to distribute your AWS credentials to your instances.\n If you are creating the launch template for use with an ASlong group, you can specify either the name or the ARN of the instance profile, but not both.\n ``IamInstanceProfile`` is a property of [AWS::EC2::LaunchTemplate LaunchTemplateData](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-launchtemplate-launchtemplatedata.html).",
   identifier: "IamInstanceProfile_1",
 });
-
-interface Placement_1 {
-  readonly GroupName?: string;
-  readonly Tenancy?: string;
-  readonly SpreadDomain?: string;
-  readonly PartitionNumber?: number;
-  readonly AvailabilityZone?: string;
-  readonly Affinity?: string;
-  readonly HostId?: string;
-  readonly HostResourceGroupArn?: string;
-  readonly GroupId?: string;
-}
 
 const Placement_1 = Schema.Struct({
   GroupName: Schema.optionalKey(
@@ -1685,7 +1308,7 @@ const Placement_1 = Schema.Struct({
     Schema.Number.annotate({
       description:
         "The number of the partition the instance should launch in. Valid only if the placement group strategy is set to ``partition``.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   AvailabilityZone: Schema.optionalKey(
     Schema.String.annotate({
@@ -1721,32 +1344,6 @@ const Placement_1 = Schema.Struct({
   identifier: "Placement_1",
 });
 
-interface NetworkInterface_1 {
-  readonly Description?: string;
-  readonly PrivateIpAddress?: string;
-  readonly PrivateIpAddresses?: ResourceInputItems_3;
-  readonly SecondaryPrivateIpAddressCount?: number;
-  readonly Ipv6PrefixCount?: number;
-  readonly Ipv4Prefixes?: ResourceInputItems_4;
-  readonly DeviceIndex?: number;
-  readonly PrimaryIpv6?: boolean;
-  readonly Ipv4PrefixCount?: number;
-  readonly EnaQueueCount?: number;
-  readonly Ipv6Prefixes?: ResourceInputItems_5;
-  readonly SubnetId?: string;
-  readonly Ipv6Addresses?: ResourceInputItems_6;
-  readonly AssociatePublicIpAddress?: boolean;
-  readonly NetworkInterfaceId?: string;
-  readonly NetworkCardIndex?: number;
-  readonly InterfaceType?: string;
-  readonly AssociateCarrierIpAddress?: boolean;
-  readonly EnaSrdSpecification?: EnaSrdSpecification;
-  readonly Ipv6AddressCount?: number;
-  readonly Groups?: globalThis.ReadonlyArray<string>;
-  readonly DeleteOnTermination?: boolean;
-  readonly ConnectionTrackingSpecification?: ConnectionTrackingSpecification;
-}
-
 const NetworkInterface_1 = Schema.Struct({
   Description: Schema.optionalKey(
     Schema.String.annotate({
@@ -1763,20 +1360,20 @@ const NetworkInterface_1 = Schema.Struct({
     Schema.Number.annotate({
       description:
         "The number of secondary private IPv4 addresses to assign to a network interface.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   Ipv6PrefixCount: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "The number of IPv6 prefixes to be automatically assigned to the network interface. You cannot use this option if you use the ``Ipv6Prefix`` option.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   Ipv4Prefixes: Schema.optionalKey(ResourceInputItems_4),
   DeviceIndex: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "The device index for the network interface attachment. The primary network interface has a device index of 0. If the network interface is of type ``interface``, you must specify a device index.\n If you create a launch template that includes secondary network interfaces but no primary network interface, and you specify it using the ``LaunchTemplate`` property of ``AWS::EC2::Instance``, then you must include a primary network interface using the ``NetworkInterfaces`` property of ``AWS::EC2::Instance``.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   PrimaryIpv6: Schema.optionalKey(
     Schema.Boolean.annotate({
@@ -1788,12 +1385,12 @@ const NetworkInterface_1 = Schema.Struct({
     Schema.Number.annotate({
       description:
         "The number of IPv4 prefixes to be automatically assigned to the network interface. You cannot use this option if you use the ``Ipv4Prefix`` option.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   EnaQueueCount: Schema.optionalKey(
     Schema.Number.annotate({
       description: "The number of ENA queues to be created with the instance.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   Ipv6Prefixes: Schema.optionalKey(ResourceInputItems_5),
   SubnetId: Schema.optionalKey(
@@ -1815,7 +1412,7 @@ const NetworkInterface_1 = Schema.Struct({
     Schema.Number.annotate({
       description:
         "The index of the network card. Some instance types support multiple network cards. The primary network interface must be assigned to network card index 0. The default is network card index 0.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   InterfaceType: Schema.optionalKey(
     Schema.String.annotate({
@@ -1834,7 +1431,7 @@ const NetworkInterface_1 = Schema.Struct({
     Schema.Number.annotate({
       description:
         "The number of IPv6 addresses to assign to a network interface. Amazon EC2 automatically selects the IPv6 addresses from the subnet range. You can't use this option if specifying specific IPv6 addresses.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   Groups: Schema.optionalKey(
     Schema.Array(Schema.String).annotate({
@@ -1855,39 +1452,6 @@ const NetworkInterface_1 = Schema.Struct({
     "Specifies the parameters for a network interface.\n ``NetworkInterface`` is a property of [AWS::EC2::LaunchTemplate LaunchTemplateData](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-launchtemplate-launchtemplatedata.html).",
   identifier: "NetworkInterface_1",
 });
-
-interface LaunchTemplateData_1 {
-  readonly SecurityGroups?: ResourceInputItems;
-  readonly TagSpecifications?: ResourceInputItems_1;
-  readonly NetworkPerformanceOptions?: NetworkPerformanceOptions;
-  readonly UserData?: string;
-  readonly BlockDeviceMappings?: ResourceInputItems_2;
-  readonly MaintenanceOptions?: MaintenanceOptions;
-  readonly IamInstanceProfile?: IamInstanceProfile_1;
-  readonly KernelId?: string;
-  readonly EbsOptimized?: boolean;
-  readonly Placement?: Placement_1;
-  readonly NetworkInterfaces?: globalThis.ReadonlyArray<NetworkInterface_1>;
-  readonly EnclaveOptions?: EnclaveOptions;
-  readonly ImageId?: string;
-  readonly InstanceType?: string;
-  readonly Monitoring?: Monitoring;
-  readonly HibernationOptions?: HibernationOptions;
-  readonly MetadataOptions?: MetadataOptions;
-  readonly LicenseSpecifications?: ResourceInputItems_7;
-  readonly InstanceInitiatedShutdownBehavior?: string;
-  readonly DisableApiStop?: boolean;
-  readonly CpuOptions?: CpuOptions;
-  readonly PrivateDnsNameOptions?: PrivateDnsNameOptions;
-  readonly SecurityGroupIds?: globalThis.ReadonlyArray<string>;
-  readonly KeyName?: string;
-  readonly DisableApiTermination?: boolean;
-  readonly InstanceMarketOptions?: InstanceMarketOptions;
-  readonly InstanceRequirements?: InstanceRequirements;
-  readonly RamDiskId?: string;
-  readonly CapacityReservationSpecification?: CapacityReservationSpecification;
-  readonly CreditSpecification?: CreditSpecification;
-}
 
 const LaunchTemplateData_1 = Schema.Struct({
   SecurityGroups: Schema.optionalKey(ResourceInputItems),
@@ -1987,12 +1551,7 @@ const LaunchTemplateData_1 = Schema.Struct({
   identifier: "LaunchTemplateData_1",
 });
 
-export interface AWSLaunchTemplateProps {
-  readonly LaunchTemplateName?: string;
-  readonly LaunchTemplateData: LaunchTemplateData;
-  readonly VersionDescription?: string;
-  readonly TagSpecifications?: ResourceInputItems_8;
-}
+export type AWSLaunchTemplateProps = typeof AWSLaunchTemplatePropsSchema.Type;
 
 export const AWSLaunchTemplateResourceSchema =
   ResourceSchemaAnnotationSchema.make({
@@ -2027,11 +1586,8 @@ export const AWSLaunchTemplatePropsSchema = annotateResourceSchema(
   AWSLaunchTemplateResourceSchema,
 );
 
-export interface AWSLaunchTemplateOutputs {
-  readonly DefaultVersionNumber?: string;
-  readonly LaunchTemplateId?: string;
-  readonly LatestVersionNumber?: string;
-}
+export type AWSLaunchTemplateOutputs =
+  typeof AWSLaunchTemplateOutputsSchema.Type;
 
 export const AWSLaunchTemplateOutputsSchema = Schema.Struct({
   DefaultVersionNumber: Schema.optionalKey(
@@ -2045,12 +1601,8 @@ export const AWSLaunchTemplateOutputsSchema = Schema.Struct({
   ),
 });
 
-export interface AWSLaunchTemplateRequest {
-  readonly LaunchTemplateName?: string;
-  readonly LaunchTemplateData: LaunchTemplateData_1;
-  readonly VersionDescription?: string;
-  readonly TagSpecifications?: ResourceInputItems_8;
-}
+export type AWSLaunchTemplateRequest =
+  typeof AWSLaunchTemplateRequestSchema.Type;
 
 export const AWSLaunchTemplateRequestSchema = Schema.Struct({
   LaunchTemplateName: Schema.optionalKey(
@@ -2067,9 +1619,9 @@ export const AWSLaunchTemplateRequestSchema = Schema.Struct({
 });
 
 /**
- * The AWSLaunchTemplateRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
+ * The AWSLaunchTemplateRelationshipIssues constant lists ambiguous output choices.
+ * Pass the raw AWS value for each listed field, or select a source
+ * output in relationshipOverrides to enable resource references.
  */
 export const AWSLaunchTemplateRelationshipIssues = [
   {
@@ -2094,8 +1646,8 @@ export const AWSLaunchTemplateResourceTypeSchema = Schema.Struct({
 });
 
 /**
- * The AWSLaunchTemplateResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSLaunchTemplateResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSLaunchTemplateResource<
   Props = AWSLaunchTemplateProps,
@@ -2118,10 +1670,9 @@ export class AWSLaunchTemplateResource<
       },
     });
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The DefaultVersionNumber getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get DefaultVersionNumber(): Required<AWSLaunchTemplateOutputs>["DefaultVersionNumber"] {
     const value: Required<AWSLaunchTemplateOutputs>["DefaultVersionNumber"] =
@@ -2135,10 +1686,9 @@ export class AWSLaunchTemplateResource<
       );
     return value;
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The LaunchTemplateId getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get LaunchTemplateId(): Required<AWSLaunchTemplateOutputs>["LaunchTemplateId"] {
     const value: Required<AWSLaunchTemplateOutputs>["LaunchTemplateId"] =
@@ -2152,10 +1702,9 @@ export class AWSLaunchTemplateResource<
       );
     return value;
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The LatestVersionNumber getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get LatestVersionNumber(): Required<AWSLaunchTemplateOutputs>["LatestVersionNumber"] {
     const value: Required<AWSLaunchTemplateOutputs>["LatestVersionNumber"] =
@@ -2169,12 +1718,27 @@ export class AWSLaunchTemplateResource<
       );
     return value;
   }
+  /**
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   */
+  output<Name extends keyof typeof AWSLaunchTemplateOutputsSchema.fields>(
+    name: Name,
+  ) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSLaunchTemplateOutputsSchema.fields[name]),
+    );
+  }
 }
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSLaunchTemplateDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSLaunchTemplateDeclaration<Props>(
   key: ResourceKey,
@@ -2183,36 +1747,25 @@ export function createAWSLaunchTemplateDeclaration<Props>(
 ): AWSLaunchTemplateResource<Props> {
   const resource: AWSLaunchTemplateResource<Props> =
     new AWSLaunchTemplateResource<Props>(key, props, binding);
-
   return resource;
 }
 
-/**
- * The AWSLaunchTemplate resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
 export const AWSLaunchTemplate = Effect.fn("AWSLaunchTemplate")(
   function* (input: { logicalId: string; props: AWSLaunchTemplateProps }) {
     const graph = yield* ResourceGraphBuilder;
-
     const key: ResourceKey = { logicalId: input.logicalId };
-
     const declaration = yield* graph.resource(key);
-
     const props = yield* Schema.decodeEffect(AWSLaunchTemplatePropsSchema)(
       input.props,
     );
-
     yield* declaration.registerEntity(AWSLaunchTemplateResourceTypeSchema, {
       propsSchema: AWSLaunchTemplatePropsSchema,
       requestSchema: AWSLaunchTemplateRequestSchema,
       outputsSchema: AWSLaunchTemplateOutputsSchema,
       props,
     });
-
     const resource: AWSLaunchTemplateResource =
       createAWSLaunchTemplateDeclaration(key, props, declaration.outputs);
-
     return resource;
   },
 );

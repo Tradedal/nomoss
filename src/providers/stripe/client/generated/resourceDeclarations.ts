@@ -815,20 +815,13 @@ import {
 } from "./resourceOutputs.js";
 
 /**
- * The makeStripeResourceDeclarations Effect supplies the declaration methods
- * used by StripeResources. Run it in the stack's shared graph so declarations
- * register schemas in the resource model that will validate applied outputs.
+ * The makeStripeResourceDeclarations Effect must run in the stack's graph.
+ * Its methods register output schemas in the model that validates saved values.
  *
  */
 export const makeStripeResourceDeclarations = Effect.gen(function* () {
   const graph = yield* ResourceGraphBuilder;
 
-  /**
-   * The V1Account declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const V1Account = Effect.fn("StripeResources.V1Account")(function* (input: {
     readonly logicalId: string;
     readonly props: StripeV1AccountPropsEntity;
@@ -857,12 +850,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     return resource;
   });
 
-  /**
-   * The BankAccount declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const BankAccount = Effect.fn("StripeResources.BankAccount")(
     function* (input: {
       readonly logicalId: string;
@@ -890,12 +877,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     },
   );
 
-  /**
-   * The Card declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const Card = Effect.fn("StripeResources.Card")(function* (input: {
     readonly logicalId: string;
     readonly props: StripeCardPropsEntity;
@@ -924,12 +905,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     return resource;
   });
 
-  /**
-   * The ApplePayDomain declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const ApplePayDomain = Effect.fn("StripeResources.ApplePayDomain")(
     function* (input: {
       readonly logicalId: string;
@@ -957,12 +932,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     },
   );
 
-  /**
-   * The AppsInstall declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const AppsInstall = Effect.fn("StripeResources.AppsInstall")(
     function* (input: {
       readonly logicalId: string;
@@ -990,12 +959,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     },
   );
 
-  /**
-   * The BillingAlert declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const BillingAlert = Effect.fn("StripeResources.BillingAlert")(
     function* (input: {
       readonly logicalId: string;
@@ -1023,12 +986,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     },
   );
 
-  /**
-   * The BillingCreditGrant declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const BillingCreditGrant = Effect.fn("StripeResources.BillingCreditGrant")(
     function* (input: {
       readonly logicalId: string;
@@ -1060,12 +1017,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     },
   );
 
-  /**
-   * The BillingFeedbackOption declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const BillingFeedbackOption = Effect.fn(
     "StripeResources.BillingFeedbackOption",
   )(function* (input: {
@@ -1097,12 +1048,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     return resource;
   });
 
-  /**
-   * The BillingMeter declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const BillingMeter = Effect.fn("StripeResources.BillingMeter")(
     function* (input: {
       readonly logicalId: string;
@@ -1130,12 +1075,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     },
   );
 
-  /**
-   * The BillingPortalConfiguration declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const BillingPortalConfiguration = Effect.fn(
     "StripeResources.BillingPortalConfiguration",
   )(function* (input: {
@@ -1167,12 +1106,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     return resource;
   });
 
-  /**
-   * The Charge declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const Charge = Effect.fn("StripeResources.Charge")(function* (input: {
     readonly logicalId: string;
     readonly props: StripeChargePropsEntity;
@@ -1201,12 +1134,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     return resource;
   });
 
-  /**
-   * The Refund declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const Refund = Effect.fn("StripeResources.Refund")(function* (input: {
     readonly logicalId: string;
     readonly props: StripeRefundPropsEntity;
@@ -1235,12 +1162,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     return resource;
   });
 
-  /**
-   * The CheckoutSession declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const CheckoutSession = Effect.fn("StripeResources.CheckoutSession")(
     function* (input: {
       readonly logicalId: string;
@@ -1268,12 +1189,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     },
   );
 
-  /**
-   * The ClimateOrder declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const ClimateOrder = Effect.fn("StripeResources.ClimateOrder")(
     function* (input: {
       readonly logicalId: string;
@@ -1301,12 +1216,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     },
   );
 
-  /**
-   * The Coupon declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const Coupon = Effect.fn("StripeResources.Coupon")(function* (input: {
     readonly logicalId: string;
     readonly props: StripeCouponPropsEntity;
@@ -1335,12 +1244,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     return resource;
   });
 
-  /**
-   * The CreditNote declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const CreditNote = Effect.fn("StripeResources.CreditNote")(function* (input: {
     readonly logicalId: string;
     readonly props: StripeCreditNotePropsEntity;
@@ -1366,12 +1269,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     return resource;
   });
 
-  /**
-   * The Customer declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const Customer = Effect.fn("StripeResources.Customer")(function* (input: {
     readonly logicalId: string;
     readonly props: StripeCustomerPropsEntity;
@@ -1400,12 +1297,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     return resource;
   });
 
-  /**
-   * The Subscription declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const Subscription = Effect.fn("StripeResources.Subscription")(
     function* (input: {
       readonly logicalId: string;
@@ -1433,12 +1324,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     },
   );
 
-  /**
-   * The TaxId declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const TaxId = Effect.fn("StripeResources.TaxId")(function* (input: {
     readonly logicalId: string;
     readonly props: StripeTaxIdPropsEntity;
@@ -1467,12 +1352,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     return resource;
   });
 
-  /**
-   * The EntitlementsFeature declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const EntitlementsFeature = Effect.fn("StripeResources.EntitlementsFeature")(
     function* (input: {
       readonly logicalId: string;
@@ -1504,12 +1383,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     },
   );
 
-  /**
-   * The FileLink declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const FileLink = Effect.fn("StripeResources.FileLink")(function* (input: {
     readonly logicalId: string;
     readonly props: StripeFileLinkPropsEntity;
@@ -1538,12 +1411,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     return resource;
   });
 
-  /**
-   * The FinancialConnectionsSession declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const FinancialConnectionsSession = Effect.fn(
     "StripeResources.FinancialConnectionsSession",
   )(function* (input: {
@@ -1575,12 +1442,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     return resource;
   });
 
-  /**
-   * The ForwardingRequest declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const ForwardingRequest = Effect.fn("StripeResources.ForwardingRequest")(
     function* (input: {
       readonly logicalId: string;
@@ -1612,12 +1473,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     },
   );
 
-  /**
-   * The IdentityVerificationSession declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const IdentityVerificationSession = Effect.fn(
     "StripeResources.IdentityVerificationSession",
   )(function* (input: {
@@ -1649,12 +1504,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     return resource;
   });
 
-  /**
-   * The Invoiceitem declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const Invoiceitem = Effect.fn("StripeResources.Invoiceitem")(
     function* (input: {
       readonly logicalId: string;
@@ -1682,12 +1531,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     },
   );
 
-  /**
-   * The Invoice declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const Invoice = Effect.fn("StripeResources.Invoice")(function* (input: {
     readonly logicalId: string;
     readonly props: StripeInvoicePropsEntity;
@@ -1716,12 +1559,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     return resource;
   });
 
-  /**
-   * The IssuingCardholder declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const IssuingCardholder = Effect.fn("StripeResources.IssuingCardholder")(
     function* (input: {
       readonly logicalId: string;
@@ -1753,12 +1590,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     },
   );
 
-  /**
-   * The IssuingCard declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const IssuingCard = Effect.fn("StripeResources.IssuingCard")(
     function* (input: {
       readonly logicalId: string;
@@ -1786,12 +1617,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     },
   );
 
-  /**
-   * The IssuingDispute declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const IssuingDispute = Effect.fn("StripeResources.IssuingDispute")(
     function* (input: {
       readonly logicalId: string;
@@ -1819,12 +1644,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     },
   );
 
-  /**
-   * The IssuingPersonalizationDesign declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const IssuingPersonalizationDesign = Effect.fn(
     "StripeResources.IssuingPersonalizationDesign",
   )(function* (input: {
@@ -1856,12 +1675,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     return resource;
   });
 
-  /**
-   * The PaymentIntent declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const PaymentIntent = Effect.fn("StripeResources.PaymentIntent")(
     function* (input: {
       readonly logicalId: string;
@@ -1889,12 +1702,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     },
   );
 
-  /**
-   * The PaymentLink declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const PaymentLink = Effect.fn("StripeResources.PaymentLink")(
     function* (input: {
       readonly logicalId: string;
@@ -1922,12 +1729,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     },
   );
 
-  /**
-   * The PaymentMethodConfiguration declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const PaymentMethodConfiguration = Effect.fn(
     "StripeResources.PaymentMethodConfiguration",
   )(function* (input: {
@@ -1959,12 +1760,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     return resource;
   });
 
-  /**
-   * The PaymentMethodDomain declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const PaymentMethodDomain = Effect.fn("StripeResources.PaymentMethodDomain")(
     function* (input: {
       readonly logicalId: string;
@@ -1996,12 +1791,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     },
   );
 
-  /**
-   * The PaymentMethod declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const PaymentMethod = Effect.fn("StripeResources.PaymentMethod")(
     function* (input: {
       readonly logicalId: string;
@@ -2029,12 +1818,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     },
   );
 
-  /**
-   * The Payout declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const Payout = Effect.fn("StripeResources.Payout")(function* (input: {
     readonly logicalId: string;
     readonly props: StripePayoutPropsEntity;
@@ -2063,12 +1846,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     return resource;
   });
 
-  /**
-   * The Plan declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const Plan = Effect.fn("StripeResources.Plan")(function* (input: {
     readonly logicalId: string;
     readonly props: StripePlanPropsEntity;
@@ -2097,12 +1874,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     return resource;
   });
 
-  /**
-   * The Price declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const Price = Effect.fn("StripeResources.Price")(function* (input: {
     readonly logicalId: string;
     readonly props: StripePricePropsEntity;
@@ -2131,12 +1902,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     return resource;
   });
 
-  /**
-   * The ProductCatalogTrialOffer declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const ProductCatalogTrialOffer = Effect.fn(
     "StripeResources.ProductCatalogTrialOffer",
   )(function* (input: {
@@ -2168,12 +1933,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     return resource;
   });
 
-  /**
-   * The Product declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const Product = Effect.fn("StripeResources.Product")(function* (input: {
     readonly logicalId: string;
     readonly props: StripeProductPropsEntity;
@@ -2202,12 +1961,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     return resource;
   });
 
-  /**
-   * The PromotionCode declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const PromotionCode = Effect.fn("StripeResources.PromotionCode")(
     function* (input: {
       readonly logicalId: string;
@@ -2235,12 +1988,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     },
   );
 
-  /**
-   * The Quote declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const Quote = Effect.fn("StripeResources.Quote")(function* (input: {
     readonly logicalId: string;
     readonly props: StripeQuotePropsEntity;
@@ -2269,12 +2016,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     return resource;
   });
 
-  /**
-   * The RadarValueListItem declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const RadarValueListItem = Effect.fn("StripeResources.RadarValueListItem")(
     function* (input: {
       readonly logicalId: string;
@@ -2306,12 +2047,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     },
   );
 
-  /**
-   * The RadarValueList declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const RadarValueList = Effect.fn("StripeResources.RadarValueList")(
     function* (input: {
       readonly logicalId: string;
@@ -2339,12 +2074,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     },
   );
 
-  /**
-   * The ReportingReportRun declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const ReportingReportRun = Effect.fn("StripeResources.ReportingReportRun")(
     function* (input: {
       readonly logicalId: string;
@@ -2376,12 +2105,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     },
   );
 
-  /**
-   * The SetupIntent declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const SetupIntent = Effect.fn("StripeResources.SetupIntent")(
     function* (input: {
       readonly logicalId: string;
@@ -2409,12 +2132,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     },
   );
 
-  /**
-   * The ShippingRate declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const ShippingRate = Effect.fn("StripeResources.ShippingRate")(
     function* (input: {
       readonly logicalId: string;
@@ -2442,12 +2159,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     },
   );
 
-  /**
-   * The Source declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const Source = Effect.fn("StripeResources.Source")(function* (input: {
     readonly logicalId: string;
     readonly props: StripeSourcePropsEntity;
@@ -2476,12 +2187,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     return resource;
   });
 
-  /**
-   * The SubscriptionItem declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const SubscriptionItem = Effect.fn("StripeResources.SubscriptionItem")(
     function* (input: {
       readonly logicalId: string;
@@ -2513,12 +2218,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     },
   );
 
-  /**
-   * The SubscriptionSchedule declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const SubscriptionSchedule = Effect.fn(
     "StripeResources.SubscriptionSchedule",
   )(function* (input: {
@@ -2550,12 +2249,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     return resource;
   });
 
-  /**
-   * The TaxLocation declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const TaxLocation = Effect.fn("StripeResources.TaxLocation")(
     function* (input: {
       readonly logicalId: string;
@@ -2583,12 +2276,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     },
   );
 
-  /**
-   * The TaxRegistration declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const TaxRegistration = Effect.fn("StripeResources.TaxRegistration")(
     function* (input: {
       readonly logicalId: string;
@@ -2616,12 +2303,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     },
   );
 
-  /**
-   * The TaxRate declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const TaxRate = Effect.fn("StripeResources.TaxRate")(function* (input: {
     readonly logicalId: string;
     readonly props: StripeTaxRatePropsEntity;
@@ -2650,12 +2331,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     return resource;
   });
 
-  /**
-   * The TerminalConfiguration declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const TerminalConfiguration = Effect.fn(
     "StripeResources.TerminalConfiguration",
   )(function* (input: {
@@ -2687,12 +2362,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     return resource;
   });
 
-  /**
-   * The TerminalLocation declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const TerminalLocation = Effect.fn("StripeResources.TerminalLocation")(
     function* (input: {
       readonly logicalId: string;
@@ -2724,12 +2393,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     },
   );
 
-  /**
-   * The TerminalReader declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const TerminalReader = Effect.fn("StripeResources.TerminalReader")(
     function* (input: {
       readonly logicalId: string;
@@ -2757,12 +2420,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     },
   );
 
-  /**
-   * The TestHelpersTestClock declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const TestHelpersTestClock = Effect.fn(
     "StripeResources.TestHelpersTestClock",
   )(function* (input: {
@@ -2794,12 +2451,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     return resource;
   });
 
-  /**
-   * The ThreeDSecureAuthentication declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const ThreeDSecureAuthentication = Effect.fn(
     "StripeResources.ThreeDSecureAuthentication",
   )(function* (input: {
@@ -2831,12 +2482,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     return resource;
   });
 
-  /**
-   * The Token declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const Token = Effect.fn("StripeResources.Token")(function* (input: {
     readonly logicalId: string;
     readonly props: StripeTokenPropsEntity;
@@ -2865,12 +2510,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     return resource;
   });
 
-  /**
-   * The Topup declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const Topup = Effect.fn("StripeResources.Topup")(function* (input: {
     readonly logicalId: string;
     readonly props: StripeTopupPropsEntity;
@@ -2899,12 +2538,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     return resource;
   });
 
-  /**
-   * The Transfer declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const Transfer = Effect.fn("StripeResources.Transfer")(function* (input: {
     readonly logicalId: string;
     readonly props: StripeTransferPropsEntity;
@@ -2933,12 +2566,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     return resource;
   });
 
-  /**
-   * The TreasuryCreditReversal declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const TreasuryCreditReversal = Effect.fn(
     "StripeResources.TreasuryCreditReversal",
   )(function* (input: {
@@ -2970,12 +2597,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     return resource;
   });
 
-  /**
-   * The TreasuryDebitReversal declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const TreasuryDebitReversal = Effect.fn(
     "StripeResources.TreasuryDebitReversal",
   )(function* (input: {
@@ -3007,12 +2628,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     return resource;
   });
 
-  /**
-   * The TreasuryFinancialAccount declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const TreasuryFinancialAccount = Effect.fn(
     "StripeResources.TreasuryFinancialAccount",
   )(function* (input: {
@@ -3044,12 +2659,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     return resource;
   });
 
-  /**
-   * The TreasuryInboundTransfer declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const TreasuryInboundTransfer = Effect.fn(
     "StripeResources.TreasuryInboundTransfer",
   )(function* (input: {
@@ -3081,12 +2690,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     return resource;
   });
 
-  /**
-   * The TreasuryOutboundPayment declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const TreasuryOutboundPayment = Effect.fn(
     "StripeResources.TreasuryOutboundPayment",
   )(function* (input: {
@@ -3118,12 +2721,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     return resource;
   });
 
-  /**
-   * The TreasuryOutboundTransfer declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const TreasuryOutboundTransfer = Effect.fn(
     "StripeResources.TreasuryOutboundTransfer",
   )(function* (input: {
@@ -3155,12 +2752,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     return resource;
   });
 
-  /**
-   * The WebhookEndpoint declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const WebhookEndpoint = Effect.fn("StripeResources.WebhookEndpoint")(
     function* (
       input: {
@@ -3198,12 +2789,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     },
   );
 
-  /**
-   * The ProductCatalogImport declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const ProductCatalogImport = Effect.fn(
     "StripeResources.ProductCatalogImport",
   )(function* (input: {
@@ -3235,12 +2820,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     return resource;
   });
 
-  /**
-   * The AccountToken declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const AccountToken = Effect.fn("StripeResources.AccountToken")(
     function* (input: {
       readonly logicalId: string;
@@ -3268,12 +2847,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     },
   );
 
-  /**
-   * The Account declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const Account = Effect.fn("StripeResources.Account")(function* (input: {
     readonly logicalId: string;
     readonly props: StripeAccountPropsEntity;
@@ -3302,12 +2875,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     return resource;
   });
 
-  /**
-   * The EventDestination declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const EventDestination = Effect.fn("StripeResources.EventDestination")(
     function* (input: {
       readonly logicalId: string;
@@ -3339,12 +2906,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     },
   );
 
-  /**
-   * The GBBankAccount declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const GBBankAccount = Effect.fn("StripeResources.GBBankAccount")(
     function* (input: {
       readonly logicalId: string;
@@ -3372,12 +2933,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     },
   );
 
-  /**
-   * The USBankAccount declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const USBankAccount = Effect.fn("StripeResources.USBankAccount")(
     function* (input: {
       readonly logicalId: string;
@@ -3405,12 +2960,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     },
   );
 
-  /**
-   * The FinancialAddress declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const FinancialAddress = Effect.fn("StripeResources.FinancialAddress")(
     function* (input: {
       readonly logicalId: string;
@@ -3442,12 +2991,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     },
   );
 
-  /**
-   * The InboundTransfer declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const InboundTransfer = Effect.fn("StripeResources.InboundTransfer")(
     function* (input: {
       readonly logicalId: string;
@@ -3475,12 +3018,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     },
   );
 
-  /**
-   * The OutboundPayment declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const OutboundPayment = Effect.fn("StripeResources.OutboundPayment")(
     function* (input: {
       readonly logicalId: string;
@@ -3508,12 +3045,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     },
   );
 
-  /**
-   * The OutboundSetupIntent declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const OutboundSetupIntent = Effect.fn("StripeResources.OutboundSetupIntent")(
     function* (input: {
       readonly logicalId: string;
@@ -3545,12 +3076,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     },
   );
 
-  /**
-   * The PayoutIntent declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const PayoutIntent = Effect.fn("StripeResources.PayoutIntent")(
     function* (input: {
       readonly logicalId: string;
@@ -3578,12 +3103,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     },
   );
 
-  /**
-   * The RecipientVerification declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const RecipientVerification = Effect.fn(
     "StripeResources.RecipientVerification",
   )(function* (input: {
@@ -3615,12 +3134,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     return resource;
   });
 
-  /**
-   * The BillingConfigurationExport declaration method registers a managed resource and its
-   * dependencies for the stack to apply. Relationship fields accept compatible
-   * resource entities before their applied values exist. The returned entity
-   * exposes output values after apply through the stack that owns the declaration.
-   */
   const BillingConfigurationExport = Effect.fn(
     "StripeResources.BillingConfigurationExport",
   )(function* (input: {

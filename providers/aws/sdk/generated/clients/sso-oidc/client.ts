@@ -1,6 +1,7 @@
-import { AwsClient } from "@nomoss/aws";
+import { awsHttpOperationClient as AwsClient } from "@nomoss/aws/http-client";
 import type { AwsServiceDefinition } from "@nomoss/aws/model";
-import * as Fx from "effect";
+import * as FxEffect from "effect/Effect";
+import * as FxStruct from "effect/Struct";
 import * as Schemas from "./schemas.js";
 
 export const ssooidcService: AwsServiceDefinition = {
@@ -134,109 +135,127 @@ export const ssooidcService: AwsServiceDefinition = {
   },
 };
 
-const ssooidcErrors = {
-  AccessDeniedException: {
-    name: "AccessDeniedException",
-    retryable: null,
-    schema: Schemas.AccessDeniedException,
-  },
-  AuthorizationPendingException: {
-    name: "AuthorizationPendingException",
-    retryable: null,
-    schema: Schemas.AuthorizationPendingException,
-  },
-  ExpiredTokenException: {
-    name: "ExpiredTokenException",
-    retryable: null,
-    schema: Schemas.ExpiredTokenException,
-  },
-  InternalServerException: {
-    name: "InternalServerException",
-    retryable: null,
-    schema: Schemas.InternalServerException,
-  },
-  InvalidClientException: {
-    name: "InvalidClientException",
-    retryable: null,
-    schema: Schemas.InvalidClientException,
-  },
-  InvalidGrantException: {
-    name: "InvalidGrantException",
-    retryable: null,
-    schema: Schemas.InvalidGrantException,
-  },
-  InvalidRequestException: {
-    name: "InvalidRequestException",
-    retryable: null,
-    schema: Schemas.InvalidRequestException,
-  },
-  InvalidScopeException: {
-    name: "InvalidScopeException",
-    retryable: null,
-    schema: Schemas.InvalidScopeException,
-  },
-  SlowDownException: {
-    name: "SlowDownException",
-    retryable: null,
-    schema: Schemas.SlowDownException,
-  },
-  UnauthorizedClientException: {
-    name: "UnauthorizedClientException",
-    retryable: null,
-    schema: Schemas.UnauthorizedClientException,
-  },
-  UnsupportedGrantTypeException: {
-    name: "UnsupportedGrantTypeException",
-    retryable: null,
-    schema: Schemas.UnsupportedGrantTypeException,
-  },
+const ssooidcErrorAccessDeniedException = {
+  name: "AccessDeniedException",
+  retryable: null,
+  schema: Schemas.AccessDeniedException,
 };
 
-const createTokenOperation = {
-  name: "CreateToken",
-  unsigned: true,
-  method: "POST",
-  path: "/token",
-  rest: {
-    status: 200,
-  },
-  requestFields: {
-    payload: Schemas.CreateTokenRequest.mapFields(
-      Fx.Struct.pick([
-        "redirectUri",
-        "clientId",
-        "code",
-        "codeVerifier",
-        "scope",
-        "clientSecret",
-        "deviceCode",
-        "grantType",
-        "refreshToken",
-      ]),
-    ),
-  },
-  input: Schemas.CreateTokenRequest,
-  output: Schemas.CreateTokenResponseContent,
-  errors: [
-    ssooidcErrors.AccessDeniedException,
-    ssooidcErrors.AuthorizationPendingException,
-    ssooidcErrors.ExpiredTokenException,
-    ssooidcErrors.InternalServerException,
-    ssooidcErrors.InvalidClientException,
-    ssooidcErrors.InvalidGrantException,
-    ssooidcErrors.InvalidRequestException,
-    ssooidcErrors.InvalidScopeException,
-    ssooidcErrors.SlowDownException,
-    ssooidcErrors.UnauthorizedClientException,
-    ssooidcErrors.UnsupportedGrantTypeException,
-  ],
-} as const;
+const ssooidcErrorAuthorizationPendingException = {
+  name: "AuthorizationPendingException",
+  retryable: null,
+  schema: Schemas.AuthorizationPendingException,
+};
+
+const ssooidcErrorExpiredTokenException = {
+  name: "ExpiredTokenException",
+  retryable: null,
+  schema: Schemas.ExpiredTokenException,
+};
+
+const ssooidcErrorInternalServerException = {
+  name: "InternalServerException",
+  retryable: null,
+  schema: Schemas.InternalServerException,
+};
+
+const ssooidcErrorInvalidClientException = {
+  name: "InvalidClientException",
+  retryable: null,
+  schema: Schemas.InvalidClientException,
+};
+
+const ssooidcErrorInvalidGrantException = {
+  name: "InvalidGrantException",
+  retryable: null,
+  schema: Schemas.InvalidGrantException,
+};
+
+const ssooidcErrorInvalidRequestException = {
+  name: "InvalidRequestException",
+  retryable: null,
+  schema: Schemas.InvalidRequestException,
+};
+
+const ssooidcErrorInvalidScopeException = {
+  name: "InvalidScopeException",
+  retryable: null,
+  schema: Schemas.InvalidScopeException,
+};
+
+const ssooidcErrorSlowDownException = {
+  name: "SlowDownException",
+  retryable: null,
+  schema: Schemas.SlowDownException,
+};
+
+const ssooidcErrorUnauthorizedClientException = {
+  name: "UnauthorizedClientException",
+  retryable: null,
+  schema: Schemas.UnauthorizedClientException,
+};
+
+const ssooidcErrorUnsupportedGrantTypeException = {
+  name: "UnsupportedGrantTypeException",
+  retryable: null,
+  schema: Schemas.UnsupportedGrantTypeException,
+};
+
+const createTokenOperation = () =>
+  ({
+    name: "CreateToken",
+    unsigned: true,
+    method: "POST",
+    path: "/token",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      payload: Schemas.CreateTokenRequest.mapFields(
+        FxStruct.pick([
+          "redirectUri",
+          "clientId",
+          "code",
+          "codeVerifier",
+          "scope",
+          "clientSecret",
+          "deviceCode",
+          "grantType",
+          "refreshToken",
+        ]),
+      ),
+    },
+    input: Schemas.CreateTokenRequest,
+    output: Schemas.CreateTokenResponseContent,
+    errors: [
+      ssooidcErrorAccessDeniedException,
+      ssooidcErrorAuthorizationPendingException,
+      ssooidcErrorExpiredTokenException,
+      ssooidcErrorInternalServerException,
+      ssooidcErrorInvalidClientException,
+      ssooidcErrorInvalidGrantException,
+      ssooidcErrorInvalidRequestException,
+      ssooidcErrorInvalidScopeException,
+      ssooidcErrorSlowDownException,
+      ssooidcErrorUnauthorizedClientException,
+      ssooidcErrorUnsupportedGrantTypeException,
+    ],
+  }) as const;
+
+/** Creates and returns access and refresh tokens for clients that are authenticated using client secrets. The access token can be used to fetch short-lived credentials for the assigned AWS accounts or to access application APIs using bearer authentication. */
+export const makeCreateToken = () =>
+  FxEffect.map(AwsClient, (aws) =>
+    aws.bindOperation(ssooidcService)(createTokenOperation()),
+  );
 
 /** The makeSSOOIDCClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeSSOOIDCClient = Fx.Effect.map(AwsClient, (aws) => {
-  const bindOperation = aws.bindOperation(ssooidcService);
-  return {
-    /** Creates and returns access and refresh tokens for clients that are authenticated using client secrets. The access token can be used to fetch short-lived credentials for the assigned AWS accounts or to access application APIs using bearer authentication. */
-    createToken: bindOperation(createTokenOperation),
-  };
-});
+export const makeSSOOIDCClient = /* @__PURE__ */ FxEffect.map(
+  AwsClient,
+  (aws) => {
+    const bindOperation = aws.bindOperation(ssooidcService);
+    return {
+      /** Creates and returns access and refresh tokens for clients that are authenticated using client secrets. The access token can be used to fetch short-lived credentials for the assigned AWS accounts or to access application APIs using bearer authentication. */
+      createToken: bindOperation(createTokenOperation()),
+    };
+  },
+);

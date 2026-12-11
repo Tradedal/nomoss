@@ -1,5 +1,9 @@
-import { Option, Predicate, Schema, SchemaGetter, SchemaParser } from "effect";
-import { HttpApiSchema } from "effect/http-api";
+import * as HttpApiSchema from "effect/http-api/HttpApiSchema";
+import * as Option from "effect/Option";
+import * as Predicate from "effect/Predicate";
+import * as Schema from "effect/Schema";
+import * as SchemaGetter from "effect/SchemaGetter";
+import * as SchemaParser from "effect/SchemaParser";
 import { AwsEventPayloadText } from "./awsHttpContract.js";
 
 export {

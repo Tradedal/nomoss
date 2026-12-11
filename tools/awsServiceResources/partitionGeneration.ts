@@ -1,9 +1,9 @@
 import { Array as Arr, Context, Effect, Path, Record, Schema } from "effect";
 import { ts } from "ts-morph";
-import { awsClientCoreDirectory } from "../awsClientPackages.js";
 import { SpecificationSources } from "../codegen/specificationSources.js";
 import { jsonExpression } from "../codegen/typeScriptJson.js";
-import { TypeScriptModulePublisher } from "../typeScriptModulePublisher.js";
+import { TypeScriptModulePublisher } from "../codegen/typeScriptModulePublisher.js";
+import { awsClientCoreDirectory } from "./awsClientPackages.js";
 
 const partitionSource = {
   specification:

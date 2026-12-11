@@ -1,33 +1,9 @@
-import { AwsClient } from "@nomoss/aws";
+import { awsHttpApiClient as AwsClient } from "@nomoss/aws";
 import type { AwsServiceDefinition } from "@nomoss/aws/model";
-import * as Fx from "effect";
-import { HttpApiSchema } from "effect/http-api";
-import {
-  ConflictException,
-  CreatePipeRequest,
-  CreatePipeResponseContent,
-  DeletePipeRequest,
-  DeletePipeResponseContent,
-  DescribePipeRequest,
-  DescribePipeResponseContent,
-  InternalException,
-  ListPipesRequest,
-  ListPipesResponseContent,
-  ListTagsForResourceRequest,
-  ListTagsForResourceResponseContent,
-  NotFoundException,
-  ServiceQuotaExceededException,
-  StartPipeRequest,
-  StartPipeResponseContent,
-  StopPipeRequest,
-  StopPipeResponseContent,
-  TagResourceRequest,
-  ThrottlingException,
-  UntagResourceRequest,
-  UpdatePipeRequest,
-  UpdatePipeResponseContent,
-  ValidationException,
-} from "./schemas.js";
+import * as FxEffect from "effect/Effect";
+import * as HttpApiSchema from "effect/http-api/HttpApiSchema";
+import * as FxStruct from "effect/Struct";
+import * as Schemas from "./schemas.js";
 
 export const pipesService: AwsServiceDefinition = {
   service: "com.amazonaws.pipes#Pipes",
@@ -156,368 +132,396 @@ export const pipesService: AwsServiceDefinition = {
   },
 };
 
-const pipesErrors = {
-  ConflictException: {
-    name: "ConflictException",
-    fault: "client",
-    httpStatus: 409,
-    retryable: null,
-    schema: ConflictException,
-  },
-  InternalException: {
-    name: "InternalException",
-    fault: "server",
-    httpStatus: 500,
-    retryable: null,
-    schema: InternalException,
-  },
-  NotFoundException: {
-    name: "NotFoundException",
-    fault: "client",
-    httpStatus: 404,
-    retryable: null,
-    schema: NotFoundException,
-  },
-  ServiceQuotaExceededException: {
-    name: "ServiceQuotaExceededException",
-    fault: "client",
-    httpStatus: 402,
-    retryable: null,
-    schema: ServiceQuotaExceededException,
-  },
-  ThrottlingException: {
-    name: "ThrottlingException",
-    fault: "client",
-    httpStatus: 429,
-    retryable: null,
-    schema: ThrottlingException,
-  },
-  ValidationException: {
-    name: "ValidationException",
-    fault: "client",
-    httpStatus: 400,
-    retryable: null,
-    schema: ValidationException,
-  },
+const pipesErrorConflictException = {
+  name: "ConflictException",
+  retryable: null,
+  schema: Schemas.ConflictException,
 };
 
-const createPipeOperation = {
-  name: "CreatePipe",
-  method: "POST",
-  path: "/v1/pipes/:Name",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  rest: {
-    status: 200,
-    body: true,
-  },
-  requestFields: {
-    params: CreatePipeRequest.mapFields(Fx.Struct.pick(["Name"])),
-    payload: CreatePipeRequest.mapFields(
-      Fx.Struct.pick([
-        "Enrichment",
-        "KmsKeyIdentifier",
-        "Description",
-        "TargetParameters",
-        "LogConfiguration",
-        "Source",
-        "EnrichmentParameters",
-        "RoleArn",
-        "Target",
-        "DesiredState",
-        "SourceParameters",
-        "Tags",
-      ]),
-    ),
-  },
-  input: CreatePipeRequest,
-  output: CreatePipeResponseContent,
-  errors: [
-    pipesErrors.ConflictException,
-    pipesErrors.InternalException,
-    pipesErrors.NotFoundException,
-    pipesErrors.ServiceQuotaExceededException,
-    pipesErrors.ThrottlingException,
-    pipesErrors.ValidationException,
-  ],
-} as const;
+const pipesErrorInternalException = {
+  name: "InternalException",
+  retryable: null,
+  schema: Schemas.InternalException,
+};
 
-const deletePipeOperation = {
-  name: "DeletePipe",
-  method: "DELETE",
-  path: "/v1/pipes/:Name",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  rest: {
-    status: 200,
-    body: false,
-  },
-  requestFields: {
-    params: DeletePipeRequest.mapFields(Fx.Struct.pick(["Name"])),
-  },
-  input: DeletePipeRequest,
-  output: DeletePipeResponseContent,
-  errors: [
-    pipesErrors.ConflictException,
-    pipesErrors.InternalException,
-    pipesErrors.NotFoundException,
-    pipesErrors.ThrottlingException,
-    pipesErrors.ValidationException,
-  ],
-} as const;
+const pipesErrorNotFoundException = {
+  name: "NotFoundException",
+  retryable: null,
+  schema: Schemas.NotFoundException,
+};
 
-const describePipeOperation = {
-  name: "DescribePipe",
-  method: "GET",
-  path: "/v1/pipes/:Name",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  rest: {
-    status: 200,
-    body: false,
-  },
-  requestFields: {
-    params: DescribePipeRequest.mapFields(Fx.Struct.pick(["Name"])),
-  },
-  input: DescribePipeRequest,
-  output: DescribePipeResponseContent,
-  errors: [
-    pipesErrors.InternalException,
-    pipesErrors.NotFoundException,
-    pipesErrors.ThrottlingException,
-    pipesErrors.ValidationException,
-  ],
-} as const;
+const pipesErrorServiceQuotaExceededException = {
+  name: "ServiceQuotaExceededException",
+  retryable: null,
+  schema: Schemas.ServiceQuotaExceededException,
+};
 
-const listPipesOperation = {
-  name: "ListPipes",
-  method: "GET",
-  path: "/v1/pipes",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {
-    inputToken: "NextToken",
-    pageSize: "Limit",
-    outputToken: "NextToken",
-    items: "Pipes",
-  },
-  rest: {
-    status: 200,
-    body: false,
-  },
-  requestFields: {
-    query: ListPipesRequest.mapFields(
-      Fx.Struct.pick([
-        "NamePrefix",
-        "TargetPrefix",
-        "SourcePrefix",
-        "NextToken",
-        "DesiredState",
-        "CurrentState",
-        "Limit",
-      ]),
-    ),
-  },
-  input: ListPipesRequest,
-  output: ListPipesResponseContent,
-  errors: [
-    pipesErrors.InternalException,
-    pipesErrors.ThrottlingException,
-    pipesErrors.ValidationException,
-  ],
-} as const;
+const pipesErrorThrottlingException = {
+  name: "ThrottlingException",
+  retryable: null,
+  schema: Schemas.ThrottlingException,
+};
 
-const listTagsForResourceOperation = {
-  name: "ListTagsForResource",
-  method: "GET",
-  path: "/tags/:resourceArn",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  rest: {
-    status: 200,
-    body: false,
-  },
-  requestFields: {
-    params: ListTagsForResourceRequest.mapFields(
-      Fx.Struct.pick(["resourceArn"]),
-    ),
-  },
-  input: ListTagsForResourceRequest,
-  output: ListTagsForResourceResponseContent,
-  errors: [
-    pipesErrors.InternalException,
-    pipesErrors.NotFoundException,
-    pipesErrors.ValidationException,
-  ],
-} as const;
+const pipesErrorValidationException = {
+  name: "ValidationException",
+  retryable: null,
+  schema: Schemas.ValidationException,
+};
 
-const startPipeOperation = {
-  name: "StartPipe",
-  method: "POST",
-  path: "/v1/pipes/:Name/start",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  rest: {
-    status: 200,
-    body: false,
-  },
-  requestFields: {
-    params: StartPipeRequest.mapFields(Fx.Struct.pick(["Name"])),
-  },
-  input: StartPipeRequest,
-  output: StartPipeResponseContent,
-  errors: [
-    pipesErrors.ConflictException,
-    pipesErrors.InternalException,
-    pipesErrors.NotFoundException,
-    pipesErrors.ThrottlingException,
-    pipesErrors.ValidationException,
-  ],
-} as const;
+const createPipeOperation = () =>
+  ({
+    name: "CreatePipe",
+    method: "POST",
+    path: "/v1/pipes/:Name",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: Schemas.CreatePipeRequest.mapFields(FxStruct.pick(["Name"])),
+      payload: Schemas.CreatePipeRequest.mapFields(
+        FxStruct.pick([
+          "Enrichment",
+          "KmsKeyIdentifier",
+          "Description",
+          "TargetParameters",
+          "LogConfiguration",
+          "Source",
+          "EnrichmentParameters",
+          "RoleArn",
+          "Target",
+          "DesiredState",
+          "SourceParameters",
+          "Tags",
+        ]),
+      ),
+    },
+    input: Schemas.CreatePipeRequest,
+    output: Schemas.CreatePipeResponseContent,
+    errors: [
+      pipesErrorConflictException,
+      pipesErrorInternalException,
+      pipesErrorNotFoundException,
+      pipesErrorServiceQuotaExceededException,
+      pipesErrorThrottlingException,
+      pipesErrorValidationException,
+    ],
+  }) as const;
 
-const stopPipeOperation = {
-  name: "StopPipe",
-  method: "POST",
-  path: "/v1/pipes/:Name/stop",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  rest: {
-    status: 200,
-    body: false,
-  },
-  requestFields: {
-    params: StopPipeRequest.mapFields(Fx.Struct.pick(["Name"])),
-  },
-  input: StopPipeRequest,
-  output: StopPipeResponseContent,
-  errors: [
-    pipesErrors.ConflictException,
-    pipesErrors.InternalException,
-    pipesErrors.NotFoundException,
-    pipesErrors.ThrottlingException,
-    pipesErrors.ValidationException,
-  ],
-} as const;
+const deletePipeOperation = () =>
+  ({
+    name: "DeletePipe",
+    method: "DELETE",
+    path: "/v1/pipes/:Name",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: Schemas.DeletePipeRequest.mapFields(FxStruct.pick(["Name"])),
+    },
+    input: Schemas.DeletePipeRequest,
+    output: Schemas.DeletePipeResponseContent,
+    errors: [
+      pipesErrorConflictException,
+      pipesErrorInternalException,
+      pipesErrorNotFoundException,
+      pipesErrorThrottlingException,
+      pipesErrorValidationException,
+    ],
+  }) as const;
 
-const tagResourceOperation = {
-  name: "TagResource",
-  method: "POST",
-  path: "/tags/:resourceArn",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  rest: {
-    status: 200,
-    body: true,
-  },
-  requestFields: {
-    params: TagResourceRequest.mapFields(Fx.Struct.pick(["resourceArn"])),
-    payload: TagResourceRequest.mapFields(Fx.Struct.pick(["tags"])),
-  },
-  input: TagResourceRequest,
-  output: HttpApiSchema.Empty(200),
-  errors: [
-    pipesErrors.InternalException,
-    pipesErrors.NotFoundException,
-    pipesErrors.ValidationException,
-  ],
-} as const;
+const describePipeOperation = () =>
+  ({
+    name: "DescribePipe",
+    method: "GET",
+    path: "/v1/pipes/:Name",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: Schemas.DescribePipeRequest.mapFields(FxStruct.pick(["Name"])),
+    },
+    input: Schemas.DescribePipeRequest,
+    output: Schemas.DescribePipeResponseContent,
+    errors: [
+      pipesErrorInternalException,
+      pipesErrorNotFoundException,
+      pipesErrorThrottlingException,
+      pipesErrorValidationException,
+    ],
+  }) as const;
 
-const untagResourceOperation = {
-  name: "UntagResource",
-  method: "DELETE",
-  path: "/tags/:resourceArn",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  rest: {
-    status: 200,
-    body: false,
-  },
-  requestFields: {
-    params: UntagResourceRequest.mapFields(Fx.Struct.pick(["resourceArn"])),
-    query: UntagResourceRequest.mapFields(Fx.Struct.pick(["tagKeys"])),
-  },
-  input: UntagResourceRequest,
-  output: HttpApiSchema.Empty(200),
-  errors: [
-    pipesErrors.InternalException,
-    pipesErrors.NotFoundException,
-    pipesErrors.ValidationException,
-  ],
-} as const;
+const listPipesOperation = () =>
+  ({
+    name: "ListPipes",
+    method: "GET",
+    path: "/v1/pipes",
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      query: Schemas.ListPipesRequest.mapFields(
+        FxStruct.pick([
+          "NamePrefix",
+          "TargetPrefix",
+          "SourcePrefix",
+          "NextToken",
+          "DesiredState",
+          "CurrentState",
+          "Limit",
+        ]),
+      ),
+    },
+    input: Schemas.ListPipesRequest,
+    output: Schemas.ListPipesResponseContent,
+    errors: [
+      pipesErrorInternalException,
+      pipesErrorThrottlingException,
+      pipesErrorValidationException,
+    ],
+  }) as const;
 
-const updatePipeOperation = {
-  name: "UpdatePipe",
-  method: "PUT",
-  path: "/v1/pipes/:Name",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  rest: {
-    status: 200,
-    body: true,
-  },
-  requestFields: {
-    params: UpdatePipeRequest.mapFields(Fx.Struct.pick(["Name"])),
-    payload: UpdatePipeRequest.mapFields(
-      Fx.Struct.pick([
-        "Enrichment",
-        "Target",
-        "KmsKeyIdentifier",
-        "Description",
-        "DesiredState",
-        "TargetParameters",
-        "LogConfiguration",
-        "SourceParameters",
-        "EnrichmentParameters",
-        "RoleArn",
-      ]),
-    ),
-  },
-  input: UpdatePipeRequest,
-  output: UpdatePipeResponseContent,
-  errors: [
-    pipesErrors.ConflictException,
-    pipesErrors.InternalException,
-    pipesErrors.NotFoundException,
-    pipesErrors.ThrottlingException,
-    pipesErrors.ValidationException,
-  ],
-} as const;
+const listTagsForResourceOperation = () =>
+  ({
+    name: "ListTagsForResource",
+    method: "GET",
+    path: "/tags/:resourceArn",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: Schemas.ListTagsForResourceRequest.mapFields(
+        FxStruct.pick(["resourceArn"]),
+      ),
+    },
+    input: Schemas.ListTagsForResourceRequest,
+    output: Schemas.ListTagsForResourceResponseContent,
+    errors: [
+      pipesErrorInternalException,
+      pipesErrorNotFoundException,
+      pipesErrorValidationException,
+    ],
+  }) as const;
+
+const startPipeOperation = () =>
+  ({
+    name: "StartPipe",
+    method: "POST",
+    path: "/v1/pipes/:Name/start",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: Schemas.StartPipeRequest.mapFields(FxStruct.pick(["Name"])),
+    },
+    input: Schemas.StartPipeRequest,
+    output: Schemas.StartPipeResponseContent,
+    errors: [
+      pipesErrorConflictException,
+      pipesErrorInternalException,
+      pipesErrorNotFoundException,
+      pipesErrorThrottlingException,
+      pipesErrorValidationException,
+    ],
+  }) as const;
+
+const stopPipeOperation = () =>
+  ({
+    name: "StopPipe",
+    method: "POST",
+    path: "/v1/pipes/:Name/stop",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: Schemas.StopPipeRequest.mapFields(FxStruct.pick(["Name"])),
+    },
+    input: Schemas.StopPipeRequest,
+    output: Schemas.StopPipeResponseContent,
+    errors: [
+      pipesErrorConflictException,
+      pipesErrorInternalException,
+      pipesErrorNotFoundException,
+      pipesErrorThrottlingException,
+      pipesErrorValidationException,
+    ],
+  }) as const;
+
+const tagResourceOperation = () =>
+  ({
+    name: "TagResource",
+    method: "POST",
+    path: "/tags/:resourceArn",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: Schemas.TagResourceRequest.mapFields(
+        FxStruct.pick(["resourceArn"]),
+      ),
+      payload: Schemas.TagResourceRequest.mapFields(FxStruct.pick(["tags"])),
+    },
+    input: Schemas.TagResourceRequest,
+    output: HttpApiSchema.Empty(200),
+    errors: [
+      pipesErrorInternalException,
+      pipesErrorNotFoundException,
+      pipesErrorValidationException,
+    ],
+  }) as const;
+
+const untagResourceOperation = () =>
+  ({
+    name: "UntagResource",
+    method: "DELETE",
+    path: "/tags/:resourceArn",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: Schemas.UntagResourceRequest.mapFields(
+        FxStruct.pick(["resourceArn"]),
+      ),
+      query: Schemas.UntagResourceRequest.mapFields(FxStruct.pick(["tagKeys"])),
+    },
+    input: Schemas.UntagResourceRequest,
+    output: HttpApiSchema.Empty(200),
+    errors: [
+      pipesErrorInternalException,
+      pipesErrorNotFoundException,
+      pipesErrorValidationException,
+    ],
+  }) as const;
+
+const updatePipeOperation = () =>
+  ({
+    name: "UpdatePipe",
+    method: "PUT",
+    path: "/v1/pipes/:Name",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: Schemas.UpdatePipeRequest.mapFields(FxStruct.pick(["Name"])),
+      payload: Schemas.UpdatePipeRequest.mapFields(
+        FxStruct.pick([
+          "Enrichment",
+          "Target",
+          "KmsKeyIdentifier",
+          "Description",
+          "DesiredState",
+          "TargetParameters",
+          "LogConfiguration",
+          "SourceParameters",
+          "EnrichmentParameters",
+          "RoleArn",
+        ]),
+      ),
+    },
+    input: Schemas.UpdatePipeRequest,
+    output: Schemas.UpdatePipeResponseContent,
+    errors: [
+      pipesErrorConflictException,
+      pipesErrorInternalException,
+      pipesErrorNotFoundException,
+      pipesErrorThrottlingException,
+      pipesErrorValidationException,
+    ],
+  }) as const;
+
+/** Create a pipe. Amazon EventBridge Pipes connect event sources to targets and reduces the need for specialized knowledge and integration code. */
+export const makeCreatePipe = () =>
+  FxEffect.map(AwsClient, (aws) =>
+    aws.bindOperation(pipesService)(createPipeOperation()),
+  );
+
+/** Delete an existing pipe. For more information about pipes, see Amazon EventBridge Pipes in the Amazon EventBridge User Guide. */
+export const makeDeletePipe = () =>
+  FxEffect.map(AwsClient, (aws) =>
+    aws.bindOperation(pipesService)(deletePipeOperation()),
+  );
+
+/** Get the information about an existing pipe. For more information about pipes, see Amazon EventBridge Pipes in the Amazon EventBridge User Guide. */
+export const makeDescribePipe = () =>
+  FxEffect.map(AwsClient, (aws) =>
+    aws.bindOperation(pipesService)(describePipeOperation()),
+  );
+
+/** Get the pipes associated with this account. For more information about pipes, see Amazon EventBridge Pipes in the Amazon EventBridge User Guide. This call returns one page. Use listPipesPages to read subsequent pages. */
+export const makeListPipes = () =>
+  FxEffect.map(AwsClient, (aws) =>
+    aws.bindOperation(pipesService)(listPipesOperation()),
+  );
+
+/** Displays the tags associated with a pipe. */
+export const makeListTagsForResource = () =>
+  FxEffect.map(AwsClient, (aws) =>
+    aws.bindOperation(pipesService)(listTagsForResourceOperation()),
+  );
+
+/** Start an existing pipe. */
+export const makeStartPipe = () =>
+  FxEffect.map(AwsClient, (aws) =>
+    aws.bindOperation(pipesService)(startPipeOperation()),
+  );
+
+/** Stop an existing pipe. */
+export const makeStopPipe = () =>
+  FxEffect.map(AwsClient, (aws) =>
+    aws.bindOperation(pipesService)(stopPipeOperation()),
+  );
+
+/** Assigns one or more tags (key-value pairs) to the specified pipe. Tags can help you organize and categorize your resources. You can also use them to scope user permissions by granting a user permission to access or change only resources with certain tag values. Success means AWS accepted the request. */
+export const makeTagResource = () =>
+  FxEffect.map(AwsClient, (aws) =>
+    aws.bindOperation(pipesService)(tagResourceOperation()),
+  );
+
+/** Removes one or more tags from the specified pipes. Success means AWS accepted the request. */
+export const makeUntagResource = () =>
+  FxEffect.map(AwsClient, (aws) =>
+    aws.bindOperation(pipesService)(untagResourceOperation()),
+  );
+
+/** Update an existing pipe. When you call UpdatePipe, EventBridge only the updates fields you have specified in the request; the rest remain unchanged. The exception to this is if you modify any Amazon Web Services-service specific fields in the SourceParameters, EnrichmentParameters, or TargetParameters objects. For example, DynamoDBStreamParameters or EventBridgeEventBusParameters. EventBridge updates the fields in these objects atomically as one and overrides existing values. This is by design, and means that if you don't specify an optional field in one of these Parameters objects, EventBridge sets that field to its system-default value during the update. */
+export const makeUpdatePipe = () =>
+  FxEffect.map(AwsClient, (aws) =>
+    aws.bindOperation(pipesService)(updatePipeOperation()),
+  );
 
 /** The makePipesClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makePipesClient = Fx.Effect.map(AwsClient, (aws) => {
-  const bindOperation = aws.bindOperation(pipesService);
-  const bindOperationPages = aws.bindOperationPages(pipesService);
-  return {
-    /** Create a pipe. Amazon EventBridge Pipes connect event sources to targets and reduces the need for specialized knowledge and integration code. */
-    createPipe: bindOperation(createPipeOperation),
-    /** Delete an existing pipe. For more information about pipes, see Amazon EventBridge Pipes in the Amazon EventBridge User Guide. */
-    deletePipe: bindOperation(deletePipeOperation),
-    /** Get the information about an existing pipe. For more information about pipes, see Amazon EventBridge Pipes in the Amazon EventBridge User Guide. */
-    describePipe: bindOperation(describePipeOperation),
-    /** Get the pipes associated with this account. For more information about pipes, see Amazon EventBridge Pipes in the Amazon EventBridge User Guide. This call returns one page. Use listPipesPages to read subsequent pages. */
-    listPipes: bindOperation(listPipesOperation),
-    /** Displays the tags associated with a pipe. */
-    listTagsForResource: bindOperation(listTagsForResourceOperation),
-    /** Start an existing pipe. */
-    startPipe: bindOperation(startPipeOperation),
-    /** Stop an existing pipe. */
-    stopPipe: bindOperation(stopPipeOperation),
-    /** Assigns one or more tags (key-value pairs) to the specified pipe. Tags can help you organize and categorize your resources. You can also use them to scope user permissions by granting a user permission to access or change only resources with certain tag values. Success means AWS accepted the request. */
-    tagResource: bindOperation(tagResourceOperation),
-    /** Removes one or more tags from the specified pipes. Success means AWS accepted the request. */
-    untagResource: bindOperation(untagResourceOperation),
-    /** Update an existing pipe. When you call UpdatePipe, EventBridge only the updates fields you have specified in the request; the rest remain unchanged. The exception to this is if you modify any Amazon Web Services-service specific fields in the SourceParameters, EnrichmentParameters, or TargetParameters objects. For example, DynamoDBStreamParameters or EventBridgeEventBusParameters. EventBridge updates the fields in these objects atomically as one and overrides existing values. This is by design, and means that if you don't specify an optional field in one of these Parameters objects, EventBridge sets that field to its system-default value during the update. */
-    updatePipe: bindOperation(updatePipeOperation),
-    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-    listPipesPages: bindOperationPages(listPipesOperation),
-  };
-});
+export const makePipesClient = /* @__PURE__ */ FxEffect.map(
+  AwsClient,
+  (aws) => {
+    const bindOperation = aws.bindOperation(pipesService);
+    const bindOperationPages = aws.bindOperationPages(pipesService);
+    const listPipesOperationDefinition = listPipesOperation();
+    return {
+      /** Create a pipe. Amazon EventBridge Pipes connect event sources to targets and reduces the need for specialized knowledge and integration code. */
+      createPipe: bindOperation(createPipeOperation()),
+      /** Delete an existing pipe. For more information about pipes, see Amazon EventBridge Pipes in the Amazon EventBridge User Guide. */
+      deletePipe: bindOperation(deletePipeOperation()),
+      /** Get the information about an existing pipe. For more information about pipes, see Amazon EventBridge Pipes in the Amazon EventBridge User Guide. */
+      describePipe: bindOperation(describePipeOperation()),
+      /** Get the pipes associated with this account. For more information about pipes, see Amazon EventBridge Pipes in the Amazon EventBridge User Guide. This call returns one page. Use listPipesPages to read subsequent pages. */
+      listPipes: bindOperation(listPipesOperationDefinition),
+      /** Displays the tags associated with a pipe. */
+      listTagsForResource: bindOperation(listTagsForResourceOperation()),
+      /** Start an existing pipe. */
+      startPipe: bindOperation(startPipeOperation()),
+      /** Stop an existing pipe. */
+      stopPipe: bindOperation(stopPipeOperation()),
+      /** Assigns one or more tags (key-value pairs) to the specified pipe. Tags can help you organize and categorize your resources. You can also use them to scope user permissions by granting a user permission to access or change only resources with certain tag values. Success means AWS accepted the request. */
+      tagResource: bindOperation(tagResourceOperation()),
+      /** Removes one or more tags from the specified pipes. Success means AWS accepted the request. */
+      untagResource: bindOperation(untagResourceOperation()),
+      /** Update an existing pipe. When you call UpdatePipe, EventBridge only the updates fields you have specified in the request; the rest remain unchanged. The exception to this is if you modify any Amazon Web Services-service specific fields in the SourceParameters, EnrichmentParameters, or TargetParameters objects. For example, DynamoDBStreamParameters or EventBridgeEventBusParameters. EventBridge updates the fields in these objects atomically as one and overrides existing values. This is by design, and means that if you don't specify an optional field in one of these Parameters objects, EventBridge sets that field to its system-default value during the update. */
+      updatePipe: bindOperation(updatePipeOperation()),
+      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+      listPipesPages: bindOperationPages(listPipesOperationDefinition),
+    };
+  },
+);

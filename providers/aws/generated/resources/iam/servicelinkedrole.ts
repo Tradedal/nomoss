@@ -1,20 +1,15 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceOutput,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
-
-interface ResourceInputProperties {
-  readonly CustomSuffix?: string;
-  readonly Description?: string;
-  readonly AWSServiceName?: string;
-}
 
 const ResourceInputProperties = Schema.Struct({
   CustomSuffix: Schema.optionalKey(
@@ -34,7 +29,8 @@ const ResourceInputProperties = Schema.Struct({
   ),
 });
 
-export type AWSServiceLinkedRoleProps = ResourceInputProperties;
+export type AWSServiceLinkedRoleProps =
+  typeof AWSServiceLinkedRolePropsSchema.Type;
 
 export const AWSServiceLinkedRoleResourceSchema =
   ResourceSchemaAnnotationSchema.make({
@@ -55,9 +51,8 @@ export const AWSServiceLinkedRolePropsSchema = annotateResourceSchema(
   AWSServiceLinkedRoleResourceSchema,
 );
 
-export interface AWSServiceLinkedRoleOutputs {
-  readonly RoleName?: string;
-}
+export type AWSServiceLinkedRoleOutputs =
+  typeof AWSServiceLinkedRoleOutputsSchema.Type;
 
 export const AWSServiceLinkedRoleOutputsSchema = Schema.Struct({
   RoleName: Schema.optionalKey(
@@ -65,16 +60,10 @@ export const AWSServiceLinkedRoleOutputsSchema = Schema.Struct({
   ),
 });
 
-export type AWSServiceLinkedRoleRequest = ResourceInputProperties;
+export type AWSServiceLinkedRoleRequest =
+  typeof AWSServiceLinkedRoleRequestSchema.Type;
 
 export const AWSServiceLinkedRoleRequestSchema = ResourceInputProperties;
-
-/**
- * The AWSServiceLinkedRoleRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSServiceLinkedRoleRelationshipIssues = [];
 
 export const AWSServiceLinkedRoleResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
@@ -83,8 +72,8 @@ export const AWSServiceLinkedRoleResourceTypeSchema = Schema.Struct({
 });
 
 /**
- * The AWSServiceLinkedRoleResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSServiceLinkedRoleResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSServiceLinkedRoleResource<
   Props = AWSServiceLinkedRoleProps,
@@ -107,10 +96,9 @@ export class AWSServiceLinkedRoleResource<
       },
     });
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The RoleName getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get RoleName(): Required<AWSServiceLinkedRoleOutputs>["RoleName"] {
     const value: Required<AWSServiceLinkedRoleOutputs>["RoleName"] =
@@ -122,12 +110,27 @@ export class AWSServiceLinkedRoleResource<
       );
     return value;
   }
+  /**
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   */
+  output<Name extends keyof typeof AWSServiceLinkedRoleOutputsSchema.fields>(
+    name: Name,
+  ) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSServiceLinkedRoleOutputsSchema.fields[name]),
+    );
+  }
 }
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSServiceLinkedRoleDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSServiceLinkedRoleDeclaration<Props>(
   key: ResourceKey,
@@ -136,36 +139,25 @@ export function createAWSServiceLinkedRoleDeclaration<Props>(
 ): AWSServiceLinkedRoleResource<Props> {
   const resource: AWSServiceLinkedRoleResource<Props> =
     new AWSServiceLinkedRoleResource<Props>(key, props, binding);
-
   return resource;
 }
 
-/**
- * The AWSServiceLinkedRole resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
 export const AWSServiceLinkedRole = Effect.fn("AWSServiceLinkedRole")(
   function* (input: { logicalId: string; props: AWSServiceLinkedRoleProps }) {
     const graph = yield* ResourceGraphBuilder;
-
     const key: ResourceKey = { logicalId: input.logicalId };
-
     const declaration = yield* graph.resource(key);
-
     const props = yield* Schema.decodeEffect(AWSServiceLinkedRolePropsSchema)(
       input.props,
     );
-
     yield* declaration.registerEntity(AWSServiceLinkedRoleResourceTypeSchema, {
       propsSchema: AWSServiceLinkedRolePropsSchema,
       requestSchema: AWSServiceLinkedRoleRequestSchema,
       outputsSchema: AWSServiceLinkedRoleOutputsSchema,
       props,
     });
-
     const resource: AWSServiceLinkedRoleResource =
       createAWSServiceLinkedRoleDeclaration(key, props, declaration.outputs);
-
     return resource;
   },
 );

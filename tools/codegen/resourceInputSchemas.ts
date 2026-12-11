@@ -1,5 +1,6 @@
 import {
   Array as Arr,
+  Boolean as Bool,
   JsonPointer,
   Match,
   Number as Num,
@@ -14,6 +15,7 @@ import { Project, ts } from "ts-morph";
 import {
   type ResourceInputJson,
   ResourceInputJsonSchema,
+  ResourceOutputSchema,
   ResourceReferenceSchema,
   type ResourceRequestMapping,
   type ResourceType,
@@ -25,6 +27,31 @@ import { identifier, print, printer } from "./typeScriptNodes.js";
 const factory = ts.factory;
 
 const expressionProject = new Project({ useInMemoryFileSystem: true });
+
+const retainSchema = <A>(
+  original: A,
+  unchanged: boolean,
+  replacement: () => A,
+) => Bool.match(unchanged, { onTrue: () => original, onFalse: replacement });
+
+/**
+ * A dictionary entry can hold an output reference until apply. Literal entries
+ * still pass the provider's value checks during declaration.
+ * @see ../../refs/effect/packages/effect/src/Schema.ts (Union)
+ */
+const deferredScalar = (ast: SchemaAST.AST) => {
+  const value = Schema.make(ast);
+  const output = ResourceOutputSchema(value).annotate({
+    toCode: ({
+      typeParameters,
+    }: Parameters<SchemaDeclarationGenerator>[0]) => ({
+      runtime: `ResourceOutputSchema(${typeParameters[0].runtime})`,
+      Type: `ResourceOutput<${typeParameters[0].Type}>`,
+    }),
+  });
+
+  return Schema.Union([value, output]).ast;
+};
 
 const aggregateReferences = [
   [SchemaAST.isObjects, "ResourceInputProperties"],
@@ -76,6 +103,7 @@ const transformResourcePaths = (
   }>,
   acceptValues = false,
   mode: "relationships" | "select" | "omit" = "relationships",
+  deferOutputs = false,
 ): SchemaAST.AST => {
   // An exhausted relationship path selects this value. Keep its original
   // constraints as an alternative only when the caller permits provider values
@@ -91,17 +119,33 @@ const transformResourcePaths = (
   const result: SchemaAST.AST = Match.value({
     count: relationships.length,
     mode,
+    deferOutputs,
     selected: Arr.some(relationships, ({ propertyPath }) =>
       Arr.isReadonlyArrayEmpty(propertyPath),
     ),
   }).pipe(
-    Match.whenOr({ count: 0 }, { mode: "select", selected: true }, () => ast),
+    Match.whenOr(
+      { count: 0, mode: "select" },
+      { count: 0, mode: "omit" },
+      { count: 0, deferOutputs: false },
+      { mode: "select", selected: true },
+      () => ast,
+    ),
     Match.orElse(() =>
       Arr.match(references, {
         onNonEmpty: (references) =>
           new SchemaAST.Union(
             Match.value(acceptValues).pipe(
-              Match.when(true, () => [...references, ast]),
+              Match.when(true, () => [
+                ...references,
+                transformResourcePaths(
+                  ast,
+                  [],
+                  acceptValues,
+                  mode,
+                  deferOutputs,
+                ),
+              ]),
               Match.orElse(() => references),
             ),
             undefined,
@@ -118,7 +162,8 @@ const transformResourcePaths = (
                * entering its value. The replacement property retains metadata
                * carried by that value's AST, including optionality and encoding.
                */
-              const fields = Arr.filterMap(node.propertySignatures, (field) => {
+              const originalFields = node.propertySignatures;
+              const fields = Arr.filterMap(originalFields, (field) => {
                 const nested = Arr.map(
                   Arr.filter(
                     relationships,
@@ -151,6 +196,7 @@ const transformResourcePaths = (
                           nested,
                           acceptValues,
                           mode,
+                          deferOutputs,
                         ),
                       ),
                     ),
@@ -163,9 +209,12 @@ const transformResourcePaths = (
               // those properties for the generated object type to remain valid.
               const relatedFields = Arr.filter(
                 fields,
-                (field, index) =>
+                (field) =>
                   mode === "relationships" &&
-                  field.type !== node.propertySignatures[index].type,
+                  Arr.some(
+                    relationships,
+                    ({ propertyPath }) => propertyPath[0] === field.name,
+                  ),
               );
 
               const dictionaries = Match.value(mode).pipe(
@@ -219,36 +268,65 @@ const transformResourcePaths = (
                           return dictionaryValue;
                         },
                       ),
+                      Match.when({ _tag: "String" }, (value) =>
+                        retainSchema<SchemaAST.AST>(value, !deferOutputs, () =>
+                          deferredScalar(value),
+                        ),
+                      ),
                       Match.orElse((ast) => ast),
                     );
 
-                    const dictionary: SchemaAST.IndexSignature =
-                      new SchemaAST.IndexSignature(
-                        signature.parameter,
-                        new SchemaAST.Union(
-                          Arr.prepend(
-                            Arr.map(relatedFields, (field) => field.type),
-                            value,
+                    return Arr.match(relatedFields, {
+                      onEmpty: () =>
+                        retainSchema(
+                          signature,
+                          value === signature.type,
+                          () =>
+                            new SchemaAST.IndexSignature(
+                              signature.parameter,
+                              value,
+                            ),
+                        ),
+                      onNonEmpty: (relatedFields) =>
+                        new SchemaAST.IndexSignature(
+                          signature.parameter,
+                          new SchemaAST.Union(
+                            Arr.prepend(
+                              Arr.map(relatedFields, (field) => field.type),
+                              value,
+                            ),
                           ),
                         ),
-                      );
-
-                    return dictionary;
+                    });
                   }),
                 ),
               );
 
-              const result: SchemaAST.AST = new SchemaAST.Objects(
-                fields,
-                dictionaries,
-                node.annotations,
-                node.checks,
-                node.encoding,
-                node.context,
-                node.encodingChecks,
-              );
+              const unchanged =
+                fields.length === originalFields.length &&
+                fields.every(
+                  (field, index) => field.type === originalFields[index].type,
+                ) &&
+                dictionaries.length === node.indexSignatures.length &&
+                dictionaries.every(
+                  (signature, index) =>
+                    signature.type === node.indexSignatures[index].type,
+                );
 
-              return result;
+              return retainSchema(
+                node,
+                unchanged,
+                () =>
+                  new SchemaAST.Objects(
+                    fields,
+                    dictionaries,
+                    node.annotations,
+                    node.checks,
+                    node.encoding,
+                    node.context,
+                    node.encodingChecks,
+                  ),
+              );
             }),
             Match.tag("Arrays", (node) => {
               /**
@@ -268,24 +346,45 @@ const transformResourcePaths = (
                 }),
               );
               const elements = Arr.map(node.elements, (element) =>
-                transformResourcePaths(element, nested, acceptValues, mode),
+                transformResourcePaths(
+                  element,
+                  nested,
+                  acceptValues,
+                  mode,
+                  deferOutputs,
+                ),
               );
               const rest = Arr.map(node.rest, (element) =>
-                transformResourcePaths(element, nested, acceptValues, mode),
+                transformResourcePaths(
+                  element,
+                  nested,
+                  acceptValues,
+                  mode,
+                  deferOutputs,
+                ),
               );
 
-              const result: SchemaAST.AST = new SchemaAST.Arrays(
-                node.isMutable,
-                elements,
-                rest,
-                node.annotations,
-                node.checks,
-                node.encoding,
-                node.context,
-                node.encodingChecks,
-              );
+              const unchanged =
+                elements.every(
+                  (element, index) => element === node.elements[index],
+                ) &&
+                rest.every((element, index) => element === node.rest[index]);
 
-              return result;
+              return retainSchema(
+                node,
+                unchanged,
+                () =>
+                  new SchemaAST.Arrays(
+                    node.isMutable,
+                    elements,
+                    rest,
+                    node.annotations,
+                    node.checks,
+                    node.encoding,
+                    node.context,
+                    node.encodingChecks,
+                  ),
+              );
             }),
             /**
              * The path recorded for a relationship names properties inside
@@ -294,24 +393,33 @@ const transformResourcePaths = (
              * value that the schema validates.
              */
             Match.tag("Union", (node) => {
-              const result: SchemaAST.AST = new SchemaAST.Union(
-                Arr.map(node.types, (member) =>
-                  transformResourcePaths(
-                    member,
-                    relationships,
-                    acceptValues,
-                    mode,
-                  ),
+              const originalMembers = node.types;
+              const members = Arr.map(originalMembers, (member) =>
+                transformResourcePaths(
+                  member,
+                  relationships,
+                  acceptValues,
+                  mode,
+                  deferOutputs,
                 ),
-                node.options,
-                node.annotations,
-                node.checks,
-                node.encoding,
-                node.context,
-                node.encodingChecks,
               );
 
-              return result;
+              return retainSchema(
+                node,
+                members.every(
+                  (member, index) => member === originalMembers[index],
+                ),
+                () =>
+                  new SchemaAST.Union(
+                    members,
+                    node.options,
+                    node.annotations,
+                    node.checks,
+                    node.encoding,
+                    node.context,
+                    node.encodingChecks,
+                  ),
+              );
             }),
             // Deferred schemas retain lazy evaluation. Resolve their contents
             // only when Effect requests them, using the same relationship path
@@ -324,6 +432,7 @@ const transformResourcePaths = (
                     relationships,
                     acceptValues,
                     mode,
+                    deferOutputs,
                   ),
                 node.annotations,
                 undefined,
@@ -348,8 +457,18 @@ export const applyResourceRelationships = (
     readonly propertyPath: ReadonlyArray<string>;
     readonly reference: SchemaAST.AST;
   }>,
-  acceptValues = false,
-) => transformResourcePaths(ast, relationships, acceptValues);
+  options: {
+    readonly acceptValues?: boolean;
+    readonly deferDictionaryValues?: boolean;
+  } = {},
+) =>
+  transformResourcePaths(
+    ast,
+    relationships,
+    options.acceptValues,
+    "relationships",
+    options.deferDictionaryValues,
+  );
 
 /**
  * The Registry classifies fields by JSON Pointer from its properties object.

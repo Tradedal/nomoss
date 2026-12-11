@@ -23,6 +23,6 @@ Use the [checked-in registry](../providers/aws/generated/managementRegistry.ts) 
 
 The checked-in policies already cover the resources Nomoss can manage today. Revisit generation when adding a resource would otherwise require repeating lifecycle rules that AWS publishes in a form the generator can use.
 
-- [ ] When adding a resource warrants generation, prove that a stack can create it and then tear it down after its declaration is removed. Keep the typed policies for EC2 and IAM. Their AWS models describe individual calls, and the Registry lists allowed actions. Neither source tells Nomoss how to turn a saved resource ID into the requests for teardown.
+- [ ] Use the default runtime to verify that a generated policy can create a resource and remove it by its saved ID after the declaration is gone. Apply the same ownership and removal checks as the typed policies. Keep the typed policies for EC2 and IAM. Their AWS models describe individual calls, and the Registry lists allowed actions. Neither source tells Nomoss how to turn a saved resource ID into the requests for teardown.
 
-Use the default runtime for the rehearsal. The generated policy must use the same saved identity and removal checks as a typed policy. See the [generator exception rule](../docs/development/effect-native-development.md#change-a-provider-generator) before adding a source or traversal.
+Follow the [generator exception rule](../docs/development/effect-native-development.md#change-a-provider-generator) before adding a source or traversal.

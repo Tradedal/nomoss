@@ -1,21 +1,16 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
-
-interface DeltaSyncConfig {
-  readonly BaseTableTTL: string;
-  readonly DeltaSyncTableTTL: string;
-  readonly DeltaSyncTableName: string;
-}
 
 const DeltaSyncConfig = Schema.Struct({
   BaseTableTTL: Schema.String.annotate({
@@ -30,20 +25,6 @@ const DeltaSyncConfig = Schema.Struct({
     description: "The Delta Sync table name.",
   }),
 }).annotate({ identifier: "DeltaSyncConfig" });
-
-interface DynamoDBConfig {
-  readonly TableName:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "dynamodb";
-        readonly resource: "table";
-      }>
-    | string;
-  readonly DeltaSyncConfig?: DeltaSyncConfig;
-  readonly UseCallerCredentials?: boolean;
-  readonly AwsRegion: string;
-  readonly Versioned?: boolean;
-}
 
 const DynamoDBConfig = Schema.Struct({
   TableName: Schema.Union([
@@ -83,25 +64,10 @@ const DynamoDBConfig = Schema.Struct({
   ),
 }).annotate({ identifier: "DynamoDBConfig" });
 
-interface ElasticsearchConfig {
-  readonly AwsRegion: string;
-  readonly Endpoint: string;
-}
-
 const ElasticsearchConfig = Schema.Struct({
   AwsRegion: Schema.String.annotate({ description: "The AWS Region." }),
   Endpoint: Schema.String.annotate({ description: "The endpoint." }),
 }).annotate({ identifier: "ElasticsearchConfig" });
-
-interface EventBridgeConfig {
-  readonly EventBusArn:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "events";
-        readonly resource: "eventbus";
-      }>
-    | string;
-}
 
 const EventBridgeConfig = Schema.Struct({
   EventBusArn: Schema.Union([
@@ -127,11 +93,6 @@ const EventBridgeConfig = Schema.Struct({
   ]),
 }).annotate({ identifier: "EventBridgeConfig" });
 
-interface AwsIamConfig {
-  readonly SigningRegion?: string;
-  readonly SigningServiceName?: string;
-}
-
 const AwsIamConfig = Schema.Struct({
   SigningRegion: Schema.optionalKey(
     Schema.String.annotate({
@@ -147,28 +108,12 @@ const AwsIamConfig = Schema.Struct({
   ),
 }).annotate({ identifier: "AwsIamConfig" });
 
-interface AuthorizationConfig {
-  readonly AuthorizationType: string;
-  readonly AwsIamConfig?: AwsIamConfig;
-}
-
 const AuthorizationConfig = Schema.Struct({
   AuthorizationType: Schema.String.annotate({
     description: "The authorization type that the HTTP endpoint requires.",
   }),
   AwsIamConfig: Schema.optionalKey(AwsIamConfig),
 }).annotate({ identifier: "AuthorizationConfig" });
-
-interface HttpConfig {
-  readonly Endpoint:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "s3";
-        readonly resource: "bucket";
-      }>
-    | string;
-  readonly AuthorizationConfig?: AuthorizationConfig;
-}
 
 const HttpConfig = Schema.Struct({
   Endpoint: Schema.Union([
@@ -194,21 +139,6 @@ const HttpConfig = Schema.Struct({
   ]),
   AuthorizationConfig: Schema.optionalKey(AuthorizationConfig),
 }).annotate({ identifier: "HttpConfig" });
-
-interface LambdaConfig {
-  readonly LambdaFunctionArn:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "lambda";
-        readonly resource: "function";
-      }>
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "lambda";
-        readonly resource: "alias";
-      }>
-    | string;
-}
 
 const LambdaConfig = Schema.Struct({
   LambdaFunctionArn: Schema.Union([
@@ -250,35 +180,10 @@ const LambdaConfig = Schema.Struct({
   ]),
 }).annotate({ identifier: "LambdaConfig" });
 
-interface OpenSearchServiceConfig {
-  readonly AwsRegion: string;
-  readonly Endpoint: string;
-}
-
 const OpenSearchServiceConfig = Schema.Struct({
   AwsRegion: Schema.String.annotate({ description: "The AWS Region." }),
   Endpoint: Schema.String.annotate({ description: "The endpoint." }),
 }).annotate({ identifier: "OpenSearchServiceConfig" });
-
-interface RdsHttpEndpointConfig {
-  readonly DatabaseName?: string;
-  readonly AwsRegion: string;
-  readonly DbClusterIdentifier:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "rds";
-        readonly resource: "dbcluster";
-      }>
-    | string;
-  readonly AwsSecretStoreArn:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "secretsmanager";
-        readonly resource: "secret";
-      }>
-    | string;
-  readonly Schema?: string;
-}
 
 const RdsHttpEndpointConfig = Schema.Struct({
   DatabaseName: Schema.optionalKey(
@@ -339,11 +244,6 @@ const RdsHttpEndpointConfig = Schema.Struct({
   ),
 }).annotate({ identifier: "RdsHttpEndpointConfig" });
 
-interface RelationalDatabaseConfig {
-  readonly RdsHttpEndpointConfig?: RdsHttpEndpointConfig;
-  readonly RelationalDatabaseSourceType: string;
-}
-
 const RelationalDatabaseConfig = Schema.Struct({
   RdsHttpEndpointConfig: Schema.optionalKey(RdsHttpEndpointConfig),
   RelationalDatabaseSourceType: Schema.String.annotate({
@@ -351,20 +251,10 @@ const RelationalDatabaseConfig = Schema.Struct({
   }),
 }).annotate({ identifier: "RelationalDatabaseConfig" });
 
-type ResourceInputAlternatives = "DISABLED" | "ENABLED";
-
 const ResourceInputAlternatives = Schema.Literals([
   "DISABLED",
   "ENABLED",
 ]).annotate({ description: "" });
-
-interface DynamoDBConfig_1 {
-  readonly TableName: string;
-  readonly DeltaSyncConfig?: DeltaSyncConfig;
-  readonly UseCallerCredentials?: boolean;
-  readonly AwsRegion: string;
-  readonly Versioned?: boolean;
-}
 
 const DynamoDBConfig_1 = Schema.Struct({
   TableName: Schema.String.annotate({ description: "The table name." }),
@@ -384,43 +274,22 @@ const DynamoDBConfig_1 = Schema.Struct({
   ),
 }).annotate({ identifier: "DynamoDBConfig_1" });
 
-interface EventBridgeConfig_1 {
-  readonly EventBusArn: string;
-}
-
 const EventBridgeConfig_1 = Schema.Struct({
   EventBusArn: Schema.String.annotate({
     description: "ARN for the EventBridge bus.",
   }),
 }).annotate({ identifier: "EventBridgeConfig_1" });
 
-interface HttpConfig_1 {
-  readonly Endpoint: string;
-  readonly AuthorizationConfig?: AuthorizationConfig;
-}
-
 const HttpConfig_1 = Schema.Struct({
   Endpoint: Schema.String.annotate({ description: "The endpoint." }),
   AuthorizationConfig: Schema.optionalKey(AuthorizationConfig),
 }).annotate({ identifier: "HttpConfig_1" });
-
-interface LambdaConfig_1 {
-  readonly LambdaFunctionArn: string;
-}
 
 const LambdaConfig_1 = Schema.Struct({
   LambdaFunctionArn: Schema.String.annotate({
     description: "The ARN for the Lambda function.",
   }),
 }).annotate({ identifier: "LambdaConfig_1" });
-
-interface RdsHttpEndpointConfig_1 {
-  readonly DatabaseName?: string;
-  readonly AwsRegion: string;
-  readonly DbClusterIdentifier: string;
-  readonly AwsSecretStoreArn: string;
-  readonly Schema?: string;
-}
 
 const RdsHttpEndpointConfig_1 = Schema.Struct({
   DatabaseName: Schema.optionalKey(
@@ -441,11 +310,6 @@ const RdsHttpEndpointConfig_1 = Schema.Struct({
   ),
 }).annotate({ identifier: "RdsHttpEndpointConfig_1" });
 
-interface RelationalDatabaseConfig_1 {
-  readonly RdsHttpEndpointConfig?: RdsHttpEndpointConfig_1;
-  readonly RelationalDatabaseSourceType: string;
-}
-
 const RelationalDatabaseConfig_1 = Schema.Struct({
   RdsHttpEndpointConfig: Schema.optionalKey(RdsHttpEndpointConfig_1),
   RelationalDatabaseSourceType: Schema.String.annotate({
@@ -453,38 +317,7 @@ const RelationalDatabaseConfig_1 = Schema.Struct({
   }),
 }).annotate({ identifier: "RelationalDatabaseConfig_1" });
 
-export interface AWSDataSourceProps {
-  readonly ApiId:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "appsync";
-        readonly resource: "graphqlapi";
-      }>
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "appsync";
-        readonly resource: "api";
-      }>
-    | string;
-  readonly Description?: string;
-  readonly DynamoDBConfig?: DynamoDBConfig;
-  readonly ElasticsearchConfig?: ElasticsearchConfig;
-  readonly EventBridgeConfig?: EventBridgeConfig;
-  readonly HttpConfig?: HttpConfig;
-  readonly LambdaConfig?: LambdaConfig;
-  readonly Name: string;
-  readonly OpenSearchServiceConfig?: OpenSearchServiceConfig;
-  readonly RelationalDatabaseConfig?: RelationalDatabaseConfig;
-  readonly ServiceRoleArn?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "iam";
-        readonly resource: "role";
-      }>
-    | string;
-  readonly Type: string;
-  readonly MetricsConfig?: ResourceInputAlternatives;
-}
+export type AWSDataSourceProps = typeof AWSDataSourcePropsSchema.Type;
 
 export const AWSDataSourceResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
@@ -591,9 +424,7 @@ export const AWSDataSourcePropsSchema = annotateResourceSchema(
   AWSDataSourceResourceSchema,
 );
 
-export interface AWSDataSourceOutputs {
-  readonly DataSourceArn?: string;
-}
+export type AWSDataSourceOutputs = typeof AWSDataSourceOutputsSchema.Type;
 
 export const AWSDataSourceOutputsSchema = Schema.Struct({
   DataSourceArn: Schema.optionalKey(
@@ -604,21 +435,7 @@ export const AWSDataSourceOutputsSchema = Schema.Struct({
   ),
 });
 
-export interface AWSDataSourceRequest {
-  readonly ApiId: string;
-  readonly Description?: string;
-  readonly DynamoDBConfig?: DynamoDBConfig_1;
-  readonly ElasticsearchConfig?: ElasticsearchConfig;
-  readonly EventBridgeConfig?: EventBridgeConfig_1;
-  readonly HttpConfig?: HttpConfig_1;
-  readonly LambdaConfig?: LambdaConfig_1;
-  readonly Name: string;
-  readonly OpenSearchServiceConfig?: OpenSearchServiceConfig;
-  readonly RelationalDatabaseConfig?: RelationalDatabaseConfig_1;
-  readonly ServiceRoleArn?: string;
-  readonly Type: string;
-  readonly MetricsConfig?: ResourceInputAlternatives;
-}
+export type AWSDataSourceRequest = typeof AWSDataSourceRequestSchema.Type;
 
 export const AWSDataSourceRequestSchema = Schema.Struct({
   ApiId: Schema.String.annotate({
@@ -651,13 +468,6 @@ export const AWSDataSourceRequestSchema = Schema.Struct({
   MetricsConfig: Schema.optionalKey(ResourceInputAlternatives),
 });
 
-/**
- * The AWSDataSourceRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSDataSourceRelationshipIssues = [];
-
 export const AWSDataSourceResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("appsync"),
@@ -665,8 +475,8 @@ export const AWSDataSourceResourceTypeSchema = Schema.Struct({
 });
 
 /**
- * The AWSDataSourceResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSDataSourceResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSDataSourceResource<
   Props = AWSDataSourceProps,
@@ -689,10 +499,9 @@ export class AWSDataSourceResource<
       },
     });
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The DataSourceArn getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get DataSourceArn(): Required<AWSDataSourceOutputs>["DataSourceArn"] {
     const value: Required<AWSDataSourceOutputs>["DataSourceArn"] =
@@ -704,12 +513,27 @@ export class AWSDataSourceResource<
       );
     return value;
   }
+  /**
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   */
+  output<Name extends keyof typeof AWSDataSourceOutputsSchema.fields>(
+    name: Name,
+  ) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSDataSourceOutputsSchema.fields[name]),
+    );
+  }
 }
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSDataSourceDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSDataSourceDeclaration<Props>(
   key: ResourceKey,
@@ -718,40 +542,29 @@ export function createAWSDataSourceDeclaration<Props>(
 ): AWSDataSourceResource<Props> {
   const resource: AWSDataSourceResource<Props> =
     new AWSDataSourceResource<Props>(key, props, binding);
-
   return resource;
 }
 
-/**
- * The AWSDataSource resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
 export const AWSDataSource = Effect.fn("AWSDataSource")(function* (input: {
   logicalId: string;
   props: AWSDataSourceProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-
   const key: ResourceKey = { logicalId: input.logicalId };
-
   const declaration = yield* graph.resource(key);
-
   const props = yield* Schema.decodeEffect(AWSDataSourcePropsSchema)(
     input.props,
   );
-
   yield* declaration.registerEntity(AWSDataSourceResourceTypeSchema, {
     propsSchema: AWSDataSourcePropsSchema,
     requestSchema: AWSDataSourceRequestSchema,
     outputsSchema: AWSDataSourceOutputsSchema,
     props,
   });
-
   const resource: AWSDataSourceResource = createAWSDataSourceDeclaration(
     key,
     props,
     declaration.outputs,
   );
-
   return resource;
 });

@@ -1,67 +1,36 @@
-import {
-  Array as Arr,
-  Effect,
-  Match,
-  Option,
-  Record,
-  Schema,
-  SchemaAST,
-  SchemaGetter,
-  SchemaIssue,
-  SchemaParser,
-  SchemaTransformation,
-  String as Str,
-  Struct,
-} from "effect";
-import { HttpApiSchema } from "effect/http-api";
+import * as Arr from "effect/Array";
+import * as Effect from "effect/Effect";
+import * as HttpApiSchema from "effect/http-api/HttpApiSchema";
+import * as Match from "effect/Match";
+import * as Option from "effect/Option";
+import * as Record from "effect/Record";
+import * as Schema from "effect/Schema";
+import * as SchemaAST from "effect/SchemaAST";
+import * as SchemaGetter from "effect/SchemaGetter";
+import * as SchemaParser from "effect/SchemaParser";
+import * as SchemaTransformation from "effect/SchemaTransformation";
+import * as Str from "effect/String";
+import * as Struct from "effect/Struct";
 import XMLBuilder from "fast-xml-builder";
-import { XMLParser } from "fast-xml-parser";
 import { AwsEventPayloadText } from "./awsHttpContract.js";
+import {
+  AwsXmlDocument,
+  awsXmlElement,
+  xmlLocalName,
+} from "./awsXmlDocument.js";
 
 export { AwsEventPayloadText } from "./awsHttpContract.js";
-
-// A list element with only an xmlns or xmlns:xsi declaration still has no
-// members. A modeled attribute such as xsi:type remains available to its schema.
-// See refs/smithy/docs/source-2.0/spec/protocol-traits.rst (xmlNamespace).
-// See node_modules/fast-xml-parser/src/fxp.d.ts (ignoreAttributes).
-const xmlNamespaceDeclaration = /^xmlns(?::|$)/;
-
-const xmlLocalName = (name: string) => name.substring(name.indexOf(":") + 1);
-
-const xmlParser = new XMLParser({
-  attributeNamePrefix: "@_",
-  ignoreAttributes: [xmlNamespaceDeclaration],
-  parseTagValue: false,
-  transformTagName: xmlLocalName,
-  trimValues: false,
-});
-
-/**
- * Query and REST XML codecs need the original text to distinguish a string
- * such as "001" from an integer. Malformed XML fails before either protocol
- * selects elements from the response. Element lookups use local names so
- * a prefixed Query envelope uses the same codec. Qualified attributes keep
- * their names so the S3 ACL decoder can read `xsi:type`.
- *
- * @see ../../../../refs/smithy/docs/source-2.0/aws/protocols/aws-xml-serialization.rst.template (XML shape serialization)
- * @see ../../../../node_modules/fast-xml-parser/src/fxp.d.ts (XMLParser.parse, ignoreAttributes and transformTagName)
- */
-export const AwsXmlDocument = Schema.String.pipe(
-  Schema.decodeTo(Schema.Unknown, {
-    decode: SchemaGetter.transformEffect((text, options) =>
-      Effect.try({
-        try: (): unknown => xmlParser.parse(text, true),
-        catch: () =>
-          new SchemaIssue.InvalidValue(
-            { message: "Invalid AWS XML response" },
-            text,
-            options,
-          ),
-      }),
-    ),
-    encode: SchemaGetter.forbiddenEncoding,
-  }),
-);
+export {
+  awsQueryClient,
+  awsQueryOperation,
+  awsQueryOperationClient,
+} from "./awsQueryCodec.js";
+export {
+  AwsXmlDocument,
+  awsXmlElement,
+  readRestXmlErrorDocument,
+  readWrappedRestXmlErrorDocument,
+} from "./awsXmlDocument.js";
 
 // Whitespace inside a container with no child elements does not supply a
 // member value. Scalar codecs keep the text returned by the XML parser.
@@ -99,31 +68,6 @@ const collectionRows = <S extends Schema.Constraint>(item: S, query: boolean) =>
       Schema.Union([Schema.Array(item), Schema.ArrayEnsure(item)]),
     ),
     Match.orElse(() => Schema.ArrayEnsure(item)),
-  );
-
-/**
- * The awsXmlElement factory requires the modeled XML element and returns its
- * content. The element can have a wire name that differs from the schema name.
- *
- * @see ../../../../refs/smithy/docs/source-2.0/spec/protocol-traits.rst (xmlName)
- * @see ../../../../refs/effect/packages/effect/src/Schema.ts (Record and decodeTo)
- */
-export const awsXmlElement = <
-  const Name extends string,
-  L extends Schema.Constraint,
-  E,
-  RD,
-  RE,
->(
-  name: Name,
-  field: Schema.ConstraintCodec<NoInfer<L["Encoded"]>, E, RD, RE>,
-  logical: L,
-) =>
-  Schema.Record(Schema.Literal(name), field).pipe(
-    Schema.decodeTo(logical, {
-      decode: SchemaGetter.transform((node) => node[name]),
-      encode: SchemaGetter.transform((value) => Record.singleton(name, value)),
-    }),
   );
 
 /**
@@ -263,7 +207,10 @@ export const awsXmlMap = <Value extends Schema.Constraint>(
   return xmlEncoded(map, () => wire);
 };
 
-const xmlWriter = new XMLBuilder({
+// Builder only configures a writer. Read-only applications can omit it when
+// none of their operations send an XML request body.
+// See node_modules/fast-xml-builder/src/fxb.js (Builder).
+const xmlWriter = /* @__PURE__ */ new XMLBuilder({
   ignoreAttributes: false,
   attributeNamePrefix: "@_",
 });
@@ -460,10 +407,10 @@ export const awsRestXmlStructuredEvent = <S extends Schema.Decoder<unknown>>(
   );
 
 /**
- * The awsRestXmlOutput codec factory lets HttpApiClient select an XML
- * response by media type and then validate it with the modeled output.
+ * The XML response arrives as text. After parsing the document, the codec
+ * validates its members against the operation's modeled output.
  *
- * @see Effect HttpApiSchema.asText.
+ * @see ../../../../refs/effect/packages/effect/src/http-api/HttpApiSchema.ts (asText)
  */
 export const awsRestXmlOutput = <S extends Schema.Decoder<unknown>>(
   output: S,

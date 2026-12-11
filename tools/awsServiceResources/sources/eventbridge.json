@@ -7,6 +7,17 @@
     "serviceId": "com.amazonaws.eventbridge#AWSEvents",
     "corrections": [
       {
+        "id": "eventbridge-list-rule-targets-allows-empty-response",
+        "reason": "ListTargetsByRule returns an empty Targets array for a rule with no targets. Override the length on the response member so PutTargets still requires an entry.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.eventbridge#ListTargetsByRuleResponse", "members", "Targets", "traits"],
+        "expected": { "smithy.api#documentation": "<p>The targets assigned to the rule.</p>" },
+        "value": {
+          "smithy.api#documentation": "<p>The targets assigned to the rule.</p>",
+          "smithy.api#length": { "min": 0, "max": 100 }
+        }
+      },
+      {
         "id": "eventbridge-api-destination-arn-unicode-pattern",
         "reason": "The ARN permits a literal hyphen in its alternatives. ECMAScript Unicode mode rejects the escape outside a character class.",
         "op": "replace",

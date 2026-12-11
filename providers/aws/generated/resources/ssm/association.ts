@@ -1,49 +1,82 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// biome-ignore-all lint/complexity/useRegexLiterals: Registry patterns can contain control characters that Biome rejects in regex literals.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
-type ResourceInputItems = globalThis.ReadonlyArray<string>;
+const resourcePattern_1 = Schema.isPattern(
+  new globalThis.RegExp(".{1,255}", "u"),
+);
+
+const resourcePattern_2 = Schema.isPattern(
+  new globalThis.RegExp(
+    "^[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]{1,128}$|resource-groups:Name",
+    "u",
+  ),
+);
+
+const resourcePattern_3 = Schema.isPattern(
+  new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$", "u"),
+);
+
+const resourcePattern_4 = Schema.isPattern(
+  new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{3,128}$", "u"),
+);
+
+const resourcePattern_5 = Schema.isPattern(
+  new globalThis.RegExp("^([1-9][0-9]{0,6}|[0]|[1-9][0-9]%|[0-9]%|100%)$", "u"),
+);
+
+const resourcePattern_6 = Schema.isPattern(
+  new globalThis.RegExp("(^i-(\\w{8}|\\w{17})$)|(^mi-\\w{17}$)", "u"),
+);
+
+const resourcePattern_7 = Schema.isPattern(
+  new globalThis.RegExp("arn:aws(-[^:]+)?:iam::[0-9]{12}:role\\/.+", "u"),
+);
+
+const resourcePattern_8 = Schema.isPattern(
+  new globalThis.RegExp("^([1-9][0-9]{0,6}|[1-9][0-9]%|[1-9]%|100%)$", "u"),
+);
+
+const resourcePattern_9 = Schema.isPattern(
+  new globalThis.RegExp("^[a-zA-Z0-9_\\-.:/]{3,200}$", "u"),
+);
+
+const resourcePattern_10 = Schema.isPattern(
+  new globalThis.RegExp("([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)", "u"),
+);
+
+const resourcePattern_11 = Schema.isPattern(
+  new globalThis.RegExp(
+    "[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}",
+    "u",
+  ),
+);
 
 const ResourceInputItems = Schema.Array(Schema.String).annotate({
   examples: [["calendar1", "calendar2"], ["calendar3"]],
 });
 
-type ParameterValues = globalThis.ReadonlyArray<string>;
-
 const ParameterValues = Schema.Array(Schema.String).annotate({
   identifier: "ParameterValues",
 });
 
-interface ResourceInputProperties {
-  readonly [x: string]: ParameterValues;
-}
-
 const ResourceInputProperties = Schema.Record(
-  Schema.String.check(
-    Schema.isPattern(new globalThis.RegExp(".{1,255}", "u")).annotate({
-      expected: "a string matching the RegExp .{1,255}",
-    }),
-  ),
+  Schema.String.check(resourcePattern_1),
   ParameterValues,
 ).annotate({
   description: "Parameter values that the SSM document uses at runtime.",
 });
-
-type ResourceInputAlternatives =
-  | "CRITICAL"
-  | "HIGH"
-  | "MEDIUM"
-  | "LOW"
-  | "UNSPECIFIED";
 
 const ResourceInputAlternatives = Schema.Literals([
   "CRITICAL",
@@ -52,18 +85,6 @@ const ResourceInputAlternatives = Schema.Literals([
   "LOW",
   "UNSPECIFIED",
 ]);
-
-interface Target {
-  readonly Values: globalThis.ReadonlyArray<
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "autoscaling";
-        readonly resource: "autoscalinggroup";
-      }>
-    | string
-  >;
-  readonly Key: string;
-}
 
 const Target = Schema.Struct({
   Values: Schema.Array(
@@ -88,35 +109,11 @@ const Target = Schema.Struct({
       ]),
       Schema.String,
     ]),
-  )
-    .check(
-      Schema.isMinLength(0).annotate({
-        expected: "a value with a length of at least 0",
-      }),
-    )
-    .check(
-      Schema.isMaxLength(50).annotate({
-        expected: "a value with a length of at most 50",
-      }),
-    ),
-  Key: Schema.String.check(
-    Schema.isPattern(
-      new globalThis.RegExp(
-        "^[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]{1,128}$|resource-groups:Name",
-        "u",
-      ),
-    ).annotate({
-      expected:
-        "a string matching the RegExp ^[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]{1,128}$|resource-groups:Name",
-    }),
-  ),
+  ).check(Schema.isMinLength(0), Schema.isMaxLength(50)),
+  Key: Schema.String.check(resourcePattern_2),
 }).annotate({ identifier: "Target" });
 
-type ResourceInputAlternatives_1 = "AUTO" | "MANUAL";
-
 const ResourceInputAlternatives_1 = Schema.Literals(["AUTO", "MANUAL"]);
-
-type S3KeyPrefix = string;
 
 const S3KeyPrefix = Schema.String.check(
   Schema.isMaxCodePoints(1024).annotate({
@@ -125,43 +122,21 @@ const S3KeyPrefix = Schema.String.check(
   }),
 );
 
-type S3Region = string;
-
 const S3Region = Schema.String.check(
-  Schema.isMinCodePoints(3).annotate({
-    expected: "a string with at least 3 code points",
-  }),
-).check(
+  Schema.isMinCodePoints(3),
   Schema.isMaxCodePoints(20).annotate({
     expected: "a string with at most 20 code points",
     identifier: "S3Region",
   }),
 );
 
-type S3BucketName = string;
-
 const S3BucketName = Schema.String.check(
-  Schema.isMinCodePoints(3).annotate({
-    expected: "a string with at least 3 code points",
-  }),
-).check(
+  Schema.isMinCodePoints(3),
   Schema.isMaxCodePoints(63).annotate({
     expected: "a string with at most 63 code points",
     identifier: "S3BucketName",
   }),
 );
-
-interface S3OutputLocation {
-  readonly OutputS3KeyPrefix?: S3KeyPrefix;
-  readonly OutputS3Region?: S3Region;
-  readonly OutputS3BucketName?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "s3";
-        readonly resource: "bucket";
-      }>
-    | S3BucketName;
-}
 
 const S3OutputLocation = Schema.Struct({
   OutputS3KeyPrefix: Schema.optionalKey(S3KeyPrefix),
@@ -191,113 +166,36 @@ const S3OutputLocation = Schema.Struct({
   ),
 }).annotate({ identifier: "S3OutputLocation" });
 
-interface InstanceAssociationOutputLocation {
-  readonly S3Location?: S3OutputLocation;
-}
-
 const InstanceAssociationOutputLocation = Schema.Struct({
   S3Location: Schema.optionalKey(S3OutputLocation),
 }).annotate({ identifier: "InstanceAssociationOutputLocation" });
 
-interface Tag {
-  readonly Value: string;
-  readonly Key: string;
-}
-
 const Tag = Schema.Struct({
-  Value: Schema.String.annotate({ description: "The value of the tag." })
-    .check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    )
-    .check(
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$",
-      }),
-    ),
-  Key: Schema.String.annotate({ description: "The name of the tag." })
-    .check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-    .check(
-      Schema.isMaxCodePoints(128).annotate({
-        expected: "a string with at most 128 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$",
-      }),
-    ),
+  Value: Schema.String.annotate({ description: "The value of the tag." }).check(
+    Schema.isMaxCodePoints(256),
+    resourcePattern_3,
+  ),
+  Key: Schema.String.annotate({ description: "The name of the tag." }).check(
+    Schema.isMinLength(1),
+    Schema.isMaxCodePoints(128),
+    resourcePattern_3,
+  ),
 }).annotate({
   description: "Metadata that you assign to your AWS resources.",
   identifier: "Tag",
 });
 
-type ResourceInputItems_1 = globalThis.ReadonlyArray<Tag>;
-
 const ResourceInputItems_1 = Schema.Array(Tag)
   .annotate({ description: "A key-value pair to associate with a resource." })
-  .check(
-    Schema.isMinLength(0).annotate({
-      expected: "a value with a length of at least 0",
-    }),
-  )
-  .check(
-    Schema.isMaxLength(1000).annotate({
-      expected: "a value with a length of at most 1000",
-    }),
-  );
-
-interface Target_1 {
-  readonly Values: globalThis.ReadonlyArray<string>;
-  readonly Key: string;
-}
+  .check(Schema.isMinLength(0), Schema.isMaxLength(1000));
 
 const Target_1 = Schema.Struct({
-  Values: Schema.Array(Schema.String)
-    .check(
-      Schema.isMinLength(0).annotate({
-        expected: "a value with a length of at least 0",
-      }),
-    )
-    .check(
-      Schema.isMaxLength(50).annotate({
-        expected: "a value with a length of at most 50",
-      }),
-    ),
-  Key: Schema.String.check(
-    Schema.isPattern(
-      new globalThis.RegExp(
-        "^[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]{1,128}$|resource-groups:Name",
-        "u",
-      ),
-    ).annotate({
-      expected:
-        "a string matching the RegExp ^[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]{1,128}$|resource-groups:Name",
-    }),
+  Values: Schema.Array(Schema.String).check(
+    Schema.isMinLength(0),
+    Schema.isMaxLength(50),
   ),
+  Key: Schema.String.check(resourcePattern_2),
 }).annotate({ identifier: "Target_1" });
-
-interface S3OutputLocation_1 {
-  readonly OutputS3KeyPrefix?: S3KeyPrefix;
-  readonly OutputS3Region?: S3Region;
-  readonly OutputS3BucketName?: S3BucketName;
-}
 
 const S3OutputLocation_1 = Schema.Struct({
   OutputS3KeyPrefix: Schema.optionalKey(S3KeyPrefix),
@@ -305,41 +203,11 @@ const S3OutputLocation_1 = Schema.Struct({
   OutputS3BucketName: Schema.optionalKey(S3BucketName),
 }).annotate({ identifier: "S3OutputLocation_1" });
 
-interface InstanceAssociationOutputLocation_1 {
-  readonly S3Location?: S3OutputLocation_1;
-}
-
 const InstanceAssociationOutputLocation_1 = Schema.Struct({
   S3Location: Schema.optionalKey(S3OutputLocation_1),
 }).annotate({ identifier: "InstanceAssociationOutputLocation_1" });
 
-export interface AWSAssociationProps {
-  readonly AssociationName?: string;
-  readonly CalendarNames?: ResourceInputItems;
-  readonly ScheduleExpression?: string;
-  readonly MaxErrors?: string;
-  readonly Parameters?: ResourceInputProperties;
-  readonly InstanceId?: string;
-  readonly AssociationDispatchAssumeRole?: string;
-  readonly WaitForSuccessTimeoutSeconds?: number;
-  readonly MaxConcurrency?: string;
-  readonly ComplianceSeverity?: ResourceInputAlternatives;
-  readonly Targets?: globalThis.ReadonlyArray<Target>;
-  readonly SyncCompliance?: ResourceInputAlternatives_1;
-  readonly OutputLocation?: InstanceAssociationOutputLocation;
-  readonly ScheduleOffset?: number;
-  readonly Name:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "ssm";
-        readonly resource: "document";
-      }>
-    | string;
-  readonly ApplyOnlyAtCronInterval?: boolean;
-  readonly DocumentVersion?: string;
-  readonly AutomationTargetParameterName?: string;
-  readonly Tags?: ResourceInputItems_1;
-}
+export type AWSAssociationProps = typeof AWSAssociationPropsSchema.Type;
 
 export const AWSAssociationResourceSchema = ResourceSchemaAnnotationSchema.make(
   {
@@ -357,13 +225,7 @@ export const AWSAssociationPropsSchema = annotateResourceSchema(
     AssociationName: Schema.optionalKey(
       Schema.String.annotate({
         description: "The name of the association.",
-      }).check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{3,128}$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{3,128}$",
-        }),
-      ),
+      }).check(resourcePattern_4),
     ),
     CalendarNames: Schema.optionalKey(ResourceInputItems),
     ScheduleExpression: Schema.optionalKey(
@@ -376,29 +238,11 @@ export const AWSAssociationPropsSchema = annotateResourceSchema(
           "rate(30 minutes)",
           "rate(7 days)",
         ],
-      })
-        .check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-        )
-        .check(
-          Schema.isMaxCodePoints(256).annotate({
-            expected: "a string with at most 256 code points",
-          }),
-        ),
+      }).check(Schema.isMinLength(1), Schema.isMaxCodePoints(256)),
     ),
     MaxErrors: Schema.optionalKey(
       Schema.String.annotate({ examples: ["1%", "10%", "50%", "1"] }).check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^([1-9][0-9]{0,6}|[0]|[1-9][0-9]%|[0-9]%|100%)$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([1-9][0-9]{0,6}|[0]|[1-9][0-9]%|[0-9]%|100%)$",
-        }),
+        resourcePattern_5,
       ),
     ),
     Parameters: Schema.optionalKey(ResourceInputProperties),
@@ -407,14 +251,7 @@ export const AWSAssociationPropsSchema = annotateResourceSchema(
         description:
           "The ID of the instance that the SSM document is associated with.",
         examples: ["i-0e60836d21cf313c4", "mi-0532c22e49636ee13"],
-      }).check(
-        Schema.isPattern(
-          new globalThis.RegExp("(^i-(\\w{8}|\\w{17})$)|(^mi-\\w{17}$)", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp (^i-(\\w{8}|\\w{17})$)|(^mi-\\w{17}$)",
-        }),
-      ),
+      }).check(resourcePattern_6),
     ),
     AssociationDispatchAssumeRole: Schema.optionalKey(
       Schema.String.annotate({
@@ -423,51 +260,21 @@ export const AWSAssociationPropsSchema = annotateResourceSchema(
         examples: [
           "arn:aws:iam::123456789012:role/myAssociationDispatchAssumeRole",
         ],
-      })
-        .check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-        )
-        .check(
-          Schema.isMaxCodePoints(512).annotate({
-            expected: "a string with at most 512 code points",
-          }),
-        )
-        .check(
-          Schema.isPattern(
-            new globalThis.RegExp(
-              "arn:aws(-[^:]+)?:iam::[0-9]{12}:role\\/.+",
-              "u",
-            ),
-          ).annotate({
-            expected:
-              "a string matching the RegExp arn:aws(-[^:]+)?:iam::[0-9]{12}:role\\/.+",
-          }),
-        ),
+      }).check(
+        Schema.isMinLength(1),
+        Schema.isMaxCodePoints(512),
+        resourcePattern_7,
+      ),
     ),
     WaitForSuccessTimeoutSeconds: Schema.optionalKey(
       Schema.Int.check(
-        Schema.isGreaterThanOrEqualTo(15).annotate({
-          expected: "a value greater than or equal to 15",
-        }),
-      ).check(
-        Schema.isLessThanOrEqualTo(172800).annotate({
-          expected: "a value less than or equal to 172800",
-        }),
+        Schema.isGreaterThanOrEqualTo(15),
+        Schema.isLessThanOrEqualTo(172800),
       ),
     ),
     MaxConcurrency: Schema.optionalKey(
       Schema.String.annotate({ examples: ["1%", "10%", "50%", "1"] }).check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^([1-9][0-9]{0,6}|[1-9][0-9]%|[1-9]%|100%)$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([1-9][0-9]{0,6}|[1-9][0-9]%|[1-9]%|100%)$",
-        }),
+        resourcePattern_8,
       ),
     ),
     ComplianceSeverity: Schema.optionalKey(ResourceInputAlternatives),
@@ -476,28 +283,14 @@ export const AWSAssociationPropsSchema = annotateResourceSchema(
         .annotate({
           description: "The targets that the SSM document sends commands to.",
         })
-        .check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-        )
-        .check(
-          Schema.isMaxLength(5).annotate({
-            expected: "a value with a length of at most 5",
-          }),
-        ),
+        .check(Schema.isMinLength(0), Schema.isMaxLength(5)),
     ),
     SyncCompliance: Schema.optionalKey(ResourceInputAlternatives_1),
     OutputLocation: Schema.optionalKey(InstanceAssociationOutputLocation),
     ScheduleOffset: Schema.optionalKey(
       Schema.Int.check(
-        Schema.isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
-        }),
-      ).check(
-        Schema.isLessThanOrEqualTo(6).annotate({
-          expected: "a value less than or equal to 6",
-        }),
+        Schema.isGreaterThanOrEqualTo(1),
+        Schema.isLessThanOrEqualTo(6),
       ),
     ),
     Name: Schema.Union([
@@ -522,47 +315,24 @@ export const AWSAssociationPropsSchema = annotateResourceSchema(
       Schema.String.annotate({
         description: "The name of the SSM document.",
         examples: ["AWS-GatherSoftwareInventory", "MyCustomSSMDocument"],
-      }).check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[a-zA-Z0-9_\\-.:/]{3,200}$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.:/]{3,200}$",
-        }),
-      ),
+      }).check(resourcePattern_9),
     ]),
     ApplyOnlyAtCronInterval: Schema.optionalKey(Schema.Boolean),
     DocumentVersion: Schema.optionalKey(
       Schema.String.annotate({
         description:
           "The version of the SSM document to associate with the target.",
-      }).check(
-        Schema.isPattern(
-          new globalThis.RegExp("([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)",
-        }),
-      ),
+      }).check(resourcePattern_10),
     ),
     AutomationTargetParameterName: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(50).annotate({
-          expected: "a string with at most 50 code points",
-        }),
-      ),
+      Schema.String.check(Schema.isMinLength(1), Schema.isMaxCodePoints(50)),
     ),
     Tags: Schema.optionalKey(ResourceInputItems_1),
   }),
   AWSAssociationResourceSchema,
 );
 
-export interface AWSAssociationOutputs {
-  readonly AssociationId?: string;
-}
+export type AWSAssociationOutputs = typeof AWSAssociationOutputsSchema.Type;
 
 export const AWSAssociationOutputsSchema = Schema.Struct({
   AssociationId: Schema.optionalKey(
@@ -572,53 +342,17 @@ export const AWSAssociationOutputsSchema = Schema.Struct({
         "88df7b09-95e8-48c4-a3cb-08c2c20d5110",
         "203dd0ec-0055-4bf0-a872-707f72ef06aa",
       ],
-    }).check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp [0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}",
-      }),
-    ),
+    }).check(resourcePattern_11),
   ),
 });
 
-export interface AWSAssociationRequest {
-  readonly AssociationName?: string;
-  readonly CalendarNames?: ResourceInputItems;
-  readonly ScheduleExpression?: string;
-  readonly MaxErrors?: string;
-  readonly Parameters?: ResourceInputProperties;
-  readonly InstanceId?: string;
-  readonly AssociationDispatchAssumeRole?: string;
-  readonly WaitForSuccessTimeoutSeconds?: number;
-  readonly MaxConcurrency?: string;
-  readonly ComplianceSeverity?: ResourceInputAlternatives;
-  readonly Targets?: globalThis.ReadonlyArray<Target_1>;
-  readonly SyncCompliance?: ResourceInputAlternatives_1;
-  readonly OutputLocation?: InstanceAssociationOutputLocation_1;
-  readonly ScheduleOffset?: number;
-  readonly Name: string;
-  readonly ApplyOnlyAtCronInterval?: boolean;
-  readonly DocumentVersion?: string;
-  readonly AutomationTargetParameterName?: string;
-  readonly Tags?: ResourceInputItems_1;
-}
+export type AWSAssociationRequest = typeof AWSAssociationRequestSchema.Type;
 
 export const AWSAssociationRequestSchema = Schema.Struct({
   AssociationName: Schema.optionalKey(
     Schema.String.annotate({
       description: "The name of the association.",
-    }).check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{3,128}$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{3,128}$",
-      }),
-    ),
+    }).check(resourcePattern_4),
   ),
   CalendarNames: Schema.optionalKey(ResourceInputItems),
   ScheduleExpression: Schema.optionalKey(
@@ -631,29 +365,11 @@ export const AWSAssociationRequestSchema = Schema.Struct({
         "rate(30 minutes)",
         "rate(7 days)",
       ],
-    })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(256).annotate({
-          expected: "a string with at most 256 code points",
-        }),
-      ),
+    }).check(Schema.isMinLength(1), Schema.isMaxCodePoints(256)),
   ),
   MaxErrors: Schema.optionalKey(
     Schema.String.annotate({ examples: ["1%", "10%", "50%", "1"] }).check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^([1-9][0-9]{0,6}|[0]|[1-9][0-9]%|[0-9]%|100%)$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^([1-9][0-9]{0,6}|[0]|[1-9][0-9]%|[0-9]%|100%)$",
-      }),
+      resourcePattern_5,
     ),
   ),
   Parameters: Schema.optionalKey(ResourceInputProperties),
@@ -662,14 +378,7 @@ export const AWSAssociationRequestSchema = Schema.Struct({
       description:
         "The ID of the instance that the SSM document is associated with.",
       examples: ["i-0e60836d21cf313c4", "mi-0532c22e49636ee13"],
-    }).check(
-      Schema.isPattern(
-        new globalThis.RegExp("(^i-(\\w{8}|\\w{17})$)|(^mi-\\w{17}$)", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp (^i-(\\w{8}|\\w{17})$)|(^mi-\\w{17}$)",
-      }),
-    ),
+    }).check(resourcePattern_6),
   ),
   AssociationDispatchAssumeRole: Schema.optionalKey(
     Schema.String.annotate({
@@ -677,51 +386,21 @@ export const AWSAssociationRequestSchema = Schema.Struct({
       examples: [
         "arn:aws:iam::123456789012:role/myAssociationDispatchAssumeRole",
       ],
-    })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(512).annotate({
-          expected: "a string with at most 512 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "arn:aws(-[^:]+)?:iam::[0-9]{12}:role\\/.+",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp arn:aws(-[^:]+)?:iam::[0-9]{12}:role\\/.+",
-        }),
-      ),
+    }).check(
+      Schema.isMinLength(1),
+      Schema.isMaxCodePoints(512),
+      resourcePattern_7,
+    ),
   ),
   WaitForSuccessTimeoutSeconds: Schema.optionalKey(
     Schema.Int.check(
-      Schema.isGreaterThanOrEqualTo(15).annotate({
-        expected: "a value greater than or equal to 15",
-      }),
-    ).check(
-      Schema.isLessThanOrEqualTo(172800).annotate({
-        expected: "a value less than or equal to 172800",
-      }),
+      Schema.isGreaterThanOrEqualTo(15),
+      Schema.isLessThanOrEqualTo(172800),
     ),
   ),
   MaxConcurrency: Schema.optionalKey(
     Schema.String.annotate({ examples: ["1%", "10%", "50%", "1"] }).check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^([1-9][0-9]{0,6}|[1-9][0-9]%|[1-9]%|100%)$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^([1-9][0-9]{0,6}|[1-9][0-9]%|[1-9]%|100%)$",
-      }),
+      resourcePattern_8,
     ),
   ),
   ComplianceSeverity: Schema.optionalKey(ResourceInputAlternatives),
@@ -730,72 +409,37 @@ export const AWSAssociationRequestSchema = Schema.Struct({
       .annotate({
         description: "The targets that the SSM document sends commands to.",
       })
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(5).annotate({
-          expected: "a value with a length of at most 5",
-        }),
-      ),
+      .check(Schema.isMinLength(0), Schema.isMaxLength(5)),
   ),
   SyncCompliance: Schema.optionalKey(ResourceInputAlternatives_1),
   OutputLocation: Schema.optionalKey(InstanceAssociationOutputLocation_1),
   ScheduleOffset: Schema.optionalKey(
     Schema.Int.check(
-      Schema.isGreaterThanOrEqualTo(1).annotate({
-        expected: "a value greater than or equal to 1",
-      }),
-    ).check(
-      Schema.isLessThanOrEqualTo(6).annotate({
-        expected: "a value less than or equal to 6",
-      }),
+      Schema.isGreaterThanOrEqualTo(1),
+      Schema.isLessThanOrEqualTo(6),
     ),
   ),
   Name: Schema.String.annotate({
     description: "The name of the SSM document.",
     examples: ["AWS-GatherSoftwareInventory", "MyCustomSSMDocument"],
-  }).check(
-    Schema.isPattern(
-      new globalThis.RegExp("^[a-zA-Z0-9_\\-.:/]{3,200}$", "u"),
-    ).annotate({
-      expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.:/]{3,200}$",
-    }),
-  ),
+  }).check(resourcePattern_9),
   ApplyOnlyAtCronInterval: Schema.optionalKey(Schema.Boolean),
   DocumentVersion: Schema.optionalKey(
     Schema.String.annotate({
       description:
         "The version of the SSM document to associate with the target.",
-    }).check(
-      Schema.isPattern(
-        new globalThis.RegExp("([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)",
-      }),
-    ),
+    }).check(resourcePattern_10),
   ),
   AutomationTargetParameterName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(50).annotate({
-        expected: "a string with at most 50 code points",
-      }),
-    ),
+    Schema.String.check(Schema.isMinLength(1), Schema.isMaxCodePoints(50)),
   ),
   Tags: Schema.optionalKey(ResourceInputItems_1),
 });
 
 /**
- * The AWSAssociationRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
+ * The AWSAssociationRelationshipIssues constant lists ambiguous output choices.
+ * Pass the raw AWS value for each listed field, or select a source
+ * output in relationshipOverrides to enable resource references.
  */
 export const AWSAssociationRelationshipIssues = [
   {
@@ -814,8 +458,8 @@ export const AWSAssociationResourceTypeSchema = Schema.Struct({
 });
 
 /**
- * The AWSAssociationResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSAssociationResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSAssociationResource<
   Props = AWSAssociationProps,
@@ -838,10 +482,9 @@ export class AWSAssociationResource<
       },
     });
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The AssociationId getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get AssociationId(): Required<AWSAssociationOutputs>["AssociationId"] {
     const value: Required<AWSAssociationOutputs>["AssociationId"] =
@@ -853,12 +496,27 @@ export class AWSAssociationResource<
       );
     return value;
   }
+  /**
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   */
+  output<Name extends keyof typeof AWSAssociationOutputsSchema.fields>(
+    name: Name,
+  ) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSAssociationOutputsSchema.fields[name]),
+    );
+  }
 }
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSAssociationDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSAssociationDeclaration<Props>(
   key: ResourceKey,
@@ -867,40 +525,29 @@ export function createAWSAssociationDeclaration<Props>(
 ): AWSAssociationResource<Props> {
   const resource: AWSAssociationResource<Props> =
     new AWSAssociationResource<Props>(key, props, binding);
-
   return resource;
 }
 
-/**
- * The AWSAssociation resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
 export const AWSAssociation = Effect.fn("AWSAssociation")(function* (input: {
   logicalId: string;
   props: AWSAssociationProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-
   const key: ResourceKey = { logicalId: input.logicalId };
-
   const declaration = yield* graph.resource(key);
-
   const props = yield* Schema.decodeEffect(AWSAssociationPropsSchema)(
     input.props,
   );
-
   yield* declaration.registerEntity(AWSAssociationResourceTypeSchema, {
     propsSchema: AWSAssociationPropsSchema,
     requestSchema: AWSAssociationRequestSchema,
     outputsSchema: AWSAssociationOutputsSchema,
     props,
   });
-
   const resource: AWSAssociationResource = createAWSAssociationDeclaration(
     key,
     props,
     declaration.outputs,
   );
-
   return resource;
 });

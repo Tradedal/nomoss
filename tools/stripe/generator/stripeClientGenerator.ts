@@ -1,13 +1,15 @@
 import {
   Array as Arr,
   Context,
+  Data,
   Effect,
   FileSystem,
   Match,
   Record,
   Schema,
+  String as Str,
 } from "effect";
-import type { SourceFile } from "ts-morph";
+import { Project, type SourceFile } from "ts-morph";
 import { OpenApiResourceBindings } from "../../codegen/openApiResourceBindings.js";
 import { OpenApiResourceSchemas } from "../../codegen/openApiResourceSchemas.js";
 import { OperationCatalogs } from "../../codegen/operationCatalogs.js";
@@ -16,12 +18,21 @@ import {
   JsonSchemaResourceSource,
   type OpenApiResourceHints,
 } from "../../codegen/resourceSchemas.js";
+import { constant, literal, print } from "../../codegen/typeScriptNodes.js";
 import { StripeOpenApiDocument, StripeOpenApiSource } from "../model.js";
-import { StripeModuleEmitter } from "./stripeModuleEmitter.js";
-import { StripeModulePublisher } from "./stripeModulePublisher.js";
-import { StripeOperationBindings } from "./stripeOperationBindings.js";
-import { StripeSchemaCompiler } from "./stripeSchemaCompiler.js";
-import { StripeSourceLoader } from "./stripeSourceLoader.js";
+import { StripeClientEmitter } from "./modules/stripeClientEmitter.js";
+import {
+  renderSchemaModules,
+  StripeModuleEmitter,
+} from "./modules/stripeModuleEmitter.js";
+import { StripeModulePublisher } from "./modules/stripeModulePublisher.js";
+import { StripeSchemaCompiler } from "./schemas/stripeSchemaCompiler.js";
+import { StripeOperationBindings } from "./source/stripeOperationBindings.js";
+import { StripeSourceLoader } from "./source/stripeSourceLoader.js";
+
+class StripeOperationMissing extends Data.TaggedError(
+  "StripeOperationMissing",
+)<{ readonly operation: string }> {}
 
 /**
  * Published clients and resource contracts need to agree on operation IDs and
@@ -43,6 +54,7 @@ export class StripeClientGenerator extends Context.Service<StripeClientGenerator
       const compiler = yield* StripeSchemaCompiler;
       const emitter = yield* StripeModuleEmitter;
       const publisher = yield* StripeModulePublisher;
+      const clientEmitter = yield* StripeClientEmitter;
 
       /**
        * Use the prepared definitions for both command previews and complete
@@ -87,24 +99,16 @@ export class StripeClientGenerator extends Context.Service<StripeClientGenerator
         const hints = yield* Match.value(operationIds.length).pipe(
           Match.when(0, () => Effect.succeed(source.resourceHints)),
           Match.orElse(() =>
-            Effect.gen(function* () {
-              const candidates = yield* resourceBindings.discoverResources(
-                sourceCatalog,
-                graph,
-                source.resourceHints,
-              );
-
-              const selected: OpenApiResourceHints = Record.filter(
-                source.resourceHints,
-                (_, name) =>
-                  Arr.some(
-                    candidates.resources,
-                    (resource) => resource.name === name,
-                  ),
-              );
-
-              return selected;
-            }),
+            resourceBindings
+              .discoverResources(sourceCatalog, graph, source.resourceHints)
+              .pipe(
+                Effect.map(
+                  ({ resources }): OpenApiResourceHints =>
+                    Record.filter(source.resourceHints, (_, name) =>
+                      Arr.some(resources, (resource) => resource.name === name),
+                    ),
+                ),
+              ),
           ),
         );
 
@@ -201,13 +205,8 @@ export class StripeClientGenerator extends Context.Service<StripeClientGenerator
             unresolved,
           } = yield* prepare(referenceDirectory, operationIds);
 
-          /**
-           * The root schemas receive their public names by position during
-           * emission. Compilation and emission must therefore receive the same
-           * order of operations and resources so each saved output receives
-           * the validator selected for its source field.
-           */
-          const code = yield* compiler.compileSchemas(
+          const schemas = yield* compiler.compileSchemas(
+            source,
             document,
             operations,
             resources,
@@ -224,7 +223,7 @@ export class StripeClientGenerator extends Context.Service<StripeClientGenerator
             source,
             catalog,
             operations,
-            code,
+            schemas,
             metadata,
             resources,
             localResources,
@@ -247,8 +246,8 @@ export class StripeClientGenerator extends Context.Service<StripeClientGenerator
        * Operation IDs use the same selection as renderModules, including its
        * full-generation behavior when the selection is empty.
        *
-       * The method leaves existing output intact if rendering or formatting
-       * fails. A filesystem failure after publication begins can leave an
+       * The method leaves existing output intact if rendering or Biome
+       * validation fails. A filesystem failure after publication begins can leave an
        * incomplete client and does not restore the previous files. Such failures
        * propagate to the caller.
        */
@@ -269,7 +268,77 @@ export class StripeClientGenerator extends Context.Service<StripeClientGenerator
         return published;
       });
 
-      return { prepare, renderModules, generate };
+      /**
+       * Write one checked client into a review directory. The request and
+       * response schemas use the same source selection as normal generation.
+       * The caller can import the resulting client with the public Stripe
+       * runtime and compare its behavior before publishing a provider module.
+       *
+       * @see ../../../refs/effect/packages/effect/src/Effect.ts (forEach)
+       */
+      const inspectOperation = Effect.fn(
+        "StripeClientGenerator.inspectOperation",
+      )(function* (
+        referenceDirectory: string,
+        operationId: string,
+        directory: string,
+      ) {
+        const { source, document, operations } =
+          yield* prepare(referenceDirectory);
+
+        const operation = yield* Arr.findFirst(
+          operations,
+          (operation) => operation.name === operationId,
+        ).pipe(
+          Effect.fromOption,
+          Effect.mapError(
+            () => new StripeOperationMissing({ operation: operationId }),
+          ),
+        );
+        const schemas = yield* compiler.inspectOperationSchemas(
+          source,
+          document,
+          operation,
+        );
+
+        const project = new Project({ useInMemoryFileSystem: true });
+        const client = project.createSourceFile("inspection.ts");
+        yield* clientEmitter.emitClientModule(
+          project,
+          "inspection",
+          [operation],
+          "@nomoss/stripe/client",
+        );
+
+        const schemaModules = renderSchemaModules(project, schemas);
+
+        const configuration = [
+          `export ${print(constant("stripeApiVersion", literal(document.info.version)))}`,
+          `export ${print(constant("stripeApiBaseUrl", literal(document.servers[0].url)))}`,
+        ].join("\n");
+
+        const config = project.createSourceFile(
+          "configuration.ts",
+          configuration,
+        );
+        const modules = yield* emitter.resolveImports(
+          [...schemaModules, config, client],
+          schemas.owners,
+        );
+        const files = yield* publisher.publishOperationInspection(
+          directory,
+          Arr.map(modules, (module) => ({
+            name: Str.substring(1)(module.getFilePath()),
+            source: module.getFullText(),
+          })),
+        );
+
+        const inspection = { files, stats: schemas.stats };
+
+        return inspection;
+      });
+
+      return { prepare, renderModules, generate, inspectOperation };
     }),
   },
 ) {}

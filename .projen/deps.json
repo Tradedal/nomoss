@@ -1,6 +1,11 @@
 {
   "dependencies": [
     {
+      "name": "@aws-cdk/cli-plugin-contract",
+      "version": "2.182.2",
+      "type": "build"
+    },
+    {
       "name": "@aws-cdk/service-spec-importers",
       "version": "0.0.145",
       "type": "build"
@@ -11,13 +16,33 @@
       "type": "build"
     },
     {
+      "name": "@aws-cdk/toolkit-lib",
+      "version": "1.46.2",
+      "type": "build"
+    },
+    {
+      "name": "@aws-sdk/client-lambda",
+      "version": "^3",
+      "type": "build"
+    },
+    {
+      "name": "@aws-sdk/client-s3",
+      "version": "^3",
+      "type": "build"
+    },
+    {
+      "name": "@aws-sdk/client-sts",
+      "version": "^3",
+      "type": "build"
+    },
+    {
       "name": "@biomejs/biome",
       "version": "2.6.9",
       "type": "build"
     },
     {
       "name": "@effect/openapi-generator",
-      "version": "4.1.7",
+      "version": "4.2.1",
       "type": "build"
     },
     {
@@ -27,7 +52,7 @@
     },
     {
       "name": "@effect/vitest",
-      "version": "4.1.7",
+      "version": "4.2.1",
       "type": "build"
     },
     {
@@ -53,6 +78,11 @@
     {
       "name": "@types/node",
       "version": "^24.0.0",
+      "type": "build"
+    },
+    {
+      "name": "aws-cdk-lib",
+      "version": "2.278.0",
       "type": "build"
     },
     {
@@ -116,12 +146,12 @@
     },
     {
       "name": "effect",
-      "version": "4.1.7",
+      "version": "4.2.1",
       "type": "peer"
     },
     {
       "name": "@effect/platform-node",
-      "version": "4.1.7",
+      "version": "4.2.1",
       "type": "runtime"
     },
     {

@@ -1,5 +1,6 @@
 import {
   Array as Arr,
+  Boolean as Bool,
   Context,
   Effect,
   Layer,
@@ -34,20 +35,19 @@ import {
 const factory = ts.factory;
 
 /**
- * Generated entities keep their declaration identity before provider creation
- * and read applied outputs from their owning stack. Providers share this
- * contract so relationships and output access use the same core services.
+ * The ResourceDeclarations service gives AWS and Stripe entities the same
+ * stack identity contract. A dependent declaration can refer to an entity by
+ * that identity before the provider assigns it an ID.
  */
 export class ResourceDeclarations extends Context.Service<ResourceDeclarations>()(
   "nomoss/tools/codegen/resourceDeclarations",
   {
     make: Effect.sync(() => {
       /**
-       * The emitResourceDeclaration service method gives generated declarations
-       * a resource identity that relationship schemas can recognize before apply.
-       * Callers supply validated props; output values retain their provider
-       * schemas for reads after execution. The output binding import must
-       * resolve from the generated module's publication directory.
+       * The emitResourceDeclaration service method adds an entity and returns
+       * its factory. The catalog must identify the resource used for dispatch,
+       * and the module must define an output schema for each catalog field.
+       * Resolve the output binding import from the generated file's directory.
        */
       const emitResourceDeclaration = Effect.fn(
         "ResourceDeclarations.emitResourceDeclaration",
@@ -57,6 +57,7 @@ export class ResourceDeclarations extends Context.Service<ResourceDeclarations>(
         propsType: ts.TypeNode,
         providerId: ProviderId,
         outputBindingModule: string,
+        options: { readonly outputReferences?: boolean } = {},
       ) {
         const [provider, service, name] = Str.split(resource.typeName, "::");
 
@@ -184,10 +185,10 @@ export class ResourceDeclarations extends Context.Service<ResourceDeclarations>(
                     writer
                       .newLine()
                       .writeLine(
-                        "Successful lifecycle writes update this value for declarations owned by the stack.",
+                        `The ${outputName} getter reads the value from the stack's saved outputs.`,
                       )
                       .write(
-                        "Reading an unavailable value throws ResourceOutputResolutionMissing.",
+                        "It throws ResourceOutputResolutionMissing if the value is not available.",
                       ),
                 },
               ],
@@ -211,7 +212,7 @@ export class ResourceDeclarations extends Context.Service<ResourceDeclarations>(
           },
         );
 
-        module.addClass({
+        const declarationClass = module.addClass({
           isExported: true,
           name: `${provider}${name}Resource`,
           typeParameters: [{ name: "Props", default: print(propsType) }],
@@ -222,10 +223,10 @@ export class ResourceDeclarations extends Context.Service<ResourceDeclarations>(
                 writer
                   .newLine()
                   .writeLine(
-                    `The ${provider}${name}Resource class retains its owning stack across declarations.`,
+                    `The ${provider}${name}Resource class identifies a declaration by its stack key.`,
                   )
                   .write(
-                    "Applied output properties are ordinary values maintained by the lifecycle.",
+                    "Use the entity in fields that accept this resource type before it has a provider ID.",
                   ),
             },
           ],
@@ -262,6 +263,77 @@ export class ResourceDeclarations extends Context.Service<ResourceDeclarations>(
           getAccessors: fields,
         });
 
+        Bool.match(fields.length > 0 && options.outputReferences === true, {
+          onFalse: () => undefined,
+          onTrue: () => {
+            Bool.match(
+              module
+                .getImportDeclarations()
+                .some((declaration) =>
+                  declaration
+                    .getNamedImports()
+                    .some((item) => item.getName() === "ResourceOutput"),
+                ),
+              {
+                onTrue: () => undefined,
+                onFalse: () =>
+                  module.addImportDeclaration({
+                    moduleSpecifier: "nomoss/core/resource/model",
+                    namedImports: ["ResourceOutput"],
+                  }),
+              },
+            );
+
+            const outputsSchema = `${provider}${name}OutputsSchema`;
+            const selectedSchema = factory.createElementAccessExpression(
+              access(outputsSchema, "fields"),
+              identifier("name"),
+            );
+            const reference = factory.createNewExpression(
+              identifier("ResourceOutput"),
+              undefined,
+              [
+                access(factory.createThis(), "key"),
+                identifier("name"),
+                call(access("Schema", "toType"), [selectedSchema]),
+              ],
+            );
+            declarationClass.addMethod({
+              name: "output",
+              typeParameters: [
+                {
+                  name: "Name",
+                  constraint: `keyof typeof ${outputsSchema}.fields`,
+                },
+              ],
+              parameters: [{ name: "name", type: "Name" }],
+              docs: [
+                {
+                  description: (writer) =>
+                    writer
+                      .newLine()
+                      .writeLine(
+                        "The output method lets a dependent declaration select one field before",
+                      )
+                      .writeLine(
+                        "its value exists. Apply reads that field from the current resource",
+                      )
+                      .writeLine(
+                        "instance and validates it as a decoded value.",
+                      ),
+                  tags: [
+                    {
+                      tagName: "see",
+                      text: "refs/effect/packages/effect/src/Schema.ts (toType)",
+                    },
+                  ],
+                },
+              ],
+              statements: [print(factory.createReturnStatement(reference))],
+            });
+          },
+        });
+
         const declaration = module.addFunction({
           isExported: true,
           name: `create${provider}${name}Declaration`,
@@ -283,13 +355,10 @@ export class ResourceDeclarations extends Context.Service<ResourceDeclarations>(
                 writer
                   .newLine()
                   .writeLine(
-                    "Callers must validate properties before constructing the declaration.",
-                  )
-                  .writeLine(
-                    "Compatible resources can depend on it before apply supplies provider values.",
+                    `The create${provider}${name}Declaration function requires already validated properties.`,
                   )
                   .write(
-                    "Reading applied outputs requires a binding to the owning stack.",
+                    "Supply the owning stack's binding if the entity needs to read saved outputs.",
                   ),
             },
           ],
@@ -329,14 +398,11 @@ export class ResourceDeclarations extends Context.Service<ResourceDeclarations>(
       });
 
       /**
-       * The refreshResourceDeclaration service method lets the declaration
-       * compiler apply emitter changes to an existing binding while preserving
-       * its provider client and output projection. The catalog supplies the
-       * resource identity and outputs, and the existing class supplies its
-       * default property type. A missing class, identity schema, or factory
-       * stops the refresh. The returned module is a candidate for validation
-       * before publication. The output binding import must resolve from the
-       * existing module's publication directory.
+       * The refreshResourceDeclaration service method updates an existing
+       * binding while retaining its client and output projection. The module
+       * must already contain the entity class, its default property type,
+       * its identity schema and its factory. The caller validates the returned
+       * module before publishing it.
        */
       const refreshResourceDeclaration = Effect.fn(
         "ResourceDeclarations.refreshResourceDeclaration",

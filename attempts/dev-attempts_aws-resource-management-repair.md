@@ -32,6 +32,11 @@ A stack must be able to remove tags it previously declared while keeping tags ad
 
 - [x] The [shared tag service](../providers/aws/management/resourceTags.ts) compares the last applied tags with a fresh AWS read. Incremental writes remove withdrawn keys before adding new ones. EC2 can confirm tags from its normal resource read. S3 waits for the requested ABAC mode before choosing its tag API. Its replacement API preserves unrelated tags from the read; a competing write between the read and replacement can still be lost.
 
+### CloudFront and ACM
+
+- [x] A stack can serve a private S3 site at a delegated Route 53 name. Nomoss manages the ACM viewer certificate, CloudFront distribution, and origin access control. The [live test](../tests/aws/native/cloudfront/distribution.integration.test.ts) confirmed that HTTP and HTTPS return the fresh HTML, S3 denies direct access, and later applies keep the distribution ID. The repeat run passed in 4.88 seconds. It kept the shared distribution in place.
+- [x] The CloudFront and ACM change from `feat/acm-cloudfront-policies` is on local `dev`. The type check, scoped Biome, diagram check, and 64 focused tests passed. The SQS case verifies that applying a QueuePolicy reports the missing policy.
+
 ## Tasks
 
 ### Finish the policy rewrite

@@ -1,227 +1,39 @@
-// This schema module comes from the selected resource contracts. Do not edit.
-
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's compiled regular expressions.
-import { Effect, Schema } from "effect";
+// biome-ignore-all lint/complexity/useRegexLiterals: Preserve the provider pattern source and flags.
+import { Effect, Function as Fn, Schema } from "effect";
 import { StripeClient } from "../stripeClient.js";
 import type { StripeOperation } from "../stripeClientModel.js";
 import { stripeApiBaseUrl, stripeApiVersion } from "./configuration.js";
 import { Stripeclimate_order, Stripeerror } from "./models/common.js";
+import { schemaPattern_10 } from "./schemaPatterns.js";
 
-export type GetClimateOrdersInput = {
-  readonly ending_before?: string;
-  readonly expand?: ReadonlyArray<string>;
-  readonly limit?: number;
-  readonly starting_after?: string;
-};
-export type GetClimateOrdersOutput = {
-  readonly data: ReadonlyArray<Stripeclimate_order>;
-  readonly has_more: boolean;
-  readonly object: "list";
-  readonly url: string;
-} & { readonly [x: string]: Schema.Json };
-export type GetClimateOrdersError = Stripeerror;
-export type PostClimateOrdersInput = {
-  readonly amount?: number;
-  readonly beneficiary?: { readonly public_name: string } & {
-    readonly [x: string]: Schema.Json;
-  };
-  readonly currency?: string;
-  readonly expand?: ReadonlyArray<string>;
-  readonly metadata?: { readonly [x: string]: string };
-  readonly metric_tons?: string;
-  readonly product: string;
-};
-export type PostClimateOrdersOutput = Stripeclimate_order;
-export type PostClimateOrdersError = Stripeerror;
-export type GetClimateOrdersOrderInput = {
-  readonly expand?: ReadonlyArray<string>;
-  readonly order: string;
-};
-export type GetClimateOrdersOrderOutput = Stripeclimate_order;
-export type GetClimateOrdersOrderError = Stripeerror;
-export type PostClimateOrdersOrderInput = {
-  readonly beneficiary?:
-    | ({ readonly public_name: string | "" } & {
-        readonly [x: string]: Schema.Json;
-      })
-    | "";
-  readonly expand?: ReadonlyArray<string>;
-  readonly metadata?: { readonly [x: string]: string };
-  readonly order: string;
-};
-export type PostClimateOrdersOrderOutput = Stripeclimate_order;
-export type PostClimateOrdersOrderError = Stripeerror;
-export type PostClimateOrdersOrderCancelInput = {
-  readonly expand?: ReadonlyArray<string>;
-  readonly order: string;
-};
-export type PostClimateOrdersOrderCancelOutput = Stripeclimate_order;
-export type PostClimateOrdersOrderCancelError = Stripeerror;
-
-export const GetClimateOrdersInput = Schema.Struct({
-  ending_before: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  expand: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
-        }),
-      ),
-    ),
-  ),
-  limit: Schema.optionalKey(Schema.Int),
-  starting_after: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-});
-export const GetClimateOrdersOutput = Schema.StructWithRest(
+const initializeSchema = /* @__PURE__ */ Fn.apply(undefined);
+export const GetClimateOrdersInput = /* @__PURE__ */ initializeSchema(() =>
   Schema.Struct({
-    data: Schema.Array(Stripeclimate_order),
-    has_more: Schema.Boolean.annotate({
-      description:
-        "True if this list has another page of items after this one that can be fetched.",
-    }),
-    object: Schema.Literal("list").annotate({
-      description:
-        "String representing the object's type. Objects of the same type share the same value. Always has the value `list`.",
-    }),
-    url: Schema.String.annotate({
-      description: "The URL where this list can be accessed.",
-    })
-      .check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^\\/v1\\/climate\\/orders", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^\\/v1\\/climate\\/orders",
-        }),
-      ),
+    ending_before: Schema.optionalKey(
+      Schema.String.check(Schema.isMaxCodePoints(5000)),
+    ),
+    expand: Schema.optionalKey(
+      Schema.Array(Schema.String.check(Schema.isMaxCodePoints(5000))),
+    ),
+    limit: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+    starting_after: Schema.optionalKey(
+      Schema.String.check(Schema.isMaxCodePoints(5000)),
+    ),
   }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
+);
+export type GetClimateOrdersInput = typeof GetClimateOrdersInput.Type;
+export const PostClimateOrdersInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    amount: Schema.optionalKey(
+      Schema.Number.annotate({
+        description:
+          "Requested amount of carbon removal units. Either this or `metric_tons` must be specified.",
+      }).check(Schema.isInt()),
     ),
-  ],
-).annotate({ title: "ClimateRemovalsOrdersList", description: "" });
-export const GetClimateOrdersError = Stripeerror;
-export const PostClimateOrdersInput = Schema.Struct({
-  amount: Schema.optionalKey(
-    Schema.Number.annotate({
-      description:
-        "Requested amount of carbon removal units. Either this or `metric_tons` must be specified.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
-  ),
-  beneficiary: Schema.optionalKey(
-    Schema.StructWithRest(
-      Schema.Struct({
-        public_name: Schema.String.check(
-          Schema.isMaxCodePoints(5000).annotate({
-            expected: "a string with at most 5000 code points",
-          }),
-        ),
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      title: "beneficiary_params",
-      description:
-        "Publicly sharable reference for the end beneficiary of carbon removal. Assumed to be the Stripe account if not set.",
-    }),
-  ),
-  currency: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "Request currency for the order as a three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a supported [settlement currency for your account](https://stripe.com/docs/currencies). If omitted, the account's default currency will be used.",
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  expand: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
-        }),
-      ),
-    ).annotate({
-      description: "Specifies which fields in the response should be expanded.",
-    }),
-  ),
-  metadata: Schema.optionalKey(
-    Schema.Record(Schema.String, Schema.String).annotate({
-      description:
-        "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
-    }),
-  ),
-  metric_tons: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "Requested number of tons for the order. Either this or `amount` must be specified.",
-      format: "decimal",
-    }),
-  ),
-  product: Schema.String.annotate({
-    description: "Unique identifier of the Climate product.",
-  }).check(
-    Schema.isMaxCodePoints(5000).annotate({
-      expected: "a string with at most 5000 code points",
-    }),
-  ),
-});
-export const PostClimateOrdersOutput = Stripeclimate_order;
-export const PostClimateOrdersError = Stripeerror;
-export const GetClimateOrdersOrderInput = Schema.Struct({
-  expand: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
-        }),
-      ),
-    ),
-  ),
-  order: Schema.String.check(
-    Schema.isMaxCodePoints(5000).annotate({
-      expected: "a string with at most 5000 code points",
-    }),
-  ),
-});
-export const GetClimateOrdersOrderOutput = Stripeclimate_order;
-export const GetClimateOrdersOrderError = Stripeerror;
-export const PostClimateOrdersOrderInput = Schema.Struct({
-  beneficiary: Schema.optionalKey(
-    Schema.Union([
+    beneficiary: Schema.optionalKey(
       Schema.StructWithRest(
         Schema.Struct({
-          public_name: Schema.Union([
-            Schema.String.check(
-              Schema.isMaxCodePoints(5000).annotate({
-                expected: "a string with at most 5000 code points",
-              }),
-            ),
-            Schema.Literal(""),
-          ]),
+          public_name: Schema.String.check(Schema.isMaxCodePoints(5000)),
         }),
         [
           Schema.Record(
@@ -229,58 +41,165 @@ export const PostClimateOrdersOrderInput = Schema.Struct({
             Schema.Json.annotate({ expected: "JSON value" }),
           ),
         ],
-      ).annotate({ title: "beneficiary_params" }),
-      Schema.Literal(""),
-    ]).annotate({
-      description:
-        "Publicly sharable reference for the end beneficiary of carbon removal. Assumed to be the Stripe account if not set.",
-    }),
-  ),
-  expand: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
+      ).annotate({
+        title: "beneficiary_params",
+        description:
+          "Publicly sharable reference for the end beneficiary of carbon removal. Assumed to be the Stripe account if not set.",
+      }),
+    ),
+    currency: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          "Request currency for the order as a three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a supported [settlement currency for your account](https://stripe.com/docs/currencies). If omitted, the account's default currency will be used.",
+      }).check(Schema.isMaxCodePoints(5000)),
+    ),
+    expand: Schema.optionalKey(
+      Schema.Array(Schema.String.check(Schema.isMaxCodePoints(5000))).annotate({
+        description:
+          "Specifies which fields in the response should be expanded.",
+      }),
+    ),
+    metadata: Schema.optionalKey(
+      Schema.Record(Schema.String, Schema.String).annotate({
+        description:
+          "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
+      }),
+    ),
+    metric_tons: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          "Requested number of tons for the order. Either this or `amount` must be specified.",
+        format: "decimal",
+      }),
+    ),
+    product: Schema.String.annotate({
+      description: "Unique identifier of the Climate product.",
+    }).check(Schema.isMaxCodePoints(5000)),
+  }),
+);
+export type PostClimateOrdersInput = typeof PostClimateOrdersInput.Type;
+export const GetClimateOrdersOrderInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    expand: Schema.optionalKey(
+      Schema.Array(Schema.String.check(Schema.isMaxCodePoints(5000))),
+    ),
+    order: Schema.String.check(Schema.isMaxCodePoints(5000)),
+  }),
+);
+export type GetClimateOrdersOrderInput = typeof GetClimateOrdersOrderInput.Type;
+export const PostClimateOrdersOrderInput = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      beneficiary: Schema.optionalKey(
+        Schema.Union([
+          Schema.StructWithRest(
+            Schema.Struct({
+              public_name: Schema.Union([
+                Schema.String.check(Schema.isMaxCodePoints(5000)),
+                Schema.Literal(""),
+              ]),
+            }),
+            [
+              Schema.Record(
+                Schema.String,
+                Schema.Json.annotate({ expected: "JSON value" }),
+              ),
+            ],
+          ).annotate({ title: "beneficiary_params" }),
+          Schema.Literal(""),
+        ]).annotate({
+          description:
+            "Publicly sharable reference for the end beneficiary of carbon removal. Assumed to be the Stripe account if not set.",
         }),
       ),
-    ).annotate({
-      description: "Specifies which fields in the response should be expanded.",
-    }),
-  ),
-  metadata: Schema.optionalKey(
-    Schema.Record(Schema.String, Schema.String).annotate({
-      description:
-        "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
-    }),
-  ),
-  order: Schema.String.check(
-    Schema.isMaxCodePoints(5000).annotate({
-      expected: "a string with at most 5000 code points",
-    }),
-  ),
-});
-export const PostClimateOrdersOrderOutput = Stripeclimate_order;
-export const PostClimateOrdersOrderError = Stripeerror;
-export const PostClimateOrdersOrderCancelInput = Schema.Struct({
-  expand: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
+      expand: Schema.optionalKey(
+        Schema.Array(
+          Schema.String.check(Schema.isMaxCodePoints(5000)),
+        ).annotate({
+          description:
+            "Specifies which fields in the response should be expanded.",
         }),
       ),
-    ).annotate({
-      description: "Specifies which fields in the response should be expanded.",
+      metadata: Schema.optionalKey(
+        Schema.Record(Schema.String, Schema.String).annotate({
+          description:
+            "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
+        }),
+      ),
+      order: Schema.String.check(Schema.isMaxCodePoints(5000)),
     }),
-  ),
-  order: Schema.String.check(
-    Schema.isMaxCodePoints(5000).annotate({
-      expected: "a string with at most 5000 code points",
+);
+export type PostClimateOrdersOrderInput =
+  typeof PostClimateOrdersOrderInput.Type;
+export const PostClimateOrdersOrderCancelInput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      expand: Schema.optionalKey(
+        Schema.Array(
+          Schema.String.check(Schema.isMaxCodePoints(5000)),
+        ).annotate({
+          description:
+            "Specifies which fields in the response should be expanded.",
+        }),
+      ),
+      order: Schema.String.check(Schema.isMaxCodePoints(5000)),
     }),
-  ),
-});
-export const PostClimateOrdersOrderCancelOutput = Stripeclimate_order;
-export const PostClimateOrdersOrderCancelError = Stripeerror;
+  );
+export type PostClimateOrdersOrderCancelInput =
+  typeof PostClimateOrdersOrderCancelInput.Type;
+export const GetClimateOrdersOutput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.StructWithRest(
+    Schema.Struct({
+      data: Schema.Array(Stripeclimate_order),
+      has_more: Schema.Boolean.annotate({
+        description:
+          "True if this list has another page of items after this one that can be fetched.",
+      }),
+      object: Schema.Literal("list").annotate({
+        description:
+          "String representing the object's type. Objects of the same type share the same value. Always has the value `list`.",
+      }),
+      url: Schema.String.annotate({
+        description: "The URL where this list can be accessed.",
+      }).check(Schema.isMaxCodePoints(5000), schemaPattern_10),
+    }),
+    [
+      Schema.Record(
+        Schema.String,
+        Schema.Json.annotate({ expected: "JSON value" }),
+      ),
+    ],
+  ).annotate({ title: "ClimateRemovalsOrdersList", description: "" }),
+);
+export type GetClimateOrdersOutput = typeof GetClimateOrdersOutput.Type;
+export const PostClimateOrdersOutput = /* @__PURE__ */ initializeSchema(
+  () => Stripeclimate_order,
+);
+export type PostClimateOrdersOutput = typeof PostClimateOrdersOutput.Type;
+export const GetClimateOrdersOrderOutput = PostClimateOrdersOutput;
+export type GetClimateOrdersOrderOutput =
+  typeof GetClimateOrdersOrderOutput.Type;
+export const PostClimateOrdersOrderOutput = PostClimateOrdersOutput;
+export type PostClimateOrdersOrderOutput =
+  typeof PostClimateOrdersOrderOutput.Type;
+export const PostClimateOrdersOrderCancelOutput = PostClimateOrdersOutput;
+export type PostClimateOrdersOrderCancelOutput =
+  typeof PostClimateOrdersOrderCancelOutput.Type;
+export const GetClimateOrdersError = /* @__PURE__ */ initializeSchema(
+  () => Stripeerror,
+);
+export type GetClimateOrdersError = typeof GetClimateOrdersError.Type;
+export const PostClimateOrdersError = GetClimateOrdersError;
+export type PostClimateOrdersError = typeof PostClimateOrdersError.Type;
+export const GetClimateOrdersOrderError = GetClimateOrdersError;
+export type GetClimateOrdersOrderError = typeof GetClimateOrdersOrderError.Type;
+export const PostClimateOrdersOrderError = GetClimateOrdersError;
+export type PostClimateOrdersOrderError =
+  typeof PostClimateOrdersOrderError.Type;
+export const PostClimateOrdersOrderCancelError = GetClimateOrdersError;
+export type PostClimateOrdersOrderCancelError =
+  typeof PostClimateOrdersOrderCancelError.Type;
+
 /**
  * The GetClimateOrdersOperation value selects the schemas
  * that validate requests and decode responses for this API version.
@@ -390,7 +309,7 @@ export const PostClimateOrdersOrderCancelOperation: StripeOperation & {
  * The makeClimateOrdersClient Effect obtains the application's StripeClient service.
  * Its result exposes functions with the contracts fixed by this specification.
  */
-export const makeClimateOrdersClient = Effect.gen(function* () {
+export const makeClimateOrdersClient = /* @__PURE__ */ Effect.gen(function* () {
   const client = yield* StripeClient;
   /**
    * The GetClimateOrders function validates its request before it invokes Stripe.

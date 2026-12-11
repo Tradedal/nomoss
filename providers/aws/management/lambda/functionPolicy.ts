@@ -1,22 +1,29 @@
+import { makeEC2Client } from "@nomoss/aws/ec2";
 import { makeLambdaClient } from "@nomoss/aws/lambda";
 import * as Lambda from "@nomoss/aws/lambda/schemas";
 import { AwsServiceError } from "@nomoss/aws/model";
 import {
   Array as Arr,
+  Clock,
   Context,
   Data,
+  Duration,
   Effect,
   Equal,
+  Filter,
+  HashSet,
   Layer,
   Match,
   Option,
   Record,
+  Ref,
   Schema,
   String as Str,
   Stream,
   Struct,
 } from "effect";
 import { Digest } from "effect/crypto";
+import type { ResourceRemoval } from "nomoss/core/resource/lifecycle";
 import {
   ResourceIdentityMismatch,
   ResourceModel,
@@ -24,6 +31,7 @@ import {
   resourceGeneration,
 } from "nomoss/core/resource/model";
 import {
+  ResourceCommandRemoval,
   ResourceCommandStackName,
   ResourceUpdateRejected,
 } from "nomoss/core/resource/resourceCommandPolicy";
@@ -62,8 +70,10 @@ const functionObservation = Schema.Struct({
     "RevisionId",
     "State",
     "StateReason",
+    "StateReasonCode",
     "LastUpdateStatus",
     "LastUpdateStatusReason",
+    "LastUpdateStatusReasonCode",
   ]),
 });
 type FunctionObservation = typeof functionObservation.Type;
@@ -76,13 +86,58 @@ type ExpectedFunctionSettings = ExpectedFunctionConfiguration & {
 };
 
 const functionMissing = AwsServiceError.hasCode("ResourceNotFoundException");
+
+/**
+ * Lambda uses InvalidParameterValueException while it cannot assume the role
+ * or create an EC2 network interface with it. The retry schedule gives a new
+ * role time to propagate and returns the AWS rejection when the budget expires.
+ * @see ../../../../refs/aws-api-models/models/lambda/service/2015-03-31/lambda-2015-03-31.json (CreateFunction, InvalidParameterValueException)
+ * @see ../../../../refs/aws-cdk/packages/aws-cdk-lib/aws-lambda/README.md (Execution role for VPC functions)
+ */
 const roleNotReady = (failure: unknown) =>
   failure instanceof AwsServiceError &&
   failure.code === "InvalidParameterValueException" &&
-  failure.message.includes(
+  (failure.message.includes(
     "The role defined for the function cannot be assumed by Lambda",
+  ) ||
+    failure.message ===
+      "The provided execution role does not have permissions to call CreateNetworkInterface on EC2");
+const timeout = Duration.minutes(2);
+const networkTimeout = Duration.minutes(10);
+const networkReleaseTimeout = Duration.minutes(45);
+const networkRemovalCheckpoint = Schema.Struct({
+  interfaceIds: Schema.Array(Schema.NonEmptyString),
+});
+
+const networkKey = (subnetId: string, groupIds: HashSet.HashSet<string>) => ({
+  subnetId,
+  groupIds,
+});
+
+const functionNetworks = (
+  configuration:
+    | Pick<Lambda.VpcConfigResponse, "SubnetIds" | "SecurityGroupIds">
+    | undefined,
+) => {
+  const groupIds = HashSet.fromIterable(configuration?.SecurityGroupIds ?? []);
+
+  return Arr.map(configuration?.SubnetIds ?? [], (subnetId) =>
+    networkKey(subnetId, groupIds),
   );
-const timeout = "2 minutes";
+};
+
+const readinessTimeout = (
+  desired: AWSFunctionRequest,
+  previous?: AWSFunctionRequest,
+) =>
+  Match.value(
+    (desired.VpcConfig?.SubnetIds?.length ?? 0) > 0 ||
+      (previous?.VpcConfig?.SubnetIds?.length ?? 0) > 0,
+  ).pipe(
+    Match.when(true, () => networkTimeout),
+    Match.orElse(() => timeout),
+  );
+
 const publishLatest = { Publish: true, PublishTo: "LATEST_PUBLISHED" } as const;
 const decodeObservation = Schema.decodeUnknownEffect(
   Schema.toType(functionObservation),
@@ -156,9 +211,14 @@ export class LambdaFunctionPolicy extends Context.Service<LambdaFunctionPolicy>(
   {
     make: Effect.gen(function* () {
       const lambda = yield* makeLambdaClient;
+      const ec2 = yield* makeEC2Client;
       const model = yield* ResourceModel;
       const resourceLifecycle = yield* ResourceLifecycle;
       const stabilization = yield* ResourceStabilization;
+      const rolePropagationSchedule = stabilization.retrySchedule(
+        roleNotReady,
+        timeout,
+      );
       const code = yield* LambdaFunctionCode;
       const settings = yield* LambdaFunctionSettings;
       const digest = yield* Digest.Digest;
@@ -259,33 +319,83 @@ export class LambdaFunctionPolicy extends Context.Service<LambdaFunctionPolicy>(
       };
 
       /**
-       * The waitUntilReady operation follows Lambda's FunctionUpdated waiter:
-       * GetFunctionConfiguration reports success once the update takes effect.
-       * Lambda can issue another revision after the write response, so callers
-       * confirm the requested settings or code hash with that fresh read.
+       * Lambda can issue another revision after the write response, so readiness
+       * requires a fresh configuration with the requested settings or code hash.
+       * Timestamped changes on the wait span show which provider state or reason
+       * persisted across repeated reads.
        *
        * @see ../../../../refs/aws-api-models/models/lambda/service/2015-03-31/lambda-2015-03-31.json (GetFunctionConfiguration / FunctionUpdated)
-       * @see ../../../../refs/effect/packages/effect/src/Effect.ts (flatMap)
+       * @see ../../../../refs/effect/packages/effect/src/Tracer.ts (Span.event)
        * @see ../../../../src/core/resource/resourceStabilization.ts (waitForPresence)
        */
       const waitUntilReady = Effect.fn("LambdaFunctionPolicy.waitUntilReady")(
-        (
+        function* (
           identity: typeof functionIdentity.Type,
           node: ResourceNode,
           expected: ExpectedFunctionSettings,
-        ) =>
-          lookup(identity, node).pipe(
+          deadline: Duration.Input,
+        ) {
+          const sampledSpan = yield* Effect.option(Effect.currentSpan).pipe(
+            Effect.map(Option.filter((span) => span.sampled)),
+          );
+          const previous = yield* Ref.make<object | undefined>(undefined);
+
+          const recordReadiness = (
+            value: FunctionObservation,
+            isReady: boolean,
+          ) =>
+            Effect.fromOption(sampledSpan).pipe(
+              Effect.flatMap((span) => {
+                const attributes = {
+                  "aws.lambda.state": value.State,
+                  "aws.lambda.state_reason_code": value.StateReasonCode,
+                  "aws.lambda.last_update_status": value.LastUpdateStatus,
+                  "aws.lambda.last_update_status_reason_code":
+                    value.LastUpdateStatusReasonCode,
+                  "nomoss.lambda.ready": isReady,
+                };
+
+                return Ref.getAndSet(previous, attributes).pipe(
+                  Effect.flatMap((prior) =>
+                    Clock.currentTimeNanos.pipe(
+                      Effect.map((time) =>
+                        span.event(
+                          "lambda.readiness",
+                          time,
+                          Record.filter(
+                            attributes,
+                            (entry) => entry !== undefined,
+                          ),
+                        ),
+                      ),
+                      Effect.when(
+                        Effect.succeed(!Equal.equals(prior, attributes)),
+                      ),
+                    ),
+                  ),
+                );
+              }),
+              Effect.catchTag("NoSuchElementError", () => Effect.void),
+            );
+
+          const observe = (value: FunctionObservation) =>
+            ready(value, expected).pipe(
+              Effect.tap((isReady) => recordReadiness(value, isReady)),
+              Effect.map((isReady) =>
+                Option.filter(Option.some(value), () => isReady),
+              ),
+            );
+
+          return yield* lookup(identity, node).pipe(
             Effect.flatMap(
               Option.match({
                 onNone: () => Effect.succeedNone,
-                onSome: (value: FunctionObservation) =>
-                  Effect.succeed(value).pipe(
-                    Effect.when(ready(value, expected)),
-                  ),
+                onSome: observe,
               }),
             ),
-            stabilization.waitForPresence<FunctionObservation>(timeout),
-          ),
+            stabilization.waitForPresence<FunctionObservation>(deadline),
+          );
+        },
       );
 
       const generatedName = Effect.fn("LambdaFunctionPolicy.generatedName")(
@@ -396,10 +506,7 @@ export class LambdaFunctionPolicy extends Context.Service<LambdaFunctionPolicy>(
           yield* lifecycle.create(
             node,
             lambda.createFunction(request).pipe(
-              Effect.retry({
-                while: roleNotReady,
-                schedule: stabilization.retrySchedule(timeout),
-              }),
+              Effect.retry(rolePropagationSchedule),
               Effect.map(
                 Struct.renameKeys({
                   FunctionArn: "Arn",
@@ -408,12 +515,18 @@ export class LambdaFunctionPolicy extends Context.Service<LambdaFunctionPolicy>(
               ),
               Effect.flatMap(decodeObservation),
             ),
-            { checkpoint: functionObservation },
+            {
+              checkpoint: functionObservation,
+              definitiveRejection: roleNotReady,
+            },
           );
 
-        const active = yield* waitUntilReady(observed.outputs, identified, {
-          hash: deployment.hash ?? observed.outputs.CodeSha256,
-        });
+        const active = yield* waitUntilReady(
+          observed.outputs,
+          identified,
+          { hash: deployment.hash ?? observed.outputs.CodeSha256 },
+          readinessTimeout(desired),
+        );
 
         const confirmed = yield* configuration.apply(active.Arn);
 
@@ -497,11 +610,15 @@ export class LambdaFunctionPolicy extends Context.Service<LambdaFunctionPolicy>(
                 RevisionId: saved.RevisionId,
               })
               .pipe(
-                Effect.retry({
-                  while: roleNotReady,
-                  schedule: stabilization.retrySchedule(timeout),
-                }),
-                Effect.andThen(waitUntilReady(saved, current, confirmation)),
+                Effect.retry(rolePropagationSchedule),
+                Effect.andThen(
+                  waitUntilReady(
+                    saved,
+                    current,
+                    confirmation,
+                    readinessTimeout(desired, previous),
+                  ),
+                ),
               ),
           ),
           Effect.transposeOption,
@@ -520,9 +637,12 @@ export class LambdaFunctionPolicy extends Context.Service<LambdaFunctionPolicy>(
               })
               .pipe(
                 Effect.flatMap(({ CodeSha256 }) =>
-                  waitUntilReady(configured, current, {
-                    hash: hash ?? CodeSha256,
-                  }),
+                  waitUntilReady(
+                    configured,
+                    current,
+                    { hash: hash ?? CodeSha256 },
+                    readinessTimeout(desired, previous),
+                  ),
                 ),
               ),
           ),
@@ -585,39 +705,196 @@ export class LambdaFunctionPolicy extends Context.Service<LambdaFunctionPolicy>(
        */
       const read = Effect.fn("LambdaFunctionPolicy.read")(lifecycle.observe);
 
+      const removeFunction = lifecycle.remove(({ identity }) =>
+        lambda.deleteFunction({ FunctionName: identity.Arn }).pipe(
+          Effect.asVoid,
+          Effect.catchIf(functionMissing, () => Effect.void),
+        ),
+      );
+
       /**
-       * The destroy service method deletes the verified function by ARN and
-       * completes when a new read confirms that Lambda has removed it. An
-       * absence reported during the delete lets the stack finish a retry.
+       * Published versions can retain a subnet and security group combination
+       * after the current configuration changes. Keep a shared Lambda interface
+       * in use when another function or version still uses that combination.
+       *
+       * @see ../../../../refs/aws-api-models/models/lambda/service/2015-03-31/lambda-2015-03-31.json (ListFunctions with FunctionVersion ALL)
+       * @see ../../../../refs/aws-api-models/models/ec2/service/2016-11-15/ec2-2016-11-15.json (DescribeNetworkInterfaces)
+       */
+      const retiringNetworkInterfaces = Effect.fn(
+        "LambdaFunctionPolicy.retiringNetworkInterfaces",
+      )(function* (arn: string, { node, pendingUpdate }: ResourceRemoval) {
+        const saved = yield* Effect.forEach(
+          Arr.getSomes([
+            Option.some(node),
+            Option.fromUndefinedOr(pendingUpdate),
+          ]),
+          (entry) => model.decodeProps(entry, AWSFunctionRequestSchema),
+        );
+
+        const savedNetworks = HashSet.fromIterable(
+          Arr.flatMap(saved, ({ VpcConfig }) => functionNetworks(VpcConfig)),
+        );
+
+        const { owned, shared } = yield* lambda
+          .listFunctionsPages({ FunctionVersion: "ALL" })
+          .pipe(
+            Stream.flatMap((page) => Stream.fromIterable(page.Functions ?? [])),
+            Stream.runFold(
+              () => ({
+                owned: savedNetworks,
+                shared: HashSet.empty<ReturnType<typeof networkKey>>(),
+              }),
+              (networks, fn) => {
+                const keys = HashSet.fromIterable(
+                  functionNetworks(fn.VpcConfig),
+                );
+                const belongsToFunction =
+                  fn.FunctionArn === arn ||
+                  (fn.FunctionArn?.startsWith(`${arn}:`) ?? false);
+
+                return Match.value(belongsToFunction).pipe(
+                  Match.when(true, () => ({
+                    owned: HashSet.union(networks.owned, keys),
+                    shared: networks.shared,
+                  })),
+                  Match.orElse(() => ({
+                    owned: networks.owned,
+                    shared: HashSet.union(networks.shared, keys),
+                  })),
+                );
+              },
+            ),
+          );
+
+        const retiring = HashSet.difference(owned, shared);
+        const subnets = HashSet.map(retiring, ({ subnetId }) => subnetId);
+
+        const interfaceIds = yield* ec2
+          .describeNetworkInterfacesPages({
+            Filters: [
+              { Name: "interface-type", Values: ["lambda"] },
+              { Name: "subnet-id", Values: Arr.fromIterable(subnets) },
+            ],
+          })
+          .pipe(
+            Stream.flatMap((page) =>
+              Stream.fromIterable(page.NetworkInterfaces ?? []),
+            ),
+            Stream.filterMap(
+              Filter.fromPredicateOption(
+                ({ NetworkInterfaceId, SubnetId, Groups }) =>
+                  Option.fromUndefinedOr(SubnetId).pipe(
+                    Option.map((subnetId) =>
+                      networkKey(
+                        subnetId,
+                        HashSet.fromIterable(
+                          Arr.filterMap(
+                            Groups ?? [],
+                            Filter.fromPredicateOption(({ GroupId }) =>
+                              Option.fromUndefinedOr(GroupId),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                    Option.filter((network) => HashSet.has(retiring, network)),
+                    Option.flatMap(() =>
+                      Option.fromUndefinedOr(NetworkInterfaceId),
+                    ),
+                  ),
+              ),
+            ),
+            Stream.runCollect,
+            Effect.when(Effect.succeed(HashSet.size(subnets) > 0)),
+          );
+
+        return networkRemovalCheckpoint.make({
+          interfaceIds: Option.getOrElse(interfaceIds, () => []),
+        });
+      });
+
+      const waitForNetworkRelease = Effect.fn(
+        "LambdaFunctionPolicy.waitForNetworkRelease",
+      )(function* (interfaceIds: ReadonlyArray<string>) {
+        yield* Effect.annotateCurrentSpan(
+          "aws.ec2.network_interface_ids",
+          interfaceIds,
+        );
+
+        yield* ec2
+          .describeNetworkInterfacesPages({
+            Filters: [{ Name: "network-interface-id", Values: interfaceIds }],
+          })
+          .pipe(
+            Stream.flatMap((page) =>
+              Stream.fromIterable(page.NetworkInterfaces ?? []),
+            ),
+            Stream.runHead,
+            stabilization.waitForAbsence(networkReleaseTimeout),
+          );
+      });
+
+      /**
+       * A Lambda function can disappear before AWS releases its last network
+       * interface. Save the interface IDs before deleting the function so a
+       * retry still waits for release before the stack can remove its role.
        *
        * @see ../../../../refs/aws-api-models/models/lambda/service/2015-03-31/lambda-2015-03-31.json (DeleteFunction)
        * @see ../../../../src/core/resource/resourceLifecycle.ts (remove)
        */
-      const destroy = Effect.fn("LambdaFunctionPolicy.destroy")(
-        lifecycle.remove(({ identity }) =>
-          lambda.deleteFunction({ FunctionName: identity.Arn }).pipe(
-            Effect.asVoid,
-            Effect.catchIf(functionMissing, () => Effect.void),
+      const destroy = Effect.fn("LambdaFunctionPolicy.destroy")(function* (
+        removal: ResourceRemoval,
+      ) {
+        const { Arn } = yield* model.decodeOutputs(
+          removal.node,
+          functionIdentity,
+        );
+        const context = yield* ResourceCommandRemoval;
+
+        const prepareRemoval = () =>
+          retiringNetworkInterfaces(Arn, removal).pipe(
+            Effect.tap((checkpoint) =>
+              Option.map(context, ({ record }) => record(checkpoint)).pipe(
+                Effect.transposeOption,
+              ),
+            ),
+          );
+
+        const { interfaceIds } = yield* Option.match(
+          Option.flatMap(context, ({ checkpoint }) => checkpoint),
+          {
+            onSome: Schema.decodeUnknownEffect(networkRemovalCheckpoint),
+            onNone: prepareRemoval,
+          },
+        );
+
+        const result = yield* removeFunction(removal);
+
+        yield* waitForNetworkRelease(interfaceIds).pipe(
+          Effect.when(
+            Effect.succeed(Arr.isReadonlyArrayNonEmpty(interfaceIds)),
           ),
-        ),
-      );
+        );
+
+        return result;
+      });
 
       /**
        * The execute service method accepts commands for saved Function nodes
        * after the application has removed their declarations.
        *
-       * @see ../../../../src/core/resource/resourceLifecycle.ts (ResourceLifecycle.execute)
+       * @see ../../../../src/core/resource/resourceLifecycle.ts (commandAction)
        */
-      const commands = ResourceLifecycle.execute(
-        ResourceLifecycle.commands({
-          Read: read,
-          Destroy: destroy,
-          Create: create,
-          Update: update,
-        }),
-      );
       const execute = Effect.fn("LambdaFunctionPolicy.execute")(
-        commands.execute,
+        ResourceLifecycle.commandAction,
+        Effect.flatMap(
+          ResourceLifecycle.commands({
+            Read: read,
+            Destroy: destroy,
+            Create: create,
+            Update: update,
+          }),
+        ),
       );
 
       return { create, read, update, destroy, execute };

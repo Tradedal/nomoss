@@ -26,14 +26,6 @@ gh run rerun <run-id> --failed
 
 The job downloads the original verified archives and checks their checksums before staging. Keep the existing release tag, version manifest, and changelog entry for a transient staging failure. A staging retry uses the same package version. The artifact is retained for 90 days; recover its verified files before that period ends if staging remains blocked.
 
-If Nomoss and AWS are already staged and authorization blocked Stripe, retry only Stripe and Tastytrade from the verified run. Leave `stable_release` false:
-
-```sh
-gh workflow run release.yml --ref main -f retry_staging_run=<run-id>
-```
-
-This retry checks that the original run used the release workflow on `main` in this repository and that its archive checks and Release Please job succeeded. It verifies the downloaded checksums and requires the package version's existing tag to match the original commit. It stages only the two remaining provider archives and skips release creation and all other publication jobs.
-
 ## Recover a release that failed archive validation
 
 A GitHub release created before archive validation does not establish that npm received usable packages. Confirm the exact release tags and the registry and staged state for all four packages before removing failed release records. Preserve package versions that have already been published.

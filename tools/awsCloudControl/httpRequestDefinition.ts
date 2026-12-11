@@ -41,9 +41,9 @@ export class AwsHttpRequestDefinition extends Context.Service<AwsHttpRequestDefi
       const operations = yield* AwsOperationDefinition;
 
       const factory = ts.factory;
-      const effectSchema = access("Fx", "Schema");
-      const struct = access("Fx", "Struct");
-      const getter = access("Fx", "SchemaGetter");
+      const effectSchema = identifier("FxSchema");
+      const struct = identifier("FxStruct");
+      const getter = identifier("FxSchemaGetter");
 
       const inputStruct = (input: ts.Expression, withRest: boolean) =>
         Match.value(withRest).pipe(

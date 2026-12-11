@@ -13,7 +13,10 @@ import {
   Predicate,
   Record,
   Ref,
+  type Schema,
   Semaphore,
+  String as Str,
+  Stream,
 } from "effect";
 import { KeyValueStore } from "effect/persistence";
 import {
@@ -167,6 +170,72 @@ export class ResourceStateStore extends Context.Service<ResourceStateStore>()(
        */
       const readSavedStates = Effect.fn("ResourceStateStore.readSavedStates")(
         readStateDocument,
+        changes.withPermits(1),
+      );
+
+      /**
+       * An adoption can claim an existing provider object only when no other
+       * stack in this store owns it or is applying a claim to it. Include
+       * unfinished creations because the provider may have accepted a request
+       * before Nomoss could record the response. A failed adoption with no
+       * submitted request or recorded attempt has no claim to retain.
+       *
+       * @see ../../../refs/effect/packages/effect/src/persistence/KeyValueStore.ts (keys)
+       */
+      const findResourceOwner = Effect.fn(
+        "ResourceStateStore.findResourceOwner",
+      )(
+        (
+          stack: string,
+          node: ResourceNode,
+          matches: (candidate: ResourceNode) => boolean,
+        ) =>
+          Stream.fromIterableEffect(storage.keys).pipe(
+            Stream.filter(Str.endsWith(".json")),
+            Stream.map(Str.replace(/\.json$/, "")),
+            Stream.mapEffect((owner) =>
+              readStateDocument(owner).pipe(
+                Effect.map((states) => {
+                  const activeCreations = Arr.flatMap(states, (state) =>
+                    Match.value(state).pipe(
+                      Match.tag("Creating", ({ node, lastFailure, attempt }) =>
+                        Option.liftPredicate(
+                          node,
+                          () =>
+                            node.adoption === undefined ||
+                            lastFailure === undefined ||
+                            attempt !== undefined,
+                        ).pipe(Option.toArray),
+                      ),
+                      Match.orElse(() => []),
+                    ),
+                  );
+
+                  const candidates = Arr.appendAll(
+                    ownedResources(states),
+                    activeCreations,
+                  );
+
+                  return Arr.findFirst(
+                    candidates,
+                    (candidate) =>
+                      (owner !== stack ||
+                        resourceInstanceKey(candidate) !==
+                          resourceInstanceKey(node)) &&
+                      matches(candidate),
+                  ).pipe(
+                    Option.map(({ key }) => ({
+                      stack: owner,
+                      logicalId: key.logicalId,
+                    })),
+                  );
+                }),
+              ),
+            ),
+            Stream.map(Option.toArray),
+            Stream.flattenIterable,
+            Stream.runHead,
+          ),
         changes.withPermits(1),
       );
 
@@ -382,14 +451,21 @@ export class ResourceStateStore extends Context.Service<ResourceStateStore>()(
             }),
           ),
           Match.tag("Delete", "Destroy", ({ node }) => {
-            const pendingUpdate = existing.pipe(
-              Option.flatMap(
+            const removal = existing.pipe(
+              Option.map(
                 Match.type<ResourceState>().pipe(
-                  Match.tag("Updating", ({ node }) => Option.some(node)),
-                  Match.tag("Deleting", ({ pendingUpdate }) =>
-                    Option.fromUndefinedOr(pendingUpdate),
-                  ),
-                  Match.orElse(() => Option.none()),
+                  Match.tag("Updating", ({ node }) => ({
+                    pendingUpdate: node,
+                    checkpoint: undefined,
+                  })),
+                  Match.tag("Deleting", ({ pendingUpdate, checkpoint }) => ({
+                    pendingUpdate,
+                    checkpoint,
+                  })),
+                  Match.orElse(() => ({
+                    pendingUpdate: undefined,
+                    checkpoint: undefined,
+                  })),
                 ),
               ),
               Option.getOrUndefined,
@@ -398,7 +474,8 @@ export class ResourceStateStore extends Context.Service<ResourceStateStore>()(
             return ResourceStateSchema.make({
               _tag: "Deleting",
               node,
-              pendingUpdate,
+              pendingUpdate: removal?.pendingUpdate,
+              checkpoint: removal?.checkpoint,
               startedAt,
             });
           }),
@@ -418,6 +495,49 @@ export class ResourceStateStore extends Context.Service<ResourceStateStore>()(
         yield* persistResourceStates(stack, resourceStates);
 
         return resourceState;
+      }, changes.withPermits(1));
+
+      /**
+       * A removal can erase provider data needed to confirm cleanup. Save that
+       * data against the active removal before submitting the delete so a retry
+       * can finish confirmation after the provider stops returning the resource.
+       *
+       * @see ../../../refs/effect/packages/effect/src/Semaphore.ts (withPermits)
+       */
+      const recordResourceRemoval = Effect.fn(
+        "ResourceStateStore.recordResourceRemoval",
+      )(function* (
+        stack: string,
+        node: ResourceNode,
+        checkpoint: Schema.JsonObject,
+      ) {
+        const states = yield* restoreResourceStates(stack);
+
+        const matches = matchesResourceInstance(node);
+        const index = yield* Arr.findFirstIndex(
+          states,
+          (state) => state._tag === "Deleting" && matches(state),
+        ).pipe(Effect.fromOption);
+
+        const updated = yield* Arr.modify(states, index, (state) =>
+          Match.value(state).pipe(
+            Match.tag(
+              "Deleting",
+              ({ node, pendingUpdate, startedAt, lastFailure }) =>
+                ResourceStateSchema.make({
+                  _tag: "Deleting",
+                  node,
+                  pendingUpdate,
+                  startedAt,
+                  lastFailure,
+                  checkpoint,
+                }),
+            ),
+            Match.orElse(() => state),
+          ),
+        ).pipe(Effect.fromOption);
+
+        yield* persistResourceStates(stack, updated);
       }, changes.withPermits(1));
 
       /**
@@ -714,6 +834,7 @@ export class ResourceStateStore extends Context.Service<ResourceStateStore>()(
         currentResource,
         ownedResources,
         readSavedStates,
+        findResourceOwner,
         loadResourceStates,
         loadSnapshot,
         loadResources,
@@ -722,6 +843,7 @@ export class ResourceStateStore extends Context.Service<ResourceStateStore>()(
         saveResources,
         markResourceStarted,
         recordResourceCreation,
+        recordResourceRemoval,
         recordResourceCreateAttempt,
         rejectResourceCreation,
         rejectResourceUpdate,

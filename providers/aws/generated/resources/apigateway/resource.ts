@@ -1,33 +1,18 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
-export interface AWSResourceProps {
-  readonly ParentId:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "apigateway";
-        readonly resource: "resource";
-      }>
-    | string;
-  readonly PathPart: string;
-  readonly RestApiId:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "apigateway";
-        readonly resource: "restapi";
-      }>
-    | string;
-}
+export type AWSResourceProps = typeof AWSResourcePropsSchema.Type;
 
 export const AWSResourceResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
@@ -91,34 +76,20 @@ export const AWSResourcePropsSchema = annotateResourceSchema(
   AWSResourceResourceSchema,
 );
 
-export interface AWSResourceOutputs {
-  readonly ResourceId?: string;
-  readonly RestApiId: string;
-}
+export type AWSResourceOutputs = typeof AWSResourceOutputsSchema.Type;
 
 export const AWSResourceOutputsSchema = Schema.Struct({
   ResourceId: Schema.optionalKey(Schema.String.annotate({ description: "" })),
   RestApiId: Schema.String.annotate({ description: "" }),
 });
 
-export interface AWSResourceRequest {
-  readonly ParentId: string;
-  readonly PathPart: string;
-  readonly RestApiId: string;
-}
+export type AWSResourceRequest = typeof AWSResourceRequestSchema.Type;
 
 export const AWSResourceRequestSchema = Schema.Struct({
   ParentId: Schema.String.annotate({ description: "" }),
   PathPart: Schema.String.annotate({ description: "" }),
   RestApiId: Schema.String.annotate({ description: "" }),
 });
-
-/**
- * The AWSResourceRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSResourceRelationshipIssues = [];
 
 export const AWSResourceResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
@@ -127,8 +98,8 @@ export const AWSResourceResourceTypeSchema = Schema.Struct({
 });
 
 /**
- * The AWSResourceResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSResourceResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSResourceResource<
   Props = AWSResourceProps,
@@ -151,10 +122,9 @@ export class AWSResourceResource<
       },
     });
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The ResourceId getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get ResourceId(): Required<AWSResourceOutputs>["ResourceId"] {
     const value: Required<AWSResourceOutputs>["ResourceId"] =
@@ -166,10 +136,9 @@ export class AWSResourceResource<
       );
     return value;
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The RestApiId getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get RestApiId(): Required<AWSResourceOutputs>["RestApiId"] {
     const value: Required<AWSResourceOutputs>["RestApiId"] =
@@ -181,12 +150,27 @@ export class AWSResourceResource<
       );
     return value;
   }
+  /**
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   */
+  output<Name extends keyof typeof AWSResourceOutputsSchema.fields>(
+    name: Name,
+  ) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSResourceOutputsSchema.fields[name]),
+    );
+  }
 }
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSResourceDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSResourceDeclaration<Props>(
   key: ResourceKey,
@@ -198,38 +182,27 @@ export function createAWSResourceDeclaration<Props>(
     props,
     binding,
   );
-
   return resource;
 }
 
-/**
- * The AWSResource resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
 export const AWSResource = Effect.fn("AWSResource")(function* (input: {
   logicalId: string;
   props: AWSResourceProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-
   const key: ResourceKey = { logicalId: input.logicalId };
-
   const declaration = yield* graph.resource(key);
-
   const props = yield* Schema.decodeEffect(AWSResourcePropsSchema)(input.props);
-
   yield* declaration.registerEntity(AWSResourceResourceTypeSchema, {
     propsSchema: AWSResourcePropsSchema,
     requestSchema: AWSResourceRequestSchema,
     outputsSchema: AWSResourceOutputsSchema,
     props,
   });
-
   const resource: AWSResourceResource = createAWSResourceDeclaration(
     key,
     props,
     declaration.outputs,
   );
-
   return resource;
 });

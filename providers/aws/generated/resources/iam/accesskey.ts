@@ -1,20 +1,15 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceOutput,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
-
-interface ResourceInputProperties {
-  readonly Serial?: number;
-  readonly Status?: string;
-  readonly UserName: string;
-}
 
 const ResourceInputProperties = Schema.Struct({
   Serial: Schema.optionalKey(Schema.Int),
@@ -22,7 +17,7 @@ const ResourceInputProperties = Schema.Struct({
   UserName: Schema.String,
 });
 
-export type AWSAccessKeyProps = ResourceInputProperties;
+export type AWSAccessKeyProps = typeof AWSAccessKeyPropsSchema.Type;
 
 export const AWSAccessKeyResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
@@ -42,26 +37,16 @@ export const AWSAccessKeyPropsSchema = annotateResourceSchema(
   AWSAccessKeyResourceSchema,
 );
 
-export interface AWSAccessKeyOutputs {
-  readonly SecretAccessKey?: string;
-  readonly Id?: string;
-}
+export type AWSAccessKeyOutputs = typeof AWSAccessKeyOutputsSchema.Type;
 
 export const AWSAccessKeyOutputsSchema = Schema.Struct({
   SecretAccessKey: Schema.optionalKey(Schema.String),
   Id: Schema.optionalKey(Schema.String),
 });
 
-export type AWSAccessKeyRequest = ResourceInputProperties;
+export type AWSAccessKeyRequest = typeof AWSAccessKeyRequestSchema.Type;
 
 export const AWSAccessKeyRequestSchema = ResourceInputProperties;
-
-/**
- * The AWSAccessKeyRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSAccessKeyRelationshipIssues = [];
 
 export const AWSAccessKeyResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
@@ -70,8 +55,8 @@ export const AWSAccessKeyResourceTypeSchema = Schema.Struct({
 });
 
 /**
- * The AWSAccessKeyResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSAccessKeyResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSAccessKeyResource<
   Props = AWSAccessKeyProps,
@@ -94,10 +79,9 @@ export class AWSAccessKeyResource<
       },
     });
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The SecretAccessKey getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get SecretAccessKey(): Required<AWSAccessKeyOutputs>["SecretAccessKey"] {
     const value: Required<AWSAccessKeyOutputs>["SecretAccessKey"] =
@@ -109,10 +93,9 @@ export class AWSAccessKeyResource<
       );
     return value;
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The Id getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get Id(): Required<AWSAccessKeyOutputs>["Id"] {
     const value: Required<AWSAccessKeyOutputs>["Id"] =
@@ -124,12 +107,27 @@ export class AWSAccessKeyResource<
       );
     return value;
   }
+  /**
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   */
+  output<Name extends keyof typeof AWSAccessKeyOutputsSchema.fields>(
+    name: Name,
+  ) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSAccessKeyOutputsSchema.fields[name]),
+    );
+  }
 }
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSAccessKeyDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSAccessKeyDeclaration<Props>(
   key: ResourceKey,
@@ -141,40 +139,29 @@ export function createAWSAccessKeyDeclaration<Props>(
     props,
     binding,
   );
-
   return resource;
 }
 
-/**
- * The AWSAccessKey resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
 export const AWSAccessKey = Effect.fn("AWSAccessKey")(function* (input: {
   logicalId: string;
   props: AWSAccessKeyProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-
   const key: ResourceKey = { logicalId: input.logicalId };
-
   const declaration = yield* graph.resource(key);
-
   const props = yield* Schema.decodeEffect(AWSAccessKeyPropsSchema)(
     input.props,
   );
-
   yield* declaration.registerEntity(AWSAccessKeyResourceTypeSchema, {
     propsSchema: AWSAccessKeyPropsSchema,
     requestSchema: AWSAccessKeyRequestSchema,
     outputsSchema: AWSAccessKeyOutputsSchema,
     props,
   });
-
   const resource: AWSAccessKeyResource = createAWSAccessKeyDeclaration(
     key,
     props,
     declaration.outputs,
   );
-
   return resource;
 });

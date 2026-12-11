@@ -1,87 +1,18 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
-export interface AWSRouteProps {
-  readonly CarrierGatewayId?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "ec2";
-        readonly resource: "carriergateway";
-      }>
-    | string;
-  readonly CoreNetworkArn?: string;
-  readonly DestinationCidrBlock?: string;
-  readonly DestinationIpv6CidrBlock?: string;
-  readonly DestinationPrefixListId?: string;
-  readonly EgressOnlyInternetGatewayId?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "ec2";
-        readonly resource: "egressonlyinternetgateway";
-      }>
-    | string;
-  readonly GatewayId?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "ec2";
-        readonly resource: "internetgateway";
-      }>
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "ec2";
-        readonly resource: "vpngateway";
-      }>
-    | string;
-  readonly InstanceId?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "ec2";
-        readonly resource: "instance";
-      }>
-    | string;
-  readonly LocalGatewayId?: string;
-  readonly NatGatewayId?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "ec2";
-        readonly resource: "natgateway";
-      }>
-    | string;
-  readonly NetworkInterfaceId?: string;
-  readonly RouteTableId:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "ec2";
-        readonly resource: "routetable";
-      }>
-    | string;
-  readonly TransitGatewayId?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "ec2";
-        readonly resource: "transitgateway";
-      }>
-    | string;
-  readonly VpcEndpointId?: string;
-  readonly VpcPeeringConnectionId?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "ec2";
-        readonly resource: "vpcpeeringconnection";
-      }>
-    | string;
-  readonly OdbNetworkArn?: string;
-}
+export type AWSRouteProps = typeof AWSRoutePropsSchema.Type;
 
 export const AWSRouteResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
@@ -362,10 +293,7 @@ export const AWSRoutePropsSchema = annotateResourceSchema(
   AWSRouteResourceSchema,
 );
 
-export interface AWSRouteOutputs {
-  readonly CidrBlock?: string;
-  readonly RouteTableId: string;
-}
+export type AWSRouteOutputs = typeof AWSRouteOutputsSchema.Type;
 
 export const AWSRouteOutputsSchema = Schema.Struct({
   CidrBlock: Schema.optionalKey(Schema.String.annotate({ description: "" })),
@@ -374,24 +302,7 @@ export const AWSRouteOutputsSchema = Schema.Struct({
   }),
 });
 
-export interface AWSRouteRequest {
-  readonly CarrierGatewayId?: string;
-  readonly CoreNetworkArn?: string;
-  readonly DestinationCidrBlock?: string;
-  readonly DestinationIpv6CidrBlock?: string;
-  readonly DestinationPrefixListId?: string;
-  readonly EgressOnlyInternetGatewayId?: string;
-  readonly GatewayId?: string;
-  readonly InstanceId?: string;
-  readonly LocalGatewayId?: string;
-  readonly NatGatewayId?: string;
-  readonly NetworkInterfaceId?: string;
-  readonly RouteTableId: string;
-  readonly TransitGatewayId?: string;
-  readonly VpcEndpointId?: string;
-  readonly VpcPeeringConnectionId?: string;
-  readonly OdbNetworkArn?: string;
-}
+export type AWSRouteRequest = typeof AWSRouteRequestSchema.Type;
 
 export const AWSRouteRequestSchema = Schema.Struct({
   CarrierGatewayId: Schema.optionalKey(
@@ -475,13 +386,6 @@ export const AWSRouteRequestSchema = Schema.Struct({
   ),
 });
 
-/**
- * The AWSRouteRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSRouteRelationshipIssues = [];
-
 export const AWSRouteResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("ec2"),
@@ -489,8 +393,8 @@ export const AWSRouteResourceTypeSchema = Schema.Struct({
 });
 
 /**
- * The AWSRouteResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSRouteResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSRouteResource<Props = AWSRouteProps> extends ResourceEntity<{
   readonly provider: "aws";
@@ -511,10 +415,9 @@ export class AWSRouteResource<Props = AWSRouteProps> extends ResourceEntity<{
       },
     });
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The CidrBlock getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get CidrBlock(): Required<AWSRouteOutputs>["CidrBlock"] {
     const value: Required<AWSRouteOutputs>["CidrBlock"] =
@@ -526,10 +429,9 @@ export class AWSRouteResource<Props = AWSRouteProps> extends ResourceEntity<{
       );
     return value;
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The RouteTableId getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get RouteTableId(): Required<AWSRouteOutputs>["RouteTableId"] {
     const value: Required<AWSRouteOutputs>["RouteTableId"] =
@@ -541,12 +443,25 @@ export class AWSRouteResource<Props = AWSRouteProps> extends ResourceEntity<{
       );
     return value;
   }
+  /**
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   */
+  output<Name extends keyof typeof AWSRouteOutputsSchema.fields>(name: Name) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSRouteOutputsSchema.fields[name]),
+    );
+  }
 }
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSRouteDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSRouteDeclaration<Props>(
   key: ResourceKey,
@@ -558,38 +473,27 @@ export function createAWSRouteDeclaration<Props>(
     props,
     binding,
   );
-
   return resource;
 }
 
-/**
- * The AWSRoute resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
 export const AWSRoute = Effect.fn("AWSRoute")(function* (input: {
   logicalId: string;
   props: AWSRouteProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-
   const key: ResourceKey = { logicalId: input.logicalId };
-
   const declaration = yield* graph.resource(key);
-
   const props = yield* Schema.decodeEffect(AWSRoutePropsSchema)(input.props);
-
   yield* declaration.registerEntity(AWSRouteResourceTypeSchema, {
     propsSchema: AWSRoutePropsSchema,
     requestSchema: AWSRouteRequestSchema,
     outputsSchema: AWSRouteOutputsSchema,
     props,
   });
-
   const resource: AWSRouteResource = createAWSRouteDeclaration(
     key,
     props,
     declaration.outputs,
   );
-
   return resource;
 });

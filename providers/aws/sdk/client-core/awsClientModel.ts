@@ -1,6 +1,10 @@
-import { Array as Arr, Data, Option, Schema } from "effect";
-import type { HttpMethod } from "effect/http";
-import { HttpApiSchema } from "effect/http-api";
+import * as Arr from "effect/Array";
+import * as Data from "effect/Data";
+import type { Effect } from "effect/Effect";
+import type * as HttpMethod from "effect/http/HttpMethod";
+import * as HttpApiSchema from "effect/http-api/HttpApiSchema";
+import * as Option from "effect/Option";
+import * as Schema from "effect/Schema";
 import type { AwsPartition } from "./awsArn.js";
 import { awsPartitions } from "./generated/partitions.js";
 
@@ -84,6 +88,8 @@ const AwsAddressRoutes = Schema.Union([
 
 const AwsOperationAddress = Schema.Union([AwsAddressRoutes, AwsRouteTable]);
 
+export type AwsAddressRoutes = typeof AwsAddressRoutes.Type;
+
 /**
  * Each group in AwsOperationRoutes supplies the table for operations with the
  * same Smithy static context. The requested mode must exist in that table.
@@ -126,6 +132,19 @@ export const AwsServiceDefinition = Schema.Struct({
 
 export type AwsServiceDefinition = typeof AwsServiceDefinition.Type;
 
+type AwsErrorDocument = {
+  readonly fields: Schema.JsonObject;
+  readonly requestId?: string;
+};
+
+/**
+ * Keep the code and modeled fields separate from the request ID carried by
+ * the outer document. A reader can load its protocol parser in an Effect.
+ */
+export type AwsErrorDocumentReader = (
+  text: string,
+) => AwsErrorDocument | Effect<AwsErrorDocument>;
+
 /**
  * The AwsPagination schema lets a paginator copy the token from the reply
  * into a differently named input member. If either name from Smithy's
@@ -137,9 +156,8 @@ export const AwsPagination = Schema.Struct({
 });
 
 /**
- * The AwsHttpRequestFields interface lets each codec choose members from
- * the same modeled input supplied to Effect's `HttpApiClient`. For example,
- * a header codec can serialize `ExpectedBucketOwner` under the HTTP name
+ * Each codec selects its members from the same modeled input. For example,
+ * the header codec serializes `ExpectedBucketOwner` under the HTTP name
  * `x-amz-expected-bucket-owner` while a payload codec uses the original
  * member names to select its document fields.
  */
@@ -178,6 +196,7 @@ export interface AwsHttpOperation {
   readonly path: `/${string}`;
   readonly headers?: Readonly<Record<string, string>>;
   readonly requestFields?: AwsHttpRequestFields;
+  readonly readErrorDocument?: AwsErrorDocumentReader;
   readonly requestChecksum?: {
     readonly algorithmHeader?: string;
     readonly whenSpecified?: true;
@@ -319,12 +338,13 @@ declare module "effect/Schema" {
 }
 
 /**
- * The AwsRestXmlOperation interface lets an operation declare a successful
- * response whose useful data is in the headers. The client uses Effect's
- * `HttpApiClient` in `response-only` mode for such an HTTP 204, so an empty
- * body cannot prevent a caller from receiving those headers.
+ * When Smithy binds output members to headers on a response without a body,
+ * the client can return those members as soon as it receives the headers.
+ *
+ * @see ../../../../refs/smithy/docs/source-2.0/spec/http-bindings.rst (httpHeader)
  */
 export interface AwsRestXmlOperation extends AwsHttpOperation {
+  readonly readErrorDocument: AwsErrorDocumentReader;
   readonly input: Schema.Constraint;
   readonly output: Schema.Decoder<unknown>;
   readonly rest?: never;
@@ -376,6 +396,7 @@ export type AwsStreamingOutput =
  * chooses whether the application or the event stream owns that scope.
  */
 export interface AwsRestXmlStreamOperation extends AwsHttpOperation {
+  readonly readErrorDocument: AwsErrorDocumentReader;
   readonly input: Schema.Constraint;
   readonly output: AwsStreamingOutput;
   readonly rest?: never;

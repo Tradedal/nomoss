@@ -1,20 +1,28 @@
-import {
-  Array as Arr,
-  Context,
-  Data,
-  DateTime,
-  Effect,
-  Layer,
-  Match,
-  Option,
-  Order,
-  pipe,
-  Record,
-} from "effect";
-import { type CryptoError, Digest, Mac, SecureRandom } from "effect/crypto";
-import { Hex } from "effect/encoding";
-import { type HttpBody, HttpClientRequest } from "effect/http";
+import * as Arr from "effect/Array";
+import * as Cache from "effect/Cache";
+import * as Context from "effect/Context";
+import type * as CryptoError from "effect/crypto/CryptoError";
+import * as Digest from "effect/crypto/Digest";
+import * as Mac from "effect/crypto/Mac";
+import * as SecureRandom from "effect/crypto/SecureRandom";
+import * as Data from "effect/Data";
+import * as DateTime from "effect/DateTime";
+import * as Effect from "effect/Effect";
+import * as Exit from "effect/Exit";
+import * as Hex from "effect/encoding/Hex";
+import { pipe } from "effect/Function";
+import type * as HttpBody from "effect/http/HttpBody";
+import * as HttpClientRequest from "effect/http/HttpClientRequest";
+import * as Layer from "effect/Layer";
+import * as Match from "effect/Match";
+import * as Option from "effect/Option";
+import * as Order from "effect/Order";
+import * as Record from "effect/Record";
+import * as Redacted from "effect/Redacted";
 import type { AwsCredentials } from "./awsClientConfig.js";
+import { encodeUri } from "./awsUriEncoding.js";
+
+export { encodeUri } from "./awsUriEncoding.js";
 
 export interface AwsSigningContext {
   readonly credentials: AwsCredentials;
@@ -37,6 +45,13 @@ const scopeSuffix = "aws4_request";
 const utf8 = new TextEncoder();
 const queryOrder = Order.Tuple([Order.String, Order.String]);
 
+class SigningKeyScope extends Data.Class<{
+  readonly secret: Redacted.Redacted<string>;
+  readonly date: string;
+  readonly region: string;
+  readonly service: string;
+}> {}
+
 /**
  * The unsignedHeaders pattern matches headers that can change in transit,
  * such as "connection" or "proxy-authorization". AWS must receive the
@@ -56,11 +71,6 @@ const unsignedHeaders =
  */
 const repeatedPathSeparators = /\/{2,}/g;
 
-/**
- * The uriReservedCharacters pattern matches characters that encodeURIComponent
- * leaves as written. SigV4 encodes "!" as "%21" and leaves "A" unchanged.
- */
-const uriReservedCharacters = /[!'()*]/g;
 /** The timestampSeparators pattern reduces "2026-01-01T00:00:00.123Z" to "20260101T000000Z". */
 const timestampSeparators = /[-:]|\.\d{3}/g;
 /** The headerLineBreaks pattern lets a header value such as "a\r\nb" become "a b". */
@@ -69,13 +79,6 @@ const headerLineBreaks = /[\r\n]/g;
 const headerSpaceRuns = /[ \t]+/g;
 /** The headerPadding pattern removes edge spaces from " value " and leaves "a b" unchanged. */
 const headerPadding = /^ | $/g;
-
-/** AWS uses RFC 3986 escapes in request labels and the canonical request. Encode each segment of a greedy label separately to preserve its slashes. */
-export const encodeUri = (value: string) =>
-  encodeURIComponent(value).replace(
-    uriReservedCharacters,
-    (character) => `%${character.charCodeAt(0).toString(16).toUpperCase()}`,
-  );
 
 /**
  * The canonicalizeHeaders function gives the signature and Authorization
@@ -138,14 +141,34 @@ export class AwsRequestSigner extends Context.Service<AwsRequestSigner>()(
       const digest = yield* Digest.Digest;
       const mac = yield* Mac.Mac;
 
-      /**
-       * The signHmac operation derives a key for one part of the signing
-       * scope or signs the final request with the derived key.
-       */
       const signHmac = (key: Uint8Array, data: string) =>
         Mac.key(Mac.hmacSha256, key).pipe(
           Effect.flatMap((key) => mac.sign(key, utf8.encode(data))),
         );
+
+      // AWS derives the key from the secret and signing scope. Effect Cache
+      // shares concurrent derivations, while Redacted keeps the secret out of
+      // diagnostics. A failed lookup remains eligible for another attempt.
+      // See refs/smithy-typescript/packages/signature-v4/src/credentialDerivation.ts
+      // and refs/effect/packages/effect/src/Cache.ts (makeWith).
+      const signingKeys = yield* Cache.makeWith(
+        ({ secret, date, region, service }: SigningKeyScope) =>
+          Effect.reduce(
+            [date, region, service, scopeSuffix],
+            () => utf8.encode(`AWS4${Redacted.value(secret)}`),
+            signHmac,
+          ).pipe(
+            Effect.flatMap((bytes) => Mac.key(Mac.hmacSha256, bytes)),
+            Effect.withSpan("AwsRequestSigner.deriveSigningKey"),
+          ),
+        {
+          capacity: 64,
+          timeToLive: Exit.match({
+            onSuccess: () => "15 minutes",
+            onFailure: () => 0,
+          }),
+        },
+      );
 
       /**
        * The hashPayload method supplies the value SigV4 signs for the body.
@@ -268,17 +291,16 @@ export class AwsRequestSigner extends Context.Service<AwsRequestSigner>()(
             "\n",
           );
 
-          const signature = yield* Effect.reduce(
-            [
+          const key = yield* Cache.get(
+            signingKeys,
+            new SigningKeyScope({
+              secret: Redacted.make(context.credentials.secretAccessKey),
               date,
-              context.region,
-              context.signingName,
-              scopeSuffix,
-              stringToSign,
-            ],
-            () => utf8.encode(`AWS4${context.credentials.secretAccessKey}`),
-            signHmac,
+              region: context.region,
+              service: context.signingName,
+            }),
           );
+          const signature = yield* mac.sign(key, utf8.encode(stringToSign));
 
           return HttpClientRequest.setHeader(
             prepared,
@@ -297,7 +319,7 @@ export class AwsRequestSigner extends Context.Service<AwsRequestSigner>()(
       );
 
       return { hashPayload, signRequest };
-    }),
+    }).pipe(Effect.withSpan("AwsRequestSigner.initialize")),
   },
 ) {}
 

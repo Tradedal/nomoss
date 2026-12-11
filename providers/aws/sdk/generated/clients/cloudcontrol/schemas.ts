@@ -1,1646 +1,647 @@
 // Generated from Smithy's official OpenAPI transformation. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// biome-ignore-all lint/complexity/useRegexLiterals: Smithy patterns can include control characters such as tabs and newlines.
 
-import { Schema } from "effect";
+import { apply } from "effect/Function";
+import * as Schema from "effect/Schema";
 
-export type Operation = "CREATE" | "DELETE" | "UPDATE";
+const initializeSchema = /* @__PURE__ */ apply(undefined);
 
-export const Operation = Schema.Literals([
-  "CREATE",
-  "DELETE",
-  "UPDATE",
-]).annotate({ identifier: "Operation" });
+const schemaPattern = /* @__PURE__ */ initializeSchema(() =>
+  Schema.isPattern(new globalThis.RegExp("^[-A-Za-z0-9+/=]+$", "u")),
+);
 
-export type OperationStatus =
-  | "PENDING"
-  | "IN_PROGRESS"
-  | "SUCCESS"
-  | "FAILED"
-  | "CANCEL_IN_PROGRESS"
-  | "CANCEL_COMPLETE";
+const schemaPattern_2 = /* @__PURE__ */ initializeSchema(() =>
+  Schema.isPattern(new globalThis.RegExp("^.+$", "u")),
+);
 
-export const OperationStatus = Schema.Literals([
-  "PENDING",
-  "IN_PROGRESS",
-  "SUCCESS",
-  "FAILED",
-  "CANCEL_IN_PROGRESS",
-  "CANCEL_COMPLETE",
-]).annotate({ identifier: "OperationStatus" });
-
-export type HandlerErrorCode =
-  | "NotUpdatable"
-  | "InvalidRequest"
-  | "AccessDenied"
-  | "UnauthorizedTaggingOperation"
-  | "InvalidCredentials"
-  | "AlreadyExists"
-  | "NotFound"
-  | "ResourceConflict"
-  | "Throttling"
-  | "ServiceLimitExceeded"
-  | "NotStabilized"
-  | "GeneralServiceException"
-  | "ServiceInternalError"
-  | "ServiceTimeout"
-  | "NetworkFailure"
-  | "InternalFailure";
-
-export const HandlerErrorCode = Schema.Literals([
-  "NotUpdatable",
-  "InvalidRequest",
-  "AccessDenied",
-  "UnauthorizedTaggingOperation",
-  "InvalidCredentials",
-  "AlreadyExists",
-  "NotFound",
-  "ResourceConflict",
-  "Throttling",
-  "ServiceLimitExceeded",
-  "NotStabilized",
-  "GeneralServiceException",
-  "ServiceInternalError",
-  "ServiceTimeout",
-  "NetworkFailure",
-  "InternalFailure",
-]).annotate({ identifier: "HandlerErrorCode" });
-
-export type ProgressEvent = {
-  readonly TypeName?: string;
-  readonly Identifier?: string;
-  readonly RequestToken?: string;
-  readonly HooksRequestToken?: string;
-  readonly Operation?: Operation;
-  readonly OperationStatus?: OperationStatus;
-  readonly EventTime?: number;
-  readonly ResourceModel?: string;
-  readonly StatusMessage?: string;
-  readonly ErrorCode?: HandlerErrorCode;
-  readonly RetryAfter?: number;
-};
-
-export const ProgressEvent = Schema.Struct({
-  TypeName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(10).annotate({
-        expected: "a string with at least 10 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(196).annotate({
-          expected: "a string with at most 196 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^[A-Za-z0-9]{2,64}::[A-Za-z0-9]{2,64}::[A-Za-z0-9]{2,64}$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^[A-Za-z0-9]{2,64}::[A-Za-z0-9]{2,64}::[A-Za-z0-9]{2,64}$",
-        }),
-      ),
-  ),
-  Identifier: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(1024).annotate({
-          expected: "a string with at most 1024 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^.+$", "u")).annotate({
-          expected: "a string matching the RegExp ^.+$",
-        }),
-      ),
-  ),
-  RequestToken: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[-A-Za-z0-9+/=]+$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[-A-Za-z0-9+/=]+$",
-        }),
-      ),
-  ),
-  HooksRequestToken: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[-A-Za-z0-9+/=]+$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[-A-Za-z0-9+/=]+$",
-        }),
-      ),
-  ),
-  Operation: Schema.optionalKey(Operation),
-  OperationStatus: Schema.optionalKey(OperationStatus),
-  EventTime: Schema.optionalKey(
-    Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
+const schemaPattern_3 = /* @__PURE__ */ initializeSchema(() =>
+  Schema.isPattern(
+    new globalThis.RegExp(
+      "^[A-Za-z0-9]{2,64}::[A-Za-z0-9]{2,64}::[A-Za-z0-9]{2,64}$",
+      "u",
     ),
   ),
-  ResourceModel: Schema.optionalKey(
-    Schema.String.annotate({ format: "password" })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(262144).annotate({
-          expected: "a string with at most 262144 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^[\\s\\S]*$", "u")).annotate({
-          expected: "a string matching the RegExp ^[\\s\\S]*$",
-        }),
-      ),
-  ),
-  StatusMessage: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(2048).annotate({
-          expected: "a string with at most 2048 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^[\\s\\S]*$", "u")).annotate({
-          expected: "a string matching the RegExp ^[\\s\\S]*$",
-        }),
-      ),
-  ),
-  ErrorCode: Schema.optionalKey(HandlerErrorCode),
-  RetryAfter: Schema.optionalKey(
-    Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
-    ),
-  ),
-}).annotate({ identifier: "ProgressEvent" });
+);
 
-export type ResourceDescription = {
-  readonly Identifier?: string;
-  readonly Properties?: string;
-};
+const schemaPattern_4 = /* @__PURE__ */ initializeSchema(() =>
+  Schema.isPattern(new globalThis.RegExp("^[A-Za-z0-9-]+$", "u")),
+);
 
-export const ResourceDescription = Schema.Struct({
-  Identifier: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(1024).annotate({
-          expected: "a string with at most 1024 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^.+$", "u")).annotate({
-          expected: "a string matching the RegExp ^.+$",
-        }),
-      ),
+const schemaPattern_5 = /* @__PURE__ */ initializeSchema(() =>
+  Schema.isPattern(
+    new globalThis.RegExp("^arn:.+:iam::[0-9]{12}:role\\/.+$", "u"),
   ),
-  Properties: Schema.optionalKey(
-    Schema.String.annotate({ format: "password" })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(262144).annotate({
-          expected: "a string with at most 262144 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^[\\s\\S]*$", "u")).annotate({
-          expected: "a string matching the RegExp ^[\\s\\S]*$",
-        }),
-      ),
-  ),
-}).annotate({ identifier: "ResourceDescription" });
+);
 
-export type HookProgressEvent = {
-  readonly HookTypeName?: string;
-  readonly HookTypeVersionId?: string;
-  readonly HookTypeArn?: string;
-  readonly InvocationPoint?: string;
-  readonly HookStatus?: string;
-  readonly HookEventTime?: number;
-  readonly HookStatusMessage?: string;
-  readonly FailureMode?: string;
-};
+const schemaPattern_6 = /* @__PURE__ */ initializeSchema(() =>
+  Schema.isPattern(new globalThis.RegExp("^[\\s\\S]*$", "u")),
+);
 
-export const HookProgressEvent = Schema.Struct({
-  HookTypeName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(10).annotate({
-        expected: "a string with at least 10 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(196).annotate({
-          expected: "a string with at most 196 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^[A-Za-z0-9]{2,64}::[A-Za-z0-9]{2,64}::[A-Za-z0-9]{2,64}$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^[A-Za-z0-9]{2,64}::[A-Za-z0-9]{2,64}::[A-Za-z0-9]{2,64}$",
-        }),
-      ),
-  ),
-  HookTypeVersionId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[A-Za-z0-9-]+$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[A-Za-z0-9-]+$",
-        }),
-      ),
-  ),
-  HookTypeArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(2048).annotate({
-          expected: "a string with at most 2048 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^arn:aws.*:.+:.*:.*:.+$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^arn:aws.*:.+:.*:.*:.+$",
-        }),
-      ),
-  ),
-  InvocationPoint: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^[-A-Za-z_]+$", "u")).annotate({
-          expected: "a string matching the RegExp ^[-A-Za-z_]+$",
-        }),
-      ),
-  ),
-  HookStatus: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^[-A-Za-z_]+$", "u")).annotate({
-          expected: "a string matching the RegExp ^[-A-Za-z_]+$",
-        }),
-      ),
-  ),
-  HookEventTime: Schema.optionalKey(
-    Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
-    ),
-  ),
-  HookStatusMessage: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(2048).annotate({
-          expected: "a string with at most 2048 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^[\\s\\S]*$", "u")).annotate({
-          expected: "a string matching the RegExp ^[\\s\\S]*$",
-        }),
-      ),
-  ),
-  FailureMode: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^[-A-Za-z_]+$", "u")).annotate({
-          expected: "a string matching the RegExp ^[-A-Za-z_]+$",
-        }),
-      ),
-  ),
-}).annotate({ identifier: "HookProgressEvent" });
+const schemaPattern_7 = /* @__PURE__ */ initializeSchema(() =>
+  Schema.isPattern(new globalThis.RegExp("^arn:aws.*:.+:.*:.*:.+$", "u")),
+);
 
-export type ResourceRequestStatusFilter = {
-  readonly Operations?: globalThis.ReadonlyArray<Operation>;
-  readonly OperationStatuses?: globalThis.ReadonlyArray<OperationStatus>;
-};
+const schemaPattern_8 = /* @__PURE__ */ initializeSchema(() =>
+  Schema.isPattern(new globalThis.RegExp("^[-A-Za-z_]+$", "u")),
+);
 
-export const ResourceRequestStatusFilter = Schema.Struct({
-  Operations: Schema.optionalKey(Schema.Array(Operation)),
-  OperationStatuses: Schema.optionalKey(Schema.Array(OperationStatus)),
-}).annotate({ identifier: "ResourceRequestStatusFilter" });
-
-export type CancelResourceRequestInput = { readonly RequestToken: string };
-
-export const CancelResourceRequestInput = Schema.Struct({
-  RequestToken: Schema.String.check(
+export const RequestToken = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
     Schema.isMinLength(1).annotate({
       expected: "a value with a length of at least 1",
     }),
-  )
-    .check(
-      Schema.isMaxCodePoints(128).annotate({
-        expected: "a string with at most 128 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[-A-Za-z0-9+/=]+$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^[-A-Za-z0-9+/=]+$",
-      }),
-    ),
-});
-
-export type CancelResourceRequestOutput = {
-  readonly ProgressEvent?: ProgressEvent;
-};
-
-export const CancelResourceRequestOutput = Schema.Struct({
-  ProgressEvent: Schema.optionalKey(ProgressEvent),
-});
-
-export type RequestTokenNotFoundException = { readonly Message?: string };
-
-export const RequestTokenNotFoundException = Schema.Struct({
-  Message: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(2048).annotate({
-          expected: "a string with at most 2048 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^.+$", "u")).annotate({
-          expected: "a string matching the RegExp ^.+$",
-        }),
-      ),
+    Schema.isMaxCodePoints(128).annotate({
+      expected: "a string with at most 128 code points",
+    }),
+    schemaPattern.annotate({ identifier: "RequestToken" }),
   ),
-});
+);
 
-export type ConcurrentModificationException = { readonly Message?: string };
+export type RequestToken = typeof RequestToken.Type;
 
-export const ConcurrentModificationException = Schema.Struct({
-  Message: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(2048).annotate({
-          expected: "a string with at most 2048 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^.+$", "u")).annotate({
-          expected: "a string matching the RegExp ^.+$",
-        }),
-      ),
+export const ErrorMessage = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+    Schema.isMaxCodePoints(2048).annotate({
+      expected: "a string with at most 2048 code points",
+    }),
+    schemaPattern_2.annotate({ identifier: "ErrorMessage" }),
   ),
-});
+);
 
-export type CreateResourceInput = {
-  readonly TypeName: string;
-  readonly TypeVersionId?: string;
-  readonly RoleArn?: string;
-  readonly ClientToken?: string;
-  readonly DesiredState: string;
-};
+export type ErrorMessage = typeof ErrorMessage.Type;
 
-export const CreateResourceInput = Schema.Struct({
-  TypeName: Schema.String.check(
+export const TypeName = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
     Schema.isMinCodePoints(10).annotate({
       expected: "a string with at least 10 code points",
     }),
-  )
-    .check(
-      Schema.isMaxCodePoints(196).annotate({
-        expected: "a string with at most 196 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^[A-Za-z0-9]{2,64}::[A-Za-z0-9]{2,64}::[A-Za-z0-9]{2,64}$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^[A-Za-z0-9]{2,64}::[A-Za-z0-9]{2,64}::[A-Za-z0-9]{2,64}$",
-      }),
-    ),
-  TypeVersionId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[A-Za-z0-9-]+$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[A-Za-z0-9-]+$",
-        }),
-      ),
-  ),
-  RoleArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(2048).annotate({
-          expected: "a string with at most 2048 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^arn:.+:iam::[0-9]{12}:role\\/.+$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^arn:.+:iam::[0-9]{12}:role\\/.+$",
-        }),
-      ),
-  ),
-  ClientToken: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[-A-Za-z0-9+/=]+$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[-A-Za-z0-9+/=]+$",
-        }),
-      ),
-  ),
-  DesiredState: Schema.String.annotate({ format: "password" })
-    .check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-    .check(
-      Schema.isMaxCodePoints(262144).annotate({
-        expected: "a string with at most 262144 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(new globalThis.RegExp("^[\\s\\S]*$", "u")).annotate({
-        expected: "a string matching the RegExp ^[\\s\\S]*$",
-      }),
-    ),
-});
-
-export type CreateResourceOutput = { readonly ProgressEvent?: ProgressEvent };
-
-export const CreateResourceOutput = Schema.Struct({
-  ProgressEvent: Schema.optionalKey(ProgressEvent),
-});
-
-export type AlreadyExistsException = { readonly Message?: string };
-
-export const AlreadyExistsException = Schema.Struct({
-  Message: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(2048).annotate({
-          expected: "a string with at most 2048 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^.+$", "u")).annotate({
-          expected: "a string matching the RegExp ^.+$",
-        }),
-      ),
-  ),
-});
-
-export type GeneralServiceException = { readonly Message?: string };
-
-export const GeneralServiceException = Schema.Struct({
-  Message: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(2048).annotate({
-          expected: "a string with at most 2048 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^.+$", "u")).annotate({
-          expected: "a string matching the RegExp ^.+$",
-        }),
-      ),
-  ),
-});
-
-export type InvalidRequestException = { readonly Message?: string };
-
-export const InvalidRequestException = Schema.Struct({
-  Message: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(2048).annotate({
-          expected: "a string with at most 2048 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^.+$", "u")).annotate({
-          expected: "a string matching the RegExp ^.+$",
-        }),
-      ),
-  ),
-});
-
-export type NotStabilizedException = { readonly Message?: string };
-
-export const NotStabilizedException = Schema.Struct({
-  Message: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(2048).annotate({
-          expected: "a string with at most 2048 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^.+$", "u")).annotate({
-          expected: "a string matching the RegExp ^.+$",
-        }),
-      ),
-  ),
-});
-
-export type NotUpdatableException = { readonly Message?: string };
-
-export const NotUpdatableException = Schema.Struct({
-  Message: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(2048).annotate({
-          expected: "a string with at most 2048 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^.+$", "u")).annotate({
-          expected: "a string matching the RegExp ^.+$",
-        }),
-      ),
-  ),
-});
-
-export type PrivateTypeException = { readonly Message?: string };
-
-export const PrivateTypeException = Schema.Struct({
-  Message: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(2048).annotate({
-          expected: "a string with at most 2048 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^.+$", "u")).annotate({
-          expected: "a string matching the RegExp ^.+$",
-        }),
-      ),
-  ),
-});
-
-export type ServiceLimitExceededException = { readonly Message?: string };
-
-export const ServiceLimitExceededException = Schema.Struct({
-  Message: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(2048).annotate({
-          expected: "a string with at most 2048 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^.+$", "u")).annotate({
-          expected: "a string matching the RegExp ^.+$",
-        }),
-      ),
-  ),
-});
-
-export type InvalidCredentialsException = { readonly Message?: string };
-
-export const InvalidCredentialsException = Schema.Struct({
-  Message: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(2048).annotate({
-          expected: "a string with at most 2048 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^.+$", "u")).annotate({
-          expected: "a string matching the RegExp ^.+$",
-        }),
-      ),
-  ),
-});
-
-export type ResourceNotFoundException = { readonly Message?: string };
-
-export const ResourceNotFoundException = Schema.Struct({
-  Message: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(2048).annotate({
-          expected: "a string with at most 2048 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^.+$", "u")).annotate({
-          expected: "a string matching the RegExp ^.+$",
-        }),
-      ),
-  ),
-});
-
-export type TypeNotFoundException = { readonly Message?: string };
-
-export const TypeNotFoundException = Schema.Struct({
-  Message: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(2048).annotate({
-          expected: "a string with at most 2048 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^.+$", "u")).annotate({
-          expected: "a string matching the RegExp ^.+$",
-        }),
-      ),
-  ),
-});
-
-export type UnsupportedActionException = { readonly Message?: string };
-
-export const UnsupportedActionException = Schema.Struct({
-  Message: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(2048).annotate({
-          expected: "a string with at most 2048 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^.+$", "u")).annotate({
-          expected: "a string matching the RegExp ^.+$",
-        }),
-      ),
-  ),
-});
-
-export type ClientTokenConflictException = { readonly Message?: string };
-
-export const ClientTokenConflictException = Schema.Struct({
-  Message: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(2048).annotate({
-          expected: "a string with at most 2048 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^.+$", "u")).annotate({
-          expected: "a string matching the RegExp ^.+$",
-        }),
-      ),
-  ),
-});
-
-export type ConcurrentOperationException = { readonly Message?: string };
-
-export const ConcurrentOperationException = Schema.Struct({
-  Message: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(2048).annotate({
-          expected: "a string with at most 2048 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^.+$", "u")).annotate({
-          expected: "a string matching the RegExp ^.+$",
-        }),
-      ),
-  ),
-});
-
-export type ResourceConflictException = { readonly Message?: string };
-
-export const ResourceConflictException = Schema.Struct({
-  Message: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(2048).annotate({
-          expected: "a string with at most 2048 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^.+$", "u")).annotate({
-          expected: "a string matching the RegExp ^.+$",
-        }),
-      ),
-  ),
-});
-
-export type ThrottlingException = { readonly Message?: string };
-
-export const ThrottlingException = Schema.Struct({
-  Message: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(2048).annotate({
-          expected: "a string with at most 2048 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^.+$", "u")).annotate({
-          expected: "a string matching the RegExp ^.+$",
-        }),
-      ),
-  ),
-});
-
-export type HandlerFailureException = { readonly Message?: string };
-
-export const HandlerFailureException = Schema.Struct({
-  Message: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(2048).annotate({
-          expected: "a string with at most 2048 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^.+$", "u")).annotate({
-          expected: "a string matching the RegExp ^.+$",
-        }),
-      ),
-  ),
-});
-
-export type HandlerInternalFailureException = { readonly Message?: string };
-
-export const HandlerInternalFailureException = Schema.Struct({
-  Message: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(2048).annotate({
-          expected: "a string with at most 2048 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^.+$", "u")).annotate({
-          expected: "a string matching the RegExp ^.+$",
-        }),
-      ),
-  ),
-});
-
-export type NetworkFailureException = { readonly Message?: string };
-
-export const NetworkFailureException = Schema.Struct({
-  Message: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(2048).annotate({
-          expected: "a string with at most 2048 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^.+$", "u")).annotate({
-          expected: "a string matching the RegExp ^.+$",
-        }),
-      ),
-  ),
-});
-
-export type ServiceInternalErrorException = { readonly Message?: string };
-
-export const ServiceInternalErrorException = Schema.Struct({
-  Message: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(2048).annotate({
-          expected: "a string with at most 2048 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^.+$", "u")).annotate({
-          expected: "a string matching the RegExp ^.+$",
-        }),
-      ),
-  ),
-});
-
-export type DeleteResourceInput = {
-  readonly TypeName: string;
-  readonly TypeVersionId?: string;
-  readonly RoleArn?: string;
-  readonly ClientToken?: string;
-  readonly Identifier: string;
-};
-
-export const DeleteResourceInput = Schema.Struct({
-  TypeName: Schema.String.check(
-    Schema.isMinCodePoints(10).annotate({
-      expected: "a string with at least 10 code points",
+    Schema.isMaxCodePoints(196).annotate({
+      expected: "a string with at most 196 code points",
     }),
-  )
-    .check(
-      Schema.isMaxCodePoints(196).annotate({
-        expected: "a string with at most 196 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^[A-Za-z0-9]{2,64}::[A-Za-z0-9]{2,64}::[A-Za-z0-9]{2,64}$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^[A-Za-z0-9]{2,64}::[A-Za-z0-9]{2,64}::[A-Za-z0-9]{2,64}$",
-      }),
-    ),
-  TypeVersionId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[A-Za-z0-9-]+$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[A-Za-z0-9-]+$",
-        }),
-      ),
+    schemaPattern_3.annotate({ identifier: "TypeName" }),
   ),
-  RoleArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(2048).annotate({
-          expected: "a string with at most 2048 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^arn:.+:iam::[0-9]{12}:role\\/.+$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^arn:.+:iam::[0-9]{12}:role\\/.+$",
-        }),
-      ),
-  ),
-  ClientToken: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[-A-Za-z0-9+/=]+$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[-A-Za-z0-9+/=]+$",
-        }),
-      ),
-  ),
-  Identifier: Schema.String.check(
+);
+
+export type TypeName = typeof TypeName.Type;
+
+export const TypeVersionId = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
     Schema.isMinLength(1).annotate({
       expected: "a value with a length of at least 1",
     }),
-  )
-    .check(
-      Schema.isMaxCodePoints(1024).annotate({
-        expected: "a string with at most 1024 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(new globalThis.RegExp("^.+$", "u")).annotate({
-        expected: "a string matching the RegExp ^.+$",
-      }),
-    ),
-});
-
-export type DeleteResourceOutput = { readonly ProgressEvent?: ProgressEvent };
-
-export const DeleteResourceOutput = Schema.Struct({
-  ProgressEvent: Schema.optionalKey(ProgressEvent),
-});
-
-export type GetResourceInput = {
-  readonly TypeName: string;
-  readonly TypeVersionId?: string;
-  readonly RoleArn?: string;
-  readonly Identifier: string;
-};
-
-export const GetResourceInput = Schema.Struct({
-  TypeName: Schema.String.check(
-    Schema.isMinCodePoints(10).annotate({
-      expected: "a string with at least 10 code points",
+    Schema.isMaxCodePoints(128).annotate({
+      expected: "a string with at most 128 code points",
     }),
-  )
-    .check(
-      Schema.isMaxCodePoints(196).annotate({
-        expected: "a string with at most 196 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^[A-Za-z0-9]{2,64}::[A-Za-z0-9]{2,64}::[A-Za-z0-9]{2,64}$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^[A-Za-z0-9]{2,64}::[A-Za-z0-9]{2,64}::[A-Za-z0-9]{2,64}$",
-      }),
-    ),
-  TypeVersionId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[A-Za-z0-9-]+$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[A-Za-z0-9-]+$",
-        }),
-      ),
+    schemaPattern_4.annotate({ identifier: "TypeVersionId" }),
   ),
-  RoleArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(2048).annotate({
-          expected: "a string with at most 2048 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^arn:.+:iam::[0-9]{12}:role\\/.+$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^arn:.+:iam::[0-9]{12}:role\\/.+$",
-        }),
-      ),
+);
+
+export type TypeVersionId = typeof TypeVersionId.Type;
+
+export const RoleArn = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinCodePoints(20).annotate({
+      expected: "a string with at least 20 code points",
+    }),
+    Schema.isMaxCodePoints(2048).annotate({
+      expected: "a string with at most 2048 code points",
+    }),
+    schemaPattern_5.annotate({ identifier: "RoleArn" }),
   ),
-  Identifier: Schema.String.check(
+);
+
+export type RoleArn = typeof RoleArn.Type;
+
+export const ClientToken = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
     Schema.isMinLength(1).annotate({
       expected: "a value with a length of at least 1",
     }),
-  )
-    .check(
-      Schema.isMaxCodePoints(1024).annotate({
-        expected: "a string with at most 1024 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(new globalThis.RegExp("^.+$", "u")).annotate({
-        expected: "a string matching the RegExp ^.+$",
-      }),
-    ),
-});
-
-export type GetResourceOutput = {
-  readonly TypeName?: string;
-  readonly ResourceDescription?: ResourceDescription;
-};
-
-export const GetResourceOutput = Schema.Struct({
-  TypeName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(10).annotate({
-        expected: "a string with at least 10 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(196).annotate({
-          expected: "a string with at most 196 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^[A-Za-z0-9]{2,64}::[A-Za-z0-9]{2,64}::[A-Za-z0-9]{2,64}$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^[A-Za-z0-9]{2,64}::[A-Za-z0-9]{2,64}::[A-Za-z0-9]{2,64}$",
-        }),
-      ),
+    Schema.isMaxCodePoints(128).annotate({
+      expected: "a string with at most 128 code points",
+    }),
+    schemaPattern.annotate({ identifier: "ClientToken" }),
   ),
-  ResourceDescription: Schema.optionalKey(ResourceDescription),
-});
+);
 
-export type GetResourceRequestStatusInput = { readonly RequestToken: string };
+export type ClientToken = typeof ClientToken.Type;
 
-export const GetResourceRequestStatusInput = Schema.Struct({
-  RequestToken: Schema.String.check(
+export const Properties = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.annotate({ format: "password" }).check(
     Schema.isMinLength(1).annotate({
       expected: "a value with a length of at least 1",
     }),
-  )
-    .check(
-      Schema.isMaxCodePoints(128).annotate({
-        expected: "a string with at most 128 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[-A-Za-z0-9+/=]+$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^[-A-Za-z0-9+/=]+$",
-      }),
-    ),
-});
+    Schema.isMaxCodePoints(262144).annotate({
+      expected: "a string with at most 262144 code points",
+    }),
+    schemaPattern_6.annotate({ identifier: "Properties" }),
+  ),
+);
 
-export type GetResourceRequestStatusOutput = {
-  readonly ProgressEvent?: ProgressEvent;
-  readonly HooksProgressEvent?: globalThis.ReadonlyArray<HookProgressEvent>;
-};
+export type Properties = typeof Properties.Type;
 
-export const GetResourceRequestStatusOutput = Schema.Struct({
-  ProgressEvent: Schema.optionalKey(ProgressEvent),
-  HooksProgressEvent: Schema.optionalKey(Schema.Array(HookProgressEvent)),
-});
+export const Identifier = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+    Schema.isMaxCodePoints(1024).annotate({
+      expected: "a string with at most 1024 code points",
+    }),
+    schemaPattern_2.annotate({ identifier: "Identifier" }),
+  ),
+);
 
-export type ListResourceRequestsInput = {
-  readonly MaxResults?: number;
-  readonly NextToken?: string;
-  readonly ResourceRequestStatusFilter?: ResourceRequestStatusFilter;
-};
+export type Identifier = typeof Identifier.Type;
 
-export const ListResourceRequestsInput = Schema.Struct({
-  MaxResults: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
+export const NextToken = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+    Schema.isMaxCodePoints(2048).annotate({
+      expected: "a string with at most 2048 code points",
+    }),
+    schemaPattern.annotate({ identifier: "NextToken" }),
+  ),
+);
+
+export type NextToken = typeof NextToken.Type;
+
+export const HandlerNextToken = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+    Schema.isMaxCodePoints(4096).annotate({
+      expected: "a string with at most 4096 code points",
+    }),
+    schemaPattern_2.annotate({ identifier: "HandlerNextToken" }),
+  ),
+);
+
+export type HandlerNextToken = typeof HandlerNextToken.Type;
+
+export const PatchDocument = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.annotate({ format: "password" }).check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+    Schema.isMaxCodePoints(262144).annotate({
+      expected: "a string with at most 262144 code points",
+    }),
+    schemaPattern_6.annotate({ identifier: "PatchDocument" }),
+  ),
+);
+
+export type PatchDocument = typeof PatchDocument.Type;
+
+export const Operation = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("CREATE"),
+    Schema.Literal("DELETE"),
+    Schema.Literal("UPDATE"),
+  ]).annotate({ identifier: "Operation" }),
+);
+
+export type Operation = typeof Operation.Type;
+
+export const OperationStatus = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("PENDING"),
+    Schema.Literal("IN_PROGRESS"),
+    Schema.Literal("SUCCESS"),
+    Schema.Literal("FAILED"),
+    Schema.Literal("CANCEL_IN_PROGRESS"),
+    Schema.Literal("CANCEL_COMPLETE"),
+  ]).annotate({ identifier: "OperationStatus" }),
+);
+
+export type OperationStatus = typeof OperationStatus.Type;
+
+export const StatusMessage = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinCodePoints(0).annotate({
+      expected: "a string with at least 0 code points",
+    }),
+    Schema.isMaxCodePoints(2048).annotate({
+      expected: "a string with at most 2048 code points",
+    }),
+    schemaPattern_6.annotate({ identifier: "StatusMessage" }),
+  ),
+);
+
+export type StatusMessage = typeof StatusMessage.Type;
+
+export const HandlerErrorCode = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("NotUpdatable"),
+    Schema.Literal("InvalidRequest"),
+    Schema.Literal("AccessDenied"),
+    Schema.Literal("UnauthorizedTaggingOperation"),
+    Schema.Literal("InvalidCredentials"),
+    Schema.Literal("AlreadyExists"),
+    Schema.Literal("NotFound"),
+    Schema.Literal("ResourceConflict"),
+    Schema.Literal("Throttling"),
+    Schema.Literal("ServiceLimitExceeded"),
+    Schema.Literal("NotStabilized"),
+    Schema.Literal("GeneralServiceException"),
+    Schema.Literal("ServiceInternalError"),
+    Schema.Literal("ServiceTimeout"),
+    Schema.Literal("NetworkFailure"),
+    Schema.Literal("InternalFailure"),
+  ]).annotate({ identifier: "HandlerErrorCode" }),
+);
+
+export type HandlerErrorCode = typeof HandlerErrorCode.Type;
+
+export const HookTypeArn = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+    Schema.isMaxCodePoints(2048).annotate({
+      expected: "a string with at most 2048 code points",
+    }),
+    schemaPattern_7.annotate({ identifier: "HookTypeArn" }),
+  ),
+);
+
+export type HookTypeArn = typeof HookTypeArn.Type;
+
+export const HookInvocationPoint = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+    Schema.isMaxCodePoints(128).annotate({
+      expected: "a string with at most 128 code points",
+    }),
+    schemaPattern_8.annotate({ identifier: "HookInvocationPoint" }),
+  ),
+);
+
+export type HookInvocationPoint = typeof HookInvocationPoint.Type;
+
+export const HookStatus = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+    Schema.isMaxCodePoints(128).annotate({
+      expected: "a string with at most 128 code points",
+    }),
+    schemaPattern_8.annotate({ identifier: "HookStatus" }),
+  ),
+);
+
+export type HookStatus = typeof HookStatus.Type;
+
+export const HookFailureMode = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+    Schema.isMaxCodePoints(128).annotate({
+      expected: "a string with at most 128 code points",
+    }),
+    schemaPattern_8.annotate({ identifier: "HookFailureMode" }),
+  ),
+);
+
+export type HookFailureMode = typeof HookFailureMode.Type;
+
+export const CancelResourceRequestInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    RequestToken: RequestToken,
+  }),
+);
+
+export type CancelResourceRequestInput = typeof CancelResourceRequestInput.Type;
+
+export const GetResourceRequestStatusInput = CancelResourceRequestInput;
+
+export type GetResourceRequestStatusInput =
+  typeof GetResourceRequestStatusInput.Type;
+
+export const RequestTokenNotFoundException = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      Message: Schema.optionalKey(ErrorMessage),
+    }),
+);
+
+export type RequestTokenNotFoundException =
+  typeof RequestTokenNotFoundException.Type;
+
+export const ConcurrentModificationException = RequestTokenNotFoundException;
+
+export type ConcurrentModificationException =
+  typeof ConcurrentModificationException.Type;
+
+export const AlreadyExistsException = RequestTokenNotFoundException;
+
+export type AlreadyExistsException = typeof AlreadyExistsException.Type;
+
+export const GeneralServiceException = RequestTokenNotFoundException;
+
+export type GeneralServiceException = typeof GeneralServiceException.Type;
+
+export const InvalidRequestException = RequestTokenNotFoundException;
+
+export type InvalidRequestException = typeof InvalidRequestException.Type;
+
+export const NotStabilizedException = RequestTokenNotFoundException;
+
+export type NotStabilizedException = typeof NotStabilizedException.Type;
+
+export const NotUpdatableException = RequestTokenNotFoundException;
+
+export type NotUpdatableException = typeof NotUpdatableException.Type;
+
+export const PrivateTypeException = RequestTokenNotFoundException;
+
+export type PrivateTypeException = typeof PrivateTypeException.Type;
+
+export const ServiceLimitExceededException = RequestTokenNotFoundException;
+
+export type ServiceLimitExceededException =
+  typeof ServiceLimitExceededException.Type;
+
+export const InvalidCredentialsException = RequestTokenNotFoundException;
+
+export type InvalidCredentialsException =
+  typeof InvalidCredentialsException.Type;
+
+export const ResourceNotFoundException = RequestTokenNotFoundException;
+
+export type ResourceNotFoundException = typeof ResourceNotFoundException.Type;
+
+export const TypeNotFoundException = RequestTokenNotFoundException;
+
+export type TypeNotFoundException = typeof TypeNotFoundException.Type;
+
+export const UnsupportedActionException = RequestTokenNotFoundException;
+
+export type UnsupportedActionException = typeof UnsupportedActionException.Type;
+
+export const ClientTokenConflictException = RequestTokenNotFoundException;
+
+export type ClientTokenConflictException =
+  typeof ClientTokenConflictException.Type;
+
+export const ConcurrentOperationException = RequestTokenNotFoundException;
+
+export type ConcurrentOperationException =
+  typeof ConcurrentOperationException.Type;
+
+export const ResourceConflictException = RequestTokenNotFoundException;
+
+export type ResourceConflictException = typeof ResourceConflictException.Type;
+
+export const ThrottlingException = RequestTokenNotFoundException;
+
+export type ThrottlingException = typeof ThrottlingException.Type;
+
+export const HandlerFailureException = RequestTokenNotFoundException;
+
+export type HandlerFailureException = typeof HandlerFailureException.Type;
+
+export const HandlerInternalFailureException = RequestTokenNotFoundException;
+
+export type HandlerInternalFailureException =
+  typeof HandlerInternalFailureException.Type;
+
+export const NetworkFailureException = RequestTokenNotFoundException;
+
+export type NetworkFailureException = typeof NetworkFailureException.Type;
+
+export const ServiceInternalErrorException = RequestTokenNotFoundException;
+
+export type ServiceInternalErrorException =
+  typeof ServiceInternalErrorException.Type;
+
+export const CreateResourceInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    TypeName: TypeName,
+    TypeVersionId: Schema.optionalKey(TypeVersionId),
+    RoleArn: Schema.optionalKey(RoleArn),
+    ClientToken: Schema.optionalKey(ClientToken),
+    DesiredState: Properties,
+  }),
+);
+
+export type CreateResourceInput = typeof CreateResourceInput.Type;
+
+export const DeleteResourceInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    TypeName: TypeName,
+    TypeVersionId: Schema.optionalKey(TypeVersionId),
+    RoleArn: Schema.optionalKey(RoleArn),
+    ClientToken: Schema.optionalKey(ClientToken),
+    Identifier: Identifier,
+  }),
+);
+
+export type DeleteResourceInput = typeof DeleteResourceInput.Type;
+
+export const GetResourceInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    TypeName: TypeName,
+    TypeVersionId: Schema.optionalKey(TypeVersionId),
+    RoleArn: Schema.optionalKey(RoleArn),
+    Identifier: Identifier,
+  }),
+);
+
+export type GetResourceInput = typeof GetResourceInput.Type;
+
+export const ResourceDescription = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    Identifier: Schema.optionalKey(Identifier),
+    Properties: Schema.optionalKey(Properties),
+  }).annotate({ identifier: "ResourceDescription" }),
+);
+
+export type ResourceDescription = typeof ResourceDescription.Type;
+
+export const ListResourcesInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    TypeName: TypeName,
+    TypeVersionId: Schema.optionalKey(TypeVersionId),
+    RoleArn: Schema.optionalKey(RoleArn),
+    NextToken: Schema.optionalKey(HandlerNextToken),
+    MaxResults: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
         Schema.isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-      )
-      .check(
         Schema.isLessThanOrEqualTo(100).annotate({
           expected: "a value less than or equal to 100",
         }),
       ),
-  ),
-  NextToken: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(2048).annotate({
-          expected: "a string with at most 2048 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[-A-Za-z0-9+/=]+$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[-A-Za-z0-9+/=]+$",
-        }),
-      ),
-  ),
-  ResourceRequestStatusFilter: Schema.optionalKey(ResourceRequestStatusFilter),
-});
-
-export type ListResourceRequestsOutput = {
-  readonly ResourceRequestStatusSummaries?: globalThis.ReadonlyArray<ProgressEvent>;
-  readonly NextToken?: string;
-};
-
-export const ListResourceRequestsOutput = Schema.Struct({
-  ResourceRequestStatusSummaries: Schema.optionalKey(
-    Schema.Array(ProgressEvent),
-  ),
-  NextToken: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(2048).annotate({
-          expected: "a string with at most 2048 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[-A-Za-z0-9+/=]+$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[-A-Za-z0-9+/=]+$",
-        }),
-      ),
-  ),
-});
-
-export type ListResourcesInput = {
-  readonly TypeName: string;
-  readonly TypeVersionId?: string;
-  readonly RoleArn?: string;
-  readonly NextToken?: string;
-  readonly MaxResults?: number;
-  readonly ResourceModel?: string;
-};
-
-export const ListResourcesInput = Schema.Struct({
-  TypeName: Schema.String.check(
-    Schema.isMinCodePoints(10).annotate({
-      expected: "a string with at least 10 code points",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(196).annotate({
-        expected: "a string with at most 196 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^[A-Za-z0-9]{2,64}::[A-Za-z0-9]{2,64}::[A-Za-z0-9]{2,64}$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^[A-Za-z0-9]{2,64}::[A-Za-z0-9]{2,64}::[A-Za-z0-9]{2,64}$",
-      }),
     ),
-  TypeVersionId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[A-Za-z0-9-]+$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[A-Za-z0-9-]+$",
-        }),
+    ResourceModel: Schema.optionalKey(Properties),
+  }),
+);
+
+export type ListResourcesInput = typeof ListResourcesInput.Type;
+
+export const UpdateResourceInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    TypeName: TypeName,
+    TypeVersionId: Schema.optionalKey(TypeVersionId),
+    RoleArn: Schema.optionalKey(RoleArn),
+    ClientToken: Schema.optionalKey(ClientToken),
+    Identifier: Identifier,
+    PatchDocument: PatchDocument,
+  }),
+);
+
+export type UpdateResourceInput = typeof UpdateResourceInput.Type;
+
+export const ResourceRequestStatusFilter = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      Operations: Schema.optionalKey(Schema.Array(Operation)),
+      OperationStatuses: Schema.optionalKey(Schema.Array(OperationStatus)),
+    }).annotate({ identifier: "ResourceRequestStatusFilter" }),
+);
+
+export type ResourceRequestStatusFilter =
+  typeof ResourceRequestStatusFilter.Type;
+
+export const ProgressEvent = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    TypeName: Schema.optionalKey(TypeName),
+    Identifier: Schema.optionalKey(Identifier),
+    RequestToken: Schema.optionalKey(RequestToken),
+    HooksRequestToken: Schema.optionalKey(RequestToken),
+    Operation: Schema.optionalKey(Operation),
+    OperationStatus: Schema.optionalKey(OperationStatus),
+    EventTime: Schema.optionalKey(
+      Schema.Number.annotate({ format: "double" }).check(
+        Schema.isFinite().annotate({ expected: "a finite number" }),
       ),
-  ),
-  RoleArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(2048).annotate({
-          expected: "a string with at most 2048 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^arn:.+:iam::[0-9]{12}:role\\/.+$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^arn:.+:iam::[0-9]{12}:role\\/.+$",
-        }),
+    ),
+    ResourceModel: Schema.optionalKey(Properties),
+    StatusMessage: Schema.optionalKey(StatusMessage),
+    ErrorCode: Schema.optionalKey(HandlerErrorCode),
+    RetryAfter: Schema.optionalKey(
+      Schema.Number.annotate({ format: "double" }).check(
+        Schema.isFinite().annotate({ expected: "a finite number" }),
       ),
-  ),
-  NextToken: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(4096).annotate({
-          expected: "a string with at most 4096 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^.+$", "u")).annotate({
-          expected: "a string matching the RegExp ^.+$",
-        }),
+    ),
+  }).annotate({ identifier: "ProgressEvent" }),
+);
+
+export type ProgressEvent = typeof ProgressEvent.Type;
+
+export const HookProgressEvent = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    HookTypeName: Schema.optionalKey(TypeName),
+    HookTypeVersionId: Schema.optionalKey(TypeVersionId),
+    HookTypeArn: Schema.optionalKey(HookTypeArn),
+    InvocationPoint: Schema.optionalKey(HookInvocationPoint),
+    HookStatus: Schema.optionalKey(HookStatus),
+    HookEventTime: Schema.optionalKey(
+      Schema.Number.annotate({ format: "double" }).check(
+        Schema.isFinite().annotate({ expected: "a finite number" }),
       ),
-  ),
-  MaxResults: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
+    ),
+    HookStatusMessage: Schema.optionalKey(StatusMessage),
+    FailureMode: Schema.optionalKey(HookFailureMode),
+  }).annotate({ identifier: "HookProgressEvent" }),
+);
+
+export type HookProgressEvent = typeof HookProgressEvent.Type;
+
+export const GetResourceOutput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    TypeName: Schema.optionalKey(TypeName),
+    ResourceDescription: Schema.optionalKey(ResourceDescription),
+  }),
+);
+
+export type GetResourceOutput = typeof GetResourceOutput.Type;
+
+export const ListResourcesOutput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    TypeName: Schema.optionalKey(TypeName),
+    ResourceDescriptions: Schema.optionalKey(Schema.Array(ResourceDescription)),
+    NextToken: Schema.optionalKey(HandlerNextToken),
+  }),
+);
+
+export type ListResourcesOutput = typeof ListResourcesOutput.Type;
+
+export const ListResourceRequestsInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    MaxResults: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
         Schema.isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-      )
-      .check(
         Schema.isLessThanOrEqualTo(100).annotate({
           expected: "a value less than or equal to 100",
         }),
       ),
-  ),
-  ResourceModel: Schema.optionalKey(
-    Schema.String.annotate({ format: "password" })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(262144).annotate({
-          expected: "a string with at most 262144 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^[\\s\\S]*$", "u")).annotate({
-          expected: "a string matching the RegExp ^[\\s\\S]*$",
-        }),
-      ),
-  ),
-});
+    ),
+    NextToken: Schema.optionalKey(NextToken),
+    ResourceRequestStatusFilter: Schema.optionalKey(
+      ResourceRequestStatusFilter,
+    ),
+  }),
+);
 
-export type ListResourcesOutput = {
-  readonly TypeName?: string;
-  readonly ResourceDescriptions?: globalThis.ReadonlyArray<ResourceDescription>;
-  readonly NextToken?: string;
-};
+export type ListResourceRequestsInput = typeof ListResourceRequestsInput.Type;
 
-export const ListResourcesOutput = Schema.Struct({
-  TypeName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(10).annotate({
-        expected: "a string with at least 10 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(196).annotate({
-          expected: "a string with at most 196 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^[A-Za-z0-9]{2,64}::[A-Za-z0-9]{2,64}::[A-Za-z0-9]{2,64}$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^[A-Za-z0-9]{2,64}::[A-Za-z0-9]{2,64}::[A-Za-z0-9]{2,64}$",
-        }),
-      ),
-  ),
-  ResourceDescriptions: Schema.optionalKey(Schema.Array(ResourceDescription)),
-  NextToken: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(4096).annotate({
-          expected: "a string with at most 4096 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^.+$", "u")).annotate({
-          expected: "a string matching the RegExp ^.+$",
-        }),
-      ),
-  ),
-});
-
-export type UpdateResourceInput = {
-  readonly TypeName: string;
-  readonly TypeVersionId?: string;
-  readonly RoleArn?: string;
-  readonly ClientToken?: string;
-  readonly Identifier: string;
-  readonly PatchDocument: string;
-};
-
-export const UpdateResourceInput = Schema.Struct({
-  TypeName: Schema.String.check(
-    Schema.isMinCodePoints(10).annotate({
-      expected: "a string with at least 10 code points",
+export const CancelResourceRequestOutput = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      ProgressEvent: Schema.optionalKey(ProgressEvent),
     }),
-  )
-    .check(
-      Schema.isMaxCodePoints(196).annotate({
-        expected: "a string with at most 196 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^[A-Za-z0-9]{2,64}::[A-Za-z0-9]{2,64}::[A-Za-z0-9]{2,64}$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^[A-Za-z0-9]{2,64}::[A-Za-z0-9]{2,64}::[A-Za-z0-9]{2,64}$",
-      }),
+);
+
+export type CancelResourceRequestOutput =
+  typeof CancelResourceRequestOutput.Type;
+
+export const CreateResourceOutput = CancelResourceRequestOutput;
+
+export type CreateResourceOutput = typeof CreateResourceOutput.Type;
+
+export const DeleteResourceOutput = CancelResourceRequestOutput;
+
+export type DeleteResourceOutput = typeof DeleteResourceOutput.Type;
+
+export const ListResourceRequestsOutput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    ResourceRequestStatusSummaries: Schema.optionalKey(
+      Schema.Array(ProgressEvent),
     ),
-  TypeVersionId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[A-Za-z0-9-]+$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[A-Za-z0-9-]+$",
-        }),
-      ),
-  ),
-  RoleArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(2048).annotate({
-          expected: "a string with at most 2048 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^arn:.+:iam::[0-9]{12}:role\\/.+$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^arn:.+:iam::[0-9]{12}:role\\/.+$",
-        }),
-      ),
-  ),
-  ClientToken: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[-A-Za-z0-9+/=]+$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[-A-Za-z0-9+/=]+$",
-        }),
-      ),
-  ),
-  Identifier: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
+    NextToken: Schema.optionalKey(NextToken),
+  }),
+);
+
+export type ListResourceRequestsOutput = typeof ListResourceRequestsOutput.Type;
+
+export const UpdateResourceOutput = CancelResourceRequestOutput;
+
+export type UpdateResourceOutput = typeof UpdateResourceOutput.Type;
+
+export const GetResourceRequestStatusOutput = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      ProgressEvent: Schema.optionalKey(ProgressEvent),
+      HooksProgressEvent: Schema.optionalKey(Schema.Array(HookProgressEvent)),
     }),
-  )
-    .check(
-      Schema.isMaxCodePoints(1024).annotate({
-        expected: "a string with at most 1024 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(new globalThis.RegExp("^.+$", "u")).annotate({
-        expected: "a string matching the RegExp ^.+$",
-      }),
-    ),
-  PatchDocument: Schema.String.annotate({ format: "password" })
-    .check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-    .check(
-      Schema.isMaxCodePoints(262144).annotate({
-        expected: "a string with at most 262144 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(new globalThis.RegExp("^[\\s\\S]*$", "u")).annotate({
-        expected: "a string matching the RegExp ^[\\s\\S]*$",
-      }),
-    ),
-});
+);
 
-export type UpdateResourceOutput = { readonly ProgressEvent?: ProgressEvent };
-
-export const UpdateResourceOutput = Schema.Struct({
-  ProgressEvent: Schema.optionalKey(ProgressEvent),
-});
+export type GetResourceRequestStatusOutput =
+  typeof GetResourceRequestStatusOutput.Type;

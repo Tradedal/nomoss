@@ -1,44 +1,27 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
-
-interface TagsEntry {
-  readonly Value: string;
-  readonly Key: string;
-}
 
 const TagsEntry = Schema.Struct({
   Value: Schema.String,
   Key: Schema.String,
 }).annotate({ identifier: "TagsEntry" });
 
-type ResourceInputItems = globalThis.ReadonlyArray<TagsEntry>;
-
 const ResourceInputItems = Schema.Array(TagsEntry).annotate({
   description: "Tags associated with the resource.",
 });
 
-export interface AWSDiscovererProps {
-  readonly Description?: string;
-  readonly SourceArn:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "events";
-        readonly resource: "eventbus";
-      }>
-    | string;
-  readonly CrossAccount?: boolean;
-  readonly Tags?: ResourceInputItems;
-}
+export type AWSDiscovererProps = typeof AWSDiscovererPropsSchema.Type;
 
 export const AWSDiscovererResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
@@ -92,11 +75,7 @@ export const AWSDiscovererPropsSchema = annotateResourceSchema(
   AWSDiscovererResourceSchema,
 );
 
-export interface AWSDiscovererOutputs {
-  readonly DiscovererArn?: string;
-  readonly DiscovererId?: string;
-  readonly State?: string;
-}
+export type AWSDiscovererOutputs = typeof AWSDiscovererOutputsSchema.Type;
 
 export const AWSDiscovererOutputsSchema = Schema.Struct({
   DiscovererArn: Schema.optionalKey(
@@ -112,12 +91,7 @@ export const AWSDiscovererOutputsSchema = Schema.Struct({
   ),
 });
 
-export interface AWSDiscovererRequest {
-  readonly Description?: string;
-  readonly SourceArn: string;
-  readonly CrossAccount?: boolean;
-  readonly Tags?: ResourceInputItems;
-}
+export type AWSDiscovererRequest = typeof AWSDiscovererRequestSchema.Type;
 
 export const AWSDiscovererRequestSchema = Schema.Struct({
   Description: Schema.optionalKey(
@@ -137,13 +111,6 @@ export const AWSDiscovererRequestSchema = Schema.Struct({
   Tags: Schema.optionalKey(ResourceInputItems),
 });
 
-/**
- * The AWSDiscovererRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSDiscovererRelationshipIssues = [];
-
 export const AWSDiscovererResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("eventschemas"),
@@ -151,8 +118,8 @@ export const AWSDiscovererResourceTypeSchema = Schema.Struct({
 });
 
 /**
- * The AWSDiscovererResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSDiscovererResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSDiscovererResource<
   Props = AWSDiscovererProps,
@@ -175,10 +142,9 @@ export class AWSDiscovererResource<
       },
     });
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The DiscovererArn getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get DiscovererArn(): Required<AWSDiscovererOutputs>["DiscovererArn"] {
     const value: Required<AWSDiscovererOutputs>["DiscovererArn"] =
@@ -190,10 +156,9 @@ export class AWSDiscovererResource<
       );
     return value;
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The DiscovererId getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get DiscovererId(): Required<AWSDiscovererOutputs>["DiscovererId"] {
     const value: Required<AWSDiscovererOutputs>["DiscovererId"] =
@@ -205,10 +170,9 @@ export class AWSDiscovererResource<
       );
     return value;
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The State getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get State(): Required<AWSDiscovererOutputs>["State"] {
     const value: Required<AWSDiscovererOutputs>["State"] =
@@ -220,12 +184,27 @@ export class AWSDiscovererResource<
       );
     return value;
   }
+  /**
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   */
+  output<Name extends keyof typeof AWSDiscovererOutputsSchema.fields>(
+    name: Name,
+  ) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSDiscovererOutputsSchema.fields[name]),
+    );
+  }
 }
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSDiscovererDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSDiscovererDeclaration<Props>(
   key: ResourceKey,
@@ -234,40 +213,29 @@ export function createAWSDiscovererDeclaration<Props>(
 ): AWSDiscovererResource<Props> {
   const resource: AWSDiscovererResource<Props> =
     new AWSDiscovererResource<Props>(key, props, binding);
-
   return resource;
 }
 
-/**
- * The AWSDiscoverer resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
 export const AWSDiscoverer = Effect.fn("AWSDiscoverer")(function* (input: {
   logicalId: string;
   props: AWSDiscovererProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-
   const key: ResourceKey = { logicalId: input.logicalId };
-
   const declaration = yield* graph.resource(key);
-
   const props = yield* Schema.decodeEffect(AWSDiscovererPropsSchema)(
     input.props,
   );
-
   yield* declaration.registerEntity(AWSDiscovererResourceTypeSchema, {
     propsSchema: AWSDiscovererPropsSchema,
     requestSchema: AWSDiscovererRequestSchema,
     outputsSchema: AWSDiscovererOutputsSchema,
     props,
   });
-
   const resource: AWSDiscovererResource = createAWSDiscovererDeclaration(
     key,
     props,
     declaration.outputs,
   );
-
   return resource;
 });
