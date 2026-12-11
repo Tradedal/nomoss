@@ -4,99 +4,63 @@
 
 **Status:** Experimental
 
-`@nomoss/aws` contains the [AWS](https://docs.aws.amazon.com/) SDK and the Nomoss stack provider. Use imports such as `@nomoss/aws/sts` to call the API directly. Import `@nomoss/aws/provider` and declarations from `@nomoss/aws/resources/<service>/<resource>` when you deploy a stack. The [SDK guide](sdk/README.md) shows how to use AWS clients without the stack engine.
+`@nomoss/aws` is a TypeScript SDK for AWS. Import the service you need, such as `@nomoss/aws/s3` for S3 or `@nomoss/aws/sts` for Security Token Service. The SDK uses Effect to validate inputs and decode responses. The [SDK guide](sdk/README.md) covers service imports, credentials, and browser use.
 
-## Support
-
-Nomoss can deploy, update, and remove supported resources such as VPCs, subnets, IAM roles, S3 buckets, and Lambda functions. Some AWS types have a generated declaration but no management policy. Use the [resource coverage guide](../../docs/application/aws-resource-coverage.md) to check which types have a lifecycle and which operations have run against AWS.
+Nomoss uses the same SDK to apply AWS stack changes. When a stack needs a new SQS queue, for example, Nomoss calls `CreateQueue` through the `@nomoss/aws/sqs` client.
 
 ## Install
 
-Use Node.js 24 or later. Install both packages for a stack, or install `@nomoss/aws` and Effect for direct API calls.
+For Node.js applications, use Node.js 24 or later.
 
 ```sh
-npm install nomoss@dev @nomoss/aws@dev effect@4.1.7
+npm install @nomoss/aws effect@4.2.1
 ```
 
-## Configure
+## Connect to AWS
 
-Set `AWS_PROFILE` to a shared profile and `AWS_REGION` to your target region. If the profile uses IAM Identity Center, first run `aws sso login --profile my-profile` with your profile name. See the [SDK credential guide](sdk/README.md#how-the-sdk-chooses-credentials-and-a-region) for other credential sources.
+Set `AWS_PROFILE` to your AWS CLI profile and `AWS_REGION` to the region you want to use. If the profile uses IAM Identity Center, run `aws sso login --profile my-profile` with your profile name first. The [SDK credential guide](sdk/README.md#how-the-sdk-chooses-credentials-and-a-region) covers other ways to supply credentials.
 
-### Bootstrap an AWS target
+### Check your AWS identity
 
-Run bootstrap with credentials for the target account. In the bootstrap application, declare the resources with `awsBootstrapResources(target, { trustedRoleArn, deployPolicyArn })`. Install them with Nomoss's `withStackCommands` and provide `awsBootstrapStackRuntimeLayer(target)` alongside the application's state Layer. Review the stack with `diff --detailed`, then use `create` for a new bootstrap or `update` to resume a partial deployment. Both roles trust the supplied IAM role. The deploy role uses the supplied managed policy, and the lookup role uses AWS `ReadOnlyAccess` with an explicit denial of KMS decryption. Preserve the existing stack name and state when switching an already deployed bootstrap to this declaration.
-
-### Run a stack on a bootstrapped target
-
-Pass `withAwsStackCommands` a stack with a `target` containing its AWS partition, account, and region. Supply the application's state Layer with `Command.provide`. The current profile supplies the source credentials for STS. Nomoss uses the target's lookup role for `diff`, `dependencies`, and `reconcile`, and the deploy role for `create`, `update`, and `delete`. Nomoss checks the SSM version marker as the selected role before it runs the command. A failed role assumption or version check stops the command before it reaches the resource operations. The `state` commands read the local store directly.
-
-## Examples
-
-Both examples report the account and partition of the AWS principal and the region selected by your configuration. They make an STS request and leave AWS resources unchanged.
-
-### Use with Effect
-
-`AwsEnvironment` needs the same AWS settings and client that the stack uses. Effect checks that the program has those services before it runs. Save this as `aws-environment.mts` and use `yield* readEnvironment` inside an Effect program.
+This example calls `GetCallerIdentity` and prints the ARN of the principal that signed the request. Save it as `whoami.mts` and run `node whoami.mts` with the profile and region you set above.
 
 ```ts
-import { awsClientConfigurationLayerLive } from "@nomoss/aws/credentials";
-import { Effect, Layer } from "effect";
-import { AwsEnvironment, AwsProviderLive } from "@nomoss/aws/provider";
+import { awsClientLayerLive } from "@nomoss/aws/credentials";
+import { makeSTSClient } from "@nomoss/aws/sts";
+import * as Effect from "effect/Effect";
 
-const providerLayer = AwsProviderLive.pipe(
-  Layer.provide(awsClientConfigurationLayerLive),
-);
+const whoami = Effect.gen(function* () {
+  const sts = yield* makeSTSClient;
+  const identity = yield* sts.getCallerIdentity({});
+  return identity.Arn;
+}).pipe(Effect.provide(awsClientLayerLive));
 
-export const readEnvironment = Effect.gen(function* () {
-  const aws = yield* AwsEnvironment;
-  const { account, partition, region } = yield* aws.resolve();
-  return { account, partition, region };
-}).pipe(Effect.provide(providerLayer));
+console.log(await Effect.runPromise(whoami));
 ```
 
-### Use from TypeScript
+## SDK size and latency
 
-Save this as `run-aws-environment.mts` beside `aws-environment.mts` and run `node run-aws-environment.mts`. The program prints the account, partition, and region or reports the failure.
+Nomoss uses AWS service models to generate typed operations. The SDK rejects invalid inputs before it sends a request and checks successful responses against their schemas before it returns data. These checks add work to each call, and Nomoss aims to keep that cost low. The generator shares repeated schema definitions and lets bundlers discard declarations for operations an application never imports. The goal is for an application to load as little code at startup as it would with AWS SDK v3, or less.
 
-```ts
-import { Effect } from "effect";
-import { readEnvironment } from "./aws-environment.mts";
+The [bundle benchmark](https://github.com/Tradedal/nomoss/blob/dev/docs/development/testing.md#compare-sdk-speed-on-aws) bundles the imports for one operation per SDK with the same esbuild settings. Startup size counts the minified Node.js code that static imports load. Deployment size also counts code the SDK can load on demand, such as credential providers. Both builds include default credential discovery.
 
-try {
-  console.log(await Effect.runPromise(readEnvironment));
-} catch (error) {
-  console.error(error);
-  process.exitCode = 1;
-}
-```
+| Operation | Nomoss startup (KiB) | AWS SDK v3 startup (KiB) | Nomoss deployment (KiB) | AWS SDK v3 deployment (KiB) |
+| --- | ---: | ---: | ---: | ---: |
+| S3 `HeadObject` | 323 | 312 | 463 | 400 |
+| Lambda `GetFunctionConfiguration` | 263 | 253 | 424 | 346 |
+| STS `GetCallerIdentity` | 252 | 193 | 412 | 295 |
 
-## Additional features
+Nomoss loaded about 4% more code at startup for S3 and Lambda and 31% more for STS. All three Nomoss deployment bundles were larger.
 
-[sdk/client-core](sdk/client-core/) contains the code that signs and sends requests and decodes responses for the generated clients. [sdk/credentials](sdk/credentials/) resolves AWS profiles and obtains sessions through the generated STS, SSO, and SSO OIDC clients. Client core receives credentials through the `AwsCredentialProvider` service.
+The live benchmark used the same AWS resources and credential session in `us-east-1`. It alternated which SDK went first across 30 request pairs per operation after warmup.
 
-To call IAM directly with your environment or AWS CLI profile, import `makeIAMClient` from `@nomoss/aws/iam` and provide `awsClientLayerLive` from `@nomoss/aws/credentials`. Nomoss calls the same IAM client when it applies supported IAM resources.
+| Operation | Nomoss median / p95 (ms) | AWS SDK v3 median / p95 (ms) |
+| --- | ---: | ---: |
+| S3 `HeadObject` | 48 / 60 | 45 / 55 |
+| Lambda `GetFunctionConfiguration` | 120 / 182 | 111 / 161 |
+| STS `GetCallerIdentity` | 33 / 39 | 30 / 35 |
 
-To call AWS as an IAM role, pass the role ARN and session name in the request to `awsAssumeRoleCredentialsLayer(stsRegion, request)` from `@nomoss/aws/credentials`. Provide HTTP transport and the source principal. For environment keys or a CLI sign-in, provide `awsDefaultCredentialsLayer`. For application-managed keys, decode the source with `AwsCredentials` and map a validation failure to `AwsClientConfigurationError`. Give that acquisition function to `awsCredentialProviderLayer`. The schema, error, and provider constructor are available from `@nomoss/aws/config`.
-
-Pass the role provider to `awsClientConfigLayerFromProvider` from `@nomoss/aws/config`, and provide that configuration and HTTP transport to `awsClientLayer`. The STS region selects where AWS issues the session. The application configures the region where it calls AWS with that session.
-
-When a stack needs its AWS account, partition, or region, yield `AwsEnvironment` from `@nomoss/aws/provider` and call `resolve()`. The service uses STS for the account and partition and the client configuration for the region. It returns branded values that callers can pass to `formatArn`. Pass an empty region for a global IAM ARN. Use the `AwsArn` schema to validate an ARN received as text and `AwsArnFromString` to read its components. Both schemas are available from `@nomoss/aws/model`.
-
-## Change IAM support
-
-To add an IAM API operation, select it in the [IAM Smithy manifest](../../tools/awsServiceResources/sources/iam.json) and regenerate the [IAM client](sdk/generated/clients/iam/client.ts) using the [generation guide](../../tools/awsServiceResources/README.md#generate-aws-service-clients).
-
-The [CloudFormation Registry manifest](../../tools/awsServiceResources/sources/resources.json) selects IAM resource declarations. It includes [groups](generated/resources/iam/group.ts) and [group memberships](generated/resources/iam/usertogroupaddition.ts), which currently have declarations only.
-
-The [role policy](management/iam/role.ts) manages role trust, inline policies, policy attachments, and tags. The [role integration case](../../tests/aws/native/iam/role.integration.test.ts) verifies that updates retain the role's identity and that teardown removes the role from AWS and saved state.
-
-## S3 bucket management
-
-Use the [generated S3 bucket declaration](generated/resources/s3/bucket.ts) to set the bucket properties Nomoss manages. S3 creates buckets with ACLs disabled. To grant access through `AccessControl`, declare one ownership rule with `ObjectWriter` or `BucketOwnerPreferred`. The [bucket access service](management/s3/bucketAccess.ts) rejects a grant without that rule before any bucket write. When the app switches to `BucketOwnerEnforced`, the service withdraws any ACL grant that the app previously declared before it disables ACLs.
-
-The [bucket policy](management/s3/bucket.ts) owns the bucket name and submits create and delete requests. It asks the [configuration service](management/s3/bucketConfiguration.ts) to prepare requests from the desired declaration and the last applied declaration. Preparation validates the requests without sending them to S3. After creation, the policy uses those same requests to configure the bucket. The returned check lets Nomoss confirm the requested settings before it saves the result.
-
-Each configuration service owns the S3 rules for its settings. The [versioning service](management/s3/bucketVersioning.ts) enables versioning before it applies Object Lock. The [lifecycle service for bucket objects](management/s3/bucketLifecycle.ts) maps rules for expiration and storage tiers and clears those rules when the app removes its configuration. The [tag service](management/s3/bucketTags.ts) uses the bucket's ABAC setting to choose the S3 tagging API and keeps tags the app never declared.
+Nomoss's median latency was about 3 ms higher for S3 and STS and 9 ms higher for Lambda. Nomoss also had a higher p95 for all three operations in this run. These figures cover all client work and the AWS network round trip. A separate benchmark would isolate validation cost.
 
 ## License
 

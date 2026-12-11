@@ -2,30 +2,29 @@
 
 ## Tracker maintenance
 
-Keep this section at the top of the tracker. Consolidate completed tasks into delivered outcomes and combine overlapping tasks as work progresses.
+Consolidate completed tasks into delivered outcomes. Give each open task an acceptance condition and check it against the public behavior before closing it. Record the reviewed commit, target branch, and validation at handoff using [Worktree handoffs](../docs/development/worktree-handoffs.md).
 
 ## Scope statement
 
-`@nomoss/aws@0.0.1-dev` ships TypeScript source for all nine generated clients. A plain Node.js 24 process fails to import `@nomoss/aws/sts` with `ERR_UNSUPPORTED_NODE_MODULES_TYPE_STRIPPING`; the README uses `tsx` to run the example. Prepare the npm package for direct use in Node.js as part of the next AWS resource support batch.
+`@nomoss/aws` ships compiled ESM and TypeScript declarations for Nomoss and standalone Effect applications. Restore the handwritten client to the [code review](../docs/development/review-code.md) and [source documentation](../docs/development/code-documentation.md) standards. Keep the published imports, automatic credential discovery, model validation, typed failures, and browser Fetch support. The performance target remains AWS SDK v3 startup size, deployment size, and warm request latency for S3, Lambda, and STS on Node.
 
 ## Direction
 
-Use the existing Effect client, credential providers, and Signature Version 4 signer. Keep the Smithy operation contracts and the stack resource declarations in their existing roles.
-
-Keep one SDK with per-service imports for Nomoss and standalone Effect applications. Keep server-side ESM as the package format and use the Nomoss release version for coordinated releases.
+- The [shared transport](../providers/aws/sdk/client-core/awsHttpTransport.ts) prepares requests, decodes AWS rejections, and retries eligible failures with current signing credentials. Each protocol client decodes successful replies. A caller reading a response stream keeps its scope open until it finishes consuming the stream.
+- The standard Node Layer selects and loads the [credential provider](../providers/aws/sdk/credentials/awsDefaultCredentialChain.ts) in the caller's Effect scope and memo map. A deployment that needs discovery ships the providers it can select. An application with environment credentials can use the [environment Layer](../providers/aws/sdk/credentials/awsClientNodeHttp.ts).
+- The [shared schema emitter](../tools/codegen/schemaEmitter.ts) uses Effect's public `SchemaRepresentation` for generated clients. Preserve schema names and field diagnostics. Use the [schema emission procedure](../docs/development/sdk-schema-emission.md) to check encoding, response validation, and modeled failures after a generator change.
 
 ## Completed work
 
-- [x] The existing client runs AWS operations through shared Effect services for configuration, credentials, signing, requests, and response decoding.
-- [x] The `@nomoss/aws` package contains the generated service clients and shared runtime. Its README shows a direct STS call and explains how the SDK selects credentials and signs requests.
-- [x] Yarn packs compiled ESM and declarations under the existing import paths. The release job installs the archive in a standalone app and checks Node.js and TypeScript before staging it. The archive includes the Effect 4.1.4 peer requirement, Roman Naumenko's contributor credit, and links for documentation and issues.
-- [x] Core AWS configuration receives its profile reader through Effect. The public Node.js Layers share the profile reader and still supply filesystem services for IAM Identity Center token caching. The SDK guide identifies the imports intended for applications.
+- [x] The package exports native Node HTTP/1, a separate HTTP/2 entry for Kinesis subscriptions, and Fetch Layers for applications that supply credentials or read them from the environment. The [release procedure](../docs/operations/releasing.md) checks the packaged imports in a standalone Node.js and TypeScript application.
+- [x] Named operations and full clients share generated bindings. S3 preserves directory bucket session renewal for both forms of `GetObject`. STS and EC2 use the direct [Query binding](../providers/aws/sdk/client-core/awsQueryRequest.ts) for signed form requests and XML responses. The shared emitter generates AWS service and credential clients and also supports full Stripe client generation.
+- [x] The [published comparison](../providers/aws/README.md#sdk-size-and-latency) reports paired Node builds and live reads. Nomoss used more bytes at startup and deployment, and had higher median and p95 request times, for all three operations.
 
 ## Tasks
 
-- [ ] Measure a deployment that only uses environment credentials before deciding whether to distribute Node profile support separately. Effect itself accounts for 62.4 MiB of the measured 70 MiB install. The Node platform package and its WebSocket and type dependencies account for about 4.4 MiB. Keep XML decoding for AWS Query services such as IAM and STS.
-- [ ] Verify the trusted publisher connection on the first release run. Approve the staged SDK in npm before approving the Nomoss release that depends on it.
+- [ ] Integrate the SDK repair from `fix/aws-client-runtime` after the release checks pass. [Node composition](../providers/aws/sdk/credentials/awsClientNode.ts), [shared profile loading](../providers/aws/sdk/credentials/awsClientConfig.ts), and [Query binding](../providers/aws/sdk/client-core/awsQueryCodec.ts) each have one implementation. Full Query clients expose the modeled inputs to TypeScript. The 75 AWS tests, standalone package checks, and paired bundle and live latency tests passed.
+- [ ] Use [the paired benchmark](../docs/development/testing.md#compare-sdk-speed-on-aws) to identify what accounts for the remaining Node bundle and latency differences. Start with STS, which has the largest published startup size difference. Compare startup bytes, deployment bytes, and warm median and p95 with the same build settings and credential session. Use the current direct Query implementation as the baseline. Attribute any proposed change to a measured dependency or request cost and preserve the credential and protocol behavior above.
 
 ## References
 
-[SDK manifest](../providers/aws/sdk/package.json) · [SDK README](../providers/aws/sdk/README.md) · [AWS client configuration](../providers/aws/sdk/client-core/awsClientConfig.ts) · [Effect Node dependencies](../refs/effect/packages/platform/node-shared/package.json) · [AWS Query protocol](../refs/smithy/docs/source-2.0/aws/protocols/aws-query-protocol.rst) · [Distilled AWS package exports](../refs/distilled/packages/aws/package.json) · [Release procedure](../docs/operations/releasing.md)
+The [SDK guide](../providers/aws/sdk/README.md) explains how applications choose transports and credentials. The [package manifest](../providers/aws/package.json) defines the published imports. The [Smithy AWS Query specification](../refs/smithy/docs/source-2.0/aws/protocols/aws-query-protocol.rst) defines the form and XML contracts.

@@ -1,7 +1,5 @@
-// This schema module comes from the selected resource contracts. Do not edit.
-
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's compiled regular expressions.
-import { Effect, Schema } from "effect";
+// biome-ignore-all lint/complexity/useRegexLiterals: Preserve the provider pattern source and flags.
+import { Effect, Function as Fn, Schema } from "effect";
 import { StripeClient } from "../stripeClient.js";
 import type { StripeOperation } from "../stripeClientModel.js";
 import { stripeApiBaseUrl, stripeApiVersion } from "./configuration.js";
@@ -10,83 +8,57 @@ import {
   Stripedeleted_coupon,
   Stripeerror,
 } from "./models/common.js";
+import { schemaPattern_11 } from "./schemaPatterns.js";
 
-export type GetCouponsInput = {
-  readonly created?:
-    | ({
-        readonly gt?: number;
-        readonly gte?: number;
-        readonly lt?: number;
-        readonly lte?: number;
-      } & { readonly [x: string]: Schema.Json })
-    | number;
-  readonly ending_before?: string;
-  readonly expand?: ReadonlyArray<string>;
-  readonly limit?: number;
-  readonly starting_after?: string;
-};
-export type GetCouponsOutput = {
-  readonly data: ReadonlyArray<Stripecoupon>;
-  readonly has_more: boolean;
-  readonly object: "list";
-  readonly url: string;
-} & { readonly [x: string]: Schema.Json };
-export type GetCouponsError = Stripeerror;
-export type PostCouponsInput = {
-  readonly amount_off?: number;
-  readonly applies_to?: { readonly products?: ReadonlyArray<string> } & {
-    readonly [x: string]: Schema.Json;
-  };
-  readonly currency?: string;
-  readonly currency_options?: {
-    readonly [x: string]: { readonly amount_off: number } & {
-      readonly [x: string]: Schema.Json;
-    };
-  };
-  readonly duration?: "forever" | "once" | "repeating";
-  readonly duration_in_months?: number;
-  readonly expand?: ReadonlyArray<string>;
-  readonly id?: string;
-  readonly max_redemptions?: number;
-  readonly metadata?: { readonly [x: string]: string } | "";
-  readonly name?: string;
-  readonly percent_off?: number;
-  readonly redeem_by?: number;
-};
-export type PostCouponsOutput = Stripecoupon;
-export type PostCouponsError = Stripeerror;
-export type GetCouponsCouponInput = {
-  readonly coupon: string;
-  readonly expand?: ReadonlyArray<string>;
-};
-export type GetCouponsCouponOutput = Stripecoupon;
-export type GetCouponsCouponError = Stripeerror;
-export type PostCouponsCouponInput = {
-  readonly currency_options?: {
-    readonly [x: string]: { readonly amount_off: number } & {
-      readonly [x: string]: Schema.Json;
-    };
-  };
-  readonly expand?: ReadonlyArray<string>;
-  readonly metadata?: { readonly [x: string]: string } | "";
-  readonly name?: string;
-  readonly coupon: string;
-};
-export type PostCouponsCouponOutput = Stripecoupon;
-export type PostCouponsCouponError = Stripeerror;
-export type DeleteCouponsCouponInput = { readonly coupon: string };
-export type DeleteCouponsCouponOutput = Stripedeleted_coupon;
-export type DeleteCouponsCouponError = Stripeerror;
-
-export const GetCouponsInput = Schema.Struct({
-  created: Schema.optionalKey(
-    Schema.Union([
+const initializeSchema = /* @__PURE__ */ Fn.apply(undefined);
+export const GetCouponsInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    created: Schema.optionalKey(
+      Schema.Union([
+        Schema.StructWithRest(
+          Schema.Struct({
+            gt: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+            gte: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+            lt: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+            lte: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+          }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({ title: "range_query_specs" }),
+        Schema.Number.check(Schema.isInt()),
+      ]),
+    ),
+    ending_before: Schema.optionalKey(
+      Schema.String.check(Schema.isMaxCodePoints(5000)),
+    ),
+    expand: Schema.optionalKey(
+      Schema.Array(Schema.String.check(Schema.isMaxCodePoints(5000))),
+    ),
+    limit: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+    starting_after: Schema.optionalKey(
+      Schema.String.check(Schema.isMaxCodePoints(5000)),
+    ),
+  }),
+);
+export type GetCouponsInput = typeof GetCouponsInput.Type;
+export const PostCouponsInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    amount_off: Schema.optionalKey(
+      Schema.Number.annotate({
+        description:
+          "A positive integer representing the amount to subtract from an invoice total (required if `percent_off` is not passed).",
+      }).check(Schema.isInt()),
+    ),
+    applies_to: Schema.optionalKey(
       Schema.StructWithRest(
         Schema.Struct({
-          gt: Schema.optionalKey(Schema.Int),
-          gte: Schema.optionalKey(Schema.Int),
-          lt: Schema.optionalKey(Schema.Int),
-          lte: Schema.optionalKey(Schema.Int),
+          products: Schema.optionalKey(
+            Schema.Array(Schema.String.check(Schema.isMaxCodePoints(5000))),
+          ),
         }),
         [
           Schema.Record(
@@ -94,277 +66,214 @@ export const GetCouponsInput = Schema.Struct({
             Schema.Json.annotate({ expected: "JSON value" }),
           ),
         ],
-      ).annotate({ title: "range_query_specs" }),
-      Schema.Int,
-    ]),
-  ),
-  ending_before: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
+      ).annotate({
+        title: "applies_to_params",
+        description:
+          "A hash containing directions for what this Coupon will apply discounts to.",
       }),
     ),
-  ),
-  expand: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
-        }),
-      ),
-    ),
-  ),
-  limit: Schema.optionalKey(Schema.Int),
-  starting_after: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
+    currency: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          "Three-letter [ISO code for the currency](https://stripe.com/docs/currencies) of the `amount_off` parameter (required if `amount_off` is passed).",
+        format: "currency",
       }),
     ),
-  ),
-});
-export const GetCouponsOutput = Schema.StructWithRest(
-  Schema.Struct({
-    data: Schema.Array(Stripecoupon),
-    has_more: Schema.Boolean.annotate({
-      description:
-        "True if this list has another page of items after this one that can be fetched.",
-    }),
-    object: Schema.Literal("list").annotate({
-      description:
-        "String representing the object's type. Objects of the same type share the same value. Always has the value `list`.",
-    }),
-    url: Schema.String.annotate({
-      description: "The URL where this list can be accessed.",
-    })
-      .check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^\\/v1\\/coupons", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^\\/v1\\/coupons",
-        }),
-      ),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-).annotate({ title: "CouponsResourceCouponList", description: "" });
-export const GetCouponsError = Stripeerror;
-export const PostCouponsInput = Schema.Struct({
-  amount_off: Schema.optionalKey(
-    Schema.Number.annotate({
-      description:
-        "A positive integer representing the amount to subtract from an invoice total (required if `percent_off` is not passed).",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
-  ),
-  applies_to: Schema.optionalKey(
-    Schema.StructWithRest(
-      Schema.Struct({
-        products: Schema.optionalKey(
-          Schema.Array(
-            Schema.String.check(
-              Schema.isMaxCodePoints(5000).annotate({
-                expected: "a string with at most 5000 code points",
-              }),
+    currency_options: Schema.optionalKey(
+      Schema.Record(
+        Schema.String,
+        Schema.StructWithRest(
+          Schema.Struct({
+            amount_off: Schema.Number.check(Schema.isInt()),
+          }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
             ),
-          ),
-        ),
+          ],
+        ).annotate({ title: "currency_option" }),
+      ).annotate({
+        description:
+          "Coupons defined in each available currency option (only supported if `amount_off` is passed). Each key must be a three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html) and a [supported currency](https://stripe.com/docs/currencies).",
       }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      title: "applies_to_params",
-      description:
-        "A hash containing directions for what this Coupon will apply discounts to.",
+    ),
+    duration: Schema.optionalKey(
+      Schema.Union([
+        Schema.Literal("forever"),
+        Schema.Literal("once"),
+        Schema.Literal("repeating"),
+      ]).annotate({
+        description:
+          "Specifies how long the discount will be in effect if used on a subscription. Defaults to `once`.",
+      }),
+    ),
+    duration_in_months: Schema.optionalKey(
+      Schema.Number.annotate({
+        description:
+          "Required only if `duration` is `repeating`, in which case it must be a positive integer that specifies the number of months the discount will be in effect.",
+      }).check(Schema.isInt()),
+    ),
+    expand: Schema.optionalKey(
+      Schema.Array(Schema.String.check(Schema.isMaxCodePoints(5000))).annotate({
+        description:
+          "Specifies which fields in the response should be expanded.",
+      }),
+    ),
+    id: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          "Unique string of your choice that will be used to identify this coupon when applying it to a customer. If you don't want to specify a particular code, you can leave the ID blank and we'll generate a random code for you.",
+      }).check(Schema.isMaxCodePoints(5000)),
+    ),
+    max_redemptions: Schema.optionalKey(
+      Schema.Number.annotate({
+        description:
+          "A positive integer specifying the number of times the coupon can be redeemed before it's no longer valid. For example, you might have a 50% off coupon that the first 20 readers of your blog can use.",
+      }).check(Schema.isInt()),
+    ),
+    metadata: Schema.optionalKey(
+      Schema.Union([
+        Schema.Record(Schema.String, Schema.String),
+        Schema.Literal(""),
+      ]).annotate({
+        description:
+          "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
+      }),
+    ),
+    name: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          "Name of the coupon displayed to customers on, for instance invoices, or receipts. By default the `id` is shown if `name` is not set.",
+      }).check(Schema.isMaxCodePoints(40)),
+    ),
+    percent_off: Schema.optionalKey(
+      Schema.Number.annotate({
+        description:
+          "A positive float larger than 0, and smaller or equal to 100, that represents the discount the coupon will apply (required if `amount_off` is not passed).",
+      }).check(Schema.isFinite()),
+    ),
+    redeem_by: Schema.optionalKey(
+      Schema.Number.annotate({
+        description:
+          "Unix timestamp specifying the last time at which the coupon can be redeemed (cannot be set to more than 5 years in the future). After the redeem_by date, the coupon can no longer be applied to new customers.",
+        format: "unix-time",
+      }).check(Schema.isInt()),
+    ),
+  }),
+);
+export type PostCouponsInput = typeof PostCouponsInput.Type;
+export const GetCouponsCouponInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    coupon: Schema.String.check(Schema.isMaxCodePoints(5000)),
+    expand: Schema.optionalKey(
+      Schema.Array(Schema.String.check(Schema.isMaxCodePoints(5000))),
+    ),
+  }),
+);
+export type GetCouponsCouponInput = typeof GetCouponsCouponInput.Type;
+export const PostCouponsCouponInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    currency_options: Schema.optionalKey(
+      Schema.Record(
+        Schema.String,
+        Schema.StructWithRest(
+          Schema.Struct({
+            amount_off: Schema.Number.check(Schema.isInt()),
+          }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({ title: "currency_option" }),
+      ).annotate({
+        description:
+          "Coupons defined in each available currency option (only supported if the coupon is amount-based). Each key must be a three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html) and a [supported currency](https://stripe.com/docs/currencies).",
+      }),
+    ),
+    expand: Schema.optionalKey(
+      Schema.Array(Schema.String.check(Schema.isMaxCodePoints(5000))).annotate({
+        description:
+          "Specifies which fields in the response should be expanded.",
+      }),
+    ),
+    metadata: Schema.optionalKey(
+      Schema.Union([
+        Schema.Record(Schema.String, Schema.String),
+        Schema.Literal(""),
+      ]).annotate({
+        description:
+          "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
+      }),
+    ),
+    name: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          "Name of the coupon displayed to customers on, for instance invoices, or receipts. By default the `id` is shown if `name` is not set.",
+      }).check(Schema.isMaxCodePoints(40)),
+    ),
+    coupon: Schema.String.check(Schema.isMaxCodePoints(5000)),
+  }),
+);
+export type PostCouponsCouponInput = typeof PostCouponsCouponInput.Type;
+export const DeleteCouponsCouponInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    coupon: Schema.String.check(Schema.isMaxCodePoints(5000)),
+  }),
+);
+export type DeleteCouponsCouponInput = typeof DeleteCouponsCouponInput.Type;
+export const DeleteCouponsCouponOutput = /* @__PURE__ */ initializeSchema(
+  () => Stripedeleted_coupon,
+);
+export type DeleteCouponsCouponOutput = typeof DeleteCouponsCouponOutput.Type;
+export const GetCouponsOutput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.StructWithRest(
+    Schema.Struct({
+      data: Schema.Array(Stripecoupon),
+      has_more: Schema.Boolean.annotate({
+        description:
+          "True if this list has another page of items after this one that can be fetched.",
+      }),
+      object: Schema.Literal("list").annotate({
+        description:
+          "String representing the object's type. Objects of the same type share the same value. Always has the value `list`.",
+      }),
+      url: Schema.String.annotate({
+        description: "The URL where this list can be accessed.",
+      }).check(Schema.isMaxCodePoints(5000), schemaPattern_11),
     }),
-  ),
-  currency: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "Three-letter [ISO code for the currency](https://stripe.com/docs/currencies) of the `amount_off` parameter (required if `amount_off` is passed).",
-      format: "currency",
-    }),
-  ),
-  currency_options: Schema.optionalKey(
-    Schema.Record(
-      Schema.String,
-      Schema.StructWithRest(Schema.Struct({ amount_off: Schema.Int }), [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ]).annotate({ title: "currency_option" }),
-    ).annotate({
-      description:
-        "Coupons defined in each available currency option (only supported if `amount_off` is passed). Each key must be a three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html) and a [supported currency](https://stripe.com/docs/currencies).",
-    }),
-  ),
-  duration: Schema.optionalKey(
-    Schema.Literals(["forever", "once", "repeating"]).annotate({
-      description:
-        "Specifies how long the discount will be in effect if used on a subscription. Defaults to `once`.",
-    }),
-  ),
-  duration_in_months: Schema.optionalKey(
-    Schema.Number.annotate({
-      description:
-        "Required only if `duration` is `repeating`, in which case it must be a positive integer that specifies the number of months the discount will be in effect.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
-  ),
-  expand: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
-        }),
+    [
+      Schema.Record(
+        Schema.String,
+        Schema.Json.annotate({ expected: "JSON value" }),
       ),
-    ).annotate({
-      description: "Specifies which fields in the response should be expanded.",
-    }),
-  ),
-  id: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "Unique string of your choice that will be used to identify this coupon when applying it to a customer. If you don't want to specify a particular code, you can leave the ID blank and we'll generate a random code for you.",
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  max_redemptions: Schema.optionalKey(
-    Schema.Number.annotate({
-      description:
-        "A positive integer specifying the number of times the coupon can be redeemed before it's no longer valid. For example, you might have a 50% off coupon that the first 20 readers of your blog can use.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
-  ),
-  metadata: Schema.optionalKey(
-    Schema.Union([
-      Schema.Record(Schema.String, Schema.String),
-      Schema.Literal(""),
-    ]).annotate({
-      description:
-        "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
-    }),
-  ),
-  name: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "Name of the coupon displayed to customers on, for instance invoices, or receipts. By default the `id` is shown if `name` is not set.",
-    }).check(
-      Schema.isMaxCodePoints(40).annotate({
-        expected: "a string with at most 40 code points",
-      }),
-    ),
-  ),
-  percent_off: Schema.optionalKey(
-    Schema.Number.annotate({
-      description:
-        "A positive float larger than 0, and smaller or equal to 100, that represents the discount the coupon will apply (required if `amount_off` is not passed).",
-    }).check(Schema.isFinite().annotate({ expected: "a finite number" })),
-  ),
-  redeem_by: Schema.optionalKey(
-    Schema.Number.annotate({
-      description:
-        "Unix timestamp specifying the last time at which the coupon can be redeemed (cannot be set to more than 5 years in the future). After the redeem_by date, the coupon can no longer be applied to new customers.",
-      format: "unix-time",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
-  ),
-});
-export const PostCouponsOutput = Stripecoupon;
-export const PostCouponsError = Stripeerror;
-export const GetCouponsCouponInput = Schema.Struct({
-  coupon: Schema.String.check(
-    Schema.isMaxCodePoints(5000).annotate({
-      expected: "a string with at most 5000 code points",
-    }),
-  ),
-  expand: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
-        }),
-      ),
-    ),
-  ),
-});
-export const GetCouponsCouponOutput = Stripecoupon;
-export const GetCouponsCouponError = Stripeerror;
-export const PostCouponsCouponInput = Schema.Struct({
-  currency_options: Schema.optionalKey(
-    Schema.Record(
-      Schema.String,
-      Schema.StructWithRest(Schema.Struct({ amount_off: Schema.Int }), [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ]).annotate({ title: "currency_option" }),
-    ).annotate({
-      description:
-        "Coupons defined in each available currency option (only supported if the coupon is amount-based). Each key must be a three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html) and a [supported currency](https://stripe.com/docs/currencies).",
-    }),
-  ),
-  expand: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
-        }),
-      ),
-    ).annotate({
-      description: "Specifies which fields in the response should be expanded.",
-    }),
-  ),
-  metadata: Schema.optionalKey(
-    Schema.Union([
-      Schema.Record(Schema.String, Schema.String),
-      Schema.Literal(""),
-    ]).annotate({
-      description:
-        "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
-    }),
-  ),
-  name: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "Name of the coupon displayed to customers on, for instance invoices, or receipts. By default the `id` is shown if `name` is not set.",
-    }).check(
-      Schema.isMaxCodePoints(40).annotate({
-        expected: "a string with at most 40 code points",
-      }),
-    ),
-  ),
-  coupon: Schema.String.check(
-    Schema.isMaxCodePoints(5000).annotate({
-      expected: "a string with at most 5000 code points",
-    }),
-  ),
-});
-export const PostCouponsCouponOutput = Stripecoupon;
-export const PostCouponsCouponError = Stripeerror;
-export const DeleteCouponsCouponInput = Schema.Struct({
-  coupon: Schema.String.check(
-    Schema.isMaxCodePoints(5000).annotate({
-      expected: "a string with at most 5000 code points",
-    }),
-  ),
-});
-export const DeleteCouponsCouponOutput = Stripedeleted_coupon;
-export const DeleteCouponsCouponError = Stripeerror;
+    ],
+  ).annotate({ title: "CouponsResourceCouponList", description: "" }),
+);
+export type GetCouponsOutput = typeof GetCouponsOutput.Type;
+export const PostCouponsOutput = /* @__PURE__ */ initializeSchema(
+  () => Stripecoupon,
+);
+export type PostCouponsOutput = typeof PostCouponsOutput.Type;
+export const GetCouponsCouponOutput = PostCouponsOutput;
+export type GetCouponsCouponOutput = typeof GetCouponsCouponOutput.Type;
+export const PostCouponsCouponOutput = PostCouponsOutput;
+export type PostCouponsCouponOutput = typeof PostCouponsCouponOutput.Type;
+export const GetCouponsError = /* @__PURE__ */ initializeSchema(
+  () => Stripeerror,
+);
+export type GetCouponsError = typeof GetCouponsError.Type;
+export const PostCouponsError = GetCouponsError;
+export type PostCouponsError = typeof PostCouponsError.Type;
+export const GetCouponsCouponError = GetCouponsError;
+export type GetCouponsCouponError = typeof GetCouponsCouponError.Type;
+export const PostCouponsCouponError = GetCouponsError;
+export type PostCouponsCouponError = typeof PostCouponsCouponError.Type;
+export const DeleteCouponsCouponError = GetCouponsError;
+export type DeleteCouponsCouponError = typeof DeleteCouponsCouponError.Type;
+
 /**
  * The GetCouponsOperation value selects the schemas
  * that validate requests and decode responses for this API version.
@@ -480,7 +389,7 @@ export const DeleteCouponsCouponOperation: StripeOperation & {
  * The makeCouponsClient Effect obtains the application's StripeClient service.
  * Its result exposes functions with the contracts fixed by this specification.
  */
-export const makeCouponsClient = Effect.gen(function* () {
+export const makeCouponsClient = /* @__PURE__ */ Effect.gen(function* () {
   const client = yield* StripeClient;
   /**
    * The GetCoupons function validates its request before it invokes Stripe.

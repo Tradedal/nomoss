@@ -1,5728 +1,3820 @@
 // Generated from Smithy's official OpenAPI transformation. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// biome-ignore-all lint/complexity/useRegexLiterals: Smithy patterns can include control characters such as tabs and newlines.
 
 import { optionalRestJsonMember } from "@nomoss/aws/json-codecs";
-import { Schema } from "effect";
+import { apply } from "effect/Function";
+import * as Schema from "effect/Schema";
 
-export type StageKey = {
-  readonly restApiId?: string;
-  readonly stageName?: string;
-};
+const initializeSchema = /* @__PURE__ */ apply(undefined);
 
-export const StageKey = Schema.Struct({
-  restApiId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  stageName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-}).annotate({ identifier: "StageKey" });
+const schemaPattern = /* @__PURE__ */ initializeSchema(() =>
+  Schema.isPattern(new globalThis.RegExp("^[1-5]\\d\\d$", "u")),
+);
 
-export type MapOfStringToString = { readonly [x: string]: string };
+const schemaPattern_2 = /* @__PURE__ */ initializeSchema(() =>
+  Schema.isPattern(new globalThis.RegExp("^([1-5]\\d\\d|\\*|\\s*)$", "u")),
+);
 
-export const MapOfStringToString = Schema.Record(
-  Schema.String,
-  Schema.String,
-).check(
-  Schema.isPropertyNames(Schema.String).annotate({
-    expected: "an object with property names matching the schema",
-    identifier: "MapOfStringToString",
+export const BadRequestException = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    message: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
   }),
 );
 
-export type AuthorizerType = string;
+export type BadRequestException = typeof BadRequestException.Type;
 
-export const AuthorizerType = Schema.String.annotate({
-  identifier: "AuthorizerType",
-});
+export const ConflictException = BadRequestException;
 
-export type CacheClusterSize = string;
+export type ConflictException = typeof ConflictException.Type;
 
-export const CacheClusterSize = Schema.String.annotate({
-  identifier: "CacheClusterSize",
-});
-
-export type DeploymentCanarySettings = {
-  readonly percentTraffic?: number;
-  readonly stageVariableOverrides?: MapOfStringToString;
-  readonly useStageCache?: boolean;
-};
-
-export const DeploymentCanarySettings = Schema.Struct({
-  percentTraffic: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.Number.annotate({ default: 0, format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+export const LimitExceededException = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    retryAfterSeconds: Schema.optionalKey(
+      optionalRestJsonMember(Schema.String),
     ),
-  ),
-  stageVariableOverrides: Schema.optionalKey(
-    optionalRestJsonMember(MapOfStringToString),
-  ),
-  useStageCache: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
-  ),
-}).annotate({ identifier: "DeploymentCanarySettings" });
-
-export type MethodSnapshot = {
-  readonly authorizationType?: string;
-  readonly apiKeyRequired?: boolean;
-};
-
-export const MethodSnapshot = Schema.Struct({
-  authorizationType: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  apiKeyRequired: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
-  ),
-}).annotate({ identifier: "MethodSnapshot" });
-
-export type MapOfMethodSnapshot = { readonly [x: string]: MethodSnapshot };
-
-export const MapOfMethodSnapshot = Schema.Record(
-  Schema.String,
-  MethodSnapshot,
-).check(
-  Schema.isPropertyNames(Schema.String).annotate({
-    expected: "an object with property names matching the schema",
-    identifier: "MapOfMethodSnapshot",
+    message: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
   }),
 );
 
-export type PathToMapOfMethodSnapshot = {
-  readonly [x: string]: MapOfMethodSnapshot;
-};
+export type LimitExceededException = typeof LimitExceededException.Type;
 
-export const PathToMapOfMethodSnapshot = Schema.Record(
-  Schema.String,
-  MapOfMethodSnapshot,
-).check(
-  Schema.isPropertyNames(Schema.String).annotate({
-    expected: "an object with property names matching the schema",
-    identifier: "PathToMapOfMethodSnapshot",
+export const NotFoundException = BadRequestException;
+
+export type NotFoundException = typeof NotFoundException.Type;
+
+export const TooManyRequestsException = LimitExceededException;
+
+export type TooManyRequestsException = typeof TooManyRequestsException.Type;
+
+export const UnauthorizedException = BadRequestException;
+
+export type UnauthorizedException = typeof UnauthorizedException.Type;
+
+export const CreateBasePathMappingRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      domainName: Schema.String,
+      domainNameId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      basePath: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      restApiId: Schema.String,
+      stage: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    }),
+);
+
+export type CreateBasePathMappingRequest =
+  typeof CreateBasePathMappingRequest.Type;
+
+export const CreateBasePathMappingResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      basePath: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      restApiId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      stage: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    }),
+  );
+
+export type CreateBasePathMappingResponseContent =
+  typeof CreateBasePathMappingResponseContent.Type;
+
+export const ServiceUnavailableException = LimitExceededException;
+
+export type ServiceUnavailableException =
+  typeof ServiceUnavailableException.Type;
+
+export const CreateDocumentationVersionRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      restApiId: Schema.String,
+      documentationVersion: Schema.String,
+      stageName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    }),
+  );
+
+export type CreateDocumentationVersionRequest =
+  typeof CreateDocumentationVersionRequest.Type;
+
+export const CreateDocumentationVersionResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      version: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      createdDate: Schema.optionalKey(
+        optionalRestJsonMember(
+          Schema.Number.annotate({ format: "double" }).check(
+            Schema.isFinite().annotate({ expected: "a finite number" }),
+          ),
+        ),
+      ),
+      description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    }),
+  );
+
+export type CreateDocumentationVersionResponseContent =
+  typeof CreateDocumentationVersionResponseContent.Type;
+
+export const CreateModelRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    restApiId: Schema.String,
+    name: Schema.String,
+    description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    schema: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    contentType: Schema.String,
   }),
 );
 
-export type DocumentationPartType = string;
+export type CreateModelRequest = typeof CreateModelRequest.Type;
 
-export const DocumentationPartType = Schema.String.annotate({
-  identifier: "DocumentationPartType",
-});
-
-export type DocumentationPartLocation = {
-  readonly type: DocumentationPartType;
-  readonly path?: string;
-  readonly method?: string;
-  readonly statusCode?: string;
-  readonly name?: string;
-};
-
-export const DocumentationPartLocation = Schema.Struct({
-  type: DocumentationPartType,
-  path: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  method: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  statusCode: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.String.check(
-        Schema.isPattern(
-          new globalThis.RegExp("^([1-5]\\d\\d|\\*|\\s*)$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^([1-5]\\d\\d|\\*|\\s*)$",
-        }),
-      ),
-    ),
-  ),
-  name: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-}).annotate({ identifier: "DocumentationPartLocation" });
-
-export type EndpointType = string;
-
-export const EndpointType = Schema.String.annotate({
-  identifier: "EndpointType",
-});
-
-export type IpAddressType = string;
-
-export const IpAddressType = Schema.String.annotate({
-  identifier: "IpAddressType",
-});
-
-export type EndpointConfiguration = {
-  readonly types?: globalThis.ReadonlyArray<EndpointType>;
-  readonly ipAddressType?: IpAddressType;
-  readonly vpcEndpointIds?: globalThis.ReadonlyArray<string>;
-};
-
-export const EndpointConfiguration = Schema.Struct({
-  types: Schema.optionalKey(optionalRestJsonMember(Schema.Array(EndpointType))),
-  ipAddressType: Schema.optionalKey(optionalRestJsonMember(IpAddressType)),
-  vpcEndpointIds: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(Schema.String)),
-  ),
-}).annotate({ identifier: "EndpointConfiguration" });
-
-export type SecurityPolicy = string;
-
-export const SecurityPolicy = Schema.String.annotate({
-  identifier: "SecurityPolicy",
-});
-
-export type EndpointAccessMode = string;
-
-export const EndpointAccessMode = Schema.String.annotate({
-  identifier: "EndpointAccessMode",
-});
-
-export type MutualTlsAuthenticationInput = {
-  readonly truststoreUri?: string;
-  readonly truststoreVersion?: string;
-};
-
-export const MutualTlsAuthenticationInput = Schema.Struct({
-  truststoreUri: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  truststoreVersion: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-}).annotate({ identifier: "MutualTlsAuthenticationInput" });
-
-export type RoutingMode = string;
-
-export const RoutingMode = Schema.String.annotate({
-  identifier: "RoutingMode",
-});
-
-export type DomainNameStatus = string;
-
-export const DomainNameStatus = Schema.String.annotate({
-  identifier: "DomainNameStatus",
-});
-
-export type MutualTlsAuthentication = {
-  readonly truststoreUri?: string;
-  readonly truststoreVersion?: string;
-  readonly truststoreWarnings?: globalThis.ReadonlyArray<string>;
-};
-
-export const MutualTlsAuthentication = Schema.Struct({
-  truststoreUri: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  truststoreVersion: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  truststoreWarnings: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(Schema.String)),
-  ),
-}).annotate({ identifier: "MutualTlsAuthentication" });
-
-export type AccessAssociationSourceType = string;
-
-export const AccessAssociationSourceType = Schema.String.annotate({
-  identifier: "AccessAssociationSourceType",
-});
-
-export type MapOfStringToBoolean = { readonly [x: string]: boolean };
-
-export const MapOfStringToBoolean = Schema.Record(
-  Schema.String,
-  Schema.Boolean,
-).check(
-  Schema.isPropertyNames(Schema.String).annotate({
-    expected: "an object with property names matching the schema",
-    identifier: "MapOfStringToBoolean",
+export const CreateModelResponseContent = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    name: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    schema: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    contentType: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
   }),
 );
 
-export type MethodResponse = {
-  readonly statusCode?: string;
-  readonly responseParameters?: MapOfStringToBoolean;
-  readonly responseModels?: MapOfStringToString;
-};
+export type CreateModelResponseContent = typeof CreateModelResponseContent.Type;
 
-export const MethodResponse = Schema.Struct({
-  statusCode: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.String.check(
-        Schema.isPattern(new globalThis.RegExp("^[1-5]\\d\\d$", "u")).annotate({
-          expected: "a string matching the RegExp ^[1-5]\\d\\d$",
-        }),
+export const CreateRequestValidatorRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      restApiId: Schema.String,
+      name: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      validateRequestBody: Schema.optionalKey(
+        optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
       ),
-    ),
-  ),
-  responseParameters: Schema.optionalKey(
-    optionalRestJsonMember(MapOfStringToBoolean),
-  ),
-  responseModels: Schema.optionalKey(
-    optionalRestJsonMember(MapOfStringToString),
-  ),
-}).annotate({ identifier: "MethodResponse" });
+      validateRequestParameters: Schema.optionalKey(
+        optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
+      ),
+    }),
+);
 
-export type MapOfMethodResponse = { readonly [x: string]: MethodResponse };
+export type CreateRequestValidatorRequest =
+  typeof CreateRequestValidatorRequest.Type;
 
-export const MapOfMethodResponse = Schema.Record(
-  Schema.String,
-  MethodResponse,
-).check(
-  Schema.isPropertyNames(Schema.String).annotate({
-    expected: "an object with property names matching the schema",
-    identifier: "MapOfMethodResponse",
+export const CreateRequestValidatorResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      name: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      validateRequestBody: Schema.optionalKey(
+        optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
+      ),
+      validateRequestParameters: Schema.optionalKey(
+        optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
+      ),
+    }),
+  );
+
+export type CreateRequestValidatorResponseContent =
+  typeof CreateRequestValidatorResponseContent.Type;
+
+export const CreateResourceRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    restApiId: Schema.String,
+    parentId: Schema.String,
+    pathPart: Schema.String,
   }),
 );
 
-export type IntegrationType = string;
+export type CreateResourceRequest = typeof CreateResourceRequest.Type;
 
-export const IntegrationType = Schema.String.annotate({
-  identifier: "IntegrationType",
-});
-
-export type ConnectionType = string;
-
-export const ConnectionType = Schema.String.annotate({
-  identifier: "ConnectionType",
-});
-
-export type ContentHandlingStrategy = string;
-
-export const ContentHandlingStrategy = Schema.String.annotate({
-  identifier: "ContentHandlingStrategy",
-});
-
-export type IntegrationResponse = {
-  readonly statusCode?: string;
-  readonly selectionPattern?: string;
-  readonly responseParameters?: MapOfStringToString;
-  readonly responseTemplates?: MapOfStringToString;
-  readonly contentHandling?: ContentHandlingStrategy;
-};
-
-export const IntegrationResponse = Schema.Struct({
-  statusCode: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.String.check(
-        Schema.isPattern(new globalThis.RegExp("^[1-5]\\d\\d$", "u")).annotate({
-          expected: "a string matching the RegExp ^[1-5]\\d\\d$",
-        }),
-      ),
-    ),
-  ),
-  selectionPattern: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  responseParameters: Schema.optionalKey(
-    optionalRestJsonMember(MapOfStringToString),
-  ),
-  responseTemplates: Schema.optionalKey(
-    optionalRestJsonMember(MapOfStringToString),
-  ),
-  contentHandling: Schema.optionalKey(
-    optionalRestJsonMember(ContentHandlingStrategy),
-  ),
-}).annotate({ identifier: "IntegrationResponse" });
-
-export type MapOfIntegrationResponse = {
-  readonly [x: string]: IntegrationResponse;
-};
-
-export const MapOfIntegrationResponse = Schema.Record(
-  Schema.String,
-  IntegrationResponse,
-).check(
-  Schema.isPropertyNames(Schema.String).annotate({
-    expected: "an object with property names matching the schema",
-    identifier: "MapOfIntegrationResponse",
+export const CreateUsagePlanKeyRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    usagePlanId: Schema.String,
+    keyId: Schema.String,
+    keyType: Schema.String,
   }),
 );
 
-export type TlsConfig = { readonly insecureSkipVerification?: boolean };
+export type CreateUsagePlanKeyRequest = typeof CreateUsagePlanKeyRequest.Type;
 
-export const TlsConfig = Schema.Struct({
-  insecureSkipVerification: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
-  ),
-}).annotate({ identifier: "TlsConfig" });
+export const CreateUsagePlanKeyResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      type: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      value: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      name: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    }),
+  );
 
-export type ResponseTransferMode = string;
+export type CreateUsagePlanKeyResponseContent =
+  typeof CreateUsagePlanKeyResponseContent.Type;
 
-export const ResponseTransferMode = Schema.String.annotate({
-  identifier: "ResponseTransferMode",
-});
-
-export type Integration = {
-  readonly type?: IntegrationType;
-  readonly httpMethod?: string;
-  readonly uri?: string;
-  readonly connectionType?: ConnectionType;
-  readonly connectionId?: string;
-  readonly credentials?: string;
-  readonly requestParameters?: MapOfStringToString;
-  readonly requestTemplates?: MapOfStringToString;
-  readonly passthroughBehavior?: string;
-  readonly contentHandling?: ContentHandlingStrategy;
-  readonly timeoutInMillis?: number;
-  readonly cacheNamespace?: string;
-  readonly cacheKeyParameters?: globalThis.ReadonlyArray<string>;
-  readonly integrationResponses?: MapOfIntegrationResponse;
-  readonly tlsConfig?: TlsConfig;
-  readonly responseTransferMode?: ResponseTransferMode;
-  readonly integrationTarget?: string;
-};
-
-export const Integration = Schema.Struct({
-  type: Schema.optionalKey(optionalRestJsonMember(IntegrationType)),
-  httpMethod: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  uri: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  connectionType: Schema.optionalKey(optionalRestJsonMember(ConnectionType)),
-  connectionId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  credentials: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  requestParameters: Schema.optionalKey(
-    optionalRestJsonMember(MapOfStringToString),
-  ),
-  requestTemplates: Schema.optionalKey(
-    optionalRestJsonMember(MapOfStringToString),
-  ),
-  passthroughBehavior: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String),
-  ),
-  contentHandling: Schema.optionalKey(
-    optionalRestJsonMember(ContentHandlingStrategy),
-  ),
-  timeoutInMillis: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.Number.annotate({ default: 0 }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
-    ),
-  ),
-  cacheNamespace: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  cacheKeyParameters: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(Schema.String)),
-  ),
-  integrationResponses: Schema.optionalKey(
-    optionalRestJsonMember(MapOfIntegrationResponse),
-  ),
-  tlsConfig: Schema.optionalKey(optionalRestJsonMember(TlsConfig)),
-  responseTransferMode: Schema.optionalKey(
-    optionalRestJsonMember(ResponseTransferMode),
-  ),
-  integrationTarget: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-}).annotate({ identifier: "Integration" });
-
-export type Method = {
-  readonly httpMethod?: string;
-  readonly authorizationType?: string;
-  readonly authorizerId?: string;
-  readonly apiKeyRequired?: boolean;
-  readonly requestValidatorId?: string;
-  readonly operationName?: string;
-  readonly requestParameters?: MapOfStringToBoolean;
-  readonly requestModels?: MapOfStringToString;
-  readonly methodResponses?: MapOfMethodResponse;
-  readonly methodIntegration?: Integration;
-  readonly authorizationScopes?: globalThis.ReadonlyArray<string>;
-};
-
-export const Method = Schema.Struct({
-  httpMethod: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  authorizationType: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  authorizerId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  apiKeyRequired: Schema.optionalKey(optionalRestJsonMember(Schema.Boolean)),
-  requestValidatorId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  operationName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  requestParameters: Schema.optionalKey(
-    optionalRestJsonMember(MapOfStringToBoolean),
-  ),
-  requestModels: Schema.optionalKey(
-    optionalRestJsonMember(MapOfStringToString),
-  ),
-  methodResponses: Schema.optionalKey(
-    optionalRestJsonMember(MapOfMethodResponse),
-  ),
-  methodIntegration: Schema.optionalKey(optionalRestJsonMember(Integration)),
-  authorizationScopes: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(Schema.String)),
-  ),
-}).annotate({ identifier: "Method" });
-
-export type MapOfMethod = { readonly [x: string]: Method };
-
-export const MapOfMethod = Schema.Record(Schema.String, Method).check(
-  Schema.isPropertyNames(Schema.String).annotate({
-    expected: "an object with property names matching the schema",
-    identifier: "MapOfMethod",
+export const DeleteApiKeyRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    apiKey: Schema.String,
   }),
 );
 
-export type ApiKeySourceType = string;
+export type DeleteApiKeyRequest = typeof DeleteApiKeyRequest.Type;
 
-export const ApiKeySourceType = Schema.String.annotate({
-  identifier: "ApiKeySourceType",
-});
-
-export type ApiStatus = string;
-
-export const ApiStatus = Schema.String.annotate({ identifier: "ApiStatus" });
-
-export type CanarySettings = {
-  readonly percentTraffic?: number;
-  readonly deploymentId?: string;
-  readonly stageVariableOverrides?: MapOfStringToString;
-  readonly useStageCache?: boolean;
-};
-
-export const CanarySettings = Schema.Struct({
-  percentTraffic: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.Number.annotate({ default: 0, format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
-    ),
-  ),
-  deploymentId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  stageVariableOverrides: Schema.optionalKey(
-    optionalRestJsonMember(MapOfStringToString),
-  ),
-  useStageCache: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
-  ),
-}).annotate({ identifier: "CanarySettings" });
-
-export type CacheClusterStatus = string;
-
-export const CacheClusterStatus = Schema.String.annotate({
-  identifier: "CacheClusterStatus",
-});
-
-export type UnauthorizedCacheControlHeaderStrategy = string;
-
-export const UnauthorizedCacheControlHeaderStrategy = Schema.String.annotate({
-  identifier: "UnauthorizedCacheControlHeaderStrategy",
-});
-
-export type MethodSetting = {
-  readonly metricsEnabled?: boolean;
-  readonly loggingLevel?: string;
-  readonly dataTraceEnabled?: boolean;
-  readonly throttlingBurstLimit?: number;
-  readonly throttlingRateLimit?: number;
-  readonly cachingEnabled?: boolean;
-  readonly cacheTtlInSeconds?: number;
-  readonly cacheDataEncrypted?: boolean;
-  readonly requireAuthorizationForCacheControl?: boolean;
-  readonly unauthorizedCacheControlHeaderStrategy?: UnauthorizedCacheControlHeaderStrategy;
-};
-
-export const MethodSetting = Schema.Struct({
-  metricsEnabled: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
-  ),
-  loggingLevel: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  dataTraceEnabled: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
-  ),
-  throttlingBurstLimit: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.Number.annotate({ default: 0 }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
-    ),
-  ),
-  throttlingRateLimit: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.Number.annotate({ default: 0, format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
-    ),
-  ),
-  cachingEnabled: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
-  ),
-  cacheTtlInSeconds: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.Number.annotate({ default: 0 }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
-    ),
-  ),
-  cacheDataEncrypted: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
-  ),
-  requireAuthorizationForCacheControl: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
-  ),
-  unauthorizedCacheControlHeaderStrategy: Schema.optionalKey(
-    optionalRestJsonMember(UnauthorizedCacheControlHeaderStrategy),
-  ),
-}).annotate({ identifier: "MethodSetting" });
-
-export type MapOfMethodSettings = { readonly [x: string]: MethodSetting };
-
-export const MapOfMethodSettings = Schema.Record(
-  Schema.String,
-  MethodSetting,
-).check(
-  Schema.isPropertyNames(Schema.String).annotate({
-    expected: "an object with property names matching the schema",
-    identifier: "MapOfMethodSettings",
+export const DeleteAuthorizerRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    restApiId: Schema.String,
+    authorizerId: Schema.String,
   }),
 );
 
-export type AccessLogSettings = {
-  readonly format?: string;
-  readonly destinationArn?: string;
-};
+export type DeleteAuthorizerRequest = typeof DeleteAuthorizerRequest.Type;
 
-export const AccessLogSettings = Schema.Struct({
-  format: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  destinationArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-}).annotate({ identifier: "AccessLogSettings" });
+export const DeleteBasePathMappingRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      domainName: Schema.String,
+      domainNameId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      basePath: Schema.String,
+    }),
+);
 
-export type ThrottleSettings = {
-  readonly burstLimit?: number;
-  readonly rateLimit?: number;
-};
+export type DeleteBasePathMappingRequest =
+  typeof DeleteBasePathMappingRequest.Type;
 
-export const ThrottleSettings = Schema.Struct({
-  burstLimit: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.Number.annotate({ default: 0 }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
-    ),
-  ),
-  rateLimit: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.Number.annotate({ default: 0, format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
-    ),
-  ),
-}).annotate({ identifier: "ThrottleSettings" });
+export const DeleteClientCertificateRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      clientCertificateId: Schema.String,
+    }),
+);
 
-export type MapOfApiStageThrottleSettings = {
-  readonly [x: string]: ThrottleSettings;
-};
+export type DeleteClientCertificateRequest =
+  typeof DeleteClientCertificateRequest.Type;
 
-export const MapOfApiStageThrottleSettings = Schema.Record(
-  Schema.String,
-  ThrottleSettings,
-).check(
-  Schema.isPropertyNames(Schema.String).annotate({
-    expected: "an object with property names matching the schema",
-    identifier: "MapOfApiStageThrottleSettings",
+export const DeleteDeploymentRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    restApiId: Schema.String,
+    deploymentId: Schema.String,
   }),
 );
 
-export type ApiStage = {
-  readonly apiId?: string;
-  readonly stage?: string;
-  readonly throttle?: MapOfApiStageThrottleSettings;
-};
+export type DeleteDeploymentRequest = typeof DeleteDeploymentRequest.Type;
 
-export const ApiStage = Schema.Struct({
-  apiId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  stage: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  throttle: Schema.optionalKey(
-    optionalRestJsonMember(MapOfApiStageThrottleSettings),
-  ),
-}).annotate({ identifier: "ApiStage" });
+export const DeleteDocumentationPartRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      restApiId: Schema.String,
+      documentationPartId: Schema.String,
+    }),
+);
 
-export type QuotaPeriodType = string;
+export type DeleteDocumentationPartRequest =
+  typeof DeleteDocumentationPartRequest.Type;
 
-export const QuotaPeriodType = Schema.String.annotate({
-  identifier: "QuotaPeriodType",
-});
+export const DeleteDocumentationVersionRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      restApiId: Schema.String,
+      documentationVersion: Schema.String,
+    }),
+  );
 
-export type QuotaSettings = {
-  readonly limit?: number;
-  readonly offset?: number;
-  readonly period?: QuotaPeriodType;
-};
+export type DeleteDocumentationVersionRequest =
+  typeof DeleteDocumentationVersionRequest.Type;
 
-export const QuotaSettings = Schema.Struct({
-  limit: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.Number.annotate({ default: 0 }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
+export const DeleteDomainNameRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    domainName: Schema.String,
+    domainNameId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+  }),
+);
+
+export type DeleteDomainNameRequest = typeof DeleteDomainNameRequest.Type;
+
+export const DeleteDomainNameAccessAssociationRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      domainNameAccessAssociationArn: Schema.String,
+    }),
+  );
+
+export type DeleteDomainNameAccessAssociationRequest =
+  typeof DeleteDomainNameAccessAssociationRequest.Type;
+
+export const DeleteIntegrationRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    restApiId: Schema.String,
+    resourceId: Schema.String,
+    httpMethod: Schema.String,
+  }),
+);
+
+export type DeleteIntegrationRequest = typeof DeleteIntegrationRequest.Type;
+
+export const DeleteIntegrationResponseRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      restApiId: Schema.String,
+      resourceId: Schema.String,
+      httpMethod: Schema.String,
+      statusCode: Schema.String.check(schemaPattern),
+    }),
+  );
+
+export type DeleteIntegrationResponseRequest =
+  typeof DeleteIntegrationResponseRequest.Type;
+
+export const DeleteMethodRequest = DeleteIntegrationRequest;
+
+export type DeleteMethodRequest = typeof DeleteMethodRequest.Type;
+
+export const DeleteMethodResponseRequest = DeleteIntegrationResponseRequest;
+
+export type DeleteMethodResponseRequest =
+  typeof DeleteMethodResponseRequest.Type;
+
+export const DeleteModelRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    restApiId: Schema.String,
+    modelName: Schema.String,
+  }),
+);
+
+export type DeleteModelRequest = typeof DeleteModelRequest.Type;
+
+export const DeleteRequestValidatorRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      restApiId: Schema.String,
+      requestValidatorId: Schema.String,
+    }),
+);
+
+export type DeleteRequestValidatorRequest =
+  typeof DeleteRequestValidatorRequest.Type;
+
+export const DeleteResourceRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    restApiId: Schema.String,
+    resourceId: Schema.String,
+  }),
+);
+
+export type DeleteResourceRequest = typeof DeleteResourceRequest.Type;
+
+export const DeleteRestApiRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    restApiId: Schema.String,
+  }),
+);
+
+export type DeleteRestApiRequest = typeof DeleteRestApiRequest.Type;
+
+export const DeleteStageRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    restApiId: Schema.String,
+    stageName: Schema.String,
+  }),
+);
+
+export type DeleteStageRequest = typeof DeleteStageRequest.Type;
+
+export const DeleteUsagePlanRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    usagePlanId: Schema.String,
+  }),
+);
+
+export type DeleteUsagePlanRequest = typeof DeleteUsagePlanRequest.Type;
+
+export const DeleteUsagePlanKeyRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    usagePlanId: Schema.String,
+    keyId: Schema.String,
+  }),
+);
+
+export type DeleteUsagePlanKeyRequest = typeof DeleteUsagePlanKeyRequest.Type;
+
+export const DeleteVpcLinkRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    vpcLinkId: Schema.String,
+  }),
+);
+
+export type DeleteVpcLinkRequest = typeof DeleteVpcLinkRequest.Type;
+
+export const FlushStageAuthorizersCacheRequest = DeleteStageRequest;
+
+export type FlushStageAuthorizersCacheRequest =
+  typeof FlushStageAuthorizersCacheRequest.Type;
+
+export const FlushStageCacheRequest = DeleteStageRequest;
+
+export type FlushStageCacheRequest = typeof FlushStageCacheRequest.Type;
+
+export const GetAccountRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Record(Schema.String, Schema.Never),
+);
+
+export type GetAccountRequest = typeof GetAccountRequest.Type;
+
+export const GetApiKeyRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    apiKey: Schema.String,
+    includeValue: Schema.optionalKey(optionalRestJsonMember(Schema.Boolean)),
+  }),
+);
+
+export type GetApiKeyRequest = typeof GetApiKeyRequest.Type;
+
+export const GetApiKeysRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    position: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    limit: Schema.optionalKey(
+      optionalRestJsonMember(
+        Schema.Number.check(
+          Schema.isFinite().annotate({ expected: "a finite number" }),
+        ),
       ),
     ),
-  ),
-  offset: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.Number.annotate({ default: 0 }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
+    nameQuery: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    customerId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    includeValues: Schema.optionalKey(optionalRestJsonMember(Schema.Boolean)),
+  }),
+);
+
+export type GetApiKeysRequest = typeof GetApiKeysRequest.Type;
+
+export const GetAuthorizerRequest = DeleteAuthorizerRequest;
+
+export type GetAuthorizerRequest = typeof GetAuthorizerRequest.Type;
+
+export const GetAuthorizersRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    restApiId: Schema.String,
+    position: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    limit: Schema.optionalKey(
+      optionalRestJsonMember(
+        Schema.Number.check(
+          Schema.isFinite().annotate({ expected: "a finite number" }),
+        ),
       ),
     ),
-  ),
-  period: Schema.optionalKey(optionalRestJsonMember(QuotaPeriodType)),
-}).annotate({ identifier: "QuotaSettings" });
+  }),
+);
 
-export type VpcLinkStatus = string;
+export type GetAuthorizersRequest = typeof GetAuthorizersRequest.Type;
 
-export const VpcLinkStatus = Schema.String.annotate({
-  identifier: "VpcLinkStatus",
-});
+export const GetBasePathMappingRequest = DeleteBasePathMappingRequest;
 
-export type GatewayResponseType = string;
+export type GetBasePathMappingRequest = typeof GetBasePathMappingRequest.Type;
 
-export const GatewayResponseType = Schema.String.annotate({
-  identifier: "GatewayResponseType",
-});
+export const GetBasePathMappingResponseContent =
+  CreateBasePathMappingResponseContent;
 
-export type ApiKey = {
-  readonly id?: string;
-  readonly value?: string;
-  readonly name?: string;
-  readonly customerId?: string;
-  readonly description?: string;
-  readonly enabled?: boolean;
-  readonly createdDate?: number;
-  readonly lastUpdatedDate?: number;
-  readonly stageKeys?: globalThis.ReadonlyArray<string>;
-  readonly tags?: MapOfStringToString;
-};
+export type GetBasePathMappingResponseContent =
+  typeof GetBasePathMappingResponseContent.Type;
 
-export const ApiKey = Schema.Struct({
-  id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  value: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  name: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  customerId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  enabled: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
-  ),
-  createdDate: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
+export const GetBasePathMappingsRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    domainName: Schema.String,
+    domainNameId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    position: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    limit: Schema.optionalKey(
+      optionalRestJsonMember(
+        Schema.Number.check(
+          Schema.isFinite().annotate({ expected: "a finite number" }),
+        ),
       ),
     ),
-  ),
-  lastUpdatedDate: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
+  }),
+);
+
+export type GetBasePathMappingsRequest = typeof GetBasePathMappingsRequest.Type;
+
+export const GetClientCertificateRequest = DeleteClientCertificateRequest;
+
+export type GetClientCertificateRequest =
+  typeof GetClientCertificateRequest.Type;
+
+export const GetClientCertificatesRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      position: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      limit: Schema.optionalKey(
+        optionalRestJsonMember(
+          Schema.Number.check(
+            Schema.isFinite().annotate({ expected: "a finite number" }),
+          ),
+        ),
+      ),
+    }),
+);
+
+export type GetClientCertificatesRequest =
+  typeof GetClientCertificatesRequest.Type;
+
+export const GetDeploymentRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    restApiId: Schema.String,
+    deploymentId: Schema.String,
+    embed: Schema.optionalKey(
+      optionalRestJsonMember(Schema.Array(Schema.String)),
+    ),
+  }),
+);
+
+export type GetDeploymentRequest = typeof GetDeploymentRequest.Type;
+
+export const GetDeploymentsRequest = GetAuthorizersRequest;
+
+export type GetDeploymentsRequest = typeof GetDeploymentsRequest.Type;
+
+export const GetDocumentationPartRequest = DeleteDocumentationPartRequest;
+
+export type GetDocumentationPartRequest =
+  typeof GetDocumentationPartRequest.Type;
+
+export const GetDocumentationVersionRequest = DeleteDocumentationVersionRequest;
+
+export type GetDocumentationVersionRequest =
+  typeof GetDocumentationVersionRequest.Type;
+
+export const GetDocumentationVersionResponseContent =
+  CreateDocumentationVersionResponseContent;
+
+export type GetDocumentationVersionResponseContent =
+  typeof GetDocumentationVersionResponseContent.Type;
+
+export const GetDocumentationVersionsRequest = GetAuthorizersRequest;
+
+export type GetDocumentationVersionsRequest =
+  typeof GetDocumentationVersionsRequest.Type;
+
+export const GetDomainNameRequest = DeleteDomainNameRequest;
+
+export type GetDomainNameRequest = typeof GetDomainNameRequest.Type;
+
+export const ExportResponse = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    contentType: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    contentDisposition: Schema.optionalKey(
+      optionalRestJsonMember(Schema.String),
+    ),
+    body: Schema.optionalKey(
+      Schema.Uint8Array.annotate({ expected: "Uint8Array" }),
+    ),
+  }),
+);
+
+export type ExportResponse = typeof ExportResponse.Type;
+
+export const GetGatewayResponsesRequest = GetAuthorizersRequest;
+
+export type GetGatewayResponsesRequest = typeof GetGatewayResponsesRequest.Type;
+
+export const GetIntegrationRequest = DeleteIntegrationRequest;
+
+export type GetIntegrationRequest = typeof GetIntegrationRequest.Type;
+
+export const GetIntegrationResponseRequest = DeleteIntegrationResponseRequest;
+
+export type GetIntegrationResponseRequest =
+  typeof GetIntegrationResponseRequest.Type;
+
+export const GetMethodRequest = DeleteIntegrationRequest;
+
+export type GetMethodRequest = typeof GetMethodRequest.Type;
+
+export const GetMethodResponseRequest = DeleteIntegrationResponseRequest;
+
+export type GetMethodResponseRequest = typeof GetMethodResponseRequest.Type;
+
+export const GetModelRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    restApiId: Schema.String,
+    modelName: Schema.String,
+    flatten: Schema.optionalKey(
+      optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
+    ),
+  }),
+);
+
+export type GetModelRequest = typeof GetModelRequest.Type;
+
+export const GetModelResponseContent = CreateModelResponseContent;
+
+export type GetModelResponseContent = typeof GetModelResponseContent.Type;
+
+export const GetModelTemplateRequest = DeleteModelRequest;
+
+export type GetModelTemplateRequest = typeof GetModelTemplateRequest.Type;
+
+export const GetModelTemplateResponseContent = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      value: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    }),
+);
+
+export type GetModelTemplateResponseContent =
+  typeof GetModelTemplateResponseContent.Type;
+
+export const GetModelsRequest = GetAuthorizersRequest;
+
+export type GetModelsRequest = typeof GetModelsRequest.Type;
+
+export const GetRequestValidatorRequest = DeleteRequestValidatorRequest;
+
+export type GetRequestValidatorRequest = typeof GetRequestValidatorRequest.Type;
+
+export const GetRequestValidatorResponseContent =
+  CreateRequestValidatorResponseContent;
+
+export type GetRequestValidatorResponseContent =
+  typeof GetRequestValidatorResponseContent.Type;
+
+export const GetRequestValidatorsRequest = GetAuthorizersRequest;
+
+export type GetRequestValidatorsRequest =
+  typeof GetRequestValidatorsRequest.Type;
+
+export const GetResourceRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    restApiId: Schema.String,
+    resourceId: Schema.String,
+    embed: Schema.optionalKey(
+      optionalRestJsonMember(Schema.Array(Schema.String)),
+    ),
+  }),
+);
+
+export type GetResourceRequest = typeof GetResourceRequest.Type;
+
+export const GetResourcesRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    restApiId: Schema.String,
+    position: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    limit: Schema.optionalKey(
+      optionalRestJsonMember(
+        Schema.Number.check(
+          Schema.isFinite().annotate({ expected: "a finite number" }),
+        ),
       ),
     ),
-  ),
-  stageKeys: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(Schema.String)),
-  ),
-  tags: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
-}).annotate({ identifier: "ApiKey" });
+    embed: Schema.optionalKey(
+      optionalRestJsonMember(Schema.Array(Schema.String)),
+    ),
+  }),
+);
 
-export type Authorizer = {
-  readonly id?: string;
-  readonly name?: string;
-  readonly type?: AuthorizerType;
-  readonly providerARNs?: globalThis.ReadonlyArray<string>;
-  readonly authType?: string;
-  readonly authorizerUri?: string;
-  readonly authorizerCredentials?: string;
-  readonly identitySource?: string;
-  readonly identityValidationExpression?: string;
-  readonly authorizerResultTtlInSeconds?: number;
-};
+export type GetResourcesRequest = typeof GetResourcesRequest.Type;
 
-export const Authorizer = Schema.Struct({
-  id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  name: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  type: Schema.optionalKey(optionalRestJsonMember(AuthorizerType)),
-  providerARNs: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(Schema.String)),
-  ),
-  authType: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  authorizerUri: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  authorizerCredentials: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String),
-  ),
-  identitySource: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  identityValidationExpression: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String),
-  ),
-  authorizerResultTtlInSeconds: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Finite),
-  ),
-}).annotate({ identifier: "Authorizer" });
+export const GetRestApiRequest = DeleteRestApiRequest;
 
-export type BasePathMapping = {
-  readonly basePath?: string;
-  readonly restApiId?: string;
-  readonly stage?: string;
-};
+export type GetRestApiRequest = typeof GetRestApiRequest.Type;
 
-export const BasePathMapping = Schema.Struct({
-  basePath: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  restApiId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  stage: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-}).annotate({ identifier: "BasePathMapping" });
+export const GetRestApisRequest = GetClientCertificatesRequest;
 
-export type ClientCertificate = {
-  readonly clientCertificateId?: string;
-  readonly description?: string;
-  readonly pemEncodedCertificate?: string;
-  readonly createdDate?: number;
-  readonly expirationDate?: number;
-  readonly tags?: MapOfStringToString;
-};
+export type GetRestApisRequest = typeof GetRestApisRequest.Type;
 
-export const ClientCertificate = Schema.Struct({
-  clientCertificateId: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String),
-  ),
-  description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  pemEncodedCertificate: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String),
-  ),
-  createdDate: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
+export const SdkResponse = ExportResponse;
+
+export type SdkResponse = typeof SdkResponse.Type;
+
+export const GetSdkTypeRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    id: Schema.String,
+  }),
+);
+
+export type GetSdkTypeRequest = typeof GetSdkTypeRequest.Type;
+
+export const GetSdkTypesRequest = GetClientCertificatesRequest;
+
+export type GetSdkTypesRequest = typeof GetSdkTypesRequest.Type;
+
+export const GetStageRequest = DeleteStageRequest;
+
+export type GetStageRequest = typeof GetStageRequest.Type;
+
+export const GetStagesRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    restApiId: Schema.String,
+    deploymentId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+  }),
+);
+
+export type GetStagesRequest = typeof GetStagesRequest.Type;
+
+export const GetTagsRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    resourceArn: Schema.String,
+    position: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    limit: Schema.optionalKey(
+      optionalRestJsonMember(
+        Schema.Number.check(
+          Schema.isFinite().annotate({ expected: "a finite number" }),
+        ),
       ),
     ),
-  ),
-  expirationDate: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
+  }),
+);
+
+export type GetTagsRequest = typeof GetTagsRequest.Type;
+
+export const GetUsageRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    usagePlanId: Schema.String,
+    keyId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    startDate: Schema.String,
+    endDate: Schema.String,
+    position: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    limit: Schema.optionalKey(
+      optionalRestJsonMember(
+        Schema.Number.check(
+          Schema.isFinite().annotate({ expected: "a finite number" }),
+        ),
       ),
     ),
-  ),
-  tags: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
-}).annotate({ identifier: "ClientCertificate" });
+  }),
+);
 
-export type Deployment = {
-  readonly id?: string;
-  readonly description?: string;
-  readonly createdDate?: number;
-  readonly apiSummary?: PathToMapOfMethodSnapshot;
-};
+export type GetUsageRequest = typeof GetUsageRequest.Type;
 
-export const Deployment = Schema.Struct({
-  id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  createdDate: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
+export const GetUsagePlanRequest = DeleteUsagePlanRequest;
+
+export type GetUsagePlanRequest = typeof GetUsagePlanRequest.Type;
+
+export const GetUsagePlanKeyRequest = DeleteUsagePlanKeyRequest;
+
+export type GetUsagePlanKeyRequest = typeof GetUsagePlanKeyRequest.Type;
+
+export const GetUsagePlanKeyResponseContent = CreateUsagePlanKeyResponseContent;
+
+export type GetUsagePlanKeyResponseContent =
+  typeof GetUsagePlanKeyResponseContent.Type;
+
+export const GetUsagePlanKeysRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    usagePlanId: Schema.String,
+    position: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    limit: Schema.optionalKey(
+      optionalRestJsonMember(
+        Schema.Number.check(
+          Schema.isFinite().annotate({ expected: "a finite number" }),
+        ),
       ),
     ),
-  ),
-  apiSummary: Schema.optionalKey(
-    optionalRestJsonMember(PathToMapOfMethodSnapshot),
-  ),
-}).annotate({ identifier: "Deployment" });
+    nameQuery: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+  }),
+);
 
-export type LocationStatusType = string;
+export type GetUsagePlanKeysRequest = typeof GetUsagePlanKeysRequest.Type;
 
-export const LocationStatusType = Schema.String.annotate({
-  identifier: "LocationStatusType",
-});
-
-export type DocumentationPart = {
-  readonly id?: string;
-  readonly location?: DocumentationPartLocation;
-  readonly properties?: string;
-};
-
-export const DocumentationPart = Schema.Struct({
-  id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  location: Schema.optionalKey(
-    optionalRestJsonMember(DocumentationPartLocation),
-  ),
-  properties: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-}).annotate({ identifier: "DocumentationPart" });
-
-export type DocumentationVersion = {
-  readonly version?: string;
-  readonly createdDate?: number;
-  readonly description?: string;
-};
-
-export const DocumentationVersion = Schema.Struct({
-  version: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  createdDate: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
+export const GetUsagePlansRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    position: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    keyId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    limit: Schema.optionalKey(
+      optionalRestJsonMember(
+        Schema.Number.check(
+          Schema.isFinite().annotate({ expected: "a finite number" }),
+        ),
       ),
     ),
+  }),
+);
+
+export type GetUsagePlansRequest = typeof GetUsagePlansRequest.Type;
+
+export const GetVpcLinkRequest = DeleteVpcLinkRequest;
+
+export type GetVpcLinkRequest = typeof GetVpcLinkRequest.Type;
+
+export const GetVpcLinksRequest = GetClientCertificatesRequest;
+
+export type GetVpcLinksRequest = typeof GetVpcLinksRequest.Type;
+
+export const ImportApiKeysResponseContent = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      ids: Schema.optionalKey(
+        optionalRestJsonMember(Schema.Array(Schema.String)),
+      ),
+      warnings: Schema.optionalKey(
+        optionalRestJsonMember(Schema.Array(Schema.String)),
+      ),
+    }),
+);
+
+export type ImportApiKeysResponseContent =
+  typeof ImportApiKeysResponseContent.Type;
+
+export const ImportDocumentationPartsResponseContent =
+  ImportApiKeysResponseContent;
+
+export type ImportDocumentationPartsResponseContent =
+  typeof ImportDocumentationPartsResponseContent.Type;
+
+export const RejectDomainNameAccessAssociationRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      domainNameAccessAssociationArn: Schema.String,
+      domainNameArn: Schema.String,
+    }),
+  );
+
+export type RejectDomainNameAccessAssociationRequest =
+  typeof RejectDomainNameAccessAssociationRequest.Type;
+
+export const UntagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    resourceArn: Schema.String,
+    tagKeys: Schema.Array(Schema.String),
+  }),
+);
+
+export type UntagResourceRequest = typeof UntagResourceRequest.Type;
+
+export const UpdateBasePathMappingResponseContent =
+  CreateBasePathMappingResponseContent;
+
+export type UpdateBasePathMappingResponseContent =
+  typeof UpdateBasePathMappingResponseContent.Type;
+
+export const UpdateDocumentationVersionResponseContent =
+  CreateDocumentationVersionResponseContent;
+
+export type UpdateDocumentationVersionResponseContent =
+  typeof UpdateDocumentationVersionResponseContent.Type;
+
+export const UpdateModelResponseContent = CreateModelResponseContent;
+
+export type UpdateModelResponseContent = typeof UpdateModelResponseContent.Type;
+
+export const UpdateRequestValidatorResponseContent =
+  CreateRequestValidatorResponseContent;
+
+export type UpdateRequestValidatorResponseContent =
+  typeof UpdateRequestValidatorResponseContent.Type;
+
+export const StageKey = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    restApiId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    stageName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+  }).annotate({ identifier: "StageKey" }),
+);
+
+export type StageKey = typeof StageKey.Type;
+
+export const MapOfStringToString = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Record(Schema.String, Schema.String).check(
+    Schema.isPropertyNames(Schema.String).annotate({
+      identifier: "MapOfStringToString",
+      expected: "an object with property names matching the schema",
+    }),
   ),
-  description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-}).annotate({ identifier: "DocumentationVersion" });
+);
 
-export type ResourceOwner = string;
+export type MapOfStringToString = typeof MapOfStringToString.Type;
 
-export const ResourceOwner = Schema.String.annotate({
-  identifier: "ResourceOwner",
-});
+export const AuthorizerType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.annotate({ identifier: "AuthorizerType" }),
+);
 
-export type DomainNameAccessAssociation = {
-  readonly domainNameAccessAssociationArn?: string;
-  readonly domainNameArn?: string;
-  readonly accessAssociationSourceType?: AccessAssociationSourceType;
-  readonly accessAssociationSource?: string;
-  readonly tags?: MapOfStringToString;
-};
+export type AuthorizerType = typeof AuthorizerType.Type;
 
-export const DomainNameAccessAssociation = Schema.Struct({
-  domainNameAccessAssociationArn: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String),
-  ),
-  domainNameArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  accessAssociationSourceType: Schema.optionalKey(
-    optionalRestJsonMember(AccessAssociationSourceType),
-  ),
-  accessAssociationSource: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String),
-  ),
-  tags: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
-}).annotate({ identifier: "DomainNameAccessAssociation" });
+export const CacheClusterSize = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.annotate({ identifier: "CacheClusterSize" }),
+);
 
-export type DomainName = {
-  readonly domainName?: string;
-  readonly domainNameId?: string;
-  readonly domainNameArn?: string;
-  readonly certificateName?: string;
-  readonly certificateArn?: string;
-  readonly certificateUploadDate?: number;
-  readonly regionalDomainName?: string;
-  readonly regionalHostedZoneId?: string;
-  readonly regionalCertificateName?: string;
-  readonly regionalCertificateArn?: string;
-  readonly distributionDomainName?: string;
-  readonly distributionHostedZoneId?: string;
-  readonly endpointConfiguration?: EndpointConfiguration;
-  readonly domainNameStatus?: DomainNameStatus;
-  readonly domainNameStatusMessage?: string;
-  readonly securityPolicy?: SecurityPolicy;
-  readonly endpointAccessMode?: EndpointAccessMode;
-  readonly tags?: MapOfStringToString;
-  readonly mutualTlsAuthentication?: MutualTlsAuthentication;
-  readonly ownershipVerificationCertificateArn?: string;
-  readonly managementPolicy?: string;
-  readonly policy?: string;
-  readonly routingMode?: RoutingMode;
-};
+export type CacheClusterSize = typeof CacheClusterSize.Type;
 
-export const DomainName = Schema.Struct({
-  domainName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  domainNameId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  domainNameArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  certificateName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  certificateArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  certificateUploadDate: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
+export const SecurityPolicy = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.annotate({ identifier: "SecurityPolicy" }),
+);
+
+export type SecurityPolicy = typeof SecurityPolicy.Type;
+
+export const EndpointAccessMode = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.annotate({ identifier: "EndpointAccessMode" }),
+);
+
+export type EndpointAccessMode = typeof EndpointAccessMode.Type;
+
+export const MutualTlsAuthenticationInput = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      truststoreUri: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      truststoreVersion: Schema.optionalKey(
+        optionalRestJsonMember(Schema.String),
+      ),
+    }).annotate({ identifier: "MutualTlsAuthenticationInput" }),
+);
+
+export type MutualTlsAuthenticationInput =
+  typeof MutualTlsAuthenticationInput.Type;
+
+export const RoutingMode = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.annotate({ identifier: "RoutingMode" }),
+);
+
+export type RoutingMode = typeof RoutingMode.Type;
+
+export const DomainNameStatus = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.annotate({ identifier: "DomainNameStatus" }),
+);
+
+export type DomainNameStatus = typeof DomainNameStatus.Type;
+
+export const MutualTlsAuthentication = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    truststoreUri: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    truststoreVersion: Schema.optionalKey(
+      optionalRestJsonMember(Schema.String),
+    ),
+    truststoreWarnings: Schema.optionalKey(
+      optionalRestJsonMember(Schema.Array(Schema.String)),
+    ),
+  }).annotate({ identifier: "MutualTlsAuthentication" }),
+);
+
+export type MutualTlsAuthentication = typeof MutualTlsAuthentication.Type;
+
+export const AccessAssociationSourceType = /* @__PURE__ */ initializeSchema(
+  () => Schema.String.annotate({ identifier: "AccessAssociationSourceType" }),
+);
+
+export type AccessAssociationSourceType =
+  typeof AccessAssociationSourceType.Type;
+
+export const ApiKeySourceType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.annotate({ identifier: "ApiKeySourceType" }),
+);
+
+export type ApiKeySourceType = typeof ApiKeySourceType.Type;
+
+export const ApiStatus = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.annotate({ identifier: "ApiStatus" }),
+);
+
+export type ApiStatus = typeof ApiStatus.Type;
+
+export const CacheClusterStatus = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.annotate({ identifier: "CacheClusterStatus" }),
+);
+
+export type CacheClusterStatus = typeof CacheClusterStatus.Type;
+
+export const AccessLogSettings = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    format: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    destinationArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+  }).annotate({ identifier: "AccessLogSettings" }),
+);
+
+export type AccessLogSettings = typeof AccessLogSettings.Type;
+
+export const ThrottleSettings = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    burstLimit: Schema.optionalKey(
+      optionalRestJsonMember(
+        Schema.Number.annotate({ default: 0 }).check(
+          Schema.isFinite().annotate({ expected: "a finite number" }),
+        ),
       ),
     ),
-  ),
-  regionalDomainName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  regionalHostedZoneId: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String),
-  ),
-  regionalCertificateName: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String),
-  ),
-  regionalCertificateArn: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String),
-  ),
-  distributionDomainName: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String),
-  ),
-  distributionHostedZoneId: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String),
-  ),
-  endpointConfiguration: Schema.optionalKey(
-    optionalRestJsonMember(EndpointConfiguration),
-  ),
-  domainNameStatus: Schema.optionalKey(
-    optionalRestJsonMember(DomainNameStatus),
-  ),
-  domainNameStatusMessage: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String),
-  ),
-  securityPolicy: Schema.optionalKey(optionalRestJsonMember(SecurityPolicy)),
-  endpointAccessMode: Schema.optionalKey(
-    optionalRestJsonMember(EndpointAccessMode),
-  ),
-  tags: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
-  mutualTlsAuthentication: Schema.optionalKey(
-    optionalRestJsonMember(MutualTlsAuthentication),
-  ),
-  ownershipVerificationCertificateArn: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String),
-  ),
-  managementPolicy: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  policy: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  routingMode: Schema.optionalKey(optionalRestJsonMember(RoutingMode)),
-}).annotate({ identifier: "DomainName" });
-
-export type GatewayResponse = {
-  readonly responseType?: GatewayResponseType;
-  readonly statusCode?: string;
-  readonly responseParameters?: MapOfStringToString;
-  readonly responseTemplates?: MapOfStringToString;
-  readonly defaultResponse?: boolean;
-};
-
-export const GatewayResponse = Schema.Struct({
-  responseType: Schema.optionalKey(optionalRestJsonMember(GatewayResponseType)),
-  statusCode: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.String.check(
-        Schema.isPattern(new globalThis.RegExp("^[1-5]\\d\\d$", "u")).annotate({
-          expected: "a string matching the RegExp ^[1-5]\\d\\d$",
-        }),
+    rateLimit: Schema.optionalKey(
+      optionalRestJsonMember(
+        Schema.Number.annotate({ format: "double", default: 0 }).check(
+          Schema.isFinite().annotate({ expected: "a finite number" }),
+        ),
       ),
     ),
-  ),
-  responseParameters: Schema.optionalKey(
-    optionalRestJsonMember(MapOfStringToString),
-  ),
-  responseTemplates: Schema.optionalKey(
-    optionalRestJsonMember(MapOfStringToString),
-  ),
-  defaultResponse: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
-  ),
-}).annotate({ identifier: "GatewayResponse" });
+  }).annotate({ identifier: "ThrottleSettings" }),
+);
 
-export type Model = {
-  readonly id?: string;
-  readonly name?: string;
-  readonly description?: string;
-  readonly schema?: string;
-  readonly contentType?: string;
-};
+export type ThrottleSettings = typeof ThrottleSettings.Type;
 
-export const Model = Schema.Struct({
-  id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  name: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  schema: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  contentType: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-}).annotate({ identifier: "Model" });
+export const VpcLinkStatus = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.annotate({ identifier: "VpcLinkStatus" }),
+);
 
-export type RequestValidator = {
-  readonly id?: string;
-  readonly name?: string;
-  readonly validateRequestBody?: boolean;
-  readonly validateRequestParameters?: boolean;
-};
+export type VpcLinkStatus = typeof VpcLinkStatus.Type;
 
-export const RequestValidator = Schema.Struct({
-  id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  name: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  validateRequestBody: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
-  ),
-  validateRequestParameters: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
-  ),
-}).annotate({ identifier: "RequestValidator" });
+export const GatewayResponseType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.annotate({ identifier: "GatewayResponseType" }),
+);
 
-export type Resource = {
-  readonly id?: string;
-  readonly parentId?: string;
-  readonly pathPart?: string;
-  readonly path?: string;
-  readonly resourceMethods?: MapOfMethod;
-};
+export type GatewayResponseType = typeof GatewayResponseType.Type;
 
-export const Resource = Schema.Struct({
-  id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  parentId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  pathPart: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  path: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  resourceMethods: Schema.optionalKey(optionalRestJsonMember(MapOfMethod)),
-}).annotate({ identifier: "Resource" });
+export const BasePathMapping = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    basePath: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    restApiId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    stage: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+  }).annotate({ identifier: "BasePathMapping" }),
+);
 
-export type RestApi = {
-  readonly id?: string;
-  readonly name?: string;
-  readonly description?: string;
-  readonly createdDate?: number;
-  readonly version?: string;
-  readonly warnings?: globalThis.ReadonlyArray<string>;
-  readonly binaryMediaTypes?: globalThis.ReadonlyArray<string>;
-  readonly minimumCompressionSize?: number;
-  readonly apiKeySource?: ApiKeySourceType;
-  readonly endpointConfiguration?: EndpointConfiguration;
-  readonly policy?: string;
-  readonly tags?: MapOfStringToString;
-  readonly disableExecuteApiEndpoint?: boolean;
-  readonly rootResourceId?: string;
-  readonly securityPolicy?: SecurityPolicy;
-  readonly endpointAccessMode?: EndpointAccessMode;
-  readonly apiStatus?: ApiStatus;
-  readonly apiStatusMessage?: string;
-};
+export type BasePathMapping = typeof BasePathMapping.Type;
 
-export const RestApi = Schema.Struct({
-  id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  name: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  createdDate: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
+export const DocumentationPartType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.annotate({ identifier: "DocumentationPartType" }),
+);
+
+export type DocumentationPartType = typeof DocumentationPartType.Type;
+
+export const LocationStatusType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.annotate({ identifier: "LocationStatusType" }),
+);
+
+export type LocationStatusType = typeof LocationStatusType.Type;
+
+export const DocumentationVersion = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    version: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    createdDate: Schema.optionalKey(
+      optionalRestJsonMember(
+        Schema.Number.annotate({ format: "double" }).check(
+          Schema.isFinite().annotate({ expected: "a finite number" }),
+        ),
       ),
     ),
-  ),
-  version: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  warnings: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(Schema.String)),
-  ),
-  binaryMediaTypes: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(Schema.String)),
-  ),
-  minimumCompressionSize: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Finite),
-  ),
-  apiKeySource: Schema.optionalKey(optionalRestJsonMember(ApiKeySourceType)),
-  endpointConfiguration: Schema.optionalKey(
-    optionalRestJsonMember(EndpointConfiguration),
-  ),
-  policy: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  tags: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
-  disableExecuteApiEndpoint: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
-  ),
-  rootResourceId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  securityPolicy: Schema.optionalKey(optionalRestJsonMember(SecurityPolicy)),
-  endpointAccessMode: Schema.optionalKey(
-    optionalRestJsonMember(EndpointAccessMode),
-  ),
-  apiStatus: Schema.optionalKey(optionalRestJsonMember(ApiStatus)),
-  apiStatusMessage: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-}).annotate({ identifier: "RestApi" });
+    description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+  }).annotate({ identifier: "DocumentationVersion" }),
+);
 
-export type SdkConfigurationProperty = {
-  readonly name?: string;
-  readonly friendlyName?: string;
-  readonly description?: string;
-  readonly required?: boolean;
-  readonly defaultValue?: string;
-};
+export type DocumentationVersion = typeof DocumentationVersion.Type;
 
-export const SdkConfigurationProperty = Schema.Struct({
-  name: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  friendlyName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  required: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
-  ),
-  defaultValue: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-}).annotate({ identifier: "SdkConfigurationProperty" });
+export const ResourceOwner = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.annotate({ identifier: "ResourceOwner" }),
+);
 
-export type SdkType = {
-  readonly id?: string;
-  readonly friendlyName?: string;
-  readonly description?: string;
-  readonly configurationProperties?: globalThis.ReadonlyArray<SdkConfigurationProperty>;
-};
+export type ResourceOwner = typeof ResourceOwner.Type;
 
-export const SdkType = Schema.Struct({
-  id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  friendlyName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  configurationProperties: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(SdkConfigurationProperty)),
-  ),
-}).annotate({ identifier: "SdkType" });
+export const IntegrationType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.annotate({ identifier: "IntegrationType" }),
+);
 
-export type Stage = {
-  readonly deploymentId?: string;
-  readonly clientCertificateId?: string;
-  readonly stageName?: string;
-  readonly description?: string;
-  readonly cacheClusterEnabled?: boolean;
-  readonly cacheClusterSize?: CacheClusterSize;
-  readonly cacheClusterStatus?: CacheClusterStatus;
-  readonly methodSettings?: MapOfMethodSettings;
-  readonly variables?: MapOfStringToString;
-  readonly documentationVersion?: string;
-  readonly accessLogSettings?: AccessLogSettings;
-  readonly canarySettings?: CanarySettings;
-  readonly tracingEnabled?: boolean;
-  readonly webAclArn?: string;
-  readonly tags?: MapOfStringToString;
-  readonly createdDate?: number;
-  readonly lastUpdatedDate?: number;
-};
+export type IntegrationType = typeof IntegrationType.Type;
 
-export const Stage = Schema.Struct({
-  deploymentId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  clientCertificateId: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String),
-  ),
-  stageName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  cacheClusterEnabled: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
-  ),
-  cacheClusterSize: Schema.optionalKey(
-    optionalRestJsonMember(CacheClusterSize),
-  ),
-  cacheClusterStatus: Schema.optionalKey(
-    optionalRestJsonMember(CacheClusterStatus),
-  ),
-  methodSettings: Schema.optionalKey(
-    optionalRestJsonMember(MapOfMethodSettings),
-  ),
-  variables: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
-  documentationVersion: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String),
-  ),
-  accessLogSettings: Schema.optionalKey(
-    optionalRestJsonMember(AccessLogSettings),
-  ),
-  canarySettings: Schema.optionalKey(optionalRestJsonMember(CanarySettings)),
-  tracingEnabled: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
-  ),
-  webAclArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  tags: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
-  createdDate: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+export const ConnectionType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.annotate({ identifier: "ConnectionType" }),
+);
+
+export type ConnectionType = typeof ConnectionType.Type;
+
+export const ContentHandlingStrategy = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.annotate({ identifier: "ContentHandlingStrategy" }),
+);
+
+export type ContentHandlingStrategy = typeof ContentHandlingStrategy.Type;
+
+export const TlsConfig = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    insecureSkipVerification: Schema.optionalKey(
+      optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
     ),
+  }).annotate({ identifier: "TlsConfig" }),
+);
+
+export type TlsConfig = typeof TlsConfig.Type;
+
+export const ResponseTransferMode = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.annotate({ identifier: "ResponseTransferMode" }),
+);
+
+export type ResponseTransferMode = typeof ResponseTransferMode.Type;
+
+export const MapOfStringToBoolean = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Record(Schema.String, Schema.Boolean).check(
+    Schema.isPropertyNames(Schema.String).annotate({
+      identifier: "MapOfStringToBoolean",
+      expected: "an object with property names matching the schema",
+    }),
   ),
-  lastUpdatedDate: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+);
+
+export type MapOfStringToBoolean = typeof MapOfStringToBoolean.Type;
+
+export const Model = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    name: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    schema: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    contentType: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+  }).annotate({ identifier: "Model" }),
+);
+
+export type Model = typeof Model.Type;
+
+export const RequestValidator = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    name: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    validateRequestBody: Schema.optionalKey(
+      optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
     ),
-  ),
-}).annotate({ identifier: "Stage" });
+    validateRequestParameters: Schema.optionalKey(
+      optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
+    ),
+  }).annotate({ identifier: "RequestValidator" }),
+);
 
-export type MapOfKeyUsages = {
-  readonly [x: string]: globalThis.ReadonlyArray<
-    globalThis.ReadonlyArray<number>
-  >;
-};
+export type RequestValidator = typeof RequestValidator.Type;
 
-export const MapOfKeyUsages = Schema.Record(
-  Schema.String,
-  Schema.Array(
+export const SdkConfigurationProperty = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    name: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    friendlyName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    required: Schema.optionalKey(
+      optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
+    ),
+    defaultValue: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+  }).annotate({ identifier: "SdkConfigurationProperty" }),
+);
+
+export type SdkConfigurationProperty = typeof SdkConfigurationProperty.Type;
+
+export const MapOfKeyUsages = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Record(
+    Schema.String,
     Schema.Array(
-      Schema.Number.annotate({ default: 0 }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
+      Schema.Array(
+        Schema.Number.annotate({ default: 0 }).check(
+          Schema.isFinite().annotate({ expected: "a finite number" }),
+        ),
       ),
     ),
+  ).check(
+    Schema.isPropertyNames(Schema.String).annotate({
+      identifier: "MapOfKeyUsages",
+      expected: "an object with property names matching the schema",
+    }),
   ),
-).check(
-  Schema.isPropertyNames(Schema.String).annotate({
-    expected: "an object with property names matching the schema",
-    identifier: "MapOfKeyUsages",
+);
+
+export type MapOfKeyUsages = typeof MapOfKeyUsages.Type;
+
+export const UsagePlanKey = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    type: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    value: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    name: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+  }).annotate({ identifier: "UsagePlanKey" }),
+);
+
+export type UsagePlanKey = typeof UsagePlanKey.Type;
+
+export const ApiKeysFormat = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.annotate({ identifier: "ApiKeysFormat" }),
+);
+
+export type ApiKeysFormat = typeof ApiKeysFormat.Type;
+
+export const PutMode = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.annotate({ identifier: "PutMode" }),
+);
+
+export type PutMode = typeof PutMode.Type;
+
+export const MapOfStringToList = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Record(Schema.String, Schema.Array(Schema.String)).check(
+    Schema.isPropertyNames(Schema.String).annotate({
+      identifier: "MapOfStringToList",
+      expected: "an object with property names matching the schema",
+    }),
+  ),
+);
+
+export type MapOfStringToList = typeof MapOfStringToList.Type;
+
+export const EndpointType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.annotate({ identifier: "EndpointType" }),
+);
+
+export type EndpointType = typeof EndpointType.Type;
+
+export const IpAddressType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.annotate({ identifier: "IpAddressType" }),
+);
+
+export type IpAddressType = typeof IpAddressType.Type;
+
+export const QuotaPeriodType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.annotate({ identifier: "QuotaPeriodType" }),
+);
+
+export type QuotaPeriodType = typeof QuotaPeriodType.Type;
+
+export const Op = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.annotate({ identifier: "Op" }),
+);
+
+export type Op = typeof Op.Type;
+
+export const MethodSnapshot = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    authorizationType: Schema.optionalKey(
+      optionalRestJsonMember(Schema.String),
+    ),
+    apiKeyRequired: Schema.optionalKey(
+      optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
+    ),
+  }).annotate({ identifier: "MethodSnapshot" }),
+);
+
+export type MethodSnapshot = typeof MethodSnapshot.Type;
+
+export const UnauthorizedCacheControlHeaderStrategy =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.String.annotate({
+      identifier: "UnauthorizedCacheControlHeaderStrategy",
+    }),
+  );
+
+export type UnauthorizedCacheControlHeaderStrategy =
+  typeof UnauthorizedCacheControlHeaderStrategy.Type;
+
+export const CreateApiKeyRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    name: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    enabled: Schema.optionalKey(
+      optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
+    ),
+    generateDistinctId: Schema.optionalKey(
+      optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
+    ),
+    value: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    stageKeys: Schema.optionalKey(
+      optionalRestJsonMember(Schema.Array(StageKey)),
+    ),
+    customerId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    tags: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
   }),
 );
 
-export type UsagePlanKey = {
-  readonly id?: string;
-  readonly type?: string;
-  readonly value?: string;
-  readonly name?: string;
-};
+export type CreateApiKeyRequest = typeof CreateApiKeyRequest.Type;
 
-export const UsagePlanKey = Schema.Struct({
-  id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  type: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  value: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  name: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-}).annotate({ identifier: "UsagePlanKey" });
+export const CreateApiKeyResponseContent = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      value: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      name: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      customerId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      enabled: Schema.optionalKey(
+        optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
+      ),
+      createdDate: Schema.optionalKey(
+        optionalRestJsonMember(
+          Schema.Number.annotate({ format: "double" }).check(
+            Schema.isFinite().annotate({ expected: "a finite number" }),
+          ),
+        ),
+      ),
+      lastUpdatedDate: Schema.optionalKey(
+        optionalRestJsonMember(
+          Schema.Number.annotate({ format: "double" }).check(
+            Schema.isFinite().annotate({ expected: "a finite number" }),
+          ),
+        ),
+      ),
+      stageKeys: Schema.optionalKey(
+        optionalRestJsonMember(Schema.Array(Schema.String)),
+      ),
+      tags: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
+    }),
+);
 
-export type UsagePlan = {
-  readonly id?: string;
-  readonly name?: string;
-  readonly description?: string;
-  readonly apiStages?: globalThis.ReadonlyArray<ApiStage>;
-  readonly throttle?: ThrottleSettings;
-  readonly quota?: QuotaSettings;
-  readonly productCode?: string;
-  readonly tags?: MapOfStringToString;
-};
+export type CreateApiKeyResponseContent =
+  typeof CreateApiKeyResponseContent.Type;
 
-export const UsagePlan = Schema.Struct({
-  id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  name: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  apiStages: Schema.optionalKey(optionalRestJsonMember(Schema.Array(ApiStage))),
-  throttle: Schema.optionalKey(optionalRestJsonMember(ThrottleSettings)),
-  quota: Schema.optionalKey(optionalRestJsonMember(QuotaSettings)),
-  productCode: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  tags: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
-}).annotate({ identifier: "UsagePlan" });
-
-export type VpcLink = {
-  readonly id?: string;
-  readonly name?: string;
-  readonly description?: string;
-  readonly targetArns?: globalThis.ReadonlyArray<string>;
-  readonly status?: VpcLinkStatus;
-  readonly statusMessage?: string;
-  readonly tags?: MapOfStringToString;
-};
-
-export const VpcLink = Schema.Struct({
-  id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  name: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  targetArns: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(Schema.String)),
-  ),
-  status: Schema.optionalKey(optionalRestJsonMember(VpcLinkStatus)),
-  statusMessage: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  tags: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
-}).annotate({ identifier: "VpcLink" });
-
-export type ApiKeysFormat = string;
-
-export const ApiKeysFormat = Schema.String.annotate({
-  identifier: "ApiKeysFormat",
-});
-
-export type PutMode = string;
-
-export const PutMode = Schema.String.annotate({ identifier: "PutMode" });
-
-export type MapOfStringToList = {
-  readonly [x: string]: globalThis.ReadonlyArray<string>;
-};
-
-export const MapOfStringToList = Schema.Record(
-  Schema.String,
-  Schema.Array(Schema.String),
-).check(
-  Schema.isPropertyNames(Schema.String).annotate({
-    expected: "an object with property names matching the schema",
-    identifier: "MapOfStringToList",
+export const CreateVpcLinkRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    name: Schema.String,
+    description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    targetArns: Schema.Array(Schema.String),
+    tags: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
   }),
 );
 
-export type Op = string;
+export type CreateVpcLinkRequest = typeof CreateVpcLinkRequest.Type;
 
-export const Op = Schema.String.annotate({ identifier: "Op" });
+export const GenerateClientCertificateRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      tags: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
+    }),
+  );
 
-export type PatchOperation = {
-  readonly op?: Op;
-  readonly path?: string;
-  readonly value?: string;
-  readonly from?: string;
-};
+export type GenerateClientCertificateRequest =
+  typeof GenerateClientCertificateRequest.Type;
 
-export const PatchOperation = Schema.Struct({
-  op: Schema.optionalKey(optionalRestJsonMember(Op)),
-  path: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  value: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  from: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-}).annotate({ identifier: "PatchOperation" });
+export const GenerateClientCertificateResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      clientCertificateId: Schema.optionalKey(
+        optionalRestJsonMember(Schema.String),
+      ),
+      description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      pemEncodedCertificate: Schema.optionalKey(
+        optionalRestJsonMember(Schema.String),
+      ),
+      createdDate: Schema.optionalKey(
+        optionalRestJsonMember(
+          Schema.Number.annotate({ format: "double" }).check(
+            Schema.isFinite().annotate({ expected: "a finite number" }),
+          ),
+        ),
+      ),
+      expirationDate: Schema.optionalKey(
+        optionalRestJsonMember(
+          Schema.Number.annotate({ format: "double" }).check(
+            Schema.isFinite().annotate({ expected: "a finite number" }),
+          ),
+        ),
+      ),
+      tags: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
+    }),
+  );
 
-export type CreateApiKeyRequest = {
-  readonly name?: string;
-  readonly description?: string;
-  readonly enabled?: boolean;
-  readonly generateDistinctId?: boolean;
-  readonly value?: string;
-  readonly stageKeys?: globalThis.ReadonlyArray<StageKey>;
-  readonly customerId?: string;
-  readonly tags?: MapOfStringToString;
-};
+export type GenerateClientCertificateResponseContent =
+  typeof GenerateClientCertificateResponseContent.Type;
 
-export const CreateApiKeyRequest = Schema.Struct({
-  name: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  enabled: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
-  ),
-  generateDistinctId: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
-  ),
-  value: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  stageKeys: Schema.optionalKey(optionalRestJsonMember(Schema.Array(StageKey))),
-  customerId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  tags: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
-});
+export const GetApiKeyResponseContent = CreateApiKeyResponseContent;
 
-export type CreateApiKeyResponseContent = {
-  readonly id?: string;
-  readonly value?: string;
-  readonly name?: string;
-  readonly customerId?: string;
-  readonly description?: string;
-  readonly enabled?: boolean;
-  readonly createdDate?: number;
-  readonly lastUpdatedDate?: number;
-  readonly stageKeys?: globalThis.ReadonlyArray<string>;
-  readonly tags?: MapOfStringToString;
-};
+export type GetApiKeyResponseContent = typeof GetApiKeyResponseContent.Type;
 
-export const CreateApiKeyResponseContent = Schema.Struct({
-  id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  value: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  name: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  customerId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  enabled: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
-  ),
-  createdDate: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
+export const GetClientCertificateResponseContent =
+  GenerateClientCertificateResponseContent;
+
+export type GetClientCertificateResponseContent =
+  typeof GetClientCertificateResponseContent.Type;
+
+export const GetExportRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    restApiId: Schema.String,
+    stageName: Schema.String,
+    exportType: Schema.String,
+    parameters: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
+    accepts: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+  }),
+);
+
+export type GetExportRequest = typeof GetExportRequest.Type;
+
+export const GetSdkRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    restApiId: Schema.String,
+    stageName: Schema.String,
+    sdkType: Schema.String,
+    parameters: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
+  }),
+);
+
+export type GetSdkRequest = typeof GetSdkRequest.Type;
+
+export const GetTagsResponseContent = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    tags: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
+  }),
+);
+
+export type GetTagsResponseContent = typeof GetTagsResponseContent.Type;
+
+export const ImportRestApiRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    failOnWarnings: Schema.optionalKey(
+      optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
+    ),
+    parameters: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
+    body: Schema.Uint8Array.annotate({ expected: "Uint8Array" }),
+  }),
+);
+
+export type ImportRestApiRequest = typeof ImportRestApiRequest.Type;
+
+export const TagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    resourceArn: Schema.String,
+    tags: MapOfStringToString,
+  }),
+);
+
+export type TagResourceRequest = typeof TagResourceRequest.Type;
+
+export const UpdateApiKeyResponseContent = CreateApiKeyResponseContent;
+
+export type UpdateApiKeyResponseContent =
+  typeof UpdateApiKeyResponseContent.Type;
+
+export const UpdateClientCertificateResponseContent =
+  GenerateClientCertificateResponseContent;
+
+export type UpdateClientCertificateResponseContent =
+  typeof UpdateClientCertificateResponseContent.Type;
+
+export const DeploymentCanarySettings = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    percentTraffic: Schema.optionalKey(
+      optionalRestJsonMember(
+        Schema.Number.annotate({ format: "double", default: 0 }).check(
+          Schema.isFinite().annotate({ expected: "a finite number" }),
+        ),
       ),
     ),
-  ),
-  lastUpdatedDate: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
+    stageVariableOverrides: Schema.optionalKey(
+      optionalRestJsonMember(MapOfStringToString),
+    ),
+    useStageCache: Schema.optionalKey(
+      optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
+    ),
+  }).annotate({ identifier: "DeploymentCanarySettings" }),
+);
+
+export type DeploymentCanarySettings = typeof DeploymentCanarySettings.Type;
+
+export const CanarySettings = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    percentTraffic: Schema.optionalKey(
+      optionalRestJsonMember(
+        Schema.Number.annotate({ format: "double", default: 0 }).check(
+          Schema.isFinite().annotate({ expected: "a finite number" }),
+        ),
       ),
     ),
-  ),
-  stageKeys: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(Schema.String)),
-  ),
-  tags: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
-});
+    deploymentId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    stageVariableOverrides: Schema.optionalKey(
+      optionalRestJsonMember(MapOfStringToString),
+    ),
+    useStageCache: Schema.optionalKey(
+      optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
+    ),
+  }).annotate({ identifier: "CanarySettings" }),
+);
 
-export type BadRequestException = { readonly message?: string };
+export type CanarySettings = typeof CanarySettings.Type;
 
-export const BadRequestException = Schema.Struct({
-  message: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-});
-
-export type ConflictException = { readonly message?: string };
-
-export const ConflictException = Schema.Struct({
-  message: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-});
-
-export type LimitExceededException = {
-  readonly retryAfterSeconds?: string;
-  readonly message?: string;
-};
-
-export const LimitExceededException = Schema.Struct({
-  retryAfterSeconds: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  message: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-});
-
-export type NotFoundException = { readonly message?: string };
-
-export const NotFoundException = Schema.Struct({
-  message: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-});
-
-export type TooManyRequestsException = {
-  readonly retryAfterSeconds?: string;
-  readonly message?: string;
-};
-
-export const TooManyRequestsException = Schema.Struct({
-  retryAfterSeconds: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  message: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-});
-
-export type UnauthorizedException = { readonly message?: string };
-
-export const UnauthorizedException = Schema.Struct({
-  message: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-});
-
-export type CreateAuthorizerRequest = {
-  readonly restApiId: string;
-  readonly name: string;
-  readonly type: AuthorizerType;
-  readonly providerARNs?: globalThis.ReadonlyArray<string>;
-  readonly authType?: string;
-  readonly authorizerUri?: string;
-  readonly authorizerCredentials?: string;
-  readonly identitySource?: string;
-  readonly identityValidationExpression?: string;
-  readonly authorizerResultTtlInSeconds?: number;
-};
-
-export const CreateAuthorizerRequest = Schema.Struct({
-  restApiId: Schema.String,
-  name: Schema.String,
-  type: AuthorizerType,
-  providerARNs: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(Schema.String)),
-  ),
-  authType: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  authorizerUri: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  authorizerCredentials: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String),
-  ),
-  identitySource: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  identityValidationExpression: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String),
-  ),
-  authorizerResultTtlInSeconds: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Finite),
-  ),
-});
-
-export type CreateAuthorizerResponseContent = {
-  readonly id?: string;
-  readonly name?: string;
-  readonly type?: AuthorizerType;
-  readonly providerARNs?: globalThis.ReadonlyArray<string>;
-  readonly authType?: string;
-  readonly authorizerUri?: string;
-  readonly authorizerCredentials?: string;
-  readonly identitySource?: string;
-  readonly identityValidationExpression?: string;
-  readonly authorizerResultTtlInSeconds?: number;
-};
-
-export const CreateAuthorizerResponseContent = Schema.Struct({
-  id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  name: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  type: Schema.optionalKey(optionalRestJsonMember(AuthorizerType)),
-  providerARNs: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(Schema.String)),
-  ),
-  authType: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  authorizerUri: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  authorizerCredentials: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String),
-  ),
-  identitySource: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  identityValidationExpression: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String),
-  ),
-  authorizerResultTtlInSeconds: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Finite),
-  ),
-});
-
-export type CreateBasePathMappingRequest = {
-  readonly domainName: string;
-  readonly domainNameId?: string;
-  readonly basePath?: string;
-  readonly restApiId: string;
-  readonly stage?: string;
-};
-
-export const CreateBasePathMappingRequest = Schema.Struct({
-  domainName: Schema.String,
-  domainNameId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  basePath: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  restApiId: Schema.String,
-  stage: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-});
-
-export type CreateBasePathMappingResponseContent = {
-  readonly basePath?: string;
-  readonly restApiId?: string;
-  readonly stage?: string;
-};
-
-export const CreateBasePathMappingResponseContent = Schema.Struct({
-  basePath: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  restApiId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  stage: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-});
-
-export type CreateDeploymentRequest = {
-  readonly restApiId: string;
-  readonly stageName?: string;
-  readonly stageDescription?: string;
-  readonly description?: string;
-  readonly cacheClusterEnabled?: boolean;
-  readonly cacheClusterSize?: CacheClusterSize;
-  readonly variables?: MapOfStringToString;
-  readonly canarySettings?: DeploymentCanarySettings;
-  readonly tracingEnabled?: boolean;
-};
-
-export const CreateDeploymentRequest = Schema.Struct({
-  restApiId: Schema.String,
-  stageName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  stageDescription: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  cacheClusterEnabled: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Boolean),
-  ),
-  cacheClusterSize: Schema.optionalKey(
-    optionalRestJsonMember(CacheClusterSize),
-  ),
-  variables: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
-  canarySettings: Schema.optionalKey(
-    optionalRestJsonMember(DeploymentCanarySettings),
-  ),
-  tracingEnabled: Schema.optionalKey(optionalRestJsonMember(Schema.Boolean)),
-});
-
-export type CreateDeploymentResponseContent = {
-  readonly id?: string;
-  readonly description?: string;
-  readonly createdDate?: number;
-  readonly apiSummary?: PathToMapOfMethodSnapshot;
-};
-
-export const CreateDeploymentResponseContent = Schema.Struct({
-  id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  createdDate: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
+export const ApiKey = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    value: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    name: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    customerId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    enabled: Schema.optionalKey(
+      optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
+    ),
+    createdDate: Schema.optionalKey(
+      optionalRestJsonMember(
+        Schema.Number.annotate({ format: "double" }).check(
+          Schema.isFinite().annotate({ expected: "a finite number" }),
+        ),
       ),
     ),
-  ),
-  apiSummary: Schema.optionalKey(
-    optionalRestJsonMember(PathToMapOfMethodSnapshot),
-  ),
-});
-
-export type ServiceUnavailableException = {
-  readonly retryAfterSeconds?: string;
-  readonly message?: string;
-};
-
-export const ServiceUnavailableException = Schema.Struct({
-  retryAfterSeconds: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  message: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-});
-
-export type CreateDocumentationPartRequest = {
-  readonly restApiId: string;
-  readonly location: DocumentationPartLocation;
-  readonly properties: string;
-};
-
-export const CreateDocumentationPartRequest = Schema.Struct({
-  restApiId: Schema.String,
-  location: DocumentationPartLocation,
-  properties: Schema.String,
-});
-
-export type CreateDocumentationPartResponseContent = {
-  readonly id?: string;
-  readonly location?: DocumentationPartLocation;
-  readonly properties?: string;
-};
-
-export const CreateDocumentationPartResponseContent = Schema.Struct({
-  id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  location: Schema.optionalKey(
-    optionalRestJsonMember(DocumentationPartLocation),
-  ),
-  properties: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-});
-
-export type CreateDocumentationVersionRequest = {
-  readonly restApiId: string;
-  readonly documentationVersion: string;
-  readonly stageName?: string;
-  readonly description?: string;
-};
-
-export const CreateDocumentationVersionRequest = Schema.Struct({
-  restApiId: Schema.String,
-  documentationVersion: Schema.String,
-  stageName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-});
-
-export type CreateDocumentationVersionResponseContent = {
-  readonly version?: string;
-  readonly createdDate?: number;
-  readonly description?: string;
-};
-
-export const CreateDocumentationVersionResponseContent = Schema.Struct({
-  version: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  createdDate: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
+    lastUpdatedDate: Schema.optionalKey(
+      optionalRestJsonMember(
+        Schema.Number.annotate({ format: "double" }).check(
+          Schema.isFinite().annotate({ expected: "a finite number" }),
+        ),
       ),
     ),
-  ),
-  description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-});
+    stageKeys: Schema.optionalKey(
+      optionalRestJsonMember(Schema.Array(Schema.String)),
+    ),
+    tags: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
+  }).annotate({ identifier: "ApiKey" }),
+);
 
-export type CreateDomainNameRequest = {
-  readonly domainName: string;
-  readonly certificateName?: string;
-  readonly certificateBody?: string;
-  readonly certificatePrivateKey?: string;
-  readonly certificateChain?: string;
-  readonly certificateArn?: string;
-  readonly regionalCertificateName?: string;
-  readonly regionalCertificateArn?: string;
-  readonly endpointConfiguration?: EndpointConfiguration;
-  readonly tags?: MapOfStringToString;
-  readonly securityPolicy?: SecurityPolicy;
-  readonly endpointAccessMode?: EndpointAccessMode;
-  readonly mutualTlsAuthentication?: MutualTlsAuthenticationInput;
-  readonly ownershipVerificationCertificateArn?: string;
-  readonly policy?: string;
-  readonly routingMode?: RoutingMode;
-};
+export type ApiKey = typeof ApiKey.Type;
 
-export const CreateDomainNameRequest = Schema.Struct({
-  domainName: Schema.String,
-  certificateName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  certificateBody: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  certificatePrivateKey: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String),
-  ),
-  certificateChain: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  certificateArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  regionalCertificateName: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String),
-  ),
-  regionalCertificateArn: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String),
-  ),
-  endpointConfiguration: Schema.optionalKey(
-    optionalRestJsonMember(EndpointConfiguration),
-  ),
-  tags: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
-  securityPolicy: Schema.optionalKey(optionalRestJsonMember(SecurityPolicy)),
-  endpointAccessMode: Schema.optionalKey(
-    optionalRestJsonMember(EndpointAccessMode),
-  ),
-  mutualTlsAuthentication: Schema.optionalKey(
-    optionalRestJsonMember(MutualTlsAuthenticationInput),
-  ),
-  ownershipVerificationCertificateArn: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String),
-  ),
-  policy: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  routingMode: Schema.optionalKey(optionalRestJsonMember(RoutingMode)),
-});
-
-export type CreateDomainNameResponseContent = {
-  readonly domainName?: string;
-  readonly domainNameId?: string;
-  readonly domainNameArn?: string;
-  readonly certificateName?: string;
-  readonly certificateArn?: string;
-  readonly certificateUploadDate?: number;
-  readonly regionalDomainName?: string;
-  readonly regionalHostedZoneId?: string;
-  readonly regionalCertificateName?: string;
-  readonly regionalCertificateArn?: string;
-  readonly distributionDomainName?: string;
-  readonly distributionHostedZoneId?: string;
-  readonly endpointConfiguration?: EndpointConfiguration;
-  readonly domainNameStatus?: DomainNameStatus;
-  readonly domainNameStatusMessage?: string;
-  readonly securityPolicy?: SecurityPolicy;
-  readonly endpointAccessMode?: EndpointAccessMode;
-  readonly tags?: MapOfStringToString;
-  readonly mutualTlsAuthentication?: MutualTlsAuthentication;
-  readonly ownershipVerificationCertificateArn?: string;
-  readonly managementPolicy?: string;
-  readonly policy?: string;
-  readonly routingMode?: RoutingMode;
-};
-
-export const CreateDomainNameResponseContent = Schema.Struct({
-  domainName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  domainNameId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  domainNameArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  certificateName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  certificateArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  certificateUploadDate: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
+export const ClientCertificate = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    clientCertificateId: Schema.optionalKey(
+      optionalRestJsonMember(Schema.String),
+    ),
+    description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    pemEncodedCertificate: Schema.optionalKey(
+      optionalRestJsonMember(Schema.String),
+    ),
+    createdDate: Schema.optionalKey(
+      optionalRestJsonMember(
+        Schema.Number.annotate({ format: "double" }).check(
+          Schema.isFinite().annotate({ expected: "a finite number" }),
+        ),
       ),
     ),
-  ),
-  regionalDomainName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  regionalHostedZoneId: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String),
-  ),
-  regionalCertificateName: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String),
-  ),
-  regionalCertificateArn: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String),
-  ),
-  distributionDomainName: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String),
-  ),
-  distributionHostedZoneId: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String),
-  ),
-  endpointConfiguration: Schema.optionalKey(
-    optionalRestJsonMember(EndpointConfiguration),
-  ),
-  domainNameStatus: Schema.optionalKey(
-    optionalRestJsonMember(DomainNameStatus),
-  ),
-  domainNameStatusMessage: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String),
-  ),
-  securityPolicy: Schema.optionalKey(optionalRestJsonMember(SecurityPolicy)),
-  endpointAccessMode: Schema.optionalKey(
-    optionalRestJsonMember(EndpointAccessMode),
-  ),
-  tags: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
-  mutualTlsAuthentication: Schema.optionalKey(
-    optionalRestJsonMember(MutualTlsAuthentication),
-  ),
-  ownershipVerificationCertificateArn: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String),
-  ),
-  managementPolicy: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  policy: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  routingMode: Schema.optionalKey(optionalRestJsonMember(RoutingMode)),
-});
-
-export type CreateDomainNameAccessAssociationRequest = {
-  readonly domainNameArn: string;
-  readonly accessAssociationSourceType: AccessAssociationSourceType;
-  readonly accessAssociationSource: string;
-  readonly tags?: MapOfStringToString;
-};
-
-export const CreateDomainNameAccessAssociationRequest = Schema.Struct({
-  domainNameArn: Schema.String,
-  accessAssociationSourceType: AccessAssociationSourceType,
-  accessAssociationSource: Schema.String,
-  tags: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
-});
-
-export type CreateDomainNameAccessAssociationResponseContent = {
-  readonly domainNameAccessAssociationArn?: string;
-  readonly domainNameArn?: string;
-  readonly accessAssociationSourceType?: AccessAssociationSourceType;
-  readonly accessAssociationSource?: string;
-  readonly tags?: MapOfStringToString;
-};
-
-export const CreateDomainNameAccessAssociationResponseContent = Schema.Struct({
-  domainNameAccessAssociationArn: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String),
-  ),
-  domainNameArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  accessAssociationSourceType: Schema.optionalKey(
-    optionalRestJsonMember(AccessAssociationSourceType),
-  ),
-  accessAssociationSource: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String),
-  ),
-  tags: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
-});
-
-export type CreateModelRequest = {
-  readonly restApiId: string;
-  readonly name: string;
-  readonly description?: string;
-  readonly schema?: string;
-  readonly contentType: string;
-};
-
-export const CreateModelRequest = Schema.Struct({
-  restApiId: Schema.String,
-  name: Schema.String,
-  description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  schema: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  contentType: Schema.String,
-});
-
-export type CreateModelResponseContent = {
-  readonly id?: string;
-  readonly name?: string;
-  readonly description?: string;
-  readonly schema?: string;
-  readonly contentType?: string;
-};
-
-export const CreateModelResponseContent = Schema.Struct({
-  id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  name: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  schema: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  contentType: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-});
-
-export type CreateRequestValidatorRequest = {
-  readonly restApiId: string;
-  readonly name?: string;
-  readonly validateRequestBody?: boolean;
-  readonly validateRequestParameters?: boolean;
-};
-
-export const CreateRequestValidatorRequest = Schema.Struct({
-  restApiId: Schema.String,
-  name: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  validateRequestBody: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
-  ),
-  validateRequestParameters: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
-  ),
-});
-
-export type CreateRequestValidatorResponseContent = {
-  readonly id?: string;
-  readonly name?: string;
-  readonly validateRequestBody?: boolean;
-  readonly validateRequestParameters?: boolean;
-};
-
-export const CreateRequestValidatorResponseContent = Schema.Struct({
-  id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  name: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  validateRequestBody: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
-  ),
-  validateRequestParameters: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
-  ),
-});
-
-export type CreateResourceRequest = {
-  readonly restApiId: string;
-  readonly parentId: string;
-  readonly pathPart: string;
-};
-
-export const CreateResourceRequest = Schema.Struct({
-  restApiId: Schema.String,
-  parentId: Schema.String,
-  pathPart: Schema.String,
-});
-
-export type CreateResourceResponseContent = {
-  readonly id?: string;
-  readonly parentId?: string;
-  readonly pathPart?: string;
-  readonly path?: string;
-  readonly resourceMethods?: MapOfMethod;
-};
-
-export const CreateResourceResponseContent = Schema.Struct({
-  id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  parentId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  pathPart: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  path: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  resourceMethods: Schema.optionalKey(optionalRestJsonMember(MapOfMethod)),
-});
-
-export type CreateRestApiRequest = {
-  readonly name: string;
-  readonly description?: string;
-  readonly version?: string;
-  readonly cloneFrom?: string;
-  readonly binaryMediaTypes?: globalThis.ReadonlyArray<string>;
-  readonly minimumCompressionSize?: number;
-  readonly apiKeySource?: ApiKeySourceType;
-  readonly endpointConfiguration?: EndpointConfiguration;
-  readonly policy?: string;
-  readonly tags?: MapOfStringToString;
-  readonly disableExecuteApiEndpoint?: boolean;
-  readonly securityPolicy?: SecurityPolicy;
-  readonly endpointAccessMode?: EndpointAccessMode;
-};
-
-export const CreateRestApiRequest = Schema.Struct({
-  name: Schema.String,
-  description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  version: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  cloneFrom: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  binaryMediaTypes: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(Schema.String)),
-  ),
-  minimumCompressionSize: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Finite),
-  ),
-  apiKeySource: Schema.optionalKey(optionalRestJsonMember(ApiKeySourceType)),
-  endpointConfiguration: Schema.optionalKey(
-    optionalRestJsonMember(EndpointConfiguration),
-  ),
-  policy: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  tags: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
-  disableExecuteApiEndpoint: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
-  ),
-  securityPolicy: Schema.optionalKey(optionalRestJsonMember(SecurityPolicy)),
-  endpointAccessMode: Schema.optionalKey(
-    optionalRestJsonMember(EndpointAccessMode),
-  ),
-});
-
-export type CreateRestApiResponseContent = {
-  readonly id?: string;
-  readonly name?: string;
-  readonly description?: string;
-  readonly createdDate?: number;
-  readonly version?: string;
-  readonly warnings?: globalThis.ReadonlyArray<string>;
-  readonly binaryMediaTypes?: globalThis.ReadonlyArray<string>;
-  readonly minimumCompressionSize?: number;
-  readonly apiKeySource?: ApiKeySourceType;
-  readonly endpointConfiguration?: EndpointConfiguration;
-  readonly policy?: string;
-  readonly tags?: MapOfStringToString;
-  readonly disableExecuteApiEndpoint?: boolean;
-  readonly rootResourceId?: string;
-  readonly securityPolicy?: SecurityPolicy;
-  readonly endpointAccessMode?: EndpointAccessMode;
-  readonly apiStatus?: ApiStatus;
-  readonly apiStatusMessage?: string;
-};
-
-export const CreateRestApiResponseContent = Schema.Struct({
-  id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  name: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  createdDate: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
+    expirationDate: Schema.optionalKey(
+      optionalRestJsonMember(
+        Schema.Number.annotate({ format: "double" }).check(
+          Schema.isFinite().annotate({ expected: "a finite number" }),
+        ),
       ),
     ),
-  ),
-  version: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  warnings: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(Schema.String)),
-  ),
-  binaryMediaTypes: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(Schema.String)),
-  ),
-  minimumCompressionSize: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Finite),
-  ),
-  apiKeySource: Schema.optionalKey(optionalRestJsonMember(ApiKeySourceType)),
-  endpointConfiguration: Schema.optionalKey(
-    optionalRestJsonMember(EndpointConfiguration),
-  ),
-  policy: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  tags: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
-  disableExecuteApiEndpoint: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
-  ),
-  rootResourceId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  securityPolicy: Schema.optionalKey(optionalRestJsonMember(SecurityPolicy)),
-  endpointAccessMode: Schema.optionalKey(
-    optionalRestJsonMember(EndpointAccessMode),
-  ),
-  apiStatus: Schema.optionalKey(optionalRestJsonMember(ApiStatus)),
-  apiStatusMessage: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-});
+    tags: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
+  }).annotate({ identifier: "ClientCertificate" }),
+);
 
-export type CreateStageRequest = {
-  readonly restApiId: string;
-  readonly stageName: string;
-  readonly deploymentId: string;
-  readonly description?: string;
-  readonly cacheClusterEnabled?: boolean;
-  readonly cacheClusterSize?: CacheClusterSize;
-  readonly variables?: MapOfStringToString;
-  readonly documentationVersion?: string;
-  readonly canarySettings?: CanarySettings;
-  readonly tracingEnabled?: boolean;
-  readonly tags?: MapOfStringToString;
-};
+export type ClientCertificate = typeof ClientCertificate.Type;
 
-export const CreateStageRequest = Schema.Struct({
-  restApiId: Schema.String,
-  stageName: Schema.String,
-  deploymentId: Schema.String,
-  description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  cacheClusterEnabled: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
-  ),
-  cacheClusterSize: Schema.optionalKey(
-    optionalRestJsonMember(CacheClusterSize),
-  ),
-  variables: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
-  documentationVersion: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String),
-  ),
-  canarySettings: Schema.optionalKey(optionalRestJsonMember(CanarySettings)),
-  tracingEnabled: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
-  ),
-  tags: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
-});
-
-export type CreateStageResponseContent = {
-  readonly deploymentId?: string;
-  readonly clientCertificateId?: string;
-  readonly stageName?: string;
-  readonly description?: string;
-  readonly cacheClusterEnabled?: boolean;
-  readonly cacheClusterSize?: CacheClusterSize;
-  readonly cacheClusterStatus?: CacheClusterStatus;
-  readonly methodSettings?: MapOfMethodSettings;
-  readonly variables?: MapOfStringToString;
-  readonly documentationVersion?: string;
-  readonly accessLogSettings?: AccessLogSettings;
-  readonly canarySettings?: CanarySettings;
-  readonly tracingEnabled?: boolean;
-  readonly webAclArn?: string;
-  readonly tags?: MapOfStringToString;
-  readonly createdDate?: number;
-  readonly lastUpdatedDate?: number;
-};
-
-export const CreateStageResponseContent = Schema.Struct({
-  deploymentId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  clientCertificateId: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String),
-  ),
-  stageName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  cacheClusterEnabled: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
-  ),
-  cacheClusterSize: Schema.optionalKey(
-    optionalRestJsonMember(CacheClusterSize),
-  ),
-  cacheClusterStatus: Schema.optionalKey(
-    optionalRestJsonMember(CacheClusterStatus),
-  ),
-  methodSettings: Schema.optionalKey(
-    optionalRestJsonMember(MapOfMethodSettings),
-  ),
-  variables: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
-  documentationVersion: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String),
-  ),
-  accessLogSettings: Schema.optionalKey(
-    optionalRestJsonMember(AccessLogSettings),
-  ),
-  canarySettings: Schema.optionalKey(optionalRestJsonMember(CanarySettings)),
-  tracingEnabled: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
-  ),
-  webAclArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  tags: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
-  createdDate: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
+export const CreateAuthorizerRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    restApiId: Schema.String,
+    name: Schema.String,
+    type: AuthorizerType,
+    providerARNs: Schema.optionalKey(
+      optionalRestJsonMember(Schema.Array(Schema.String)),
+    ),
+    authType: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    authorizerUri: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    authorizerCredentials: Schema.optionalKey(
+      optionalRestJsonMember(Schema.String),
+    ),
+    identitySource: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    identityValidationExpression: Schema.optionalKey(
+      optionalRestJsonMember(Schema.String),
+    ),
+    authorizerResultTtlInSeconds: Schema.optionalKey(
+      optionalRestJsonMember(
+        Schema.Number.check(
+          Schema.isFinite().annotate({ expected: "a finite number" }),
+        ),
       ),
     ),
-  ),
-  lastUpdatedDate: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
+  }),
+);
+
+export type CreateAuthorizerRequest = typeof CreateAuthorizerRequest.Type;
+
+export const CreateAuthorizerResponseContent = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      name: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      type: Schema.optionalKey(optionalRestJsonMember(AuthorizerType)),
+      providerARNs: Schema.optionalKey(
+        optionalRestJsonMember(Schema.Array(Schema.String)),
+      ),
+      authType: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      authorizerUri: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      authorizerCredentials: Schema.optionalKey(
+        optionalRestJsonMember(Schema.String),
+      ),
+      identitySource: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      identityValidationExpression: Schema.optionalKey(
+        optionalRestJsonMember(Schema.String),
+      ),
+      authorizerResultTtlInSeconds: Schema.optionalKey(
+        optionalRestJsonMember(
+          Schema.Number.check(
+            Schema.isFinite().annotate({ expected: "a finite number" }),
+          ),
+        ),
+      ),
+    }),
+);
+
+export type CreateAuthorizerResponseContent =
+  typeof CreateAuthorizerResponseContent.Type;
+
+export const GetAuthorizerResponseContent = CreateAuthorizerResponseContent;
+
+export type GetAuthorizerResponseContent =
+  typeof GetAuthorizerResponseContent.Type;
+
+export const UpdateAuthorizerResponseContent = CreateAuthorizerResponseContent;
+
+export type UpdateAuthorizerResponseContent =
+  typeof UpdateAuthorizerResponseContent.Type;
+
+export const Authorizer = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    name: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    type: Schema.optionalKey(optionalRestJsonMember(AuthorizerType)),
+    providerARNs: Schema.optionalKey(
+      optionalRestJsonMember(Schema.Array(Schema.String)),
+    ),
+    authType: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    authorizerUri: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    authorizerCredentials: Schema.optionalKey(
+      optionalRestJsonMember(Schema.String),
+    ),
+    identitySource: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    identityValidationExpression: Schema.optionalKey(
+      optionalRestJsonMember(Schema.String),
+    ),
+    authorizerResultTtlInSeconds: Schema.optionalKey(
+      optionalRestJsonMember(
+        Schema.Number.check(
+          Schema.isFinite().annotate({ expected: "a finite number" }),
+        ),
       ),
     ),
-  ),
-});
+  }).annotate({ identifier: "Authorizer" }),
+);
 
-export type CreateUsagePlanRequest = {
-  readonly name: string;
-  readonly description?: string;
-  readonly apiStages?: globalThis.ReadonlyArray<ApiStage>;
-  readonly throttle?: ThrottleSettings;
-  readonly quota?: QuotaSettings;
-  readonly tags?: MapOfStringToString;
-};
+export type Authorizer = typeof Authorizer.Type;
 
-export const CreateUsagePlanRequest = Schema.Struct({
-  name: Schema.String,
-  description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  apiStages: Schema.optionalKey(optionalRestJsonMember(Schema.Array(ApiStage))),
-  throttle: Schema.optionalKey(optionalRestJsonMember(ThrottleSettings)),
-  quota: Schema.optionalKey(optionalRestJsonMember(QuotaSettings)),
-  tags: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
-});
+export const CreateDomainNameAccessAssociationRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      domainNameArn: Schema.String,
+      accessAssociationSourceType: AccessAssociationSourceType,
+      accessAssociationSource: Schema.String,
+      tags: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
+    }),
+  );
 
-export type CreateUsagePlanResponseContent = {
-  readonly id?: string;
-  readonly name?: string;
-  readonly description?: string;
-  readonly apiStages?: globalThis.ReadonlyArray<ApiStage>;
-  readonly throttle?: ThrottleSettings;
-  readonly quota?: QuotaSettings;
-  readonly productCode?: string;
-  readonly tags?: MapOfStringToString;
-};
+export type CreateDomainNameAccessAssociationRequest =
+  typeof CreateDomainNameAccessAssociationRequest.Type;
 
-export const CreateUsagePlanResponseContent = Schema.Struct({
-  id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  name: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  apiStages: Schema.optionalKey(optionalRestJsonMember(Schema.Array(ApiStage))),
-  throttle: Schema.optionalKey(optionalRestJsonMember(ThrottleSettings)),
-  quota: Schema.optionalKey(optionalRestJsonMember(QuotaSettings)),
-  productCode: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  tags: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
-});
+export const CreateDomainNameAccessAssociationResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      domainNameAccessAssociationArn: Schema.optionalKey(
+        optionalRestJsonMember(Schema.String),
+      ),
+      domainNameArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      accessAssociationSourceType: Schema.optionalKey(
+        optionalRestJsonMember(AccessAssociationSourceType),
+      ),
+      accessAssociationSource: Schema.optionalKey(
+        optionalRestJsonMember(Schema.String),
+      ),
+      tags: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
+    }),
+  );
 
-export type CreateUsagePlanKeyRequest = {
-  readonly usagePlanId: string;
-  readonly keyId: string;
-  readonly keyType: string;
-};
+export type CreateDomainNameAccessAssociationResponseContent =
+  typeof CreateDomainNameAccessAssociationResponseContent.Type;
 
-export const CreateUsagePlanKeyRequest = Schema.Struct({
-  usagePlanId: Schema.String,
-  keyId: Schema.String,
-  keyType: Schema.String,
-});
+export const DomainNameAccessAssociation = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      domainNameAccessAssociationArn: Schema.optionalKey(
+        optionalRestJsonMember(Schema.String),
+      ),
+      domainNameArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      accessAssociationSourceType: Schema.optionalKey(
+        optionalRestJsonMember(AccessAssociationSourceType),
+      ),
+      accessAssociationSource: Schema.optionalKey(
+        optionalRestJsonMember(Schema.String),
+      ),
+      tags: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
+    }).annotate({ identifier: "DomainNameAccessAssociation" }),
+);
 
-export type CreateUsagePlanKeyResponseContent = {
-  readonly id?: string;
-  readonly type?: string;
-  readonly value?: string;
-  readonly name?: string;
-};
+export type DomainNameAccessAssociation =
+  typeof DomainNameAccessAssociation.Type;
 
-export const CreateUsagePlanKeyResponseContent = Schema.Struct({
-  id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  type: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  value: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  name: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-});
+export const GetAccountResponseContent = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    cloudwatchRoleArn: Schema.optionalKey(
+      optionalRestJsonMember(Schema.String),
+    ),
+    throttleSettings: Schema.optionalKey(
+      optionalRestJsonMember(ThrottleSettings),
+    ),
+    features: Schema.optionalKey(
+      optionalRestJsonMember(Schema.Array(Schema.String)),
+    ),
+    apiKeyVersion: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+  }),
+);
 
-export type CreateVpcLinkRequest = {
-  readonly name: string;
-  readonly description?: string;
-  readonly targetArns: globalThis.ReadonlyArray<string>;
-  readonly tags?: MapOfStringToString;
-};
+export type GetAccountResponseContent = typeof GetAccountResponseContent.Type;
 
-export const CreateVpcLinkRequest = Schema.Struct({
-  name: Schema.String,
-  description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  targetArns: Schema.Array(Schema.String),
-  tags: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
-});
+export const UpdateAccountResponseContent = GetAccountResponseContent;
 
-export type CreateVpcLinkResponseContent = {
-  readonly id?: string;
-  readonly name?: string;
-  readonly description?: string;
-  readonly targetArns?: globalThis.ReadonlyArray<string>;
-  readonly status?: VpcLinkStatus;
-  readonly statusMessage?: string;
-  readonly tags?: MapOfStringToString;
-};
+export type UpdateAccountResponseContent =
+  typeof UpdateAccountResponseContent.Type;
 
-export const CreateVpcLinkResponseContent = Schema.Struct({
-  id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  name: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  targetArns: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(Schema.String)),
-  ),
-  status: Schema.optionalKey(optionalRestJsonMember(VpcLinkStatus)),
-  statusMessage: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  tags: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
-});
+export const MapOfApiStageThrottleSettings = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Record(Schema.String, ThrottleSettings).check(
+      Schema.isPropertyNames(Schema.String).annotate({
+        identifier: "MapOfApiStageThrottleSettings",
+        expected: "an object with property names matching the schema",
+      }),
+    ),
+);
 
-export type DeleteApiKeyRequest = { readonly apiKey: string };
+export type MapOfApiStageThrottleSettings =
+  typeof MapOfApiStageThrottleSettings.Type;
 
-export const DeleteApiKeyRequest = Schema.Struct({ apiKey: Schema.String });
+export const CreateVpcLinkResponseContent = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      name: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      targetArns: Schema.optionalKey(
+        optionalRestJsonMember(Schema.Array(Schema.String)),
+      ),
+      status: Schema.optionalKey(optionalRestJsonMember(VpcLinkStatus)),
+      statusMessage: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      tags: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
+    }),
+);
 
-export type DeleteAuthorizerRequest = {
-  readonly restApiId: string;
-  readonly authorizerId: string;
-};
+export type CreateVpcLinkResponseContent =
+  typeof CreateVpcLinkResponseContent.Type;
 
-export const DeleteAuthorizerRequest = Schema.Struct({
-  restApiId: Schema.String,
-  authorizerId: Schema.String,
-});
+export const GetVpcLinkResponseContent = CreateVpcLinkResponseContent;
 
-export type DeleteBasePathMappingRequest = {
-  readonly domainName: string;
-  readonly domainNameId?: string;
-  readonly basePath: string;
-};
+export type GetVpcLinkResponseContent = typeof GetVpcLinkResponseContent.Type;
 
-export const DeleteBasePathMappingRequest = Schema.Struct({
-  domainName: Schema.String,
-  domainNameId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  basePath: Schema.String,
-});
+export const UpdateVpcLinkResponseContent = CreateVpcLinkResponseContent;
 
-export type DeleteClientCertificateRequest = {
-  readonly clientCertificateId: string;
-};
+export type UpdateVpcLinkResponseContent =
+  typeof UpdateVpcLinkResponseContent.Type;
 
-export const DeleteClientCertificateRequest = Schema.Struct({
-  clientCertificateId: Schema.String,
-});
+export const VpcLink = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    name: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    targetArns: Schema.optionalKey(
+      optionalRestJsonMember(Schema.Array(Schema.String)),
+    ),
+    status: Schema.optionalKey(optionalRestJsonMember(VpcLinkStatus)),
+    statusMessage: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    tags: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
+  }).annotate({ identifier: "VpcLink" }),
+);
 
-export type DeleteDeploymentRequest = {
-  readonly restApiId: string;
-  readonly deploymentId: string;
-};
+export type VpcLink = typeof VpcLink.Type;
 
-export const DeleteDeploymentRequest = Schema.Struct({
-  restApiId: Schema.String,
-  deploymentId: Schema.String,
-});
+export const DeleteGatewayResponseRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      restApiId: Schema.String,
+      responseType: GatewayResponseType,
+    }),
+);
 
-export type DeleteDocumentationPartRequest = {
-  readonly restApiId: string;
-  readonly documentationPartId: string;
-};
+export type DeleteGatewayResponseRequest =
+  typeof DeleteGatewayResponseRequest.Type;
 
-export const DeleteDocumentationPartRequest = Schema.Struct({
-  restApiId: Schema.String,
-  documentationPartId: Schema.String,
-});
+export const GetGatewayResponseRequest = DeleteGatewayResponseRequest;
 
-export type DeleteDocumentationVersionRequest = {
-  readonly restApiId: string;
-  readonly documentationVersion: string;
-};
+export type GetGatewayResponseRequest = typeof GetGatewayResponseRequest.Type;
 
-export const DeleteDocumentationVersionRequest = Schema.Struct({
-  restApiId: Schema.String,
-  documentationVersion: Schema.String,
-});
+export const GetGatewayResponseResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      responseType: Schema.optionalKey(
+        optionalRestJsonMember(GatewayResponseType),
+      ),
+      statusCode: Schema.optionalKey(
+        optionalRestJsonMember(Schema.String.check(schemaPattern)),
+      ),
+      responseParameters: Schema.optionalKey(
+        optionalRestJsonMember(MapOfStringToString),
+      ),
+      responseTemplates: Schema.optionalKey(
+        optionalRestJsonMember(MapOfStringToString),
+      ),
+      defaultResponse: Schema.optionalKey(
+        optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
+      ),
+    }),
+  );
 
-export type DeleteDomainNameRequest = {
-  readonly domainName: string;
-  readonly domainNameId?: string;
-};
+export type GetGatewayResponseResponseContent =
+  typeof GetGatewayResponseResponseContent.Type;
 
-export const DeleteDomainNameRequest = Schema.Struct({
-  domainName: Schema.String,
-  domainNameId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-});
+export const PutGatewayResponseRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    restApiId: Schema.String,
+    responseType: GatewayResponseType,
+    statusCode: Schema.optionalKey(
+      optionalRestJsonMember(Schema.String.check(schemaPattern)),
+    ),
+    responseParameters: Schema.optionalKey(
+      optionalRestJsonMember(MapOfStringToString),
+    ),
+    responseTemplates: Schema.optionalKey(
+      optionalRestJsonMember(MapOfStringToString),
+    ),
+  }),
+);
 
-export type DeleteDomainNameAccessAssociationRequest = {
-  readonly domainNameAccessAssociationArn: string;
-};
+export type PutGatewayResponseRequest = typeof PutGatewayResponseRequest.Type;
 
-export const DeleteDomainNameAccessAssociationRequest = Schema.Struct({
-  domainNameAccessAssociationArn: Schema.String,
-});
+export const PutGatewayResponseResponseContent =
+  GetGatewayResponseResponseContent;
 
-export type DeleteGatewayResponseRequest = {
-  readonly restApiId: string;
-  readonly responseType: GatewayResponseType;
-};
+export type PutGatewayResponseResponseContent =
+  typeof PutGatewayResponseResponseContent.Type;
 
-export const DeleteGatewayResponseRequest = Schema.Struct({
-  restApiId: Schema.String,
-  responseType: GatewayResponseType,
-});
+export const UpdateGatewayResponseResponseContent =
+  GetGatewayResponseResponseContent;
 
-export type DeleteIntegrationRequest = {
-  readonly restApiId: string;
-  readonly resourceId: string;
-  readonly httpMethod: string;
-};
+export type UpdateGatewayResponseResponseContent =
+  typeof UpdateGatewayResponseResponseContent.Type;
 
-export const DeleteIntegrationRequest = Schema.Struct({
-  restApiId: Schema.String,
-  resourceId: Schema.String,
-  httpMethod: Schema.String,
-});
+export const GatewayResponse = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    responseType: Schema.optionalKey(
+      optionalRestJsonMember(GatewayResponseType),
+    ),
+    statusCode: Schema.optionalKey(
+      optionalRestJsonMember(Schema.String.check(schemaPattern)),
+    ),
+    responseParameters: Schema.optionalKey(
+      optionalRestJsonMember(MapOfStringToString),
+    ),
+    responseTemplates: Schema.optionalKey(
+      optionalRestJsonMember(MapOfStringToString),
+    ),
+    defaultResponse: Schema.optionalKey(
+      optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
+    ),
+  }).annotate({ identifier: "GatewayResponse" }),
+);
 
-export type DeleteIntegrationResponseRequest = {
-  readonly restApiId: string;
-  readonly resourceId: string;
-  readonly httpMethod: string;
-  readonly statusCode: string;
-};
+export type GatewayResponse = typeof GatewayResponse.Type;
 
-export const DeleteIntegrationResponseRequest = Schema.Struct({
-  restApiId: Schema.String,
-  resourceId: Schema.String,
-  httpMethod: Schema.String,
-  statusCode: Schema.String.check(
-    Schema.isPattern(new globalThis.RegExp("^[1-5]\\d\\d$", "u")).annotate({
-      expected: "a string matching the RegExp ^[1-5]\\d\\d$",
+export const GetBasePathMappingsResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      item: Schema.optionalKey(
+        optionalRestJsonMember(Schema.Array(BasePathMapping)),
+      ),
+      position: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    }),
+  );
+
+export type GetBasePathMappingsResponseContent =
+  typeof GetBasePathMappingsResponseContent.Type;
+
+export const DocumentationPartLocation = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    type: DocumentationPartType,
+    path: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    method: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    statusCode: Schema.optionalKey(
+      optionalRestJsonMember(Schema.String.check(schemaPattern_2)),
+    ),
+    name: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+  }).annotate({ identifier: "DocumentationPartLocation" }),
+);
+
+export type DocumentationPartLocation = typeof DocumentationPartLocation.Type;
+
+export const GetDocumentationPartsRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      restApiId: Schema.String,
+      type: Schema.optionalKey(optionalRestJsonMember(DocumentationPartType)),
+      nameQuery: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      path: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      position: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      limit: Schema.optionalKey(
+        optionalRestJsonMember(
+          Schema.Number.check(
+            Schema.isFinite().annotate({ expected: "a finite number" }),
+          ),
+        ),
+      ),
+      locationStatus: Schema.optionalKey(
+        optionalRestJsonMember(LocationStatusType),
+      ),
+    }),
+);
+
+export type GetDocumentationPartsRequest =
+  typeof GetDocumentationPartsRequest.Type;
+
+export const GetDocumentationVersionsResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      item: Schema.optionalKey(
+        optionalRestJsonMember(Schema.Array(DocumentationVersion)),
+      ),
+      position: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    }),
+  );
+
+export type GetDocumentationVersionsResponseContent =
+  typeof GetDocumentationVersionsResponseContent.Type;
+
+export const GetDomainNameAccessAssociationsRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      position: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      limit: Schema.optionalKey(
+        optionalRestJsonMember(
+          Schema.Number.check(
+            Schema.isFinite().annotate({ expected: "a finite number" }),
+          ),
+        ),
+      ),
+      resourceOwner: Schema.optionalKey(optionalRestJsonMember(ResourceOwner)),
+    }),
+  );
+
+export type GetDomainNameAccessAssociationsRequest =
+  typeof GetDomainNameAccessAssociationsRequest.Type;
+
+export const GetDomainNamesRequest = GetDomainNameAccessAssociationsRequest;
+
+export type GetDomainNamesRequest = typeof GetDomainNamesRequest.Type;
+
+export const GetIntegrationResponseResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      statusCode: Schema.optionalKey(
+        optionalRestJsonMember(Schema.String.check(schemaPattern)),
+      ),
+      selectionPattern: Schema.optionalKey(
+        optionalRestJsonMember(Schema.String),
+      ),
+      responseParameters: Schema.optionalKey(
+        optionalRestJsonMember(MapOfStringToString),
+      ),
+      responseTemplates: Schema.optionalKey(
+        optionalRestJsonMember(MapOfStringToString),
+      ),
+      contentHandling: Schema.optionalKey(
+        optionalRestJsonMember(ContentHandlingStrategy),
+      ),
+    }),
+  );
+
+export type GetIntegrationResponseResponseContent =
+  typeof GetIntegrationResponseResponseContent.Type;
+
+export const PutIntegrationResponseRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      restApiId: Schema.String,
+      resourceId: Schema.String,
+      httpMethod: Schema.String,
+      statusCode: Schema.String.check(schemaPattern),
+      selectionPattern: Schema.optionalKey(
+        optionalRestJsonMember(Schema.String),
+      ),
+      responseParameters: Schema.optionalKey(
+        optionalRestJsonMember(MapOfStringToString),
+      ),
+      responseTemplates: Schema.optionalKey(
+        optionalRestJsonMember(MapOfStringToString),
+      ),
+      contentHandling: Schema.optionalKey(
+        optionalRestJsonMember(ContentHandlingStrategy),
+      ),
+    }),
+);
+
+export type PutIntegrationResponseRequest =
+  typeof PutIntegrationResponseRequest.Type;
+
+export const PutIntegrationResponseResponseContent =
+  GetIntegrationResponseResponseContent;
+
+export type PutIntegrationResponseResponseContent =
+  typeof PutIntegrationResponseResponseContent.Type;
+
+export const UpdateIntegrationResponseResponseContent =
+  GetIntegrationResponseResponseContent;
+
+export type UpdateIntegrationResponseResponseContent =
+  typeof UpdateIntegrationResponseResponseContent.Type;
+
+export const IntegrationResponse = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    statusCode: Schema.optionalKey(
+      optionalRestJsonMember(Schema.String.check(schemaPattern)),
+    ),
+    selectionPattern: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    responseParameters: Schema.optionalKey(
+      optionalRestJsonMember(MapOfStringToString),
+    ),
+    responseTemplates: Schema.optionalKey(
+      optionalRestJsonMember(MapOfStringToString),
+    ),
+    contentHandling: Schema.optionalKey(
+      optionalRestJsonMember(ContentHandlingStrategy),
+    ),
+  }).annotate({ identifier: "IntegrationResponse" }),
+);
+
+export type IntegrationResponse = typeof IntegrationResponse.Type;
+
+export const PutIntegrationRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    restApiId: Schema.String,
+    resourceId: Schema.String,
+    requestHttpMethod: Schema.String,
+    type: IntegrationType,
+    httpMethod: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    uri: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    connectionType: Schema.optionalKey(optionalRestJsonMember(ConnectionType)),
+    connectionId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    credentials: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    requestParameters: Schema.optionalKey(
+      optionalRestJsonMember(MapOfStringToString),
+    ),
+    requestTemplates: Schema.optionalKey(
+      optionalRestJsonMember(MapOfStringToString),
+    ),
+    passthroughBehavior: Schema.optionalKey(
+      optionalRestJsonMember(Schema.String),
+    ),
+    cacheNamespace: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    cacheKeyParameters: Schema.optionalKey(
+      optionalRestJsonMember(Schema.Array(Schema.String)),
+    ),
+    contentHandling: Schema.optionalKey(
+      optionalRestJsonMember(ContentHandlingStrategy),
+    ),
+    timeoutInMillis: Schema.optionalKey(
+      optionalRestJsonMember(
+        Schema.Number.check(
+          Schema.isFinite().annotate({ expected: "a finite number" }),
+        ),
+      ),
+    ),
+    tlsConfig: Schema.optionalKey(optionalRestJsonMember(TlsConfig)),
+    responseTransferMode: Schema.optionalKey(
+      optionalRestJsonMember(ResponseTransferMode),
+    ),
+    integrationTarget: Schema.optionalKey(
+      optionalRestJsonMember(Schema.String),
+    ),
+  }),
+);
+
+export type PutIntegrationRequest = typeof PutIntegrationRequest.Type;
+
+export const GetMethodResponseResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      statusCode: Schema.optionalKey(
+        optionalRestJsonMember(Schema.String.check(schemaPattern)),
+      ),
+      responseParameters: Schema.optionalKey(
+        optionalRestJsonMember(MapOfStringToBoolean),
+      ),
+      responseModels: Schema.optionalKey(
+        optionalRestJsonMember(MapOfStringToString),
+      ),
+    }),
+  );
+
+export type GetMethodResponseResponseContent =
+  typeof GetMethodResponseResponseContent.Type;
+
+export const PutMethodRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    restApiId: Schema.String,
+    resourceId: Schema.String,
+    httpMethod: Schema.String,
+    authorizationType: Schema.String,
+    authorizerId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    apiKeyRequired: Schema.optionalKey(
+      optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
+    ),
+    operationName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    requestParameters: Schema.optionalKey(
+      optionalRestJsonMember(MapOfStringToBoolean),
+    ),
+    requestModels: Schema.optionalKey(
+      optionalRestJsonMember(MapOfStringToString),
+    ),
+    requestValidatorId: Schema.optionalKey(
+      optionalRestJsonMember(Schema.String),
+    ),
+    authorizationScopes: Schema.optionalKey(
+      optionalRestJsonMember(Schema.Array(Schema.String)),
+    ),
+  }),
+);
+
+export type PutMethodRequest = typeof PutMethodRequest.Type;
+
+export const PutMethodResponseRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    restApiId: Schema.String,
+    resourceId: Schema.String,
+    httpMethod: Schema.String,
+    statusCode: Schema.String.check(schemaPattern),
+    responseParameters: Schema.optionalKey(
+      optionalRestJsonMember(MapOfStringToBoolean),
+    ),
+    responseModels: Schema.optionalKey(
+      optionalRestJsonMember(MapOfStringToString),
+    ),
+  }),
+);
+
+export type PutMethodResponseRequest = typeof PutMethodResponseRequest.Type;
+
+export const PutMethodResponseResponseContent =
+  GetMethodResponseResponseContent;
+
+export type PutMethodResponseResponseContent =
+  typeof PutMethodResponseResponseContent.Type;
+
+export const UpdateMethodResponseResponseContent =
+  GetMethodResponseResponseContent;
+
+export type UpdateMethodResponseResponseContent =
+  typeof UpdateMethodResponseResponseContent.Type;
+
+export const MethodResponse = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    statusCode: Schema.optionalKey(
+      optionalRestJsonMember(Schema.String.check(schemaPattern)),
+    ),
+    responseParameters: Schema.optionalKey(
+      optionalRestJsonMember(MapOfStringToBoolean),
+    ),
+    responseModels: Schema.optionalKey(
+      optionalRestJsonMember(MapOfStringToString),
+    ),
+  }).annotate({ identifier: "MethodResponse" }),
+);
+
+export type MethodResponse = typeof MethodResponse.Type;
+
+export const GetModelsResponseContent = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    item: Schema.optionalKey(optionalRestJsonMember(Schema.Array(Model))),
+    position: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+  }),
+);
+
+export type GetModelsResponseContent = typeof GetModelsResponseContent.Type;
+
+export const GetRequestValidatorsResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      item: Schema.optionalKey(
+        optionalRestJsonMember(Schema.Array(RequestValidator)),
+      ),
+      position: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    }),
+  );
+
+export type GetRequestValidatorsResponseContent =
+  typeof GetRequestValidatorsResponseContent.Type;
+
+export const GetSdkTypeResponseContent = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    friendlyName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    configurationProperties: Schema.optionalKey(
+      optionalRestJsonMember(Schema.Array(SdkConfigurationProperty)),
+    ),
+  }),
+);
+
+export type GetSdkTypeResponseContent = typeof GetSdkTypeResponseContent.Type;
+
+export const SdkType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    friendlyName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    configurationProperties: Schema.optionalKey(
+      optionalRestJsonMember(Schema.Array(SdkConfigurationProperty)),
+    ),
+  }).annotate({ identifier: "SdkType" }),
+);
+
+export type SdkType = typeof SdkType.Type;
+
+export const GetUsageResponseContent = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    usagePlanId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    startDate: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    endDate: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    values: Schema.optionalKey(optionalRestJsonMember(MapOfKeyUsages)),
+    position: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+  }),
+);
+
+export type GetUsageResponseContent = typeof GetUsageResponseContent.Type;
+
+export const UpdateUsageResponseContent = GetUsageResponseContent;
+
+export type UpdateUsageResponseContent = typeof UpdateUsageResponseContent.Type;
+
+export const GetUsagePlanKeysResponseContent = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      item: Schema.optionalKey(
+        optionalRestJsonMember(Schema.Array(UsagePlanKey)),
+      ),
+      position: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    }),
+);
+
+export type GetUsagePlanKeysResponseContent =
+  typeof GetUsagePlanKeysResponseContent.Type;
+
+export const ImportApiKeysRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    body: Schema.Uint8Array.annotate({ expected: "Uint8Array" }),
+    format: ApiKeysFormat,
+    failOnWarnings: Schema.optionalKey(
+      optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
+    ),
+  }),
+);
+
+export type ImportApiKeysRequest = typeof ImportApiKeysRequest.Type;
+
+export const ImportDocumentationPartsRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      restApiId: Schema.String,
+      mode: Schema.optionalKey(optionalRestJsonMember(PutMode)),
+      failOnWarnings: Schema.optionalKey(
+        optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
+      ),
+      body: Schema.Uint8Array.annotate({ expected: "Uint8Array" }),
+    }),
+);
+
+export type ImportDocumentationPartsRequest =
+  typeof ImportDocumentationPartsRequest.Type;
+
+export const PutRestApiRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    restApiId: Schema.String,
+    mode: Schema.optionalKey(optionalRestJsonMember(PutMode)),
+    failOnWarnings: Schema.optionalKey(
+      optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
+    ),
+    parameters: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
+    body: Schema.Uint8Array.annotate({ expected: "Uint8Array" }),
+  }),
+);
+
+export type PutRestApiRequest = typeof PutRestApiRequest.Type;
+
+export const TestInvokeAuthorizerRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      restApiId: Schema.String,
+      authorizerId: Schema.String,
+      headers: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
+      multiValueHeaders: Schema.optionalKey(
+        optionalRestJsonMember(MapOfStringToList),
+      ),
+      pathWithQueryString: Schema.optionalKey(
+        optionalRestJsonMember(Schema.String),
+      ),
+      body: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      stageVariables: Schema.optionalKey(
+        optionalRestJsonMember(MapOfStringToString),
+      ),
+      additionalContext: Schema.optionalKey(
+        optionalRestJsonMember(MapOfStringToString),
+      ),
+    }),
+);
+
+export type TestInvokeAuthorizerRequest =
+  typeof TestInvokeAuthorizerRequest.Type;
+
+export const TestInvokeAuthorizerResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      clientStatus: Schema.optionalKey(
+        optionalRestJsonMember(
+          Schema.Number.annotate({ default: 0 }).check(
+            Schema.isFinite().annotate({ expected: "a finite number" }),
+          ),
+        ),
+      ),
+      log: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      latency: Schema.optionalKey(
+        optionalRestJsonMember(
+          Schema.Number.annotate({ default: 0 }).check(
+            Schema.isFinite().annotate({ expected: "a finite number" }),
+          ),
+        ),
+      ),
+      principalId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      policy: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      authorization: Schema.optionalKey(
+        optionalRestJsonMember(MapOfStringToList),
+      ),
+      claims: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
+    }),
+  );
+
+export type TestInvokeAuthorizerResponseContent =
+  typeof TestInvokeAuthorizerResponseContent.Type;
+
+export const TestInvokeMethodRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    restApiId: Schema.String,
+    resourceId: Schema.String,
+    httpMethod: Schema.String,
+    pathWithQueryString: Schema.optionalKey(
+      optionalRestJsonMember(Schema.String),
+    ),
+    body: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    headers: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
+    multiValueHeaders: Schema.optionalKey(
+      optionalRestJsonMember(MapOfStringToList),
+    ),
+    clientCertificateId: Schema.optionalKey(
+      optionalRestJsonMember(Schema.String),
+    ),
+    stageVariables: Schema.optionalKey(
+      optionalRestJsonMember(MapOfStringToString),
+    ),
+  }),
+);
+
+export type TestInvokeMethodRequest = typeof TestInvokeMethodRequest.Type;
+
+export const TestInvokeMethodResponseContent = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      status: Schema.optionalKey(
+        optionalRestJsonMember(
+          Schema.Number.annotate({ default: 0 }).check(
+            Schema.isFinite().annotate({ expected: "a finite number" }),
+          ),
+        ),
+      ),
+      body: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      headers: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
+      multiValueHeaders: Schema.optionalKey(
+        optionalRestJsonMember(MapOfStringToList),
+      ),
+      log: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      latency: Schema.optionalKey(
+        optionalRestJsonMember(
+          Schema.Number.annotate({ default: 0 }).check(
+            Schema.isFinite().annotate({ expected: "a finite number" }),
+          ),
+        ),
+      ),
+    }),
+);
+
+export type TestInvokeMethodResponseContent =
+  typeof TestInvokeMethodResponseContent.Type;
+
+export const EndpointConfiguration = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    types: Schema.optionalKey(
+      optionalRestJsonMember(Schema.Array(EndpointType)),
+    ),
+    ipAddressType: Schema.optionalKey(optionalRestJsonMember(IpAddressType)),
+    vpcEndpointIds: Schema.optionalKey(
+      optionalRestJsonMember(Schema.Array(Schema.String)),
+    ),
+  }).annotate({ identifier: "EndpointConfiguration" }),
+);
+
+export type EndpointConfiguration = typeof EndpointConfiguration.Type;
+
+export const QuotaSettings = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    limit: Schema.optionalKey(
+      optionalRestJsonMember(
+        Schema.Number.annotate({ default: 0 }).check(
+          Schema.isFinite().annotate({ expected: "a finite number" }),
+        ),
+      ),
+    ),
+    offset: Schema.optionalKey(
+      optionalRestJsonMember(
+        Schema.Number.annotate({ default: 0 }).check(
+          Schema.isFinite().annotate({ expected: "a finite number" }),
+        ),
+      ),
+    ),
+    period: Schema.optionalKey(optionalRestJsonMember(QuotaPeriodType)),
+  }).annotate({ identifier: "QuotaSettings" }),
+);
+
+export type QuotaSettings = typeof QuotaSettings.Type;
+
+export const PatchOperation = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    op: Schema.optionalKey(optionalRestJsonMember(Op)),
+    path: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    value: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    from: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+  }).annotate({ identifier: "PatchOperation" }),
+);
+
+export type PatchOperation = typeof PatchOperation.Type;
+
+export const MapOfMethodSnapshot = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Record(Schema.String, MethodSnapshot).check(
+    Schema.isPropertyNames(Schema.String).annotate({
+      identifier: "MapOfMethodSnapshot",
+      expected: "an object with property names matching the schema",
     }),
   ),
-});
+);
 
-export type DeleteMethodRequest = {
-  readonly restApiId: string;
-  readonly resourceId: string;
-  readonly httpMethod: string;
-};
+export type MapOfMethodSnapshot = typeof MapOfMethodSnapshot.Type;
 
-export const DeleteMethodRequest = Schema.Struct({
-  restApiId: Schema.String,
-  resourceId: Schema.String,
-  httpMethod: Schema.String,
-});
+export const MethodSetting = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    metricsEnabled: Schema.optionalKey(
+      optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
+    ),
+    loggingLevel: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    dataTraceEnabled: Schema.optionalKey(
+      optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
+    ),
+    throttlingBurstLimit: Schema.optionalKey(
+      optionalRestJsonMember(
+        Schema.Number.annotate({ default: 0 }).check(
+          Schema.isFinite().annotate({ expected: "a finite number" }),
+        ),
+      ),
+    ),
+    throttlingRateLimit: Schema.optionalKey(
+      optionalRestJsonMember(
+        Schema.Number.annotate({ format: "double", default: 0 }).check(
+          Schema.isFinite().annotate({ expected: "a finite number" }),
+        ),
+      ),
+    ),
+    cachingEnabled: Schema.optionalKey(
+      optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
+    ),
+    cacheTtlInSeconds: Schema.optionalKey(
+      optionalRestJsonMember(
+        Schema.Number.annotate({ default: 0 }).check(
+          Schema.isFinite().annotate({ expected: "a finite number" }),
+        ),
+      ),
+    ),
+    cacheDataEncrypted: Schema.optionalKey(
+      optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
+    ),
+    requireAuthorizationForCacheControl: Schema.optionalKey(
+      optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
+    ),
+    unauthorizedCacheControlHeaderStrategy: Schema.optionalKey(
+      optionalRestJsonMember(UnauthorizedCacheControlHeaderStrategy),
+    ),
+  }).annotate({ identifier: "MethodSetting" }),
+);
 
-export type DeleteMethodResponseRequest = {
-  readonly restApiId: string;
-  readonly resourceId: string;
-  readonly httpMethod: string;
-  readonly statusCode: string;
-};
+export type MethodSetting = typeof MethodSetting.Type;
 
-export const DeleteMethodResponseRequest = Schema.Struct({
-  restApiId: Schema.String,
-  resourceId: Schema.String,
-  httpMethod: Schema.String,
-  statusCode: Schema.String.check(
-    Schema.isPattern(new globalThis.RegExp("^[1-5]\\d\\d$", "u")).annotate({
-      expected: "a string matching the RegExp ^[1-5]\\d\\d$",
+export const CreateDeploymentRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    restApiId: Schema.String,
+    stageName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    stageDescription: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    cacheClusterEnabled: Schema.optionalKey(
+      optionalRestJsonMember(Schema.Boolean),
+    ),
+    cacheClusterSize: Schema.optionalKey(
+      optionalRestJsonMember(CacheClusterSize),
+    ),
+    variables: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
+    canarySettings: Schema.optionalKey(
+      optionalRestJsonMember(DeploymentCanarySettings),
+    ),
+    tracingEnabled: Schema.optionalKey(optionalRestJsonMember(Schema.Boolean)),
+  }),
+);
+
+export type CreateDeploymentRequest = typeof CreateDeploymentRequest.Type;
+
+export const CreateStageRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    restApiId: Schema.String,
+    stageName: Schema.String,
+    deploymentId: Schema.String,
+    description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    cacheClusterEnabled: Schema.optionalKey(
+      optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
+    ),
+    cacheClusterSize: Schema.optionalKey(
+      optionalRestJsonMember(CacheClusterSize),
+    ),
+    variables: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
+    documentationVersion: Schema.optionalKey(
+      optionalRestJsonMember(Schema.String),
+    ),
+    canarySettings: Schema.optionalKey(optionalRestJsonMember(CanarySettings)),
+    tracingEnabled: Schema.optionalKey(
+      optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
+    ),
+    tags: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
+  }),
+);
+
+export type CreateStageRequest = typeof CreateStageRequest.Type;
+
+export const GetApiKeysResponseContent = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    warnings: Schema.optionalKey(
+      optionalRestJsonMember(Schema.Array(Schema.String)),
+    ),
+    item: Schema.optionalKey(optionalRestJsonMember(Schema.Array(ApiKey))),
+    position: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+  }),
+);
+
+export type GetApiKeysResponseContent = typeof GetApiKeysResponseContent.Type;
+
+export const GetClientCertificatesResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      item: Schema.optionalKey(
+        optionalRestJsonMember(Schema.Array(ClientCertificate)),
+      ),
+      position: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    }),
+  );
+
+export type GetClientCertificatesResponseContent =
+  typeof GetClientCertificatesResponseContent.Type;
+
+export const GetAuthorizersResponseContent = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      item: Schema.optionalKey(
+        optionalRestJsonMember(Schema.Array(Authorizer)),
+      ),
+      position: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    }),
+);
+
+export type GetAuthorizersResponseContent =
+  typeof GetAuthorizersResponseContent.Type;
+
+export const GetDomainNameAccessAssociationsResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      item: Schema.optionalKey(
+        optionalRestJsonMember(Schema.Array(DomainNameAccessAssociation)),
+      ),
+      position: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    }),
+  );
+
+export type GetDomainNameAccessAssociationsResponseContent =
+  typeof GetDomainNameAccessAssociationsResponseContent.Type;
+
+export const ApiStage = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    apiId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    stage: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    throttle: Schema.optionalKey(
+      optionalRestJsonMember(MapOfApiStageThrottleSettings),
+    ),
+  }).annotate({ identifier: "ApiStage" }),
+);
+
+export type ApiStage = typeof ApiStage.Type;
+
+export const GetVpcLinksResponseContent = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    item: Schema.optionalKey(optionalRestJsonMember(Schema.Array(VpcLink))),
+    position: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+  }),
+);
+
+export type GetVpcLinksResponseContent = typeof GetVpcLinksResponseContent.Type;
+
+export const GetGatewayResponsesResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      item: Schema.optionalKey(
+        optionalRestJsonMember(Schema.Array(GatewayResponse)),
+      ),
+      position: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    }),
+  );
+
+export type GetGatewayResponsesResponseContent =
+  typeof GetGatewayResponsesResponseContent.Type;
+
+export const CreateDocumentationPartRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      restApiId: Schema.String,
+      location: DocumentationPartLocation,
+      properties: Schema.String,
+    }),
+);
+
+export type CreateDocumentationPartRequest =
+  typeof CreateDocumentationPartRequest.Type;
+
+export const CreateDocumentationPartResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      location: Schema.optionalKey(
+        optionalRestJsonMember(DocumentationPartLocation),
+      ),
+      properties: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    }),
+  );
+
+export type CreateDocumentationPartResponseContent =
+  typeof CreateDocumentationPartResponseContent.Type;
+
+export const GetDocumentationPartResponseContent =
+  CreateDocumentationPartResponseContent;
+
+export type GetDocumentationPartResponseContent =
+  typeof GetDocumentationPartResponseContent.Type;
+
+export const UpdateDocumentationPartResponseContent =
+  CreateDocumentationPartResponseContent;
+
+export type UpdateDocumentationPartResponseContent =
+  typeof UpdateDocumentationPartResponseContent.Type;
+
+export const DocumentationPart = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    location: Schema.optionalKey(
+      optionalRestJsonMember(DocumentationPartLocation),
+    ),
+    properties: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+  }).annotate({ identifier: "DocumentationPart" }),
+);
+
+export type DocumentationPart = typeof DocumentationPart.Type;
+
+export const MapOfIntegrationResponse = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Record(Schema.String, IntegrationResponse).check(
+    Schema.isPropertyNames(Schema.String).annotate({
+      identifier: "MapOfIntegrationResponse",
+      expected: "an object with property names matching the schema",
     }),
   ),
-});
-
-export type DeleteModelRequest = {
-  readonly restApiId: string;
-  readonly modelName: string;
-};
-
-export const DeleteModelRequest = Schema.Struct({
-  restApiId: Schema.String,
-  modelName: Schema.String,
-});
-
-export type DeleteRequestValidatorRequest = {
-  readonly restApiId: string;
-  readonly requestValidatorId: string;
-};
-
-export const DeleteRequestValidatorRequest = Schema.Struct({
-  restApiId: Schema.String,
-  requestValidatorId: Schema.String,
-});
-
-export type DeleteResourceRequest = {
-  readonly restApiId: string;
-  readonly resourceId: string;
-};
-
-export const DeleteResourceRequest = Schema.Struct({
-  restApiId: Schema.String,
-  resourceId: Schema.String,
-});
-
-export type DeleteRestApiRequest = { readonly restApiId: string };
-
-export const DeleteRestApiRequest = Schema.Struct({ restApiId: Schema.String });
-
-export type DeleteStageRequest = {
-  readonly restApiId: string;
-  readonly stageName: string;
-};
-
-export const DeleteStageRequest = Schema.Struct({
-  restApiId: Schema.String,
-  stageName: Schema.String,
-});
-
-export type DeleteUsagePlanRequest = { readonly usagePlanId: string };
-
-export const DeleteUsagePlanRequest = Schema.Struct({
-  usagePlanId: Schema.String,
-});
-
-export type DeleteUsagePlanKeyRequest = {
-  readonly usagePlanId: string;
-  readonly keyId: string;
-};
-
-export const DeleteUsagePlanKeyRequest = Schema.Struct({
-  usagePlanId: Schema.String,
-  keyId: Schema.String,
-});
-
-export type DeleteVpcLinkRequest = { readonly vpcLinkId: string };
-
-export const DeleteVpcLinkRequest = Schema.Struct({ vpcLinkId: Schema.String });
-
-export type FlushStageAuthorizersCacheRequest = {
-  readonly restApiId: string;
-  readonly stageName: string;
-};
-
-export const FlushStageAuthorizersCacheRequest = Schema.Struct({
-  restApiId: Schema.String,
-  stageName: Schema.String,
-});
-
-export type FlushStageCacheRequest = {
-  readonly restApiId: string;
-  readonly stageName: string;
-};
-
-export const FlushStageCacheRequest = Schema.Struct({
-  restApiId: Schema.String,
-  stageName: Schema.String,
-});
-
-export type GenerateClientCertificateRequest = {
-  readonly description?: string;
-  readonly tags?: MapOfStringToString;
-};
-
-export const GenerateClientCertificateRequest = Schema.Struct({
-  description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  tags: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
-});
-
-export type GenerateClientCertificateResponseContent = {
-  readonly clientCertificateId?: string;
-  readonly description?: string;
-  readonly pemEncodedCertificate?: string;
-  readonly createdDate?: number;
-  readonly expirationDate?: number;
-  readonly tags?: MapOfStringToString;
-};
-
-export const GenerateClientCertificateResponseContent = Schema.Struct({
-  clientCertificateId: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String),
-  ),
-  description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  pemEncodedCertificate: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String),
-  ),
-  createdDate: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
-    ),
-  ),
-  expirationDate: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
-    ),
-  ),
-  tags: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
-});
-
-export type GetAccountRequest = { readonly [x: string]: never };
-
-export const GetAccountRequest = Schema.Record(Schema.String, Schema.Never);
-
-export type GetAccountResponseContent = {
-  readonly cloudwatchRoleArn?: string;
-  readonly throttleSettings?: ThrottleSettings;
-  readonly features?: globalThis.ReadonlyArray<string>;
-  readonly apiKeyVersion?: string;
-};
-
-export const GetAccountResponseContent = Schema.Struct({
-  cloudwatchRoleArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  throttleSettings: Schema.optionalKey(
-    optionalRestJsonMember(ThrottleSettings),
-  ),
-  features: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(Schema.String)),
-  ),
-  apiKeyVersion: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-});
-
-export type GetApiKeyRequest = {
-  readonly apiKey: string;
-  readonly includeValue?: boolean;
-};
-
-export const GetApiKeyRequest = Schema.Struct({
-  apiKey: Schema.String,
-  includeValue: Schema.optionalKey(optionalRestJsonMember(Schema.Boolean)),
-});
-
-export type GetApiKeyResponseContent = {
-  readonly id?: string;
-  readonly value?: string;
-  readonly name?: string;
-  readonly customerId?: string;
-  readonly description?: string;
-  readonly enabled?: boolean;
-  readonly createdDate?: number;
-  readonly lastUpdatedDate?: number;
-  readonly stageKeys?: globalThis.ReadonlyArray<string>;
-  readonly tags?: MapOfStringToString;
-};
-
-export const GetApiKeyResponseContent = Schema.Struct({
-  id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  value: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  name: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  customerId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  enabled: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
-  ),
-  createdDate: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
-    ),
-  ),
-  lastUpdatedDate: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
-    ),
-  ),
-  stageKeys: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(Schema.String)),
-  ),
-  tags: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
-});
-
-export type GetApiKeysRequest = {
-  readonly position?: string;
-  readonly limit?: number;
-  readonly nameQuery?: string;
-  readonly customerId?: string;
-  readonly includeValues?: boolean;
-};
-
-export const GetApiKeysRequest = Schema.Struct({
-  position: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  limit: Schema.optionalKey(optionalRestJsonMember(Schema.Finite)),
-  nameQuery: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  customerId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  includeValues: Schema.optionalKey(optionalRestJsonMember(Schema.Boolean)),
-});
-
-export type GetApiKeysResponseContent = {
-  readonly warnings?: globalThis.ReadonlyArray<string>;
-  readonly item?: globalThis.ReadonlyArray<ApiKey>;
-  readonly position?: string;
-};
-
-export const GetApiKeysResponseContent = Schema.Struct({
-  warnings: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(Schema.String)),
-  ),
-  item: Schema.optionalKey(optionalRestJsonMember(Schema.Array(ApiKey))),
-  position: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-});
-
-export type GetAuthorizerRequest = {
-  readonly restApiId: string;
-  readonly authorizerId: string;
-};
-
-export const GetAuthorizerRequest = Schema.Struct({
-  restApiId: Schema.String,
-  authorizerId: Schema.String,
-});
-
-export type GetAuthorizerResponseContent = {
-  readonly id?: string;
-  readonly name?: string;
-  readonly type?: AuthorizerType;
-  readonly providerARNs?: globalThis.ReadonlyArray<string>;
-  readonly authType?: string;
-  readonly authorizerUri?: string;
-  readonly authorizerCredentials?: string;
-  readonly identitySource?: string;
-  readonly identityValidationExpression?: string;
-  readonly authorizerResultTtlInSeconds?: number;
-};
-
-export const GetAuthorizerResponseContent = Schema.Struct({
-  id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  name: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  type: Schema.optionalKey(optionalRestJsonMember(AuthorizerType)),
-  providerARNs: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(Schema.String)),
-  ),
-  authType: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  authorizerUri: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  authorizerCredentials: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String),
-  ),
-  identitySource: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  identityValidationExpression: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String),
-  ),
-  authorizerResultTtlInSeconds: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Finite),
-  ),
-});
-
-export type GetAuthorizersRequest = {
-  readonly restApiId: string;
-  readonly position?: string;
-  readonly limit?: number;
-};
-
-export const GetAuthorizersRequest = Schema.Struct({
-  restApiId: Schema.String,
-  position: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  limit: Schema.optionalKey(optionalRestJsonMember(Schema.Finite)),
-});
-
-export type GetAuthorizersResponseContent = {
-  readonly item?: globalThis.ReadonlyArray<Authorizer>;
-  readonly position?: string;
-};
-
-export const GetAuthorizersResponseContent = Schema.Struct({
-  item: Schema.optionalKey(optionalRestJsonMember(Schema.Array(Authorizer))),
-  position: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-});
-
-export type GetBasePathMappingRequest = {
-  readonly domainName: string;
-  readonly domainNameId?: string;
-  readonly basePath: string;
-};
-
-export const GetBasePathMappingRequest = Schema.Struct({
-  domainName: Schema.String,
-  domainNameId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  basePath: Schema.String,
-});
-
-export type GetBasePathMappingResponseContent = {
-  readonly basePath?: string;
-  readonly restApiId?: string;
-  readonly stage?: string;
-};
-
-export const GetBasePathMappingResponseContent = Schema.Struct({
-  basePath: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  restApiId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  stage: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-});
-
-export type GetBasePathMappingsRequest = {
-  readonly domainName: string;
-  readonly domainNameId?: string;
-  readonly position?: string;
-  readonly limit?: number;
-};
-
-export const GetBasePathMappingsRequest = Schema.Struct({
-  domainName: Schema.String,
-  domainNameId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  position: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  limit: Schema.optionalKey(optionalRestJsonMember(Schema.Finite)),
-});
-
-export type GetBasePathMappingsResponseContent = {
-  readonly item?: globalThis.ReadonlyArray<BasePathMapping>;
-  readonly position?: string;
-};
-
-export const GetBasePathMappingsResponseContent = Schema.Struct({
-  item: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(BasePathMapping)),
-  ),
-  position: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-});
-
-export type GetClientCertificateRequest = {
-  readonly clientCertificateId: string;
-};
-
-export const GetClientCertificateRequest = Schema.Struct({
-  clientCertificateId: Schema.String,
-});
-
-export type GetClientCertificateResponseContent = {
-  readonly clientCertificateId?: string;
-  readonly description?: string;
-  readonly pemEncodedCertificate?: string;
-  readonly createdDate?: number;
-  readonly expirationDate?: number;
-  readonly tags?: MapOfStringToString;
-};
-
-export const GetClientCertificateResponseContent = Schema.Struct({
-  clientCertificateId: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String),
-  ),
-  description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  pemEncodedCertificate: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String),
-  ),
-  createdDate: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
-    ),
-  ),
-  expirationDate: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
-    ),
-  ),
-  tags: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
-});
-
-export type GetClientCertificatesRequest = {
-  readonly position?: string;
-  readonly limit?: number;
-};
-
-export const GetClientCertificatesRequest = Schema.Struct({
-  position: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  limit: Schema.optionalKey(optionalRestJsonMember(Schema.Finite)),
-});
-
-export type GetClientCertificatesResponseContent = {
-  readonly item?: globalThis.ReadonlyArray<ClientCertificate>;
-  readonly position?: string;
-};
-
-export const GetClientCertificatesResponseContent = Schema.Struct({
-  item: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(ClientCertificate)),
-  ),
-  position: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-});
-
-export type GetDeploymentRequest = {
-  readonly restApiId: string;
-  readonly deploymentId: string;
-  readonly embed?: globalThis.ReadonlyArray<string>;
-};
-
-export const GetDeploymentRequest = Schema.Struct({
-  restApiId: Schema.String,
-  deploymentId: Schema.String,
-  embed: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(Schema.String)),
-  ),
-});
-
-export type GetDeploymentResponseContent = {
-  readonly id?: string;
-  readonly description?: string;
-  readonly createdDate?: number;
-  readonly apiSummary?: PathToMapOfMethodSnapshot;
-};
-
-export const GetDeploymentResponseContent = Schema.Struct({
-  id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  createdDate: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
-    ),
-  ),
-  apiSummary: Schema.optionalKey(
-    optionalRestJsonMember(PathToMapOfMethodSnapshot),
-  ),
-});
-
-export type GetDeploymentsRequest = {
-  readonly restApiId: string;
-  readonly position?: string;
-  readonly limit?: number;
-};
-
-export const GetDeploymentsRequest = Schema.Struct({
-  restApiId: Schema.String,
-  position: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  limit: Schema.optionalKey(optionalRestJsonMember(Schema.Finite)),
-});
-
-export type GetDeploymentsResponseContent = {
-  readonly item?: globalThis.ReadonlyArray<Deployment>;
-  readonly position?: string;
-};
-
-export const GetDeploymentsResponseContent = Schema.Struct({
-  item: Schema.optionalKey(optionalRestJsonMember(Schema.Array(Deployment))),
-  position: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-});
-
-export type GetDocumentationPartRequest = {
-  readonly restApiId: string;
-  readonly documentationPartId: string;
-};
-
-export const GetDocumentationPartRequest = Schema.Struct({
-  restApiId: Schema.String,
-  documentationPartId: Schema.String,
-});
-
-export type GetDocumentationPartResponseContent = {
-  readonly id?: string;
-  readonly location?: DocumentationPartLocation;
-  readonly properties?: string;
-};
-
-export const GetDocumentationPartResponseContent = Schema.Struct({
-  id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  location: Schema.optionalKey(
-    optionalRestJsonMember(DocumentationPartLocation),
-  ),
-  properties: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-});
-
-export type GetDocumentationPartsRequest = {
-  readonly restApiId: string;
-  readonly type?: DocumentationPartType;
-  readonly nameQuery?: string;
-  readonly path?: string;
-  readonly position?: string;
-  readonly limit?: number;
-  readonly locationStatus?: LocationStatusType;
-};
-
-export const GetDocumentationPartsRequest = Schema.Struct({
-  restApiId: Schema.String,
-  type: Schema.optionalKey(optionalRestJsonMember(DocumentationPartType)),
-  nameQuery: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  path: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  position: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  limit: Schema.optionalKey(optionalRestJsonMember(Schema.Finite)),
-  locationStatus: Schema.optionalKey(
-    optionalRestJsonMember(LocationStatusType),
-  ),
-});
-
-export type GetDocumentationPartsResponseContent = {
-  readonly item?: globalThis.ReadonlyArray<DocumentationPart>;
-  readonly position?: string;
-};
-
-export const GetDocumentationPartsResponseContent = Schema.Struct({
-  item: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(DocumentationPart)),
-  ),
-  position: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-});
-
-export type GetDocumentationVersionRequest = {
-  readonly restApiId: string;
-  readonly documentationVersion: string;
-};
-
-export const GetDocumentationVersionRequest = Schema.Struct({
-  restApiId: Schema.String,
-  documentationVersion: Schema.String,
-});
-
-export type GetDocumentationVersionResponseContent = {
-  readonly version?: string;
-  readonly createdDate?: number;
-  readonly description?: string;
-};
-
-export const GetDocumentationVersionResponseContent = Schema.Struct({
-  version: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  createdDate: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
-    ),
-  ),
-  description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-});
-
-export type GetDocumentationVersionsRequest = {
-  readonly restApiId: string;
-  readonly position?: string;
-  readonly limit?: number;
-};
-
-export const GetDocumentationVersionsRequest = Schema.Struct({
-  restApiId: Schema.String,
-  position: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  limit: Schema.optionalKey(optionalRestJsonMember(Schema.Finite)),
-});
-
-export type GetDocumentationVersionsResponseContent = {
-  readonly item?: globalThis.ReadonlyArray<DocumentationVersion>;
-  readonly position?: string;
-};
-
-export const GetDocumentationVersionsResponseContent = Schema.Struct({
-  item: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(DocumentationVersion)),
-  ),
-  position: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-});
-
-export type GetDomainNameRequest = {
-  readonly domainName: string;
-  readonly domainNameId?: string;
-};
-
-export const GetDomainNameRequest = Schema.Struct({
-  domainName: Schema.String,
-  domainNameId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-});
-
-export type GetDomainNameResponseContent = {
-  readonly domainName?: string;
-  readonly domainNameId?: string;
-  readonly domainNameArn?: string;
-  readonly certificateName?: string;
-  readonly certificateArn?: string;
-  readonly certificateUploadDate?: number;
-  readonly regionalDomainName?: string;
-  readonly regionalHostedZoneId?: string;
-  readonly regionalCertificateName?: string;
-  readonly regionalCertificateArn?: string;
-  readonly distributionDomainName?: string;
-  readonly distributionHostedZoneId?: string;
-  readonly endpointConfiguration?: EndpointConfiguration;
-  readonly domainNameStatus?: DomainNameStatus;
-  readonly domainNameStatusMessage?: string;
-  readonly securityPolicy?: SecurityPolicy;
-  readonly endpointAccessMode?: EndpointAccessMode;
-  readonly tags?: MapOfStringToString;
-  readonly mutualTlsAuthentication?: MutualTlsAuthentication;
-  readonly ownershipVerificationCertificateArn?: string;
-  readonly managementPolicy?: string;
-  readonly policy?: string;
-  readonly routingMode?: RoutingMode;
-};
-
-export const GetDomainNameResponseContent = Schema.Struct({
-  domainName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  domainNameId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  domainNameArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  certificateName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  certificateArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  certificateUploadDate: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
-    ),
-  ),
-  regionalDomainName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  regionalHostedZoneId: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String),
-  ),
-  regionalCertificateName: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String),
-  ),
-  regionalCertificateArn: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String),
-  ),
-  distributionDomainName: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String),
-  ),
-  distributionHostedZoneId: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String),
-  ),
-  endpointConfiguration: Schema.optionalKey(
-    optionalRestJsonMember(EndpointConfiguration),
-  ),
-  domainNameStatus: Schema.optionalKey(
-    optionalRestJsonMember(DomainNameStatus),
-  ),
-  domainNameStatusMessage: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String),
-  ),
-  securityPolicy: Schema.optionalKey(optionalRestJsonMember(SecurityPolicy)),
-  endpointAccessMode: Schema.optionalKey(
-    optionalRestJsonMember(EndpointAccessMode),
-  ),
-  tags: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
-  mutualTlsAuthentication: Schema.optionalKey(
-    optionalRestJsonMember(MutualTlsAuthentication),
-  ),
-  ownershipVerificationCertificateArn: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String),
-  ),
-  managementPolicy: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  policy: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  routingMode: Schema.optionalKey(optionalRestJsonMember(RoutingMode)),
-});
-
-export type GetDomainNameAccessAssociationsRequest = {
-  readonly position?: string;
-  readonly limit?: number;
-  readonly resourceOwner?: ResourceOwner;
-};
-
-export const GetDomainNameAccessAssociationsRequest = Schema.Struct({
-  position: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  limit: Schema.optionalKey(optionalRestJsonMember(Schema.Finite)),
-  resourceOwner: Schema.optionalKey(optionalRestJsonMember(ResourceOwner)),
-});
-
-export type GetDomainNameAccessAssociationsResponseContent = {
-  readonly item?: globalThis.ReadonlyArray<DomainNameAccessAssociation>;
-  readonly position?: string;
-};
-
-export const GetDomainNameAccessAssociationsResponseContent = Schema.Struct({
-  item: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(DomainNameAccessAssociation)),
-  ),
-  position: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-});
-
-export type GetDomainNamesRequest = {
-  readonly position?: string;
-  readonly limit?: number;
-  readonly resourceOwner?: ResourceOwner;
-};
-
-export const GetDomainNamesRequest = Schema.Struct({
-  position: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  limit: Schema.optionalKey(optionalRestJsonMember(Schema.Finite)),
-  resourceOwner: Schema.optionalKey(optionalRestJsonMember(ResourceOwner)),
-});
-
-export type GetDomainNamesResponseContent = {
-  readonly item?: globalThis.ReadonlyArray<DomainName>;
-  readonly position?: string;
-};
-
-export const GetDomainNamesResponseContent = Schema.Struct({
-  item: Schema.optionalKey(optionalRestJsonMember(Schema.Array(DomainName))),
-  position: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-});
-
-export type GetExportRequest = {
-  readonly restApiId: string;
-  readonly stageName: string;
-  readonly exportType: string;
-  readonly parameters?: MapOfStringToString;
-  readonly accepts?: string;
-};
-
-export const GetExportRequest = Schema.Struct({
-  restApiId: Schema.String,
-  stageName: Schema.String,
-  exportType: Schema.String,
-  parameters: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
-  accepts: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-});
-
-export type ExportResponse = {
-  readonly contentType?: string;
-  readonly contentDisposition?: string;
-  readonly body?: globalThis.Uint8Array;
-};
-
-export const ExportResponse = Schema.Struct({
-  contentType: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  contentDisposition: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  body: Schema.optionalKey(
-    Schema.Uint8Array.annotate({ expected: "Uint8Array" }),
-  ),
-});
-
-export type GetGatewayResponseRequest = {
-  readonly restApiId: string;
-  readonly responseType: GatewayResponseType;
-};
-
-export const GetGatewayResponseRequest = Schema.Struct({
-  restApiId: Schema.String,
-  responseType: GatewayResponseType,
-});
-
-export type GetGatewayResponseResponseContent = {
-  readonly responseType?: GatewayResponseType;
-  readonly statusCode?: string;
-  readonly responseParameters?: MapOfStringToString;
-  readonly responseTemplates?: MapOfStringToString;
-  readonly defaultResponse?: boolean;
-};
-
-export const GetGatewayResponseResponseContent = Schema.Struct({
-  responseType: Schema.optionalKey(optionalRestJsonMember(GatewayResponseType)),
-  statusCode: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.String.check(
-        Schema.isPattern(new globalThis.RegExp("^[1-5]\\d\\d$", "u")).annotate({
-          expected: "a string matching the RegExp ^[1-5]\\d\\d$",
-        }),
-      ),
-    ),
-  ),
-  responseParameters: Schema.optionalKey(
-    optionalRestJsonMember(MapOfStringToString),
-  ),
-  responseTemplates: Schema.optionalKey(
-    optionalRestJsonMember(MapOfStringToString),
-  ),
-  defaultResponse: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
-  ),
-});
-
-export type GetGatewayResponsesRequest = {
-  readonly restApiId: string;
-  readonly position?: string;
-  readonly limit?: number;
-};
-
-export const GetGatewayResponsesRequest = Schema.Struct({
-  restApiId: Schema.String,
-  position: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  limit: Schema.optionalKey(optionalRestJsonMember(Schema.Finite)),
-});
-
-export type GetGatewayResponsesResponseContent = {
-  readonly item?: globalThis.ReadonlyArray<GatewayResponse>;
-  readonly position?: string;
-};
-
-export const GetGatewayResponsesResponseContent = Schema.Struct({
-  item: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(GatewayResponse)),
-  ),
-  position: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-});
-
-export type GetIntegrationRequest = {
-  readonly restApiId: string;
-  readonly resourceId: string;
-  readonly httpMethod: string;
-};
-
-export const GetIntegrationRequest = Schema.Struct({
-  restApiId: Schema.String,
-  resourceId: Schema.String,
-  httpMethod: Schema.String,
-});
-
-export type GetIntegrationResponseContent = {
-  readonly type?: IntegrationType;
-  readonly httpMethod?: string;
-  readonly uri?: string;
-  readonly connectionType?: ConnectionType;
-  readonly connectionId?: string;
-  readonly credentials?: string;
-  readonly requestParameters?: MapOfStringToString;
-  readonly requestTemplates?: MapOfStringToString;
-  readonly passthroughBehavior?: string;
-  readonly contentHandling?: ContentHandlingStrategy;
-  readonly timeoutInMillis?: number;
-  readonly cacheNamespace?: string;
-  readonly cacheKeyParameters?: globalThis.ReadonlyArray<string>;
-  readonly integrationResponses?: MapOfIntegrationResponse;
-  readonly tlsConfig?: TlsConfig;
-  readonly responseTransferMode?: ResponseTransferMode;
-  readonly integrationTarget?: string;
-};
-
-export const GetIntegrationResponseContent = Schema.Struct({
-  type: Schema.optionalKey(optionalRestJsonMember(IntegrationType)),
-  httpMethod: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  uri: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  connectionType: Schema.optionalKey(optionalRestJsonMember(ConnectionType)),
-  connectionId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  credentials: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  requestParameters: Schema.optionalKey(
-    optionalRestJsonMember(MapOfStringToString),
-  ),
-  requestTemplates: Schema.optionalKey(
-    optionalRestJsonMember(MapOfStringToString),
-  ),
-  passthroughBehavior: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String),
-  ),
-  contentHandling: Schema.optionalKey(
-    optionalRestJsonMember(ContentHandlingStrategy),
-  ),
-  timeoutInMillis: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.Number.annotate({ default: 0 }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
-    ),
-  ),
-  cacheNamespace: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  cacheKeyParameters: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(Schema.String)),
-  ),
-  integrationResponses: Schema.optionalKey(
-    optionalRestJsonMember(MapOfIntegrationResponse),
-  ),
-  tlsConfig: Schema.optionalKey(optionalRestJsonMember(TlsConfig)),
-  responseTransferMode: Schema.optionalKey(
-    optionalRestJsonMember(ResponseTransferMode),
-  ),
-  integrationTarget: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-});
-
-export type GetIntegrationResponseRequest = {
-  readonly restApiId: string;
-  readonly resourceId: string;
-  readonly httpMethod: string;
-  readonly statusCode: string;
-};
-
-export const GetIntegrationResponseRequest = Schema.Struct({
-  restApiId: Schema.String,
-  resourceId: Schema.String,
-  httpMethod: Schema.String,
-  statusCode: Schema.String.check(
-    Schema.isPattern(new globalThis.RegExp("^[1-5]\\d\\d$", "u")).annotate({
-      expected: "a string matching the RegExp ^[1-5]\\d\\d$",
+);
+
+export type MapOfIntegrationResponse = typeof MapOfIntegrationResponse.Type;
+
+export const MapOfMethodResponse = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Record(Schema.String, MethodResponse).check(
+    Schema.isPropertyNames(Schema.String).annotate({
+      identifier: "MapOfMethodResponse",
+      expected: "an object with property names matching the schema",
     }),
   ),
-});
+);
 
-export type GetIntegrationResponseResponseContent = {
-  readonly statusCode?: string;
-  readonly selectionPattern?: string;
-  readonly responseParameters?: MapOfStringToString;
-  readonly responseTemplates?: MapOfStringToString;
-  readonly contentHandling?: ContentHandlingStrategy;
-};
+export type MapOfMethodResponse = typeof MapOfMethodResponse.Type;
 
-export const GetIntegrationResponseResponseContent = Schema.Struct({
-  statusCode: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.String.check(
-        Schema.isPattern(new globalThis.RegExp("^[1-5]\\d\\d$", "u")).annotate({
-          expected: "a string matching the RegExp ^[1-5]\\d\\d$",
-        }),
+export const GetSdkTypesResponseContent = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    item: Schema.optionalKey(optionalRestJsonMember(Schema.Array(SdkType))),
+  }),
+);
+
+export type GetSdkTypesResponseContent = typeof GetSdkTypesResponseContent.Type;
+
+export const CreateDomainNameRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    domainName: Schema.String,
+    certificateName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    certificateBody: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    certificatePrivateKey: Schema.optionalKey(
+      optionalRestJsonMember(Schema.String),
+    ),
+    certificateChain: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    certificateArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    regionalCertificateName: Schema.optionalKey(
+      optionalRestJsonMember(Schema.String),
+    ),
+    regionalCertificateArn: Schema.optionalKey(
+      optionalRestJsonMember(Schema.String),
+    ),
+    endpointConfiguration: Schema.optionalKey(
+      optionalRestJsonMember(EndpointConfiguration),
+    ),
+    tags: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
+    securityPolicy: Schema.optionalKey(optionalRestJsonMember(SecurityPolicy)),
+    endpointAccessMode: Schema.optionalKey(
+      optionalRestJsonMember(EndpointAccessMode),
+    ),
+    mutualTlsAuthentication: Schema.optionalKey(
+      optionalRestJsonMember(MutualTlsAuthenticationInput),
+    ),
+    ownershipVerificationCertificateArn: Schema.optionalKey(
+      optionalRestJsonMember(Schema.String),
+    ),
+    policy: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    routingMode: Schema.optionalKey(optionalRestJsonMember(RoutingMode)),
+  }),
+);
+
+export type CreateDomainNameRequest = typeof CreateDomainNameRequest.Type;
+
+export const CreateDomainNameResponseContent = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      domainName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      domainNameId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      domainNameArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      certificateName: Schema.optionalKey(
+        optionalRestJsonMember(Schema.String),
+      ),
+      certificateArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      certificateUploadDate: Schema.optionalKey(
+        optionalRestJsonMember(
+          Schema.Number.annotate({ format: "double" }).check(
+            Schema.isFinite().annotate({ expected: "a finite number" }),
+          ),
+        ),
+      ),
+      regionalDomainName: Schema.optionalKey(
+        optionalRestJsonMember(Schema.String),
+      ),
+      regionalHostedZoneId: Schema.optionalKey(
+        optionalRestJsonMember(Schema.String),
+      ),
+      regionalCertificateName: Schema.optionalKey(
+        optionalRestJsonMember(Schema.String),
+      ),
+      regionalCertificateArn: Schema.optionalKey(
+        optionalRestJsonMember(Schema.String),
+      ),
+      distributionDomainName: Schema.optionalKey(
+        optionalRestJsonMember(Schema.String),
+      ),
+      distributionHostedZoneId: Schema.optionalKey(
+        optionalRestJsonMember(Schema.String),
+      ),
+      endpointConfiguration: Schema.optionalKey(
+        optionalRestJsonMember(EndpointConfiguration),
+      ),
+      domainNameStatus: Schema.optionalKey(
+        optionalRestJsonMember(DomainNameStatus),
+      ),
+      domainNameStatusMessage: Schema.optionalKey(
+        optionalRestJsonMember(Schema.String),
+      ),
+      securityPolicy: Schema.optionalKey(
+        optionalRestJsonMember(SecurityPolicy),
+      ),
+      endpointAccessMode: Schema.optionalKey(
+        optionalRestJsonMember(EndpointAccessMode),
+      ),
+      tags: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
+      mutualTlsAuthentication: Schema.optionalKey(
+        optionalRestJsonMember(MutualTlsAuthentication),
+      ),
+      ownershipVerificationCertificateArn: Schema.optionalKey(
+        optionalRestJsonMember(Schema.String),
+      ),
+      managementPolicy: Schema.optionalKey(
+        optionalRestJsonMember(Schema.String),
+      ),
+      policy: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      routingMode: Schema.optionalKey(optionalRestJsonMember(RoutingMode)),
+    }),
+);
+
+export type CreateDomainNameResponseContent =
+  typeof CreateDomainNameResponseContent.Type;
+
+export const CreateRestApiRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    name: Schema.String,
+    description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    version: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    cloneFrom: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    binaryMediaTypes: Schema.optionalKey(
+      optionalRestJsonMember(Schema.Array(Schema.String)),
+    ),
+    minimumCompressionSize: Schema.optionalKey(
+      optionalRestJsonMember(
+        Schema.Number.check(
+          Schema.isFinite().annotate({ expected: "a finite number" }),
+        ),
       ),
     ),
-  ),
-  selectionPattern: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  responseParameters: Schema.optionalKey(
-    optionalRestJsonMember(MapOfStringToString),
-  ),
-  responseTemplates: Schema.optionalKey(
-    optionalRestJsonMember(MapOfStringToString),
-  ),
-  contentHandling: Schema.optionalKey(
-    optionalRestJsonMember(ContentHandlingStrategy),
-  ),
-});
+    apiKeySource: Schema.optionalKey(optionalRestJsonMember(ApiKeySourceType)),
+    endpointConfiguration: Schema.optionalKey(
+      optionalRestJsonMember(EndpointConfiguration),
+    ),
+    policy: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    tags: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
+    disableExecuteApiEndpoint: Schema.optionalKey(
+      optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
+    ),
+    securityPolicy: Schema.optionalKey(optionalRestJsonMember(SecurityPolicy)),
+    endpointAccessMode: Schema.optionalKey(
+      optionalRestJsonMember(EndpointAccessMode),
+    ),
+  }),
+);
 
-export type GetMethodRequest = {
-  readonly restApiId: string;
-  readonly resourceId: string;
-  readonly httpMethod: string;
-};
+export type CreateRestApiRequest = typeof CreateRestApiRequest.Type;
 
-export const GetMethodRequest = Schema.Struct({
-  restApiId: Schema.String,
-  resourceId: Schema.String,
-  httpMethod: Schema.String,
-});
+export const CreateRestApiResponseContent = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      name: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      createdDate: Schema.optionalKey(
+        optionalRestJsonMember(
+          Schema.Number.annotate({ format: "double" }).check(
+            Schema.isFinite().annotate({ expected: "a finite number" }),
+          ),
+        ),
+      ),
+      version: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      warnings: Schema.optionalKey(
+        optionalRestJsonMember(Schema.Array(Schema.String)),
+      ),
+      binaryMediaTypes: Schema.optionalKey(
+        optionalRestJsonMember(Schema.Array(Schema.String)),
+      ),
+      minimumCompressionSize: Schema.optionalKey(
+        optionalRestJsonMember(
+          Schema.Number.check(
+            Schema.isFinite().annotate({ expected: "a finite number" }),
+          ),
+        ),
+      ),
+      apiKeySource: Schema.optionalKey(
+        optionalRestJsonMember(ApiKeySourceType),
+      ),
+      endpointConfiguration: Schema.optionalKey(
+        optionalRestJsonMember(EndpointConfiguration),
+      ),
+      policy: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      tags: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
+      disableExecuteApiEndpoint: Schema.optionalKey(
+        optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
+      ),
+      rootResourceId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      securityPolicy: Schema.optionalKey(
+        optionalRestJsonMember(SecurityPolicy),
+      ),
+      endpointAccessMode: Schema.optionalKey(
+        optionalRestJsonMember(EndpointAccessMode),
+      ),
+      apiStatus: Schema.optionalKey(optionalRestJsonMember(ApiStatus)),
+      apiStatusMessage: Schema.optionalKey(
+        optionalRestJsonMember(Schema.String),
+      ),
+    }),
+);
 
-export type GetMethodResponseContent = {
-  readonly httpMethod?: string;
-  readonly authorizationType?: string;
-  readonly authorizerId?: string;
-  readonly apiKeyRequired?: boolean;
-  readonly requestValidatorId?: string;
-  readonly operationName?: string;
-  readonly requestParameters?: MapOfStringToBoolean;
-  readonly requestModels?: MapOfStringToString;
-  readonly methodResponses?: MapOfMethodResponse;
-  readonly methodIntegration?: Integration;
-  readonly authorizationScopes?: globalThis.ReadonlyArray<string>;
-};
+export type CreateRestApiResponseContent =
+  typeof CreateRestApiResponseContent.Type;
 
-export const GetMethodResponseContent = Schema.Struct({
-  httpMethod: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  authorizationType: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  authorizerId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  apiKeyRequired: Schema.optionalKey(optionalRestJsonMember(Schema.Boolean)),
-  requestValidatorId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  operationName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  requestParameters: Schema.optionalKey(
-    optionalRestJsonMember(MapOfStringToBoolean),
-  ),
-  requestModels: Schema.optionalKey(
-    optionalRestJsonMember(MapOfStringToString),
-  ),
-  methodResponses: Schema.optionalKey(
-    optionalRestJsonMember(MapOfMethodResponse),
-  ),
-  methodIntegration: Schema.optionalKey(optionalRestJsonMember(Integration)),
-  authorizationScopes: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(Schema.String)),
-  ),
-});
+export const GetDomainNameResponseContent = CreateDomainNameResponseContent;
 
-export type GetMethodResponseRequest = {
-  readonly restApiId: string;
-  readonly resourceId: string;
-  readonly httpMethod: string;
-  readonly statusCode: string;
-};
+export type GetDomainNameResponseContent =
+  typeof GetDomainNameResponseContent.Type;
 
-export const GetMethodResponseRequest = Schema.Struct({
-  restApiId: Schema.String,
-  resourceId: Schema.String,
-  httpMethod: Schema.String,
-  statusCode: Schema.String.check(
-    Schema.isPattern(new globalThis.RegExp("^[1-5]\\d\\d$", "u")).annotate({
-      expected: "a string matching the RegExp ^[1-5]\\d\\d$",
+export const GetRestApiResponseContent = CreateRestApiResponseContent;
+
+export type GetRestApiResponseContent = typeof GetRestApiResponseContent.Type;
+
+export const ImportRestApiResponseContent = CreateRestApiResponseContent;
+
+export type ImportRestApiResponseContent =
+  typeof ImportRestApiResponseContent.Type;
+
+export const PutRestApiResponseContent = CreateRestApiResponseContent;
+
+export type PutRestApiResponseContent = typeof PutRestApiResponseContent.Type;
+
+export const UpdateDomainNameResponseContent = CreateDomainNameResponseContent;
+
+export type UpdateDomainNameResponseContent =
+  typeof UpdateDomainNameResponseContent.Type;
+
+export const UpdateRestApiResponseContent = CreateRestApiResponseContent;
+
+export type UpdateRestApiResponseContent =
+  typeof UpdateRestApiResponseContent.Type;
+
+export const DomainName = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    domainName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    domainNameId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    domainNameArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    certificateName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    certificateArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    certificateUploadDate: Schema.optionalKey(
+      optionalRestJsonMember(
+        Schema.Number.annotate({ format: "double" }).check(
+          Schema.isFinite().annotate({ expected: "a finite number" }),
+        ),
+      ),
+    ),
+    regionalDomainName: Schema.optionalKey(
+      optionalRestJsonMember(Schema.String),
+    ),
+    regionalHostedZoneId: Schema.optionalKey(
+      optionalRestJsonMember(Schema.String),
+    ),
+    regionalCertificateName: Schema.optionalKey(
+      optionalRestJsonMember(Schema.String),
+    ),
+    regionalCertificateArn: Schema.optionalKey(
+      optionalRestJsonMember(Schema.String),
+    ),
+    distributionDomainName: Schema.optionalKey(
+      optionalRestJsonMember(Schema.String),
+    ),
+    distributionHostedZoneId: Schema.optionalKey(
+      optionalRestJsonMember(Schema.String),
+    ),
+    endpointConfiguration: Schema.optionalKey(
+      optionalRestJsonMember(EndpointConfiguration),
+    ),
+    domainNameStatus: Schema.optionalKey(
+      optionalRestJsonMember(DomainNameStatus),
+    ),
+    domainNameStatusMessage: Schema.optionalKey(
+      optionalRestJsonMember(Schema.String),
+    ),
+    securityPolicy: Schema.optionalKey(optionalRestJsonMember(SecurityPolicy)),
+    endpointAccessMode: Schema.optionalKey(
+      optionalRestJsonMember(EndpointAccessMode),
+    ),
+    tags: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
+    mutualTlsAuthentication: Schema.optionalKey(
+      optionalRestJsonMember(MutualTlsAuthentication),
+    ),
+    ownershipVerificationCertificateArn: Schema.optionalKey(
+      optionalRestJsonMember(Schema.String),
+    ),
+    managementPolicy: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    policy: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    routingMode: Schema.optionalKey(optionalRestJsonMember(RoutingMode)),
+  }).annotate({ identifier: "DomainName" }),
+);
+
+export type DomainName = typeof DomainName.Type;
+
+export const RestApi = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    name: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    createdDate: Schema.optionalKey(
+      optionalRestJsonMember(
+        Schema.Number.annotate({ format: "double" }).check(
+          Schema.isFinite().annotate({ expected: "a finite number" }),
+        ),
+      ),
+    ),
+    version: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    warnings: Schema.optionalKey(
+      optionalRestJsonMember(Schema.Array(Schema.String)),
+    ),
+    binaryMediaTypes: Schema.optionalKey(
+      optionalRestJsonMember(Schema.Array(Schema.String)),
+    ),
+    minimumCompressionSize: Schema.optionalKey(
+      optionalRestJsonMember(
+        Schema.Number.check(
+          Schema.isFinite().annotate({ expected: "a finite number" }),
+        ),
+      ),
+    ),
+    apiKeySource: Schema.optionalKey(optionalRestJsonMember(ApiKeySourceType)),
+    endpointConfiguration: Schema.optionalKey(
+      optionalRestJsonMember(EndpointConfiguration),
+    ),
+    policy: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    tags: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
+    disableExecuteApiEndpoint: Schema.optionalKey(
+      optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
+    ),
+    rootResourceId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    securityPolicy: Schema.optionalKey(optionalRestJsonMember(SecurityPolicy)),
+    endpointAccessMode: Schema.optionalKey(
+      optionalRestJsonMember(EndpointAccessMode),
+    ),
+    apiStatus: Schema.optionalKey(optionalRestJsonMember(ApiStatus)),
+    apiStatusMessage: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+  }).annotate({ identifier: "RestApi" }),
+);
+
+export type RestApi = typeof RestApi.Type;
+
+export const UpdateAccountRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    patchOperations: Schema.optionalKey(
+      optionalRestJsonMember(Schema.Array(PatchOperation)),
+    ),
+  }),
+);
+
+export type UpdateAccountRequest = typeof UpdateAccountRequest.Type;
+
+export const UpdateApiKeyRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    apiKey: Schema.String,
+    patchOperations: Schema.optionalKey(
+      optionalRestJsonMember(Schema.Array(PatchOperation)),
+    ),
+  }),
+);
+
+export type UpdateApiKeyRequest = typeof UpdateApiKeyRequest.Type;
+
+export const UpdateAuthorizerRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    restApiId: Schema.String,
+    authorizerId: Schema.String,
+    patchOperations: Schema.optionalKey(
+      optionalRestJsonMember(Schema.Array(PatchOperation)),
+    ),
+  }),
+);
+
+export type UpdateAuthorizerRequest = typeof UpdateAuthorizerRequest.Type;
+
+export const UpdateBasePathMappingRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      domainName: Schema.String,
+      domainNameId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      basePath: Schema.String,
+      patchOperations: Schema.optionalKey(
+        optionalRestJsonMember(Schema.Array(PatchOperation)),
+      ),
+    }),
+);
+
+export type UpdateBasePathMappingRequest =
+  typeof UpdateBasePathMappingRequest.Type;
+
+export const UpdateClientCertificateRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      clientCertificateId: Schema.String,
+      patchOperations: Schema.optionalKey(
+        optionalRestJsonMember(Schema.Array(PatchOperation)),
+      ),
+    }),
+);
+
+export type UpdateClientCertificateRequest =
+  typeof UpdateClientCertificateRequest.Type;
+
+export const UpdateDeploymentRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    restApiId: Schema.String,
+    deploymentId: Schema.String,
+    patchOperations: Schema.optionalKey(
+      optionalRestJsonMember(Schema.Array(PatchOperation)),
+    ),
+  }),
+);
+
+export type UpdateDeploymentRequest = typeof UpdateDeploymentRequest.Type;
+
+export const UpdateDocumentationPartRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      restApiId: Schema.String,
+      documentationPartId: Schema.String,
+      patchOperations: Schema.optionalKey(
+        optionalRestJsonMember(Schema.Array(PatchOperation)),
+      ),
+    }),
+);
+
+export type UpdateDocumentationPartRequest =
+  typeof UpdateDocumentationPartRequest.Type;
+
+export const UpdateDocumentationVersionRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      restApiId: Schema.String,
+      documentationVersion: Schema.String,
+      patchOperations: Schema.optionalKey(
+        optionalRestJsonMember(Schema.Array(PatchOperation)),
+      ),
+    }),
+  );
+
+export type UpdateDocumentationVersionRequest =
+  typeof UpdateDocumentationVersionRequest.Type;
+
+export const UpdateDomainNameRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    domainName: Schema.String,
+    domainNameId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    patchOperations: Schema.optionalKey(
+      optionalRestJsonMember(Schema.Array(PatchOperation)),
+    ),
+  }),
+);
+
+export type UpdateDomainNameRequest = typeof UpdateDomainNameRequest.Type;
+
+export const UpdateGatewayResponseRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      restApiId: Schema.String,
+      responseType: GatewayResponseType,
+      patchOperations: Schema.optionalKey(
+        optionalRestJsonMember(Schema.Array(PatchOperation)),
+      ),
+    }),
+);
+
+export type UpdateGatewayResponseRequest =
+  typeof UpdateGatewayResponseRequest.Type;
+
+export const UpdateIntegrationRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    restApiId: Schema.String,
+    resourceId: Schema.String,
+    httpMethod: Schema.String,
+    patchOperations: Schema.optionalKey(
+      optionalRestJsonMember(Schema.Array(PatchOperation)),
+    ),
+  }),
+);
+
+export type UpdateIntegrationRequest = typeof UpdateIntegrationRequest.Type;
+
+export const UpdateIntegrationResponseRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      restApiId: Schema.String,
+      resourceId: Schema.String,
+      httpMethod: Schema.String,
+      statusCode: Schema.String.check(schemaPattern),
+      patchOperations: Schema.optionalKey(
+        optionalRestJsonMember(Schema.Array(PatchOperation)),
+      ),
+    }),
+  );
+
+export type UpdateIntegrationResponseRequest =
+  typeof UpdateIntegrationResponseRequest.Type;
+
+export const UpdateMethodRequest = UpdateIntegrationRequest;
+
+export type UpdateMethodRequest = typeof UpdateMethodRequest.Type;
+
+export const UpdateMethodResponseRequest = UpdateIntegrationResponseRequest;
+
+export type UpdateMethodResponseRequest =
+  typeof UpdateMethodResponseRequest.Type;
+
+export const UpdateModelRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    restApiId: Schema.String,
+    modelName: Schema.String,
+    patchOperations: Schema.optionalKey(
+      optionalRestJsonMember(Schema.Array(PatchOperation)),
+    ),
+  }),
+);
+
+export type UpdateModelRequest = typeof UpdateModelRequest.Type;
+
+export const UpdateRequestValidatorRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      restApiId: Schema.String,
+      requestValidatorId: Schema.String,
+      patchOperations: Schema.optionalKey(
+        optionalRestJsonMember(Schema.Array(PatchOperation)),
+      ),
+    }),
+);
+
+export type UpdateRequestValidatorRequest =
+  typeof UpdateRequestValidatorRequest.Type;
+
+export const UpdateResourceRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    restApiId: Schema.String,
+    resourceId: Schema.String,
+    patchOperations: Schema.optionalKey(
+      optionalRestJsonMember(Schema.Array(PatchOperation)),
+    ),
+  }),
+);
+
+export type UpdateResourceRequest = typeof UpdateResourceRequest.Type;
+
+export const UpdateRestApiRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    restApiId: Schema.String,
+    patchOperations: Schema.optionalKey(
+      optionalRestJsonMember(Schema.Array(PatchOperation)),
+    ),
+  }),
+);
+
+export type UpdateRestApiRequest = typeof UpdateRestApiRequest.Type;
+
+export const UpdateStageRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    restApiId: Schema.String,
+    stageName: Schema.String,
+    patchOperations: Schema.optionalKey(
+      optionalRestJsonMember(Schema.Array(PatchOperation)),
+    ),
+  }),
+);
+
+export type UpdateStageRequest = typeof UpdateStageRequest.Type;
+
+export const UpdateUsageRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    usagePlanId: Schema.String,
+    keyId: Schema.String,
+    patchOperations: Schema.optionalKey(
+      optionalRestJsonMember(Schema.Array(PatchOperation)),
+    ),
+  }),
+);
+
+export type UpdateUsageRequest = typeof UpdateUsageRequest.Type;
+
+export const UpdateUsagePlanRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    usagePlanId: Schema.String,
+    patchOperations: Schema.optionalKey(
+      optionalRestJsonMember(Schema.Array(PatchOperation)),
+    ),
+  }),
+);
+
+export type UpdateUsagePlanRequest = typeof UpdateUsagePlanRequest.Type;
+
+export const UpdateVpcLinkRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    vpcLinkId: Schema.String,
+    patchOperations: Schema.optionalKey(
+      optionalRestJsonMember(Schema.Array(PatchOperation)),
+    ),
+  }),
+);
+
+export type UpdateVpcLinkRequest = typeof UpdateVpcLinkRequest.Type;
+
+export const PathToMapOfMethodSnapshot = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Record(Schema.String, MapOfMethodSnapshot).check(
+    Schema.isPropertyNames(Schema.String).annotate({
+      identifier: "PathToMapOfMethodSnapshot",
+      expected: "an object with property names matching the schema",
     }),
   ),
-});
-
-export type GetMethodResponseResponseContent = {
-  readonly statusCode?: string;
-  readonly responseParameters?: MapOfStringToBoolean;
-  readonly responseModels?: MapOfStringToString;
-};
-
-export const GetMethodResponseResponseContent = Schema.Struct({
-  statusCode: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.String.check(
-        Schema.isPattern(new globalThis.RegExp("^[1-5]\\d\\d$", "u")).annotate({
-          expected: "a string matching the RegExp ^[1-5]\\d\\d$",
-        }),
-      ),
-    ),
-  ),
-  responseParameters: Schema.optionalKey(
-    optionalRestJsonMember(MapOfStringToBoolean),
-  ),
-  responseModels: Schema.optionalKey(
-    optionalRestJsonMember(MapOfStringToString),
-  ),
-});
-
-export type GetModelRequest = {
-  readonly restApiId: string;
-  readonly modelName: string;
-  readonly flatten?: boolean;
-};
-
-export const GetModelRequest = Schema.Struct({
-  restApiId: Schema.String,
-  modelName: Schema.String,
-  flatten: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
-  ),
-});
-
-export type GetModelResponseContent = {
-  readonly id?: string;
-  readonly name?: string;
-  readonly description?: string;
-  readonly schema?: string;
-  readonly contentType?: string;
-};
-
-export const GetModelResponseContent = Schema.Struct({
-  id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  name: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  schema: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  contentType: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-});
-
-export type GetModelTemplateRequest = {
-  readonly restApiId: string;
-  readonly modelName: string;
-};
-
-export const GetModelTemplateRequest = Schema.Struct({
-  restApiId: Schema.String,
-  modelName: Schema.String,
-});
-
-export type GetModelTemplateResponseContent = { readonly value?: string };
-
-export const GetModelTemplateResponseContent = Schema.Struct({
-  value: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-});
-
-export type GetModelsRequest = {
-  readonly restApiId: string;
-  readonly position?: string;
-  readonly limit?: number;
-};
-
-export const GetModelsRequest = Schema.Struct({
-  restApiId: Schema.String,
-  position: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  limit: Schema.optionalKey(optionalRestJsonMember(Schema.Finite)),
-});
-
-export type GetModelsResponseContent = {
-  readonly item?: globalThis.ReadonlyArray<Model>;
-  readonly position?: string;
-};
-
-export const GetModelsResponseContent = Schema.Struct({
-  item: Schema.optionalKey(optionalRestJsonMember(Schema.Array(Model))),
-  position: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-});
-
-export type GetRequestValidatorRequest = {
-  readonly restApiId: string;
-  readonly requestValidatorId: string;
-};
-
-export const GetRequestValidatorRequest = Schema.Struct({
-  restApiId: Schema.String,
-  requestValidatorId: Schema.String,
-});
-
-export type GetRequestValidatorResponseContent = {
-  readonly id?: string;
-  readonly name?: string;
-  readonly validateRequestBody?: boolean;
-  readonly validateRequestParameters?: boolean;
-};
-
-export const GetRequestValidatorResponseContent = Schema.Struct({
-  id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  name: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  validateRequestBody: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
-  ),
-  validateRequestParameters: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
-  ),
-});
-
-export type GetRequestValidatorsRequest = {
-  readonly restApiId: string;
-  readonly position?: string;
-  readonly limit?: number;
-};
-
-export const GetRequestValidatorsRequest = Schema.Struct({
-  restApiId: Schema.String,
-  position: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  limit: Schema.optionalKey(optionalRestJsonMember(Schema.Finite)),
-});
-
-export type GetRequestValidatorsResponseContent = {
-  readonly item?: globalThis.ReadonlyArray<RequestValidator>;
-  readonly position?: string;
-};
-
-export const GetRequestValidatorsResponseContent = Schema.Struct({
-  item: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(RequestValidator)),
-  ),
-  position: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-});
-
-export type GetResourceRequest = {
-  readonly restApiId: string;
-  readonly resourceId: string;
-  readonly embed?: globalThis.ReadonlyArray<string>;
-};
-
-export const GetResourceRequest = Schema.Struct({
-  restApiId: Schema.String,
-  resourceId: Schema.String,
-  embed: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(Schema.String)),
-  ),
-});
-
-export type GetResourceResponseContent = {
-  readonly id?: string;
-  readonly parentId?: string;
-  readonly pathPart?: string;
-  readonly path?: string;
-  readonly resourceMethods?: MapOfMethod;
-};
-
-export const GetResourceResponseContent = Schema.Struct({
-  id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  parentId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  pathPart: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  path: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  resourceMethods: Schema.optionalKey(optionalRestJsonMember(MapOfMethod)),
-});
-
-export type GetResourcesRequest = {
-  readonly restApiId: string;
-  readonly position?: string;
-  readonly limit?: number;
-  readonly embed?: globalThis.ReadonlyArray<string>;
-};
-
-export const GetResourcesRequest = Schema.Struct({
-  restApiId: Schema.String,
-  position: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  limit: Schema.optionalKey(optionalRestJsonMember(Schema.Finite)),
-  embed: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(Schema.String)),
-  ),
-});
-
-export type GetResourcesResponseContent = {
-  readonly item?: globalThis.ReadonlyArray<Resource>;
-  readonly position?: string;
-};
-
-export const GetResourcesResponseContent = Schema.Struct({
-  item: Schema.optionalKey(optionalRestJsonMember(Schema.Array(Resource))),
-  position: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-});
-
-export type GetRestApiRequest = { readonly restApiId: string };
-
-export const GetRestApiRequest = Schema.Struct({ restApiId: Schema.String });
-
-export type GetRestApiResponseContent = {
-  readonly id?: string;
-  readonly name?: string;
-  readonly description?: string;
-  readonly createdDate?: number;
-  readonly version?: string;
-  readonly warnings?: globalThis.ReadonlyArray<string>;
-  readonly binaryMediaTypes?: globalThis.ReadonlyArray<string>;
-  readonly minimumCompressionSize?: number;
-  readonly apiKeySource?: ApiKeySourceType;
-  readonly endpointConfiguration?: EndpointConfiguration;
-  readonly policy?: string;
-  readonly tags?: MapOfStringToString;
-  readonly disableExecuteApiEndpoint?: boolean;
-  readonly rootResourceId?: string;
-  readonly securityPolicy?: SecurityPolicy;
-  readonly endpointAccessMode?: EndpointAccessMode;
-  readonly apiStatus?: ApiStatus;
-  readonly apiStatusMessage?: string;
-};
-
-export const GetRestApiResponseContent = Schema.Struct({
-  id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  name: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  createdDate: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
-    ),
-  ),
-  version: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  warnings: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(Schema.String)),
-  ),
-  binaryMediaTypes: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(Schema.String)),
-  ),
-  minimumCompressionSize: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Finite),
-  ),
-  apiKeySource: Schema.optionalKey(optionalRestJsonMember(ApiKeySourceType)),
-  endpointConfiguration: Schema.optionalKey(
-    optionalRestJsonMember(EndpointConfiguration),
-  ),
-  policy: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  tags: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
-  disableExecuteApiEndpoint: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
-  ),
-  rootResourceId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  securityPolicy: Schema.optionalKey(optionalRestJsonMember(SecurityPolicy)),
-  endpointAccessMode: Schema.optionalKey(
-    optionalRestJsonMember(EndpointAccessMode),
-  ),
-  apiStatus: Schema.optionalKey(optionalRestJsonMember(ApiStatus)),
-  apiStatusMessage: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-});
-
-export type GetRestApisRequest = {
-  readonly position?: string;
-  readonly limit?: number;
-};
-
-export const GetRestApisRequest = Schema.Struct({
-  position: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  limit: Schema.optionalKey(optionalRestJsonMember(Schema.Finite)),
-});
-
-export type GetRestApisResponseContent = {
-  readonly item?: globalThis.ReadonlyArray<RestApi>;
-  readonly position?: string;
-};
-
-export const GetRestApisResponseContent = Schema.Struct({
-  item: Schema.optionalKey(optionalRestJsonMember(Schema.Array(RestApi))),
-  position: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-});
-
-export type GetSdkRequest = {
-  readonly restApiId: string;
-  readonly stageName: string;
-  readonly sdkType: string;
-  readonly parameters?: MapOfStringToString;
-};
-
-export const GetSdkRequest = Schema.Struct({
-  restApiId: Schema.String,
-  stageName: Schema.String,
-  sdkType: Schema.String,
-  parameters: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
-});
-
-export type SdkResponse = {
-  readonly contentType?: string;
-  readonly contentDisposition?: string;
-  readonly body?: globalThis.Uint8Array;
-};
-
-export const SdkResponse = Schema.Struct({
-  contentType: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  contentDisposition: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  body: Schema.optionalKey(
-    Schema.Uint8Array.annotate({ expected: "Uint8Array" }),
-  ),
-});
-
-export type GetSdkTypeRequest = { readonly id: string };
-
-export const GetSdkTypeRequest = Schema.Struct({ id: Schema.String });
-
-export type GetSdkTypeResponseContent = {
-  readonly id?: string;
-  readonly friendlyName?: string;
-  readonly description?: string;
-  readonly configurationProperties?: globalThis.ReadonlyArray<SdkConfigurationProperty>;
-};
-
-export const GetSdkTypeResponseContent = Schema.Struct({
-  id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  friendlyName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  configurationProperties: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(SdkConfigurationProperty)),
-  ),
-});
-
-export type GetSdkTypesRequest = {
-  readonly position?: string;
-  readonly limit?: number;
-};
-
-export const GetSdkTypesRequest = Schema.Struct({
-  position: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  limit: Schema.optionalKey(optionalRestJsonMember(Schema.Finite)),
-});
-
-export type GetSdkTypesResponseContent = {
-  readonly item?: globalThis.ReadonlyArray<SdkType>;
-};
-
-export const GetSdkTypesResponseContent = Schema.Struct({
-  item: Schema.optionalKey(optionalRestJsonMember(Schema.Array(SdkType))),
-});
-
-export type GetStageRequest = {
-  readonly restApiId: string;
-  readonly stageName: string;
-};
-
-export const GetStageRequest = Schema.Struct({
-  restApiId: Schema.String,
-  stageName: Schema.String,
-});
-
-export type GetStageResponseContent = {
-  readonly deploymentId?: string;
-  readonly clientCertificateId?: string;
-  readonly stageName?: string;
-  readonly description?: string;
-  readonly cacheClusterEnabled?: boolean;
-  readonly cacheClusterSize?: CacheClusterSize;
-  readonly cacheClusterStatus?: CacheClusterStatus;
-  readonly methodSettings?: MapOfMethodSettings;
-  readonly variables?: MapOfStringToString;
-  readonly documentationVersion?: string;
-  readonly accessLogSettings?: AccessLogSettings;
-  readonly canarySettings?: CanarySettings;
-  readonly tracingEnabled?: boolean;
-  readonly webAclArn?: string;
-  readonly tags?: MapOfStringToString;
-  readonly createdDate?: number;
-  readonly lastUpdatedDate?: number;
-};
-
-export const GetStageResponseContent = Schema.Struct({
-  deploymentId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  clientCertificateId: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String),
-  ),
-  stageName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  cacheClusterEnabled: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
-  ),
-  cacheClusterSize: Schema.optionalKey(
-    optionalRestJsonMember(CacheClusterSize),
-  ),
-  cacheClusterStatus: Schema.optionalKey(
-    optionalRestJsonMember(CacheClusterStatus),
-  ),
-  methodSettings: Schema.optionalKey(
-    optionalRestJsonMember(MapOfMethodSettings),
-  ),
-  variables: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
-  documentationVersion: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String),
-  ),
-  accessLogSettings: Schema.optionalKey(
-    optionalRestJsonMember(AccessLogSettings),
-  ),
-  canarySettings: Schema.optionalKey(optionalRestJsonMember(CanarySettings)),
-  tracingEnabled: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
-  ),
-  webAclArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  tags: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
-  createdDate: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
-    ),
-  ),
-  lastUpdatedDate: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
-    ),
-  ),
-});
-
-export type GetStagesRequest = {
-  readonly restApiId: string;
-  readonly deploymentId?: string;
-};
-
-export const GetStagesRequest = Schema.Struct({
-  restApiId: Schema.String,
-  deploymentId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-});
-
-export type GetStagesResponseContent = {
-  readonly item?: globalThis.ReadonlyArray<Stage>;
-};
-
-export const GetStagesResponseContent = Schema.Struct({
-  item: Schema.optionalKey(optionalRestJsonMember(Schema.Array(Stage))),
-});
-
-export type GetTagsRequest = {
-  readonly resourceArn: string;
-  readonly position?: string;
-  readonly limit?: number;
-};
-
-export const GetTagsRequest = Schema.Struct({
-  resourceArn: Schema.String,
-  position: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  limit: Schema.optionalKey(optionalRestJsonMember(Schema.Finite)),
-});
-
-export type GetTagsResponseContent = { readonly tags?: MapOfStringToString };
-
-export const GetTagsResponseContent = Schema.Struct({
-  tags: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
-});
-
-export type GetUsageRequest = {
-  readonly usagePlanId: string;
-  readonly keyId?: string;
-  readonly startDate: string;
-  readonly endDate: string;
-  readonly position?: string;
-  readonly limit?: number;
-};
-
-export const GetUsageRequest = Schema.Struct({
-  usagePlanId: Schema.String,
-  keyId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  startDate: Schema.String,
-  endDate: Schema.String,
-  position: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  limit: Schema.optionalKey(optionalRestJsonMember(Schema.Finite)),
-});
-
-export type GetUsageResponseContent = {
-  readonly usagePlanId?: string;
-  readonly startDate?: string;
-  readonly endDate?: string;
-  readonly values?: MapOfKeyUsages;
-  readonly position?: string;
-};
-
-export const GetUsageResponseContent = Schema.Struct({
-  usagePlanId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  startDate: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  endDate: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  values: Schema.optionalKey(optionalRestJsonMember(MapOfKeyUsages)),
-  position: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-});
-
-export type GetUsagePlanRequest = { readonly usagePlanId: string };
-
-export const GetUsagePlanRequest = Schema.Struct({
-  usagePlanId: Schema.String,
-});
-
-export type GetUsagePlanResponseContent = {
-  readonly id?: string;
-  readonly name?: string;
-  readonly description?: string;
-  readonly apiStages?: globalThis.ReadonlyArray<ApiStage>;
-  readonly throttle?: ThrottleSettings;
-  readonly quota?: QuotaSettings;
-  readonly productCode?: string;
-  readonly tags?: MapOfStringToString;
-};
-
-export const GetUsagePlanResponseContent = Schema.Struct({
-  id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  name: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  apiStages: Schema.optionalKey(optionalRestJsonMember(Schema.Array(ApiStage))),
-  throttle: Schema.optionalKey(optionalRestJsonMember(ThrottleSettings)),
-  quota: Schema.optionalKey(optionalRestJsonMember(QuotaSettings)),
-  productCode: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  tags: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
-});
-
-export type GetUsagePlanKeyRequest = {
-  readonly usagePlanId: string;
-  readonly keyId: string;
-};
-
-export const GetUsagePlanKeyRequest = Schema.Struct({
-  usagePlanId: Schema.String,
-  keyId: Schema.String,
-});
-
-export type GetUsagePlanKeyResponseContent = {
-  readonly id?: string;
-  readonly type?: string;
-  readonly value?: string;
-  readonly name?: string;
-};
-
-export const GetUsagePlanKeyResponseContent = Schema.Struct({
-  id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  type: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  value: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  name: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-});
-
-export type GetUsagePlanKeysRequest = {
-  readonly usagePlanId: string;
-  readonly position?: string;
-  readonly limit?: number;
-  readonly nameQuery?: string;
-};
-
-export const GetUsagePlanKeysRequest = Schema.Struct({
-  usagePlanId: Schema.String,
-  position: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  limit: Schema.optionalKey(optionalRestJsonMember(Schema.Finite)),
-  nameQuery: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-});
-
-export type GetUsagePlanKeysResponseContent = {
-  readonly item?: globalThis.ReadonlyArray<UsagePlanKey>;
-  readonly position?: string;
-};
-
-export const GetUsagePlanKeysResponseContent = Schema.Struct({
-  item: Schema.optionalKey(optionalRestJsonMember(Schema.Array(UsagePlanKey))),
-  position: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-});
-
-export type GetUsagePlansRequest = {
-  readonly position?: string;
-  readonly keyId?: string;
-  readonly limit?: number;
-};
-
-export const GetUsagePlansRequest = Schema.Struct({
-  position: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  keyId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  limit: Schema.optionalKey(optionalRestJsonMember(Schema.Finite)),
-});
-
-export type GetUsagePlansResponseContent = {
-  readonly item?: globalThis.ReadonlyArray<UsagePlan>;
-  readonly position?: string;
-};
-
-export const GetUsagePlansResponseContent = Schema.Struct({
-  item: Schema.optionalKey(optionalRestJsonMember(Schema.Array(UsagePlan))),
-  position: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-});
-
-export type GetVpcLinkRequest = { readonly vpcLinkId: string };
-
-export const GetVpcLinkRequest = Schema.Struct({ vpcLinkId: Schema.String });
-
-export type GetVpcLinkResponseContent = {
-  readonly id?: string;
-  readonly name?: string;
-  readonly description?: string;
-  readonly targetArns?: globalThis.ReadonlyArray<string>;
-  readonly status?: VpcLinkStatus;
-  readonly statusMessage?: string;
-  readonly tags?: MapOfStringToString;
-};
-
-export const GetVpcLinkResponseContent = Schema.Struct({
-  id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  name: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  targetArns: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(Schema.String)),
-  ),
-  status: Schema.optionalKey(optionalRestJsonMember(VpcLinkStatus)),
-  statusMessage: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  tags: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
-});
-
-export type GetVpcLinksRequest = {
-  readonly position?: string;
-  readonly limit?: number;
-};
-
-export const GetVpcLinksRequest = Schema.Struct({
-  position: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  limit: Schema.optionalKey(optionalRestJsonMember(Schema.Finite)),
-});
-
-export type GetVpcLinksResponseContent = {
-  readonly item?: globalThis.ReadonlyArray<VpcLink>;
-  readonly position?: string;
-};
-
-export const GetVpcLinksResponseContent = Schema.Struct({
-  item: Schema.optionalKey(optionalRestJsonMember(Schema.Array(VpcLink))),
-  position: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-});
-
-export type ImportApiKeysRequest = {
-  readonly body: globalThis.Uint8Array;
-  readonly format: ApiKeysFormat;
-  readonly failOnWarnings?: boolean;
-};
-
-export const ImportApiKeysRequest = Schema.Struct({
-  body: Schema.Uint8Array.annotate({ expected: "Uint8Array" }),
-  format: ApiKeysFormat,
-  failOnWarnings: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
-  ),
-});
-
-export type ImportApiKeysResponseContent = {
-  readonly ids?: globalThis.ReadonlyArray<string>;
-  readonly warnings?: globalThis.ReadonlyArray<string>;
-};
-
-export const ImportApiKeysResponseContent = Schema.Struct({
-  ids: Schema.optionalKey(optionalRestJsonMember(Schema.Array(Schema.String))),
-  warnings: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(Schema.String)),
-  ),
-});
-
-export type ImportDocumentationPartsRequest = {
-  readonly restApiId: string;
-  readonly mode?: PutMode;
-  readonly failOnWarnings?: boolean;
-  readonly body: globalThis.Uint8Array;
-};
-
-export const ImportDocumentationPartsRequest = Schema.Struct({
-  restApiId: Schema.String,
-  mode: Schema.optionalKey(optionalRestJsonMember(PutMode)),
-  failOnWarnings: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
-  ),
-  body: Schema.Uint8Array.annotate({ expected: "Uint8Array" }),
-});
-
-export type ImportDocumentationPartsResponseContent = {
-  readonly ids?: globalThis.ReadonlyArray<string>;
-  readonly warnings?: globalThis.ReadonlyArray<string>;
-};
-
-export const ImportDocumentationPartsResponseContent = Schema.Struct({
-  ids: Schema.optionalKey(optionalRestJsonMember(Schema.Array(Schema.String))),
-  warnings: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(Schema.String)),
-  ),
-});
-
-export type ImportRestApiRequest = {
-  readonly failOnWarnings?: boolean;
-  readonly parameters?: MapOfStringToString;
-  readonly body: globalThis.Uint8Array;
-};
-
-export const ImportRestApiRequest = Schema.Struct({
-  failOnWarnings: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
-  ),
-  parameters: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
-  body: Schema.Uint8Array.annotate({ expected: "Uint8Array" }),
-});
-
-export type ImportRestApiResponseContent = {
-  readonly id?: string;
-  readonly name?: string;
-  readonly description?: string;
-  readonly createdDate?: number;
-  readonly version?: string;
-  readonly warnings?: globalThis.ReadonlyArray<string>;
-  readonly binaryMediaTypes?: globalThis.ReadonlyArray<string>;
-  readonly minimumCompressionSize?: number;
-  readonly apiKeySource?: ApiKeySourceType;
-  readonly endpointConfiguration?: EndpointConfiguration;
-  readonly policy?: string;
-  readonly tags?: MapOfStringToString;
-  readonly disableExecuteApiEndpoint?: boolean;
-  readonly rootResourceId?: string;
-  readonly securityPolicy?: SecurityPolicy;
-  readonly endpointAccessMode?: EndpointAccessMode;
-  readonly apiStatus?: ApiStatus;
-  readonly apiStatusMessage?: string;
-};
-
-export const ImportRestApiResponseContent = Schema.Struct({
-  id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  name: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  createdDate: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
-    ),
-  ),
-  version: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  warnings: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(Schema.String)),
-  ),
-  binaryMediaTypes: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(Schema.String)),
-  ),
-  minimumCompressionSize: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Finite),
-  ),
-  apiKeySource: Schema.optionalKey(optionalRestJsonMember(ApiKeySourceType)),
-  endpointConfiguration: Schema.optionalKey(
-    optionalRestJsonMember(EndpointConfiguration),
-  ),
-  policy: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  tags: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
-  disableExecuteApiEndpoint: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
-  ),
-  rootResourceId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  securityPolicy: Schema.optionalKey(optionalRestJsonMember(SecurityPolicy)),
-  endpointAccessMode: Schema.optionalKey(
-    optionalRestJsonMember(EndpointAccessMode),
-  ),
-  apiStatus: Schema.optionalKey(optionalRestJsonMember(ApiStatus)),
-  apiStatusMessage: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-});
-
-export type PutGatewayResponseRequest = {
-  readonly restApiId: string;
-  readonly responseType: GatewayResponseType;
-  readonly statusCode?: string;
-  readonly responseParameters?: MapOfStringToString;
-  readonly responseTemplates?: MapOfStringToString;
-};
-
-export const PutGatewayResponseRequest = Schema.Struct({
-  restApiId: Schema.String,
-  responseType: GatewayResponseType,
-  statusCode: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.String.check(
-        Schema.isPattern(new globalThis.RegExp("^[1-5]\\d\\d$", "u")).annotate({
-          expected: "a string matching the RegExp ^[1-5]\\d\\d$",
-        }),
-      ),
-    ),
-  ),
-  responseParameters: Schema.optionalKey(
-    optionalRestJsonMember(MapOfStringToString),
-  ),
-  responseTemplates: Schema.optionalKey(
-    optionalRestJsonMember(MapOfStringToString),
-  ),
-});
-
-export type PutGatewayResponseResponseContent = {
-  readonly responseType?: GatewayResponseType;
-  readonly statusCode?: string;
-  readonly responseParameters?: MapOfStringToString;
-  readonly responseTemplates?: MapOfStringToString;
-  readonly defaultResponse?: boolean;
-};
-
-export const PutGatewayResponseResponseContent = Schema.Struct({
-  responseType: Schema.optionalKey(optionalRestJsonMember(GatewayResponseType)),
-  statusCode: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.String.check(
-        Schema.isPattern(new globalThis.RegExp("^[1-5]\\d\\d$", "u")).annotate({
-          expected: "a string matching the RegExp ^[1-5]\\d\\d$",
-        }),
-      ),
-    ),
-  ),
-  responseParameters: Schema.optionalKey(
-    optionalRestJsonMember(MapOfStringToString),
-  ),
-  responseTemplates: Schema.optionalKey(
-    optionalRestJsonMember(MapOfStringToString),
-  ),
-  defaultResponse: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
-  ),
-});
-
-export type PutIntegrationRequest = {
-  readonly restApiId: string;
-  readonly resourceId: string;
-  readonly requestHttpMethod: string;
-  readonly type: IntegrationType;
-  readonly httpMethod?: string;
-  readonly uri?: string;
-  readonly connectionType?: ConnectionType;
-  readonly connectionId?: string;
-  readonly credentials?: string;
-  readonly requestParameters?: MapOfStringToString;
-  readonly requestTemplates?: MapOfStringToString;
-  readonly passthroughBehavior?: string;
-  readonly cacheNamespace?: string;
-  readonly cacheKeyParameters?: globalThis.ReadonlyArray<string>;
-  readonly contentHandling?: ContentHandlingStrategy;
-  readonly timeoutInMillis?: number;
-  readonly tlsConfig?: TlsConfig;
-  readonly responseTransferMode?: ResponseTransferMode;
-  readonly integrationTarget?: string;
-};
-
-export const PutIntegrationRequest = Schema.Struct({
-  restApiId: Schema.String,
-  resourceId: Schema.String,
-  requestHttpMethod: Schema.String,
-  type: IntegrationType,
-  httpMethod: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  uri: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  connectionType: Schema.optionalKey(optionalRestJsonMember(ConnectionType)),
-  connectionId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  credentials: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  requestParameters: Schema.optionalKey(
-    optionalRestJsonMember(MapOfStringToString),
-  ),
-  requestTemplates: Schema.optionalKey(
-    optionalRestJsonMember(MapOfStringToString),
-  ),
-  passthroughBehavior: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String),
-  ),
-  cacheNamespace: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  cacheKeyParameters: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(Schema.String)),
-  ),
-  contentHandling: Schema.optionalKey(
-    optionalRestJsonMember(ContentHandlingStrategy),
-  ),
-  timeoutInMillis: Schema.optionalKey(optionalRestJsonMember(Schema.Finite)),
-  tlsConfig: Schema.optionalKey(optionalRestJsonMember(TlsConfig)),
-  responseTransferMode: Schema.optionalKey(
-    optionalRestJsonMember(ResponseTransferMode),
-  ),
-  integrationTarget: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-});
-
-export type PutIntegrationResponseContent = {
-  readonly type?: IntegrationType;
-  readonly httpMethod?: string;
-  readonly uri?: string;
-  readonly connectionType?: ConnectionType;
-  readonly connectionId?: string;
-  readonly credentials?: string;
-  readonly requestParameters?: MapOfStringToString;
-  readonly requestTemplates?: MapOfStringToString;
-  readonly passthroughBehavior?: string;
-  readonly contentHandling?: ContentHandlingStrategy;
-  readonly timeoutInMillis?: number;
-  readonly cacheNamespace?: string;
-  readonly cacheKeyParameters?: globalThis.ReadonlyArray<string>;
-  readonly integrationResponses?: MapOfIntegrationResponse;
-  readonly tlsConfig?: TlsConfig;
-  readonly responseTransferMode?: ResponseTransferMode;
-  readonly integrationTarget?: string;
-};
-
-export const PutIntegrationResponseContent = Schema.Struct({
-  type: Schema.optionalKey(optionalRestJsonMember(IntegrationType)),
-  httpMethod: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  uri: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  connectionType: Schema.optionalKey(optionalRestJsonMember(ConnectionType)),
-  connectionId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  credentials: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  requestParameters: Schema.optionalKey(
-    optionalRestJsonMember(MapOfStringToString),
-  ),
-  requestTemplates: Schema.optionalKey(
-    optionalRestJsonMember(MapOfStringToString),
-  ),
-  passthroughBehavior: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String),
-  ),
-  contentHandling: Schema.optionalKey(
-    optionalRestJsonMember(ContentHandlingStrategy),
-  ),
-  timeoutInMillis: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.Number.annotate({ default: 0 }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
-    ),
-  ),
-  cacheNamespace: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  cacheKeyParameters: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(Schema.String)),
-  ),
-  integrationResponses: Schema.optionalKey(
-    optionalRestJsonMember(MapOfIntegrationResponse),
-  ),
-  tlsConfig: Schema.optionalKey(optionalRestJsonMember(TlsConfig)),
-  responseTransferMode: Schema.optionalKey(
-    optionalRestJsonMember(ResponseTransferMode),
-  ),
-  integrationTarget: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-});
-
-export type PutIntegrationResponseRequest = {
-  readonly restApiId: string;
-  readonly resourceId: string;
-  readonly httpMethod: string;
-  readonly statusCode: string;
-  readonly selectionPattern?: string;
-  readonly responseParameters?: MapOfStringToString;
-  readonly responseTemplates?: MapOfStringToString;
-  readonly contentHandling?: ContentHandlingStrategy;
-};
-
-export const PutIntegrationResponseRequest = Schema.Struct({
-  restApiId: Schema.String,
-  resourceId: Schema.String,
-  httpMethod: Schema.String,
-  statusCode: Schema.String.check(
-    Schema.isPattern(new globalThis.RegExp("^[1-5]\\d\\d$", "u")).annotate({
-      expected: "a string matching the RegExp ^[1-5]\\d\\d$",
+);
+
+export type PathToMapOfMethodSnapshot = typeof PathToMapOfMethodSnapshot.Type;
+
+export const MapOfMethodSettings = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Record(Schema.String, MethodSetting).check(
+    Schema.isPropertyNames(Schema.String).annotate({
+      identifier: "MapOfMethodSettings",
+      expected: "an object with property names matching the schema",
     }),
   ),
-  selectionPattern: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  responseParameters: Schema.optionalKey(
-    optionalRestJsonMember(MapOfStringToString),
-  ),
-  responseTemplates: Schema.optionalKey(
-    optionalRestJsonMember(MapOfStringToString),
-  ),
-  contentHandling: Schema.optionalKey(
-    optionalRestJsonMember(ContentHandlingStrategy),
-  ),
-});
+);
 
-export type PutIntegrationResponseResponseContent = {
-  readonly statusCode?: string;
-  readonly selectionPattern?: string;
-  readonly responseParameters?: MapOfStringToString;
-  readonly responseTemplates?: MapOfStringToString;
-  readonly contentHandling?: ContentHandlingStrategy;
-};
+export type MapOfMethodSettings = typeof MapOfMethodSettings.Type;
 
-export const PutIntegrationResponseResponseContent = Schema.Struct({
-  statusCode: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.String.check(
-        Schema.isPattern(new globalThis.RegExp("^[1-5]\\d\\d$", "u")).annotate({
-          expected: "a string matching the RegExp ^[1-5]\\d\\d$",
-        }),
+export const CreateUsagePlanRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    name: Schema.String,
+    description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    apiStages: Schema.optionalKey(
+      optionalRestJsonMember(Schema.Array(ApiStage)),
+    ),
+    throttle: Schema.optionalKey(optionalRestJsonMember(ThrottleSettings)),
+    quota: Schema.optionalKey(optionalRestJsonMember(QuotaSettings)),
+    tags: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
+  }),
+);
+
+export type CreateUsagePlanRequest = typeof CreateUsagePlanRequest.Type;
+
+export const CreateUsagePlanResponseContent = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      name: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      apiStages: Schema.optionalKey(
+        optionalRestJsonMember(Schema.Array(ApiStage)),
+      ),
+      throttle: Schema.optionalKey(optionalRestJsonMember(ThrottleSettings)),
+      quota: Schema.optionalKey(optionalRestJsonMember(QuotaSettings)),
+      productCode: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      tags: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
+    }),
+);
+
+export type CreateUsagePlanResponseContent =
+  typeof CreateUsagePlanResponseContent.Type;
+
+export const GetUsagePlanResponseContent = CreateUsagePlanResponseContent;
+
+export type GetUsagePlanResponseContent =
+  typeof GetUsagePlanResponseContent.Type;
+
+export const UpdateUsagePlanResponseContent = CreateUsagePlanResponseContent;
+
+export type UpdateUsagePlanResponseContent =
+  typeof UpdateUsagePlanResponseContent.Type;
+
+export const UsagePlan = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    name: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    apiStages: Schema.optionalKey(
+      optionalRestJsonMember(Schema.Array(ApiStage)),
+    ),
+    throttle: Schema.optionalKey(optionalRestJsonMember(ThrottleSettings)),
+    quota: Schema.optionalKey(optionalRestJsonMember(QuotaSettings)),
+    productCode: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    tags: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
+  }).annotate({ identifier: "UsagePlan" }),
+);
+
+export type UsagePlan = typeof UsagePlan.Type;
+
+export const GetDocumentationPartsResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      item: Schema.optionalKey(
+        optionalRestJsonMember(Schema.Array(DocumentationPart)),
+      ),
+      position: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    }),
+  );
+
+export type GetDocumentationPartsResponseContent =
+  typeof GetDocumentationPartsResponseContent.Type;
+
+export const GetIntegrationResponseContent = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      type: Schema.optionalKey(optionalRestJsonMember(IntegrationType)),
+      httpMethod: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      uri: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      connectionType: Schema.optionalKey(
+        optionalRestJsonMember(ConnectionType),
+      ),
+      connectionId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      credentials: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      requestParameters: Schema.optionalKey(
+        optionalRestJsonMember(MapOfStringToString),
+      ),
+      requestTemplates: Schema.optionalKey(
+        optionalRestJsonMember(MapOfStringToString),
+      ),
+      passthroughBehavior: Schema.optionalKey(
+        optionalRestJsonMember(Schema.String),
+      ),
+      contentHandling: Schema.optionalKey(
+        optionalRestJsonMember(ContentHandlingStrategy),
+      ),
+      timeoutInMillis: Schema.optionalKey(
+        optionalRestJsonMember(
+          Schema.Number.annotate({ default: 0 }).check(
+            Schema.isFinite().annotate({ expected: "a finite number" }),
+          ),
+        ),
+      ),
+      cacheNamespace: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      cacheKeyParameters: Schema.optionalKey(
+        optionalRestJsonMember(Schema.Array(Schema.String)),
+      ),
+      integrationResponses: Schema.optionalKey(
+        optionalRestJsonMember(MapOfIntegrationResponse),
+      ),
+      tlsConfig: Schema.optionalKey(optionalRestJsonMember(TlsConfig)),
+      responseTransferMode: Schema.optionalKey(
+        optionalRestJsonMember(ResponseTransferMode),
+      ),
+      integrationTarget: Schema.optionalKey(
+        optionalRestJsonMember(Schema.String),
+      ),
+    }),
+);
+
+export type GetIntegrationResponseContent =
+  typeof GetIntegrationResponseContent.Type;
+
+export const PutIntegrationResponseContent = GetIntegrationResponseContent;
+
+export type PutIntegrationResponseContent =
+  typeof PutIntegrationResponseContent.Type;
+
+export const UpdateIntegrationResponseContent = GetIntegrationResponseContent;
+
+export type UpdateIntegrationResponseContent =
+  typeof UpdateIntegrationResponseContent.Type;
+
+export const Integration = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    type: Schema.optionalKey(optionalRestJsonMember(IntegrationType)),
+    httpMethod: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    uri: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    connectionType: Schema.optionalKey(optionalRestJsonMember(ConnectionType)),
+    connectionId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    credentials: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    requestParameters: Schema.optionalKey(
+      optionalRestJsonMember(MapOfStringToString),
+    ),
+    requestTemplates: Schema.optionalKey(
+      optionalRestJsonMember(MapOfStringToString),
+    ),
+    passthroughBehavior: Schema.optionalKey(
+      optionalRestJsonMember(Schema.String),
+    ),
+    contentHandling: Schema.optionalKey(
+      optionalRestJsonMember(ContentHandlingStrategy),
+    ),
+    timeoutInMillis: Schema.optionalKey(
+      optionalRestJsonMember(
+        Schema.Number.annotate({ default: 0 }).check(
+          Schema.isFinite().annotate({ expected: "a finite number" }),
+        ),
       ),
     ),
-  ),
-  selectionPattern: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  responseParameters: Schema.optionalKey(
-    optionalRestJsonMember(MapOfStringToString),
-  ),
-  responseTemplates: Schema.optionalKey(
-    optionalRestJsonMember(MapOfStringToString),
-  ),
-  contentHandling: Schema.optionalKey(
-    optionalRestJsonMember(ContentHandlingStrategy),
-  ),
-});
+    cacheNamespace: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    cacheKeyParameters: Schema.optionalKey(
+      optionalRestJsonMember(Schema.Array(Schema.String)),
+    ),
+    integrationResponses: Schema.optionalKey(
+      optionalRestJsonMember(MapOfIntegrationResponse),
+    ),
+    tlsConfig: Schema.optionalKey(optionalRestJsonMember(TlsConfig)),
+    responseTransferMode: Schema.optionalKey(
+      optionalRestJsonMember(ResponseTransferMode),
+    ),
+    integrationTarget: Schema.optionalKey(
+      optionalRestJsonMember(Schema.String),
+    ),
+  }).annotate({ identifier: "Integration" }),
+);
 
-export type PutMethodRequest = {
-  readonly restApiId: string;
-  readonly resourceId: string;
-  readonly httpMethod: string;
-  readonly authorizationType: string;
-  readonly authorizerId?: string;
-  readonly apiKeyRequired?: boolean;
-  readonly operationName?: string;
-  readonly requestParameters?: MapOfStringToBoolean;
-  readonly requestModels?: MapOfStringToString;
-  readonly requestValidatorId?: string;
-  readonly authorizationScopes?: globalThis.ReadonlyArray<string>;
-};
+export type Integration = typeof Integration.Type;
 
-export const PutMethodRequest = Schema.Struct({
-  restApiId: Schema.String,
-  resourceId: Schema.String,
-  httpMethod: Schema.String,
-  authorizationType: Schema.String,
-  authorizerId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  apiKeyRequired: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
-  ),
-  operationName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  requestParameters: Schema.optionalKey(
-    optionalRestJsonMember(MapOfStringToBoolean),
-  ),
-  requestModels: Schema.optionalKey(
-    optionalRestJsonMember(MapOfStringToString),
-  ),
-  requestValidatorId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  authorizationScopes: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(Schema.String)),
-  ),
-});
+export const GetDomainNamesResponseContent = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      item: Schema.optionalKey(
+        optionalRestJsonMember(Schema.Array(DomainName)),
+      ),
+      position: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    }),
+);
 
-export type PutMethodResponseContent = {
-  readonly httpMethod?: string;
-  readonly authorizationType?: string;
-  readonly authorizerId?: string;
-  readonly apiKeyRequired?: boolean;
-  readonly requestValidatorId?: string;
-  readonly operationName?: string;
-  readonly requestParameters?: MapOfStringToBoolean;
-  readonly requestModels?: MapOfStringToString;
-  readonly methodResponses?: MapOfMethodResponse;
-  readonly methodIntegration?: Integration;
-  readonly authorizationScopes?: globalThis.ReadonlyArray<string>;
-};
+export type GetDomainNamesResponseContent =
+  typeof GetDomainNamesResponseContent.Type;
 
-export const PutMethodResponseContent = Schema.Struct({
-  httpMethod: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  authorizationType: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  authorizerId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  apiKeyRequired: Schema.optionalKey(optionalRestJsonMember(Schema.Boolean)),
-  requestValidatorId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  operationName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  requestParameters: Schema.optionalKey(
-    optionalRestJsonMember(MapOfStringToBoolean),
-  ),
-  requestModels: Schema.optionalKey(
-    optionalRestJsonMember(MapOfStringToString),
-  ),
-  methodResponses: Schema.optionalKey(
-    optionalRestJsonMember(MapOfMethodResponse),
-  ),
-  methodIntegration: Schema.optionalKey(optionalRestJsonMember(Integration)),
-  authorizationScopes: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(Schema.String)),
-  ),
-});
+export const GetRestApisResponseContent = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    item: Schema.optionalKey(optionalRestJsonMember(Schema.Array(RestApi))),
+    position: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+  }),
+);
 
-export type PutMethodResponseRequest = {
-  readonly restApiId: string;
-  readonly resourceId: string;
-  readonly httpMethod: string;
-  readonly statusCode: string;
-  readonly responseParameters?: MapOfStringToBoolean;
-  readonly responseModels?: MapOfStringToString;
-};
+export type GetRestApisResponseContent = typeof GetRestApisResponseContent.Type;
 
-export const PutMethodResponseRequest = Schema.Struct({
-  restApiId: Schema.String,
-  resourceId: Schema.String,
-  httpMethod: Schema.String,
-  statusCode: Schema.String.check(
-    Schema.isPattern(new globalThis.RegExp("^[1-5]\\d\\d$", "u")).annotate({
-      expected: "a string matching the RegExp ^[1-5]\\d\\d$",
+export const CreateDeploymentResponseContent = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      createdDate: Schema.optionalKey(
+        optionalRestJsonMember(
+          Schema.Number.annotate({ format: "double" }).check(
+            Schema.isFinite().annotate({ expected: "a finite number" }),
+          ),
+        ),
+      ),
+      apiSummary: Schema.optionalKey(
+        optionalRestJsonMember(PathToMapOfMethodSnapshot),
+      ),
+    }),
+);
+
+export type CreateDeploymentResponseContent =
+  typeof CreateDeploymentResponseContent.Type;
+
+export const GetDeploymentResponseContent = CreateDeploymentResponseContent;
+
+export type GetDeploymentResponseContent =
+  typeof GetDeploymentResponseContent.Type;
+
+export const UpdateDeploymentResponseContent = CreateDeploymentResponseContent;
+
+export type UpdateDeploymentResponseContent =
+  typeof UpdateDeploymentResponseContent.Type;
+
+export const Deployment = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    createdDate: Schema.optionalKey(
+      optionalRestJsonMember(
+        Schema.Number.annotate({ format: "double" }).check(
+          Schema.isFinite().annotate({ expected: "a finite number" }),
+        ),
+      ),
+    ),
+    apiSummary: Schema.optionalKey(
+      optionalRestJsonMember(PathToMapOfMethodSnapshot),
+    ),
+  }).annotate({ identifier: "Deployment" }),
+);
+
+export type Deployment = typeof Deployment.Type;
+
+export const CreateStageResponseContent = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    deploymentId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    clientCertificateId: Schema.optionalKey(
+      optionalRestJsonMember(Schema.String),
+    ),
+    stageName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    cacheClusterEnabled: Schema.optionalKey(
+      optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
+    ),
+    cacheClusterSize: Schema.optionalKey(
+      optionalRestJsonMember(CacheClusterSize),
+    ),
+    cacheClusterStatus: Schema.optionalKey(
+      optionalRestJsonMember(CacheClusterStatus),
+    ),
+    methodSettings: Schema.optionalKey(
+      optionalRestJsonMember(MapOfMethodSettings),
+    ),
+    variables: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
+    documentationVersion: Schema.optionalKey(
+      optionalRestJsonMember(Schema.String),
+    ),
+    accessLogSettings: Schema.optionalKey(
+      optionalRestJsonMember(AccessLogSettings),
+    ),
+    canarySettings: Schema.optionalKey(optionalRestJsonMember(CanarySettings)),
+    tracingEnabled: Schema.optionalKey(
+      optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
+    ),
+    webAclArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    tags: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
+    createdDate: Schema.optionalKey(
+      optionalRestJsonMember(
+        Schema.Number.annotate({ format: "double" }).check(
+          Schema.isFinite().annotate({ expected: "a finite number" }),
+        ),
+      ),
+    ),
+    lastUpdatedDate: Schema.optionalKey(
+      optionalRestJsonMember(
+        Schema.Number.annotate({ format: "double" }).check(
+          Schema.isFinite().annotate({ expected: "a finite number" }),
+        ),
+      ),
+    ),
+  }),
+);
+
+export type CreateStageResponseContent = typeof CreateStageResponseContent.Type;
+
+export const GetStageResponseContent = CreateStageResponseContent;
+
+export type GetStageResponseContent = typeof GetStageResponseContent.Type;
+
+export const UpdateStageResponseContent = CreateStageResponseContent;
+
+export type UpdateStageResponseContent = typeof UpdateStageResponseContent.Type;
+
+export const Stage = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    deploymentId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    clientCertificateId: Schema.optionalKey(
+      optionalRestJsonMember(Schema.String),
+    ),
+    stageName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    cacheClusterEnabled: Schema.optionalKey(
+      optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
+    ),
+    cacheClusterSize: Schema.optionalKey(
+      optionalRestJsonMember(CacheClusterSize),
+    ),
+    cacheClusterStatus: Schema.optionalKey(
+      optionalRestJsonMember(CacheClusterStatus),
+    ),
+    methodSettings: Schema.optionalKey(
+      optionalRestJsonMember(MapOfMethodSettings),
+    ),
+    variables: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
+    documentationVersion: Schema.optionalKey(
+      optionalRestJsonMember(Schema.String),
+    ),
+    accessLogSettings: Schema.optionalKey(
+      optionalRestJsonMember(AccessLogSettings),
+    ),
+    canarySettings: Schema.optionalKey(optionalRestJsonMember(CanarySettings)),
+    tracingEnabled: Schema.optionalKey(
+      optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
+    ),
+    webAclArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    tags: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
+    createdDate: Schema.optionalKey(
+      optionalRestJsonMember(
+        Schema.Number.annotate({ format: "double" }).check(
+          Schema.isFinite().annotate({ expected: "a finite number" }),
+        ),
+      ),
+    ),
+    lastUpdatedDate: Schema.optionalKey(
+      optionalRestJsonMember(
+        Schema.Number.annotate({ format: "double" }).check(
+          Schema.isFinite().annotate({ expected: "a finite number" }),
+        ),
+      ),
+    ),
+  }).annotate({ identifier: "Stage" }),
+);
+
+export type Stage = typeof Stage.Type;
+
+export const GetUsagePlansResponseContent = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      item: Schema.optionalKey(optionalRestJsonMember(Schema.Array(UsagePlan))),
+      position: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    }),
+);
+
+export type GetUsagePlansResponseContent =
+  typeof GetUsagePlansResponseContent.Type;
+
+export const GetMethodResponseContent = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    httpMethod: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    authorizationType: Schema.optionalKey(
+      optionalRestJsonMember(Schema.String),
+    ),
+    authorizerId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    apiKeyRequired: Schema.optionalKey(optionalRestJsonMember(Schema.Boolean)),
+    requestValidatorId: Schema.optionalKey(
+      optionalRestJsonMember(Schema.String),
+    ),
+    operationName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    requestParameters: Schema.optionalKey(
+      optionalRestJsonMember(MapOfStringToBoolean),
+    ),
+    requestModels: Schema.optionalKey(
+      optionalRestJsonMember(MapOfStringToString),
+    ),
+    methodResponses: Schema.optionalKey(
+      optionalRestJsonMember(MapOfMethodResponse),
+    ),
+    methodIntegration: Schema.optionalKey(optionalRestJsonMember(Integration)),
+    authorizationScopes: Schema.optionalKey(
+      optionalRestJsonMember(Schema.Array(Schema.String)),
+    ),
+  }),
+);
+
+export type GetMethodResponseContent = typeof GetMethodResponseContent.Type;
+
+export const PutMethodResponseContent = GetMethodResponseContent;
+
+export type PutMethodResponseContent = typeof PutMethodResponseContent.Type;
+
+export const UpdateMethodResponseContent = GetMethodResponseContent;
+
+export type UpdateMethodResponseContent =
+  typeof UpdateMethodResponseContent.Type;
+
+export const Method = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    httpMethod: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    authorizationType: Schema.optionalKey(
+      optionalRestJsonMember(Schema.String),
+    ),
+    authorizerId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    apiKeyRequired: Schema.optionalKey(optionalRestJsonMember(Schema.Boolean)),
+    requestValidatorId: Schema.optionalKey(
+      optionalRestJsonMember(Schema.String),
+    ),
+    operationName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    requestParameters: Schema.optionalKey(
+      optionalRestJsonMember(MapOfStringToBoolean),
+    ),
+    requestModels: Schema.optionalKey(
+      optionalRestJsonMember(MapOfStringToString),
+    ),
+    methodResponses: Schema.optionalKey(
+      optionalRestJsonMember(MapOfMethodResponse),
+    ),
+    methodIntegration: Schema.optionalKey(optionalRestJsonMember(Integration)),
+    authorizationScopes: Schema.optionalKey(
+      optionalRestJsonMember(Schema.Array(Schema.String)),
+    ),
+  }).annotate({ identifier: "Method" }),
+);
+
+export type Method = typeof Method.Type;
+
+export const GetDeploymentsResponseContent = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      item: Schema.optionalKey(
+        optionalRestJsonMember(Schema.Array(Deployment)),
+      ),
+      position: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    }),
+);
+
+export type GetDeploymentsResponseContent =
+  typeof GetDeploymentsResponseContent.Type;
+
+export const GetStagesResponseContent = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    item: Schema.optionalKey(optionalRestJsonMember(Schema.Array(Stage))),
+  }),
+);
+
+export type GetStagesResponseContent = typeof GetStagesResponseContent.Type;
+
+export const MapOfMethod = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Record(Schema.String, Method).check(
+    Schema.isPropertyNames(Schema.String).annotate({
+      identifier: "MapOfMethod",
+      expected: "an object with property names matching the schema",
     }),
   ),
-  responseParameters: Schema.optionalKey(
-    optionalRestJsonMember(MapOfStringToBoolean),
-  ),
-  responseModels: Schema.optionalKey(
-    optionalRestJsonMember(MapOfStringToString),
-  ),
-});
-
-export type PutMethodResponseResponseContent = {
-  readonly statusCode?: string;
-  readonly responseParameters?: MapOfStringToBoolean;
-  readonly responseModels?: MapOfStringToString;
-};
-
-export const PutMethodResponseResponseContent = Schema.Struct({
-  statusCode: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.String.check(
-        Schema.isPattern(new globalThis.RegExp("^[1-5]\\d\\d$", "u")).annotate({
-          expected: "a string matching the RegExp ^[1-5]\\d\\d$",
-        }),
-      ),
-    ),
-  ),
-  responseParameters: Schema.optionalKey(
-    optionalRestJsonMember(MapOfStringToBoolean),
-  ),
-  responseModels: Schema.optionalKey(
-    optionalRestJsonMember(MapOfStringToString),
-  ),
-});
-
-export type PutRestApiRequest = {
-  readonly restApiId: string;
-  readonly mode?: PutMode;
-  readonly failOnWarnings?: boolean;
-  readonly parameters?: MapOfStringToString;
-  readonly body: globalThis.Uint8Array;
-};
-
-export const PutRestApiRequest = Schema.Struct({
-  restApiId: Schema.String,
-  mode: Schema.optionalKey(optionalRestJsonMember(PutMode)),
-  failOnWarnings: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
-  ),
-  parameters: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
-  body: Schema.Uint8Array.annotate({ expected: "Uint8Array" }),
-});
-
-export type PutRestApiResponseContent = {
-  readonly id?: string;
-  readonly name?: string;
-  readonly description?: string;
-  readonly createdDate?: number;
-  readonly version?: string;
-  readonly warnings?: globalThis.ReadonlyArray<string>;
-  readonly binaryMediaTypes?: globalThis.ReadonlyArray<string>;
-  readonly minimumCompressionSize?: number;
-  readonly apiKeySource?: ApiKeySourceType;
-  readonly endpointConfiguration?: EndpointConfiguration;
-  readonly policy?: string;
-  readonly tags?: MapOfStringToString;
-  readonly disableExecuteApiEndpoint?: boolean;
-  readonly rootResourceId?: string;
-  readonly securityPolicy?: SecurityPolicy;
-  readonly endpointAccessMode?: EndpointAccessMode;
-  readonly apiStatus?: ApiStatus;
-  readonly apiStatusMessage?: string;
-};
-
-export const PutRestApiResponseContent = Schema.Struct({
-  id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  name: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  createdDate: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
-    ),
-  ),
-  version: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  warnings: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(Schema.String)),
-  ),
-  binaryMediaTypes: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(Schema.String)),
-  ),
-  minimumCompressionSize: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Finite),
-  ),
-  apiKeySource: Schema.optionalKey(optionalRestJsonMember(ApiKeySourceType)),
-  endpointConfiguration: Schema.optionalKey(
-    optionalRestJsonMember(EndpointConfiguration),
-  ),
-  policy: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  tags: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
-  disableExecuteApiEndpoint: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
-  ),
-  rootResourceId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  securityPolicy: Schema.optionalKey(optionalRestJsonMember(SecurityPolicy)),
-  endpointAccessMode: Schema.optionalKey(
-    optionalRestJsonMember(EndpointAccessMode),
-  ),
-  apiStatus: Schema.optionalKey(optionalRestJsonMember(ApiStatus)),
-  apiStatusMessage: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-});
-
-export type RejectDomainNameAccessAssociationRequest = {
-  readonly domainNameAccessAssociationArn: string;
-  readonly domainNameArn: string;
-};
-
-export const RejectDomainNameAccessAssociationRequest = Schema.Struct({
-  domainNameAccessAssociationArn: Schema.String,
-  domainNameArn: Schema.String,
-});
-
-export type TagResourceRequest = {
-  readonly resourceArn: string;
-  readonly tags: MapOfStringToString;
-};
-
-export const TagResourceRequest = Schema.Struct({
-  resourceArn: Schema.String,
-  tags: MapOfStringToString,
-});
-
-export type TestInvokeAuthorizerRequest = {
-  readonly restApiId: string;
-  readonly authorizerId: string;
-  readonly headers?: MapOfStringToString;
-  readonly multiValueHeaders?: MapOfStringToList;
-  readonly pathWithQueryString?: string;
-  readonly body?: string;
-  readonly stageVariables?: MapOfStringToString;
-  readonly additionalContext?: MapOfStringToString;
-};
-
-export const TestInvokeAuthorizerRequest = Schema.Struct({
-  restApiId: Schema.String,
-  authorizerId: Schema.String,
-  headers: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
-  multiValueHeaders: Schema.optionalKey(
-    optionalRestJsonMember(MapOfStringToList),
-  ),
-  pathWithQueryString: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String),
-  ),
-  body: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  stageVariables: Schema.optionalKey(
-    optionalRestJsonMember(MapOfStringToString),
-  ),
-  additionalContext: Schema.optionalKey(
-    optionalRestJsonMember(MapOfStringToString),
-  ),
-});
-
-export type TestInvokeAuthorizerResponseContent = {
-  readonly clientStatus?: number;
-  readonly log?: string;
-  readonly latency?: number;
-  readonly principalId?: string;
-  readonly policy?: string;
-  readonly authorization?: MapOfStringToList;
-  readonly claims?: MapOfStringToString;
-};
-
-export const TestInvokeAuthorizerResponseContent = Schema.Struct({
-  clientStatus: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.Number.annotate({ default: 0 }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
-    ),
-  ),
-  log: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  latency: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.Number.annotate({ default: 0 }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
-    ),
-  ),
-  principalId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  policy: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  authorization: Schema.optionalKey(optionalRestJsonMember(MapOfStringToList)),
-  claims: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
-});
-
-export type TestInvokeMethodRequest = {
-  readonly restApiId: string;
-  readonly resourceId: string;
-  readonly httpMethod: string;
-  readonly pathWithQueryString?: string;
-  readonly body?: string;
-  readonly headers?: MapOfStringToString;
-  readonly multiValueHeaders?: MapOfStringToList;
-  readonly clientCertificateId?: string;
-  readonly stageVariables?: MapOfStringToString;
-};
-
-export const TestInvokeMethodRequest = Schema.Struct({
-  restApiId: Schema.String,
-  resourceId: Schema.String,
-  httpMethod: Schema.String,
-  pathWithQueryString: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String),
-  ),
-  body: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  headers: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
-  multiValueHeaders: Schema.optionalKey(
-    optionalRestJsonMember(MapOfStringToList),
-  ),
-  clientCertificateId: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String),
-  ),
-  stageVariables: Schema.optionalKey(
-    optionalRestJsonMember(MapOfStringToString),
-  ),
-});
-
-export type TestInvokeMethodResponseContent = {
-  readonly status?: number;
-  readonly body?: string;
-  readonly headers?: MapOfStringToString;
-  readonly multiValueHeaders?: MapOfStringToList;
-  readonly log?: string;
-  readonly latency?: number;
-};
-
-export const TestInvokeMethodResponseContent = Schema.Struct({
-  status: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.Number.annotate({ default: 0 }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
-    ),
-  ),
-  body: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  headers: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
-  multiValueHeaders: Schema.optionalKey(
-    optionalRestJsonMember(MapOfStringToList),
-  ),
-  log: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  latency: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.Number.annotate({ default: 0 }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
-    ),
-  ),
-});
-
-export type UntagResourceRequest = {
-  readonly resourceArn: string;
-  readonly tagKeys: globalThis.ReadonlyArray<string>;
-};
-
-export const UntagResourceRequest = Schema.Struct({
-  resourceArn: Schema.String,
-  tagKeys: Schema.Array(Schema.String),
-});
-
-export type UpdateAccountRequest = {
-  readonly patchOperations?: globalThis.ReadonlyArray<PatchOperation>;
-};
-
-export const UpdateAccountRequest = Schema.Struct({
-  patchOperations: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(PatchOperation)),
-  ),
-});
-
-export type UpdateAccountResponseContent = {
-  readonly cloudwatchRoleArn?: string;
-  readonly throttleSettings?: ThrottleSettings;
-  readonly features?: globalThis.ReadonlyArray<string>;
-  readonly apiKeyVersion?: string;
-};
-
-export const UpdateAccountResponseContent = Schema.Struct({
-  cloudwatchRoleArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  throttleSettings: Schema.optionalKey(
-    optionalRestJsonMember(ThrottleSettings),
-  ),
-  features: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(Schema.String)),
-  ),
-  apiKeyVersion: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-});
-
-export type UpdateApiKeyRequest = {
-  readonly apiKey: string;
-  readonly patchOperations?: globalThis.ReadonlyArray<PatchOperation>;
-};
-
-export const UpdateApiKeyRequest = Schema.Struct({
-  apiKey: Schema.String,
-  patchOperations: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(PatchOperation)),
-  ),
-});
-
-export type UpdateApiKeyResponseContent = {
-  readonly id?: string;
-  readonly value?: string;
-  readonly name?: string;
-  readonly customerId?: string;
-  readonly description?: string;
-  readonly enabled?: boolean;
-  readonly createdDate?: number;
-  readonly lastUpdatedDate?: number;
-  readonly stageKeys?: globalThis.ReadonlyArray<string>;
-  readonly tags?: MapOfStringToString;
-};
-
-export const UpdateApiKeyResponseContent = Schema.Struct({
-  id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  value: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  name: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  customerId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  enabled: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
-  ),
-  createdDate: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
-    ),
-  ),
-  lastUpdatedDate: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
-    ),
-  ),
-  stageKeys: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(Schema.String)),
-  ),
-  tags: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
-});
-
-export type UpdateAuthorizerRequest = {
-  readonly restApiId: string;
-  readonly authorizerId: string;
-  readonly patchOperations?: globalThis.ReadonlyArray<PatchOperation>;
-};
-
-export const UpdateAuthorizerRequest = Schema.Struct({
-  restApiId: Schema.String,
-  authorizerId: Schema.String,
-  patchOperations: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(PatchOperation)),
-  ),
-});
-
-export type UpdateAuthorizerResponseContent = {
-  readonly id?: string;
-  readonly name?: string;
-  readonly type?: AuthorizerType;
-  readonly providerARNs?: globalThis.ReadonlyArray<string>;
-  readonly authType?: string;
-  readonly authorizerUri?: string;
-  readonly authorizerCredentials?: string;
-  readonly identitySource?: string;
-  readonly identityValidationExpression?: string;
-  readonly authorizerResultTtlInSeconds?: number;
-};
-
-export const UpdateAuthorizerResponseContent = Schema.Struct({
-  id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  name: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  type: Schema.optionalKey(optionalRestJsonMember(AuthorizerType)),
-  providerARNs: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(Schema.String)),
-  ),
-  authType: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  authorizerUri: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  authorizerCredentials: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String),
-  ),
-  identitySource: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  identityValidationExpression: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String),
-  ),
-  authorizerResultTtlInSeconds: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Finite),
-  ),
-});
-
-export type UpdateBasePathMappingRequest = {
-  readonly domainName: string;
-  readonly domainNameId?: string;
-  readonly basePath: string;
-  readonly patchOperations?: globalThis.ReadonlyArray<PatchOperation>;
-};
-
-export const UpdateBasePathMappingRequest = Schema.Struct({
-  domainName: Schema.String,
-  domainNameId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  basePath: Schema.String,
-  patchOperations: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(PatchOperation)),
-  ),
-});
-
-export type UpdateBasePathMappingResponseContent = {
-  readonly basePath?: string;
-  readonly restApiId?: string;
-  readonly stage?: string;
-};
-
-export const UpdateBasePathMappingResponseContent = Schema.Struct({
-  basePath: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  restApiId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  stage: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-});
-
-export type UpdateClientCertificateRequest = {
-  readonly clientCertificateId: string;
-  readonly patchOperations?: globalThis.ReadonlyArray<PatchOperation>;
-};
-
-export const UpdateClientCertificateRequest = Schema.Struct({
-  clientCertificateId: Schema.String,
-  patchOperations: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(PatchOperation)),
-  ),
-});
-
-export type UpdateClientCertificateResponseContent = {
-  readonly clientCertificateId?: string;
-  readonly description?: string;
-  readonly pemEncodedCertificate?: string;
-  readonly createdDate?: number;
-  readonly expirationDate?: number;
-  readonly tags?: MapOfStringToString;
-};
-
-export const UpdateClientCertificateResponseContent = Schema.Struct({
-  clientCertificateId: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String),
-  ),
-  description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  pemEncodedCertificate: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String),
-  ),
-  createdDate: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
-    ),
-  ),
-  expirationDate: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
-    ),
-  ),
-  tags: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
-});
-
-export type UpdateDeploymentRequest = {
-  readonly restApiId: string;
-  readonly deploymentId: string;
-  readonly patchOperations?: globalThis.ReadonlyArray<PatchOperation>;
-};
-
-export const UpdateDeploymentRequest = Schema.Struct({
-  restApiId: Schema.String,
-  deploymentId: Schema.String,
-  patchOperations: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(PatchOperation)),
-  ),
-});
-
-export type UpdateDeploymentResponseContent = {
-  readonly id?: string;
-  readonly description?: string;
-  readonly createdDate?: number;
-  readonly apiSummary?: PathToMapOfMethodSnapshot;
-};
-
-export const UpdateDeploymentResponseContent = Schema.Struct({
-  id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  createdDate: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
-    ),
-  ),
-  apiSummary: Schema.optionalKey(
-    optionalRestJsonMember(PathToMapOfMethodSnapshot),
-  ),
-});
-
-export type UpdateDocumentationPartRequest = {
-  readonly restApiId: string;
-  readonly documentationPartId: string;
-  readonly patchOperations?: globalThis.ReadonlyArray<PatchOperation>;
-};
-
-export const UpdateDocumentationPartRequest = Schema.Struct({
-  restApiId: Schema.String,
-  documentationPartId: Schema.String,
-  patchOperations: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(PatchOperation)),
-  ),
-});
-
-export type UpdateDocumentationPartResponseContent = {
-  readonly id?: string;
-  readonly location?: DocumentationPartLocation;
-  readonly properties?: string;
-};
-
-export const UpdateDocumentationPartResponseContent = Schema.Struct({
-  id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  location: Schema.optionalKey(
-    optionalRestJsonMember(DocumentationPartLocation),
-  ),
-  properties: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-});
-
-export type UpdateDocumentationVersionRequest = {
-  readonly restApiId: string;
-  readonly documentationVersion: string;
-  readonly patchOperations?: globalThis.ReadonlyArray<PatchOperation>;
-};
-
-export const UpdateDocumentationVersionRequest = Schema.Struct({
-  restApiId: Schema.String,
-  documentationVersion: Schema.String,
-  patchOperations: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(PatchOperation)),
-  ),
-});
-
-export type UpdateDocumentationVersionResponseContent = {
-  readonly version?: string;
-  readonly createdDate?: number;
-  readonly description?: string;
-};
-
-export const UpdateDocumentationVersionResponseContent = Schema.Struct({
-  version: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  createdDate: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
-    ),
-  ),
-  description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-});
-
-export type UpdateDomainNameRequest = {
-  readonly domainName: string;
-  readonly domainNameId?: string;
-  readonly patchOperations?: globalThis.ReadonlyArray<PatchOperation>;
-};
-
-export const UpdateDomainNameRequest = Schema.Struct({
-  domainName: Schema.String,
-  domainNameId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  patchOperations: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(PatchOperation)),
-  ),
-});
-
-export type UpdateDomainNameResponseContent = {
-  readonly domainName?: string;
-  readonly domainNameId?: string;
-  readonly domainNameArn?: string;
-  readonly certificateName?: string;
-  readonly certificateArn?: string;
-  readonly certificateUploadDate?: number;
-  readonly regionalDomainName?: string;
-  readonly regionalHostedZoneId?: string;
-  readonly regionalCertificateName?: string;
-  readonly regionalCertificateArn?: string;
-  readonly distributionDomainName?: string;
-  readonly distributionHostedZoneId?: string;
-  readonly endpointConfiguration?: EndpointConfiguration;
-  readonly domainNameStatus?: DomainNameStatus;
-  readonly domainNameStatusMessage?: string;
-  readonly securityPolicy?: SecurityPolicy;
-  readonly endpointAccessMode?: EndpointAccessMode;
-  readonly tags?: MapOfStringToString;
-  readonly mutualTlsAuthentication?: MutualTlsAuthentication;
-  readonly ownershipVerificationCertificateArn?: string;
-  readonly managementPolicy?: string;
-  readonly policy?: string;
-  readonly routingMode?: RoutingMode;
-};
-
-export const UpdateDomainNameResponseContent = Schema.Struct({
-  domainName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  domainNameId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  domainNameArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  certificateName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  certificateArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  certificateUploadDate: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
-    ),
-  ),
-  regionalDomainName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  regionalHostedZoneId: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String),
-  ),
-  regionalCertificateName: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String),
-  ),
-  regionalCertificateArn: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String),
-  ),
-  distributionDomainName: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String),
-  ),
-  distributionHostedZoneId: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String),
-  ),
-  endpointConfiguration: Schema.optionalKey(
-    optionalRestJsonMember(EndpointConfiguration),
-  ),
-  domainNameStatus: Schema.optionalKey(
-    optionalRestJsonMember(DomainNameStatus),
-  ),
-  domainNameStatusMessage: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String),
-  ),
-  securityPolicy: Schema.optionalKey(optionalRestJsonMember(SecurityPolicy)),
-  endpointAccessMode: Schema.optionalKey(
-    optionalRestJsonMember(EndpointAccessMode),
-  ),
-  tags: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
-  mutualTlsAuthentication: Schema.optionalKey(
-    optionalRestJsonMember(MutualTlsAuthentication),
-  ),
-  ownershipVerificationCertificateArn: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String),
-  ),
-  managementPolicy: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  policy: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  routingMode: Schema.optionalKey(optionalRestJsonMember(RoutingMode)),
-});
-
-export type UpdateGatewayResponseRequest = {
-  readonly restApiId: string;
-  readonly responseType: GatewayResponseType;
-  readonly patchOperations?: globalThis.ReadonlyArray<PatchOperation>;
-};
-
-export const UpdateGatewayResponseRequest = Schema.Struct({
-  restApiId: Schema.String,
-  responseType: GatewayResponseType,
-  patchOperations: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(PatchOperation)),
-  ),
-});
-
-export type UpdateGatewayResponseResponseContent = {
-  readonly responseType?: GatewayResponseType;
-  readonly statusCode?: string;
-  readonly responseParameters?: MapOfStringToString;
-  readonly responseTemplates?: MapOfStringToString;
-  readonly defaultResponse?: boolean;
-};
-
-export const UpdateGatewayResponseResponseContent = Schema.Struct({
-  responseType: Schema.optionalKey(optionalRestJsonMember(GatewayResponseType)),
-  statusCode: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.String.check(
-        Schema.isPattern(new globalThis.RegExp("^[1-5]\\d\\d$", "u")).annotate({
-          expected: "a string matching the RegExp ^[1-5]\\d\\d$",
-        }),
-      ),
-    ),
-  ),
-  responseParameters: Schema.optionalKey(
-    optionalRestJsonMember(MapOfStringToString),
-  ),
-  responseTemplates: Schema.optionalKey(
-    optionalRestJsonMember(MapOfStringToString),
-  ),
-  defaultResponse: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
-  ),
-});
-
-export type UpdateIntegrationRequest = {
-  readonly restApiId: string;
-  readonly resourceId: string;
-  readonly httpMethod: string;
-  readonly patchOperations?: globalThis.ReadonlyArray<PatchOperation>;
-};
-
-export const UpdateIntegrationRequest = Schema.Struct({
-  restApiId: Schema.String,
-  resourceId: Schema.String,
-  httpMethod: Schema.String,
-  patchOperations: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(PatchOperation)),
-  ),
-});
-
-export type UpdateIntegrationResponseContent = {
-  readonly type?: IntegrationType;
-  readonly httpMethod?: string;
-  readonly uri?: string;
-  readonly connectionType?: ConnectionType;
-  readonly connectionId?: string;
-  readonly credentials?: string;
-  readonly requestParameters?: MapOfStringToString;
-  readonly requestTemplates?: MapOfStringToString;
-  readonly passthroughBehavior?: string;
-  readonly contentHandling?: ContentHandlingStrategy;
-  readonly timeoutInMillis?: number;
-  readonly cacheNamespace?: string;
-  readonly cacheKeyParameters?: globalThis.ReadonlyArray<string>;
-  readonly integrationResponses?: MapOfIntegrationResponse;
-  readonly tlsConfig?: TlsConfig;
-  readonly responseTransferMode?: ResponseTransferMode;
-  readonly integrationTarget?: string;
-};
-
-export const UpdateIntegrationResponseContent = Schema.Struct({
-  type: Schema.optionalKey(optionalRestJsonMember(IntegrationType)),
-  httpMethod: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  uri: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  connectionType: Schema.optionalKey(optionalRestJsonMember(ConnectionType)),
-  connectionId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  credentials: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  requestParameters: Schema.optionalKey(
-    optionalRestJsonMember(MapOfStringToString),
-  ),
-  requestTemplates: Schema.optionalKey(
-    optionalRestJsonMember(MapOfStringToString),
-  ),
-  passthroughBehavior: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String),
-  ),
-  contentHandling: Schema.optionalKey(
-    optionalRestJsonMember(ContentHandlingStrategy),
-  ),
-  timeoutInMillis: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.Number.annotate({ default: 0 }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
-    ),
-  ),
-  cacheNamespace: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  cacheKeyParameters: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(Schema.String)),
-  ),
-  integrationResponses: Schema.optionalKey(
-    optionalRestJsonMember(MapOfIntegrationResponse),
-  ),
-  tlsConfig: Schema.optionalKey(optionalRestJsonMember(TlsConfig)),
-  responseTransferMode: Schema.optionalKey(
-    optionalRestJsonMember(ResponseTransferMode),
-  ),
-  integrationTarget: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-});
-
-export type UpdateIntegrationResponseRequest = {
-  readonly restApiId: string;
-  readonly resourceId: string;
-  readonly httpMethod: string;
-  readonly statusCode: string;
-  readonly patchOperations?: globalThis.ReadonlyArray<PatchOperation>;
-};
-
-export const UpdateIntegrationResponseRequest = Schema.Struct({
-  restApiId: Schema.String,
-  resourceId: Schema.String,
-  httpMethod: Schema.String,
-  statusCode: Schema.String.check(
-    Schema.isPattern(new globalThis.RegExp("^[1-5]\\d\\d$", "u")).annotate({
-      expected: "a string matching the RegExp ^[1-5]\\d\\d$",
+);
+
+export type MapOfMethod = typeof MapOfMethod.Type;
+
+export const CreateResourceResponseContent = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      parentId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      pathPart: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      path: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      resourceMethods: Schema.optionalKey(optionalRestJsonMember(MapOfMethod)),
     }),
-  ),
-  patchOperations: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(PatchOperation)),
-  ),
-});
+);
 
-export type UpdateIntegrationResponseResponseContent = {
-  readonly statusCode?: string;
-  readonly selectionPattern?: string;
-  readonly responseParameters?: MapOfStringToString;
-  readonly responseTemplates?: MapOfStringToString;
-  readonly contentHandling?: ContentHandlingStrategy;
-};
+export type CreateResourceResponseContent =
+  typeof CreateResourceResponseContent.Type;
 
-export const UpdateIntegrationResponseResponseContent = Schema.Struct({
-  statusCode: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.String.check(
-        Schema.isPattern(new globalThis.RegExp("^[1-5]\\d\\d$", "u")).annotate({
-          expected: "a string matching the RegExp ^[1-5]\\d\\d$",
-        }),
-      ),
-    ),
-  ),
-  selectionPattern: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  responseParameters: Schema.optionalKey(
-    optionalRestJsonMember(MapOfStringToString),
-  ),
-  responseTemplates: Schema.optionalKey(
-    optionalRestJsonMember(MapOfStringToString),
-  ),
-  contentHandling: Schema.optionalKey(
-    optionalRestJsonMember(ContentHandlingStrategy),
-  ),
-});
+export const GetResourceResponseContent = CreateResourceResponseContent;
 
-export type UpdateMethodRequest = {
-  readonly restApiId: string;
-  readonly resourceId: string;
-  readonly httpMethod: string;
-  readonly patchOperations?: globalThis.ReadonlyArray<PatchOperation>;
-};
+export type GetResourceResponseContent = typeof GetResourceResponseContent.Type;
 
-export const UpdateMethodRequest = Schema.Struct({
-  restApiId: Schema.String,
-  resourceId: Schema.String,
-  httpMethod: Schema.String,
-  patchOperations: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(PatchOperation)),
-  ),
-});
+export const UpdateResourceResponseContent = CreateResourceResponseContent;
 
-export type UpdateMethodResponseContent = {
-  readonly httpMethod?: string;
-  readonly authorizationType?: string;
-  readonly authorizerId?: string;
-  readonly apiKeyRequired?: boolean;
-  readonly requestValidatorId?: string;
-  readonly operationName?: string;
-  readonly requestParameters?: MapOfStringToBoolean;
-  readonly requestModels?: MapOfStringToString;
-  readonly methodResponses?: MapOfMethodResponse;
-  readonly methodIntegration?: Integration;
-  readonly authorizationScopes?: globalThis.ReadonlyArray<string>;
-};
+export type UpdateResourceResponseContent =
+  typeof UpdateResourceResponseContent.Type;
 
-export const UpdateMethodResponseContent = Schema.Struct({
-  httpMethod: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  authorizationType: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  authorizerId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  apiKeyRequired: Schema.optionalKey(optionalRestJsonMember(Schema.Boolean)),
-  requestValidatorId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  operationName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  requestParameters: Schema.optionalKey(
-    optionalRestJsonMember(MapOfStringToBoolean),
-  ),
-  requestModels: Schema.optionalKey(
-    optionalRestJsonMember(MapOfStringToString),
-  ),
-  methodResponses: Schema.optionalKey(
-    optionalRestJsonMember(MapOfMethodResponse),
-  ),
-  methodIntegration: Schema.optionalKey(optionalRestJsonMember(Integration)),
-  authorizationScopes: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(Schema.String)),
-  ),
-});
+export const Resource = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    parentId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    pathPart: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    path: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    resourceMethods: Schema.optionalKey(optionalRestJsonMember(MapOfMethod)),
+  }).annotate({ identifier: "Resource" }),
+);
 
-export type UpdateMethodResponseRequest = {
-  readonly restApiId: string;
-  readonly resourceId: string;
-  readonly httpMethod: string;
-  readonly statusCode: string;
-  readonly patchOperations?: globalThis.ReadonlyArray<PatchOperation>;
-};
+export type Resource = typeof Resource.Type;
 
-export const UpdateMethodResponseRequest = Schema.Struct({
-  restApiId: Schema.String,
-  resourceId: Schema.String,
-  httpMethod: Schema.String,
-  statusCode: Schema.String.check(
-    Schema.isPattern(new globalThis.RegExp("^[1-5]\\d\\d$", "u")).annotate({
-      expected: "a string matching the RegExp ^[1-5]\\d\\d$",
+export const GetResourcesResponseContent = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      item: Schema.optionalKey(optionalRestJsonMember(Schema.Array(Resource))),
+      position: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
     }),
-  ),
-  patchOperations: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(PatchOperation)),
-  ),
-});
+);
 
-export type UpdateMethodResponseResponseContent = {
-  readonly statusCode?: string;
-  readonly responseParameters?: MapOfStringToBoolean;
-  readonly responseModels?: MapOfStringToString;
-};
-
-export const UpdateMethodResponseResponseContent = Schema.Struct({
-  statusCode: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.String.check(
-        Schema.isPattern(new globalThis.RegExp("^[1-5]\\d\\d$", "u")).annotate({
-          expected: "a string matching the RegExp ^[1-5]\\d\\d$",
-        }),
-      ),
-    ),
-  ),
-  responseParameters: Schema.optionalKey(
-    optionalRestJsonMember(MapOfStringToBoolean),
-  ),
-  responseModels: Schema.optionalKey(
-    optionalRestJsonMember(MapOfStringToString),
-  ),
-});
-
-export type UpdateModelRequest = {
-  readonly restApiId: string;
-  readonly modelName: string;
-  readonly patchOperations?: globalThis.ReadonlyArray<PatchOperation>;
-};
-
-export const UpdateModelRequest = Schema.Struct({
-  restApiId: Schema.String,
-  modelName: Schema.String,
-  patchOperations: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(PatchOperation)),
-  ),
-});
-
-export type UpdateModelResponseContent = {
-  readonly id?: string;
-  readonly name?: string;
-  readonly description?: string;
-  readonly schema?: string;
-  readonly contentType?: string;
-};
-
-export const UpdateModelResponseContent = Schema.Struct({
-  id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  name: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  schema: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  contentType: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-});
-
-export type UpdateRequestValidatorRequest = {
-  readonly restApiId: string;
-  readonly requestValidatorId: string;
-  readonly patchOperations?: globalThis.ReadonlyArray<PatchOperation>;
-};
-
-export const UpdateRequestValidatorRequest = Schema.Struct({
-  restApiId: Schema.String,
-  requestValidatorId: Schema.String,
-  patchOperations: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(PatchOperation)),
-  ),
-});
-
-export type UpdateRequestValidatorResponseContent = {
-  readonly id?: string;
-  readonly name?: string;
-  readonly validateRequestBody?: boolean;
-  readonly validateRequestParameters?: boolean;
-};
-
-export const UpdateRequestValidatorResponseContent = Schema.Struct({
-  id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  name: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  validateRequestBody: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
-  ),
-  validateRequestParameters: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
-  ),
-});
-
-export type UpdateResourceRequest = {
-  readonly restApiId: string;
-  readonly resourceId: string;
-  readonly patchOperations?: globalThis.ReadonlyArray<PatchOperation>;
-};
-
-export const UpdateResourceRequest = Schema.Struct({
-  restApiId: Schema.String,
-  resourceId: Schema.String,
-  patchOperations: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(PatchOperation)),
-  ),
-});
-
-export type UpdateResourceResponseContent = {
-  readonly id?: string;
-  readonly parentId?: string;
-  readonly pathPart?: string;
-  readonly path?: string;
-  readonly resourceMethods?: MapOfMethod;
-};
-
-export const UpdateResourceResponseContent = Schema.Struct({
-  id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  parentId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  pathPart: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  path: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  resourceMethods: Schema.optionalKey(optionalRestJsonMember(MapOfMethod)),
-});
-
-export type UpdateRestApiRequest = {
-  readonly restApiId: string;
-  readonly patchOperations?: globalThis.ReadonlyArray<PatchOperation>;
-};
-
-export const UpdateRestApiRequest = Schema.Struct({
-  restApiId: Schema.String,
-  patchOperations: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(PatchOperation)),
-  ),
-});
-
-export type UpdateRestApiResponseContent = {
-  readonly id?: string;
-  readonly name?: string;
-  readonly description?: string;
-  readonly createdDate?: number;
-  readonly version?: string;
-  readonly warnings?: globalThis.ReadonlyArray<string>;
-  readonly binaryMediaTypes?: globalThis.ReadonlyArray<string>;
-  readonly minimumCompressionSize?: number;
-  readonly apiKeySource?: ApiKeySourceType;
-  readonly endpointConfiguration?: EndpointConfiguration;
-  readonly policy?: string;
-  readonly tags?: MapOfStringToString;
-  readonly disableExecuteApiEndpoint?: boolean;
-  readonly rootResourceId?: string;
-  readonly securityPolicy?: SecurityPolicy;
-  readonly endpointAccessMode?: EndpointAccessMode;
-  readonly apiStatus?: ApiStatus;
-  readonly apiStatusMessage?: string;
-};
-
-export const UpdateRestApiResponseContent = Schema.Struct({
-  id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  name: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  createdDate: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
-    ),
-  ),
-  version: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  warnings: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(Schema.String)),
-  ),
-  binaryMediaTypes: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(Schema.String)),
-  ),
-  minimumCompressionSize: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Finite),
-  ),
-  apiKeySource: Schema.optionalKey(optionalRestJsonMember(ApiKeySourceType)),
-  endpointConfiguration: Schema.optionalKey(
-    optionalRestJsonMember(EndpointConfiguration),
-  ),
-  policy: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  tags: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
-  disableExecuteApiEndpoint: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
-  ),
-  rootResourceId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  securityPolicy: Schema.optionalKey(optionalRestJsonMember(SecurityPolicy)),
-  endpointAccessMode: Schema.optionalKey(
-    optionalRestJsonMember(EndpointAccessMode),
-  ),
-  apiStatus: Schema.optionalKey(optionalRestJsonMember(ApiStatus)),
-  apiStatusMessage: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-});
-
-export type UpdateStageRequest = {
-  readonly restApiId: string;
-  readonly stageName: string;
-  readonly patchOperations?: globalThis.ReadonlyArray<PatchOperation>;
-};
-
-export const UpdateStageRequest = Schema.Struct({
-  restApiId: Schema.String,
-  stageName: Schema.String,
-  patchOperations: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(PatchOperation)),
-  ),
-});
-
-export type UpdateStageResponseContent = {
-  readonly deploymentId?: string;
-  readonly clientCertificateId?: string;
-  readonly stageName?: string;
-  readonly description?: string;
-  readonly cacheClusterEnabled?: boolean;
-  readonly cacheClusterSize?: CacheClusterSize;
-  readonly cacheClusterStatus?: CacheClusterStatus;
-  readonly methodSettings?: MapOfMethodSettings;
-  readonly variables?: MapOfStringToString;
-  readonly documentationVersion?: string;
-  readonly accessLogSettings?: AccessLogSettings;
-  readonly canarySettings?: CanarySettings;
-  readonly tracingEnabled?: boolean;
-  readonly webAclArn?: string;
-  readonly tags?: MapOfStringToString;
-  readonly createdDate?: number;
-  readonly lastUpdatedDate?: number;
-};
-
-export const UpdateStageResponseContent = Schema.Struct({
-  deploymentId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  clientCertificateId: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String),
-  ),
-  stageName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  cacheClusterEnabled: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
-  ),
-  cacheClusterSize: Schema.optionalKey(
-    optionalRestJsonMember(CacheClusterSize),
-  ),
-  cacheClusterStatus: Schema.optionalKey(
-    optionalRestJsonMember(CacheClusterStatus),
-  ),
-  methodSettings: Schema.optionalKey(
-    optionalRestJsonMember(MapOfMethodSettings),
-  ),
-  variables: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
-  documentationVersion: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String),
-  ),
-  accessLogSettings: Schema.optionalKey(
-    optionalRestJsonMember(AccessLogSettings),
-  ),
-  canarySettings: Schema.optionalKey(optionalRestJsonMember(CanarySettings)),
-  tracingEnabled: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
-  ),
-  webAclArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  tags: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
-  createdDate: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
-    ),
-  ),
-  lastUpdatedDate: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
-    ),
-  ),
-});
-
-export type UpdateUsageRequest = {
-  readonly usagePlanId: string;
-  readonly keyId: string;
-  readonly patchOperations?: globalThis.ReadonlyArray<PatchOperation>;
-};
-
-export const UpdateUsageRequest = Schema.Struct({
-  usagePlanId: Schema.String,
-  keyId: Schema.String,
-  patchOperations: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(PatchOperation)),
-  ),
-});
-
-export type UpdateUsageResponseContent = {
-  readonly usagePlanId?: string;
-  readonly startDate?: string;
-  readonly endDate?: string;
-  readonly values?: MapOfKeyUsages;
-  readonly position?: string;
-};
-
-export const UpdateUsageResponseContent = Schema.Struct({
-  usagePlanId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  startDate: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  endDate: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  values: Schema.optionalKey(optionalRestJsonMember(MapOfKeyUsages)),
-  position: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-});
-
-export type UpdateUsagePlanRequest = {
-  readonly usagePlanId: string;
-  readonly patchOperations?: globalThis.ReadonlyArray<PatchOperation>;
-};
-
-export const UpdateUsagePlanRequest = Schema.Struct({
-  usagePlanId: Schema.String,
-  patchOperations: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(PatchOperation)),
-  ),
-});
-
-export type UpdateUsagePlanResponseContent = {
-  readonly id?: string;
-  readonly name?: string;
-  readonly description?: string;
-  readonly apiStages?: globalThis.ReadonlyArray<ApiStage>;
-  readonly throttle?: ThrottleSettings;
-  readonly quota?: QuotaSettings;
-  readonly productCode?: string;
-  readonly tags?: MapOfStringToString;
-};
-
-export const UpdateUsagePlanResponseContent = Schema.Struct({
-  id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  name: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  apiStages: Schema.optionalKey(optionalRestJsonMember(Schema.Array(ApiStage))),
-  throttle: Schema.optionalKey(optionalRestJsonMember(ThrottleSettings)),
-  quota: Schema.optionalKey(optionalRestJsonMember(QuotaSettings)),
-  productCode: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  tags: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
-});
-
-export type UpdateVpcLinkRequest = {
-  readonly vpcLinkId: string;
-  readonly patchOperations?: globalThis.ReadonlyArray<PatchOperation>;
-};
-
-export const UpdateVpcLinkRequest = Schema.Struct({
-  vpcLinkId: Schema.String,
-  patchOperations: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(PatchOperation)),
-  ),
-});
-
-export type UpdateVpcLinkResponseContent = {
-  readonly id?: string;
-  readonly name?: string;
-  readonly description?: string;
-  readonly targetArns?: globalThis.ReadonlyArray<string>;
-  readonly status?: VpcLinkStatus;
-  readonly statusMessage?: string;
-  readonly tags?: MapOfStringToString;
-};
-
-export const UpdateVpcLinkResponseContent = Schema.Struct({
-  id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  name: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  targetArns: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(Schema.String)),
-  ),
-  status: Schema.optionalKey(optionalRestJsonMember(VpcLinkStatus)),
-  statusMessage: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  tags: Schema.optionalKey(optionalRestJsonMember(MapOfStringToString)),
-});
+export type GetResourcesResponseContent =
+  typeof GetResourcesResponseContent.Type;

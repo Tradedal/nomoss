@@ -1,6148 +1,3386 @@
 // Generated from Smithy's official OpenAPI transformation. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// biome-ignore-all lint/complexity/useRegexLiterals: Smithy patterns can include control characters such as tabs and newlines.
 
-import { Schema } from "effect";
+import { apply } from "effect/Function";
+import * as Schema from "effect/Schema";
 
-export type MutationProtectionStatus = "ENABLED" | "DISABLED";
+const initializeSchema = /* @__PURE__ */ apply(undefined);
 
-export const MutationProtectionStatus = Schema.Literals([
-  "ENABLED",
-  "DISABLED",
-]).annotate({ identifier: "MutationProtectionStatus" });
-
-export type Tag = { readonly Key: string; readonly Value: string };
-
-export const Tag = Schema.Struct({
-  Key: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(128).annotate({
-      expected: "a string with at most 128 code points",
-    }),
-  ),
-  Value: Schema.String.check(
-    Schema.isMinCodePoints(0).annotate({
-      expected: "a string with at least 0 code points",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(256).annotate({
-      expected: "a string with at most 256 code points",
-    }),
-  ),
-}).annotate({ identifier: "Tag" });
-
-export type FirewallRuleGroupAssociationStatus =
-  | "COMPLETE"
-  | "DELETING"
-  | "UPDATING";
-
-export const FirewallRuleGroupAssociationStatus = Schema.Literals([
-  "COMPLETE",
-  "DELETING",
-  "UPDATING",
-]).annotate({ identifier: "FirewallRuleGroupAssociationStatus" });
-
-export type FirewallRuleGroupAssociation = {
-  readonly Id?: string;
-  readonly Arn?: string;
-  readonly FirewallRuleGroupId?: string;
-  readonly VpcId?: string;
-  readonly Name?: string;
-  readonly Priority?: number;
-  readonly MutationProtection?: MutationProtectionStatus;
-  readonly ManagedOwnerName?: string;
-  readonly Status?: FirewallRuleGroupAssociationStatus;
-  readonly StatusMessage?: string;
-  readonly CreatorRequestId?: string;
-  readonly CreationTime?: string;
-  readonly ModificationTime?: string;
-};
-
-export const FirewallRuleGroupAssociation = Schema.Struct({
-  Id: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
-  ),
-  Arn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(255).annotate({
-        expected: "a string with at most 255 code points",
-      }),
-    ),
-  ),
-  FirewallRuleGroupId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
-  ),
-  VpcId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
-  ),
-  Name: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^(?!^[0-9]+$)([a-zA-Z0-9\\-_' ']+)$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^(?!^[0-9]+$)([a-zA-Z0-9\\-_' ']+)$",
-        }),
-      ),
-  ),
-  Priority: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-    ),
-  ),
-  MutationProtection: Schema.optionalKey(MutationProtectionStatus),
-  ManagedOwnerName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(512).annotate({
-        expected: "a string with at most 512 code points",
-      }),
-    ),
-  ),
-  Status: Schema.optionalKey(FirewallRuleGroupAssociationStatus),
-  StatusMessage: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(255).annotate({
-        expected: "a string with at most 255 code points",
-      }),
-    ),
-  ),
-  CreatorRequestId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(255).annotate({
-        expected: "a string with at most 255 code points",
-      }),
-    ),
-  ),
-  CreationTime: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(40).annotate({
-        expected: "a string with at most 40 code points",
-      }),
-    ),
-  ),
-  ModificationTime: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(40).annotate({
-        expected: "a string with at most 40 code points",
-      }),
-    ),
-  ),
-}).annotate({ identifier: "FirewallRuleGroupAssociation" });
-
-export type IpAddressUpdate = {
-  readonly IpId?: string;
-  readonly SubnetId?: string;
-  readonly Ip?: string;
-  readonly Ipv6?: string;
-};
-
-export const IpAddressUpdate = Schema.Struct({
-  IpId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
-  ),
-  SubnetId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(32).annotate({
-        expected: "a string with at most 32 code points",
-      }),
-    ),
-  ),
-  Ip: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(7).annotate({
-        expected: "a string with at least 7 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(36).annotate({
-        expected: "a string with at most 36 code points",
-      }),
-    ),
-  ),
-  Ipv6: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(7).annotate({
-        expected: "a string with at least 7 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(39).annotate({
-        expected: "a string with at most 39 code points",
-      }),
-    ),
-  ),
-}).annotate({ identifier: "IpAddressUpdate" });
-
-export type ResolverEndpointDirection =
-  | "INBOUND"
-  | "OUTBOUND"
-  | "INBOUND_DELEGATION";
-
-export const ResolverEndpointDirection = Schema.Literals([
-  "INBOUND",
-  "OUTBOUND",
-  "INBOUND_DELEGATION",
-]).annotate({ identifier: "ResolverEndpointDirection" });
-
-export type ResolverEndpointStatus =
-  | "CREATING"
-  | "OPERATIONAL"
-  | "UPDATING"
-  | "AUTO_RECOVERING"
-  | "ACTION_NEEDED"
-  | "DELETING";
-
-export const ResolverEndpointStatus = Schema.Literals([
-  "CREATING",
-  "OPERATIONAL",
-  "UPDATING",
-  "AUTO_RECOVERING",
-  "ACTION_NEEDED",
-  "DELETING",
-]).annotate({ identifier: "ResolverEndpointStatus" });
-
-export type ResolverEndpointType = "IPV6" | "IPV4" | "DUALSTACK";
-
-export const ResolverEndpointType = Schema.Literals([
-  "IPV6",
-  "IPV4",
-  "DUALSTACK",
-]).annotate({ identifier: "ResolverEndpointType" });
-
-export type Protocol = "DoH" | "Do53" | "DoH-FIPS";
-
-export const Protocol = Schema.Literals(["DoH", "Do53", "DoH-FIPS"]).annotate({
-  identifier: "Protocol",
-});
-
-export type ResolverEndpoint = {
-  readonly Id?: string;
-  readonly CreatorRequestId?: string;
-  readonly Arn?: string;
-  readonly Name?: string;
-  readonly SecurityGroupIds?: globalThis.ReadonlyArray<string>;
-  readonly Direction?: ResolverEndpointDirection;
-  readonly IpAddressCount?: number;
-  readonly HostVPCId?: string;
-  readonly Status?: ResolverEndpointStatus;
-  readonly StatusMessage?: string;
-  readonly CreationTime?: string;
-  readonly ModificationTime?: string;
-  readonly OutpostArn?: string;
-  readonly PreferredInstanceType?: string;
-  readonly ResolverEndpointType?: ResolverEndpointType;
-  readonly Protocols?: globalThis.ReadonlyArray<Protocol>;
-  readonly RniEnhancedMetricsEnabled?: boolean;
-  readonly TargetNameServerMetricsEnabled?: boolean;
-  readonly Dns64Enabled?: boolean;
-  readonly Ipv6InternetAccessEnabled?: boolean;
-};
-
-export const ResolverEndpoint = Schema.Struct({
-  Id: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
-  ),
-  CreatorRequestId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(255).annotate({
-        expected: "a string with at most 255 code points",
-      }),
-    ),
-  ),
-  Arn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(255).annotate({
-        expected: "a string with at most 255 code points",
-      }),
-    ),
-  ),
-  Name: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^(?!^[0-9]+$)([a-zA-Z0-9\\-_' ']+)$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^(?!^[0-9]+$)([a-zA-Z0-9\\-_' ']+)$",
-        }),
-      ),
-  ),
-  SecurityGroupIds: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
-        }),
-      ),
-    ),
-  ),
-  Direction: Schema.optionalKey(ResolverEndpointDirection),
-  IpAddressCount: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-    ),
-  ),
-  HostVPCId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
-  ),
-  Status: Schema.optionalKey(ResolverEndpointStatus),
-  StatusMessage: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(255).annotate({
-        expected: "a string with at most 255 code points",
-      }),
-    ),
-  ),
-  CreationTime: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(40).annotate({
-        expected: "a string with at most 40 code points",
-      }),
-    ),
-  ),
-  ModificationTime: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(40).annotate({
-        expected: "a string with at most 40 code points",
-      }),
-    ),
-  ),
-  OutpostArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(255).annotate({
-          expected: "a string with at most 255 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^arn:aws([a-z-]+)?:outposts:[a-z\\d-]+:\\d{12}:outpost\\/op-[a-f0-9]{17}$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^arn:aws([a-z-]+)?:outposts:[a-z\\d-]+:\\d{12}:outpost\\/op-[a-f0-9]{17}$",
-        }),
-      ),
-  ),
-  PreferredInstanceType: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(255).annotate({
-        expected: "a string with at most 255 code points",
-      }),
-    ),
-  ),
-  ResolverEndpointType: Schema.optionalKey(ResolverEndpointType),
-  Protocols: Schema.optionalKey(
-    Schema.Array(Protocol)
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(2).annotate({
-          expected: "a value with a length of at most 2",
-        }),
-      ),
-  ),
-  RniEnhancedMetricsEnabled: Schema.optionalKey(Schema.Boolean),
-  TargetNameServerMetricsEnabled: Schema.optionalKey(Schema.Boolean),
-  Dns64Enabled: Schema.optionalKey(Schema.Boolean),
-  Ipv6InternetAccessEnabled: Schema.optionalKey(Schema.Boolean),
-}).annotate({ identifier: "ResolverEndpoint" });
-
-export type ResolverQueryLogConfigAssociationStatus =
-  | "CREATING"
-  | "ACTIVE"
-  | "ACTION_NEEDED"
-  | "DELETING"
-  | "FAILED";
-
-export const ResolverQueryLogConfigAssociationStatus = Schema.Literals([
-  "CREATING",
-  "ACTIVE",
-  "ACTION_NEEDED",
-  "DELETING",
-  "FAILED",
-]).annotate({ identifier: "ResolverQueryLogConfigAssociationStatus" });
-
-export type ResolverQueryLogConfigAssociationError =
-  | "NONE"
-  | "DESTINATION_NOT_FOUND"
-  | "ACCESS_DENIED"
-  | "INTERNAL_SERVICE_ERROR";
-
-export const ResolverQueryLogConfigAssociationError = Schema.Literals([
-  "NONE",
-  "DESTINATION_NOT_FOUND",
-  "ACCESS_DENIED",
-  "INTERNAL_SERVICE_ERROR",
-]).annotate({ identifier: "ResolverQueryLogConfigAssociationError" });
-
-export type ResolverQueryLogConfigAssociation = {
-  readonly Id?: string;
-  readonly ResolverQueryLogConfigId?: string;
-  readonly ResourceId?: string;
-  readonly Status?: ResolverQueryLogConfigAssociationStatus;
-  readonly Error?: ResolverQueryLogConfigAssociationError;
-  readonly ErrorMessage?: string;
-  readonly CreationTime?: string;
-};
-
-export const ResolverQueryLogConfigAssociation = Schema.Struct({
-  Id: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
-  ),
-  ResolverQueryLogConfigId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
-  ),
-  ResourceId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
-  ),
-  Status: Schema.optionalKey(ResolverQueryLogConfigAssociationStatus),
-  Error: Schema.optionalKey(ResolverQueryLogConfigAssociationError),
-  ErrorMessage: Schema.optionalKey(Schema.String),
-  CreationTime: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(40).annotate({
-        expected: "a string with at most 40 code points",
-      }),
-    ),
-  ),
-}).annotate({ identifier: "ResolverQueryLogConfigAssociation" });
-
-export type ResolverRuleAssociationStatus =
-  | "CREATING"
-  | "COMPLETE"
-  | "DELETING"
-  | "FAILED"
-  | "OVERRIDDEN";
-
-export const ResolverRuleAssociationStatus = Schema.Literals([
-  "CREATING",
-  "COMPLETE",
-  "DELETING",
-  "FAILED",
-  "OVERRIDDEN",
-]).annotate({ identifier: "ResolverRuleAssociationStatus" });
-
-export type ResolverRuleAssociation = {
-  readonly Id?: string;
-  readonly ResolverRuleId?: string;
-  readonly Name?: string;
-  readonly VPCId?: string;
-  readonly Status?: ResolverRuleAssociationStatus;
-  readonly StatusMessage?: string;
-};
-
-export const ResolverRuleAssociation = Schema.Struct({
-  Id: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
-  ),
-  ResolverRuleId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
-  ),
-  Name: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^(?!^[0-9]+$)([a-zA-Z0-9\\-_' ']+)$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^(?!^[0-9]+$)([a-zA-Z0-9\\-_' ']+)$",
-        }),
-      ),
-  ),
-  VPCId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
-  ),
-  Status: Schema.optionalKey(ResolverRuleAssociationStatus),
-  StatusMessage: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(255).annotate({
-        expected: "a string with at most 255 code points",
-      }),
-    ),
-  ),
-}).annotate({ identifier: "ResolverRuleAssociation" });
-
-export type Action = "ALLOW" | "BLOCK" | "ALERT";
-
-export const Action = Schema.Literals(["ALLOW", "BLOCK", "ALERT"]).annotate({
-  identifier: "Action",
-});
-
-export type BlockResponse = "NODATA" | "NXDOMAIN" | "OVERRIDE";
-
-export const BlockResponse = Schema.Literals([
-  "NODATA",
-  "NXDOMAIN",
-  "OVERRIDE",
-]).annotate({ identifier: "BlockResponse" });
-
-export type BlockOverrideDnsType = "CNAME";
-
-export const BlockOverrideDnsType = Schema.Literal("CNAME").annotate({
-  identifier: "BlockOverrideDnsType",
-});
-
-export type FirewallDomainRedirectionAction =
-  | "INSPECT_REDIRECTION_DOMAIN"
-  | "TRUST_REDIRECTION_DOMAIN";
-
-export const FirewallDomainRedirectionAction = Schema.Literals([
-  "INSPECT_REDIRECTION_DOMAIN",
-  "TRUST_REDIRECTION_DOMAIN",
-]).annotate({ identifier: "FirewallDomainRedirectionAction" });
-
-export type DnsThreatProtection = "DGA" | "DNS_TUNNELING" | "DICTIONARY_DGA";
-
-export const DnsThreatProtection = Schema.Literals([
-  "DGA",
-  "DNS_TUNNELING",
-  "DICTIONARY_DGA",
-]).annotate({ identifier: "DnsThreatProtection" });
-
-export type ConfidenceThreshold = "LOW" | "MEDIUM" | "HIGH";
-
-export const ConfidenceThreshold = Schema.Literals([
-  "LOW",
-  "MEDIUM",
-  "HIGH",
-]).annotate({ identifier: "ConfidenceThreshold" });
-
-export type PartnerThreatProtectionConfig = { readonly Partner: string };
-
-export const PartnerThreatProtectionConfig = Schema.Struct({
-  Partner: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(128).annotate({
-      expected: "a string with at most 128 code points",
-    }),
-  ),
-}).annotate({ identifier: "PartnerThreatProtectionConfig" });
-
-export type FirewallAdvancedContentCategoryConfig = {
-  readonly Category: string;
-};
-
-export const FirewallAdvancedContentCategoryConfig = Schema.Struct({
-  Category: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(128).annotate({
-      expected: "a string with at most 128 code points",
-    }),
-  ),
-}).annotate({ identifier: "FirewallAdvancedContentCategoryConfig" });
-
-export type FirewallAdvancedThreatCategoryConfig = {
-  readonly Category: string;
-};
-
-export const FirewallAdvancedThreatCategoryConfig = Schema.Struct({
-  Category: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(128).annotate({
-      expected: "a string with at most 128 code points",
-    }),
-  ),
-}).annotate({ identifier: "FirewallAdvancedThreatCategoryConfig" });
-
-export type DnsThreatProtectionRuleTypeConfig = {
-  readonly Value: string;
-  readonly ConfidenceThreshold: ConfidenceThreshold;
-};
-
-export const DnsThreatProtectionRuleTypeConfig = Schema.Struct({
-  Value: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(128).annotate({
-      expected: "a string with at most 128 code points",
-    }),
-  ),
-  ConfidenceThreshold: ConfidenceThreshold,
-}).annotate({ identifier: "DnsThreatProtectionRuleTypeConfig" });
-
-export type FirewallRuleType = {
-  readonly PartnerThreatProtection?: PartnerThreatProtectionConfig;
-  readonly FirewallAdvancedContentCategory?: FirewallAdvancedContentCategoryConfig;
-  readonly FirewallAdvancedThreatCategory?: FirewallAdvancedThreatCategoryConfig;
-  readonly DnsThreatProtection?: DnsThreatProtectionRuleTypeConfig;
-};
-
-export const FirewallRuleType = Schema.Struct({
-  PartnerThreatProtection: Schema.optionalKey(PartnerThreatProtectionConfig),
-  FirewallAdvancedContentCategory: Schema.optionalKey(
-    FirewallAdvancedContentCategoryConfig,
-  ),
-  FirewallAdvancedThreatCategory: Schema.optionalKey(
-    FirewallAdvancedThreatCategoryConfig,
-  ),
-  DnsThreatProtection: Schema.optionalKey(DnsThreatProtectionRuleTypeConfig),
-}).annotate({ identifier: "FirewallRuleType" });
-
-export type CreateFirewallRuleEntry = {
-  readonly CreatorRequestId: string;
-  readonly FirewallRuleGroupId: string;
-  readonly FirewallDomainListId?: string;
-  readonly Priority: number;
-  readonly Action: Action;
-  readonly BlockResponse?: BlockResponse;
-  readonly BlockOverrideDomain?: string;
-  readonly BlockOverrideDnsType?: BlockOverrideDnsType;
-  readonly BlockOverrideTtl?: number;
-  readonly Name: string;
-  readonly FirewallDomainRedirectionAction?: FirewallDomainRedirectionAction;
-  readonly Qtype?: string;
-  readonly DnsThreatProtection?: DnsThreatProtection;
-  readonly ConfidenceThreshold?: ConfidenceThreshold;
-  readonly FirewallRuleType?: FirewallRuleType;
-};
-
-export const CreateFirewallRuleEntry = Schema.Struct({
-  CreatorRequestId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(255).annotate({
-      expected: "a string with at most 255 code points",
-    }),
-  ),
-  FirewallRuleGroupId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(64).annotate({
-      expected: "a string with at most 64 code points",
-    }),
-  ),
-  FirewallDomainListId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
-  ),
-  Priority: Schema.Number.annotate({ format: "int32" }).check(
-    Schema.isInt().annotate({ expected: "an integer" }),
-  ),
-  Action: Action,
-  BlockResponse: Schema.optionalKey(BlockResponse),
-  BlockOverrideDomain: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(255).annotate({
-        expected: "a string with at most 255 code points",
-      }),
-    ),
-  ),
-  BlockOverrideDnsType: Schema.optionalKey(BlockOverrideDnsType),
-  BlockOverrideTtl: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(0).annotate({
-          expected: "a value greater than or equal to 0",
-        }),
-      )
-      .check(
-        Schema.isLessThanOrEqualTo(604800).annotate({
-          expected: "a value less than or equal to 604800",
-        }),
-      ),
-  ),
-  Name: Schema.String.check(
-    Schema.isMinCodePoints(0).annotate({
-      expected: "a string with at least 0 code points",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^(?!^[0-9]+$)([a-zA-Z0-9\\-_' ']+)$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^(?!^[0-9]+$)([a-zA-Z0-9\\-_' ']+)$",
-      }),
-    ),
-  FirewallDomainRedirectionAction: Schema.optionalKey(
-    FirewallDomainRedirectionAction,
-  ),
-  Qtype: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(16).annotate({
-        expected: "a string with at most 16 code points",
-      }),
-    ),
-  ),
-  DnsThreatProtection: Schema.optionalKey(DnsThreatProtection),
-  ConfidenceThreshold: Schema.optionalKey(ConfidenceThreshold),
-  FirewallRuleType: Schema.optionalKey(FirewallRuleType),
-}).annotate({ identifier: "CreateFirewallRuleEntry" });
-
-export type FirewallRule = {
-  readonly FirewallRuleGroupId?: string;
-  readonly FirewallDomainListId?: string;
-  readonly FirewallThreatProtectionId?: string;
-  readonly Name?: string;
-  readonly Priority?: number;
-  readonly Action?: Action;
-  readonly BlockResponse?: BlockResponse;
-  readonly BlockOverrideDomain?: string;
-  readonly BlockOverrideDnsType?: BlockOverrideDnsType;
-  readonly BlockOverrideTtl?: number;
-  readonly CreatorRequestId?: string;
-  readonly CreationTime?: string;
-  readonly ModificationTime?: string;
-  readonly FirewallDomainRedirectionAction?: FirewallDomainRedirectionAction;
-  readonly Qtype?: string;
-  readonly DnsThreatProtection?: DnsThreatProtection;
-  readonly ConfidenceThreshold?: ConfidenceThreshold;
-  readonly FirewallRuleType?: FirewallRuleType;
-  readonly Status?: string;
-  readonly StatusMessage?: string;
-};
-
-export const FirewallRule = Schema.Struct({
-  FirewallRuleGroupId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
-  ),
-  FirewallDomainListId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
-  ),
-  FirewallThreatProtectionId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
-  ),
-  Name: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^(?!^[0-9]+$)([a-zA-Z0-9\\-_' ']+)$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^(?!^[0-9]+$)([a-zA-Z0-9\\-_' ']+)$",
-        }),
-      ),
-  ),
-  Priority: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-    ),
-  ),
-  Action: Schema.optionalKey(Action),
-  BlockResponse: Schema.optionalKey(BlockResponse),
-  BlockOverrideDomain: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(255).annotate({
-        expected: "a string with at most 255 code points",
-      }),
-    ),
-  ),
-  BlockOverrideDnsType: Schema.optionalKey(BlockOverrideDnsType),
-  BlockOverrideTtl: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-    ),
-  ),
-  CreatorRequestId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(255).annotate({
-        expected: "a string with at most 255 code points",
-      }),
-    ),
-  ),
-  CreationTime: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(40).annotate({
-        expected: "a string with at most 40 code points",
-      }),
-    ),
-  ),
-  ModificationTime: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(40).annotate({
-        expected: "a string with at most 40 code points",
-      }),
-    ),
-  ),
-  FirewallDomainRedirectionAction: Schema.optionalKey(
-    FirewallDomainRedirectionAction,
-  ),
-  Qtype: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(16).annotate({
-        expected: "a string with at most 16 code points",
-      }),
-    ),
-  ),
-  DnsThreatProtection: Schema.optionalKey(DnsThreatProtection),
-  ConfidenceThreshold: Schema.optionalKey(ConfidenceThreshold),
-  FirewallRuleType: Schema.optionalKey(FirewallRuleType),
-  Status: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(32).annotate({
-        expected: "a string with at most 32 code points",
-      }),
-    ),
-  ),
-  StatusMessage: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(1024).annotate({
-        expected: "a string with at most 1024 code points",
-      }),
-    ),
-  ),
-}).annotate({ identifier: "FirewallRule" });
-
-export type BatchCreateFirewallRuleError = {
-  readonly FirewallRule?: CreateFirewallRuleEntry;
-  readonly Code?: string;
-  readonly Message?: string;
-};
-
-export const BatchCreateFirewallRuleError = Schema.Struct({
-  FirewallRule: Schema.optionalKey(CreateFirewallRuleEntry),
-  Code: Schema.optionalKey(Schema.String),
-  Message: Schema.optionalKey(Schema.String),
-}).annotate({ identifier: "BatchCreateFirewallRuleError" });
-
-export type DeleteFirewallRuleEntry = {
-  readonly FirewallRuleGroupId: string;
-  readonly FirewallDomainListId?: string;
-  readonly FirewallThreatProtectionId?: string;
-  readonly Qtype?: string;
-};
-
-export const DeleteFirewallRuleEntry = Schema.Struct({
-  FirewallRuleGroupId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(64).annotate({
-      expected: "a string with at most 64 code points",
-    }),
-  ),
-  FirewallDomainListId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
+const schemaPattern = /* @__PURE__ */ initializeSchema(() =>
+  Schema.isPattern(
+    new globalThis.RegExp("^(?!^[0-9]+$)([a-zA-Z0-9\\-_' ']+)$", "u"),
   ),
-  FirewallThreatProtectionId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
-  ),
-  Qtype: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(16).annotate({
-        expected: "a string with at most 16 code points",
-      }),
-    ),
-  ),
-}).annotate({ identifier: "DeleteFirewallRuleEntry" });
-
-export type BatchDeleteFirewallRuleError = {
-  readonly FirewallRule?: DeleteFirewallRuleEntry;
-  readonly Code?: string;
-  readonly Message?: string;
-};
-
-export const BatchDeleteFirewallRuleError = Schema.Struct({
-  FirewallRule: Schema.optionalKey(DeleteFirewallRuleEntry),
-  Code: Schema.optionalKey(Schema.String),
-  Message: Schema.optionalKey(Schema.String),
-}).annotate({ identifier: "BatchDeleteFirewallRuleError" });
-
-export type UpdateFirewallRuleEntry = {
-  readonly FirewallRuleGroupId: string;
-  readonly FirewallDomainListId?: string;
-  readonly FirewallThreatProtectionId?: string;
-  readonly Priority?: number;
-  readonly Action?: Action;
-  readonly BlockResponse?: BlockResponse;
-  readonly BlockOverrideDomain?: string;
-  readonly BlockOverrideDnsType?: BlockOverrideDnsType;
-  readonly BlockOverrideTtl?: number;
-  readonly Name?: string;
-  readonly FirewallDomainRedirectionAction?: FirewallDomainRedirectionAction;
-  readonly Qtype?: string;
-  readonly DnsThreatProtection?: DnsThreatProtection;
-  readonly ConfidenceThreshold?: ConfidenceThreshold;
-  readonly FirewallRuleType?: FirewallRuleType;
-};
-
-export const UpdateFirewallRuleEntry = Schema.Struct({
-  FirewallRuleGroupId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(64).annotate({
-      expected: "a string with at most 64 code points",
-    }),
-  ),
-  FirewallDomainListId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
-  ),
-  FirewallThreatProtectionId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
-  ),
-  Priority: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-    ),
-  ),
-  Action: Schema.optionalKey(Action),
-  BlockResponse: Schema.optionalKey(BlockResponse),
-  BlockOverrideDomain: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(255).annotate({
-        expected: "a string with at most 255 code points",
-      }),
-    ),
-  ),
-  BlockOverrideDnsType: Schema.optionalKey(BlockOverrideDnsType),
-  BlockOverrideTtl: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(0).annotate({
-          expected: "a value greater than or equal to 0",
-        }),
-      )
-      .check(
-        Schema.isLessThanOrEqualTo(604800).annotate({
-          expected: "a value less than or equal to 604800",
-        }),
-      ),
-  ),
-  Name: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^(?!^[0-9]+$)([a-zA-Z0-9\\-_' ']+)$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^(?!^[0-9]+$)([a-zA-Z0-9\\-_' ']+)$",
-        }),
-      ),
-  ),
-  FirewallDomainRedirectionAction: Schema.optionalKey(
-    FirewallDomainRedirectionAction,
-  ),
-  Qtype: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(16).annotate({
-        expected: "a string with at most 16 code points",
-      }),
-    ),
-  ),
-  DnsThreatProtection: Schema.optionalKey(DnsThreatProtection),
-  ConfidenceThreshold: Schema.optionalKey(ConfidenceThreshold),
-  FirewallRuleType: Schema.optionalKey(FirewallRuleType),
-}).annotate({ identifier: "UpdateFirewallRuleEntry" });
-
-export type BatchUpdateFirewallRuleError = {
-  readonly FirewallRule?: UpdateFirewallRuleEntry;
-  readonly Code?: string;
-  readonly Message?: string;
-};
-
-export const BatchUpdateFirewallRuleError = Schema.Struct({
-  FirewallRule: Schema.optionalKey(UpdateFirewallRuleEntry),
-  Code: Schema.optionalKey(Schema.String),
-  Message: Schema.optionalKey(Schema.String),
-}).annotate({ identifier: "BatchUpdateFirewallRuleError" });
-
-export type FirewallDomainListStatus =
-  | "COMPLETE"
-  | "COMPLETE_IMPORT_FAILED"
-  | "IMPORTING"
-  | "DELETING"
-  | "UPDATING";
-
-export const FirewallDomainListStatus = Schema.Literals([
-  "COMPLETE",
-  "COMPLETE_IMPORT_FAILED",
-  "IMPORTING",
-  "DELETING",
-  "UPDATING",
-]).annotate({ identifier: "FirewallDomainListStatus" });
-
-export type DomainListType = "THREAT" | "CONTENT";
-
-export const DomainListType = Schema.Literals(["THREAT", "CONTENT"]).annotate({
-  identifier: "DomainListType",
-});
-
-export type FirewallDomainList = {
-  readonly Id?: string;
-  readonly Arn?: string;
-  readonly Name?: string;
-  readonly DomainCount?: number;
-  readonly Status?: FirewallDomainListStatus;
-  readonly StatusMessage?: string;
-  readonly ManagedOwnerName?: string;
-  readonly CreatorRequestId?: string;
-  readonly CreationTime?: string;
-  readonly ModificationTime?: string;
-  readonly Category?: string;
-  readonly ManagedListType?: DomainListType;
-};
-
-export const FirewallDomainList = Schema.Struct({
-  Id: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
-  ),
-  Arn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(255).annotate({
-        expected: "a string with at most 255 code points",
-      }),
-    ),
-  ),
-  Name: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^(?!^[0-9]+$)([a-zA-Z0-9\\-_' ']+)$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^(?!^[0-9]+$)([a-zA-Z0-9\\-_' ']+)$",
-        }),
-      ),
-  ),
-  DomainCount: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-    ),
-  ),
-  Status: Schema.optionalKey(FirewallDomainListStatus),
-  StatusMessage: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(255).annotate({
-        expected: "a string with at most 255 code points",
-      }),
-    ),
-  ),
-  ManagedOwnerName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(512).annotate({
-        expected: "a string with at most 512 code points",
-      }),
-    ),
-  ),
-  CreatorRequestId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(255).annotate({
-        expected: "a string with at most 255 code points",
-      }),
-    ),
-  ),
-  CreationTime: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(40).annotate({
-        expected: "a string with at most 40 code points",
-      }),
-    ),
-  ),
-  ModificationTime: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(40).annotate({
-        expected: "a string with at most 40 code points",
-      }),
-    ),
-  ),
-  Category: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
-    ),
-  ),
-  ManagedListType: Schema.optionalKey(DomainListType),
-}).annotate({ identifier: "FirewallDomainList" });
-
-export type FirewallRuleGroupStatus = "COMPLETE" | "DELETING" | "UPDATING";
-
-export const FirewallRuleGroupStatus = Schema.Literals([
-  "COMPLETE",
-  "DELETING",
-  "UPDATING",
-]).annotate({ identifier: "FirewallRuleGroupStatus" });
-
-export type ShareStatus = "NOT_SHARED" | "SHARED_WITH_ME" | "SHARED_BY_ME";
-
-export const ShareStatus = Schema.Literals([
-  "NOT_SHARED",
-  "SHARED_WITH_ME",
-  "SHARED_BY_ME",
-]).annotate({ identifier: "ShareStatus" });
-
-export type FirewallRuleGroup = {
-  readonly Id?: string;
-  readonly Arn?: string;
-  readonly Name?: string;
-  readonly RuleCount?: number;
-  readonly Status?: FirewallRuleGroupStatus;
-  readonly StatusMessage?: string;
-  readonly OwnerId?: string;
-  readonly CreatorRequestId?: string;
-  readonly ShareStatus?: ShareStatus;
-  readonly CreationTime?: string;
-  readonly ModificationTime?: string;
-};
-
-export const FirewallRuleGroup = Schema.Struct({
-  Id: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
-  ),
-  Arn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(255).annotate({
-        expected: "a string with at most 255 code points",
-      }),
-    ),
-  ),
-  Name: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^(?!^[0-9]+$)([a-zA-Z0-9\\-_' ']+)$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^(?!^[0-9]+$)([a-zA-Z0-9\\-_' ']+)$",
-        }),
-      ),
-  ),
-  RuleCount: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-    ),
-  ),
-  Status: Schema.optionalKey(FirewallRuleGroupStatus),
-  StatusMessage: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(255).annotate({
-        expected: "a string with at most 255 code points",
-      }),
-    ),
-  ),
-  OwnerId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(12).annotate({
-        expected: "a string with at least 12 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(32).annotate({
-        expected: "a string with at most 32 code points",
-      }),
-    ),
-  ),
-  CreatorRequestId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(255).annotate({
-        expected: "a string with at most 255 code points",
-      }),
-    ),
-  ),
-  ShareStatus: Schema.optionalKey(ShareStatus),
-  CreationTime: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(40).annotate({
-        expected: "a string with at most 40 code points",
-      }),
-    ),
-  ),
-  ModificationTime: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(40).annotate({
-        expected: "a string with at most 40 code points",
-      }),
-    ),
-  ),
-}).annotate({ identifier: "FirewallRuleGroup" });
-
-export type OutpostResolverStatus =
-  | "CREATING"
-  | "OPERATIONAL"
-  | "UPDATING"
-  | "DELETING"
-  | "ACTION_NEEDED"
-  | "FAILED_CREATION"
-  | "FAILED_DELETION";
-
-export const OutpostResolverStatus = Schema.Literals([
-  "CREATING",
-  "OPERATIONAL",
-  "UPDATING",
-  "DELETING",
-  "ACTION_NEEDED",
-  "FAILED_CREATION",
-  "FAILED_DELETION",
-]).annotate({ identifier: "OutpostResolverStatus" });
-
-export type OutpostResolver = {
-  readonly Arn?: string;
-  readonly CreationTime?: string;
-  readonly ModificationTime?: string;
-  readonly CreatorRequestId?: string;
-  readonly Id?: string;
-  readonly InstanceCount?: number;
-  readonly PreferredInstanceType?: string;
-  readonly Name?: string;
-  readonly Status?: OutpostResolverStatus;
-  readonly StatusMessage?: string;
-  readonly OutpostArn?: string;
-};
-
-export const OutpostResolver = Schema.Struct({
-  Arn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(255).annotate({
-        expected: "a string with at most 255 code points",
-      }),
-    ),
-  ),
-  CreationTime: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(40).annotate({
-        expected: "a string with at most 40 code points",
-      }),
-    ),
-  ),
-  ModificationTime: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(40).annotate({
-        expected: "a string with at most 40 code points",
-      }),
-    ),
-  ),
-  CreatorRequestId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(255).annotate({
-        expected: "a string with at most 255 code points",
-      }),
-    ),
-  ),
-  Id: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
-  ),
-  InstanceCount: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-    ),
-  ),
-  PreferredInstanceType: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(255).annotate({
-        expected: "a string with at most 255 code points",
-      }),
-    ),
-  ),
-  Name: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(255).annotate({
-        expected: "a string with at most 255 code points",
-      }),
-    ),
-  ),
-  Status: Schema.optionalKey(OutpostResolverStatus),
-  StatusMessage: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(4096).annotate({
-        expected: "a string with at most 4096 code points",
-      }),
-    ),
-  ),
-  OutpostArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(255).annotate({
-          expected: "a string with at most 255 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^arn:aws([a-z-]+)?:outposts:[a-z\\d-]+:\\d{12}:outpost\\/op-[a-f0-9]{17}$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^arn:aws([a-z-]+)?:outposts:[a-z\\d-]+:\\d{12}:outpost\\/op-[a-f0-9]{17}$",
-        }),
-      ),
-  ),
-}).annotate({ identifier: "OutpostResolver" });
-
-export type IpAddressRequest = {
-  readonly SubnetId: string;
-  readonly Ip?: string;
-  readonly Ipv6?: string;
-};
-
-export const IpAddressRequest = Schema.Struct({
-  SubnetId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(32).annotate({
-      expected: "a string with at most 32 code points",
-    }),
-  ),
-  Ip: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(7).annotate({
-        expected: "a string with at least 7 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(36).annotate({
-        expected: "a string with at most 36 code points",
-      }),
-    ),
-  ),
-  Ipv6: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(7).annotate({
-        expected: "a string with at least 7 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(39).annotate({
-        expected: "a string with at most 39 code points",
-      }),
-    ),
-  ),
-}).annotate({ identifier: "IpAddressRequest" });
-
-export type ResolverQueryLogConfigStatus =
-  | "CREATING"
-  | "CREATED"
-  | "DELETING"
-  | "FAILED";
-
-export const ResolverQueryLogConfigStatus = Schema.Literals([
-  "CREATING",
-  "CREATED",
-  "DELETING",
-  "FAILED",
-]).annotate({ identifier: "ResolverQueryLogConfigStatus" });
-
-export type ResolverQueryLogConfig = {
-  readonly Id?: string;
-  readonly OwnerId?: string;
-  readonly Status?: ResolverQueryLogConfigStatus;
-  readonly ShareStatus?: ShareStatus;
-  readonly AssociationCount?: number;
-  readonly Arn?: string;
-  readonly Name?: string;
-  readonly DestinationArn?: string;
-  readonly CreatorRequestId?: string;
-  readonly CreationTime?: string;
-};
-
-export const ResolverQueryLogConfig = Schema.Struct({
-  Id: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
-  ),
-  OwnerId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(12).annotate({
-        expected: "a string with at least 12 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(32).annotate({
-        expected: "a string with at most 32 code points",
-      }),
-    ),
-  ),
-  Status: Schema.optionalKey(ResolverQueryLogConfigStatus),
-  ShareStatus: Schema.optionalKey(ShareStatus),
-  AssociationCount: Schema.optionalKey(
-    Schema.Number.annotate({ default: 0, format: "int32" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-    ),
-  ),
-  Arn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(255).annotate({
-        expected: "a string with at most 255 code points",
-      }),
-    ),
-  ),
-  Name: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^(?!^[0-9]+$)([a-zA-Z0-9\\-_' ']+)$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^(?!^[0-9]+$)([a-zA-Z0-9\\-_' ']+)$",
-        }),
-      ),
-  ),
-  DestinationArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(600).annotate({
-        expected: "a string with at most 600 code points",
-      }),
-    ),
-  ),
-  CreatorRequestId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(255).annotate({
-        expected: "a string with at most 255 code points",
-      }),
-    ),
-  ),
-  CreationTime: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(40).annotate({
-        expected: "a string with at most 40 code points",
-      }),
-    ),
-  ),
-}).annotate({ identifier: "ResolverQueryLogConfig" });
-
-export type RuleTypeOption = "FORWARD" | "SYSTEM" | "RECURSIVE" | "DELEGATE";
-
-export const RuleTypeOption = Schema.Literals([
-  "FORWARD",
-  "SYSTEM",
-  "RECURSIVE",
-  "DELEGATE",
-]).annotate({ identifier: "RuleTypeOption" });
-
-export type TargetAddress = {
-  readonly Ip?: string;
-  readonly Port?: number;
-  readonly Ipv6?: string;
-  readonly Protocol?: Protocol;
-  readonly ServerNameIndication?: string;
-};
-
-export const TargetAddress = Schema.Struct({
-  Ip: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(7).annotate({
-        expected: "a string with at least 7 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(36).annotate({
-        expected: "a string with at most 36 code points",
-      }),
-    ),
-  ),
-  Port: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(0).annotate({
-          expected: "a value greater than or equal to 0",
-        }),
-      )
-      .check(
-        Schema.isLessThanOrEqualTo(65535).annotate({
-          expected: "a value less than or equal to 65535",
-        }),
-      ),
-  ),
-  Ipv6: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(7).annotate({
-        expected: "a string with at least 7 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(39).annotate({
-        expected: "a string with at most 39 code points",
-      }),
-    ),
-  ),
-  Protocol: Schema.optionalKey(Protocol),
-  ServerNameIndication: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(255).annotate({
-        expected: "a string with at most 255 code points",
-      }),
-    ),
-  ),
-}).annotate({ identifier: "TargetAddress" });
-
-export type ResolverRuleStatus =
-  | "COMPLETE"
-  | "DELETING"
-  | "UPDATING"
-  | "FAILED";
-
-export const ResolverRuleStatus = Schema.Literals([
-  "COMPLETE",
-  "DELETING",
-  "UPDATING",
-  "FAILED",
-]).annotate({ identifier: "ResolverRuleStatus" });
-
-export type ResolverRule = {
-  readonly Id?: string;
-  readonly CreatorRequestId?: string;
-  readonly Arn?: string;
-  readonly DomainName?: string;
-  readonly Status?: ResolverRuleStatus;
-  readonly StatusMessage?: string;
-  readonly RuleType?: RuleTypeOption;
-  readonly Name?: string;
-  readonly TargetIps?: globalThis.ReadonlyArray<TargetAddress>;
-  readonly ResolverEndpointId?: string;
-  readonly OwnerId?: string;
-  readonly ShareStatus?: ShareStatus;
-  readonly CreationTime?: string;
-  readonly ModificationTime?: string;
-  readonly DelegationRecord?: string;
-};
-
-export const ResolverRule = Schema.Struct({
-  Id: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
-  ),
-  CreatorRequestId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(255).annotate({
-        expected: "a string with at most 255 code points",
-      }),
-    ),
-  ),
-  Arn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(255).annotate({
-        expected: "a string with at most 255 code points",
-      }),
-    ),
-  ),
-  DomainName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
-    ),
-  ),
-  Status: Schema.optionalKey(ResolverRuleStatus),
-  StatusMessage: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(255).annotate({
-        expected: "a string with at most 255 code points",
-      }),
-    ),
-  ),
-  RuleType: Schema.optionalKey(RuleTypeOption),
-  Name: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^(?!^[0-9]+$)([a-zA-Z0-9\\-_' ']+)$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^(?!^[0-9]+$)([a-zA-Z0-9\\-_' ']+)$",
-        }),
-      ),
-  ),
-  TargetIps: Schema.optionalKey(
-    Schema.Array(TargetAddress).check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  ),
-  ResolverEndpointId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
-  ),
-  OwnerId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(12).annotate({
-        expected: "a string with at least 12 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(32).annotate({
-        expected: "a string with at most 32 code points",
-      }),
-    ),
-  ),
-  ShareStatus: Schema.optionalKey(ShareStatus),
-  CreationTime: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(40).annotate({
-        expected: "a string with at most 40 code points",
-      }),
-    ),
-  ),
-  ModificationTime: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(40).annotate({
-        expected: "a string with at most 40 code points",
-      }),
-    ),
-  ),
-  DelegationRecord: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
-    ),
-  ),
-}).annotate({ identifier: "ResolverRule" });
-
-export type FirewallFailOpenStatus =
-  | "ENABLED"
-  | "DISABLED"
-  | "USE_LOCAL_RESOURCE_SETTING";
-
-export const FirewallFailOpenStatus = Schema.Literals([
-  "ENABLED",
-  "DISABLED",
-  "USE_LOCAL_RESOURCE_SETTING",
-]).annotate({ identifier: "FirewallFailOpenStatus" });
-
-export type FirewallConfig = {
-  readonly Id?: string;
-  readonly ResourceId?: string;
-  readonly OwnerId?: string;
-  readonly FirewallFailOpen?: FirewallFailOpenStatus;
-};
-
-export const FirewallConfig = Schema.Struct({
-  Id: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
-  ),
-  ResourceId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
-  ),
-  OwnerId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(12).annotate({
-        expected: "a string with at least 12 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(32).annotate({
-        expected: "a string with at most 32 code points",
-      }),
-    ),
-  ),
-  FirewallFailOpen: Schema.optionalKey(FirewallFailOpenStatus),
-}).annotate({ identifier: "FirewallConfig" });
-
-export type ResolverAutodefinedReverseStatus =
-  | "ENABLING"
-  | "ENABLED"
-  | "DISABLING"
-  | "DISABLED"
-  | "UPDATING_TO_USE_LOCAL_RESOURCE_SETTING"
-  | "USE_LOCAL_RESOURCE_SETTING";
-
-export const ResolverAutodefinedReverseStatus = Schema.Literals([
-  "ENABLING",
-  "ENABLED",
-  "DISABLING",
-  "DISABLED",
-  "UPDATING_TO_USE_LOCAL_RESOURCE_SETTING",
-  "USE_LOCAL_RESOURCE_SETTING",
-]).annotate({ identifier: "ResolverAutodefinedReverseStatus" });
-
-export type ResolverConfig = {
-  readonly Id?: string;
-  readonly ResourceId?: string;
-  readonly OwnerId?: string;
-  readonly AutodefinedReverse?: ResolverAutodefinedReverseStatus;
-};
-
-export const ResolverConfig = Schema.Struct({
-  Id: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
-  ),
-  ResourceId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
-  ),
-  OwnerId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(12).annotate({
-        expected: "a string with at least 12 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(32).annotate({
-        expected: "a string with at most 32 code points",
-      }),
-    ),
-  ),
-  AutodefinedReverse: Schema.optionalKey(ResolverAutodefinedReverseStatus),
-}).annotate({ identifier: "ResolverConfig" });
-
-export type ResolverDNSSECValidationStatus =
-  | "ENABLING"
-  | "ENABLED"
-  | "DISABLING"
-  | "DISABLED"
-  | "UPDATING_TO_USE_LOCAL_RESOURCE_SETTING"
-  | "USE_LOCAL_RESOURCE_SETTING";
-
-export const ResolverDNSSECValidationStatus = Schema.Literals([
-  "ENABLING",
-  "ENABLED",
-  "DISABLING",
-  "DISABLED",
-  "UPDATING_TO_USE_LOCAL_RESOURCE_SETTING",
-  "USE_LOCAL_RESOURCE_SETTING",
-]).annotate({ identifier: "ResolverDNSSECValidationStatus" });
-
-export type ResolverDnssecConfig = {
-  readonly Id?: string;
-  readonly OwnerId?: string;
-  readonly ResourceId?: string;
-  readonly ValidationStatus?: ResolverDNSSECValidationStatus;
-};
-
-export const ResolverDnssecConfig = Schema.Struct({
-  Id: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
-  ),
-  OwnerId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(12).annotate({
-        expected: "a string with at least 12 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(32).annotate({
-        expected: "a string with at most 32 code points",
-      }),
-    ),
-  ),
-  ResourceId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
-  ),
-  ValidationStatus: Schema.optionalKey(ResolverDNSSECValidationStatus),
-}).annotate({ identifier: "ResolverDnssecConfig" });
-
-export type FirewallDomainImportOperation = "REPLACE";
-
-export const FirewallDomainImportOperation = Schema.Literal("REPLACE").annotate(
-  { identifier: "FirewallDomainImportOperation" },
 );
 
-export type FirewallDomainListMetadata = {
-  readonly Id?: string;
-  readonly Arn?: string;
-  readonly Name?: string;
-  readonly CreatorRequestId?: string;
-  readonly ManagedOwnerName?: string;
-  readonly ManagedListType?: DomainListType;
-  readonly Category?: string;
-};
-
-export const FirewallDomainListMetadata = Schema.Struct({
-  Id: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
+const schemaPattern_2 = /* @__PURE__ */ initializeSchema(() =>
+  Schema.isPattern(
+    new globalThis.RegExp(
+      "^arn:aws([a-z-]+)?:outposts:[a-z\\d-]+:\\d{12}:outpost\\/op-[a-f0-9]{17}$",
+      "u",
     ),
   ),
-  Arn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(255).annotate({
-        expected: "a string with at most 255 code points",
-      }),
-    ),
-  ),
-  Name: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^(?!^[0-9]+$)([a-zA-Z0-9\\-_' ']+)$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^(?!^[0-9]+$)([a-zA-Z0-9\\-_' ']+)$",
-        }),
-      ),
-  ),
-  CreatorRequestId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(255).annotate({
-        expected: "a string with at most 255 code points",
-      }),
-    ),
-  ),
-  ManagedOwnerName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(512).annotate({
-        expected: "a string with at most 512 code points",
-      }),
-    ),
-  ),
-  ManagedListType: Schema.optionalKey(DomainListType),
-  Category: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
-    ),
-  ),
-}).annotate({ identifier: "FirewallDomainListMetadata" });
+);
 
-export type FirewallRuleGroupMetadata = {
-  readonly Id?: string;
-  readonly Arn?: string;
-  readonly Name?: string;
-  readonly OwnerId?: string;
-  readonly CreatorRequestId?: string;
-  readonly ShareStatus?: ShareStatus;
-};
+export const AccessDeniedException = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    Message: Schema.optionalKey(Schema.String),
+  }),
+);
 
-export const FirewallRuleGroupMetadata = Schema.Struct({
-  Id: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
-  ),
-  Arn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(255).annotate({
-        expected: "a string with at most 255 code points",
-      }),
-    ),
-  ),
-  Name: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^(?!^[0-9]+$)([a-zA-Z0-9\\-_' ']+)$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^(?!^[0-9]+$)([a-zA-Z0-9\\-_' ']+)$",
-        }),
-      ),
-  ),
-  OwnerId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(12).annotate({
-        expected: "a string with at least 12 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(32).annotate({
-        expected: "a string with at most 32 code points",
-      }),
-    ),
-  ),
-  CreatorRequestId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(255).annotate({
-        expected: "a string with at most 255 code points",
-      }),
-    ),
-  ),
-  ShareStatus: Schema.optionalKey(ShareStatus),
-}).annotate({ identifier: "FirewallRuleGroupMetadata" });
+export type AccessDeniedException = typeof AccessDeniedException.Type;
 
-export type SubscriptionInfo = {
-  readonly VendorName?: string;
-  readonly ProductId?: string;
-};
+export const ConflictException = AccessDeniedException;
 
-export const SubscriptionInfo = Schema.Struct({
-  VendorName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
-    ),
-  ),
-  ProductId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
-    ),
-  ),
-}).annotate({ identifier: "SubscriptionInfo" });
+export type ConflictException = typeof ConflictException.Type;
 
-export type FirewallRuleTypeDefinition = {
-  readonly RuleType?: string;
-  readonly Value?: string;
-  readonly DisplayName?: string;
-  readonly Description?: string;
-  readonly SubscriptionInfo?: SubscriptionInfo;
-};
+export const InternalServiceErrorException = AccessDeniedException;
 
-export const FirewallRuleTypeDefinition = Schema.Struct({
-  RuleType: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(128).annotate({
-        expected: "a string with at most 128 code points",
-      }),
-    ),
-  ),
-  Value: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(128).annotate({
-        expected: "a string with at most 128 code points",
-      }),
-    ),
-  ),
-  DisplayName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
-    ),
-  ),
-  Description: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(1024).annotate({
-        expected: "a string with at most 1024 code points",
-      }),
-    ),
-  ),
-  SubscriptionInfo: Schema.optionalKey(SubscriptionInfo),
-}).annotate({ identifier: "FirewallRuleTypeDefinition" });
+export type InternalServiceErrorException =
+  typeof InternalServiceErrorException.Type;
 
-export type Filter = {
-  readonly Name?: string;
-  readonly Values?: globalThis.ReadonlyArray<string>;
-};
+export const LimitExceededException = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    Message: Schema.optionalKey(Schema.String),
+    ResourceType: Schema.optionalKey(Schema.String),
+  }),
+);
 
-export const Filter = Schema.Struct({
-  Name: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
-  ),
-  Values: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(600).annotate({
-          expected: "a string with at most 600 code points",
-        }),
-      ),
-    ),
-  ),
-}).annotate({ identifier: "Filter" });
+export type LimitExceededException = typeof LimitExceededException.Type;
 
-export type IpAddressStatus =
-  | "CREATING"
-  | "FAILED_CREATION"
-  | "FAILED_CREATION_INSUFFICIENT_EC2_CAPACITY_IN_OUTPOST"
-  | "ATTACHING"
-  | "ATTACHED"
-  | "REMAP_DETACHING"
-  | "REMAP_ATTACHING"
-  | "DETACHING"
-  | "FAILED_RESOURCE_GONE"
-  | "DELETING"
-  | "DELETE_FAILED_FAS_EXPIRED"
-  | "UPDATING"
-  | "UPDATE_FAILED"
-  | "ISOLATED";
+export const ResourceNotFoundException = LimitExceededException;
 
-export const IpAddressStatus = Schema.Literals([
-  "CREATING",
-  "FAILED_CREATION",
-  "FAILED_CREATION_INSUFFICIENT_EC2_CAPACITY_IN_OUTPOST",
-  "ATTACHING",
-  "ATTACHED",
-  "REMAP_DETACHING",
-  "REMAP_ATTACHING",
-  "DETACHING",
-  "FAILED_RESOURCE_GONE",
-  "DELETING",
-  "DELETE_FAILED_FAS_EXPIRED",
-  "UPDATING",
-  "UPDATE_FAILED",
-  "ISOLATED",
-]).annotate({ identifier: "IpAddressStatus" });
+export type ResourceNotFoundException = typeof ResourceNotFoundException.Type;
 
-export type IpAddressResponse = {
-  readonly IpId?: string;
-  readonly SubnetId?: string;
-  readonly Ip?: string;
-  readonly Ipv6?: string;
-  readonly Status?: IpAddressStatus;
-  readonly StatusMessage?: string;
-  readonly CreationTime?: string;
-  readonly ModificationTime?: string;
-};
+export const ThrottlingException = AccessDeniedException;
 
-export const IpAddressResponse = Schema.Struct({
-  IpId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
-  ),
-  SubnetId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(32).annotate({
-        expected: "a string with at most 32 code points",
-      }),
-    ),
-  ),
-  Ip: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(7).annotate({
-        expected: "a string with at least 7 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(36).annotate({
-        expected: "a string with at most 36 code points",
-      }),
-    ),
-  ),
-  Ipv6: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(7).annotate({
-        expected: "a string with at least 7 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(39).annotate({
-        expected: "a string with at most 39 code points",
-      }),
-    ),
-  ),
-  Status: Schema.optionalKey(IpAddressStatus),
-  StatusMessage: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(255).annotate({
-        expected: "a string with at most 255 code points",
-      }),
-    ),
-  ),
-  CreationTime: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(40).annotate({
-        expected: "a string with at most 40 code points",
-      }),
-    ),
-  ),
-  ModificationTime: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(40).annotate({
-        expected: "a string with at most 40 code points",
-      }),
-    ),
-  ),
-}).annotate({ identifier: "IpAddressResponse" });
+export type ThrottlingException = typeof ThrottlingException.Type;
 
-export type SortOrder = "ASCENDING" | "DESCENDING";
+export const ValidationException = AccessDeniedException;
 
-export const SortOrder = Schema.Literals(["ASCENDING", "DESCENDING"]).annotate({
-  identifier: "SortOrder",
-});
+export type ValidationException = typeof ValidationException.Type;
 
-export type FirewallDomainUpdateOperation = "ADD" | "REMOVE" | "REPLACE";
+export const InvalidParameterException = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    Message: Schema.String,
+    FieldName: Schema.optionalKey(Schema.String),
+  }),
+);
 
-export const FirewallDomainUpdateOperation = Schema.Literals([
-  "ADD",
-  "REMOVE",
-  "REPLACE",
-]).annotate({ identifier: "FirewallDomainUpdateOperation" });
+export type InvalidParameterException = typeof InvalidParameterException.Type;
 
-export type AutodefinedReverseFlag =
-  | "ENABLE"
-  | "DISABLE"
-  | "USE_LOCAL_RESOURCE_SETTING";
+export const InvalidRequestException = AccessDeniedException;
 
-export const AutodefinedReverseFlag = Schema.Literals([
-  "ENABLE",
-  "DISABLE",
-  "USE_LOCAL_RESOURCE_SETTING",
-]).annotate({ identifier: "AutodefinedReverseFlag" });
+export type InvalidRequestException = typeof InvalidRequestException.Type;
 
-export type Validation = "ENABLE" | "DISABLE" | "USE_LOCAL_RESOURCE_SETTING";
+export const ResourceExistsException = LimitExceededException;
 
-export const Validation = Schema.Literals([
-  "ENABLE",
-  "DISABLE",
-  "USE_LOCAL_RESOURCE_SETTING",
-]).annotate({ identifier: "Validation" });
+export type ResourceExistsException = typeof ResourceExistsException.Type;
 
-export type UpdateIpAddress = { readonly IpId: string; readonly Ipv6: string };
+export const ResourceUnavailableException = LimitExceededException;
 
-export const UpdateIpAddress = Schema.Struct({
-  IpId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(64).annotate({
-      expected: "a string with at most 64 code points",
-    }),
-  ),
-  Ipv6: Schema.String.check(
-    Schema.isMinCodePoints(7).annotate({
-      expected: "a string with at least 7 code points",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(39).annotate({
-      expected: "a string with at most 39 code points",
-    }),
-  ),
-}).annotate({ identifier: "UpdateIpAddress" });
+export type ResourceUnavailableException =
+  typeof ResourceUnavailableException.Type;
 
-export type ResolverRuleConfig = {
-  readonly Name?: string;
-  readonly TargetIps?: globalThis.ReadonlyArray<TargetAddress>;
-  readonly ResolverEndpointId?: string;
-};
+export const ServiceQuotaExceededException = AccessDeniedException;
 
-export const ResolverRuleConfig = Schema.Struct({
-  Name: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^(?!^[0-9]+$)([a-zA-Z0-9\\-_' ']+)$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^(?!^[0-9]+$)([a-zA-Z0-9\\-_' ']+)$",
-        }),
-      ),
-  ),
-  TargetIps: Schema.optionalKey(
-    Schema.Array(TargetAddress).check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  ),
-  ResolverEndpointId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
-  ),
-}).annotate({ identifier: "ResolverRuleConfig" });
+export type ServiceQuotaExceededException =
+  typeof ServiceQuotaExceededException.Type;
 
-export type AssociateFirewallRuleGroupRequest = {
-  readonly CreatorRequestId: string;
-  readonly FirewallRuleGroupId: string;
-  readonly VpcId: string;
-  readonly Priority: number;
-  readonly Name: string;
-  readonly MutationProtection?: MutationProtectionStatus;
-  readonly Tags?: globalThis.ReadonlyArray<Tag>;
-};
+export const ResourceInUseException = LimitExceededException;
 
-export const AssociateFirewallRuleGroupRequest = Schema.Struct({
-  CreatorRequestId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(255).annotate({
-      expected: "a string with at most 255 code points",
-    }),
-  ),
-  FirewallRuleGroupId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(64).annotate({
-      expected: "a string with at most 64 code points",
-    }),
-  ),
-  VpcId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(64).annotate({
-      expected: "a string with at most 64 code points",
-    }),
-  ),
-  Priority: Schema.Number.annotate({ format: "int32" }).check(
-    Schema.isInt().annotate({ expected: "an integer" }),
-  ),
-  Name: Schema.String.check(
-    Schema.isMinCodePoints(0).annotate({
-      expected: "a string with at least 0 code points",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^(?!^[0-9]+$)([a-zA-Z0-9\\-_' ']+)$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^(?!^[0-9]+$)([a-zA-Z0-9\\-_' ']+)$",
-      }),
-    ),
-  MutationProtection: Schema.optionalKey(MutationProtectionStatus),
-  Tags: Schema.optionalKey(
-    Schema.Array(Tag)
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(200).annotate({
-          expected: "a value with a length of at most 200",
-        }),
-      ),
-  ),
-});
+export type ResourceInUseException = typeof ResourceInUseException.Type;
 
-export type AssociateFirewallRuleGroupResponse = {
-  readonly FirewallRuleGroupAssociation?: FirewallRuleGroupAssociation;
-};
+export const UnknownResourceException = AccessDeniedException;
 
-export const AssociateFirewallRuleGroupResponse = Schema.Struct({
-  FirewallRuleGroupAssociation: Schema.optionalKey(
-    FirewallRuleGroupAssociation,
-  ),
-});
+export type UnknownResourceException = typeof UnknownResourceException.Type;
 
-export type AccessDeniedException = { readonly Message?: string };
-
-export const AccessDeniedException = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
-
-export type ConflictException = { readonly Message?: string };
-
-export const ConflictException = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
-
-export type InternalServiceErrorException = { readonly Message?: string };
-
-export const InternalServiceErrorException = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
-
-export type LimitExceededException = {
-  readonly Message?: string;
-  readonly ResourceType?: string;
-};
-
-export const LimitExceededException = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-  ResourceType: Schema.optionalKey(Schema.String),
-});
-
-export type ResourceNotFoundException = {
-  readonly Message?: string;
-  readonly ResourceType?: string;
-};
-
-export const ResourceNotFoundException = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-  ResourceType: Schema.optionalKey(Schema.String),
-});
-
-export type ThrottlingException = { readonly Message?: string };
-
-export const ThrottlingException = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
-
-export type ValidationException = { readonly Message?: string };
-
-export const ValidationException = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
-
-export type AssociateResolverEndpointIpAddressRequest = {
-  readonly ResolverEndpointId: string;
-  readonly IpAddress: IpAddressUpdate;
-};
-
-export const AssociateResolverEndpointIpAddressRequest = Schema.Struct({
-  ResolverEndpointId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(64).annotate({
-      expected: "a string with at most 64 code points",
-    }),
-  ),
-  IpAddress: IpAddressUpdate,
-});
-
-export type AssociateResolverEndpointIpAddressResponse = {
-  readonly ResolverEndpoint?: ResolverEndpoint;
-};
-
-export const AssociateResolverEndpointIpAddressResponse = Schema.Struct({
-  ResolverEndpoint: Schema.optionalKey(ResolverEndpoint),
-});
-
-export type InvalidParameterException = {
-  readonly Message: string;
-  readonly FieldName?: string;
-};
-
-export const InvalidParameterException = Schema.Struct({
-  Message: Schema.String,
-  FieldName: Schema.optionalKey(Schema.String),
-});
-
-export type InvalidRequestException = { readonly Message?: string };
-
-export const InvalidRequestException = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
-
-export type ResourceExistsException = {
-  readonly Message?: string;
-  readonly ResourceType?: string;
-};
-
-export const ResourceExistsException = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-  ResourceType: Schema.optionalKey(Schema.String),
-});
-
-export type AssociateResolverQueryLogConfigRequest = {
-  readonly ResolverQueryLogConfigId: string;
-  readonly ResourceId: string;
-};
-
-export const AssociateResolverQueryLogConfigRequest = Schema.Struct({
-  ResolverQueryLogConfigId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(64).annotate({
-      expected: "a string with at most 64 code points",
-    }),
-  ),
-  ResourceId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(64).annotate({
-      expected: "a string with at most 64 code points",
-    }),
-  ),
-});
-
-export type AssociateResolverQueryLogConfigResponse = {
-  readonly ResolverQueryLogConfigAssociation?: ResolverQueryLogConfigAssociation;
-};
-
-export const AssociateResolverQueryLogConfigResponse = Schema.Struct({
-  ResolverQueryLogConfigAssociation: Schema.optionalKey(
-    ResolverQueryLogConfigAssociation,
-  ),
-});
-
-export type AssociateResolverRuleRequest = {
-  readonly ResolverRuleId: string;
-  readonly Name?: string;
-  readonly VPCId: string;
-};
-
-export const AssociateResolverRuleRequest = Schema.Struct({
-  ResolverRuleId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(64).annotate({
-      expected: "a string with at most 64 code points",
-    }),
-  ),
-  Name: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^(?!^[0-9]+$)([a-zA-Z0-9\\-_' ']+)$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^(?!^[0-9]+$)([a-zA-Z0-9\\-_' ']+)$",
-        }),
-      ),
-  ),
-  VPCId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(64).annotate({
-      expected: "a string with at most 64 code points",
-    }),
-  ),
-});
-
-export type AssociateResolverRuleResponse = {
-  readonly ResolverRuleAssociation?: ResolverRuleAssociation;
-};
-
-export const AssociateResolverRuleResponse = Schema.Struct({
-  ResolverRuleAssociation: Schema.optionalKey(ResolverRuleAssociation),
-});
-
-export type ResourceUnavailableException = {
-  readonly Message?: string;
-  readonly ResourceType?: string;
-};
-
-export const ResourceUnavailableException = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-  ResourceType: Schema.optionalKey(Schema.String),
-});
-
-export type BatchCreateFirewallRuleRequest = {
-  readonly CreateFirewallRuleEntries: globalThis.ReadonlyArray<CreateFirewallRuleEntry>;
-};
-
-export const BatchCreateFirewallRuleRequest = Schema.Struct({
-  CreateFirewallRuleEntries: Schema.Array(CreateFirewallRuleEntry),
-});
-
-export type BatchCreateFirewallRuleResponse = {
-  readonly CreatedFirewallRules?: globalThis.ReadonlyArray<FirewallRule>;
-  readonly CreateErrors?: globalThis.ReadonlyArray<BatchCreateFirewallRuleError>;
-};
-
-export const BatchCreateFirewallRuleResponse = Schema.Struct({
-  CreatedFirewallRules: Schema.optionalKey(Schema.Array(FirewallRule)),
-  CreateErrors: Schema.optionalKey(Schema.Array(BatchCreateFirewallRuleError)),
-});
-
-export type BatchDeleteFirewallRuleRequest = {
-  readonly DeleteFirewallRuleEntries: globalThis.ReadonlyArray<DeleteFirewallRuleEntry>;
-};
-
-export const BatchDeleteFirewallRuleRequest = Schema.Struct({
-  DeleteFirewallRuleEntries: Schema.Array(DeleteFirewallRuleEntry),
-});
-
-export type BatchDeleteFirewallRuleResponse = {
-  readonly DeletedFirewallRules?: globalThis.ReadonlyArray<FirewallRule>;
-  readonly DeleteErrors?: globalThis.ReadonlyArray<BatchDeleteFirewallRuleError>;
-};
-
-export const BatchDeleteFirewallRuleResponse = Schema.Struct({
-  DeletedFirewallRules: Schema.optionalKey(Schema.Array(FirewallRule)),
-  DeleteErrors: Schema.optionalKey(Schema.Array(BatchDeleteFirewallRuleError)),
-});
-
-export type BatchUpdateFirewallRuleRequest = {
-  readonly UpdateFirewallRuleEntries: globalThis.ReadonlyArray<UpdateFirewallRuleEntry>;
-};
-
-export const BatchUpdateFirewallRuleRequest = Schema.Struct({
-  UpdateFirewallRuleEntries: Schema.Array(UpdateFirewallRuleEntry),
-});
-
-export type BatchUpdateFirewallRuleResponse = {
-  readonly UpdatedFirewallRules?: globalThis.ReadonlyArray<FirewallRule>;
-  readonly UpdateErrors?: globalThis.ReadonlyArray<BatchUpdateFirewallRuleError>;
-};
-
-export const BatchUpdateFirewallRuleResponse = Schema.Struct({
-  UpdatedFirewallRules: Schema.optionalKey(Schema.Array(FirewallRule)),
-  UpdateErrors: Schema.optionalKey(Schema.Array(BatchUpdateFirewallRuleError)),
-});
-
-export type CreateFirewallDomainListRequest = {
-  readonly CreatorRequestId: string;
-  readonly Name: string;
-  readonly Tags?: globalThis.ReadonlyArray<Tag>;
-};
-
-export const CreateFirewallDomainListRequest = Schema.Struct({
-  CreatorRequestId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(255).annotate({
-      expected: "a string with at most 255 code points",
-    }),
-  ),
-  Name: Schema.String.check(
-    Schema.isMinCodePoints(0).annotate({
-      expected: "a string with at least 0 code points",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^(?!^[0-9]+$)([a-zA-Z0-9\\-_' ']+)$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^(?!^[0-9]+$)([a-zA-Z0-9\\-_' ']+)$",
-      }),
-    ),
-  Tags: Schema.optionalKey(
-    Schema.Array(Tag)
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(200).annotate({
-          expected: "a value with a length of at most 200",
-        }),
-      ),
-  ),
-});
-
-export type CreateFirewallDomainListResponse = {
-  readonly FirewallDomainList?: FirewallDomainList;
-};
-
-export const CreateFirewallDomainListResponse = Schema.Struct({
-  FirewallDomainList: Schema.optionalKey(FirewallDomainList),
-});
-
-export type CreateFirewallRuleRequest = {
-  readonly CreatorRequestId: string;
-  readonly FirewallRuleGroupId: string;
-  readonly FirewallDomainListId?: string;
-  readonly Priority: number;
-  readonly Action: Action;
-  readonly BlockResponse?: BlockResponse;
-  readonly BlockOverrideDomain?: string;
-  readonly BlockOverrideDnsType?: BlockOverrideDnsType;
-  readonly BlockOverrideTtl?: number;
-  readonly Name: string;
-  readonly FirewallDomainRedirectionAction?: FirewallDomainRedirectionAction;
-  readonly Qtype?: string;
-  readonly DnsThreatProtection?: DnsThreatProtection;
-  readonly ConfidenceThreshold?: ConfidenceThreshold;
-  readonly FirewallRuleType?: FirewallRuleType;
-};
-
-export const CreateFirewallRuleRequest = Schema.Struct({
-  CreatorRequestId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(255).annotate({
-      expected: "a string with at most 255 code points",
-    }),
-  ),
-  FirewallRuleGroupId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(64).annotate({
-      expected: "a string with at most 64 code points",
-    }),
-  ),
-  FirewallDomainListId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
-  ),
-  Priority: Schema.Number.annotate({ format: "int32" }).check(
-    Schema.isInt().annotate({ expected: "an integer" }),
-  ),
-  Action: Action,
-  BlockResponse: Schema.optionalKey(BlockResponse),
-  BlockOverrideDomain: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(255).annotate({
-        expected: "a string with at most 255 code points",
-      }),
-    ),
-  ),
-  BlockOverrideDnsType: Schema.optionalKey(BlockOverrideDnsType),
-  BlockOverrideTtl: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(0).annotate({
-          expected: "a value greater than or equal to 0",
-        }),
-      )
-      .check(
-        Schema.isLessThanOrEqualTo(604800).annotate({
-          expected: "a value less than or equal to 604800",
-        }),
-      ),
-  ),
-  Name: Schema.String.check(
-    Schema.isMinCodePoints(0).annotate({
-      expected: "a string with at least 0 code points",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^(?!^[0-9]+$)([a-zA-Z0-9\\-_' ']+)$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^(?!^[0-9]+$)([a-zA-Z0-9\\-_' ']+)$",
-      }),
-    ),
-  FirewallDomainRedirectionAction: Schema.optionalKey(
-    FirewallDomainRedirectionAction,
-  ),
-  Qtype: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(16).annotate({
-        expected: "a string with at most 16 code points",
-      }),
-    ),
-  ),
-  DnsThreatProtection: Schema.optionalKey(DnsThreatProtection),
-  ConfidenceThreshold: Schema.optionalKey(ConfidenceThreshold),
-  FirewallRuleType: Schema.optionalKey(FirewallRuleType),
-});
-
-export type CreateFirewallRuleResponse = {
-  readonly FirewallRule?: FirewallRule;
-};
-
-export const CreateFirewallRuleResponse = Schema.Struct({
-  FirewallRule: Schema.optionalKey(FirewallRule),
-});
-
-export type CreateFirewallRuleGroupRequest = {
-  readonly CreatorRequestId: string;
-  readonly Name: string;
-  readonly Tags?: globalThis.ReadonlyArray<Tag>;
-};
-
-export const CreateFirewallRuleGroupRequest = Schema.Struct({
-  CreatorRequestId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(255).annotate({
-      expected: "a string with at most 255 code points",
-    }),
-  ),
-  Name: Schema.String.check(
-    Schema.isMinCodePoints(0).annotate({
-      expected: "a string with at least 0 code points",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^(?!^[0-9]+$)([a-zA-Z0-9\\-_' ']+)$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^(?!^[0-9]+$)([a-zA-Z0-9\\-_' ']+)$",
-      }),
-    ),
-  Tags: Schema.optionalKey(
-    Schema.Array(Tag)
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(200).annotate({
-          expected: "a value with a length of at most 200",
-        }),
-      ),
-  ),
-});
-
-export type CreateFirewallRuleGroupResponse = {
-  readonly FirewallRuleGroup?: FirewallRuleGroup;
-};
-
-export const CreateFirewallRuleGroupResponse = Schema.Struct({
-  FirewallRuleGroup: Schema.optionalKey(FirewallRuleGroup),
-});
-
-export type CreateOutpostResolverRequest = {
-  readonly CreatorRequestId: string;
-  readonly Name: string;
-  readonly InstanceCount?: number;
-  readonly PreferredInstanceType: string;
-  readonly OutpostArn: string;
-  readonly Tags?: globalThis.ReadonlyArray<Tag>;
-};
-
-export const CreateOutpostResolverRequest = Schema.Struct({
-  CreatorRequestId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(255).annotate({
-      expected: "a string with at most 255 code points",
-    }),
-  ),
-  Name: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(255).annotate({
-      expected: "a string with at most 255 code points",
-    }),
-  ),
-  InstanceCount: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-    ),
-  ),
-  PreferredInstanceType: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(255).annotate({
-      expected: "a string with at most 255 code points",
-    }),
-  ),
-  OutpostArn: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(255).annotate({
-        expected: "a string with at most 255 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^arn:aws([a-z-]+)?:outposts:[a-z\\d-]+:\\d{12}:outpost\\/op-[a-f0-9]{17}$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^arn:aws([a-z-]+)?:outposts:[a-z\\d-]+:\\d{12}:outpost\\/op-[a-f0-9]{17}$",
-      }),
-    ),
-  Tags: Schema.optionalKey(
-    Schema.Array(Tag)
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(200).annotate({
-          expected: "a value with a length of at most 200",
-        }),
-      ),
-  ),
-});
-
-export type CreateOutpostResolverResponse = {
-  readonly OutpostResolver?: OutpostResolver;
-};
-
-export const CreateOutpostResolverResponse = Schema.Struct({
-  OutpostResolver: Schema.optionalKey(OutpostResolver),
-});
-
-export type ServiceQuotaExceededException = { readonly Message?: string };
-
-export const ServiceQuotaExceededException = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
-
-export type CreateResolverEndpointRequest = {
-  readonly CreatorRequestId: string;
-  readonly Name?: string;
-  readonly SecurityGroupIds: globalThis.ReadonlyArray<string>;
-  readonly Direction: ResolverEndpointDirection;
-  readonly IpAddresses: globalThis.ReadonlyArray<IpAddressRequest>;
-  readonly OutpostArn?: string;
-  readonly PreferredInstanceType?: string;
-  readonly Tags?: globalThis.ReadonlyArray<Tag>;
-  readonly ResolverEndpointType?: ResolverEndpointType;
-  readonly Protocols?: globalThis.ReadonlyArray<Protocol>;
-  readonly RniEnhancedMetricsEnabled?: boolean;
-  readonly TargetNameServerMetricsEnabled?: boolean;
-  readonly Dns64Enabled?: boolean;
-  readonly Ipv6InternetAccessEnabled?: boolean;
-};
-
-export const CreateResolverEndpointRequest = Schema.Struct({
-  CreatorRequestId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(255).annotate({
-      expected: "a string with at most 255 code points",
-    }),
-  ),
-  Name: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^(?!^[0-9]+$)([a-zA-Z0-9\\-_' ']+)$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^(?!^[0-9]+$)([a-zA-Z0-9\\-_' ']+)$",
-        }),
-      ),
-  ),
-  SecurityGroupIds: Schema.Array(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
-  ),
-  Direction: ResolverEndpointDirection,
-  IpAddresses: Schema.Array(IpAddressRequest)
-    .check(
-      Schema.isMinLength(2).annotate({
-        expected: "a value with a length of at least 2",
-      }),
-    )
-    .check(
-      Schema.isMaxLength(20).annotate({
-        expected: "a value with a length of at most 20",
-      }),
-    ),
-  OutpostArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(255).annotate({
-          expected: "a string with at most 255 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^arn:aws([a-z-]+)?:outposts:[a-z\\d-]+:\\d{12}:outpost\\/op-[a-f0-9]{17}$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^arn:aws([a-z-]+)?:outposts:[a-z\\d-]+:\\d{12}:outpost\\/op-[a-f0-9]{17}$",
-        }),
-      ),
-  ),
-  PreferredInstanceType: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(255).annotate({
-        expected: "a string with at most 255 code points",
-      }),
-    ),
-  ),
-  Tags: Schema.optionalKey(
-    Schema.Array(Tag)
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(200).annotate({
-          expected: "a value with a length of at most 200",
-        }),
-      ),
-  ),
-  ResolverEndpointType: Schema.optionalKey(ResolverEndpointType),
-  Protocols: Schema.optionalKey(
-    Schema.Array(Protocol)
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(2).annotate({
-          expected: "a value with a length of at most 2",
-        }),
-      ),
-  ),
-  RniEnhancedMetricsEnabled: Schema.optionalKey(Schema.Boolean),
-  TargetNameServerMetricsEnabled: Schema.optionalKey(Schema.Boolean),
-  Dns64Enabled: Schema.optionalKey(Schema.Boolean),
-  Ipv6InternetAccessEnabled: Schema.optionalKey(Schema.Boolean),
-});
-
-export type CreateResolverEndpointResponse = {
-  readonly ResolverEndpoint?: ResolverEndpoint;
-};
-
-export const CreateResolverEndpointResponse = Schema.Struct({
-  ResolverEndpoint: Schema.optionalKey(ResolverEndpoint),
-});
-
-export type CreateResolverQueryLogConfigRequest = {
-  readonly Name: string;
-  readonly DestinationArn: string;
-  readonly CreatorRequestId: string;
-  readonly Tags?: globalThis.ReadonlyArray<Tag>;
-};
-
-export const CreateResolverQueryLogConfigRequest = Schema.Struct({
-  Name: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^(?!^[0-9]+$)([a-zA-Z0-9\\-_' ']+)$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^(?!^[0-9]+$)([a-zA-Z0-9\\-_' ']+)$",
-      }),
-    ),
-  DestinationArn: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(600).annotate({
-      expected: "a string with at most 600 code points",
-    }),
-  ),
-  CreatorRequestId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(255).annotate({
-      expected: "a string with at most 255 code points",
-    }),
-  ),
-  Tags: Schema.optionalKey(
-    Schema.Array(Tag)
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(200).annotate({
-          expected: "a value with a length of at most 200",
-        }),
-      ),
-  ),
-});
-
-export type CreateResolverQueryLogConfigResponse = {
-  readonly ResolverQueryLogConfig?: ResolverQueryLogConfig;
-};
-
-export const CreateResolverQueryLogConfigResponse = Schema.Struct({
-  ResolverQueryLogConfig: Schema.optionalKey(ResolverQueryLogConfig),
-});
-
-export type CreateResolverRuleRequest = {
-  readonly CreatorRequestId: string;
-  readonly Name?: string;
-  readonly RuleType: RuleTypeOption;
-  readonly DomainName?: string;
-  readonly TargetIps?: globalThis.ReadonlyArray<TargetAddress>;
-  readonly ResolverEndpointId?: string;
-  readonly Tags?: globalThis.ReadonlyArray<Tag>;
-  readonly DelegationRecord?: string;
-};
-
-export const CreateResolverRuleRequest = Schema.Struct({
-  CreatorRequestId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(255).annotate({
-      expected: "a string with at most 255 code points",
-    }),
-  ),
-  Name: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^(?!^[0-9]+$)([a-zA-Z0-9\\-_' ']+)$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^(?!^[0-9]+$)([a-zA-Z0-9\\-_' ']+)$",
-        }),
-      ),
-  ),
-  RuleType: RuleTypeOption,
-  DomainName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
-    ),
-  ),
-  TargetIps: Schema.optionalKey(
-    Schema.Array(TargetAddress).check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  ),
-  ResolverEndpointId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
-  ),
-  Tags: Schema.optionalKey(
-    Schema.Array(Tag)
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(200).annotate({
-          expected: "a value with a length of at most 200",
-        }),
-      ),
-  ),
-  DelegationRecord: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
-    ),
-  ),
-});
-
-export type CreateResolverRuleResponse = {
-  readonly ResolverRule?: ResolverRule;
-};
-
-export const CreateResolverRuleResponse = Schema.Struct({
-  ResolverRule: Schema.optionalKey(ResolverRule),
-});
-
-export type DeleteFirewallDomainListRequest = {
-  readonly FirewallDomainListId: string;
-};
-
-export const DeleteFirewallDomainListRequest = Schema.Struct({
-  FirewallDomainListId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(64).annotate({
-      expected: "a string with at most 64 code points",
-    }),
-  ),
-});
-
-export type DeleteFirewallDomainListResponse = {
-  readonly FirewallDomainList?: FirewallDomainList;
-};
-
-export const DeleteFirewallDomainListResponse = Schema.Struct({
-  FirewallDomainList: Schema.optionalKey(FirewallDomainList),
-});
-
-export type DeleteFirewallRuleRequest = {
-  readonly FirewallRuleGroupId: string;
-  readonly FirewallDomainListId?: string;
-  readonly FirewallThreatProtectionId?: string;
-  readonly Qtype?: string;
-};
-
-export const DeleteFirewallRuleRequest = Schema.Struct({
-  FirewallRuleGroupId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(64).annotate({
-      expected: "a string with at most 64 code points",
-    }),
-  ),
-  FirewallDomainListId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
-  ),
-  FirewallThreatProtectionId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
-  ),
-  Qtype: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(16).annotate({
-        expected: "a string with at most 16 code points",
-      }),
-    ),
-  ),
-});
-
-export type DeleteFirewallRuleResponse = {
-  readonly FirewallRule?: FirewallRule;
-};
-
-export const DeleteFirewallRuleResponse = Schema.Struct({
-  FirewallRule: Schema.optionalKey(FirewallRule),
-});
-
-export type DeleteFirewallRuleGroupRequest = {
-  readonly FirewallRuleGroupId: string;
-};
-
-export const DeleteFirewallRuleGroupRequest = Schema.Struct({
-  FirewallRuleGroupId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(64).annotate({
-      expected: "a string with at most 64 code points",
-    }),
-  ),
-});
-
-export type DeleteFirewallRuleGroupResponse = {
-  readonly FirewallRuleGroup?: FirewallRuleGroup;
-};
-
-export const DeleteFirewallRuleGroupResponse = Schema.Struct({
-  FirewallRuleGroup: Schema.optionalKey(FirewallRuleGroup),
-});
-
-export type DeleteOutpostResolverRequest = { readonly Id: string };
-
-export const DeleteOutpostResolverRequest = Schema.Struct({
-  Id: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(64).annotate({
-      expected: "a string with at most 64 code points",
-    }),
-  ),
-});
-
-export type DeleteOutpostResolverResponse = {
-  readonly OutpostResolver?: OutpostResolver;
-};
-
-export const DeleteOutpostResolverResponse = Schema.Struct({
-  OutpostResolver: Schema.optionalKey(OutpostResolver),
-});
-
-export type DeleteResolverEndpointRequest = {
-  readonly ResolverEndpointId: string;
-};
-
-export const DeleteResolverEndpointRequest = Schema.Struct({
-  ResolverEndpointId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(64).annotate({
-      expected: "a string with at most 64 code points",
-    }),
-  ),
-});
-
-export type DeleteResolverEndpointResponse = {
-  readonly ResolverEndpoint?: ResolverEndpoint;
-};
-
-export const DeleteResolverEndpointResponse = Schema.Struct({
-  ResolverEndpoint: Schema.optionalKey(ResolverEndpoint),
-});
-
-export type DeleteResolverQueryLogConfigRequest = {
-  readonly ResolverQueryLogConfigId: string;
-};
-
-export const DeleteResolverQueryLogConfigRequest = Schema.Struct({
-  ResolverQueryLogConfigId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(64).annotate({
-      expected: "a string with at most 64 code points",
-    }),
-  ),
-});
-
-export type DeleteResolverQueryLogConfigResponse = {
-  readonly ResolverQueryLogConfig?: ResolverQueryLogConfig;
-};
-
-export const DeleteResolverQueryLogConfigResponse = Schema.Struct({
-  ResolverQueryLogConfig: Schema.optionalKey(ResolverQueryLogConfig),
-});
-
-export type DeleteResolverRuleRequest = { readonly ResolverRuleId: string };
-
-export const DeleteResolverRuleRequest = Schema.Struct({
-  ResolverRuleId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(64).annotate({
-      expected: "a string with at most 64 code points",
-    }),
-  ),
-});
-
-export type DeleteResolverRuleResponse = {
-  readonly ResolverRule?: ResolverRule;
-};
-
-export const DeleteResolverRuleResponse = Schema.Struct({
-  ResolverRule: Schema.optionalKey(ResolverRule),
-});
-
-export type ResourceInUseException = {
-  readonly Message?: string;
-  readonly ResourceType?: string;
-};
-
-export const ResourceInUseException = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-  ResourceType: Schema.optionalKey(Schema.String),
-});
-
-export type DisassociateFirewallRuleGroupRequest = {
-  readonly FirewallRuleGroupAssociationId: string;
-};
-
-export const DisassociateFirewallRuleGroupRequest = Schema.Struct({
-  FirewallRuleGroupAssociationId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(64).annotate({
-      expected: "a string with at most 64 code points",
-    }),
-  ),
-});
-
-export type DisassociateFirewallRuleGroupResponse = {
-  readonly FirewallRuleGroupAssociation?: FirewallRuleGroupAssociation;
-};
-
-export const DisassociateFirewallRuleGroupResponse = Schema.Struct({
-  FirewallRuleGroupAssociation: Schema.optionalKey(
-    FirewallRuleGroupAssociation,
-  ),
-});
-
-export type DisassociateResolverEndpointIpAddressRequest = {
-  readonly ResolverEndpointId: string;
-  readonly IpAddress: IpAddressUpdate;
-};
-
-export const DisassociateResolverEndpointIpAddressRequest = Schema.Struct({
-  ResolverEndpointId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(64).annotate({
-      expected: "a string with at most 64 code points",
-    }),
-  ),
-  IpAddress: IpAddressUpdate,
-});
-
-export type DisassociateResolverEndpointIpAddressResponse = {
-  readonly ResolverEndpoint?: ResolverEndpoint;
-};
-
-export const DisassociateResolverEndpointIpAddressResponse = Schema.Struct({
-  ResolverEndpoint: Schema.optionalKey(ResolverEndpoint),
-});
-
-export type DisassociateResolverQueryLogConfigRequest = {
-  readonly ResolverQueryLogConfigId: string;
-  readonly ResourceId: string;
-};
-
-export const DisassociateResolverQueryLogConfigRequest = Schema.Struct({
-  ResolverQueryLogConfigId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(64).annotate({
-      expected: "a string with at most 64 code points",
-    }),
-  ),
-  ResourceId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(64).annotate({
-      expected: "a string with at most 64 code points",
-    }),
-  ),
-});
-
-export type DisassociateResolverQueryLogConfigResponse = {
-  readonly ResolverQueryLogConfigAssociation?: ResolverQueryLogConfigAssociation;
-};
-
-export const DisassociateResolverQueryLogConfigResponse = Schema.Struct({
-  ResolverQueryLogConfigAssociation: Schema.optionalKey(
-    ResolverQueryLogConfigAssociation,
-  ),
-});
-
-export type DisassociateResolverRuleRequest = {
-  readonly VPCId: string;
-  readonly ResolverRuleId: string;
-};
-
-export const DisassociateResolverRuleRequest = Schema.Struct({
-  VPCId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(64).annotate({
-      expected: "a string with at most 64 code points",
-    }),
-  ),
-  ResolverRuleId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(64).annotate({
-      expected: "a string with at most 64 code points",
-    }),
-  ),
-});
-
-export type DisassociateResolverRuleResponse = {
-  readonly ResolverRuleAssociation?: ResolverRuleAssociation;
-};
-
-export const DisassociateResolverRuleResponse = Schema.Struct({
-  ResolverRuleAssociation: Schema.optionalKey(ResolverRuleAssociation),
-});
-
-export type GetFirewallConfigRequest = { readonly ResourceId: string };
-
-export const GetFirewallConfigRequest = Schema.Struct({
-  ResourceId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(64).annotate({
-      expected: "a string with at most 64 code points",
-    }),
-  ),
-});
-
-export type GetFirewallConfigResponse = {
-  readonly FirewallConfig?: FirewallConfig;
-};
-
-export const GetFirewallConfigResponse = Schema.Struct({
-  FirewallConfig: Schema.optionalKey(FirewallConfig),
-});
-
-export type GetFirewallDomainListRequest = {
-  readonly FirewallDomainListId: string;
-};
-
-export const GetFirewallDomainListRequest = Schema.Struct({
-  FirewallDomainListId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(64).annotate({
-      expected: "a string with at most 64 code points",
-    }),
-  ),
-});
-
-export type GetFirewallDomainListResponse = {
-  readonly FirewallDomainList?: FirewallDomainList;
-};
-
-export const GetFirewallDomainListResponse = Schema.Struct({
-  FirewallDomainList: Schema.optionalKey(FirewallDomainList),
-});
-
-export type GetFirewallRuleGroupRequest = {
-  readonly FirewallRuleGroupId: string;
-};
-
-export const GetFirewallRuleGroupRequest = Schema.Struct({
-  FirewallRuleGroupId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(64).annotate({
-      expected: "a string with at most 64 code points",
-    }),
-  ),
-});
-
-export type GetFirewallRuleGroupResponse = {
-  readonly FirewallRuleGroup?: FirewallRuleGroup;
-};
-
-export const GetFirewallRuleGroupResponse = Schema.Struct({
-  FirewallRuleGroup: Schema.optionalKey(FirewallRuleGroup),
-});
-
-export type GetFirewallRuleGroupAssociationRequest = {
-  readonly FirewallRuleGroupAssociationId: string;
-};
-
-export const GetFirewallRuleGroupAssociationRequest = Schema.Struct({
-  FirewallRuleGroupAssociationId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(64).annotate({
-      expected: "a string with at most 64 code points",
-    }),
-  ),
-});
-
-export type GetFirewallRuleGroupAssociationResponse = {
-  readonly FirewallRuleGroupAssociation?: FirewallRuleGroupAssociation;
-};
-
-export const GetFirewallRuleGroupAssociationResponse = Schema.Struct({
-  FirewallRuleGroupAssociation: Schema.optionalKey(
-    FirewallRuleGroupAssociation,
-  ),
-});
-
-export type GetFirewallRuleGroupPolicyRequest = { readonly Arn: string };
-
-export const GetFirewallRuleGroupPolicyRequest = Schema.Struct({
-  Arn: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(255).annotate({
-      expected: "a string with at most 255 code points",
-    }),
-  ),
-});
-
-export type GetFirewallRuleGroupPolicyResponse = {
-  readonly FirewallRuleGroupPolicy?: string;
-};
-
-export const GetFirewallRuleGroupPolicyResponse = Schema.Struct({
-  FirewallRuleGroupPolicy: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(30000).annotate({
-        expected: "a string with at most 30000 code points",
-      }),
-    ),
-  ),
-});
-
-export type GetOutpostResolverRequest = { readonly Id: string };
-
-export const GetOutpostResolverRequest = Schema.Struct({
-  Id: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(64).annotate({
-      expected: "a string with at most 64 code points",
-    }),
-  ),
-});
-
-export type GetOutpostResolverResponse = {
-  readonly OutpostResolver?: OutpostResolver;
-};
-
-export const GetOutpostResolverResponse = Schema.Struct({
-  OutpostResolver: Schema.optionalKey(OutpostResolver),
-});
-
-export type GetResolverConfigRequest = { readonly ResourceId: string };
-
-export const GetResolverConfigRequest = Schema.Struct({
-  ResourceId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(64).annotate({
-      expected: "a string with at most 64 code points",
-    }),
-  ),
-});
-
-export type GetResolverConfigResponse = {
-  readonly ResolverConfig?: ResolverConfig;
-};
-
-export const GetResolverConfigResponse = Schema.Struct({
-  ResolverConfig: Schema.optionalKey(ResolverConfig),
-});
-
-export type GetResolverDnssecConfigRequest = { readonly ResourceId: string };
-
-export const GetResolverDnssecConfigRequest = Schema.Struct({
-  ResourceId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(64).annotate({
-      expected: "a string with at most 64 code points",
-    }),
-  ),
-});
-
-export type GetResolverDnssecConfigResponse = {
-  readonly ResolverDNSSECConfig?: ResolverDnssecConfig;
-};
-
-export const GetResolverDnssecConfigResponse = Schema.Struct({
-  ResolverDNSSECConfig: Schema.optionalKey(ResolverDnssecConfig),
-});
-
-export type GetResolverEndpointRequest = {
-  readonly ResolverEndpointId: string;
-};
-
-export const GetResolverEndpointRequest = Schema.Struct({
-  ResolverEndpointId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(64).annotate({
-      expected: "a string with at most 64 code points",
-    }),
-  ),
-});
-
-export type GetResolverEndpointResponse = {
-  readonly ResolverEndpoint?: ResolverEndpoint;
-};
-
-export const GetResolverEndpointResponse = Schema.Struct({
-  ResolverEndpoint: Schema.optionalKey(ResolverEndpoint),
-});
-
-export type GetResolverQueryLogConfigRequest = {
-  readonly ResolverQueryLogConfigId: string;
-};
-
-export const GetResolverQueryLogConfigRequest = Schema.Struct({
-  ResolverQueryLogConfigId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(64).annotate({
-      expected: "a string with at most 64 code points",
-    }),
-  ),
-});
-
-export type GetResolverQueryLogConfigResponse = {
-  readonly ResolverQueryLogConfig?: ResolverQueryLogConfig;
-};
-
-export const GetResolverQueryLogConfigResponse = Schema.Struct({
-  ResolverQueryLogConfig: Schema.optionalKey(ResolverQueryLogConfig),
-});
-
-export type GetResolverQueryLogConfigAssociationRequest = {
-  readonly ResolverQueryLogConfigAssociationId: string;
-};
-
-export const GetResolverQueryLogConfigAssociationRequest = Schema.Struct({
-  ResolverQueryLogConfigAssociationId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(64).annotate({
-      expected: "a string with at most 64 code points",
-    }),
-  ),
-});
-
-export type GetResolverQueryLogConfigAssociationResponse = {
-  readonly ResolverQueryLogConfigAssociation?: ResolverQueryLogConfigAssociation;
-};
-
-export const GetResolverQueryLogConfigAssociationResponse = Schema.Struct({
-  ResolverQueryLogConfigAssociation: Schema.optionalKey(
-    ResolverQueryLogConfigAssociation,
-  ),
-});
-
-export type GetResolverQueryLogConfigPolicyRequest = { readonly Arn: string };
-
-export const GetResolverQueryLogConfigPolicyRequest = Schema.Struct({
-  Arn: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(255).annotate({
-      expected: "a string with at most 255 code points",
-    }),
-  ),
-});
-
-export type GetResolverQueryLogConfigPolicyResponse = {
-  readonly ResolverQueryLogConfigPolicy?: string;
-};
-
-export const GetResolverQueryLogConfigPolicyResponse = Schema.Struct({
-  ResolverQueryLogConfigPolicy: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(30000).annotate({
-        expected: "a string with at most 30000 code points",
-      }),
-    ),
-  ),
-});
-
-export type UnknownResourceException = { readonly Message?: string };
-
-export const UnknownResourceException = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
-
-export type GetResolverRuleRequest = { readonly ResolverRuleId: string };
-
-export const GetResolverRuleRequest = Schema.Struct({
-  ResolverRuleId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(64).annotate({
-      expected: "a string with at most 64 code points",
-    }),
-  ),
-});
-
-export type GetResolverRuleResponse = { readonly ResolverRule?: ResolverRule };
-
-export const GetResolverRuleResponse = Schema.Struct({
-  ResolverRule: Schema.optionalKey(ResolverRule),
-});
-
-export type GetResolverRuleAssociationRequest = {
-  readonly ResolverRuleAssociationId: string;
-};
-
-export const GetResolverRuleAssociationRequest = Schema.Struct({
-  ResolverRuleAssociationId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(64).annotate({
-      expected: "a string with at most 64 code points",
-    }),
-  ),
-});
-
-export type GetResolverRuleAssociationResponse = {
-  readonly ResolverRuleAssociation?: ResolverRuleAssociation;
-};
-
-export const GetResolverRuleAssociationResponse = Schema.Struct({
-  ResolverRuleAssociation: Schema.optionalKey(ResolverRuleAssociation),
-});
-
-export type GetResolverRulePolicyRequest = { readonly Arn: string };
-
-export const GetResolverRulePolicyRequest = Schema.Struct({
-  Arn: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(255).annotate({
-      expected: "a string with at most 255 code points",
-    }),
-  ),
-});
-
-export type GetResolverRulePolicyResponse = {
-  readonly ResolverRulePolicy?: string;
-};
-
-export const GetResolverRulePolicyResponse = Schema.Struct({
-  ResolverRulePolicy: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(30000).annotate({
-        expected: "a string with at most 30000 code points",
-      }),
-    ),
-  ),
-});
-
-export type ImportFirewallDomainsRequest = {
-  readonly FirewallDomainListId: string;
-  readonly Operation: FirewallDomainImportOperation;
-  readonly DomainFileUrl: string;
-};
-
-export const ImportFirewallDomainsRequest = Schema.Struct({
-  FirewallDomainListId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(64).annotate({
-      expected: "a string with at most 64 code points",
-    }),
-  ),
-  Operation: FirewallDomainImportOperation,
-  DomainFileUrl: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(1024).annotate({
-      expected: "a string with at most 1024 code points",
-    }),
-  ),
-});
-
-export type ImportFirewallDomainsResponse = {
-  readonly Id?: string;
-  readonly Name?: string;
-  readonly Status?: FirewallDomainListStatus;
-  readonly StatusMessage?: string;
-};
-
-export const ImportFirewallDomainsResponse = Schema.Struct({
-  Id: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
-  ),
-  Name: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^(?!^[0-9]+$)([a-zA-Z0-9\\-_' ']+)$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^(?!^[0-9]+$)([a-zA-Z0-9\\-_' ']+)$",
-        }),
-      ),
-  ),
-  Status: Schema.optionalKey(FirewallDomainListStatus),
-  StatusMessage: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(255).annotate({
-        expected: "a string with at most 255 code points",
-      }),
-    ),
-  ),
-});
-
-export type ListFirewallConfigsRequest = {
-  readonly MaxResults?: number;
-  readonly NextToken?: string;
-};
-
-export const ListFirewallConfigsRequest = Schema.Struct({
-  MaxResults: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
+export const ListFirewallConfigsRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    MaxResults: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
         Schema.isGreaterThanOrEqualTo(5).annotate({
           expected: "a value greater than or equal to 5",
         }),
-      )
-      .check(
         Schema.isLessThanOrEqualTo(10).annotate({
           expected: "a value less than or equal to 10",
         }),
       ),
-  ),
-  NextToken: Schema.optionalKey(Schema.String),
-});
+    ),
+    NextToken: Schema.optionalKey(Schema.String),
+  }),
+);
 
-export type ListFirewallConfigsResponse = {
-  readonly NextToken?: string;
-  readonly FirewallConfigs?: globalThis.ReadonlyArray<FirewallConfig>;
-};
+export type ListFirewallConfigsRequest = typeof ListFirewallConfigsRequest.Type;
 
-export const ListFirewallConfigsResponse = Schema.Struct({
-  NextToken: Schema.optionalKey(Schema.String),
-  FirewallConfigs: Schema.optionalKey(Schema.Array(FirewallConfig)),
-});
+export const ListFirewallDomainListsRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      MaxResults: Schema.optionalKey(
+        Schema.Number.annotate({ format: "int32" }).check(
+          Schema.isInt().annotate({ expected: "an integer" }),
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+          Schema.isLessThanOrEqualTo(100).annotate({
+            expected: "a value less than or equal to 100",
+          }),
+        ),
+      ),
+      NextToken: Schema.optionalKey(Schema.String),
+    }),
+);
 
-export type ListFirewallDomainListsRequest = {
-  readonly MaxResults?: number;
-  readonly NextToken?: string;
-};
+export type ListFirewallDomainListsRequest =
+  typeof ListFirewallDomainListsRequest.Type;
 
-export const ListFirewallDomainListsRequest = Schema.Struct({
-  MaxResults: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
+export const ListFirewallRuleGroupsRequest = ListFirewallDomainListsRequest;
+
+export type ListFirewallRuleGroupsRequest =
+  typeof ListFirewallRuleGroupsRequest.Type;
+
+export const ListResolverConfigsRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    MaxResults: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+        Schema.isGreaterThanOrEqualTo(5).annotate({
+          expected: "a value greater than or equal to 5",
         }),
-      )
-      .check(
         Schema.isLessThanOrEqualTo(100).annotate({
           expected: "a value less than or equal to 100",
         }),
       ),
-  ),
-  NextToken: Schema.optionalKey(Schema.String),
-});
+    ),
+    NextToken: Schema.optionalKey(Schema.String),
+  }),
+);
 
-export type ListFirewallDomainListsResponse = {
-  readonly NextToken?: string;
-  readonly FirewallDomainLists?: globalThis.ReadonlyArray<FirewallDomainListMetadata>;
-};
+export type ListResolverConfigsRequest = typeof ListResolverConfigsRequest.Type;
 
-export const ListFirewallDomainListsResponse = Schema.Struct({
-  NextToken: Schema.optionalKey(Schema.String),
-  FirewallDomainLists: Schema.optionalKey(
-    Schema.Array(FirewallDomainListMetadata),
-  ),
-});
+export const InvalidNextTokenException = AccessDeniedException;
 
-export type ListFirewallDomainsRequest = {
-  readonly FirewallDomainListId: string;
-  readonly MaxResults?: number;
-  readonly NextToken?: string;
-};
+export type InvalidNextTokenException = typeof InvalidNextTokenException.Type;
 
-export const ListFirewallDomainsRequest = Schema.Struct({
-  FirewallDomainListId: Schema.String.check(
+export const PutFirewallRuleGroupPolicyResponse =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      ReturnValue: Schema.optionalKey(
+        Schema.Boolean.annotate({ default: false }),
+      ),
+    }),
+  );
+
+export type PutFirewallRuleGroupPolicyResponse =
+  typeof PutFirewallRuleGroupPolicyResponse.Type;
+
+export const PutResolverQueryLogConfigPolicyResponse =
+  PutFirewallRuleGroupPolicyResponse;
+
+export type PutResolverQueryLogConfigPolicyResponse =
+  typeof PutResolverQueryLogConfigPolicyResponse.Type;
+
+export const InvalidPolicyDocument = AccessDeniedException;
+
+export type InvalidPolicyDocument = typeof InvalidPolicyDocument.Type;
+
+export const PutResolverRulePolicyResponse = PutFirewallRuleGroupPolicyResponse;
+
+export type PutResolverRulePolicyResponse =
+  typeof PutResolverRulePolicyResponse.Type;
+
+export const InvalidTagException = AccessDeniedException;
+
+export type InvalidTagException = typeof InvalidTagException.Type;
+
+export const CreatorRequestId = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
     Schema.isMinLength(1).annotate({
       expected: "a value with a length of at least 1",
     }),
-  ).check(
+    Schema.isMaxCodePoints(255).annotate({
+      identifier: "CreatorRequestId",
+      expected: "a string with at most 255 code points",
+    }),
+  ),
+);
+
+export type CreatorRequestId = typeof CreatorRequestId.Type;
+
+export const ResourceId = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
     Schema.isMaxCodePoints(64).annotate({
+      identifier: "ResourceId",
       expected: "a string with at most 64 code points",
     }),
   ),
-  MaxResults: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
+);
+
+export type ResourceId = typeof ResourceId.Type;
+
+export const Name = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinCodePoints(0).annotate({
+      expected: "a string with at least 0 code points",
+    }),
+    Schema.isMaxCodePoints(64).annotate({
+      expected: "a string with at most 64 code points",
+    }),
+    schemaPattern.annotate({ identifier: "Name" }),
+  ),
+);
+
+export type Name = typeof Name.Type;
+
+export const MutationProtectionStatus = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("ENABLED"),
+    Schema.Literal("DISABLED"),
+  ]).annotate({ identifier: "MutationProtectionStatus" }),
+);
+
+export type MutationProtectionStatus = typeof MutationProtectionStatus.Type;
+
+export const Action = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("ALLOW"),
+    Schema.Literal("BLOCK"),
+    Schema.Literal("ALERT"),
+  ]).annotate({ identifier: "Action" }),
+);
+
+export type Action = typeof Action.Type;
+
+export const BlockResponse = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("NODATA"),
+    Schema.Literal("NXDOMAIN"),
+    Schema.Literal("OVERRIDE"),
+  ]).annotate({ identifier: "BlockResponse" }),
+);
+
+export type BlockResponse = typeof BlockResponse.Type;
+
+export const BlockOverrideDomain = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+    Schema.isMaxCodePoints(255).annotate({
+      identifier: "BlockOverrideDomain",
+      expected: "a string with at most 255 code points",
+    }),
+  ),
+);
+
+export type BlockOverrideDomain = typeof BlockOverrideDomain.Type;
+
+export const BlockOverrideDnsType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Literal("CNAME").annotate({ identifier: "BlockOverrideDnsType" }),
+);
+
+export type BlockOverrideDnsType = typeof BlockOverrideDnsType.Type;
+
+export const FirewallDomainRedirectionAction = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Union([
+      Schema.Literal("INSPECT_REDIRECTION_DOMAIN"),
+      Schema.Literal("TRUST_REDIRECTION_DOMAIN"),
+    ]).annotate({ identifier: "FirewallDomainRedirectionAction" }),
+);
+
+export type FirewallDomainRedirectionAction =
+  typeof FirewallDomainRedirectionAction.Type;
+
+export const Qtype = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+    Schema.isMaxCodePoints(16).annotate({
+      identifier: "Qtype",
+      expected: "a string with at most 16 code points",
+    }),
+  ),
+);
+
+export type Qtype = typeof Qtype.Type;
+
+export const DnsThreatProtection = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("DGA"),
+    Schema.Literal("DNS_TUNNELING"),
+    Schema.Literal("DICTIONARY_DGA"),
+  ]).annotate({ identifier: "DnsThreatProtection" }),
+);
+
+export type DnsThreatProtection = typeof DnsThreatProtection.Type;
+
+export const ConfidenceThreshold = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("LOW"),
+    Schema.Literal("MEDIUM"),
+    Schema.Literal("HIGH"),
+  ]).annotate({ identifier: "ConfidenceThreshold" }),
+);
+
+export type ConfidenceThreshold = typeof ConfidenceThreshold.Type;
+
+export const OutpostResolverName = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+    Schema.isMaxCodePoints(255).annotate({
+      identifier: "OutpostResolverName",
+      expected: "a string with at most 255 code points",
+    }),
+  ),
+);
+
+export type OutpostResolverName = typeof OutpostResolverName.Type;
+
+export const OutpostInstanceType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+    Schema.isMaxCodePoints(255).annotate({
+      identifier: "OutpostInstanceType",
+      expected: "a string with at most 255 code points",
+    }),
+  ),
+);
+
+export type OutpostInstanceType = typeof OutpostInstanceType.Type;
+
+export const OutpostArn = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+    Schema.isMaxCodePoints(255).annotate({
+      expected: "a string with at most 255 code points",
+    }),
+    schemaPattern_2.annotate({ identifier: "OutpostArn" }),
+  ),
+);
+
+export type OutpostArn = typeof OutpostArn.Type;
+
+export const ResolverEndpointDirection = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("INBOUND"),
+    Schema.Literal("OUTBOUND"),
+    Schema.Literal("INBOUND_DELEGATION"),
+  ]).annotate({ identifier: "ResolverEndpointDirection" }),
+);
+
+export type ResolverEndpointDirection = typeof ResolverEndpointDirection.Type;
+
+export const ResolverEndpointType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("IPV6"),
+    Schema.Literal("IPV4"),
+    Schema.Literal("DUALSTACK"),
+  ]).annotate({ identifier: "ResolverEndpointType" }),
+);
+
+export type ResolverEndpointType = typeof ResolverEndpointType.Type;
+
+export const Protocol = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("DoH"),
+    Schema.Literal("Do53"),
+    Schema.Literal("DoH-FIPS"),
+  ]).annotate({ identifier: "Protocol" }),
+);
+
+export type Protocol = typeof Protocol.Type;
+
+export const ResolverQueryLogConfigName = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+    Schema.isMaxCodePoints(64).annotate({
+      expected: "a string with at most 64 code points",
+    }),
+    schemaPattern.annotate({ identifier: "ResolverQueryLogConfigName" }),
+  ),
+);
+
+export type ResolverQueryLogConfigName = typeof ResolverQueryLogConfigName.Type;
+
+export const DestinationArn = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+    Schema.isMaxCodePoints(600).annotate({
+      identifier: "DestinationArn",
+      expected: "a string with at most 600 code points",
+    }),
+  ),
+);
+
+export type DestinationArn = typeof DestinationArn.Type;
+
+export const RuleTypeOption = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("FORWARD"),
+    Schema.Literal("SYSTEM"),
+    Schema.Literal("RECURSIVE"),
+    Schema.Literal("DELEGATE"),
+  ]).annotate({ identifier: "RuleTypeOption" }),
+);
+
+export type RuleTypeOption = typeof RuleTypeOption.Type;
+
+export const DomainName = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+    Schema.isMaxCodePoints(256).annotate({
+      identifier: "DomainName",
+      expected: "a string with at most 256 code points",
+    }),
+  ),
+);
+
+export type DomainName = typeof DomainName.Type;
+
+export const DelegationRecord = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+    Schema.isMaxCodePoints(256).annotate({
+      identifier: "DelegationRecord",
+      expected: "a string with at most 256 code points",
+    }),
+  ),
+);
+
+export type DelegationRecord = typeof DelegationRecord.Type;
+
+export const Arn = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+    Schema.isMaxCodePoints(255).annotate({
+      identifier: "Arn",
+      expected: "a string with at most 255 code points",
+    }),
+  ),
+);
+
+export type Arn = typeof Arn.Type;
+
+export const FirewallRuleGroupPolicy = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinCodePoints(0).annotate({
+      expected: "a string with at least 0 code points",
+    }),
+    Schema.isMaxCodePoints(30000).annotate({
+      identifier: "FirewallRuleGroupPolicy",
+      expected: "a string with at most 30000 code points",
+    }),
+  ),
+);
+
+export type FirewallRuleGroupPolicy = typeof FirewallRuleGroupPolicy.Type;
+
+export const ResolverQueryLogConfigPolicy = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.String.check(
+      Schema.isMinCodePoints(0).annotate({
+        expected: "a string with at least 0 code points",
+      }),
+      Schema.isMaxCodePoints(30000).annotate({
+        identifier: "ResolverQueryLogConfigPolicy",
+        expected: "a string with at most 30000 code points",
+      }),
+    ),
+);
+
+export type ResolverQueryLogConfigPolicy =
+  typeof ResolverQueryLogConfigPolicy.Type;
+
+export const ResolverRulePolicy = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinCodePoints(0).annotate({
+      expected: "a string with at least 0 code points",
+    }),
+    Schema.isMaxCodePoints(30000).annotate({
+      identifier: "ResolverRulePolicy",
+      expected: "a string with at most 30000 code points",
+    }),
+  ),
+);
+
+export type ResolverRulePolicy = typeof ResolverRulePolicy.Type;
+
+export const FirewallDomainImportOperation = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Literal("REPLACE").annotate({
+      identifier: "FirewallDomainImportOperation",
+    }),
+);
+
+export type FirewallDomainImportOperation =
+  typeof FirewallDomainImportOperation.Type;
+
+export const DomainListFileUrl = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+    Schema.isMaxCodePoints(1024).annotate({
+      identifier: "DomainListFileUrl",
+      expected: "a string with at most 1024 code points",
+    }),
+  ),
+);
+
+export type DomainListFileUrl = typeof DomainListFileUrl.Type;
+
+export const FirewallDomainListStatus = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("COMPLETE"),
+    Schema.Literal("COMPLETE_IMPORT_FAILED"),
+    Schema.Literal("IMPORTING"),
+    Schema.Literal("DELETING"),
+    Schema.Literal("UPDATING"),
+  ]).annotate({ identifier: "FirewallDomainListStatus" }),
+);
+
+export type FirewallDomainListStatus = typeof FirewallDomainListStatus.Type;
+
+export const StatusMessage = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinCodePoints(0).annotate({
+      expected: "a string with at least 0 code points",
+    }),
+    Schema.isMaxCodePoints(255).annotate({
+      identifier: "StatusMessage",
+      expected: "a string with at most 255 code points",
+    }),
+  ),
+);
+
+export type StatusMessage = typeof StatusMessage.Type;
+
+export const FirewallDomainName = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+    Schema.isMaxCodePoints(255).annotate({
+      identifier: "FirewallDomainName",
+      expected: "a string with at most 255 code points",
+    }),
+  ),
+);
+
+export type FirewallDomainName = typeof FirewallDomainName.Type;
+
+export const FirewallRuleGroupAssociationStatus =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Union([
+      Schema.Literal("COMPLETE"),
+      Schema.Literal("DELETING"),
+      Schema.Literal("UPDATING"),
+    ]).annotate({ identifier: "FirewallRuleGroupAssociationStatus" }),
+  );
+
+export type FirewallRuleGroupAssociationStatus =
+  typeof FirewallRuleGroupAssociationStatus.Type;
+
+export const RuleTypeName = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinCodePoints(0).annotate({
+      expected: "a string with at least 0 code points",
+    }),
+    Schema.isMaxCodePoints(128).annotate({
+      identifier: "RuleTypeName",
+      expected: "a string with at most 128 code points",
+    }),
+  ),
+);
+
+export type RuleTypeName = typeof RuleTypeName.Type;
+
+export const SortByKey = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+    Schema.isMaxCodePoints(64).annotate({
+      identifier: "SortByKey",
+      expected: "a string with at most 64 code points",
+    }),
+  ),
+);
+
+export type SortByKey = typeof SortByKey.Type;
+
+export const SortOrder = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("ASCENDING"),
+    Schema.Literal("DESCENDING"),
+  ]).annotate({ identifier: "SortOrder" }),
+);
+
+export type SortOrder = typeof SortOrder.Type;
+
+export const TagKey = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+    Schema.isMaxCodePoints(128).annotate({
+      identifier: "TagKey",
+      expected: "a string with at most 128 code points",
+    }),
+  ),
+);
+
+export type TagKey = typeof TagKey.Type;
+
+export const FirewallFailOpenStatus = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("ENABLED"),
+    Schema.Literal("DISABLED"),
+    Schema.Literal("USE_LOCAL_RESOURCE_SETTING"),
+  ]).annotate({ identifier: "FirewallFailOpenStatus" }),
+);
+
+export type FirewallFailOpenStatus = typeof FirewallFailOpenStatus.Type;
+
+export const FirewallDomainUpdateOperation = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Union([
+      Schema.Literal("ADD"),
+      Schema.Literal("REMOVE"),
+      Schema.Literal("REPLACE"),
+    ]).annotate({ identifier: "FirewallDomainUpdateOperation" }),
+);
+
+export type FirewallDomainUpdateOperation =
+  typeof FirewallDomainUpdateOperation.Type;
+
+export const AutodefinedReverseFlag = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("ENABLE"),
+    Schema.Literal("DISABLE"),
+    Schema.Literal("USE_LOCAL_RESOURCE_SETTING"),
+  ]).annotate({ identifier: "AutodefinedReverseFlag" }),
+);
+
+export type AutodefinedReverseFlag = typeof AutodefinedReverseFlag.Type;
+
+export const Validation = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("ENABLE"),
+    Schema.Literal("DISABLE"),
+    Schema.Literal("USE_LOCAL_RESOURCE_SETTING"),
+  ]).annotate({ identifier: "Validation" }),
+);
+
+export type Validation = typeof Validation.Type;
+
+export const TagValue = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinCodePoints(0).annotate({
+      expected: "a string with at least 0 code points",
+    }),
+    Schema.isMaxCodePoints(256).annotate({
+      identifier: "TagValue",
+      expected: "a string with at most 256 code points",
+    }),
+  ),
+);
+
+export type TagValue = typeof TagValue.Type;
+
+export const ServicePrinciple = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+    Schema.isMaxCodePoints(512).annotate({
+      identifier: "ServicePrinciple",
+      expected: "a string with at most 512 code points",
+    }),
+  ),
+);
+
+export type ServicePrinciple = typeof ServicePrinciple.Type;
+
+export const Rfc3339TimeString = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinCodePoints(20).annotate({
+      expected: "a string with at least 20 code points",
+    }),
+    Schema.isMaxCodePoints(40).annotate({
+      identifier: "Rfc3339TimeString",
+      expected: "a string with at most 40 code points",
+    }),
+  ),
+);
+
+export type Rfc3339TimeString = typeof Rfc3339TimeString.Type;
+
+export const SubnetId = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+    Schema.isMaxCodePoints(32).annotate({
+      identifier: "SubnetId",
+      expected: "a string with at most 32 code points",
+    }),
+  ),
+);
+
+export type SubnetId = typeof SubnetId.Type;
+
+export const Ip = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinCodePoints(7).annotate({
+      expected: "a string with at least 7 code points",
+    }),
+    Schema.isMaxCodePoints(36).annotate({
+      identifier: "Ip",
+      expected: "a string with at most 36 code points",
+    }),
+  ),
+);
+
+export type Ip = typeof Ip.Type;
+
+export const Ipv6 = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinCodePoints(7).annotate({
+      expected: "a string with at least 7 code points",
+    }),
+    Schema.isMaxCodePoints(39).annotate({
+      identifier: "Ipv6",
+      expected: "a string with at most 39 code points",
+    }),
+  ),
+);
+
+export type Ipv6 = typeof Ipv6.Type;
+
+export const ResolverEndpointStatus = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("CREATING"),
+    Schema.Literal("OPERATIONAL"),
+    Schema.Literal("UPDATING"),
+    Schema.Literal("AUTO_RECOVERING"),
+    Schema.Literal("ACTION_NEEDED"),
+    Schema.Literal("DELETING"),
+  ]).annotate({ identifier: "ResolverEndpointStatus" }),
+);
+
+export type ResolverEndpointStatus = typeof ResolverEndpointStatus.Type;
+
+export const ResolverQueryLogConfigAssociationStatus =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Union([
+      Schema.Literal("CREATING"),
+      Schema.Literal("ACTIVE"),
+      Schema.Literal("ACTION_NEEDED"),
+      Schema.Literal("DELETING"),
+      Schema.Literal("FAILED"),
+    ]).annotate({ identifier: "ResolverQueryLogConfigAssociationStatus" }),
+  );
+
+export type ResolverQueryLogConfigAssociationStatus =
+  typeof ResolverQueryLogConfigAssociationStatus.Type;
+
+export const ResolverQueryLogConfigAssociationError =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Union([
+      Schema.Literal("NONE"),
+      Schema.Literal("DESTINATION_NOT_FOUND"),
+      Schema.Literal("ACCESS_DENIED"),
+      Schema.Literal("INTERNAL_SERVICE_ERROR"),
+    ]).annotate({ identifier: "ResolverQueryLogConfigAssociationError" }),
+  );
+
+export type ResolverQueryLogConfigAssociationError =
+  typeof ResolverQueryLogConfigAssociationError.Type;
+
+export const ResolverRuleAssociationStatus = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Union([
+      Schema.Literal("CREATING"),
+      Schema.Literal("COMPLETE"),
+      Schema.Literal("DELETING"),
+      Schema.Literal("FAILED"),
+      Schema.Literal("OVERRIDDEN"),
+    ]).annotate({ identifier: "ResolverRuleAssociationStatus" }),
+);
+
+export type ResolverRuleAssociationStatus =
+  typeof ResolverRuleAssociationStatus.Type;
+
+export const FirewallRuleStatus = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinCodePoints(0).annotate({
+      expected: "a string with at least 0 code points",
+    }),
+    Schema.isMaxCodePoints(32).annotate({
+      identifier: "FirewallRuleStatus",
+      expected: "a string with at most 32 code points",
+    }),
+  ),
+);
+
+export type FirewallRuleStatus = typeof FirewallRuleStatus.Type;
+
+export const FirewallRuleStatusMessage = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinCodePoints(0).annotate({
+      expected: "a string with at least 0 code points",
+    }),
+    Schema.isMaxCodePoints(1024).annotate({
+      identifier: "FirewallRuleStatusMessage",
+      expected: "a string with at most 1024 code points",
+    }),
+  ),
+);
+
+export type FirewallRuleStatusMessage = typeof FirewallRuleStatusMessage.Type;
+
+export const Category = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinCodePoints(0).annotate({
+      expected: "a string with at least 0 code points",
+    }),
+    Schema.isMaxCodePoints(256).annotate({
+      identifier: "Category",
+      expected: "a string with at most 256 code points",
+    }),
+  ),
+);
+
+export type Category = typeof Category.Type;
+
+export const DomainListType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([Schema.Literal("THREAT"), Schema.Literal("CONTENT")]).annotate({
+    identifier: "DomainListType",
+  }),
+);
+
+export type DomainListType = typeof DomainListType.Type;
+
+export const FirewallRuleGroupStatus = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("COMPLETE"),
+    Schema.Literal("DELETING"),
+    Schema.Literal("UPDATING"),
+  ]).annotate({ identifier: "FirewallRuleGroupStatus" }),
+);
+
+export type FirewallRuleGroupStatus = typeof FirewallRuleGroupStatus.Type;
+
+export const AccountId = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinCodePoints(12).annotate({
+      expected: "a string with at least 12 code points",
+    }),
+    Schema.isMaxCodePoints(32).annotate({
+      identifier: "AccountId",
+      expected: "a string with at most 32 code points",
+    }),
+  ),
+);
+
+export type AccountId = typeof AccountId.Type;
+
+export const ShareStatus = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("NOT_SHARED"),
+    Schema.Literal("SHARED_WITH_ME"),
+    Schema.Literal("SHARED_BY_ME"),
+  ]).annotate({ identifier: "ShareStatus" }),
+);
+
+export type ShareStatus = typeof ShareStatus.Type;
+
+export const OutpostResolverStatus = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("CREATING"),
+    Schema.Literal("OPERATIONAL"),
+    Schema.Literal("UPDATING"),
+    Schema.Literal("DELETING"),
+    Schema.Literal("ACTION_NEEDED"),
+    Schema.Literal("FAILED_CREATION"),
+    Schema.Literal("FAILED_DELETION"),
+  ]).annotate({ identifier: "OutpostResolverStatus" }),
+);
+
+export type OutpostResolverStatus = typeof OutpostResolverStatus.Type;
+
+export const OutpostResolverStatusMessage = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.String.check(
+      Schema.isMinCodePoints(0).annotate({
+        expected: "a string with at least 0 code points",
+      }),
+      Schema.isMaxCodePoints(4096).annotate({
+        identifier: "OutpostResolverStatusMessage",
+        expected: "a string with at most 4096 code points",
+      }),
+    ),
+);
+
+export type OutpostResolverStatusMessage =
+  typeof OutpostResolverStatusMessage.Type;
+
+export const ResolverQueryLogConfigStatus = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Union([
+      Schema.Literal("CREATING"),
+      Schema.Literal("CREATED"),
+      Schema.Literal("DELETING"),
+      Schema.Literal("FAILED"),
+    ]).annotate({ identifier: "ResolverQueryLogConfigStatus" }),
+);
+
+export type ResolverQueryLogConfigStatus =
+  typeof ResolverQueryLogConfigStatus.Type;
+
+export const ServerNameIndication = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinCodePoints(0).annotate({
+      expected: "a string with at least 0 code points",
+    }),
+    Schema.isMaxCodePoints(255).annotate({
+      identifier: "ServerNameIndication",
+      expected: "a string with at most 255 code points",
+    }),
+  ),
+);
+
+export type ServerNameIndication = typeof ServerNameIndication.Type;
+
+export const ResolverRuleStatus = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("COMPLETE"),
+    Schema.Literal("DELETING"),
+    Schema.Literal("UPDATING"),
+    Schema.Literal("FAILED"),
+  ]).annotate({ identifier: "ResolverRuleStatus" }),
+);
+
+export type ResolverRuleStatus = typeof ResolverRuleStatus.Type;
+
+export const ResolverAutodefinedReverseStatus =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Union([
+      Schema.Literal("ENABLING"),
+      Schema.Literal("ENABLED"),
+      Schema.Literal("DISABLING"),
+      Schema.Literal("DISABLED"),
+      Schema.Literal("UPDATING_TO_USE_LOCAL_RESOURCE_SETTING"),
+      Schema.Literal("USE_LOCAL_RESOURCE_SETTING"),
+    ]).annotate({ identifier: "ResolverAutodefinedReverseStatus" }),
+  );
+
+export type ResolverAutodefinedReverseStatus =
+  typeof ResolverAutodefinedReverseStatus.Type;
+
+export const ResolverDNSSECValidationStatus = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Union([
+      Schema.Literal("ENABLING"),
+      Schema.Literal("ENABLED"),
+      Schema.Literal("DISABLING"),
+      Schema.Literal("DISABLED"),
+      Schema.Literal("UPDATING_TO_USE_LOCAL_RESOURCE_SETTING"),
+      Schema.Literal("USE_LOCAL_RESOURCE_SETTING"),
+    ]).annotate({ identifier: "ResolverDNSSECValidationStatus" }),
+);
+
+export type ResolverDNSSECValidationStatus =
+  typeof ResolverDNSSECValidationStatus.Type;
+
+export const RuleTypeValue = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinCodePoints(0).annotate({
+      expected: "a string with at least 0 code points",
+    }),
+    Schema.isMaxCodePoints(128).annotate({
+      identifier: "RuleTypeValue",
+      expected: "a string with at most 128 code points",
+    }),
+  ),
+);
+
+export type RuleTypeValue = typeof RuleTypeValue.Type;
+
+export const DisplayName = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinCodePoints(0).annotate({
+      expected: "a string with at least 0 code points",
+    }),
+    Schema.isMaxCodePoints(256).annotate({
+      identifier: "DisplayName",
+      expected: "a string with at most 256 code points",
+    }),
+  ),
+);
+
+export type DisplayName = typeof DisplayName.Type;
+
+export const RuleTypeDescription = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinCodePoints(0).annotate({
+      expected: "a string with at least 0 code points",
+    }),
+    Schema.isMaxCodePoints(1024).annotate({
+      identifier: "RuleTypeDescription",
+      expected: "a string with at most 1024 code points",
+    }),
+  ),
+);
+
+export type RuleTypeDescription = typeof RuleTypeDescription.Type;
+
+export const FilterName = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+    Schema.isMaxCodePoints(64).annotate({
+      identifier: "FilterName",
+      expected: "a string with at most 64 code points",
+    }),
+  ),
+);
+
+export type FilterName = typeof FilterName.Type;
+
+export const FilterValue = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+    Schema.isMaxCodePoints(600).annotate({
+      identifier: "FilterValue",
+      expected: "a string with at most 600 code points",
+    }),
+  ),
+);
+
+export type FilterValue = typeof FilterValue.Type;
+
+export const IpAddressStatus = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("CREATING"),
+    Schema.Literal("FAILED_CREATION"),
+    Schema.Literal("FAILED_CREATION_INSUFFICIENT_EC2_CAPACITY_IN_OUTPOST"),
+    Schema.Literal("ATTACHING"),
+    Schema.Literal("ATTACHED"),
+    Schema.Literal("REMAP_DETACHING"),
+    Schema.Literal("REMAP_ATTACHING"),
+    Schema.Literal("DETACHING"),
+    Schema.Literal("FAILED_RESOURCE_GONE"),
+    Schema.Literal("DELETING"),
+    Schema.Literal("DELETE_FAILED_FAS_EXPIRED"),
+    Schema.Literal("UPDATING"),
+    Schema.Literal("UPDATE_FAILED"),
+    Schema.Literal("ISOLATED"),
+  ]).annotate({ identifier: "IpAddressStatus" }),
+);
+
+export type IpAddressStatus = typeof IpAddressStatus.Type;
+
+export const PartnerValue = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+    Schema.isMaxCodePoints(128).annotate({
+      identifier: "PartnerValue",
+      expected: "a string with at most 128 code points",
+    }),
+  ),
+);
+
+export type PartnerValue = typeof PartnerValue.Type;
+
+export const FirewallAdvancedContentCategoryValue =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.String.check(
+      Schema.isMinLength(1).annotate({
+        expected: "a value with a length of at least 1",
+      }),
+      Schema.isMaxCodePoints(128).annotate({
+        identifier: "FirewallAdvancedContentCategoryValue",
+        expected: "a string with at most 128 code points",
+      }),
+    ),
+  );
+
+export type FirewallAdvancedContentCategoryValue =
+  typeof FirewallAdvancedContentCategoryValue.Type;
+
+export const FirewallAdvancedThreatCategoryValue =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.String.check(
+      Schema.isMinLength(1).annotate({
+        expected: "a value with a length of at least 1",
+      }),
+      Schema.isMaxCodePoints(128).annotate({
+        identifier: "FirewallAdvancedThreatCategoryValue",
+        expected: "a string with at most 128 code points",
+      }),
+    ),
+  );
+
+export type FirewallAdvancedThreatCategoryValue =
+  typeof FirewallAdvancedThreatCategoryValue.Type;
+
+export const DnsThreatProtectionRuleTypeValue =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.String.check(
+      Schema.isMinLength(1).annotate({
+        expected: "a value with a length of at least 1",
+      }),
+      Schema.isMaxCodePoints(128).annotate({
+        identifier: "DnsThreatProtectionRuleTypeValue",
+        expected: "a string with at most 128 code points",
+      }),
+    ),
+  );
+
+export type DnsThreatProtectionRuleTypeValue =
+  typeof DnsThreatProtectionRuleTypeValue.Type;
+
+export const VendorName = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinCodePoints(0).annotate({
+      expected: "a string with at least 0 code points",
+    }),
+    Schema.isMaxCodePoints(256).annotate({
+      identifier: "VendorName",
+      expected: "a string with at most 256 code points",
+    }),
+  ),
+);
+
+export type VendorName = typeof VendorName.Type;
+
+export const ProductId = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinCodePoints(0).annotate({
+      expected: "a string with at least 0 code points",
+    }),
+    Schema.isMaxCodePoints(256).annotate({
+      identifier: "ProductId",
+      expected: "a string with at most 256 code points",
+    }),
+  ),
+);
+
+export type ProductId = typeof ProductId.Type;
+
+export const AssociateResolverQueryLogConfigRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      ResolverQueryLogConfigId: ResourceId,
+      ResourceId: ResourceId,
+    }),
+  );
+
+export type AssociateResolverQueryLogConfigRequest =
+  typeof AssociateResolverQueryLogConfigRequest.Type;
+
+export const DeleteFirewallDomainListRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      FirewallDomainListId: ResourceId,
+    }),
+);
+
+export type DeleteFirewallDomainListRequest =
+  typeof DeleteFirewallDomainListRequest.Type;
+
+export const DeleteFirewallRuleGroupRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      FirewallRuleGroupId: ResourceId,
+    }),
+);
+
+export type DeleteFirewallRuleGroupRequest =
+  typeof DeleteFirewallRuleGroupRequest.Type;
+
+export const DeleteOutpostResolverRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      Id: ResourceId,
+    }),
+);
+
+export type DeleteOutpostResolverRequest =
+  typeof DeleteOutpostResolverRequest.Type;
+
+export const DeleteResolverEndpointRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      ResolverEndpointId: ResourceId,
+    }),
+);
+
+export type DeleteResolverEndpointRequest =
+  typeof DeleteResolverEndpointRequest.Type;
+
+export const DeleteResolverQueryLogConfigRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      ResolverQueryLogConfigId: ResourceId,
+    }),
+  );
+
+export type DeleteResolverQueryLogConfigRequest =
+  typeof DeleteResolverQueryLogConfigRequest.Type;
+
+export const DeleteResolverRuleRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    ResolverRuleId: ResourceId,
+  }),
+);
+
+export type DeleteResolverRuleRequest = typeof DeleteResolverRuleRequest.Type;
+
+export const DisassociateFirewallRuleGroupRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      FirewallRuleGroupAssociationId: ResourceId,
+    }),
+  );
+
+export type DisassociateFirewallRuleGroupRequest =
+  typeof DisassociateFirewallRuleGroupRequest.Type;
+
+export const DisassociateResolverQueryLogConfigRequest =
+  AssociateResolverQueryLogConfigRequest;
+
+export type DisassociateResolverQueryLogConfigRequest =
+  typeof DisassociateResolverQueryLogConfigRequest.Type;
+
+export const DisassociateResolverRuleRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      VPCId: ResourceId,
+      ResolverRuleId: ResourceId,
+    }),
+);
+
+export type DisassociateResolverRuleRequest =
+  typeof DisassociateResolverRuleRequest.Type;
+
+export const GetFirewallConfigRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    ResourceId: ResourceId,
+  }),
+);
+
+export type GetFirewallConfigRequest = typeof GetFirewallConfigRequest.Type;
+
+export const GetFirewallDomainListRequest = DeleteFirewallDomainListRequest;
+
+export type GetFirewallDomainListRequest =
+  typeof GetFirewallDomainListRequest.Type;
+
+export const GetFirewallRuleGroupRequest = DeleteFirewallRuleGroupRequest;
+
+export type GetFirewallRuleGroupRequest =
+  typeof GetFirewallRuleGroupRequest.Type;
+
+export const GetFirewallRuleGroupAssociationRequest =
+  DisassociateFirewallRuleGroupRequest;
+
+export type GetFirewallRuleGroupAssociationRequest =
+  typeof GetFirewallRuleGroupAssociationRequest.Type;
+
+export const GetOutpostResolverRequest = DeleteOutpostResolverRequest;
+
+export type GetOutpostResolverRequest = typeof GetOutpostResolverRequest.Type;
+
+export const GetResolverConfigRequest = GetFirewallConfigRequest;
+
+export type GetResolverConfigRequest = typeof GetResolverConfigRequest.Type;
+
+export const GetResolverDnssecConfigRequest = GetFirewallConfigRequest;
+
+export type GetResolverDnssecConfigRequest =
+  typeof GetResolverDnssecConfigRequest.Type;
+
+export const GetResolverEndpointRequest = DeleteResolverEndpointRequest;
+
+export type GetResolverEndpointRequest = typeof GetResolverEndpointRequest.Type;
+
+export const GetResolverQueryLogConfigRequest =
+  DeleteResolverQueryLogConfigRequest;
+
+export type GetResolverQueryLogConfigRequest =
+  typeof GetResolverQueryLogConfigRequest.Type;
+
+export const GetResolverQueryLogConfigAssociationRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      ResolverQueryLogConfigAssociationId: ResourceId,
+    }),
+  );
+
+export type GetResolverQueryLogConfigAssociationRequest =
+  typeof GetResolverQueryLogConfigAssociationRequest.Type;
+
+export const GetResolverRuleRequest = DeleteResolverRuleRequest;
+
+export type GetResolverRuleRequest = typeof GetResolverRuleRequest.Type;
+
+export const GetResolverRuleAssociationRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      ResolverRuleAssociationId: ResourceId,
+    }),
+  );
+
+export type GetResolverRuleAssociationRequest =
+  typeof GetResolverRuleAssociationRequest.Type;
+
+export const ListFirewallDomainsRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    FirewallDomainListId: ResourceId,
+    MaxResults: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
         Schema.isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-      )
-      .check(
         Schema.isLessThanOrEqualTo(5000).annotate({
           expected: "a value less than or equal to 5000",
         }),
       ),
-  ),
-  NextToken: Schema.optionalKey(Schema.String),
-});
+    ),
+    NextToken: Schema.optionalKey(Schema.String),
+  }),
+);
 
-export type ListFirewallDomainsResponse = {
-  readonly NextToken?: string;
-  readonly Domains?: globalThis.ReadonlyArray<string>;
-};
+export type ListFirewallDomainsRequest = typeof ListFirewallDomainsRequest.Type;
 
-export const ListFirewallDomainsResponse = Schema.Struct({
-  NextToken: Schema.optionalKey(Schema.String),
-  Domains: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
+export const ListResolverEndpointIpAddressesRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      ResolverEndpointId: ResourceId,
+      MaxResults: Schema.optionalKey(
+        Schema.Number.annotate({ format: "int32" }).check(
+          Schema.isInt().annotate({ expected: "an integer" }),
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+          Schema.isLessThanOrEqualTo(100).annotate({
+            expected: "a value less than or equal to 100",
+          }),
+        ),
+      ),
+      NextToken: Schema.optionalKey(Schema.String),
+    }),
+  );
+
+export type ListResolverEndpointIpAddressesRequest =
+  typeof ListResolverEndpointIpAddressesRequest.Type;
+
+export const AssociateResolverRuleRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      ResolverRuleId: ResourceId,
+      Name: Schema.optionalKey(Name),
+      VPCId: ResourceId,
+    }),
+);
+
+export type AssociateResolverRuleRequest =
+  typeof AssociateResolverRuleRequest.Type;
+
+export const UpdateFirewallRuleGroupAssociationRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      FirewallRuleGroupAssociationId: ResourceId,
+      Priority: Schema.optionalKey(
+        Schema.Number.annotate({ format: "int32" }).check(
+          Schema.isInt().annotate({ expected: "an integer" }),
+        ),
+      ),
+      MutationProtection: Schema.optionalKey(MutationProtectionStatus),
+      Name: Schema.optionalKey(Name),
+    }),
+  );
+
+export type UpdateFirewallRuleGroupAssociationRequest =
+  typeof UpdateFirewallRuleGroupAssociationRequest.Type;
+
+export const ListFirewallRulesRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    FirewallRuleGroupId: ResourceId,
+    Priority: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+      ),
+    ),
+    Action: Schema.optionalKey(Action),
+    MaxResults: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
         }),
-      ).check(
-        Schema.isMaxCodePoints(255).annotate({
-          expected: "a string with at most 255 code points",
+        Schema.isLessThanOrEqualTo(100).annotate({
+          expected: "a value less than or equal to 100",
         }),
       ),
     ),
-  ),
-});
+    NextToken: Schema.optionalKey(Schema.String),
+  }),
+);
 
-export type ListFirewallRuleGroupAssociationsRequest = {
-  readonly FirewallRuleGroupId?: string;
-  readonly VpcId?: string;
-  readonly Priority?: number;
-  readonly Status?: FirewallRuleGroupAssociationStatus;
-  readonly MaxResults?: number;
-  readonly NextToken?: string;
-};
+export type ListFirewallRulesRequest = typeof ListFirewallRulesRequest.Type;
 
-export const ListFirewallRuleGroupAssociationsRequest = Schema.Struct({
-  FirewallRuleGroupId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
+export const DeleteFirewallRuleRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    FirewallRuleGroupId: ResourceId,
+    FirewallDomainListId: Schema.optionalKey(ResourceId),
+    FirewallThreatProtectionId: Schema.optionalKey(ResourceId),
+    Qtype: Schema.optionalKey(Qtype),
+  }),
+);
+
+export type DeleteFirewallRuleRequest = typeof DeleteFirewallRuleRequest.Type;
+
+export const DeleteFirewallRuleEntry = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    FirewallRuleGroupId: ResourceId,
+    FirewallDomainListId: Schema.optionalKey(ResourceId),
+    FirewallThreatProtectionId: Schema.optionalKey(ResourceId),
+    Qtype: Schema.optionalKey(Qtype),
+  }).annotate({ identifier: "DeleteFirewallRuleEntry" }),
+);
+
+export type DeleteFirewallRuleEntry = typeof DeleteFirewallRuleEntry.Type;
+
+export const UpdateOutpostResolverRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      Id: ResourceId,
+      Name: Schema.optionalKey(OutpostResolverName),
+      InstanceCount: Schema.optionalKey(
+        Schema.Number.annotate({ format: "int32" }).check(
+          Schema.isInt().annotate({ expected: "an integer" }),
+        ),
+      ),
+      PreferredInstanceType: Schema.optionalKey(OutpostInstanceType),
+    }),
+);
+
+export type UpdateOutpostResolverRequest =
+  typeof UpdateOutpostResolverRequest.Type;
+
+export const ListOutpostResolversRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      OutpostArn: Schema.optionalKey(OutpostArn),
+      MaxResults: Schema.optionalKey(
+        Schema.Number.annotate({ format: "int32" }).check(
+          Schema.isInt().annotate({ expected: "an integer" }),
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+          Schema.isLessThanOrEqualTo(100).annotate({
+            expected: "a value less than or equal to 100",
+          }),
+        ),
+      ),
+      NextToken: Schema.optionalKey(Schema.String),
+    }),
+);
+
+export type ListOutpostResolversRequest =
+  typeof ListOutpostResolversRequest.Type;
+
+export const GetFirewallRuleGroupPolicyRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      Arn: Arn,
+    }),
+  );
+
+export type GetFirewallRuleGroupPolicyRequest =
+  typeof GetFirewallRuleGroupPolicyRequest.Type;
+
+export const GetResolverQueryLogConfigPolicyRequest =
+  GetFirewallRuleGroupPolicyRequest;
+
+export type GetResolverQueryLogConfigPolicyRequest =
+  typeof GetResolverQueryLogConfigPolicyRequest.Type;
+
+export const GetResolverRulePolicyRequest = GetFirewallRuleGroupPolicyRequest;
+
+export type GetResolverRulePolicyRequest =
+  typeof GetResolverRulePolicyRequest.Type;
+
+export const ListTagsForResourceRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    ResourceArn: Arn,
+    MaxResults: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+        Schema.isLessThanOrEqualTo(100).annotate({
+          expected: "a value less than or equal to 100",
+        }),
+      ),
     ),
-  ),
-  VpcId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
-  ),
-  Priority: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-    ),
-  ),
-  Status: Schema.optionalKey(FirewallRuleGroupAssociationStatus),
-  MaxResults: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
-        }),
-      )
-      .check(
-        Schema.isLessThanOrEqualTo(100).annotate({
-          expected: "a value less than or equal to 100",
-        }),
-      ),
-  ),
-  NextToken: Schema.optionalKey(Schema.String),
-});
+    NextToken: Schema.optionalKey(Schema.String),
+  }),
+);
 
-export type ListFirewallRuleGroupAssociationsResponse = {
-  readonly NextToken?: string;
-  readonly FirewallRuleGroupAssociations?: globalThis.ReadonlyArray<FirewallRuleGroupAssociation>;
-};
+export type ListTagsForResourceRequest = typeof ListTagsForResourceRequest.Type;
 
-export const ListFirewallRuleGroupAssociationsResponse = Schema.Struct({
-  NextToken: Schema.optionalKey(Schema.String),
-  FirewallRuleGroupAssociations: Schema.optionalKey(
-    Schema.Array(FirewallRuleGroupAssociation),
-  ),
-});
-
-export type ListFirewallRuleGroupsRequest = {
-  readonly MaxResults?: number;
-  readonly NextToken?: string;
-};
-
-export const ListFirewallRuleGroupsRequest = Schema.Struct({
-  MaxResults: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
-        }),
-      )
-      .check(
-        Schema.isLessThanOrEqualTo(100).annotate({
-          expected: "a value less than or equal to 100",
-        }),
-      ),
-  ),
-  NextToken: Schema.optionalKey(Schema.String),
-});
-
-export type ListFirewallRuleGroupsResponse = {
-  readonly NextToken?: string;
-  readonly FirewallRuleGroups?: globalThis.ReadonlyArray<FirewallRuleGroupMetadata>;
-};
-
-export const ListFirewallRuleGroupsResponse = Schema.Struct({
-  NextToken: Schema.optionalKey(Schema.String),
-  FirewallRuleGroups: Schema.optionalKey(
-    Schema.Array(FirewallRuleGroupMetadata),
-  ),
-});
-
-export type ListFirewallRuleTypesRequest = {
-  readonly RuleType?: string;
-  readonly MaxResults?: number;
-  readonly NextToken?: string;
-};
-
-export const ListFirewallRuleTypesRequest = Schema.Struct({
-  RuleType: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(128).annotate({
-        expected: "a string with at most 128 code points",
-      }),
-    ),
-  ),
-  MaxResults: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
-        }),
-      )
-      .check(
-        Schema.isLessThanOrEqualTo(100).annotate({
-          expected: "a value less than or equal to 100",
-        }),
-      ),
-  ),
-  NextToken: Schema.optionalKey(Schema.String),
-});
-
-export type ListFirewallRuleTypesResponse = {
-  readonly FirewallRuleTypes?: globalThis.ReadonlyArray<FirewallRuleTypeDefinition>;
-  readonly NextToken?: string;
-};
-
-export const ListFirewallRuleTypesResponse = Schema.Struct({
-  FirewallRuleTypes: Schema.optionalKey(
-    Schema.Array(FirewallRuleTypeDefinition),
-  ),
-  NextToken: Schema.optionalKey(Schema.String),
-});
-
-export type ListFirewallRulesRequest = {
-  readonly FirewallRuleGroupId: string;
-  readonly Priority?: number;
-  readonly Action?: Action;
-  readonly MaxResults?: number;
-  readonly NextToken?: string;
-};
-
-export const ListFirewallRulesRequest = Schema.Struct({
-  FirewallRuleGroupId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
+export const GetFirewallRuleGroupPolicyResponse =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      FirewallRuleGroupPolicy: Schema.optionalKey(FirewallRuleGroupPolicy),
     }),
-  ).check(
-    Schema.isMaxCodePoints(64).annotate({
-      expected: "a string with at most 64 code points",
+  );
+
+export type GetFirewallRuleGroupPolicyResponse =
+  typeof GetFirewallRuleGroupPolicyResponse.Type;
+
+export const PutFirewallRuleGroupPolicyRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      Arn: Arn,
+      FirewallRuleGroupPolicy: FirewallRuleGroupPolicy,
     }),
-  ),
-  Priority: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-    ),
-  ),
-  Action: Schema.optionalKey(Action),
-  MaxResults: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
-        }),
-      )
-      .check(
-        Schema.isLessThanOrEqualTo(100).annotate({
-          expected: "a value less than or equal to 100",
-        }),
+  );
+
+export type PutFirewallRuleGroupPolicyRequest =
+  typeof PutFirewallRuleGroupPolicyRequest.Type;
+
+export const GetResolverQueryLogConfigPolicyResponse =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      ResolverQueryLogConfigPolicy: Schema.optionalKey(
+        ResolverQueryLogConfigPolicy,
       ),
-  ),
-  NextToken: Schema.optionalKey(Schema.String),
-});
+    }),
+  );
 
-export type ListFirewallRulesResponse = {
-  readonly NextToken?: string;
-  readonly FirewallRules?: globalThis.ReadonlyArray<FirewallRule>;
-};
+export type GetResolverQueryLogConfigPolicyResponse =
+  typeof GetResolverQueryLogConfigPolicyResponse.Type;
 
-export const ListFirewallRulesResponse = Schema.Struct({
-  NextToken: Schema.optionalKey(Schema.String),
-  FirewallRules: Schema.optionalKey(Schema.Array(FirewallRule)),
-});
+export const PutResolverQueryLogConfigPolicyRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      Arn: Arn,
+      ResolverQueryLogConfigPolicy: ResolverQueryLogConfigPolicy,
+    }),
+  );
 
-export type ListOutpostResolversRequest = {
-  readonly OutpostArn?: string;
-  readonly MaxResults?: number;
-  readonly NextToken?: string;
-};
+export type PutResolverQueryLogConfigPolicyRequest =
+  typeof PutResolverQueryLogConfigPolicyRequest.Type;
 
-export const ListOutpostResolversRequest = Schema.Struct({
-  OutpostArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(255).annotate({
-          expected: "a string with at most 255 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^arn:aws([a-z-]+)?:outposts:[a-z\\d-]+:\\d{12}:outpost\\/op-[a-f0-9]{17}$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^arn:aws([a-z-]+)?:outposts:[a-z\\d-]+:\\d{12}:outpost\\/op-[a-f0-9]{17}$",
-        }),
+export const GetResolverRulePolicyResponse = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      ResolverRulePolicy: Schema.optionalKey(ResolverRulePolicy),
+    }),
+);
+
+export type GetResolverRulePolicyResponse =
+  typeof GetResolverRulePolicyResponse.Type;
+
+export const PutResolverRulePolicyRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      Arn: Arn,
+      ResolverRulePolicy: ResolverRulePolicy,
+    }),
+);
+
+export type PutResolverRulePolicyRequest =
+  typeof PutResolverRulePolicyRequest.Type;
+
+export const ImportFirewallDomainsRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      FirewallDomainListId: ResourceId,
+      Operation: FirewallDomainImportOperation,
+      DomainFileUrl: DomainListFileUrl,
+    }),
+);
+
+export type ImportFirewallDomainsRequest =
+  typeof ImportFirewallDomainsRequest.Type;
+
+export const ImportFirewallDomainsResponse = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      Id: Schema.optionalKey(ResourceId),
+      Name: Schema.optionalKey(Name),
+      Status: Schema.optionalKey(FirewallDomainListStatus),
+      StatusMessage: Schema.optionalKey(StatusMessage),
+    }),
+);
+
+export type ImportFirewallDomainsResponse =
+  typeof ImportFirewallDomainsResponse.Type;
+
+export const UpdateFirewallDomainsResponse = ImportFirewallDomainsResponse;
+
+export type UpdateFirewallDomainsResponse =
+  typeof UpdateFirewallDomainsResponse.Type;
+
+export const ListFirewallDomainsResponse = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      NextToken: Schema.optionalKey(Schema.String),
+      Domains: Schema.optionalKey(Schema.Array(FirewallDomainName)),
+    }),
+);
+
+export type ListFirewallDomainsResponse =
+  typeof ListFirewallDomainsResponse.Type;
+
+export const ListFirewallRuleGroupAssociationsRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      FirewallRuleGroupId: Schema.optionalKey(ResourceId),
+      VpcId: Schema.optionalKey(ResourceId),
+      Priority: Schema.optionalKey(
+        Schema.Number.annotate({ format: "int32" }).check(
+          Schema.isInt().annotate({ expected: "an integer" }),
+        ),
       ),
-  ),
-  MaxResults: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
-        }),
-      )
-      .check(
-        Schema.isLessThanOrEqualTo(100).annotate({
-          expected: "a value less than or equal to 100",
-        }),
+      Status: Schema.optionalKey(FirewallRuleGroupAssociationStatus),
+      MaxResults: Schema.optionalKey(
+        Schema.Number.annotate({ format: "int32" }).check(
+          Schema.isInt().annotate({ expected: "an integer" }),
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+          Schema.isLessThanOrEqualTo(100).annotate({
+            expected: "a value less than or equal to 100",
+          }),
+        ),
       ),
-  ),
-  NextToken: Schema.optionalKey(Schema.String),
-});
+      NextToken: Schema.optionalKey(Schema.String),
+    }),
+  );
 
-export type ListOutpostResolversResponse = {
-  readonly OutpostResolvers?: globalThis.ReadonlyArray<OutpostResolver>;
-  readonly NextToken?: string;
-};
+export type ListFirewallRuleGroupAssociationsRequest =
+  typeof ListFirewallRuleGroupAssociationsRequest.Type;
 
-export const ListOutpostResolversResponse = Schema.Struct({
-  OutpostResolvers: Schema.optionalKey(Schema.Array(OutpostResolver)),
-  NextToken: Schema.optionalKey(Schema.String),
-});
-
-export type ListResolverConfigsRequest = {
-  readonly MaxResults?: number;
-  readonly NextToken?: string;
-};
-
-export const ListResolverConfigsRequest = Schema.Struct({
-  MaxResults: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(5).annotate({
-          expected: "a value greater than or equal to 5",
-        }),
-      )
-      .check(
-        Schema.isLessThanOrEqualTo(100).annotate({
-          expected: "a value less than or equal to 100",
-        }),
+export const ListFirewallRuleTypesRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      RuleType: Schema.optionalKey(RuleTypeName),
+      MaxResults: Schema.optionalKey(
+        Schema.Number.annotate({ format: "int32" }).check(
+          Schema.isInt().annotate({ expected: "an integer" }),
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+          Schema.isLessThanOrEqualTo(100).annotate({
+            expected: "a value less than or equal to 100",
+          }),
+        ),
       ),
-  ),
-  NextToken: Schema.optionalKey(Schema.String),
-});
-
-export type ListResolverConfigsResponse = {
-  readonly NextToken?: string;
-  readonly ResolverConfigs?: globalThis.ReadonlyArray<ResolverConfig>;
-};
-
-export const ListResolverConfigsResponse = Schema.Struct({
-  NextToken: Schema.optionalKey(Schema.String),
-  ResolverConfigs: Schema.optionalKey(Schema.Array(ResolverConfig)),
-});
-
-export type InvalidNextTokenException = { readonly Message?: string };
-
-export const InvalidNextTokenException = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
-
-export type ListResolverDnssecConfigsRequest = {
-  readonly MaxResults?: number;
-  readonly NextToken?: string;
-  readonly Filters?: globalThis.ReadonlyArray<Filter>;
-};
-
-export const ListResolverDnssecConfigsRequest = Schema.Struct({
-  MaxResults: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
-        }),
-      )
-      .check(
-        Schema.isLessThanOrEqualTo(100).annotate({
-          expected: "a value less than or equal to 100",
-        }),
-      ),
-  ),
-  NextToken: Schema.optionalKey(Schema.String),
-  Filters: Schema.optionalKey(Schema.Array(Filter)),
-});
-
-export type ListResolverDnssecConfigsResponse = {
-  readonly NextToken?: string;
-  readonly ResolverDnssecConfigs?: globalThis.ReadonlyArray<ResolverDnssecConfig>;
-};
-
-export const ListResolverDnssecConfigsResponse = Schema.Struct({
-  NextToken: Schema.optionalKey(Schema.String),
-  ResolverDnssecConfigs: Schema.optionalKey(Schema.Array(ResolverDnssecConfig)),
-});
-
-export type ListResolverEndpointIpAddressesRequest = {
-  readonly ResolverEndpointId: string;
-  readonly MaxResults?: number;
-  readonly NextToken?: string;
-};
-
-export const ListResolverEndpointIpAddressesRequest = Schema.Struct({
-  ResolverEndpointId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
+      NextToken: Schema.optionalKey(Schema.String),
     }),
-  ).check(
-    Schema.isMaxCodePoints(64).annotate({
-      expected: "a string with at most 64 code points",
-    }),
-  ),
-  MaxResults: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
-        }),
-      )
-      .check(
-        Schema.isLessThanOrEqualTo(100).annotate({
-          expected: "a value less than or equal to 100",
-        }),
-      ),
-  ),
-  NextToken: Schema.optionalKey(Schema.String),
-});
+);
 
-export type ListResolverEndpointIpAddressesResponse = {
-  readonly NextToken?: string;
-  readonly MaxResults?: number;
-  readonly IpAddresses?: globalThis.ReadonlyArray<IpAddressResponse>;
-};
+export type ListFirewallRuleTypesRequest =
+  typeof ListFirewallRuleTypesRequest.Type;
 
-export const ListResolverEndpointIpAddressesResponse = Schema.Struct({
-  NextToken: Schema.optionalKey(Schema.String),
-  MaxResults: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
-        }),
-      )
-      .check(
-        Schema.isLessThanOrEqualTo(100).annotate({
-          expected: "a value less than or equal to 100",
-        }),
-      ),
-  ),
-  IpAddresses: Schema.optionalKey(Schema.Array(IpAddressResponse)),
-});
-
-export type ListResolverEndpointsRequest = {
-  readonly MaxResults?: number;
-  readonly NextToken?: string;
-  readonly Filters?: globalThis.ReadonlyArray<Filter>;
-};
-
-export const ListResolverEndpointsRequest = Schema.Struct({
-  MaxResults: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
-        }),
-      )
-      .check(
-        Schema.isLessThanOrEqualTo(100).annotate({
-          expected: "a value less than or equal to 100",
-        }),
-      ),
-  ),
-  NextToken: Schema.optionalKey(Schema.String),
-  Filters: Schema.optionalKey(Schema.Array(Filter)),
-});
-
-export type ListResolverEndpointsResponse = {
-  readonly NextToken?: string;
-  readonly MaxResults?: number;
-  readonly ResolverEndpoints?: globalThis.ReadonlyArray<ResolverEndpoint>;
-};
-
-export const ListResolverEndpointsResponse = Schema.Struct({
-  NextToken: Schema.optionalKey(Schema.String),
-  MaxResults: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
-        }),
-      )
-      .check(
-        Schema.isLessThanOrEqualTo(100).annotate({
-          expected: "a value less than or equal to 100",
-        }),
-      ),
-  ),
-  ResolverEndpoints: Schema.optionalKey(Schema.Array(ResolverEndpoint)),
-});
-
-export type ListResolverQueryLogConfigAssociationsRequest = {
-  readonly MaxResults?: number;
-  readonly NextToken?: string;
-  readonly Filters?: globalThis.ReadonlyArray<Filter>;
-  readonly SortBy?: string;
-  readonly SortOrder?: SortOrder;
-};
-
-export const ListResolverQueryLogConfigAssociationsRequest = Schema.Struct({
-  MaxResults: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
-        }),
-      )
-      .check(
-        Schema.isLessThanOrEqualTo(100).annotate({
-          expected: "a value less than or equal to 100",
-        }),
-      ),
-  ),
-  NextToken: Schema.optionalKey(Schema.String),
-  Filters: Schema.optionalKey(Schema.Array(Filter)),
-  SortBy: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
-  ),
-  SortOrder: Schema.optionalKey(SortOrder),
-});
-
-export type ListResolverQueryLogConfigAssociationsResponse = {
-  readonly NextToken?: string;
-  readonly TotalCount?: number;
-  readonly TotalFilteredCount?: number;
-  readonly ResolverQueryLogConfigAssociations?: globalThis.ReadonlyArray<ResolverQueryLogConfigAssociation>;
-};
-
-export const ListResolverQueryLogConfigAssociationsResponse = Schema.Struct({
-  NextToken: Schema.optionalKey(Schema.String),
-  TotalCount: Schema.optionalKey(
-    Schema.Number.annotate({ default: 0, format: "int32" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-    ),
-  ),
-  TotalFilteredCount: Schema.optionalKey(
-    Schema.Number.annotate({ default: 0, format: "int32" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-    ),
-  ),
-  ResolverQueryLogConfigAssociations: Schema.optionalKey(
-    Schema.Array(ResolverQueryLogConfigAssociation),
-  ),
-});
-
-export type ListResolverQueryLogConfigsRequest = {
-  readonly MaxResults?: number;
-  readonly NextToken?: string;
-  readonly Filters?: globalThis.ReadonlyArray<Filter>;
-  readonly SortBy?: string;
-  readonly SortOrder?: SortOrder;
-};
-
-export const ListResolverQueryLogConfigsRequest = Schema.Struct({
-  MaxResults: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
-        }),
-      )
-      .check(
-        Schema.isLessThanOrEqualTo(100).annotate({
-          expected: "a value less than or equal to 100",
-        }),
-      ),
-  ),
-  NextToken: Schema.optionalKey(Schema.String),
-  Filters: Schema.optionalKey(Schema.Array(Filter)),
-  SortBy: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
-  ),
-  SortOrder: Schema.optionalKey(SortOrder),
-});
-
-export type ListResolverQueryLogConfigsResponse = {
-  readonly NextToken?: string;
-  readonly TotalCount?: number;
-  readonly TotalFilteredCount?: number;
-  readonly ResolverQueryLogConfigs?: globalThis.ReadonlyArray<ResolverQueryLogConfig>;
-};
-
-export const ListResolverQueryLogConfigsResponse = Schema.Struct({
-  NextToken: Schema.optionalKey(Schema.String),
-  TotalCount: Schema.optionalKey(
-    Schema.Number.annotate({ default: 0, format: "int32" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-    ),
-  ),
-  TotalFilteredCount: Schema.optionalKey(
-    Schema.Number.annotate({ default: 0, format: "int32" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-    ),
-  ),
-  ResolverQueryLogConfigs: Schema.optionalKey(
-    Schema.Array(ResolverQueryLogConfig),
-  ),
-});
-
-export type ListResolverRuleAssociationsRequest = {
-  readonly MaxResults?: number;
-  readonly NextToken?: string;
-  readonly Filters?: globalThis.ReadonlyArray<Filter>;
-};
-
-export const ListResolverRuleAssociationsRequest = Schema.Struct({
-  MaxResults: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
-        }),
-      )
-      .check(
-        Schema.isLessThanOrEqualTo(100).annotate({
-          expected: "a value less than or equal to 100",
-        }),
-      ),
-  ),
-  NextToken: Schema.optionalKey(Schema.String),
-  Filters: Schema.optionalKey(Schema.Array(Filter)),
-});
-
-export type ListResolverRuleAssociationsResponse = {
-  readonly NextToken?: string;
-  readonly MaxResults?: number;
-  readonly ResolverRuleAssociations?: globalThis.ReadonlyArray<ResolverRuleAssociation>;
-};
-
-export const ListResolverRuleAssociationsResponse = Schema.Struct({
-  NextToken: Schema.optionalKey(Schema.String),
-  MaxResults: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
-        }),
-      )
-      .check(
-        Schema.isLessThanOrEqualTo(100).annotate({
-          expected: "a value less than or equal to 100",
-        }),
-      ),
-  ),
-  ResolverRuleAssociations: Schema.optionalKey(
-    Schema.Array(ResolverRuleAssociation),
-  ),
-});
-
-export type ListResolverRulesRequest = {
-  readonly MaxResults?: number;
-  readonly NextToken?: string;
-  readonly Filters?: globalThis.ReadonlyArray<Filter>;
-};
-
-export const ListResolverRulesRequest = Schema.Struct({
-  MaxResults: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
-        }),
-      )
-      .check(
-        Schema.isLessThanOrEqualTo(100).annotate({
-          expected: "a value less than or equal to 100",
-        }),
-      ),
-  ),
-  NextToken: Schema.optionalKey(Schema.String),
-  Filters: Schema.optionalKey(Schema.Array(Filter)),
-});
-
-export type ListResolverRulesResponse = {
-  readonly NextToken?: string;
-  readonly MaxResults?: number;
-  readonly ResolverRules?: globalThis.ReadonlyArray<ResolverRule>;
-};
-
-export const ListResolverRulesResponse = Schema.Struct({
-  NextToken: Schema.optionalKey(Schema.String),
-  MaxResults: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
-        }),
-      )
-      .check(
-        Schema.isLessThanOrEqualTo(100).annotate({
-          expected: "a value less than or equal to 100",
-        }),
-      ),
-  ),
-  ResolverRules: Schema.optionalKey(Schema.Array(ResolverRule)),
-});
-
-export type ListTagsForResourceRequest = {
-  readonly ResourceArn: string;
-  readonly MaxResults?: number;
-  readonly NextToken?: string;
-};
-
-export const ListTagsForResourceRequest = Schema.Struct({
-  ResourceArn: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(255).annotate({
-      expected: "a string with at most 255 code points",
-    }),
-  ),
-  MaxResults: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
-        }),
-      )
-      .check(
-        Schema.isLessThanOrEqualTo(100).annotate({
-          expected: "a value less than or equal to 100",
-        }),
-      ),
-  ),
-  NextToken: Schema.optionalKey(Schema.String),
-});
-
-export type ListTagsForResourceResponse = {
-  readonly Tags?: globalThis.ReadonlyArray<Tag>;
-  readonly NextToken?: string;
-};
-
-export const ListTagsForResourceResponse = Schema.Struct({
-  Tags: Schema.optionalKey(
-    Schema.Array(Tag)
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(200).annotate({
-          expected: "a value with a length of at most 200",
-        }),
-      ),
-  ),
-  NextToken: Schema.optionalKey(Schema.String),
-});
-
-export type PutFirewallRuleGroupPolicyRequest = {
-  readonly Arn: string;
-  readonly FirewallRuleGroupPolicy: string;
-};
-
-export const PutFirewallRuleGroupPolicyRequest = Schema.Struct({
-  Arn: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(255).annotate({
-      expected: "a string with at most 255 code points",
-    }),
-  ),
-  FirewallRuleGroupPolicy: Schema.String.check(
-    Schema.isMinCodePoints(0).annotate({
-      expected: "a string with at least 0 code points",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(30000).annotate({
-      expected: "a string with at most 30000 code points",
-    }),
-  ),
-});
-
-export type PutFirewallRuleGroupPolicyResponse = {
-  readonly ReturnValue?: boolean;
-};
-
-export const PutFirewallRuleGroupPolicyResponse = Schema.Struct({
-  ReturnValue: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
-});
-
-export type PutResolverQueryLogConfigPolicyRequest = {
-  readonly Arn: string;
-  readonly ResolverQueryLogConfigPolicy: string;
-};
-
-export const PutResolverQueryLogConfigPolicyRequest = Schema.Struct({
-  Arn: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(255).annotate({
-      expected: "a string with at most 255 code points",
-    }),
-  ),
-  ResolverQueryLogConfigPolicy: Schema.String.check(
-    Schema.isMinCodePoints(0).annotate({
-      expected: "a string with at least 0 code points",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(30000).annotate({
-      expected: "a string with at most 30000 code points",
-    }),
-  ),
-});
-
-export type PutResolverQueryLogConfigPolicyResponse = {
-  readonly ReturnValue?: boolean;
-};
-
-export const PutResolverQueryLogConfigPolicyResponse = Schema.Struct({
-  ReturnValue: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
-});
-
-export type InvalidPolicyDocument = { readonly Message?: string };
-
-export const InvalidPolicyDocument = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
-
-export type PutResolverRulePolicyRequest = {
-  readonly Arn: string;
-  readonly ResolverRulePolicy: string;
-};
-
-export const PutResolverRulePolicyRequest = Schema.Struct({
-  Arn: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(255).annotate({
-      expected: "a string with at most 255 code points",
-    }),
-  ),
-  ResolverRulePolicy: Schema.String.check(
-    Schema.isMinCodePoints(0).annotate({
-      expected: "a string with at least 0 code points",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(30000).annotate({
-      expected: "a string with at most 30000 code points",
-    }),
-  ),
-});
-
-export type PutResolverRulePolicyResponse = { readonly ReturnValue?: boolean };
-
-export const PutResolverRulePolicyResponse = Schema.Struct({
-  ReturnValue: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
-});
-
-export type TagResourceRequest = {
-  readonly ResourceArn: string;
-  readonly Tags: globalThis.ReadonlyArray<Tag>;
-};
-
-export const TagResourceRequest = Schema.Struct({
-  ResourceArn: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(255).annotate({
-      expected: "a string with at most 255 code points",
-    }),
-  ),
-  Tags: Schema.Array(Tag)
-    .check(
+export const UntagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    ResourceArn: Arn,
+    TagKeys: Schema.Array(TagKey).check(
       Schema.isMinLength(0).annotate({
         expected: "a value with a length of at least 0",
       }),
-    )
-    .check(
       Schema.isMaxLength(200).annotate({
         expected: "a value with a length of at most 200",
       }),
     ),
-});
+  }),
+);
 
-export type InvalidTagException = { readonly Message?: string };
+export type UntagResourceRequest = typeof UntagResourceRequest.Type;
 
-export const InvalidTagException = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
-
-export type UntagResourceRequest = {
-  readonly ResourceArn: string;
-  readonly TagKeys: globalThis.ReadonlyArray<string>;
-};
-
-export const UntagResourceRequest = Schema.Struct({
-  ResourceArn: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
+export const UpdateFirewallConfigRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      ResourceId: ResourceId,
+      FirewallFailOpen: FirewallFailOpenStatus,
     }),
-  ).check(
-    Schema.isMaxCodePoints(255).annotate({
-      expected: "a string with at most 255 code points",
+);
+
+export type UpdateFirewallConfigRequest =
+  typeof UpdateFirewallConfigRequest.Type;
+
+export const UpdateFirewallDomainsRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      FirewallDomainListId: ResourceId,
+      Operation: FirewallDomainUpdateOperation,
+      Domains: Schema.Array(FirewallDomainName),
     }),
-  ),
-  TagKeys: Schema.Array(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(128).annotate({
-        expected: "a string with at most 128 code points",
-      }),
-    ),
-  )
-    .check(
-      Schema.isMinLength(0).annotate({
-        expected: "a value with a length of at least 0",
-      }),
-    )
-    .check(
-      Schema.isMaxLength(200).annotate({
-        expected: "a value with a length of at most 200",
-      }),
-    ),
-});
+);
 
-export type UpdateFirewallConfigRequest = {
-  readonly ResourceId: string;
-  readonly FirewallFailOpen: FirewallFailOpenStatus;
-};
+export type UpdateFirewallDomainsRequest =
+  typeof UpdateFirewallDomainsRequest.Type;
 
-export const UpdateFirewallConfigRequest = Schema.Struct({
-  ResourceId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
+export const UpdateResolverConfigRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      ResourceId: ResourceId,
+      AutodefinedReverseFlag: AutodefinedReverseFlag,
     }),
-  ).check(
-    Schema.isMaxCodePoints(64).annotate({
-      expected: "a string with at most 64 code points",
+);
+
+export type UpdateResolverConfigRequest =
+  typeof UpdateResolverConfigRequest.Type;
+
+export const UpdateResolverDnssecConfigRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      ResourceId: ResourceId,
+      Validation: Validation,
     }),
-  ),
-  FirewallFailOpen: FirewallFailOpenStatus,
-});
+  );
 
-export type UpdateFirewallConfigResponse = {
-  readonly FirewallConfig?: FirewallConfig;
-};
+export type UpdateResolverDnssecConfigRequest =
+  typeof UpdateResolverDnssecConfigRequest.Type;
 
-export const UpdateFirewallConfigResponse = Schema.Struct({
-  FirewallConfig: Schema.optionalKey(FirewallConfig),
-});
+export const Tag = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    Key: TagKey,
+    Value: TagValue,
+  }).annotate({ identifier: "Tag" }),
+);
 
-export type UpdateFirewallDomainsRequest = {
-  readonly FirewallDomainListId: string;
-  readonly Operation: FirewallDomainUpdateOperation;
-  readonly Domains: globalThis.ReadonlyArray<string>;
-};
+export type Tag = typeof Tag.Type;
 
-export const UpdateFirewallDomainsRequest = Schema.Struct({
-  FirewallDomainListId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(64).annotate({
-      expected: "a string with at most 64 code points",
-    }),
-  ),
-  Operation: FirewallDomainUpdateOperation,
-  Domains: Schema.Array(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(255).annotate({
-        expected: "a string with at most 255 code points",
-      }),
-    ),
-  ),
-});
-
-export type UpdateFirewallDomainsResponse = {
-  readonly Id?: string;
-  readonly Name?: string;
-  readonly Status?: FirewallDomainListStatus;
-  readonly StatusMessage?: string;
-};
-
-export const UpdateFirewallDomainsResponse = Schema.Struct({
-  Id: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
-  ),
-  Name: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^(?!^[0-9]+$)([a-zA-Z0-9\\-_' ']+)$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^(?!^[0-9]+$)([a-zA-Z0-9\\-_' ']+)$",
-        }),
+export const FirewallRuleGroupAssociation = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      Id: Schema.optionalKey(ResourceId),
+      Arn: Schema.optionalKey(Arn),
+      FirewallRuleGroupId: Schema.optionalKey(ResourceId),
+      VpcId: Schema.optionalKey(ResourceId),
+      Name: Schema.optionalKey(Name),
+      Priority: Schema.optionalKey(
+        Schema.Number.annotate({ format: "int32" }).check(
+          Schema.isInt().annotate({ expected: "an integer" }),
+        ),
       ),
-  ),
-  Status: Schema.optionalKey(FirewallDomainListStatus),
-  StatusMessage: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(255).annotate({
-        expected: "a string with at most 255 code points",
-      }),
-    ),
-  ),
-});
+      MutationProtection: Schema.optionalKey(MutationProtectionStatus),
+      ManagedOwnerName: Schema.optionalKey(ServicePrinciple),
+      Status: Schema.optionalKey(FirewallRuleGroupAssociationStatus),
+      StatusMessage: Schema.optionalKey(StatusMessage),
+      CreatorRequestId: Schema.optionalKey(CreatorRequestId),
+      CreationTime: Schema.optionalKey(Rfc3339TimeString),
+      ModificationTime: Schema.optionalKey(Rfc3339TimeString),
+    }).annotate({ identifier: "FirewallRuleGroupAssociation" }),
+);
 
-export type UpdateFirewallRuleRequest = {
-  readonly FirewallRuleGroupId: string;
-  readonly FirewallDomainListId?: string;
-  readonly FirewallThreatProtectionId?: string;
-  readonly Priority?: number;
-  readonly Action?: Action;
-  readonly BlockResponse?: BlockResponse;
-  readonly BlockOverrideDomain?: string;
-  readonly BlockOverrideDnsType?: BlockOverrideDnsType;
-  readonly BlockOverrideTtl?: number;
-  readonly Name?: string;
-  readonly FirewallDomainRedirectionAction?: FirewallDomainRedirectionAction;
-  readonly Qtype?: string;
-  readonly DnsThreatProtection?: DnsThreatProtection;
-  readonly ConfidenceThreshold?: ConfidenceThreshold;
-  readonly FirewallRuleType?: FirewallRuleType;
-};
+export type FirewallRuleGroupAssociation =
+  typeof FirewallRuleGroupAssociation.Type;
 
-export const UpdateFirewallRuleRequest = Schema.Struct({
-  FirewallRuleGroupId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(64).annotate({
-      expected: "a string with at most 64 code points",
-    }),
-  ),
-  FirewallDomainListId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
-  ),
-  FirewallThreatProtectionId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
-  ),
-  Priority: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-    ),
-  ),
-  Action: Schema.optionalKey(Action),
-  BlockResponse: Schema.optionalKey(BlockResponse),
-  BlockOverrideDomain: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(255).annotate({
-        expected: "a string with at most 255 code points",
-      }),
-    ),
-  ),
-  BlockOverrideDnsType: Schema.optionalKey(BlockOverrideDnsType),
-  BlockOverrideTtl: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(0).annotate({
-          expected: "a value greater than or equal to 0",
-        }),
-      )
-      .check(
-        Schema.isLessThanOrEqualTo(604800).annotate({
-          expected: "a value less than or equal to 604800",
-        }),
+export const IpAddressUpdate = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    IpId: Schema.optionalKey(ResourceId),
+    SubnetId: Schema.optionalKey(SubnetId),
+    Ip: Schema.optionalKey(Ip),
+    Ipv6: Schema.optionalKey(Ipv6),
+  }).annotate({ identifier: "IpAddressUpdate" }),
+);
+
+export type IpAddressUpdate = typeof IpAddressUpdate.Type;
+
+export const IpAddressRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    SubnetId: SubnetId,
+    Ip: Schema.optionalKey(Ip),
+    Ipv6: Schema.optionalKey(Ipv6),
+  }).annotate({ identifier: "IpAddressRequest" }),
+);
+
+export type IpAddressRequest = typeof IpAddressRequest.Type;
+
+export const UpdateIpAddress = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    IpId: ResourceId,
+    Ipv6: Ipv6,
+  }).annotate({ identifier: "UpdateIpAddress" }),
+);
+
+export type UpdateIpAddress = typeof UpdateIpAddress.Type;
+
+export const ResolverEndpoint = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    Id: Schema.optionalKey(ResourceId),
+    CreatorRequestId: Schema.optionalKey(CreatorRequestId),
+    Arn: Schema.optionalKey(Arn),
+    Name: Schema.optionalKey(Name),
+    SecurityGroupIds: Schema.optionalKey(Schema.Array(ResourceId)),
+    Direction: Schema.optionalKey(ResolverEndpointDirection),
+    IpAddressCount: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
       ),
-  ),
-  Name: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^(?!^[0-9]+$)([a-zA-Z0-9\\-_' ']+)$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^(?!^[0-9]+$)([a-zA-Z0-9\\-_' ']+)$",
-        }),
-      ),
-  ),
-  FirewallDomainRedirectionAction: Schema.optionalKey(
-    FirewallDomainRedirectionAction,
-  ),
-  Qtype: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(16).annotate({
-        expected: "a string with at most 16 code points",
-      }),
     ),
-  ),
-  DnsThreatProtection: Schema.optionalKey(DnsThreatProtection),
-  ConfidenceThreshold: Schema.optionalKey(ConfidenceThreshold),
-  FirewallRuleType: Schema.optionalKey(FirewallRuleType),
-});
-
-export type UpdateFirewallRuleResponse = {
-  readonly FirewallRule?: FirewallRule;
-};
-
-export const UpdateFirewallRuleResponse = Schema.Struct({
-  FirewallRule: Schema.optionalKey(FirewallRule),
-});
-
-export type UpdateFirewallRuleGroupAssociationRequest = {
-  readonly FirewallRuleGroupAssociationId: string;
-  readonly Priority?: number;
-  readonly MutationProtection?: MutationProtectionStatus;
-  readonly Name?: string;
-};
-
-export const UpdateFirewallRuleGroupAssociationRequest = Schema.Struct({
-  FirewallRuleGroupAssociationId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(64).annotate({
-      expected: "a string with at most 64 code points",
-    }),
-  ),
-  Priority: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-    ),
-  ),
-  MutationProtection: Schema.optionalKey(MutationProtectionStatus),
-  Name: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^(?!^[0-9]+$)([a-zA-Z0-9\\-_' ']+)$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^(?!^[0-9]+$)([a-zA-Z0-9\\-_' ']+)$",
-        }),
-      ),
-  ),
-});
-
-export type UpdateFirewallRuleGroupAssociationResponse = {
-  readonly FirewallRuleGroupAssociation?: FirewallRuleGroupAssociation;
-};
-
-export const UpdateFirewallRuleGroupAssociationResponse = Schema.Struct({
-  FirewallRuleGroupAssociation: Schema.optionalKey(
-    FirewallRuleGroupAssociation,
-  ),
-});
-
-export type UpdateOutpostResolverRequest = {
-  readonly Id: string;
-  readonly Name?: string;
-  readonly InstanceCount?: number;
-  readonly PreferredInstanceType?: string;
-};
-
-export const UpdateOutpostResolverRequest = Schema.Struct({
-  Id: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(64).annotate({
-      expected: "a string with at most 64 code points",
-    }),
-  ),
-  Name: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(255).annotate({
-        expected: "a string with at most 255 code points",
-      }),
-    ),
-  ),
-  InstanceCount: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-    ),
-  ),
-  PreferredInstanceType: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(255).annotate({
-        expected: "a string with at most 255 code points",
-      }),
-    ),
-  ),
-});
-
-export type UpdateOutpostResolverResponse = {
-  readonly OutpostResolver?: OutpostResolver;
-};
-
-export const UpdateOutpostResolverResponse = Schema.Struct({
-  OutpostResolver: Schema.optionalKey(OutpostResolver),
-});
-
-export type UpdateResolverConfigRequest = {
-  readonly ResourceId: string;
-  readonly AutodefinedReverseFlag: AutodefinedReverseFlag;
-};
-
-export const UpdateResolverConfigRequest = Schema.Struct({
-  ResourceId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(64).annotate({
-      expected: "a string with at most 64 code points",
-    }),
-  ),
-  AutodefinedReverseFlag: AutodefinedReverseFlag,
-});
-
-export type UpdateResolverConfigResponse = {
-  readonly ResolverConfig?: ResolverConfig;
-};
-
-export const UpdateResolverConfigResponse = Schema.Struct({
-  ResolverConfig: Schema.optionalKey(ResolverConfig),
-});
-
-export type UpdateResolverDnssecConfigRequest = {
-  readonly ResourceId: string;
-  readonly Validation: Validation;
-};
-
-export const UpdateResolverDnssecConfigRequest = Schema.Struct({
-  ResourceId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(64).annotate({
-      expected: "a string with at most 64 code points",
-    }),
-  ),
-  Validation: Validation,
-});
-
-export type UpdateResolverDnssecConfigResponse = {
-  readonly ResolverDNSSECConfig?: ResolverDnssecConfig;
-};
-
-export const UpdateResolverDnssecConfigResponse = Schema.Struct({
-  ResolverDNSSECConfig: Schema.optionalKey(ResolverDnssecConfig),
-});
-
-export type UpdateResolverEndpointRequest = {
-  readonly ResolverEndpointId: string;
-  readonly Name?: string;
-  readonly ResolverEndpointType?: ResolverEndpointType;
-  readonly UpdateIpAddresses?: globalThis.ReadonlyArray<UpdateIpAddress>;
-  readonly Protocols?: globalThis.ReadonlyArray<Protocol>;
-  readonly RniEnhancedMetricsEnabled?: boolean;
-  readonly TargetNameServerMetricsEnabled?: boolean;
-  readonly Dns64Enabled?: boolean;
-  readonly Ipv6InternetAccessEnabled?: boolean;
-};
-
-export const UpdateResolverEndpointRequest = Schema.Struct({
-  ResolverEndpointId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(64).annotate({
-      expected: "a string with at most 64 code points",
-    }),
-  ),
-  Name: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^(?!^[0-9]+$)([a-zA-Z0-9\\-_' ']+)$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^(?!^[0-9]+$)([a-zA-Z0-9\\-_' ']+)$",
-        }),
-      ),
-  ),
-  ResolverEndpointType: Schema.optionalKey(ResolverEndpointType),
-  UpdateIpAddresses: Schema.optionalKey(
-    Schema.Array(UpdateIpAddress)
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      ),
-  ),
-  Protocols: Schema.optionalKey(
-    Schema.Array(Protocol)
-      .check(
+    HostVPCId: Schema.optionalKey(ResourceId),
+    Status: Schema.optionalKey(ResolverEndpointStatus),
+    StatusMessage: Schema.optionalKey(StatusMessage),
+    CreationTime: Schema.optionalKey(Rfc3339TimeString),
+    ModificationTime: Schema.optionalKey(Rfc3339TimeString),
+    OutpostArn: Schema.optionalKey(OutpostArn),
+    PreferredInstanceType: Schema.optionalKey(OutpostInstanceType),
+    ResolverEndpointType: Schema.optionalKey(ResolverEndpointType),
+    Protocols: Schema.optionalKey(
+      Schema.Array(Protocol).check(
         Schema.isMinLength(1).annotate({
           expected: "a value with a length of at least 1",
         }),
-      )
-      .check(
         Schema.isMaxLength(2).annotate({
           expected: "a value with a length of at most 2",
         }),
       ),
-  ),
-  RniEnhancedMetricsEnabled: Schema.optionalKey(Schema.Boolean),
-  TargetNameServerMetricsEnabled: Schema.optionalKey(Schema.Boolean),
-  Dns64Enabled: Schema.optionalKey(Schema.Boolean),
-  Ipv6InternetAccessEnabled: Schema.optionalKey(Schema.Boolean),
-});
+    ),
+    RniEnhancedMetricsEnabled: Schema.optionalKey(Schema.Boolean),
+    TargetNameServerMetricsEnabled: Schema.optionalKey(Schema.Boolean),
+    Dns64Enabled: Schema.optionalKey(Schema.Boolean),
+    Ipv6InternetAccessEnabled: Schema.optionalKey(Schema.Boolean),
+  }).annotate({ identifier: "ResolverEndpoint" }),
+);
 
-export type UpdateResolverEndpointResponse = {
-  readonly ResolverEndpoint?: ResolverEndpoint;
-};
+export type ResolverEndpoint = typeof ResolverEndpoint.Type;
 
-export const UpdateResolverEndpointResponse = Schema.Struct({
-  ResolverEndpoint: Schema.optionalKey(ResolverEndpoint),
-});
+export const ResolverQueryLogConfigAssociation =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      Id: Schema.optionalKey(ResourceId),
+      ResolverQueryLogConfigId: Schema.optionalKey(ResourceId),
+      ResourceId: Schema.optionalKey(ResourceId),
+      Status: Schema.optionalKey(ResolverQueryLogConfigAssociationStatus),
+      Error: Schema.optionalKey(ResolverQueryLogConfigAssociationError),
+      ErrorMessage: Schema.optionalKey(Schema.String),
+      CreationTime: Schema.optionalKey(Rfc3339TimeString),
+    }).annotate({ identifier: "ResolverQueryLogConfigAssociation" }),
+  );
 
-export type UpdateResolverRuleRequest = {
-  readonly ResolverRuleId: string;
-  readonly Config: ResolverRuleConfig;
-};
+export type ResolverQueryLogConfigAssociation =
+  typeof ResolverQueryLogConfigAssociation.Type;
 
-export const UpdateResolverRuleRequest = Schema.Struct({
-  ResolverRuleId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
+export const ResolverRuleAssociation = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    Id: Schema.optionalKey(ResourceId),
+    ResolverRuleId: Schema.optionalKey(ResourceId),
+    Name: Schema.optionalKey(Name),
+    VPCId: Schema.optionalKey(ResourceId),
+    Status: Schema.optionalKey(ResolverRuleAssociationStatus),
+    StatusMessage: Schema.optionalKey(StatusMessage),
+  }).annotate({ identifier: "ResolverRuleAssociation" }),
+);
+
+export type ResolverRuleAssociation = typeof ResolverRuleAssociation.Type;
+
+export const FirewallDomainList = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    Id: Schema.optionalKey(ResourceId),
+    Arn: Schema.optionalKey(Arn),
+    Name: Schema.optionalKey(Name),
+    DomainCount: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+      ),
+    ),
+    Status: Schema.optionalKey(FirewallDomainListStatus),
+    StatusMessage: Schema.optionalKey(StatusMessage),
+    ManagedOwnerName: Schema.optionalKey(ServicePrinciple),
+    CreatorRequestId: Schema.optionalKey(CreatorRequestId),
+    CreationTime: Schema.optionalKey(Rfc3339TimeString),
+    ModificationTime: Schema.optionalKey(Rfc3339TimeString),
+    Category: Schema.optionalKey(Category),
+    ManagedListType: Schema.optionalKey(DomainListType),
+  }).annotate({ identifier: "FirewallDomainList" }),
+);
+
+export type FirewallDomainList = typeof FirewallDomainList.Type;
+
+export const FirewallDomainListMetadata = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    Id: Schema.optionalKey(ResourceId),
+    Arn: Schema.optionalKey(Arn),
+    Name: Schema.optionalKey(Name),
+    CreatorRequestId: Schema.optionalKey(CreatorRequestId),
+    ManagedOwnerName: Schema.optionalKey(ServicePrinciple),
+    ManagedListType: Schema.optionalKey(DomainListType),
+    Category: Schema.optionalKey(Category),
+  }).annotate({ identifier: "FirewallDomainListMetadata" }),
+);
+
+export type FirewallDomainListMetadata = typeof FirewallDomainListMetadata.Type;
+
+export const FirewallConfig = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    Id: Schema.optionalKey(ResourceId),
+    ResourceId: Schema.optionalKey(ResourceId),
+    OwnerId: Schema.optionalKey(AccountId),
+    FirewallFailOpen: Schema.optionalKey(FirewallFailOpenStatus),
+  }).annotate({ identifier: "FirewallConfig" }),
+);
+
+export type FirewallConfig = typeof FirewallConfig.Type;
+
+export const FirewallRuleGroup = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    Id: Schema.optionalKey(ResourceId),
+    Arn: Schema.optionalKey(Arn),
+    Name: Schema.optionalKey(Name),
+    RuleCount: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+      ),
+    ),
+    Status: Schema.optionalKey(FirewallRuleGroupStatus),
+    StatusMessage: Schema.optionalKey(StatusMessage),
+    OwnerId: Schema.optionalKey(AccountId),
+    CreatorRequestId: Schema.optionalKey(CreatorRequestId),
+    ShareStatus: Schema.optionalKey(ShareStatus),
+    CreationTime: Schema.optionalKey(Rfc3339TimeString),
+    ModificationTime: Schema.optionalKey(Rfc3339TimeString),
+  }).annotate({ identifier: "FirewallRuleGroup" }),
+);
+
+export type FirewallRuleGroup = typeof FirewallRuleGroup.Type;
+
+export const FirewallRuleGroupMetadata = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    Id: Schema.optionalKey(ResourceId),
+    Arn: Schema.optionalKey(Arn),
+    Name: Schema.optionalKey(Name),
+    OwnerId: Schema.optionalKey(AccountId),
+    CreatorRequestId: Schema.optionalKey(CreatorRequestId),
+    ShareStatus: Schema.optionalKey(ShareStatus),
+  }).annotate({ identifier: "FirewallRuleGroupMetadata" }),
+);
+
+export type FirewallRuleGroupMetadata = typeof FirewallRuleGroupMetadata.Type;
+
+export const OutpostResolver = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    Arn: Schema.optionalKey(Arn),
+    CreationTime: Schema.optionalKey(Rfc3339TimeString),
+    ModificationTime: Schema.optionalKey(Rfc3339TimeString),
+    CreatorRequestId: Schema.optionalKey(CreatorRequestId),
+    Id: Schema.optionalKey(ResourceId),
+    InstanceCount: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+      ),
+    ),
+    PreferredInstanceType: Schema.optionalKey(OutpostInstanceType),
+    Name: Schema.optionalKey(OutpostResolverName),
+    Status: Schema.optionalKey(OutpostResolverStatus),
+    StatusMessage: Schema.optionalKey(OutpostResolverStatusMessage),
+    OutpostArn: Schema.optionalKey(OutpostArn),
+  }).annotate({ identifier: "OutpostResolver" }),
+);
+
+export type OutpostResolver = typeof OutpostResolver.Type;
+
+export const ResolverQueryLogConfig = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    Id: Schema.optionalKey(ResourceId),
+    OwnerId: Schema.optionalKey(AccountId),
+    Status: Schema.optionalKey(ResolverQueryLogConfigStatus),
+    ShareStatus: Schema.optionalKey(ShareStatus),
+    AssociationCount: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32", default: 0 }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+      ),
+    ),
+    Arn: Schema.optionalKey(Arn),
+    Name: Schema.optionalKey(ResolverQueryLogConfigName),
+    DestinationArn: Schema.optionalKey(DestinationArn),
+    CreatorRequestId: Schema.optionalKey(CreatorRequestId),
+    CreationTime: Schema.optionalKey(Rfc3339TimeString),
+  }).annotate({ identifier: "ResolverQueryLogConfig" }),
+);
+
+export type ResolverQueryLogConfig = typeof ResolverQueryLogConfig.Type;
+
+export const TargetAddress = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    Ip: Schema.optionalKey(Ip),
+    Port: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+        Schema.isGreaterThanOrEqualTo(0).annotate({
+          expected: "a value greater than or equal to 0",
+        }),
+        Schema.isLessThanOrEqualTo(65535).annotate({
+          expected: "a value less than or equal to 65535",
+        }),
+      ),
+    ),
+    Ipv6: Schema.optionalKey(Ipv6),
+    Protocol: Schema.optionalKey(Protocol),
+    ServerNameIndication: Schema.optionalKey(ServerNameIndication),
+  }).annotate({ identifier: "TargetAddress" }),
+);
+
+export type TargetAddress = typeof TargetAddress.Type;
+
+export const ResolverConfig = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    Id: Schema.optionalKey(ResourceId),
+    ResourceId: Schema.optionalKey(ResourceId),
+    OwnerId: Schema.optionalKey(AccountId),
+    AutodefinedReverse: Schema.optionalKey(ResolverAutodefinedReverseStatus),
+  }).annotate({ identifier: "ResolverConfig" }),
+);
+
+export type ResolverConfig = typeof ResolverConfig.Type;
+
+export const ResolverDnssecConfig = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    Id: Schema.optionalKey(ResourceId),
+    OwnerId: Schema.optionalKey(AccountId),
+    ResourceId: Schema.optionalKey(ResourceId),
+    ValidationStatus: Schema.optionalKey(ResolverDNSSECValidationStatus),
+  }).annotate({ identifier: "ResolverDnssecConfig" }),
+);
+
+export type ResolverDnssecConfig = typeof ResolverDnssecConfig.Type;
+
+export const Filter = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    Name: Schema.optionalKey(FilterName),
+    Values: Schema.optionalKey(Schema.Array(FilterValue)),
+  }).annotate({ identifier: "Filter" }),
+);
+
+export type Filter = typeof Filter.Type;
+
+export const IpAddressResponse = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    IpId: Schema.optionalKey(ResourceId),
+    SubnetId: Schema.optionalKey(SubnetId),
+    Ip: Schema.optionalKey(Ip),
+    Ipv6: Schema.optionalKey(Ipv6),
+    Status: Schema.optionalKey(IpAddressStatus),
+    StatusMessage: Schema.optionalKey(StatusMessage),
+    CreationTime: Schema.optionalKey(Rfc3339TimeString),
+    ModificationTime: Schema.optionalKey(Rfc3339TimeString),
+  }).annotate({ identifier: "IpAddressResponse" }),
+);
+
+export type IpAddressResponse = typeof IpAddressResponse.Type;
+
+export const PartnerThreatProtectionConfig = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      Partner: PartnerValue,
+    }).annotate({ identifier: "PartnerThreatProtectionConfig" }),
+);
+
+export type PartnerThreatProtectionConfig =
+  typeof PartnerThreatProtectionConfig.Type;
+
+export const FirewallAdvancedContentCategoryConfig =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      Category: FirewallAdvancedContentCategoryValue,
+    }).annotate({ identifier: "FirewallAdvancedContentCategoryConfig" }),
+  );
+
+export type FirewallAdvancedContentCategoryConfig =
+  typeof FirewallAdvancedContentCategoryConfig.Type;
+
+export const FirewallAdvancedThreatCategoryConfig =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      Category: FirewallAdvancedThreatCategoryValue,
+    }).annotate({ identifier: "FirewallAdvancedThreatCategoryConfig" }),
+  );
+
+export type FirewallAdvancedThreatCategoryConfig =
+  typeof FirewallAdvancedThreatCategoryConfig.Type;
+
+export const DnsThreatProtectionRuleTypeConfig =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      Value: DnsThreatProtectionRuleTypeValue,
+      ConfidenceThreshold: ConfidenceThreshold,
+    }).annotate({ identifier: "DnsThreatProtectionRuleTypeConfig" }),
+  );
+
+export type DnsThreatProtectionRuleTypeConfig =
+  typeof DnsThreatProtectionRuleTypeConfig.Type;
+
+export const SubscriptionInfo = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    VendorName: Schema.optionalKey(VendorName),
+    ProductId: Schema.optionalKey(ProductId),
+  }).annotate({ identifier: "SubscriptionInfo" }),
+);
+
+export type SubscriptionInfo = typeof SubscriptionInfo.Type;
+
+export const BatchDeleteFirewallRuleRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      DeleteFirewallRuleEntries: Schema.Array(DeleteFirewallRuleEntry),
     }),
-  ).check(
-    Schema.isMaxCodePoints(64).annotate({
-      expected: "a string with at most 64 code points",
+);
+
+export type BatchDeleteFirewallRuleRequest =
+  typeof BatchDeleteFirewallRuleRequest.Type;
+
+export const BatchDeleteFirewallRuleError = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      FirewallRule: Schema.optionalKey(DeleteFirewallRuleEntry),
+      Code: Schema.optionalKey(Schema.String),
+      Message: Schema.optionalKey(Schema.String),
+    }).annotate({ identifier: "BatchDeleteFirewallRuleError" }),
+);
+
+export type BatchDeleteFirewallRuleError =
+  typeof BatchDeleteFirewallRuleError.Type;
+
+export const AssociateFirewallRuleGroupRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      CreatorRequestId: CreatorRequestId,
+      FirewallRuleGroupId: ResourceId,
+      VpcId: ResourceId,
+      Priority: Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+      ),
+      Name: Name,
+      MutationProtection: Schema.optionalKey(MutationProtectionStatus),
+      Tags: Schema.optionalKey(
+        Schema.Array(Tag).check(
+          Schema.isMinLength(0).annotate({
+            expected: "a value with a length of at least 0",
+          }),
+          Schema.isMaxLength(200).annotate({
+            expected: "a value with a length of at most 200",
+          }),
+        ),
+      ),
     }),
-  ),
-  Config: ResolverRuleConfig,
-});
+  );
 
-export type UpdateResolverRuleResponse = {
-  readonly ResolverRule?: ResolverRule;
-};
+export type AssociateFirewallRuleGroupRequest =
+  typeof AssociateFirewallRuleGroupRequest.Type;
 
-export const UpdateResolverRuleResponse = Schema.Struct({
-  ResolverRule: Schema.optionalKey(ResolverRule),
-});
+export const CreateFirewallDomainListRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      CreatorRequestId: CreatorRequestId,
+      Name: Name,
+      Tags: Schema.optionalKey(
+        Schema.Array(Tag).check(
+          Schema.isMinLength(0).annotate({
+            expected: "a value with a length of at least 0",
+          }),
+          Schema.isMaxLength(200).annotate({
+            expected: "a value with a length of at most 200",
+          }),
+        ),
+      ),
+    }),
+);
+
+export type CreateFirewallDomainListRequest =
+  typeof CreateFirewallDomainListRequest.Type;
+
+export const CreateFirewallRuleGroupRequest = CreateFirewallDomainListRequest;
+
+export type CreateFirewallRuleGroupRequest =
+  typeof CreateFirewallRuleGroupRequest.Type;
+
+export const CreateOutpostResolverRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      CreatorRequestId: CreatorRequestId,
+      Name: OutpostResolverName,
+      InstanceCount: Schema.optionalKey(
+        Schema.Number.annotate({ format: "int32" }).check(
+          Schema.isInt().annotate({ expected: "an integer" }),
+        ),
+      ),
+      PreferredInstanceType: OutpostInstanceType,
+      OutpostArn: OutpostArn,
+      Tags: Schema.optionalKey(
+        Schema.Array(Tag).check(
+          Schema.isMinLength(0).annotate({
+            expected: "a value with a length of at least 0",
+          }),
+          Schema.isMaxLength(200).annotate({
+            expected: "a value with a length of at most 200",
+          }),
+        ),
+      ),
+    }),
+);
+
+export type CreateOutpostResolverRequest =
+  typeof CreateOutpostResolverRequest.Type;
+
+export const CreateResolverQueryLogConfigRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      Name: ResolverQueryLogConfigName,
+      DestinationArn: DestinationArn,
+      CreatorRequestId: CreatorRequestId,
+      Tags: Schema.optionalKey(
+        Schema.Array(Tag).check(
+          Schema.isMinLength(0).annotate({
+            expected: "a value with a length of at least 0",
+          }),
+          Schema.isMaxLength(200).annotate({
+            expected: "a value with a length of at most 200",
+          }),
+        ),
+      ),
+    }),
+  );
+
+export type CreateResolverQueryLogConfigRequest =
+  typeof CreateResolverQueryLogConfigRequest.Type;
+
+export const ListTagsForResourceResponse = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      Tags: Schema.optionalKey(
+        Schema.Array(Tag).check(
+          Schema.isMinLength(0).annotate({
+            expected: "a value with a length of at least 0",
+          }),
+          Schema.isMaxLength(200).annotate({
+            expected: "a value with a length of at most 200",
+          }),
+        ),
+      ),
+      NextToken: Schema.optionalKey(Schema.String),
+    }),
+);
+
+export type ListTagsForResourceResponse =
+  typeof ListTagsForResourceResponse.Type;
+
+export const TagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    ResourceArn: Arn,
+    Tags: Schema.Array(Tag).check(
+      Schema.isMinLength(0).annotate({
+        expected: "a value with a length of at least 0",
+      }),
+      Schema.isMaxLength(200).annotate({
+        expected: "a value with a length of at most 200",
+      }),
+    ),
+  }),
+);
+
+export type TagResourceRequest = typeof TagResourceRequest.Type;
+
+export const AssociateFirewallRuleGroupResponse =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      FirewallRuleGroupAssociation: Schema.optionalKey(
+        FirewallRuleGroupAssociation,
+      ),
+    }),
+  );
+
+export type AssociateFirewallRuleGroupResponse =
+  typeof AssociateFirewallRuleGroupResponse.Type;
+
+export const DisassociateFirewallRuleGroupResponse =
+  AssociateFirewallRuleGroupResponse;
+
+export type DisassociateFirewallRuleGroupResponse =
+  typeof DisassociateFirewallRuleGroupResponse.Type;
+
+export const GetFirewallRuleGroupAssociationResponse =
+  AssociateFirewallRuleGroupResponse;
+
+export type GetFirewallRuleGroupAssociationResponse =
+  typeof GetFirewallRuleGroupAssociationResponse.Type;
+
+export const ListFirewallRuleGroupAssociationsResponse =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      NextToken: Schema.optionalKey(Schema.String),
+      FirewallRuleGroupAssociations: Schema.optionalKey(
+        Schema.Array(FirewallRuleGroupAssociation),
+      ),
+    }),
+  );
+
+export type ListFirewallRuleGroupAssociationsResponse =
+  typeof ListFirewallRuleGroupAssociationsResponse.Type;
+
+export const UpdateFirewallRuleGroupAssociationResponse =
+  AssociateFirewallRuleGroupResponse;
+
+export type UpdateFirewallRuleGroupAssociationResponse =
+  typeof UpdateFirewallRuleGroupAssociationResponse.Type;
+
+export const AssociateResolverEndpointIpAddressRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      ResolverEndpointId: ResourceId,
+      IpAddress: IpAddressUpdate,
+    }),
+  );
+
+export type AssociateResolverEndpointIpAddressRequest =
+  typeof AssociateResolverEndpointIpAddressRequest.Type;
+
+export const DisassociateResolverEndpointIpAddressRequest =
+  AssociateResolverEndpointIpAddressRequest;
+
+export type DisassociateResolverEndpointIpAddressRequest =
+  typeof DisassociateResolverEndpointIpAddressRequest.Type;
+
+export const CreateResolverEndpointRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      CreatorRequestId: CreatorRequestId,
+      Name: Schema.optionalKey(Name),
+      SecurityGroupIds: Schema.Array(ResourceId),
+      Direction: ResolverEndpointDirection,
+      IpAddresses: Schema.Array(IpAddressRequest).check(
+        Schema.isMinLength(2).annotate({
+          expected: "a value with a length of at least 2",
+        }),
+        Schema.isMaxLength(20).annotate({
+          expected: "a value with a length of at most 20",
+        }),
+      ),
+      OutpostArn: Schema.optionalKey(OutpostArn),
+      PreferredInstanceType: Schema.optionalKey(OutpostInstanceType),
+      Tags: Schema.optionalKey(
+        Schema.Array(Tag).check(
+          Schema.isMinLength(0).annotate({
+            expected: "a value with a length of at least 0",
+          }),
+          Schema.isMaxLength(200).annotate({
+            expected: "a value with a length of at most 200",
+          }),
+        ),
+      ),
+      ResolverEndpointType: Schema.optionalKey(ResolverEndpointType),
+      Protocols: Schema.optionalKey(
+        Schema.Array(Protocol).check(
+          Schema.isMinLength(1).annotate({
+            expected: "a value with a length of at least 1",
+          }),
+          Schema.isMaxLength(2).annotate({
+            expected: "a value with a length of at most 2",
+          }),
+        ),
+      ),
+      RniEnhancedMetricsEnabled: Schema.optionalKey(Schema.Boolean),
+      TargetNameServerMetricsEnabled: Schema.optionalKey(Schema.Boolean),
+      Dns64Enabled: Schema.optionalKey(Schema.Boolean),
+      Ipv6InternetAccessEnabled: Schema.optionalKey(Schema.Boolean),
+    }),
+);
+
+export type CreateResolverEndpointRequest =
+  typeof CreateResolverEndpointRequest.Type;
+
+export const UpdateResolverEndpointRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      ResolverEndpointId: ResourceId,
+      Name: Schema.optionalKey(Name),
+      ResolverEndpointType: Schema.optionalKey(ResolverEndpointType),
+      UpdateIpAddresses: Schema.optionalKey(
+        Schema.Array(UpdateIpAddress).check(
+          Schema.isMinLength(0).annotate({
+            expected: "a value with a length of at least 0",
+          }),
+          Schema.isMaxLength(50).annotate({
+            expected: "a value with a length of at most 50",
+          }),
+        ),
+      ),
+      Protocols: Schema.optionalKey(
+        Schema.Array(Protocol).check(
+          Schema.isMinLength(1).annotate({
+            expected: "a value with a length of at least 1",
+          }),
+          Schema.isMaxLength(2).annotate({
+            expected: "a value with a length of at most 2",
+          }),
+        ),
+      ),
+      RniEnhancedMetricsEnabled: Schema.optionalKey(Schema.Boolean),
+      TargetNameServerMetricsEnabled: Schema.optionalKey(Schema.Boolean),
+      Dns64Enabled: Schema.optionalKey(Schema.Boolean),
+      Ipv6InternetAccessEnabled: Schema.optionalKey(Schema.Boolean),
+    }),
+);
+
+export type UpdateResolverEndpointRequest =
+  typeof UpdateResolverEndpointRequest.Type;
+
+export const AssociateResolverEndpointIpAddressResponse =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      ResolverEndpoint: Schema.optionalKey(ResolverEndpoint),
+    }),
+  );
+
+export type AssociateResolverEndpointIpAddressResponse =
+  typeof AssociateResolverEndpointIpAddressResponse.Type;
+
+export const CreateResolverEndpointResponse =
+  AssociateResolverEndpointIpAddressResponse;
+
+export type CreateResolverEndpointResponse =
+  typeof CreateResolverEndpointResponse.Type;
+
+export const DeleteResolverEndpointResponse =
+  AssociateResolverEndpointIpAddressResponse;
+
+export type DeleteResolverEndpointResponse =
+  typeof DeleteResolverEndpointResponse.Type;
+
+export const DisassociateResolverEndpointIpAddressResponse =
+  AssociateResolverEndpointIpAddressResponse;
+
+export type DisassociateResolverEndpointIpAddressResponse =
+  typeof DisassociateResolverEndpointIpAddressResponse.Type;
+
+export const GetResolverEndpointResponse =
+  AssociateResolverEndpointIpAddressResponse;
+
+export type GetResolverEndpointResponse =
+  typeof GetResolverEndpointResponse.Type;
+
+export const ListResolverEndpointsResponse = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      NextToken: Schema.optionalKey(Schema.String),
+      MaxResults: Schema.optionalKey(
+        Schema.Number.annotate({ format: "int32" }).check(
+          Schema.isInt().annotate({ expected: "an integer" }),
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+          Schema.isLessThanOrEqualTo(100).annotate({
+            expected: "a value less than or equal to 100",
+          }),
+        ),
+      ),
+      ResolverEndpoints: Schema.optionalKey(Schema.Array(ResolverEndpoint)),
+    }),
+);
+
+export type ListResolverEndpointsResponse =
+  typeof ListResolverEndpointsResponse.Type;
+
+export const UpdateResolverEndpointResponse =
+  AssociateResolverEndpointIpAddressResponse;
+
+export type UpdateResolverEndpointResponse =
+  typeof UpdateResolverEndpointResponse.Type;
+
+export const AssociateResolverQueryLogConfigResponse =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      ResolverQueryLogConfigAssociation: Schema.optionalKey(
+        ResolverQueryLogConfigAssociation,
+      ),
+    }),
+  );
+
+export type AssociateResolverQueryLogConfigResponse =
+  typeof AssociateResolverQueryLogConfigResponse.Type;
+
+export const DisassociateResolverQueryLogConfigResponse =
+  AssociateResolverQueryLogConfigResponse;
+
+export type DisassociateResolverQueryLogConfigResponse =
+  typeof DisassociateResolverQueryLogConfigResponse.Type;
+
+export const GetResolverQueryLogConfigAssociationResponse =
+  AssociateResolverQueryLogConfigResponse;
+
+export type GetResolverQueryLogConfigAssociationResponse =
+  typeof GetResolverQueryLogConfigAssociationResponse.Type;
+
+export const ListResolverQueryLogConfigAssociationsResponse =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      NextToken: Schema.optionalKey(Schema.String),
+      TotalCount: Schema.optionalKey(
+        Schema.Number.annotate({ format: "int32", default: 0 }).check(
+          Schema.isInt().annotate({ expected: "an integer" }),
+        ),
+      ),
+      TotalFilteredCount: Schema.optionalKey(
+        Schema.Number.annotate({ format: "int32", default: 0 }).check(
+          Schema.isInt().annotate({ expected: "an integer" }),
+        ),
+      ),
+      ResolverQueryLogConfigAssociations: Schema.optionalKey(
+        Schema.Array(ResolverQueryLogConfigAssociation),
+      ),
+    }),
+  );
+
+export type ListResolverQueryLogConfigAssociationsResponse =
+  typeof ListResolverQueryLogConfigAssociationsResponse.Type;
+
+export const AssociateResolverRuleResponse = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      ResolverRuleAssociation: Schema.optionalKey(ResolverRuleAssociation),
+    }),
+);
+
+export type AssociateResolverRuleResponse =
+  typeof AssociateResolverRuleResponse.Type;
+
+export const DisassociateResolverRuleResponse = AssociateResolverRuleResponse;
+
+export type DisassociateResolverRuleResponse =
+  typeof DisassociateResolverRuleResponse.Type;
+
+export const GetResolverRuleAssociationResponse = AssociateResolverRuleResponse;
+
+export type GetResolverRuleAssociationResponse =
+  typeof GetResolverRuleAssociationResponse.Type;
+
+export const ListResolverRuleAssociationsResponse =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      NextToken: Schema.optionalKey(Schema.String),
+      MaxResults: Schema.optionalKey(
+        Schema.Number.annotate({ format: "int32" }).check(
+          Schema.isInt().annotate({ expected: "an integer" }),
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+          Schema.isLessThanOrEqualTo(100).annotate({
+            expected: "a value less than or equal to 100",
+          }),
+        ),
+      ),
+      ResolverRuleAssociations: Schema.optionalKey(
+        Schema.Array(ResolverRuleAssociation),
+      ),
+    }),
+  );
+
+export type ListResolverRuleAssociationsResponse =
+  typeof ListResolverRuleAssociationsResponse.Type;
+
+export const CreateFirewallDomainListResponse =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      FirewallDomainList: Schema.optionalKey(FirewallDomainList),
+    }),
+  );
+
+export type CreateFirewallDomainListResponse =
+  typeof CreateFirewallDomainListResponse.Type;
+
+export const DeleteFirewallDomainListResponse =
+  CreateFirewallDomainListResponse;
+
+export type DeleteFirewallDomainListResponse =
+  typeof DeleteFirewallDomainListResponse.Type;
+
+export const GetFirewallDomainListResponse = CreateFirewallDomainListResponse;
+
+export type GetFirewallDomainListResponse =
+  typeof GetFirewallDomainListResponse.Type;
+
+export const ListFirewallDomainListsResponse = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      NextToken: Schema.optionalKey(Schema.String),
+      FirewallDomainLists: Schema.optionalKey(
+        Schema.Array(FirewallDomainListMetadata),
+      ),
+    }),
+);
+
+export type ListFirewallDomainListsResponse =
+  typeof ListFirewallDomainListsResponse.Type;
+
+export const GetFirewallConfigResponse = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    FirewallConfig: Schema.optionalKey(FirewallConfig),
+  }),
+);
+
+export type GetFirewallConfigResponse = typeof GetFirewallConfigResponse.Type;
+
+export const ListFirewallConfigsResponse = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      NextToken: Schema.optionalKey(Schema.String),
+      FirewallConfigs: Schema.optionalKey(Schema.Array(FirewallConfig)),
+    }),
+);
+
+export type ListFirewallConfigsResponse =
+  typeof ListFirewallConfigsResponse.Type;
+
+export const UpdateFirewallConfigResponse = GetFirewallConfigResponse;
+
+export type UpdateFirewallConfigResponse =
+  typeof UpdateFirewallConfigResponse.Type;
+
+export const CreateFirewallRuleGroupResponse = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      FirewallRuleGroup: Schema.optionalKey(FirewallRuleGroup),
+    }),
+);
+
+export type CreateFirewallRuleGroupResponse =
+  typeof CreateFirewallRuleGroupResponse.Type;
+
+export const DeleteFirewallRuleGroupResponse = CreateFirewallRuleGroupResponse;
+
+export type DeleteFirewallRuleGroupResponse =
+  typeof DeleteFirewallRuleGroupResponse.Type;
+
+export const GetFirewallRuleGroupResponse = CreateFirewallRuleGroupResponse;
+
+export type GetFirewallRuleGroupResponse =
+  typeof GetFirewallRuleGroupResponse.Type;
+
+export const ListFirewallRuleGroupsResponse = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      NextToken: Schema.optionalKey(Schema.String),
+      FirewallRuleGroups: Schema.optionalKey(
+        Schema.Array(FirewallRuleGroupMetadata),
+      ),
+    }),
+);
+
+export type ListFirewallRuleGroupsResponse =
+  typeof ListFirewallRuleGroupsResponse.Type;
+
+export const CreateOutpostResolverResponse = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      OutpostResolver: Schema.optionalKey(OutpostResolver),
+    }),
+);
+
+export type CreateOutpostResolverResponse =
+  typeof CreateOutpostResolverResponse.Type;
+
+export const DeleteOutpostResolverResponse = CreateOutpostResolverResponse;
+
+export type DeleteOutpostResolverResponse =
+  typeof DeleteOutpostResolverResponse.Type;
+
+export const GetOutpostResolverResponse = CreateOutpostResolverResponse;
+
+export type GetOutpostResolverResponse = typeof GetOutpostResolverResponse.Type;
+
+export const ListOutpostResolversResponse = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      OutpostResolvers: Schema.optionalKey(Schema.Array(OutpostResolver)),
+      NextToken: Schema.optionalKey(Schema.String),
+    }),
+);
+
+export type ListOutpostResolversResponse =
+  typeof ListOutpostResolversResponse.Type;
+
+export const UpdateOutpostResolverResponse = CreateOutpostResolverResponse;
+
+export type UpdateOutpostResolverResponse =
+  typeof UpdateOutpostResolverResponse.Type;
+
+export const CreateResolverQueryLogConfigResponse =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      ResolverQueryLogConfig: Schema.optionalKey(ResolverQueryLogConfig),
+    }),
+  );
+
+export type CreateResolverQueryLogConfigResponse =
+  typeof CreateResolverQueryLogConfigResponse.Type;
+
+export const DeleteResolverQueryLogConfigResponse =
+  CreateResolverQueryLogConfigResponse;
+
+export type DeleteResolverQueryLogConfigResponse =
+  typeof DeleteResolverQueryLogConfigResponse.Type;
+
+export const GetResolverQueryLogConfigResponse =
+  CreateResolverQueryLogConfigResponse;
+
+export type GetResolverQueryLogConfigResponse =
+  typeof GetResolverQueryLogConfigResponse.Type;
+
+export const ListResolverQueryLogConfigsResponse =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      NextToken: Schema.optionalKey(Schema.String),
+      TotalCount: Schema.optionalKey(
+        Schema.Number.annotate({ format: "int32", default: 0 }).check(
+          Schema.isInt().annotate({ expected: "an integer" }),
+        ),
+      ),
+      TotalFilteredCount: Schema.optionalKey(
+        Schema.Number.annotate({ format: "int32", default: 0 }).check(
+          Schema.isInt().annotate({ expected: "an integer" }),
+        ),
+      ),
+      ResolverQueryLogConfigs: Schema.optionalKey(
+        Schema.Array(ResolverQueryLogConfig),
+      ),
+    }),
+  );
+
+export type ListResolverQueryLogConfigsResponse =
+  typeof ListResolverQueryLogConfigsResponse.Type;
+
+export const CreateResolverRuleRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    CreatorRequestId: CreatorRequestId,
+    Name: Schema.optionalKey(Name),
+    RuleType: RuleTypeOption,
+    DomainName: Schema.optionalKey(DomainName),
+    TargetIps: Schema.optionalKey(
+      Schema.Array(TargetAddress).check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+      ),
+    ),
+    ResolverEndpointId: Schema.optionalKey(ResourceId),
+    Tags: Schema.optionalKey(
+      Schema.Array(Tag).check(
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
+        }),
+        Schema.isMaxLength(200).annotate({
+          expected: "a value with a length of at most 200",
+        }),
+      ),
+    ),
+    DelegationRecord: Schema.optionalKey(DelegationRecord),
+  }),
+);
+
+export type CreateResolverRuleRequest = typeof CreateResolverRuleRequest.Type;
+
+export const ResolverRule = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    Id: Schema.optionalKey(ResourceId),
+    CreatorRequestId: Schema.optionalKey(CreatorRequestId),
+    Arn: Schema.optionalKey(Arn),
+    DomainName: Schema.optionalKey(DomainName),
+    Status: Schema.optionalKey(ResolverRuleStatus),
+    StatusMessage: Schema.optionalKey(StatusMessage),
+    RuleType: Schema.optionalKey(RuleTypeOption),
+    Name: Schema.optionalKey(Name),
+    TargetIps: Schema.optionalKey(
+      Schema.Array(TargetAddress).check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+      ),
+    ),
+    ResolverEndpointId: Schema.optionalKey(ResourceId),
+    OwnerId: Schema.optionalKey(AccountId),
+    ShareStatus: Schema.optionalKey(ShareStatus),
+    CreationTime: Schema.optionalKey(Rfc3339TimeString),
+    ModificationTime: Schema.optionalKey(Rfc3339TimeString),
+    DelegationRecord: Schema.optionalKey(DelegationRecord),
+  }).annotate({ identifier: "ResolverRule" }),
+);
+
+export type ResolverRule = typeof ResolverRule.Type;
+
+export const ResolverRuleConfig = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    Name: Schema.optionalKey(Name),
+    TargetIps: Schema.optionalKey(
+      Schema.Array(TargetAddress).check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+      ),
+    ),
+    ResolverEndpointId: Schema.optionalKey(ResourceId),
+  }).annotate({ identifier: "ResolverRuleConfig" }),
+);
+
+export type ResolverRuleConfig = typeof ResolverRuleConfig.Type;
+
+export const GetResolverConfigResponse = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    ResolverConfig: Schema.optionalKey(ResolverConfig),
+  }),
+);
+
+export type GetResolverConfigResponse = typeof GetResolverConfigResponse.Type;
+
+export const ListResolverConfigsResponse = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      NextToken: Schema.optionalKey(Schema.String),
+      ResolverConfigs: Schema.optionalKey(Schema.Array(ResolverConfig)),
+    }),
+);
+
+export type ListResolverConfigsResponse =
+  typeof ListResolverConfigsResponse.Type;
+
+export const UpdateResolverConfigResponse = GetResolverConfigResponse;
+
+export type UpdateResolverConfigResponse =
+  typeof UpdateResolverConfigResponse.Type;
+
+export const GetResolverDnssecConfigResponse = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      ResolverDNSSECConfig: Schema.optionalKey(ResolverDnssecConfig),
+    }),
+);
+
+export type GetResolverDnssecConfigResponse =
+  typeof GetResolverDnssecConfigResponse.Type;
+
+export const ListResolverDnssecConfigsResponse =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      NextToken: Schema.optionalKey(Schema.String),
+      ResolverDnssecConfigs: Schema.optionalKey(
+        Schema.Array(ResolverDnssecConfig),
+      ),
+    }),
+  );
+
+export type ListResolverDnssecConfigsResponse =
+  typeof ListResolverDnssecConfigsResponse.Type;
+
+export const UpdateResolverDnssecConfigResponse =
+  GetResolverDnssecConfigResponse;
+
+export type UpdateResolverDnssecConfigResponse =
+  typeof UpdateResolverDnssecConfigResponse.Type;
+
+export const ListResolverDnssecConfigsRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      MaxResults: Schema.optionalKey(
+        Schema.Number.annotate({ format: "int32" }).check(
+          Schema.isInt().annotate({ expected: "an integer" }),
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+          Schema.isLessThanOrEqualTo(100).annotate({
+            expected: "a value less than or equal to 100",
+          }),
+        ),
+      ),
+      NextToken: Schema.optionalKey(Schema.String),
+      Filters: Schema.optionalKey(Schema.Array(Filter)),
+    }),
+  );
+
+export type ListResolverDnssecConfigsRequest =
+  typeof ListResolverDnssecConfigsRequest.Type;
+
+export const ListResolverEndpointsRequest = ListResolverDnssecConfigsRequest;
+
+export type ListResolverEndpointsRequest =
+  typeof ListResolverEndpointsRequest.Type;
+
+export const ListResolverQueryLogConfigAssociationsRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      MaxResults: Schema.optionalKey(
+        Schema.Number.annotate({ format: "int32" }).check(
+          Schema.isInt().annotate({ expected: "an integer" }),
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+          Schema.isLessThanOrEqualTo(100).annotate({
+            expected: "a value less than or equal to 100",
+          }),
+        ),
+      ),
+      NextToken: Schema.optionalKey(Schema.String),
+      Filters: Schema.optionalKey(Schema.Array(Filter)),
+      SortBy: Schema.optionalKey(SortByKey),
+      SortOrder: Schema.optionalKey(SortOrder),
+    }),
+  );
+
+export type ListResolverQueryLogConfigAssociationsRequest =
+  typeof ListResolverQueryLogConfigAssociationsRequest.Type;
+
+export const ListResolverQueryLogConfigsRequest =
+  ListResolverQueryLogConfigAssociationsRequest;
+
+export type ListResolverQueryLogConfigsRequest =
+  typeof ListResolverQueryLogConfigsRequest.Type;
+
+export const ListResolverRuleAssociationsRequest =
+  ListResolverDnssecConfigsRequest;
+
+export type ListResolverRuleAssociationsRequest =
+  typeof ListResolverRuleAssociationsRequest.Type;
+
+export const ListResolverRulesRequest = ListResolverDnssecConfigsRequest;
+
+export type ListResolverRulesRequest = typeof ListResolverRulesRequest.Type;
+
+export const ListResolverEndpointIpAddressesResponse =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      NextToken: Schema.optionalKey(Schema.String),
+      MaxResults: Schema.optionalKey(
+        Schema.Number.annotate({ format: "int32" }).check(
+          Schema.isInt().annotate({ expected: "an integer" }),
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+          Schema.isLessThanOrEqualTo(100).annotate({
+            expected: "a value less than or equal to 100",
+          }),
+        ),
+      ),
+      IpAddresses: Schema.optionalKey(Schema.Array(IpAddressResponse)),
+    }),
+  );
+
+export type ListResolverEndpointIpAddressesResponse =
+  typeof ListResolverEndpointIpAddressesResponse.Type;
+
+export const FirewallRuleType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    PartnerThreatProtection: Schema.optionalKey(PartnerThreatProtectionConfig),
+    FirewallAdvancedContentCategory: Schema.optionalKey(
+      FirewallAdvancedContentCategoryConfig,
+    ),
+    FirewallAdvancedThreatCategory: Schema.optionalKey(
+      FirewallAdvancedThreatCategoryConfig,
+    ),
+    DnsThreatProtection: Schema.optionalKey(DnsThreatProtectionRuleTypeConfig),
+  }).annotate({ identifier: "FirewallRuleType" }),
+);
+
+export type FirewallRuleType = typeof FirewallRuleType.Type;
+
+export const FirewallRuleTypeDefinition = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    RuleType: Schema.optionalKey(RuleTypeName),
+    Value: Schema.optionalKey(RuleTypeValue),
+    DisplayName: Schema.optionalKey(DisplayName),
+    Description: Schema.optionalKey(RuleTypeDescription),
+    SubscriptionInfo: Schema.optionalKey(SubscriptionInfo),
+  }).annotate({ identifier: "FirewallRuleTypeDefinition" }),
+);
+
+export type FirewallRuleTypeDefinition = typeof FirewallRuleTypeDefinition.Type;
+
+export const CreateResolverRuleResponse = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    ResolverRule: Schema.optionalKey(ResolverRule),
+  }),
+);
+
+export type CreateResolverRuleResponse = typeof CreateResolverRuleResponse.Type;
+
+export const DeleteResolverRuleResponse = CreateResolverRuleResponse;
+
+export type DeleteResolverRuleResponse = typeof DeleteResolverRuleResponse.Type;
+
+export const GetResolverRuleResponse = CreateResolverRuleResponse;
+
+export type GetResolverRuleResponse = typeof GetResolverRuleResponse.Type;
+
+export const ListResolverRulesResponse = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    NextToken: Schema.optionalKey(Schema.String),
+    MaxResults: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+        Schema.isLessThanOrEqualTo(100).annotate({
+          expected: "a value less than or equal to 100",
+        }),
+      ),
+    ),
+    ResolverRules: Schema.optionalKey(Schema.Array(ResolverRule)),
+  }),
+);
+
+export type ListResolverRulesResponse = typeof ListResolverRulesResponse.Type;
+
+export const UpdateResolverRuleResponse = CreateResolverRuleResponse;
+
+export type UpdateResolverRuleResponse = typeof UpdateResolverRuleResponse.Type;
+
+export const UpdateResolverRuleRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    ResolverRuleId: ResourceId,
+    Config: ResolverRuleConfig,
+  }),
+);
+
+export type UpdateResolverRuleRequest = typeof UpdateResolverRuleRequest.Type;
+
+export const CreateFirewallRuleRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    CreatorRequestId: CreatorRequestId,
+    FirewallRuleGroupId: ResourceId,
+    FirewallDomainListId: Schema.optionalKey(ResourceId),
+    Priority: Schema.Number.annotate({ format: "int32" }).check(
+      Schema.isInt().annotate({ expected: "an integer" }),
+    ),
+    Action: Action,
+    BlockResponse: Schema.optionalKey(BlockResponse),
+    BlockOverrideDomain: Schema.optionalKey(BlockOverrideDomain),
+    BlockOverrideDnsType: Schema.optionalKey(BlockOverrideDnsType),
+    BlockOverrideTtl: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+        Schema.isGreaterThanOrEqualTo(0).annotate({
+          expected: "a value greater than or equal to 0",
+        }),
+        Schema.isLessThanOrEqualTo(604800).annotate({
+          expected: "a value less than or equal to 604800",
+        }),
+      ),
+    ),
+    Name: Name,
+    FirewallDomainRedirectionAction: Schema.optionalKey(
+      FirewallDomainRedirectionAction,
+    ),
+    Qtype: Schema.optionalKey(Qtype),
+    DnsThreatProtection: Schema.optionalKey(DnsThreatProtection),
+    ConfidenceThreshold: Schema.optionalKey(ConfidenceThreshold),
+    FirewallRuleType: Schema.optionalKey(FirewallRuleType),
+  }),
+);
+
+export type CreateFirewallRuleRequest = typeof CreateFirewallRuleRequest.Type;
+
+export const UpdateFirewallRuleRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    FirewallRuleGroupId: ResourceId,
+    FirewallDomainListId: Schema.optionalKey(ResourceId),
+    FirewallThreatProtectionId: Schema.optionalKey(ResourceId),
+    Priority: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+      ),
+    ),
+    Action: Schema.optionalKey(Action),
+    BlockResponse: Schema.optionalKey(BlockResponse),
+    BlockOverrideDomain: Schema.optionalKey(BlockOverrideDomain),
+    BlockOverrideDnsType: Schema.optionalKey(BlockOverrideDnsType),
+    BlockOverrideTtl: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+        Schema.isGreaterThanOrEqualTo(0).annotate({
+          expected: "a value greater than or equal to 0",
+        }),
+        Schema.isLessThanOrEqualTo(604800).annotate({
+          expected: "a value less than or equal to 604800",
+        }),
+      ),
+    ),
+    Name: Schema.optionalKey(Name),
+    FirewallDomainRedirectionAction: Schema.optionalKey(
+      FirewallDomainRedirectionAction,
+    ),
+    Qtype: Schema.optionalKey(Qtype),
+    DnsThreatProtection: Schema.optionalKey(DnsThreatProtection),
+    ConfidenceThreshold: Schema.optionalKey(ConfidenceThreshold),
+    FirewallRuleType: Schema.optionalKey(FirewallRuleType),
+  }),
+);
+
+export type UpdateFirewallRuleRequest = typeof UpdateFirewallRuleRequest.Type;
+
+export const CreateFirewallRuleEntry = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    CreatorRequestId: CreatorRequestId,
+    FirewallRuleGroupId: ResourceId,
+    FirewallDomainListId: Schema.optionalKey(ResourceId),
+    Priority: Schema.Number.annotate({ format: "int32" }).check(
+      Schema.isInt().annotate({ expected: "an integer" }),
+    ),
+    Action: Action,
+    BlockResponse: Schema.optionalKey(BlockResponse),
+    BlockOverrideDomain: Schema.optionalKey(BlockOverrideDomain),
+    BlockOverrideDnsType: Schema.optionalKey(BlockOverrideDnsType),
+    BlockOverrideTtl: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+        Schema.isGreaterThanOrEqualTo(0).annotate({
+          expected: "a value greater than or equal to 0",
+        }),
+        Schema.isLessThanOrEqualTo(604800).annotate({
+          expected: "a value less than or equal to 604800",
+        }),
+      ),
+    ),
+    Name: Name,
+    FirewallDomainRedirectionAction: Schema.optionalKey(
+      FirewallDomainRedirectionAction,
+    ),
+    Qtype: Schema.optionalKey(Qtype),
+    DnsThreatProtection: Schema.optionalKey(DnsThreatProtection),
+    ConfidenceThreshold: Schema.optionalKey(ConfidenceThreshold),
+    FirewallRuleType: Schema.optionalKey(FirewallRuleType),
+  }).annotate({ identifier: "CreateFirewallRuleEntry" }),
+);
+
+export type CreateFirewallRuleEntry = typeof CreateFirewallRuleEntry.Type;
+
+export const FirewallRule = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    FirewallRuleGroupId: Schema.optionalKey(ResourceId),
+    FirewallDomainListId: Schema.optionalKey(ResourceId),
+    FirewallThreatProtectionId: Schema.optionalKey(ResourceId),
+    Name: Schema.optionalKey(Name),
+    Priority: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+      ),
+    ),
+    Action: Schema.optionalKey(Action),
+    BlockResponse: Schema.optionalKey(BlockResponse),
+    BlockOverrideDomain: Schema.optionalKey(BlockOverrideDomain),
+    BlockOverrideDnsType: Schema.optionalKey(BlockOverrideDnsType),
+    BlockOverrideTtl: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+      ),
+    ),
+    CreatorRequestId: Schema.optionalKey(CreatorRequestId),
+    CreationTime: Schema.optionalKey(Rfc3339TimeString),
+    ModificationTime: Schema.optionalKey(Rfc3339TimeString),
+    FirewallDomainRedirectionAction: Schema.optionalKey(
+      FirewallDomainRedirectionAction,
+    ),
+    Qtype: Schema.optionalKey(Qtype),
+    DnsThreatProtection: Schema.optionalKey(DnsThreatProtection),
+    ConfidenceThreshold: Schema.optionalKey(ConfidenceThreshold),
+    FirewallRuleType: Schema.optionalKey(FirewallRuleType),
+    Status: Schema.optionalKey(FirewallRuleStatus),
+    StatusMessage: Schema.optionalKey(FirewallRuleStatusMessage),
+  }).annotate({ identifier: "FirewallRule" }),
+);
+
+export type FirewallRule = typeof FirewallRule.Type;
+
+export const UpdateFirewallRuleEntry = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    FirewallRuleGroupId: ResourceId,
+    FirewallDomainListId: Schema.optionalKey(ResourceId),
+    FirewallThreatProtectionId: Schema.optionalKey(ResourceId),
+    Priority: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+      ),
+    ),
+    Action: Schema.optionalKey(Action),
+    BlockResponse: Schema.optionalKey(BlockResponse),
+    BlockOverrideDomain: Schema.optionalKey(BlockOverrideDomain),
+    BlockOverrideDnsType: Schema.optionalKey(BlockOverrideDnsType),
+    BlockOverrideTtl: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+        Schema.isGreaterThanOrEqualTo(0).annotate({
+          expected: "a value greater than or equal to 0",
+        }),
+        Schema.isLessThanOrEqualTo(604800).annotate({
+          expected: "a value less than or equal to 604800",
+        }),
+      ),
+    ),
+    Name: Schema.optionalKey(Name),
+    FirewallDomainRedirectionAction: Schema.optionalKey(
+      FirewallDomainRedirectionAction,
+    ),
+    Qtype: Schema.optionalKey(Qtype),
+    DnsThreatProtection: Schema.optionalKey(DnsThreatProtection),
+    ConfidenceThreshold: Schema.optionalKey(ConfidenceThreshold),
+    FirewallRuleType: Schema.optionalKey(FirewallRuleType),
+  }).annotate({ identifier: "UpdateFirewallRuleEntry" }),
+);
+
+export type UpdateFirewallRuleEntry = typeof UpdateFirewallRuleEntry.Type;
+
+export const ListFirewallRuleTypesResponse = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      FirewallRuleTypes: Schema.optionalKey(
+        Schema.Array(FirewallRuleTypeDefinition),
+      ),
+      NextToken: Schema.optionalKey(Schema.String),
+    }),
+);
+
+export type ListFirewallRuleTypesResponse =
+  typeof ListFirewallRuleTypesResponse.Type;
+
+export const BatchCreateFirewallRuleRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      CreateFirewallRuleEntries: Schema.Array(CreateFirewallRuleEntry),
+    }),
+);
+
+export type BatchCreateFirewallRuleRequest =
+  typeof BatchCreateFirewallRuleRequest.Type;
+
+export const BatchCreateFirewallRuleError = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      FirewallRule: Schema.optionalKey(CreateFirewallRuleEntry),
+      Code: Schema.optionalKey(Schema.String),
+      Message: Schema.optionalKey(Schema.String),
+    }).annotate({ identifier: "BatchCreateFirewallRuleError" }),
+);
+
+export type BatchCreateFirewallRuleError =
+  typeof BatchCreateFirewallRuleError.Type;
+
+export const BatchDeleteFirewallRuleResponse = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      DeletedFirewallRules: Schema.optionalKey(Schema.Array(FirewallRule)),
+      DeleteErrors: Schema.optionalKey(
+        Schema.Array(BatchDeleteFirewallRuleError),
+      ),
+    }),
+);
+
+export type BatchDeleteFirewallRuleResponse =
+  typeof BatchDeleteFirewallRuleResponse.Type;
+
+export const CreateFirewallRuleResponse = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    FirewallRule: Schema.optionalKey(FirewallRule),
+  }),
+);
+
+export type CreateFirewallRuleResponse = typeof CreateFirewallRuleResponse.Type;
+
+export const DeleteFirewallRuleResponse = CreateFirewallRuleResponse;
+
+export type DeleteFirewallRuleResponse = typeof DeleteFirewallRuleResponse.Type;
+
+export const ListFirewallRulesResponse = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    NextToken: Schema.optionalKey(Schema.String),
+    FirewallRules: Schema.optionalKey(Schema.Array(FirewallRule)),
+  }),
+);
+
+export type ListFirewallRulesResponse = typeof ListFirewallRulesResponse.Type;
+
+export const UpdateFirewallRuleResponse = CreateFirewallRuleResponse;
+
+export type UpdateFirewallRuleResponse = typeof UpdateFirewallRuleResponse.Type;
+
+export const BatchUpdateFirewallRuleRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      UpdateFirewallRuleEntries: Schema.Array(UpdateFirewallRuleEntry),
+    }),
+);
+
+export type BatchUpdateFirewallRuleRequest =
+  typeof BatchUpdateFirewallRuleRequest.Type;
+
+export const BatchUpdateFirewallRuleError = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      FirewallRule: Schema.optionalKey(UpdateFirewallRuleEntry),
+      Code: Schema.optionalKey(Schema.String),
+      Message: Schema.optionalKey(Schema.String),
+    }).annotate({ identifier: "BatchUpdateFirewallRuleError" }),
+);
+
+export type BatchUpdateFirewallRuleError =
+  typeof BatchUpdateFirewallRuleError.Type;
+
+export const BatchCreateFirewallRuleResponse = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      CreatedFirewallRules: Schema.optionalKey(Schema.Array(FirewallRule)),
+      CreateErrors: Schema.optionalKey(
+        Schema.Array(BatchCreateFirewallRuleError),
+      ),
+    }),
+);
+
+export type BatchCreateFirewallRuleResponse =
+  typeof BatchCreateFirewallRuleResponse.Type;
+
+export const BatchUpdateFirewallRuleResponse = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      UpdatedFirewallRules: Schema.optionalKey(Schema.Array(FirewallRule)),
+      UpdateErrors: Schema.optionalKey(
+        Schema.Array(BatchUpdateFirewallRuleError),
+      ),
+    }),
+);
+
+export type BatchUpdateFirewallRuleResponse =
+  typeof BatchUpdateFirewallRuleResponse.Type;

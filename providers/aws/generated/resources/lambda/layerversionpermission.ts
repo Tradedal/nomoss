@@ -1,28 +1,19 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
-export interface AWSLayerVersionPermissionProps {
-  readonly Action: string;
-  readonly LayerVersionArn:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "lambda";
-        readonly resource: "layerversion";
-      }>
-    | string;
-  readonly OrganizationId?: string;
-  readonly Principal: string;
-}
+export type AWSLayerVersionPermissionProps =
+  typeof AWSLayerVersionPermissionPropsSchema.Type;
 
 export const AWSLayerVersionPermissionResourceSchema =
   ResourceSchemaAnnotationSchema.make({
@@ -85,9 +76,8 @@ export const AWSLayerVersionPermissionPropsSchema = annotateResourceSchema(
   AWSLayerVersionPermissionResourceSchema,
 );
 
-export interface AWSLayerVersionPermissionOutputs {
-  readonly Id?: string;
-}
+export type AWSLayerVersionPermissionOutputs =
+  typeof AWSLayerVersionPermissionOutputsSchema.Type;
 
 export const AWSLayerVersionPermissionOutputsSchema = Schema.Struct({
   Id: Schema.optionalKey(
@@ -95,12 +85,8 @@ export const AWSLayerVersionPermissionOutputsSchema = Schema.Struct({
   ),
 });
 
-export interface AWSLayerVersionPermissionRequest {
-  readonly Action: string;
-  readonly LayerVersionArn: string;
-  readonly OrganizationId?: string;
-  readonly Principal: string;
-}
+export type AWSLayerVersionPermissionRequest =
+  typeof AWSLayerVersionPermissionRequestSchema.Type;
 
 export const AWSLayerVersionPermissionRequestSchema = Schema.Struct({
   Action: Schema.String.annotate({
@@ -121,13 +107,6 @@ export const AWSLayerVersionPermissionRequestSchema = Schema.Struct({
   }),
 });
 
-/**
- * The AWSLayerVersionPermissionRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSLayerVersionPermissionRelationshipIssues = [];
-
 export const AWSLayerVersionPermissionResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("lambda"),
@@ -135,8 +114,8 @@ export const AWSLayerVersionPermissionResourceTypeSchema = Schema.Struct({
 });
 
 /**
- * The AWSLayerVersionPermissionResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSLayerVersionPermissionResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSLayerVersionPermissionResource<
   Props = AWSLayerVersionPermissionProps,
@@ -159,10 +138,9 @@ export class AWSLayerVersionPermissionResource<
       },
     });
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The Id getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get Id(): Required<AWSLayerVersionPermissionOutputs>["Id"] {
     const value: Required<AWSLayerVersionPermissionOutputs>["Id"] =
@@ -174,12 +152,27 @@ export class AWSLayerVersionPermissionResource<
       );
     return value;
   }
+  /**
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   */
+  output<
+    Name extends keyof typeof AWSLayerVersionPermissionOutputsSchema.fields,
+  >(name: Name) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSLayerVersionPermissionOutputsSchema.fields[name]),
+    );
+  }
 }
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSLayerVersionPermissionDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSLayerVersionPermissionDeclaration<Props>(
   key: ResourceKey,
@@ -188,29 +181,20 @@ export function createAWSLayerVersionPermissionDeclaration<Props>(
 ): AWSLayerVersionPermissionResource<Props> {
   const resource: AWSLayerVersionPermissionResource<Props> =
     new AWSLayerVersionPermissionResource<Props>(key, props, binding);
-
   return resource;
 }
 
-/**
- * The AWSLayerVersionPermission resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
 export const AWSLayerVersionPermission = Effect.fn("AWSLayerVersionPermission")(
   function* (input: {
     logicalId: string;
     props: AWSLayerVersionPermissionProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
-
     const key: ResourceKey = { logicalId: input.logicalId };
-
     const declaration = yield* graph.resource(key);
-
     const props = yield* Schema.decodeEffect(
       AWSLayerVersionPermissionPropsSchema,
     )(input.props);
-
     yield* declaration.registerEntity(
       AWSLayerVersionPermissionResourceTypeSchema,
       {
@@ -220,14 +204,12 @@ export const AWSLayerVersionPermission = Effect.fn("AWSLayerVersionPermission")(
         props,
       },
     );
-
     const resource: AWSLayerVersionPermissionResource =
       createAWSLayerVersionPermissionDeclaration(
         key,
         props,
         declaration.outputs,
       );
-
     return resource;
   },
 );

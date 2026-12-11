@@ -1,31 +1,33 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// biome-ignore-all lint/complexity/useRegexLiterals: Registry patterns can contain control characters that Biome rejects in regex literals.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceOutput,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
-interface CookiesConfig {
-  readonly CookieBehavior: string;
-  readonly Cookies?: globalThis.ReadonlyArray<string>;
-}
+const resourcePattern_1 = Schema.isPattern(
+  new globalThis.RegExp("^(none|whitelist|all|allExcept)$", "u"),
+);
+
+const resourcePattern_2 = Schema.isPattern(
+  new globalThis.RegExp(
+    "^(none|whitelist|allViewer|allViewerAndWhitelistCloudFront|allExcept)$",
+    "u",
+  ),
+);
 
 const CookiesConfig = Schema.Struct({
   CookieBehavior: Schema.String.annotate({
     description:
       "Determines whether cookies in viewer requests are included in requests that CloudFront sends to the origin. Valid values are:\n  +  ``none`` – No cookies in viewer requests are included in requests that CloudFront sends to the origin. Even when this field is set to ``none``, any cookies that are listed in a ``CachePolicy``*are* included in origin requests.\n  +  ``whitelist`` – Only the cookies in viewer requests that are listed in the ``CookieNames`` type are included in requests that CloudFront sends to the origin.\n  +  ``all`` – All cookies in viewer requests are included in requests that CloudFront sends to the origin.\n  +  ``allExcept`` – All cookies in viewer requests are included in requests that CloudFront sends to the origin, *except* for those listed in the ``CookieNames`` type, which are not included.",
-  }).check(
-    Schema.isPattern(
-      new globalThis.RegExp("^(none|whitelist|all|allExcept)$", "u"),
-    ).annotate({
-      expected: "a string matching the RegExp ^(none|whitelist|all|allExcept)$",
-    }),
-  ),
+  }).check(resourcePattern_1),
   Cookies: Schema.optionalKey(
     Schema.Array(Schema.String).annotate({
       description: "Contains a list of cookie names.",
@@ -37,26 +39,11 @@ const CookiesConfig = Schema.Struct({
   identifier: "CookiesConfig",
 });
 
-interface HeadersConfig {
-  readonly HeaderBehavior: string;
-  readonly Headers?: globalThis.ReadonlyArray<string>;
-}
-
 const HeadersConfig = Schema.Struct({
   HeaderBehavior: Schema.String.annotate({
     description:
       "Determines whether any HTTP headers are included in requests that CloudFront sends to the origin. Valid values are:\n  +  ``none`` – No HTTP headers in viewer requests are included in requests that CloudFront sends to the origin. Even when this field is set to ``none``, any headers that are listed in a ``CachePolicy``*are* included in origin requests.\n  +  ``whitelist`` – Only the HTTP headers that are listed in the ``Headers`` type are included in requests that CloudFront sends to the origin.\n  +  ``allViewer`` – All HTTP headers in viewer requests are included in requests that CloudFront sends to the origin.\n  +  ``allViewerAndWhitelistCloudFront`` – All HTTP headers in viewer requests and the additional CloudFront headers that are listed in the ``Headers`` type are included in requests that CloudFront sends to the origin. The additional headers are added by CloudFront.\n  +  ``allExcept`` – All HTTP headers in viewer requests are included in requests that CloudFront sends to the origin, *except* for those listed in the ``Headers`` type, which are not included.",
-  }).check(
-    Schema.isPattern(
-      new globalThis.RegExp(
-        "^(none|whitelist|allViewer|allViewerAndWhitelistCloudFront|allExcept)$",
-        "u",
-      ),
-    ).annotate({
-      expected:
-        "a string matching the RegExp ^(none|whitelist|allViewer|allViewerAndWhitelistCloudFront|allExcept)$",
-    }),
-  ),
+  }).check(resourcePattern_2),
   Headers: Schema.optionalKey(
     Schema.Array(Schema.String).annotate({
       description: "Contains a list of HTTP header names.",
@@ -68,22 +55,11 @@ const HeadersConfig = Schema.Struct({
   identifier: "HeadersConfig",
 });
 
-interface QueryStringsConfig {
-  readonly QueryStringBehavior: string;
-  readonly QueryStrings?: globalThis.ReadonlyArray<string>;
-}
-
 const QueryStringsConfig = Schema.Struct({
   QueryStringBehavior: Schema.String.annotate({
     description:
       "Determines whether any URL query strings in viewer requests are included in requests that CloudFront sends to the origin. Valid values are:\n  +  ``none`` – No query strings in viewer requests are included in requests that CloudFront sends to the origin. Even when this field is set to ``none``, any query strings that are listed in a ``CachePolicy``*are* included in origin requests.\n  +  ``whitelist`` – Only the query strings in viewer requests that are listed in the ``QueryStringNames`` type are included in requests that CloudFront sends to the origin.\n  +  ``all`` – All query strings in viewer requests are included in requests that CloudFront sends to the origin.\n  +  ``allExcept`` – All query strings in viewer requests are included in requests that CloudFront sends to the origin, *except* for those listed in the ``QueryStringNames`` type, which are not included.",
-  }).check(
-    Schema.isPattern(
-      new globalThis.RegExp("^(none|whitelist|all|allExcept)$", "u"),
-    ).annotate({
-      expected: "a string matching the RegExp ^(none|whitelist|all|allExcept)$",
-    }),
-  ),
+  }).check(resourcePattern_1),
   QueryStrings: Schema.optionalKey(
     Schema.Array(Schema.String).annotate({
       description: "Contains a list of query string names.",
@@ -94,14 +70,6 @@ const QueryStringsConfig = Schema.Struct({
     "An object that determines whether any URL query strings in viewer requests (and if so, which query strings) are included in requests that CloudFront sends to the origin.",
   identifier: "QueryStringsConfig",
 });
-
-interface OriginRequestPolicyConfig {
-  readonly Comment?: string;
-  readonly CookiesConfig: CookiesConfig;
-  readonly HeadersConfig: HeadersConfig;
-  readonly Name: string;
-  readonly QueryStringsConfig: QueryStringsConfig;
-}
 
 const OriginRequestPolicyConfig = Schema.Struct({
   Comment: Schema.optionalKey(
@@ -122,15 +90,12 @@ const OriginRequestPolicyConfig = Schema.Struct({
   identifier: "OriginRequestPolicyConfig",
 });
 
-interface ResourceInputProperties {
-  readonly OriginRequestPolicyConfig: OriginRequestPolicyConfig;
-}
-
 const ResourceInputProperties = Schema.Struct({
   OriginRequestPolicyConfig: OriginRequestPolicyConfig,
 });
 
-export type AWSOriginRequestPolicyProps = ResourceInputProperties;
+export type AWSOriginRequestPolicyProps =
+  typeof AWSOriginRequestPolicyPropsSchema.Type;
 
 export const AWSOriginRequestPolicyResourceSchema =
   ResourceSchemaAnnotationSchema.make({
@@ -147,10 +112,8 @@ export const AWSOriginRequestPolicyPropsSchema = annotateResourceSchema(
   AWSOriginRequestPolicyResourceSchema,
 );
 
-export interface AWSOriginRequestPolicyOutputs {
-  readonly Id?: string;
-  readonly LastModifiedTime?: string;
-}
+export type AWSOriginRequestPolicyOutputs =
+  typeof AWSOriginRequestPolicyOutputsSchema.Type;
 
 export const AWSOriginRequestPolicyOutputsSchema = Schema.Struct({
   Id: Schema.optionalKey(Schema.String.annotate({ description: "" })),
@@ -159,16 +122,10 @@ export const AWSOriginRequestPolicyOutputsSchema = Schema.Struct({
   ),
 });
 
-export type AWSOriginRequestPolicyRequest = ResourceInputProperties;
+export type AWSOriginRequestPolicyRequest =
+  typeof AWSOriginRequestPolicyRequestSchema.Type;
 
 export const AWSOriginRequestPolicyRequestSchema = ResourceInputProperties;
-
-/**
- * The AWSOriginRequestPolicyRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSOriginRequestPolicyRelationshipIssues = [];
 
 export const AWSOriginRequestPolicyResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
@@ -177,8 +134,8 @@ export const AWSOriginRequestPolicyResourceTypeSchema = Schema.Struct({
 });
 
 /**
- * The AWSOriginRequestPolicyResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSOriginRequestPolicyResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSOriginRequestPolicyResource<
   Props = AWSOriginRequestPolicyProps,
@@ -201,10 +158,9 @@ export class AWSOriginRequestPolicyResource<
       },
     });
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The Id getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get Id(): Required<AWSOriginRequestPolicyOutputs>["Id"] {
     const value: Required<AWSOriginRequestPolicyOutputs>["Id"] =
@@ -216,10 +172,9 @@ export class AWSOriginRequestPolicyResource<
       );
     return value;
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The LastModifiedTime getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get LastModifiedTime(): Required<AWSOriginRequestPolicyOutputs>["LastModifiedTime"] {
     const value: Required<AWSOriginRequestPolicyOutputs>["LastModifiedTime"] =
@@ -233,12 +188,27 @@ export class AWSOriginRequestPolicyResource<
       );
     return value;
   }
+  /**
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   */
+  output<Name extends keyof typeof AWSOriginRequestPolicyOutputsSchema.fields>(
+    name: Name,
+  ) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSOriginRequestPolicyOutputsSchema.fields[name]),
+    );
+  }
 }
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSOriginRequestPolicyDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSOriginRequestPolicyDeclaration<Props>(
   key: ResourceKey,
@@ -247,26 +217,17 @@ export function createAWSOriginRequestPolicyDeclaration<Props>(
 ): AWSOriginRequestPolicyResource<Props> {
   const resource: AWSOriginRequestPolicyResource<Props> =
     new AWSOriginRequestPolicyResource<Props>(key, props, binding);
-
   return resource;
 }
 
-/**
- * The AWSOriginRequestPolicy resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
 export const AWSOriginRequestPolicy = Effect.fn("AWSOriginRequestPolicy")(
   function* (input: { logicalId: string; props: AWSOriginRequestPolicyProps }) {
     const graph = yield* ResourceGraphBuilder;
-
     const key: ResourceKey = { logicalId: input.logicalId };
-
     const declaration = yield* graph.resource(key);
-
     const props = yield* Schema.decodeEffect(AWSOriginRequestPolicyPropsSchema)(
       input.props,
     );
-
     yield* declaration.registerEntity(
       AWSOriginRequestPolicyResourceTypeSchema,
       {
@@ -276,10 +237,8 @@ export const AWSOriginRequestPolicy = Effect.fn("AWSOriginRequestPolicy")(
         props,
       },
     );
-
     const resource: AWSOriginRequestPolicyResource =
       createAWSOriginRequestPolicyDeclaration(key, props, declaration.outputs);
-
     return resource;
   },
 );

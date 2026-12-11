@@ -1,20 +1,15 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceOutput,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
-
-interface DomainValidationOption {
-  readonly DomainName: string;
-  readonly ValidationDomain?: string;
-  readonly HostedZoneId?: string;
-}
 
 const DomainValidationOption = Schema.Struct({
   DomainName: Schema.String,
@@ -22,49 +17,28 @@ const DomainValidationOption = Schema.Struct({
   HostedZoneId: Schema.optionalKey(Schema.String),
 }).annotate({ identifier: "DomainValidationOption" });
 
-interface Tag {
-  readonly Value: string;
-  readonly Key: string;
-}
-
 const Tag = Schema.Struct({
   Value: Schema.String,
   Key: Schema.String,
 }).annotate({ identifier: "Tag" });
 
-interface ResourceInputProperties {
-  readonly CertificateAuthorityArn?: string;
-  readonly CertificateExport?: string;
-  readonly DomainValidationOptions?: globalThis.ReadonlyArray<DomainValidationOption>;
-  readonly CertificateTransparencyLoggingPreference?: string;
-  readonly DomainName: string;
-  readonly ValidationMethod?: string;
-  readonly SubjectAlternativeNames?: globalThis.ReadonlyArray<string>;
-  readonly Tags?: globalThis.ReadonlyArray<Tag>;
-  readonly KeyAlgorithm?: string;
-}
-
 const ResourceInputProperties = Schema.Struct({
   CertificateAuthorityArn: Schema.optionalKey(Schema.String),
   CertificateExport: Schema.optionalKey(Schema.String),
   DomainValidationOptions: Schema.optionalKey(
-    Schema.Array(DomainValidationOption).check(
-      Schema.isUnique().annotate({ expected: "an array with unique items" }),
-    ),
+    Schema.Array(DomainValidationOption).check(Schema.isUnique()),
   ),
   CertificateTransparencyLoggingPreference: Schema.optionalKey(Schema.String),
   DomainName: Schema.String,
   ValidationMethod: Schema.optionalKey(Schema.String),
   SubjectAlternativeNames: Schema.optionalKey(
-    Schema.Array(Schema.String).check(
-      Schema.isUnique().annotate({ expected: "an array with unique items" }),
-    ),
+    Schema.Array(Schema.String).check(Schema.isUnique()),
   ),
   Tags: Schema.optionalKey(Schema.Array(Tag)),
   KeyAlgorithm: Schema.optionalKey(Schema.String),
 });
 
-export type AWSCertificateProps = ResourceInputProperties;
+export type AWSCertificateProps = typeof AWSCertificatePropsSchema.Type;
 
 export const AWSCertificateResourceSchema = ResourceSchemaAnnotationSchema.make(
   {
@@ -82,6 +56,7 @@ export const AWSCertificateResourceSchema = ResourceSchemaAnnotationSchema.make(
         ["KeyAlgorithm"],
         ["DomainName"],
         ["CertificateAuthorityArn"],
+        ["CertificateExport"],
       ],
     },
     primaryIdentifier: ["/properties/Id"],
@@ -93,24 +68,15 @@ export const AWSCertificatePropsSchema = annotateResourceSchema(
   AWSCertificateResourceSchema,
 );
 
-export interface AWSCertificateOutputs {
-  readonly Id?: string;
-}
+export type AWSCertificateOutputs = typeof AWSCertificateOutputsSchema.Type;
 
 export const AWSCertificateOutputsSchema = Schema.Struct({
   Id: Schema.optionalKey(Schema.String),
 });
 
-export type AWSCertificateRequest = ResourceInputProperties;
+export type AWSCertificateRequest = typeof AWSCertificateRequestSchema.Type;
 
 export const AWSCertificateRequestSchema = ResourceInputProperties;
-
-/**
- * The AWSCertificateRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSCertificateRelationshipIssues = [];
 
 export const AWSCertificateResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
@@ -119,8 +85,8 @@ export const AWSCertificateResourceTypeSchema = Schema.Struct({
 });
 
 /**
- * The AWSCertificateResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSCertificateResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSCertificateResource<
   Props = AWSCertificateProps,
@@ -143,10 +109,9 @@ export class AWSCertificateResource<
       },
     });
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The Id getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get Id(): Required<AWSCertificateOutputs>["Id"] {
     const value: Required<AWSCertificateOutputs>["Id"] =
@@ -158,12 +123,27 @@ export class AWSCertificateResource<
       );
     return value;
   }
+  /**
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   */
+  output<Name extends keyof typeof AWSCertificateOutputsSchema.fields>(
+    name: Name,
+  ) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSCertificateOutputsSchema.fields[name]),
+    );
+  }
 }
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSCertificateDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSCertificateDeclaration<Props>(
   key: ResourceKey,
@@ -172,40 +152,29 @@ export function createAWSCertificateDeclaration<Props>(
 ): AWSCertificateResource<Props> {
   const resource: AWSCertificateResource<Props> =
     new AWSCertificateResource<Props>(key, props, binding);
-
   return resource;
 }
 
-/**
- * The AWSCertificate resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
 export const AWSCertificate = Effect.fn("AWSCertificate")(function* (input: {
   logicalId: string;
   props: AWSCertificateProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-
   const key: ResourceKey = { logicalId: input.logicalId };
-
   const declaration = yield* graph.resource(key);
-
   const props = yield* Schema.decodeEffect(AWSCertificatePropsSchema)(
     input.props,
   );
-
   yield* declaration.registerEntity(AWSCertificateResourceTypeSchema, {
     propsSchema: AWSCertificatePropsSchema,
     requestSchema: AWSCertificateRequestSchema,
     outputsSchema: AWSCertificateOutputsSchema,
     props,
   });
-
   const resource: AWSCertificateResource = createAWSCertificateDeclaration(
     key,
     props,
     declaration.outputs,
   );
-
   return resource;
 });

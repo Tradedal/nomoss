@@ -1,37 +1,24 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// biome-ignore-all lint/complexity/useRegexLiterals: Registry patterns can contain control characters that Biome rejects in regex literals.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
-export interface AWSDomainNameApiAssociationProps {
-  readonly DomainName:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "appsync";
-        readonly resource: "domainname";
-      }>
-    | string;
-  readonly ApiId:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "appsync";
-        readonly resource: "graphqlapi";
-      }>
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "appsync";
-        readonly resource: "api";
-      }>
-    | string;
-}
+const resourcePattern_1 = Schema.isPattern(
+  new globalThis.RegExp("^(\\*[a-z\\d-]*\\.)?([a-z\\d-]+\\.)+[a-z\\d-]+$", "u"),
+);
+
+export type AWSDomainNameApiAssociationProps =
+  typeof AWSDomainNameApiAssociationPropsSchema.Type;
 
 export const AWSDomainNameApiAssociationResourceSchema =
   ResourceSchemaAnnotationSchema.make({
@@ -69,26 +56,10 @@ export const AWSDomainNameApiAssociationPropsSchema = annotateResourceSchema(
         ).annotate({ expected: "ResourceEntity" }),
       ]),
       Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-        .check(
-          Schema.isMaxCodePoints(253).annotate({
-            expected: "a string with at most 253 code points",
-          }),
-        )
-        .check(
-          Schema.isPattern(
-            new globalThis.RegExp(
-              "^(\\*[a-z\\d-]*\\.)?([a-z\\d-]+\\.)+[a-z\\d-]+$",
-              "u",
-            ),
-          ).annotate({
-            expected:
-              "a string matching the RegExp ^(\\*[a-z\\d-]*\\.)?([a-z\\d-]+\\.)+[a-z\\d-]+$",
-          }),
-        ),
+        Schema.isMinLength(1),
+        Schema.isMaxCodePoints(253),
+        resourcePattern_1,
+      ),
     ]),
     ApiId: Schema.Union([
       Schema.Union([
@@ -131,50 +102,24 @@ export const AWSDomainNameApiAssociationPropsSchema = annotateResourceSchema(
   AWSDomainNameApiAssociationResourceSchema,
 );
 
-export interface AWSDomainNameApiAssociationOutputs {
-  readonly ApiAssociationIdentifier?: string;
-}
+export type AWSDomainNameApiAssociationOutputs =
+  typeof AWSDomainNameApiAssociationOutputsSchema.Type;
 
 export const AWSDomainNameApiAssociationOutputsSchema = Schema.Struct({
   ApiAssociationIdentifier: Schema.optionalKey(Schema.String),
 });
 
-export interface AWSDomainNameApiAssociationRequest {
-  readonly DomainName: string;
-  readonly ApiId: string;
-}
+export type AWSDomainNameApiAssociationRequest =
+  typeof AWSDomainNameApiAssociationRequestSchema.Type;
 
 export const AWSDomainNameApiAssociationRequestSchema = Schema.Struct({
   DomainName: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(253).annotate({
-        expected: "a string with at most 253 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^(\\*[a-z\\d-]*\\.)?([a-z\\d-]+\\.)+[a-z\\d-]+$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^(\\*[a-z\\d-]*\\.)?([a-z\\d-]+\\.)+[a-z\\d-]+$",
-      }),
-    ),
+    Schema.isMinLength(1),
+    Schema.isMaxCodePoints(253),
+    resourcePattern_1,
+  ),
   ApiId: Schema.String,
 });
-
-/**
- * The AWSDomainNameApiAssociationRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSDomainNameApiAssociationRelationshipIssues = [];
 
 export const AWSDomainNameApiAssociationResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
@@ -183,8 +128,8 @@ export const AWSDomainNameApiAssociationResourceTypeSchema = Schema.Struct({
 });
 
 /**
- * The AWSDomainNameApiAssociationResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSDomainNameApiAssociationResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSDomainNameApiAssociationResource<
   Props = AWSDomainNameApiAssociationProps,
@@ -207,10 +152,9 @@ export class AWSDomainNameApiAssociationResource<
       },
     });
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The ApiAssociationIdentifier getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get ApiAssociationIdentifier(): Required<AWSDomainNameApiAssociationOutputs>["ApiAssociationIdentifier"] {
     const value: Required<AWSDomainNameApiAssociationOutputs>["ApiAssociationIdentifier"] =
@@ -225,12 +169,27 @@ export class AWSDomainNameApiAssociationResource<
       );
     return value;
   }
+  /**
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   */
+  output<
+    Name extends keyof typeof AWSDomainNameApiAssociationOutputsSchema.fields,
+  >(name: Name) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSDomainNameApiAssociationOutputsSchema.fields[name]),
+    );
+  }
 }
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSDomainNameApiAssociationDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSDomainNameApiAssociationDeclaration<Props>(
   key: ResourceKey,
@@ -239,14 +198,9 @@ export function createAWSDomainNameApiAssociationDeclaration<Props>(
 ): AWSDomainNameApiAssociationResource<Props> {
   const resource: AWSDomainNameApiAssociationResource<Props> =
     new AWSDomainNameApiAssociationResource<Props>(key, props, binding);
-
   return resource;
 }
 
-/**
- * The AWSDomainNameApiAssociation resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
 export const AWSDomainNameApiAssociation = Effect.fn(
   "AWSDomainNameApiAssociation",
 )(function* (input: {
@@ -254,15 +208,11 @@ export const AWSDomainNameApiAssociation = Effect.fn(
   props: AWSDomainNameApiAssociationProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-
   const key: ResourceKey = { logicalId: input.logicalId };
-
   const declaration = yield* graph.resource(key);
-
   const props = yield* Schema.decodeEffect(
     AWSDomainNameApiAssociationPropsSchema,
   )(input.props);
-
   yield* declaration.registerEntity(
     AWSDomainNameApiAssociationResourceTypeSchema,
     {
@@ -272,13 +222,11 @@ export const AWSDomainNameApiAssociation = Effect.fn(
       props,
     },
   );
-
   const resource: AWSDomainNameApiAssociationResource =
     createAWSDomainNameApiAssociationDeclaration(
       key,
       props,
       declaration.outputs,
     );
-
   return resource;
 });

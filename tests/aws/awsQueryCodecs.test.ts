@@ -122,6 +122,51 @@ it.effect(
 );
 
 it.effect(
+  "reports which target quota prevented creating a load balancer listener",
+  () =>
+    Effect.forEach(
+      ["TooManyTargets", "TooManyUniqueTargetGroupsPerLoadBalancer"],
+      (code) =>
+        Effect.gen(function* () {
+          const client = yield* makeElasticLoadBalancingV2Client;
+          const failure = yield* client
+            .createListener({
+              LoadBalancerArn:
+                "arn:aws:elasticloadbalancing:us-west-2:123456789012:loadbalancer/app/store/abc",
+              Port: 80,
+              Protocol: "HTTP",
+              DefaultActions: [
+                {
+                  Type: "forward",
+                  TargetGroupArn:
+                    "arn:aws:elasticloadbalancing:us-west-2:123456789012:targetgroup/checkout/abc",
+                },
+              ],
+            })
+            .pipe(Effect.flip);
+
+          expect(failure).toMatchObject({
+            _tag: "AwsServiceError",
+            code,
+            modeledName: `${code}Exception`,
+            message: "The target quota was exceeded.",
+          });
+        }).pipe(
+          Effect.provide(
+            replyTo(
+              () =>
+                new Response(
+                  `<ErrorResponse><Error><Code>${code}</Code><Message>The target quota was exceeded.</Message></Error></ErrorResponse>`,
+                  { status: 400, headers: { "content-type": "text/xml" } },
+                ),
+            ),
+          ),
+        ),
+      { discard: true },
+    ),
+);
+
+it.effect(
   "creates an SNS FIFO topic and confirms its mode by reading the returned ARN",
   () => {
     const topic = "arn:aws:sns:us-west-2:123456789012:orders.fifo";

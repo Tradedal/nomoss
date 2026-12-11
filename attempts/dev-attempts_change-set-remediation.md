@@ -22,7 +22,7 @@ Derive clients from validated provider operations and execute them through canon
 
 - [x] Account, customer, product, price, webhook, and portal lifecycles use the generated StripeClient through native Effect Layers. The client validates inputs before HTTP execution, encodes v1 forms and v2 JSON, and decodes modeled responses and errors. Declarations use generated schemas, updates omit absent values, and shared fixtures supply native HTTP responses.
 
-- [x] The generated client replaces Stripe Distilled and the rejected combined parser and configuration path. The [publisher](../tools/codegen/) validates candidate modules before replacing destinations and retains Effect's compiled regular expressions.
+- [x] The generated client uses separate modules for parsing and configuration. The [publisher](../tools/codegen/) validates candidate modules before replacing destinations and retains Effect's compiled regular expressions.
 
 ## Tasks
 

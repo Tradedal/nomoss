@@ -106,6 +106,20 @@ An asynchronous assertion needs evidence that the operation reached the state un
 
 Run integration files with vitest.integration.config.ts because vitest.config.ts excludes them. The macOS Keychain test also requires that configuration. Its cleanup must remove the test credential and state file when the test scope ends.
 
+## Compare SDK speed on AWS
+
+The benchmarks compare Nomoss with the AWS SDK for JavaScript v3 on the same operations. The AWS SDK builds and live requests use `@aws-sdk/client-lambda` for `GetFunctionConfiguration`, `@aws-sdk/client-s3` for `HeadObject`, and `@aws-sdk/client-sts` for `GetCallerIdentity`.
+
+Run `yarn exec vitest run tests/aws/awsClientPerformance.test.ts --pool forks` from the repository root. It writes the minified size of one Node ESM build per SDK and operation to `.nomoss/aws-client-bundle-sizes.json`. A bundle includes the entry and files reachable through its imports, including credential code loaded on demand.
+
+For live request timings, set `NOMOSS_AWS_INTEGRATION_PROFILE`, `NOMOSS_AWS_INTEGRATION_ACCOUNT`, and `NOMOSS_AWS_INTEGRATION_REGION`. Set `NOMOSS_AWS_BENCHMARK_BUCKET` and `NOMOSS_AWS_BENCHMARK_KEY` to an existing S3 object and `NOMOSS_AWS_BENCHMARK_FUNCTION` to an existing Lambda function in that region. The benchmark uses the same credential session for both SDKs.
+
+```sh
+yarn exec vitest run --config vitest.integration.config.ts tests/aws/awsClientPerformance.integration.test.ts --pool forks
+```
+
+The first pair checks that both SDKs read the same target and warms up their connections. The benchmark alternates SDK order for the next 30 pairs and writes median and p95 request times to `.nomoss/aws-client-live-performance.json`. Start the [local report server](../../tools/README.md) and open the [benchmark report](http://127.0.0.1:3005/) to compare both measurements.
+
 ## Test AWS workflows
 
 Give each native AWS case a name, a declaration that uses a unique name where AWS requires one, and the values AWS should report after creation. Use the saved identity to verify the resource in AWS. Teardown must remove both the AWS resource and its saved record. Use Vitest's `-t` option with the case name to select one resource.
@@ -145,6 +159,20 @@ NOMOSS_AWS_INTEGRATION_PROFILE=your-integration-profile yarn exec vitest run --c
 Before you request credentials on a workstation already configured for integration tests, check `~/.codex/memories/nomoss-integration.md` for the selected AWS profile and Stripe secret reference.
 
 To validate resources in AWS, supply live provider Layers and verify the resources through provider reads. Effect Vitest's it.live selects live test services, such as the clock. The Layers supplied to the test determine which provider it calls.
+
+### Serve S3 content through the CloudFront fixture
+
+Set `NOMOSS_AWS_INTEGRATION_PROFILE` and `NOMOSS_AWS_INTEGRATION_ACCOUNT` for the isolated integration account in `us-east-1`. Use a public hosted zone delegated to that account. Set `NOMOSS_AWS_INTEGRATION_DNS_NAME` to the delegated name and `NOMOSS_AWS_INTEGRATION_DNS_ZONE_ID` to its hosted zone ID.
+
+To create the delegated zone, set `NOMOSS_AWS_INTEGRATION_DNS_PARENT_NAME`, `NOMOSS_AWS_INTEGRATION_DNS_PARENT_ZONE_ID`, `NOMOSS_AWS_INTEGRATION_DNS_PARENT_PROFILE`, and `NOMOSS_AWS_INTEGRATION_DNS_PARENT_ACCOUNT` for the parent zone. Run `node --import tsx tools/awsResources/integration/provisionAcmDnsIntegration.ts`. Nomoss creates the child zone in the integration account and writes its NS record in the parent account. The command prints the child zone name and ID for the test.
+
+Run `node --import tsx tools/awsResources/integration/provisionCloudFrontIntegration.ts` to create the distribution through Nomoss. To adopt a disabled distribution that matches the fixture declaration, set `NOMOSS_AWS_INTEGRATION_CLOUDFRONT_DISTRIBUTION_ID` to that ID for setup and later tests. Keep `.nomoss/state` between runs. Subsequent setup runs return the saved distribution ID.
+
+```sh
+yarn exec vitest run --config vitest.integration.config.ts tests/aws/native/cloudfront/distribution.integration.test.ts --pool forks
+```
+
+On the first run, Nomoss requests the ACM certificate and waits for CloudFront to deploy the origin configuration. Later runs reuse the distribution, certificate, bucket, and DNS alias. Each run uploads a fresh HTML object and reads it over HTTP and HTTPS at the delegated name. The test also checks that S3 denies direct access. It removes the object when it ends.
 
 ## Test Stripe workflows
 

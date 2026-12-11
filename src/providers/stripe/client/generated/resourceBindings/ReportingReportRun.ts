@@ -112,8 +112,8 @@ export const StripeReportingReportRunResourceTypeSchema = Schema.Struct({
 });
 
 /**
- * The StripeReportingReportRunResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The StripeReportingReportRunResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class StripeReportingReportRunResource<
   Props = StripeReportingReportRunPropsEntity,
@@ -138,8 +138,8 @@ export class StripeReportingReportRunResource<
   }
 
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The ReportingReportRunId getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get ReportingReportRunId(): Required<StripeReportingReportRunOutputs>["ReportingReportRunId"] {
     const value: Required<StripeReportingReportRunOutputs>["ReportingReportRunId"] =
@@ -154,9 +154,8 @@ export class StripeReportingReportRunResource<
 }
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createStripeReportingReportRunDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createStripeReportingReportRunDeclaration<Props>(
   key: ResourceKey,

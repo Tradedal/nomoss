@@ -1,5944 +1,2809 @@
 // Generated from Smithy's official OpenAPI transformation. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// biome-ignore-all lint/complexity/useRegexLiterals: Smithy patterns can include control characters such as tabs and newlines.
 
-import { Schema } from "effect";
+import { apply } from "effect/Function";
+import * as Schema from "effect/Schema";
 
-export type CustomKeyStoreType = "AWS_CLOUDHSM" | "EXTERNAL_KEY_STORE";
+const initializeSchema = /* @__PURE__ */ apply(undefined);
 
-export const CustomKeyStoreType = Schema.Literals([
-  "AWS_CLOUDHSM",
-  "EXTERNAL_KEY_STORE",
-]).annotate({ identifier: "CustomKeyStoreType" });
+const schemaPattern = /* @__PURE__ */ initializeSchema(() =>
+  Schema.isPattern(new globalThis.RegExp("^[a-zA-Z0-9:/_-]+$", "u")),
+);
 
-export type XksProxyAuthenticationCredentialType = {
-  readonly AccessKeyId: string;
-  readonly RawSecretAccessKey: string;
-};
+const schemaPattern_2 = /* @__PURE__ */ initializeSchema(() =>
+  Schema.isPattern(new globalThis.RegExp("^cluster-[2-7a-zA-Z]{11,16}$", "u")),
+);
 
-export const XksProxyAuthenticationCredentialType = Schema.Struct({
-  AccessKeyId: Schema.String.annotate({ format: "password" })
-    .check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    )
-    .check(
-      Schema.isMaxCodePoints(30).annotate({
-        expected: "a string with at most 30 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(new globalThis.RegExp("^[A-Z2-7]+$", "u")).annotate({
-        expected: "a string matching the RegExp ^[A-Z2-7]+$",
-      }),
+const schemaPattern_3 = /* @__PURE__ */ initializeSchema(() =>
+  Schema.isPattern(new globalThis.RegExp("^https:\\/\\/[a-zA-Z0-9.-]+$", "u")),
+);
+
+const schemaPattern_4 = /* @__PURE__ */ initializeSchema(() =>
+  Schema.isPattern(
+    new globalThis.RegExp(
+      "^(\\/[a-zA-Z0-9\\/_-]+\\/kms\\/xks\\/v\\d{1,2})$|^(\\/kms\\/xks\\/v\\d{1,2})$",
+      "u",
     ),
-  RawSecretAccessKey: Schema.String.annotate({ format: "password" })
-    .check(
-      Schema.isMinCodePoints(43).annotate({
-        expected: "a string with at least 43 code points",
-      }),
-    )
-    .check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[a-zA-Z0-9\\/+=]+$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^[a-zA-Z0-9\\/+=]+$",
-      }),
+  ),
+);
+
+const schemaPattern_5 = /* @__PURE__ */ initializeSchema(() =>
+  Schema.isPattern(
+    new globalThis.RegExp(
+      "^(com|eu)\\.amazonaws\\.vpce\\.([a-z]+-){2,3}\\d+\\.vpce-svc-[0-9a-z]+$",
+      "u",
     ),
-}).annotate({ identifier: "XksProxyAuthenticationCredentialType" });
+  ),
+);
 
-export type XksProxyConnectivityType =
-  | "PUBLIC_ENDPOINT"
-  | "VPC_ENDPOINT_SERVICE";
+const schemaPattern_6 = /* @__PURE__ */ initializeSchema(() =>
+  Schema.isPattern(new globalThis.RegExp("^[0-9]{12}$", "u")),
+);
 
-export const XksProxyConnectivityType = Schema.Literals([
-  "PUBLIC_ENDPOINT",
-  "VPC_ENDPOINT_SERVICE",
-]).annotate({ identifier: "XksProxyConnectivityType" });
+const schemaPattern_7 = /* @__PURE__ */ initializeSchema(() =>
+  Schema.isPattern(new globalThis.RegExp("^[\\w+=,.@:/-]+$", "u")),
+);
 
-export type GrantOperation =
-  | "Decrypt"
-  | "Encrypt"
-  | "GenerateDataKey"
-  | "GenerateDataKeyWithoutPlaintext"
-  | "ReEncryptFrom"
-  | "ReEncryptTo"
-  | "Sign"
-  | "Verify"
-  | "GetPublicKey"
-  | "CreateGrant"
-  | "RetireGrant"
-  | "DescribeKey"
-  | "GenerateDataKeyPair"
-  | "GenerateDataKeyPairWithoutPlaintext"
-  | "GenerateMac"
-  | "VerifyMac"
-  | "DeriveSharedSecret"
-  | "Encapsulate"
-  | "Decapsulate";
+const schemaPattern_8 = /* @__PURE__ */ initializeSchema(() =>
+  Schema.isPattern(
+    new globalThis.RegExp(
+      "^([A-Za-z0-9\\-]+)\\.([A-Za-z0-9\\-]+)(\\.[A-Za-z0-9\\-]+)+$",
+      "u",
+    ),
+  ),
+);
 
-export const GrantOperation = Schema.Literals([
-  "Decrypt",
-  "Encrypt",
-  "GenerateDataKey",
-  "GenerateDataKeyWithoutPlaintext",
-  "ReEncryptFrom",
-  "ReEncryptTo",
-  "Sign",
-  "Verify",
-  "GetPublicKey",
-  "CreateGrant",
-  "RetireGrant",
-  "DescribeKey",
-  "GenerateDataKeyPair",
-  "GenerateDataKeyPairWithoutPlaintext",
-  "GenerateMac",
-  "VerifyMac",
-  "DeriveSharedSecret",
-  "Encapsulate",
-  "Decapsulate",
-]).annotate({ identifier: "GrantOperation" });
+const schemaPattern_9 = /* @__PURE__ */ initializeSchema(() =>
+  Schema.isPattern(
+    new globalThis.RegExp("^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$", "u"),
+  ),
+);
 
-export type EncryptionContextType = { readonly [x: string]: string };
+const schemaPattern_10 = /* @__PURE__ */ initializeSchema(() =>
+  Schema.isPattern(new globalThis.RegExp("^[a-zA-Z0-9-_.]+$", "u")),
+);
 
-export const EncryptionContextType = Schema.Record(
-  Schema.String,
-  Schema.String,
-).check(
-  Schema.isPropertyNames(Schema.String).annotate({
-    expected: "an object with property names matching the schema",
-    identifier: "EncryptionContextType",
+const schemaPattern_11 = /* @__PURE__ */ initializeSchema(() =>
+  Schema.isPattern(new globalThis.RegExp("^[a-f0-9]+$", "u")),
+);
+
+const schemaPattern_12 = /* @__PURE__ */ initializeSchema(() =>
+  Schema.isPattern(new globalThis.RegExp("^[\\u0020-\\u00FF]*$", "u")),
+);
+
+const schemaPattern_13 = /* @__PURE__ */ initializeSchema(() =>
+  Schema.isPattern(new globalThis.RegExp("^[\\w]+$", "u")),
+);
+
+const schemaPattern_14 = /* @__PURE__ */ initializeSchema(() =>
+  Schema.isPattern(new globalThis.RegExp("^[a-zA-Z0-9:/_\\s.-]+$", "u")),
+);
+
+const schemaPattern_15 = /* @__PURE__ */ initializeSchema(() =>
+  Schema.isPattern(new globalThis.RegExp("^([a-z]+-){2,3}\\d+$", "u")),
+);
+
+const schemaPattern_16 = /* @__PURE__ */ initializeSchema(() =>
+  Schema.isPattern(new globalThis.RegExp("^[A-Z2-7]+$", "u")),
+);
+
+const schemaPattern_17 = /* @__PURE__ */ initializeSchema(() =>
+  Schema.isPattern(new globalThis.RegExp("^[a-zA-Z0-9\\/+=]+$", "u")),
+);
+
+const schemaPattern_18 = /* @__PURE__ */ initializeSchema(() =>
+  Schema.isPattern(
+    new globalThis.RegExp(
+      "^arn:aws[a-z0-9-]*:[a-z0-9-]+:[a-z0-9-]*:[0-9]{12}:.+$",
+      "u",
+    ),
+  ),
+);
+
+export const InvalidArnException = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    message: Schema.optionalKey(Schema.String),
   }),
 );
 
-export type GrantConstraints = {
-  readonly EncryptionContextSubset?: EncryptionContextType;
-  readonly EncryptionContextEquals?: EncryptionContextType;
-  readonly SourceArn?: string;
-};
-
-export const GrantConstraints = Schema.Struct({
-  EncryptionContextSubset: Schema.optionalKey(EncryptionContextType),
-  EncryptionContextEquals: Schema.optionalKey(EncryptionContextType),
-  SourceArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(512).annotate({
-          expected: "a string with at most 512 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^arn:aws[a-z0-9-]*:[a-z0-9-]+:[a-z0-9-]*:[0-9]{12}:.+$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^arn:aws[a-z0-9-]*:[a-z0-9-]+:[a-z0-9-]*:[0-9]{12}:.+$",
-        }),
-      ),
-  ),
-}).annotate({ identifier: "GrantConstraints" });
-
-export type KeyUsageType =
-  | "SIGN_VERIFY"
-  | "ENCRYPT_DECRYPT"
-  | "GENERATE_VERIFY_MAC"
-  | "KEY_AGREEMENT"
-  | "ENCAPSULATE_DECAPSULATE";
-
-export const KeyUsageType = Schema.Literals([
-  "SIGN_VERIFY",
-  "ENCRYPT_DECRYPT",
-  "GENERATE_VERIFY_MAC",
-  "KEY_AGREEMENT",
-  "ENCAPSULATE_DECAPSULATE",
-]).annotate({ identifier: "KeyUsageType" });
-
-export type CustomerMasterKeySpec =
-  | "RSA_2048"
-  | "RSA_3072"
-  | "RSA_4096"
-  | "ECC_NIST_P256"
-  | "ECC_NIST_P384"
-  | "ECC_NIST_P521"
-  | "ECC_SECG_P256K1"
-  | "SYMMETRIC_DEFAULT"
-  | "HMAC_224"
-  | "HMAC_256"
-  | "HMAC_384"
-  | "HMAC_512"
-  | "SM2";
-
-export const CustomerMasterKeySpec = Schema.Literals([
-  "RSA_2048",
-  "RSA_3072",
-  "RSA_4096",
-  "ECC_NIST_P256",
-  "ECC_NIST_P384",
-  "ECC_NIST_P521",
-  "ECC_SECG_P256K1",
-  "SYMMETRIC_DEFAULT",
-  "HMAC_224",
-  "HMAC_256",
-  "HMAC_384",
-  "HMAC_512",
-  "SM2",
-]).annotate({ identifier: "CustomerMasterKeySpec" });
-
-export type KeySpec =
-  | "RSA_2048"
-  | "RSA_3072"
-  | "RSA_4096"
-  | "ECC_NIST_P256"
-  | "ECC_NIST_P384"
-  | "ECC_NIST_P521"
-  | "ECC_SECG_P256K1"
-  | "SYMMETRIC_DEFAULT"
-  | "HMAC_224"
-  | "HMAC_256"
-  | "HMAC_384"
-  | "HMAC_512"
-  | "SM2"
-  | "ML_DSA_44"
-  | "ML_DSA_65"
-  | "ML_DSA_87"
-  | "ECC_NIST_EDWARDS25519"
-  | "ML_KEM_512"
-  | "ML_KEM_768"
-  | "ML_KEM_1024";
-
-export const KeySpec = Schema.Literals([
-  "RSA_2048",
-  "RSA_3072",
-  "RSA_4096",
-  "ECC_NIST_P256",
-  "ECC_NIST_P384",
-  "ECC_NIST_P521",
-  "ECC_SECG_P256K1",
-  "SYMMETRIC_DEFAULT",
-  "HMAC_224",
-  "HMAC_256",
-  "HMAC_384",
-  "HMAC_512",
-  "SM2",
-  "ML_DSA_44",
-  "ML_DSA_65",
-  "ML_DSA_87",
-  "ECC_NIST_EDWARDS25519",
-  "ML_KEM_512",
-  "ML_KEM_768",
-  "ML_KEM_1024",
-]).annotate({ identifier: "KeySpec" });
-
-export type OriginType =
-  | "AWS_KMS"
-  | "EXTERNAL"
-  | "AWS_CLOUDHSM"
-  | "EXTERNAL_KEY_STORE";
-
-export const OriginType = Schema.Literals([
-  "AWS_KMS",
-  "EXTERNAL",
-  "AWS_CLOUDHSM",
-  "EXTERNAL_KEY_STORE",
-]).annotate({ identifier: "OriginType" });
-
-export type Tag = { readonly TagKey: string; readonly TagValue: string };
-
-export const Tag = Schema.Struct({
-  TagKey: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(128).annotate({
-      expected: "a string with at most 128 code points",
-    }),
-  ),
-  TagValue: Schema.String.check(
-    Schema.isMinCodePoints(0).annotate({
-      expected: "a string with at least 0 code points",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(256).annotate({
-      expected: "a string with at most 256 code points",
-    }),
-  ),
-}).annotate({ identifier: "Tag" });
-
-export type KeyState =
-  | "Creating"
-  | "Enabled"
-  | "Disabled"
-  | "PendingDeletion"
-  | "PendingImport"
-  | "PendingReplicaDeletion"
-  | "Unavailable"
-  | "Updating";
-
-export const KeyState = Schema.Literals([
-  "Creating",
-  "Enabled",
-  "Disabled",
-  "PendingDeletion",
-  "PendingImport",
-  "PendingReplicaDeletion",
-  "Unavailable",
-  "Updating",
-]).annotate({ identifier: "KeyState" });
-
-export type ExpirationModelType =
-  | "KEY_MATERIAL_EXPIRES"
-  | "KEY_MATERIAL_DOES_NOT_EXPIRE";
-
-export const ExpirationModelType = Schema.Literals([
-  "KEY_MATERIAL_EXPIRES",
-  "KEY_MATERIAL_DOES_NOT_EXPIRE",
-]).annotate({ identifier: "ExpirationModelType" });
-
-export type KeyManagerType = "AWS" | "CUSTOMER";
-
-export const KeyManagerType = Schema.Literals(["AWS", "CUSTOMER"]).annotate({
-  identifier: "KeyManagerType",
-});
-
-export type EncryptionAlgorithmSpec =
-  | "SYMMETRIC_DEFAULT"
-  | "RSAES_OAEP_SHA_1"
-  | "RSAES_OAEP_SHA_256"
-  | "SM2PKE";
-
-export const EncryptionAlgorithmSpec = Schema.Literals([
-  "SYMMETRIC_DEFAULT",
-  "RSAES_OAEP_SHA_1",
-  "RSAES_OAEP_SHA_256",
-  "SM2PKE",
-]).annotate({ identifier: "EncryptionAlgorithmSpec" });
-
-export type SigningAlgorithmSpec =
-  | "RSASSA_PSS_SHA_256"
-  | "RSASSA_PSS_SHA_384"
-  | "RSASSA_PSS_SHA_512"
-  | "RSASSA_PKCS1_V1_5_SHA_256"
-  | "RSASSA_PKCS1_V1_5_SHA_384"
-  | "RSASSA_PKCS1_V1_5_SHA_512"
-  | "ECDSA_SHA_256"
-  | "ECDSA_SHA_384"
-  | "ECDSA_SHA_512"
-  | "SM2DSA"
-  | "ML_DSA_SHAKE_256"
-  | "ED25519_SHA_512"
-  | "ED25519_PH_SHA_512";
-
-export const SigningAlgorithmSpec = Schema.Literals([
-  "RSASSA_PSS_SHA_256",
-  "RSASSA_PSS_SHA_384",
-  "RSASSA_PSS_SHA_512",
-  "RSASSA_PKCS1_V1_5_SHA_256",
-  "RSASSA_PKCS1_V1_5_SHA_384",
-  "RSASSA_PKCS1_V1_5_SHA_512",
-  "ECDSA_SHA_256",
-  "ECDSA_SHA_384",
-  "ECDSA_SHA_512",
-  "SM2DSA",
-  "ML_DSA_SHAKE_256",
-  "ED25519_SHA_512",
-  "ED25519_PH_SHA_512",
-]).annotate({ identifier: "SigningAlgorithmSpec" });
-
-export type KeyAgreementAlgorithmSpec = "ECDH";
-
-export const KeyAgreementAlgorithmSpec = Schema.Literal("ECDH").annotate({
-  identifier: "KeyAgreementAlgorithmSpec",
-});
-
-export type EncapsulationAlgorithmSpec = "ML_KEM";
-
-export const EncapsulationAlgorithmSpec = Schema.Literal("ML_KEM").annotate({
-  identifier: "EncapsulationAlgorithmSpec",
-});
-
-export type MultiRegionKeyType = "PRIMARY" | "REPLICA";
-
-export const MultiRegionKeyType = Schema.Literals([
-  "PRIMARY",
-  "REPLICA",
-]).annotate({ identifier: "MultiRegionKeyType" });
-
-export type MultiRegionKey = {
-  readonly Arn?: string;
-  readonly Region?: string;
-};
-
-export const MultiRegionKey = Schema.Struct({
-  Arn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
-    ),
-  ),
-  Region: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(32).annotate({
-          expected: "a string with at most 32 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^([a-z]+-){2,3}\\d+$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^([a-z]+-){2,3}\\d+$",
-        }),
-      ),
-  ),
-}).annotate({ identifier: "MultiRegionKey" });
-
-export type MultiRegionConfiguration = {
-  readonly MultiRegionKeyType?: MultiRegionKeyType;
-  readonly PrimaryKey?: MultiRegionKey;
-  readonly ReplicaKeys?: globalThis.ReadonlyArray<MultiRegionKey>;
-};
-
-export const MultiRegionConfiguration = Schema.Struct({
-  MultiRegionKeyType: Schema.optionalKey(MultiRegionKeyType),
-  PrimaryKey: Schema.optionalKey(MultiRegionKey),
-  ReplicaKeys: Schema.optionalKey(Schema.Array(MultiRegionKey)),
-}).annotate({ identifier: "MultiRegionConfiguration" });
-
-export type MacAlgorithmSpec =
-  | "HMAC_SHA_224"
-  | "HMAC_SHA_256"
-  | "HMAC_SHA_384"
-  | "HMAC_SHA_512";
-
-export const MacAlgorithmSpec = Schema.Literals([
-  "HMAC_SHA_224",
-  "HMAC_SHA_256",
-  "HMAC_SHA_384",
-  "HMAC_SHA_512",
-]).annotate({ identifier: "MacAlgorithmSpec" });
-
-export type XksKeyConfigurationType = { readonly Id?: string };
-
-export const XksKeyConfigurationType = Schema.Struct({
-  Id: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[a-zA-Z0-9-_.]+$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[a-zA-Z0-9-_.]+$",
-        }),
-      ),
-  ),
-}).annotate({ identifier: "XksKeyConfigurationType" });
-
-export type KeyMetadata = {
-  readonly AWSAccountId?: string;
-  readonly KeyId: string;
-  readonly Arn?: string;
-  readonly CreationDate?: number;
-  readonly Enabled?: boolean;
-  readonly Description?: string;
-  readonly KeyUsage?: KeyUsageType;
-  readonly KeyState?: KeyState;
-  readonly DeletionDate?: number;
-  readonly ValidTo?: number;
-  readonly Origin?: OriginType;
-  readonly CustomKeyStoreId?: string;
-  readonly CloudHsmClusterId?: string;
-  readonly ExpirationModel?: ExpirationModelType;
-  readonly KeyManager?: KeyManagerType;
-  readonly CustomerMasterKeySpec?: CustomerMasterKeySpec;
-  readonly KeySpec?: KeySpec;
-  readonly EncryptionAlgorithms?: globalThis.ReadonlyArray<EncryptionAlgorithmSpec>;
-  readonly SigningAlgorithms?: globalThis.ReadonlyArray<SigningAlgorithmSpec>;
-  readonly KeyAgreementAlgorithms?: globalThis.ReadonlyArray<KeyAgreementAlgorithmSpec>;
-  readonly EncapsulationAlgorithms?: globalThis.ReadonlyArray<EncapsulationAlgorithmSpec>;
-  readonly MultiRegion?: boolean;
-  readonly MultiRegionConfiguration?: MultiRegionConfiguration;
-  readonly PendingDeletionWindowInDays?: number;
-  readonly MacAlgorithms?: globalThis.ReadonlyArray<MacAlgorithmSpec>;
-  readonly XksKeyConfiguration?: XksKeyConfigurationType;
-  readonly CurrentKeyMaterialId?: string;
-};
-
-export const KeyMetadata = Schema.Struct({
-  AWSAccountId: Schema.optionalKey(Schema.String),
-  KeyId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(2048).annotate({
-      expected: "a string with at most 2048 code points",
-    }),
-  ),
-  Arn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
-    ),
-  ),
-  CreationDate: Schema.optionalKey(
-    Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
-    ),
-  ),
-  Enabled: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
-  Description: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(8192).annotate({
-        expected: "a string with at most 8192 code points",
-      }),
-    ),
-  ),
-  KeyUsage: Schema.optionalKey(KeyUsageType),
-  KeyState: Schema.optionalKey(KeyState),
-  DeletionDate: Schema.optionalKey(
-    Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
-    ),
-  ),
-  ValidTo: Schema.optionalKey(
-    Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
-    ),
-  ),
-  Origin: Schema.optionalKey(OriginType),
-  CustomKeyStoreId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
-  ),
-  CloudHsmClusterId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(19).annotate({
-        expected: "a string with at least 19 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(24).annotate({
-          expected: "a string with at most 24 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^cluster-[2-7a-zA-Z]{11,16}$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^cluster-[2-7a-zA-Z]{11,16}$",
-        }),
-      ),
-  ),
-  ExpirationModel: Schema.optionalKey(ExpirationModelType),
-  KeyManager: Schema.optionalKey(KeyManagerType),
-  CustomerMasterKeySpec: Schema.optionalKey(CustomerMasterKeySpec),
-  KeySpec: Schema.optionalKey(KeySpec),
-  EncryptionAlgorithms: Schema.optionalKey(
-    Schema.Array(EncryptionAlgorithmSpec),
-  ),
-  SigningAlgorithms: Schema.optionalKey(Schema.Array(SigningAlgorithmSpec)),
-  KeyAgreementAlgorithms: Schema.optionalKey(
-    Schema.Array(KeyAgreementAlgorithmSpec),
-  ),
-  EncapsulationAlgorithms: Schema.optionalKey(
-    Schema.Array(EncapsulationAlgorithmSpec),
-  ),
-  MultiRegion: Schema.optionalKey(Schema.Boolean),
-  MultiRegionConfiguration: Schema.optionalKey(MultiRegionConfiguration),
-  PendingDeletionWindowInDays: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
-        }),
-      )
-      .check(
-        Schema.isLessThanOrEqualTo(365).annotate({
-          expected: "a value less than or equal to 365",
-        }),
-      ),
-  ),
-  MacAlgorithms: Schema.optionalKey(Schema.Array(MacAlgorithmSpec)),
-  XksKeyConfiguration: Schema.optionalKey(XksKeyConfigurationType),
-  CurrentKeyMaterialId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(64).annotate({
-        expected: "a string with at least 64 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^[a-f0-9]+$", "u")).annotate({
-          expected: "a string matching the RegExp ^[a-f0-9]+$",
-        }),
-      ),
-  ),
-}).annotate({ identifier: "KeyMetadata" });
-
-export type KeyEncryptionMechanism = "RSAES_OAEP_SHA_256";
-
-export const KeyEncryptionMechanism = Schema.Literal(
-  "RSAES_OAEP_SHA_256",
-).annotate({ identifier: "KeyEncryptionMechanism" });
-
-export type RecipientInfo = {
-  readonly KeyEncryptionAlgorithm?: KeyEncryptionMechanism;
-  readonly AttestationDocument?: string;
-};
-
-export const RecipientInfo = Schema.Struct({
-  KeyEncryptionAlgorithm: Schema.optionalKey(KeyEncryptionMechanism),
-  AttestationDocument: Schema.optionalKey(
-    Schema.String.annotate({ contentEncoding: "byte" })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(262144).annotate({
-          expected: "a string with at most 262144 code points",
-        }),
-      ),
-  ),
-}).annotate({ identifier: "RecipientInfo" });
-
-export type DryRunModifierType = "IGNORE_CIPHERTEXT";
-
-export const DryRunModifierType = Schema.Literal("IGNORE_CIPHERTEXT").annotate({
-  identifier: "DryRunModifierType",
-});
-
-export type ConnectionStateType =
-  | "CONNECTED"
-  | "CONNECTING"
-  | "FAILED"
-  | "DISCONNECTED"
-  | "DISCONNECTING";
-
-export const ConnectionStateType = Schema.Literals([
-  "CONNECTED",
-  "CONNECTING",
-  "FAILED",
-  "DISCONNECTED",
-  "DISCONNECTING",
-]).annotate({ identifier: "ConnectionStateType" });
-
-export type ConnectionErrorCodeType =
-  | "INVALID_CREDENTIALS"
-  | "CLUSTER_NOT_FOUND"
-  | "NETWORK_ERRORS"
-  | "INTERNAL_ERROR"
-  | "INSUFFICIENT_CLOUDHSM_HSMS"
-  | "USER_LOCKED_OUT"
-  | "USER_NOT_FOUND"
-  | "USER_LOGGED_IN"
-  | "SUBNET_NOT_FOUND"
-  | "INSUFFICIENT_FREE_ADDRESSES_IN_SUBNET"
-  | "XKS_PROXY_ACCESS_DENIED"
-  | "XKS_PROXY_NOT_REACHABLE"
-  | "XKS_VPC_ENDPOINT_SERVICE_NOT_FOUND"
-  | "XKS_PROXY_INVALID_RESPONSE"
-  | "XKS_PROXY_INVALID_CONFIGURATION"
-  | "XKS_VPC_ENDPOINT_SERVICE_INVALID_CONFIGURATION"
-  | "XKS_PROXY_TIMED_OUT"
-  | "XKS_PROXY_INVALID_TLS_CONFIGURATION";
-
-export const ConnectionErrorCodeType = Schema.Literals([
-  "INVALID_CREDENTIALS",
-  "CLUSTER_NOT_FOUND",
-  "NETWORK_ERRORS",
-  "INTERNAL_ERROR",
-  "INSUFFICIENT_CLOUDHSM_HSMS",
-  "USER_LOCKED_OUT",
-  "USER_NOT_FOUND",
-  "USER_LOGGED_IN",
-  "SUBNET_NOT_FOUND",
-  "INSUFFICIENT_FREE_ADDRESSES_IN_SUBNET",
-  "XKS_PROXY_ACCESS_DENIED",
-  "XKS_PROXY_NOT_REACHABLE",
-  "XKS_VPC_ENDPOINT_SERVICE_NOT_FOUND",
-  "XKS_PROXY_INVALID_RESPONSE",
-  "XKS_PROXY_INVALID_CONFIGURATION",
-  "XKS_VPC_ENDPOINT_SERVICE_INVALID_CONFIGURATION",
-  "XKS_PROXY_TIMED_OUT",
-  "XKS_PROXY_INVALID_TLS_CONFIGURATION",
-]).annotate({ identifier: "ConnectionErrorCodeType" });
-
-export type XksProxyConfigurationType = {
-  readonly Connectivity?: XksProxyConnectivityType;
-  readonly AccessKeyId?: string;
-  readonly UriEndpoint?: string;
-  readonly UriPath?: string;
-  readonly VpcEndpointServiceName?: string;
-  readonly VpcEndpointServiceOwner?: string;
-};
-
-export const XksProxyConfigurationType = Schema.Struct({
-  Connectivity: Schema.optionalKey(XksProxyConnectivityType),
-  AccessKeyId: Schema.optionalKey(
-    Schema.String.annotate({ format: "password" })
-      .check(
-        Schema.isMinCodePoints(20).annotate({
-          expected: "a string with at least 20 code points",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(30).annotate({
-          expected: "a string with at most 30 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^[A-Z2-7]+$", "u")).annotate({
-          expected: "a string matching the RegExp ^[A-Z2-7]+$",
-        }),
-      ),
-  ),
-  UriEndpoint: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(10).annotate({
-        expected: "a string with at least 10 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^https:\\/\\/[a-zA-Z0-9.-]+$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^https:\\/\\/[a-zA-Z0-9.-]+$",
-        }),
-      ),
-  ),
-  UriPath: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(10).annotate({
-        expected: "a string with at least 10 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^(\\/[a-zA-Z0-9\\/_-]+\\/kms\\/xks\\/v\\d{1,2})$|^(\\/kms\\/xks\\/v\\d{1,2})$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^(\\/[a-zA-Z0-9\\/_-]+\\/kms\\/xks\\/v\\d{1,2})$|^(\\/kms\\/xks\\/v\\d{1,2})$",
-        }),
-      ),
-  ),
-  VpcEndpointServiceName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^(com|eu)\\.amazonaws\\.vpce\\.([a-z]+-){2,3}\\d+\\.vpce-svc-[0-9a-z]+$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^(com|eu)\\.amazonaws\\.vpce\\.([a-z]+-){2,3}\\d+\\.vpce-svc-[0-9a-z]+$",
-        }),
-      ),
-  ),
-  VpcEndpointServiceOwner: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(12).annotate({
-        expected: "a string with at least 12 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(12).annotate({
-          expected: "a string with at most 12 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^[0-9]{12}$", "u")).annotate({
-          expected: "a string matching the RegExp ^[0-9]{12}$",
-        }),
-      ),
-  ),
-}).annotate({ identifier: "XksProxyConfigurationType" });
-
-export type CustomKeyStoresListEntry = {
-  readonly CustomKeyStoreId?: string;
-  readonly CustomKeyStoreName?: string;
-  readonly CloudHsmClusterId?: string;
-  readonly TrustAnchorCertificate?: string;
-  readonly ConnectionState?: ConnectionStateType;
-  readonly ConnectionErrorCode?: ConnectionErrorCodeType;
-  readonly CreationDate?: number;
-  readonly CustomKeyStoreType?: CustomKeyStoreType;
-  readonly XksProxyConfiguration?: XksProxyConfigurationType;
-};
-
-export const CustomKeyStoresListEntry = Schema.Struct({
-  CustomKeyStoreId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
-  ),
-  CustomKeyStoreName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
-    ),
-  ),
-  CloudHsmClusterId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(19).annotate({
-        expected: "a string with at least 19 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(24).annotate({
-          expected: "a string with at most 24 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^cluster-[2-7a-zA-Z]{11,16}$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^cluster-[2-7a-zA-Z]{11,16}$",
-        }),
-      ),
-  ),
-  TrustAnchorCertificate: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  ConnectionState: Schema.optionalKey(ConnectionStateType),
-  ConnectionErrorCode: Schema.optionalKey(ConnectionErrorCodeType),
-  CreationDate: Schema.optionalKey(
-    Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
-    ),
-  ),
-  CustomKeyStoreType: Schema.optionalKey(CustomKeyStoreType),
-  XksProxyConfiguration: Schema.optionalKey(XksProxyConfigurationType),
-}).annotate({ identifier: "CustomKeyStoresListEntry" });
-
-export type DataKeySpec = "AES_256" | "AES_128";
-
-export const DataKeySpec = Schema.Literals(["AES_256", "AES_128"]).annotate({
-  identifier: "DataKeySpec",
-});
-
-export type DataKeyPairSpec =
-  | "RSA_2048"
-  | "RSA_3072"
-  | "RSA_4096"
-  | "ECC_NIST_P256"
-  | "ECC_NIST_P384"
-  | "ECC_NIST_P521"
-  | "ECC_SECG_P256K1"
-  | "SM2"
-  | "ECC_NIST_EDWARDS25519"
-  | "ML_KEM_512"
-  | "ML_KEM_768"
-  | "ML_KEM_1024";
-
-export const DataKeyPairSpec = Schema.Literals([
-  "RSA_2048",
-  "RSA_3072",
-  "RSA_4096",
-  "ECC_NIST_P256",
-  "ECC_NIST_P384",
-  "ECC_NIST_P521",
-  "ECC_SECG_P256K1",
-  "SM2",
-  "ECC_NIST_EDWARDS25519",
-  "ML_KEM_512",
-  "ML_KEM_768",
-  "ML_KEM_1024",
-]).annotate({ identifier: "DataKeyPairSpec" });
-
-export type KeyLastUsageTrackingOperation =
-  | "Decrypt"
-  | "DeriveSharedSecret"
-  | "Encrypt"
-  | "GenerateDataKey"
-  | "GenerateDataKeyPair"
-  | "GenerateDataKeyPairWithoutPlaintext"
-  | "GenerateDataKeyWithoutPlaintext"
-  | "GenerateMac"
-  | "ReEncrypt"
-  | "Sign"
-  | "Verify"
-  | "VerifyMac"
-  | "Encapsulate"
-  | "Decapsulate";
-
-export const KeyLastUsageTrackingOperation = Schema.Literals([
-  "Decrypt",
-  "DeriveSharedSecret",
-  "Encrypt",
-  "GenerateDataKey",
-  "GenerateDataKeyPair",
-  "GenerateDataKeyPairWithoutPlaintext",
-  "GenerateDataKeyWithoutPlaintext",
-  "GenerateMac",
-  "ReEncrypt",
-  "Sign",
-  "Verify",
-  "VerifyMac",
-  "Encapsulate",
-  "Decapsulate",
-]).annotate({ identifier: "KeyLastUsageTrackingOperation" });
-
-export type KeyLastUsageData = {
-  readonly Operation?: KeyLastUsageTrackingOperation;
-  readonly Timestamp?: number;
-  readonly CloudTrailEventId?: string;
-  readonly KmsRequestId?: string;
-};
-
-export const KeyLastUsageData = Schema.Struct({
-  Operation: Schema.optionalKey(KeyLastUsageTrackingOperation),
-  Timestamp: Schema.optionalKey(
-    Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
-    ),
-  ),
-  CloudTrailEventId: Schema.optionalKey(Schema.String),
-  KmsRequestId: Schema.optionalKey(Schema.String),
-}).annotate({ identifier: "KeyLastUsageData" });
-
-export type AlgorithmSpec =
-  | "RSAES_PKCS1_V1_5"
-  | "RSAES_OAEP_SHA_1"
-  | "RSAES_OAEP_SHA_256"
-  | "RSA_AES_KEY_WRAP_SHA_1"
-  | "RSA_AES_KEY_WRAP_SHA_256"
-  | "SM2PKE";
-
-export const AlgorithmSpec = Schema.Literals([
-  "RSAES_PKCS1_V1_5",
-  "RSAES_OAEP_SHA_1",
-  "RSAES_OAEP_SHA_256",
-  "RSA_AES_KEY_WRAP_SHA_1",
-  "RSA_AES_KEY_WRAP_SHA_256",
-  "SM2PKE",
-]).annotate({ identifier: "AlgorithmSpec" });
-
-export type WrappingKeySpec = "RSA_2048" | "RSA_3072" | "RSA_4096" | "SM2";
-
-export const WrappingKeySpec = Schema.Literals([
-  "RSA_2048",
-  "RSA_3072",
-  "RSA_4096",
-  "SM2",
-]).annotate({ identifier: "WrappingKeySpec" });
-
-export type ImportType = "NEW_KEY_MATERIAL" | "EXISTING_KEY_MATERIAL";
-
-export const ImportType = Schema.Literals([
-  "NEW_KEY_MATERIAL",
-  "EXISTING_KEY_MATERIAL",
-]).annotate({ identifier: "ImportType" });
-
-export type AliasListEntry = {
-  readonly AliasName?: string;
-  readonly AliasArn?: string;
-  readonly TargetKeyId?: string;
-  readonly CreationDate?: number;
-  readonly LastUpdatedDate?: number;
-};
-
-export const AliasListEntry = Schema.Struct({
-  AliasName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(256).annotate({
-          expected: "a string with at most 256 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[a-zA-Z0-9:/_-]+$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[a-zA-Z0-9:/_-]+$",
-        }),
-      ),
-  ),
-  AliasArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
-    ),
-  ),
-  TargetKeyId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
-    ),
-  ),
-  CreationDate: Schema.optionalKey(
-    Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
-    ),
-  ),
-  LastUpdatedDate: Schema.optionalKey(
-    Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
-    ),
-  ),
-}).annotate({ identifier: "AliasListEntry" });
-
-export type GrantListEntry = {
-  readonly KeyId?: string;
-  readonly GrantId?: string;
-  readonly Name?: string;
-  readonly CreationDate?: number;
-  readonly GranteePrincipal?: string;
-  readonly RetiringPrincipal?: string;
-  readonly IssuingAccount?: string;
-  readonly Operations?: globalThis.ReadonlyArray<GrantOperation>;
-  readonly Constraints?: GrantConstraints;
-  readonly GranteeServicePrincipal?: string;
-  readonly RetiringServicePrincipal?: string;
-};
-
-export const GrantListEntry = Schema.Struct({
-  KeyId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
-    ),
-  ),
-  GrantId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(128).annotate({
-        expected: "a string with at most 128 code points",
-      }),
-    ),
-  ),
-  Name: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(256).annotate({
-          expected: "a string with at most 256 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[a-zA-Z0-9:/_-]+$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[a-zA-Z0-9:/_-]+$",
-        }),
-      ),
-  ),
-  CreationDate: Schema.optionalKey(
-    Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
-    ),
-  ),
-  GranteePrincipal: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(256).annotate({
-          expected: "a string with at most 256 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[\\w+=,.@:/-]+$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[\\w+=,.@:/-]+$",
-        }),
-      ),
-  ),
-  RetiringPrincipal: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(256).annotate({
-          expected: "a string with at most 256 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[\\w+=,.@:/-]+$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[\\w+=,.@:/-]+$",
-        }),
-      ),
-  ),
-  IssuingAccount: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(256).annotate({
-          expected: "a string with at most 256 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[\\w+=,.@:/-]+$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[\\w+=,.@:/-]+$",
-        }),
-      ),
-  ),
-  Operations: Schema.optionalKey(Schema.Array(GrantOperation)),
-  Constraints: Schema.optionalKey(GrantConstraints),
-  GranteeServicePrincipal: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^([A-Za-z0-9\\-]+)\\.([A-Za-z0-9\\-]+)(\\.[A-Za-z0-9\\-]+)+$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([A-Za-z0-9\\-]+)\\.([A-Za-z0-9\\-]+)(\\.[A-Za-z0-9\\-]+)+$",
-        }),
-      ),
-  ),
-  RetiringServicePrincipal: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^([A-Za-z0-9\\-]+)\\.([A-Za-z0-9\\-]+)(\\.[A-Za-z0-9\\-]+)+$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([A-Za-z0-9\\-]+)\\.([A-Za-z0-9\\-]+)(\\.[A-Za-z0-9\\-]+)+$",
-        }),
-      ),
-  ),
-}).annotate({ identifier: "GrantListEntry" });
-
-export type IncludeKeyMaterial = "ALL_KEY_MATERIAL" | "ROTATIONS_ONLY";
-
-export const IncludeKeyMaterial = Schema.Literals([
-  "ALL_KEY_MATERIAL",
-  "ROTATIONS_ONLY",
-]).annotate({ identifier: "IncludeKeyMaterial" });
-
-export type ImportState = "IMPORTED" | "PENDING_IMPORT";
-
-export const ImportState = Schema.Literals([
-  "IMPORTED",
-  "PENDING_IMPORT",
-]).annotate({ identifier: "ImportState" });
-
-export type KeyMaterialState =
-  | "NON_CURRENT"
-  | "CURRENT"
-  | "PENDING_ROTATION"
-  | "PENDING_MULTI_REGION_IMPORT_AND_ROTATION";
-
-export const KeyMaterialState = Schema.Literals([
-  "NON_CURRENT",
-  "CURRENT",
-  "PENDING_ROTATION",
-  "PENDING_MULTI_REGION_IMPORT_AND_ROTATION",
-]).annotate({ identifier: "KeyMaterialState" });
-
-export type RotationType = "AUTOMATIC" | "ON_DEMAND";
-
-export const RotationType = Schema.Literals([
-  "AUTOMATIC",
-  "ON_DEMAND",
-]).annotate({ identifier: "RotationType" });
-
-export type RotationsListEntry = {
-  readonly KeyId?: string;
-  readonly KeyMaterialId?: string;
-  readonly KeyMaterialDescription?: string;
-  readonly ImportState?: ImportState;
-  readonly KeyMaterialState?: KeyMaterialState;
-  readonly ExpirationModel?: ExpirationModelType;
-  readonly ValidTo?: number;
-  readonly RotationDate?: number;
-  readonly RotationType?: RotationType;
-};
-
-export const RotationsListEntry = Schema.Struct({
-  KeyId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
-    ),
-  ),
-  KeyMaterialId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(64).annotate({
-        expected: "a string with at least 64 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^[a-f0-9]+$", "u")).annotate({
-          expected: "a string matching the RegExp ^[a-f0-9]+$",
-        }),
-      ),
-  ),
-  KeyMaterialDescription: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(256).annotate({
-          expected: "a string with at most 256 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[a-zA-Z0-9:/_\\s.-]+$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[a-zA-Z0-9:/_\\s.-]+$",
-        }),
-      ),
-  ),
-  ImportState: Schema.optionalKey(ImportState),
-  KeyMaterialState: Schema.optionalKey(KeyMaterialState),
-  ExpirationModel: Schema.optionalKey(ExpirationModelType),
-  ValidTo: Schema.optionalKey(
-    Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
-    ),
-  ),
-  RotationDate: Schema.optionalKey(
-    Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
-    ),
-  ),
-  RotationType: Schema.optionalKey(RotationType),
-}).annotate({ identifier: "RotationsListEntry" });
-
-export type KeyListEntry = {
-  readonly KeyId?: string;
-  readonly KeyArn?: string;
-};
-
-export const KeyListEntry = Schema.Struct({
-  KeyId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
-    ),
-  ),
-  KeyArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
-    ),
-  ),
-}).annotate({ identifier: "KeyListEntry" });
-
-export type MessageType = "RAW" | "DIGEST" | "EXTERNAL_MU";
-
-export const MessageType = Schema.Literals([
-  "RAW",
-  "DIGEST",
-  "EXTERNAL_MU",
-]).annotate({ identifier: "MessageType" });
-
-export type CancelKeyDeletionRequest = { readonly KeyId: string };
-
-export const CancelKeyDeletionRequest = Schema.Struct({
-  KeyId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(2048).annotate({
-      expected: "a string with at most 2048 code points",
-    }),
-  ),
-});
-
-export type CancelKeyDeletionResponse = { readonly KeyId?: string };
-
-export const CancelKeyDeletionResponse = Schema.Struct({
-  KeyId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
-    ),
-  ),
-});
-
-export type InvalidArnException = { readonly message?: string };
-
-export const InvalidArnException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
-
-export type NotFoundException = { readonly message?: string };
-
-export const NotFoundException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
-
-export type KMSInvalidStateException = { readonly message?: string };
-
-export const KMSInvalidStateException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
-
-export type KMSInternalException = { readonly message?: string };
-
-export const KMSInternalException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
-
-export type DependencyTimeoutException = { readonly message?: string };
-
-export const DependencyTimeoutException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
-
-export type ConnectCustomKeyStoreRequest = {
-  readonly CustomKeyStoreId: string;
-};
-
-export const ConnectCustomKeyStoreRequest = Schema.Struct({
-  CustomKeyStoreId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(64).annotate({
-      expected: "a string with at most 64 code points",
-    }),
-  ),
-});
-
-export type CloudHsmClusterInvalidConfigurationException = {
-  readonly message?: string;
-};
-
-export const CloudHsmClusterInvalidConfigurationException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
-
-export type CloudHsmClusterNotActiveException = { readonly message?: string };
-
-export const CloudHsmClusterNotActiveException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
-
-export type CustomKeyStoreInvalidStateException = { readonly message?: string };
-
-export const CustomKeyStoreInvalidStateException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
-
-export type CustomKeyStoreNotFoundException = { readonly message?: string };
-
-export const CustomKeyStoreNotFoundException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
-
-export type CreateAliasRequest = {
-  readonly AliasName: string;
-  readonly TargetKeyId: string;
-};
-
-export const CreateAliasRequest = Schema.Struct({
-  AliasName: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[a-zA-Z0-9:/_-]+$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^[a-zA-Z0-9:/_-]+$",
-      }),
-    ),
-  TargetKeyId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(2048).annotate({
-      expected: "a string with at most 2048 code points",
-    }),
-  ),
-});
-
-export type InvalidAliasNameException = { readonly message?: string };
-
-export const InvalidAliasNameException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
-
-export type LimitExceededException = { readonly message?: string };
-
-export const LimitExceededException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
-
-export type AlreadyExistsException = { readonly message?: string };
-
-export const AlreadyExistsException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
-
-export type CreateCustomKeyStoreRequest = {
-  readonly CustomKeyStoreName: string;
-  readonly CloudHsmClusterId?: string;
-  readonly TrustAnchorCertificate?: string;
-  readonly KeyStorePassword?: string;
-  readonly CustomKeyStoreType?: CustomKeyStoreType;
-  readonly XksProxyUriEndpoint?: string;
-  readonly XksProxyUriPath?: string;
-  readonly XksProxyVpcEndpointServiceName?: string;
-  readonly XksProxyVpcEndpointServiceOwner?: string;
-  readonly XksProxyAuthenticationCredential?: XksProxyAuthenticationCredentialType;
-  readonly XksProxyConnectivity?: XksProxyConnectivityType;
-};
-
-export const CreateCustomKeyStoreRequest = Schema.Struct({
-  CustomKeyStoreName: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(256).annotate({
-      expected: "a string with at most 256 code points",
-    }),
-  ),
-  CloudHsmClusterId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(19).annotate({
-        expected: "a string with at least 19 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(24).annotate({
-          expected: "a string with at most 24 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^cluster-[2-7a-zA-Z]{11,16}$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^cluster-[2-7a-zA-Z]{11,16}$",
-        }),
-      ),
-  ),
-  TrustAnchorCertificate: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  KeyStorePassword: Schema.optionalKey(
-    Schema.String.annotate({ format: "password" })
-      .check(
-        Schema.isMinCodePoints(7).annotate({
-          expected: "a string with at least 7 code points",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(32).annotate({
-          expected: "a string with at most 32 code points",
-        }),
-      ),
-  ),
-  CustomKeyStoreType: Schema.optionalKey(CustomKeyStoreType),
-  XksProxyUriEndpoint: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(10).annotate({
-        expected: "a string with at least 10 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^https:\\/\\/[a-zA-Z0-9.-]+$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^https:\\/\\/[a-zA-Z0-9.-]+$",
-        }),
-      ),
-  ),
-  XksProxyUriPath: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(10).annotate({
-        expected: "a string with at least 10 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^(\\/[a-zA-Z0-9\\/_-]+\\/kms\\/xks\\/v\\d{1,2})$|^(\\/kms\\/xks\\/v\\d{1,2})$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^(\\/[a-zA-Z0-9\\/_-]+\\/kms\\/xks\\/v\\d{1,2})$|^(\\/kms\\/xks\\/v\\d{1,2})$",
-        }),
-      ),
-  ),
-  XksProxyVpcEndpointServiceName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^(com|eu)\\.amazonaws\\.vpce\\.([a-z]+-){2,3}\\d+\\.vpce-svc-[0-9a-z]+$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^(com|eu)\\.amazonaws\\.vpce\\.([a-z]+-){2,3}\\d+\\.vpce-svc-[0-9a-z]+$",
-        }),
-      ),
-  ),
-  XksProxyVpcEndpointServiceOwner: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(12).annotate({
-        expected: "a string with at least 12 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(12).annotate({
-          expected: "a string with at most 12 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^[0-9]{12}$", "u")).annotate({
-          expected: "a string matching the RegExp ^[0-9]{12}$",
-        }),
-      ),
-  ),
-  XksProxyAuthenticationCredential: Schema.optionalKey(
-    XksProxyAuthenticationCredentialType,
-  ),
-  XksProxyConnectivity: Schema.optionalKey(XksProxyConnectivityType),
-});
-
-export type CreateCustomKeyStoreResponse = {
-  readonly CustomKeyStoreId?: string;
-};
-
-export const CreateCustomKeyStoreResponse = Schema.Struct({
-  CustomKeyStoreId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
-  ),
-});
-
-export type CloudHsmClusterInUseException = { readonly message?: string };
-
-export const CloudHsmClusterInUseException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
-
-export type CloudHsmClusterNotFoundException = { readonly message?: string };
-
-export const CloudHsmClusterNotFoundException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
-
-export type CustomKeyStoreNameInUseException = { readonly message?: string };
-
-export const CustomKeyStoreNameInUseException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
-
-export type IncorrectTrustAnchorException = { readonly message?: string };
-
-export const IncorrectTrustAnchorException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
-
-export type XksProxyIncorrectAuthenticationCredentialException = {
-  readonly message?: string;
-};
-
-export const XksProxyIncorrectAuthenticationCredentialException = Schema.Struct(
-  { message: Schema.optionalKey(Schema.String) },
-);
-
-export type XksProxyInvalidConfigurationException = {
-  readonly message?: string;
-};
-
-export const XksProxyInvalidConfigurationException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
-
-export type XksProxyInvalidResponseException = { readonly message?: string };
-
-export const XksProxyInvalidResponseException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
-
-export type XksProxyUriEndpointInUseException = { readonly message?: string };
-
-export const XksProxyUriEndpointInUseException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
-
-export type XksProxyUriInUseException = { readonly message?: string };
-
-export const XksProxyUriInUseException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
-
-export type XksProxyUriUnreachableException = { readonly message?: string };
-
-export const XksProxyUriUnreachableException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
-
-export type XksProxyVpcEndpointServiceInUseException = {
-  readonly message?: string;
-};
-
-export const XksProxyVpcEndpointServiceInUseException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
-
-export type XksProxyVpcEndpointServiceInvalidConfigurationException = {
-  readonly message?: string;
-};
+export type InvalidArnException = typeof InvalidArnException.Type;
+
+export const NotFoundException = InvalidArnException;
+
+export type NotFoundException = typeof NotFoundException.Type;
+
+export const KMSInvalidStateException = InvalidArnException;
+
+export type KMSInvalidStateException = typeof KMSInvalidStateException.Type;
+
+export const KMSInternalException = InvalidArnException;
+
+export type KMSInternalException = typeof KMSInternalException.Type;
+
+export const DependencyTimeoutException = InvalidArnException;
+
+export type DependencyTimeoutException = typeof DependencyTimeoutException.Type;
+
+export const CloudHsmClusterInvalidConfigurationException = InvalidArnException;
+
+export type CloudHsmClusterInvalidConfigurationException =
+  typeof CloudHsmClusterInvalidConfigurationException.Type;
+
+export const CloudHsmClusterNotActiveException = InvalidArnException;
+
+export type CloudHsmClusterNotActiveException =
+  typeof CloudHsmClusterNotActiveException.Type;
+
+export const CustomKeyStoreInvalidStateException = InvalidArnException;
+
+export type CustomKeyStoreInvalidStateException =
+  typeof CustomKeyStoreInvalidStateException.Type;
+
+export const CustomKeyStoreNotFoundException = InvalidArnException;
+
+export type CustomKeyStoreNotFoundException =
+  typeof CustomKeyStoreNotFoundException.Type;
+
+export const InvalidAliasNameException = InvalidArnException;
+
+export type InvalidAliasNameException = typeof InvalidAliasNameException.Type;
+
+export const LimitExceededException = InvalidArnException;
+
+export type LimitExceededException = typeof LimitExceededException.Type;
+
+export const AlreadyExistsException = InvalidArnException;
+
+export type AlreadyExistsException = typeof AlreadyExistsException.Type;
+
+export const CloudHsmClusterInUseException = InvalidArnException;
+
+export type CloudHsmClusterInUseException =
+  typeof CloudHsmClusterInUseException.Type;
+
+export const CloudHsmClusterNotFoundException = InvalidArnException;
+
+export type CloudHsmClusterNotFoundException =
+  typeof CloudHsmClusterNotFoundException.Type;
+
+export const CustomKeyStoreNameInUseException = InvalidArnException;
+
+export type CustomKeyStoreNameInUseException =
+  typeof CustomKeyStoreNameInUseException.Type;
+
+export const IncorrectTrustAnchorException = InvalidArnException;
+
+export type IncorrectTrustAnchorException =
+  typeof IncorrectTrustAnchorException.Type;
+
+export const XksProxyIncorrectAuthenticationCredentialException =
+  InvalidArnException;
+
+export type XksProxyIncorrectAuthenticationCredentialException =
+  typeof XksProxyIncorrectAuthenticationCredentialException.Type;
+
+export const XksProxyInvalidConfigurationException = InvalidArnException;
+
+export type XksProxyInvalidConfigurationException =
+  typeof XksProxyInvalidConfigurationException.Type;
+
+export const XksProxyInvalidResponseException = InvalidArnException;
+
+export type XksProxyInvalidResponseException =
+  typeof XksProxyInvalidResponseException.Type;
+
+export const XksProxyUriEndpointInUseException = InvalidArnException;
+
+export type XksProxyUriEndpointInUseException =
+  typeof XksProxyUriEndpointInUseException.Type;
+
+export const XksProxyUriInUseException = InvalidArnException;
+
+export type XksProxyUriInUseException = typeof XksProxyUriInUseException.Type;
+
+export const XksProxyUriUnreachableException = InvalidArnException;
+
+export type XksProxyUriUnreachableException =
+  typeof XksProxyUriUnreachableException.Type;
+
+export const XksProxyVpcEndpointServiceInUseException = InvalidArnException;
+
+export type XksProxyVpcEndpointServiceInUseException =
+  typeof XksProxyVpcEndpointServiceInUseException.Type;
 
 export const XksProxyVpcEndpointServiceInvalidConfigurationException =
-  Schema.Struct({ message: Schema.optionalKey(Schema.String) });
+  InvalidArnException;
 
-export type XksProxyVpcEndpointServiceNotFoundException = {
-  readonly message?: string;
-};
+export type XksProxyVpcEndpointServiceInvalidConfigurationException =
+  typeof XksProxyVpcEndpointServiceInvalidConfigurationException.Type;
 
-export const XksProxyVpcEndpointServiceNotFoundException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const XksProxyVpcEndpointServiceNotFoundException = InvalidArnException;
 
-export type CreateGrantRequest = {
-  readonly KeyId: string;
-  readonly GranteePrincipal?: string;
-  readonly RetiringPrincipal?: string;
-  readonly Operations: globalThis.ReadonlyArray<GrantOperation>;
-  readonly Constraints?: GrantConstraints;
-  readonly GrantTokens?: globalThis.ReadonlyArray<string>;
-  readonly Name?: string;
-  readonly DryRun?: boolean;
-  readonly GranteeServicePrincipal?: string;
-  readonly RetiringServicePrincipal?: string;
-};
+export type XksProxyVpcEndpointServiceNotFoundException =
+  typeof XksProxyVpcEndpointServiceNotFoundException.Type;
 
-export const CreateGrantRequest = Schema.Struct({
-  KeyId: Schema.String.check(
+export const InvalidGrantTokenException = InvalidArnException;
+
+export type InvalidGrantTokenException = typeof InvalidGrantTokenException.Type;
+
+export const DisabledException = InvalidArnException;
+
+export type DisabledException = typeof DisabledException.Type;
+
+export const DryRunOperationException = InvalidArnException;
+
+export type DryRunOperationException = typeof DryRunOperationException.Type;
+
+export const MalformedPolicyDocumentException = InvalidArnException;
+
+export type MalformedPolicyDocumentException =
+  typeof MalformedPolicyDocumentException.Type;
+
+export const TagException = InvalidArnException;
+
+export type TagException = typeof TagException.Type;
+
+export const UnsupportedOperationException = InvalidArnException;
+
+export type UnsupportedOperationException =
+  typeof UnsupportedOperationException.Type;
+
+export const XksKeyAlreadyInUseException = InvalidArnException;
+
+export type XksKeyAlreadyInUseException =
+  typeof XksKeyAlreadyInUseException.Type;
+
+export const XksKeyInvalidConfigurationException = InvalidArnException;
+
+export type XksKeyInvalidConfigurationException =
+  typeof XksKeyInvalidConfigurationException.Type;
+
+export const XksKeyNotFoundException = InvalidArnException;
+
+export type XksKeyNotFoundException = typeof XksKeyNotFoundException.Type;
+
+export const InvalidCiphertextException = InvalidArnException;
+
+export type InvalidCiphertextException = typeof InvalidCiphertextException.Type;
+
+export const InvalidKeyUsageException = InvalidArnException;
+
+export type InvalidKeyUsageException = typeof InvalidKeyUsageException.Type;
+
+export const KeyUnavailableException = InvalidArnException;
+
+export type KeyUnavailableException = typeof KeyUnavailableException.Type;
+
+export const IncorrectKeyException = InvalidArnException;
+
+export type IncorrectKeyException = typeof IncorrectKeyException.Type;
+
+export const CustomKeyStoreHasCMKsException = InvalidArnException;
+
+export type CustomKeyStoreHasCMKsException =
+  typeof CustomKeyStoreHasCMKsException.Type;
+
+export const InvalidMarkerException = InvalidArnException;
+
+export type InvalidMarkerException = typeof InvalidMarkerException.Type;
+
+export const ExpiredImportTokenException = InvalidArnException;
+
+export type ExpiredImportTokenException =
+  typeof ExpiredImportTokenException.Type;
+
+export const IncorrectKeyMaterialException = InvalidArnException;
+
+export type IncorrectKeyMaterialException =
+  typeof IncorrectKeyMaterialException.Type;
+
+export const InvalidImportTokenException = InvalidArnException;
+
+export type InvalidImportTokenException =
+  typeof InvalidImportTokenException.Type;
+
+export const InvalidGrantIdException = InvalidArnException;
+
+export type InvalidGrantIdException = typeof InvalidGrantIdException.Type;
+
+export const ConflictException = InvalidArnException;
+
+export type ConflictException = typeof ConflictException.Type;
+
+export const CloudHsmClusterNotRelatedException = InvalidArnException;
+
+export type CloudHsmClusterNotRelatedException =
+  typeof CloudHsmClusterNotRelatedException.Type;
+
+export const KMSInvalidSignatureException = InvalidArnException;
+
+export type KMSInvalidSignatureException =
+  typeof KMSInvalidSignatureException.Type;
+
+export const KMSInvalidMacException = InvalidArnException;
+
+export type KMSInvalidMacException = typeof KMSInvalidMacException.Type;
+
+export const KeyIdType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
     Schema.isMinLength(1).annotate({
       expected: "a value with a length of at least 1",
     }),
-  ).check(
     Schema.isMaxCodePoints(2048).annotate({
+      identifier: "KeyIdType",
       expected: "a string with at most 2048 code points",
     }),
   ),
-  GranteePrincipal: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(256).annotate({
-          expected: "a string with at most 256 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[\\w+=,.@:/-]+$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[\\w+=,.@:/-]+$",
-        }),
-      ),
-  ),
-  RetiringPrincipal: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(256).annotate({
-          expected: "a string with at most 256 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[\\w+=,.@:/-]+$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[\\w+=,.@:/-]+$",
-        }),
-      ),
-  ),
-  Operations: Schema.Array(GrantOperation),
-  Constraints: Schema.optionalKey(GrantConstraints),
-  GrantTokens: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(8192).annotate({
-          expected: "a string with at most 8192 code points",
-        }),
-      ),
-    )
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(10).annotate({
-          expected: "a value with a length of at most 10",
-        }),
-      ),
-  ),
-  Name: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(256).annotate({
-          expected: "a string with at most 256 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[a-zA-Z0-9:/_-]+$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[a-zA-Z0-9:/_-]+$",
-        }),
-      ),
-  ),
-  DryRun: Schema.optionalKey(Schema.Boolean),
-  GranteeServicePrincipal: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^([A-Za-z0-9\\-]+)\\.([A-Za-z0-9\\-]+)(\\.[A-Za-z0-9\\-]+)+$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([A-Za-z0-9\\-]+)\\.([A-Za-z0-9\\-]+)(\\.[A-Za-z0-9\\-]+)+$",
-        }),
-      ),
-  ),
-  RetiringServicePrincipal: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^([A-Za-z0-9\\-]+)\\.([A-Za-z0-9\\-]+)(\\.[A-Za-z0-9\\-]+)+$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([A-Za-z0-9\\-]+)\\.([A-Za-z0-9\\-]+)(\\.[A-Za-z0-9\\-]+)+$",
-        }),
-      ),
-  ),
-});
+);
 
-export type CreateGrantResponse = {
-  readonly GrantToken?: string;
-  readonly GrantId?: string;
-};
+export type KeyIdType = typeof KeyIdType.Type;
 
-export const CreateGrantResponse = Schema.Struct({
-  GrantToken: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(8192).annotate({
-        expected: "a string with at most 8192 code points",
-      }),
-    ),
-  ),
-  GrantId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(128).annotate({
-        expected: "a string with at most 128 code points",
-      }),
-    ),
-  ),
-});
-
-export type InvalidGrantTokenException = { readonly message?: string };
-
-export const InvalidGrantTokenException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
-
-export type DisabledException = { readonly message?: string };
-
-export const DisabledException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
-
-export type DryRunOperationException = { readonly message?: string };
-
-export const DryRunOperationException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
-
-export type CreateKeyRequest = {
-  readonly Policy?: string;
-  readonly Description?: string;
-  readonly KeyUsage?: KeyUsageType;
-  readonly CustomerMasterKeySpec?: CustomerMasterKeySpec;
-  readonly KeySpec?: KeySpec;
-  readonly Origin?: OriginType;
-  readonly CustomKeyStoreId?: string;
-  readonly BypassPolicyLockoutSafetyCheck?: boolean;
-  readonly Tags?: globalThis.ReadonlyArray<Tag>;
-  readonly MultiRegion?: boolean;
-  readonly XksKeyId?: string;
-};
-
-export const CreateKeyRequest = Schema.Struct({
-  Policy: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(131072).annotate({
-          expected: "a string with at most 131072 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$",
-        }),
-      ),
-  ),
-  Description: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(8192).annotate({
-        expected: "a string with at most 8192 code points",
-      }),
-    ),
-  ),
-  KeyUsage: Schema.optionalKey(KeyUsageType),
-  CustomerMasterKeySpec: Schema.optionalKey(CustomerMasterKeySpec),
-  KeySpec: Schema.optionalKey(KeySpec),
-  Origin: Schema.optionalKey(OriginType),
-  CustomKeyStoreId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
-  ),
-  BypassPolicyLockoutSafetyCheck: Schema.optionalKey(
-    Schema.Boolean.annotate({ default: false }),
-  ),
-  Tags: Schema.optionalKey(Schema.Array(Tag)),
-  MultiRegion: Schema.optionalKey(Schema.Boolean),
-  XksKeyId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[a-zA-Z0-9-_.]+$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[a-zA-Z0-9-_.]+$",
-        }),
-      ),
-  ),
-});
-
-export type CreateKeyResponse = { readonly KeyMetadata?: KeyMetadata };
-
-export const CreateKeyResponse = Schema.Struct({
-  KeyMetadata: Schema.optionalKey(KeyMetadata),
-});
-
-export type MalformedPolicyDocumentException = { readonly message?: string };
-
-export const MalformedPolicyDocumentException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
-
-export type TagException = { readonly message?: string };
-
-export const TagException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
-
-export type UnsupportedOperationException = { readonly message?: string };
-
-export const UnsupportedOperationException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
-
-export type XksKeyAlreadyInUseException = { readonly message?: string };
-
-export const XksKeyAlreadyInUseException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
-
-export type XksKeyInvalidConfigurationException = { readonly message?: string };
-
-export const XksKeyInvalidConfigurationException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
-
-export type XksKeyNotFoundException = { readonly message?: string };
-
-export const XksKeyNotFoundException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
-
-export type DecapsulateRequest = {
-  readonly KeyId: string;
-  readonly SharedSecretCiphertextBlob: string;
-  readonly EncapsulationAlgorithm: EncapsulationAlgorithmSpec;
-  readonly GrantTokens?: globalThis.ReadonlyArray<string>;
-  readonly DryRun?: boolean;
-};
-
-export const DecapsulateRequest = Schema.Struct({
-  KeyId: Schema.String.check(
+export const CustomKeyStoreIdType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
     Schema.isMinLength(1).annotate({
       expected: "a value with a length of at least 1",
     }),
-  ).check(
-    Schema.isMaxCodePoints(2048).annotate({
-      expected: "a string with at most 2048 code points",
-    }),
-  ),
-  SharedSecretCiphertextBlob: Schema.String.annotate({
-    contentEncoding: "byte",
-  })
-    .check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-    .check(
-      Schema.isMaxCodePoints(6144).annotate({
-        expected: "a string with at most 6144 code points",
-      }),
-    ),
-  EncapsulationAlgorithm: EncapsulationAlgorithmSpec,
-  GrantTokens: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(8192).annotate({
-          expected: "a string with at most 8192 code points",
-        }),
-      ),
-    )
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(10).annotate({
-          expected: "a value with a length of at most 10",
-        }),
-      ),
-  ),
-  DryRun: Schema.optionalKey(Schema.Boolean),
-});
-
-export type DecapsulateResponse = {
-  readonly KeyId?: string;
-  readonly SharedSecret?: string;
-  readonly EncapsulationAlgorithm?: EncapsulationAlgorithmSpec;
-};
-
-export const DecapsulateResponse = Schema.Struct({
-  KeyId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
-    ),
-  ),
-  SharedSecret: Schema.optionalKey(
-    Schema.String.annotate({ contentEncoding: "byte" })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(4096).annotate({
-          expected: "a string with at most 4096 code points",
-        }),
-      ),
-  ),
-  EncapsulationAlgorithm: Schema.optionalKey(EncapsulationAlgorithmSpec),
-});
-
-export type InvalidCiphertextException = { readonly message?: string };
-
-export const InvalidCiphertextException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
-
-export type InvalidKeyUsageException = { readonly message?: string };
-
-export const InvalidKeyUsageException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
-
-export type KeyUnavailableException = { readonly message?: string };
-
-export const KeyUnavailableException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
-
-export type DecryptRequest = {
-  readonly CiphertextBlob?: string;
-  readonly EncryptionContext?: EncryptionContextType;
-  readonly GrantTokens?: globalThis.ReadonlyArray<string>;
-  readonly KeyId?: string;
-  readonly EncryptionAlgorithm?: EncryptionAlgorithmSpec;
-  readonly Recipient?: RecipientInfo;
-  readonly DryRun?: boolean;
-  readonly DryRunModifiers?: globalThis.ReadonlyArray<DryRunModifierType>;
-};
-
-export const DecryptRequest = Schema.Struct({
-  CiphertextBlob: Schema.optionalKey(
-    Schema.String.annotate({ contentEncoding: "byte" })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(6144).annotate({
-          expected: "a string with at most 6144 code points",
-        }),
-      ),
-  ),
-  EncryptionContext: Schema.optionalKey(EncryptionContextType),
-  GrantTokens: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(8192).annotate({
-          expected: "a string with at most 8192 code points",
-        }),
-      ),
-    )
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(10).annotate({
-          expected: "a value with a length of at most 10",
-        }),
-      ),
-  ),
-  KeyId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
-    ),
-  ),
-  EncryptionAlgorithm: Schema.optionalKey(EncryptionAlgorithmSpec),
-  Recipient: Schema.optionalKey(RecipientInfo),
-  DryRun: Schema.optionalKey(Schema.Boolean),
-  DryRunModifiers: Schema.optionalKey(Schema.Array(DryRunModifierType)),
-});
-
-export type DecryptResponse = {
-  readonly KeyId?: string;
-  readonly Plaintext?: string;
-  readonly EncryptionAlgorithm?: EncryptionAlgorithmSpec;
-  readonly CiphertextForRecipient?: string;
-  readonly KeyMaterialId?: string;
-};
-
-export const DecryptResponse = Schema.Struct({
-  KeyId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
-    ),
-  ),
-  Plaintext: Schema.optionalKey(
-    Schema.String.annotate({ contentEncoding: "byte" })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(4096).annotate({
-          expected: "a string with at most 4096 code points",
-        }),
-      ),
-  ),
-  EncryptionAlgorithm: Schema.optionalKey(EncryptionAlgorithmSpec),
-  CiphertextForRecipient: Schema.optionalKey(
-    Schema.String.annotate({ contentEncoding: "byte" })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(6144).annotate({
-          expected: "a string with at most 6144 code points",
-        }),
-      ),
-  ),
-  KeyMaterialId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(64).annotate({
-        expected: "a string with at least 64 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^[a-f0-9]+$", "u")).annotate({
-          expected: "a string matching the RegExp ^[a-f0-9]+$",
-        }),
-      ),
-  ),
-});
-
-export type IncorrectKeyException = { readonly message?: string };
-
-export const IncorrectKeyException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
-
-export type DeleteAliasRequest = { readonly AliasName: string };
-
-export const DeleteAliasRequest = Schema.Struct({
-  AliasName: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[a-zA-Z0-9:/_-]+$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^[a-zA-Z0-9:/_-]+$",
-      }),
-    ),
-});
-
-export type DeleteCustomKeyStoreRequest = { readonly CustomKeyStoreId: string };
-
-export const DeleteCustomKeyStoreRequest = Schema.Struct({
-  CustomKeyStoreId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
     Schema.isMaxCodePoints(64).annotate({
+      identifier: "CustomKeyStoreIdType",
       expected: "a string with at most 64 code points",
     }),
   ),
-});
+);
 
-export type CustomKeyStoreHasCMKsException = { readonly message?: string };
+export type CustomKeyStoreIdType = typeof CustomKeyStoreIdType.Type;
 
-export const CustomKeyStoreHasCMKsException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
-
-export type DeleteImportedKeyMaterialRequest = {
-  readonly KeyId: string;
-  readonly KeyMaterialId?: string;
-};
-
-export const DeleteImportedKeyMaterialRequest = Schema.Struct({
-  KeyId: Schema.String.check(
+export const AliasNameType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
     Schema.isMinLength(1).annotate({
       expected: "a value with a length of at least 1",
     }),
-  ).check(
-    Schema.isMaxCodePoints(2048).annotate({
-      expected: "a string with at most 2048 code points",
+    Schema.isMaxCodePoints(256).annotate({
+      expected: "a string with at most 256 code points",
     }),
+    schemaPattern.annotate({ identifier: "AliasNameType" }),
   ),
-  KeyMaterialId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(64).annotate({
-        expected: "a string with at least 64 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^[a-f0-9]+$", "u")).annotate({
-          expected: "a string matching the RegExp ^[a-f0-9]+$",
-        }),
-      ),
-  ),
-});
+);
 
-export type DeleteImportedKeyMaterialResponse = {
-  readonly KeyId?: string;
-  readonly KeyMaterialId?: string;
-};
+export type AliasNameType = typeof AliasNameType.Type;
 
-export const DeleteImportedKeyMaterialResponse = Schema.Struct({
-  KeyId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
-    ),
-  ),
-  KeyMaterialId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^[a-f0-9]+$", "u")).annotate({
-          expected: "a string matching the RegExp ^[a-f0-9]+$",
-        }),
-      ),
-  ),
-});
-
-export type DeriveSharedSecretRequest = {
-  readonly KeyId: string;
-  readonly KeyAgreementAlgorithm: KeyAgreementAlgorithmSpec;
-  readonly PublicKey: string;
-  readonly GrantTokens?: globalThis.ReadonlyArray<string>;
-  readonly DryRun?: boolean;
-  readonly Recipient?: RecipientInfo;
-};
-
-export const DeriveSharedSecretRequest = Schema.Struct({
-  KeyId: Schema.String.check(
+export const CustomKeyStoreNameType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
     Schema.isMinLength(1).annotate({
       expected: "a value with a length of at least 1",
     }),
-  ).check(
-    Schema.isMaxCodePoints(2048).annotate({
-      expected: "a string with at most 2048 code points",
+    Schema.isMaxCodePoints(256).annotate({
+      identifier: "CustomKeyStoreNameType",
+      expected: "a string with at most 256 code points",
     }),
   ),
-  KeyAgreementAlgorithm: KeyAgreementAlgorithmSpec,
-  PublicKey: Schema.String.annotate({ contentEncoding: "byte" })
-    .check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-    .check(
-      Schema.isMaxCodePoints(8192).annotate({
-        expected: "a string with at most 8192 code points",
-      }),
-    ),
-  GrantTokens: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(8192).annotate({
-          expected: "a string with at most 8192 code points",
-        }),
-      ),
-    )
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(10).annotate({
-          expected: "a value with a length of at most 10",
-        }),
-      ),
+);
+
+export type CustomKeyStoreNameType = typeof CustomKeyStoreNameType.Type;
+
+export const CloudHsmClusterIdType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinCodePoints(19).annotate({
+      expected: "a string with at least 19 code points",
+    }),
+    Schema.isMaxCodePoints(24).annotate({
+      expected: "a string with at most 24 code points",
+    }),
+    schemaPattern_2.annotate({ identifier: "CloudHsmClusterIdType" }),
   ),
-  DryRun: Schema.optionalKey(Schema.Boolean),
-  Recipient: Schema.optionalKey(RecipientInfo),
-});
+);
 
-export type DeriveSharedSecretResponse = {
-  readonly KeyId?: string;
-  readonly SharedSecret?: string;
-  readonly CiphertextForRecipient?: string;
-  readonly KeyAgreementAlgorithm?: KeyAgreementAlgorithmSpec;
-  readonly KeyOrigin?: OriginType;
-};
+export type CloudHsmClusterIdType = typeof CloudHsmClusterIdType.Type;
 
-export const DeriveSharedSecretResponse = Schema.Struct({
-  KeyId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
-    ),
-  ),
-  SharedSecret: Schema.optionalKey(
-    Schema.String.annotate({ contentEncoding: "byte" })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(4096).annotate({
-          expected: "a string with at most 4096 code points",
-        }),
-      ),
-  ),
-  CiphertextForRecipient: Schema.optionalKey(
-    Schema.String.annotate({ contentEncoding: "byte" })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(6144).annotate({
-          expected: "a string with at most 6144 code points",
-        }),
-      ),
-  ),
-  KeyAgreementAlgorithm: Schema.optionalKey(KeyAgreementAlgorithmSpec),
-  KeyOrigin: Schema.optionalKey(OriginType),
-});
-
-export type DescribeCustomKeyStoresRequest = {
-  readonly CustomKeyStoreId?: string;
-  readonly CustomKeyStoreName?: string;
-  readonly Limit?: number;
-  readonly Marker?: string;
-};
-
-export const DescribeCustomKeyStoresRequest = Schema.Struct({
-  CustomKeyStoreId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
-  ),
-  CustomKeyStoreName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
-    ),
-  ),
-  Limit: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
-        }),
-      )
-      .check(
-        Schema.isLessThanOrEqualTo(1000).annotate({
-          expected: "a value less than or equal to 1000",
-        }),
-      ),
-  ),
-  Marker: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(1024).annotate({
-          expected: "a string with at most 1024 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[\\u0020-\\u00FF]*$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[\\u0020-\\u00FF]*$",
-        }),
-      ),
-  ),
-});
-
-export type DescribeCustomKeyStoresResponse = {
-  readonly CustomKeyStores?: globalThis.ReadonlyArray<CustomKeyStoresListEntry>;
-  readonly NextMarker?: string;
-  readonly Truncated?: boolean;
-};
-
-export const DescribeCustomKeyStoresResponse = Schema.Struct({
-  CustomKeyStores: Schema.optionalKey(Schema.Array(CustomKeyStoresListEntry)),
-  NextMarker: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(1024).annotate({
-          expected: "a string with at most 1024 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[\\u0020-\\u00FF]*$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[\\u0020-\\u00FF]*$",
-        }),
-      ),
-  ),
-  Truncated: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
-});
-
-export type InvalidMarkerException = { readonly message?: string };
-
-export const InvalidMarkerException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
-
-export type DescribeKeyRequest = {
-  readonly KeyId: string;
-  readonly GrantTokens?: globalThis.ReadonlyArray<string>;
-};
-
-export const DescribeKeyRequest = Schema.Struct({
-  KeyId: Schema.String.check(
+export const TrustAnchorCertificateType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
     Schema.isMinLength(1).annotate({
       expected: "a value with a length of at least 1",
     }),
-  ).check(
-    Schema.isMaxCodePoints(2048).annotate({
-      expected: "a string with at most 2048 code points",
+    Schema.isMaxCodePoints(5000).annotate({
+      identifier: "TrustAnchorCertificateType",
+      expected: "a string with at most 5000 code points",
     }),
   ),
-  GrantTokens: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(8192).annotate({
-          expected: "a string with at most 8192 code points",
-        }),
-      ),
-    )
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(10).annotate({
-          expected: "a value with a length of at most 10",
-        }),
-      ),
-  ),
-});
+);
 
-export type DescribeKeyResponse = { readonly KeyMetadata?: KeyMetadata };
+export type TrustAnchorCertificateType = typeof TrustAnchorCertificateType.Type;
 
-export const DescribeKeyResponse = Schema.Struct({
-  KeyMetadata: Schema.optionalKey(KeyMetadata),
-});
-
-export type DisableKeyRequest = { readonly KeyId: string };
-
-export const DisableKeyRequest = Schema.Struct({
-  KeyId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
+export const KeyStorePasswordType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.annotate({ format: "password" }).check(
+    Schema.isMinCodePoints(7).annotate({
+      expected: "a string with at least 7 code points",
     }),
-  ).check(
-    Schema.isMaxCodePoints(2048).annotate({
-      expected: "a string with at most 2048 code points",
+    Schema.isMaxCodePoints(32).annotate({
+      identifier: "KeyStorePasswordType",
+      expected: "a string with at most 32 code points",
     }),
   ),
-});
+);
 
-export type DisableKeyRotationRequest = { readonly KeyId: string };
+export type KeyStorePasswordType = typeof KeyStorePasswordType.Type;
 
-export const DisableKeyRotationRequest = Schema.Struct({
-  KeyId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
+export const CustomKeyStoreType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("AWS_CLOUDHSM"),
+    Schema.Literal("EXTERNAL_KEY_STORE"),
+  ]).annotate({ identifier: "CustomKeyStoreType" }),
+);
+
+export type CustomKeyStoreType = typeof CustomKeyStoreType.Type;
+
+export const XksProxyUriEndpointType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinCodePoints(10).annotate({
+      expected: "a string with at least 10 code points",
     }),
-  ).check(
-    Schema.isMaxCodePoints(2048).annotate({
-      expected: "a string with at most 2048 code points",
-    }),
-  ),
-});
-
-export type DisconnectCustomKeyStoreRequest = {
-  readonly CustomKeyStoreId: string;
-};
-
-export const DisconnectCustomKeyStoreRequest = Schema.Struct({
-  CustomKeyStoreId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(64).annotate({
-      expected: "a string with at most 64 code points",
-    }),
-  ),
-});
-
-export type EnableKeyRequest = { readonly KeyId: string };
-
-export const EnableKeyRequest = Schema.Struct({
-  KeyId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(2048).annotate({
-      expected: "a string with at most 2048 code points",
-    }),
-  ),
-});
-
-export type EnableKeyRotationRequest = {
-  readonly KeyId: string;
-  readonly RotationPeriodInDays?: number;
-};
-
-export const EnableKeyRotationRequest = Schema.Struct({
-  KeyId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(2048).annotate({
-      expected: "a string with at most 2048 code points",
-    }),
-  ),
-  RotationPeriodInDays: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(90).annotate({
-          expected: "a value greater than or equal to 90",
-        }),
-      )
-      .check(
-        Schema.isLessThanOrEqualTo(2560).annotate({
-          expected: "a value less than or equal to 2560",
-        }),
-      ),
-  ),
-});
-
-export type EncapsulateRequest = {
-  readonly KeyId: string;
-  readonly EncapsulationAlgorithm: EncapsulationAlgorithmSpec;
-  readonly GrantTokens?: globalThis.ReadonlyArray<string>;
-  readonly DryRun?: boolean;
-};
-
-export const EncapsulateRequest = Schema.Struct({
-  KeyId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(2048).annotate({
-      expected: "a string with at most 2048 code points",
-    }),
-  ),
-  EncapsulationAlgorithm: EncapsulationAlgorithmSpec,
-  GrantTokens: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(8192).annotate({
-          expected: "a string with at most 8192 code points",
-        }),
-      ),
-    )
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(10).annotate({
-          expected: "a value with a length of at most 10",
-        }),
-      ),
-  ),
-  DryRun: Schema.optionalKey(Schema.Boolean),
-});
-
-export type EncapsulateResponse = {
-  readonly KeyId?: string;
-  readonly SharedSecret?: string;
-  readonly SharedSecretCiphertextBlob?: string;
-  readonly EncapsulationAlgorithm?: EncapsulationAlgorithmSpec;
-};
-
-export const EncapsulateResponse = Schema.Struct({
-  KeyId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
-    ),
-  ),
-  SharedSecret: Schema.optionalKey(
-    Schema.String.annotate({ contentEncoding: "byte" })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(4096).annotate({
-          expected: "a string with at most 4096 code points",
-        }),
-      ),
-  ),
-  SharedSecretCiphertextBlob: Schema.optionalKey(
-    Schema.String.annotate({ contentEncoding: "byte" })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(6144).annotate({
-          expected: "a string with at most 6144 code points",
-        }),
-      ),
-  ),
-  EncapsulationAlgorithm: Schema.optionalKey(EncapsulationAlgorithmSpec),
-});
-
-export type EncryptRequest = {
-  readonly KeyId: string;
-  readonly Plaintext: string;
-  readonly EncryptionContext?: EncryptionContextType;
-  readonly GrantTokens?: globalThis.ReadonlyArray<string>;
-  readonly EncryptionAlgorithm?: EncryptionAlgorithmSpec;
-  readonly DryRun?: boolean;
-};
-
-export const EncryptRequest = Schema.Struct({
-  KeyId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(2048).annotate({
-      expected: "a string with at most 2048 code points",
-    }),
-  ),
-  Plaintext: Schema.String.annotate({ contentEncoding: "byte" })
-    .check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-    .check(
-      Schema.isMaxCodePoints(4096).annotate({
-        expected: "a string with at most 4096 code points",
-      }),
-    ),
-  EncryptionContext: Schema.optionalKey(EncryptionContextType),
-  GrantTokens: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(8192).annotate({
-          expected: "a string with at most 8192 code points",
-        }),
-      ),
-    )
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(10).annotate({
-          expected: "a value with a length of at most 10",
-        }),
-      ),
-  ),
-  EncryptionAlgorithm: Schema.optionalKey(EncryptionAlgorithmSpec),
-  DryRun: Schema.optionalKey(Schema.Boolean),
-});
-
-export type EncryptResponse = {
-  readonly CiphertextBlob?: string;
-  readonly KeyId?: string;
-  readonly EncryptionAlgorithm?: EncryptionAlgorithmSpec;
-};
-
-export const EncryptResponse = Schema.Struct({
-  CiphertextBlob: Schema.optionalKey(
-    Schema.String.annotate({ contentEncoding: "byte" })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(6144).annotate({
-          expected: "a string with at most 6144 code points",
-        }),
-      ),
-  ),
-  KeyId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
-    ),
-  ),
-  EncryptionAlgorithm: Schema.optionalKey(EncryptionAlgorithmSpec),
-});
-
-export type GenerateDataKeyRequest = {
-  readonly KeyId: string;
-  readonly EncryptionContext?: EncryptionContextType;
-  readonly NumberOfBytes?: number;
-  readonly KeySpec?: DataKeySpec;
-  readonly GrantTokens?: globalThis.ReadonlyArray<string>;
-  readonly Recipient?: RecipientInfo;
-  readonly DryRun?: boolean;
-};
-
-export const GenerateDataKeyRequest = Schema.Struct({
-  KeyId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(2048).annotate({
-      expected: "a string with at most 2048 code points",
-    }),
-  ),
-  EncryptionContext: Schema.optionalKey(EncryptionContextType),
-  NumberOfBytes: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
-        }),
-      )
-      .check(
-        Schema.isLessThanOrEqualTo(1024).annotate({
-          expected: "a value less than or equal to 1024",
-        }),
-      ),
-  ),
-  KeySpec: Schema.optionalKey(DataKeySpec),
-  GrantTokens: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(8192).annotate({
-          expected: "a string with at most 8192 code points",
-        }),
-      ),
-    )
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(10).annotate({
-          expected: "a value with a length of at most 10",
-        }),
-      ),
-  ),
-  Recipient: Schema.optionalKey(RecipientInfo),
-  DryRun: Schema.optionalKey(Schema.Boolean),
-});
-
-export type GenerateDataKeyResponse = {
-  readonly CiphertextBlob?: string;
-  readonly Plaintext?: string;
-  readonly KeyId?: string;
-  readonly CiphertextForRecipient?: string;
-  readonly KeyMaterialId?: string;
-};
-
-export const GenerateDataKeyResponse = Schema.Struct({
-  CiphertextBlob: Schema.optionalKey(
-    Schema.String.annotate({ contentEncoding: "byte" })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(6144).annotate({
-          expected: "a string with at most 6144 code points",
-        }),
-      ),
-  ),
-  Plaintext: Schema.optionalKey(
-    Schema.String.annotate({ contentEncoding: "byte" })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(4096).annotate({
-          expected: "a string with at most 4096 code points",
-        }),
-      ),
-  ),
-  KeyId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
-    ),
-  ),
-  CiphertextForRecipient: Schema.optionalKey(
-    Schema.String.annotate({ contentEncoding: "byte" })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(6144).annotate({
-          expected: "a string with at most 6144 code points",
-        }),
-      ),
-  ),
-  KeyMaterialId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(64).annotate({
-        expected: "a string with at least 64 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^[a-f0-9]+$", "u")).annotate({
-          expected: "a string matching the RegExp ^[a-f0-9]+$",
-        }),
-      ),
-  ),
-});
-
-export type GenerateDataKeyPairRequest = {
-  readonly EncryptionContext?: EncryptionContextType;
-  readonly KeyId: string;
-  readonly KeyPairSpec: DataKeyPairSpec;
-  readonly GrantTokens?: globalThis.ReadonlyArray<string>;
-  readonly Recipient?: RecipientInfo;
-  readonly DryRun?: boolean;
-};
-
-export const GenerateDataKeyPairRequest = Schema.Struct({
-  EncryptionContext: Schema.optionalKey(EncryptionContextType),
-  KeyId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(2048).annotate({
-      expected: "a string with at most 2048 code points",
-    }),
-  ),
-  KeyPairSpec: DataKeyPairSpec,
-  GrantTokens: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(8192).annotate({
-          expected: "a string with at most 8192 code points",
-        }),
-      ),
-    )
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(10).annotate({
-          expected: "a value with a length of at most 10",
-        }),
-      ),
-  ),
-  Recipient: Schema.optionalKey(RecipientInfo),
-  DryRun: Schema.optionalKey(Schema.Boolean),
-});
-
-export type GenerateDataKeyPairResponse = {
-  readonly PrivateKeyCiphertextBlob?: string;
-  readonly PrivateKeyPlaintext?: string;
-  readonly PublicKey?: string;
-  readonly KeyId?: string;
-  readonly KeyPairSpec?: DataKeyPairSpec;
-  readonly CiphertextForRecipient?: string;
-  readonly KeyMaterialId?: string;
-};
-
-export const GenerateDataKeyPairResponse = Schema.Struct({
-  PrivateKeyCiphertextBlob: Schema.optionalKey(
-    Schema.String.annotate({ contentEncoding: "byte" })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(6144).annotate({
-          expected: "a string with at most 6144 code points",
-        }),
-      ),
-  ),
-  PrivateKeyPlaintext: Schema.optionalKey(
-    Schema.String.annotate({ contentEncoding: "byte" })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(4096).annotate({
-          expected: "a string with at most 4096 code points",
-        }),
-      ),
-  ),
-  PublicKey: Schema.optionalKey(
-    Schema.String.annotate({ contentEncoding: "byte" })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(8192).annotate({
-          expected: "a string with at most 8192 code points",
-        }),
-      ),
-  ),
-  KeyId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
-    ),
-  ),
-  KeyPairSpec: Schema.optionalKey(DataKeyPairSpec),
-  CiphertextForRecipient: Schema.optionalKey(
-    Schema.String.annotate({ contentEncoding: "byte" })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(6144).annotate({
-          expected: "a string with at most 6144 code points",
-        }),
-      ),
-  ),
-  KeyMaterialId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(64).annotate({
-        expected: "a string with at least 64 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^[a-f0-9]+$", "u")).annotate({
-          expected: "a string matching the RegExp ^[a-f0-9]+$",
-        }),
-      ),
-  ),
-});
-
-export type GenerateDataKeyPairWithoutPlaintextRequest = {
-  readonly EncryptionContext?: EncryptionContextType;
-  readonly KeyId: string;
-  readonly KeyPairSpec: DataKeyPairSpec;
-  readonly GrantTokens?: globalThis.ReadonlyArray<string>;
-  readonly DryRun?: boolean;
-};
-
-export const GenerateDataKeyPairWithoutPlaintextRequest = Schema.Struct({
-  EncryptionContext: Schema.optionalKey(EncryptionContextType),
-  KeyId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(2048).annotate({
-      expected: "a string with at most 2048 code points",
-    }),
-  ),
-  KeyPairSpec: DataKeyPairSpec,
-  GrantTokens: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(8192).annotate({
-          expected: "a string with at most 8192 code points",
-        }),
-      ),
-    )
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(10).annotate({
-          expected: "a value with a length of at most 10",
-        }),
-      ),
-  ),
-  DryRun: Schema.optionalKey(Schema.Boolean),
-});
-
-export type GenerateDataKeyPairWithoutPlaintextResponse = {
-  readonly PrivateKeyCiphertextBlob?: string;
-  readonly PublicKey?: string;
-  readonly KeyId?: string;
-  readonly KeyPairSpec?: DataKeyPairSpec;
-  readonly KeyMaterialId?: string;
-};
-
-export const GenerateDataKeyPairWithoutPlaintextResponse = Schema.Struct({
-  PrivateKeyCiphertextBlob: Schema.optionalKey(
-    Schema.String.annotate({ contentEncoding: "byte" })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(6144).annotate({
-          expected: "a string with at most 6144 code points",
-        }),
-      ),
-  ),
-  PublicKey: Schema.optionalKey(
-    Schema.String.annotate({ contentEncoding: "byte" })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(8192).annotate({
-          expected: "a string with at most 8192 code points",
-        }),
-      ),
-  ),
-  KeyId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
-    ),
-  ),
-  KeyPairSpec: Schema.optionalKey(DataKeyPairSpec),
-  KeyMaterialId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(64).annotate({
-        expected: "a string with at least 64 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^[a-f0-9]+$", "u")).annotate({
-          expected: "a string matching the RegExp ^[a-f0-9]+$",
-        }),
-      ),
-  ),
-});
-
-export type GenerateDataKeyWithoutPlaintextRequest = {
-  readonly KeyId: string;
-  readonly EncryptionContext?: EncryptionContextType;
-  readonly KeySpec?: DataKeySpec;
-  readonly NumberOfBytes?: number;
-  readonly GrantTokens?: globalThis.ReadonlyArray<string>;
-  readonly DryRun?: boolean;
-};
-
-export const GenerateDataKeyWithoutPlaintextRequest = Schema.Struct({
-  KeyId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(2048).annotate({
-      expected: "a string with at most 2048 code points",
-    }),
-  ),
-  EncryptionContext: Schema.optionalKey(EncryptionContextType),
-  KeySpec: Schema.optionalKey(DataKeySpec),
-  NumberOfBytes: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
-        }),
-      )
-      .check(
-        Schema.isLessThanOrEqualTo(1024).annotate({
-          expected: "a value less than or equal to 1024",
-        }),
-      ),
-  ),
-  GrantTokens: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(8192).annotate({
-          expected: "a string with at most 8192 code points",
-        }),
-      ),
-    )
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(10).annotate({
-          expected: "a value with a length of at most 10",
-        }),
-      ),
-  ),
-  DryRun: Schema.optionalKey(Schema.Boolean),
-});
-
-export type GenerateDataKeyWithoutPlaintextResponse = {
-  readonly CiphertextBlob?: string;
-  readonly KeyId?: string;
-  readonly KeyMaterialId?: string;
-};
-
-export const GenerateDataKeyWithoutPlaintextResponse = Schema.Struct({
-  CiphertextBlob: Schema.optionalKey(
-    Schema.String.annotate({ contentEncoding: "byte" })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(6144).annotate({
-          expected: "a string with at most 6144 code points",
-        }),
-      ),
-  ),
-  KeyId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
-    ),
-  ),
-  KeyMaterialId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(64).annotate({
-        expected: "a string with at least 64 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^[a-f0-9]+$", "u")).annotate({
-          expected: "a string matching the RegExp ^[a-f0-9]+$",
-        }),
-      ),
-  ),
-});
-
-export type GenerateMacRequest = {
-  readonly Message: string;
-  readonly KeyId: string;
-  readonly MacAlgorithm: MacAlgorithmSpec;
-  readonly GrantTokens?: globalThis.ReadonlyArray<string>;
-  readonly DryRun?: boolean;
-};
-
-export const GenerateMacRequest = Schema.Struct({
-  Message: Schema.String.annotate({ contentEncoding: "byte" })
-    .check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-    .check(
-      Schema.isMaxCodePoints(4096).annotate({
-        expected: "a string with at most 4096 code points",
-      }),
-    ),
-  KeyId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(2048).annotate({
-      expected: "a string with at most 2048 code points",
-    }),
-  ),
-  MacAlgorithm: MacAlgorithmSpec,
-  GrantTokens: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(8192).annotate({
-          expected: "a string with at most 8192 code points",
-        }),
-      ),
-    )
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(10).annotate({
-          expected: "a value with a length of at most 10",
-        }),
-      ),
-  ),
-  DryRun: Schema.optionalKey(Schema.Boolean),
-});
-
-export type GenerateMacResponse = {
-  readonly Mac?: string;
-  readonly MacAlgorithm?: MacAlgorithmSpec;
-  readonly KeyId?: string;
-};
-
-export const GenerateMacResponse = Schema.Struct({
-  Mac: Schema.optionalKey(
-    Schema.String.annotate({ contentEncoding: "byte" })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(6144).annotate({
-          expected: "a string with at most 6144 code points",
-        }),
-      ),
-  ),
-  MacAlgorithm: Schema.optionalKey(MacAlgorithmSpec),
-  KeyId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
-    ),
-  ),
-});
-
-export type GenerateRandomRequest = {
-  readonly NumberOfBytes?: number;
-  readonly CustomKeyStoreId?: string;
-  readonly Recipient?: RecipientInfo;
-};
-
-export const GenerateRandomRequest = Schema.Struct({
-  NumberOfBytes: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
-        }),
-      )
-      .check(
-        Schema.isLessThanOrEqualTo(1024).annotate({
-          expected: "a value less than or equal to 1024",
-        }),
-      ),
-  ),
-  CustomKeyStoreId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
-  ),
-  Recipient: Schema.optionalKey(RecipientInfo),
-});
-
-export type GenerateRandomResponse = {
-  readonly Plaintext?: string;
-  readonly CiphertextForRecipient?: string;
-};
-
-export const GenerateRandomResponse = Schema.Struct({
-  Plaintext: Schema.optionalKey(
-    Schema.String.annotate({ contentEncoding: "byte" })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(4096).annotate({
-          expected: "a string with at most 4096 code points",
-        }),
-      ),
-  ),
-  CiphertextForRecipient: Schema.optionalKey(
-    Schema.String.annotate({ contentEncoding: "byte" })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(6144).annotate({
-          expected: "a string with at most 6144 code points",
-        }),
-      ),
-  ),
-});
-
-export type GetKeyLastUsageRequest = { readonly KeyId: string };
-
-export const GetKeyLastUsageRequest = Schema.Struct({
-  KeyId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(2048).annotate({
-      expected: "a string with at most 2048 code points",
-    }),
-  ),
-});
-
-export type GetKeyLastUsageResponse = {
-  readonly KeyId?: string;
-  readonly KeyLastUsage?: KeyLastUsageData;
-  readonly TrackingStartDate?: number;
-  readonly KeyCreationDate?: number;
-};
-
-export const GetKeyLastUsageResponse = Schema.Struct({
-  KeyId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
-    ),
-  ),
-  KeyLastUsage: Schema.optionalKey(KeyLastUsageData),
-  TrackingStartDate: Schema.optionalKey(
-    Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
-    ),
-  ),
-  KeyCreationDate: Schema.optionalKey(
-    Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
-    ),
-  ),
-});
-
-export type GetKeyPolicyRequest = {
-  readonly KeyId: string;
-  readonly PolicyName?: string;
-};
-
-export const GetKeyPolicyRequest = Schema.Struct({
-  KeyId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(2048).annotate({
-      expected: "a string with at most 2048 code points",
-    }),
-  ),
-  PolicyName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^[\\w]+$", "u")).annotate({
-          expected: "a string matching the RegExp ^[\\w]+$",
-        }),
-      ),
-  ),
-});
-
-export type GetKeyPolicyResponse = {
-  readonly Policy?: string;
-  readonly PolicyName?: string;
-};
-
-export const GetKeyPolicyResponse = Schema.Struct({
-  Policy: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(131072).annotate({
-          expected: "a string with at most 131072 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$",
-        }),
-      ),
-  ),
-  PolicyName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^[\\w]+$", "u")).annotate({
-          expected: "a string matching the RegExp ^[\\w]+$",
-        }),
-      ),
-  ),
-});
-
-export type GetKeyRotationStatusRequest = { readonly KeyId: string };
-
-export const GetKeyRotationStatusRequest = Schema.Struct({
-  KeyId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(2048).annotate({
-      expected: "a string with at most 2048 code points",
-    }),
-  ),
-});
-
-export type GetKeyRotationStatusResponse = {
-  readonly KeyRotationEnabled?: boolean;
-  readonly KeyId?: string;
-  readonly RotationPeriodInDays?: number;
-  readonly NextRotationDate?: number;
-  readonly OnDemandRotationStartDate?: number;
-};
-
-export const GetKeyRotationStatusResponse = Schema.Struct({
-  KeyRotationEnabled: Schema.optionalKey(
-    Schema.Boolean.annotate({ default: false }),
-  ),
-  KeyId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
-    ),
-  ),
-  RotationPeriodInDays: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(90).annotate({
-          expected: "a value greater than or equal to 90",
-        }),
-      )
-      .check(
-        Schema.isLessThanOrEqualTo(2560).annotate({
-          expected: "a value less than or equal to 2560",
-        }),
-      ),
-  ),
-  NextRotationDate: Schema.optionalKey(
-    Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
-    ),
-  ),
-  OnDemandRotationStartDate: Schema.optionalKey(
-    Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
-    ),
-  ),
-});
-
-export type GetParametersForImportRequest = {
-  readonly KeyId: string;
-  readonly WrappingAlgorithm: AlgorithmSpec;
-  readonly WrappingKeySpec: WrappingKeySpec;
-};
-
-export const GetParametersForImportRequest = Schema.Struct({
-  KeyId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(2048).annotate({
-      expected: "a string with at most 2048 code points",
-    }),
-  ),
-  WrappingAlgorithm: AlgorithmSpec,
-  WrappingKeySpec: WrappingKeySpec,
-});
-
-export type GetParametersForImportResponse = {
-  readonly KeyId?: string;
-  readonly ImportToken?: string;
-  readonly PublicKey?: string;
-  readonly ParametersValidTo?: number;
-};
-
-export const GetParametersForImportResponse = Schema.Struct({
-  KeyId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
-    ),
-  ),
-  ImportToken: Schema.optionalKey(
-    Schema.String.annotate({ contentEncoding: "byte" })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(6144).annotate({
-          expected: "a string with at most 6144 code points",
-        }),
-      ),
-  ),
-  PublicKey: Schema.optionalKey(
-    Schema.String.annotate({ contentEncoding: "byte" })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(4096).annotate({
-          expected: "a string with at most 4096 code points",
-        }),
-      ),
-  ),
-  ParametersValidTo: Schema.optionalKey(
-    Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
-    ),
-  ),
-});
-
-export type GetPublicKeyRequest = {
-  readonly KeyId: string;
-  readonly GrantTokens?: globalThis.ReadonlyArray<string>;
-};
-
-export const GetPublicKeyRequest = Schema.Struct({
-  KeyId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(2048).annotate({
-      expected: "a string with at most 2048 code points",
-    }),
-  ),
-  GrantTokens: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(8192).annotate({
-          expected: "a string with at most 8192 code points",
-        }),
-      ),
-    )
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(10).annotate({
-          expected: "a value with a length of at most 10",
-        }),
-      ),
-  ),
-});
-
-export type GetPublicKeyResponse = {
-  readonly KeyId?: string;
-  readonly PublicKey?: string;
-  readonly CustomerMasterKeySpec?: CustomerMasterKeySpec;
-  readonly KeySpec?: KeySpec;
-  readonly KeyUsage?: KeyUsageType;
-  readonly EncryptionAlgorithms?: globalThis.ReadonlyArray<EncryptionAlgorithmSpec>;
-  readonly SigningAlgorithms?: globalThis.ReadonlyArray<SigningAlgorithmSpec>;
-  readonly KeyAgreementAlgorithms?: globalThis.ReadonlyArray<KeyAgreementAlgorithmSpec>;
-  readonly EncapsulationAlgorithms?: globalThis.ReadonlyArray<EncapsulationAlgorithmSpec>;
-};
-
-export const GetPublicKeyResponse = Schema.Struct({
-  KeyId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
-    ),
-  ),
-  PublicKey: Schema.optionalKey(
-    Schema.String.annotate({ contentEncoding: "byte" })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(8192).annotate({
-          expected: "a string with at most 8192 code points",
-        }),
-      ),
-  ),
-  CustomerMasterKeySpec: Schema.optionalKey(CustomerMasterKeySpec),
-  KeySpec: Schema.optionalKey(KeySpec),
-  KeyUsage: Schema.optionalKey(KeyUsageType),
-  EncryptionAlgorithms: Schema.optionalKey(
-    Schema.Array(EncryptionAlgorithmSpec),
-  ),
-  SigningAlgorithms: Schema.optionalKey(Schema.Array(SigningAlgorithmSpec)),
-  KeyAgreementAlgorithms: Schema.optionalKey(
-    Schema.Array(KeyAgreementAlgorithmSpec),
-  ),
-  EncapsulationAlgorithms: Schema.optionalKey(
-    Schema.Array(EncapsulationAlgorithmSpec),
-  ),
-});
-
-export type ImportKeyMaterialRequest = {
-  readonly KeyId: string;
-  readonly ImportToken: string;
-  readonly EncryptedKeyMaterial: string;
-  readonly ValidTo?: number;
-  readonly ExpirationModel?: ExpirationModelType;
-  readonly ImportType?: ImportType;
-  readonly KeyMaterialDescription?: string;
-  readonly KeyMaterialId?: string;
-};
-
-export const ImportKeyMaterialRequest = Schema.Struct({
-  KeyId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(2048).annotate({
-      expected: "a string with at most 2048 code points",
-    }),
-  ),
-  ImportToken: Schema.String.annotate({ contentEncoding: "byte" })
-    .check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-    .check(
-      Schema.isMaxCodePoints(6144).annotate({
-        expected: "a string with at most 6144 code points",
-      }),
-    ),
-  EncryptedKeyMaterial: Schema.String.annotate({ contentEncoding: "byte" })
-    .check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-    .check(
-      Schema.isMaxCodePoints(6144).annotate({
-        expected: "a string with at most 6144 code points",
-      }),
-    ),
-  ValidTo: Schema.optionalKey(
-    Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
-    ),
-  ),
-  ExpirationModel: Schema.optionalKey(ExpirationModelType),
-  ImportType: Schema.optionalKey(ImportType),
-  KeyMaterialDescription: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(256).annotate({
-          expected: "a string with at most 256 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[a-zA-Z0-9:/_\\s.-]+$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[a-zA-Z0-9:/_\\s.-]+$",
-        }),
-      ),
-  ),
-  KeyMaterialId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(64).annotate({
-        expected: "a string with at least 64 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^[a-f0-9]+$", "u")).annotate({
-          expected: "a string matching the RegExp ^[a-f0-9]+$",
-        }),
-      ),
-  ),
-});
-
-export type ImportKeyMaterialResponse = {
-  readonly KeyId?: string;
-  readonly KeyMaterialId?: string;
-};
-
-export const ImportKeyMaterialResponse = Schema.Struct({
-  KeyId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
-    ),
-  ),
-  KeyMaterialId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(64).annotate({
-        expected: "a string with at least 64 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^[a-f0-9]+$", "u")).annotate({
-          expected: "a string matching the RegExp ^[a-f0-9]+$",
-        }),
-      ),
-  ),
-});
-
-export type ExpiredImportTokenException = { readonly message?: string };
-
-export const ExpiredImportTokenException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
-
-export type IncorrectKeyMaterialException = { readonly message?: string };
-
-export const IncorrectKeyMaterialException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
-
-export type InvalidImportTokenException = { readonly message?: string };
-
-export const InvalidImportTokenException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
-
-export type ListAliasesRequest = {
-  readonly KeyId?: string;
-  readonly Limit?: number;
-  readonly Marker?: string;
-};
-
-export const ListAliasesRequest = Schema.Struct({
-  KeyId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
-    ),
-  ),
-  Limit: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
-        }),
-      )
-      .check(
-        Schema.isLessThanOrEqualTo(1000).annotate({
-          expected: "a value less than or equal to 1000",
-        }),
-      ),
-  ),
-  Marker: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(1024).annotate({
-          expected: "a string with at most 1024 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[\\u0020-\\u00FF]*$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[\\u0020-\\u00FF]*$",
-        }),
-      ),
-  ),
-});
-
-export type ListAliasesResponse = {
-  readonly Aliases?: globalThis.ReadonlyArray<AliasListEntry>;
-  readonly NextMarker?: string;
-  readonly Truncated?: boolean;
-};
-
-export const ListAliasesResponse = Schema.Struct({
-  Aliases: Schema.optionalKey(Schema.Array(AliasListEntry)),
-  NextMarker: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(1024).annotate({
-          expected: "a string with at most 1024 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[\\u0020-\\u00FF]*$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[\\u0020-\\u00FF]*$",
-        }),
-      ),
-  ),
-  Truncated: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
-});
-
-export type ListGrantsRequest = {
-  readonly Limit?: number;
-  readonly Marker?: string;
-  readonly KeyId: string;
-  readonly GrantId?: string;
-  readonly GranteePrincipal?: string;
-  readonly GranteeServicePrincipal?: string;
-};
-
-export const ListGrantsRequest = Schema.Struct({
-  Limit: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
-        }),
-      )
-      .check(
-        Schema.isLessThanOrEqualTo(1000).annotate({
-          expected: "a value less than or equal to 1000",
-        }),
-      ),
-  ),
-  Marker: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(1024).annotate({
-          expected: "a string with at most 1024 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[\\u0020-\\u00FF]*$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[\\u0020-\\u00FF]*$",
-        }),
-      ),
-  ),
-  KeyId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(2048).annotate({
-      expected: "a string with at most 2048 code points",
-    }),
-  ),
-  GrantId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(128).annotate({
-        expected: "a string with at most 128 code points",
-      }),
-    ),
-  ),
-  GranteePrincipal: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(256).annotate({
-          expected: "a string with at most 256 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[\\w+=,.@:/-]+$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[\\w+=,.@:/-]+$",
-        }),
-      ),
-  ),
-  GranteeServicePrincipal: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^([A-Za-z0-9\\-]+)\\.([A-Za-z0-9\\-]+)(\\.[A-Za-z0-9\\-]+)+$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([A-Za-z0-9\\-]+)\\.([A-Za-z0-9\\-]+)(\\.[A-Za-z0-9\\-]+)+$",
-        }),
-      ),
-  ),
-});
-
-export type ListGrantsResponse = {
-  readonly Grants?: globalThis.ReadonlyArray<GrantListEntry>;
-  readonly NextMarker?: string;
-  readonly Truncated?: boolean;
-};
-
-export const ListGrantsResponse = Schema.Struct({
-  Grants: Schema.optionalKey(Schema.Array(GrantListEntry)),
-  NextMarker: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(1024).annotate({
-          expected: "a string with at most 1024 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[\\u0020-\\u00FF]*$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[\\u0020-\\u00FF]*$",
-        }),
-      ),
-  ),
-  Truncated: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
-});
-
-export type InvalidGrantIdException = { readonly message?: string };
-
-export const InvalidGrantIdException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
-
-export type ListKeyPoliciesRequest = {
-  readonly KeyId: string;
-  readonly Limit?: number;
-  readonly Marker?: string;
-};
-
-export const ListKeyPoliciesRequest = Schema.Struct({
-  KeyId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(2048).annotate({
-      expected: "a string with at most 2048 code points",
-    }),
-  ),
-  Limit: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
-        }),
-      )
-      .check(
-        Schema.isLessThanOrEqualTo(1000).annotate({
-          expected: "a value less than or equal to 1000",
-        }),
-      ),
-  ),
-  Marker: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(1024).annotate({
-          expected: "a string with at most 1024 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[\\u0020-\\u00FF]*$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[\\u0020-\\u00FF]*$",
-        }),
-      ),
-  ),
-});
-
-export type ListKeyPoliciesResponse = {
-  readonly PolicyNames?: globalThis.ReadonlyArray<string>;
-  readonly NextMarker?: string;
-  readonly Truncated?: boolean;
-};
-
-export const ListKeyPoliciesResponse = Schema.Struct({
-  PolicyNames: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-        .check(
-          Schema.isMaxCodePoints(128).annotate({
-            expected: "a string with at most 128 code points",
-          }),
-        )
-        .check(
-          Schema.isPattern(new globalThis.RegExp("^[\\w]+$", "u")).annotate({
-            expected: "a string matching the RegExp ^[\\w]+$",
-          }),
-        ),
-    ),
-  ),
-  NextMarker: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(1024).annotate({
-          expected: "a string with at most 1024 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[\\u0020-\\u00FF]*$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[\\u0020-\\u00FF]*$",
-        }),
-      ),
-  ),
-  Truncated: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
-});
-
-export type ListKeyRotationsRequest = {
-  readonly KeyId: string;
-  readonly IncludeKeyMaterial?: IncludeKeyMaterial;
-  readonly Limit?: number;
-  readonly Marker?: string;
-};
-
-export const ListKeyRotationsRequest = Schema.Struct({
-  KeyId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(2048).annotate({
-      expected: "a string with at most 2048 code points",
-    }),
-  ),
-  IncludeKeyMaterial: Schema.optionalKey(IncludeKeyMaterial),
-  Limit: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
-        }),
-      )
-      .check(
-        Schema.isLessThanOrEqualTo(1000).annotate({
-          expected: "a value less than or equal to 1000",
-        }),
-      ),
-  ),
-  Marker: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(1024).annotate({
-          expected: "a string with at most 1024 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[\\u0020-\\u00FF]*$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[\\u0020-\\u00FF]*$",
-        }),
-      ),
-  ),
-});
-
-export type ListKeyRotationsResponse = {
-  readonly Rotations?: globalThis.ReadonlyArray<RotationsListEntry>;
-  readonly NextMarker?: string;
-  readonly Truncated?: boolean;
-};
-
-export const ListKeyRotationsResponse = Schema.Struct({
-  Rotations: Schema.optionalKey(Schema.Array(RotationsListEntry)),
-  NextMarker: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(1024).annotate({
-          expected: "a string with at most 1024 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[\\u0020-\\u00FF]*$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[\\u0020-\\u00FF]*$",
-        }),
-      ),
-  ),
-  Truncated: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
-});
-
-export type ListKeysRequest = {
-  readonly Limit?: number;
-  readonly Marker?: string;
-};
-
-export const ListKeysRequest = Schema.Struct({
-  Limit: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
-        }),
-      )
-      .check(
-        Schema.isLessThanOrEqualTo(1000).annotate({
-          expected: "a value less than or equal to 1000",
-        }),
-      ),
-  ),
-  Marker: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(1024).annotate({
-          expected: "a string with at most 1024 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[\\u0020-\\u00FF]*$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[\\u0020-\\u00FF]*$",
-        }),
-      ),
-  ),
-});
-
-export type ListKeysResponse = {
-  readonly Keys?: globalThis.ReadonlyArray<KeyListEntry>;
-  readonly NextMarker?: string;
-  readonly Truncated?: boolean;
-};
-
-export const ListKeysResponse = Schema.Struct({
-  Keys: Schema.optionalKey(Schema.Array(KeyListEntry)),
-  NextMarker: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(1024).annotate({
-          expected: "a string with at most 1024 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[\\u0020-\\u00FF]*$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[\\u0020-\\u00FF]*$",
-        }),
-      ),
-  ),
-  Truncated: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
-});
-
-export type ListResourceTagsRequest = {
-  readonly KeyId: string;
-  readonly Limit?: number;
-  readonly Marker?: string;
-};
-
-export const ListResourceTagsRequest = Schema.Struct({
-  KeyId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(2048).annotate({
-      expected: "a string with at most 2048 code points",
-    }),
-  ),
-  Limit: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
-        }),
-      )
-      .check(
-        Schema.isLessThanOrEqualTo(1000).annotate({
-          expected: "a value less than or equal to 1000",
-        }),
-      ),
-  ),
-  Marker: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(1024).annotate({
-          expected: "a string with at most 1024 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[\\u0020-\\u00FF]*$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[\\u0020-\\u00FF]*$",
-        }),
-      ),
-  ),
-});
-
-export type ListResourceTagsResponse = {
-  readonly Tags?: globalThis.ReadonlyArray<Tag>;
-  readonly NextMarker?: string;
-  readonly Truncated?: boolean;
-};
-
-export const ListResourceTagsResponse = Schema.Struct({
-  Tags: Schema.optionalKey(Schema.Array(Tag)),
-  NextMarker: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(1024).annotate({
-          expected: "a string with at most 1024 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[\\u0020-\\u00FF]*$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[\\u0020-\\u00FF]*$",
-        }),
-      ),
-  ),
-  Truncated: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
-});
-
-export type ListRetirableGrantsRequest = {
-  readonly Limit?: number;
-  readonly Marker?: string;
-  readonly RetiringPrincipal?: string;
-  readonly RetiringServicePrincipal?: string;
-};
-
-export const ListRetirableGrantsRequest = Schema.Struct({
-  Limit: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
-        }),
-      )
-      .check(
-        Schema.isLessThanOrEqualTo(1000).annotate({
-          expected: "a value less than or equal to 1000",
-        }),
-      ),
-  ),
-  Marker: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(1024).annotate({
-          expected: "a string with at most 1024 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[\\u0020-\\u00FF]*$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[\\u0020-\\u00FF]*$",
-        }),
-      ),
-  ),
-  RetiringPrincipal: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(256).annotate({
-          expected: "a string with at most 256 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[\\w+=,.@:/-]+$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[\\w+=,.@:/-]+$",
-        }),
-      ),
-  ),
-  RetiringServicePrincipal: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^([A-Za-z0-9\\-]+)\\.([A-Za-z0-9\\-]+)(\\.[A-Za-z0-9\\-]+)+$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([A-Za-z0-9\\-]+)\\.([A-Za-z0-9\\-]+)(\\.[A-Za-z0-9\\-]+)+$",
-        }),
-      ),
-  ),
-});
-
-export type PutKeyPolicyRequest = {
-  readonly KeyId: string;
-  readonly PolicyName?: string;
-  readonly Policy: string;
-  readonly BypassPolicyLockoutSafetyCheck?: boolean;
-};
-
-export const PutKeyPolicyRequest = Schema.Struct({
-  KeyId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(2048).annotate({
-      expected: "a string with at most 2048 code points",
-    }),
-  ),
-  PolicyName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^[\\w]+$", "u")).annotate({
-          expected: "a string matching the RegExp ^[\\w]+$",
-        }),
-      ),
-  ),
-  Policy: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(131072).annotate({
-        expected: "a string with at most 131072 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$",
-      }),
-    ),
-  BypassPolicyLockoutSafetyCheck: Schema.optionalKey(
-    Schema.Boolean.annotate({ default: false }),
-  ),
-});
-
-export type ReEncryptRequest = {
-  readonly CiphertextBlob?: string;
-  readonly SourceEncryptionContext?: EncryptionContextType;
-  readonly SourceKeyId?: string;
-  readonly DestinationKeyId: string;
-  readonly DestinationEncryptionContext?: EncryptionContextType;
-  readonly SourceEncryptionAlgorithm?: EncryptionAlgorithmSpec;
-  readonly DestinationEncryptionAlgorithm?: EncryptionAlgorithmSpec;
-  readonly GrantTokens?: globalThis.ReadonlyArray<string>;
-  readonly DryRun?: boolean;
-  readonly DryRunModifiers?: globalThis.ReadonlyArray<DryRunModifierType>;
-};
-
-export const ReEncryptRequest = Schema.Struct({
-  CiphertextBlob: Schema.optionalKey(
-    Schema.String.annotate({ contentEncoding: "byte" })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(6144).annotate({
-          expected: "a string with at most 6144 code points",
-        }),
-      ),
-  ),
-  SourceEncryptionContext: Schema.optionalKey(EncryptionContextType),
-  SourceKeyId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
-    ),
-  ),
-  DestinationKeyId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(2048).annotate({
-      expected: "a string with at most 2048 code points",
-    }),
-  ),
-  DestinationEncryptionContext: Schema.optionalKey(EncryptionContextType),
-  SourceEncryptionAlgorithm: Schema.optionalKey(EncryptionAlgorithmSpec),
-  DestinationEncryptionAlgorithm: Schema.optionalKey(EncryptionAlgorithmSpec),
-  GrantTokens: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(8192).annotate({
-          expected: "a string with at most 8192 code points",
-        }),
-      ),
-    )
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(10).annotate({
-          expected: "a value with a length of at most 10",
-        }),
-      ),
-  ),
-  DryRun: Schema.optionalKey(Schema.Boolean),
-  DryRunModifiers: Schema.optionalKey(Schema.Array(DryRunModifierType)),
-});
-
-export type ReEncryptResponse = {
-  readonly CiphertextBlob?: string;
-  readonly SourceKeyId?: string;
-  readonly KeyId?: string;
-  readonly SourceEncryptionAlgorithm?: EncryptionAlgorithmSpec;
-  readonly DestinationEncryptionAlgorithm?: EncryptionAlgorithmSpec;
-  readonly SourceKeyMaterialId?: string;
-  readonly DestinationKeyMaterialId?: string;
-};
-
-export const ReEncryptResponse = Schema.Struct({
-  CiphertextBlob: Schema.optionalKey(
-    Schema.String.annotate({ contentEncoding: "byte" })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(6144).annotate({
-          expected: "a string with at most 6144 code points",
-        }),
-      ),
-  ),
-  SourceKeyId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
-    ),
-  ),
-  KeyId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
-    ),
-  ),
-  SourceEncryptionAlgorithm: Schema.optionalKey(EncryptionAlgorithmSpec),
-  DestinationEncryptionAlgorithm: Schema.optionalKey(EncryptionAlgorithmSpec),
-  SourceKeyMaterialId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(64).annotate({
-        expected: "a string with at least 64 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^[a-f0-9]+$", "u")).annotate({
-          expected: "a string matching the RegExp ^[a-f0-9]+$",
-        }),
-      ),
-  ),
-  DestinationKeyMaterialId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(64).annotate({
-        expected: "a string with at least 64 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^[a-f0-9]+$", "u")).annotate({
-          expected: "a string matching the RegExp ^[a-f0-9]+$",
-        }),
-      ),
-  ),
-});
-
-export type ReplicateKeyRequest = {
-  readonly KeyId: string;
-  readonly ReplicaRegion: string;
-  readonly Policy?: string;
-  readonly BypassPolicyLockoutSafetyCheck?: boolean;
-  readonly Description?: string;
-  readonly Tags?: globalThis.ReadonlyArray<Tag>;
-};
-
-export const ReplicateKeyRequest = Schema.Struct({
-  KeyId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(2048).annotate({
-      expected: "a string with at most 2048 code points",
-    }),
-  ),
-  ReplicaRegion: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(32).annotate({
-        expected: "a string with at most 32 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^([a-z]+-){2,3}\\d+$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^([a-z]+-){2,3}\\d+$",
-      }),
-    ),
-  Policy: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(131072).annotate({
-          expected: "a string with at most 131072 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$",
-        }),
-      ),
-  ),
-  BypassPolicyLockoutSafetyCheck: Schema.optionalKey(
-    Schema.Boolean.annotate({ default: false }),
-  ),
-  Description: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(8192).annotate({
-        expected: "a string with at most 8192 code points",
-      }),
-    ),
-  ),
-  Tags: Schema.optionalKey(Schema.Array(Tag)),
-});
-
-export type ReplicateKeyResponse = {
-  readonly ReplicaKeyMetadata?: KeyMetadata;
-  readonly ReplicaPolicy?: string;
-  readonly ReplicaTags?: globalThis.ReadonlyArray<Tag>;
-};
-
-export const ReplicateKeyResponse = Schema.Struct({
-  ReplicaKeyMetadata: Schema.optionalKey(KeyMetadata),
-  ReplicaPolicy: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(131072).annotate({
-          expected: "a string with at most 131072 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$",
-        }),
-      ),
-  ),
-  ReplicaTags: Schema.optionalKey(Schema.Array(Tag)),
-});
-
-export type RetireGrantRequest = {
-  readonly GrantToken?: string;
-  readonly KeyId?: string;
-  readonly GrantId?: string;
-  readonly DryRun?: boolean;
-};
-
-export const RetireGrantRequest = Schema.Struct({
-  GrantToken: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(8192).annotate({
-        expected: "a string with at most 8192 code points",
-      }),
-    ),
-  ),
-  KeyId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
-    ),
-  ),
-  GrantId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(128).annotate({
-        expected: "a string with at most 128 code points",
-      }),
-    ),
-  ),
-  DryRun: Schema.optionalKey(Schema.Boolean),
-});
-
-export type RevokeGrantRequest = {
-  readonly KeyId: string;
-  readonly GrantId: string;
-  readonly DryRun?: boolean;
-};
-
-export const RevokeGrantRequest = Schema.Struct({
-  KeyId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(2048).annotate({
-      expected: "a string with at most 2048 code points",
-    }),
-  ),
-  GrantId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
     Schema.isMaxCodePoints(128).annotate({
       expected: "a string with at most 128 code points",
     }),
+    schemaPattern_3.annotate({ identifier: "XksProxyUriEndpointType" }),
   ),
-  DryRun: Schema.optionalKey(Schema.Boolean),
-});
+);
 
-export type RotateKeyOnDemandRequest = { readonly KeyId: string };
+export type XksProxyUriEndpointType = typeof XksProxyUriEndpointType.Type;
 
-export const RotateKeyOnDemandRequest = Schema.Struct({
-  KeyId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
+export const XksProxyUriPathType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinCodePoints(10).annotate({
+      expected: "a string with at least 10 code points",
     }),
-  ).check(
-    Schema.isMaxCodePoints(2048).annotate({
-      expected: "a string with at most 2048 code points",
+    Schema.isMaxCodePoints(128).annotate({
+      expected: "a string with at most 128 code points",
     }),
+    schemaPattern_4.annotate({ identifier: "XksProxyUriPathType" }),
   ),
-});
+);
 
-export type RotateKeyOnDemandResponse = { readonly KeyId?: string };
+export type XksProxyUriPathType = typeof XksProxyUriPathType.Type;
 
-export const RotateKeyOnDemandResponse = Schema.Struct({
-  KeyId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
-    ),
-  ),
-});
-
-export type ConflictException = { readonly message?: string };
-
-export const ConflictException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
-
-export type ScheduleKeyDeletionRequest = {
-  readonly KeyId: string;
-  readonly PendingWindowInDays?: number;
-};
-
-export const ScheduleKeyDeletionRequest = Schema.Struct({
-  KeyId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(2048).annotate({
-      expected: "a string with at most 2048 code points",
-    }),
-  ),
-  PendingWindowInDays: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
-        }),
-      )
-      .check(
-        Schema.isLessThanOrEqualTo(365).annotate({
-          expected: "a value less than or equal to 365",
-        }),
-      ),
-  ),
-});
-
-export type ScheduleKeyDeletionResponse = {
-  readonly KeyId?: string;
-  readonly DeletionDate?: number;
-  readonly KeyState?: KeyState;
-  readonly PendingWindowInDays?: number;
-};
-
-export const ScheduleKeyDeletionResponse = Schema.Struct({
-  KeyId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
-    ),
-  ),
-  DeletionDate: Schema.optionalKey(
-    Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
-    ),
-  ),
-  KeyState: Schema.optionalKey(KeyState),
-  PendingWindowInDays: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
-        }),
-      )
-      .check(
-        Schema.isLessThanOrEqualTo(365).annotate({
-          expected: "a value less than or equal to 365",
-        }),
-      ),
-  ),
-});
-
-export type SignRequest = {
-  readonly KeyId: string;
-  readonly Message: string;
-  readonly MessageType?: MessageType;
-  readonly GrantTokens?: globalThis.ReadonlyArray<string>;
-  readonly SigningAlgorithm: SigningAlgorithmSpec;
-  readonly DryRun?: boolean;
-};
-
-export const SignRequest = Schema.Struct({
-  KeyId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(2048).annotate({
-      expected: "a string with at most 2048 code points",
-    }),
-  ),
-  Message: Schema.String.annotate({ contentEncoding: "byte" })
-    .check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-    .check(
-      Schema.isMaxCodePoints(4096).annotate({
-        expected: "a string with at most 4096 code points",
-      }),
-    ),
-  MessageType: Schema.optionalKey(MessageType),
-  GrantTokens: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(8192).annotate({
-          expected: "a string with at most 8192 code points",
-        }),
-      ),
-    )
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(10).annotate({
-          expected: "a value with a length of at most 10",
-        }),
-      ),
-  ),
-  SigningAlgorithm: SigningAlgorithmSpec,
-  DryRun: Schema.optionalKey(Schema.Boolean),
-});
-
-export type SignResponse = {
-  readonly KeyId?: string;
-  readonly Signature?: string;
-  readonly SigningAlgorithm?: SigningAlgorithmSpec;
-};
-
-export const SignResponse = Schema.Struct({
-  KeyId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
-    ),
-  ),
-  Signature: Schema.optionalKey(
-    Schema.String.annotate({ contentEncoding: "byte" })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(6144).annotate({
-          expected: "a string with at most 6144 code points",
-        }),
-      ),
-  ),
-  SigningAlgorithm: Schema.optionalKey(SigningAlgorithmSpec),
-});
-
-export type TagResourceRequest = {
-  readonly KeyId: string;
-  readonly Tags: globalThis.ReadonlyArray<Tag>;
-};
-
-export const TagResourceRequest = Schema.Struct({
-  KeyId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(2048).annotate({
-      expected: "a string with at most 2048 code points",
-    }),
-  ),
-  Tags: Schema.Array(Tag),
-});
-
-export type UntagResourceRequest = {
-  readonly KeyId: string;
-  readonly TagKeys: globalThis.ReadonlyArray<string>;
-};
-
-export const UntagResourceRequest = Schema.Struct({
-  KeyId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(2048).annotate({
-      expected: "a string with at most 2048 code points",
-    }),
-  ),
-  TagKeys: Schema.Array(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(128).annotate({
-        expected: "a string with at most 128 code points",
-      }),
-    ),
-  ),
-});
-
-export type UpdateAliasRequest = {
-  readonly AliasName: string;
-  readonly TargetKeyId: string;
-};
-
-export const UpdateAliasRequest = Schema.Struct({
-  AliasName: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[a-zA-Z0-9:/_-]+$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^[a-zA-Z0-9:/_-]+$",
-      }),
-    ),
-  TargetKeyId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(2048).annotate({
-      expected: "a string with at most 2048 code points",
-    }),
-  ),
-});
-
-export type UpdateCustomKeyStoreRequest = {
-  readonly CustomKeyStoreId: string;
-  readonly NewCustomKeyStoreName?: string;
-  readonly KeyStorePassword?: string;
-  readonly CloudHsmClusterId?: string;
-  readonly XksProxyUriEndpoint?: string;
-  readonly XksProxyUriPath?: string;
-  readonly XksProxyVpcEndpointServiceName?: string;
-  readonly XksProxyVpcEndpointServiceOwner?: string;
-  readonly XksProxyAuthenticationCredential?: XksProxyAuthenticationCredentialType;
-  readonly XksProxyConnectivity?: XksProxyConnectivityType;
-};
-
-export const UpdateCustomKeyStoreRequest = Schema.Struct({
-  CustomKeyStoreId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(64).annotate({
-      expected: "a string with at most 64 code points",
-    }),
-  ),
-  NewCustomKeyStoreName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
-    ),
-  ),
-  KeyStorePassword: Schema.optionalKey(
-    Schema.String.annotate({ format: "password" })
-      .check(
-        Schema.isMinCodePoints(7).annotate({
-          expected: "a string with at least 7 code points",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(32).annotate({
-          expected: "a string with at most 32 code points",
-        }),
-      ),
-  ),
-  CloudHsmClusterId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(19).annotate({
-        expected: "a string with at least 19 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(24).annotate({
-          expected: "a string with at most 24 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^cluster-[2-7a-zA-Z]{11,16}$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^cluster-[2-7a-zA-Z]{11,16}$",
-        }),
-      ),
-  ),
-  XksProxyUriEndpoint: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(10).annotate({
-        expected: "a string with at least 10 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^https:\\/\\/[a-zA-Z0-9.-]+$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^https:\\/\\/[a-zA-Z0-9.-]+$",
-        }),
-      ),
-  ),
-  XksProxyUriPath: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(10).annotate({
-        expected: "a string with at least 10 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^(\\/[a-zA-Z0-9\\/_-]+\\/kms\\/xks\\/v\\d{1,2})$|^(\\/kms\\/xks\\/v\\d{1,2})$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^(\\/[a-zA-Z0-9\\/_-]+\\/kms\\/xks\\/v\\d{1,2})$|^(\\/kms\\/xks\\/v\\d{1,2})$",
-        }),
-      ),
-  ),
-  XksProxyVpcEndpointServiceName: Schema.optionalKey(
+export const XksProxyVpcEndpointServiceNameType =
+  /* @__PURE__ */ initializeSchema(() =>
     Schema.String.check(
       Schema.isMinCodePoints(20).annotate({
         expected: "a string with at least 20 code points",
       }),
-    )
-      .check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^(com|eu)\\.amazonaws\\.vpce\\.([a-z]+-){2,3}\\d+\\.vpce-svc-[0-9a-z]+$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^(com|eu)\\.amazonaws\\.vpce\\.([a-z]+-){2,3}\\d+\\.vpce-svc-[0-9a-z]+$",
-        }),
-      ),
-  ),
-  XksProxyVpcEndpointServiceOwner: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(12).annotate({
-        expected: "a string with at least 12 code points",
+      Schema.isMaxCodePoints(64).annotate({
+        expected: "a string with at most 64 code points",
       }),
-    )
-      .check(
-        Schema.isMaxCodePoints(12).annotate({
-          expected: "a string with at most 12 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^[0-9]{12}$", "u")).annotate({
-          expected: "a string matching the RegExp ^[0-9]{12}$",
-        }),
-      ),
+      schemaPattern_5.annotate({
+        identifier: "XksProxyVpcEndpointServiceNameType",
+      }),
+    ),
+  );
+
+export type XksProxyVpcEndpointServiceNameType =
+  typeof XksProxyVpcEndpointServiceNameType.Type;
+
+export const AccountIdType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinCodePoints(12).annotate({
+      expected: "a string with at least 12 code points",
+    }),
+    Schema.isMaxCodePoints(12).annotate({
+      expected: "a string with at most 12 code points",
+    }),
+    schemaPattern_6.annotate({ identifier: "AccountIdType" }),
   ),
-  XksProxyAuthenticationCredential: Schema.optionalKey(
-    XksProxyAuthenticationCredentialType,
-  ),
-  XksProxyConnectivity: Schema.optionalKey(XksProxyConnectivityType),
-});
+);
 
-export type CloudHsmClusterNotRelatedException = { readonly message?: string };
+export type AccountIdType = typeof AccountIdType.Type;
 
-export const CloudHsmClusterNotRelatedException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const XksProxyConnectivityType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("PUBLIC_ENDPOINT"),
+    Schema.Literal("VPC_ENDPOINT_SERVICE"),
+  ]).annotate({ identifier: "XksProxyConnectivityType" }),
+);
 
-export type UpdateKeyDescriptionRequest = {
-  readonly KeyId: string;
-  readonly Description: string;
-};
+export type XksProxyConnectivityType = typeof XksProxyConnectivityType.Type;
 
-export const UpdateKeyDescriptionRequest = Schema.Struct({
-  KeyId: Schema.String.check(
+export const PrincipalIdType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
     Schema.isMinLength(1).annotate({
       expected: "a value with a length of at least 1",
     }),
-  ).check(
-    Schema.isMaxCodePoints(2048).annotate({
-      expected: "a string with at most 2048 code points",
+    Schema.isMaxCodePoints(256).annotate({
+      expected: "a string with at most 256 code points",
     }),
+    schemaPattern_7.annotate({ identifier: "PrincipalIdType" }),
   ),
-  Description: Schema.String.check(
-    Schema.isMinCodePoints(0).annotate({
-      expected: "a string with at least 0 code points",
+);
+
+export type PrincipalIdType = typeof PrincipalIdType.Type;
+
+export const GrantOperation = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("Decrypt"),
+    Schema.Literal("Encrypt"),
+    Schema.Literal("GenerateDataKey"),
+    Schema.Literal("GenerateDataKeyWithoutPlaintext"),
+    Schema.Literal("ReEncryptFrom"),
+    Schema.Literal("ReEncryptTo"),
+    Schema.Literal("Sign"),
+    Schema.Literal("Verify"),
+    Schema.Literal("GetPublicKey"),
+    Schema.Literal("CreateGrant"),
+    Schema.Literal("RetireGrant"),
+    Schema.Literal("DescribeKey"),
+    Schema.Literal("GenerateDataKeyPair"),
+    Schema.Literal("GenerateDataKeyPairWithoutPlaintext"),
+    Schema.Literal("GenerateMac"),
+    Schema.Literal("VerifyMac"),
+    Schema.Literal("DeriveSharedSecret"),
+    Schema.Literal("Encapsulate"),
+    Schema.Literal("Decapsulate"),
+  ]).annotate({ identifier: "GrantOperation" }),
+);
+
+export type GrantOperation = typeof GrantOperation.Type;
+
+export const GrantTokenType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
     }),
-  ).check(
     Schema.isMaxCodePoints(8192).annotate({
+      identifier: "GrantTokenType",
       expected: "a string with at most 8192 code points",
     }),
   ),
-});
+);
 
-export type UpdatePrimaryRegionRequest = {
-  readonly KeyId: string;
-  readonly PrimaryRegion: string;
-};
+export type GrantTokenType = typeof GrantTokenType.Type;
 
-export const UpdatePrimaryRegionRequest = Schema.Struct({
-  KeyId: Schema.String.check(
+export const GrantNameType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
     Schema.isMinLength(1).annotate({
       expected: "a value with a length of at least 1",
     }),
-  ).check(
+    Schema.isMaxCodePoints(256).annotate({
+      expected: "a string with at most 256 code points",
+    }),
+    schemaPattern.annotate({ identifier: "GrantNameType" }),
+  ),
+);
+
+export type GrantNameType = typeof GrantNameType.Type;
+
+export const ServicePrincipalType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+    Schema.isMaxCodePoints(128).annotate({
+      expected: "a string with at most 128 code points",
+    }),
+    schemaPattern_8.annotate({ identifier: "ServicePrincipalType" }),
+  ),
+);
+
+export type ServicePrincipalType = typeof ServicePrincipalType.Type;
+
+export const GrantIdType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+    Schema.isMaxCodePoints(128).annotate({
+      identifier: "GrantIdType",
+      expected: "a string with at most 128 code points",
+    }),
+  ),
+);
+
+export type GrantIdType = typeof GrantIdType.Type;
+
+export const PolicyType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+    Schema.isMaxCodePoints(131072).annotate({
+      expected: "a string with at most 131072 code points",
+    }),
+    schemaPattern_9.annotate({ identifier: "PolicyType" }),
+  ),
+);
+
+export type PolicyType = typeof PolicyType.Type;
+
+export const DescriptionType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinCodePoints(0).annotate({
+      expected: "a string with at least 0 code points",
+    }),
+    Schema.isMaxCodePoints(8192).annotate({
+      identifier: "DescriptionType",
+      expected: "a string with at most 8192 code points",
+    }),
+  ),
+);
+
+export type DescriptionType = typeof DescriptionType.Type;
+
+export const KeyUsageType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("SIGN_VERIFY"),
+    Schema.Literal("ENCRYPT_DECRYPT"),
+    Schema.Literal("GENERATE_VERIFY_MAC"),
+    Schema.Literal("KEY_AGREEMENT"),
+    Schema.Literal("ENCAPSULATE_DECAPSULATE"),
+  ]).annotate({ identifier: "KeyUsageType" }),
+);
+
+export type KeyUsageType = typeof KeyUsageType.Type;
+
+export const CustomerMasterKeySpec = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("RSA_2048"),
+    Schema.Literal("RSA_3072"),
+    Schema.Literal("RSA_4096"),
+    Schema.Literal("ECC_NIST_P256"),
+    Schema.Literal("ECC_NIST_P384"),
+    Schema.Literal("ECC_NIST_P521"),
+    Schema.Literal("ECC_SECG_P256K1"),
+    Schema.Literal("SYMMETRIC_DEFAULT"),
+    Schema.Literal("HMAC_224"),
+    Schema.Literal("HMAC_256"),
+    Schema.Literal("HMAC_384"),
+    Schema.Literal("HMAC_512"),
+    Schema.Literal("SM2"),
+  ]).annotate({ identifier: "CustomerMasterKeySpec" }),
+);
+
+export type CustomerMasterKeySpec = typeof CustomerMasterKeySpec.Type;
+
+export const KeySpec = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("RSA_2048"),
+    Schema.Literal("RSA_3072"),
+    Schema.Literal("RSA_4096"),
+    Schema.Literal("ECC_NIST_P256"),
+    Schema.Literal("ECC_NIST_P384"),
+    Schema.Literal("ECC_NIST_P521"),
+    Schema.Literal("ECC_SECG_P256K1"),
+    Schema.Literal("SYMMETRIC_DEFAULT"),
+    Schema.Literal("HMAC_224"),
+    Schema.Literal("HMAC_256"),
+    Schema.Literal("HMAC_384"),
+    Schema.Literal("HMAC_512"),
+    Schema.Literal("SM2"),
+    Schema.Literal("ML_DSA_44"),
+    Schema.Literal("ML_DSA_65"),
+    Schema.Literal("ML_DSA_87"),
+    Schema.Literal("ECC_NIST_EDWARDS25519"),
+    Schema.Literal("ML_KEM_512"),
+    Schema.Literal("ML_KEM_768"),
+    Schema.Literal("ML_KEM_1024"),
+  ]).annotate({ identifier: "KeySpec" }),
+);
+
+export type KeySpec = typeof KeySpec.Type;
+
+export const OriginType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("AWS_KMS"),
+    Schema.Literal("EXTERNAL"),
+    Schema.Literal("AWS_CLOUDHSM"),
+    Schema.Literal("EXTERNAL_KEY_STORE"),
+  ]).annotate({ identifier: "OriginType" }),
+);
+
+export type OriginType = typeof OriginType.Type;
+
+export const XksKeyIdType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+    Schema.isMaxCodePoints(128).annotate({
+      expected: "a string with at most 128 code points",
+    }),
+    schemaPattern_10.annotate({ identifier: "XksKeyIdType" }),
+  ),
+);
+
+export type XksKeyIdType = typeof XksKeyIdType.Type;
+
+export const CiphertextType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+    Schema.isMaxCodePoints(6144).annotate({
+      identifier: "CiphertextType",
+      expected: "a string with at most 6144 code points",
+    }),
+  ),
+);
+
+export type CiphertextType = typeof CiphertextType.Type;
+
+export const EncapsulationAlgorithmSpec = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Literal("ML_KEM").annotate({
+    identifier: "EncapsulationAlgorithmSpec",
+  }),
+);
+
+export type EncapsulationAlgorithmSpec = typeof EncapsulationAlgorithmSpec.Type;
+
+export const PlaintextType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+    Schema.isMaxCodePoints(4096).annotate({
+      identifier: "PlaintextType",
+      expected: "a string with at most 4096 code points",
+    }),
+  ),
+);
+
+export type PlaintextType = typeof PlaintextType.Type;
+
+export const EncryptionContextType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Record(Schema.String, Schema.String).check(
+    Schema.isPropertyNames(Schema.String).annotate({
+      identifier: "EncryptionContextType",
+      expected: "an object with property names matching the schema",
+    }),
+  ),
+);
+
+export type EncryptionContextType = typeof EncryptionContextType.Type;
+
+export const EncryptionAlgorithmSpec = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("SYMMETRIC_DEFAULT"),
+    Schema.Literal("RSAES_OAEP_SHA_1"),
+    Schema.Literal("RSAES_OAEP_SHA_256"),
+    Schema.Literal("SM2PKE"),
+  ]).annotate({ identifier: "EncryptionAlgorithmSpec" }),
+);
+
+export type EncryptionAlgorithmSpec = typeof EncryptionAlgorithmSpec.Type;
+
+export const DryRunModifierType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Literal("IGNORE_CIPHERTEXT").annotate({
+    identifier: "DryRunModifierType",
+  }),
+);
+
+export type DryRunModifierType = typeof DryRunModifierType.Type;
+
+export const BackingKeyIdType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinCodePoints(64).annotate({
+      expected: "a string with at least 64 code points",
+    }),
+    Schema.isMaxCodePoints(64).annotate({
+      expected: "a string with at most 64 code points",
+    }),
+    schemaPattern_11.annotate({ identifier: "BackingKeyIdType" }),
+  ),
+);
+
+export type BackingKeyIdType = typeof BackingKeyIdType.Type;
+
+export const BackingKeyIdResponseType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinCodePoints(0).annotate({
+      expected: "a string with at least 0 code points",
+    }),
+    Schema.isMaxCodePoints(64).annotate({
+      expected: "a string with at most 64 code points",
+    }),
+    schemaPattern_11.annotate({ identifier: "BackingKeyIdResponseType" }),
+  ),
+);
+
+export type BackingKeyIdResponseType = typeof BackingKeyIdResponseType.Type;
+
+export const KeyAgreementAlgorithmSpec = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Literal("ECDH").annotate({ identifier: "KeyAgreementAlgorithmSpec" }),
+);
+
+export type KeyAgreementAlgorithmSpec = typeof KeyAgreementAlgorithmSpec.Type;
+
+export const PublicKeyType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+    Schema.isMaxCodePoints(8192).annotate({
+      identifier: "PublicKeyType",
+      expected: "a string with at most 8192 code points",
+    }),
+  ),
+);
+
+export type PublicKeyType = typeof PublicKeyType.Type;
+
+export const MarkerType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+    Schema.isMaxCodePoints(1024).annotate({
+      expected: "a string with at most 1024 code points",
+    }),
+    schemaPattern_12.annotate({ identifier: "MarkerType" }),
+  ),
+);
+
+export type MarkerType = typeof MarkerType.Type;
+
+export const DataKeySpec = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([Schema.Literal("AES_256"), Schema.Literal("AES_128")]).annotate(
+    { identifier: "DataKeySpec" },
+  ),
+);
+
+export type DataKeySpec = typeof DataKeySpec.Type;
+
+export const DataKeyPairSpec = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("RSA_2048"),
+    Schema.Literal("RSA_3072"),
+    Schema.Literal("RSA_4096"),
+    Schema.Literal("ECC_NIST_P256"),
+    Schema.Literal("ECC_NIST_P384"),
+    Schema.Literal("ECC_NIST_P521"),
+    Schema.Literal("ECC_SECG_P256K1"),
+    Schema.Literal("SM2"),
+    Schema.Literal("ECC_NIST_EDWARDS25519"),
+    Schema.Literal("ML_KEM_512"),
+    Schema.Literal("ML_KEM_768"),
+    Schema.Literal("ML_KEM_1024"),
+  ]).annotate({ identifier: "DataKeyPairSpec" }),
+);
+
+export type DataKeyPairSpec = typeof DataKeyPairSpec.Type;
+
+export const MacAlgorithmSpec = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("HMAC_SHA_224"),
+    Schema.Literal("HMAC_SHA_256"),
+    Schema.Literal("HMAC_SHA_384"),
+    Schema.Literal("HMAC_SHA_512"),
+  ]).annotate({ identifier: "MacAlgorithmSpec" }),
+);
+
+export type MacAlgorithmSpec = typeof MacAlgorithmSpec.Type;
+
+export const PolicyNameType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+    Schema.isMaxCodePoints(128).annotate({
+      expected: "a string with at most 128 code points",
+    }),
+    schemaPattern_13.annotate({ identifier: "PolicyNameType" }),
+  ),
+);
+
+export type PolicyNameType = typeof PolicyNameType.Type;
+
+export const AlgorithmSpec = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("RSAES_PKCS1_V1_5"),
+    Schema.Literal("RSAES_OAEP_SHA_1"),
+    Schema.Literal("RSAES_OAEP_SHA_256"),
+    Schema.Literal("RSA_AES_KEY_WRAP_SHA_1"),
+    Schema.Literal("RSA_AES_KEY_WRAP_SHA_256"),
+    Schema.Literal("SM2PKE"),
+  ]).annotate({ identifier: "AlgorithmSpec" }),
+);
+
+export type AlgorithmSpec = typeof AlgorithmSpec.Type;
+
+export const WrappingKeySpec = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("RSA_2048"),
+    Schema.Literal("RSA_3072"),
+    Schema.Literal("RSA_4096"),
+    Schema.Literal("SM2"),
+  ]).annotate({ identifier: "WrappingKeySpec" }),
+);
+
+export type WrappingKeySpec = typeof WrappingKeySpec.Type;
+
+export const SigningAlgorithmSpec = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("RSASSA_PSS_SHA_256"),
+    Schema.Literal("RSASSA_PSS_SHA_384"),
+    Schema.Literal("RSASSA_PSS_SHA_512"),
+    Schema.Literal("RSASSA_PKCS1_V1_5_SHA_256"),
+    Schema.Literal("RSASSA_PKCS1_V1_5_SHA_384"),
+    Schema.Literal("RSASSA_PKCS1_V1_5_SHA_512"),
+    Schema.Literal("ECDSA_SHA_256"),
+    Schema.Literal("ECDSA_SHA_384"),
+    Schema.Literal("ECDSA_SHA_512"),
+    Schema.Literal("SM2DSA"),
+    Schema.Literal("ML_DSA_SHAKE_256"),
+    Schema.Literal("ED25519_SHA_512"),
+    Schema.Literal("ED25519_PH_SHA_512"),
+  ]).annotate({ identifier: "SigningAlgorithmSpec" }),
+);
+
+export type SigningAlgorithmSpec = typeof SigningAlgorithmSpec.Type;
+
+export const ExpirationModelType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("KEY_MATERIAL_EXPIRES"),
+    Schema.Literal("KEY_MATERIAL_DOES_NOT_EXPIRE"),
+  ]).annotate({ identifier: "ExpirationModelType" }),
+);
+
+export type ExpirationModelType = typeof ExpirationModelType.Type;
+
+export const ImportType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("NEW_KEY_MATERIAL"),
+    Schema.Literal("EXISTING_KEY_MATERIAL"),
+  ]).annotate({ identifier: "ImportType" }),
+);
+
+export type ImportType = typeof ImportType.Type;
+
+export const KeyMaterialDescriptionType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinCodePoints(0).annotate({
+      expected: "a string with at least 0 code points",
+    }),
+    Schema.isMaxCodePoints(256).annotate({
+      expected: "a string with at most 256 code points",
+    }),
+    schemaPattern_14.annotate({ identifier: "KeyMaterialDescriptionType" }),
+  ),
+);
+
+export type KeyMaterialDescriptionType = typeof KeyMaterialDescriptionType.Type;
+
+export const IncludeKeyMaterial = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("ALL_KEY_MATERIAL"),
+    Schema.Literal("ROTATIONS_ONLY"),
+  ]).annotate({ identifier: "IncludeKeyMaterial" }),
+);
+
+export type IncludeKeyMaterial = typeof IncludeKeyMaterial.Type;
+
+export const RegionType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+    Schema.isMaxCodePoints(32).annotate({
+      expected: "a string with at most 32 code points",
+    }),
+    schemaPattern_15.annotate({ identifier: "RegionType" }),
+  ),
+);
+
+export type RegionType = typeof RegionType.Type;
+
+export const KeyState = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("Creating"),
+    Schema.Literal("Enabled"),
+    Schema.Literal("Disabled"),
+    Schema.Literal("PendingDeletion"),
+    Schema.Literal("PendingImport"),
+    Schema.Literal("PendingReplicaDeletion"),
+    Schema.Literal("Unavailable"),
+    Schema.Literal("Updating"),
+  ]).annotate({ identifier: "KeyState" }),
+);
+
+export type KeyState = typeof KeyState.Type;
+
+export const MessageType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("RAW"),
+    Schema.Literal("DIGEST"),
+    Schema.Literal("EXTERNAL_MU"),
+  ]).annotate({ identifier: "MessageType" }),
+);
+
+export type MessageType = typeof MessageType.Type;
+
+export const TagKeyType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+    Schema.isMaxCodePoints(128).annotate({
+      identifier: "TagKeyType",
+      expected: "a string with at most 128 code points",
+    }),
+  ),
+);
+
+export type TagKeyType = typeof TagKeyType.Type;
+
+export const XksProxyAuthenticationAccessKeyIdType =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.String.annotate({ format: "password" }).check(
+      Schema.isMinCodePoints(20).annotate({
+        expected: "a string with at least 20 code points",
+      }),
+      Schema.isMaxCodePoints(30).annotate({
+        expected: "a string with at most 30 code points",
+      }),
+      schemaPattern_16.annotate({
+        identifier: "XksProxyAuthenticationAccessKeyIdType",
+      }),
+    ),
+  );
+
+export type XksProxyAuthenticationAccessKeyIdType =
+  typeof XksProxyAuthenticationAccessKeyIdType.Type;
+
+export const XksProxyAuthenticationRawSecretAccessKeyType =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.String.annotate({ format: "password" }).check(
+      Schema.isMinCodePoints(43).annotate({
+        expected: "a string with at least 43 code points",
+      }),
+      Schema.isMaxCodePoints(64).annotate({
+        expected: "a string with at most 64 code points",
+      }),
+      schemaPattern_17.annotate({
+        identifier: "XksProxyAuthenticationRawSecretAccessKeyType",
+      }),
+    ),
+  );
+
+export type XksProxyAuthenticationRawSecretAccessKeyType =
+  typeof XksProxyAuthenticationRawSecretAccessKeyType.Type;
+
+export const GrantConstraintSourceArnType = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.String.check(
+      Schema.isMinCodePoints(20).annotate({
+        expected: "a string with at least 20 code points",
+      }),
+      Schema.isMaxCodePoints(512).annotate({
+        expected: "a string with at most 512 code points",
+      }),
+      schemaPattern_18.annotate({ identifier: "GrantConstraintSourceArnType" }),
+    ),
+);
+
+export type GrantConstraintSourceArnType =
+  typeof GrantConstraintSourceArnType.Type;
+
+export const TagValueType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinCodePoints(0).annotate({
+      expected: "a string with at least 0 code points",
+    }),
+    Schema.isMaxCodePoints(256).annotate({
+      identifier: "TagValueType",
+      expected: "a string with at most 256 code points",
+    }),
+  ),
+);
+
+export type TagValueType = typeof TagValueType.Type;
+
+export const ArnType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinCodePoints(20).annotate({
+      expected: "a string with at least 20 code points",
+    }),
     Schema.isMaxCodePoints(2048).annotate({
+      identifier: "ArnType",
       expected: "a string with at most 2048 code points",
     }),
   ),
-  PrimaryRegion: Schema.String.check(
+);
+
+export type ArnType = typeof ArnType.Type;
+
+export const KeyManagerType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([Schema.Literal("AWS"), Schema.Literal("CUSTOMER")]).annotate({
+    identifier: "KeyManagerType",
+  }),
+);
+
+export type KeyManagerType = typeof KeyManagerType.Type;
+
+export const KeyEncryptionMechanism = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Literal("RSAES_OAEP_SHA_256").annotate({
+    identifier: "KeyEncryptionMechanism",
+  }),
+);
+
+export type KeyEncryptionMechanism = typeof KeyEncryptionMechanism.Type;
+
+export const AttestationDocumentType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
     Schema.isMinLength(1).annotate({
       expected: "a value with a length of at least 1",
     }),
-  )
-    .check(
-      Schema.isMaxCodePoints(32).annotate({
-        expected: "a string with at most 32 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^([a-z]+-){2,3}\\d+$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^([a-z]+-){2,3}\\d+$",
-      }),
-    ),
-});
-
-export type VerifyRequest = {
-  readonly KeyId: string;
-  readonly Message: string;
-  readonly MessageType?: MessageType;
-  readonly Signature: string;
-  readonly SigningAlgorithm: SigningAlgorithmSpec;
-  readonly GrantTokens?: globalThis.ReadonlyArray<string>;
-  readonly DryRun?: boolean;
-};
-
-export const VerifyRequest = Schema.Struct({
-  KeyId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(2048).annotate({
-      expected: "a string with at most 2048 code points",
+    Schema.isMaxCodePoints(262144).annotate({
+      identifier: "AttestationDocumentType",
+      expected: "a string with at most 262144 code points",
     }),
   ),
-  Message: Schema.String.annotate({ contentEncoding: "byte" })
-    .check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-    .check(
-      Schema.isMaxCodePoints(4096).annotate({
-        expected: "a string with at most 4096 code points",
-      }),
-    ),
-  MessageType: Schema.optionalKey(MessageType),
-  Signature: Schema.String.annotate({ contentEncoding: "byte" })
-    .check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-    .check(
-      Schema.isMaxCodePoints(6144).annotate({
-        expected: "a string with at most 6144 code points",
-      }),
-    ),
-  SigningAlgorithm: SigningAlgorithmSpec,
-  GrantTokens: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
+);
+
+export type AttestationDocumentType = typeof AttestationDocumentType.Type;
+
+export const ConnectionStateType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("CONNECTED"),
+    Schema.Literal("CONNECTING"),
+    Schema.Literal("FAILED"),
+    Schema.Literal("DISCONNECTED"),
+    Schema.Literal("DISCONNECTING"),
+  ]).annotate({ identifier: "ConnectionStateType" }),
+);
+
+export type ConnectionStateType = typeof ConnectionStateType.Type;
+
+export const ConnectionErrorCodeType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("INVALID_CREDENTIALS"),
+    Schema.Literal("CLUSTER_NOT_FOUND"),
+    Schema.Literal("NETWORK_ERRORS"),
+    Schema.Literal("INTERNAL_ERROR"),
+    Schema.Literal("INSUFFICIENT_CLOUDHSM_HSMS"),
+    Schema.Literal("USER_LOCKED_OUT"),
+    Schema.Literal("USER_NOT_FOUND"),
+    Schema.Literal("USER_LOGGED_IN"),
+    Schema.Literal("SUBNET_NOT_FOUND"),
+    Schema.Literal("INSUFFICIENT_FREE_ADDRESSES_IN_SUBNET"),
+    Schema.Literal("XKS_PROXY_ACCESS_DENIED"),
+    Schema.Literal("XKS_PROXY_NOT_REACHABLE"),
+    Schema.Literal("XKS_VPC_ENDPOINT_SERVICE_NOT_FOUND"),
+    Schema.Literal("XKS_PROXY_INVALID_RESPONSE"),
+    Schema.Literal("XKS_PROXY_INVALID_CONFIGURATION"),
+    Schema.Literal("XKS_VPC_ENDPOINT_SERVICE_INVALID_CONFIGURATION"),
+    Schema.Literal("XKS_PROXY_TIMED_OUT"),
+    Schema.Literal("XKS_PROXY_INVALID_TLS_CONFIGURATION"),
+  ]).annotate({ identifier: "ConnectionErrorCodeType" }),
+);
+
+export type ConnectionErrorCodeType = typeof ConnectionErrorCodeType.Type;
+
+export const KeyLastUsageTrackingOperation = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Union([
+      Schema.Literal("Decrypt"),
+      Schema.Literal("DeriveSharedSecret"),
+      Schema.Literal("Encrypt"),
+      Schema.Literal("GenerateDataKey"),
+      Schema.Literal("GenerateDataKeyPair"),
+      Schema.Literal("GenerateDataKeyPairWithoutPlaintext"),
+      Schema.Literal("GenerateDataKeyWithoutPlaintext"),
+      Schema.Literal("GenerateMac"),
+      Schema.Literal("ReEncrypt"),
+      Schema.Literal("Sign"),
+      Schema.Literal("Verify"),
+      Schema.Literal("VerifyMac"),
+      Schema.Literal("Encapsulate"),
+      Schema.Literal("Decapsulate"),
+    ]).annotate({ identifier: "KeyLastUsageTrackingOperation" }),
+);
+
+export type KeyLastUsageTrackingOperation =
+  typeof KeyLastUsageTrackingOperation.Type;
+
+export const ImportState = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("IMPORTED"),
+    Schema.Literal("PENDING_IMPORT"),
+  ]).annotate({ identifier: "ImportState" }),
+);
+
+export type ImportState = typeof ImportState.Type;
+
+export const KeyMaterialState = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("NON_CURRENT"),
+    Schema.Literal("CURRENT"),
+    Schema.Literal("PENDING_ROTATION"),
+    Schema.Literal("PENDING_MULTI_REGION_IMPORT_AND_ROTATION"),
+  ]).annotate({ identifier: "KeyMaterialState" }),
+);
+
+export type KeyMaterialState = typeof KeyMaterialState.Type;
+
+export const RotationType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("AUTOMATIC"),
+    Schema.Literal("ON_DEMAND"),
+  ]).annotate({ identifier: "RotationType" }),
+);
+
+export type RotationType = typeof RotationType.Type;
+
+export const MultiRegionKeyType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([Schema.Literal("PRIMARY"), Schema.Literal("REPLICA")]).annotate(
+    { identifier: "MultiRegionKeyType" },
+  ),
+);
+
+export type MultiRegionKeyType = typeof MultiRegionKeyType.Type;
+
+export const CancelKeyDeletionRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    KeyId: KeyIdType,
+  }),
+);
+
+export type CancelKeyDeletionRequest = typeof CancelKeyDeletionRequest.Type;
+
+export const CancelKeyDeletionResponse = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    KeyId: Schema.optionalKey(KeyIdType),
+  }),
+);
+
+export type CancelKeyDeletionResponse = typeof CancelKeyDeletionResponse.Type;
+
+export const DisableKeyRequest = CancelKeyDeletionRequest;
+
+export type DisableKeyRequest = typeof DisableKeyRequest.Type;
+
+export const DisableKeyRotationRequest = CancelKeyDeletionRequest;
+
+export type DisableKeyRotationRequest = typeof DisableKeyRotationRequest.Type;
+
+export const EnableKeyRequest = CancelKeyDeletionRequest;
+
+export type EnableKeyRequest = typeof EnableKeyRequest.Type;
+
+export const EnableKeyRotationRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    KeyId: KeyIdType,
+    RotationPeriodInDays: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+        Schema.isGreaterThanOrEqualTo(90).annotate({
+          expected: "a value greater than or equal to 90",
         }),
-      ).check(
-        Schema.isMaxCodePoints(8192).annotate({
-          expected: "a string with at most 8192 code points",
+        Schema.isLessThanOrEqualTo(2560).annotate({
+          expected: "a value less than or equal to 2560",
         }),
       ),
-    )
-      .check(
+    ),
+  }),
+);
+
+export type EnableKeyRotationRequest = typeof EnableKeyRotationRequest.Type;
+
+export const GetKeyLastUsageRequest = CancelKeyDeletionRequest;
+
+export type GetKeyLastUsageRequest = typeof GetKeyLastUsageRequest.Type;
+
+export const GetKeyRotationStatusRequest = CancelKeyDeletionRequest;
+
+export type GetKeyRotationStatusRequest =
+  typeof GetKeyRotationStatusRequest.Type;
+
+export const GetKeyRotationStatusResponse = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      KeyRotationEnabled: Schema.optionalKey(
+        Schema.Boolean.annotate({ default: false }),
+      ),
+      KeyId: Schema.optionalKey(KeyIdType),
+      RotationPeriodInDays: Schema.optionalKey(
+        Schema.Number.annotate({ format: "int32" }).check(
+          Schema.isInt().annotate({ expected: "an integer" }),
+          Schema.isGreaterThanOrEqualTo(90).annotate({
+            expected: "a value greater than or equal to 90",
+          }),
+          Schema.isLessThanOrEqualTo(2560).annotate({
+            expected: "a value less than or equal to 2560",
+          }),
+        ),
+      ),
+      NextRotationDate: Schema.optionalKey(
+        Schema.Number.annotate({ format: "double" }).check(
+          Schema.isFinite().annotate({ expected: "a finite number" }),
+        ),
+      ),
+      OnDemandRotationStartDate: Schema.optionalKey(
+        Schema.Number.annotate({ format: "double" }).check(
+          Schema.isFinite().annotate({ expected: "a finite number" }),
+        ),
+      ),
+    }),
+);
+
+export type GetKeyRotationStatusResponse =
+  typeof GetKeyRotationStatusResponse.Type;
+
+export const RotateKeyOnDemandRequest = CancelKeyDeletionRequest;
+
+export type RotateKeyOnDemandRequest = typeof RotateKeyOnDemandRequest.Type;
+
+export const RotateKeyOnDemandResponse = CancelKeyDeletionResponse;
+
+export type RotateKeyOnDemandResponse = typeof RotateKeyOnDemandResponse.Type;
+
+export const ScheduleKeyDeletionRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    KeyId: KeyIdType,
+    PendingWindowInDays: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+        Schema.isLessThanOrEqualTo(365).annotate({
+          expected: "a value less than or equal to 365",
+        }),
+      ),
+    ),
+  }),
+);
+
+export type ScheduleKeyDeletionRequest = typeof ScheduleKeyDeletionRequest.Type;
+
+export const ConnectCustomKeyStoreRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      CustomKeyStoreId: CustomKeyStoreIdType,
+    }),
+);
+
+export type ConnectCustomKeyStoreRequest =
+  typeof ConnectCustomKeyStoreRequest.Type;
+
+export const CreateCustomKeyStoreResponse = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      CustomKeyStoreId: Schema.optionalKey(CustomKeyStoreIdType),
+    }),
+);
+
+export type CreateCustomKeyStoreResponse =
+  typeof CreateCustomKeyStoreResponse.Type;
+
+export const DeleteCustomKeyStoreRequest = ConnectCustomKeyStoreRequest;
+
+export type DeleteCustomKeyStoreRequest =
+  typeof DeleteCustomKeyStoreRequest.Type;
+
+export const DisconnectCustomKeyStoreRequest = ConnectCustomKeyStoreRequest;
+
+export type DisconnectCustomKeyStoreRequest =
+  typeof DisconnectCustomKeyStoreRequest.Type;
+
+export const CreateAliasRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    AliasName: AliasNameType,
+    TargetKeyId: KeyIdType,
+  }),
+);
+
+export type CreateAliasRequest = typeof CreateAliasRequest.Type;
+
+export const DeleteAliasRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    AliasName: AliasNameType,
+  }),
+);
+
+export type DeleteAliasRequest = typeof DeleteAliasRequest.Type;
+
+export const UpdateAliasRequest = CreateAliasRequest;
+
+export type UpdateAliasRequest = typeof UpdateAliasRequest.Type;
+
+export const DescribeKeyRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    KeyId: KeyIdType,
+    GrantTokens: Schema.optionalKey(
+      Schema.Array(GrantTokenType).check(
         Schema.isMinLength(0).annotate({
           expected: "a value with a length of at least 0",
         }),
-      )
-      .check(
         Schema.isMaxLength(10).annotate({
           expected: "a value with a length of at most 10",
         }),
       ),
-  ),
-  DryRun: Schema.optionalKey(Schema.Boolean),
-});
-
-export type VerifyResponse = {
-  readonly KeyId?: string;
-  readonly SignatureValid?: boolean;
-  readonly SigningAlgorithm?: SigningAlgorithmSpec;
-};
-
-export const VerifyResponse = Schema.Struct({
-  KeyId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
     ),
-  ),
-  SignatureValid: Schema.optionalKey(
-    Schema.Boolean.annotate({ default: false }),
-  ),
-  SigningAlgorithm: Schema.optionalKey(SigningAlgorithmSpec),
-});
+  }),
+);
 
-export type KMSInvalidSignatureException = { readonly message?: string };
+export type DescribeKeyRequest = typeof DescribeKeyRequest.Type;
 
-export const KMSInvalidSignatureException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const GetPublicKeyRequest = DescribeKeyRequest;
 
-export type VerifyMacRequest = {
-  readonly Message: string;
-  readonly KeyId: string;
-  readonly MacAlgorithm: MacAlgorithmSpec;
-  readonly Mac: string;
-  readonly GrantTokens?: globalThis.ReadonlyArray<string>;
-  readonly DryRun?: boolean;
-};
+export type GetPublicKeyRequest = typeof GetPublicKeyRequest.Type;
 
-export const VerifyMacRequest = Schema.Struct({
-  Message: Schema.String.annotate({ contentEncoding: "byte" })
-    .check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-    .check(
-      Schema.isMaxCodePoints(4096).annotate({
-        expected: "a string with at most 4096 code points",
-      }),
-    ),
-  KeyId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
+export const CreateGrantResponse = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    GrantToken: Schema.optionalKey(GrantTokenType),
+    GrantId: Schema.optionalKey(GrantIdType),
+  }),
+);
+
+export type CreateGrantResponse = typeof CreateGrantResponse.Type;
+
+export const RetireGrantRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    GrantToken: Schema.optionalKey(GrantTokenType),
+    KeyId: Schema.optionalKey(KeyIdType),
+    GrantId: Schema.optionalKey(GrantIdType),
+    DryRun: Schema.optionalKey(Schema.Boolean),
+  }),
+);
+
+export type RetireGrantRequest = typeof RetireGrantRequest.Type;
+
+export const RevokeGrantRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    KeyId: KeyIdType,
+    GrantId: GrantIdType,
+    DryRun: Schema.optionalKey(Schema.Boolean),
+  }),
+);
+
+export type RevokeGrantRequest = typeof RevokeGrantRequest.Type;
+
+export const UpdateKeyDescriptionRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      KeyId: KeyIdType,
+      Description: DescriptionType,
     }),
-  ).check(
-    Schema.isMaxCodePoints(2048).annotate({
-      expected: "a string with at most 2048 code points",
-    }),
-  ),
-  MacAlgorithm: MacAlgorithmSpec,
-  Mac: Schema.String.annotate({ contentEncoding: "byte" })
-    .check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-    .check(
-      Schema.isMaxCodePoints(6144).annotate({
-        expected: "a string with at most 6144 code points",
-      }),
-    ),
-  GrantTokens: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(8192).annotate({
-          expected: "a string with at most 8192 code points",
-        }),
-      ),
-    )
-      .check(
+);
+
+export type UpdateKeyDescriptionRequest =
+  typeof UpdateKeyDescriptionRequest.Type;
+
+export const XksKeyConfigurationType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    Id: Schema.optionalKey(XksKeyIdType),
+  }).annotate({ identifier: "XksKeyConfigurationType" }),
+);
+
+export type XksKeyConfigurationType = typeof XksKeyConfigurationType.Type;
+
+export const DecapsulateRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    KeyId: KeyIdType,
+    SharedSecretCiphertextBlob: CiphertextType,
+    EncapsulationAlgorithm: EncapsulationAlgorithmSpec,
+    GrantTokens: Schema.optionalKey(
+      Schema.Array(GrantTokenType).check(
         Schema.isMinLength(0).annotate({
           expected: "a value with a length of at least 0",
         }),
-      )
-      .check(
         Schema.isMaxLength(10).annotate({
           expected: "a value with a length of at most 10",
         }),
       ),
-  ),
-  DryRun: Schema.optionalKey(Schema.Boolean),
-});
-
-export type VerifyMacResponse = {
-  readonly KeyId?: string;
-  readonly MacValid?: boolean;
-  readonly MacAlgorithm?: MacAlgorithmSpec;
-};
-
-export const VerifyMacResponse = Schema.Struct({
-  KeyId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
     ),
-  ),
-  MacValid: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
-  MacAlgorithm: Schema.optionalKey(MacAlgorithmSpec),
-});
+    DryRun: Schema.optionalKey(Schema.Boolean),
+  }),
+);
 
-export type KMSInvalidMacException = { readonly message?: string };
+export type DecapsulateRequest = typeof DecapsulateRequest.Type;
 
-export const KMSInvalidMacException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const EncapsulateRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    KeyId: KeyIdType,
+    EncapsulationAlgorithm: EncapsulationAlgorithmSpec,
+    GrantTokens: Schema.optionalKey(
+      Schema.Array(GrantTokenType).check(
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
+        }),
+        Schema.isMaxLength(10).annotate({
+          expected: "a value with a length of at most 10",
+        }),
+      ),
+    ),
+    DryRun: Schema.optionalKey(Schema.Boolean),
+  }),
+);
+
+export type EncapsulateRequest = typeof EncapsulateRequest.Type;
+
+export const DecapsulateResponse = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    KeyId: Schema.optionalKey(KeyIdType),
+    SharedSecret: Schema.optionalKey(PlaintextType),
+    EncapsulationAlgorithm: Schema.optionalKey(EncapsulationAlgorithmSpec),
+  }),
+);
+
+export type DecapsulateResponse = typeof DecapsulateResponse.Type;
+
+export const EncapsulateResponse = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    KeyId: Schema.optionalKey(KeyIdType),
+    SharedSecret: Schema.optionalKey(PlaintextType),
+    SharedSecretCiphertextBlob: Schema.optionalKey(CiphertextType),
+    EncapsulationAlgorithm: Schema.optionalKey(EncapsulationAlgorithmSpec),
+  }),
+);
+
+export type EncapsulateResponse = typeof EncapsulateResponse.Type;
+
+export const GenerateRandomResponse = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    Plaintext: Schema.optionalKey(PlaintextType),
+    CiphertextForRecipient: Schema.optionalKey(CiphertextType),
+  }),
+);
+
+export type GenerateRandomResponse = typeof GenerateRandomResponse.Type;
+
+export const GetParametersForImportResponse = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      KeyId: Schema.optionalKey(KeyIdType),
+      ImportToken: Schema.optionalKey(CiphertextType),
+      PublicKey: Schema.optionalKey(PlaintextType),
+      ParametersValidTo: Schema.optionalKey(
+        Schema.Number.annotate({ format: "double" }).check(
+          Schema.isFinite().annotate({ expected: "a finite number" }),
+        ),
+      ),
+    }),
+);
+
+export type GetParametersForImportResponse =
+  typeof GetParametersForImportResponse.Type;
+
+export const EncryptRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    KeyId: KeyIdType,
+    Plaintext: PlaintextType,
+    EncryptionContext: Schema.optionalKey(EncryptionContextType),
+    GrantTokens: Schema.optionalKey(
+      Schema.Array(GrantTokenType).check(
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
+        }),
+        Schema.isMaxLength(10).annotate({
+          expected: "a value with a length of at most 10",
+        }),
+      ),
+    ),
+    EncryptionAlgorithm: Schema.optionalKey(EncryptionAlgorithmSpec),
+    DryRun: Schema.optionalKey(Schema.Boolean),
+  }),
+);
+
+export type EncryptRequest = typeof EncryptRequest.Type;
+
+export const EncryptResponse = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    CiphertextBlob: Schema.optionalKey(CiphertextType),
+    KeyId: Schema.optionalKey(KeyIdType),
+    EncryptionAlgorithm: Schema.optionalKey(EncryptionAlgorithmSpec),
+  }),
+);
+
+export type EncryptResponse = typeof EncryptResponse.Type;
+
+export const ReEncryptRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    CiphertextBlob: Schema.optionalKey(CiphertextType),
+    SourceEncryptionContext: Schema.optionalKey(EncryptionContextType),
+    SourceKeyId: Schema.optionalKey(KeyIdType),
+    DestinationKeyId: KeyIdType,
+    DestinationEncryptionContext: Schema.optionalKey(EncryptionContextType),
+    SourceEncryptionAlgorithm: Schema.optionalKey(EncryptionAlgorithmSpec),
+    DestinationEncryptionAlgorithm: Schema.optionalKey(EncryptionAlgorithmSpec),
+    GrantTokens: Schema.optionalKey(
+      Schema.Array(GrantTokenType).check(
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
+        }),
+        Schema.isMaxLength(10).annotate({
+          expected: "a value with a length of at most 10",
+        }),
+      ),
+    ),
+    DryRun: Schema.optionalKey(Schema.Boolean),
+    DryRunModifiers: Schema.optionalKey(Schema.Array(DryRunModifierType)),
+  }),
+);
+
+export type ReEncryptRequest = typeof ReEncryptRequest.Type;
+
+export const DecryptResponse = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    KeyId: Schema.optionalKey(KeyIdType),
+    Plaintext: Schema.optionalKey(PlaintextType),
+    EncryptionAlgorithm: Schema.optionalKey(EncryptionAlgorithmSpec),
+    CiphertextForRecipient: Schema.optionalKey(CiphertextType),
+    KeyMaterialId: Schema.optionalKey(BackingKeyIdType),
+  }),
+);
+
+export type DecryptResponse = typeof DecryptResponse.Type;
+
+export const DeleteImportedKeyMaterialRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      KeyId: KeyIdType,
+      KeyMaterialId: Schema.optionalKey(BackingKeyIdType),
+    }),
+  );
+
+export type DeleteImportedKeyMaterialRequest =
+  typeof DeleteImportedKeyMaterialRequest.Type;
+
+export const GenerateDataKeyResponse = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    CiphertextBlob: Schema.optionalKey(CiphertextType),
+    Plaintext: Schema.optionalKey(PlaintextType),
+    KeyId: Schema.optionalKey(KeyIdType),
+    CiphertextForRecipient: Schema.optionalKey(CiphertextType),
+    KeyMaterialId: Schema.optionalKey(BackingKeyIdType),
+  }),
+);
+
+export type GenerateDataKeyResponse = typeof GenerateDataKeyResponse.Type;
+
+export const GenerateDataKeyWithoutPlaintextResponse =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      CiphertextBlob: Schema.optionalKey(CiphertextType),
+      KeyId: Schema.optionalKey(KeyIdType),
+      KeyMaterialId: Schema.optionalKey(BackingKeyIdType),
+    }),
+  );
+
+export type GenerateDataKeyWithoutPlaintextResponse =
+  typeof GenerateDataKeyWithoutPlaintextResponse.Type;
+
+export const ImportKeyMaterialResponse = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    KeyId: Schema.optionalKey(KeyIdType),
+    KeyMaterialId: Schema.optionalKey(BackingKeyIdType),
+  }),
+);
+
+export type ImportKeyMaterialResponse = typeof ImportKeyMaterialResponse.Type;
+
+export const ReEncryptResponse = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    CiphertextBlob: Schema.optionalKey(CiphertextType),
+    SourceKeyId: Schema.optionalKey(KeyIdType),
+    KeyId: Schema.optionalKey(KeyIdType),
+    SourceEncryptionAlgorithm: Schema.optionalKey(EncryptionAlgorithmSpec),
+    DestinationEncryptionAlgorithm: Schema.optionalKey(EncryptionAlgorithmSpec),
+    SourceKeyMaterialId: Schema.optionalKey(BackingKeyIdType),
+    DestinationKeyMaterialId: Schema.optionalKey(BackingKeyIdType),
+  }),
+);
+
+export type ReEncryptResponse = typeof ReEncryptResponse.Type;
+
+export const DeleteImportedKeyMaterialResponse =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      KeyId: Schema.optionalKey(KeyIdType),
+      KeyMaterialId: Schema.optionalKey(BackingKeyIdResponseType),
+    }),
+  );
+
+export type DeleteImportedKeyMaterialResponse =
+  typeof DeleteImportedKeyMaterialResponse.Type;
+
+export const DeriveSharedSecretResponse = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    KeyId: Schema.optionalKey(KeyIdType),
+    SharedSecret: Schema.optionalKey(PlaintextType),
+    CiphertextForRecipient: Schema.optionalKey(CiphertextType),
+    KeyAgreementAlgorithm: Schema.optionalKey(KeyAgreementAlgorithmSpec),
+    KeyOrigin: Schema.optionalKey(OriginType),
+  }),
+);
+
+export type DeriveSharedSecretResponse = typeof DeriveSharedSecretResponse.Type;
+
+export const DescribeCustomKeyStoresRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      CustomKeyStoreId: Schema.optionalKey(CustomKeyStoreIdType),
+      CustomKeyStoreName: Schema.optionalKey(CustomKeyStoreNameType),
+      Limit: Schema.optionalKey(
+        Schema.Number.annotate({ format: "int32" }).check(
+          Schema.isInt().annotate({ expected: "an integer" }),
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+          Schema.isLessThanOrEqualTo(1000).annotate({
+            expected: "a value less than or equal to 1000",
+          }),
+        ),
+      ),
+      Marker: Schema.optionalKey(MarkerType),
+    }),
+);
+
+export type DescribeCustomKeyStoresRequest =
+  typeof DescribeCustomKeyStoresRequest.Type;
+
+export const ListAliasesRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    KeyId: Schema.optionalKey(KeyIdType),
+    Limit: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+        Schema.isLessThanOrEqualTo(1000).annotate({
+          expected: "a value less than or equal to 1000",
+        }),
+      ),
+    ),
+    Marker: Schema.optionalKey(MarkerType),
+  }),
+);
+
+export type ListAliasesRequest = typeof ListAliasesRequest.Type;
+
+export const ListGrantsRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    Limit: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+        Schema.isLessThanOrEqualTo(1000).annotate({
+          expected: "a value less than or equal to 1000",
+        }),
+      ),
+    ),
+    Marker: Schema.optionalKey(MarkerType),
+    KeyId: KeyIdType,
+    GrantId: Schema.optionalKey(GrantIdType),
+    GranteePrincipal: Schema.optionalKey(PrincipalIdType),
+    GranteeServicePrincipal: Schema.optionalKey(ServicePrincipalType),
+  }),
+);
+
+export type ListGrantsRequest = typeof ListGrantsRequest.Type;
+
+export const ListKeyPoliciesRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    KeyId: KeyIdType,
+    Limit: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+        Schema.isLessThanOrEqualTo(1000).annotate({
+          expected: "a value less than or equal to 1000",
+        }),
+      ),
+    ),
+    Marker: Schema.optionalKey(MarkerType),
+  }),
+);
+
+export type ListKeyPoliciesRequest = typeof ListKeyPoliciesRequest.Type;
+
+export const ListKeysRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    Limit: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+        Schema.isLessThanOrEqualTo(1000).annotate({
+          expected: "a value less than or equal to 1000",
+        }),
+      ),
+    ),
+    Marker: Schema.optionalKey(MarkerType),
+  }),
+);
+
+export type ListKeysRequest = typeof ListKeysRequest.Type;
+
+export const ListResourceTagsRequest = ListKeyPoliciesRequest;
+
+export type ListResourceTagsRequest = typeof ListResourceTagsRequest.Type;
+
+export const ListRetirableGrantsRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    Limit: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+        Schema.isLessThanOrEqualTo(1000).annotate({
+          expected: "a value less than or equal to 1000",
+        }),
+      ),
+    ),
+    Marker: Schema.optionalKey(MarkerType),
+    RetiringPrincipal: Schema.optionalKey(PrincipalIdType),
+    RetiringServicePrincipal: Schema.optionalKey(ServicePrincipalType),
+  }),
+);
+
+export type ListRetirableGrantsRequest = typeof ListRetirableGrantsRequest.Type;
+
+export const GenerateDataKeyWithoutPlaintextRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      KeyId: KeyIdType,
+      EncryptionContext: Schema.optionalKey(EncryptionContextType),
+      KeySpec: Schema.optionalKey(DataKeySpec),
+      NumberOfBytes: Schema.optionalKey(
+        Schema.Number.annotate({ format: "int32" }).check(
+          Schema.isInt().annotate({ expected: "an integer" }),
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+          Schema.isLessThanOrEqualTo(1024).annotate({
+            expected: "a value less than or equal to 1024",
+          }),
+        ),
+      ),
+      GrantTokens: Schema.optionalKey(
+        Schema.Array(GrantTokenType).check(
+          Schema.isMinLength(0).annotate({
+            expected: "a value with a length of at least 0",
+          }),
+          Schema.isMaxLength(10).annotate({
+            expected: "a value with a length of at most 10",
+          }),
+        ),
+      ),
+      DryRun: Schema.optionalKey(Schema.Boolean),
+    }),
+  );
+
+export type GenerateDataKeyWithoutPlaintextRequest =
+  typeof GenerateDataKeyWithoutPlaintextRequest.Type;
+
+export const GenerateDataKeyPairResponse = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      PrivateKeyCiphertextBlob: Schema.optionalKey(CiphertextType),
+      PrivateKeyPlaintext: Schema.optionalKey(PlaintextType),
+      PublicKey: Schema.optionalKey(PublicKeyType),
+      KeyId: Schema.optionalKey(KeyIdType),
+      KeyPairSpec: Schema.optionalKey(DataKeyPairSpec),
+      CiphertextForRecipient: Schema.optionalKey(CiphertextType),
+      KeyMaterialId: Schema.optionalKey(BackingKeyIdType),
+    }),
+);
+
+export type GenerateDataKeyPairResponse =
+  typeof GenerateDataKeyPairResponse.Type;
+
+export const GenerateDataKeyPairWithoutPlaintextRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      EncryptionContext: Schema.optionalKey(EncryptionContextType),
+      KeyId: KeyIdType,
+      KeyPairSpec: DataKeyPairSpec,
+      GrantTokens: Schema.optionalKey(
+        Schema.Array(GrantTokenType).check(
+          Schema.isMinLength(0).annotate({
+            expected: "a value with a length of at least 0",
+          }),
+          Schema.isMaxLength(10).annotate({
+            expected: "a value with a length of at most 10",
+          }),
+        ),
+      ),
+      DryRun: Schema.optionalKey(Schema.Boolean),
+    }),
+  );
+
+export type GenerateDataKeyPairWithoutPlaintextRequest =
+  typeof GenerateDataKeyPairWithoutPlaintextRequest.Type;
+
+export const GenerateDataKeyPairWithoutPlaintextResponse =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      PrivateKeyCiphertextBlob: Schema.optionalKey(CiphertextType),
+      PublicKey: Schema.optionalKey(PublicKeyType),
+      KeyId: Schema.optionalKey(KeyIdType),
+      KeyPairSpec: Schema.optionalKey(DataKeyPairSpec),
+      KeyMaterialId: Schema.optionalKey(BackingKeyIdType),
+    }),
+  );
+
+export type GenerateDataKeyPairWithoutPlaintextResponse =
+  typeof GenerateDataKeyPairWithoutPlaintextResponse.Type;
+
+export const GenerateMacRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    Message: PlaintextType,
+    KeyId: KeyIdType,
+    MacAlgorithm: MacAlgorithmSpec,
+    GrantTokens: Schema.optionalKey(
+      Schema.Array(GrantTokenType).check(
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
+        }),
+        Schema.isMaxLength(10).annotate({
+          expected: "a value with a length of at most 10",
+        }),
+      ),
+    ),
+    DryRun: Schema.optionalKey(Schema.Boolean),
+  }),
+);
+
+export type GenerateMacRequest = typeof GenerateMacRequest.Type;
+
+export const GenerateMacResponse = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    Mac: Schema.optionalKey(CiphertextType),
+    MacAlgorithm: Schema.optionalKey(MacAlgorithmSpec),
+    KeyId: Schema.optionalKey(KeyIdType),
+  }),
+);
+
+export type GenerateMacResponse = typeof GenerateMacResponse.Type;
+
+export const VerifyMacRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    Message: PlaintextType,
+    KeyId: KeyIdType,
+    MacAlgorithm: MacAlgorithmSpec,
+    Mac: CiphertextType,
+    GrantTokens: Schema.optionalKey(
+      Schema.Array(GrantTokenType).check(
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
+        }),
+        Schema.isMaxLength(10).annotate({
+          expected: "a value with a length of at most 10",
+        }),
+      ),
+    ),
+    DryRun: Schema.optionalKey(Schema.Boolean),
+  }),
+);
+
+export type VerifyMacRequest = typeof VerifyMacRequest.Type;
+
+export const VerifyMacResponse = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    KeyId: Schema.optionalKey(KeyIdType),
+    MacValid: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
+    MacAlgorithm: Schema.optionalKey(MacAlgorithmSpec),
+  }),
+);
+
+export type VerifyMacResponse = typeof VerifyMacResponse.Type;
+
+export const GetKeyPolicyRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    KeyId: KeyIdType,
+    PolicyName: Schema.optionalKey(PolicyNameType),
+  }),
+);
+
+export type GetKeyPolicyRequest = typeof GetKeyPolicyRequest.Type;
+
+export const GetKeyPolicyResponse = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    Policy: Schema.optionalKey(PolicyType),
+    PolicyName: Schema.optionalKey(PolicyNameType),
+  }),
+);
+
+export type GetKeyPolicyResponse = typeof GetKeyPolicyResponse.Type;
+
+export const ListKeyPoliciesResponse = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    PolicyNames: Schema.optionalKey(Schema.Array(PolicyNameType)),
+    NextMarker: Schema.optionalKey(MarkerType),
+    Truncated: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
+  }),
+);
+
+export type ListKeyPoliciesResponse = typeof ListKeyPoliciesResponse.Type;
+
+export const PutKeyPolicyRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    KeyId: KeyIdType,
+    PolicyName: Schema.optionalKey(PolicyNameType),
+    Policy: PolicyType,
+    BypassPolicyLockoutSafetyCheck: Schema.optionalKey(
+      Schema.Boolean.annotate({ default: false }),
+    ),
+  }),
+);
+
+export type PutKeyPolicyRequest = typeof PutKeyPolicyRequest.Type;
+
+export const GetParametersForImportRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      KeyId: KeyIdType,
+      WrappingAlgorithm: AlgorithmSpec,
+      WrappingKeySpec: WrappingKeySpec,
+    }),
+);
+
+export type GetParametersForImportRequest =
+  typeof GetParametersForImportRequest.Type;
+
+export const GetPublicKeyResponse = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    KeyId: Schema.optionalKey(KeyIdType),
+    PublicKey: Schema.optionalKey(PublicKeyType),
+    CustomerMasterKeySpec: Schema.optionalKey(CustomerMasterKeySpec),
+    KeySpec: Schema.optionalKey(KeySpec),
+    KeyUsage: Schema.optionalKey(KeyUsageType),
+    EncryptionAlgorithms: Schema.optionalKey(
+      Schema.Array(EncryptionAlgorithmSpec),
+    ),
+    SigningAlgorithms: Schema.optionalKey(Schema.Array(SigningAlgorithmSpec)),
+    KeyAgreementAlgorithms: Schema.optionalKey(
+      Schema.Array(KeyAgreementAlgorithmSpec),
+    ),
+    EncapsulationAlgorithms: Schema.optionalKey(
+      Schema.Array(EncapsulationAlgorithmSpec),
+    ),
+  }),
+);
+
+export type GetPublicKeyResponse = typeof GetPublicKeyResponse.Type;
+
+export const SignResponse = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    KeyId: Schema.optionalKey(KeyIdType),
+    Signature: Schema.optionalKey(CiphertextType),
+    SigningAlgorithm: Schema.optionalKey(SigningAlgorithmSpec),
+  }),
+);
+
+export type SignResponse = typeof SignResponse.Type;
+
+export const VerifyResponse = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    KeyId: Schema.optionalKey(KeyIdType),
+    SignatureValid: Schema.optionalKey(
+      Schema.Boolean.annotate({ default: false }),
+    ),
+    SigningAlgorithm: Schema.optionalKey(SigningAlgorithmSpec),
+  }),
+);
+
+export type VerifyResponse = typeof VerifyResponse.Type;
+
+export const ImportKeyMaterialRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    KeyId: KeyIdType,
+    ImportToken: CiphertextType,
+    EncryptedKeyMaterial: CiphertextType,
+    ValidTo: Schema.optionalKey(
+      Schema.Number.annotate({ format: "double" }).check(
+        Schema.isFinite().annotate({ expected: "a finite number" }),
+      ),
+    ),
+    ExpirationModel: Schema.optionalKey(ExpirationModelType),
+    ImportType: Schema.optionalKey(ImportType),
+    KeyMaterialDescription: Schema.optionalKey(KeyMaterialDescriptionType),
+    KeyMaterialId: Schema.optionalKey(BackingKeyIdType),
+  }),
+);
+
+export type ImportKeyMaterialRequest = typeof ImportKeyMaterialRequest.Type;
+
+export const ListKeyRotationsRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    KeyId: KeyIdType,
+    IncludeKeyMaterial: Schema.optionalKey(IncludeKeyMaterial),
+    Limit: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+        Schema.isLessThanOrEqualTo(1000).annotate({
+          expected: "a value less than or equal to 1000",
+        }),
+      ),
+    ),
+    Marker: Schema.optionalKey(MarkerType),
+  }),
+);
+
+export type ListKeyRotationsRequest = typeof ListKeyRotationsRequest.Type;
+
+export const UpdatePrimaryRegionRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    KeyId: KeyIdType,
+    PrimaryRegion: RegionType,
+  }),
+);
+
+export type UpdatePrimaryRegionRequest = typeof UpdatePrimaryRegionRequest.Type;
+
+export const ScheduleKeyDeletionResponse = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      KeyId: Schema.optionalKey(KeyIdType),
+      DeletionDate: Schema.optionalKey(
+        Schema.Number.annotate({ format: "double" }).check(
+          Schema.isFinite().annotate({ expected: "a finite number" }),
+        ),
+      ),
+      KeyState: Schema.optionalKey(KeyState),
+      PendingWindowInDays: Schema.optionalKey(
+        Schema.Number.annotate({ format: "int32" }).check(
+          Schema.isInt().annotate({ expected: "an integer" }),
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+          Schema.isLessThanOrEqualTo(365).annotate({
+            expected: "a value less than or equal to 365",
+          }),
+        ),
+      ),
+    }),
+);
+
+export type ScheduleKeyDeletionResponse =
+  typeof ScheduleKeyDeletionResponse.Type;
+
+export const SignRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    KeyId: KeyIdType,
+    Message: PlaintextType,
+    MessageType: Schema.optionalKey(MessageType),
+    GrantTokens: Schema.optionalKey(
+      Schema.Array(GrantTokenType).check(
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
+        }),
+        Schema.isMaxLength(10).annotate({
+          expected: "a value with a length of at most 10",
+        }),
+      ),
+    ),
+    SigningAlgorithm: SigningAlgorithmSpec,
+    DryRun: Schema.optionalKey(Schema.Boolean),
+  }),
+);
+
+export type SignRequest = typeof SignRequest.Type;
+
+export const VerifyRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    KeyId: KeyIdType,
+    Message: PlaintextType,
+    MessageType: Schema.optionalKey(MessageType),
+    Signature: CiphertextType,
+    SigningAlgorithm: SigningAlgorithmSpec,
+    GrantTokens: Schema.optionalKey(
+      Schema.Array(GrantTokenType).check(
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
+        }),
+        Schema.isMaxLength(10).annotate({
+          expected: "a value with a length of at most 10",
+        }),
+      ),
+    ),
+    DryRun: Schema.optionalKey(Schema.Boolean),
+  }),
+);
+
+export type VerifyRequest = typeof VerifyRequest.Type;
+
+export const UntagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    KeyId: KeyIdType,
+    TagKeys: Schema.Array(TagKeyType),
+  }),
+);
+
+export type UntagResourceRequest = typeof UntagResourceRequest.Type;
+
+export const XksProxyConfigurationType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    Connectivity: Schema.optionalKey(XksProxyConnectivityType),
+    AccessKeyId: Schema.optionalKey(XksProxyAuthenticationAccessKeyIdType),
+    UriEndpoint: Schema.optionalKey(XksProxyUriEndpointType),
+    UriPath: Schema.optionalKey(XksProxyUriPathType),
+    VpcEndpointServiceName: Schema.optionalKey(
+      XksProxyVpcEndpointServiceNameType,
+    ),
+    VpcEndpointServiceOwner: Schema.optionalKey(AccountIdType),
+  }).annotate({ identifier: "XksProxyConfigurationType" }),
+);
+
+export type XksProxyConfigurationType = typeof XksProxyConfigurationType.Type;
+
+export const XksProxyAuthenticationCredentialType =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      AccessKeyId: XksProxyAuthenticationAccessKeyIdType,
+      RawSecretAccessKey: XksProxyAuthenticationRawSecretAccessKeyType,
+    }).annotate({ identifier: "XksProxyAuthenticationCredentialType" }),
+  );
+
+export type XksProxyAuthenticationCredentialType =
+  typeof XksProxyAuthenticationCredentialType.Type;
+
+export const GrantConstraints = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    EncryptionContextSubset: Schema.optionalKey(EncryptionContextType),
+    EncryptionContextEquals: Schema.optionalKey(EncryptionContextType),
+    SourceArn: Schema.optionalKey(GrantConstraintSourceArnType),
+  }).annotate({ identifier: "GrantConstraints" }),
+);
+
+export type GrantConstraints = typeof GrantConstraints.Type;
+
+export const Tag = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    TagKey: TagKeyType,
+    TagValue: TagValueType,
+  }).annotate({ identifier: "Tag" }),
+);
+
+export type Tag = typeof Tag.Type;
+
+export const AliasListEntry = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    AliasName: Schema.optionalKey(AliasNameType),
+    AliasArn: Schema.optionalKey(ArnType),
+    TargetKeyId: Schema.optionalKey(KeyIdType),
+    CreationDate: Schema.optionalKey(
+      Schema.Number.annotate({ format: "double" }).check(
+        Schema.isFinite().annotate({ expected: "a finite number" }),
+      ),
+    ),
+    LastUpdatedDate: Schema.optionalKey(
+      Schema.Number.annotate({ format: "double" }).check(
+        Schema.isFinite().annotate({ expected: "a finite number" }),
+      ),
+    ),
+  }).annotate({ identifier: "AliasListEntry" }),
+);
+
+export type AliasListEntry = typeof AliasListEntry.Type;
+
+export const KeyListEntry = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    KeyId: Schema.optionalKey(KeyIdType),
+    KeyArn: Schema.optionalKey(ArnType),
+  }).annotate({ identifier: "KeyListEntry" }),
+);
+
+export type KeyListEntry = typeof KeyListEntry.Type;
+
+export const MultiRegionKey = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    Arn: Schema.optionalKey(ArnType),
+    Region: Schema.optionalKey(RegionType),
+  }).annotate({ identifier: "MultiRegionKey" }),
+);
+
+export type MultiRegionKey = typeof MultiRegionKey.Type;
+
+export const RecipientInfo = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    KeyEncryptionAlgorithm: Schema.optionalKey(KeyEncryptionMechanism),
+    AttestationDocument: Schema.optionalKey(AttestationDocumentType),
+  }).annotate({ identifier: "RecipientInfo" }),
+);
+
+export type RecipientInfo = typeof RecipientInfo.Type;
+
+export const KeyLastUsageData = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    Operation: Schema.optionalKey(KeyLastUsageTrackingOperation),
+    Timestamp: Schema.optionalKey(
+      Schema.Number.annotate({ format: "double" }).check(
+        Schema.isFinite().annotate({ expected: "a finite number" }),
+      ),
+    ),
+    CloudTrailEventId: Schema.optionalKey(Schema.String),
+    KmsRequestId: Schema.optionalKey(Schema.String),
+  }).annotate({ identifier: "KeyLastUsageData" }),
+);
+
+export type KeyLastUsageData = typeof KeyLastUsageData.Type;
+
+export const RotationsListEntry = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    KeyId: Schema.optionalKey(KeyIdType),
+    KeyMaterialId: Schema.optionalKey(BackingKeyIdType),
+    KeyMaterialDescription: Schema.optionalKey(KeyMaterialDescriptionType),
+    ImportState: Schema.optionalKey(ImportState),
+    KeyMaterialState: Schema.optionalKey(KeyMaterialState),
+    ExpirationModel: Schema.optionalKey(ExpirationModelType),
+    ValidTo: Schema.optionalKey(
+      Schema.Number.annotate({ format: "double" }).check(
+        Schema.isFinite().annotate({ expected: "a finite number" }),
+      ),
+    ),
+    RotationDate: Schema.optionalKey(
+      Schema.Number.annotate({ format: "double" }).check(
+        Schema.isFinite().annotate({ expected: "a finite number" }),
+      ),
+    ),
+    RotationType: Schema.optionalKey(RotationType),
+  }).annotate({ identifier: "RotationsListEntry" }),
+);
+
+export type RotationsListEntry = typeof RotationsListEntry.Type;
+
+export const CustomKeyStoresListEntry = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    CustomKeyStoreId: Schema.optionalKey(CustomKeyStoreIdType),
+    CustomKeyStoreName: Schema.optionalKey(CustomKeyStoreNameType),
+    CloudHsmClusterId: Schema.optionalKey(CloudHsmClusterIdType),
+    TrustAnchorCertificate: Schema.optionalKey(TrustAnchorCertificateType),
+    ConnectionState: Schema.optionalKey(ConnectionStateType),
+    ConnectionErrorCode: Schema.optionalKey(ConnectionErrorCodeType),
+    CreationDate: Schema.optionalKey(
+      Schema.Number.annotate({ format: "double" }).check(
+        Schema.isFinite().annotate({ expected: "a finite number" }),
+      ),
+    ),
+    CustomKeyStoreType: Schema.optionalKey(CustomKeyStoreType),
+    XksProxyConfiguration: Schema.optionalKey(XksProxyConfigurationType),
+  }).annotate({ identifier: "CustomKeyStoresListEntry" }),
+);
+
+export type CustomKeyStoresListEntry = typeof CustomKeyStoresListEntry.Type;
+
+export const CreateCustomKeyStoreRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      CustomKeyStoreName: CustomKeyStoreNameType,
+      CloudHsmClusterId: Schema.optionalKey(CloudHsmClusterIdType),
+      TrustAnchorCertificate: Schema.optionalKey(TrustAnchorCertificateType),
+      KeyStorePassword: Schema.optionalKey(KeyStorePasswordType),
+      CustomKeyStoreType: Schema.optionalKey(CustomKeyStoreType),
+      XksProxyUriEndpoint: Schema.optionalKey(XksProxyUriEndpointType),
+      XksProxyUriPath: Schema.optionalKey(XksProxyUriPathType),
+      XksProxyVpcEndpointServiceName: Schema.optionalKey(
+        XksProxyVpcEndpointServiceNameType,
+      ),
+      XksProxyVpcEndpointServiceOwner: Schema.optionalKey(AccountIdType),
+      XksProxyAuthenticationCredential: Schema.optionalKey(
+        XksProxyAuthenticationCredentialType,
+      ),
+      XksProxyConnectivity: Schema.optionalKey(XksProxyConnectivityType),
+    }),
+);
+
+export type CreateCustomKeyStoreRequest =
+  typeof CreateCustomKeyStoreRequest.Type;
+
+export const UpdateCustomKeyStoreRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      CustomKeyStoreId: CustomKeyStoreIdType,
+      NewCustomKeyStoreName: Schema.optionalKey(CustomKeyStoreNameType),
+      KeyStorePassword: Schema.optionalKey(KeyStorePasswordType),
+      CloudHsmClusterId: Schema.optionalKey(CloudHsmClusterIdType),
+      XksProxyUriEndpoint: Schema.optionalKey(XksProxyUriEndpointType),
+      XksProxyUriPath: Schema.optionalKey(XksProxyUriPathType),
+      XksProxyVpcEndpointServiceName: Schema.optionalKey(
+        XksProxyVpcEndpointServiceNameType,
+      ),
+      XksProxyVpcEndpointServiceOwner: Schema.optionalKey(AccountIdType),
+      XksProxyAuthenticationCredential: Schema.optionalKey(
+        XksProxyAuthenticationCredentialType,
+      ),
+      XksProxyConnectivity: Schema.optionalKey(XksProxyConnectivityType),
+    }),
+);
+
+export type UpdateCustomKeyStoreRequest =
+  typeof UpdateCustomKeyStoreRequest.Type;
+
+export const CreateGrantRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    KeyId: KeyIdType,
+    GranteePrincipal: Schema.optionalKey(PrincipalIdType),
+    RetiringPrincipal: Schema.optionalKey(PrincipalIdType),
+    Operations: Schema.Array(GrantOperation),
+    Constraints: Schema.optionalKey(GrantConstraints),
+    GrantTokens: Schema.optionalKey(
+      Schema.Array(GrantTokenType).check(
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
+        }),
+        Schema.isMaxLength(10).annotate({
+          expected: "a value with a length of at most 10",
+        }),
+      ),
+    ),
+    Name: Schema.optionalKey(GrantNameType),
+    DryRun: Schema.optionalKey(Schema.Boolean),
+    GranteeServicePrincipal: Schema.optionalKey(ServicePrincipalType),
+    RetiringServicePrincipal: Schema.optionalKey(ServicePrincipalType),
+  }),
+);
+
+export type CreateGrantRequest = typeof CreateGrantRequest.Type;
+
+export const GrantListEntry = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    KeyId: Schema.optionalKey(KeyIdType),
+    GrantId: Schema.optionalKey(GrantIdType),
+    Name: Schema.optionalKey(GrantNameType),
+    CreationDate: Schema.optionalKey(
+      Schema.Number.annotate({ format: "double" }).check(
+        Schema.isFinite().annotate({ expected: "a finite number" }),
+      ),
+    ),
+    GranteePrincipal: Schema.optionalKey(PrincipalIdType),
+    RetiringPrincipal: Schema.optionalKey(PrincipalIdType),
+    IssuingAccount: Schema.optionalKey(PrincipalIdType),
+    Operations: Schema.optionalKey(Schema.Array(GrantOperation)),
+    Constraints: Schema.optionalKey(GrantConstraints),
+    GranteeServicePrincipal: Schema.optionalKey(ServicePrincipalType),
+    RetiringServicePrincipal: Schema.optionalKey(ServicePrincipalType),
+  }).annotate({ identifier: "GrantListEntry" }),
+);
+
+export type GrantListEntry = typeof GrantListEntry.Type;
+
+export const CreateKeyRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    Policy: Schema.optionalKey(PolicyType),
+    Description: Schema.optionalKey(DescriptionType),
+    KeyUsage: Schema.optionalKey(KeyUsageType),
+    CustomerMasterKeySpec: Schema.optionalKey(CustomerMasterKeySpec),
+    KeySpec: Schema.optionalKey(KeySpec),
+    Origin: Schema.optionalKey(OriginType),
+    CustomKeyStoreId: Schema.optionalKey(CustomKeyStoreIdType),
+    BypassPolicyLockoutSafetyCheck: Schema.optionalKey(
+      Schema.Boolean.annotate({ default: false }),
+    ),
+    Tags: Schema.optionalKey(Schema.Array(Tag)),
+    MultiRegion: Schema.optionalKey(Schema.Boolean),
+    XksKeyId: Schema.optionalKey(XksKeyIdType),
+  }),
+);
+
+export type CreateKeyRequest = typeof CreateKeyRequest.Type;
+
+export const ListResourceTagsResponse = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    Tags: Schema.optionalKey(Schema.Array(Tag)),
+    NextMarker: Schema.optionalKey(MarkerType),
+    Truncated: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
+  }),
+);
+
+export type ListResourceTagsResponse = typeof ListResourceTagsResponse.Type;
+
+export const ReplicateKeyRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    KeyId: KeyIdType,
+    ReplicaRegion: RegionType,
+    Policy: Schema.optionalKey(PolicyType),
+    BypassPolicyLockoutSafetyCheck: Schema.optionalKey(
+      Schema.Boolean.annotate({ default: false }),
+    ),
+    Description: Schema.optionalKey(DescriptionType),
+    Tags: Schema.optionalKey(Schema.Array(Tag)),
+  }),
+);
+
+export type ReplicateKeyRequest = typeof ReplicateKeyRequest.Type;
+
+export const TagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    KeyId: KeyIdType,
+    Tags: Schema.Array(Tag),
+  }),
+);
+
+export type TagResourceRequest = typeof TagResourceRequest.Type;
+
+export const ListAliasesResponse = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    Aliases: Schema.optionalKey(Schema.Array(AliasListEntry)),
+    NextMarker: Schema.optionalKey(MarkerType),
+    Truncated: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
+  }),
+);
+
+export type ListAliasesResponse = typeof ListAliasesResponse.Type;
+
+export const ListKeysResponse = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    Keys: Schema.optionalKey(Schema.Array(KeyListEntry)),
+    NextMarker: Schema.optionalKey(MarkerType),
+    Truncated: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
+  }),
+);
+
+export type ListKeysResponse = typeof ListKeysResponse.Type;
+
+export const MultiRegionConfiguration = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    MultiRegionKeyType: Schema.optionalKey(MultiRegionKeyType),
+    PrimaryKey: Schema.optionalKey(MultiRegionKey),
+    ReplicaKeys: Schema.optionalKey(Schema.Array(MultiRegionKey)),
+  }).annotate({ identifier: "MultiRegionConfiguration" }),
+);
+
+export type MultiRegionConfiguration = typeof MultiRegionConfiguration.Type;
+
+export const DecryptRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    CiphertextBlob: Schema.optionalKey(CiphertextType),
+    EncryptionContext: Schema.optionalKey(EncryptionContextType),
+    GrantTokens: Schema.optionalKey(
+      Schema.Array(GrantTokenType).check(
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
+        }),
+        Schema.isMaxLength(10).annotate({
+          expected: "a value with a length of at most 10",
+        }),
+      ),
+    ),
+    KeyId: Schema.optionalKey(KeyIdType),
+    EncryptionAlgorithm: Schema.optionalKey(EncryptionAlgorithmSpec),
+    Recipient: Schema.optionalKey(RecipientInfo),
+    DryRun: Schema.optionalKey(Schema.Boolean),
+    DryRunModifiers: Schema.optionalKey(Schema.Array(DryRunModifierType)),
+  }),
+);
+
+export type DecryptRequest = typeof DecryptRequest.Type;
+
+export const DeriveSharedSecretRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    KeyId: KeyIdType,
+    KeyAgreementAlgorithm: KeyAgreementAlgorithmSpec,
+    PublicKey: PublicKeyType,
+    GrantTokens: Schema.optionalKey(
+      Schema.Array(GrantTokenType).check(
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
+        }),
+        Schema.isMaxLength(10).annotate({
+          expected: "a value with a length of at most 10",
+        }),
+      ),
+    ),
+    DryRun: Schema.optionalKey(Schema.Boolean),
+    Recipient: Schema.optionalKey(RecipientInfo),
+  }),
+);
+
+export type DeriveSharedSecretRequest = typeof DeriveSharedSecretRequest.Type;
+
+export const GenerateDataKeyRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    KeyId: KeyIdType,
+    EncryptionContext: Schema.optionalKey(EncryptionContextType),
+    NumberOfBytes: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+        Schema.isLessThanOrEqualTo(1024).annotate({
+          expected: "a value less than or equal to 1024",
+        }),
+      ),
+    ),
+    KeySpec: Schema.optionalKey(DataKeySpec),
+    GrantTokens: Schema.optionalKey(
+      Schema.Array(GrantTokenType).check(
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
+        }),
+        Schema.isMaxLength(10).annotate({
+          expected: "a value with a length of at most 10",
+        }),
+      ),
+    ),
+    Recipient: Schema.optionalKey(RecipientInfo),
+    DryRun: Schema.optionalKey(Schema.Boolean),
+  }),
+);
+
+export type GenerateDataKeyRequest = typeof GenerateDataKeyRequest.Type;
+
+export const GenerateDataKeyPairRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    EncryptionContext: Schema.optionalKey(EncryptionContextType),
+    KeyId: KeyIdType,
+    KeyPairSpec: DataKeyPairSpec,
+    GrantTokens: Schema.optionalKey(
+      Schema.Array(GrantTokenType).check(
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
+        }),
+        Schema.isMaxLength(10).annotate({
+          expected: "a value with a length of at most 10",
+        }),
+      ),
+    ),
+    Recipient: Schema.optionalKey(RecipientInfo),
+    DryRun: Schema.optionalKey(Schema.Boolean),
+  }),
+);
+
+export type GenerateDataKeyPairRequest = typeof GenerateDataKeyPairRequest.Type;
+
+export const GenerateRandomRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    NumberOfBytes: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+        Schema.isLessThanOrEqualTo(1024).annotate({
+          expected: "a value less than or equal to 1024",
+        }),
+      ),
+    ),
+    CustomKeyStoreId: Schema.optionalKey(CustomKeyStoreIdType),
+    Recipient: Schema.optionalKey(RecipientInfo),
+  }),
+);
+
+export type GenerateRandomRequest = typeof GenerateRandomRequest.Type;
+
+export const GetKeyLastUsageResponse = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    KeyId: Schema.optionalKey(KeyIdType),
+    KeyLastUsage: Schema.optionalKey(KeyLastUsageData),
+    TrackingStartDate: Schema.optionalKey(
+      Schema.Number.annotate({ format: "double" }).check(
+        Schema.isFinite().annotate({ expected: "a finite number" }),
+      ),
+    ),
+    KeyCreationDate: Schema.optionalKey(
+      Schema.Number.annotate({ format: "double" }).check(
+        Schema.isFinite().annotate({ expected: "a finite number" }),
+      ),
+    ),
+  }),
+);
+
+export type GetKeyLastUsageResponse = typeof GetKeyLastUsageResponse.Type;
+
+export const ListKeyRotationsResponse = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    Rotations: Schema.optionalKey(Schema.Array(RotationsListEntry)),
+    NextMarker: Schema.optionalKey(MarkerType),
+    Truncated: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
+  }),
+);
+
+export type ListKeyRotationsResponse = typeof ListKeyRotationsResponse.Type;
+
+export const DescribeCustomKeyStoresResponse = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      CustomKeyStores: Schema.optionalKey(
+        Schema.Array(CustomKeyStoresListEntry),
+      ),
+      NextMarker: Schema.optionalKey(MarkerType),
+      Truncated: Schema.optionalKey(
+        Schema.Boolean.annotate({ default: false }),
+      ),
+    }),
+);
+
+export type DescribeCustomKeyStoresResponse =
+  typeof DescribeCustomKeyStoresResponse.Type;
+
+export const ListGrantsResponse = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    Grants: Schema.optionalKey(Schema.Array(GrantListEntry)),
+    NextMarker: Schema.optionalKey(MarkerType),
+    Truncated: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
+  }),
+);
+
+export type ListGrantsResponse = typeof ListGrantsResponse.Type;
+
+export const KeyMetadata = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    AWSAccountId: Schema.optionalKey(Schema.String),
+    KeyId: KeyIdType,
+    Arn: Schema.optionalKey(ArnType),
+    CreationDate: Schema.optionalKey(
+      Schema.Number.annotate({ format: "double" }).check(
+        Schema.isFinite().annotate({ expected: "a finite number" }),
+      ),
+    ),
+    Enabled: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
+    Description: Schema.optionalKey(DescriptionType),
+    KeyUsage: Schema.optionalKey(KeyUsageType),
+    KeyState: Schema.optionalKey(KeyState),
+    DeletionDate: Schema.optionalKey(
+      Schema.Number.annotate({ format: "double" }).check(
+        Schema.isFinite().annotate({ expected: "a finite number" }),
+      ),
+    ),
+    ValidTo: Schema.optionalKey(
+      Schema.Number.annotate({ format: "double" }).check(
+        Schema.isFinite().annotate({ expected: "a finite number" }),
+      ),
+    ),
+    Origin: Schema.optionalKey(OriginType),
+    CustomKeyStoreId: Schema.optionalKey(CustomKeyStoreIdType),
+    CloudHsmClusterId: Schema.optionalKey(CloudHsmClusterIdType),
+    ExpirationModel: Schema.optionalKey(ExpirationModelType),
+    KeyManager: Schema.optionalKey(KeyManagerType),
+    CustomerMasterKeySpec: Schema.optionalKey(CustomerMasterKeySpec),
+    KeySpec: Schema.optionalKey(KeySpec),
+    EncryptionAlgorithms: Schema.optionalKey(
+      Schema.Array(EncryptionAlgorithmSpec),
+    ),
+    SigningAlgorithms: Schema.optionalKey(Schema.Array(SigningAlgorithmSpec)),
+    KeyAgreementAlgorithms: Schema.optionalKey(
+      Schema.Array(KeyAgreementAlgorithmSpec),
+    ),
+    EncapsulationAlgorithms: Schema.optionalKey(
+      Schema.Array(EncapsulationAlgorithmSpec),
+    ),
+    MultiRegion: Schema.optionalKey(Schema.Boolean),
+    MultiRegionConfiguration: Schema.optionalKey(MultiRegionConfiguration),
+    PendingDeletionWindowInDays: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+        Schema.isLessThanOrEqualTo(365).annotate({
+          expected: "a value less than or equal to 365",
+        }),
+      ),
+    ),
+    MacAlgorithms: Schema.optionalKey(Schema.Array(MacAlgorithmSpec)),
+    XksKeyConfiguration: Schema.optionalKey(XksKeyConfigurationType),
+    CurrentKeyMaterialId: Schema.optionalKey(BackingKeyIdType),
+  }).annotate({ identifier: "KeyMetadata" }),
+);
+
+export type KeyMetadata = typeof KeyMetadata.Type;
+
+export const CreateKeyResponse = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    KeyMetadata: Schema.optionalKey(KeyMetadata),
+  }),
+);
+
+export type CreateKeyResponse = typeof CreateKeyResponse.Type;
+
+export const DescribeKeyResponse = CreateKeyResponse;
+
+export type DescribeKeyResponse = typeof DescribeKeyResponse.Type;
+
+export const ReplicateKeyResponse = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    ReplicaKeyMetadata: Schema.optionalKey(KeyMetadata),
+    ReplicaPolicy: Schema.optionalKey(PolicyType),
+    ReplicaTags: Schema.optionalKey(Schema.Array(Tag)),
+  }),
+);
+
+export type ReplicateKeyResponse = typeof ReplicateKeyResponse.Type;

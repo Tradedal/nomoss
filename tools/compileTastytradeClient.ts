@@ -23,6 +23,10 @@ import {
   specificationSourcesLayer,
 } from "./codegen/specificationSources.js";
 import {
+  TypeScriptModulePublisher,
+  typeScriptModulePublisherLayer,
+} from "./codegen/typeScriptModulePublisher.js";
+import {
   access,
   call,
   constant,
@@ -31,10 +35,6 @@ import {
   property,
   yieldAll,
 } from "./codegen/typeScriptNodes.js";
-import {
-  TypeScriptModulePublisher,
-  typeScriptModulePublisherLayer,
-} from "./typeScriptModulePublisher.js";
 
 const sourcesDirectory = "tools/tastytrade/specs";
 const outputDirectory = "src/providers/tastytrade/generated";

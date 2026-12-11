@@ -1,286 +1,175 @@
-// This schema module comes from the selected resource contracts. Do not edit.
-
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's compiled regular expressions.
-import { Effect, Schema } from "effect";
+// biome-ignore-all lint/complexity/useRegexLiterals: Preserve the provider pattern source and flags.
+import { Effect, Function as Fn, Schema } from "effect";
 import { StripeClient } from "../stripeClient.js";
 import type { StripeOperation } from "../stripeClientModel.js";
 import { stripeApiBaseUrl, stripeApiVersion } from "./configuration.js";
 import { Stripebilling_alert } from "./models/billing.js";
 import { Stripeerror } from "./models/common.js";
+import { schemaPattern_4 } from "./schemaPatterns.js";
 
-export type GetBillingAlertsInput = {
-  readonly alert_type?: "usage_threshold";
-  readonly ending_before?: string;
-  readonly expand?: ReadonlyArray<string>;
-  readonly limit?: number;
-  readonly meter?: string;
-  readonly starting_after?: string;
-};
-export type GetBillingAlertsOutput = {
-  readonly data: ReadonlyArray<Stripebilling_alert>;
-  readonly has_more: boolean;
-  readonly object: "list";
-  readonly url: string;
-} & { readonly [x: string]: Schema.Json };
-export type GetBillingAlertsError = Stripeerror;
-export type PostBillingAlertsInput = {
-  readonly alert_type: "usage_threshold";
-  readonly expand?: ReadonlyArray<string>;
-  readonly title: string;
-  readonly usage_threshold?: {
-    readonly filters?: ReadonlyArray<
-      { readonly customer?: string; readonly type: "customer" } & {
-        readonly [x: string]: Schema.Json;
-      }
-    >;
-    readonly gte: number;
-    readonly meter: string;
-    readonly recurrence: "one_time";
-  } & { readonly [x: string]: Schema.Json };
-};
-export type PostBillingAlertsOutput = Stripebilling_alert;
-export type PostBillingAlertsError = Stripeerror;
-export type GetBillingAlertsIdInput = {
-  readonly expand?: ReadonlyArray<string>;
-  readonly id: string;
-};
-export type GetBillingAlertsIdOutput = Stripebilling_alert;
-export type GetBillingAlertsIdError = Stripeerror;
-export type PostBillingAlertsIdActivateInput = {
-  readonly expand?: ReadonlyArray<string>;
-  readonly id: string;
-};
-export type PostBillingAlertsIdActivateOutput = Stripebilling_alert;
-export type PostBillingAlertsIdActivateError = Stripeerror;
-export type PostBillingAlertsIdArchiveInput = {
-  readonly expand?: ReadonlyArray<string>;
-  readonly id: string;
-};
-export type PostBillingAlertsIdArchiveOutput = Stripebilling_alert;
-export type PostBillingAlertsIdArchiveError = Stripeerror;
-export type PostBillingAlertsIdDeactivateInput = {
-  readonly expand?: ReadonlyArray<string>;
-  readonly id: string;
-};
-export type PostBillingAlertsIdDeactivateOutput = Stripebilling_alert;
-export type PostBillingAlertsIdDeactivateError = Stripeerror;
-
-export const GetBillingAlertsInput = Schema.Struct({
-  alert_type: Schema.optionalKey(Schema.Literal("usage_threshold")),
-  ending_before: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  expand: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
-        }),
-      ),
-    ),
-  ),
-  limit: Schema.optionalKey(Schema.Int),
-  meter: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  starting_after: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-});
-export const GetBillingAlertsOutput = Schema.StructWithRest(
+const initializeSchema = /* @__PURE__ */ Fn.apply(undefined);
+export const GetBillingAlertsInput = /* @__PURE__ */ initializeSchema(() =>
   Schema.Struct({
-    data: Schema.Array(Stripebilling_alert),
-    has_more: Schema.Boolean.annotate({
-      description:
-        "True if this list has another page of items after this one that can be fetched.",
-    }),
-    object: Schema.Literal("list").annotate({
-      description:
-        "String representing the object's type. Objects of the same type share the same value. Always has the value `list`.",
-    }),
-    url: Schema.String.annotate({
-      description: "The URL where this list can be accessed.",
-    })
-      .check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^\\/v1\\/billing\\/alerts", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^\\/v1\\/billing\\/alerts",
-        }),
-      ),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
+    alert_type: Schema.optionalKey(Schema.Literal("usage_threshold")),
+    ending_before: Schema.optionalKey(
+      Schema.String.check(Schema.isMaxCodePoints(5000)),
     ),
-  ],
-).annotate({ title: "ThresholdsResourceAlertList", description: "" });
-export const GetBillingAlertsError = Stripeerror;
-export const PostBillingAlertsInput = Schema.Struct({
-  alert_type: Schema.Literal("usage_threshold").annotate({
-    description: "The type of alert to create.",
+    expand: Schema.optionalKey(
+      Schema.Array(Schema.String.check(Schema.isMaxCodePoints(5000))),
+    ),
+    limit: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+    meter: Schema.optionalKey(
+      Schema.String.check(Schema.isMaxCodePoints(5000)),
+    ),
+    starting_after: Schema.optionalKey(
+      Schema.String.check(Schema.isMaxCodePoints(5000)),
+    ),
   }),
-  expand: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
-        }),
-      ),
-    ).annotate({
-      description: "Specifies which fields in the response should be expanded.",
+);
+export type GetBillingAlertsInput = typeof GetBillingAlertsInput.Type;
+export const PostBillingAlertsInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    alert_type: Schema.Literal("usage_threshold").annotate({
+      description: "The type of alert to create.",
     }),
-  ),
-  title: Schema.String.annotate({
-    description: "The title of the alert.",
-  }).check(
-    Schema.isMaxCodePoints(256).annotate({
-      expected: "a string with at most 256 code points",
-    }),
-  ),
-  usage_threshold: Schema.optionalKey(
-    Schema.StructWithRest(
-      Schema.Struct({
-        filters: Schema.optionalKey(
-          Schema.Array(
-            Schema.StructWithRest(
-              Schema.Struct({
-                customer: Schema.optionalKey(
-                  Schema.String.check(
-                    Schema.isMaxCodePoints(5000).annotate({
-                      expected: "a string with at most 5000 code points",
-                    }),
-                  ),
-                ),
-                type: Schema.Literal("customer"),
-              }),
-              [
-                Schema.Record(
-                  Schema.String,
-                  Schema.Json.annotate({ expected: "JSON value" }),
-                ),
-              ],
-            ).annotate({ title: "usage_alert_filter" }),
-          ),
-        ),
-        gte: Schema.Int,
-        meter: Schema.String.check(
-          Schema.isMaxCodePoints(5000).annotate({
-            expected: "a string with at most 5000 code points",
-          }),
-        ),
-        recurrence: Schema.Literal("one_time"),
+    expand: Schema.optionalKey(
+      Schema.Array(Schema.String.check(Schema.isMaxCodePoints(5000))).annotate({
+        description:
+          "Specifies which fields in the response should be expanded.",
       }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      title: "usage_threshold_config",
-      description: "The configuration of the usage threshold.",
-    }),
-  ),
-});
-export const PostBillingAlertsOutput = Stripebilling_alert;
-export const PostBillingAlertsError = Stripeerror;
-export const GetBillingAlertsIdInput = Schema.Struct({
-  expand: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
-        }),
-      ),
     ),
-  ),
-  id: Schema.String.check(
-    Schema.isMaxCodePoints(5000).annotate({
-      expected: "a string with at most 5000 code points",
-    }),
-  ),
-});
-export const GetBillingAlertsIdOutput = Stripebilling_alert;
-export const GetBillingAlertsIdError = Stripeerror;
-export const PostBillingAlertsIdActivateInput = Schema.Struct({
-  expand: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
+    title: Schema.String.annotate({
+      description: "The title of the alert.",
+    }).check(Schema.isMaxCodePoints(256)),
+    usage_threshold: Schema.optionalKey(
+      Schema.StructWithRest(
+        Schema.Struct({
+          filters: Schema.optionalKey(
+            Schema.Array(
+              Schema.StructWithRest(
+                Schema.Struct({
+                  customer: Schema.optionalKey(
+                    Schema.String.check(Schema.isMaxCodePoints(5000)),
+                  ),
+                  type: Schema.Literal("customer"),
+                }),
+                [
+                  Schema.Record(
+                    Schema.String,
+                    Schema.Json.annotate({ expected: "JSON value" }),
+                  ),
+                ],
+              ).annotate({ title: "usage_alert_filter" }),
+            ),
+          ),
+          gte: Schema.Number.check(Schema.isInt()),
+          meter: Schema.String.check(Schema.isMaxCodePoints(5000)),
+          recurrence: Schema.Literal("one_time"),
+        }),
+        [
+          Schema.Record(
+            Schema.String,
+            Schema.Json.annotate({ expected: "JSON value" }),
+          ),
+        ],
+      ).annotate({
+        title: "usage_threshold_config",
+        description: "The configuration of the usage threshold.",
+      }),
+    ),
+  }),
+);
+export type PostBillingAlertsInput = typeof PostBillingAlertsInput.Type;
+export const GetBillingAlertsIdInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    expand: Schema.optionalKey(
+      Schema.Array(Schema.String.check(Schema.isMaxCodePoints(5000))),
+    ),
+    id: Schema.String.check(Schema.isMaxCodePoints(5000)),
+  }),
+);
+export type GetBillingAlertsIdInput = typeof GetBillingAlertsIdInput.Type;
+export const PostBillingAlertsIdActivateInput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      expand: Schema.optionalKey(
+        Schema.Array(
+          Schema.String.check(Schema.isMaxCodePoints(5000)),
+        ).annotate({
+          description:
+            "Specifies which fields in the response should be expanded.",
         }),
       ),
-    ).annotate({
-      description: "Specifies which fields in the response should be expanded.",
+      id: Schema.String.check(Schema.isMaxCodePoints(5000)),
     }),
-  ),
-  id: Schema.String.check(
-    Schema.isMaxCodePoints(5000).annotate({
-      expected: "a string with at most 5000 code points",
+  );
+export type PostBillingAlertsIdActivateInput =
+  typeof PostBillingAlertsIdActivateInput.Type;
+export const PostBillingAlertsIdArchiveInput = PostBillingAlertsIdActivateInput;
+export type PostBillingAlertsIdArchiveInput =
+  typeof PostBillingAlertsIdArchiveInput.Type;
+export const PostBillingAlertsIdDeactivateInput =
+  PostBillingAlertsIdActivateInput;
+export type PostBillingAlertsIdDeactivateInput =
+  typeof PostBillingAlertsIdDeactivateInput.Type;
+export const GetBillingAlertsError = /* @__PURE__ */ initializeSchema(
+  () => Stripeerror,
+);
+export type GetBillingAlertsError = typeof GetBillingAlertsError.Type;
+export const PostBillingAlertsError = GetBillingAlertsError;
+export type PostBillingAlertsError = typeof PostBillingAlertsError.Type;
+export const GetBillingAlertsIdError = GetBillingAlertsError;
+export type GetBillingAlertsIdError = typeof GetBillingAlertsIdError.Type;
+export const PostBillingAlertsIdActivateError = GetBillingAlertsError;
+export type PostBillingAlertsIdActivateError =
+  typeof PostBillingAlertsIdActivateError.Type;
+export const PostBillingAlertsIdArchiveError = GetBillingAlertsError;
+export type PostBillingAlertsIdArchiveError =
+  typeof PostBillingAlertsIdArchiveError.Type;
+export const PostBillingAlertsIdDeactivateError = GetBillingAlertsError;
+export type PostBillingAlertsIdDeactivateError =
+  typeof PostBillingAlertsIdDeactivateError.Type;
+export const GetBillingAlertsOutput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.StructWithRest(
+    Schema.Struct({
+      data: Schema.Array(Stripebilling_alert),
+      has_more: Schema.Boolean.annotate({
+        description:
+          "True if this list has another page of items after this one that can be fetched.",
+      }),
+      object: Schema.Literal("list").annotate({
+        description:
+          "String representing the object's type. Objects of the same type share the same value. Always has the value `list`.",
+      }),
+      url: Schema.String.annotate({
+        description: "The URL where this list can be accessed.",
+      }).check(Schema.isMaxCodePoints(5000), schemaPattern_4),
     }),
-  ),
-});
-export const PostBillingAlertsIdActivateOutput = Stripebilling_alert;
-export const PostBillingAlertsIdActivateError = Stripeerror;
-export const PostBillingAlertsIdArchiveInput = Schema.Struct({
-  expand: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
-        }),
+    [
+      Schema.Record(
+        Schema.String,
+        Schema.Json.annotate({ expected: "JSON value" }),
       ),
-    ).annotate({
-      description: "Specifies which fields in the response should be expanded.",
-    }),
-  ),
-  id: Schema.String.check(
-    Schema.isMaxCodePoints(5000).annotate({
-      expected: "a string with at most 5000 code points",
-    }),
-  ),
-});
-export const PostBillingAlertsIdArchiveOutput = Stripebilling_alert;
-export const PostBillingAlertsIdArchiveError = Stripeerror;
-export const PostBillingAlertsIdDeactivateInput = Schema.Struct({
-  expand: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
-        }),
-      ),
-    ).annotate({
-      description: "Specifies which fields in the response should be expanded.",
-    }),
-  ),
-  id: Schema.String.check(
-    Schema.isMaxCodePoints(5000).annotate({
-      expected: "a string with at most 5000 code points",
-    }),
-  ),
-});
-export const PostBillingAlertsIdDeactivateOutput = Stripebilling_alert;
-export const PostBillingAlertsIdDeactivateError = Stripeerror;
+    ],
+  ).annotate({ title: "ThresholdsResourceAlertList", description: "" }),
+);
+export type GetBillingAlertsOutput = typeof GetBillingAlertsOutput.Type;
+export const PostBillingAlertsOutput = /* @__PURE__ */ initializeSchema(
+  () => Stripebilling_alert,
+);
+export type PostBillingAlertsOutput = typeof PostBillingAlertsOutput.Type;
+export const GetBillingAlertsIdOutput = PostBillingAlertsOutput;
+export type GetBillingAlertsIdOutput = typeof GetBillingAlertsIdOutput.Type;
+export const PostBillingAlertsIdActivateOutput = PostBillingAlertsOutput;
+export type PostBillingAlertsIdActivateOutput =
+  typeof PostBillingAlertsIdActivateOutput.Type;
+export const PostBillingAlertsIdArchiveOutput = PostBillingAlertsOutput;
+export type PostBillingAlertsIdArchiveOutput =
+  typeof PostBillingAlertsIdArchiveOutput.Type;
+export const PostBillingAlertsIdDeactivateOutput = PostBillingAlertsOutput;
+export type PostBillingAlertsIdDeactivateOutput =
+  typeof PostBillingAlertsIdDeactivateOutput.Type;
+
 /**
  * The GetBillingAlertsOperation value selects the schemas
  * that validate requests and decode responses for this API version.
@@ -418,7 +307,7 @@ export const PostBillingAlertsIdDeactivateOperation: StripeOperation & {
  * The makeBillingAlertsClient Effect obtains the application's StripeClient service.
  * Its result exposes functions with the contracts fixed by this specification.
  */
-export const makeBillingAlertsClient = Effect.gen(function* () {
+export const makeBillingAlertsClient = /* @__PURE__ */ Effect.gen(function* () {
   const client = yield* StripeClient;
   /**
    * The GetBillingAlerts function validates its request before it invokes Stripe.

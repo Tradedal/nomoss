@@ -1,5 +1,10 @@
 import { expect, it, layer } from "@effect/vitest";
 import { awsClientLayer } from "@nomoss/aws";
+import { makeAcceptPrimaryEmailUpdate } from "@nomoss/aws/account";
+import {
+  AccessDeniedException,
+  ConflictException,
+} from "@nomoss/aws/account/schemas";
 import { makeACMClient } from "@nomoss/aws/acm";
 import { makeAPIGatewayClient } from "@nomoss/aws/apigateway";
 import { makeAppSyncClient } from "@nomoss/aws/appsync";
@@ -227,6 +232,86 @@ const previewConfiguration = Layer.provide(awsClientConfigLayerFromProvider, [
   ),
   Layer.succeed(AwsRegion, Option.some(AwsRegionName.make("us-west-2"))),
 ]);
+
+it.effect(
+  "An Account email update distinguishes denied access and conflicts and preserves validation details",
+  () =>
+    Effect.forEach(
+      [
+        {
+          code: "AccessDeniedException",
+          status: 403,
+          fields: {},
+        },
+        {
+          code: "ConflictException",
+          status: 409,
+          fields: {},
+        },
+        {
+          code: "ValidationException",
+          status: 400,
+          fields: {
+            fieldList: [{ name: "Otp", message: "The code has expired." }],
+          },
+        },
+      ],
+      ({ code, status, fields }) =>
+        Effect.gen(function* () {
+          const http = HttpClient.make((request) =>
+            Effect.succeed(
+              HttpClientResponse.fromWeb(
+                request,
+                Response.json(
+                  {
+                    message: "The primary email update was rejected.",
+                    errorType: null,
+                    ...fields,
+                  },
+                  {
+                    status,
+                    headers: {
+                      "x-amzn-errortype": `com.amazonaws.account#${code}:client`,
+                    },
+                  },
+                ),
+              ),
+            ),
+          );
+          const acceptUpdate = yield* makeAcceptPrimaryEmailUpdate().pipe(
+            Effect.provide(
+              Layer.provide(awsClientLayer, [
+                previewConfiguration,
+                Layer.succeed(HttpClient.HttpClient, http),
+              ]),
+            ),
+          );
+
+          const failure = yield* acceptUpdate({
+            AccountId: "123456789012",
+            PrimaryEmail: "billing@example.com",
+            Otp: "ABC123",
+          }).pipe(Effect.flip);
+
+          expect(failure).toMatchObject({
+            _tag: "AwsServiceError",
+            operation: "AcceptPrimaryEmailUpdate",
+            modeledName: code,
+          });
+          expect(failure).toHaveProperty("details", {
+            message: "The primary email update was rejected.",
+            ...fields,
+          });
+        }),
+      { discard: true },
+    ).pipe(
+      Effect.tap(() =>
+        Effect.sync(() => {
+          expect(ConflictException).toBe(AccessDeniedException);
+        }),
+      ),
+    ),
+);
 
 const addressFlags = ["AWS_USE_FIPS_ENDPOINT", "AWS_USE_DUALSTACK_ENDPOINT"];
 

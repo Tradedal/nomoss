@@ -1,107 +1,64 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// biome-ignore-all lint/complexity/useRegexLiterals: Registry patterns can contain control characters that Biome rejects in regex literals.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceOutput,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
-interface Tag {
-  readonly Value: string;
-  readonly Key: string;
-}
+const resourcePattern_1 = Schema.isPattern(
+  new globalThis.RegExp("[\\w+=,.@-]+", "u"),
+);
+
+const resourcePattern_2 = Schema.isPattern(
+  new globalThis.RegExp("(\\u002F)|(\\u002F[\\u0021-\\u007F]+\\u002F)", "u"),
+);
+
+const resourcePattern_3 = Schema.isPattern(
+  new globalThis.RegExp("[\\w+=/:,.@-]+", "u"),
+);
 
 const Tag = Schema.Struct({
   Value: Schema.String.annotate({
     description:
       "The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.",
-  })
-    .check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-    .check(
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
-    ),
+  }).check(Schema.isMinLength(1), Schema.isMaxCodePoints(256)),
   Key: Schema.String.annotate({
     description:
       "The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.",
-  })
-    .check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-    .check(
-      Schema.isMaxCodePoints(128).annotate({
-        expected: "a string with at most 128 code points",
-      }),
-    ),
+  }).check(Schema.isMinLength(1), Schema.isMaxCodePoints(128)),
 }).annotate({
   description: "A key-value pair to associate with a resource.",
   identifier: "Tag",
 });
 
-interface ResourceInputProperties {
-  readonly VirtualMfaDeviceName?: string;
-  readonly Path?: string;
-  readonly Users: globalThis.ReadonlyArray<string>;
-  readonly Tags?: globalThis.ReadonlyArray<Tag>;
-}
-
 const ResourceInputProperties = Schema.Struct({
   VirtualMfaDeviceName: Schema.optionalKey(
     Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(226).annotate({
-          expected: "a string with at most 226 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("[\\w+=,.@-]+", "u")).annotate({
-          expected: "a string matching the RegExp [\\w+=,.@-]+",
-        }),
-      ),
+      Schema.isMinLength(1),
+      Schema.isMaxCodePoints(226),
+      resourcePattern_1,
+    ),
   ),
   Path: Schema.optionalKey(
     Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(512).annotate({
-          expected: "a string with at most 512 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "(\\u002F)|(\\u002F[\\u0021-\\u007F]+\\u002F)",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp (\\u002F)|(\\u002F[\\u0021-\\u007F]+\\u002F)",
-        }),
-      ),
+      Schema.isMinLength(1),
+      Schema.isMaxCodePoints(512),
+      resourcePattern_2,
+    ),
   ),
   Users: Schema.Array(Schema.String),
   Tags: Schema.optionalKey(Schema.Array(Tag)),
 });
 
-export type AWSVirtualMFADeviceProps = ResourceInputProperties;
+export type AWSVirtualMFADeviceProps =
+  typeof AWSVirtualMFADevicePropsSchema.Type;
 
 export const AWSVirtualMFADeviceResourceSchema =
   ResourceSchemaAnnotationSchema.make({
@@ -122,40 +79,23 @@ export const AWSVirtualMFADevicePropsSchema = annotateResourceSchema(
   AWSVirtualMFADeviceResourceSchema,
 );
 
-export interface AWSVirtualMFADeviceOutputs {
-  readonly SerialNumber?: string;
-}
+export type AWSVirtualMFADeviceOutputs =
+  typeof AWSVirtualMFADeviceOutputsSchema.Type;
 
 export const AWSVirtualMFADeviceOutputsSchema = Schema.Struct({
   SerialNumber: Schema.optionalKey(
     Schema.String.check(
-      Schema.isMinCodePoints(9).annotate({
-        expected: "a string with at least 9 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(256).annotate({
-          expected: "a string with at most 256 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("[\\w+=/:,.@-]+", "u")).annotate(
-          { expected: "a string matching the RegExp [\\w+=/:,.@-]+" },
-        ),
-      ),
+      Schema.isMinCodePoints(9),
+      Schema.isMaxCodePoints(256),
+      resourcePattern_3,
+    ),
   ),
 });
 
-export type AWSVirtualMFADeviceRequest = ResourceInputProperties;
+export type AWSVirtualMFADeviceRequest =
+  typeof AWSVirtualMFADeviceRequestSchema.Type;
 
 export const AWSVirtualMFADeviceRequestSchema = ResourceInputProperties;
-
-/**
- * The AWSVirtualMFADeviceRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSVirtualMFADeviceRelationshipIssues = [];
 
 export const AWSVirtualMFADeviceResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
@@ -164,8 +104,8 @@ export const AWSVirtualMFADeviceResourceTypeSchema = Schema.Struct({
 });
 
 /**
- * The AWSVirtualMFADeviceResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSVirtualMFADeviceResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSVirtualMFADeviceResource<
   Props = AWSVirtualMFADeviceProps,
@@ -188,10 +128,9 @@ export class AWSVirtualMFADeviceResource<
       },
     });
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The SerialNumber getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get SerialNumber(): Required<AWSVirtualMFADeviceOutputs>["SerialNumber"] {
     const value: Required<AWSVirtualMFADeviceOutputs>["SerialNumber"] =
@@ -205,12 +144,27 @@ export class AWSVirtualMFADeviceResource<
       );
     return value;
   }
+  /**
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   */
+  output<Name extends keyof typeof AWSVirtualMFADeviceOutputsSchema.fields>(
+    name: Name,
+  ) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSVirtualMFADeviceOutputsSchema.fields[name]),
+    );
+  }
 }
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSVirtualMFADeviceDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSVirtualMFADeviceDeclaration<Props>(
   key: ResourceKey,
@@ -219,36 +173,25 @@ export function createAWSVirtualMFADeviceDeclaration<Props>(
 ): AWSVirtualMFADeviceResource<Props> {
   const resource: AWSVirtualMFADeviceResource<Props> =
     new AWSVirtualMFADeviceResource<Props>(key, props, binding);
-
   return resource;
 }
 
-/**
- * The AWSVirtualMFADevice resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
 export const AWSVirtualMFADevice = Effect.fn("AWSVirtualMFADevice")(
   function* (input: { logicalId: string; props: AWSVirtualMFADeviceProps }) {
     const graph = yield* ResourceGraphBuilder;
-
     const key: ResourceKey = { logicalId: input.logicalId };
-
     const declaration = yield* graph.resource(key);
-
     const props = yield* Schema.decodeEffect(AWSVirtualMFADevicePropsSchema)(
       input.props,
     );
-
     yield* declaration.registerEntity(AWSVirtualMFADeviceResourceTypeSchema, {
       propsSchema: AWSVirtualMFADevicePropsSchema,
       requestSchema: AWSVirtualMFADeviceRequestSchema,
       outputsSchema: AWSVirtualMFADeviceOutputsSchema,
       props,
     });
-
     const resource: AWSVirtualMFADeviceResource =
       createAWSVirtualMFADeviceDeclaration(key, props, declaration.outputs);
-
     return resource;
   },
 );

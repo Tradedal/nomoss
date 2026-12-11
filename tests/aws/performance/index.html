@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AWS SDK v3 vs Nomoss</title>
+<style>
+:root { color-scheme: light; --bg: #fff; --ink: #162236; --muted: #536378; --rule: #dbe2ec; --panel: #f3f6fa; --good: #175334; --good-bg: #def3e5; --bad: #8a2630; --bad-bg: #fae5e7; font: 16px/1.5 system-ui, sans-serif; }
+@media (prefers-color-scheme: dark) {
+  :root { color-scheme: dark; --bg: #101a28; --ink: #e8eef8; --muted: #afbed3; --rule: #39495e; --panel: #1d2a3b; --good: #b5ebc5; --good-bg: #204133; --bad: #ffc0c4; --bad-bg: #502a34; }
+}
+body { max-width: 66rem; margin: 2.3rem auto; padding: 0 1rem; background: var(--bg); color: var(--ink); }
+h1, h2 { line-height: 1.15; margin: 0 0 .6rem; }
+h1 { font-size: clamp(2rem, 5vw, 3rem); }
+p { margin: .5rem 0 .9rem; }
+a { color: inherit; text-underline-offset: 3px; }
+nav { display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; margin: 1.15rem 0; }
+section { margin: 2rem 0; }
+.table { overflow-x: auto; border: 1px solid var(--rule); border-radius: .45rem; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { padding: .55rem .75rem; border-bottom: 1px solid var(--rule); text-align: right; white-space: nowrap; }
+th:first-child { text-align: left; }
+thead { background: var(--panel); }
+tbody th { font-weight: 500; }
+tbody tr:last-child > * { border-bottom: 0; }
+.timestamp { color: var(--muted); font-size: .9rem; }
+.delta { display: inline-block; min-width: 3.4rem; padding: .1rem .35rem; border-radius: .25rem; font-weight: 650; text-align: center; }
+.good { color: var(--good); background: var(--good-bg); }
+.bad { color: var(--bad); background: var(--bad-bg); }
+.same { color: var(--muted); background: var(--panel); }
+</style>
+</head>
+<body>
+<header>
+<h1>AWS SDK v3 vs Nomoss</h1>
+<nav aria-label="Report sections"><a href="#size">Bundle size</a><a href="#speed">Live request latency</a></nav>
+<p><span class="delta good">Lower</span> and <span class="delta bad">higher</span> show the difference from AWS SDK v3.</p>
+</header>
+<main>
+<section id="size">
+<h2>Bundle size</h2>
+<p>Startup counts the files Node loads when it imports the entry. Deployment includes files loaded on demand.</p>
+<p id="bundle-status" class="timestamp" role="status">Loading bundle sizes…</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Operation</th><th scope="col">AWS SDK v3<br>Startup / deployment (KiB)</th><th scope="col">Nomoss<br>Startup / deployment (KiB)</th><th scope="col">Nomoss vs v3<br>Startup / deployment</th></tr></thead>
+<tbody id="bundles"></tbody>
+</table></div>
+</section>
+
+<section id="speed">
+<h2>Live request latency</h2>
+<p>Both clients read the same AWS resources with the same credentials. The numbers show median and p95 after warmup.</p>
+<p id="request-status" class="timestamp" role="status">Loading request timings…</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Operation</th><th scope="col">AWS SDK v3<br>Median / p95 (ms)</th><th scope="col">Nomoss<br>Median / p95 (ms)</th><th scope="col">Nomoss vs v3<br>Median / p95</th></tr></thead>
+<tbody id="requests"></tbody>
+</table></div>
+</section>
+</main>
+<script type="module">
+const kib = (bytes) => (bytes / 1024).toFixed(1);
+
+function appendDifference(cell, baseline, nomoss) {
+  const percent = Math.round((nomoss / baseline - 1) * 100);
+  const badge = document.createElement("span");
+  badge.className = `delta ${percent < 0 ? "good" : percent > 0 ? "bad" : "same"}`;
+  badge.textContent = `${percent > 0 ? "+" : ""}${percent}%`;
+  cell.append(badge);
+}
+
+async function showReport({ file, field, status, measurements, detail, missing }) {
+  const message = document.getElementById(status);
+
+  try {
+    const response = await fetch(`../../../.nomoss/${file}`, { cache: "no-store" });
+    if (!response.ok) throw new Error("Report unavailable");
+
+    const report = await response.json();
+    if (!report[field]?.length) throw new Error("Report needs regeneration");
+
+    const table = document.getElementById(field);
+    for (const { operation, awsSdkV3, nomoss } of report[field]) {
+      const row = table.insertRow();
+      const heading = document.createElement("th");
+      heading.scope = "row";
+      heading.textContent = operation;
+      row.append(heading);
+      row.insertCell().textContent = measurements.map(({ key, format }) => format(awsSdkV3[key])).join(" / ");
+      row.insertCell().textContent = measurements.map(({ key, format }) => format(nomoss[key])).join(" / ");
+
+      const differences = row.insertCell();
+      for (const [index, { key }] of measurements.entries()) {
+        if (index > 0) differences.append(" / ");
+        appendDifference(differences, awsSdkV3[key], nomoss[key]);
+      }
+    }
+
+    message.textContent = `${new Date(report.generatedAt).toLocaleString()}${detail(report)}`;
+  } catch {
+    message.textContent = missing;
+  }
+}
+
+await Promise.all([
+  showReport({
+    file: "aws-client-bundle-sizes.json",
+    field: "bundles",
+    status: "bundle-status",
+    measurements: [
+      { key: "startupBytes", format: kib },
+      { key: "bytes", format: kib },
+    ],
+    detail: () => "",
+    missing: "Run the bundle benchmark to generate this report.",
+  }),
+  showReport({
+    file: "aws-client-live-performance.json",
+    field: "requests",
+    status: "request-status",
+    measurements: [
+      { key: "medianMs", format: (value) => value.toFixed(2) },
+      { key: "p95Ms", format: (value) => value.toFixed(2) },
+    ],
+    detail: ({ region, requestCount }) => ` · ${region}, ${requestCount} requests per operation and SDK`,
+    missing: "Run the live AWS benchmark to generate this report.",
+  }),
+]);
+</script>
+</body>
+</html>

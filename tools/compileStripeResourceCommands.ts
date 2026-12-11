@@ -1,15 +1,15 @@
 import { NodeCrypto, NodeRuntime, NodeServices } from "@effect/platform-node";
 import { Effect, FileSystem, Layer } from "effect";
 import { Project } from "ts-morph";
+import { typeScriptModulePublisherLayer } from "./codegen/typeScriptModulePublisher.js";
 import {
   stripeClientGeneratorLayer,
   stripeGenerationServicesLayer,
 } from "./stripe/generator/generatorLayer.js";
-import { StripeCatalogEmitter } from "./stripe/generator/stripeCatalogEmitter.js";
+import { StripeCatalogEmitter } from "./stripe/generator/modules/stripeCatalogEmitter.js";
+import { StripeModuleEmitter } from "./stripe/generator/modules/stripeModuleEmitter.js";
+import { StripeResourceBindingsEmitter } from "./stripe/generator/resources/stripeResourceBindingsEmitter.js";
 import { StripeClientGenerator } from "./stripe/generator/stripeClientGenerator.js";
-import { StripeModuleEmitter } from "./stripe/generator/stripeModuleEmitter.js";
-import { StripeResourceBindingsEmitter } from "./stripe/generator/stripeResourceBindingsEmitter.js";
-import { typeScriptModulePublisherLayer } from "./typeScriptModulePublisher.js";
 
 Effect.gen(function* () {
   const fs = yield* FileSystem.FileSystem;

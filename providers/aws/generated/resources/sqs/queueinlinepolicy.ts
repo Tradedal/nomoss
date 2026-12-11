@@ -1,34 +1,20 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
+  ResourceInputJsonSchema,
   type ResourceKey,
+  ResourceOutput,
+  ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
-interface ResourceInputProperties {
-  readonly PolicyDocument: {
-    readonly [x: string]: Schema.Json;
-  };
-  readonly Queue: string;
-}
-
-const ResourceInputProperties = Schema.Struct({
-  PolicyDocument: Schema.Record(
-    Schema.String,
-    Schema.Json.annotate({ expected: "JSON value" }),
-  ).annotate({
-    description:
-      "A policy document that contains permissions to add to the specified SQS queue",
-  }),
-  Queue: Schema.String.annotate({ description: "The URL of the SQS queue." }),
-});
-
-export type AWSQueueInlinePolicyProps = ResourceInputProperties;
+export type AWSQueueInlinePolicyProps =
+  typeof AWSQueueInlinePolicyPropsSchema.Type;
 
 export const AWSQueueInlinePolicyResourceSchema =
   ResourceSchemaAnnotationSchema.make({
@@ -45,28 +31,59 @@ export const AWSQueueInlinePolicyResourceSchema =
   });
 
 export const AWSQueueInlinePolicyPropsSchema = annotateResourceSchema(
-  ResourceInputProperties,
+  Schema.Struct({
+    PolicyDocument: Schema.Record(
+      Schema.String,
+      ResourceInputJsonSchema,
+    ).annotate({
+      description:
+        "A policy document that contains permissions to add to the specified SQS queue",
+    }),
+    Queue: Schema.Union([
+      Schema.Union([
+        ResourceReferenceSchema(
+          Schema.Struct({
+            provider: Schema.Literal("aws"),
+            service: Schema.Literal("sqs"),
+            resource: Schema.Literal("queue"),
+          }),
+          {
+            value: null,
+            outputs: [
+              {
+                source: ["QueueUrl"],
+                target: [],
+              },
+            ],
+          },
+        ).annotate({ expected: "ResourceEntity" }),
+      ]),
+      Schema.String.annotate({ description: "The URL of the SQS queue." }),
+    ]),
+  }),
   AWSQueueInlinePolicyResourceSchema,
 );
 
-export interface AWSQueueInlinePolicyOutputs {
-  readonly Queue: string;
-}
+export type AWSQueueInlinePolicyOutputs =
+  typeof AWSQueueInlinePolicyOutputsSchema.Type;
 
 export const AWSQueueInlinePolicyOutputsSchema = Schema.Struct({
   Queue: Schema.String.annotate({ description: "The URL of the SQS queue." }),
 });
 
-export type AWSQueueInlinePolicyRequest = ResourceInputProperties;
+export type AWSQueueInlinePolicyRequest =
+  typeof AWSQueueInlinePolicyRequestSchema.Type;
 
-export const AWSQueueInlinePolicyRequestSchema = ResourceInputProperties;
-
-/**
- * The AWSQueueInlinePolicyRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSQueueInlinePolicyRelationshipIssues = [];
+export const AWSQueueInlinePolicyRequestSchema = Schema.Struct({
+  PolicyDocument: Schema.Record(
+    Schema.String,
+    Schema.Json.annotate({ expected: "JSON value" }),
+  ).annotate({
+    description:
+      "A policy document that contains permissions to add to the specified SQS queue",
+  }),
+  Queue: Schema.String.annotate({ description: "The URL of the SQS queue." }),
+});
 
 export const AWSQueueInlinePolicyResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
@@ -75,8 +92,8 @@ export const AWSQueueInlinePolicyResourceTypeSchema = Schema.Struct({
 });
 
 /**
- * The AWSQueueInlinePolicyResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSQueueInlinePolicyResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSQueueInlinePolicyResource<
   Props = AWSQueueInlinePolicyProps,
@@ -99,10 +116,9 @@ export class AWSQueueInlinePolicyResource<
       },
     });
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The Queue getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get Queue(): Required<AWSQueueInlinePolicyOutputs>["Queue"] {
     const value: Required<AWSQueueInlinePolicyOutputs>["Queue"] =
@@ -114,12 +130,27 @@ export class AWSQueueInlinePolicyResource<
       );
     return value;
   }
+  /**
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   */
+  output<Name extends keyof typeof AWSQueueInlinePolicyOutputsSchema.fields>(
+    name: Name,
+  ) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSQueueInlinePolicyOutputsSchema.fields[name]),
+    );
+  }
 }
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSQueueInlinePolicyDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSQueueInlinePolicyDeclaration<Props>(
   key: ResourceKey,
@@ -128,36 +159,25 @@ export function createAWSQueueInlinePolicyDeclaration<Props>(
 ): AWSQueueInlinePolicyResource<Props> {
   const resource: AWSQueueInlinePolicyResource<Props> =
     new AWSQueueInlinePolicyResource<Props>(key, props, binding);
-
   return resource;
 }
 
-/**
- * The AWSQueueInlinePolicy resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
 export const AWSQueueInlinePolicy = Effect.fn("AWSQueueInlinePolicy")(
   function* (input: { logicalId: string; props: AWSQueueInlinePolicyProps }) {
     const graph = yield* ResourceGraphBuilder;
-
     const key: ResourceKey = { logicalId: input.logicalId };
-
     const declaration = yield* graph.resource(key);
-
     const props = yield* Schema.decodeEffect(AWSQueueInlinePolicyPropsSchema)(
       input.props,
     );
-
     yield* declaration.registerEntity(AWSQueueInlinePolicyResourceTypeSchema, {
       propsSchema: AWSQueueInlinePolicyPropsSchema,
       requestSchema: AWSQueueInlinePolicyRequestSchema,
       outputsSchema: AWSQueueInlinePolicyOutputsSchema,
       props,
     });
-
     const resource: AWSQueueInlinePolicyResource =
       createAWSQueueInlinePolicyDeclaration(key, props, declaration.outputs);
-
     return resource;
   },
 );

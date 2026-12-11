@@ -139,8 +139,8 @@ export const StripeProductCatalogTrialOfferResourceTypeSchema = Schema.Struct({
 });
 
 /**
- * The StripeProductCatalogTrialOfferResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The StripeProductCatalogTrialOfferResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class StripeProductCatalogTrialOfferResource<
   Props = StripeProductCatalogTrialOfferPropsEntity,
@@ -165,8 +165,8 @@ export class StripeProductCatalogTrialOfferResource<
   }
 
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The ProductCatalogTrialOfferId getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get ProductCatalogTrialOfferId(): Required<StripeProductCatalogTrialOfferOutputs>["ProductCatalogTrialOfferId"] {
     const value: Required<StripeProductCatalogTrialOfferOutputs>["ProductCatalogTrialOfferId"] =
@@ -182,9 +182,8 @@ export class StripeProductCatalogTrialOfferResource<
 }
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createStripeProductCatalogTrialOfferDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createStripeProductCatalogTrialOfferDeclaration<Props>(
   key: ResourceKey,

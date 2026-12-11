@@ -1,46 +1,8 @@
-import { AwsClient } from "@nomoss/aws";
+import { awsHttpApiClient as AwsClient } from "@nomoss/aws";
 import type { AwsServiceDefinition } from "@nomoss/aws/model";
-import * as Fx from "effect";
-import { HttpApiSchema } from "effect/http-api";
-import {
-  AlreadyExistsException,
-  CancelResourceRequestInput,
-  CancelResourceRequestOutput,
-  ClientTokenConflictException,
-  ConcurrentModificationException,
-  ConcurrentOperationException,
-  CreateResourceInput,
-  CreateResourceOutput,
-  DeleteResourceInput,
-  DeleteResourceOutput,
-  GeneralServiceException,
-  GetResourceInput,
-  GetResourceOutput,
-  GetResourceRequestStatusInput,
-  GetResourceRequestStatusOutput,
-  HandlerFailureException,
-  HandlerInternalFailureException,
-  InvalidCredentialsException,
-  InvalidRequestException,
-  ListResourceRequestsInput,
-  ListResourceRequestsOutput,
-  ListResourcesInput,
-  ListResourcesOutput,
-  NetworkFailureException,
-  NotStabilizedException,
-  NotUpdatableException,
-  PrivateTypeException,
-  RequestTokenNotFoundException,
-  ResourceConflictException,
-  ResourceNotFoundException,
-  ServiceInternalErrorException,
-  ServiceLimitExceededException,
-  ThrottlingException,
-  TypeNotFoundException,
-  UnsupportedActionException,
-  UpdateResourceInput,
-  UpdateResourceOutput,
-} from "./schemas.js";
+import * as FxEffect from "effect/Effect";
+import * as HttpApiSchema from "effect/http-api/HttpApiSchema";
+import * as Schemas from "./schemas.js";
 
 export const cloudControlService: AwsServiceDefinition = {
   service: "com.amazonaws.cloudcontrol#CloudApiService",
@@ -169,488 +131,515 @@ export const cloudControlService: AwsServiceDefinition = {
   },
 };
 
-const cloudControlErrors = {
-  RequestTokenNotFoundException: {
-    name: "RequestTokenNotFoundException",
-    code: "RequestTokenNotFoundException",
-    fault: "client",
-    httpStatus: 404,
-    retryable: null,
-    schema: RequestTokenNotFoundException,
-  },
-  ConcurrentModificationException: {
-    name: "ConcurrentModificationException",
-    code: "ConcurrentModificationException",
-    fault: "server",
-    httpStatus: 500,
-    retryable: null,
-    schema: ConcurrentModificationException,
-  },
-  AlreadyExistsException: {
-    name: "AlreadyExistsException",
-    code: "AlreadyExistsException",
-    fault: "client",
-    httpStatus: 400,
-    retryable: null,
-    schema: AlreadyExistsException,
-  },
-  GeneralServiceException: {
-    name: "GeneralServiceException",
-    code: "GeneralServiceException",
-    fault: "client",
-    httpStatus: 400,
-    retryable: null,
-    schema: GeneralServiceException,
-  },
-  InvalidRequestException: {
-    name: "InvalidRequestException",
-    code: "InvalidRequestException",
-    fault: "client",
-    httpStatus: 400,
-    retryable: null,
-    schema: InvalidRequestException,
-  },
-  NotStabilizedException: {
-    name: "NotStabilizedException",
-    code: "NotStabilizedException",
-    fault: "client",
-    httpStatus: 400,
-    retryable: null,
-    schema: NotStabilizedException,
-  },
-  NotUpdatableException: {
-    name: "NotUpdatableException",
-    code: "NotUpdatableException",
-    fault: "client",
-    httpStatus: 400,
-    retryable: null,
-    schema: NotUpdatableException,
-  },
-  PrivateTypeException: {
-    name: "PrivateTypeException",
-    code: "PrivateTypeException",
-    fault: "client",
-    httpStatus: 400,
-    retryable: null,
-    schema: PrivateTypeException,
-  },
-  ServiceLimitExceededException: {
-    name: "ServiceLimitExceededException",
-    code: "ServiceLimitExceededException",
-    fault: "client",
-    httpStatus: 400,
-    retryable: null,
-    schema: ServiceLimitExceededException,
-  },
-  InvalidCredentialsException: {
-    name: "InvalidCredentialsException",
-    code: "InvalidCredentialsException",
-    fault: "client",
-    httpStatus: 401,
-    retryable: null,
-    schema: InvalidCredentialsException,
-  },
-  ResourceNotFoundException: {
-    name: "ResourceNotFoundException",
-    code: "ResourceNotFoundException",
-    fault: "client",
-    httpStatus: 404,
-    retryable: null,
-    schema: ResourceNotFoundException,
-  },
-  TypeNotFoundException: {
-    name: "TypeNotFoundException",
-    code: "TypeNotFoundException",
-    fault: "client",
-    httpStatus: 404,
-    retryable: null,
-    schema: TypeNotFoundException,
-  },
-  UnsupportedActionException: {
-    name: "UnsupportedActionException",
-    code: "UnsupportedActionException",
-    fault: "client",
-    httpStatus: 405,
-    retryable: null,
-    schema: UnsupportedActionException,
-  },
-  ClientTokenConflictException: {
-    name: "ClientTokenConflictException",
-    code: "ClientTokenConflictException",
-    fault: "client",
-    httpStatus: 409,
-    retryable: null,
-    schema: ClientTokenConflictException,
-  },
-  ConcurrentOperationException: {
-    name: "ConcurrentOperationException",
-    code: "ConcurrentOperationException",
-    fault: "client",
-    httpStatus: 409,
-    retryable: null,
-    schema: ConcurrentOperationException,
-  },
-  ResourceConflictException: {
-    name: "ResourceConflictException",
-    code: "ResourceConflictException",
-    fault: "client",
-    httpStatus: 409,
-    retryable: null,
-    schema: ResourceConflictException,
-  },
-  ThrottlingException: {
-    name: "ThrottlingException",
-    code: "ThrottlingException",
-    fault: "client",
-    httpStatus: 429,
-    retryable: null,
-    schema: ThrottlingException,
-  },
-  HandlerFailureException: {
-    name: "HandlerFailureException",
-    code: "HandlerFailureException",
-    fault: "server",
-    httpStatus: 502,
-    retryable: null,
-    schema: HandlerFailureException,
-  },
-  HandlerInternalFailureException: {
-    name: "HandlerInternalFailureException",
-    code: "HandlerInternalFailureException",
-    fault: "server",
-    httpStatus: 502,
-    retryable: null,
-    schema: HandlerInternalFailureException,
-  },
-  NetworkFailureException: {
-    name: "NetworkFailureException",
-    code: "NetworkFailureException",
-    fault: "server",
-    httpStatus: 502,
-    retryable: null,
-    schema: NetworkFailureException,
-  },
-  ServiceInternalErrorException: {
-    name: "ServiceInternalErrorException",
-    code: "ServiceInternalErrorException",
-    fault: "server",
-    httpStatus: 502,
-    retryable: null,
-    schema: ServiceInternalErrorException,
-  },
+const cloudControlErrorRequestTokenNotFoundException = {
+  name: "RequestTokenNotFoundException",
+  code: "RequestTokenNotFoundException",
+  retryable: null,
+  schema: Schemas.RequestTokenNotFoundException,
 };
 
-const cancelResourceRequestOperation = {
-  name: "CancelResourceRequest",
-  method: "POST",
-  path: "/",
-  headers: {
-    "x-amz-target": "CloudApiService.CancelResourceRequest",
-    "content-type": "application/x-amz-json-1.0",
-  },
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: CancelResourceRequestInput.pipe(
-      HttpApiSchema.asJson({
-        contentType: "application/x-amz-json-1.0",
-      }),
-    ),
-  },
-  input: CancelResourceRequestInput,
-  output: CancelResourceRequestOutput,
-  errors: [
-    cloudControlErrors.RequestTokenNotFoundException,
-    cloudControlErrors.ConcurrentModificationException,
-  ],
-} as const;
+const cloudControlErrorConcurrentModificationException = {
+  name: "ConcurrentModificationException",
+  code: "ConcurrentModificationException",
+  retryable: null,
+  schema: Schemas.ConcurrentModificationException,
+};
 
-const createResourceOperation = {
-  name: "CreateResource",
-  method: "POST",
-  path: "/",
-  headers: {
-    "x-amz-target": "CloudApiService.CreateResource",
-    "content-type": "application/x-amz-json-1.0",
-  },
-  idempotencyTokens: ["ClientToken"],
-  pagination: {},
-  requestFields: {
-    payload: CreateResourceInput.pipe(
-      HttpApiSchema.asJson({
-        contentType: "application/x-amz-json-1.0",
-      }),
-    ),
-  },
-  input: CreateResourceInput,
-  output: CreateResourceOutput,
-  errors: [
-    cloudControlErrors.AlreadyExistsException,
-    cloudControlErrors.GeneralServiceException,
-    cloudControlErrors.InvalidRequestException,
-    cloudControlErrors.NotStabilizedException,
-    cloudControlErrors.NotUpdatableException,
-    cloudControlErrors.PrivateTypeException,
-    cloudControlErrors.ServiceLimitExceededException,
-    cloudControlErrors.InvalidCredentialsException,
-    cloudControlErrors.ResourceNotFoundException,
-    cloudControlErrors.TypeNotFoundException,
-    cloudControlErrors.UnsupportedActionException,
-    cloudControlErrors.ClientTokenConflictException,
-    cloudControlErrors.ConcurrentOperationException,
-    cloudControlErrors.ResourceConflictException,
-    cloudControlErrors.ThrottlingException,
-    cloudControlErrors.HandlerFailureException,
-    cloudControlErrors.HandlerInternalFailureException,
-    cloudControlErrors.NetworkFailureException,
-    cloudControlErrors.ServiceInternalErrorException,
-  ],
-} as const;
+const cloudControlErrorAlreadyExistsException = {
+  name: "AlreadyExistsException",
+  code: "AlreadyExistsException",
+  retryable: null,
+  schema: Schemas.AlreadyExistsException,
+};
 
-const deleteResourceOperation = {
-  name: "DeleteResource",
-  method: "POST",
-  path: "/",
-  headers: {
-    "x-amz-target": "CloudApiService.DeleteResource",
-    "content-type": "application/x-amz-json-1.0",
-  },
-  idempotencyTokens: ["ClientToken"],
-  pagination: {},
-  requestFields: {
-    payload: DeleteResourceInput.pipe(
-      HttpApiSchema.asJson({
-        contentType: "application/x-amz-json-1.0",
-      }),
-    ),
-  },
-  input: DeleteResourceInput,
-  output: DeleteResourceOutput,
-  errors: [
-    cloudControlErrors.AlreadyExistsException,
-    cloudControlErrors.GeneralServiceException,
-    cloudControlErrors.InvalidRequestException,
-    cloudControlErrors.NotStabilizedException,
-    cloudControlErrors.NotUpdatableException,
-    cloudControlErrors.PrivateTypeException,
-    cloudControlErrors.ServiceLimitExceededException,
-    cloudControlErrors.InvalidCredentialsException,
-    cloudControlErrors.ResourceNotFoundException,
-    cloudControlErrors.TypeNotFoundException,
-    cloudControlErrors.UnsupportedActionException,
-    cloudControlErrors.ClientTokenConflictException,
-    cloudControlErrors.ConcurrentOperationException,
-    cloudControlErrors.ResourceConflictException,
-    cloudControlErrors.ThrottlingException,
-    cloudControlErrors.HandlerFailureException,
-    cloudControlErrors.HandlerInternalFailureException,
-    cloudControlErrors.NetworkFailureException,
-    cloudControlErrors.ServiceInternalErrorException,
-  ],
-} as const;
+const cloudControlErrorGeneralServiceException = {
+  name: "GeneralServiceException",
+  code: "GeneralServiceException",
+  retryable: null,
+  schema: Schemas.GeneralServiceException,
+};
 
-const getResourceOperation = {
-  name: "GetResource",
-  method: "POST",
-  path: "/",
-  headers: {
-    "x-amz-target": "CloudApiService.GetResource",
-    "content-type": "application/x-amz-json-1.0",
-  },
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: GetResourceInput.pipe(
-      HttpApiSchema.asJson({
-        contentType: "application/x-amz-json-1.0",
-      }),
-    ),
-  },
-  input: GetResourceInput,
-  output: GetResourceOutput,
-  errors: [
-    cloudControlErrors.AlreadyExistsException,
-    cloudControlErrors.GeneralServiceException,
-    cloudControlErrors.InvalidRequestException,
-    cloudControlErrors.NotStabilizedException,
-    cloudControlErrors.NotUpdatableException,
-    cloudControlErrors.PrivateTypeException,
-    cloudControlErrors.ServiceLimitExceededException,
-    cloudControlErrors.InvalidCredentialsException,
-    cloudControlErrors.ResourceNotFoundException,
-    cloudControlErrors.TypeNotFoundException,
-    cloudControlErrors.UnsupportedActionException,
-    cloudControlErrors.ResourceConflictException,
-    cloudControlErrors.ThrottlingException,
-    cloudControlErrors.HandlerFailureException,
-    cloudControlErrors.HandlerInternalFailureException,
-    cloudControlErrors.NetworkFailureException,
-    cloudControlErrors.ServiceInternalErrorException,
-  ],
-} as const;
+const cloudControlErrorInvalidRequestException = {
+  name: "InvalidRequestException",
+  code: "InvalidRequestException",
+  retryable: null,
+  schema: Schemas.InvalidRequestException,
+};
 
-const getResourceRequestStatusOperation = {
-  name: "GetResourceRequestStatus",
-  method: "POST",
-  path: "/",
-  headers: {
-    "x-amz-target": "CloudApiService.GetResourceRequestStatus",
-    "content-type": "application/x-amz-json-1.0",
-  },
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: GetResourceRequestStatusInput.pipe(
-      HttpApiSchema.asJson({
-        contentType: "application/x-amz-json-1.0",
-      }),
-    ),
-  },
-  input: GetResourceRequestStatusInput,
-  output: GetResourceRequestStatusOutput,
-  errors: [cloudControlErrors.RequestTokenNotFoundException],
-} as const;
+const cloudControlErrorNotStabilizedException = {
+  name: "NotStabilizedException",
+  code: "NotStabilizedException",
+  retryable: null,
+  schema: Schemas.NotStabilizedException,
+};
 
-const listResourceRequestsOperation = {
-  name: "ListResourceRequests",
-  method: "POST",
-  path: "/",
-  headers: {
-    "x-amz-target": "CloudApiService.ListResourceRequests",
-    "content-type": "application/x-amz-json-1.0",
-  },
-  idempotencyTokens: [],
-  pagination: {
-    inputToken: "NextToken",
-    outputToken: "NextToken",
-    pageSize: "MaxResults",
-    items: "ResourceRequestStatusSummaries",
-  },
-  requestFields: {
-    payload: ListResourceRequestsInput.pipe(
-      HttpApiSchema.asJson({
-        contentType: "application/x-amz-json-1.0",
-      }),
-    ),
-  },
-  input: ListResourceRequestsInput,
-  output: ListResourceRequestsOutput,
-  errors: [],
-} as const;
+const cloudControlErrorNotUpdatableException = {
+  name: "NotUpdatableException",
+  code: "NotUpdatableException",
+  retryable: null,
+  schema: Schemas.NotUpdatableException,
+};
 
-const listResourcesOperation = {
-  name: "ListResources",
-  method: "POST",
-  path: "/",
-  headers: {
-    "x-amz-target": "CloudApiService.ListResources",
-    "content-type": "application/x-amz-json-1.0",
-  },
-  idempotencyTokens: [],
-  pagination: {
-    inputToken: "NextToken",
-    outputToken: "NextToken",
-    pageSize: "MaxResults",
-    items: "ResourceDescriptions",
-  },
-  requestFields: {
-    payload: ListResourcesInput.pipe(
-      HttpApiSchema.asJson({
-        contentType: "application/x-amz-json-1.0",
-      }),
-    ),
-  },
-  input: ListResourcesInput,
-  output: ListResourcesOutput,
-  errors: [
-    cloudControlErrors.AlreadyExistsException,
-    cloudControlErrors.GeneralServiceException,
-    cloudControlErrors.InvalidRequestException,
-    cloudControlErrors.NotStabilizedException,
-    cloudControlErrors.NotUpdatableException,
-    cloudControlErrors.PrivateTypeException,
-    cloudControlErrors.ServiceLimitExceededException,
-    cloudControlErrors.InvalidCredentialsException,
-    cloudControlErrors.ResourceNotFoundException,
-    cloudControlErrors.TypeNotFoundException,
-    cloudControlErrors.UnsupportedActionException,
-    cloudControlErrors.ResourceConflictException,
-    cloudControlErrors.ThrottlingException,
-    cloudControlErrors.HandlerFailureException,
-    cloudControlErrors.HandlerInternalFailureException,
-    cloudControlErrors.NetworkFailureException,
-    cloudControlErrors.ServiceInternalErrorException,
-  ],
-} as const;
+const cloudControlErrorPrivateTypeException = {
+  name: "PrivateTypeException",
+  code: "PrivateTypeException",
+  retryable: null,
+  schema: Schemas.PrivateTypeException,
+};
 
-const updateResourceOperation = {
-  name: "UpdateResource",
-  method: "POST",
-  path: "/",
-  headers: {
-    "x-amz-target": "CloudApiService.UpdateResource",
-    "content-type": "application/x-amz-json-1.0",
-  },
-  idempotencyTokens: ["ClientToken"],
-  pagination: {},
-  requestFields: {
-    payload: UpdateResourceInput.pipe(
-      HttpApiSchema.asJson({
-        contentType: "application/x-amz-json-1.0",
-      }),
-    ),
-  },
-  input: UpdateResourceInput,
-  output: UpdateResourceOutput,
-  errors: [
-    cloudControlErrors.AlreadyExistsException,
-    cloudControlErrors.GeneralServiceException,
-    cloudControlErrors.InvalidRequestException,
-    cloudControlErrors.NotStabilizedException,
-    cloudControlErrors.NotUpdatableException,
-    cloudControlErrors.PrivateTypeException,
-    cloudControlErrors.ServiceLimitExceededException,
-    cloudControlErrors.InvalidCredentialsException,
-    cloudControlErrors.ResourceNotFoundException,
-    cloudControlErrors.TypeNotFoundException,
-    cloudControlErrors.UnsupportedActionException,
-    cloudControlErrors.ClientTokenConflictException,
-    cloudControlErrors.ConcurrentOperationException,
-    cloudControlErrors.ResourceConflictException,
-    cloudControlErrors.ThrottlingException,
-    cloudControlErrors.HandlerFailureException,
-    cloudControlErrors.HandlerInternalFailureException,
-    cloudControlErrors.NetworkFailureException,
-    cloudControlErrors.ServiceInternalErrorException,
-  ],
-} as const;
+const cloudControlErrorServiceLimitExceededException = {
+  name: "ServiceLimitExceededException",
+  code: "ServiceLimitExceededException",
+  retryable: null,
+  schema: Schemas.ServiceLimitExceededException,
+};
+
+const cloudControlErrorInvalidCredentialsException = {
+  name: "InvalidCredentialsException",
+  code: "InvalidCredentialsException",
+  retryable: null,
+  schema: Schemas.InvalidCredentialsException,
+};
+
+const cloudControlErrorResourceNotFoundException = {
+  name: "ResourceNotFoundException",
+  code: "ResourceNotFoundException",
+  retryable: null,
+  schema: Schemas.ResourceNotFoundException,
+};
+
+const cloudControlErrorTypeNotFoundException = {
+  name: "TypeNotFoundException",
+  code: "TypeNotFoundException",
+  retryable: null,
+  schema: Schemas.TypeNotFoundException,
+};
+
+const cloudControlErrorUnsupportedActionException = {
+  name: "UnsupportedActionException",
+  code: "UnsupportedActionException",
+  retryable: null,
+  schema: Schemas.UnsupportedActionException,
+};
+
+const cloudControlErrorClientTokenConflictException = {
+  name: "ClientTokenConflictException",
+  code: "ClientTokenConflictException",
+  retryable: null,
+  schema: Schemas.ClientTokenConflictException,
+};
+
+const cloudControlErrorConcurrentOperationException = {
+  name: "ConcurrentOperationException",
+  code: "ConcurrentOperationException",
+  retryable: null,
+  schema: Schemas.ConcurrentOperationException,
+};
+
+const cloudControlErrorResourceConflictException = {
+  name: "ResourceConflictException",
+  code: "ResourceConflictException",
+  retryable: null,
+  schema: Schemas.ResourceConflictException,
+};
+
+const cloudControlErrorThrottlingException = {
+  name: "ThrottlingException",
+  code: "ThrottlingException",
+  retryable: null,
+  schema: Schemas.ThrottlingException,
+};
+
+const cloudControlErrorHandlerFailureException = {
+  name: "HandlerFailureException",
+  code: "HandlerFailureException",
+  retryable: null,
+  schema: Schemas.HandlerFailureException,
+};
+
+const cloudControlErrorHandlerInternalFailureException = {
+  name: "HandlerInternalFailureException",
+  code: "HandlerInternalFailureException",
+  retryable: null,
+  schema: Schemas.HandlerInternalFailureException,
+};
+
+const cloudControlErrorNetworkFailureException = {
+  name: "NetworkFailureException",
+  code: "NetworkFailureException",
+  retryable: null,
+  schema: Schemas.NetworkFailureException,
+};
+
+const cloudControlErrorServiceInternalErrorException = {
+  name: "ServiceInternalErrorException",
+  code: "ServiceInternalErrorException",
+  retryable: null,
+  schema: Schemas.ServiceInternalErrorException,
+};
+
+const cancelResourceRequestOperation = () =>
+  ({
+    name: "CancelResourceRequest",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "CloudApiService.CancelResourceRequest",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    requestFields: {
+      payload: Schemas.CancelResourceRequestInput.pipe(
+        HttpApiSchema.asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: Schemas.CancelResourceRequestInput,
+    output: Schemas.CancelResourceRequestOutput,
+    errors: [
+      cloudControlErrorRequestTokenNotFoundException,
+      cloudControlErrorConcurrentModificationException,
+    ],
+  }) as const;
+
+const createResourceOperation = () =>
+  ({
+    name: "CreateResource",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "CloudApiService.CreateResource",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    idempotencyTokens: ["ClientToken"],
+    requestFields: {
+      payload: Schemas.CreateResourceInput.pipe(
+        HttpApiSchema.asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: Schemas.CreateResourceInput,
+    output: Schemas.CreateResourceOutput,
+    errors: [
+      cloudControlErrorAlreadyExistsException,
+      cloudControlErrorGeneralServiceException,
+      cloudControlErrorInvalidRequestException,
+      cloudControlErrorNotStabilizedException,
+      cloudControlErrorNotUpdatableException,
+      cloudControlErrorPrivateTypeException,
+      cloudControlErrorServiceLimitExceededException,
+      cloudControlErrorInvalidCredentialsException,
+      cloudControlErrorResourceNotFoundException,
+      cloudControlErrorTypeNotFoundException,
+      cloudControlErrorUnsupportedActionException,
+      cloudControlErrorClientTokenConflictException,
+      cloudControlErrorConcurrentOperationException,
+      cloudControlErrorResourceConflictException,
+      cloudControlErrorThrottlingException,
+      cloudControlErrorHandlerFailureException,
+      cloudControlErrorHandlerInternalFailureException,
+      cloudControlErrorNetworkFailureException,
+      cloudControlErrorServiceInternalErrorException,
+    ],
+  }) as const;
+
+const deleteResourceOperation = () =>
+  ({
+    name: "DeleteResource",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "CloudApiService.DeleteResource",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    idempotencyTokens: ["ClientToken"],
+    requestFields: {
+      payload: Schemas.DeleteResourceInput.pipe(
+        HttpApiSchema.asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: Schemas.DeleteResourceInput,
+    output: Schemas.DeleteResourceOutput,
+    errors: [
+      cloudControlErrorAlreadyExistsException,
+      cloudControlErrorGeneralServiceException,
+      cloudControlErrorInvalidRequestException,
+      cloudControlErrorNotStabilizedException,
+      cloudControlErrorNotUpdatableException,
+      cloudControlErrorPrivateTypeException,
+      cloudControlErrorServiceLimitExceededException,
+      cloudControlErrorInvalidCredentialsException,
+      cloudControlErrorResourceNotFoundException,
+      cloudControlErrorTypeNotFoundException,
+      cloudControlErrorUnsupportedActionException,
+      cloudControlErrorClientTokenConflictException,
+      cloudControlErrorConcurrentOperationException,
+      cloudControlErrorResourceConflictException,
+      cloudControlErrorThrottlingException,
+      cloudControlErrorHandlerFailureException,
+      cloudControlErrorHandlerInternalFailureException,
+      cloudControlErrorNetworkFailureException,
+      cloudControlErrorServiceInternalErrorException,
+    ],
+  }) as const;
+
+const getResourceOperation = () =>
+  ({
+    name: "GetResource",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "CloudApiService.GetResource",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    requestFields: {
+      payload: Schemas.GetResourceInput.pipe(
+        HttpApiSchema.asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: Schemas.GetResourceInput,
+    output: Schemas.GetResourceOutput,
+    errors: [
+      cloudControlErrorAlreadyExistsException,
+      cloudControlErrorGeneralServiceException,
+      cloudControlErrorInvalidRequestException,
+      cloudControlErrorNotStabilizedException,
+      cloudControlErrorNotUpdatableException,
+      cloudControlErrorPrivateTypeException,
+      cloudControlErrorServiceLimitExceededException,
+      cloudControlErrorInvalidCredentialsException,
+      cloudControlErrorResourceNotFoundException,
+      cloudControlErrorTypeNotFoundException,
+      cloudControlErrorUnsupportedActionException,
+      cloudControlErrorResourceConflictException,
+      cloudControlErrorThrottlingException,
+      cloudControlErrorHandlerFailureException,
+      cloudControlErrorHandlerInternalFailureException,
+      cloudControlErrorNetworkFailureException,
+      cloudControlErrorServiceInternalErrorException,
+    ],
+  }) as const;
+
+const getResourceRequestStatusOperation = () =>
+  ({
+    name: "GetResourceRequestStatus",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "CloudApiService.GetResourceRequestStatus",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    requestFields: {
+      payload: Schemas.GetResourceRequestStatusInput.pipe(
+        HttpApiSchema.asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: Schemas.GetResourceRequestStatusInput,
+    output: Schemas.GetResourceRequestStatusOutput,
+    errors: [cloudControlErrorRequestTokenNotFoundException],
+  }) as const;
+
+const listResourceRequestsOperation = () =>
+  ({
+    name: "ListResourceRequests",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "CloudApiService.ListResourceRequests",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: Schemas.ListResourceRequestsInput.pipe(
+        HttpApiSchema.asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: Schemas.ListResourceRequestsInput,
+    output: Schemas.ListResourceRequestsOutput,
+    errors: [],
+  }) as const;
+
+const listResourcesOperation = () =>
+  ({
+    name: "ListResources",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "CloudApiService.ListResources",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: Schemas.ListResourcesInput.pipe(
+        HttpApiSchema.asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: Schemas.ListResourcesInput,
+    output: Schemas.ListResourcesOutput,
+    errors: [
+      cloudControlErrorAlreadyExistsException,
+      cloudControlErrorGeneralServiceException,
+      cloudControlErrorInvalidRequestException,
+      cloudControlErrorNotStabilizedException,
+      cloudControlErrorNotUpdatableException,
+      cloudControlErrorPrivateTypeException,
+      cloudControlErrorServiceLimitExceededException,
+      cloudControlErrorInvalidCredentialsException,
+      cloudControlErrorResourceNotFoundException,
+      cloudControlErrorTypeNotFoundException,
+      cloudControlErrorUnsupportedActionException,
+      cloudControlErrorResourceConflictException,
+      cloudControlErrorThrottlingException,
+      cloudControlErrorHandlerFailureException,
+      cloudControlErrorHandlerInternalFailureException,
+      cloudControlErrorNetworkFailureException,
+      cloudControlErrorServiceInternalErrorException,
+    ],
+  }) as const;
+
+const updateResourceOperation = () =>
+  ({
+    name: "UpdateResource",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "CloudApiService.UpdateResource",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    idempotencyTokens: ["ClientToken"],
+    requestFields: {
+      payload: Schemas.UpdateResourceInput.pipe(
+        HttpApiSchema.asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: Schemas.UpdateResourceInput,
+    output: Schemas.UpdateResourceOutput,
+    errors: [
+      cloudControlErrorAlreadyExistsException,
+      cloudControlErrorGeneralServiceException,
+      cloudControlErrorInvalidRequestException,
+      cloudControlErrorNotStabilizedException,
+      cloudControlErrorNotUpdatableException,
+      cloudControlErrorPrivateTypeException,
+      cloudControlErrorServiceLimitExceededException,
+      cloudControlErrorInvalidCredentialsException,
+      cloudControlErrorResourceNotFoundException,
+      cloudControlErrorTypeNotFoundException,
+      cloudControlErrorUnsupportedActionException,
+      cloudControlErrorClientTokenConflictException,
+      cloudControlErrorConcurrentOperationException,
+      cloudControlErrorResourceConflictException,
+      cloudControlErrorThrottlingException,
+      cloudControlErrorHandlerFailureException,
+      cloudControlErrorHandlerInternalFailureException,
+      cloudControlErrorNetworkFailureException,
+      cloudControlErrorServiceInternalErrorException,
+    ],
+  }) as const;
+
+/** Cancels the specified resource operation request. For more information, see Canceling resource operation requests in the Amazon Web Services Cloud Control API User Guide. */
+export const makeCancelResourceRequest = () =>
+  FxEffect.map(AwsClient, (aws) =>
+    aws.bindOperation(cloudControlService)(cancelResourceRequestOperation()),
+  );
+
+/** Creates the specified resource. For more information, see Creating a resource in the Amazon Web Services Cloud Control API User Guide. */
+export const makeCreateResource = () =>
+  FxEffect.map(AwsClient, (aws) =>
+    aws.bindOperation(cloudControlService)(createResourceOperation()),
+  );
+
+/** Deletes the specified resource. For details, see Deleting a resource in the Amazon Web Services Cloud Control API User Guide. */
+export const makeDeleteResource = () =>
+  FxEffect.map(AwsClient, (aws) =>
+    aws.bindOperation(cloudControlService)(deleteResourceOperation()),
+  );
+
+/** Returns information about the current state of the specified resource. For details, see Reading a resource's current state. */
+export const makeGetResource = () =>
+  FxEffect.map(AwsClient, (aws) =>
+    aws.bindOperation(cloudControlService)(getResourceOperation()),
+  );
+
+/** Returns the current status of a resource operation request. For more information, see Tracking the progress of resource operation requests in the Amazon Web Services Cloud Control API User Guide. */
+export const makeGetResourceRequestStatus = () =>
+  FxEffect.map(AwsClient, (aws) =>
+    aws.bindOperation(cloudControlService)(getResourceRequestStatusOperation()),
+  );
+
+/** Returns existing resource operation requests. This includes requests of all status types. For more information, see Listing active resource operation requests in the Amazon Web Services Cloud Control API User Guide. This call returns one page. Use listResourceRequestsPages to read subsequent pages. */
+export const makeListResourceRequests = () =>
+  FxEffect.map(AwsClient, (aws) =>
+    aws.bindOperation(cloudControlService)(listResourceRequestsOperation()),
+  );
+
+/** Returns information about the specified resources. For more information, see Discovering resources in the Amazon Web Services Cloud Control API User Guide. This call returns one page. Use listResourcesPages to read subsequent pages. */
+export const makeListResources = () =>
+  FxEffect.map(AwsClient, (aws) =>
+    aws.bindOperation(cloudControlService)(listResourcesOperation()),
+  );
+
+/** Updates the specified property values in the resource. */
+export const makeUpdateResource = () =>
+  FxEffect.map(AwsClient, (aws) =>
+    aws.bindOperation(cloudControlService)(updateResourceOperation()),
+  );
 
 /** The makeCloudControlClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeCloudControlClient = Fx.Effect.map(AwsClient, (aws) => {
-  const bindOperation = aws.bindOperation(cloudControlService);
-  const bindOperationPages = aws.bindOperationPages(cloudControlService);
-  return {
-    /** Cancels the specified resource operation request. For more information, see Canceling resource operation requests in the Amazon Web Services Cloud Control API User Guide. */
-    cancelResourceRequest: bindOperation(cancelResourceRequestOperation),
-    /** Creates the specified resource. For more information, see Creating a resource in the Amazon Web Services Cloud Control API User Guide. */
-    createResource: bindOperation(createResourceOperation),
-    /** Deletes the specified resource. For details, see Deleting a resource in the Amazon Web Services Cloud Control API User Guide. */
-    deleteResource: bindOperation(deleteResourceOperation),
-    /** Returns information about the current state of the specified resource. For details, see Reading a resource's current state. */
-    getResource: bindOperation(getResourceOperation),
-    /** Returns the current status of a resource operation request. For more information, see Tracking the progress of resource operation requests in the Amazon Web Services Cloud Control API User Guide. */
-    getResourceRequestStatus: bindOperation(getResourceRequestStatusOperation),
-    /** Returns existing resource operation requests. This includes requests of all status types. For more information, see Listing active resource operation requests in the Amazon Web Services Cloud Control API User Guide. This call returns one page. Use listResourceRequestsPages to read subsequent pages. */
-    listResourceRequests: bindOperation(listResourceRequestsOperation),
-    /** Returns information about the specified resources. For more information, see Discovering resources in the Amazon Web Services Cloud Control API User Guide. This call returns one page. Use listResourcesPages to read subsequent pages. */
-    listResources: bindOperation(listResourcesOperation),
-    /** Updates the specified property values in the resource. */
-    updateResource: bindOperation(updateResourceOperation),
-    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-    listResourceRequestsPages: bindOperationPages(
-      listResourceRequestsOperation,
-    ),
-    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-    listResourcesPages: bindOperationPages(listResourcesOperation),
-  };
-});
+export const makeCloudControlClient = /* @__PURE__ */ FxEffect.map(
+  AwsClient,
+  (aws) => {
+    const bindOperation = aws.bindOperation(cloudControlService);
+    const bindOperationPages = aws.bindOperationPages(cloudControlService);
+    const listResourceRequestsOperationDefinition =
+      listResourceRequestsOperation();
+    const listResourcesOperationDefinition = listResourcesOperation();
+    return {
+      /** Cancels the specified resource operation request. For more information, see Canceling resource operation requests in the Amazon Web Services Cloud Control API User Guide. */
+      cancelResourceRequest: bindOperation(cancelResourceRequestOperation()),
+      /** Creates the specified resource. For more information, see Creating a resource in the Amazon Web Services Cloud Control API User Guide. */
+      createResource: bindOperation(createResourceOperation()),
+      /** Deletes the specified resource. For details, see Deleting a resource in the Amazon Web Services Cloud Control API User Guide. */
+      deleteResource: bindOperation(deleteResourceOperation()),
+      /** Returns information about the current state of the specified resource. For details, see Reading a resource's current state. */
+      getResource: bindOperation(getResourceOperation()),
+      /** Returns the current status of a resource operation request. For more information, see Tracking the progress of resource operation requests in the Amazon Web Services Cloud Control API User Guide. */
+      getResourceRequestStatus: bindOperation(
+        getResourceRequestStatusOperation(),
+      ),
+      /** Returns existing resource operation requests. This includes requests of all status types. For more information, see Listing active resource operation requests in the Amazon Web Services Cloud Control API User Guide. This call returns one page. Use listResourceRequestsPages to read subsequent pages. */
+      listResourceRequests: bindOperation(
+        listResourceRequestsOperationDefinition,
+      ),
+      /** Returns information about the specified resources. For more information, see Discovering resources in the Amazon Web Services Cloud Control API User Guide. This call returns one page. Use listResourcesPages to read subsequent pages. */
+      listResources: bindOperation(listResourcesOperationDefinition),
+      /** Updates the specified property values in the resource. */
+      updateResource: bindOperation(updateResourceOperation()),
+      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+      listResourceRequestsPages: bindOperationPages(
+        listResourceRequestsOperationDefinition,
+      ),
+      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+      listResourcesPages: bindOperationPages(listResourcesOperationDefinition),
+    };
+  },
+);

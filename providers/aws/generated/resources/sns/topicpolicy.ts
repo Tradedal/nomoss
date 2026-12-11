@@ -1,42 +1,23 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
+  ResourceInputJsonSchema,
   type ResourceKey,
+  ResourceOutput,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
-interface ResourceInputProperties {
-  readonly Topics: globalThis.ReadonlyArray<string>;
-  readonly PolicyDocument:
-    | {
-        readonly [x: string]: Schema.Json;
-      }
-    | string;
-}
-
-const ResourceInputProperties = Schema.Struct({
-  Topics: Schema.Array(Schema.String).annotate({
-    description:
-      "The Amazon Resource Names (ARN) of the topics to which you want to add the policy. You can use the ``Ref`` function to specify an ``AWS::SNS::Topic`` resource.",
-  }),
-  PolicyDocument: Schema.Union([
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-    Schema.String,
-  ]).annotate({
-    description:
-      "A policy document that contains permissions to add to the specified SNS topics.",
-  }),
+const ResourceInputItems = Schema.Array(Schema.String).annotate({
+  description:
+    "The Amazon Resource Names (ARN) of the topics to which you want to add the policy. You can use the ``Ref`` function to specify an ``AWS::SNS::Topic`` resource.",
 });
 
-export type AWSTopicPolicyProps = ResourceInputProperties;
+export type AWSTopicPolicyProps = typeof AWSTopicPolicyPropsSchema.Type;
 
 export const AWSTopicPolicyResourceSchema = ResourceSchemaAnnotationSchema.make(
   {
@@ -50,28 +31,40 @@ export const AWSTopicPolicyResourceSchema = ResourceSchemaAnnotationSchema.make(
 );
 
 export const AWSTopicPolicyPropsSchema = annotateResourceSchema(
-  ResourceInputProperties,
+  Schema.Struct({
+    Topics: ResourceInputItems,
+    PolicyDocument: Schema.Union([
+      Schema.Record(Schema.String, ResourceInputJsonSchema),
+      Schema.String,
+    ]).annotate({
+      description:
+        "A policy document that contains permissions to add to the specified SNS topics.",
+    }),
+  }),
   AWSTopicPolicyResourceSchema,
 );
 
-export interface AWSTopicPolicyOutputs {
-  readonly Id?: string;
-}
+export type AWSTopicPolicyOutputs = typeof AWSTopicPolicyOutputsSchema.Type;
 
 export const AWSTopicPolicyOutputsSchema = Schema.Struct({
   Id: Schema.optionalKey(Schema.String.annotate({ description: "" })),
 });
 
-export type AWSTopicPolicyRequest = ResourceInputProperties;
+export type AWSTopicPolicyRequest = typeof AWSTopicPolicyRequestSchema.Type;
 
-export const AWSTopicPolicyRequestSchema = ResourceInputProperties;
-
-/**
- * The AWSTopicPolicyRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSTopicPolicyRelationshipIssues = [];
+export const AWSTopicPolicyRequestSchema = Schema.Struct({
+  Topics: ResourceInputItems,
+  PolicyDocument: Schema.Union([
+    Schema.Record(
+      Schema.String,
+      Schema.Json.annotate({ expected: "JSON value" }),
+    ),
+    Schema.String,
+  ]).annotate({
+    description:
+      "A policy document that contains permissions to add to the specified SNS topics.",
+  }),
+});
 
 export const AWSTopicPolicyResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
@@ -80,8 +73,8 @@ export const AWSTopicPolicyResourceTypeSchema = Schema.Struct({
 });
 
 /**
- * The AWSTopicPolicyResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSTopicPolicyResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSTopicPolicyResource<
   Props = AWSTopicPolicyProps,
@@ -104,10 +97,9 @@ export class AWSTopicPolicyResource<
       },
     });
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The Id getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get Id(): Required<AWSTopicPolicyOutputs>["Id"] {
     const value: Required<AWSTopicPolicyOutputs>["Id"] =
@@ -119,12 +111,27 @@ export class AWSTopicPolicyResource<
       );
     return value;
   }
+  /**
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   */
+  output<Name extends keyof typeof AWSTopicPolicyOutputsSchema.fields>(
+    name: Name,
+  ) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSTopicPolicyOutputsSchema.fields[name]),
+    );
+  }
 }
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSTopicPolicyDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSTopicPolicyDeclaration<Props>(
   key: ResourceKey,
@@ -133,40 +140,29 @@ export function createAWSTopicPolicyDeclaration<Props>(
 ): AWSTopicPolicyResource<Props> {
   const resource: AWSTopicPolicyResource<Props> =
     new AWSTopicPolicyResource<Props>(key, props, binding);
-
   return resource;
 }
 
-/**
- * The AWSTopicPolicy resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
 export const AWSTopicPolicy = Effect.fn("AWSTopicPolicy")(function* (input: {
   logicalId: string;
   props: AWSTopicPolicyProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-
   const key: ResourceKey = { logicalId: input.logicalId };
-
   const declaration = yield* graph.resource(key);
-
   const props = yield* Schema.decodeEffect(AWSTopicPolicyPropsSchema)(
     input.props,
   );
-
   yield* declaration.registerEntity(AWSTopicPolicyResourceTypeSchema, {
     propsSchema: AWSTopicPolicyPropsSchema,
     requestSchema: AWSTopicPolicyRequestSchema,
     outputsSchema: AWSTopicPolicyOutputsSchema,
     props,
   });
-
   const resource: AWSTopicPolicyResource = createAWSTopicPolicyDeclaration(
     key,
     props,
     declaration.outputs,
   );
-
   return resource;
 });

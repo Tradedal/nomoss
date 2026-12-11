@@ -1,20 +1,16 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
-
-interface ClusterSettings {
-  readonly Value?: string;
-  readonly Name?: string;
-}
 
 const ClusterSettings = Schema.Struct({
   Value: Schema.optionalKey(
@@ -35,18 +31,10 @@ const ClusterSettings = Schema.Struct({
   identifier: "ClusterSettings",
 });
 
-type ResourceInputItems = globalThis.ReadonlyArray<ClusterSettings>;
-
 const ResourceInputItems = Schema.Array(ClusterSettings).annotate({
   description:
     "The settings to use when creating a cluster. This parameter is used to turn on CloudWatch Container Insights with enhanced observability or CloudWatch Container Insights for a cluster.\n Container Insights with enhanced observability provides all the Container Insights metrics, plus additional task and container metrics. This version supports enhanced observability for Amazon ECS clusters using the Amazon EC2 and Fargate launch types. After you configure Container Insights with enhanced observability on Amazon ECS, Container Insights auto-collects detailed infrastructure telemetry from the cluster level down to the container level in your environment and displays these critical performance data in curated dashboards removing the heavy lifting in observability set-up. \n For more information, see [Monitor Amazon ECS containers using Container Insights with enhanced observability](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/cloudwatch-container-insights.html) in the *Amazon Elastic Container Service Developer Guide*.",
 });
-
-interface CapacityProviderStrategyItem {
-  readonly CapacityProvider?: string;
-  readonly Weight?: number;
-  readonly Base?: number;
-}
 
 const CapacityProviderStrategyItem = Schema.Struct({
   CapacityProvider: Schema.optionalKey(
@@ -59,13 +47,13 @@ const CapacityProviderStrategyItem = Schema.Struct({
     Schema.Number.annotate({
       description:
         "The *weight* value designates the relative percentage of the total number of tasks launched that should use the specified capacity provider. The ``weight`` value is taken into consideration after the ``base`` value, if defined, is satisfied.\n If no ``weight`` value is specified, the default value of ``0`` is used. When multiple capacity providers are specified within a capacity provider strategy, at least one of the capacity providers must have a weight value greater than zero and any capacity providers with a weight of ``0`` can't be used to place tasks. If you specify multiple capacity providers in a strategy that all have a weight of ``0``, any ``RunTask`` or ``CreateService`` actions using the capacity provider strategy will fail.\n Weight value characteristics:\n  +  Weight is considered after the base value is satisfied\n  +  The default value is ``0`` if not specified\n  +  The valid range is 0 to 1,000\n  +  At least one capacity provider must have a weight greater than zero\n  +  Capacity providers with weight of ``0`` cannot place tasks\n  \n Task distribution logic:\n  1.  Base satisfaction: The minimum number of tasks specified by the base value are placed on that capacity provider\n  1.  Weight distribution: After base requirements are met, additional tasks are distributed according to weight ratios\n  \n Examples:\n Equal Distribution: Two capacity providers both with weight ``1`` will split tasks evenly after base requirements are met.\n Weighted Distribution: If capacityProviderA has weight ``1`` and capacityProviderB has weight ``4``, then for every 1 task on A, 4 tasks will run on B.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   Base: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "The *base* value designates how many tasks, at a minimum, to run on the specified capacity provider for each service. Only one capacity provider in a capacity provider strategy can have a *base* defined. If no value is specified, the default value of ``0`` is used.\n Base value characteristics:\n  +  Only one capacity provider in a strategy can have a base defined\n  +  The default value is ``0`` if not specified\n  +  The valid range is 0 to 100,000\n  +  Base requirements are satisfied first before weight distribution",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
 }).annotate({
   description:
@@ -73,20 +61,12 @@ const CapacityProviderStrategyItem = Schema.Struct({
   identifier: "CapacityProviderStrategyItem",
 });
 
-type ResourceInputItems_1 =
-  globalThis.ReadonlyArray<CapacityProviderStrategyItem>;
-
 const ResourceInputItems_1 = Schema.Array(
   CapacityProviderStrategyItem,
 ).annotate({
   description:
     "The default capacity provider strategy for the cluster. When services or tasks are run in the cluster with no launch type or capacity provider strategy specified, the default capacity provider strategy is used.",
 });
-
-interface ManagedStorageConfiguration {
-  readonly FargateEphemeralStorageKmsKeyId?: string;
-  readonly KmsKeyId?: string;
-}
 
 const ManagedStorageConfiguration = Schema.Struct({
   FargateEphemeralStorageKmsKeyId: Schema.optionalKey(
@@ -105,20 +85,6 @@ const ManagedStorageConfiguration = Schema.Struct({
   description: "The managed storage configuration for the cluster.",
   identifier: "ManagedStorageConfiguration",
 });
-
-interface ExecuteCommandLogConfiguration {
-  readonly S3EncryptionEnabled?: boolean;
-  readonly CloudWatchEncryptionEnabled?: boolean;
-  readonly CloudWatchLogGroupName?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "logs";
-        readonly resource: "loggroup";
-      }>
-    | string;
-  readonly S3KeyPrefix?: string;
-  readonly S3BucketName?: string;
-}
 
 const ExecuteCommandLogConfiguration = Schema.Struct({
   S3EncryptionEnabled: Schema.optionalKey(
@@ -176,18 +142,6 @@ const ExecuteCommandLogConfiguration = Schema.Struct({
   identifier: "ExecuteCommandLogConfiguration",
 });
 
-interface ExecuteCommandConfiguration {
-  readonly Logging?: string;
-  readonly KmsKeyId?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "kms";
-        readonly resource: "key";
-      }>
-    | string;
-  readonly LogConfiguration?: ExecuteCommandLogConfiguration;
-}
-
 const ExecuteCommandConfiguration = Schema.Struct({
   Logging: Schema.optionalKey(
     Schema.String.annotate({
@@ -227,11 +181,6 @@ const ExecuteCommandConfiguration = Schema.Struct({
   identifier: "ExecuteCommandConfiguration",
 });
 
-interface ClusterConfiguration {
-  readonly ManagedStorageConfiguration?: ManagedStorageConfiguration;
-  readonly ExecuteCommandConfiguration?: ExecuteCommandConfiguration;
-}
-
 const ClusterConfiguration = Schema.Struct({
   ManagedStorageConfiguration: Schema.optionalKey(ManagedStorageConfiguration),
   ExecuteCommandConfiguration: Schema.optionalKey(ExecuteCommandConfiguration),
@@ -240,10 +189,6 @@ const ClusterConfiguration = Schema.Struct({
     "The execute command and managed storage configuration for the cluster.",
   identifier: "ClusterConfiguration",
 });
-
-interface ServiceConnectDefaults {
-  readonly Namespace?: string;
-}
 
 const ServiceConnectDefaults = Schema.Struct({
   Namespace: Schema.optionalKey(
@@ -257,11 +202,6 @@ const ServiceConnectDefaults = Schema.Struct({
     "Use this parameter to set a default Service Connect namespace. After you set a default Service Connect namespace, any new services with Service Connect turned on that are created in the cluster are added as client services in the namespace. This setting only applies to new services that set the ``enabled`` parameter to ``true`` in the ``ServiceConnectConfiguration``. You can set the namespace of each service individually in the ``ServiceConnectConfiguration`` to override this default parameter.\n Tasks that run in a namespace can use short names to connect to services in the namespace. Tasks can connect to services across all of the clusters in the namespace. Tasks connect through a managed proxy container that collects logs and metrics for increased visibility. Only the tasks that Amazon ECS services create are supported with Service Connect. For more information, see [Service Connect](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-connect.html) in the *Amazon Elastic Container Service Developer Guide*.",
   identifier: "ServiceConnectDefaults",
 });
-
-interface Tag {
-  readonly Value?: string;
-  readonly Key?: string;
-}
 
 const Tag = Schema.Struct({
   Value: Schema.optionalKey(
@@ -282,20 +222,10 @@ const Tag = Schema.Struct({
   identifier: "Tag",
 });
 
-type ResourceInputItems_2 = globalThis.ReadonlyArray<Tag>;
-
 const ResourceInputItems_2 = Schema.Array(Tag).annotate({
   description:
     "The metadata that you apply to the cluster to help you categorize and organize them. Each tag consists of a key and an optional value. You define both.\n The following basic restrictions apply to tags:\n  +  Maximum number of tags per resource - 50\n  +  For each resource, each tag key must be unique, and each tag key can have only one value.\n  +  Maximum key length - 128 Unicode characters in UTF-8\n  +  Maximum value length - 256 Unicode characters in UTF-8\n  +  If your tagging schema is used across multiple services and resources, remember that other services may have restrictions on allowed characters. Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, and the following characters: + - = . _ : / @.\n  +  Tag keys and values are case-sensitive.\n  +  Do not use ``aws:``, ``AWS:``, or any upper or lowercase combination of such as a prefix for either keys or values as it is reserved for AWS use. You cannot edit or delete tag keys or values with this prefix. Tags with this prefix do not count against your tags per resource limit.",
 });
-
-interface ExecuteCommandLogConfiguration_1 {
-  readonly S3EncryptionEnabled?: boolean;
-  readonly CloudWatchEncryptionEnabled?: boolean;
-  readonly CloudWatchLogGroupName?: string;
-  readonly S3KeyPrefix?: string;
-  readonly S3BucketName?: string;
-}
 
 const ExecuteCommandLogConfiguration_1 = Schema.Struct({
   S3EncryptionEnabled: Schema.optionalKey(
@@ -333,12 +263,6 @@ const ExecuteCommandLogConfiguration_1 = Schema.Struct({
   identifier: "ExecuteCommandLogConfiguration_1",
 });
 
-interface ExecuteCommandConfiguration_1 {
-  readonly Logging?: string;
-  readonly KmsKeyId?: string;
-  readonly LogConfiguration?: ExecuteCommandLogConfiguration_1;
-}
-
 const ExecuteCommandConfiguration_1 = Schema.Struct({
   Logging: Schema.optionalKey(
     Schema.String.annotate({
@@ -358,11 +282,6 @@ const ExecuteCommandConfiguration_1 = Schema.Struct({
   identifier: "ExecuteCommandConfiguration_1",
 });
 
-interface ClusterConfiguration_1 {
-  readonly ManagedStorageConfiguration?: ManagedStorageConfiguration;
-  readonly ExecuteCommandConfiguration?: ExecuteCommandConfiguration_1;
-}
-
 const ClusterConfiguration_1 = Schema.Struct({
   ManagedStorageConfiguration: Schema.optionalKey(ManagedStorageConfiguration),
   ExecuteCommandConfiguration: Schema.optionalKey(
@@ -374,22 +293,7 @@ const ClusterConfiguration_1 = Schema.Struct({
   identifier: "ClusterConfiguration_1",
 });
 
-export interface AWSClusterProps {
-  readonly ClusterSettings?: ResourceInputItems;
-  readonly DefaultCapacityProviderStrategy?: ResourceInputItems_1;
-  readonly Configuration?: ClusterConfiguration;
-  readonly ServiceConnectDefaults?: ServiceConnectDefaults;
-  readonly CapacityProviders?: globalThis.ReadonlyArray<
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "ecs";
-        readonly resource: "capacityprovider";
-      }>
-    | string
-  >;
-  readonly ClusterName?: string;
-  readonly Tags?: ResourceInputItems_2;
-}
+export type AWSClusterProps = typeof AWSClusterPropsSchema.Type;
 
 export const AWSClusterResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
@@ -449,10 +353,7 @@ export const AWSClusterPropsSchema = annotateResourceSchema(
   AWSClusterResourceSchema,
 );
 
-export interface AWSClusterOutputs {
-  readonly Arn?: string;
-  readonly ClusterName?: string;
-}
+export type AWSClusterOutputs = typeof AWSClusterOutputsSchema.Type;
 
 export const AWSClusterOutputsSchema = Schema.Struct({
   Arn: Schema.optionalKey(Schema.String.annotate({ description: "" })),
@@ -464,15 +365,7 @@ export const AWSClusterOutputsSchema = Schema.Struct({
   ),
 });
 
-export interface AWSClusterRequest {
-  readonly ClusterSettings?: ResourceInputItems;
-  readonly DefaultCapacityProviderStrategy?: ResourceInputItems_1;
-  readonly Configuration?: ClusterConfiguration_1;
-  readonly ServiceConnectDefaults?: ServiceConnectDefaults;
-  readonly CapacityProviders?: globalThis.ReadonlyArray<string>;
-  readonly ClusterName?: string;
-  readonly Tags?: ResourceInputItems_2;
-}
+export type AWSClusterRequest = typeof AWSClusterRequestSchema.Type;
 
 export const AWSClusterRequestSchema = Schema.Struct({
   ClusterSettings: Schema.optionalKey(ResourceInputItems),
@@ -494,13 +387,6 @@ export const AWSClusterRequestSchema = Schema.Struct({
   Tags: Schema.optionalKey(ResourceInputItems_2),
 });
 
-/**
- * The AWSClusterRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSClusterRelationshipIssues = [];
-
 export const AWSClusterResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("ecs"),
@@ -508,8 +394,8 @@ export const AWSClusterResourceTypeSchema = Schema.Struct({
 });
 
 /**
- * The AWSClusterResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSClusterResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSClusterResource<
   Props = AWSClusterProps,
@@ -532,10 +418,9 @@ export class AWSClusterResource<
       },
     });
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The Arn getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get Arn(): Required<AWSClusterOutputs>["Arn"] {
     const value: Required<AWSClusterOutputs>["Arn"] =
@@ -547,10 +432,9 @@ export class AWSClusterResource<
       );
     return value;
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The ClusterName getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get ClusterName(): Required<AWSClusterOutputs>["ClusterName"] {
     const value: Required<AWSClusterOutputs>["ClusterName"] =
@@ -562,12 +446,25 @@ export class AWSClusterResource<
       );
     return value;
   }
+  /**
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   */
+  output<Name extends keyof typeof AWSClusterOutputsSchema.fields>(name: Name) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSClusterOutputsSchema.fields[name]),
+    );
+  }
 }
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSClusterDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSClusterDeclaration<Props>(
   key: ResourceKey,
@@ -579,38 +476,27 @@ export function createAWSClusterDeclaration<Props>(
     props,
     binding,
   );
-
   return resource;
 }
 
-/**
- * The AWSCluster resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
 export const AWSCluster = Effect.fn("AWSCluster")(function* (input: {
   logicalId: string;
   props: AWSClusterProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-
   const key: ResourceKey = { logicalId: input.logicalId };
-
   const declaration = yield* graph.resource(key);
-
   const props = yield* Schema.decodeEffect(AWSClusterPropsSchema)(input.props);
-
   yield* declaration.registerEntity(AWSClusterResourceTypeSchema, {
     propsSchema: AWSClusterPropsSchema,
     requestSchema: AWSClusterRequestSchema,
     outputsSchema: AWSClusterOutputsSchema,
     props,
   });
-
   const resource: AWSClusterResource = createAWSClusterDeclaration(
     key,
     props,
     declaration.outputs,
   );
-
   return resource;
 });

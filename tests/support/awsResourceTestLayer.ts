@@ -10,15 +10,28 @@ import { Context, Effect, Layer, Match, Option, Schema } from "effect";
 import { Digest, SecureRandom } from "effect/crypto";
 import { HttpClient, HttpClientResponse } from "effect/http";
 import { KeyValueStore } from "effect/persistence";
+import { TestClock } from "effect/testing";
 import { awsNativeStackLayer } from "../../providers/aws/runtime.js";
 import { resourceStackOperationsLayer } from "../../src/core/stack/resourceStackOperations.js";
 import { StateSecretServiceDefaultLayer } from "../../src/core/state/stateSecretService.js";
+import { makeAwsAcmResponseFixture } from "./awsAcmResponseFixture.js";
 import { makeAwsEc2ResponseFixture } from "./awsEc2ResponseFixture.js";
 import { makeAwsLambdaResponseFixture } from "./awsLambdaResponseFixture.js";
 
 const region = AwsRegionName.make("us-east-1");
+const acmOrigin = `https://acm.${region}.amazonaws.com`;
 const ec2Origin = `https://ec2.${region}.amazonaws.com`;
 const lambdaOrigin = `https://lambda.${region}.amazonaws.com`;
+
+/**
+ * Drive retry backoff while the fixture's request signing finishes on the host
+ * clock. Race this Effect against the stack operation so the clock stops when
+ * that operation returns.
+ * @see ../../refs/effect/packages/effect/src/testing/TestClock.ts (withLive and adjust)
+ */
+export const advanceAwsFixtureClock = TestClock.withLive(
+  Effect.sleep("1 millis"),
+).pipe(Effect.andThen(TestClock.adjust("1 second")), Effect.forever);
 
 /**
  * Fixture requests use the generated client's method and resource identity.
@@ -32,6 +45,7 @@ export class AwsResponseFixture extends Context.Service<AwsResponseFixture>()(
   "nomoss/tests/support/awsResourceTestLayer/AwsResponseFixture",
   {
     make: Effect.gen(function* () {
+      const acm = yield* makeAwsAcmResponseFixture;
       const ec2 = yield* makeAwsEc2ResponseFixture;
       const lambda = yield* makeAwsLambdaResponseFixture(region);
 
@@ -66,6 +80,7 @@ export class AwsResponseFixture extends Context.Service<AwsResponseFixture>()(
         return Match.value({
           ec2Query,
           origin: url.origin,
+          path: url.pathname,
           body: request.body,
         }).pipe(
           Match.when(
@@ -74,6 +89,9 @@ export class AwsResponseFixture extends Context.Service<AwsResponseFixture>()(
           ),
           Match.when({ origin: lambdaOrigin }, () =>
             lambda.respond(request, url),
+          ),
+          Match.when({ origin: acmOrigin, path: "/" }, () =>
+            acm.respond(request),
           ),
           Match.orElse(() =>
             Effect.die(
@@ -88,9 +106,13 @@ export class AwsResponseFixture extends Context.Service<AwsResponseFixture>()(
 
       return {
         http,
+        associateCertificate: acm.associate,
         setLambdaConfiguration: lambda.setConfiguration,
+        setLambdaReadinessReads: lambda.setReadinessReads,
+        rejectLambdaCreate: lambda.rejectCreate,
         rejectNextLambdaTagWrite: lambda.rejectNextTagWrite,
         rejectSubnetCidr: ec2.rejectSubnetCidr,
+        setLambdaInterface: ec2.setLambdaInterface,
       };
     }),
   },

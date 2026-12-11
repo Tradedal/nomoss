@@ -658,13 +658,16 @@ export class StripeResourcePolicy extends Context.Service<StripeResourcePolicy>(
           return yield* remove(removal);
         });
 
-        const { execute } = ResourceLifecycle.execute(
-          ResourceLifecycle.commands({
-            Read: ({ node }) => read(definition, node),
-            Create: create,
-            Update: update,
-            Destroy: destroy,
-          }),
+        const execute = Effect.fn("ResourceLifecycle.execute")(
+          ResourceLifecycle.commandAction,
+          Effect.flatMap(
+            ResourceLifecycle.commands({
+              Read: ({ node }) => read(definition, node),
+              Create: create,
+              Update: update,
+              Destroy: destroy,
+            }),
+          ),
         );
 
         return {
@@ -727,24 +730,21 @@ type StripePolicyDefinition = ReturnType<typeof stripeResourcePolicyDefinition>;
  * its first command prepares the policy, and later commands reuse it.
  *
  * @see ../../../../docs/development/effect-native-development.md (Resolve management by resource type)
- * @see ../../../../refs/effect/packages/effect/src/Effect.ts (cached and provideContext)
+ * @see ../../../../refs/effect/packages/effect/src/Effect.ts (cached and provideService)
  */
 export const stripeResourcePoliciesLayer = (
   definitions: ReadonlyArray<StripePolicyDefinition>,
 ) =>
   Layer.effectContext(
     Effect.gen(function* () {
-      const context =
-        yield* Effect.context<
-          Effect.Services<ReturnType<StripePolicyDefinition["make"]>>
-        >();
+      const policyService = yield* StripeResourcePolicy;
 
       const registrations = yield* Effect.forEach(
         definitions,
         Effect.fnUntraced(function* ({ annotation, make }) {
           const schema = yield* annotation.pipe(Effect.fromOption);
           const policy = yield* make(schema).pipe(
-            Effect.provideContext(context),
+            Effect.provideService(StripeResourcePolicy, policyService),
             Effect.cached,
           );
 

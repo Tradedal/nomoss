@@ -90,17 +90,38 @@ export * from "./resourceInputs/ExampleThingDeclarationPropsSchema.js";
 export * from "./resourceInputs/ExampleThingDeclarationPropsEntitySchema.js";
 export * from "./things.js";
 ",
-  "/models/common.ts": "// This schema module comes from the selected resource contracts. Do not edit.
-
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's compiled regular expressions.
+  "/models/common.ts": "// biome-ignore-all lint/complexity/useRegexLiterals: Preserve the provider pattern source and flags.
 import { Schema } from "effect";
-
-export type Stripeowner = { readonly "id": string } & { readonly [x: string]: Schema.Json };
-export type Stripething = { readonly "id": string, readonly "secret"?: string, readonly "owner"?: string | Stripeowner, readonly "mode"?: string | Stripeowner, readonly "settings"?: { readonly "owner"?: string | Stripeowner } & { readonly [x: string]: Schema.Json }, readonly "members"?: globalThis.ReadonlyArray<{ readonly "owner"?: string | Stripeowner } & { readonly [x: string]: Schema.Json }> } & { readonly [x: string]: Schema.Json };
-
-export const Stripeowner = Schema.StructWithRest(Schema.Struct({ "id": Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" })) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]).annotate({ "identifier": "Stripeowner" });
-export const Stripething = (Schema.suspend)((): Schema.Codec<Stripething> => Schema.StructWithRest(Schema.Struct({ "id": Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" })), "secret": Schema.optionalKey(Schema.String), "owner": Schema.optionalKey(Schema.Union([Schema.String, Stripeowner])), "mode": Schema.optionalKey(Schema.Union([Schema.String, Stripeowner])), "settings": Schema.optionalKey(Schema.StructWithRest(Schema.Struct({ "owner": Schema.optionalKey(Schema.Union([Schema.String, Stripeowner])) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))])), "members": Schema.optionalKey(Schema.Array(Schema.StructWithRest(Schema.Struct({ "owner": Schema.optionalKey(Schema.Union([Schema.String, Stripeowner])) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]))) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]).annotate({ "identifier": "Stripething" }));
-",
+import { Function as Fn } from "effect";
+const initializeSchema = /* @__PURE__ */ (Fn.apply)(undefined);
+export const Stripeowner = /* @__PURE__ */ initializeSchema(() => ((Schema.StructWithRest)((Schema.Struct)({
+    "id": (Schema.String.check)((Schema.isMaxCodePoints)(12))
+}), [(Schema.Record)(Schema.String, (Schema.Json.annotate)({ "expected": "JSON value" }))]).annotate)({ "identifier": "Stripeowner" }));
+export type Stripeowner = typeof Stripeowner.Type;
+export const Stripething: Schema.Codec<Stripething> = /* @__PURE__ */ (Schema.suspend)((): Schema.Codec<Stripething> => ((Schema.StructWithRest)((Schema.Struct)({
+    "id": (Schema.String.check)((Schema.isMaxCodePoints)(12)),
+    "secret": (Schema.optionalKey)(Schema.String),
+    "owner": (Schema.optionalKey)((Schema.Union)([Schema.String, Stripeowner])),
+    "mode": (Schema.optionalKey)((Schema.Union)([Schema.String, Stripeowner])),
+    "settings": (Schema.optionalKey)((Schema.StructWithRest)((Schema.Struct)({
+        "owner": (Schema.optionalKey)((Schema.Union)([Schema.String, Stripeowner]))
+    }), [(Schema.Record)(Schema.String, (Schema.Json.annotate)({ "expected": "JSON value" }))])),
+    "members": (Schema.optionalKey)((Schema.Array)((Schema.StructWithRest)((Schema.Struct)({
+        "owner": (Schema.optionalKey)((Schema.Union)([Schema.String, Stripeowner]))
+    }), [(Schema.Record)(Schema.String, (Schema.Json.annotate)({ "expected": "JSON value" }))])))
+}), [(Schema.Record)(Schema.String, (Schema.Json.annotate)({ "expected": "JSON value" }))]).annotate)({ "identifier": "Stripething" }));
+export type Stripething = {
+    readonly "id": typeof Schema.String.Type;
+    readonly "secret"?: typeof Schema.String.Type;
+    readonly "owner"?: typeof Schema.String.Type | Stripeowner;
+    readonly "mode"?: typeof Schema.String.Type | Stripeowner;
+    readonly "settings"?: {
+        readonly "owner"?: typeof Schema.String.Type | Stripeowner;
+    } & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
+    readonly "members"?: ReadonlyArray<{
+        readonly "owner"?: typeof Schema.String.Type | Stripeowner;
+    } & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>>;
+} & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;",
   "/resourceBindings/Thing.ts": "import { Context, Effect, Layer, Schema } from "effect";
 import { ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
 import type { ExampleThingProps } from "../resourceInputs/ExampleThingPropsSchema.js";
@@ -186,8 +207,8 @@ export const exampleThingResourceClientLayer = (Layer.effect)(ExampleThingResour
 export const ExampleThingResourceTypeSchema = (Schema.Struct)({ provider: (Schema.Literal)("stripe"), service: (Schema.Literal)("core"), resource: (Schema.Literal)("thing") });
 
 /**
- * The ExampleThingResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The ExampleThingResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class ExampleThingResource<Props = ExampleThingDeclarationPropsEntity> extends ResourceEntity<{
         readonly provider: "stripe";
@@ -203,8 +224,8 @@ export class ExampleThingResource<Props = ExampleThingDeclarationPropsEntity> ex
     }
 
     /**
-     * Successful lifecycle writes update this value for declarations owned by the stack.
-     * Reading an unavailable value throws ResourceOutputResolutionMissing.
+     * The ThingId getter reads the value from the stack's saved outputs.
+     * It throws ResourceOutputResolutionMissing if the value is not available.
      */
     get ThingId(): Required<ExampleThingOutputs>["ThingId"] {
         const value: Required<ExampleThingOutputs>["ThingId"] = (ResourceOutputBinding.value)(this.binding, this.key, "ThingId", ExampleThingOutputsSchema.fields.ThingId);
@@ -214,9 +235,8 @@ export class ExampleThingResource<Props = ExampleThingDeclarationPropsEntity> ex
 
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createExampleThingDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createExampleThingDeclaration<Props>(key: ResourceKey, props: Props, binding?: ResourceOutputBinding): ExampleThingResource<Props> {
     const resource: ExampleThingResource<Props> = new ExampleThingResource<Props>(key, props, binding);
@@ -417,20 +437,13 @@ import { ExampleThingDeclarationPropsEntitySchema, type ExampleThingDeclarationP
 import { ExampleThingOutputsSchema } from "./resourceOutputs.js";
 
 /**
- * The makeStripeResourceDeclarations Effect supplies the declaration methods
- * used by StripeResources. Run it in the stack's shared graph so declarations
- * register schemas in the resource model that will validate applied outputs.
+ * The makeStripeResourceDeclarations Effect must run in the stack's graph.
+ * Its methods register output schemas in the model that validates saved values.
  *
  */
 export const makeStripeResourceDeclarations = (Effect.gen)(function* () {
         const graph = yield* ResourceGraphBuilder;
 
-        /**
-         * The Thing declaration method registers a managed resource and its
-         * dependencies for the stack to apply. Relationship fields accept compatible
-         * resource entities before their applied values exist. The returned entity
-         * exposes output values after apply through the stack that owns the declaration.
-         */
         const Thing = (Effect.fn)("StripeResources.Thing")(function* (input: {
             readonly logicalId: string;
             readonly props: ExampleThingDeclarationPropsEntity["configuration"];
@@ -545,38 +558,54 @@ export type ExampleThingPropsSchemaInputResourceInputProperties = { readonly "na
 
 export const ExampleThingPropsSchemaInputResourceInputProperties = Schema.Struct({ "name": Schema.String.check(Schema.isMinLength(1).annotate({ "expected": "a value with a length of at least 1" })), "owner": Schema.optionalKey(Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" }))), "mode": Schema.optionalKey(Schema.Literal("fixed")), "unmatched": Schema.optionalKey(Schema.String), "settings": Schema.optionalKey(Schema.StructWithRest(Schema.Struct({ "owner": Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" })) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))])), "members": Schema.optionalKey(Schema.Array(Schema.StructWithRest(Schema.Struct({ "owner": Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" })) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]))) });
 ",
-  "/resourceOutputs.ts": "// This schema module comes from the selected resource contracts. Do not edit.
-
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's compiled regular expressions.
+  "/resourceOutputs.ts": "// biome-ignore-all lint/complexity/useRegexLiterals: Preserve the provider pattern source and flags.
 import { Schema } from "effect";
-
-export type ExampleThingOutputs = { readonly "ThingId": string };
-
-export const ExampleThingOutputsSchema = Schema.Struct({ "ThingId": Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" })) });
-",
-  "/things.ts": "// This schema module comes from the selected resource contracts. Do not edit.
-
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's compiled regular expressions.
+import { Function as Fn } from "effect";
+const initializeSchema = /* @__PURE__ */ (Fn.apply)(undefined);
+export const ExampleThingOutputsSchema = /* @__PURE__ */ initializeSchema(() => (Schema.Struct)({
+    "ThingId": (Schema.String.check)((Schema.isMaxCodePoints)(12))
+}));
+export type ExampleThingOutputs = typeof ExampleThingOutputsSchema.Type;",
+  "/things.ts": "// biome-ignore-all lint/complexity/useRegexLiterals: Preserve the provider pattern source and flags.
 import { Schema } from "effect";
+import { Function as Fn } from "effect";
 import { Effect } from "effect";
 import { StripeClient } from "../stripeClient.js";
 import type { StripeOperation } from "../stripeClientModel.js";
 import { stripeApiBaseUrl, stripeApiVersion } from "./configuration.js";
 import { Stripething } from "./models/common.js";
 
-export type CreateThingInput = { readonly "name": string, readonly "owner"?: string, readonly "mode"?: "fixed", readonly "unmatched"?: string, readonly "settings"?: { readonly "owner": string } & { readonly [x: string]: Schema.Json }, readonly "members"?: globalThis.ReadonlyArray<{ readonly "owner": string } & { readonly [x: string]: Schema.Json }> };
-export type CreateThingOutput = Stripething;
-export type CreateThingError = { readonly "error": { readonly "message"?: string } & { readonly [x: string]: Schema.Json } } & { readonly [x: string]: Schema.Json };
-export type ReadThingInput = { readonly "thing_id": string };
-export type ReadThingOutput = Stripething;
-export type ReadThingError = { readonly "error": { readonly "message"?: string } & { readonly [x: string]: Schema.Json } } & { readonly [x: string]: Schema.Json };
+const initializeSchema = /* @__PURE__ */ (Fn.apply)(undefined);
+export const CreateThingInput = /* @__PURE__ */ initializeSchema(() => (Schema.Struct)({
+    "name": (Schema.String.check)((Schema.isMinLength)(1)),
+    "owner": (Schema.optionalKey)((Schema.String.check)((Schema.isMaxCodePoints)(12))),
+    "mode": (Schema.optionalKey)((Schema.Literal)("fixed")),
+    "unmatched": (Schema.optionalKey)(Schema.String),
+    "settings": (Schema.optionalKey)((Schema.StructWithRest)((Schema.Struct)({
+        "owner": (Schema.String.check)((Schema.isMaxCodePoints)(12))
+    }), [(Schema.Record)(Schema.String, (Schema.Json.annotate)({ "expected": "JSON value" }))])),
+    "members": (Schema.optionalKey)((Schema.Array)((Schema.StructWithRest)((Schema.Struct)({
+        "owner": (Schema.String.check)((Schema.isMaxCodePoints)(12))
+    }), [(Schema.Record)(Schema.String, (Schema.Json.annotate)({ "expected": "JSON value" }))])))
+}));
+export type CreateThingInput = typeof CreateThingInput.Type;
+export const CreateThingError = /* @__PURE__ */ initializeSchema(() => (Schema.StructWithRest)((Schema.Struct)({
+    "error": (Schema.StructWithRest)((Schema.Struct)({
+        "message": (Schema.optionalKey)(Schema.String)
+    }), [(Schema.Record)(Schema.String, (Schema.Json.annotate)({ "expected": "JSON value" }))])
+}), [(Schema.Record)(Schema.String, (Schema.Json.annotate)({ "expected": "JSON value" }))]));
+export type CreateThingError = typeof CreateThingError.Type;
+export const ReadThingInput = /* @__PURE__ */ initializeSchema(() => (Schema.Struct)({
+    "thing_id": Schema.String
+}));
+export type ReadThingInput = typeof ReadThingInput.Type;
+export const ReadThingError = CreateThingError;
+export type ReadThingError = typeof ReadThingError.Type;
+export const CreateThingOutput = /* @__PURE__ */ initializeSchema(() => Stripething);
+export type CreateThingOutput = typeof CreateThingOutput.Type;
+export const ReadThingOutput = CreateThingOutput;
+export type ReadThingOutput = typeof ReadThingOutput.Type;
 
-export const CreateThingInput = Schema.Struct({ "name": Schema.String.check(Schema.isMinLength(1).annotate({ "expected": "a value with a length of at least 1" })), "owner": Schema.optionalKey(Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" }))), "mode": Schema.optionalKey(Schema.Literal("fixed")), "unmatched": Schema.optionalKey(Schema.String), "settings": Schema.optionalKey(Schema.StructWithRest(Schema.Struct({ "owner": Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" })) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))])), "members": Schema.optionalKey(Schema.Array(Schema.StructWithRest(Schema.Struct({ "owner": Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" })) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]))) });
-export const CreateThingOutput = Stripething;
-export const CreateThingError = Schema.StructWithRest(Schema.Struct({ "error": Schema.StructWithRest(Schema.Struct({ "message": Schema.optionalKey(Schema.String) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]);
-export const ReadThingInput = Schema.Struct({ "thing_id": Schema.String });
-export const ReadThingOutput = Stripething;
-export const ReadThingError = Schema.StructWithRest(Schema.Struct({ "error": Schema.StructWithRest(Schema.Struct({ "message": Schema.optionalKey(Schema.String) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]);
 /**
  * The CreateThingOperation value selects the schemas
  * that validate requests and decode responses for this API version.
@@ -623,7 +652,7 @@ export const ReadThingOperation: StripeOperation & {
  * The makeThingsClient Effect obtains the application's StripeClient service.
  * Its result exposes functions with the contracts fixed by this specification.
  */
-export const makeThingsClient = (Effect.gen)(function* () {
+export const makeThingsClient = /* @__PURE__ */ (Effect.gen)(function* () {
         const client = yield* StripeClient;
         /**
          * The CreateThing function validates its request before it invokes Stripe.
@@ -744,17 +773,38 @@ export * from "./resourceInputs/ExampleCatalogExportPropsEntitySchema.js";
 export * from "./resourceInputs/ExampleCatalogExportDocumentSchema.js";
 export * from "./things.js";
 ",
-  "/models/common.ts": "// This schema module comes from the selected resource contracts. Do not edit.
-
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's compiled regular expressions.
+  "/models/common.ts": "// biome-ignore-all lint/complexity/useRegexLiterals: Preserve the provider pattern source and flags.
 import { Schema } from "effect";
-
-export type Stripeowner = { readonly "id": string } & { readonly [x: string]: Schema.Json };
-export type Stripething = { readonly "id": string, readonly "secret"?: string, readonly "owner"?: string | Stripeowner, readonly "mode"?: string | Stripeowner, readonly "settings"?: { readonly "owner"?: string | Stripeowner } & { readonly [x: string]: Schema.Json }, readonly "members"?: globalThis.ReadonlyArray<{ readonly "owner"?: string | Stripeowner } & { readonly [x: string]: Schema.Json }> } & { readonly [x: string]: Schema.Json };
-
-export const Stripeowner = Schema.StructWithRest(Schema.Struct({ "id": Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" })) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]).annotate({ "identifier": "Stripeowner" });
-export const Stripething = (Schema.suspend)((): Schema.Codec<Stripething> => Schema.StructWithRest(Schema.Struct({ "id": Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" })), "secret": Schema.optionalKey(Schema.String), "owner": Schema.optionalKey(Schema.Union([Schema.String, Stripeowner])), "mode": Schema.optionalKey(Schema.Union([Schema.String, Stripeowner])), "settings": Schema.optionalKey(Schema.StructWithRest(Schema.Struct({ "owner": Schema.optionalKey(Schema.Union([Schema.String, Stripeowner])) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))])), "members": Schema.optionalKey(Schema.Array(Schema.StructWithRest(Schema.Struct({ "owner": Schema.optionalKey(Schema.Union([Schema.String, Stripeowner])) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]))) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]).annotate({ "identifier": "Stripething" }));
-",
+import { Function as Fn } from "effect";
+const initializeSchema = /* @__PURE__ */ (Fn.apply)(undefined);
+export const Stripeowner = /* @__PURE__ */ initializeSchema(() => ((Schema.StructWithRest)((Schema.Struct)({
+    "id": (Schema.String.check)((Schema.isMaxCodePoints)(12))
+}), [(Schema.Record)(Schema.String, (Schema.Json.annotate)({ "expected": "JSON value" }))]).annotate)({ "identifier": "Stripeowner" }));
+export type Stripeowner = typeof Stripeowner.Type;
+export const Stripething: Schema.Codec<Stripething> = /* @__PURE__ */ (Schema.suspend)((): Schema.Codec<Stripething> => ((Schema.StructWithRest)((Schema.Struct)({
+    "id": (Schema.String.check)((Schema.isMaxCodePoints)(12)),
+    "secret": (Schema.optionalKey)(Schema.String),
+    "owner": (Schema.optionalKey)((Schema.Union)([Schema.String, Stripeowner])),
+    "mode": (Schema.optionalKey)((Schema.Union)([Schema.String, Stripeowner])),
+    "settings": (Schema.optionalKey)((Schema.StructWithRest)((Schema.Struct)({
+        "owner": (Schema.optionalKey)((Schema.Union)([Schema.String, Stripeowner]))
+    }), [(Schema.Record)(Schema.String, (Schema.Json.annotate)({ "expected": "JSON value" }))])),
+    "members": (Schema.optionalKey)((Schema.Array)((Schema.StructWithRest)((Schema.Struct)({
+        "owner": (Schema.optionalKey)((Schema.Union)([Schema.String, Stripeowner]))
+    }), [(Schema.Record)(Schema.String, (Schema.Json.annotate)({ "expected": "JSON value" }))])))
+}), [(Schema.Record)(Schema.String, (Schema.Json.annotate)({ "expected": "JSON value" }))]).annotate)({ "identifier": "Stripething" }));
+export type Stripething = {
+    readonly "id": typeof Schema.String.Type;
+    readonly "secret"?: typeof Schema.String.Type;
+    readonly "owner"?: typeof Schema.String.Type | Stripeowner;
+    readonly "mode"?: typeof Schema.String.Type | Stripeowner;
+    readonly "settings"?: {
+        readonly "owner"?: typeof Schema.String.Type | Stripeowner;
+    } & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
+    readonly "members"?: ReadonlyArray<{
+        readonly "owner"?: typeof Schema.String.Type | Stripeowner;
+    } & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>>;
+} & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;",
   "/resourceBindings/CatalogExport.ts": "import { Schema } from "effect";
 import { ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
 import type { ExampleCatalogExportPropsEntity } from "../resourceInputs/ExampleCatalogExportPropsEntitySchema.js";
@@ -764,8 +814,8 @@ import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBindin
 export const ExampleCatalogExportResourceTypeSchema = (Schema.Struct)({ provider: (Schema.Literal)("stripe"), service: (Schema.Literal)("core"), resource: (Schema.Literal)("catalog-export") });
 
 /**
- * The ExampleCatalogExportResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The ExampleCatalogExportResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class ExampleCatalogExportResource<Props = ExampleCatalogExportPropsEntity> extends ResourceEntity<{
         readonly provider: "stripe";
@@ -781,8 +831,8 @@ export class ExampleCatalogExportResource<Props = ExampleCatalogExportPropsEntit
     }
 
     /**
-     * Successful lifecycle writes update this value for declarations owned by the stack.
-     * Reading an unavailable value throws ResourceOutputResolutionMissing.
+     * The OutputPath getter reads the value from the stack's saved outputs.
+     * It throws ResourceOutputResolutionMissing if the value is not available.
      */
     get OutputPath(): Required<ExampleCatalogExportOutputs>["OutputPath"] {
         const value: Required<ExampleCatalogExportOutputs>["OutputPath"] = (ResourceOutputBinding.value)(this.binding, this.key, "OutputPath", ExampleCatalogExportOutputsSchema.fields.OutputPath);
@@ -792,9 +842,8 @@ export class ExampleCatalogExportResource<Props = ExampleCatalogExportPropsEntit
 
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createExampleCatalogExportDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createExampleCatalogExportDeclaration<Props>(key: ResourceKey, props: Props, binding?: ResourceOutputBinding): ExampleCatalogExportResource<Props> {
     const resource: ExampleCatalogExportResource<Props> = new ExampleCatalogExportResource<Props>(key, props, binding);
@@ -888,8 +937,8 @@ export const exampleThingResourceClientLayer = (Layer.effect)(ExampleThingResour
 export const ExampleThingResourceTypeSchema = (Schema.Struct)({ provider: (Schema.Literal)("stripe"), service: (Schema.Literal)("core"), resource: (Schema.Literal)("thing") });
 
 /**
- * The ExampleThingResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The ExampleThingResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class ExampleThingResource<Props = ExampleThingPropsEntity> extends ResourceEntity<{
         readonly provider: "stripe";
@@ -905,8 +954,8 @@ export class ExampleThingResource<Props = ExampleThingPropsEntity> extends Resou
     }
 
     /**
-     * Successful lifecycle writes update this value for declarations owned by the stack.
-     * Reading an unavailable value throws ResourceOutputResolutionMissing.
+     * The ThingId getter reads the value from the stack's saved outputs.
+     * It throws ResourceOutputResolutionMissing if the value is not available.
      */
     get ThingId(): Required<ExampleThingOutputs>["ThingId"] {
         const value: Required<ExampleThingOutputs>["ThingId"] = (ResourceOutputBinding.value)(this.binding, this.key, "ThingId", ExampleThingOutputsSchema.fields.ThingId);
@@ -916,9 +965,8 @@ export class ExampleThingResource<Props = ExampleThingPropsEntity> extends Resou
 
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createExampleThingDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createExampleThingDeclaration<Props>(key: ResourceKey, props: Props, binding?: ResourceOutputBinding): ExampleThingResource<Props> {
     const resource: ExampleThingResource<Props> = new ExampleThingResource<Props>(key, props, binding);
@@ -1171,20 +1219,13 @@ import { ExampleCatalogExportPropsEntitySchema, type ExampleCatalogExportPropsEn
 import { ExampleCatalogExportOutputsSchema } from "./resourceOutputs.js";
 
 /**
- * The makeStripeResourceDeclarations Effect supplies the declaration methods
- * used by StripeResources. Run it in the stack's shared graph so declarations
- * register schemas in the resource model that will validate applied outputs.
+ * The makeStripeResourceDeclarations Effect must run in the stack's graph.
+ * Its methods register output schemas in the model that validates saved values.
  *
  */
 export const makeStripeResourceDeclarations = (Effect.gen)(function* () {
         const graph = yield* ResourceGraphBuilder;
 
-        /**
-         * The Thing declaration method registers a managed resource and its
-         * dependencies for the stack to apply. Relationship fields accept compatible
-         * resource entities before their applied values exist. The returned entity
-         * exposes output values after apply through the stack that owns the declaration.
-         */
         const Thing = (Effect.fn)("StripeResources.Thing")(function* (input: {
             readonly logicalId: string;
             readonly props: ExampleThingPropsEntity;
@@ -1207,12 +1248,6 @@ export const makeStripeResourceDeclarations = (Effect.gen)(function* () {
             return resource;
         });
 
-        /**
-         * The CatalogExport declaration method registers a managed resource and its
-         * dependencies for the stack to apply. Relationship fields accept compatible
-         * resource entities before their applied values exist. The returned entity
-         * exposes output values after apply through the stack that owns the declaration.
-         */
         const CatalogExport = (Effect.fn)("StripeResources.CatalogExport")(function* (input: {
             readonly logicalId: string;
             readonly props: ExampleCatalogExportPropsEntity;
@@ -1338,40 +1373,58 @@ export type ExampleThingPropsSchemaInputResourceInputProperties = { readonly "na
 
 export const ExampleThingPropsSchemaInputResourceInputProperties = Schema.Struct({ "name": Schema.String.check(Schema.isMinLength(1).annotate({ "expected": "a value with a length of at least 1" })), "owner": Schema.optionalKey(Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" }))), "mode": Schema.optionalKey(Schema.Literal("fixed")), "unmatched": Schema.optionalKey(Schema.String), "settings": Schema.optionalKey(Schema.StructWithRest(Schema.Struct({ "owner": Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" })) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))])), "members": Schema.optionalKey(Schema.Array(Schema.StructWithRest(Schema.Struct({ "owner": Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" })) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]))) });
 ",
-  "/resourceOutputs.ts": "// This schema module comes from the selected resource contracts. Do not edit.
-
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's compiled regular expressions.
+  "/resourceOutputs.ts": "// biome-ignore-all lint/complexity/useRegexLiterals: Preserve the provider pattern source and flags.
 import { Schema } from "effect";
-
-export type ExampleThingOutputs = { readonly "ThingId": string };
-export type ExampleCatalogExportOutputs = { readonly "OutputPath": string };
-
-export const ExampleThingOutputsSchema = Schema.Struct({ "ThingId": Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" })) });
-export const ExampleCatalogExportOutputsSchema = Schema.Struct({ "OutputPath": Schema.String.check(Schema.isMinLength(1).annotate({ "expected": "a value with a length of at least 1" })) });
-",
-  "/things.ts": "// This schema module comes from the selected resource contracts. Do not edit.
-
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's compiled regular expressions.
+import { Function as Fn } from "effect";
+const initializeSchema = /* @__PURE__ */ (Fn.apply)(undefined);
+export const ExampleThingOutputsSchema = /* @__PURE__ */ initializeSchema(() => (Schema.Struct)({
+    "ThingId": (Schema.String.check)((Schema.isMaxCodePoints)(12))
+}));
+export type ExampleThingOutputs = typeof ExampleThingOutputsSchema.Type;
+export const ExampleCatalogExportOutputsSchema = /* @__PURE__ */ initializeSchema(() => (Schema.Struct)({
+    "OutputPath": (Schema.String.check)((Schema.isMinLength)(1))
+}));
+export type ExampleCatalogExportOutputs = typeof ExampleCatalogExportOutputsSchema.Type;",
+  "/things.ts": "// biome-ignore-all lint/complexity/useRegexLiterals: Preserve the provider pattern source and flags.
 import { Schema } from "effect";
+import { Function as Fn } from "effect";
 import { Effect } from "effect";
 import { StripeClient } from "../stripeClient.js";
 import type { StripeOperation } from "../stripeClientModel.js";
 import { stripeApiBaseUrl, stripeApiVersion } from "./configuration.js";
 import { Stripething } from "./models/common.js";
 
-export type CreateThingInput = { readonly "name": string, readonly "owner"?: string, readonly "mode"?: "fixed", readonly "unmatched"?: string, readonly "settings"?: { readonly "owner": string } & { readonly [x: string]: Schema.Json }, readonly "members"?: globalThis.ReadonlyArray<{ readonly "owner": string } & { readonly [x: string]: Schema.Json }> };
-export type CreateThingOutput = Stripething;
-export type CreateThingError = { readonly "error": { readonly "message"?: string } & { readonly [x: string]: Schema.Json } } & { readonly [x: string]: Schema.Json };
-export type ReadThingInput = { readonly "thing_id": string };
-export type ReadThingOutput = Stripething;
-export type ReadThingError = { readonly "error": { readonly "message"?: string } & { readonly [x: string]: Schema.Json } } & { readonly [x: string]: Schema.Json };
+const initializeSchema = /* @__PURE__ */ (Fn.apply)(undefined);
+export const CreateThingInput = /* @__PURE__ */ initializeSchema(() => (Schema.Struct)({
+    "name": (Schema.String.check)((Schema.isMinLength)(1)),
+    "owner": (Schema.optionalKey)((Schema.String.check)((Schema.isMaxCodePoints)(12))),
+    "mode": (Schema.optionalKey)((Schema.Literal)("fixed")),
+    "unmatched": (Schema.optionalKey)(Schema.String),
+    "settings": (Schema.optionalKey)((Schema.StructWithRest)((Schema.Struct)({
+        "owner": (Schema.String.check)((Schema.isMaxCodePoints)(12))
+    }), [(Schema.Record)(Schema.String, (Schema.Json.annotate)({ "expected": "JSON value" }))])),
+    "members": (Schema.optionalKey)((Schema.Array)((Schema.StructWithRest)((Schema.Struct)({
+        "owner": (Schema.String.check)((Schema.isMaxCodePoints)(12))
+    }), [(Schema.Record)(Schema.String, (Schema.Json.annotate)({ "expected": "JSON value" }))])))
+}));
+export type CreateThingInput = typeof CreateThingInput.Type;
+export const CreateThingError = /* @__PURE__ */ initializeSchema(() => (Schema.StructWithRest)((Schema.Struct)({
+    "error": (Schema.StructWithRest)((Schema.Struct)({
+        "message": (Schema.optionalKey)(Schema.String)
+    }), [(Schema.Record)(Schema.String, (Schema.Json.annotate)({ "expected": "JSON value" }))])
+}), [(Schema.Record)(Schema.String, (Schema.Json.annotate)({ "expected": "JSON value" }))]));
+export type CreateThingError = typeof CreateThingError.Type;
+export const ReadThingInput = /* @__PURE__ */ initializeSchema(() => (Schema.Struct)({
+    "thing_id": Schema.String
+}));
+export type ReadThingInput = typeof ReadThingInput.Type;
+export const ReadThingError = CreateThingError;
+export type ReadThingError = typeof ReadThingError.Type;
+export const CreateThingOutput = /* @__PURE__ */ initializeSchema(() => Stripething);
+export type CreateThingOutput = typeof CreateThingOutput.Type;
+export const ReadThingOutput = CreateThingOutput;
+export type ReadThingOutput = typeof ReadThingOutput.Type;
 
-export const CreateThingInput = Schema.Struct({ "name": Schema.String.check(Schema.isMinLength(1).annotate({ "expected": "a value with a length of at least 1" })), "owner": Schema.optionalKey(Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" }))), "mode": Schema.optionalKey(Schema.Literal("fixed")), "unmatched": Schema.optionalKey(Schema.String), "settings": Schema.optionalKey(Schema.StructWithRest(Schema.Struct({ "owner": Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" })) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))])), "members": Schema.optionalKey(Schema.Array(Schema.StructWithRest(Schema.Struct({ "owner": Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" })) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]))) });
-export const CreateThingOutput = Stripething;
-export const CreateThingError = Schema.StructWithRest(Schema.Struct({ "error": Schema.StructWithRest(Schema.Struct({ "message": Schema.optionalKey(Schema.String) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]);
-export const ReadThingInput = Schema.Struct({ "thing_id": Schema.String });
-export const ReadThingOutput = Stripething;
-export const ReadThingError = Schema.StructWithRest(Schema.Struct({ "error": Schema.StructWithRest(Schema.Struct({ "message": Schema.optionalKey(Schema.String) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]);
 /**
  * The CreateThingOperation value selects the schemas
  * that validate requests and decode responses for this API version.
@@ -1418,7 +1471,7 @@ export const ReadThingOperation: StripeOperation & {
  * The makeThingsClient Effect obtains the application's StripeClient service.
  * Its result exposes functions with the contracts fixed by this specification.
  */
-export const makeThingsClient = (Effect.gen)(function* () {
+export const makeThingsClient = /* @__PURE__ */ (Effect.gen)(function* () {
         const client = yield* StripeClient;
         /**
          * The CreateThing function validates its request before it invokes Stripe.
@@ -1569,17 +1622,38 @@ export * from "./resourceInputs/ExampleThingPropsSchema.js";
 export * from "./resourceInputs/ExampleThingPropsEntitySchema.js";
 export * from "./things.js";
 ",
-  "/models/common.ts": "// This schema module comes from the selected resource contracts. Do not edit.
-
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's compiled regular expressions.
+  "/models/common.ts": "// biome-ignore-all lint/complexity/useRegexLiterals: Preserve the provider pattern source and flags.
 import { Schema } from "effect";
-
-export type Stripeowner = { readonly "id": string } & { readonly [x: string]: Schema.Json };
-export type Stripething = { readonly "id": string, readonly "secret"?: string, readonly "owner"?: string | Stripeowner, readonly "mode"?: string | Stripeowner, readonly "settings"?: { readonly "owner"?: string | Stripeowner } & { readonly [x: string]: Schema.Json }, readonly "members"?: globalThis.ReadonlyArray<{ readonly "owner"?: string | Stripeowner } & { readonly [x: string]: Schema.Json }> } & { readonly [x: string]: Schema.Json };
-
-export const Stripeowner = Schema.StructWithRest(Schema.Struct({ "id": Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" })) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]).annotate({ "identifier": "Stripeowner" });
-export const Stripething = (Schema.suspend)((): Schema.Codec<Stripething> => Schema.StructWithRest(Schema.Struct({ "id": Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" })), "secret": Schema.optionalKey(Schema.String), "owner": Schema.optionalKey(Schema.Union([Schema.String, Stripeowner])), "mode": Schema.optionalKey(Schema.Union([Schema.String, Stripeowner])), "settings": Schema.optionalKey(Schema.StructWithRest(Schema.Struct({ "owner": Schema.optionalKey(Schema.Union([Schema.String, Stripeowner])) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))])), "members": Schema.optionalKey(Schema.Array(Schema.StructWithRest(Schema.Struct({ "owner": Schema.optionalKey(Schema.Union([Schema.String, Stripeowner])) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]))) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]).annotate({ "identifier": "Stripething" }));
-",
+import { Function as Fn } from "effect";
+const initializeSchema = /* @__PURE__ */ (Fn.apply)(undefined);
+export const Stripeowner = /* @__PURE__ */ initializeSchema(() => ((Schema.StructWithRest)((Schema.Struct)({
+    "id": (Schema.String.check)((Schema.isMaxCodePoints)(12))
+}), [(Schema.Record)(Schema.String, (Schema.Json.annotate)({ "expected": "JSON value" }))]).annotate)({ "identifier": "Stripeowner" }));
+export type Stripeowner = typeof Stripeowner.Type;
+export const Stripething: Schema.Codec<Stripething> = /* @__PURE__ */ (Schema.suspend)((): Schema.Codec<Stripething> => ((Schema.StructWithRest)((Schema.Struct)({
+    "id": (Schema.String.check)((Schema.isMaxCodePoints)(12)),
+    "secret": (Schema.optionalKey)(Schema.String),
+    "owner": (Schema.optionalKey)((Schema.Union)([Schema.String, Stripeowner])),
+    "mode": (Schema.optionalKey)((Schema.Union)([Schema.String, Stripeowner])),
+    "settings": (Schema.optionalKey)((Schema.StructWithRest)((Schema.Struct)({
+        "owner": (Schema.optionalKey)((Schema.Union)([Schema.String, Stripeowner]))
+    }), [(Schema.Record)(Schema.String, (Schema.Json.annotate)({ "expected": "JSON value" }))])),
+    "members": (Schema.optionalKey)((Schema.Array)((Schema.StructWithRest)((Schema.Struct)({
+        "owner": (Schema.optionalKey)((Schema.Union)([Schema.String, Stripeowner]))
+    }), [(Schema.Record)(Schema.String, (Schema.Json.annotate)({ "expected": "JSON value" }))])))
+}), [(Schema.Record)(Schema.String, (Schema.Json.annotate)({ "expected": "JSON value" }))]).annotate)({ "identifier": "Stripething" }));
+export type Stripething = {
+    readonly "id": typeof Schema.String.Type;
+    readonly "secret"?: typeof Schema.String.Type;
+    readonly "owner"?: typeof Schema.String.Type | Stripeowner;
+    readonly "mode"?: typeof Schema.String.Type | Stripeowner;
+    readonly "settings"?: {
+        readonly "owner"?: typeof Schema.String.Type | Stripeowner;
+    } & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
+    readonly "members"?: ReadonlyArray<{
+        readonly "owner"?: typeof Schema.String.Type | Stripeowner;
+    } & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>>;
+} & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;",
   "/resourceBindings/Thing.ts": "import { Context, Effect, Layer, Schema } from "effect";
 import { ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
 import type { ExampleThingProps } from "../resourceInputs/ExampleThingPropsSchema.js";
@@ -1665,8 +1739,8 @@ export const exampleThingResourceClientLayer = (Layer.effect)(ExampleThingResour
 export const ExampleThingResourceTypeSchema = (Schema.Struct)({ provider: (Schema.Literal)("stripe"), service: (Schema.Literal)("core"), resource: (Schema.Literal)("thing") });
 
 /**
- * The ExampleThingResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The ExampleThingResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class ExampleThingResource<Props = ExampleThingPropsEntity> extends ResourceEntity<{
         readonly provider: "stripe";
@@ -1682,8 +1756,8 @@ export class ExampleThingResource<Props = ExampleThingPropsEntity> extends Resou
     }
 
     /**
-     * Successful lifecycle writes update this value for declarations owned by the stack.
-     * Reading an unavailable value throws ResourceOutputResolutionMissing.
+     * The ThingId getter reads the value from the stack's saved outputs.
+     * It throws ResourceOutputResolutionMissing if the value is not available.
      */
     get ThingId(): Required<ExampleThingOutputs>["ThingId"] {
         const value: Required<ExampleThingOutputs>["ThingId"] = (ResourceOutputBinding.value)(this.binding, this.key, "ThingId", ExampleThingOutputsSchema.fields.ThingId);
@@ -1693,9 +1767,8 @@ export class ExampleThingResource<Props = ExampleThingPropsEntity> extends Resou
 
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createExampleThingDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createExampleThingDeclaration<Props>(key: ResourceKey, props: Props, binding?: ResourceOutputBinding): ExampleThingResource<Props> {
     const resource: ExampleThingResource<Props> = new ExampleThingResource<Props>(key, props, binding);
@@ -1883,20 +1956,13 @@ import { ExampleThingPropsEntitySchema, type ExampleThingPropsEntity } from "./r
 import { ExampleThingOutputsSchema } from "./resourceOutputs.js";
 
 /**
- * The makeStripeResourceDeclarations Effect supplies the declaration methods
- * used by StripeResources. Run it in the stack's shared graph so declarations
- * register schemas in the resource model that will validate applied outputs.
+ * The makeStripeResourceDeclarations Effect must run in the stack's graph.
+ * Its methods register output schemas in the model that validates saved values.
  *
  */
 export const makeStripeResourceDeclarations = (Effect.gen)(function* () {
         const graph = yield* ResourceGraphBuilder;
 
-        /**
-         * The Thing declaration method registers a managed resource and its
-         * dependencies for the stack to apply. Relationship fields accept compatible
-         * resource entities before their applied values exist. The returned entity
-         * exposes output values after apply through the stack that owns the declaration.
-         */
         const Thing = (Effect.fn)("StripeResources.Thing")(function* (input: {
             readonly logicalId: string;
             readonly props: ExampleThingPropsEntity;
@@ -1961,44 +2027,60 @@ export type ExampleThingPropsSchemaInputResourceInputProperties = { readonly "na
 
 export const ExampleThingPropsSchemaInputResourceInputProperties = Schema.Struct({ "name": Schema.String.check(Schema.isMinLength(1).annotate({ "expected": "a value with a length of at least 1" })), "owner": Schema.optionalKey(Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" }))), "mode": Schema.optionalKey(Schema.Literal("fixed")), "unmatched": Schema.optionalKey(Schema.String), "settings": Schema.optionalKey(Schema.StructWithRest(Schema.Struct({ "owner": Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" })) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))])), "members": Schema.optionalKey(Schema.Array(Schema.StructWithRest(Schema.Struct({ "owner": Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" })) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]))) });
 ",
-  "/resourceOutputs.ts": "// This schema module comes from the selected resource contracts. Do not edit.
-
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's compiled regular expressions.
+  "/resourceOutputs.ts": "// biome-ignore-all lint/complexity/useRegexLiterals: Preserve the provider pattern source and flags.
 import { Schema } from "effect";
-
-export type ExampleThingOutputs = { readonly "ThingId": string };
-
-export const ExampleThingOutputsSchema = Schema.Struct({ "ThingId": Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" })) });
-",
-  "/things.ts": "// This schema module comes from the selected resource contracts. Do not edit.
-
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's compiled regular expressions.
+import { Function as Fn } from "effect";
+const initializeSchema = /* @__PURE__ */ (Fn.apply)(undefined);
+export const ExampleThingOutputsSchema = /* @__PURE__ */ initializeSchema(() => (Schema.Struct)({
+    "ThingId": (Schema.String.check)((Schema.isMaxCodePoints)(12))
+}));
+export type ExampleThingOutputs = typeof ExampleThingOutputsSchema.Type;",
+  "/things.ts": "// biome-ignore-all lint/complexity/useRegexLiterals: Preserve the provider pattern source and flags.
 import { Schema } from "effect";
+import { Function as Fn } from "effect";
 import { Effect } from "effect";
 import { StripeClient } from "../stripeClient.js";
 import type { StripeOperation } from "../stripeClientModel.js";
 import { stripeApiBaseUrl, stripeApiVersion } from "./configuration.js";
 import { Stripething } from "./models/common.js";
 
-export type CreateThingInput = { readonly "name": string, readonly "owner"?: string, readonly "mode"?: "fixed", readonly "unmatched"?: string, readonly "settings"?: { readonly "owner": string } & { readonly [x: string]: Schema.Json }, readonly "members"?: globalThis.ReadonlyArray<{ readonly "owner": string } & { readonly [x: string]: Schema.Json }> };
-export type CreateThingOutput = Stripething;
-export type CreateThingError = { readonly "error": { readonly "message"?: string } & { readonly [x: string]: Schema.Json } } & { readonly [x: string]: Schema.Json };
-export type ReadThingInput = { readonly "thing_id": string };
-export type ReadThingOutput = Stripething;
-export type ReadThingError = { readonly "error": { readonly "message"?: string } & { readonly [x: string]: Schema.Json } } & { readonly [x: string]: Schema.Json };
-export type RemoveThingInput = { readonly "thing_id": string };
-export type RemoveThingOutput = Stripething;
-export type RemoveThingError = { readonly "error": { readonly "message"?: string } & { readonly [x: string]: Schema.Json } } & { readonly [x: string]: Schema.Json };
+const initializeSchema = /* @__PURE__ */ (Fn.apply)(undefined);
+export const CreateThingInput = /* @__PURE__ */ initializeSchema(() => (Schema.Struct)({
+    "name": (Schema.String.check)((Schema.isMinLength)(1)),
+    "owner": (Schema.optionalKey)((Schema.String.check)((Schema.isMaxCodePoints)(12))),
+    "mode": (Schema.optionalKey)((Schema.Literal)("fixed")),
+    "unmatched": (Schema.optionalKey)(Schema.String),
+    "settings": (Schema.optionalKey)((Schema.StructWithRest)((Schema.Struct)({
+        "owner": (Schema.String.check)((Schema.isMaxCodePoints)(12))
+    }), [(Schema.Record)(Schema.String, (Schema.Json.annotate)({ "expected": "JSON value" }))])),
+    "members": (Schema.optionalKey)((Schema.Array)((Schema.StructWithRest)((Schema.Struct)({
+        "owner": (Schema.String.check)((Schema.isMaxCodePoints)(12))
+    }), [(Schema.Record)(Schema.String, (Schema.Json.annotate)({ "expected": "JSON value" }))])))
+}));
+export type CreateThingInput = typeof CreateThingInput.Type;
+export const CreateThingError = /* @__PURE__ */ initializeSchema(() => (Schema.StructWithRest)((Schema.Struct)({
+    "error": (Schema.StructWithRest)((Schema.Struct)({
+        "message": (Schema.optionalKey)(Schema.String)
+    }), [(Schema.Record)(Schema.String, (Schema.Json.annotate)({ "expected": "JSON value" }))])
+}), [(Schema.Record)(Schema.String, (Schema.Json.annotate)({ "expected": "JSON value" }))]));
+export type CreateThingError = typeof CreateThingError.Type;
+export const ReadThingInput = /* @__PURE__ */ initializeSchema(() => (Schema.Struct)({
+    "thing_id": Schema.String
+}));
+export type ReadThingInput = typeof ReadThingInput.Type;
+export const ReadThingError = CreateThingError;
+export type ReadThingError = typeof ReadThingError.Type;
+export const RemoveThingInput = ReadThingInput;
+export type RemoveThingInput = typeof RemoveThingInput.Type;
+export const RemoveThingError = CreateThingError;
+export type RemoveThingError = typeof RemoveThingError.Type;
+export const CreateThingOutput = /* @__PURE__ */ initializeSchema(() => Stripething);
+export type CreateThingOutput = typeof CreateThingOutput.Type;
+export const ReadThingOutput = CreateThingOutput;
+export type ReadThingOutput = typeof ReadThingOutput.Type;
+export const RemoveThingOutput = CreateThingOutput;
+export type RemoveThingOutput = typeof RemoveThingOutput.Type;
 
-export const CreateThingInput = Schema.Struct({ "name": Schema.String.check(Schema.isMinLength(1).annotate({ "expected": "a value with a length of at least 1" })), "owner": Schema.optionalKey(Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" }))), "mode": Schema.optionalKey(Schema.Literal("fixed")), "unmatched": Schema.optionalKey(Schema.String), "settings": Schema.optionalKey(Schema.StructWithRest(Schema.Struct({ "owner": Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" })) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))])), "members": Schema.optionalKey(Schema.Array(Schema.StructWithRest(Schema.Struct({ "owner": Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" })) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]))) });
-export const CreateThingOutput = Stripething;
-export const CreateThingError = Schema.StructWithRest(Schema.Struct({ "error": Schema.StructWithRest(Schema.Struct({ "message": Schema.optionalKey(Schema.String) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]);
-export const ReadThingInput = Schema.Struct({ "thing_id": Schema.String });
-export const ReadThingOutput = Stripething;
-export const ReadThingError = Schema.StructWithRest(Schema.Struct({ "error": Schema.StructWithRest(Schema.Struct({ "message": Schema.optionalKey(Schema.String) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]);
-export const RemoveThingInput = Schema.Struct({ "thing_id": Schema.String });
-export const RemoveThingOutput = Stripething;
-export const RemoveThingError = Schema.StructWithRest(Schema.Struct({ "error": Schema.StructWithRest(Schema.Struct({ "message": Schema.optionalKey(Schema.String) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]);
 /**
  * The CreateThingOperation value selects the schemas
  * that validate requests and decode responses for this API version.
@@ -2066,7 +2148,7 @@ export const RemoveThingOperation: StripeOperation & {
  * The makeThingsClient Effect obtains the application's StripeClient service.
  * Its result exposes functions with the contracts fixed by this specification.
  */
-export const makeThingsClient = (Effect.gen)(function* () {
+export const makeThingsClient = /* @__PURE__ */ (Effect.gen)(function* () {
         const client = yield* StripeClient;
         /**
          * The CreateThing function validates its request before it invokes Stripe.
@@ -2436,35 +2518,45 @@ exports[`Stripe resource operation bindings and input compilation > Generated cl
 export const stripeApiVersion = "1";
 export const stripeApiBaseUrl = "https://example.invalid";
 ",
-  "/dependents.ts": "// This schema module comes from the selected resource contracts. Do not edit.
-
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's compiled regular expressions.
+  "/dependents.ts": "// biome-ignore-all lint/complexity/useRegexLiterals: Preserve the provider pattern source and flags.
 import { Schema } from "effect";
+import { Function as Fn } from "effect";
 import { Effect } from "effect";
 import { StripeClient } from "../stripeClient.js";
 import type { StripeOperation } from "../stripeClientModel.js";
 import { stripeApiBaseUrl, stripeApiVersion } from "./configuration.js";
 import { Stripedependent } from "./models/common.js";
 
-export type CreateDependentInput = { readonly "destination": string };
-export type CreateDependentOutput = Stripedependent;
-export type CreateDependentError = { readonly "error": { readonly "message"?: string } & { readonly [x: string]: Schema.Json } } & { readonly [x: string]: Schema.Json };
-export type ReadDependentInput = { readonly "dependent_id": string };
-export type ReadDependentOutput = Stripedependent;
-export type ReadDependentError = { readonly "error": { readonly "message"?: string } & { readonly [x: string]: Schema.Json } } & { readonly [x: string]: Schema.Json };
-export type RemoveDependentInput = { readonly "dependent_id": string };
-export type RemoveDependentOutput = { readonly "deleted": boolean } & { readonly [x: string]: Schema.Json };
-export type RemoveDependentError = { readonly "error": { readonly "message"?: string } & { readonly [x: string]: Schema.Json } } & { readonly [x: string]: Schema.Json };
+const initializeSchema = /* @__PURE__ */ (Fn.apply)(undefined);
+export const CreateDependentInput = /* @__PURE__ */ initializeSchema(() => (Schema.Struct)({
+    "destination": (Schema.String.check)((Schema.isMaxCodePoints)(12))
+}));
+export type CreateDependentInput = typeof CreateDependentInput.Type;
+export const CreateDependentError = /* @__PURE__ */ initializeSchema(() => (Schema.StructWithRest)((Schema.Struct)({
+    "error": (Schema.StructWithRest)((Schema.Struct)({
+        "message": (Schema.optionalKey)(Schema.String)
+    }), [(Schema.Record)(Schema.String, (Schema.Json.annotate)({ "expected": "JSON value" }))])
+}), [(Schema.Record)(Schema.String, (Schema.Json.annotate)({ "expected": "JSON value" }))]));
+export type CreateDependentError = typeof CreateDependentError.Type;
+export const ReadDependentInput = /* @__PURE__ */ initializeSchema(() => (Schema.Struct)({
+    "dependent_id": Schema.String
+}));
+export type ReadDependentInput = typeof ReadDependentInput.Type;
+export const ReadDependentError = CreateDependentError;
+export type ReadDependentError = typeof ReadDependentError.Type;
+export const RemoveDependentInput = ReadDependentInput;
+export type RemoveDependentInput = typeof RemoveDependentInput.Type;
+export const RemoveDependentOutput = /* @__PURE__ */ initializeSchema(() => (Schema.StructWithRest)((Schema.Struct)({
+    "deleted": Schema.Boolean
+}), [(Schema.Record)(Schema.String, (Schema.Json.annotate)({ "expected": "JSON value" }))]));
+export type RemoveDependentOutput = typeof RemoveDependentOutput.Type;
+export const RemoveDependentError = CreateDependentError;
+export type RemoveDependentError = typeof RemoveDependentError.Type;
+export const CreateDependentOutput = /* @__PURE__ */ initializeSchema(() => Stripedependent);
+export type CreateDependentOutput = typeof CreateDependentOutput.Type;
+export const ReadDependentOutput = CreateDependentOutput;
+export type ReadDependentOutput = typeof ReadDependentOutput.Type;
 
-export const CreateDependentInput = Schema.Struct({ "destination": Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" })) });
-export const CreateDependentOutput = Stripedependent;
-export const CreateDependentError = Schema.StructWithRest(Schema.Struct({ "error": Schema.StructWithRest(Schema.Struct({ "message": Schema.optionalKey(Schema.String) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]);
-export const ReadDependentInput = Schema.Struct({ "dependent_id": Schema.String });
-export const ReadDependentOutput = Stripedependent;
-export const ReadDependentError = Schema.StructWithRest(Schema.Struct({ "error": Schema.StructWithRest(Schema.Struct({ "message": Schema.optionalKey(Schema.String) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]);
-export const RemoveDependentInput = Schema.Struct({ "dependent_id": Schema.String });
-export const RemoveDependentOutput = Schema.StructWithRest(Schema.Struct({ "deleted": Schema.Boolean }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]);
-export const RemoveDependentError = Schema.StructWithRest(Schema.Struct({ "error": Schema.StructWithRest(Schema.Struct({ "message": Schema.optionalKey(Schema.String) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]);
 /**
  * The CreateDependentOperation value selects the schemas
  * that validate requests and decode responses for this API version.
@@ -2532,7 +2624,7 @@ export const RemoveDependentOperation: StripeOperation & {
  * The makeDependentsClient Effect obtains the application's StripeClient service.
  * Its result exposes functions with the contracts fixed by this specification.
  */
-export const makeDependentsClient = (Effect.gen)(function* () {
+export const makeDependentsClient = /* @__PURE__ */ (Effect.gen)(function* () {
         const client = yield* StripeClient;
         /**
          * The CreateDependent function validates its request before it invokes Stripe.
@@ -2590,52 +2682,79 @@ export * from "./owners.js";
 export * from "./ownersThings.js";
 export * from "./dependents.js";
 ",
-  "/models/common.ts": "// This schema module comes from the selected resource contracts. Do not edit.
-
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's compiled regular expressions.
+  "/models/common.ts": "// biome-ignore-all lint/complexity/useRegexLiterals: Preserve the provider pattern source and flags.
 import { Schema } from "effect";
-
-export type Stripeowner = { readonly "id": string } & { readonly [x: string]: Schema.Json };
-export type Stripething = { readonly "id": string, readonly "object": "thing" } & { readonly [x: string]: Schema.Json };
-export type Stripeother_thing = { readonly "id": string, readonly "object": "other" } & { readonly [x: string]: Schema.Json };
-export type Stripething_result = Stripething | Stripeother_thing;
-export type Stripedependent = { readonly "id": string, readonly "source"?: string } & { readonly [x: string]: Schema.Json };
-
-export const Stripeowner = Schema.StructWithRest(Schema.Struct({ "id": Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" })) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]).annotate({ "identifier": "Stripeowner" });
-export const Stripething = Schema.StructWithRest(Schema.Struct({ "id": Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" })), "object": Schema.Literal("thing") }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]).annotate({ "identifier": "Stripething" });
-export const Stripeother_thing = Schema.StructWithRest(Schema.Struct({ "id": Schema.String, "object": Schema.Literal("other") }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]).annotate({ "identifier": "Stripeother_thing" });
-export const Stripething_result = (Schema.suspend)((): Schema.Codec<Stripething_result> => Schema.Union([Stripething, Stripeother_thing]).annotate({ "identifier": "Stripething_result" }));
-export const Stripedependent = Schema.StructWithRest(Schema.Struct({ "id": Schema.String, "source": Schema.optionalKey(Schema.String) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]).annotate({ "identifier": "Stripedependent" });
-",
-  "/owners.ts": "// This schema module comes from the selected resource contracts. Do not edit.
-
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's compiled regular expressions.
+import { Function as Fn } from "effect";
+const initializeSchema = /* @__PURE__ */ (Fn.apply)(undefined);
+export const Stripeowner = /* @__PURE__ */ initializeSchema(() => ((Schema.StructWithRest)((Schema.Struct)({
+    "id": (Schema.String.check)((Schema.isMaxCodePoints)(12))
+}), [(Schema.Record)(Schema.String, (Schema.Json.annotate)({ "expected": "JSON value" }))]).annotate)({ "identifier": "Stripeowner" }));
+export type Stripeowner = typeof Stripeowner.Type;
+export const Stripedependent = /* @__PURE__ */ initializeSchema(() => ((Schema.StructWithRest)((Schema.Struct)({
+    "id": Schema.String,
+    "source": (Schema.optionalKey)(Schema.String)
+}), [(Schema.Record)(Schema.String, (Schema.Json.annotate)({ "expected": "JSON value" }))]).annotate)({ "identifier": "Stripedependent" }));
+export type Stripedependent = typeof Stripedependent.Type;
+export const Stripething = /* @__PURE__ */ initializeSchema(() => ((Schema.StructWithRest)((Schema.Struct)({
+    "id": (Schema.String.check)((Schema.isMaxCodePoints)(12)),
+    "object": (Schema.Literal)("thing")
+}), [(Schema.Record)(Schema.String, (Schema.Json.annotate)({ "expected": "JSON value" }))]).annotate)({ "identifier": "Stripething" }));
+export type Stripething = typeof Stripething.Type;
+export const Stripeother_thing = /* @__PURE__ */ initializeSchema(() => ((Schema.StructWithRest)((Schema.Struct)({
+    "id": Schema.String,
+    "object": (Schema.Literal)("other")
+}), [(Schema.Record)(Schema.String, (Schema.Json.annotate)({ "expected": "JSON value" }))]).annotate)({ "identifier": "Stripeother_thing" }));
+export type Stripeother_thing = typeof Stripeother_thing.Type;
+export const Stripething_result: Schema.Codec<Stripething_result> = /* @__PURE__ */ (Schema.suspend)((): Schema.Codec<Stripething_result> => ((Schema.Union)([Stripething, Stripeother_thing]).annotate)({ "identifier": "Stripething_result" }));
+export type Stripething_result = Stripething | Stripeother_thing;",
+  "/owners.ts": "// biome-ignore-all lint/complexity/useRegexLiterals: Preserve the provider pattern source and flags.
 import { Schema } from "effect";
+import { Function as Fn } from "effect";
 import { Effect } from "effect";
 import { StripeClient } from "../stripeClient.js";
 import type { StripeOperation } from "../stripeClientModel.js";
 import { stripeApiBaseUrl, stripeApiVersion } from "./configuration.js";
 import { Stripeowner } from "./models/common.js";
 
-export type CreateOwnerInput = { readonly "name": string, readonly "owner"?: string, readonly "mode"?: "fixed", readonly "unmatched"?: string, readonly "settings"?: { readonly "owner": string } & { readonly [x: string]: Schema.Json }, readonly "members"?: globalThis.ReadonlyArray<{ readonly "owner": string } & { readonly [x: string]: Schema.Json }> };
-export type CreateOwnerOutput = Stripeowner;
-export type CreateOwnerError = { readonly "error": { readonly "message"?: string } & { readonly [x: string]: Schema.Json } } & { readonly [x: string]: Schema.Json };
-export type ReadOwnerInput = { readonly "thing_id": string };
-export type ReadOwnerOutput = Stripeowner;
-export type ReadOwnerError = { readonly "error": { readonly "message"?: string } & { readonly [x: string]: Schema.Json } } & { readonly [x: string]: Schema.Json };
-export type RemoveOwnerInput = { readonly "thing_id": string };
-export type RemoveOwnerOutput = { readonly "deleted": boolean } & { readonly [x: string]: Schema.Json };
-export type RemoveOwnerError = { readonly "error": { readonly "message"?: string } & { readonly [x: string]: Schema.Json } } & { readonly [x: string]: Schema.Json };
+const initializeSchema = /* @__PURE__ */ (Fn.apply)(undefined);
+export const CreateOwnerInput = /* @__PURE__ */ initializeSchema(() => (Schema.Struct)({
+    "name": (Schema.String.check)((Schema.isMinLength)(1)),
+    "owner": (Schema.optionalKey)((Schema.String.check)((Schema.isMaxCodePoints)(12))),
+    "mode": (Schema.optionalKey)((Schema.Literal)("fixed")),
+    "unmatched": (Schema.optionalKey)(Schema.String),
+    "settings": (Schema.optionalKey)((Schema.StructWithRest)((Schema.Struct)({
+        "owner": (Schema.String.check)((Schema.isMaxCodePoints)(12))
+    }), [(Schema.Record)(Schema.String, (Schema.Json.annotate)({ "expected": "JSON value" }))])),
+    "members": (Schema.optionalKey)((Schema.Array)((Schema.StructWithRest)((Schema.Struct)({
+        "owner": (Schema.String.check)((Schema.isMaxCodePoints)(12))
+    }), [(Schema.Record)(Schema.String, (Schema.Json.annotate)({ "expected": "JSON value" }))])))
+}));
+export type CreateOwnerInput = typeof CreateOwnerInput.Type;
+export const CreateOwnerError = /* @__PURE__ */ initializeSchema(() => (Schema.StructWithRest)((Schema.Struct)({
+    "error": (Schema.StructWithRest)((Schema.Struct)({
+        "message": (Schema.optionalKey)(Schema.String)
+    }), [(Schema.Record)(Schema.String, (Schema.Json.annotate)({ "expected": "JSON value" }))])
+}), [(Schema.Record)(Schema.String, (Schema.Json.annotate)({ "expected": "JSON value" }))]));
+export type CreateOwnerError = typeof CreateOwnerError.Type;
+export const ReadOwnerInput = /* @__PURE__ */ initializeSchema(() => (Schema.Struct)({
+    "thing_id": Schema.String
+}));
+export type ReadOwnerInput = typeof ReadOwnerInput.Type;
+export const ReadOwnerError = CreateOwnerError;
+export type ReadOwnerError = typeof ReadOwnerError.Type;
+export const RemoveOwnerInput = ReadOwnerInput;
+export type RemoveOwnerInput = typeof RemoveOwnerInput.Type;
+export const RemoveOwnerOutput = /* @__PURE__ */ initializeSchema(() => (Schema.StructWithRest)((Schema.Struct)({
+    "deleted": Schema.Boolean
+}), [(Schema.Record)(Schema.String, (Schema.Json.annotate)({ "expected": "JSON value" }))]));
+export type RemoveOwnerOutput = typeof RemoveOwnerOutput.Type;
+export const RemoveOwnerError = CreateOwnerError;
+export type RemoveOwnerError = typeof RemoveOwnerError.Type;
+export const CreateOwnerOutput = /* @__PURE__ */ initializeSchema(() => Stripeowner);
+export type CreateOwnerOutput = typeof CreateOwnerOutput.Type;
+export const ReadOwnerOutput = CreateOwnerOutput;
+export type ReadOwnerOutput = typeof ReadOwnerOutput.Type;
 
-export const CreateOwnerInput = Schema.Struct({ "name": Schema.String.check(Schema.isMinLength(1).annotate({ "expected": "a value with a length of at least 1" })), "owner": Schema.optionalKey(Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" }))), "mode": Schema.optionalKey(Schema.Literal("fixed")), "unmatched": Schema.optionalKey(Schema.String), "settings": Schema.optionalKey(Schema.StructWithRest(Schema.Struct({ "owner": Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" })) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))])), "members": Schema.optionalKey(Schema.Array(Schema.StructWithRest(Schema.Struct({ "owner": Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" })) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]))) });
-export const CreateOwnerOutput = Stripeowner;
-export const CreateOwnerError = Schema.StructWithRest(Schema.Struct({ "error": Schema.StructWithRest(Schema.Struct({ "message": Schema.optionalKey(Schema.String) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]);
-export const ReadOwnerInput = Schema.Struct({ "thing_id": Schema.String });
-export const ReadOwnerOutput = Stripeowner;
-export const ReadOwnerError = Schema.StructWithRest(Schema.Struct({ "error": Schema.StructWithRest(Schema.Struct({ "message": Schema.optionalKey(Schema.String) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]);
-export const RemoveOwnerInput = Schema.Struct({ "thing_id": Schema.String });
-export const RemoveOwnerOutput = Schema.StructWithRest(Schema.Struct({ "deleted": Schema.Boolean }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]);
-export const RemoveOwnerError = Schema.StructWithRest(Schema.Struct({ "error": Schema.StructWithRest(Schema.Struct({ "message": Schema.optionalKey(Schema.String) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]);
 /**
  * The CreateOwnerOperation value selects the schemas
  * that validate requests and decode responses for this API version.
@@ -2703,7 +2822,7 @@ export const RemoveOwnerOperation: StripeOperation & {
  * The makeOwnersClient Effect obtains the application's StripeClient service.
  * Its result exposes functions with the contracts fixed by this specification.
  */
-export const makeOwnersClient = (Effect.gen)(function* () {
+export const makeOwnersClient = /* @__PURE__ */ (Effect.gen)(function* () {
         const client = yield* StripeClient;
         /**
          * The CreateOwner function validates its request before it invokes Stripe.
@@ -2739,35 +2858,56 @@ export const makeOwnersClient = (Effect.gen)(function* () {
         };
     });
 ",
-  "/ownersThings.ts": "// This schema module comes from the selected resource contracts. Do not edit.
-
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's compiled regular expressions.
+  "/ownersThings.ts": "// biome-ignore-all lint/complexity/useRegexLiterals: Preserve the provider pattern source and flags.
 import { Schema } from "effect";
+import { Function as Fn } from "effect";
 import { Effect } from "effect";
 import { StripeClient } from "../stripeClient.js";
 import type { StripeOperation } from "../stripeClientModel.js";
 import { stripeApiBaseUrl, stripeApiVersion } from "./configuration.js";
 import { Stripething_result } from "./models/common.js";
 
-export type CreateThingInput = { readonly "name": string, readonly "owner"?: string, readonly "mode"?: "fixed", readonly "unmatched"?: string, readonly "settings"?: { readonly "owner": string } & { readonly [x: string]: Schema.Json }, readonly "members"?: globalThis.ReadonlyArray<{ readonly "owner": string } & { readonly [x: string]: Schema.Json }>, readonly "parent_id": string };
-export type CreateThingOutput = Stripething_result;
-export type CreateThingError = { readonly "error": { readonly "message"?: string } & { readonly [x: string]: Schema.Json } } & { readonly [x: string]: Schema.Json };
-export type ReadThingInput = { readonly "parent_id": string, readonly "thing_id": string };
-export type ReadThingOutput = Stripething_result;
-export type ReadThingError = { readonly "error": { readonly "message"?: string } & { readonly [x: string]: Schema.Json } } & { readonly [x: string]: Schema.Json };
-export type RemoveThingInput = { readonly "parent_id": string, readonly "thing_id": string };
-export type RemoveThingOutput = { readonly "deleted": boolean } & { readonly [x: string]: Schema.Json };
-export type RemoveThingError = { readonly "error": { readonly "message"?: string } & { readonly [x: string]: Schema.Json } } & { readonly [x: string]: Schema.Json };
+const initializeSchema = /* @__PURE__ */ (Fn.apply)(undefined);
+export const CreateThingInput = /* @__PURE__ */ initializeSchema(() => (Schema.Struct)({
+    "name": (Schema.String.check)((Schema.isMinLength)(1)),
+    "owner": (Schema.optionalKey)((Schema.String.check)((Schema.isMaxCodePoints)(12))),
+    "mode": (Schema.optionalKey)((Schema.Literal)("fixed")),
+    "unmatched": (Schema.optionalKey)(Schema.String),
+    "settings": (Schema.optionalKey)((Schema.StructWithRest)((Schema.Struct)({
+        "owner": (Schema.String.check)((Schema.isMaxCodePoints)(12))
+    }), [(Schema.Record)(Schema.String, (Schema.Json.annotate)({ "expected": "JSON value" }))])),
+    "members": (Schema.optionalKey)((Schema.Array)((Schema.StructWithRest)((Schema.Struct)({
+        "owner": (Schema.String.check)((Schema.isMaxCodePoints)(12))
+    }), [(Schema.Record)(Schema.String, (Schema.Json.annotate)({ "expected": "JSON value" }))]))),
+    "parent_id": (Schema.String.check)((Schema.isMaxCodePoints)(12))
+}));
+export type CreateThingInput = typeof CreateThingInput.Type;
+export const CreateThingError = /* @__PURE__ */ initializeSchema(() => (Schema.StructWithRest)((Schema.Struct)({
+    "error": (Schema.StructWithRest)((Schema.Struct)({
+        "message": (Schema.optionalKey)(Schema.String)
+    }), [(Schema.Record)(Schema.String, (Schema.Json.annotate)({ "expected": "JSON value" }))])
+}), [(Schema.Record)(Schema.String, (Schema.Json.annotate)({ "expected": "JSON value" }))]));
+export type CreateThingError = typeof CreateThingError.Type;
+export const ReadThingInput = /* @__PURE__ */ initializeSchema(() => (Schema.Struct)({
+    "parent_id": (Schema.String.check)((Schema.isMaxCodePoints)(12)),
+    "thing_id": Schema.String
+}));
+export type ReadThingInput = typeof ReadThingInput.Type;
+export const ReadThingError = CreateThingError;
+export type ReadThingError = typeof ReadThingError.Type;
+export const RemoveThingInput = ReadThingInput;
+export type RemoveThingInput = typeof RemoveThingInput.Type;
+export const RemoveThingOutput = /* @__PURE__ */ initializeSchema(() => (Schema.StructWithRest)((Schema.Struct)({
+    "deleted": Schema.Boolean
+}), [(Schema.Record)(Schema.String, (Schema.Json.annotate)({ "expected": "JSON value" }))]));
+export type RemoveThingOutput = typeof RemoveThingOutput.Type;
+export const RemoveThingError = CreateThingError;
+export type RemoveThingError = typeof RemoveThingError.Type;
+export const CreateThingOutput = /* @__PURE__ */ initializeSchema(() => Stripething_result);
+export type CreateThingOutput = typeof CreateThingOutput.Type;
+export const ReadThingOutput = CreateThingOutput;
+export type ReadThingOutput = typeof ReadThingOutput.Type;
 
-export const CreateThingInput = Schema.Struct({ "name": Schema.String.check(Schema.isMinLength(1).annotate({ "expected": "a value with a length of at least 1" })), "owner": Schema.optionalKey(Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" }))), "mode": Schema.optionalKey(Schema.Literal("fixed")), "unmatched": Schema.optionalKey(Schema.String), "settings": Schema.optionalKey(Schema.StructWithRest(Schema.Struct({ "owner": Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" })) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))])), "members": Schema.optionalKey(Schema.Array(Schema.StructWithRest(Schema.Struct({ "owner": Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" })) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]))), "parent_id": Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" })) });
-export const CreateThingOutput = Stripething_result;
-export const CreateThingError = Schema.StructWithRest(Schema.Struct({ "error": Schema.StructWithRest(Schema.Struct({ "message": Schema.optionalKey(Schema.String) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]);
-export const ReadThingInput = Schema.Struct({ "parent_id": Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" })), "thing_id": Schema.String });
-export const ReadThingOutput = Stripething_result;
-export const ReadThingError = Schema.StructWithRest(Schema.Struct({ "error": Schema.StructWithRest(Schema.Struct({ "message": Schema.optionalKey(Schema.String) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]);
-export const RemoveThingInput = Schema.Struct({ "parent_id": Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" })), "thing_id": Schema.String });
-export const RemoveThingOutput = Schema.StructWithRest(Schema.Struct({ "deleted": Schema.Boolean }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]);
-export const RemoveThingError = Schema.StructWithRest(Schema.Struct({ "error": Schema.StructWithRest(Schema.Struct({ "message": Schema.optionalKey(Schema.String) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]);
 /**
  * The CreateThingOperation value selects the schemas
  * that validate requests and decode responses for this API version.
@@ -2835,7 +2975,7 @@ export const RemoveThingOperation: StripeOperation & {
  * The makeOwnersThingsClient Effect obtains the application's StripeClient service.
  * Its result exposes functions with the contracts fixed by this specification.
  */
-export const makeOwnersThingsClient = (Effect.gen)(function* () {
+export const makeOwnersThingsClient = /* @__PURE__ */ (Effect.gen)(function* () {
         const client = yield* StripeClient;
         /**
          * The CreateThing function validates its request before it invokes Stripe.
@@ -2956,8 +3096,8 @@ export const exampleDependentResourceClientLayer = (Layer.effect)(ExampleDepende
 export const ExampleDependentResourceTypeSchema = (Schema.Struct)({ provider: (Schema.Literal)("stripe"), service: (Schema.Literal)("core"), resource: (Schema.Literal)("dependent") });
 
 /**
- * The ExampleDependentResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The ExampleDependentResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class ExampleDependentResource<Props = ExampleDependentPropsEntity> extends ResourceEntity<{
         readonly provider: "stripe";
@@ -2973,8 +3113,8 @@ export class ExampleDependentResource<Props = ExampleDependentPropsEntity> exten
     }
 
     /**
-     * Successful lifecycle writes update this value for declarations owned by the stack.
-     * Reading an unavailable value throws ResourceOutputResolutionMissing.
+     * The DependentId getter reads the value from the stack's saved outputs.
+     * It throws ResourceOutputResolutionMissing if the value is not available.
      */
     get DependentId(): Required<ExampleDependentOutputs>["DependentId"] {
         const value: Required<ExampleDependentOutputs>["DependentId"] = (ResourceOutputBinding.value)(this.binding, this.key, "DependentId", ExampleDependentOutputsSchema.fields.DependentId);
@@ -2984,9 +3124,8 @@ export class ExampleDependentResource<Props = ExampleDependentPropsEntity> exten
 
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createExampleDependentDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createExampleDependentDeclaration<Props>(key: ResourceKey, props: Props, binding?: ResourceOutputBinding): ExampleDependentResource<Props> {
     const resource: ExampleDependentResource<Props> = new ExampleDependentResource<Props>(key, props, binding);
@@ -3083,8 +3222,8 @@ export const exampleOtherThingResourceClientLayer = (Layer.effect)(ExampleOtherT
 export const ExampleOtherThingResourceTypeSchema = (Schema.Struct)({ provider: (Schema.Literal)("stripe"), service: (Schema.Literal)("core"), resource: (Schema.Literal)("other-thing") });
 
 /**
- * The ExampleOtherThingResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The ExampleOtherThingResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class ExampleOtherThingResource<Props = ExampleOtherThingPropsEntity> extends ResourceEntity<{
         readonly provider: "stripe";
@@ -3100,8 +3239,8 @@ export class ExampleOtherThingResource<Props = ExampleOtherThingPropsEntity> ext
     }
 
     /**
-     * Successful lifecycle writes update this value for declarations owned by the stack.
-     * Reading an unavailable value throws ResourceOutputResolutionMissing.
+     * The OtherThingId getter reads the value from the stack's saved outputs.
+     * It throws ResourceOutputResolutionMissing if the value is not available.
      */
     get OtherThingId(): Required<ExampleOtherThingOutputs>["OtherThingId"] {
         const value: Required<ExampleOtherThingOutputs>["OtherThingId"] = (ResourceOutputBinding.value)(this.binding, this.key, "OtherThingId", ExampleOtherThingOutputsSchema.fields.OtherThingId);
@@ -3109,8 +3248,8 @@ export class ExampleOtherThingResource<Props = ExampleOtherThingPropsEntity> ext
     }
 
     /**
-     * Successful lifecycle writes update this value for declarations owned by the stack.
-     * Reading an unavailable value throws ResourceOutputResolutionMissing.
+     * The ParentId getter reads the value from the stack's saved outputs.
+     * It throws ResourceOutputResolutionMissing if the value is not available.
      */
     get ParentId(): Required<ExampleOtherThingOutputs>["ParentId"] {
         const value: Required<ExampleOtherThingOutputs>["ParentId"] = (ResourceOutputBinding.value)(this.binding, this.key, "ParentId", ExampleOtherThingOutputsSchema.fields.ParentId);
@@ -3120,9 +3259,8 @@ export class ExampleOtherThingResource<Props = ExampleOtherThingPropsEntity> ext
 
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createExampleOtherThingDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createExampleOtherThingDeclaration<Props>(key: ResourceKey, props: Props, binding?: ResourceOutputBinding): ExampleOtherThingResource<Props> {
     const resource: ExampleOtherThingResource<Props> = new ExampleOtherThingResource<Props>(key, props, binding);
@@ -3216,8 +3354,8 @@ export const exampleOwnerResourceClientLayer = (Layer.effect)(ExampleOwnerResour
 export const ExampleOwnerResourceTypeSchema = (Schema.Struct)({ provider: (Schema.Literal)("stripe"), service: (Schema.Literal)("core"), resource: (Schema.Literal)("owner") });
 
 /**
- * The ExampleOwnerResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The ExampleOwnerResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class ExampleOwnerResource<Props = ExampleOwnerPropsEntity> extends ResourceEntity<{
         readonly provider: "stripe";
@@ -3233,8 +3371,8 @@ export class ExampleOwnerResource<Props = ExampleOwnerPropsEntity> extends Resou
     }
 
     /**
-     * Successful lifecycle writes update this value for declarations owned by the stack.
-     * Reading an unavailable value throws ResourceOutputResolutionMissing.
+     * The OwnerId getter reads the value from the stack's saved outputs.
+     * It throws ResourceOutputResolutionMissing if the value is not available.
      */
     get OwnerId(): Required<ExampleOwnerOutputs>["OwnerId"] {
         const value: Required<ExampleOwnerOutputs>["OwnerId"] = (ResourceOutputBinding.value)(this.binding, this.key, "OwnerId", ExampleOwnerOutputsSchema.fields.OwnerId);
@@ -3244,9 +3382,8 @@ export class ExampleOwnerResource<Props = ExampleOwnerPropsEntity> extends Resou
 
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createExampleOwnerDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createExampleOwnerDeclaration<Props>(key: ResourceKey, props: Props, binding?: ResourceOutputBinding): ExampleOwnerResource<Props> {
     const resource: ExampleOwnerResource<Props> = new ExampleOwnerResource<Props>(key, props, binding);
@@ -3343,8 +3480,8 @@ export const exampleThingResourceClientLayer = (Layer.effect)(ExampleThingResour
 export const ExampleThingResourceTypeSchema = (Schema.Struct)({ provider: (Schema.Literal)("stripe"), service: (Schema.Literal)("core"), resource: (Schema.Literal)("thing") });
 
 /**
- * The ExampleThingResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The ExampleThingResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class ExampleThingResource<Props = ExampleThingPropsEntity> extends ResourceEntity<{
         readonly provider: "stripe";
@@ -3360,8 +3497,8 @@ export class ExampleThingResource<Props = ExampleThingPropsEntity> extends Resou
     }
 
     /**
-     * Successful lifecycle writes update this value for declarations owned by the stack.
-     * Reading an unavailable value throws ResourceOutputResolutionMissing.
+     * The ThingId getter reads the value from the stack's saved outputs.
+     * It throws ResourceOutputResolutionMissing if the value is not available.
      */
     get ThingId(): Required<ExampleThingOutputs>["ThingId"] {
         const value: Required<ExampleThingOutputs>["ThingId"] = (ResourceOutputBinding.value)(this.binding, this.key, "ThingId", ExampleThingOutputsSchema.fields.ThingId);
@@ -3369,8 +3506,8 @@ export class ExampleThingResource<Props = ExampleThingPropsEntity> extends Resou
     }
 
     /**
-     * Successful lifecycle writes update this value for declarations owned by the stack.
-     * Reading an unavailable value throws ResourceOutputResolutionMissing.
+     * The ParentId getter reads the value from the stack's saved outputs.
+     * It throws ResourceOutputResolutionMissing if the value is not available.
      */
     get ParentId(): Required<ExampleThingOutputs>["ParentId"] {
         const value: Required<ExampleThingOutputs>["ParentId"] = (ResourceOutputBinding.value)(this.binding, this.key, "ParentId", ExampleThingOutputsSchema.fields.ParentId);
@@ -3380,9 +3517,8 @@ export class ExampleThingResource<Props = ExampleThingPropsEntity> extends Resou
 
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createExampleThingDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createExampleThingDeclaration<Props>(key: ResourceKey, props: Props, binding?: ResourceOutputBinding): ExampleThingResource<Props> {
     const resource: ExampleThingResource<Props> = new ExampleThingResource<Props>(key, props, binding);
@@ -3900,20 +4036,13 @@ import { ExampleDependentPropsEntitySchema, type ExampleDependentPropsEntity } f
 import { ExampleDependentOutputsSchema } from "./resourceOutputs.js";
 
 /**
- * The makeStripeResourceDeclarations Effect supplies the declaration methods
- * used by StripeResources. Run it in the stack's shared graph so declarations
- * register schemas in the resource model that will validate applied outputs.
+ * The makeStripeResourceDeclarations Effect must run in the stack's graph.
+ * Its methods register output schemas in the model that validates saved values.
  *
  */
 export const makeStripeResourceDeclarations = (Effect.gen)(function* () {
         const graph = yield* ResourceGraphBuilder;
 
-        /**
-         * The Owner declaration method registers a managed resource and its
-         * dependencies for the stack to apply. Relationship fields accept compatible
-         * resource entities before their applied values exist. The returned entity
-         * exposes output values after apply through the stack that owns the declaration.
-         */
         const Owner = (Effect.fn)("StripeResources.Owner")(function* (input: {
             readonly logicalId: string;
             readonly props: ExampleOwnerPropsEntity;
@@ -3936,12 +4065,6 @@ export const makeStripeResourceDeclarations = (Effect.gen)(function* () {
             return resource;
         });
 
-        /**
-         * The Thing declaration method registers a managed resource and its
-         * dependencies for the stack to apply. Relationship fields accept compatible
-         * resource entities before their applied values exist. The returned entity
-         * exposes output values after apply through the stack that owns the declaration.
-         */
         const Thing = (Effect.fn)("StripeResources.Thing")(function* (input: {
             readonly logicalId: string;
             readonly props: ExampleThingPropsEntity;
@@ -3964,12 +4087,6 @@ export const makeStripeResourceDeclarations = (Effect.gen)(function* () {
             return resource;
         });
 
-        /**
-         * The OtherThing declaration method registers a managed resource and its
-         * dependencies for the stack to apply. Relationship fields accept compatible
-         * resource entities before their applied values exist. The returned entity
-         * exposes output values after apply through the stack that owns the declaration.
-         */
         const OtherThing = (Effect.fn)("StripeResources.OtherThing")(function* (input: {
             readonly logicalId: string;
             readonly props: ExampleOtherThingPropsEntity;
@@ -3992,12 +4109,6 @@ export const makeStripeResourceDeclarations = (Effect.gen)(function* () {
             return resource;
         });
 
-        /**
-         * The Dependent declaration method registers a managed resource and its
-         * dependencies for the stack to apply. Relationship fields accept compatible
-         * resource entities before their applied values exist. The returned entity
-         * exposes output values after apply through the stack that owns the declaration.
-         */
         const Dependent = (Effect.fn)("StripeResources.Dependent")(function* (input: {
             readonly logicalId: string;
             readonly props: ExampleDependentPropsEntity;
@@ -4222,26 +4333,34 @@ export type ExampleThingPropsSchemaInputResourceInputItems = globalThis.Readonly
 export const ExampleThingPropsSchemaInputResourceInputProperties = Schema.StructWithRest(Schema.Struct({ "owner": Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" })) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]);
 export const ExampleThingPropsSchemaInputResourceInputItems = Schema.Array(Schema.StructWithRest(Schema.Struct({ "owner": Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" })) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]));
 ",
-  "/resourceOutputs.ts": "// This schema module comes from the selected resource contracts. Do not edit.
-
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's compiled regular expressions.
+  "/resourceOutputs.ts": "// biome-ignore-all lint/complexity/useRegexLiterals: Preserve the provider pattern source and flags.
 import { Schema } from "effect";
+import { Function as Fn } from "effect";
 import { Stripething, Stripeother_thing } from "./models/common.js";
 
-export type ExampleOwnerOutputs = { readonly "OwnerId": string };
-export type ExampleThingOutputs = { readonly "ThingId": string, readonly "ParentId": string };
-export type ExampleOtherThingOutputs = { readonly "OtherThingId": string, readonly "ParentId": string };
-export type ExampleDependentOutputs = { readonly "DependentId": string };
-export type ExampleThingResponse = Stripething;
-export type ExampleOtherThingResponse = Stripeother_thing;
-
-export const ExampleOwnerOutputsSchema = Schema.Struct({ "OwnerId": Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" })) });
-export const ExampleThingOutputsSchema = Schema.Struct({ "ThingId": Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" })), "ParentId": Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" })) });
-export const ExampleOtherThingOutputsSchema = Schema.Struct({ "OtherThingId": Schema.String, "ParentId": Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" })) });
-export const ExampleDependentOutputsSchema = Schema.Struct({ "DependentId": Schema.String });
-export const ExampleThingResponseSchema = Stripething;
-export const ExampleOtherThingResponseSchema = Stripeother_thing;
-",
+const initializeSchema = /* @__PURE__ */ (Fn.apply)(undefined);
+export const ExampleOwnerOutputsSchema = /* @__PURE__ */ initializeSchema(() => (Schema.Struct)({
+    "OwnerId": (Schema.String.check)((Schema.isMaxCodePoints)(12))
+}));
+export type ExampleOwnerOutputs = typeof ExampleOwnerOutputsSchema.Type;
+export const ExampleThingOutputsSchema = /* @__PURE__ */ initializeSchema(() => (Schema.Struct)({
+    "ThingId": (Schema.String.check)((Schema.isMaxCodePoints)(12)),
+    "ParentId": (Schema.String.check)((Schema.isMaxCodePoints)(12))
+}));
+export type ExampleThingOutputs = typeof ExampleThingOutputsSchema.Type;
+export const ExampleOtherThingOutputsSchema = /* @__PURE__ */ initializeSchema(() => (Schema.Struct)({
+    "OtherThingId": Schema.String,
+    "ParentId": (Schema.String.check)((Schema.isMaxCodePoints)(12))
+}));
+export type ExampleOtherThingOutputs = typeof ExampleOtherThingOutputsSchema.Type;
+export const ExampleDependentOutputsSchema = /* @__PURE__ */ initializeSchema(() => (Schema.Struct)({
+    "DependentId": Schema.String
+}));
+export type ExampleDependentOutputs = typeof ExampleDependentOutputsSchema.Type;
+export const ExampleThingResponseSchema = /* @__PURE__ */ initializeSchema(() => Stripething);
+export type ExampleThingResponse = typeof ExampleThingResponseSchema.Type;
+export const ExampleOtherThingResponseSchema = /* @__PURE__ */ initializeSchema(() => Stripeother_thing);
+export type ExampleOtherThingResponse = typeof ExampleOtherThingResponseSchema.Type;",
 }
 `;
 
@@ -4333,17 +4452,38 @@ export * from "./resourceInputs/ExampleThingPropsSchema.js";
 export * from "./resourceInputs/ExampleThingPropsEntitySchema.js";
 export * from "./things.js";
 ",
-  "/models/common.ts": "// This schema module comes from the selected resource contracts. Do not edit.
-
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's compiled regular expressions.
+  "/models/common.ts": "// biome-ignore-all lint/complexity/useRegexLiterals: Preserve the provider pattern source and flags.
 import { Schema } from "effect";
-
-export type Stripeowner = { readonly "id": string } & { readonly [x: string]: Schema.Json };
-export type Stripething = { readonly "id": string, readonly "secret"?: string, readonly "owner"?: string | Stripeowner, readonly "mode"?: string | Stripeowner, readonly "settings"?: { readonly "owner"?: string | Stripeowner } & { readonly [x: string]: Schema.Json }, readonly "members"?: globalThis.ReadonlyArray<{ readonly "owner"?: string | Stripeowner } & { readonly [x: string]: Schema.Json }> } & { readonly [x: string]: Schema.Json };
-
-export const Stripeowner = Schema.StructWithRest(Schema.Struct({ "id": Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" })) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]).annotate({ "identifier": "Stripeowner" });
-export const Stripething = (Schema.suspend)((): Schema.Codec<Stripething> => Schema.StructWithRest(Schema.Struct({ "id": Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" })), "secret": Schema.optionalKey(Schema.String), "owner": Schema.optionalKey(Schema.Union([Schema.String, Stripeowner])), "mode": Schema.optionalKey(Schema.Union([Schema.String, Stripeowner])), "settings": Schema.optionalKey(Schema.StructWithRest(Schema.Struct({ "owner": Schema.optionalKey(Schema.Union([Schema.String, Stripeowner])) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))])), "members": Schema.optionalKey(Schema.Array(Schema.StructWithRest(Schema.Struct({ "owner": Schema.optionalKey(Schema.Union([Schema.String, Stripeowner])) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]))) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]).annotate({ "identifier": "Stripething" }));
-",
+import { Function as Fn } from "effect";
+const initializeSchema = /* @__PURE__ */ (Fn.apply)(undefined);
+export const Stripeowner = /* @__PURE__ */ initializeSchema(() => ((Schema.StructWithRest)((Schema.Struct)({
+    "id": (Schema.String.check)((Schema.isMaxCodePoints)(12))
+}), [(Schema.Record)(Schema.String, (Schema.Json.annotate)({ "expected": "JSON value" }))]).annotate)({ "identifier": "Stripeowner" }));
+export type Stripeowner = typeof Stripeowner.Type;
+export const Stripething: Schema.Codec<Stripething> = /* @__PURE__ */ (Schema.suspend)((): Schema.Codec<Stripething> => ((Schema.StructWithRest)((Schema.Struct)({
+    "id": (Schema.String.check)((Schema.isMaxCodePoints)(12)),
+    "secret": (Schema.optionalKey)(Schema.String),
+    "owner": (Schema.optionalKey)((Schema.Union)([Schema.String, Stripeowner])),
+    "mode": (Schema.optionalKey)((Schema.Union)([Schema.String, Stripeowner])),
+    "settings": (Schema.optionalKey)((Schema.StructWithRest)((Schema.Struct)({
+        "owner": (Schema.optionalKey)((Schema.Union)([Schema.String, Stripeowner]))
+    }), [(Schema.Record)(Schema.String, (Schema.Json.annotate)({ "expected": "JSON value" }))])),
+    "members": (Schema.optionalKey)((Schema.Array)((Schema.StructWithRest)((Schema.Struct)({
+        "owner": (Schema.optionalKey)((Schema.Union)([Schema.String, Stripeowner]))
+    }), [(Schema.Record)(Schema.String, (Schema.Json.annotate)({ "expected": "JSON value" }))])))
+}), [(Schema.Record)(Schema.String, (Schema.Json.annotate)({ "expected": "JSON value" }))]).annotate)({ "identifier": "Stripething" }));
+export type Stripething = {
+    readonly "id": typeof Schema.String.Type;
+    readonly "secret"?: typeof Schema.String.Type;
+    readonly "owner"?: typeof Schema.String.Type | Stripeowner;
+    readonly "mode"?: typeof Schema.String.Type | Stripeowner;
+    readonly "settings"?: {
+        readonly "owner"?: typeof Schema.String.Type | Stripeowner;
+    } & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
+    readonly "members"?: ReadonlyArray<{
+        readonly "owner"?: typeof Schema.String.Type | Stripeowner;
+    } & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>>;
+} & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;",
   "/resourceBindings/Thing.ts": "import { Context, Effect, Layer, Schema } from "effect";
 import { ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
 import type { ExampleThingProps } from "../resourceInputs/ExampleThingPropsSchema.js";
@@ -4429,8 +4569,8 @@ export const exampleThingResourceClientLayer = (Layer.effect)(ExampleThingResour
 export const ExampleThingResourceTypeSchema = (Schema.Struct)({ provider: (Schema.Literal)("stripe"), service: (Schema.Literal)("core"), resource: (Schema.Literal)("thing") });
 
 /**
- * The ExampleThingResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The ExampleThingResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class ExampleThingResource<Props = ExampleThingPropsEntity> extends ResourceEntity<{
         readonly provider: "stripe";
@@ -4446,8 +4586,8 @@ export class ExampleThingResource<Props = ExampleThingPropsEntity> extends Resou
     }
 
     /**
-     * Successful lifecycle writes update this value for declarations owned by the stack.
-     * Reading an unavailable value throws ResourceOutputResolutionMissing.
+     * The ThingId getter reads the value from the stack's saved outputs.
+     * It throws ResourceOutputResolutionMissing if the value is not available.
      */
     get ThingId(): Required<ExampleThingOutputs>["ThingId"] {
         const value: Required<ExampleThingOutputs>["ThingId"] = (ResourceOutputBinding.value)(this.binding, this.key, "ThingId", ExampleThingOutputsSchema.fields.ThingId);
@@ -4457,9 +4597,8 @@ export class ExampleThingResource<Props = ExampleThingPropsEntity> extends Resou
 
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createExampleThingDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createExampleThingDeclaration<Props>(key: ResourceKey, props: Props, binding?: ResourceOutputBinding): ExampleThingResource<Props> {
     const resource: ExampleThingResource<Props> = new ExampleThingResource<Props>(key, props, binding);
@@ -4647,20 +4786,13 @@ import { ExampleThingPropsEntitySchema, type ExampleThingPropsEntity } from "./r
 import { ExampleThingOutputsSchema } from "./resourceOutputs.js";
 
 /**
- * The makeStripeResourceDeclarations Effect supplies the declaration methods
- * used by StripeResources. Run it in the stack's shared graph so declarations
- * register schemas in the resource model that will validate applied outputs.
+ * The makeStripeResourceDeclarations Effect must run in the stack's graph.
+ * Its methods register output schemas in the model that validates saved values.
  *
  */
 export const makeStripeResourceDeclarations = (Effect.gen)(function* () {
         const graph = yield* ResourceGraphBuilder;
 
-        /**
-         * The Thing declaration method registers a managed resource and its
-         * dependencies for the stack to apply. Relationship fields accept compatible
-         * resource entities before their applied values exist. The returned entity
-         * exposes output values after apply through the stack that owns the declaration.
-         */
         const Thing = (Effect.fn)("StripeResources.Thing")(function* (input: {
             readonly logicalId: string;
             readonly props: ExampleThingPropsEntity;
@@ -4725,38 +4857,54 @@ export type ExampleThingPropsSchemaInputResourceInputProperties = { readonly "na
 
 export const ExampleThingPropsSchemaInputResourceInputProperties = Schema.Struct({ "name": Schema.String.check(Schema.isMinLength(1).annotate({ "expected": "a value with a length of at least 1" })), "owner": Schema.optionalKey(Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" }))), "mode": Schema.optionalKey(Schema.Literal("fixed")), "unmatched": Schema.optionalKey(Schema.String), "settings": Schema.optionalKey(Schema.StructWithRest(Schema.Struct({ "owner": Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" })) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))])), "members": Schema.optionalKey(Schema.Array(Schema.StructWithRest(Schema.Struct({ "owner": Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" })) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]))) });
 ",
-  "/resourceOutputs.ts": "// This schema module comes from the selected resource contracts. Do not edit.
-
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's compiled regular expressions.
+  "/resourceOutputs.ts": "// biome-ignore-all lint/complexity/useRegexLiterals: Preserve the provider pattern source and flags.
 import { Schema } from "effect";
-
-export type ExampleThingOutputs = { readonly "ThingId": string };
-
-export const ExampleThingOutputsSchema = Schema.Struct({ "ThingId": Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" })) });
-",
-  "/things.ts": "// This schema module comes from the selected resource contracts. Do not edit.
-
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's compiled regular expressions.
+import { Function as Fn } from "effect";
+const initializeSchema = /* @__PURE__ */ (Fn.apply)(undefined);
+export const ExampleThingOutputsSchema = /* @__PURE__ */ initializeSchema(() => (Schema.Struct)({
+    "ThingId": (Schema.String.check)((Schema.isMaxCodePoints)(12))
+}));
+export type ExampleThingOutputs = typeof ExampleThingOutputsSchema.Type;",
+  "/things.ts": "// biome-ignore-all lint/complexity/useRegexLiterals: Preserve the provider pattern source and flags.
 import { Schema } from "effect";
+import { Function as Fn } from "effect";
 import { Effect } from "effect";
 import { StripeClient } from "../stripeClient.js";
 import type { StripeOperation } from "../stripeClientModel.js";
 import { stripeApiBaseUrl, stripeApiVersion } from "./configuration.js";
 import { Stripething } from "./models/common.js";
 
-export type CreateThingInput = { readonly "name": string, readonly "owner"?: string, readonly "mode"?: "fixed", readonly "unmatched"?: string, readonly "settings"?: { readonly "owner": string } & { readonly [x: string]: Schema.Json }, readonly "members"?: globalThis.ReadonlyArray<{ readonly "owner": string } & { readonly [x: string]: Schema.Json }> };
-export type CreateThingOutput = Stripething;
-export type CreateThingError = { readonly "error": { readonly "message"?: string } & { readonly [x: string]: Schema.Json } } & { readonly [x: string]: Schema.Json };
-export type ReadThingInput = { readonly "thing_id": string };
-export type ReadThingOutput = Stripething;
-export type ReadThingError = { readonly "error": { readonly "message"?: string } & { readonly [x: string]: Schema.Json } } & { readonly [x: string]: Schema.Json };
+const initializeSchema = /* @__PURE__ */ (Fn.apply)(undefined);
+export const CreateThingInput = /* @__PURE__ */ initializeSchema(() => (Schema.Struct)({
+    "name": (Schema.String.check)((Schema.isMinLength)(1)),
+    "owner": (Schema.optionalKey)((Schema.String.check)((Schema.isMaxCodePoints)(12))),
+    "mode": (Schema.optionalKey)((Schema.Literal)("fixed")),
+    "unmatched": (Schema.optionalKey)(Schema.String),
+    "settings": (Schema.optionalKey)((Schema.StructWithRest)((Schema.Struct)({
+        "owner": (Schema.String.check)((Schema.isMaxCodePoints)(12))
+    }), [(Schema.Record)(Schema.String, (Schema.Json.annotate)({ "expected": "JSON value" }))])),
+    "members": (Schema.optionalKey)((Schema.Array)((Schema.StructWithRest)((Schema.Struct)({
+        "owner": (Schema.String.check)((Schema.isMaxCodePoints)(12))
+    }), [(Schema.Record)(Schema.String, (Schema.Json.annotate)({ "expected": "JSON value" }))])))
+}));
+export type CreateThingInput = typeof CreateThingInput.Type;
+export const CreateThingError = /* @__PURE__ */ initializeSchema(() => (Schema.StructWithRest)((Schema.Struct)({
+    "error": (Schema.StructWithRest)((Schema.Struct)({
+        "message": (Schema.optionalKey)(Schema.String)
+    }), [(Schema.Record)(Schema.String, (Schema.Json.annotate)({ "expected": "JSON value" }))])
+}), [(Schema.Record)(Schema.String, (Schema.Json.annotate)({ "expected": "JSON value" }))]));
+export type CreateThingError = typeof CreateThingError.Type;
+export const ReadThingInput = /* @__PURE__ */ initializeSchema(() => (Schema.Struct)({
+    "thing_id": Schema.String
+}));
+export type ReadThingInput = typeof ReadThingInput.Type;
+export const ReadThingError = CreateThingError;
+export type ReadThingError = typeof ReadThingError.Type;
+export const CreateThingOutput = /* @__PURE__ */ initializeSchema(() => Stripething);
+export type CreateThingOutput = typeof CreateThingOutput.Type;
+export const ReadThingOutput = CreateThingOutput;
+export type ReadThingOutput = typeof ReadThingOutput.Type;
 
-export const CreateThingInput = Schema.Struct({ "name": Schema.String.check(Schema.isMinLength(1).annotate({ "expected": "a value with a length of at least 1" })), "owner": Schema.optionalKey(Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" }))), "mode": Schema.optionalKey(Schema.Literal("fixed")), "unmatched": Schema.optionalKey(Schema.String), "settings": Schema.optionalKey(Schema.StructWithRest(Schema.Struct({ "owner": Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" })) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))])), "members": Schema.optionalKey(Schema.Array(Schema.StructWithRest(Schema.Struct({ "owner": Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" })) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]))) });
-export const CreateThingOutput = Stripething;
-export const CreateThingError = Schema.StructWithRest(Schema.Struct({ "error": Schema.StructWithRest(Schema.Struct({ "message": Schema.optionalKey(Schema.String) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]);
-export const ReadThingInput = Schema.Struct({ "thing_id": Schema.String });
-export const ReadThingOutput = Stripething;
-export const ReadThingError = Schema.StructWithRest(Schema.Struct({ "error": Schema.StructWithRest(Schema.Struct({ "message": Schema.optionalKey(Schema.String) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]);
 /**
  * The CreateThingOperation value selects the schemas
  * that validate requests and decode responses for this API version.
@@ -4803,7 +4951,7 @@ export const ReadThingOperation: StripeOperation & {
  * The makeThingsClient Effect obtains the application's StripeClient service.
  * Its result exposes functions with the contracts fixed by this specification.
  */
-export const makeThingsClient = (Effect.gen)(function* () {
+export const makeThingsClient = /* @__PURE__ */ (Effect.gen)(function* () {
         const client = yield* StripeClient;
         /**
          * The CreateThing function validates its request before it invokes Stripe.
@@ -4920,17 +5068,44 @@ export * from "./resourceInputs/ExampleThingPropsSchema.js";
 export * from "./resourceInputs/ExampleThingPropsEntitySchema.js";
 export * from "./things.js";
 ",
-  "/models/common.ts": "// This schema module comes from the selected resource contracts. Do not edit.
-
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's compiled regular expressions.
+  "/models/common.ts": "// biome-ignore-all lint/complexity/useRegexLiterals: Preserve the provider pattern source and flags.
 import { Schema } from "effect";
-
-export type Stripeowner = { readonly "id": string, readonly "parent"?: Stripething, readonly "children"?: globalThis.ReadonlyArray<Stripeowner> } & { readonly [x: string]: Schema.Json };
-export type Stripething = { readonly "id": string, readonly "secret"?: string, readonly "owner"?: string | Stripeowner, readonly "mode"?: string | Stripeowner, readonly "settings"?: { readonly "owner"?: string | Stripeowner } & { readonly [x: string]: Schema.Json }, readonly "members"?: globalThis.ReadonlyArray<{ readonly "owner"?: string | Stripeowner } & { readonly [x: string]: Schema.Json }> } & { readonly [x: string]: Schema.Json };
-
-export const Stripeowner = Schema.StructWithRest(Schema.Struct({ "id": Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" })), "parent": Schema.optionalKey(Schema.suspend((): Schema.Codec<Stripething> => Stripething)), "children": Schema.optionalKey(Schema.Array(Schema.suspend((): Schema.Codec<Stripeowner> => Stripeowner))) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]).annotate({ "identifier": "Stripeowner" });
-export const Stripething = (Schema.suspend)((): Schema.Codec<Stripething> => Schema.StructWithRest(Schema.Struct({ "id": Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" })), "secret": Schema.optionalKey(Schema.String), "owner": Schema.optionalKey(Schema.Union([Schema.String, Stripeowner])), "mode": Schema.optionalKey(Schema.Union([Schema.String, Stripeowner])), "settings": Schema.optionalKey(Schema.StructWithRest(Schema.Struct({ "owner": Schema.optionalKey(Schema.Union([Schema.String, Stripeowner])) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))])), "members": Schema.optionalKey(Schema.Array(Schema.StructWithRest(Schema.Struct({ "owner": Schema.optionalKey(Schema.Union([Schema.String, Stripeowner])) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]))) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]).annotate({ "identifier": "Stripething" }));
-",
+import { Function as Fn } from "effect";
+const initializeSchema = /* @__PURE__ */ (Fn.apply)(undefined);
+export const Stripeowner: Schema.Codec<Stripeowner> = /* @__PURE__ */ initializeSchema(() => ((Schema.StructWithRest)((Schema.Struct)({
+    "id": (Schema.String.check)((Schema.isMaxCodePoints)(12)),
+    "parent": (Schema.optionalKey)((Schema.suspend)((): Schema.Codec<Stripething> => Stripething)),
+    "children": (Schema.optionalKey)((Schema.Array)((Schema.suspend)((): Schema.Codec<Stripeowner> => Stripeowner)))
+}), [(Schema.Record)(Schema.String, (Schema.Json.annotate)({ "expected": "JSON value" }))]).annotate)({ "identifier": "Stripeowner" }));
+export type Stripeowner = {
+    readonly "id": typeof Schema.String.Type;
+    readonly "parent"?: Stripething;
+    readonly "children"?: ReadonlyArray<Stripeowner>;
+} & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
+export const Stripething: Schema.Codec<Stripething> = /* @__PURE__ */ (Schema.suspend)((): Schema.Codec<Stripething> => ((Schema.StructWithRest)((Schema.Struct)({
+    "id": (Schema.String.check)((Schema.isMaxCodePoints)(12)),
+    "secret": (Schema.optionalKey)(Schema.String),
+    "owner": (Schema.optionalKey)((Schema.Union)([Schema.String, Stripeowner])),
+    "mode": (Schema.optionalKey)((Schema.Union)([Schema.String, Stripeowner])),
+    "settings": (Schema.optionalKey)((Schema.StructWithRest)((Schema.Struct)({
+        "owner": (Schema.optionalKey)((Schema.Union)([Schema.String, Stripeowner]))
+    }), [(Schema.Record)(Schema.String, (Schema.Json.annotate)({ "expected": "JSON value" }))])),
+    "members": (Schema.optionalKey)((Schema.Array)((Schema.StructWithRest)((Schema.Struct)({
+        "owner": (Schema.optionalKey)((Schema.Union)([Schema.String, Stripeowner]))
+    }), [(Schema.Record)(Schema.String, (Schema.Json.annotate)({ "expected": "JSON value" }))])))
+}), [(Schema.Record)(Schema.String, (Schema.Json.annotate)({ "expected": "JSON value" }))]).annotate)({ "identifier": "Stripething" }));
+export type Stripething = {
+    readonly "id": typeof Schema.String.Type;
+    readonly "secret"?: typeof Schema.String.Type;
+    readonly "owner"?: typeof Schema.String.Type | Stripeowner;
+    readonly "mode"?: typeof Schema.String.Type | Stripeowner;
+    readonly "settings"?: {
+        readonly "owner"?: typeof Schema.String.Type | Stripeowner;
+    } & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
+    readonly "members"?: ReadonlyArray<{
+        readonly "owner"?: typeof Schema.String.Type | Stripeowner;
+    } & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>>;
+} & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;",
   "/resourceBindings/Thing.ts": "import { Context, Effect, Layer, Schema } from "effect";
 import { ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
 import type { ExampleThingProps } from "../resourceInputs/ExampleThingPropsSchema.js";
@@ -5016,8 +5191,8 @@ export const exampleThingResourceClientLayer = (Layer.effect)(ExampleThingResour
 export const ExampleThingResourceTypeSchema = (Schema.Struct)({ provider: (Schema.Literal)("stripe"), service: (Schema.Literal)("core"), resource: (Schema.Literal)("thing") });
 
 /**
- * The ExampleThingResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The ExampleThingResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class ExampleThingResource<Props = ExampleThingPropsEntity> extends ResourceEntity<{
         readonly provider: "stripe";
@@ -5033,8 +5208,8 @@ export class ExampleThingResource<Props = ExampleThingPropsEntity> extends Resou
     }
 
     /**
-     * Successful lifecycle writes update this value for declarations owned by the stack.
-     * Reading an unavailable value throws ResourceOutputResolutionMissing.
+     * The ThingId getter reads the value from the stack's saved outputs.
+     * It throws ResourceOutputResolutionMissing if the value is not available.
      */
     get ThingId(): Required<ExampleThingOutputs>["ThingId"] {
         const value: Required<ExampleThingOutputs>["ThingId"] = (ResourceOutputBinding.value)(this.binding, this.key, "ThingId", ExampleThingOutputsSchema.fields.ThingId);
@@ -5044,9 +5219,8 @@ export class ExampleThingResource<Props = ExampleThingPropsEntity> extends Resou
 
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createExampleThingDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createExampleThingDeclaration<Props>(key: ResourceKey, props: Props, binding?: ResourceOutputBinding): ExampleThingResource<Props> {
     const resource: ExampleThingResource<Props> = new ExampleThingResource<Props>(key, props, binding);
@@ -5234,20 +5408,13 @@ import { ExampleThingPropsEntitySchema, type ExampleThingPropsEntity } from "./r
 import { ExampleThingOutputsSchema } from "./resourceOutputs.js";
 
 /**
- * The makeStripeResourceDeclarations Effect supplies the declaration methods
- * used by StripeResources. Run it in the stack's shared graph so declarations
- * register schemas in the resource model that will validate applied outputs.
+ * The makeStripeResourceDeclarations Effect must run in the stack's graph.
+ * Its methods register output schemas in the model that validates saved values.
  *
  */
 export const makeStripeResourceDeclarations = (Effect.gen)(function* () {
         const graph = yield* ResourceGraphBuilder;
 
-        /**
-         * The Thing declaration method registers a managed resource and its
-         * dependencies for the stack to apply. Relationship fields accept compatible
-         * resource entities before their applied values exist. The returned entity
-         * exposes output values after apply through the stack that owns the declaration.
-         */
         const Thing = (Effect.fn)("StripeResources.Thing")(function* (input: {
             readonly logicalId: string;
             readonly props: ExampleThingPropsEntity;
@@ -5312,38 +5479,54 @@ export type ExampleThingPropsSchemaInputResourceInputProperties = { readonly "na
 
 export const ExampleThingPropsSchemaInputResourceInputProperties = Schema.Struct({ "name": Schema.String.check(Schema.isMinLength(1).annotate({ "expected": "a value with a length of at least 1" })), "owner": Schema.optionalKey(Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" }))), "mode": Schema.optionalKey(Schema.Literal("fixed")), "unmatched": Schema.optionalKey(Schema.String), "settings": Schema.optionalKey(Schema.StructWithRest(Schema.Struct({ "owner": Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" })) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))])), "members": Schema.optionalKey(Schema.Array(Schema.StructWithRest(Schema.Struct({ "owner": Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" })) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]))) });
 ",
-  "/resourceOutputs.ts": "// This schema module comes from the selected resource contracts. Do not edit.
-
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's compiled regular expressions.
+  "/resourceOutputs.ts": "// biome-ignore-all lint/complexity/useRegexLiterals: Preserve the provider pattern source and flags.
 import { Schema } from "effect";
-
-export type ExampleThingOutputs = { readonly "ThingId": string };
-
-export const ExampleThingOutputsSchema = Schema.Struct({ "ThingId": Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" })) });
-",
-  "/things.ts": "// This schema module comes from the selected resource contracts. Do not edit.
-
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's compiled regular expressions.
+import { Function as Fn } from "effect";
+const initializeSchema = /* @__PURE__ */ (Fn.apply)(undefined);
+export const ExampleThingOutputsSchema = /* @__PURE__ */ initializeSchema(() => (Schema.Struct)({
+    "ThingId": (Schema.String.check)((Schema.isMaxCodePoints)(12))
+}));
+export type ExampleThingOutputs = typeof ExampleThingOutputsSchema.Type;",
+  "/things.ts": "// biome-ignore-all lint/complexity/useRegexLiterals: Preserve the provider pattern source and flags.
 import { Schema } from "effect";
+import { Function as Fn } from "effect";
 import { Effect } from "effect";
 import { StripeClient } from "../stripeClient.js";
 import type { StripeOperation } from "../stripeClientModel.js";
 import { stripeApiBaseUrl, stripeApiVersion } from "./configuration.js";
 import { Stripething } from "./models/common.js";
 
-export type CreateThingInput = { readonly "name": string, readonly "owner"?: string, readonly "mode"?: "fixed", readonly "unmatched"?: string, readonly "settings"?: { readonly "owner": string } & { readonly [x: string]: Schema.Json }, readonly "members"?: globalThis.ReadonlyArray<{ readonly "owner": string } & { readonly [x: string]: Schema.Json }> };
-export type CreateThingOutput = Stripething;
-export type CreateThingError = { readonly "error": { readonly "message"?: string } & { readonly [x: string]: Schema.Json } } & { readonly [x: string]: Schema.Json };
-export type ReadThingInput = { readonly "thing_id": string };
-export type ReadThingOutput = Stripething;
-export type ReadThingError = { readonly "error": { readonly "message"?: string } & { readonly [x: string]: Schema.Json } } & { readonly [x: string]: Schema.Json };
+const initializeSchema = /* @__PURE__ */ (Fn.apply)(undefined);
+export const CreateThingInput = /* @__PURE__ */ initializeSchema(() => (Schema.Struct)({
+    "name": (Schema.String.check)((Schema.isMinLength)(1)),
+    "owner": (Schema.optionalKey)((Schema.String.check)((Schema.isMaxCodePoints)(12))),
+    "mode": (Schema.optionalKey)((Schema.Literal)("fixed")),
+    "unmatched": (Schema.optionalKey)(Schema.String),
+    "settings": (Schema.optionalKey)((Schema.StructWithRest)((Schema.Struct)({
+        "owner": (Schema.String.check)((Schema.isMaxCodePoints)(12))
+    }), [(Schema.Record)(Schema.String, (Schema.Json.annotate)({ "expected": "JSON value" }))])),
+    "members": (Schema.optionalKey)((Schema.Array)((Schema.StructWithRest)((Schema.Struct)({
+        "owner": (Schema.String.check)((Schema.isMaxCodePoints)(12))
+    }), [(Schema.Record)(Schema.String, (Schema.Json.annotate)({ "expected": "JSON value" }))])))
+}));
+export type CreateThingInput = typeof CreateThingInput.Type;
+export const CreateThingError = /* @__PURE__ */ initializeSchema(() => (Schema.StructWithRest)((Schema.Struct)({
+    "error": (Schema.StructWithRest)((Schema.Struct)({
+        "message": (Schema.optionalKey)(Schema.String)
+    }), [(Schema.Record)(Schema.String, (Schema.Json.annotate)({ "expected": "JSON value" }))])
+}), [(Schema.Record)(Schema.String, (Schema.Json.annotate)({ "expected": "JSON value" }))]));
+export type CreateThingError = typeof CreateThingError.Type;
+export const ReadThingInput = /* @__PURE__ */ initializeSchema(() => (Schema.Struct)({
+    "thing_id": Schema.String
+}));
+export type ReadThingInput = typeof ReadThingInput.Type;
+export const ReadThingError = CreateThingError;
+export type ReadThingError = typeof ReadThingError.Type;
+export const CreateThingOutput = /* @__PURE__ */ initializeSchema(() => Stripething);
+export type CreateThingOutput = typeof CreateThingOutput.Type;
+export const ReadThingOutput = CreateThingOutput;
+export type ReadThingOutput = typeof ReadThingOutput.Type;
 
-export const CreateThingInput = Schema.Struct({ "name": Schema.String.check(Schema.isMinLength(1).annotate({ "expected": "a value with a length of at least 1" })), "owner": Schema.optionalKey(Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" }))), "mode": Schema.optionalKey(Schema.Literal("fixed")), "unmatched": Schema.optionalKey(Schema.String), "settings": Schema.optionalKey(Schema.StructWithRest(Schema.Struct({ "owner": Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" })) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))])), "members": Schema.optionalKey(Schema.Array(Schema.StructWithRest(Schema.Struct({ "owner": Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" })) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]))) });
-export const CreateThingOutput = Stripething;
-export const CreateThingError = Schema.StructWithRest(Schema.Struct({ "error": Schema.StructWithRest(Schema.Struct({ "message": Schema.optionalKey(Schema.String) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]);
-export const ReadThingInput = Schema.Struct({ "thing_id": Schema.String });
-export const ReadThingOutput = Stripething;
-export const ReadThingError = Schema.StructWithRest(Schema.Struct({ "error": Schema.StructWithRest(Schema.Struct({ "message": Schema.optionalKey(Schema.String) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]);
 /**
  * The CreateThingOperation value selects the schemas
  * that validate requests and decode responses for this API version.
@@ -5390,7 +5573,7 @@ export const ReadThingOperation: StripeOperation & {
  * The makeThingsClient Effect obtains the application's StripeClient service.
  * Its result exposes functions with the contracts fixed by this specification.
  */
-export const makeThingsClient = (Effect.gen)(function* () {
+export const makeThingsClient = /* @__PURE__ */ (Effect.gen)(function* () {
         const client = yield* StripeClient;
         /**
          * The CreateThing function validates its request before it invokes Stripe.
@@ -5547,17 +5730,38 @@ export * from "./resourceInputs/ExampleThingPropsSchema.js";
 export * from "./resourceInputs/ExampleThingPropsEntitySchema.js";
 export * from "./things.js";
 ",
-  "/models/common.ts": "// This schema module comes from the selected resource contracts. Do not edit.
-
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's compiled regular expressions.
+  "/models/common.ts": "// biome-ignore-all lint/complexity/useRegexLiterals: Preserve the provider pattern source and flags.
 import { Schema } from "effect";
-
-export type Stripeowner = { readonly "id": string } & { readonly [x: string]: Schema.Json };
-export type Stripething = { readonly "id": string, readonly "secret"?: string, readonly "owner"?: string | Stripeowner, readonly "mode"?: string | Stripeowner, readonly "settings"?: { readonly "owner"?: string | Stripeowner } & { readonly [x: string]: Schema.Json }, readonly "members"?: globalThis.ReadonlyArray<{ readonly "owner"?: string | Stripeowner } & { readonly [x: string]: Schema.Json }> } & { readonly [x: string]: Schema.Json };
-
-export const Stripeowner = Schema.StructWithRest(Schema.Struct({ "id": Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" })) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]).annotate({ "identifier": "Stripeowner" });
-export const Stripething = (Schema.suspend)((): Schema.Codec<Stripething> => Schema.StructWithRest(Schema.Struct({ "id": Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" })), "secret": Schema.optionalKey(Schema.String), "owner": Schema.optionalKey(Schema.Union([Schema.String, Stripeowner])), "mode": Schema.optionalKey(Schema.Union([Schema.String, Stripeowner])), "settings": Schema.optionalKey(Schema.StructWithRest(Schema.Struct({ "owner": Schema.optionalKey(Schema.Union([Schema.String, Stripeowner])) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))])), "members": Schema.optionalKey(Schema.Array(Schema.StructWithRest(Schema.Struct({ "owner": Schema.optionalKey(Schema.Union([Schema.String, Stripeowner])) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]))) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]).annotate({ "identifier": "Stripething" }));
-",
+import { Function as Fn } from "effect";
+const initializeSchema = /* @__PURE__ */ (Fn.apply)(undefined);
+export const Stripeowner = /* @__PURE__ */ initializeSchema(() => ((Schema.StructWithRest)((Schema.Struct)({
+    "id": (Schema.String.check)((Schema.isMaxCodePoints)(12))
+}), [(Schema.Record)(Schema.String, (Schema.Json.annotate)({ "expected": "JSON value" }))]).annotate)({ "identifier": "Stripeowner" }));
+export type Stripeowner = typeof Stripeowner.Type;
+export const Stripething: Schema.Codec<Stripething> = /* @__PURE__ */ (Schema.suspend)((): Schema.Codec<Stripething> => ((Schema.StructWithRest)((Schema.Struct)({
+    "id": (Schema.String.check)((Schema.isMaxCodePoints)(12)),
+    "secret": (Schema.optionalKey)(Schema.String),
+    "owner": (Schema.optionalKey)((Schema.Union)([Schema.String, Stripeowner])),
+    "mode": (Schema.optionalKey)((Schema.Union)([Schema.String, Stripeowner])),
+    "settings": (Schema.optionalKey)((Schema.StructWithRest)((Schema.Struct)({
+        "owner": (Schema.optionalKey)((Schema.Union)([Schema.String, Stripeowner]))
+    }), [(Schema.Record)(Schema.String, (Schema.Json.annotate)({ "expected": "JSON value" }))])),
+    "members": (Schema.optionalKey)((Schema.Array)((Schema.StructWithRest)((Schema.Struct)({
+        "owner": (Schema.optionalKey)((Schema.Union)([Schema.String, Stripeowner]))
+    }), [(Schema.Record)(Schema.String, (Schema.Json.annotate)({ "expected": "JSON value" }))])))
+}), [(Schema.Record)(Schema.String, (Schema.Json.annotate)({ "expected": "JSON value" }))]).annotate)({ "identifier": "Stripething" }));
+export type Stripething = {
+    readonly "id": typeof Schema.String.Type;
+    readonly "secret"?: typeof Schema.String.Type;
+    readonly "owner"?: typeof Schema.String.Type | Stripeowner;
+    readonly "mode"?: typeof Schema.String.Type | Stripeowner;
+    readonly "settings"?: {
+        readonly "owner"?: typeof Schema.String.Type | Stripeowner;
+    } & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
+    readonly "members"?: ReadonlyArray<{
+        readonly "owner"?: typeof Schema.String.Type | Stripeowner;
+    } & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>>;
+} & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;",
   "/resourceBindings/Thing.ts": "import { Context, Effect, Layer, Schema } from "effect";
 import { ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
 import type { ExampleThingProps } from "../resourceInputs/ExampleThingPropsSchema.js";
@@ -5660,8 +5864,8 @@ export const exampleThingResourceClientLayer = (Layer.effect)(ExampleThingResour
 export const ExampleThingResourceTypeSchema = (Schema.Struct)({ provider: (Schema.Literal)("stripe"), service: (Schema.Literal)("core"), resource: (Schema.Literal)("thing") });
 
 /**
- * The ExampleThingResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The ExampleThingResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class ExampleThingResource<Props = ExampleThingPropsEntity> extends ResourceEntity<{
         readonly provider: "stripe";
@@ -5677,8 +5881,8 @@ export class ExampleThingResource<Props = ExampleThingPropsEntity> extends Resou
     }
 
     /**
-     * Successful lifecycle writes update this value for declarations owned by the stack.
-     * Reading an unavailable value throws ResourceOutputResolutionMissing.
+     * The ThingId getter reads the value from the stack's saved outputs.
+     * It throws ResourceOutputResolutionMissing if the value is not available.
      */
     get ThingId(): Required<ExampleThingOutputs>["ThingId"] {
         const value: Required<ExampleThingOutputs>["ThingId"] = (ResourceOutputBinding.value)(this.binding, this.key, "ThingId", ExampleThingOutputsSchema.fields.ThingId);
@@ -5688,9 +5892,8 @@ export class ExampleThingResource<Props = ExampleThingPropsEntity> extends Resou
 
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createExampleThingDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createExampleThingDeclaration<Props>(key: ResourceKey, props: Props, binding?: ResourceOutputBinding): ExampleThingResource<Props> {
     const resource: ExampleThingResource<Props> = new ExampleThingResource<Props>(key, props, binding);
@@ -5878,20 +6081,13 @@ import { ExampleThingPropsEntitySchema, type ExampleThingPropsEntity } from "./r
 import { ExampleThingOutputsSchema } from "./resourceOutputs.js";
 
 /**
- * The makeStripeResourceDeclarations Effect supplies the declaration methods
- * used by StripeResources. Run it in the stack's shared graph so declarations
- * register schemas in the resource model that will validate applied outputs.
+ * The makeStripeResourceDeclarations Effect must run in the stack's graph.
+ * Its methods register output schemas in the model that validates saved values.
  *
  */
 export const makeStripeResourceDeclarations = (Effect.gen)(function* () {
         const graph = yield* ResourceGraphBuilder;
 
-        /**
-         * The Thing declaration method registers a managed resource and its
-         * dependencies for the stack to apply. Relationship fields accept compatible
-         * resource entities before their applied values exist. The returned entity
-         * exposes output values after apply through the stack that owns the declaration.
-         */
         const Thing = (Effect.fn)("StripeResources.Thing")(function* (input: {
             readonly logicalId: string;
             readonly props: ExampleThingPropsEntity;
@@ -5956,44 +6152,72 @@ export type ExampleThingPropsSchemaInputResourceInputProperties = { readonly "na
 
 export const ExampleThingPropsSchemaInputResourceInputProperties = Schema.Struct({ "name": Schema.String.check(Schema.isMinLength(1).annotate({ "expected": "a value with a length of at least 1" })), "owner": Schema.optionalKey(Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" }))), "mode": Schema.optionalKey(Schema.Literal("fixed")), "unmatched": Schema.optionalKey(Schema.String), "settings": Schema.optionalKey(Schema.StructWithRest(Schema.Struct({ "owner": Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" })) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))])), "members": Schema.optionalKey(Schema.Array(Schema.StructWithRest(Schema.Struct({ "owner": Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" })) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]))) });
 ",
-  "/resourceOutputs.ts": "// This schema module comes from the selected resource contracts. Do not edit.
-
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's compiled regular expressions.
+  "/resourceOutputs.ts": "// biome-ignore-all lint/complexity/useRegexLiterals: Preserve the provider pattern source and flags.
 import { Schema } from "effect";
-
-export type ExampleThingOutputs = { readonly "ThingId": string };
-
-export const ExampleThingOutputsSchema = Schema.Struct({ "ThingId": Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" })) });
-",
-  "/things.ts": "// This schema module comes from the selected resource contracts. Do not edit.
-
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's compiled regular expressions.
+import { Function as Fn } from "effect";
+const initializeSchema = /* @__PURE__ */ (Fn.apply)(undefined);
+export const ExampleThingOutputsSchema = /* @__PURE__ */ initializeSchema(() => (Schema.Struct)({
+    "ThingId": (Schema.String.check)((Schema.isMaxCodePoints)(12))
+}));
+export type ExampleThingOutputs = typeof ExampleThingOutputsSchema.Type;",
+  "/things.ts": "// biome-ignore-all lint/complexity/useRegexLiterals: Preserve the provider pattern source and flags.
 import { Schema } from "effect";
+import { Function as Fn } from "effect";
 import { Effect } from "effect";
 import { StripeClient } from "../stripeClient.js";
 import type { StripeOperation } from "../stripeClientModel.js";
 import { stripeApiBaseUrl, stripeApiVersion } from "./configuration.js";
 import { Stripething } from "./models/common.js";
 
-export type CreateThingInput = { readonly "name": string, readonly "owner"?: string, readonly "mode"?: "fixed", readonly "unmatched"?: string, readonly "settings"?: { readonly "owner": string } & { readonly [x: string]: Schema.Json }, readonly "members"?: globalThis.ReadonlyArray<{ readonly "owner": string } & { readonly [x: string]: Schema.Json }> };
-export type CreateThingOutput = Stripething;
-export type CreateThingError = { readonly "error": { readonly "message"?: string } & { readonly [x: string]: Schema.Json } } & { readonly [x: string]: Schema.Json };
-export type ReadThingInput = { readonly "thing_id": string };
-export type ReadThingOutput = Stripething;
-export type ReadThingError = { readonly "error": { readonly "message"?: string } & { readonly [x: string]: Schema.Json } } & { readonly [x: string]: Schema.Json };
-export type UpdateThingInput = { readonly "name": string, readonly "owner"?: string, readonly "mode"?: "fixed", readonly "unmatched"?: string, readonly "settings"?: { readonly "owner": string } & { readonly [x: string]: Schema.Json }, readonly "members"?: globalThis.ReadonlyArray<{ readonly "owner": string } & { readonly [x: string]: Schema.Json }>, readonly "thing_id": string };
-export type UpdateThingOutput = Stripething;
-export type UpdateThingError = { readonly "error": { readonly "message"?: string } & { readonly [x: string]: Schema.Json } } & { readonly [x: string]: Schema.Json };
+const initializeSchema = /* @__PURE__ */ (Fn.apply)(undefined);
+export const CreateThingInput = /* @__PURE__ */ initializeSchema(() => (Schema.Struct)({
+    "name": (Schema.String.check)((Schema.isMinLength)(1)),
+    "owner": (Schema.optionalKey)((Schema.String.check)((Schema.isMaxCodePoints)(12))),
+    "mode": (Schema.optionalKey)((Schema.Literal)("fixed")),
+    "unmatched": (Schema.optionalKey)(Schema.String),
+    "settings": (Schema.optionalKey)((Schema.StructWithRest)((Schema.Struct)({
+        "owner": (Schema.String.check)((Schema.isMaxCodePoints)(12))
+    }), [(Schema.Record)(Schema.String, (Schema.Json.annotate)({ "expected": "JSON value" }))])),
+    "members": (Schema.optionalKey)((Schema.Array)((Schema.StructWithRest)((Schema.Struct)({
+        "owner": (Schema.String.check)((Schema.isMaxCodePoints)(12))
+    }), [(Schema.Record)(Schema.String, (Schema.Json.annotate)({ "expected": "JSON value" }))])))
+}));
+export type CreateThingInput = typeof CreateThingInput.Type;
+export const CreateThingError = /* @__PURE__ */ initializeSchema(() => (Schema.StructWithRest)((Schema.Struct)({
+    "error": (Schema.StructWithRest)((Schema.Struct)({
+        "message": (Schema.optionalKey)(Schema.String)
+    }), [(Schema.Record)(Schema.String, (Schema.Json.annotate)({ "expected": "JSON value" }))])
+}), [(Schema.Record)(Schema.String, (Schema.Json.annotate)({ "expected": "JSON value" }))]));
+export type CreateThingError = typeof CreateThingError.Type;
+export const ReadThingInput = /* @__PURE__ */ initializeSchema(() => (Schema.Struct)({
+    "thing_id": Schema.String
+}));
+export type ReadThingInput = typeof ReadThingInput.Type;
+export const ReadThingError = CreateThingError;
+export type ReadThingError = typeof ReadThingError.Type;
+export const UpdateThingInput = /* @__PURE__ */ initializeSchema(() => (Schema.Struct)({
+    "name": (Schema.String.check)((Schema.isMinLength)(1)),
+    "owner": (Schema.optionalKey)((Schema.String.check)((Schema.isMaxCodePoints)(12))),
+    "mode": (Schema.optionalKey)((Schema.Literal)("fixed")),
+    "unmatched": (Schema.optionalKey)(Schema.String),
+    "settings": (Schema.optionalKey)((Schema.StructWithRest)((Schema.Struct)({
+        "owner": (Schema.String.check)((Schema.isMaxCodePoints)(12))
+    }), [(Schema.Record)(Schema.String, (Schema.Json.annotate)({ "expected": "JSON value" }))])),
+    "members": (Schema.optionalKey)((Schema.Array)((Schema.StructWithRest)((Schema.Struct)({
+        "owner": (Schema.String.check)((Schema.isMaxCodePoints)(12))
+    }), [(Schema.Record)(Schema.String, (Schema.Json.annotate)({ "expected": "JSON value" }))]))),
+    "thing_id": Schema.String
+}));
+export type UpdateThingInput = typeof UpdateThingInput.Type;
+export const UpdateThingError = CreateThingError;
+export type UpdateThingError = typeof UpdateThingError.Type;
+export const CreateThingOutput = /* @__PURE__ */ initializeSchema(() => Stripething);
+export type CreateThingOutput = typeof CreateThingOutput.Type;
+export const ReadThingOutput = CreateThingOutput;
+export type ReadThingOutput = typeof ReadThingOutput.Type;
+export const UpdateThingOutput = CreateThingOutput;
+export type UpdateThingOutput = typeof UpdateThingOutput.Type;
 
-export const CreateThingInput = Schema.Struct({ "name": Schema.String.check(Schema.isMinLength(1).annotate({ "expected": "a value with a length of at least 1" })), "owner": Schema.optionalKey(Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" }))), "mode": Schema.optionalKey(Schema.Literal("fixed")), "unmatched": Schema.optionalKey(Schema.String), "settings": Schema.optionalKey(Schema.StructWithRest(Schema.Struct({ "owner": Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" })) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))])), "members": Schema.optionalKey(Schema.Array(Schema.StructWithRest(Schema.Struct({ "owner": Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" })) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]))) });
-export const CreateThingOutput = Stripething;
-export const CreateThingError = Schema.StructWithRest(Schema.Struct({ "error": Schema.StructWithRest(Schema.Struct({ "message": Schema.optionalKey(Schema.String) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]);
-export const ReadThingInput = Schema.Struct({ "thing_id": Schema.String });
-export const ReadThingOutput = Stripething;
-export const ReadThingError = Schema.StructWithRest(Schema.Struct({ "error": Schema.StructWithRest(Schema.Struct({ "message": Schema.optionalKey(Schema.String) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]);
-export const UpdateThingInput = Schema.Struct({ "name": Schema.String.check(Schema.isMinLength(1).annotate({ "expected": "a value with a length of at least 1" })), "owner": Schema.optionalKey(Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" }))), "mode": Schema.optionalKey(Schema.Literal("fixed")), "unmatched": Schema.optionalKey(Schema.String), "settings": Schema.optionalKey(Schema.StructWithRest(Schema.Struct({ "owner": Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" })) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))])), "members": Schema.optionalKey(Schema.Array(Schema.StructWithRest(Schema.Struct({ "owner": Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" })) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]))), "thing_id": Schema.String });
-export const UpdateThingOutput = Stripething;
-export const UpdateThingError = Schema.StructWithRest(Schema.Struct({ "error": Schema.StructWithRest(Schema.Struct({ "message": Schema.optionalKey(Schema.String) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]);
 /**
  * The CreateThingOperation value selects the schemas
  * that validate requests and decode responses for this API version.
@@ -6061,7 +6285,7 @@ export const UpdateThingOperation: StripeOperation & {
  * The makeThingsClient Effect obtains the application's StripeClient service.
  * Its result exposes functions with the contracts fixed by this specification.
  */
-export const makeThingsClient = (Effect.gen)(function* () {
+export const makeThingsClient = /* @__PURE__ */ (Effect.gen)(function* () {
         const client = yield* StripeClient;
         /**
          * The CreateThing function validates its request before it invokes Stripe.

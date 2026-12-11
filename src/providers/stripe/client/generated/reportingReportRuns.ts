@@ -1,1459 +1,772 @@
-// This schema module comes from the selected resource contracts. Do not edit.
-
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's compiled regular expressions.
-import { Effect, Schema } from "effect";
+// biome-ignore-all lint/complexity/useRegexLiterals: Preserve the provider pattern source and flags.
+import { Effect, Function as Fn, Schema } from "effect";
 import { StripeClient } from "../stripeClient.js";
 import type { StripeOperation } from "../stripeClientModel.js";
 import { stripeApiBaseUrl, stripeApiVersion } from "./configuration.js";
 import { Stripeerror, Stripereporting_report_run } from "./models/common.js";
+import { schemaPattern_36 } from "./schemaPatterns.js";
 
-export type GetReportingReportRunsInput = {
-  readonly created?:
-    | ({
-        readonly gt?: number;
-        readonly gte?: number;
-        readonly lt?: number;
-        readonly lte?: number;
-      } & { readonly [x: string]: Schema.Json })
-    | number;
-  readonly ending_before?: string;
-  readonly expand?: ReadonlyArray<string>;
-  readonly limit?: number;
-  readonly starting_after?: string;
-};
-export type GetReportingReportRunsOutput = {
-  readonly data: ReadonlyArray<Stripereporting_report_run>;
-  readonly has_more: boolean;
-  readonly object: "list";
-  readonly url: string;
-} & { readonly [x: string]: Schema.Json };
-export type GetReportingReportRunsError = Stripeerror;
-export type PostReportingReportRunsInput = {
-  readonly expand?: ReadonlyArray<string>;
-  readonly parameters?: {
-    readonly columns?: ReadonlyArray<string>;
-    readonly connected_account?: string;
-    readonly currency?: string;
-    readonly interval_end?: number;
-    readonly interval_start?: number;
-    readonly payout?: string;
-    readonly reporting_category?:
-      | "advance"
-      | "advance_funding"
-      | "anticipation_repayment"
-      | "charge"
-      | "charge_failure"
-      | "climate_order_purchase"
-      | "climate_order_refund"
-      | "connect_collection_transfer"
-      | "connect_reserved_funds"
-      | "contribution"
-      | "dispute"
-      | "dispute_reversal"
-      | "fee"
-      | "financing_paydown"
-      | "financing_paydown_reversal"
-      | "financing_payout"
-      | "financing_payout_reversal"
-      | "issuing_authorization_hold"
-      | "issuing_authorization_release"
-      | "issuing_dispute"
-      | "issuing_transaction"
-      | "network_cost"
-      | "other_adjustment"
-      | "partial_capture_reversal"
-      | "payout"
-      | "payout_reversal"
-      | "platform_earning"
-      | "platform_earning_refund"
-      | "refund"
-      | "refund_failure"
-      | "risk_reserved_funds"
-      | "tax"
-      | "topup"
-      | "topup_reversal"
-      | "transfer"
-      | "transfer_reversal"
-      | "unreconciled_customer_funds";
-    readonly timezone?:
-      | "Africa/Abidjan"
-      | "Africa/Accra"
-      | "Africa/Addis_Ababa"
-      | "Africa/Algiers"
-      | "Africa/Asmara"
-      | "Africa/Asmera"
-      | "Africa/Bamako"
-      | "Africa/Bangui"
-      | "Africa/Banjul"
-      | "Africa/Bissau"
-      | "Africa/Blantyre"
-      | "Africa/Brazzaville"
-      | "Africa/Bujumbura"
-      | "Africa/Cairo"
-      | "Africa/Casablanca"
-      | "Africa/Ceuta"
-      | "Africa/Conakry"
-      | "Africa/Dakar"
-      | "Africa/Dar_es_Salaam"
-      | "Africa/Djibouti"
-      | "Africa/Douala"
-      | "Africa/El_Aaiun"
-      | "Africa/Freetown"
-      | "Africa/Gaborone"
-      | "Africa/Harare"
-      | "Africa/Johannesburg"
-      | "Africa/Juba"
-      | "Africa/Kampala"
-      | "Africa/Khartoum"
-      | "Africa/Kigali"
-      | "Africa/Kinshasa"
-      | "Africa/Lagos"
-      | "Africa/Libreville"
-      | "Africa/Lome"
-      | "Africa/Luanda"
-      | "Africa/Lubumbashi"
-      | "Africa/Lusaka"
-      | "Africa/Malabo"
-      | "Africa/Maputo"
-      | "Africa/Maseru"
-      | "Africa/Mbabane"
-      | "Africa/Mogadishu"
-      | "Africa/Monrovia"
-      | "Africa/Nairobi"
-      | "Africa/Ndjamena"
-      | "Africa/Niamey"
-      | "Africa/Nouakchott"
-      | "Africa/Ouagadougou"
-      | "Africa/Porto-Novo"
-      | "Africa/Sao_Tome"
-      | "Africa/Timbuktu"
-      | "Africa/Tripoli"
-      | "Africa/Tunis"
-      | "Africa/Windhoek"
-      | "America/Adak"
-      | "America/Anchorage"
-      | "America/Anguilla"
-      | "America/Antigua"
-      | "America/Araguaina"
-      | "America/Argentina/Buenos_Aires"
-      | "America/Argentina/Catamarca"
-      | "America/Argentina/ComodRivadavia"
-      | "America/Argentina/Cordoba"
-      | "America/Argentina/Jujuy"
-      | "America/Argentina/La_Rioja"
-      | "America/Argentina/Mendoza"
-      | "America/Argentina/Rio_Gallegos"
-      | "America/Argentina/Salta"
-      | "America/Argentina/San_Juan"
-      | "America/Argentina/San_Luis"
-      | "America/Argentina/Tucuman"
-      | "America/Argentina/Ushuaia"
-      | "America/Aruba"
-      | "America/Asuncion"
-      | "America/Atikokan"
-      | "America/Atka"
-      | "America/Bahia"
-      | "America/Bahia_Banderas"
-      | "America/Barbados"
-      | "America/Belem"
-      | "America/Belize"
-      | "America/Blanc-Sablon"
-      | "America/Boa_Vista"
-      | "America/Bogota"
-      | "America/Boise"
-      | "America/Buenos_Aires"
-      | "America/Cambridge_Bay"
-      | "America/Campo_Grande"
-      | "America/Cancun"
-      | "America/Caracas"
-      | "America/Catamarca"
-      | "America/Cayenne"
-      | "America/Cayman"
-      | "America/Chicago"
-      | "America/Chihuahua"
-      | "America/Ciudad_Juarez"
-      | "America/Coral_Harbour"
-      | "America/Cordoba"
-      | "America/Costa_Rica"
-      | "America/Coyhaique"
-      | "America/Creston"
-      | "America/Cuiaba"
-      | "America/Curacao"
-      | "America/Danmarkshavn"
-      | "America/Dawson"
-      | "America/Dawson_Creek"
-      | "America/Denver"
-      | "America/Detroit"
-      | "America/Dominica"
-      | "America/Edmonton"
-      | "America/Eirunepe"
-      | "America/El_Salvador"
-      | "America/Ensenada"
-      | "America/Fort_Nelson"
-      | "America/Fort_Wayne"
-      | "America/Fortaleza"
-      | "America/Glace_Bay"
-      | "America/Godthab"
-      | "America/Goose_Bay"
-      | "America/Grand_Turk"
-      | "America/Grenada"
-      | "America/Guadeloupe"
-      | "America/Guatemala"
-      | "America/Guayaquil"
-      | "America/Guyana"
-      | "America/Halifax"
-      | "America/Havana"
-      | "America/Hermosillo"
-      | "America/Indiana/Indianapolis"
-      | "America/Indiana/Knox"
-      | "America/Indiana/Marengo"
-      | "America/Indiana/Petersburg"
-      | "America/Indiana/Tell_City"
-      | "America/Indiana/Vevay"
-      | "America/Indiana/Vincennes"
-      | "America/Indiana/Winamac"
-      | "America/Indianapolis"
-      | "America/Inuvik"
-      | "America/Iqaluit"
-      | "America/Jamaica"
-      | "America/Jujuy"
-      | "America/Juneau"
-      | "America/Kentucky/Louisville"
-      | "America/Kentucky/Monticello"
-      | "America/Knox_IN"
-      | "America/Kralendijk"
-      | "America/La_Paz"
-      | "America/Lima"
-      | "America/Los_Angeles"
-      | "America/Louisville"
-      | "America/Lower_Princes"
-      | "America/Maceio"
-      | "America/Managua"
-      | "America/Manaus"
-      | "America/Marigot"
-      | "America/Martinique"
-      | "America/Matamoros"
-      | "America/Mazatlan"
-      | "America/Mendoza"
-      | "America/Menominee"
-      | "America/Merida"
-      | "America/Metlakatla"
-      | "America/Mexico_City"
-      | "America/Miquelon"
-      | "America/Moncton"
-      | "America/Monterrey"
-      | "America/Montevideo"
-      | "America/Montreal"
-      | "America/Montserrat"
-      | "America/Nassau"
-      | "America/New_York"
-      | "America/Nipigon"
-      | "America/Nome"
-      | "America/Noronha"
-      | "America/North_Dakota/Beulah"
-      | "America/North_Dakota/Center"
-      | "America/North_Dakota/New_Salem"
-      | "America/Nuuk"
-      | "America/Ojinaga"
-      | "America/Panama"
-      | "America/Pangnirtung"
-      | "America/Paramaribo"
-      | "America/Phoenix"
-      | "America/Port-au-Prince"
-      | "America/Port_of_Spain"
-      | "America/Porto_Acre"
-      | "America/Porto_Velho"
-      | "America/Puerto_Rico"
-      | "America/Punta_Arenas"
-      | "America/Rainy_River"
-      | "America/Rankin_Inlet"
-      | "America/Recife"
-      | "America/Regina"
-      | "America/Resolute"
-      | "America/Rio_Branco"
-      | "America/Rosario"
-      | "America/Santa_Isabel"
-      | "America/Santarem"
-      | "America/Santiago"
-      | "America/Santo_Domingo"
-      | "America/Sao_Paulo"
-      | "America/Scoresbysund"
-      | "America/Shiprock"
-      | "America/Sitka"
-      | "America/St_Barthelemy"
-      | "America/St_Johns"
-      | "America/St_Kitts"
-      | "America/St_Lucia"
-      | "America/St_Thomas"
-      | "America/St_Vincent"
-      | "America/Swift_Current"
-      | "America/Tegucigalpa"
-      | "America/Thule"
-      | "America/Thunder_Bay"
-      | "America/Tijuana"
-      | "America/Toronto"
-      | "America/Tortola"
-      | "America/Vancouver"
-      | "America/Virgin"
-      | "America/Whitehorse"
-      | "America/Winnipeg"
-      | "America/Yakutat"
-      | "America/Yellowknife"
-      | "Antarctica/Casey"
-      | "Antarctica/Davis"
-      | "Antarctica/DumontDUrville"
-      | "Antarctica/Macquarie"
-      | "Antarctica/Mawson"
-      | "Antarctica/McMurdo"
-      | "Antarctica/Palmer"
-      | "Antarctica/Rothera"
-      | "Antarctica/South_Pole"
-      | "Antarctica/Syowa"
-      | "Antarctica/Troll"
-      | "Antarctica/Vostok"
-      | "Arctic/Longyearbyen"
-      | "Asia/Aden"
-      | "Asia/Almaty"
-      | "Asia/Amman"
-      | "Asia/Anadyr"
-      | "Asia/Aqtau"
-      | "Asia/Aqtobe"
-      | "Asia/Ashgabat"
-      | "Asia/Ashkhabad"
-      | "Asia/Atyrau"
-      | "Asia/Baghdad"
-      | "Asia/Bahrain"
-      | "Asia/Baku"
-      | "Asia/Bangkok"
-      | "Asia/Barnaul"
-      | "Asia/Beirut"
-      | "Asia/Bishkek"
-      | "Asia/Brunei"
-      | "Asia/Calcutta"
-      | "Asia/Chita"
-      | "Asia/Choibalsan"
-      | "Asia/Chongqing"
-      | "Asia/Chungking"
-      | "Asia/Colombo"
-      | "Asia/Dacca"
-      | "Asia/Damascus"
-      | "Asia/Dhaka"
-      | "Asia/Dili"
-      | "Asia/Dubai"
-      | "Asia/Dushanbe"
-      | "Asia/Famagusta"
-      | "Asia/Gaza"
-      | "Asia/Harbin"
-      | "Asia/Hebron"
-      | "Asia/Ho_Chi_Minh"
-      | "Asia/Hong_Kong"
-      | "Asia/Hovd"
-      | "Asia/Irkutsk"
-      | "Asia/Istanbul"
-      | "Asia/Jakarta"
-      | "Asia/Jayapura"
-      | "Asia/Jerusalem"
-      | "Asia/Kabul"
-      | "Asia/Kamchatka"
-      | "Asia/Karachi"
-      | "Asia/Kashgar"
-      | "Asia/Kathmandu"
-      | "Asia/Katmandu"
-      | "Asia/Khandyga"
-      | "Asia/Kolkata"
-      | "Asia/Krasnoyarsk"
-      | "Asia/Kuala_Lumpur"
-      | "Asia/Kuching"
-      | "Asia/Kuwait"
-      | "Asia/Macao"
-      | "Asia/Macau"
-      | "Asia/Magadan"
-      | "Asia/Makassar"
-      | "Asia/Manila"
-      | "Asia/Muscat"
-      | "Asia/Nicosia"
-      | "Asia/Novokuznetsk"
-      | "Asia/Novosibirsk"
-      | "Asia/Omsk"
-      | "Asia/Oral"
-      | "Asia/Phnom_Penh"
-      | "Asia/Pontianak"
-      | "Asia/Pyongyang"
-      | "Asia/Qatar"
-      | "Asia/Qostanay"
-      | "Asia/Qyzylorda"
-      | "Asia/Rangoon"
-      | "Asia/Riyadh"
-      | "Asia/Saigon"
-      | "Asia/Sakhalin"
-      | "Asia/Samarkand"
-      | "Asia/Seoul"
-      | "Asia/Shanghai"
-      | "Asia/Singapore"
-      | "Asia/Srednekolymsk"
-      | "Asia/Taipei"
-      | "Asia/Tashkent"
-      | "Asia/Tbilisi"
-      | "Asia/Tehran"
-      | "Asia/Tel_Aviv"
-      | "Asia/Thimbu"
-      | "Asia/Thimphu"
-      | "Asia/Tokyo"
-      | "Asia/Tomsk"
-      | "Asia/Ujung_Pandang"
-      | "Asia/Ulaanbaatar"
-      | "Asia/Ulan_Bator"
-      | "Asia/Urumqi"
-      | "Asia/Ust-Nera"
-      | "Asia/Vientiane"
-      | "Asia/Vladivostok"
-      | "Asia/Yakutsk"
-      | "Asia/Yangon"
-      | "Asia/Yekaterinburg"
-      | "Asia/Yerevan"
-      | "Atlantic/Azores"
-      | "Atlantic/Bermuda"
-      | "Atlantic/Canary"
-      | "Atlantic/Cape_Verde"
-      | "Atlantic/Faeroe"
-      | "Atlantic/Faroe"
-      | "Atlantic/Jan_Mayen"
-      | "Atlantic/Madeira"
-      | "Atlantic/Reykjavik"
-      | "Atlantic/South_Georgia"
-      | "Atlantic/St_Helena"
-      | "Atlantic/Stanley"
-      | "Australia/ACT"
-      | "Australia/Adelaide"
-      | "Australia/Brisbane"
-      | "Australia/Broken_Hill"
-      | "Australia/Canberra"
-      | "Australia/Currie"
-      | "Australia/Darwin"
-      | "Australia/Eucla"
-      | "Australia/Hobart"
-      | "Australia/LHI"
-      | "Australia/Lindeman"
-      | "Australia/Lord_Howe"
-      | "Australia/Melbourne"
-      | "Australia/NSW"
-      | "Australia/North"
-      | "Australia/Perth"
-      | "Australia/Queensland"
-      | "Australia/South"
-      | "Australia/Sydney"
-      | "Australia/Tasmania"
-      | "Australia/Victoria"
-      | "Australia/West"
-      | "Australia/Yancowinna"
-      | "Brazil/Acre"
-      | "Brazil/DeNoronha"
-      | "Brazil/East"
-      | "Brazil/West"
-      | "CET"
-      | "CST6CDT"
-      | "Canada/Atlantic"
-      | "Canada/Central"
-      | "Canada/Eastern"
-      | "Canada/Mountain"
-      | "Canada/Newfoundland"
-      | "Canada/Pacific"
-      | "Canada/Saskatchewan"
-      | "Canada/Yukon"
-      | "Chile/Continental"
-      | "Chile/EasterIsland"
-      | "Cuba"
-      | "EET"
-      | "EST"
-      | "EST5EDT"
-      | "Egypt"
-      | "Eire"
-      | "Etc/GMT"
-      | "Etc/GMT+0"
-      | "Etc/GMT+1"
-      | "Etc/GMT+10"
-      | "Etc/GMT+11"
-      | "Etc/GMT+12"
-      | "Etc/GMT+2"
-      | "Etc/GMT+3"
-      | "Etc/GMT+4"
-      | "Etc/GMT+5"
-      | "Etc/GMT+6"
-      | "Etc/GMT+7"
-      | "Etc/GMT+8"
-      | "Etc/GMT+9"
-      | "Etc/GMT-0"
-      | "Etc/GMT-1"
-      | "Etc/GMT-10"
-      | "Etc/GMT-11"
-      | "Etc/GMT-12"
-      | "Etc/GMT-13"
-      | "Etc/GMT-14"
-      | "Etc/GMT-2"
-      | "Etc/GMT-3"
-      | "Etc/GMT-4"
-      | "Etc/GMT-5"
-      | "Etc/GMT-6"
-      | "Etc/GMT-7"
-      | "Etc/GMT-8"
-      | "Etc/GMT-9"
-      | "Etc/GMT0"
-      | "Etc/Greenwich"
-      | "Etc/UCT"
-      | "Etc/UTC"
-      | "Etc/Universal"
-      | "Etc/Zulu"
-      | "Europe/Amsterdam"
-      | "Europe/Andorra"
-      | "Europe/Astrakhan"
-      | "Europe/Athens"
-      | "Europe/Belfast"
-      | "Europe/Belgrade"
-      | "Europe/Berlin"
-      | "Europe/Bratislava"
-      | "Europe/Brussels"
-      | "Europe/Bucharest"
-      | "Europe/Budapest"
-      | "Europe/Busingen"
-      | "Europe/Chisinau"
-      | "Europe/Copenhagen"
-      | "Europe/Dublin"
-      | "Europe/Gibraltar"
-      | "Europe/Guernsey"
-      | "Europe/Helsinki"
-      | "Europe/Isle_of_Man"
-      | "Europe/Istanbul"
-      | "Europe/Jersey"
-      | "Europe/Kaliningrad"
-      | "Europe/Kiev"
-      | "Europe/Kirov"
-      | "Europe/Kyiv"
-      | "Europe/Lisbon"
-      | "Europe/Ljubljana"
-      | "Europe/London"
-      | "Europe/Luxembourg"
-      | "Europe/Madrid"
-      | "Europe/Malta"
-      | "Europe/Mariehamn"
-      | "Europe/Minsk"
-      | "Europe/Monaco"
-      | "Europe/Moscow"
-      | "Europe/Nicosia"
-      | "Europe/Oslo"
-      | "Europe/Paris"
-      | "Europe/Podgorica"
-      | "Europe/Prague"
-      | "Europe/Riga"
-      | "Europe/Rome"
-      | "Europe/Samara"
-      | "Europe/San_Marino"
-      | "Europe/Sarajevo"
-      | "Europe/Saratov"
-      | "Europe/Simferopol"
-      | "Europe/Skopje"
-      | "Europe/Sofia"
-      | "Europe/Stockholm"
-      | "Europe/Tallinn"
-      | "Europe/Tirane"
-      | "Europe/Tiraspol"
-      | "Europe/Ulyanovsk"
-      | "Europe/Uzhgorod"
-      | "Europe/Vaduz"
-      | "Europe/Vatican"
-      | "Europe/Vienna"
-      | "Europe/Vilnius"
-      | "Europe/Volgograd"
-      | "Europe/Warsaw"
-      | "Europe/Zagreb"
-      | "Europe/Zaporozhye"
-      | "Europe/Zurich"
-      | "Factory"
-      | "GB"
-      | "GB-Eire"
-      | "GMT"
-      | "GMT+0"
-      | "GMT-0"
-      | "GMT0"
-      | "Greenwich"
-      | "HST"
-      | "Hongkong"
-      | "Iceland"
-      | "Indian/Antananarivo"
-      | "Indian/Chagos"
-      | "Indian/Christmas"
-      | "Indian/Cocos"
-      | "Indian/Comoro"
-      | "Indian/Kerguelen"
-      | "Indian/Mahe"
-      | "Indian/Maldives"
-      | "Indian/Mauritius"
-      | "Indian/Mayotte"
-      | "Indian/Reunion"
-      | "Iran"
-      | "Israel"
-      | "Jamaica"
-      | "Japan"
-      | "Kwajalein"
-      | "Libya"
-      | "MET"
-      | "MST"
-      | "MST7MDT"
-      | "Mexico/BajaNorte"
-      | "Mexico/BajaSur"
-      | "Mexico/General"
-      | "NZ"
-      | "NZ-CHAT"
-      | "Navajo"
-      | "PRC"
-      | "PST8PDT"
-      | "Pacific/Apia"
-      | "Pacific/Auckland"
-      | "Pacific/Bougainville"
-      | "Pacific/Chatham"
-      | "Pacific/Chuuk"
-      | "Pacific/Easter"
-      | "Pacific/Efate"
-      | "Pacific/Enderbury"
-      | "Pacific/Fakaofo"
-      | "Pacific/Fiji"
-      | "Pacific/Funafuti"
-      | "Pacific/Galapagos"
-      | "Pacific/Gambier"
-      | "Pacific/Guadalcanal"
-      | "Pacific/Guam"
-      | "Pacific/Honolulu"
-      | "Pacific/Johnston"
-      | "Pacific/Kanton"
-      | "Pacific/Kiritimati"
-      | "Pacific/Kosrae"
-      | "Pacific/Kwajalein"
-      | "Pacific/Majuro"
-      | "Pacific/Marquesas"
-      | "Pacific/Midway"
-      | "Pacific/Nauru"
-      | "Pacific/Niue"
-      | "Pacific/Norfolk"
-      | "Pacific/Noumea"
-      | "Pacific/Pago_Pago"
-      | "Pacific/Palau"
-      | "Pacific/Pitcairn"
-      | "Pacific/Pohnpei"
-      | "Pacific/Ponape"
-      | "Pacific/Port_Moresby"
-      | "Pacific/Rarotonga"
-      | "Pacific/Saipan"
-      | "Pacific/Samoa"
-      | "Pacific/Tahiti"
-      | "Pacific/Tarawa"
-      | "Pacific/Tongatapu"
-      | "Pacific/Truk"
-      | "Pacific/Wake"
-      | "Pacific/Wallis"
-      | "Pacific/Yap"
-      | "Poland"
-      | "Portugal"
-      | "ROC"
-      | "ROK"
-      | "Singapore"
-      | "Turkey"
-      | "UCT"
-      | "US/Alaska"
-      | "US/Aleutian"
-      | "US/Arizona"
-      | "US/Central"
-      | "US/East-Indiana"
-      | "US/Eastern"
-      | "US/Hawaii"
-      | "US/Indiana-Starke"
-      | "US/Michigan"
-      | "US/Mountain"
-      | "US/Pacific"
-      | "US/Pacific-New"
-      | "US/Samoa"
-      | "UTC"
-      | "Universal"
-      | "W-SU"
-      | "WET"
-      | "Zulu";
-  } & { readonly [x: string]: Schema.Json };
-  readonly report_type: string;
-};
-export type PostReportingReportRunsOutput = Stripereporting_report_run;
-export type PostReportingReportRunsError = Stripeerror;
-export type GetReportingReportRunsReportRunInput = {
-  readonly expand?: ReadonlyArray<string>;
-  readonly report_run: string;
-};
-export type GetReportingReportRunsReportRunOutput = Stripereporting_report_run;
-export type GetReportingReportRunsReportRunError = Stripeerror;
-
-export const GetReportingReportRunsInput = Schema.Struct({
-  created: Schema.optionalKey(
-    Schema.Union([
-      Schema.StructWithRest(
-        Schema.Struct({
-          gt: Schema.optionalKey(Schema.Int),
-          gte: Schema.optionalKey(Schema.Int),
-          lt: Schema.optionalKey(Schema.Int),
-          lte: Schema.optionalKey(Schema.Int),
-        }),
-        [
-          Schema.Record(
-            Schema.String,
-            Schema.Json.annotate({ expected: "JSON value" }),
-          ),
-        ],
-      ).annotate({ title: "range_query_specs" }),
-      Schema.Int,
-    ]),
-  ),
-  ending_before: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  expand: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
-        }),
+const initializeSchema = /* @__PURE__ */ Fn.apply(undefined);
+export const GetReportingReportRunsInput = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      created: Schema.optionalKey(
+        Schema.Union([
+          Schema.StructWithRest(
+            Schema.Struct({
+              gt: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+              gte: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+              lt: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+              lte: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+            }),
+            [
+              Schema.Record(
+                Schema.String,
+                Schema.Json.annotate({ expected: "JSON value" }),
+              ),
+            ],
+          ).annotate({ title: "range_query_specs" }),
+          Schema.Number.check(Schema.isInt()),
+        ]),
       ),
-    ),
-  ),
-  limit: Schema.optionalKey(Schema.Int),
-  starting_after: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-});
-export const GetReportingReportRunsOutput = Schema.StructWithRest(
-  Schema.Struct({
-    data: Schema.Array(Stripereporting_report_run),
-    has_more: Schema.Boolean.annotate({
-      description:
-        "True if this list has another page of items after this one that can be fetched.",
+      ending_before: Schema.optionalKey(
+        Schema.String.check(Schema.isMaxCodePoints(5000)),
+      ),
+      expand: Schema.optionalKey(
+        Schema.Array(Schema.String.check(Schema.isMaxCodePoints(5000))),
+      ),
+      limit: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+      starting_after: Schema.optionalKey(
+        Schema.String.check(Schema.isMaxCodePoints(5000)),
+      ),
     }),
-    object: Schema.Literal("list").annotate({
-      description:
-        "String representing the object's type. Objects of the same type share the same value. Always has the value `list`.",
-    }),
-    url: Schema.String.annotate({
-      description: "The URL where this list can be accessed.",
-    })
-      .check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^\\/v1\\/reporting\\/report_runs", "u"),
+);
+export type GetReportingReportRunsInput =
+  typeof GetReportingReportRunsInput.Type;
+export const PostReportingReportRunsInput = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      expand: Schema.optionalKey(
+        Schema.Array(
+          Schema.String.check(Schema.isMaxCodePoints(5000)),
         ).annotate({
-          expected:
-            "a string matching the RegExp ^\\/v1\\/reporting\\/report_runs",
+          description:
+            "Specifies which fields in the response should be expanded.",
         }),
       ),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-).annotate({
-  title: "FinancialReportingFinanceReportRunList",
-  description: "",
-});
-export const GetReportingReportRunsError = Stripeerror;
-export const PostReportingReportRunsInput = Schema.Struct({
-  expand: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
+      parameters: Schema.optionalKey(
+        Schema.StructWithRest(
+          Schema.Struct({
+            columns: Schema.optionalKey(
+              Schema.Array(Schema.String.check(Schema.isMaxCodePoints(5000))),
+            ),
+            connected_account: Schema.optionalKey(Schema.String),
+            currency: Schema.optionalKey(
+              Schema.String.annotate({ format: "currency" }),
+            ),
+            interval_end: Schema.optionalKey(
+              Schema.Number.annotate({ format: "unix-time" }).check(
+                Schema.isInt(),
+              ),
+            ),
+            interval_start: Schema.optionalKey(
+              Schema.Number.annotate({ format: "unix-time" }).check(
+                Schema.isInt(),
+              ),
+            ),
+            payout: Schema.optionalKey(Schema.String),
+            reporting_category: Schema.optionalKey(
+              Schema.Union([
+                Schema.Literal("advance"),
+                Schema.Literal("advance_funding"),
+                Schema.Literal("anticipation_repayment"),
+                Schema.Literal("charge"),
+                Schema.Literal("charge_failure"),
+                Schema.Literal("climate_order_purchase"),
+                Schema.Literal("climate_order_refund"),
+                Schema.Literal("connect_collection_transfer"),
+                Schema.Literal("connect_reserved_funds"),
+                Schema.Literal("contribution"),
+                Schema.Literal("dispute"),
+                Schema.Literal("dispute_reversal"),
+                Schema.Literal("fee"),
+                Schema.Literal("financing_paydown"),
+                Schema.Literal("financing_paydown_reversal"),
+                Schema.Literal("financing_payout"),
+                Schema.Literal("financing_payout_reversal"),
+                Schema.Literal("issuing_authorization_hold"),
+                Schema.Literal("issuing_authorization_release"),
+                Schema.Literal("issuing_dispute"),
+                Schema.Literal("issuing_transaction"),
+                Schema.Literal("network_cost"),
+                Schema.Literal("other_adjustment"),
+                Schema.Literal("partial_capture_reversal"),
+                Schema.Literal("payout"),
+                Schema.Literal("payout_reversal"),
+                Schema.Literal("platform_earning"),
+                Schema.Literal("platform_earning_refund"),
+                Schema.Literal("refund"),
+                Schema.Literal("refund_failure"),
+                Schema.Literal("risk_reserved_funds"),
+                Schema.Literal("tax"),
+                Schema.Literal("topup"),
+                Schema.Literal("topup_reversal"),
+                Schema.Literal("transfer"),
+                Schema.Literal("transfer_reversal"),
+                Schema.Literal("unreconciled_customer_funds"),
+              ]),
+            ),
+            timezone: Schema.optionalKey(
+              Schema.Union([
+                Schema.Literal("Africa/Abidjan"),
+                Schema.Literal("Africa/Accra"),
+                Schema.Literal("Africa/Addis_Ababa"),
+                Schema.Literal("Africa/Algiers"),
+                Schema.Literal("Africa/Asmara"),
+                Schema.Literal("Africa/Asmera"),
+                Schema.Literal("Africa/Bamako"),
+                Schema.Literal("Africa/Bangui"),
+                Schema.Literal("Africa/Banjul"),
+                Schema.Literal("Africa/Bissau"),
+                Schema.Literal("Africa/Blantyre"),
+                Schema.Literal("Africa/Brazzaville"),
+                Schema.Literal("Africa/Bujumbura"),
+                Schema.Literal("Africa/Cairo"),
+                Schema.Literal("Africa/Casablanca"),
+                Schema.Literal("Africa/Ceuta"),
+                Schema.Literal("Africa/Conakry"),
+                Schema.Literal("Africa/Dakar"),
+                Schema.Literal("Africa/Dar_es_Salaam"),
+                Schema.Literal("Africa/Djibouti"),
+                Schema.Literal("Africa/Douala"),
+                Schema.Literal("Africa/El_Aaiun"),
+                Schema.Literal("Africa/Freetown"),
+                Schema.Literal("Africa/Gaborone"),
+                Schema.Literal("Africa/Harare"),
+                Schema.Literal("Africa/Johannesburg"),
+                Schema.Literal("Africa/Juba"),
+                Schema.Literal("Africa/Kampala"),
+                Schema.Literal("Africa/Khartoum"),
+                Schema.Literal("Africa/Kigali"),
+                Schema.Literal("Africa/Kinshasa"),
+                Schema.Literal("Africa/Lagos"),
+                Schema.Literal("Africa/Libreville"),
+                Schema.Literal("Africa/Lome"),
+                Schema.Literal("Africa/Luanda"),
+                Schema.Literal("Africa/Lubumbashi"),
+                Schema.Literal("Africa/Lusaka"),
+                Schema.Literal("Africa/Malabo"),
+                Schema.Literal("Africa/Maputo"),
+                Schema.Literal("Africa/Maseru"),
+                Schema.Literal("Africa/Mbabane"),
+                Schema.Literal("Africa/Mogadishu"),
+                Schema.Literal("Africa/Monrovia"),
+                Schema.Literal("Africa/Nairobi"),
+                Schema.Literal("Africa/Ndjamena"),
+                Schema.Literal("Africa/Niamey"),
+                Schema.Literal("Africa/Nouakchott"),
+                Schema.Literal("Africa/Ouagadougou"),
+                Schema.Literal("Africa/Porto-Novo"),
+                Schema.Literal("Africa/Sao_Tome"),
+                Schema.Literal("Africa/Timbuktu"),
+                Schema.Literal("Africa/Tripoli"),
+                Schema.Literal("Africa/Tunis"),
+                Schema.Literal("Africa/Windhoek"),
+                Schema.Literal("America/Adak"),
+                Schema.Literal("America/Anchorage"),
+                Schema.Literal("America/Anguilla"),
+                Schema.Literal("America/Antigua"),
+                Schema.Literal("America/Araguaina"),
+                Schema.Literal("America/Argentina/Buenos_Aires"),
+                Schema.Literal("America/Argentina/Catamarca"),
+                Schema.Literal("America/Argentina/ComodRivadavia"),
+                Schema.Literal("America/Argentina/Cordoba"),
+                Schema.Literal("America/Argentina/Jujuy"),
+                Schema.Literal("America/Argentina/La_Rioja"),
+                Schema.Literal("America/Argentina/Mendoza"),
+                Schema.Literal("America/Argentina/Rio_Gallegos"),
+                Schema.Literal("America/Argentina/Salta"),
+                Schema.Literal("America/Argentina/San_Juan"),
+                Schema.Literal("America/Argentina/San_Luis"),
+                Schema.Literal("America/Argentina/Tucuman"),
+                Schema.Literal("America/Argentina/Ushuaia"),
+                Schema.Literal("America/Aruba"),
+                Schema.Literal("America/Asuncion"),
+                Schema.Literal("America/Atikokan"),
+                Schema.Literal("America/Atka"),
+                Schema.Literal("America/Bahia"),
+                Schema.Literal("America/Bahia_Banderas"),
+                Schema.Literal("America/Barbados"),
+                Schema.Literal("America/Belem"),
+                Schema.Literal("America/Belize"),
+                Schema.Literal("America/Blanc-Sablon"),
+                Schema.Literal("America/Boa_Vista"),
+                Schema.Literal("America/Bogota"),
+                Schema.Literal("America/Boise"),
+                Schema.Literal("America/Buenos_Aires"),
+                Schema.Literal("America/Cambridge_Bay"),
+                Schema.Literal("America/Campo_Grande"),
+                Schema.Literal("America/Cancun"),
+                Schema.Literal("America/Caracas"),
+                Schema.Literal("America/Catamarca"),
+                Schema.Literal("America/Cayenne"),
+                Schema.Literal("America/Cayman"),
+                Schema.Literal("America/Chicago"),
+                Schema.Literal("America/Chihuahua"),
+                Schema.Literal("America/Ciudad_Juarez"),
+                Schema.Literal("America/Coral_Harbour"),
+                Schema.Literal("America/Cordoba"),
+                Schema.Literal("America/Costa_Rica"),
+                Schema.Literal("America/Coyhaique"),
+                Schema.Literal("America/Creston"),
+                Schema.Literal("America/Cuiaba"),
+                Schema.Literal("America/Curacao"),
+                Schema.Literal("America/Danmarkshavn"),
+                Schema.Literal("America/Dawson"),
+                Schema.Literal("America/Dawson_Creek"),
+                Schema.Literal("America/Denver"),
+                Schema.Literal("America/Detroit"),
+                Schema.Literal("America/Dominica"),
+                Schema.Literal("America/Edmonton"),
+                Schema.Literal("America/Eirunepe"),
+                Schema.Literal("America/El_Salvador"),
+                Schema.Literal("America/Ensenada"),
+                Schema.Literal("America/Fort_Nelson"),
+                Schema.Literal("America/Fort_Wayne"),
+                Schema.Literal("America/Fortaleza"),
+                Schema.Literal("America/Glace_Bay"),
+                Schema.Literal("America/Godthab"),
+                Schema.Literal("America/Goose_Bay"),
+                Schema.Literal("America/Grand_Turk"),
+                Schema.Literal("America/Grenada"),
+                Schema.Literal("America/Guadeloupe"),
+                Schema.Literal("America/Guatemala"),
+                Schema.Literal("America/Guayaquil"),
+                Schema.Literal("America/Guyana"),
+                Schema.Literal("America/Halifax"),
+                Schema.Literal("America/Havana"),
+                Schema.Literal("America/Hermosillo"),
+                Schema.Literal("America/Indiana/Indianapolis"),
+                Schema.Literal("America/Indiana/Knox"),
+                Schema.Literal("America/Indiana/Marengo"),
+                Schema.Literal("America/Indiana/Petersburg"),
+                Schema.Literal("America/Indiana/Tell_City"),
+                Schema.Literal("America/Indiana/Vevay"),
+                Schema.Literal("America/Indiana/Vincennes"),
+                Schema.Literal("America/Indiana/Winamac"),
+                Schema.Literal("America/Indianapolis"),
+                Schema.Literal("America/Inuvik"),
+                Schema.Literal("America/Iqaluit"),
+                Schema.Literal("America/Jamaica"),
+                Schema.Literal("America/Jujuy"),
+                Schema.Literal("America/Juneau"),
+                Schema.Literal("America/Kentucky/Louisville"),
+                Schema.Literal("America/Kentucky/Monticello"),
+                Schema.Literal("America/Knox_IN"),
+                Schema.Literal("America/Kralendijk"),
+                Schema.Literal("America/La_Paz"),
+                Schema.Literal("America/Lima"),
+                Schema.Literal("America/Los_Angeles"),
+                Schema.Literal("America/Louisville"),
+                Schema.Literal("America/Lower_Princes"),
+                Schema.Literal("America/Maceio"),
+                Schema.Literal("America/Managua"),
+                Schema.Literal("America/Manaus"),
+                Schema.Literal("America/Marigot"),
+                Schema.Literal("America/Martinique"),
+                Schema.Literal("America/Matamoros"),
+                Schema.Literal("America/Mazatlan"),
+                Schema.Literal("America/Mendoza"),
+                Schema.Literal("America/Menominee"),
+                Schema.Literal("America/Merida"),
+                Schema.Literal("America/Metlakatla"),
+                Schema.Literal("America/Mexico_City"),
+                Schema.Literal("America/Miquelon"),
+                Schema.Literal("America/Moncton"),
+                Schema.Literal("America/Monterrey"),
+                Schema.Literal("America/Montevideo"),
+                Schema.Literal("America/Montreal"),
+                Schema.Literal("America/Montserrat"),
+                Schema.Literal("America/Nassau"),
+                Schema.Literal("America/New_York"),
+                Schema.Literal("America/Nipigon"),
+                Schema.Literal("America/Nome"),
+                Schema.Literal("America/Noronha"),
+                Schema.Literal("America/North_Dakota/Beulah"),
+                Schema.Literal("America/North_Dakota/Center"),
+                Schema.Literal("America/North_Dakota/New_Salem"),
+                Schema.Literal("America/Nuuk"),
+                Schema.Literal("America/Ojinaga"),
+                Schema.Literal("America/Panama"),
+                Schema.Literal("America/Pangnirtung"),
+                Schema.Literal("America/Paramaribo"),
+                Schema.Literal("America/Phoenix"),
+                Schema.Literal("America/Port-au-Prince"),
+                Schema.Literal("America/Port_of_Spain"),
+                Schema.Literal("America/Porto_Acre"),
+                Schema.Literal("America/Porto_Velho"),
+                Schema.Literal("America/Puerto_Rico"),
+                Schema.Literal("America/Punta_Arenas"),
+                Schema.Literal("America/Rainy_River"),
+                Schema.Literal("America/Rankin_Inlet"),
+                Schema.Literal("America/Recife"),
+                Schema.Literal("America/Regina"),
+                Schema.Literal("America/Resolute"),
+                Schema.Literal("America/Rio_Branco"),
+                Schema.Literal("America/Rosario"),
+                Schema.Literal("America/Santa_Isabel"),
+                Schema.Literal("America/Santarem"),
+                Schema.Literal("America/Santiago"),
+                Schema.Literal("America/Santo_Domingo"),
+                Schema.Literal("America/Sao_Paulo"),
+                Schema.Literal("America/Scoresbysund"),
+                Schema.Literal("America/Shiprock"),
+                Schema.Literal("America/Sitka"),
+                Schema.Literal("America/St_Barthelemy"),
+                Schema.Literal("America/St_Johns"),
+                Schema.Literal("America/St_Kitts"),
+                Schema.Literal("America/St_Lucia"),
+                Schema.Literal("America/St_Thomas"),
+                Schema.Literal("America/St_Vincent"),
+                Schema.Literal("America/Swift_Current"),
+                Schema.Literal("America/Tegucigalpa"),
+                Schema.Literal("America/Thule"),
+                Schema.Literal("America/Thunder_Bay"),
+                Schema.Literal("America/Tijuana"),
+                Schema.Literal("America/Toronto"),
+                Schema.Literal("America/Tortola"),
+                Schema.Literal("America/Vancouver"),
+                Schema.Literal("America/Virgin"),
+                Schema.Literal("America/Whitehorse"),
+                Schema.Literal("America/Winnipeg"),
+                Schema.Literal("America/Yakutat"),
+                Schema.Literal("America/Yellowknife"),
+                Schema.Literal("Antarctica/Casey"),
+                Schema.Literal("Antarctica/Davis"),
+                Schema.Literal("Antarctica/DumontDUrville"),
+                Schema.Literal("Antarctica/Macquarie"),
+                Schema.Literal("Antarctica/Mawson"),
+                Schema.Literal("Antarctica/McMurdo"),
+                Schema.Literal("Antarctica/Palmer"),
+                Schema.Literal("Antarctica/Rothera"),
+                Schema.Literal("Antarctica/South_Pole"),
+                Schema.Literal("Antarctica/Syowa"),
+                Schema.Literal("Antarctica/Troll"),
+                Schema.Literal("Antarctica/Vostok"),
+                Schema.Literal("Arctic/Longyearbyen"),
+                Schema.Literal("Asia/Aden"),
+                Schema.Literal("Asia/Almaty"),
+                Schema.Literal("Asia/Amman"),
+                Schema.Literal("Asia/Anadyr"),
+                Schema.Literal("Asia/Aqtau"),
+                Schema.Literal("Asia/Aqtobe"),
+                Schema.Literal("Asia/Ashgabat"),
+                Schema.Literal("Asia/Ashkhabad"),
+                Schema.Literal("Asia/Atyrau"),
+                Schema.Literal("Asia/Baghdad"),
+                Schema.Literal("Asia/Bahrain"),
+                Schema.Literal("Asia/Baku"),
+                Schema.Literal("Asia/Bangkok"),
+                Schema.Literal("Asia/Barnaul"),
+                Schema.Literal("Asia/Beirut"),
+                Schema.Literal("Asia/Bishkek"),
+                Schema.Literal("Asia/Brunei"),
+                Schema.Literal("Asia/Calcutta"),
+                Schema.Literal("Asia/Chita"),
+                Schema.Literal("Asia/Choibalsan"),
+                Schema.Literal("Asia/Chongqing"),
+                Schema.Literal("Asia/Chungking"),
+                Schema.Literal("Asia/Colombo"),
+                Schema.Literal("Asia/Dacca"),
+                Schema.Literal("Asia/Damascus"),
+                Schema.Literal("Asia/Dhaka"),
+                Schema.Literal("Asia/Dili"),
+                Schema.Literal("Asia/Dubai"),
+                Schema.Literal("Asia/Dushanbe"),
+                Schema.Literal("Asia/Famagusta"),
+                Schema.Literal("Asia/Gaza"),
+                Schema.Literal("Asia/Harbin"),
+                Schema.Literal("Asia/Hebron"),
+                Schema.Literal("Asia/Ho_Chi_Minh"),
+                Schema.Literal("Asia/Hong_Kong"),
+                Schema.Literal("Asia/Hovd"),
+                Schema.Literal("Asia/Irkutsk"),
+                Schema.Literal("Asia/Istanbul"),
+                Schema.Literal("Asia/Jakarta"),
+                Schema.Literal("Asia/Jayapura"),
+                Schema.Literal("Asia/Jerusalem"),
+                Schema.Literal("Asia/Kabul"),
+                Schema.Literal("Asia/Kamchatka"),
+                Schema.Literal("Asia/Karachi"),
+                Schema.Literal("Asia/Kashgar"),
+                Schema.Literal("Asia/Kathmandu"),
+                Schema.Literal("Asia/Katmandu"),
+                Schema.Literal("Asia/Khandyga"),
+                Schema.Literal("Asia/Kolkata"),
+                Schema.Literal("Asia/Krasnoyarsk"),
+                Schema.Literal("Asia/Kuala_Lumpur"),
+                Schema.Literal("Asia/Kuching"),
+                Schema.Literal("Asia/Kuwait"),
+                Schema.Literal("Asia/Macao"),
+                Schema.Literal("Asia/Macau"),
+                Schema.Literal("Asia/Magadan"),
+                Schema.Literal("Asia/Makassar"),
+                Schema.Literal("Asia/Manila"),
+                Schema.Literal("Asia/Muscat"),
+                Schema.Literal("Asia/Nicosia"),
+                Schema.Literal("Asia/Novokuznetsk"),
+                Schema.Literal("Asia/Novosibirsk"),
+                Schema.Literal("Asia/Omsk"),
+                Schema.Literal("Asia/Oral"),
+                Schema.Literal("Asia/Phnom_Penh"),
+                Schema.Literal("Asia/Pontianak"),
+                Schema.Literal("Asia/Pyongyang"),
+                Schema.Literal("Asia/Qatar"),
+                Schema.Literal("Asia/Qostanay"),
+                Schema.Literal("Asia/Qyzylorda"),
+                Schema.Literal("Asia/Rangoon"),
+                Schema.Literal("Asia/Riyadh"),
+                Schema.Literal("Asia/Saigon"),
+                Schema.Literal("Asia/Sakhalin"),
+                Schema.Literal("Asia/Samarkand"),
+                Schema.Literal("Asia/Seoul"),
+                Schema.Literal("Asia/Shanghai"),
+                Schema.Literal("Asia/Singapore"),
+                Schema.Literal("Asia/Srednekolymsk"),
+                Schema.Literal("Asia/Taipei"),
+                Schema.Literal("Asia/Tashkent"),
+                Schema.Literal("Asia/Tbilisi"),
+                Schema.Literal("Asia/Tehran"),
+                Schema.Literal("Asia/Tel_Aviv"),
+                Schema.Literal("Asia/Thimbu"),
+                Schema.Literal("Asia/Thimphu"),
+                Schema.Literal("Asia/Tokyo"),
+                Schema.Literal("Asia/Tomsk"),
+                Schema.Literal("Asia/Ujung_Pandang"),
+                Schema.Literal("Asia/Ulaanbaatar"),
+                Schema.Literal("Asia/Ulan_Bator"),
+                Schema.Literal("Asia/Urumqi"),
+                Schema.Literal("Asia/Ust-Nera"),
+                Schema.Literal("Asia/Vientiane"),
+                Schema.Literal("Asia/Vladivostok"),
+                Schema.Literal("Asia/Yakutsk"),
+                Schema.Literal("Asia/Yangon"),
+                Schema.Literal("Asia/Yekaterinburg"),
+                Schema.Literal("Asia/Yerevan"),
+                Schema.Literal("Atlantic/Azores"),
+                Schema.Literal("Atlantic/Bermuda"),
+                Schema.Literal("Atlantic/Canary"),
+                Schema.Literal("Atlantic/Cape_Verde"),
+                Schema.Literal("Atlantic/Faeroe"),
+                Schema.Literal("Atlantic/Faroe"),
+                Schema.Literal("Atlantic/Jan_Mayen"),
+                Schema.Literal("Atlantic/Madeira"),
+                Schema.Literal("Atlantic/Reykjavik"),
+                Schema.Literal("Atlantic/South_Georgia"),
+                Schema.Literal("Atlantic/St_Helena"),
+                Schema.Literal("Atlantic/Stanley"),
+                Schema.Literal("Australia/ACT"),
+                Schema.Literal("Australia/Adelaide"),
+                Schema.Literal("Australia/Brisbane"),
+                Schema.Literal("Australia/Broken_Hill"),
+                Schema.Literal("Australia/Canberra"),
+                Schema.Literal("Australia/Currie"),
+                Schema.Literal("Australia/Darwin"),
+                Schema.Literal("Australia/Eucla"),
+                Schema.Literal("Australia/Hobart"),
+                Schema.Literal("Australia/LHI"),
+                Schema.Literal("Australia/Lindeman"),
+                Schema.Literal("Australia/Lord_Howe"),
+                Schema.Literal("Australia/Melbourne"),
+                Schema.Literal("Australia/NSW"),
+                Schema.Literal("Australia/North"),
+                Schema.Literal("Australia/Perth"),
+                Schema.Literal("Australia/Queensland"),
+                Schema.Literal("Australia/South"),
+                Schema.Literal("Australia/Sydney"),
+                Schema.Literal("Australia/Tasmania"),
+                Schema.Literal("Australia/Victoria"),
+                Schema.Literal("Australia/West"),
+                Schema.Literal("Australia/Yancowinna"),
+                Schema.Literal("Brazil/Acre"),
+                Schema.Literal("Brazil/DeNoronha"),
+                Schema.Literal("Brazil/East"),
+                Schema.Literal("Brazil/West"),
+                Schema.Literal("CET"),
+                Schema.Literal("CST6CDT"),
+                Schema.Literal("Canada/Atlantic"),
+                Schema.Literal("Canada/Central"),
+                Schema.Literal("Canada/Eastern"),
+                Schema.Literal("Canada/Mountain"),
+                Schema.Literal("Canada/Newfoundland"),
+                Schema.Literal("Canada/Pacific"),
+                Schema.Literal("Canada/Saskatchewan"),
+                Schema.Literal("Canada/Yukon"),
+                Schema.Literal("Chile/Continental"),
+                Schema.Literal("Chile/EasterIsland"),
+                Schema.Literal("Cuba"),
+                Schema.Literal("EET"),
+                Schema.Literal("EST"),
+                Schema.Literal("EST5EDT"),
+                Schema.Literal("Egypt"),
+                Schema.Literal("Eire"),
+                Schema.Literal("Etc/GMT"),
+                Schema.Literal("Etc/GMT+0"),
+                Schema.Literal("Etc/GMT+1"),
+                Schema.Literal("Etc/GMT+10"),
+                Schema.Literal("Etc/GMT+11"),
+                Schema.Literal("Etc/GMT+12"),
+                Schema.Literal("Etc/GMT+2"),
+                Schema.Literal("Etc/GMT+3"),
+                Schema.Literal("Etc/GMT+4"),
+                Schema.Literal("Etc/GMT+5"),
+                Schema.Literal("Etc/GMT+6"),
+                Schema.Literal("Etc/GMT+7"),
+                Schema.Literal("Etc/GMT+8"),
+                Schema.Literal("Etc/GMT+9"),
+                Schema.Literal("Etc/GMT-0"),
+                Schema.Literal("Etc/GMT-1"),
+                Schema.Literal("Etc/GMT-10"),
+                Schema.Literal("Etc/GMT-11"),
+                Schema.Literal("Etc/GMT-12"),
+                Schema.Literal("Etc/GMT-13"),
+                Schema.Literal("Etc/GMT-14"),
+                Schema.Literal("Etc/GMT-2"),
+                Schema.Literal("Etc/GMT-3"),
+                Schema.Literal("Etc/GMT-4"),
+                Schema.Literal("Etc/GMT-5"),
+                Schema.Literal("Etc/GMT-6"),
+                Schema.Literal("Etc/GMT-7"),
+                Schema.Literal("Etc/GMT-8"),
+                Schema.Literal("Etc/GMT-9"),
+                Schema.Literal("Etc/GMT0"),
+                Schema.Literal("Etc/Greenwich"),
+                Schema.Literal("Etc/UCT"),
+                Schema.Literal("Etc/UTC"),
+                Schema.Literal("Etc/Universal"),
+                Schema.Literal("Etc/Zulu"),
+                Schema.Literal("Europe/Amsterdam"),
+                Schema.Literal("Europe/Andorra"),
+                Schema.Literal("Europe/Astrakhan"),
+                Schema.Literal("Europe/Athens"),
+                Schema.Literal("Europe/Belfast"),
+                Schema.Literal("Europe/Belgrade"),
+                Schema.Literal("Europe/Berlin"),
+                Schema.Literal("Europe/Bratislava"),
+                Schema.Literal("Europe/Brussels"),
+                Schema.Literal("Europe/Bucharest"),
+                Schema.Literal("Europe/Budapest"),
+                Schema.Literal("Europe/Busingen"),
+                Schema.Literal("Europe/Chisinau"),
+                Schema.Literal("Europe/Copenhagen"),
+                Schema.Literal("Europe/Dublin"),
+                Schema.Literal("Europe/Gibraltar"),
+                Schema.Literal("Europe/Guernsey"),
+                Schema.Literal("Europe/Helsinki"),
+                Schema.Literal("Europe/Isle_of_Man"),
+                Schema.Literal("Europe/Istanbul"),
+                Schema.Literal("Europe/Jersey"),
+                Schema.Literal("Europe/Kaliningrad"),
+                Schema.Literal("Europe/Kiev"),
+                Schema.Literal("Europe/Kirov"),
+                Schema.Literal("Europe/Kyiv"),
+                Schema.Literal("Europe/Lisbon"),
+                Schema.Literal("Europe/Ljubljana"),
+                Schema.Literal("Europe/London"),
+                Schema.Literal("Europe/Luxembourg"),
+                Schema.Literal("Europe/Madrid"),
+                Schema.Literal("Europe/Malta"),
+                Schema.Literal("Europe/Mariehamn"),
+                Schema.Literal("Europe/Minsk"),
+                Schema.Literal("Europe/Monaco"),
+                Schema.Literal("Europe/Moscow"),
+                Schema.Literal("Europe/Nicosia"),
+                Schema.Literal("Europe/Oslo"),
+                Schema.Literal("Europe/Paris"),
+                Schema.Literal("Europe/Podgorica"),
+                Schema.Literal("Europe/Prague"),
+                Schema.Literal("Europe/Riga"),
+                Schema.Literal("Europe/Rome"),
+                Schema.Literal("Europe/Samara"),
+                Schema.Literal("Europe/San_Marino"),
+                Schema.Literal("Europe/Sarajevo"),
+                Schema.Literal("Europe/Saratov"),
+                Schema.Literal("Europe/Simferopol"),
+                Schema.Literal("Europe/Skopje"),
+                Schema.Literal("Europe/Sofia"),
+                Schema.Literal("Europe/Stockholm"),
+                Schema.Literal("Europe/Tallinn"),
+                Schema.Literal("Europe/Tirane"),
+                Schema.Literal("Europe/Tiraspol"),
+                Schema.Literal("Europe/Ulyanovsk"),
+                Schema.Literal("Europe/Uzhgorod"),
+                Schema.Literal("Europe/Vaduz"),
+                Schema.Literal("Europe/Vatican"),
+                Schema.Literal("Europe/Vienna"),
+                Schema.Literal("Europe/Vilnius"),
+                Schema.Literal("Europe/Volgograd"),
+                Schema.Literal("Europe/Warsaw"),
+                Schema.Literal("Europe/Zagreb"),
+                Schema.Literal("Europe/Zaporozhye"),
+                Schema.Literal("Europe/Zurich"),
+                Schema.Literal("Factory"),
+                Schema.Literal("GB"),
+                Schema.Literal("GB-Eire"),
+                Schema.Literal("GMT"),
+                Schema.Literal("GMT+0"),
+                Schema.Literal("GMT-0"),
+                Schema.Literal("GMT0"),
+                Schema.Literal("Greenwich"),
+                Schema.Literal("HST"),
+                Schema.Literal("Hongkong"),
+                Schema.Literal("Iceland"),
+                Schema.Literal("Indian/Antananarivo"),
+                Schema.Literal("Indian/Chagos"),
+                Schema.Literal("Indian/Christmas"),
+                Schema.Literal("Indian/Cocos"),
+                Schema.Literal("Indian/Comoro"),
+                Schema.Literal("Indian/Kerguelen"),
+                Schema.Literal("Indian/Mahe"),
+                Schema.Literal("Indian/Maldives"),
+                Schema.Literal("Indian/Mauritius"),
+                Schema.Literal("Indian/Mayotte"),
+                Schema.Literal("Indian/Reunion"),
+                Schema.Literal("Iran"),
+                Schema.Literal("Israel"),
+                Schema.Literal("Jamaica"),
+                Schema.Literal("Japan"),
+                Schema.Literal("Kwajalein"),
+                Schema.Literal("Libya"),
+                Schema.Literal("MET"),
+                Schema.Literal("MST"),
+                Schema.Literal("MST7MDT"),
+                Schema.Literal("Mexico/BajaNorte"),
+                Schema.Literal("Mexico/BajaSur"),
+                Schema.Literal("Mexico/General"),
+                Schema.Literal("NZ"),
+                Schema.Literal("NZ-CHAT"),
+                Schema.Literal("Navajo"),
+                Schema.Literal("PRC"),
+                Schema.Literal("PST8PDT"),
+                Schema.Literal("Pacific/Apia"),
+                Schema.Literal("Pacific/Auckland"),
+                Schema.Literal("Pacific/Bougainville"),
+                Schema.Literal("Pacific/Chatham"),
+                Schema.Literal("Pacific/Chuuk"),
+                Schema.Literal("Pacific/Easter"),
+                Schema.Literal("Pacific/Efate"),
+                Schema.Literal("Pacific/Enderbury"),
+                Schema.Literal("Pacific/Fakaofo"),
+                Schema.Literal("Pacific/Fiji"),
+                Schema.Literal("Pacific/Funafuti"),
+                Schema.Literal("Pacific/Galapagos"),
+                Schema.Literal("Pacific/Gambier"),
+                Schema.Literal("Pacific/Guadalcanal"),
+                Schema.Literal("Pacific/Guam"),
+                Schema.Literal("Pacific/Honolulu"),
+                Schema.Literal("Pacific/Johnston"),
+                Schema.Literal("Pacific/Kanton"),
+                Schema.Literal("Pacific/Kiritimati"),
+                Schema.Literal("Pacific/Kosrae"),
+                Schema.Literal("Pacific/Kwajalein"),
+                Schema.Literal("Pacific/Majuro"),
+                Schema.Literal("Pacific/Marquesas"),
+                Schema.Literal("Pacific/Midway"),
+                Schema.Literal("Pacific/Nauru"),
+                Schema.Literal("Pacific/Niue"),
+                Schema.Literal("Pacific/Norfolk"),
+                Schema.Literal("Pacific/Noumea"),
+                Schema.Literal("Pacific/Pago_Pago"),
+                Schema.Literal("Pacific/Palau"),
+                Schema.Literal("Pacific/Pitcairn"),
+                Schema.Literal("Pacific/Pohnpei"),
+                Schema.Literal("Pacific/Ponape"),
+                Schema.Literal("Pacific/Port_Moresby"),
+                Schema.Literal("Pacific/Rarotonga"),
+                Schema.Literal("Pacific/Saipan"),
+                Schema.Literal("Pacific/Samoa"),
+                Schema.Literal("Pacific/Tahiti"),
+                Schema.Literal("Pacific/Tarawa"),
+                Schema.Literal("Pacific/Tongatapu"),
+                Schema.Literal("Pacific/Truk"),
+                Schema.Literal("Pacific/Wake"),
+                Schema.Literal("Pacific/Wallis"),
+                Schema.Literal("Pacific/Yap"),
+                Schema.Literal("Poland"),
+                Schema.Literal("Portugal"),
+                Schema.Literal("ROC"),
+                Schema.Literal("ROK"),
+                Schema.Literal("Singapore"),
+                Schema.Literal("Turkey"),
+                Schema.Literal("UCT"),
+                Schema.Literal("US/Alaska"),
+                Schema.Literal("US/Aleutian"),
+                Schema.Literal("US/Arizona"),
+                Schema.Literal("US/Central"),
+                Schema.Literal("US/East-Indiana"),
+                Schema.Literal("US/Eastern"),
+                Schema.Literal("US/Hawaii"),
+                Schema.Literal("US/Indiana-Starke"),
+                Schema.Literal("US/Michigan"),
+                Schema.Literal("US/Mountain"),
+                Schema.Literal("US/Pacific"),
+                Schema.Literal("US/Pacific-New"),
+                Schema.Literal("US/Samoa"),
+                Schema.Literal("UTC"),
+                Schema.Literal("Universal"),
+                Schema.Literal("W-SU"),
+                Schema.Literal("WET"),
+                Schema.Literal("Zulu"),
+              ]),
+            ),
+          }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({
+          title: "run_parameter_specs",
+          description:
+            "Parameters specifying how the report should be run. Different Report Types have different required and optional parameters, listed in the [API Access to Reports](https://docs.stripe.com/reporting/statements/api) documentation.",
         }),
       ),
-    ).annotate({
-      description: "Specifies which fields in the response should be expanded.",
+      report_type: Schema.String.annotate({
+        description:
+          'The ID of the [report type](https://docs.stripe.com/reporting/statements/api#report-types) to run, such as `"balance.summary.1"`.',
+      }),
     }),
-  ),
-  parameters: Schema.optionalKey(
+);
+export type PostReportingReportRunsInput =
+  typeof PostReportingReportRunsInput.Type;
+export const GetReportingReportRunsReportRunInput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      expand: Schema.optionalKey(
+        Schema.Array(Schema.String.check(Schema.isMaxCodePoints(5000))),
+      ),
+      report_run: Schema.String.check(Schema.isMaxCodePoints(5000)),
+    }),
+  );
+export type GetReportingReportRunsReportRunInput =
+  typeof GetReportingReportRunsReportRunInput.Type;
+export const GetReportingReportRunsOutput = /* @__PURE__ */ initializeSchema(
+  () =>
     Schema.StructWithRest(
       Schema.Struct({
-        columns: Schema.optionalKey(
-          Schema.Array(
-            Schema.String.check(
-              Schema.isMaxCodePoints(5000).annotate({
-                expected: "a string with at most 5000 code points",
-              }),
-            ),
-          ),
-        ),
-        connected_account: Schema.optionalKey(Schema.String),
-        currency: Schema.optionalKey(
-          Schema.String.annotate({ format: "currency" }),
-        ),
-        interval_end: Schema.optionalKey(
-          Schema.Number.annotate({ format: "unix-time" }).check(
-            Schema.isInt().annotate({ expected: "an integer" }),
-          ),
-        ),
-        interval_start: Schema.optionalKey(
-          Schema.Number.annotate({ format: "unix-time" }).check(
-            Schema.isInt().annotate({ expected: "an integer" }),
-          ),
-        ),
-        payout: Schema.optionalKey(Schema.String),
-        reporting_category: Schema.optionalKey(
-          Schema.Literals([
-            "advance",
-            "advance_funding",
-            "anticipation_repayment",
-            "charge",
-            "charge_failure",
-            "climate_order_purchase",
-            "climate_order_refund",
-            "connect_collection_transfer",
-            "connect_reserved_funds",
-            "contribution",
-            "dispute",
-            "dispute_reversal",
-            "fee",
-            "financing_paydown",
-            "financing_paydown_reversal",
-            "financing_payout",
-            "financing_payout_reversal",
-            "issuing_authorization_hold",
-            "issuing_authorization_release",
-            "issuing_dispute",
-            "issuing_transaction",
-            "network_cost",
-            "other_adjustment",
-            "partial_capture_reversal",
-            "payout",
-            "payout_reversal",
-            "platform_earning",
-            "platform_earning_refund",
-            "refund",
-            "refund_failure",
-            "risk_reserved_funds",
-            "tax",
-            "topup",
-            "topup_reversal",
-            "transfer",
-            "transfer_reversal",
-            "unreconciled_customer_funds",
-          ]),
-        ),
-        timezone: Schema.optionalKey(
-          Schema.Literals([
-            "Africa/Abidjan",
-            "Africa/Accra",
-            "Africa/Addis_Ababa",
-            "Africa/Algiers",
-            "Africa/Asmara",
-            "Africa/Asmera",
-            "Africa/Bamako",
-            "Africa/Bangui",
-            "Africa/Banjul",
-            "Africa/Bissau",
-            "Africa/Blantyre",
-            "Africa/Brazzaville",
-            "Africa/Bujumbura",
-            "Africa/Cairo",
-            "Africa/Casablanca",
-            "Africa/Ceuta",
-            "Africa/Conakry",
-            "Africa/Dakar",
-            "Africa/Dar_es_Salaam",
-            "Africa/Djibouti",
-            "Africa/Douala",
-            "Africa/El_Aaiun",
-            "Africa/Freetown",
-            "Africa/Gaborone",
-            "Africa/Harare",
-            "Africa/Johannesburg",
-            "Africa/Juba",
-            "Africa/Kampala",
-            "Africa/Khartoum",
-            "Africa/Kigali",
-            "Africa/Kinshasa",
-            "Africa/Lagos",
-            "Africa/Libreville",
-            "Africa/Lome",
-            "Africa/Luanda",
-            "Africa/Lubumbashi",
-            "Africa/Lusaka",
-            "Africa/Malabo",
-            "Africa/Maputo",
-            "Africa/Maseru",
-            "Africa/Mbabane",
-            "Africa/Mogadishu",
-            "Africa/Monrovia",
-            "Africa/Nairobi",
-            "Africa/Ndjamena",
-            "Africa/Niamey",
-            "Africa/Nouakchott",
-            "Africa/Ouagadougou",
-            "Africa/Porto-Novo",
-            "Africa/Sao_Tome",
-            "Africa/Timbuktu",
-            "Africa/Tripoli",
-            "Africa/Tunis",
-            "Africa/Windhoek",
-            "America/Adak",
-            "America/Anchorage",
-            "America/Anguilla",
-            "America/Antigua",
-            "America/Araguaina",
-            "America/Argentina/Buenos_Aires",
-            "America/Argentina/Catamarca",
-            "America/Argentina/ComodRivadavia",
-            "America/Argentina/Cordoba",
-            "America/Argentina/Jujuy",
-            "America/Argentina/La_Rioja",
-            "America/Argentina/Mendoza",
-            "America/Argentina/Rio_Gallegos",
-            "America/Argentina/Salta",
-            "America/Argentina/San_Juan",
-            "America/Argentina/San_Luis",
-            "America/Argentina/Tucuman",
-            "America/Argentina/Ushuaia",
-            "America/Aruba",
-            "America/Asuncion",
-            "America/Atikokan",
-            "America/Atka",
-            "America/Bahia",
-            "America/Bahia_Banderas",
-            "America/Barbados",
-            "America/Belem",
-            "America/Belize",
-            "America/Blanc-Sablon",
-            "America/Boa_Vista",
-            "America/Bogota",
-            "America/Boise",
-            "America/Buenos_Aires",
-            "America/Cambridge_Bay",
-            "America/Campo_Grande",
-            "America/Cancun",
-            "America/Caracas",
-            "America/Catamarca",
-            "America/Cayenne",
-            "America/Cayman",
-            "America/Chicago",
-            "America/Chihuahua",
-            "America/Ciudad_Juarez",
-            "America/Coral_Harbour",
-            "America/Cordoba",
-            "America/Costa_Rica",
-            "America/Coyhaique",
-            "America/Creston",
-            "America/Cuiaba",
-            "America/Curacao",
-            "America/Danmarkshavn",
-            "America/Dawson",
-            "America/Dawson_Creek",
-            "America/Denver",
-            "America/Detroit",
-            "America/Dominica",
-            "America/Edmonton",
-            "America/Eirunepe",
-            "America/El_Salvador",
-            "America/Ensenada",
-            "America/Fort_Nelson",
-            "America/Fort_Wayne",
-            "America/Fortaleza",
-            "America/Glace_Bay",
-            "America/Godthab",
-            "America/Goose_Bay",
-            "America/Grand_Turk",
-            "America/Grenada",
-            "America/Guadeloupe",
-            "America/Guatemala",
-            "America/Guayaquil",
-            "America/Guyana",
-            "America/Halifax",
-            "America/Havana",
-            "America/Hermosillo",
-            "America/Indiana/Indianapolis",
-            "America/Indiana/Knox",
-            "America/Indiana/Marengo",
-            "America/Indiana/Petersburg",
-            "America/Indiana/Tell_City",
-            "America/Indiana/Vevay",
-            "America/Indiana/Vincennes",
-            "America/Indiana/Winamac",
-            "America/Indianapolis",
-            "America/Inuvik",
-            "America/Iqaluit",
-            "America/Jamaica",
-            "America/Jujuy",
-            "America/Juneau",
-            "America/Kentucky/Louisville",
-            "America/Kentucky/Monticello",
-            "America/Knox_IN",
-            "America/Kralendijk",
-            "America/La_Paz",
-            "America/Lima",
-            "America/Los_Angeles",
-            "America/Louisville",
-            "America/Lower_Princes",
-            "America/Maceio",
-            "America/Managua",
-            "America/Manaus",
-            "America/Marigot",
-            "America/Martinique",
-            "America/Matamoros",
-            "America/Mazatlan",
-            "America/Mendoza",
-            "America/Menominee",
-            "America/Merida",
-            "America/Metlakatla",
-            "America/Mexico_City",
-            "America/Miquelon",
-            "America/Moncton",
-            "America/Monterrey",
-            "America/Montevideo",
-            "America/Montreal",
-            "America/Montserrat",
-            "America/Nassau",
-            "America/New_York",
-            "America/Nipigon",
-            "America/Nome",
-            "America/Noronha",
-            "America/North_Dakota/Beulah",
-            "America/North_Dakota/Center",
-            "America/North_Dakota/New_Salem",
-            "America/Nuuk",
-            "America/Ojinaga",
-            "America/Panama",
-            "America/Pangnirtung",
-            "America/Paramaribo",
-            "America/Phoenix",
-            "America/Port-au-Prince",
-            "America/Port_of_Spain",
-            "America/Porto_Acre",
-            "America/Porto_Velho",
-            "America/Puerto_Rico",
-            "America/Punta_Arenas",
-            "America/Rainy_River",
-            "America/Rankin_Inlet",
-            "America/Recife",
-            "America/Regina",
-            "America/Resolute",
-            "America/Rio_Branco",
-            "America/Rosario",
-            "America/Santa_Isabel",
-            "America/Santarem",
-            "America/Santiago",
-            "America/Santo_Domingo",
-            "America/Sao_Paulo",
-            "America/Scoresbysund",
-            "America/Shiprock",
-            "America/Sitka",
-            "America/St_Barthelemy",
-            "America/St_Johns",
-            "America/St_Kitts",
-            "America/St_Lucia",
-            "America/St_Thomas",
-            "America/St_Vincent",
-            "America/Swift_Current",
-            "America/Tegucigalpa",
-            "America/Thule",
-            "America/Thunder_Bay",
-            "America/Tijuana",
-            "America/Toronto",
-            "America/Tortola",
-            "America/Vancouver",
-            "America/Virgin",
-            "America/Whitehorse",
-            "America/Winnipeg",
-            "America/Yakutat",
-            "America/Yellowknife",
-            "Antarctica/Casey",
-            "Antarctica/Davis",
-            "Antarctica/DumontDUrville",
-            "Antarctica/Macquarie",
-            "Antarctica/Mawson",
-            "Antarctica/McMurdo",
-            "Antarctica/Palmer",
-            "Antarctica/Rothera",
-            "Antarctica/South_Pole",
-            "Antarctica/Syowa",
-            "Antarctica/Troll",
-            "Antarctica/Vostok",
-            "Arctic/Longyearbyen",
-            "Asia/Aden",
-            "Asia/Almaty",
-            "Asia/Amman",
-            "Asia/Anadyr",
-            "Asia/Aqtau",
-            "Asia/Aqtobe",
-            "Asia/Ashgabat",
-            "Asia/Ashkhabad",
-            "Asia/Atyrau",
-            "Asia/Baghdad",
-            "Asia/Bahrain",
-            "Asia/Baku",
-            "Asia/Bangkok",
-            "Asia/Barnaul",
-            "Asia/Beirut",
-            "Asia/Bishkek",
-            "Asia/Brunei",
-            "Asia/Calcutta",
-            "Asia/Chita",
-            "Asia/Choibalsan",
-            "Asia/Chongqing",
-            "Asia/Chungking",
-            "Asia/Colombo",
-            "Asia/Dacca",
-            "Asia/Damascus",
-            "Asia/Dhaka",
-            "Asia/Dili",
-            "Asia/Dubai",
-            "Asia/Dushanbe",
-            "Asia/Famagusta",
-            "Asia/Gaza",
-            "Asia/Harbin",
-            "Asia/Hebron",
-            "Asia/Ho_Chi_Minh",
-            "Asia/Hong_Kong",
-            "Asia/Hovd",
-            "Asia/Irkutsk",
-            "Asia/Istanbul",
-            "Asia/Jakarta",
-            "Asia/Jayapura",
-            "Asia/Jerusalem",
-            "Asia/Kabul",
-            "Asia/Kamchatka",
-            "Asia/Karachi",
-            "Asia/Kashgar",
-            "Asia/Kathmandu",
-            "Asia/Katmandu",
-            "Asia/Khandyga",
-            "Asia/Kolkata",
-            "Asia/Krasnoyarsk",
-            "Asia/Kuala_Lumpur",
-            "Asia/Kuching",
-            "Asia/Kuwait",
-            "Asia/Macao",
-            "Asia/Macau",
-            "Asia/Magadan",
-            "Asia/Makassar",
-            "Asia/Manila",
-            "Asia/Muscat",
-            "Asia/Nicosia",
-            "Asia/Novokuznetsk",
-            "Asia/Novosibirsk",
-            "Asia/Omsk",
-            "Asia/Oral",
-            "Asia/Phnom_Penh",
-            "Asia/Pontianak",
-            "Asia/Pyongyang",
-            "Asia/Qatar",
-            "Asia/Qostanay",
-            "Asia/Qyzylorda",
-            "Asia/Rangoon",
-            "Asia/Riyadh",
-            "Asia/Saigon",
-            "Asia/Sakhalin",
-            "Asia/Samarkand",
-            "Asia/Seoul",
-            "Asia/Shanghai",
-            "Asia/Singapore",
-            "Asia/Srednekolymsk",
-            "Asia/Taipei",
-            "Asia/Tashkent",
-            "Asia/Tbilisi",
-            "Asia/Tehran",
-            "Asia/Tel_Aviv",
-            "Asia/Thimbu",
-            "Asia/Thimphu",
-            "Asia/Tokyo",
-            "Asia/Tomsk",
-            "Asia/Ujung_Pandang",
-            "Asia/Ulaanbaatar",
-            "Asia/Ulan_Bator",
-            "Asia/Urumqi",
-            "Asia/Ust-Nera",
-            "Asia/Vientiane",
-            "Asia/Vladivostok",
-            "Asia/Yakutsk",
-            "Asia/Yangon",
-            "Asia/Yekaterinburg",
-            "Asia/Yerevan",
-            "Atlantic/Azores",
-            "Atlantic/Bermuda",
-            "Atlantic/Canary",
-            "Atlantic/Cape_Verde",
-            "Atlantic/Faeroe",
-            "Atlantic/Faroe",
-            "Atlantic/Jan_Mayen",
-            "Atlantic/Madeira",
-            "Atlantic/Reykjavik",
-            "Atlantic/South_Georgia",
-            "Atlantic/St_Helena",
-            "Atlantic/Stanley",
-            "Australia/ACT",
-            "Australia/Adelaide",
-            "Australia/Brisbane",
-            "Australia/Broken_Hill",
-            "Australia/Canberra",
-            "Australia/Currie",
-            "Australia/Darwin",
-            "Australia/Eucla",
-            "Australia/Hobart",
-            "Australia/LHI",
-            "Australia/Lindeman",
-            "Australia/Lord_Howe",
-            "Australia/Melbourne",
-            "Australia/NSW",
-            "Australia/North",
-            "Australia/Perth",
-            "Australia/Queensland",
-            "Australia/South",
-            "Australia/Sydney",
-            "Australia/Tasmania",
-            "Australia/Victoria",
-            "Australia/West",
-            "Australia/Yancowinna",
-            "Brazil/Acre",
-            "Brazil/DeNoronha",
-            "Brazil/East",
-            "Brazil/West",
-            "CET",
-            "CST6CDT",
-            "Canada/Atlantic",
-            "Canada/Central",
-            "Canada/Eastern",
-            "Canada/Mountain",
-            "Canada/Newfoundland",
-            "Canada/Pacific",
-            "Canada/Saskatchewan",
-            "Canada/Yukon",
-            "Chile/Continental",
-            "Chile/EasterIsland",
-            "Cuba",
-            "EET",
-            "EST",
-            "EST5EDT",
-            "Egypt",
-            "Eire",
-            "Etc/GMT",
-            "Etc/GMT+0",
-            "Etc/GMT+1",
-            "Etc/GMT+10",
-            "Etc/GMT+11",
-            "Etc/GMT+12",
-            "Etc/GMT+2",
-            "Etc/GMT+3",
-            "Etc/GMT+4",
-            "Etc/GMT+5",
-            "Etc/GMT+6",
-            "Etc/GMT+7",
-            "Etc/GMT+8",
-            "Etc/GMT+9",
-            "Etc/GMT-0",
-            "Etc/GMT-1",
-            "Etc/GMT-10",
-            "Etc/GMT-11",
-            "Etc/GMT-12",
-            "Etc/GMT-13",
-            "Etc/GMT-14",
-            "Etc/GMT-2",
-            "Etc/GMT-3",
-            "Etc/GMT-4",
-            "Etc/GMT-5",
-            "Etc/GMT-6",
-            "Etc/GMT-7",
-            "Etc/GMT-8",
-            "Etc/GMT-9",
-            "Etc/GMT0",
-            "Etc/Greenwich",
-            "Etc/UCT",
-            "Etc/UTC",
-            "Etc/Universal",
-            "Etc/Zulu",
-            "Europe/Amsterdam",
-            "Europe/Andorra",
-            "Europe/Astrakhan",
-            "Europe/Athens",
-            "Europe/Belfast",
-            "Europe/Belgrade",
-            "Europe/Berlin",
-            "Europe/Bratislava",
-            "Europe/Brussels",
-            "Europe/Bucharest",
-            "Europe/Budapest",
-            "Europe/Busingen",
-            "Europe/Chisinau",
-            "Europe/Copenhagen",
-            "Europe/Dublin",
-            "Europe/Gibraltar",
-            "Europe/Guernsey",
-            "Europe/Helsinki",
-            "Europe/Isle_of_Man",
-            "Europe/Istanbul",
-            "Europe/Jersey",
-            "Europe/Kaliningrad",
-            "Europe/Kiev",
-            "Europe/Kirov",
-            "Europe/Kyiv",
-            "Europe/Lisbon",
-            "Europe/Ljubljana",
-            "Europe/London",
-            "Europe/Luxembourg",
-            "Europe/Madrid",
-            "Europe/Malta",
-            "Europe/Mariehamn",
-            "Europe/Minsk",
-            "Europe/Monaco",
-            "Europe/Moscow",
-            "Europe/Nicosia",
-            "Europe/Oslo",
-            "Europe/Paris",
-            "Europe/Podgorica",
-            "Europe/Prague",
-            "Europe/Riga",
-            "Europe/Rome",
-            "Europe/Samara",
-            "Europe/San_Marino",
-            "Europe/Sarajevo",
-            "Europe/Saratov",
-            "Europe/Simferopol",
-            "Europe/Skopje",
-            "Europe/Sofia",
-            "Europe/Stockholm",
-            "Europe/Tallinn",
-            "Europe/Tirane",
-            "Europe/Tiraspol",
-            "Europe/Ulyanovsk",
-            "Europe/Uzhgorod",
-            "Europe/Vaduz",
-            "Europe/Vatican",
-            "Europe/Vienna",
-            "Europe/Vilnius",
-            "Europe/Volgograd",
-            "Europe/Warsaw",
-            "Europe/Zagreb",
-            "Europe/Zaporozhye",
-            "Europe/Zurich",
-            "Factory",
-            "GB",
-            "GB-Eire",
-            "GMT",
-            "GMT+0",
-            "GMT-0",
-            "GMT0",
-            "Greenwich",
-            "HST",
-            "Hongkong",
-            "Iceland",
-            "Indian/Antananarivo",
-            "Indian/Chagos",
-            "Indian/Christmas",
-            "Indian/Cocos",
-            "Indian/Comoro",
-            "Indian/Kerguelen",
-            "Indian/Mahe",
-            "Indian/Maldives",
-            "Indian/Mauritius",
-            "Indian/Mayotte",
-            "Indian/Reunion",
-            "Iran",
-            "Israel",
-            "Jamaica",
-            "Japan",
-            "Kwajalein",
-            "Libya",
-            "MET",
-            "MST",
-            "MST7MDT",
-            "Mexico/BajaNorte",
-            "Mexico/BajaSur",
-            "Mexico/General",
-            "NZ",
-            "NZ-CHAT",
-            "Navajo",
-            "PRC",
-            "PST8PDT",
-            "Pacific/Apia",
-            "Pacific/Auckland",
-            "Pacific/Bougainville",
-            "Pacific/Chatham",
-            "Pacific/Chuuk",
-            "Pacific/Easter",
-            "Pacific/Efate",
-            "Pacific/Enderbury",
-            "Pacific/Fakaofo",
-            "Pacific/Fiji",
-            "Pacific/Funafuti",
-            "Pacific/Galapagos",
-            "Pacific/Gambier",
-            "Pacific/Guadalcanal",
-            "Pacific/Guam",
-            "Pacific/Honolulu",
-            "Pacific/Johnston",
-            "Pacific/Kanton",
-            "Pacific/Kiritimati",
-            "Pacific/Kosrae",
-            "Pacific/Kwajalein",
-            "Pacific/Majuro",
-            "Pacific/Marquesas",
-            "Pacific/Midway",
-            "Pacific/Nauru",
-            "Pacific/Niue",
-            "Pacific/Norfolk",
-            "Pacific/Noumea",
-            "Pacific/Pago_Pago",
-            "Pacific/Palau",
-            "Pacific/Pitcairn",
-            "Pacific/Pohnpei",
-            "Pacific/Ponape",
-            "Pacific/Port_Moresby",
-            "Pacific/Rarotonga",
-            "Pacific/Saipan",
-            "Pacific/Samoa",
-            "Pacific/Tahiti",
-            "Pacific/Tarawa",
-            "Pacific/Tongatapu",
-            "Pacific/Truk",
-            "Pacific/Wake",
-            "Pacific/Wallis",
-            "Pacific/Yap",
-            "Poland",
-            "Portugal",
-            "ROC",
-            "ROK",
-            "Singapore",
-            "Turkey",
-            "UCT",
-            "US/Alaska",
-            "US/Aleutian",
-            "US/Arizona",
-            "US/Central",
-            "US/East-Indiana",
-            "US/Eastern",
-            "US/Hawaii",
-            "US/Indiana-Starke",
-            "US/Michigan",
-            "US/Mountain",
-            "US/Pacific",
-            "US/Pacific-New",
-            "US/Samoa",
-            "UTC",
-            "Universal",
-            "W-SU",
-            "WET",
-            "Zulu",
-          ]),
-        ),
+        data: Schema.Array(Stripereporting_report_run),
+        has_more: Schema.Boolean.annotate({
+          description:
+            "True if this list has another page of items after this one that can be fetched.",
+        }),
+        object: Schema.Literal("list").annotate({
+          description:
+            "String representing the object's type. Objects of the same type share the same value. Always has the value `list`.",
+        }),
+        url: Schema.String.annotate({
+          description: "The URL where this list can be accessed.",
+        }).check(Schema.isMaxCodePoints(5000), schemaPattern_36),
       }),
       [
         Schema.Record(
@@ -1462,36 +775,33 @@ export const PostReportingReportRunsInput = Schema.Struct({
         ),
       ],
     ).annotate({
-      title: "run_parameter_specs",
-      description:
-        "Parameters specifying how the report should be run. Different Report Types have different required and optional parameters, listed in the [API Access to Reports](https://docs.stripe.com/reporting/statements/api) documentation.",
+      title: "FinancialReportingFinanceReportRunList",
+      description: "",
     }),
-  ),
-  report_type: Schema.String.annotate({
-    description:
-      'The ID of the [report type](https://docs.stripe.com/reporting/statements/api#report-types) to run, such as `"balance.summary.1"`.',
-  }),
-});
-export const PostReportingReportRunsOutput = Stripereporting_report_run;
-export const PostReportingReportRunsError = Stripeerror;
-export const GetReportingReportRunsReportRunInput = Schema.Struct({
-  expand: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
-        }),
-      ),
-    ),
-  ),
-  report_run: Schema.String.check(
-    Schema.isMaxCodePoints(5000).annotate({
-      expected: "a string with at most 5000 code points",
-    }),
-  ),
-});
-export const GetReportingReportRunsReportRunOutput = Stripereporting_report_run;
-export const GetReportingReportRunsReportRunError = Stripeerror;
+);
+export type GetReportingReportRunsOutput =
+  typeof GetReportingReportRunsOutput.Type;
+export const PostReportingReportRunsOutput = /* @__PURE__ */ initializeSchema(
+  () => Stripereporting_report_run,
+);
+export type PostReportingReportRunsOutput =
+  typeof PostReportingReportRunsOutput.Type;
+export const GetReportingReportRunsReportRunOutput =
+  PostReportingReportRunsOutput;
+export type GetReportingReportRunsReportRunOutput =
+  typeof GetReportingReportRunsReportRunOutput.Type;
+export const GetReportingReportRunsError = /* @__PURE__ */ initializeSchema(
+  () => Stripeerror,
+);
+export type GetReportingReportRunsError =
+  typeof GetReportingReportRunsError.Type;
+export const PostReportingReportRunsError = GetReportingReportRunsError;
+export type PostReportingReportRunsError =
+  typeof PostReportingReportRunsError.Type;
+export const GetReportingReportRunsReportRunError = GetReportingReportRunsError;
+export type GetReportingReportRunsReportRunError =
+  typeof GetReportingReportRunsReportRunError.Type;
+
 /**
  * The GetReportingReportRunsOperation value selects the schemas
  * that validate requests and decode responses for this API version.
@@ -1565,51 +875,53 @@ export const GetReportingReportRunsReportRunOperation: StripeOperation & {
  * The makeReportingReportRunsClient Effect obtains the application's StripeClient service.
  * Its result exposes functions with the contracts fixed by this specification.
  */
-export const makeReportingReportRunsClient = Effect.gen(function* () {
-  const client = yield* StripeClient;
-  /**
-   * The GetReportingReportRuns function validates its request before it invokes Stripe.
-   * The result is the decoded response. Failures in transport or validation
-   * and modeled Stripe errors propagate to the caller.
-   */
-  const GetReportingReportRuns = Effect.fn(
-    "reportingReportRuns.GetReportingReportRuns",
-  )(function* (input: GetReportingReportRunsInput) {
-    const response: GetReportingReportRunsOutput = yield* client.invoke(
-      GetReportingReportRunsOperation,
-      input,
-    );
-    return response;
-  });
-  /**
-   * The PostReportingReportRuns function validates its request before it invokes Stripe.
-   * The result is the decoded response. Failures in transport or validation
-   * and modeled Stripe errors propagate to the caller.
-   */
-  const PostReportingReportRuns = Effect.fn(
-    "reportingReportRuns.PostReportingReportRuns",
-  )(function* (input: PostReportingReportRunsInput) {
-    const response: PostReportingReportRunsOutput = yield* client.invoke(
-      PostReportingReportRunsOperation,
-      input,
-    );
-    return response;
-  });
-  /**
-   * The GetReportingReportRunsReportRun function validates its request before it invokes Stripe.
-   * The result is the decoded response. Failures in transport or validation
-   * and modeled Stripe errors propagate to the caller.
-   */
-  const GetReportingReportRunsReportRun = Effect.fn(
-    "reportingReportRuns.GetReportingReportRunsReportRun",
-  )(function* (input: GetReportingReportRunsReportRunInput) {
-    const response: GetReportingReportRunsReportRunOutput =
-      yield* client.invoke(GetReportingReportRunsReportRunOperation, input);
-    return response;
-  });
-  return {
-    GetReportingReportRuns,
-    PostReportingReportRuns,
-    GetReportingReportRunsReportRun,
-  };
-});
+export const makeReportingReportRunsClient = /* @__PURE__ */ Effect.gen(
+  function* () {
+    const client = yield* StripeClient;
+    /**
+     * The GetReportingReportRuns function validates its request before it invokes Stripe.
+     * The result is the decoded response. Failures in transport or validation
+     * and modeled Stripe errors propagate to the caller.
+     */
+    const GetReportingReportRuns = Effect.fn(
+      "reportingReportRuns.GetReportingReportRuns",
+    )(function* (input: GetReportingReportRunsInput) {
+      const response: GetReportingReportRunsOutput = yield* client.invoke(
+        GetReportingReportRunsOperation,
+        input,
+      );
+      return response;
+    });
+    /**
+     * The PostReportingReportRuns function validates its request before it invokes Stripe.
+     * The result is the decoded response. Failures in transport or validation
+     * and modeled Stripe errors propagate to the caller.
+     */
+    const PostReportingReportRuns = Effect.fn(
+      "reportingReportRuns.PostReportingReportRuns",
+    )(function* (input: PostReportingReportRunsInput) {
+      const response: PostReportingReportRunsOutput = yield* client.invoke(
+        PostReportingReportRunsOperation,
+        input,
+      );
+      return response;
+    });
+    /**
+     * The GetReportingReportRunsReportRun function validates its request before it invokes Stripe.
+     * The result is the decoded response. Failures in transport or validation
+     * and modeled Stripe errors propagate to the caller.
+     */
+    const GetReportingReportRunsReportRun = Effect.fn(
+      "reportingReportRuns.GetReportingReportRunsReportRun",
+    )(function* (input: GetReportingReportRunsReportRunInput) {
+      const response: GetReportingReportRunsReportRunOutput =
+        yield* client.invoke(GetReportingReportRunsReportRunOperation, input);
+      return response;
+    });
+    return {
+      GetReportingReportRuns,
+      PostReportingReportRuns,
+      GetReportingReportRunsReportRun,
+    };
+  },
+);

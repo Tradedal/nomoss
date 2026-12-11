@@ -1,7 +1,5 @@
-// This schema module comes from the selected resource contracts. Do not edit.
-
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's compiled regular expressions.
-import { Effect, Schema } from "effect";
+// biome-ignore-all lint/complexity/useRegexLiterals: Preserve the provider pattern source and flags.
+import { Effect, Function as Fn, Schema } from "effect";
 import { StripeClient } from "../stripeClient.js";
 import type { StripeOperation } from "../stripeClientModel.js";
 import { stripeApiBaseUrl, stripeApiVersion } from "./configuration.js";
@@ -10,205 +8,164 @@ import {
   Stripeerror,
   Stripetest_helpers_test_clock,
 } from "./models/common.js";
+import { schemaPattern_47 } from "./schemaPatterns.js";
 
-export type GetTestHelpersTestClocksInput = {
-  readonly ending_before?: string;
-  readonly expand?: ReadonlyArray<string>;
-  readonly limit?: number;
-  readonly starting_after?: string;
-};
-export type GetTestHelpersTestClocksOutput = {
-  readonly data: ReadonlyArray<Stripetest_helpers_test_clock>;
-  readonly has_more: boolean;
-  readonly object: "list";
-  readonly url: string;
-} & { readonly [x: string]: Schema.Json };
-export type GetTestHelpersTestClocksError = Stripeerror;
-export type PostTestHelpersTestClocksInput = {
-  readonly customer?: string;
-  readonly expand?: ReadonlyArray<string>;
-  readonly frozen_time: number;
-  readonly name?: string;
-};
-export type PostTestHelpersTestClocksOutput = Stripetest_helpers_test_clock;
-export type PostTestHelpersTestClocksError = Stripeerror;
-export type GetTestHelpersTestClocksTestClockInput = {
-  readonly expand?: ReadonlyArray<string>;
-  readonly test_clock: string;
-};
-export type GetTestHelpersTestClocksTestClockOutput =
-  Stripetest_helpers_test_clock;
-export type GetTestHelpersTestClocksTestClockError = Stripeerror;
-export type DeleteTestHelpersTestClocksTestClockInput = {
-  readonly test_clock: string;
-};
-export type DeleteTestHelpersTestClocksTestClockOutput =
-  Stripedeleted_test_helpers_test_clock;
-export type DeleteTestHelpersTestClocksTestClockError = Stripeerror;
-export type PostTestHelpersTestClocksTestClockAdvanceInput = {
-  readonly expand?: ReadonlyArray<string>;
-  readonly frozen_time: number;
-  readonly test_clock: string;
-};
-export type PostTestHelpersTestClocksTestClockAdvanceOutput =
-  Stripetest_helpers_test_clock;
-export type PostTestHelpersTestClocksTestClockAdvanceError = Stripeerror;
-
-export const GetTestHelpersTestClocksInput = Schema.Struct({
-  ending_before: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  expand: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
-        }),
+const initializeSchema = /* @__PURE__ */ Fn.apply(undefined);
+export const GetTestHelpersTestClocksInput = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      ending_before: Schema.optionalKey(
+        Schema.String.check(Schema.isMaxCodePoints(5000)),
       ),
-    ),
-  ),
-  limit: Schema.optionalKey(Schema.Int),
-  starting_after: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-});
-export const GetTestHelpersTestClocksOutput = Schema.StructWithRest(
-  Schema.Struct({
-    data: Schema.Array(Stripetest_helpers_test_clock),
-    has_more: Schema.Boolean.annotate({
-      description:
-        "True if this list has another page of items after this one that can be fetched.",
+      expand: Schema.optionalKey(
+        Schema.Array(Schema.String.check(Schema.isMaxCodePoints(5000))),
+      ),
+      limit: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+      starting_after: Schema.optionalKey(
+        Schema.String.check(Schema.isMaxCodePoints(5000)),
+      ),
     }),
-    object: Schema.Literal("list").annotate({
-      description:
-        "String representing the object's type. Objects of the same type share the same value. Always has the value `list`.",
-    }),
-    url: Schema.String.annotate({
-      description: "The URL where this list can be accessed.",
-    })
-      .check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^\\/v1\\/test_helpers\\/test_clocks", "u"),
+);
+export type GetTestHelpersTestClocksInput =
+  typeof GetTestHelpersTestClocksInput.Type;
+export const PostTestHelpersTestClocksInput = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      customer: Schema.optionalKey(
+        Schema.String.annotate({
+          description:
+            "Existing customer this test clock will be attached to. Once attached, customers can't be removed from a test clock.",
+        }).check(Schema.isMaxCodePoints(5000)),
+      ),
+      expand: Schema.optionalKey(
+        Schema.Array(
+          Schema.String.check(Schema.isMaxCodePoints(5000)),
         ).annotate({
-          expected:
-            "a string matching the RegExp ^\\/v1\\/test_helpers\\/test_clocks",
+          description:
+            "Specifies which fields in the response should be expanded.",
         }),
       ),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-).annotate({ title: "BillingClocksResourceBillingClockList", description: "" });
-export const GetTestHelpersTestClocksError = Stripeerror;
-export const PostTestHelpersTestClocksInput = Schema.Struct({
-  customer: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "Existing customer this test clock will be attached to. Once attached, customers can't be removed from a test clock.",
-    }).check(
-      Schema.isMaxCodePoints(5000).annotate({
-        expected: "a string with at most 5000 code points",
-      }),
-    ),
-  ),
-  expand: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
+      frozen_time: Schema.Number.annotate({
+        description: "The initial frozen time for this test clock.",
+        format: "unix-time",
+      }).check(Schema.isInt()),
+      name: Schema.optionalKey(
+        Schema.String.annotate({
+          description: "The name for this test clock.",
+        }).check(Schema.isMaxCodePoints(300)),
+      ),
+    }),
+);
+export type PostTestHelpersTestClocksInput =
+  typeof PostTestHelpersTestClocksInput.Type;
+export const GetTestHelpersTestClocksTestClockInput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      expand: Schema.optionalKey(
+        Schema.Array(Schema.String.check(Schema.isMaxCodePoints(5000))),
+      ),
+      test_clock: Schema.String.check(Schema.isMaxCodePoints(5000)),
+    }),
+  );
+export type GetTestHelpersTestClocksTestClockInput =
+  typeof GetTestHelpersTestClocksTestClockInput.Type;
+export const DeleteTestHelpersTestClocksTestClockInput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      test_clock: Schema.String.check(Schema.isMaxCodePoints(5000)),
+    }),
+  );
+export type DeleteTestHelpersTestClocksTestClockInput =
+  typeof DeleteTestHelpersTestClocksTestClockInput.Type;
+export const PostTestHelpersTestClocksTestClockAdvanceInput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      expand: Schema.optionalKey(
+        Schema.Array(
+          Schema.String.check(Schema.isMaxCodePoints(5000)),
+        ).annotate({
+          description:
+            "Specifies which fields in the response should be expanded.",
         }),
       ),
-    ).annotate({
-      description: "Specifies which fields in the response should be expanded.",
+      frozen_time: Schema.Number.annotate({
+        description:
+          "The time to advance the test clock. Must be after the test clock's current frozen time. Cannot be more than two intervals in the future from the shortest subscription in this test clock. If there are no subscriptions in this test clock, it cannot be more than two years in the future.",
+        format: "unix-time",
+      }).check(Schema.isInt()),
+      test_clock: Schema.String.check(Schema.isMaxCodePoints(5000)),
     }),
-  ),
-  frozen_time: Schema.Number.annotate({
-    description: "The initial frozen time for this test clock.",
-    format: "unix-time",
-  }).check(Schema.isInt().annotate({ expected: "an integer" })),
-  name: Schema.optionalKey(
-    Schema.String.annotate({
-      description: "The name for this test clock.",
-    }).check(
-      Schema.isMaxCodePoints(300).annotate({
-        expected: "a string with at most 300 code points",
-      }),
-    ),
-  ),
-});
-export const PostTestHelpersTestClocksOutput = Stripetest_helpers_test_clock;
-export const PostTestHelpersTestClocksError = Stripeerror;
-export const GetTestHelpersTestClocksTestClockInput = Schema.Struct({
-  expand: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
-        }),
-      ),
-    ),
-  ),
-  test_clock: Schema.String.check(
-    Schema.isMaxCodePoints(5000).annotate({
-      expected: "a string with at most 5000 code points",
-    }),
-  ),
-});
-export const GetTestHelpersTestClocksTestClockOutput =
-  Stripetest_helpers_test_clock;
-export const GetTestHelpersTestClocksTestClockError = Stripeerror;
-export const DeleteTestHelpersTestClocksTestClockInput = Schema.Struct({
-  test_clock: Schema.String.check(
-    Schema.isMaxCodePoints(5000).annotate({
-      expected: "a string with at most 5000 code points",
-    }),
-  ),
-});
+  );
+export type PostTestHelpersTestClocksTestClockAdvanceInput =
+  typeof PostTestHelpersTestClocksTestClockAdvanceInput.Type;
 export const DeleteTestHelpersTestClocksTestClockOutput =
-  Stripedeleted_test_helpers_test_clock;
-export const DeleteTestHelpersTestClocksTestClockError = Stripeerror;
-export const PostTestHelpersTestClocksTestClockAdvanceInput = Schema.Struct({
-  expand: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
+  /* @__PURE__ */ initializeSchema(() => Stripedeleted_test_helpers_test_clock);
+export type DeleteTestHelpersTestClocksTestClockOutput =
+  typeof DeleteTestHelpersTestClocksTestClockOutput.Type;
+export const GetTestHelpersTestClocksOutput = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.StructWithRest(
+      Schema.Struct({
+        data: Schema.Array(Stripetest_helpers_test_clock),
+        has_more: Schema.Boolean.annotate({
+          description:
+            "True if this list has another page of items after this one that can be fetched.",
         }),
-      ),
+        object: Schema.Literal("list").annotate({
+          description:
+            "String representing the object's type. Objects of the same type share the same value. Always has the value `list`.",
+        }),
+        url: Schema.String.annotate({
+          description: "The URL where this list can be accessed.",
+        }).check(Schema.isMaxCodePoints(5000), schemaPattern_47),
+      }),
+      [
+        Schema.Record(
+          Schema.String,
+          Schema.Json.annotate({ expected: "JSON value" }),
+        ),
+      ],
     ).annotate({
-      description: "Specifies which fields in the response should be expanded.",
+      title: "BillingClocksResourceBillingClockList",
+      description: "",
     }),
-  ),
-  frozen_time: Schema.Number.annotate({
-    description:
-      "The time to advance the test clock. Must be after the test clock's current frozen time. Cannot be more than two intervals in the future from the shortest subscription in this test clock. If there are no subscriptions in this test clock, it cannot be more than two years in the future.",
-    format: "unix-time",
-  }).check(Schema.isInt().annotate({ expected: "an integer" })),
-  test_clock: Schema.String.check(
-    Schema.isMaxCodePoints(5000).annotate({
-      expected: "a string with at most 5000 code points",
-    }),
-  ),
-});
+);
+export type GetTestHelpersTestClocksOutput =
+  typeof GetTestHelpersTestClocksOutput.Type;
+export const PostTestHelpersTestClocksOutput = /* @__PURE__ */ initializeSchema(
+  () => Stripetest_helpers_test_clock,
+);
+export type PostTestHelpersTestClocksOutput =
+  typeof PostTestHelpersTestClocksOutput.Type;
+export const GetTestHelpersTestClocksTestClockOutput =
+  PostTestHelpersTestClocksOutput;
+export type GetTestHelpersTestClocksTestClockOutput =
+  typeof GetTestHelpersTestClocksTestClockOutput.Type;
 export const PostTestHelpersTestClocksTestClockAdvanceOutput =
-  Stripetest_helpers_test_clock;
-export const PostTestHelpersTestClocksTestClockAdvanceError = Stripeerror;
+  PostTestHelpersTestClocksOutput;
+export type PostTestHelpersTestClocksTestClockAdvanceOutput =
+  typeof PostTestHelpersTestClocksTestClockAdvanceOutput.Type;
+export const GetTestHelpersTestClocksError = /* @__PURE__ */ initializeSchema(
+  () => Stripeerror,
+);
+export type GetTestHelpersTestClocksError =
+  typeof GetTestHelpersTestClocksError.Type;
+export const PostTestHelpersTestClocksError = GetTestHelpersTestClocksError;
+export type PostTestHelpersTestClocksError =
+  typeof PostTestHelpersTestClocksError.Type;
+export const GetTestHelpersTestClocksTestClockError =
+  GetTestHelpersTestClocksError;
+export type GetTestHelpersTestClocksTestClockError =
+  typeof GetTestHelpersTestClocksTestClockError.Type;
+export const DeleteTestHelpersTestClocksTestClockError =
+  GetTestHelpersTestClocksError;
+export type DeleteTestHelpersTestClocksTestClockError =
+  typeof DeleteTestHelpersTestClocksTestClockError.Type;
+export const PostTestHelpersTestClocksTestClockAdvanceError =
+  GetTestHelpersTestClocksError;
+export type PostTestHelpersTestClocksTestClockAdvanceError =
+  typeof PostTestHelpersTestClocksTestClockAdvanceError.Type;
+
 /**
  * The GetTestHelpersTestClocksOperation value selects the schemas
  * that validate requests and decode responses for this API version.
@@ -318,83 +275,85 @@ export const PostTestHelpersTestClocksTestClockAdvanceOperation: StripeOperation
  * The makeTestHelpersTestClocksClient Effect obtains the application's StripeClient service.
  * Its result exposes functions with the contracts fixed by this specification.
  */
-export const makeTestHelpersTestClocksClient = Effect.gen(function* () {
-  const client = yield* StripeClient;
-  /**
-   * The GetTestHelpersTestClocks function validates its request before it invokes Stripe.
-   * The result is the decoded response. Failures in transport or validation
-   * and modeled Stripe errors propagate to the caller.
-   */
-  const GetTestHelpersTestClocks = Effect.fn(
-    "testHelpersTestClocks.GetTestHelpersTestClocks",
-  )(function* (input: GetTestHelpersTestClocksInput) {
-    const response: GetTestHelpersTestClocksOutput = yield* client.invoke(
-      GetTestHelpersTestClocksOperation,
-      input,
-    );
-    return response;
-  });
-  /**
-   * The PostTestHelpersTestClocks function validates its request before it invokes Stripe.
-   * The result is the decoded response. Failures in transport or validation
-   * and modeled Stripe errors propagate to the caller.
-   */
-  const PostTestHelpersTestClocks = Effect.fn(
-    "testHelpersTestClocks.PostTestHelpersTestClocks",
-  )(function* (input: PostTestHelpersTestClocksInput) {
-    const response: PostTestHelpersTestClocksOutput = yield* client.invoke(
-      PostTestHelpersTestClocksOperation,
-      input,
-    );
-    return response;
-  });
-  /**
-   * The GetTestHelpersTestClocksTestClock function validates its request before it invokes Stripe.
-   * The result is the decoded response. Failures in transport or validation
-   * and modeled Stripe errors propagate to the caller.
-   */
-  const GetTestHelpersTestClocksTestClock = Effect.fn(
-    "testHelpersTestClocks.GetTestHelpersTestClocksTestClock",
-  )(function* (input: GetTestHelpersTestClocksTestClockInput) {
-    const response: GetTestHelpersTestClocksTestClockOutput =
-      yield* client.invoke(GetTestHelpersTestClocksTestClockOperation, input);
-    return response;
-  });
-  /**
-   * The DeleteTestHelpersTestClocksTestClock function validates its request before it invokes Stripe.
-   * The result is the decoded response. Failures in transport or validation
-   * and modeled Stripe errors propagate to the caller.
-   */
-  const DeleteTestHelpersTestClocksTestClock = Effect.fn(
-    "testHelpersTestClocks.DeleteTestHelpersTestClocksTestClock",
-  )(function* (input: DeleteTestHelpersTestClocksTestClockInput) {
-    const response: DeleteTestHelpersTestClocksTestClockOutput =
-      yield* client.invoke(
-        DeleteTestHelpersTestClocksTestClockOperation,
+export const makeTestHelpersTestClocksClient = /* @__PURE__ */ Effect.gen(
+  function* () {
+    const client = yield* StripeClient;
+    /**
+     * The GetTestHelpersTestClocks function validates its request before it invokes Stripe.
+     * The result is the decoded response. Failures in transport or validation
+     * and modeled Stripe errors propagate to the caller.
+     */
+    const GetTestHelpersTestClocks = Effect.fn(
+      "testHelpersTestClocks.GetTestHelpersTestClocks",
+    )(function* (input: GetTestHelpersTestClocksInput) {
+      const response: GetTestHelpersTestClocksOutput = yield* client.invoke(
+        GetTestHelpersTestClocksOperation,
         input,
       );
-    return response;
-  });
-  /**
-   * The PostTestHelpersTestClocksTestClockAdvance function validates its request before it invokes Stripe.
-   * The result is the decoded response. Failures in transport or validation
-   * and modeled Stripe errors propagate to the caller.
-   */
-  const PostTestHelpersTestClocksTestClockAdvance = Effect.fn(
-    "testHelpersTestClocks.PostTestHelpersTestClocksTestClockAdvance",
-  )(function* (input: PostTestHelpersTestClocksTestClockAdvanceInput) {
-    const response: PostTestHelpersTestClocksTestClockAdvanceOutput =
-      yield* client.invoke(
-        PostTestHelpersTestClocksTestClockAdvanceOperation,
+      return response;
+    });
+    /**
+     * The PostTestHelpersTestClocks function validates its request before it invokes Stripe.
+     * The result is the decoded response. Failures in transport or validation
+     * and modeled Stripe errors propagate to the caller.
+     */
+    const PostTestHelpersTestClocks = Effect.fn(
+      "testHelpersTestClocks.PostTestHelpersTestClocks",
+    )(function* (input: PostTestHelpersTestClocksInput) {
+      const response: PostTestHelpersTestClocksOutput = yield* client.invoke(
+        PostTestHelpersTestClocksOperation,
         input,
       );
-    return response;
-  });
-  return {
-    GetTestHelpersTestClocks,
-    PostTestHelpersTestClocks,
-    GetTestHelpersTestClocksTestClock,
-    DeleteTestHelpersTestClocksTestClock,
-    PostTestHelpersTestClocksTestClockAdvance,
-  };
-});
+      return response;
+    });
+    /**
+     * The GetTestHelpersTestClocksTestClock function validates its request before it invokes Stripe.
+     * The result is the decoded response. Failures in transport or validation
+     * and modeled Stripe errors propagate to the caller.
+     */
+    const GetTestHelpersTestClocksTestClock = Effect.fn(
+      "testHelpersTestClocks.GetTestHelpersTestClocksTestClock",
+    )(function* (input: GetTestHelpersTestClocksTestClockInput) {
+      const response: GetTestHelpersTestClocksTestClockOutput =
+        yield* client.invoke(GetTestHelpersTestClocksTestClockOperation, input);
+      return response;
+    });
+    /**
+     * The DeleteTestHelpersTestClocksTestClock function validates its request before it invokes Stripe.
+     * The result is the decoded response. Failures in transport or validation
+     * and modeled Stripe errors propagate to the caller.
+     */
+    const DeleteTestHelpersTestClocksTestClock = Effect.fn(
+      "testHelpersTestClocks.DeleteTestHelpersTestClocksTestClock",
+    )(function* (input: DeleteTestHelpersTestClocksTestClockInput) {
+      const response: DeleteTestHelpersTestClocksTestClockOutput =
+        yield* client.invoke(
+          DeleteTestHelpersTestClocksTestClockOperation,
+          input,
+        );
+      return response;
+    });
+    /**
+     * The PostTestHelpersTestClocksTestClockAdvance function validates its request before it invokes Stripe.
+     * The result is the decoded response. Failures in transport or validation
+     * and modeled Stripe errors propagate to the caller.
+     */
+    const PostTestHelpersTestClocksTestClockAdvance = Effect.fn(
+      "testHelpersTestClocks.PostTestHelpersTestClocksTestClockAdvance",
+    )(function* (input: PostTestHelpersTestClocksTestClockAdvanceInput) {
+      const response: PostTestHelpersTestClocksTestClockAdvanceOutput =
+        yield* client.invoke(
+          PostTestHelpersTestClocksTestClockAdvanceOperation,
+          input,
+        );
+      return response;
+    });
+    return {
+      GetTestHelpersTestClocks,
+      PostTestHelpersTestClocks,
+      GetTestHelpersTestClocksTestClock,
+      DeleteTestHelpersTestClocksTestClock,
+      PostTestHelpersTestClocksTestClockAdvance,
+    };
+  },
+);

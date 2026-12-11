@@ -1,26 +1,16 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
-
-interface Volume {
-  readonly VolumeId:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "ec2";
-        readonly resource: "volume";
-      }>
-    | string;
-  readonly Device: string;
-}
 
 const Volume = Schema.Struct({
   VolumeId: Schema.Union([
@@ -52,10 +42,6 @@ const Volume = Schema.Struct({
   }),
 }).annotate({ identifier: "Volume" });
 
-interface ResourceInputProperties {
-  readonly Enabled?: boolean;
-}
-
 const ResourceInputProperties = Schema.Struct({
   Enabled: Schema.optionalKey(
     Schema.Boolean.annotate({
@@ -68,25 +54,14 @@ const ResourceInputProperties = Schema.Struct({
     "Indicates whether the instance is enabled for AWS Nitro Enclaves.",
 });
 
-interface Tag {
-  readonly Value: string;
-  readonly Key: string;
-}
-
 const Tag = Schema.Struct({
   Value: Schema.String,
   Key: Schema.String,
 }).annotate({ identifier: "Tag" });
 
-type ResourceInputItems = globalThis.ReadonlyArray<Tag>;
-
 const ResourceInputItems = Schema.Array(Tag).annotate({
   description: "The tags to add to the instance.",
 });
-
-interface ResourceInputProperties_1 {
-  readonly Configured?: boolean;
-}
 
 const ResourceInputProperties_1 = Schema.Struct({
   Configured: Schema.optionalKey(
@@ -99,47 +74,26 @@ const ResourceInputProperties_1 = Schema.Struct({
   description: "Indicates whether an instance is enabled for hibernation.",
 });
 
-interface LicenseSpecification {
-  readonly LicenseConfigurationArn: string;
-}
-
 const LicenseSpecification = Schema.Struct({
   LicenseConfigurationArn: Schema.String.annotate({
     description: "The Amazon Resource Name (ARN) of the license configuration.",
   }),
 }).annotate({ identifier: "LicenseSpecification" });
 
-type ResourceInputItems_1 = globalThis.ReadonlyArray<LicenseSpecification>;
-
 const ResourceInputItems_1 = Schema.Array(LicenseSpecification).annotate({
   description: "The license configurations.",
 });
-
-interface MetadataOptions {
-  readonly HttpPutResponseHopLimit?: number;
-  readonly HttpProtocolIpv6?: "disabled" | "enabled";
-  readonly HttpTokens?: "optional" | "required";
-  readonly InstanceMetadataTags?: "disabled" | "enabled";
-  readonly HttpEndpoint?: "disabled" | "enabled";
-}
 
 const MetadataOptions = Schema.Struct({
   HttpPutResponseHopLimit: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "The number of network hops that the metadata token can travel. Maximum is 64.",
-    })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
-        }),
-      )
-      .check(
-        Schema.isLessThanOrEqualTo(64).annotate({
-          expected: "a value less than or equal to 64",
-        }),
-      ),
+    }).check(
+      Schema.isInt(),
+      Schema.isGreaterThanOrEqualTo(1),
+      Schema.isLessThanOrEqualTo(64),
+    ),
   ),
   HttpProtocolIpv6: Schema.optionalKey(
     Schema.Literals(["disabled", "enabled"]).annotate({
@@ -166,21 +120,10 @@ const MetadataOptions = Schema.Struct({
   ),
 }).annotate({ identifier: "MetadataOptions" });
 
-interface ResourceInputProperties_2 {
-  readonly ThreadsPerCore?: number;
-  readonly CoreCount?: number;
-}
-
 const ResourceInputProperties_2 = Schema.Struct({
   ThreadsPerCore: Schema.optionalKey(Schema.Int),
   CoreCount: Schema.optionalKey(Schema.Int),
 }).annotate({ description: "The CPU options for the instance." });
-
-interface PrivateDnsNameOptions {
-  readonly EnableResourceNameDnsARecord?: boolean;
-  readonly HostnameType?: "ip-name" | "resource-name";
-  readonly EnableResourceNameDnsAAAARecord?: boolean;
-}
 
 const PrivateDnsNameOptions = Schema.Struct({
   EnableResourceNameDnsARecord: Schema.optionalKey(
@@ -203,11 +146,6 @@ const PrivateDnsNameOptions = Schema.Struct({
   ),
 }).annotate({ identifier: "PrivateDnsNameOptions" });
 
-interface AssociationParameter {
-  readonly Value: globalThis.ReadonlyArray<string>;
-  readonly Key: string;
-}
-
 const AssociationParameter = Schema.Struct({
   Value: Schema.Array(Schema.String).annotate({
     description: "The value of an input parameter.",
@@ -218,23 +156,10 @@ const AssociationParameter = Schema.Struct({
   }),
 }).annotate({ identifier: "AssociationParameter" });
 
-type ResourceInputItems_2 = globalThis.ReadonlyArray<AssociationParameter>;
-
 const ResourceInputItems_2 = Schema.Array(AssociationParameter).annotate({
   description:
     "The input parameter values to use with the associated SSM document.",
 });
-
-interface SsmAssociation {
-  readonly AssociationParameters?: ResourceInputItems_2;
-  readonly DocumentName:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "ssm";
-        readonly resource: "document";
-      }>
-    | string;
-}
 
 const SsmAssociation = Schema.Struct({
   AssociationParameters: Schema.optionalKey(ResourceInputItems_2),
@@ -264,8 +189,6 @@ const SsmAssociation = Schema.Struct({
   ]),
 }).annotate({ identifier: "SsmAssociation" });
 
-type ResourceInputAlternatives = "default" | "host";
-
 const ResourceInputAlternatives = Schema.Literals(["default", "host"]).annotate(
   {
     description:
@@ -273,22 +196,10 @@ const ResourceInputAlternatives = Schema.Literals(["default", "host"]).annotate(
   },
 );
 
-type ResourceInputItems_3 = globalThis.ReadonlyArray<string>;
-
 const ResourceInputItems_3 = Schema.Array(Schema.String).annotate({
   description:
     "the names of the security groups. For a nondefault VPC, you must use security group IDs instead.",
 });
-
-interface Ebs {
-  readonly SnapshotId?: string;
-  readonly VolumeType?: string;
-  readonly KmsKeyId?: string;
-  readonly Encrypted?: boolean;
-  readonly Iops?: number;
-  readonly VolumeSize?: number;
-  readonly DeleteOnTermination?: boolean;
-}
 
 const Ebs = Schema.Struct({
   SnapshotId: Schema.optionalKey(
@@ -312,13 +223,13 @@ const Ebs = Schema.Struct({
     Schema.Number.annotate({
       description:
         "The number of I/O operations per second (IOPS). For gp3, io1, and io2 volumes, this represents the number of IOPS that are provisioned for the volume. For gp2 volumes, this represents the baseline performance of the volume and the rate at which the volume accumulates I/O credits for bursting.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   VolumeSize: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "The size of the volume, in GiBs. You must specify either a snapshot ID or a volume size. If you specify a snapshot, the default is the snapshot size. You can specify a volume size that is equal to or larger than the snapshot size.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   DeleteOnTermination: Schema.optionalKey(
     Schema.Boolean.annotate({
@@ -327,15 +238,6 @@ const Ebs = Schema.Struct({
     }),
   ),
 }).annotate({ identifier: "Ebs" });
-
-interface BlockDeviceMapping {
-  readonly Ebs?: Ebs;
-  readonly NoDevice?: {
-    readonly [x: string]: never;
-  };
-  readonly VirtualName?: string;
-  readonly DeviceName: string;
-}
 
 const BlockDeviceMapping = Schema.Struct({
   Ebs: Schema.optionalKey(Ebs),
@@ -346,31 +248,19 @@ const BlockDeviceMapping = Schema.Struct({
   }),
 }).annotate({ identifier: "BlockDeviceMapping" });
 
-type ResourceInputItems_4 = globalThis.ReadonlyArray<BlockDeviceMapping>;
-
 const ResourceInputItems_4 = Schema.Array(BlockDeviceMapping).annotate({
   description:
     "The block device mapping entries that defines the block devices to attach to the instance at launch.",
 });
 
-interface InstanceIpv6Address {
-  readonly Ipv6Address: string;
-}
-
 const InstanceIpv6Address = Schema.Struct({
   Ipv6Address: Schema.String.annotate({ description: "The IPv6 address." }),
 }).annotate({ identifier: "InstanceIpv6Address" });
-
-type ResourceInputItems_5 = globalThis.ReadonlyArray<InstanceIpv6Address>;
 
 const ResourceInputItems_5 = Schema.Array(InstanceIpv6Address).annotate({
   description:
     "[EC2-VPC] The IPv6 addresses from the range of the subnet to associate with the primary network interface.",
 });
-
-interface ElasticGpuSpecification {
-  readonly Type: string;
-}
 
 const ElasticGpuSpecification = Schema.Struct({
   Type: Schema.String.annotate({
@@ -379,17 +269,10 @@ const ElasticGpuSpecification = Schema.Struct({
   }),
 }).annotate({ identifier: "ElasticGpuSpecification" });
 
-type ResourceInputItems_6 = globalThis.ReadonlyArray<ElasticGpuSpecification>;
-
 const ResourceInputItems_6 = Schema.Array(ElasticGpuSpecification).annotate({
   description:
     "An elastic GPU to associate with the instance. Amazon Elastic Graphics is no longer available.",
 });
-
-interface ElasticInferenceAccelerator {
-  readonly Type: string;
-  readonly Count?: number;
-}
 
 const ElasticInferenceAccelerator = Schema.Struct({
   Type: Schema.String.annotate({
@@ -400,18 +283,9 @@ const ElasticInferenceAccelerator = Schema.Struct({
     Schema.Number.annotate({
       description:
         "The number of elastic inference accelerators to attach to the instance. Amazon Elastic Inference is no longer available.",
-    })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(0).annotate({
-          expected: "a value greater than or equal to 0",
-        }),
-      ),
+    }).check(Schema.isInt(), Schema.isGreaterThanOrEqualTo(0)),
   ),
 }).annotate({ identifier: "ElasticInferenceAccelerator" });
-
-type ResourceInputItems_7 =
-  globalThis.ReadonlyArray<ElasticInferenceAccelerator>;
 
 const ResourceInputItems_7 = Schema.Array(ElasticInferenceAccelerator).annotate(
   {
@@ -419,12 +293,6 @@ const ResourceInputItems_7 = Schema.Array(ElasticInferenceAccelerator).annotate(
       "An elastic inference accelerator to associate with the instance. Amazon Elastic Inference is no longer available.",
   },
 );
-
-type ResourceInputAlternatives_1 = ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "ec2";
-  readonly resource: "launchtemplate";
-}>;
 
 const ResourceInputAlternatives_1 = Schema.Union([
   ResourceReferenceSchema(
@@ -445,12 +313,6 @@ const ResourceInputAlternatives_1 = Schema.Union([
   ).annotate({ expected: "ResourceEntity" }),
 ]);
 
-type ResourceInputAlternatives_2 = ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "ec2";
-  readonly resource: "launchtemplate";
-}>;
-
 const ResourceInputAlternatives_2 = Schema.Union([
   ResourceReferenceSchema(
     Schema.Struct({
@@ -469,18 +331,6 @@ const ResourceInputAlternatives_2 = Schema.Union([
     },
   ).annotate({ expected: "ResourceEntity" }),
 ]);
-
-type LaunchTemplateSpecification =
-  | {
-      readonly LaunchTemplateName: string;
-      readonly Version: ResourceInputAlternatives_1 | string;
-      readonly LaunchTemplateId?: ResourceInputAlternatives_2 | string;
-    }
-  | {
-      readonly LaunchTemplateId: ResourceInputAlternatives_2 | string;
-      readonly Version: ResourceInputAlternatives_1 | string;
-      readonly LaunchTemplateName?: string;
-    };
 
 const LaunchTemplateSpecification = Schema.Union(
   [
@@ -530,11 +380,6 @@ const LaunchTemplateSpecification = Schema.Union(
   { mode: "oneOf" },
 ).annotate({ identifier: "LaunchTemplateSpecification" });
 
-interface PrivateIpAddressSpecification {
-  readonly PrivateIpAddress: string;
-  readonly Primary: boolean;
-}
-
 const PrivateIpAddressSpecification = Schema.Struct({
   PrivateIpAddress: Schema.String.annotate({
     description: "The private IPv4 addresses.",
@@ -545,9 +390,6 @@ const PrivateIpAddressSpecification = Schema.Struct({
   }),
 }).annotate({ identifier: "PrivateIpAddressSpecification" });
 
-type ResourceInputItems_8 =
-  globalThis.ReadonlyArray<PrivateIpAddressSpecification>;
-
 const ResourceInputItems_8 = Schema.Array(
   PrivateIpAddressSpecification,
 ).annotate({
@@ -555,15 +397,9 @@ const ResourceInputItems_8 = Schema.Array(
     "One or more private IPv4 addresses to assign to the network interface.",
 });
 
-type ResourceInputItems_9 = globalThis.ReadonlyArray<InstanceIpv6Address>;
-
 const ResourceInputItems_9 = Schema.Array(InstanceIpv6Address).annotate({
   description: "The IPv6 addresses associated with the network interface.",
 });
-
-interface EnaSrdUdpSpecification {
-  readonly EnaSrdUdpEnabled?: boolean;
-}
 
 const EnaSrdUdpSpecification = Schema.Struct({
   EnaSrdUdpEnabled: Schema.optionalKey(
@@ -578,11 +414,6 @@ const EnaSrdUdpSpecification = Schema.Struct({
   identifier: "EnaSrdUdpSpecification",
 });
 
-interface EnaSrdSpecification {
-  readonly EnaSrdEnabled?: boolean;
-  readonly EnaSrdUdpSpecification?: EnaSrdUdpSpecification;
-}
-
 const EnaSrdSpecification = Schema.Struct({
   EnaSrdEnabled: Schema.optionalKey(
     Schema.Boolean.annotate({
@@ -596,42 +427,6 @@ const EnaSrdSpecification = Schema.Struct({
     "Specifies the ENA Express settings for the network interface that's attached to the instance.",
   identifier: "EnaSrdSpecification",
 });
-
-interface NetworkInterface {
-  readonly Description?: string;
-  readonly PrivateIpAddress?: string;
-  readonly PrivateIpAddresses?: ResourceInputItems_8;
-  readonly SecondaryPrivateIpAddressCount?: number;
-  readonly DeviceIndex: string;
-  readonly GroupSet?: globalThis.ReadonlyArray<
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "ec2";
-        readonly resource: "securitygroup";
-      }>
-    | string
-  >;
-  readonly Ipv6Addresses?: ResourceInputItems_9;
-  readonly SubnetId?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "ec2";
-        readonly resource: "subnet";
-      }>
-    | string;
-  readonly AssociatePublicIpAddress?: boolean;
-  readonly NetworkInterfaceId?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "ec2";
-        readonly resource: "networkinterface";
-      }>
-    | string;
-  readonly AssociateCarrierIpAddress?: boolean;
-  readonly EnaSrdSpecification?: EnaSrdSpecification;
-  readonly Ipv6AddressCount?: number;
-  readonly DeleteOnTermination?: boolean;
-}
 
 const NetworkInterface = Schema.Struct({
   Description: Schema.optionalKey(
@@ -648,7 +443,7 @@ const NetworkInterface = Schema.Struct({
   SecondaryPrivateIpAddressCount: Schema.optionalKey(
     Schema.Number.annotate({
       description: "The number of secondary private IPv4 addresses.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   DeviceIndex: Schema.String.annotate({
     description:
@@ -746,7 +541,7 @@ const NetworkInterface = Schema.Struct({
     Schema.Number.annotate({
       description:
         "A number of IPv6 addresses to assign to the network interface.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   DeleteOnTermination: Schema.optionalKey(
     Schema.Boolean.annotate({
@@ -756,21 +551,12 @@ const NetworkInterface = Schema.Struct({
   ),
 }).annotate({ identifier: "NetworkInterface" });
 
-interface ResourceInputProperties_3 {
-  readonly CPUCredits?: string;
-}
-
 const ResourceInputProperties_3 = Schema.Struct({
   CPUCredits: Schema.optionalKey(Schema.String),
 }).annotate({
   description:
     "The credit option for CPU usage of the burstable performance instance. Valid values are standard and unlimited.",
 });
-
-interface State {
-  readonly Code?: string;
-  readonly Name?: string;
-}
 
 const State = Schema.Struct({
   Code: Schema.optionalKey(
@@ -788,11 +574,6 @@ const State = Schema.Struct({
   identifier: "State",
 });
 
-interface Volume_1 {
-  readonly VolumeId: string;
-  readonly Device: string;
-}
-
 const Volume_1 = Schema.Struct({
   VolumeId: Schema.String.annotate({
     description:
@@ -803,29 +584,12 @@ const Volume_1 = Schema.Struct({
   }),
 }).annotate({ identifier: "Volume_1" });
 
-interface SsmAssociation_1 {
-  readonly AssociationParameters?: ResourceInputItems_2;
-  readonly DocumentName: string;
-}
-
 const SsmAssociation_1 = Schema.Struct({
   AssociationParameters: Schema.optionalKey(ResourceInputItems_2),
   DocumentName: Schema.String.annotate({
     description: "The name of an SSM document to associate with the instance.",
   }),
 }).annotate({ identifier: "SsmAssociation_1" });
-
-type LaunchTemplateSpecification_1 =
-  | {
-      readonly LaunchTemplateName: string;
-      readonly Version: string;
-      readonly LaunchTemplateId?: string;
-    }
-  | {
-      readonly LaunchTemplateId: string;
-      readonly Version: string;
-      readonly LaunchTemplateName?: string;
-    };
 
 const LaunchTemplateSpecification_1 = Schema.Union(
   [
@@ -863,23 +627,6 @@ const LaunchTemplateSpecification_1 = Schema.Union(
   { mode: "oneOf" },
 ).annotate({ identifier: "LaunchTemplateSpecification_1" });
 
-interface NetworkInterface_1 {
-  readonly Description?: string;
-  readonly PrivateIpAddress?: string;
-  readonly PrivateIpAddresses?: ResourceInputItems_8;
-  readonly SecondaryPrivateIpAddressCount?: number;
-  readonly DeviceIndex: string;
-  readonly GroupSet?: globalThis.ReadonlyArray<string>;
-  readonly Ipv6Addresses?: ResourceInputItems_9;
-  readonly SubnetId?: string;
-  readonly AssociatePublicIpAddress?: boolean;
-  readonly NetworkInterfaceId?: string;
-  readonly AssociateCarrierIpAddress?: boolean;
-  readonly EnaSrdSpecification?: EnaSrdSpecification;
-  readonly Ipv6AddressCount?: number;
-  readonly DeleteOnTermination?: boolean;
-}
-
 const NetworkInterface_1 = Schema.Struct({
   Description: Schema.optionalKey(
     Schema.String.annotate({
@@ -895,7 +642,7 @@ const NetworkInterface_1 = Schema.Struct({
   SecondaryPrivateIpAddressCount: Schema.optionalKey(
     Schema.Number.annotate({
       description: "The number of secondary private IPv4 addresses.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   DeviceIndex: Schema.String.annotate({
     description:
@@ -929,7 +676,7 @@ const NetworkInterface_1 = Schema.Struct({
     Schema.Number.annotate({
       description:
         "A number of IPv6 addresses to assign to the network interface.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   DeleteOnTermination: Schema.optionalKey(
     Schema.Boolean.annotate({
@@ -939,80 +686,7 @@ const NetworkInterface_1 = Schema.Struct({
   ),
 }).annotate({ identifier: "NetworkInterface_1" });
 
-export interface AWSInstanceProps {
-  readonly Volumes?: globalThis.ReadonlyArray<Volume>;
-  readonly EnclaveOptions?: ResourceInputProperties;
-  readonly ImageId?: string;
-  readonly Tags?: ResourceInputItems;
-  readonly AdditionalInfo?: string;
-  readonly HibernationOptions?: ResourceInputProperties_1;
-  readonly LicenseSpecifications?: ResourceInputItems_1;
-  readonly MetadataOptions?: MetadataOptions;
-  readonly CpuOptions?: ResourceInputProperties_2;
-  readonly AvailabilityZone?: string;
-  readonly PrivateDnsNameOptions?: PrivateDnsNameOptions;
-  readonly HostId?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "ec2";
-        readonly resource: "host";
-      }>
-    | string;
-  readonly SecurityGroupIds?: globalThis.ReadonlyArray<
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "ec2";
-        readonly resource: "securitygroup";
-      }>
-    | string
-  >;
-  readonly PlacementGroupName?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "ec2";
-        readonly resource: "placementgroup";
-      }>
-    | string;
-  readonly SsmAssociations?: globalThis.ReadonlyArray<SsmAssociation>;
-  readonly Affinity?: ResourceInputAlternatives;
-  readonly Tenancy?: string;
-  readonly SecurityGroups?: ResourceInputItems_3;
-  readonly PrivateIpAddress?: string;
-  readonly UserData?: string;
-  readonly BlockDeviceMappings?: ResourceInputItems_4;
-  readonly IamInstanceProfile?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "iam";
-        readonly resource: "instanceprofile";
-      }>
-    | string;
-  readonly Ipv6Addresses?: ResourceInputItems_5;
-  readonly KernelId?: string;
-  readonly SubnetId?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "ec2";
-        readonly resource: "subnet";
-      }>
-    | string;
-  readonly EbsOptimized?: boolean;
-  readonly PropagateTagsToVolumeOnCreation?: boolean;
-  readonly ElasticGpuSpecifications?: ResourceInputItems_6;
-  readonly ElasticInferenceAccelerators?: ResourceInputItems_7;
-  readonly Ipv6AddressCount?: number;
-  readonly LaunchTemplate?: LaunchTemplateSpecification;
-  readonly NetworkInterfaces?: globalThis.ReadonlyArray<NetworkInterface>;
-  readonly InstanceType?: string;
-  readonly Monitoring?: boolean;
-  readonly InstanceInitiatedShutdownBehavior?: string;
-  readonly HostResourceGroupArn?: string;
-  readonly DisableApiTermination?: boolean;
-  readonly KeyName?: string;
-  readonly RamdiskId?: string;
-  readonly SourceDestCheck?: boolean;
-  readonly CreditSpecification?: ResourceInputProperties_3;
-}
+export type AWSInstanceProps = typeof AWSInstancePropsSchema.Type;
 
 export const AWSInstanceResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
@@ -1251,7 +925,7 @@ export const AWSInstancePropsSchema = annotateResourceSchema(
       Schema.Number.annotate({
         description:
           "[EC2-VPC] The number of IPv6 addresses to associate with the primary network interface. Amazon EC2 chooses the IPv6 addresses from the range of your subnet.",
-      }).check(Schema.isInt().annotate({ expected: "an integer" })),
+      }).check(Schema.isInt()),
     ),
     LaunchTemplate: Schema.optionalKey(LaunchTemplateSpecification),
     NetworkInterfaces: Schema.optionalKey(
@@ -1305,15 +979,7 @@ export const AWSInstancePropsSchema = annotateResourceSchema(
   AWSInstanceResourceSchema,
 );
 
-export interface AWSInstanceOutputs {
-  readonly InstanceId?: string;
-  readonly PrivateIp?: string;
-  readonly PublicDnsName?: string;
-  readonly PublicIp?: string;
-  readonly PrivateDnsName?: string;
-  readonly VpcId?: string;
-  readonly State?: State;
-}
+export type AWSInstanceOutputs = typeof AWSInstanceOutputsSchema.Type;
 
 export const AWSInstanceOutputsSchema = Schema.Struct({
   InstanceId: Schema.optionalKey(
@@ -1351,49 +1017,7 @@ export const AWSInstanceOutputsSchema = Schema.Struct({
   State: Schema.optionalKey(State),
 });
 
-export interface AWSInstanceRequest {
-  readonly Volumes?: globalThis.ReadonlyArray<Volume_1>;
-  readonly EnclaveOptions?: ResourceInputProperties;
-  readonly ImageId?: string;
-  readonly Tags?: ResourceInputItems;
-  readonly AdditionalInfo?: string;
-  readonly HibernationOptions?: ResourceInputProperties_1;
-  readonly LicenseSpecifications?: ResourceInputItems_1;
-  readonly MetadataOptions?: MetadataOptions;
-  readonly CpuOptions?: ResourceInputProperties_2;
-  readonly AvailabilityZone?: string;
-  readonly PrivateDnsNameOptions?: PrivateDnsNameOptions;
-  readonly HostId?: string;
-  readonly SecurityGroupIds?: globalThis.ReadonlyArray<string>;
-  readonly PlacementGroupName?: string;
-  readonly SsmAssociations?: globalThis.ReadonlyArray<SsmAssociation_1>;
-  readonly Affinity?: ResourceInputAlternatives;
-  readonly Tenancy?: string;
-  readonly SecurityGroups?: ResourceInputItems_3;
-  readonly PrivateIpAddress?: string;
-  readonly UserData?: string;
-  readonly BlockDeviceMappings?: ResourceInputItems_4;
-  readonly IamInstanceProfile?: string;
-  readonly Ipv6Addresses?: ResourceInputItems_5;
-  readonly KernelId?: string;
-  readonly SubnetId?: string;
-  readonly EbsOptimized?: boolean;
-  readonly PropagateTagsToVolumeOnCreation?: boolean;
-  readonly ElasticGpuSpecifications?: ResourceInputItems_6;
-  readonly ElasticInferenceAccelerators?: ResourceInputItems_7;
-  readonly Ipv6AddressCount?: number;
-  readonly LaunchTemplate?: LaunchTemplateSpecification_1;
-  readonly NetworkInterfaces?: globalThis.ReadonlyArray<NetworkInterface_1>;
-  readonly InstanceType?: string;
-  readonly Monitoring?: boolean;
-  readonly InstanceInitiatedShutdownBehavior?: string;
-  readonly HostResourceGroupArn?: string;
-  readonly DisableApiTermination?: boolean;
-  readonly KeyName?: string;
-  readonly RamdiskId?: string;
-  readonly SourceDestCheck?: boolean;
-  readonly CreditSpecification?: ResourceInputProperties_3;
-}
+export type AWSInstanceRequest = typeof AWSInstanceRequestSchema.Type;
 
 export const AWSInstanceRequestSchema = Schema.Struct({
   Volumes: Schema.optionalKey(
@@ -1499,7 +1123,7 @@ export const AWSInstanceRequestSchema = Schema.Struct({
     Schema.Number.annotate({
       description:
         "[EC2-VPC] The number of IPv6 addresses to associate with the primary network interface. Amazon EC2 chooses the IPv6 addresses from the range of your subnet.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   LaunchTemplate: Schema.optionalKey(LaunchTemplateSpecification_1),
   NetworkInterfaces: Schema.optionalKey(
@@ -1552,9 +1176,9 @@ export const AWSInstanceRequestSchema = Schema.Struct({
 });
 
 /**
- * The AWSInstanceRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
+ * The AWSInstanceRelationshipIssues constant lists ambiguous output choices.
+ * Pass the raw AWS value for each listed field, or select a source
+ * output in relationshipOverrides to enable resource references.
  */
 export const AWSInstanceRelationshipIssues = [
   {
@@ -1573,8 +1197,8 @@ export const AWSInstanceResourceTypeSchema = Schema.Struct({
 });
 
 /**
- * The AWSInstanceResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSInstanceResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSInstanceResource<
   Props = AWSInstanceProps,
@@ -1597,10 +1221,9 @@ export class AWSInstanceResource<
       },
     });
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The InstanceId getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get InstanceId(): Required<AWSInstanceOutputs>["InstanceId"] {
     const value: Required<AWSInstanceOutputs>["InstanceId"] =
@@ -1612,10 +1235,9 @@ export class AWSInstanceResource<
       );
     return value;
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The PrivateIp getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get PrivateIp(): Required<AWSInstanceOutputs>["PrivateIp"] {
     const value: Required<AWSInstanceOutputs>["PrivateIp"] =
@@ -1627,10 +1249,9 @@ export class AWSInstanceResource<
       );
     return value;
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The PublicDnsName getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get PublicDnsName(): Required<AWSInstanceOutputs>["PublicDnsName"] {
     const value: Required<AWSInstanceOutputs>["PublicDnsName"] =
@@ -1642,10 +1263,9 @@ export class AWSInstanceResource<
       );
     return value;
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The PublicIp getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get PublicIp(): Required<AWSInstanceOutputs>["PublicIp"] {
     const value: Required<AWSInstanceOutputs>["PublicIp"] =
@@ -1657,10 +1277,9 @@ export class AWSInstanceResource<
       );
     return value;
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The PrivateDnsName getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get PrivateDnsName(): Required<AWSInstanceOutputs>["PrivateDnsName"] {
     const value: Required<AWSInstanceOutputs>["PrivateDnsName"] =
@@ -1672,10 +1291,9 @@ export class AWSInstanceResource<
       );
     return value;
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The VpcId getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get VpcId(): Required<AWSInstanceOutputs>["VpcId"] {
     const value: Required<AWSInstanceOutputs>["VpcId"] =
@@ -1687,10 +1305,9 @@ export class AWSInstanceResource<
       );
     return value;
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The State getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get State(): Required<AWSInstanceOutputs>["State"] {
     const value: Required<AWSInstanceOutputs>["State"] =
@@ -1702,12 +1319,27 @@ export class AWSInstanceResource<
       );
     return value;
   }
+  /**
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   */
+  output<Name extends keyof typeof AWSInstanceOutputsSchema.fields>(
+    name: Name,
+  ) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSInstanceOutputsSchema.fields[name]),
+    );
+  }
 }
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSInstanceDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSInstanceDeclaration<Props>(
   key: ResourceKey,
@@ -1719,38 +1351,27 @@ export function createAWSInstanceDeclaration<Props>(
     props,
     binding,
   );
-
   return resource;
 }
 
-/**
- * The AWSInstance resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
 export const AWSInstance = Effect.fn("AWSInstance")(function* (input: {
   logicalId: string;
   props: AWSInstanceProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-
   const key: ResourceKey = { logicalId: input.logicalId };
-
   const declaration = yield* graph.resource(key);
-
   const props = yield* Schema.decodeEffect(AWSInstancePropsSchema)(input.props);
-
   yield* declaration.registerEntity(AWSInstanceResourceTypeSchema, {
     propsSchema: AWSInstancePropsSchema,
     requestSchema: AWSInstanceRequestSchema,
     outputsSchema: AWSInstanceOutputsSchema,
     props,
   });
-
   const resource: AWSInstanceResource = createAWSInstanceDeclaration(
     key,
     props,
     declaration.outputs,
   );
-
   return resource;
 });

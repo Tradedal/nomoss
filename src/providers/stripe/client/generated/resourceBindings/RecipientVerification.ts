@@ -116,8 +116,8 @@ export const StripeRecipientVerificationResourceTypeSchema = Schema.Struct({
 });
 
 /**
- * The StripeRecipientVerificationResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The StripeRecipientVerificationResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class StripeRecipientVerificationResource<
   Props = StripeRecipientVerificationPropsEntity,
@@ -142,8 +142,8 @@ export class StripeRecipientVerificationResource<
   }
 
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The RecipientVerificationId getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get RecipientVerificationId(): Required<StripeRecipientVerificationOutputs>["RecipientVerificationId"] {
     const value: Required<StripeRecipientVerificationOutputs>["RecipientVerificationId"] =
@@ -158,9 +158,8 @@ export class StripeRecipientVerificationResource<
 }
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createStripeRecipientVerificationDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createStripeRecipientVerificationDeclaration<Props>(
   key: ResourceKey,

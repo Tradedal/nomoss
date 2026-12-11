@@ -54,14 +54,6 @@ export class AwsResourceTypeScript extends Context.Service<AwsResourceTypeScript
           {
             moduleSpecifier: "effect",
             namedImports: ["Effect", "Schema"],
-            leadingTrivia: (writer) =>
-              writer
-                .writeLine(
-                  "// Generated from the CloudFormation Registry resource schema. Do not edit.",
-                )
-                .writeLine(
-                  "// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.",
-                ),
           },
           {
             moduleSpecifier: "nomoss/core",
@@ -162,7 +154,19 @@ export class AwsResourceTypeScript extends Context.Service<AwsResourceTypeScript
           },
           {
             patterns: "apply",
-            onEnter: Struct.omit(["default"]),
+            onEnter: (schema) => {
+              // Zero is already the minimum length of a string. The import
+              // hook can omit it without changing which values decode.
+              // See effect/SchemaRepresentation (FromJsonSchemaOptions.onEnter).
+              const withoutDefault = Struct.omit(schema, ["default"]);
+
+              return Match.value(withoutDefault).pipe(
+                Match.when({ minLength: 0 }, () =>
+                  Struct.omit(withoutDefault, ["minLength"]),
+                ),
+                Match.orElse(() => withoutDefault),
+              );
+            },
           },
         );
 
@@ -227,8 +231,8 @@ export class AwsResourceTypeScript extends Context.Service<AwsResourceTypeScript
       /**
        * The emitSchema helper preserves Registry constraints through the
        * validation expression compiled by Effect without another interpretation
-       * of those constraints. Shared types retain the names Effect uses in
-       * references, including Registry definitions such as `KeySchema`.
+       * of those constraints. The type alias follows the schema's decoded
+       * type so resource references and optional inputs stay in sync.
        *
        * @see Effect Codegen (Module.addSchemas)
        */
@@ -244,61 +248,24 @@ export class AwsResourceTypeScript extends Context.Service<AwsResourceTypeScript
           Match.when(true, () => Str.substring(0, name.length - 6)(name)),
           Match.orElse(() => name),
         );
-        const declaration = module.addTypeAlias({
-          isExported,
-          name: typeName,
-          type: code.Type,
-        });
-        const type = declaration.getTypeNodeOrThrow().compilerNode;
-        const modifiers = Match.value(isExported).pipe(
-          Match.when(true, () => [
-            factory.createModifier(ts.SyntaxKind.ExportKeyword),
-          ]),
-          Match.orElse(() => undefined),
-        );
-        const contract: ts.Statement = Option.match(
-          Option.liftPredicate(type, ts.isTypeLiteralNode),
-          {
-            onNone: () =>
-              factory.createTypeAliasDeclaration(
-                modifiers,
-                typeName,
-                undefined,
-                type,
-              ),
-            onSome: (literal) =>
-              Match.value(literal.members.length).pipe(
-                Match.when(0, () =>
-                  factory.createTypeAliasDeclaration(
-                    modifiers,
-                    typeName,
-                    undefined,
-                    factory.createTypeQueryNode(
-                      factory.createQualifiedName(
-                        factory.createIdentifier(name),
-                        "Type",
-                      ),
-                    ),
+        Match.value(isExported).pipe(
+          Match.when(true, () =>
+            module.addTypeAlias({
+              isExported: true,
+              name: typeName,
+              type: printer.printNode(
+                ts.EmitHint.Unspecified,
+                factory.createTypeQueryNode(
+                  factory.createQualifiedName(
+                    factory.createIdentifier(name),
+                    "Type",
                   ),
                 ),
-                Match.orElse(() =>
-                  factory.createInterfaceDeclaration(
-                    modifiers,
-                    typeName,
-                    undefined,
-                    undefined,
-                    literal.members,
-                  ),
-                ),
+                module.compilerNode,
               ),
-          },
-        );
-        declaration.replaceWithText(
-          printer.printNode(
-            ts.EmitHint.Unspecified,
-            contract,
-            module.compilerNode,
+            }),
           ),
+          Match.orElse(() => undefined),
         );
         const statement = module.addVariableStatement({
           declarationKind: VariableDeclarationKind.Const,

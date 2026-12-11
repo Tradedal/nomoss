@@ -1,20 +1,16 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
-
-interface AppSyncRuntime {
-  readonly Name: string;
-  readonly RuntimeVersion: string;
-}
 
 const AppSyncRuntime = Schema.Struct({
   Name: Schema.String.annotate({
@@ -31,10 +27,6 @@ const AppSyncRuntime = Schema.Struct({
   identifier: "AppSyncRuntime",
 });
 
-interface LambdaConflictHandlerConfig {
-  readonly LambdaConflictHandlerArn?: string;
-}
-
 const LambdaConflictHandlerConfig = Schema.Struct({
   LambdaConflictHandlerArn: Schema.optionalKey(
     Schema.String.annotate({
@@ -47,12 +39,6 @@ const LambdaConflictHandlerConfig = Schema.Struct({
     "The LambdaConflictHandlerConfig when configuring LAMBDA as the Conflict Handler.",
   identifier: "LambdaConflictHandlerConfig",
 });
-
-interface SyncConfig {
-  readonly ConflictDetection: string;
-  readonly ConflictHandler?: string;
-  readonly LambdaConflictHandlerConfig?: LambdaConflictHandlerConfig;
-}
 
 const SyncConfig = Schema.Struct({
   ConflictDetection: Schema.String.annotate({
@@ -71,34 +57,8 @@ const SyncConfig = Schema.Struct({
   identifier: "SyncConfig",
 });
 
-export interface AWSFunctionConfigurationProps {
-  readonly ApiId:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "appsync";
-        readonly resource: "graphqlapi";
-      }>
-    | string;
-  readonly Code?: string;
-  readonly CodeS3Location?: string;
-  readonly DataSourceName:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "appsync";
-        readonly resource: "datasource";
-      }>
-    | string;
-  readonly Description?: string;
-  readonly FunctionVersion?: string;
-  readonly MaxBatchSize?: number;
-  readonly Name: string;
-  readonly RequestMappingTemplate?: string;
-  readonly RequestMappingTemplateS3Location?: string;
-  readonly ResponseMappingTemplate?: string;
-  readonly ResponseMappingTemplateS3Location?: string;
-  readonly Runtime?: AppSyncRuntime;
-  readonly SyncConfig?: SyncConfig;
-}
+export type AWSFunctionConfigurationProps =
+  typeof AWSFunctionConfigurationPropsSchema.Type;
 
 export const AWSFunctionConfigurationResourceSchema =
   ResourceSchemaAnnotationSchema.make({
@@ -187,7 +147,7 @@ export const AWSFunctionConfigurationPropsSchema = annotateResourceSchema(
       Schema.Number.annotate({
         description:
           "The maximum number of resolver request inputs that will be sent to a single AWS Lambda function in a BatchInvoke operation.",
-      }).check(Schema.isInt().annotate({ expected: "an integer" })),
+      }).check(Schema.isInt()),
     ),
     Name: Schema.String.annotate({ description: "The name of the function." }),
     RequestMappingTemplate: Schema.optionalKey(
@@ -219,10 +179,8 @@ export const AWSFunctionConfigurationPropsSchema = annotateResourceSchema(
   AWSFunctionConfigurationResourceSchema,
 );
 
-export interface AWSFunctionConfigurationOutputs {
-  readonly FunctionArn?: string;
-  readonly FunctionId?: string;
-}
+export type AWSFunctionConfigurationOutputs =
+  typeof AWSFunctionConfigurationOutputsSchema.Type;
 
 export const AWSFunctionConfigurationOutputsSchema = Schema.Struct({
   FunctionArn: Schema.optionalKey(
@@ -238,22 +196,8 @@ export const AWSFunctionConfigurationOutputsSchema = Schema.Struct({
   ),
 });
 
-export interface AWSFunctionConfigurationRequest {
-  readonly ApiId: string;
-  readonly Code?: string;
-  readonly CodeS3Location?: string;
-  readonly DataSourceName: string;
-  readonly Description?: string;
-  readonly FunctionVersion?: string;
-  readonly MaxBatchSize?: number;
-  readonly Name: string;
-  readonly RequestMappingTemplate?: string;
-  readonly RequestMappingTemplateS3Location?: string;
-  readonly ResponseMappingTemplate?: string;
-  readonly ResponseMappingTemplateS3Location?: string;
-  readonly Runtime?: AppSyncRuntime;
-  readonly SyncConfig?: SyncConfig;
-}
+export type AWSFunctionConfigurationRequest =
+  typeof AWSFunctionConfigurationRequestSchema.Type;
 
 export const AWSFunctionConfigurationRequestSchema = Schema.Struct({
   ApiId: Schema.String.annotate({
@@ -287,7 +231,7 @@ export const AWSFunctionConfigurationRequestSchema = Schema.Struct({
     Schema.Number.annotate({
       description:
         "The maximum number of resolver request inputs that will be sent to a single AWS Lambda function in a BatchInvoke operation.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   Name: Schema.String.annotate({ description: "The name of the function." }),
   RequestMappingTemplate: Schema.optionalKey(
@@ -317,13 +261,6 @@ export const AWSFunctionConfigurationRequestSchema = Schema.Struct({
   SyncConfig: Schema.optionalKey(SyncConfig),
 });
 
-/**
- * The AWSFunctionConfigurationRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSFunctionConfigurationRelationshipIssues = [];
-
 export const AWSFunctionConfigurationResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("appsync"),
@@ -331,8 +268,8 @@ export const AWSFunctionConfigurationResourceTypeSchema = Schema.Struct({
 });
 
 /**
- * The AWSFunctionConfigurationResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSFunctionConfigurationResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSFunctionConfigurationResource<
   Props = AWSFunctionConfigurationProps,
@@ -355,10 +292,9 @@ export class AWSFunctionConfigurationResource<
       },
     });
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The FunctionArn getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get FunctionArn(): Required<AWSFunctionConfigurationOutputs>["FunctionArn"] {
     const value: Required<AWSFunctionConfigurationOutputs>["FunctionArn"] =
@@ -372,10 +308,9 @@ export class AWSFunctionConfigurationResource<
       );
     return value;
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The FunctionId getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get FunctionId(): Required<AWSFunctionConfigurationOutputs>["FunctionId"] {
     const value: Required<AWSFunctionConfigurationOutputs>["FunctionId"] =
@@ -389,12 +324,27 @@ export class AWSFunctionConfigurationResource<
       );
     return value;
   }
+  /**
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   */
+  output<
+    Name extends keyof typeof AWSFunctionConfigurationOutputsSchema.fields,
+  >(name: Name) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSFunctionConfigurationOutputsSchema.fields[name]),
+    );
+  }
 }
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSFunctionConfigurationDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSFunctionConfigurationDeclaration<Props>(
   key: ResourceKey,
@@ -403,29 +353,20 @@ export function createAWSFunctionConfigurationDeclaration<Props>(
 ): AWSFunctionConfigurationResource<Props> {
   const resource: AWSFunctionConfigurationResource<Props> =
     new AWSFunctionConfigurationResource<Props>(key, props, binding);
-
   return resource;
 }
 
-/**
- * The AWSFunctionConfiguration resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
 export const AWSFunctionConfiguration = Effect.fn("AWSFunctionConfiguration")(
   function* (input: {
     logicalId: string;
     props: AWSFunctionConfigurationProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
-
     const key: ResourceKey = { logicalId: input.logicalId };
-
     const declaration = yield* graph.resource(key);
-
     const props = yield* Schema.decodeEffect(
       AWSFunctionConfigurationPropsSchema,
     )(input.props);
-
     yield* declaration.registerEntity(
       AWSFunctionConfigurationResourceTypeSchema,
       {
@@ -435,14 +376,12 @@ export const AWSFunctionConfiguration = Effect.fn("AWSFunctionConfiguration")(
         props,
       },
     );
-
     const resource: AWSFunctionConfigurationResource =
       createAWSFunctionConfigurationDeclaration(
         key,
         props,
         declaration.outputs,
       );
-
     return resource;
   },
 );

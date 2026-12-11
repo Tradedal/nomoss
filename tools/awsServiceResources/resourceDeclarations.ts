@@ -1,16 +1,20 @@
 import {
   Array as Arr,
   Context,
+  Data,
   Effect,
   JsonPointer,
   Layer,
   Match,
+  MutableHashMap,
   Option,
   Record,
   Schema,
   String as Str,
+  Struct,
 } from "effect";
 import {
+  Node,
   type SourceFile,
   ts,
   VariableDeclarationKind,
@@ -51,11 +55,315 @@ import type { AwsServiceResourcePreparation } from "./model.js";
 
 const factory = ts.factory;
 
+class ResourcePattern extends Data.Class<{
+  readonly source: string;
+  readonly flags: string;
+}> {}
+
+const isMember = (node: ts.Expression, owner: string, member: string) =>
+  ts.isPropertyAccessExpression(node) &&
+  ts.isIdentifier(node.expression) &&
+  node.expression.text === owner &&
+  node.name.text === member;
+
+const readPattern = (check: ts.CallExpression) =>
+  Option.liftPredicate(
+    check.arguments,
+    (args) =>
+      args.length === 1 && isMember(check.expression, "Schema", "isPattern"),
+  ).pipe(
+    Option.flatMap(Arr.head),
+    Option.filter(ts.isNewExpression),
+    Option.filter(({ expression }) =>
+      isMember(expression, "globalThis", "RegExp"),
+    ),
+    Option.flatMap(({ arguments: args }) => Option.fromUndefinedOr(args)),
+    Option.filter((args) => args.length === 1 || args.length === 2),
+    Option.flatMap(([source, flags]) =>
+      Option.all({
+        source: Option.liftPredicate(source, ts.isStringLiteralLike).pipe(
+          Option.map(({ text }) => text),
+        ),
+        flags: Option.fromUndefinedOr(flags).pipe(
+          Option.match({
+            onNone: () => Option.some(""),
+            onSome: (value) =>
+              Option.liftPredicate(value, ts.isStringLiteralLike).pipe(
+                Option.map(({ text }) => text),
+              ),
+          }),
+        ),
+      }),
+    ),
+    Option.map((pattern) => new ResourcePattern(pattern)),
+  );
+
+const methodReceiver = (call: ts.CallExpression, name: string) =>
+  Option.liftPredicate(call.expression, ts.isPropertyAccessExpression).pipe(
+    Option.filter((member) => member.name.text === name),
+    Option.map((member) => member.expression),
+  );
+
+type CheckDiagnostic = Pick<
+  ReturnType<typeof Schema.isMinLength>,
+  "annotations"
+>;
+
+const zeroArgumentChecks: Readonly<Record<string, () => CheckDiagnostic>> = {
+  isFinite: Schema.isFinite,
+  isInt: Schema.isInt,
+  isUnique: Schema.isUnique,
+};
+
+const numericArgumentChecks: Readonly<
+  Record<string, (input: number) => CheckDiagnostic>
+> = {
+  isGreaterThan: Schema.isGreaterThan,
+  isGreaterThanOrEqualTo: Schema.isGreaterThanOrEqualTo,
+  isLessThan: Schema.isLessThan,
+  isLessThanOrEqualTo: Schema.isLessThanOrEqualTo,
+  isMinLength: Schema.isMinLength,
+  isMaxLength: Schema.isMaxLength,
+  isMinCodePoints: Schema.isMinCodePoints,
+  isMaxCodePoints: Schema.isMaxCodePoints,
+  isMinProperties: Schema.isMinProperties,
+  isMaxProperties: Schema.isMaxProperties,
+  isMultipleOf: Schema.isMultipleOf,
+};
+
+const defaultCheckExpected = (check: ts.CallExpression) => {
+  const checkName = Option.liftPredicate(
+    check.expression,
+    ts.isPropertyAccessExpression,
+  ).pipe(
+    Option.filter(
+      ({ expression }) =>
+        ts.isIdentifier(expression) && expression.text === "Schema",
+    ),
+    Option.map(({ name }) => name.text),
+  );
+
+  const filter = checkName.pipe(
+    Option.flatMap((name) =>
+      Match.value(check.arguments.length).pipe(
+        Match.when(0, () =>
+          Option.map(Record.get(zeroArgumentChecks, name), (make) => make()),
+        ),
+        Match.when(1, () => {
+          const [argument] = check.arguments;
+          const numericArgument = Option.liftPredicate(
+            argument,
+            (node) =>
+              ts.isNumericLiteral(node) ||
+              (ts.isPrefixUnaryExpression(node) &&
+                node.operator === ts.SyntaxKind.MinusToken &&
+                ts.isNumericLiteral(node.operand)),
+          );
+
+          return Option.zipWith(
+            Record.get(numericArgumentChecks, name),
+            numericArgument,
+            (make, node) => make(Number(node.getText())),
+          );
+        }),
+        Match.orElse(() => Option.none<CheckDiagnostic>()),
+      ),
+    ),
+    Option.orElse(() =>
+      Option.map(readPattern(check), ({ source, flags }) =>
+        Schema.isPattern(new globalThis.RegExp(source, flags)),
+      ),
+    ),
+  );
+
+  return Option.flatMap(filter, ({ annotations }) =>
+    Option.fromUndefinedOr(annotations?.expected),
+  );
+};
+
 /**
- * Applications using the AwsServiceResourceDeclarations service declare entities
- * with core resource identities and applied state. Registry constraints govern
- * resolved provider requests; declaration inputs additionally accept entities at
- * positions identified by imported relationships.
+ * The hasDefaultExpected predicate identifies annotations the emitter can
+ * omit without changing diagnostics or metadata. The annotation must contain
+ * only `expected`, and the Effect filter must supply the same message.
+ *
+ * @see ../../refs/effect/packages/effect/src/SchemaAST.ts (Filter.annotate)
+ */
+const hasDefaultExpected = (annotation: ts.CallExpression) => {
+  const defaultMessage = methodReceiver(annotation, "annotate").pipe(
+    Option.filter(ts.isCallExpression),
+    Option.flatMap(defaultCheckExpected),
+  );
+  const explicitMessage = Arr.head(annotation.arguments).pipe(
+    Option.filter(() => annotation.arguments.length === 1),
+    Option.filter(ts.isObjectLiteralExpression),
+    Option.filter(({ properties }) => properties.length === 1),
+    Option.flatMap(({ properties }) => Arr.head(properties)),
+    Option.filter(ts.isPropertyAssignment),
+    Option.filter(
+      ({ name }) =>
+        (ts.isStringLiteral(name) || ts.isIdentifier(name)) &&
+        name.text === "expected",
+    ),
+    Option.map(({ initializer }) => initializer),
+    Option.filter(ts.isStringLiteral),
+    Option.map(({ text }) => text),
+  );
+
+  return Option.getOrElse(
+    Option.zipWith(
+      defaultMessage,
+      explicitMessage,
+      (expected, actual) => expected === actual,
+    ),
+    () => false,
+  );
+};
+
+/**
+ * The printResourceModule helper lets fields share a regex validator while
+ * retaining their own diagnostic messages. Effect's annotated filters keep
+ * metadata separate from the base validator.
+ *
+ * @see ../../refs/effect/packages/effect/src/SchemaAST.ts (Filter.annotate)
+ */
+const printResourceModule = (module: SourceFile): string => {
+  const patterns = MutableHashMap.empty<
+    ResourcePattern,
+    { readonly name: ts.Identifier; readonly check: ts.CallExpression }
+  >();
+
+  module.organizeImports();
+  module.transform((traversal) => {
+    const node = traversal.visitChildren();
+
+    return Match.value(node).pipe(
+      Match.when(ts.isCallExpression, (check) => {
+        const defaultAnnotation = Option.liftPredicate(
+          traversal.currentNode,
+          ts.isCallExpression,
+        ).pipe(
+          Option.filter(hasDefaultExpected),
+          Option.flatMap(() => methodReceiver(check, "annotate")),
+        );
+
+        // The schema's validation order stays the same when consecutive
+        // checks share an argument list because Effect appends filters in order.
+        // See ../../refs/effect/packages/effect/src/Schema.ts (check).
+        return defaultAnnotation.pipe(
+          Option.orElse(() =>
+            methodReceiver(check, "check").pipe(
+              Option.filter(ts.isCallExpression),
+              Option.filter((previous) =>
+                Option.isSome(methodReceiver(previous, "check")),
+              ),
+              Option.map((previous) =>
+                traversal.factory.updateCallExpression(
+                  check,
+                  previous.expression,
+                  previous.typeArguments,
+                  Arr.appendAll(previous.arguments, check.arguments),
+                ),
+              ),
+            ),
+          ),
+          Option.orElse(() =>
+            readPattern(check).pipe(
+              Option.map((pattern) =>
+                MutableHashMap.get(patterns, pattern).pipe(
+                  Option.getOrElse(() => {
+                    const binding = {
+                      name: traversal.factory.createUniqueName(
+                        "resourcePattern",
+                      ),
+                      check,
+                    };
+                    MutableHashMap.set(patterns, pattern, binding);
+
+                    return binding;
+                  }),
+                  (binding) => binding.name,
+                ),
+              ),
+            ),
+          ),
+          Option.getOrElse(() => check),
+        );
+      }),
+      Match.when(ts.isStringLiteral, (node) =>
+        Match.value(Str.includes("${")(node.text)).pipe(
+          // AWS examples sometimes use literal interpolation syntax.
+          // TypeScript escapes it when it prints a template without substitutions.
+          // See node_modules/ts-morph/lib/ts-morph.d.ts (Node.transform).
+          Match.when(true, () =>
+            traversal.factory.createNoSubstitutionTemplateLiteral(node.text),
+          ),
+          Match.orElse(() => node),
+        ),
+      ),
+      Match.when(ts.isSourceFile, (source) => {
+        const [imports, declarations] = Arr.span(
+          source.statements,
+          ts.isImportDeclaration,
+        );
+        const shared = Arr.fromIterable(MutableHashMap.values(patterns)).map(
+          ({ name, check }) =>
+            traversal.factory.createVariableStatement(
+              undefined,
+              traversal.factory.createVariableDeclarationList(
+                [
+                  traversal.factory.createVariableDeclaration(
+                    name,
+                    undefined,
+                    undefined,
+                    check,
+                  ),
+                ],
+                ts.NodeFlags.Const,
+              ),
+            ),
+        );
+
+        return traversal.factory.updateSourceFile(source, [
+          ...imports,
+          ...shared,
+          ...declarations,
+        ]);
+      }),
+      Match.orElse(() => node),
+    );
+  });
+
+  // The file header must stay outside import trivia. Full statement text
+  // keeps the docs attached to each declaration when the module is printed.
+  // See node_modules/ts-morph/lib/ts-morph.d.ts (Node.getFullText).
+  const [imports, declarations] = Arr.span(
+    module.getStatements(),
+    Node.isImportDeclaration,
+  );
+  const statementText = (statement: Node) => statement.getFullText().trim();
+
+  const header = [
+    "// Generated from the CloudFormation Registry resource schema. Do not edit.",
+    ...Option.toArray(
+      Option.some(
+        "// biome-ignore-all lint/complexity/useRegexLiterals: Registry patterns can contain control characters that Biome rejects in regex literals.",
+      ).pipe(Option.filter(() => MutableHashMap.size(patterns) > 0)),
+    ),
+  ].join("\n");
+
+  return [
+    header,
+    Arr.map(imports, statementText).join("\n"),
+    ...Arr.map(declarations, statementText),
+    "",
+  ].join("\n\n");
+};
+
+/**
+ * The AwsServiceResourceDeclarations service lets a stack declare references
+ * where the relationship catalog names a source output. The generated request
+ * schema validates the resolved values against the Registry before AWS receives
+ * them.
  */
 export class AwsServiceResourceDeclarations extends Context.Service<AwsServiceResourceDeclarations>()(
   "nomoss/tools/awsServiceResources/resourceDeclarations/AwsServiceResourceDeclarations",
@@ -66,17 +374,14 @@ export class AwsServiceResourceDeclarations extends Context.Service<AwsServiceRe
       const compilation = yield* SchemaCompilation;
 
       /**
-       * The emitRegistration service method adds a declaration function that
-       * registers canonical schemas and returns an entity before provider I/O.
-       * Its output accessors read the shared stack's applied state.
+       * The emitRegistration helper adds a factory that validates stack inputs
+       * and registers the schemas that planning and execution need. The module
+       * must already define the resource identity and those schemas.
        */
       const emitRegistration = Effect.fn(
         "AwsServiceResourceDeclarations.emitRegistration",
       )((module: SourceFile, name: string) =>
         Effect.sync(() => {
-          // Declaration callers supply a logical identity and properties before
-          // provider execution. The generated signature uses the entity-aware
-          // property type so dependencies can be declared before outputs exist.
           const inputType = factory.createTypeLiteralNode([
             factory.createPropertySignature(
               undefined,
@@ -140,9 +445,6 @@ export class AwsServiceResourceDeclarations extends Context.Service<AwsServiceRe
             access(identifier("declaration"), "outputs"),
           ]);
 
-          // Generated declarations decode properties before registering the
-          // entity. Output getters bind to the owning declaration's state so
-          // application outputs observe the values saved by that stack.
           const statements = [
             constant("graph", yieldAll(identifier("ResourceGraphBuilder"))),
             constant(
@@ -166,11 +468,6 @@ export class AwsServiceResourceDeclarations extends Context.Service<AwsServiceRe
           const declaration: VariableStatement = module.addVariableStatement({
             isExported: true,
             declarationKind: VariableDeclarationKind.Const,
-            docs: [
-              {
-                description: `The ${name} resource factory registers a validated declaration in the\nstack graph. Its outputs become available after apply saves the resource.`,
-              },
-            ],
             declarations: [{ name, initializer: print(method) }],
           });
 
@@ -189,16 +486,10 @@ export class AwsServiceResourceDeclarations extends Context.Service<AwsServiceRe
       );
 
       /**
-       * The renderResource service method returns a native resource module
-       * whose writable properties and outputs come from the selected Registry
-       * definition. Create-only properties retain their replacement rule in
-       * saved metadata. An omitted replacement strategy uses the Registry's
-       * create-then-delete default. Imported metadata identifies entity inputs,
-       * including those inside arrays. Several output choices for the same
-       * source type are retained in the generated relationship issues and keep
-       * their ordinary provider input type until a mapping is reviewed.
-       * The output binding import must resolve from the module's publication
-       * directory. The caller validates and publishes the returned source.
+       * The renderResource service method returns source for publication with
+       * a catalog entry from the same Registry snapshot. A relationship with
+       * several candidate outputs accepts the raw AWS value until the manifest
+       * selects an output. The caller validates the source before publication.
        */
       const renderResource = Effect.fn(
         "AwsServiceResourceDeclarations.renderResource",
@@ -209,6 +500,7 @@ export class AwsServiceResourceDeclarations extends Context.Service<AwsServiceRe
         > & {
           readonly relationshipValuePrefixes: Readonly<Record<string, string>>;
           readonly stateSecretOutputKeys?: ReadonlyArray<string>;
+          readonly stableOutputsOnUpdate?: ResourceSchemaAnnotation["stableOutputsOnUpdate"];
         },
         outputBindingModule: string,
       ) {
@@ -308,15 +600,24 @@ export class AwsServiceResourceDeclarations extends Context.Service<AwsServiceRe
           primaryIdentifier: registry.primaryIdentifier,
         };
 
+        const outputMetadata = Option.match(
+          Option.fromUndefinedOr(prepared.stableOutputsOnUpdate),
+          {
+            onNone: () => metadata,
+            onSome: (stableOutputsOnUpdate) =>
+              Struct.assign(metadata, { stableOutputsOnUpdate }),
+          },
+        );
+
         const selectedMetadata = Arr.match(replacementProperties, {
-          onEmpty: () => metadata,
-          onNonEmpty: (properties) => ({
-            ...metadata,
-            replacement: {
-              order: replacementOrder,
-              properties,
-            },
-          }),
+          onEmpty: () => outputMetadata,
+          onNonEmpty: (properties) =>
+            Struct.assign(outputMetadata, {
+              replacement: {
+                order: replacementOrder,
+                properties,
+              },
+            }),
         });
 
         const annotation: ResourceSchemaAnnotation =
@@ -406,16 +707,16 @@ export class AwsServiceResourceDeclarations extends Context.Service<AwsServiceRe
           },
         );
 
-        // Declaration inputs accept resource entities and original values.
-        // Resolved requests retain the original Registry schema, so accepting
-        // an entity cannot weaken validation of the eventual provider value.
-        // Compile all three views together to keep shared definition names valid.
+        // The declaration can carry dependencies where the provider expects
+        // values, such as a table name in a Lambda environment entry. The
+        // original Registry schema validates those values after resolution.
+        // See refs/effect/packages/effect/src/Schema.ts (Record and Union).
         const imported = schemas.importSchemas(definition);
 
         const propsAst = applyResourceRelationships(
           imported[0].ast,
           relationships,
-          true,
+          { acceptValues: true, deferDictionaryValues: true },
         );
 
         const code = yield* compilation.compileSchemas(
@@ -550,10 +851,18 @@ export class AwsServiceResourceDeclarations extends Context.Service<AwsServiceRe
             module.addVariableStatement({
               isExported: true,
               declarationKind: VariableDeclarationKind.Const,
-              leadingTrivia: "\n",
               docs: [
                 {
-                  description: `The ${name}RelationshipValueCodecs object lets an operation accept bare\nIDs and AWS-prefixed IDs. Reads return the bare ID for comparison with the\ndeclared relationship.`,
+                  description: (writer) =>
+                    writer
+                      .newLine()
+                      .writeLine(
+                        `The ${name}RelationshipValueCodecs object normalizes IDs for planning.`,
+                      )
+                      .writeLine(
+                        "AWS requests use the required prefix, and decoded values use the bare ID",
+                      )
+                      .write("so they match the declared relationship."),
                 },
               ],
               declarations: [
@@ -566,19 +875,36 @@ export class AwsServiceResourceDeclarations extends Context.Service<AwsServiceRe
           },
         });
 
-        module.addVariableStatement({
-          isExported: true,
-          declarationKind: VariableDeclarationKind.Const,
-          leadingTrivia: "\n",
-          docs: [
-            `The ${name}RelationshipIssues array lists inputs that can use several outputs\nfrom one source type. Each input retains its provider value until a reviewed\nmapping chooses an output.`,
-          ],
-          declarations: [
-            {
-              name: `${name}RelationshipIssues`,
-              initializer: print(jsonExpression(relationshipIssues)),
-            },
-          ],
+        Arr.match(relationshipIssues, {
+          onEmpty: () => undefined,
+          onNonEmpty: (issues) => {
+            module.addVariableStatement({
+              isExported: true,
+              declarationKind: VariableDeclarationKind.Const,
+              docs: [
+                {
+                  description: (writer) =>
+                    writer
+                      .newLine()
+                      .writeLine(
+                        `The ${name}RelationshipIssues constant lists ambiguous output choices.`,
+                      )
+                      .writeLine(
+                        "Pass the raw AWS value for each listed field, or select a source",
+                      )
+                      .write(
+                        "output in relationshipOverrides to enable resource references.",
+                      ),
+                },
+              ],
+              declarations: [
+                {
+                  name: `${name}RelationshipIssues`,
+                  initializer: print(jsonExpression(issues)),
+                },
+              ],
+            });
+          },
         });
 
         // Core reads identity and replacement rules from the property schema's
@@ -622,7 +948,6 @@ export class AwsServiceResourceDeclarations extends Context.Service<AwsServiceRe
             module.compilerNode,
           ),
         );
-        propsStatement.prependWhitespace("\n");
 
         // The resource declaration's getters use Registry output mappings to
         // find values that become available after the stack saves the resource.
@@ -632,44 +957,15 @@ export class AwsServiceResourceDeclarations extends Context.Service<AwsServiceRe
           factory.createTypeReferenceNode(`${name}Props`),
           "aws",
           outputBindingModule,
+          { outputReferences: true },
         );
 
         yield* emitRegistration(module, name);
 
-        module
-          .getVariableDeclarationOrThrow(`${name}ResourceTypeSchema`)
-          .getVariableStatementOrThrow()
-          .prependWhitespace("\n");
-
-        module.organizeImports();
-
-        // The generated schema documentation can show literal interpolation
-        // syntax from AWS. TypeScript's template literal node preserves the
-        // text and escapes the interpolation opener when the AST is printed.
-        module.transform((traversal) => {
-          const node = traversal.visitChildren();
-
-          return Match.value(node).pipe(
-            Match.when(ts.isStringLiteral, (literal) =>
-              Match.value(Str.includes("${")(literal.text)).pipe(
-                Match.when(true, () =>
-                  traversal.factory.createNoSubstitutionTemplateLiteral(
-                    literal.text,
-                  ),
-                ),
-                Match.orElse(() => literal),
-              ),
-            ),
-            Match.orElse(() => node),
-          );
-        });
-
-        const source: string = module.getFullText();
-
-        return { source, annotation, name };
+        return { source: printResourceModule(module), annotation, name };
       });
 
-      return { renderResource, emitRegistration };
+      return { renderResource };
     }),
   },
 ) {}

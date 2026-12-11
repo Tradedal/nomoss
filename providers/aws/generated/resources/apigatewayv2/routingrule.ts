@@ -1,23 +1,102 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
+  ResourceInputJsonSchema,
   type ResourceKey,
+  ResourceOutput,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
-type MatchHeaderValue = {
-  readonly Header: string;
-  readonly ValueGlob: string;
-} & {
-  readonly [x: string]: Schema.Json;
-};
-
 const MatchHeaderValue = Schema.StructWithRest(
+  Schema.Struct({
+    Header: Schema.String.annotate({
+      description:
+        "The case insensitive header name to be matched. The header name must be less than 40 characters and the only allowed characters are ``a-z``, ``A-Z``, ``0-9``, and the following special characters: ``*?-!#$%&'.^_`|~.``.",
+    }),
+    ValueGlob: Schema.String.annotate({
+      description:
+        "The case sensitive header glob value to be matched against entire header value. The header glob value must be less than 128 characters and the only allowed characters are ``a-z``, ``A-Z``, ``0-9``, and the following special characters: ``*?-!#$%&'.^_`|~``. Wildcard matching is supported for header glob values but must be for ``*prefix-match``, ``suffix-match*``, or ``*infix*-match``.",
+    }),
+  }),
+  [Schema.Record(Schema.String, ResourceInputJsonSchema)],
+).annotate({
+  description: "Represents a ``MatchHeaderValue``.",
+  identifier: "MatchHeaderValue",
+});
+
+const MatchHeaders = Schema.StructWithRest(
+  Schema.Struct({
+    AnyOf: Schema.Array(MatchHeaderValue).annotate({
+      description:
+        "The header name and header value glob to be matched. The matchHeaders condition is matched if any of the header name and header value globs are matched.",
+    }),
+  }),
+  [Schema.Record(Schema.String, ResourceInputJsonSchema)],
+).annotate({
+  description: "Represents a ``MatchHeaders`` condition.",
+  identifier: "MatchHeaders",
+});
+
+const ResourceInputItems = Schema.Array(Schema.String).annotate({
+  description: "The string of the case sensitive base path to be matched.",
+});
+
+const MatchBasePaths = Schema.StructWithRest(
+  Schema.Struct({ AnyOf: ResourceInputItems }),
+  [Schema.Record(Schema.String, ResourceInputJsonSchema)],
+).annotate({
+  description: "Represents a ``MatchBasePaths`` condition.",
+  identifier: "MatchBasePaths",
+});
+
+const Condition = Schema.StructWithRest(
+  Schema.Struct({
+    MatchHeaders: Schema.optionalKey(MatchHeaders),
+    MatchBasePaths: Schema.optionalKey(MatchBasePaths),
+  }),
+  [Schema.Record(Schema.String, ResourceInputJsonSchema)],
+).annotate({
+  description:
+    "Represents a condition. Conditions can contain up to two ``matchHeaders`` conditions and one ``matchBasePaths`` conditions. API Gateway evaluates header conditions and base path conditions together. You can only use AND between header and base path conditions.",
+  identifier: "Condition",
+});
+
+const ActionInvokeApi = Schema.StructWithRest(
+  Schema.Struct({
+    ApiId: Schema.String.annotate({
+      description: "The API identifier of the target API.",
+    }),
+    Stage: Schema.String.annotate({
+      description: "The name of the target stage.",
+    }),
+    StripBasePath: Schema.optionalKey(
+      Schema.Boolean.annotate({
+        description:
+          "The strip base path setting. When true, API Gateway strips the incoming matched base path when forwarding the request to the target API.",
+      }),
+    ),
+  }),
+  [Schema.Record(Schema.String, ResourceInputJsonSchema)],
+).annotate({
+  description: "Represents an InvokeApi action.",
+  identifier: "ActionInvokeApi",
+});
+
+const Action = Schema.StructWithRest(
+  Schema.Struct({ InvokeApi: ActionInvokeApi }),
+  [Schema.Record(Schema.String, ResourceInputJsonSchema)],
+).annotate({
+  description:
+    "Represents a routing rule action. The only supported action is ``invokeApi``.",
+  identifier: "Action",
+});
+
+const MatchHeaderValue_1 = Schema.StructWithRest(
   Schema.Struct({
     Header: Schema.String.annotate({
       description:
@@ -36,18 +115,12 @@ const MatchHeaderValue = Schema.StructWithRest(
   ],
 ).annotate({
   description: "Represents a ``MatchHeaderValue``.",
-  identifier: "MatchHeaderValue",
+  identifier: "MatchHeaderValue_1",
 });
 
-type MatchHeaders = {
-  readonly AnyOf: globalThis.ReadonlyArray<MatchHeaderValue>;
-} & {
-  readonly [x: string]: Schema.Json;
-};
-
-const MatchHeaders = Schema.StructWithRest(
+const MatchHeaders_1 = Schema.StructWithRest(
   Schema.Struct({
-    AnyOf: Schema.Array(MatchHeaderValue).annotate({
+    AnyOf: Schema.Array(MatchHeaderValue_1).annotate({
       description:
         "The header name and header value glob to be matched. The matchHeaders condition is matched if any of the header name and header value globs are matched.",
     }),
@@ -60,21 +133,11 @@ const MatchHeaders = Schema.StructWithRest(
   ],
 ).annotate({
   description: "Represents a ``MatchHeaders`` condition.",
-  identifier: "MatchHeaders",
+  identifier: "MatchHeaders_1",
 });
 
-type MatchBasePaths = {
-  readonly AnyOf: globalThis.ReadonlyArray<string>;
-} & {
-  readonly [x: string]: Schema.Json;
-};
-
-const MatchBasePaths = Schema.StructWithRest(
-  Schema.Struct({
-    AnyOf: Schema.Array(Schema.String).annotate({
-      description: "The string of the case sensitive base path to be matched.",
-    }),
-  }),
+const MatchBasePaths_1 = Schema.StructWithRest(
+  Schema.Struct({ AnyOf: ResourceInputItems }),
   [
     Schema.Record(
       Schema.String,
@@ -83,20 +146,13 @@ const MatchBasePaths = Schema.StructWithRest(
   ],
 ).annotate({
   description: "Represents a ``MatchBasePaths`` condition.",
-  identifier: "MatchBasePaths",
+  identifier: "MatchBasePaths_1",
 });
 
-type Condition = {
-  readonly MatchHeaders?: MatchHeaders;
-  readonly MatchBasePaths?: MatchBasePaths;
-} & {
-  readonly [x: string]: Schema.Json;
-};
-
-const Condition = Schema.StructWithRest(
+const Condition_1 = Schema.StructWithRest(
   Schema.Struct({
-    MatchHeaders: Schema.optionalKey(MatchHeaders),
-    MatchBasePaths: Schema.optionalKey(MatchBasePaths),
+    MatchHeaders: Schema.optionalKey(MatchHeaders_1),
+    MatchBasePaths: Schema.optionalKey(MatchBasePaths_1),
   }),
   [
     Schema.Record(
@@ -107,18 +163,10 @@ const Condition = Schema.StructWithRest(
 ).annotate({
   description:
     "Represents a condition. Conditions can contain up to two ``matchHeaders`` conditions and one ``matchBasePaths`` conditions. API Gateway evaluates header conditions and base path conditions together. You can only use AND between header and base path conditions.",
-  identifier: "Condition",
+  identifier: "Condition_1",
 });
 
-type ActionInvokeApi = {
-  readonly ApiId: string;
-  readonly Stage: string;
-  readonly StripBasePath?: boolean;
-} & {
-  readonly [x: string]: Schema.Json;
-};
-
-const ActionInvokeApi = Schema.StructWithRest(
+const ActionInvokeApi_1 = Schema.StructWithRest(
   Schema.Struct({
     ApiId: Schema.String.annotate({
       description: "The API identifier of the target API.",
@@ -141,17 +189,11 @@ const ActionInvokeApi = Schema.StructWithRest(
   ],
 ).annotate({
   description: "Represents an InvokeApi action.",
-  identifier: "ActionInvokeApi",
+  identifier: "ActionInvokeApi_1",
 });
 
-type Action = {
-  readonly InvokeApi: ActionInvokeApi;
-} & {
-  readonly [x: string]: Schema.Json;
-};
-
-const Action = Schema.StructWithRest(
-  Schema.Struct({ InvokeApi: ActionInvokeApi }),
+const Action_1 = Schema.StructWithRest(
+  Schema.Struct({ InvokeApi: ActionInvokeApi_1 }),
   [
     Schema.Record(
       Schema.String,
@@ -161,34 +203,10 @@ const Action = Schema.StructWithRest(
 ).annotate({
   description:
     "Represents a routing rule action. The only supported action is ``invokeApi``.",
-  identifier: "Action",
+  identifier: "Action_1",
 });
 
-interface ResourceInputProperties {
-  readonly DomainNameArn: string;
-  readonly Priority: number;
-  readonly Conditions: globalThis.ReadonlyArray<Condition>;
-  readonly Actions: globalThis.ReadonlyArray<Action>;
-}
-
-const ResourceInputProperties = Schema.Struct({
-  DomainNameArn: Schema.String.annotate({
-    description: "The ARN of the domain name.",
-  }),
-  Priority: Schema.Number.annotate({
-    description:
-      "The order in which API Gateway evaluates a rule. Priority is evaluated from the lowest value to the highest value. Rules can't have the same priority. Priority values 1-1,000,000 are supported.",
-  }).check(Schema.isInt().annotate({ expected: "an integer" })),
-  Conditions: Schema.Array(Condition).annotate({
-    description: "The conditions of the routing rule.",
-  }),
-  Actions: Schema.Array(Action).annotate({
-    description:
-      "The resulting action based on matching a routing rules condition. Only InvokeApi is supported.",
-  }),
-});
-
-export type AWSRoutingRuleProps = ResourceInputProperties;
+export type AWSRoutingRuleProps = typeof AWSRoutingRulePropsSchema.Type;
 
 export const AWSRoutingRuleResourceSchema = ResourceSchemaAnnotationSchema.make(
   {
@@ -206,14 +224,26 @@ export const AWSRoutingRuleResourceSchema = ResourceSchemaAnnotationSchema.make(
 );
 
 export const AWSRoutingRulePropsSchema = annotateResourceSchema(
-  ResourceInputProperties,
+  Schema.Struct({
+    DomainNameArn: Schema.String.annotate({
+      description: "The ARN of the domain name.",
+    }),
+    Priority: Schema.Number.annotate({
+      description:
+        "The order in which API Gateway evaluates a rule. Priority is evaluated from the lowest value to the highest value. Rules can't have the same priority. Priority values 1-1,000,000 are supported.",
+    }).check(Schema.isInt()),
+    Conditions: Schema.Array(Condition).annotate({
+      description: "The conditions of the routing rule.",
+    }),
+    Actions: Schema.Array(Action).annotate({
+      description:
+        "The resulting action based on matching a routing rules condition. Only InvokeApi is supported.",
+    }),
+  }),
   AWSRoutingRuleResourceSchema,
 );
 
-export interface AWSRoutingRuleOutputs {
-  readonly RoutingRuleArn?: string;
-  readonly RoutingRuleId?: string;
-}
+export type AWSRoutingRuleOutputs = typeof AWSRoutingRuleOutputsSchema.Type;
 
 export const AWSRoutingRuleOutputsSchema = Schema.Struct({
   RoutingRuleArn: Schema.optionalKey(
@@ -224,16 +254,24 @@ export const AWSRoutingRuleOutputsSchema = Schema.Struct({
   ),
 });
 
-export type AWSRoutingRuleRequest = ResourceInputProperties;
+export type AWSRoutingRuleRequest = typeof AWSRoutingRuleRequestSchema.Type;
 
-export const AWSRoutingRuleRequestSchema = ResourceInputProperties;
-
-/**
- * The AWSRoutingRuleRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSRoutingRuleRelationshipIssues = [];
+export const AWSRoutingRuleRequestSchema = Schema.Struct({
+  DomainNameArn: Schema.String.annotate({
+    description: "The ARN of the domain name.",
+  }),
+  Priority: Schema.Number.annotate({
+    description:
+      "The order in which API Gateway evaluates a rule. Priority is evaluated from the lowest value to the highest value. Rules can't have the same priority. Priority values 1-1,000,000 are supported.",
+  }).check(Schema.isInt()),
+  Conditions: Schema.Array(Condition_1).annotate({
+    description: "The conditions of the routing rule.",
+  }),
+  Actions: Schema.Array(Action_1).annotate({
+    description:
+      "The resulting action based on matching a routing rules condition. Only InvokeApi is supported.",
+  }),
+});
 
 export const AWSRoutingRuleResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
@@ -242,8 +280,8 @@ export const AWSRoutingRuleResourceTypeSchema = Schema.Struct({
 });
 
 /**
- * The AWSRoutingRuleResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSRoutingRuleResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSRoutingRuleResource<
   Props = AWSRoutingRuleProps,
@@ -266,10 +304,9 @@ export class AWSRoutingRuleResource<
       },
     });
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The RoutingRuleArn getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get RoutingRuleArn(): Required<AWSRoutingRuleOutputs>["RoutingRuleArn"] {
     const value: Required<AWSRoutingRuleOutputs>["RoutingRuleArn"] =
@@ -281,10 +318,9 @@ export class AWSRoutingRuleResource<
       );
     return value;
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The RoutingRuleId getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get RoutingRuleId(): Required<AWSRoutingRuleOutputs>["RoutingRuleId"] {
     const value: Required<AWSRoutingRuleOutputs>["RoutingRuleId"] =
@@ -296,12 +332,27 @@ export class AWSRoutingRuleResource<
       );
     return value;
   }
+  /**
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   */
+  output<Name extends keyof typeof AWSRoutingRuleOutputsSchema.fields>(
+    name: Name,
+  ) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSRoutingRuleOutputsSchema.fields[name]),
+    );
+  }
 }
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSRoutingRuleDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSRoutingRuleDeclaration<Props>(
   key: ResourceKey,
@@ -310,40 +361,29 @@ export function createAWSRoutingRuleDeclaration<Props>(
 ): AWSRoutingRuleResource<Props> {
   const resource: AWSRoutingRuleResource<Props> =
     new AWSRoutingRuleResource<Props>(key, props, binding);
-
   return resource;
 }
 
-/**
- * The AWSRoutingRule resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
 export const AWSRoutingRule = Effect.fn("AWSRoutingRule")(function* (input: {
   logicalId: string;
   props: AWSRoutingRuleProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-
   const key: ResourceKey = { logicalId: input.logicalId };
-
   const declaration = yield* graph.resource(key);
-
   const props = yield* Schema.decodeEffect(AWSRoutingRulePropsSchema)(
     input.props,
   );
-
   yield* declaration.registerEntity(AWSRoutingRuleResourceTypeSchema, {
     propsSchema: AWSRoutingRulePropsSchema,
     requestSchema: AWSRoutingRuleRequestSchema,
     outputsSchema: AWSRoutingRuleOutputsSchema,
     props,
   });
-
   const resource: AWSRoutingRuleResource = createAWSRoutingRuleDeclaration(
     key,
     props,
     declaration.outputs,
   );
-
   return resource;
 });

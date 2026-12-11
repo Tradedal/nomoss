@@ -1,22 +1,22 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// biome-ignore-all lint/complexity/useRegexLiterals: Registry patterns can contain control characters that Biome rejects in regex literals.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceOutput,
+  ResourceOutputSchema,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
-interface MutualAuthentication {
-  readonly IgnoreClientCertificateExpiry?: boolean;
-  readonly Mode?: string;
-  readonly TrustStoreArn?: string;
-  readonly AdvertiseTrustStoreCaNames?: string;
-}
+const resourcePattern_1 = Schema.isPattern(
+  new globalThis.RegExp("[a-zA-Z0-9]+", "u"),
+);
 
 const MutualAuthentication = Schema.Struct({
   IgnoreClientCertificateExpiry: Schema.optionalKey(
@@ -46,11 +46,6 @@ const MutualAuthentication = Schema.Struct({
   identifier: "MutualAuthentication",
 });
 
-interface ListenerAttribute {
-  readonly Value?: string;
-  readonly Key?: string;
-}
-
 const ListenerAttribute = Schema.Struct({
   Value: Schema.optionalKey(
     Schema.String.annotate({ description: "The value of the attribute." }),
@@ -66,29 +61,17 @@ const ListenerAttribute = Schema.Struct({
   identifier: "ListenerAttribute",
 });
 
-type ResourceInputItems = globalThis.ReadonlyArray<ListenerAttribute>;
-
 const ResourceInputItems = Schema.Array(ListenerAttribute)
   .annotate({
     description:
       "The listener attributes. Attributes that you do not modify retain their current values.",
   })
-  .check(
-    Schema.isUnique().annotate({ expected: "an array with unique items" }),
-  );
-
-type ResourceInputItems_1 = globalThis.ReadonlyArray<string>;
+  .check(Schema.isUnique());
 
 const ResourceInputItems_1 = Schema.Array(Schema.String).annotate({
   description:
     "[TLS listener] The name of the Application-Layer Protocol Negotiation (ALPN) policy.",
 });
-
-interface FixedResponseConfig {
-  readonly ContentType?: string;
-  readonly StatusCode: string;
-  readonly MessageBody?: string;
-}
 
 const FixedResponseConfig = Schema.Struct({
   ContentType: Schema.optionalKey(
@@ -109,8 +92,6 @@ const FixedResponseConfig = Schema.Struct({
   identifier: "FixedResponseConfig",
 });
 
-type ResourceInputAlternatives = string | string;
-
 const ResourceInputAlternatives = Schema.Union([
   Schema.String.annotate({
     description: "The ID of the Amazon Cognito user pool client.",
@@ -119,39 +100,6 @@ const ResourceInputAlternatives = Schema.Union([
     description: "The ID of the Amazon Cognito user pool client.",
   }),
 ]);
-
-interface ResourceInputProperties {
-  readonly [x: string]: string;
-}
-
-const ResourceInputProperties = Schema.Record(
-  Schema.String.check(
-    Schema.isPattern(new globalThis.RegExp("[a-zA-Z0-9]+", "u")).annotate({
-      expected: "a string matching the RegExp [a-zA-Z0-9]+",
-    }),
-  ),
-  Schema.String,
-).annotate({
-  description:
-    "The query parameters (up to 10) to include in the redirect request to the authorization endpoint.",
-});
-
-interface AuthenticateCognitoConfig {
-  readonly OnUnauthenticatedRequest?: string;
-  readonly UserPoolClientId: ResourceInputAlternatives;
-  readonly UserPoolDomain: string;
-  readonly SessionTimeout?: string;
-  readonly Scope?: string;
-  readonly SessionCookieName?: string;
-  readonly UserPoolArn:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "cognito";
-        readonly resource: "userpool";
-      }>
-    | string;
-  readonly AuthenticationRequestExtraParams?: ResourceInputProperties;
-}
 
 const AuthenticateCognitoConfig = Schema.Struct({
   OnUnauthenticatedRequest: Schema.optionalKey(
@@ -207,21 +155,25 @@ const AuthenticateCognitoConfig = Schema.Struct({
         "The Amazon Resource Name (ARN) of the Amazon Cognito user pool.",
     }),
   ]),
-  AuthenticationRequestExtraParams: Schema.optionalKey(ResourceInputProperties),
+  AuthenticationRequestExtraParams: Schema.optionalKey(
+    Schema.Record(
+      Schema.String.check(resourcePattern_1),
+      Schema.Union([
+        Schema.String,
+        ResourceOutputSchema(Schema.String).annotate({
+          expected: "ResourceOutput",
+        }),
+      ]),
+    ).annotate({
+      description:
+        "The query parameters (up to 10) to include in the redirect request to the authorization endpoint.",
+    }),
+  ),
 }).annotate({
   description:
     "Specifies information required when integrating with Amazon Cognito to authenticate users.",
   identifier: "AuthenticateCognitoConfig",
 });
-
-interface RedirectConfig {
-  readonly Path?: string;
-  readonly Query?: string;
-  readonly Port?: string;
-  readonly Host?: string;
-  readonly Protocol?: string;
-  readonly StatusCode: string;
-}
 
 const RedirectConfig = Schema.Struct({
   Path: Schema.optionalKey(
@@ -264,12 +216,6 @@ const RedirectConfig = Schema.Struct({
   identifier: "RedirectConfig",
 });
 
-interface JwtValidationActionAdditionalClaim {
-  readonly Format: string;
-  readonly Values: globalThis.ReadonlyArray<string>;
-  readonly Name: string;
-}
-
 const JwtValidationActionAdditionalClaim = Schema.Struct({
   Format: Schema.String.annotate({
     description: "The format of the claim value.",
@@ -279,9 +225,7 @@ const JwtValidationActionAdditionalClaim = Schema.Struct({
       description:
         "The claim value. The maximum size of the list is 10. Each value can be up to 256 characters in length. If the format is ``space-separated-values``, the values can't include spaces.",
     })
-    .check(
-      Schema.isUnique().annotate({ expected: "an array with unique items" }),
-    ),
+    .check(Schema.isUnique()),
   Name: Schema.String.annotate({
     description:
       "The name of the claim. You can't specify ``exp``, ``iss``, ``nbf``, or ``iat`` because we validate them by default.",
@@ -291,28 +235,15 @@ const JwtValidationActionAdditionalClaim = Schema.Struct({
   identifier: "JwtValidationActionAdditionalClaim",
 });
 
-interface JwtValidationConfig {
-  readonly JwksEndpoint: string;
-  readonly Issuer: string;
-  readonly AdditionalClaims?: globalThis.ReadonlyArray<JwtValidationActionAdditionalClaim>;
-}
-
 const JwtValidationConfig = Schema.Struct({
   JwksEndpoint: Schema.String.annotate({ description: "" }),
   Issuer: Schema.String.annotate({ description: "" }),
   AdditionalClaims: Schema.optionalKey(
     Schema.Array(JwtValidationActionAdditionalClaim)
       .annotate({ description: "" })
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
+      .check(Schema.isUnique()),
   ),
 }).annotate({ description: "", identifier: "JwtValidationConfig" });
-
-interface TargetGroupStickinessConfig {
-  readonly Enabled?: boolean;
-  readonly DurationSeconds?: number;
-}
 
 const TargetGroupStickinessConfig = Schema.Struct({
   Enabled: Schema.optionalKey(
@@ -324,23 +255,12 @@ const TargetGroupStickinessConfig = Schema.Struct({
     Schema.Number.annotate({
       description:
         "[Application Load Balancers] The time period, in seconds, during which requests from a client should be routed to the same target group. The range is 1-604800 seconds (7 days). You must specify this value when enabling target group stickiness.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
 }).annotate({
   description: "Information about the target group stickiness for a rule.",
   identifier: "TargetGroupStickinessConfig",
 });
-
-interface TargetGroupTuple {
-  readonly TargetGroupArn?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "elasticloadbalancingv2";
-        readonly resource: "targetgroup";
-      }>
-    | string;
-  readonly Weight?: number;
-}
 
 const TargetGroupTuple = Schema.Struct({
   TargetGroupArn: Schema.optionalKey(
@@ -371,18 +291,13 @@ const TargetGroupTuple = Schema.Struct({
   Weight: Schema.optionalKey(
     Schema.Number.annotate({
       description: "The weight. The range is 0 to 999.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
 }).annotate({
   description:
     "Information about how traffic will be distributed between multiple target groups in a forward rule.",
   identifier: "TargetGroupTuple",
 });
-
-interface ForwardConfig {
-  readonly TargetGroupStickinessConfig?: TargetGroupStickinessConfig;
-  readonly TargetGroups?: globalThis.ReadonlyArray<TargetGroupTuple>;
-}
 
 const ForwardConfig = Schema.Struct({
   TargetGroupStickinessConfig: Schema.optionalKey(TargetGroupStickinessConfig),
@@ -392,49 +307,13 @@ const ForwardConfig = Schema.Struct({
         description:
           "Information about how traffic will be distributed between multiple target groups in a forward rule.",
       })
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
+      .check(Schema.isUnique()),
   ),
 }).annotate({
   description:
     "Information for creating an action that distributes requests among multiple target groups. Specify only when ``Type`` is ``forward``.\n If you specify both ``ForwardConfig`` and ``TargetGroupArn``, you can specify only one target group using ``ForwardConfig`` and it must be the same target group specified in ``TargetGroupArn``.",
   identifier: "ForwardConfig",
 });
-
-type AuthenticateOidcConfig =
-  | {
-      readonly ClientSecret: string;
-      readonly OnUnauthenticatedRequest?: string;
-      readonly TokenEndpoint: string;
-      readonly UseExistingClientSecret?: boolean;
-      readonly SessionTimeout?: string;
-      readonly Scope?: string;
-      readonly Issuer: string;
-      readonly UserInfoEndpoint: string;
-      readonly ClientId: string;
-      readonly AuthorizationEndpoint: string;
-      readonly SessionCookieName?: string;
-      readonly AuthenticationRequestExtraParams?: {
-        readonly [x: string]: string;
-      };
-    }
-  | {
-      readonly UseExistingClientSecret: boolean;
-      readonly OnUnauthenticatedRequest?: string;
-      readonly TokenEndpoint: string;
-      readonly SessionTimeout?: string;
-      readonly Scope?: string;
-      readonly Issuer: string;
-      readonly ClientSecret?: string;
-      readonly UserInfoEndpoint: string;
-      readonly ClientId: string;
-      readonly AuthorizationEndpoint: string;
-      readonly SessionCookieName?: string;
-      readonly AuthenticationRequestExtraParams?: {
-        readonly [x: string]: string;
-      };
-    };
 
 const AuthenticateOidcConfig = Schema.Union([
   Schema.Struct({
@@ -493,11 +372,343 @@ const AuthenticateOidcConfig = Schema.Union([
     ),
     AuthenticationRequestExtraParams: Schema.optionalKey(
       Schema.Record(
-        Schema.String.check(
-          Schema.isPattern(new globalThis.RegExp("[a-zA-Z0-9]+", "u")).annotate(
-            { expected: "a string matching the RegExp [a-zA-Z0-9]+" },
-          ),
-        ),
+        Schema.String.check(resourcePattern_1),
+        Schema.Union([
+          Schema.String,
+          ResourceOutputSchema(Schema.String).annotate({
+            expected: "ResourceOutput",
+          }),
+        ]),
+      ).annotate({
+        description:
+          "The query parameters (up to 10) to include in the redirect request to the authorization endpoint.",
+      }),
+    ),
+  }).annotate({
+    description:
+      "Specifies information required using an identity provide (IdP) that is compliant with OpenID Connect (OIDC) to authenticate users.",
+  }),
+  Schema.Struct({
+    UseExistingClientSecret: Schema.Boolean.annotate({
+      description:
+        "Indicates whether to use the existing client secret when modifying a rule. If you are creating a rule, you can omit this parameter or set it to false.",
+    }),
+    OnUnauthenticatedRequest: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          "The behavior if the user is not authenticated. The following are possible values:\n  +  deny```` - Return an HTTP 401 Unauthorized error.\n  +  allow```` - Allow the request to be forwarded to the target.\n  +  authenticate```` - Redirect the request to the IdP authorization endpoint. This is the default value.",
+      }),
+    ),
+    TokenEndpoint: Schema.String.annotate({
+      description:
+        "The token endpoint of the IdP. This must be a full URL, including the HTTPS protocol, the domain, and the path.",
+    }),
+    SessionTimeout: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          "The maximum duration of the authentication session, in seconds. The default is 604800 seconds (7 days).",
+      }),
+    ),
+    Scope: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          "The set of user claims to be requested from the IdP. The default is ``openid``.\n To verify which scope values your IdP supports and how to separate multiple values, see the documentation for your IdP.",
+      }),
+    ),
+    Issuer: Schema.String.annotate({
+      description:
+        "The OIDC issuer identifier of the IdP. This must be a full URL, including the HTTPS protocol, the domain, and the path.",
+    }),
+    ClientSecret: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          "The OAuth 2.0 client secret. This parameter is required if you are creating a rule. If you are modifying a rule, you can omit this parameter if you set ``UseExistingClientSecret`` to true.",
+      }),
+    ),
+    UserInfoEndpoint: Schema.String.annotate({
+      description:
+        "The user info endpoint of the IdP. This must be a full URL, including the HTTPS protocol, the domain, and the path.",
+    }),
+    ClientId: Schema.String.annotate({
+      description: "The OAuth 2.0 client identifier.",
+    }),
+    AuthorizationEndpoint: Schema.String.annotate({
+      description:
+        "The authorization endpoint of the IdP. This must be a full URL, including the HTTPS protocol, the domain, and the path.",
+    }),
+    SessionCookieName: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          "The name of the cookie used to maintain session information. The default is AWSELBAuthSessionCookie.",
+      }),
+    ),
+    AuthenticationRequestExtraParams: Schema.optionalKey(
+      Schema.Record(
+        Schema.String.check(resourcePattern_1),
+        Schema.Union([
+          Schema.String,
+          ResourceOutputSchema(Schema.String).annotate({
+            expected: "ResourceOutput",
+          }),
+        ]),
+      ).annotate({
+        description:
+          "The query parameters (up to 10) to include in the redirect request to the authorization endpoint.",
+      }),
+    ),
+  }).annotate({
+    description:
+      "Specifies information required using an identity provide (IdP) that is compliant with OpenID Connect (OIDC) to authenticate users.",
+  }),
+]).annotate({ identifier: "AuthenticateOidcConfig" });
+
+const Action = Schema.Struct({
+  Order: Schema.optionalKey(
+    Schema.Number.annotate({
+      description:
+        "The order for the action. This value is required for rules with multiple actions. The action with the lowest value for order is performed first.",
+    }).check(Schema.isInt()),
+  ),
+  TargetGroupArn: Schema.optionalKey(
+    Schema.Union([
+      Schema.Union([
+        ResourceReferenceSchema(
+          Schema.Struct({
+            provider: Schema.Literal("aws"),
+            service: Schema.Literal("elasticloadbalancingv2"),
+            resource: Schema.Literal("targetgroup"),
+          }),
+          {
+            value: null,
+            outputs: [
+              {
+                source: ["TargetGroupArn"],
+                target: [],
+              },
+            ],
+          },
+        ).annotate({ expected: "ResourceEntity" }),
+      ]),
+      Schema.String.annotate({
+        description:
+          "The Amazon Resource Name (ARN) of the target group. Specify only when ``Type`` is ``forward`` and you want to route to a single target group. To route to multiple target groups, you must use ``ForwardConfig`` instead.",
+      }),
+    ]),
+  ),
+  FixedResponseConfig: Schema.optionalKey(FixedResponseConfig),
+  AuthenticateCognitoConfig: Schema.optionalKey(AuthenticateCognitoConfig),
+  Type: Schema.String.annotate({ description: "The type of action." }),
+  RedirectConfig: Schema.optionalKey(RedirectConfig),
+  JwtValidationConfig: Schema.optionalKey(JwtValidationConfig),
+  ForwardConfig: Schema.optionalKey(ForwardConfig),
+  AuthenticateOidcConfig: Schema.optionalKey(AuthenticateOidcConfig),
+}).annotate({
+  description: "Specifies an action for a listener rule.",
+  identifier: "Action",
+});
+
+const ResourceInputAlternatives_1 = Schema.Union([
+  Schema.String.annotate({
+    description: "The Amazon Resource Name (ARN) of the certificate.",
+  }),
+  Schema.String.annotate({
+    description: "The Amazon Resource Name (ARN) of the certificate.",
+  }),
+]);
+
+const Certificate = Schema.Struct({
+  CertificateArn: Schema.optionalKey(
+    Schema.Union([
+      Schema.Union([
+        ResourceReferenceSchema(
+          Schema.Struct({
+            provider: Schema.Literal("aws"),
+            service: Schema.Literal("certificatemanager"),
+            resource: Schema.Literal("certificate"),
+          }),
+          {
+            value: null,
+            outputs: [
+              {
+                source: ["Id"],
+                target: [],
+              },
+            ],
+          },
+        ).annotate({ expected: "ResourceEntity" }),
+        ResourceReferenceSchema(
+          Schema.Struct({
+            provider: Schema.Literal("aws"),
+            service: Schema.Literal("iam"),
+            resource: Schema.Literal("servercertificate"),
+          }),
+          {
+            value: null,
+            outputs: [
+              {
+                source: ["Arn"],
+                target: [],
+              },
+            ],
+          },
+        ).annotate({ expected: "ResourceEntity" }),
+      ]),
+      ResourceInputAlternatives_1,
+    ]),
+  ),
+}).annotate({
+  description:
+    "Specifies an SSL server certificate to use as the default certificate for a secure listener.",
+  identifier: "Certificate",
+});
+
+const Tag = Schema.Struct({
+  Value: Schema.String,
+  Key: Schema.String,
+}).annotate({ description: "", identifier: "Tag" });
+
+const ResourceInputItems_2 = Schema.Array(Tag).annotate({ description: "" });
+
+const AuthenticateCognitoConfig_1 = Schema.Struct({
+  OnUnauthenticatedRequest: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "The behavior if the user is not authenticated. The following are possible values:\n  +  deny```` - Return an HTTP 401 Unauthorized error.\n  +  allow```` - Allow the request to be forwarded to the target.\n  +  authenticate```` - Redirect the request to the IdP authorization endpoint. This is the default value.",
+    }),
+  ),
+  UserPoolClientId: ResourceInputAlternatives,
+  UserPoolDomain: Schema.String.annotate({
+    description:
+      "The domain prefix or fully-qualified domain name of the Amazon Cognito user pool.",
+  }),
+  SessionTimeout: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "The maximum duration of the authentication session, in seconds. The default is 604800 seconds (7 days).",
+    }),
+  ),
+  Scope: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "The set of user claims to be requested from the IdP. The default is ``openid``.\n To verify which scope values your IdP supports and how to separate multiple values, see the documentation for your IdP.",
+    }),
+  ),
+  SessionCookieName: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "The name of the cookie used to maintain session information. The default is AWSELBAuthSessionCookie.",
+    }),
+  ),
+  UserPoolArn: Schema.String.annotate({
+    description:
+      "The Amazon Resource Name (ARN) of the Amazon Cognito user pool.",
+  }),
+  AuthenticationRequestExtraParams: Schema.optionalKey(
+    Schema.Record(
+      Schema.String.check(resourcePattern_1),
+      Schema.String,
+    ).annotate({
+      description:
+        "The query parameters (up to 10) to include in the redirect request to the authorization endpoint.",
+    }),
+  ),
+}).annotate({
+  description:
+    "Specifies information required when integrating with Amazon Cognito to authenticate users.",
+  identifier: "AuthenticateCognitoConfig_1",
+});
+
+const TargetGroupTuple_1 = Schema.Struct({
+  TargetGroupArn: Schema.optionalKey(
+    Schema.String.annotate({
+      description: "The Amazon Resource Name (ARN) of the target group.",
+    }),
+  ),
+  Weight: Schema.optionalKey(
+    Schema.Number.annotate({
+      description: "The weight. The range is 0 to 999.",
+    }).check(Schema.isInt()),
+  ),
+}).annotate({
+  description:
+    "Information about how traffic will be distributed between multiple target groups in a forward rule.",
+  identifier: "TargetGroupTuple_1",
+});
+
+const ForwardConfig_1 = Schema.Struct({
+  TargetGroupStickinessConfig: Schema.optionalKey(TargetGroupStickinessConfig),
+  TargetGroups: Schema.optionalKey(
+    Schema.Array(TargetGroupTuple_1)
+      .annotate({
+        description:
+          "Information about how traffic will be distributed between multiple target groups in a forward rule.",
+      })
+      .check(Schema.isUnique()),
+  ),
+}).annotate({
+  description:
+    "Information for creating an action that distributes requests among multiple target groups. Specify only when ``Type`` is ``forward``.\n If you specify both ``ForwardConfig`` and ``TargetGroupArn``, you can specify only one target group using ``ForwardConfig`` and it must be the same target group specified in ``TargetGroupArn``.",
+  identifier: "ForwardConfig_1",
+});
+
+const AuthenticateOidcConfig_1 = Schema.Union([
+  Schema.Struct({
+    ClientSecret: Schema.String.annotate({
+      description:
+        "The OAuth 2.0 client secret. This parameter is required if you are creating a rule. If you are modifying a rule, you can omit this parameter if you set ``UseExistingClientSecret`` to true.",
+    }),
+    OnUnauthenticatedRequest: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          "The behavior if the user is not authenticated. The following are possible values:\n  +  deny```` - Return an HTTP 401 Unauthorized error.\n  +  allow```` - Allow the request to be forwarded to the target.\n  +  authenticate```` - Redirect the request to the IdP authorization endpoint. This is the default value.",
+      }),
+    ),
+    TokenEndpoint: Schema.String.annotate({
+      description:
+        "The token endpoint of the IdP. This must be a full URL, including the HTTPS protocol, the domain, and the path.",
+    }),
+    UseExistingClientSecret: Schema.optionalKey(
+      Schema.Boolean.annotate({
+        description:
+          "Indicates whether to use the existing client secret when modifying a rule. If you are creating a rule, you can omit this parameter or set it to false.",
+      }),
+    ),
+    SessionTimeout: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          "The maximum duration of the authentication session, in seconds. The default is 604800 seconds (7 days).",
+      }),
+    ),
+    Scope: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          "The set of user claims to be requested from the IdP. The default is ``openid``.\n To verify which scope values your IdP supports and how to separate multiple values, see the documentation for your IdP.",
+      }),
+    ),
+    Issuer: Schema.String.annotate({
+      description:
+        "The OIDC issuer identifier of the IdP. This must be a full URL, including the HTTPS protocol, the domain, and the path.",
+    }),
+    UserInfoEndpoint: Schema.String.annotate({
+      description:
+        "The user info endpoint of the IdP. This must be a full URL, including the HTTPS protocol, the domain, and the path.",
+    }),
+    ClientId: Schema.String.annotate({
+      description: "The OAuth 2.0 client identifier.",
+    }),
+    AuthorizationEndpoint: Schema.String.annotate({
+      description:
+        "The authorization endpoint of the IdP. This must be a full URL, including the HTTPS protocol, the domain, and the path.",
+    }),
+    SessionCookieName: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          "The name of the cookie used to maintain session information. The default is AWSELBAuthSessionCookie.",
+      }),
+    ),
+    AuthenticationRequestExtraParams: Schema.optionalKey(
+      Schema.Record(
+        Schema.String.check(resourcePattern_1),
         Schema.String,
       ).annotate({
         description:
@@ -564,11 +775,7 @@ const AuthenticateOidcConfig = Schema.Union([
     ),
     AuthenticationRequestExtraParams: Schema.optionalKey(
       Schema.Record(
-        Schema.String.check(
-          Schema.isPattern(new globalThis.RegExp("[a-zA-Z0-9]+", "u")).annotate(
-            { expected: "a string matching the RegExp [a-zA-Z0-9]+" },
-          ),
-        ),
+        Schema.String.check(resourcePattern_1),
         Schema.String,
       ).annotate({
         description:
@@ -579,272 +786,14 @@ const AuthenticateOidcConfig = Schema.Union([
     description:
       "Specifies information required using an identity provide (IdP) that is compliant with OpenID Connect (OIDC) to authenticate users.",
   }),
-]).annotate({ identifier: "AuthenticateOidcConfig" });
-
-interface Action {
-  readonly Order?: number;
-  readonly TargetGroupArn?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "elasticloadbalancingv2";
-        readonly resource: "targetgroup";
-      }>
-    | string;
-  readonly FixedResponseConfig?: FixedResponseConfig;
-  readonly AuthenticateCognitoConfig?: AuthenticateCognitoConfig;
-  readonly Type: string;
-  readonly RedirectConfig?: RedirectConfig;
-  readonly JwtValidationConfig?: JwtValidationConfig;
-  readonly ForwardConfig?: ForwardConfig;
-  readonly AuthenticateOidcConfig?: AuthenticateOidcConfig;
-}
-
-const Action = Schema.Struct({
-  Order: Schema.optionalKey(
-    Schema.Number.annotate({
-      description:
-        "The order for the action. This value is required for rules with multiple actions. The action with the lowest value for order is performed first.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
-  ),
-  TargetGroupArn: Schema.optionalKey(
-    Schema.Union([
-      Schema.Union([
-        ResourceReferenceSchema(
-          Schema.Struct({
-            provider: Schema.Literal("aws"),
-            service: Schema.Literal("elasticloadbalancingv2"),
-            resource: Schema.Literal("targetgroup"),
-          }),
-          {
-            value: null,
-            outputs: [
-              {
-                source: ["TargetGroupArn"],
-                target: [],
-              },
-            ],
-          },
-        ).annotate({ expected: "ResourceEntity" }),
-      ]),
-      Schema.String.annotate({
-        description:
-          "The Amazon Resource Name (ARN) of the target group. Specify only when ``Type`` is ``forward`` and you want to route to a single target group. To route to multiple target groups, you must use ``ForwardConfig`` instead.",
-      }),
-    ]),
-  ),
-  FixedResponseConfig: Schema.optionalKey(FixedResponseConfig),
-  AuthenticateCognitoConfig: Schema.optionalKey(AuthenticateCognitoConfig),
-  Type: Schema.String.annotate({ description: "The type of action." }),
-  RedirectConfig: Schema.optionalKey(RedirectConfig),
-  JwtValidationConfig: Schema.optionalKey(JwtValidationConfig),
-  ForwardConfig: Schema.optionalKey(ForwardConfig),
-  AuthenticateOidcConfig: Schema.optionalKey(AuthenticateOidcConfig),
-}).annotate({
-  description: "Specifies an action for a listener rule.",
-  identifier: "Action",
-});
-
-type ResourceInputAlternatives_1 = string | string;
-
-const ResourceInputAlternatives_1 = Schema.Union([
-  Schema.String.annotate({
-    description: "The Amazon Resource Name (ARN) of the certificate.",
-  }),
-  Schema.String.annotate({
-    description: "The Amazon Resource Name (ARN) of the certificate.",
-  }),
-]);
-
-interface Certificate {
-  readonly CertificateArn?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "certificatemanager";
-        readonly resource: "certificate";
-      }>
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "iam";
-        readonly resource: "servercertificate";
-      }>
-    | ResourceInputAlternatives_1;
-}
-
-const Certificate = Schema.Struct({
-  CertificateArn: Schema.optionalKey(
-    Schema.Union([
-      Schema.Union([
-        ResourceReferenceSchema(
-          Schema.Struct({
-            provider: Schema.Literal("aws"),
-            service: Schema.Literal("certificatemanager"),
-            resource: Schema.Literal("certificate"),
-          }),
-          {
-            value: null,
-            outputs: [
-              {
-                source: ["Id"],
-                target: [],
-              },
-            ],
-          },
-        ).annotate({ expected: "ResourceEntity" }),
-        ResourceReferenceSchema(
-          Schema.Struct({
-            provider: Schema.Literal("aws"),
-            service: Schema.Literal("iam"),
-            resource: Schema.Literal("servercertificate"),
-          }),
-          {
-            value: null,
-            outputs: [
-              {
-                source: ["Arn"],
-                target: [],
-              },
-            ],
-          },
-        ).annotate({ expected: "ResourceEntity" }),
-      ]),
-      ResourceInputAlternatives_1,
-    ]),
-  ),
-}).annotate({
-  description:
-    "Specifies an SSL server certificate to use as the default certificate for a secure listener.",
-  identifier: "Certificate",
-});
-
-interface Tag {
-  readonly Value: string;
-  readonly Key: string;
-}
-
-const Tag = Schema.Struct({
-  Value: Schema.String,
-  Key: Schema.String,
-}).annotate({ description: "", identifier: "Tag" });
-
-type ResourceInputItems_2 = globalThis.ReadonlyArray<Tag>;
-
-const ResourceInputItems_2 = Schema.Array(Tag).annotate({ description: "" });
-
-interface AuthenticateCognitoConfig_1 {
-  readonly OnUnauthenticatedRequest?: string;
-  readonly UserPoolClientId: ResourceInputAlternatives;
-  readonly UserPoolDomain: string;
-  readonly SessionTimeout?: string;
-  readonly Scope?: string;
-  readonly SessionCookieName?: string;
-  readonly UserPoolArn: string;
-  readonly AuthenticationRequestExtraParams?: ResourceInputProperties;
-}
-
-const AuthenticateCognitoConfig_1 = Schema.Struct({
-  OnUnauthenticatedRequest: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "The behavior if the user is not authenticated. The following are possible values:\n  +  deny```` - Return an HTTP 401 Unauthorized error.\n  +  allow```` - Allow the request to be forwarded to the target.\n  +  authenticate```` - Redirect the request to the IdP authorization endpoint. This is the default value.",
-    }),
-  ),
-  UserPoolClientId: ResourceInputAlternatives,
-  UserPoolDomain: Schema.String.annotate({
-    description:
-      "The domain prefix or fully-qualified domain name of the Amazon Cognito user pool.",
-  }),
-  SessionTimeout: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "The maximum duration of the authentication session, in seconds. The default is 604800 seconds (7 days).",
-    }),
-  ),
-  Scope: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "The set of user claims to be requested from the IdP. The default is ``openid``.\n To verify which scope values your IdP supports and how to separate multiple values, see the documentation for your IdP.",
-    }),
-  ),
-  SessionCookieName: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "The name of the cookie used to maintain session information. The default is AWSELBAuthSessionCookie.",
-    }),
-  ),
-  UserPoolArn: Schema.String.annotate({
-    description:
-      "The Amazon Resource Name (ARN) of the Amazon Cognito user pool.",
-  }),
-  AuthenticationRequestExtraParams: Schema.optionalKey(ResourceInputProperties),
-}).annotate({
-  description:
-    "Specifies information required when integrating with Amazon Cognito to authenticate users.",
-  identifier: "AuthenticateCognitoConfig_1",
-});
-
-interface TargetGroupTuple_1 {
-  readonly TargetGroupArn?: string;
-  readonly Weight?: number;
-}
-
-const TargetGroupTuple_1 = Schema.Struct({
-  TargetGroupArn: Schema.optionalKey(
-    Schema.String.annotate({
-      description: "The Amazon Resource Name (ARN) of the target group.",
-    }),
-  ),
-  Weight: Schema.optionalKey(
-    Schema.Number.annotate({
-      description: "The weight. The range is 0 to 999.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
-  ),
-}).annotate({
-  description:
-    "Information about how traffic will be distributed between multiple target groups in a forward rule.",
-  identifier: "TargetGroupTuple_1",
-});
-
-interface ForwardConfig_1 {
-  readonly TargetGroupStickinessConfig?: TargetGroupStickinessConfig;
-  readonly TargetGroups?: globalThis.ReadonlyArray<TargetGroupTuple_1>;
-}
-
-const ForwardConfig_1 = Schema.Struct({
-  TargetGroupStickinessConfig: Schema.optionalKey(TargetGroupStickinessConfig),
-  TargetGroups: Schema.optionalKey(
-    Schema.Array(TargetGroupTuple_1)
-      .annotate({
-        description:
-          "Information about how traffic will be distributed between multiple target groups in a forward rule.",
-      })
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
-  ),
-}).annotate({
-  description:
-    "Information for creating an action that distributes requests among multiple target groups. Specify only when ``Type`` is ``forward``.\n If you specify both ``ForwardConfig`` and ``TargetGroupArn``, you can specify only one target group using ``ForwardConfig`` and it must be the same target group specified in ``TargetGroupArn``.",
-  identifier: "ForwardConfig_1",
-});
-
-interface Action_1 {
-  readonly Order?: number;
-  readonly TargetGroupArn?: string;
-  readonly FixedResponseConfig?: FixedResponseConfig;
-  readonly AuthenticateCognitoConfig?: AuthenticateCognitoConfig_1;
-  readonly Type: string;
-  readonly RedirectConfig?: RedirectConfig;
-  readonly JwtValidationConfig?: JwtValidationConfig;
-  readonly ForwardConfig?: ForwardConfig_1;
-  readonly AuthenticateOidcConfig?: AuthenticateOidcConfig;
-}
+]).annotate({ identifier: "AuthenticateOidcConfig_1" });
 
 const Action_1 = Schema.Struct({
   Order: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "The order for the action. This value is required for rules with multiple actions. The action with the lowest value for order is performed first.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   TargetGroupArn: Schema.optionalKey(
     Schema.String.annotate({
@@ -858,15 +807,11 @@ const Action_1 = Schema.Struct({
   RedirectConfig: Schema.optionalKey(RedirectConfig),
   JwtValidationConfig: Schema.optionalKey(JwtValidationConfig),
   ForwardConfig: Schema.optionalKey(ForwardConfig_1),
-  AuthenticateOidcConfig: Schema.optionalKey(AuthenticateOidcConfig),
+  AuthenticateOidcConfig: Schema.optionalKey(AuthenticateOidcConfig_1),
 }).annotate({
   description: "Specifies an action for a listener rule.",
   identifier: "Action_1",
 });
-
-interface Certificate_1 {
-  readonly CertificateArn?: ResourceInputAlternatives_1;
-}
 
 const Certificate_1 = Schema.Struct({
   CertificateArn: Schema.optionalKey(ResourceInputAlternatives_1),
@@ -876,24 +821,7 @@ const Certificate_1 = Schema.Struct({
   identifier: "Certificate_1",
 });
 
-export interface AWSListenerProps {
-  readonly MutualAuthentication?: MutualAuthentication;
-  readonly ListenerAttributes?: ResourceInputItems;
-  readonly AlpnPolicy?: ResourceInputItems_1;
-  readonly SslPolicy?: string;
-  readonly LoadBalancerArn:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "elasticloadbalancingv2";
-        readonly resource: "loadbalancer";
-      }>
-    | string;
-  readonly DefaultActions: globalThis.ReadonlyArray<Action>;
-  readonly Port?: number;
-  readonly Certificates?: globalThis.ReadonlyArray<Certificate>;
-  readonly Protocol?: string;
-  readonly Tags?: ResourceInputItems_2;
-}
+export type AWSListenerProps = typeof AWSListenerPropsSchema.Type;
 
 export const AWSListenerResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
@@ -947,14 +875,12 @@ export const AWSListenerPropsSchema = annotateResourceSchema(
         description:
           "The actions for the default rule. You cannot define a condition for a default rule.\n To create additional rules for an Application Load Balancer, use [AWS::ElasticLoadBalancingV2::ListenerRule](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-elasticloadbalancingv2-listenerrule.html).",
       })
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
+      .check(Schema.isUnique()),
     Port: Schema.optionalKey(
       Schema.Number.annotate({
         description:
           "The port on which the load balancer is listening. You can't specify a port for a Gateway Load Balancer.",
-      }).check(Schema.isInt().annotate({ expected: "an integer" })),
+      }).check(Schema.isInt()),
     ),
     Certificates: Schema.optionalKey(
       Schema.Array(Certificate)
@@ -962,11 +888,7 @@ export const AWSListenerPropsSchema = annotateResourceSchema(
           description:
             "The default SSL server certificate for a secure listener. You must provide exactly one certificate if the listener protocol is HTTPS or TLS.\n For an HTTPS listener, update requires some interruptions. For a TLS listener, update requires no interruption.\n To create a certificate list for a secure listener, use [AWS::ElasticLoadBalancingV2::ListenerCertificate](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-elasticloadbalancingv2-listenercertificate.html).",
         })
-        .check(
-          Schema.isUnique().annotate({
-            expected: "an array with unique items",
-          }),
-        ),
+        .check(Schema.isUnique()),
     ),
     Protocol: Schema.optionalKey(
       Schema.String.annotate({
@@ -979,26 +901,13 @@ export const AWSListenerPropsSchema = annotateResourceSchema(
   AWSListenerResourceSchema,
 );
 
-export interface AWSListenerOutputs {
-  readonly ListenerArn?: string;
-}
+export type AWSListenerOutputs = typeof AWSListenerOutputsSchema.Type;
 
 export const AWSListenerOutputsSchema = Schema.Struct({
   ListenerArn: Schema.optionalKey(Schema.String.annotate({ description: "" })),
 });
 
-export interface AWSListenerRequest {
-  readonly MutualAuthentication?: MutualAuthentication;
-  readonly ListenerAttributes?: ResourceInputItems;
-  readonly AlpnPolicy?: ResourceInputItems_1;
-  readonly SslPolicy?: string;
-  readonly LoadBalancerArn: string;
-  readonly DefaultActions: globalThis.ReadonlyArray<Action_1>;
-  readonly Port?: number;
-  readonly Certificates?: globalThis.ReadonlyArray<Certificate_1>;
-  readonly Protocol?: string;
-  readonly Tags?: ResourceInputItems_2;
-}
+export type AWSListenerRequest = typeof AWSListenerRequestSchema.Type;
 
 export const AWSListenerRequestSchema = Schema.Struct({
   MutualAuthentication: Schema.optionalKey(MutualAuthentication),
@@ -1018,14 +927,12 @@ export const AWSListenerRequestSchema = Schema.Struct({
       description:
         "The actions for the default rule. You cannot define a condition for a default rule.\n To create additional rules for an Application Load Balancer, use [AWS::ElasticLoadBalancingV2::ListenerRule](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-elasticloadbalancingv2-listenerrule.html).",
     })
-    .check(
-      Schema.isUnique().annotate({ expected: "an array with unique items" }),
-    ),
+    .check(Schema.isUnique()),
   Port: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "The port on which the load balancer is listening. You can't specify a port for a Gateway Load Balancer.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   Certificates: Schema.optionalKey(
     Schema.Array(Certificate_1)
@@ -1033,9 +940,7 @@ export const AWSListenerRequestSchema = Schema.Struct({
         description:
           "The default SSL server certificate for a secure listener. You must provide exactly one certificate if the listener protocol is HTTPS or TLS.\n For an HTTPS listener, update requires some interruptions. For a TLS listener, update requires no interruption.\n To create a certificate list for a secure listener, use [AWS::ElasticLoadBalancingV2::ListenerCertificate](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-elasticloadbalancingv2-listenercertificate.html).",
       })
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
+      .check(Schema.isUnique()),
   ),
   Protocol: Schema.optionalKey(
     Schema.String.annotate({
@@ -1047,9 +952,9 @@ export const AWSListenerRequestSchema = Schema.Struct({
 });
 
 /**
- * The AWSListenerRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
+ * The AWSListenerRelationshipIssues constant lists ambiguous output choices.
+ * Pass the raw AWS value for each listed field, or select a source
+ * output in relationshipOverrides to enable resource references.
  */
 export const AWSListenerRelationshipIssues = [
   {
@@ -1073,8 +978,8 @@ export const AWSListenerResourceTypeSchema = Schema.Struct({
 });
 
 /**
- * The AWSListenerResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSListenerResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSListenerResource<
   Props = AWSListenerProps,
@@ -1097,10 +1002,9 @@ export class AWSListenerResource<
       },
     });
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The ListenerArn getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get ListenerArn(): Required<AWSListenerOutputs>["ListenerArn"] {
     const value: Required<AWSListenerOutputs>["ListenerArn"] =
@@ -1112,12 +1016,27 @@ export class AWSListenerResource<
       );
     return value;
   }
+  /**
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   */
+  output<Name extends keyof typeof AWSListenerOutputsSchema.fields>(
+    name: Name,
+  ) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSListenerOutputsSchema.fields[name]),
+    );
+  }
 }
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSListenerDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSListenerDeclaration<Props>(
   key: ResourceKey,
@@ -1129,38 +1048,27 @@ export function createAWSListenerDeclaration<Props>(
     props,
     binding,
   );
-
   return resource;
 }
 
-/**
- * The AWSListener resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
 export const AWSListener = Effect.fn("AWSListener")(function* (input: {
   logicalId: string;
   props: AWSListenerProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-
   const key: ResourceKey = { logicalId: input.logicalId };
-
   const declaration = yield* graph.resource(key);
-
   const props = yield* Schema.decodeEffect(AWSListenerPropsSchema)(input.props);
-
   yield* declaration.registerEntity(AWSListenerResourceTypeSchema, {
     propsSchema: AWSListenerPropsSchema,
     requestSchema: AWSListenerRequestSchema,
     outputsSchema: AWSListenerOutputsSchema,
     props,
   });
-
   const resource: AWSListenerResource = createAWSListenerDeclaration(
     key,
     props,
     declaration.outputs,
   );
-
   return resource;
 });

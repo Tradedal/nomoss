@@ -1,10 +1,31 @@
 # AWS provider resource coverage
 
-The [declaration manifest](../../tools/awsServiceResources/sources/resources.json) lists the AWS resources that applications can declare in TypeScript. A stack can deploy a type when the [AWS provider](../../providers/aws/management/resourcePolicies.ts) registers a policy that executes its resource commands.
+## Resources a stack can manage
+
+The [management registry](../../providers/aws/generated/managementRegistry.ts) lists the resource types with native AWS policies. The table uses the resource names from the generated TypeScript declarations.
+
+| AWS service | Resources |
+| --- | --- |
+| API Gateway V2 | Api, ApiMapping, Authorizer, DomainName, Integration, Route, Stage |
+| Certificate Manager (ACM) | Certificate |
+| CloudFront | Distribution, OriginAccessControl |
+| CloudWatch | Alarm |
+| CloudWatch Logs | LogGroup |
+| Cognito | UserPool, UserPoolClient, UserPoolDomain |
+| DynamoDB | Table |
+| EC2 | Elastic IP (EIP), InternetGateway, NatGateway, Route, RouteTable, Subnet, SubnetRouteTableAssociation, VPC, VPCEndpoint, VPCGatewayAttachment |
+| EventBridge | Rule |
+| IAM | Role |
+| Lambda | EventInvokeConfig, Function, Permission |
+| Resource Access Manager (RAM) | ResourceShare |
+| Route 53 | HostedZone, RecordSet |
+| S3 | Bucket, BucketPolicy |
+| SQS | Queue, QueueInlinePolicy |
+| Systems Manager | Parameter |
 
 ## Core AWS declarations
 
-The [generated resource modules](../../providers/aws/generated/resources/) provide 168 declarations across 28 AWS services. Import a declaration from `@nomoss/aws/resources/<service>/<resource>`, for example `@nomoss/aws/resources/dynamodb/table`. The manifest gives the exact selection and pinned Registry source for each type.
+Import a [generated resource declaration](../../providers/aws/generated/resources/) from `@nomoss/aws/resources/<service>/<resource>`, for example `@nomoss/aws/resources/sqs/queue`. The [declaration manifest](../../tools/awsServiceResources/sources/resources.json) records the pinned AWS Registry source for each type. A stack rejects apply for a type that has a declaration but lacks a management policy.
 
 | Application need | Services with declarations |
 | --- | --- |
@@ -16,11 +37,19 @@ The [generated resource modules](../../providers/aws/generated/resources/) provi
 
 ## API Gateway V2
 
-The [generated declarations](../../providers/aws/generated/resources/apigatewayv2/) cover API, integration, route, stage, and other gateway settings. The [management tracker](../../attempts/dev-attempts_aws-resource-management-repair.md#expand-aws-resource-coverage) tracks the native policies needed to deploy the HTTP workload.
+The [Items API example](../../examples/items-api/README.md) declares an HTTP API, a Cognito JWT authorizer, one Lambda integration per route, and a stage that publishes the routes automatically. The custom domain maps to that stage.
 
 ## Lambda
 
 The [Lambda Function policy](../../providers/aws/management/lambda/functionPolicy.ts) lets a stack create, update, reconcile, and remove a function through the native Lambda API. A stack can deploy new code to the same function and clear its environment by removing the declared settings. The stack keeps tags added outside its declaration. See the [Lambda tracker](../../attempts/dev-attempts_aws-lambda.md#lambda-function-rewrite) for the validation results.
+
+Import [eventBridgeRuleWithLambdaTargets](../../providers/aws/resources/events/targets.ts) from `@nomoss/aws/events/targets` to send events from a declared rule to functions in the same stack. Nomoss grants EventBridge invocation permission for that rule's ARN. The [live test](../../tests/aws/native/lambda/eventBridge.integration.test.ts) changed the payload sent to a report writer and removed the connection while keeping the function available.
+
+A stack can manage [Lambda invocation settings](../../providers/aws/management/lambda/eventInvokeConfig.ts) and the [SQS queue](../../providers/aws/management/sqs/queue.ts) used for delivery of invocation records. The [live stack test](../../tests/aws/native/lambda/eventInvokeConfig.integration.test.ts) changed which outcomes were reported, then removed reporting while leaving the function and queue available.
+
+## Storage policies and monitoring
+
+Declare an [S3 bucket policy](../../providers/aws/management/s3/bucketPolicyDocument.ts) or an [SQS queue inline policy](../../providers/aws/management/sqs/queueInlinePolicy.ts) to manage the complete policy document for one resource. A stack can refer directly to the bucket or queue declaration. Declare a [CloudWatch Logs log group](../../providers/aws/management/cloudwatchLogs/logGroup.ts) to set retention for application logs and a [CloudWatch metric alarm](../../providers/aws/management/cloudwatch/alarm.ts) to monitor a metric such as Lambda errors.
 
 ## AWS Resource Access Manager
 
@@ -34,7 +63,7 @@ Systems Manager includes all nine pinned `AWS::SSM` declarations. Applications c
 
 EventBridge includes all 14 pinned declarations across Events, EventSchemas, Scheduler, and Pipes. The catalog includes global routing and schema discovery as well as event buses, rules, schedules, and pipes. A schema or registry policy can refer directly to its schema registry.
 
-These three groups have generated declarations. Their native management registrations are still pending.
+The [native EventBridge rule policy](../../providers/aws/management/events/rule.ts) manages a rule's schedule or event pattern and its targets. The [native Systems Manager parameter policy](../../providers/aws/management/ssm/parameter.ts) manages parameter values and configuration.
 
 ## IAM
 
@@ -48,13 +77,29 @@ Pass the VPC declaration as `VpcId` on an [AWSSubnet declaration](../../provider
 
 Declare a [route table](../../providers/aws/generated/resources/ec2/routetable.ts) and pass it with the subnet to a [subnet route table association](../../providers/aws/generated/resources/ec2/subnetroutetableassociation.ts). The [live routing case](../../tests/aws/native/ec2/routeTable.integration.test.ts) verifies that changing the selected table creates a new association for the same subnet. Between removal and creation, AWS uses the VPC's main table. The [VPC coverage tracker](../../attempts/dev-attempts_aws-vpc-coverage.md) maps the remaining configurations in the CDK VPC guide to native work.
 
+Pass the isolated subnet's route table to an [EC2 gateway declaration](../../providers/aws/generated/resources/ec2/vpcendpoint.ts) for DynamoDB. Nomoss confirms that EC2 has associated the declared route table with the gateway.
+
 Declare an [internet gateway](../../providers/aws/generated/resources/ec2/internetgateway.ts) to manage the gateway independently of a VPC. The [live gateway case](../../tests/aws/native/ec2/internetGateway.integration.test.ts) verifies that a stack can remove its own tag while preserving the gateway ID and tags set outside the stack. Teardown removes the gateway by its saved ID.
 
 For a public subnet, declare the [VPC gateway attachment](../../providers/aws/generated/resources/ec2/vpcgatewayattachment.ts) and the [default route](../../providers/aws/generated/resources/ec2/route.ts). Pass the gateway to the route as its target. Call `requireBefore(attachment.key, route.key, reason)` inside the stack declaration to make apply confirm the attachment first and teardown remove the route first. The [live routing case](../../tests/aws/native/ec2/routeTable.integration.test.ts) verifies that replacing the VPC restores the subnet's active default route through the same internet gateway.
 
+For IPv4 egress from a private subnet, pass an [Elastic IP](../../providers/aws/generated/resources/ec2/eip.ts) as the `AllocationId` of a [public NAT gateway](../../providers/aws/generated/resources/ec2/natgateway.ts) in a public subnet. Make the gateway depend on the public subnet's route table association and internet route with `requireBefore`. Use the NAT gateway as the target of the private route table's default route. Keep an isolated subnet in a separate table without a default route. The [local routing case](../../tests/aws/ec2PrivateRouting.test.ts) verifies the route and recovery after an interrupted allocation.
+
+The Elastic IP policy manages allocations and tags. Instance association and address transfer require separate support. The NAT gateway policy updates tags in place. To replace a public NAT gateway while it still serves traffic, use a different Elastic IP allocation for the replacement.
+
 ## Public DNS and TLS
 
-The catalog includes declarations for [Route 53 hosted zones](../../providers/aws/generated/resources/route53/hostedzone.ts) and [record sets](../../providers/aws/generated/resources/route53/recordset.ts), [ACM certificates](../../providers/aws/generated/resources/certificatemanager/certificate.ts), and [CloudFront distributions](../../providers/aws/generated/resources/cloudfront/distribution.ts). Native management for these types is pending in the [AWS policy registry](../../providers/aws/management/resourcePolicies.ts#L55).
+Nomoss manages [Route 53 public hosted zones](../../providers/aws/management/route53/hostedZone.ts) and [record sets](../../providers/aws/management/route53/recordSet.ts). The record policy accepts every record type in the Route 53 model, including aliases and records with routing policies. Use [record adoption](resource-operations.md#adopt-an-existing-record-set) to claim a retained record while keeping its DNS answers.
+
+## CloudFront and ACM
+
+| Resource | What a stack manages |
+| --- | --- |
+| [ACM certificate](../../providers/aws/management/acm/certificate.ts) | Requests the certificate and waits for ACM to issue it before a dependent receives its ARN. Supply a Route 53 hosted zone ID to publish the validation CNAME. The CNAME stays in DNS for later issuance and renewal. Changes to the export setting replace the certificate. |
+| [CloudFront distribution](../../providers/aws/management/cloudfront/distribution.ts) | Manages the configuration, including viewer certificates, aliases, origins, and cache behaviors. Nomoss uses the current distribution version for updates and disables the distribution before removal. A stack can adopt a distribution by account and ID. |
+| [CloudFront origin access control](../../providers/aws/management/cloudfront/originAccessControl.ts) | Manages the settings that tell CloudFront how to sign requests to an origin. The distribution references the control by ID, and the origin's own policy grants CloudFront access. |
+
+CloudFront Functions, cache policies, origin request policies, and response headers policies have declarations. Use existing resources for these settings: pass a function ARN or a policy ID to the distribution. The [live distribution test](../../tests/aws/native/cloudfront/distribution.integration.test.ts) serves HTML from a private S3 bucket over HTTP and HTTPS at a delegated Route 53 name. It also checks that the direct S3 URL returns HTTP 403.
 
 ## Foundational SDK inventory
 
@@ -63,7 +108,7 @@ The [SDK feature table](aws-sdk-feature-support.md) describes protocol, routing,
 | Service | Pinned manifest | SDK result | Live verification |
 | --- | --- | --- | --- |
 | AWS Account Management | [account.json](../../tools/awsServiceResources/sources/account.json) | Published all 18 operations. | `GetRegionOptStatus` returned HTTP 403 `ForbiddenException`. [Trace](http://localhost:16686/trace/3c1c87cbca66d52fde124a50ba77a35c) |
-| ACM | [acm.json](../../tools/awsServiceResources/sources/acm.json) | Exports all 40 operations. Signed HTTP fixtures verified custom URLs with FIPS or dual stack. | `GetAccountConfiguration` and `ListAcmeEndpoints` passed. The `ListCertificates` reply failed validation at `CertificateSummaryList[0].KeyAlgorithm`. |
+| ACM | [acm.json](../../tools/awsServiceResources/sources/acm.json) | Exports all 40 operations. Signed HTTP fixtures verified custom URLs with FIPS or dual stack. The response schemas preserve the key algorithm spelling AWS returns. | `GetAccountConfiguration` and `ListAcmeEndpoints` passed. The certificate policy used `DescribeCertificate` to confirm that ACM issued a DNS-validated certificate. |
 | API Gateway | [apigateway.json](../../tools/awsServiceResources/sources/apigateway.json) | Exports all 124 operations. `GetExport` accepts the export options map and returns the document bytes and modeled headers. | Pending. A signed request against an HTTP fixture requested integration extensions and decoded YAML bytes. |
 | API Gateway V2 | [apigatewayv2.json](../../tools/awsServiceResources/sources/apigatewayv2.json) | Exports all 103 operations. `ExportApi` returns the document bytes. | Pending. A signed request against an HTTP fixture decoded a YAML export. |
 | Application Auto Scaling | [application-auto-scaling.json](../../tools/awsServiceResources/sources/application-auto-scaling.json) | Published all 14 operations. | `DescribeScalableTargets` found no ECS scaling targets. [Trace](http://localhost:16686/trace/c9e278722857d4ddba7dc2b78012b824) |
@@ -89,7 +134,7 @@ The [SDK feature table](aws-sdk-feature-support.md) describes protocol, routing,
 | DataSync | [datasync.json](../../tools/awsServiceResources/sources/datasync.json) | Published all 53 operations. | `ListTasks` found no tasks. [Trace](http://localhost:16686/trace/d73dde96fe50b807ecf3e18b1c5cb21d) |
 | Direct Connect | [direct-connect.json](../../tools/awsServiceResources/sources/direct-connect.json) | Published all 73 operations. | `DescribeLocations` returned 14 locations. [Trace](http://localhost:16686/trace/18fa611665110c127c295a03ebbe2de5) |
 | DynamoDB | [dynamodb.json](../../tools/awsServiceResources/sources/dynamodb.json) | Published all 58 operations. | Pending. |
-| EC2 | [ec2.json](../../tools/awsServiceResources/sources/ec2.json) | Exports operations for VPCs, subnets, route tables, subnet route table associations, routes, internet gateways, and VPC gateway attachments. Describe operations for VPCs, subnets, route tables, and internet gateways have page streams. | Live stacks verified subnet updates, route table reassignment, gateway tag ownership, and restoration of an active default route after VPC replacement. |
+| EC2 | [ec2.json](../../tools/awsServiceResources/sources/ec2.json) | Exports operations for VPCs, subnets, routes, route tables, subnet route table associations, internet gateways, gateway attachments, Elastic IPs, and NAT gateways. Describe operations for VPCs, subnets, route tables, internet gateways, and NAT gateways have page streams. | Live stacks verified subnet updates, route table reassignment, gateway tag ownership, and restoration of an active default route after VPC replacement. The local private routing case verifies Elastic IP recovery, NAT routing, and teardown. |
 | ECR | [ecr.json](../../tools/awsServiceResources/sources/ecr.json) | Published all 62 operations. | `DescribeRepositories` returned a repository. [Trace](http://localhost:16686/trace/2a9b05a299113e0e3847d7170f8b0d5d) |
 | ECS | [ecs.json](../../tools/awsServiceResources/sources/ecs.json) | Published all 88 operations. | Pending. |
 | EFS | [efs.json](../../tools/awsServiceResources/sources/efs.json) | Published all 31 operations. | `DescribeFileSystems` returned a file system. [Trace](http://localhost:16686/trace/75d549855a41c88915f6a274c1f03d1c) |

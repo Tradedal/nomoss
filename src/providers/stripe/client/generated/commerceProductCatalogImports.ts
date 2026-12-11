@@ -1,7 +1,5 @@
-// This schema module comes from the selected resource contracts. Do not edit.
-
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's compiled regular expressions.
-import { Effect, Schema } from "effect";
+// biome-ignore-all lint/complexity/useRegexLiterals: Preserve the provider pattern source and flags.
+import { Effect, Function as Fn, Schema } from "effect";
 import { StripeClient } from "../stripeClient.js";
 import type { StripeOperation } from "../stripeClientModel.js";
 import { stripeApiBaseUrl, stripeApiVersion } from "./configuration.js";
@@ -12,136 +10,147 @@ import {
   Stripev2_error_resource_missing,
 } from "./models/v2Errors.js";
 
-export type GetV2CommerceProductCatalogImportsInput = {
-  readonly created?: string;
-  readonly created_gt?: string;
-  readonly created_gte?: string;
-  readonly created_lt?: string;
-  readonly created_lte?: string;
-  readonly feed_type?: "inventory" | "pricing" | "product" | "promotion";
-  readonly limit?: number;
-  readonly page?: string;
-  readonly status?:
-    | "awaiting_upload"
-    | "failed"
-    | "processing"
-    | "succeeded"
-    | "succeeded_with_errors";
-};
-export type GetV2CommerceProductCatalogImportsOutput = {
-  readonly data: ReadonlyArray<Stripev2_commerce_product_catalog_import>;
-  readonly next_page_url: string | null;
-  readonly previous_page_url: string | null;
-} & { readonly [x: string]: Schema.Json };
-export type GetV2CommerceProductCatalogImportsError = Stripev2_error;
-export type PostV2CommerceProductCatalogImportsInput = {
-  readonly feed_type: "inventory" | "pricing" | "product" | "promotion";
-  readonly metadata: { readonly [x: string]: string };
-  readonly mode: "replace" | "upsert";
-};
-export type PostV2CommerceProductCatalogImportsOutput =
-  Stripev2_commerce_product_catalog_import;
-export type PostV2CommerceProductCatalogImportsError =
-  | Stripev2_error_not_found
-  | Stripev2_error;
-export type GetV2CommerceProductCatalogImportsIdInput = { readonly id: string };
-export type GetV2CommerceProductCatalogImportsIdOutput =
-  Stripev2_commerce_product_catalog_import;
-export type GetV2CommerceProductCatalogImportsIdError =
-  | Stripev2_error_resource_missing
-  | Stripev2_error;
-
-export const GetV2CommerceProductCatalogImportsInput = Schema.Struct({
-  created: Schema.optionalKey(Schema.String.annotate({ format: "date-time" })),
-  created_gt: Schema.optionalKey(
-    Schema.String.annotate({ format: "date-time" }),
-  ),
-  created_gte: Schema.optionalKey(
-    Schema.String.annotate({ format: "date-time" }),
-  ),
-  created_lt: Schema.optionalKey(
-    Schema.String.annotate({ format: "date-time" }),
-  ),
-  created_lte: Schema.optionalKey(
-    Schema.String.annotate({ format: "date-time" }),
-  ),
-  feed_type: Schema.optionalKey(
-    Schema.Literals(["inventory", "pricing", "product", "promotion"]),
-  ),
-  limit: Schema.optionalKey(Schema.Int),
-  page: Schema.optionalKey(Schema.String),
-  status: Schema.optionalKey(
-    Schema.Literals([
-      "awaiting_upload",
-      "failed",
-      "processing",
-      "succeeded",
-      "succeeded_with_errors",
-    ]),
-  ),
-});
-export const GetV2CommerceProductCatalogImportsOutput = Schema.StructWithRest(
-  Schema.Struct({
-    data: Schema.Array(Stripev2_commerce_product_catalog_import).annotate({
-      description: "List of ProductCatalogImport objects.",
+const initializeSchema = /* @__PURE__ */ Fn.apply(undefined);
+export const GetV2CommerceProductCatalogImportsInput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      created: Schema.optionalKey(
+        Schema.String.annotate({ format: "date-time" }),
+      ),
+      created_gt: Schema.optionalKey(
+        Schema.String.annotate({ format: "date-time" }),
+      ),
+      created_gte: Schema.optionalKey(
+        Schema.String.annotate({ format: "date-time" }),
+      ),
+      created_lt: Schema.optionalKey(
+        Schema.String.annotate({ format: "date-time" }),
+      ),
+      created_lte: Schema.optionalKey(
+        Schema.String.annotate({ format: "date-time" }),
+      ),
+      feed_type: Schema.optionalKey(
+        Schema.Union([
+          Schema.Literal("inventory"),
+          Schema.Literal("pricing"),
+          Schema.Literal("product"),
+          Schema.Literal("promotion"),
+        ]),
+      ),
+      limit: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+      page: Schema.optionalKey(Schema.String),
+      status: Schema.optionalKey(
+        Schema.Union([
+          Schema.Literal("awaiting_upload"),
+          Schema.Literal("failed"),
+          Schema.Literal("processing"),
+          Schema.Literal("succeeded"),
+          Schema.Literal("succeeded_with_errors"),
+        ]),
+      ),
     }),
-    next_page_url: Schema.Union([
-      Schema.String.annotate({
+  );
+export type GetV2CommerceProductCatalogImportsInput =
+  typeof GetV2CommerceProductCatalogImportsInput.Type;
+export const PostV2CommerceProductCatalogImportsInput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      feed_type: Schema.Union([
+        Schema.Literal("inventory"),
+        Schema.Literal("pricing"),
+        Schema.Literal("product"),
+        Schema.Literal("promotion"),
+      ]).annotate({ description: "The type of catalog data to import." }),
+      metadata: Schema.Record(Schema.String, Schema.String).annotate({
         description:
-          "URL to fetch the next page of the list. If there are no more pages, the value is null.",
+          "Additional information about the import in a structured format.",
       }),
-      Schema.Null,
-    ]),
-    previous_page_url: Schema.Union([
-      Schema.String.annotate({
+      mode: Schema.Union([
+        Schema.Literal("replace"),
+        Schema.Literal("upsert"),
+      ]).annotate({
         description:
-          "URL to fetch the previous page of the list. If there are no previous pages, the value is null.",
+          "The strategy for handling existing catalog data during import.",
       }),
-      Schema.Null,
-    ]),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
+    }),
+  );
+export type PostV2CommerceProductCatalogImportsInput =
+  typeof PostV2CommerceProductCatalogImportsInput.Type;
+export const GetV2CommerceProductCatalogImportsIdInput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      id: Schema.String,
+    }),
+  );
+export type GetV2CommerceProductCatalogImportsIdInput =
+  typeof GetV2CommerceProductCatalogImportsIdInput.Type;
+export const GetV2CommerceProductCatalogImportsOutput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.StructWithRest(
+      Schema.Struct({
+        data: Schema.Array(Stripev2_commerce_product_catalog_import).annotate({
+          description: "List of ProductCatalogImport objects.",
+        }),
+        next_page_url: Schema.Union([
+          Schema.String.annotate({
+            description:
+              "URL to fetch the next page of the list. If there are no more pages, the value is null.",
+          }),
+          Schema.Null,
+        ]),
+        previous_page_url: Schema.Union([
+          Schema.String.annotate({
+            description:
+              "URL to fetch the previous page of the list. If there are no previous pages, the value is null.",
+          }),
+          Schema.Null,
+        ]),
+      }),
+      [
+        Schema.Record(
+          Schema.String,
+          Schema.Json.annotate({ expected: "JSON value" }),
+        ),
+      ],
     ),
-  ],
-);
-export const GetV2CommerceProductCatalogImportsError = Schema.Union(
-  [Stripev2_error],
-  { mode: "oneOf" },
-);
-export const PostV2CommerceProductCatalogImportsInput = Schema.Struct({
-  feed_type: Schema.Literals([
-    "inventory",
-    "pricing",
-    "product",
-    "promotion",
-  ]).annotate({ description: "The type of catalog data to import." }),
-  metadata: Schema.Record(Schema.String, Schema.String).annotate({
-    description:
-      "Additional information about the import in a structured format.",
-  }),
-  mode: Schema.Literals(["replace", "upsert"]).annotate({
-    description:
-      "The strategy for handling existing catalog data during import.",
-  }),
-});
+  );
+export type GetV2CommerceProductCatalogImportsOutput =
+  typeof GetV2CommerceProductCatalogImportsOutput.Type;
 export const PostV2CommerceProductCatalogImportsOutput =
-  Stripev2_commerce_product_catalog_import;
-export const PostV2CommerceProductCatalogImportsError = Schema.Union(
-  [Stripev2_error_not_found, Stripev2_error],
-  { mode: "oneOf" },
-);
-export const GetV2CommerceProductCatalogImportsIdInput = Schema.Struct({
-  id: Schema.String,
-});
+  /* @__PURE__ */ initializeSchema(
+    () => Stripev2_commerce_product_catalog_import,
+  );
+export type PostV2CommerceProductCatalogImportsOutput =
+  typeof PostV2CommerceProductCatalogImportsOutput.Type;
 export const GetV2CommerceProductCatalogImportsIdOutput =
-  Stripev2_commerce_product_catalog_import;
-export const GetV2CommerceProductCatalogImportsIdError = Schema.Union(
-  [Stripev2_error_resource_missing, Stripev2_error],
-  { mode: "oneOf" },
-);
+  PostV2CommerceProductCatalogImportsOutput;
+export type GetV2CommerceProductCatalogImportsIdOutput =
+  typeof GetV2CommerceProductCatalogImportsIdOutput.Type;
+export const GetV2CommerceProductCatalogImportsError =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Union([Stripev2_error], {
+      mode: "oneOf",
+    }),
+  );
+export type GetV2CommerceProductCatalogImportsError =
+  typeof GetV2CommerceProductCatalogImportsError.Type;
+export const PostV2CommerceProductCatalogImportsError =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Union([Stripev2_error_not_found, Stripev2_error], {
+      mode: "oneOf",
+    }),
+  );
+export type PostV2CommerceProductCatalogImportsError =
+  typeof PostV2CommerceProductCatalogImportsError.Type;
+export const GetV2CommerceProductCatalogImportsIdError =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Union([Stripev2_error_resource_missing, Stripev2_error], {
+      mode: "oneOf",
+    }),
+  );
+export type GetV2CommerceProductCatalogImportsIdError =
+  typeof GetV2CommerceProductCatalogImportsIdError.Type;
+
 /**
  * The GetV2CommerceProductCatalogImportsOperation value selects the schemas
  * that validate requests and decode responses for this API version.
@@ -219,50 +228,57 @@ export const GetV2CommerceProductCatalogImportsIdOperation: StripeOperation & {
  * The makeCommerceProductCatalogImportsClient Effect obtains the application's StripeClient service.
  * Its result exposes functions with the contracts fixed by this specification.
  */
-export const makeCommerceProductCatalogImportsClient = Effect.gen(function* () {
-  const client = yield* StripeClient;
-  /**
-   * The GetV2CommerceProductCatalogImports function validates its request before it invokes Stripe.
-   * The result is the decoded response. Failures in transport or validation
-   * and modeled Stripe errors propagate to the caller.
-   */
-  const GetV2CommerceProductCatalogImports = Effect.fn(
-    "commerceProductCatalogImports.GetV2CommerceProductCatalogImports",
-  )(function* (input: GetV2CommerceProductCatalogImportsInput) {
-    const response: GetV2CommerceProductCatalogImportsOutput =
-      yield* client.invoke(GetV2CommerceProductCatalogImportsOperation, input);
-    return response;
+export const makeCommerceProductCatalogImportsClient =
+  /* @__PURE__ */ Effect.gen(function* () {
+    const client = yield* StripeClient;
+    /**
+     * The GetV2CommerceProductCatalogImports function validates its request before it invokes Stripe.
+     * The result is the decoded response. Failures in transport or validation
+     * and modeled Stripe errors propagate to the caller.
+     */
+    const GetV2CommerceProductCatalogImports = Effect.fn(
+      "commerceProductCatalogImports.GetV2CommerceProductCatalogImports",
+    )(function* (input: GetV2CommerceProductCatalogImportsInput) {
+      const response: GetV2CommerceProductCatalogImportsOutput =
+        yield* client.invoke(
+          GetV2CommerceProductCatalogImportsOperation,
+          input,
+        );
+      return response;
+    });
+    /**
+     * The PostV2CommerceProductCatalogImports function validates its request before it invokes Stripe.
+     * The result is the decoded response. Failures in transport or validation
+     * and modeled Stripe errors propagate to the caller.
+     */
+    const PostV2CommerceProductCatalogImports = Effect.fn(
+      "commerceProductCatalogImports.PostV2CommerceProductCatalogImports",
+    )(function* (input: PostV2CommerceProductCatalogImportsInput) {
+      const response: PostV2CommerceProductCatalogImportsOutput =
+        yield* client.invoke(
+          PostV2CommerceProductCatalogImportsOperation,
+          input,
+        );
+      return response;
+    });
+    /**
+     * The GetV2CommerceProductCatalogImportsId function validates its request before it invokes Stripe.
+     * The result is the decoded response. Failures in transport or validation
+     * and modeled Stripe errors propagate to the caller.
+     */
+    const GetV2CommerceProductCatalogImportsId = Effect.fn(
+      "commerceProductCatalogImports.GetV2CommerceProductCatalogImportsId",
+    )(function* (input: GetV2CommerceProductCatalogImportsIdInput) {
+      const response: GetV2CommerceProductCatalogImportsIdOutput =
+        yield* client.invoke(
+          GetV2CommerceProductCatalogImportsIdOperation,
+          input,
+        );
+      return response;
+    });
+    return {
+      GetV2CommerceProductCatalogImports,
+      PostV2CommerceProductCatalogImports,
+      GetV2CommerceProductCatalogImportsId,
+    };
   });
-  /**
-   * The PostV2CommerceProductCatalogImports function validates its request before it invokes Stripe.
-   * The result is the decoded response. Failures in transport or validation
-   * and modeled Stripe errors propagate to the caller.
-   */
-  const PostV2CommerceProductCatalogImports = Effect.fn(
-    "commerceProductCatalogImports.PostV2CommerceProductCatalogImports",
-  )(function* (input: PostV2CommerceProductCatalogImportsInput) {
-    const response: PostV2CommerceProductCatalogImportsOutput =
-      yield* client.invoke(PostV2CommerceProductCatalogImportsOperation, input);
-    return response;
-  });
-  /**
-   * The GetV2CommerceProductCatalogImportsId function validates its request before it invokes Stripe.
-   * The result is the decoded response. Failures in transport or validation
-   * and modeled Stripe errors propagate to the caller.
-   */
-  const GetV2CommerceProductCatalogImportsId = Effect.fn(
-    "commerceProductCatalogImports.GetV2CommerceProductCatalogImportsId",
-  )(function* (input: GetV2CommerceProductCatalogImportsIdInput) {
-    const response: GetV2CommerceProductCatalogImportsIdOutput =
-      yield* client.invoke(
-        GetV2CommerceProductCatalogImportsIdOperation,
-        input,
-      );
-    return response;
-  });
-  return {
-    GetV2CommerceProductCatalogImports,
-    PostV2CommerceProductCatalogImports,
-    GetV2CommerceProductCatalogImportsId,
-  };
-});

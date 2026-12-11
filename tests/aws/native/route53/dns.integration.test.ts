@@ -2,7 +2,12 @@ import { NodeServices } from "@effect/platform-node";
 import { assert, it } from "@effect/vitest";
 import { AwsAccountId, AwsServiceError } from "@nomoss/aws/model";
 import { makeRoute53Client } from "@nomoss/aws/route-53";
-import type { ResourceRecordSet } from "@nomoss/aws/route-53/schemas";
+import type {
+  Change,
+  GetChangeResponse,
+  ResourceRecordSet,
+  RRType,
+} from "@nomoss/aws/route-53/schemas";
 import { makeSTSClient } from "@nomoss/aws/sts";
 import {
   Array as Arr,
@@ -10,9 +15,12 @@ import {
   Effect,
   Exit,
   Layer,
+  Match,
   Option,
-  Schedule,
+  pipe,
+  Record,
   String as Str,
+  Struct,
 } from "effect";
 import { SecureRandom } from "effect/crypto";
 import { KeyValueStore } from "effect/persistence";
@@ -22,6 +30,7 @@ import {
 } from "../../../../providers/aws/generated/resources/route53/hostedzone.js";
 import { AWSRecordSet } from "../../../../providers/aws/generated/resources/route53/recordset.js";
 import { awsNativeStackLayer } from "../../../../providers/aws/runtime.js";
+import { ResourceStabilization } from "../../../../src/core/resource/resourceStabilization.js";
 import {
   ResourceStackOperations,
   resourceStackOperationsLayer,
@@ -63,6 +72,284 @@ const requireIntegrationAccount = Effect.fn(
   return expected;
 });
 
+const waitForChange = Effect.fn("Route53Integration.waitForChange")(function* (
+  changeId: string,
+) {
+  const route53 = yield* makeRoute53Client;
+  const stabilization = yield* ResourceStabilization;
+  const Id = Str.replace("/change/", "")(changeId);
+
+  yield* route53
+    .getChange({ Id })
+    .pipe(
+      stabilization.waitFor<GetChangeResponse>(
+        ({ ChangeInfo }) => ChangeInfo.Status === "INSYNC",
+        "2 minutes",
+      ),
+    );
+});
+
+const retainedRecords = (
+  zone: string,
+  zoneId: string,
+): ReadonlyArray<ResourceRecordSet> => {
+  const digest = "ab".repeat(32);
+  const values: Readonly<Record<Exclude<RRType, "SOA">, string>> = {
+    A: "192.0.2.30",
+    AAAA: "2001:db8::30",
+    CAA: '0 issue "example.test"',
+    CNAME: `a.${zone}`,
+    DS: `33783 13 2 ${digest}`,
+    HTTPS: `1 a.${zone} alpn="h2"`,
+    MX: `10 a.${zone}`,
+    NAPTR: `100 10 "s" "SIP+D2U" "" srv.${zone}`,
+    NS: "ns.example.test.",
+    PTR: `a.${zone}`,
+    SPF: '"v=spf1 -all"',
+    SRV: `10 5 5060 a.${zone}`,
+    SSHFP: `4 2 ${digest}`,
+    SVCB: `1 a.${zone} alpn="h2"`,
+    TLSA: `3 1 1 ${digest}`,
+    TXT: '"origin verification"',
+  };
+  const ordinary = Arr.map(Record.toEntries(values), ([Type, Value]) => ({
+    Name: `${Str.toLowerCase(Type)}.${zone}`,
+    Type,
+    TTL: 60,
+    ResourceRecords: [{ Value }],
+  }));
+
+  const aliases = Arr.map(["A", "AAAA"] as const, (Type) => ({
+    Name: `service.${zone}`,
+    Type,
+    AliasTarget: {
+      HostedZoneId: zoneId,
+      DNSName: `${Str.toLowerCase(Type)}.${zone}`,
+      EvaluateTargetHealth: false,
+    },
+  }));
+
+  const weighted = Arr.map(
+    [
+      ["primary", "192.0.2.31"],
+      ["secondary", "192.0.2.32"],
+    ] as const,
+    ([SetIdentifier, Value]) => ({
+      Name: `reports.${zone}`,
+      Type: "A" as const,
+      SetIdentifier,
+      Weight: 1,
+      TTL: 60,
+      ResourceRecords: [{ Value }],
+    }),
+  );
+
+  return Arr.appendAll(Arr.appendAll(ordinary, aliases), weighted);
+};
+
+const recordProps = (HostedZoneId: string, record: ResourceRecordSet) => {
+  const values = Option.match(Option.fromUndefinedOr(record.ResourceRecords), {
+    onNone: () => ({}),
+    onSome: (entries) => ({
+      ResourceRecords: Arr.map(entries, ({ Value }) => Value),
+    }),
+  });
+  const ttl = Option.match(Option.fromUndefinedOr(record.TTL), {
+    onNone: () => ({}),
+    onSome: (seconds) => ({ TTL: String(seconds) }),
+  });
+
+  return pipe(
+    Struct.omit(record, ["ResourceRecords", "TTL", "TrafficPolicyInstanceId"]),
+    Struct.assign({ HostedZoneId }),
+    Struct.assign(values),
+    Struct.assign(ttl),
+  );
+};
+
+/**
+ * A retained zone can contain mail, verification, alias, and routed
+ * records that must keep answering during adoption. Compare the live
+ * records before and after apply, then change one routed member.
+ *
+ * @see ../../../../docs/application/resource-operations.md (Adopt an existing record set)
+ */
+it.live(
+  "Adopting retained records preserves DNS answers and lets Nomoss update one routed record",
+  () =>
+    Effect.gen(function* () {
+      const stacks = yield* ResourceStackOperations;
+      const route53 = yield* makeRoute53Client;
+      const random = yield* SecureRandom.SecureRandom;
+      const account = yield* requireIntegrationAccount();
+
+      const stackName = `nomoss-records-${yield* random.uuidV4()}`;
+      const zoneName = `${stackName}.test.`;
+      const { HostedZone, ChangeInfo } = yield* route53.createHostedZone({
+        Name: zoneName,
+        CallerReference: stackName,
+      });
+
+      const HostedZoneId = Str.replace("/hostedzone/", "")(HostedZone.Id);
+      const records = retainedRecords(zoneName, HostedZoneId);
+      const readRecords = Effect.fn("Route53Integration.readRecords")(() =>
+        route53
+          .listResourceRecordSets({ HostedZoneId })
+          .pipe(Effect.map(({ ResourceRecordSets }) => ResourceRecordSets)),
+      );
+
+      const changeRecords = Effect.fnUntraced(function* (
+        Changes: ReadonlyArray<Change>,
+      ) {
+        const result = yield* route53.changeResourceRecordSets({
+          HostedZoneId,
+          ChangeBatch: { Changes },
+        });
+
+        yield* waitForChange(result.ChangeInfo.Id);
+      });
+
+      yield* Effect.addFinalizer(() =>
+        Effect.gen(function* () {
+          const live = yield* readRecords();
+          const reclaim = Arr.filter(
+            live,
+            ({ Name, Type }) =>
+              Name !== zoneName || (Type !== "NS" && Type !== "SOA"),
+          );
+
+          yield* changeRecords(
+            Arr.map(reclaim, (ResourceRecordSet) => ({
+              Action: "DELETE",
+              ResourceRecordSet,
+            })),
+          ).pipe(
+            Effect.when(Effect.succeed(Arr.isReadonlyArrayNonEmpty(reclaim))),
+          );
+
+          const deleted = yield* route53.deleteHostedZone({ Id: HostedZoneId });
+          yield* waitForChange(deleted.ChangeInfo.Id);
+        }).pipe(Effect.orDie),
+      );
+
+      yield* waitForChange(ChangeInfo.Id);
+      yield* changeRecords(
+        Arr.map(records, (ResourceRecordSet) => ({
+          Action: "CREATE",
+          ResourceRecordSet,
+        })),
+      );
+
+      const before = yield* readRecords();
+
+      const aliasAnswer = Effect.fn("Route53Integration.aliasAnswer")(() =>
+        route53
+          .testDNSAnswer({
+            HostedZoneId,
+            RecordName: `service.${zoneName}`,
+            RecordType: "A",
+          })
+          .pipe(
+            Effect.map(({ RecordData, ResponseCode }) => ({
+              RecordData,
+              ResponseCode,
+            })),
+          ),
+      );
+
+      const answerBefore = yield* aliasAnswer();
+
+      const declare = (
+        name: string,
+        selected: ReadonlyArray<ResourceRecordSet>,
+        configure: (record: ResourceRecordSet) => ResourceRecordSet,
+      ) =>
+        stacks.Stack(
+          name,
+          Effect.gen(function* () {
+            yield* Effect.forEach(
+              selected,
+              Effect.fnUntraced(function* (record, index) {
+                const resource = yield* AWSRecordSet({
+                  logicalId: `Record${index}`,
+                  props: recordProps(HostedZoneId, configure(record)),
+                });
+
+                const selection = {
+                  account,
+                  hostedZoneId: HostedZoneId,
+                  name: record.Name,
+                  type: record.Type,
+                };
+                const identity = Option.match(
+                  Option.fromUndefinedOr(record.SetIdentifier),
+                  {
+                    onNone: () => selection,
+                    onSome: (setIdentifier) =>
+                      Struct.assign(selection, { setIdentifier }),
+                  },
+                );
+
+                yield* stacks.requireAdoption(resource.key, identity);
+              }),
+              { discard: true },
+            );
+
+            return () => undefined;
+          }),
+        );
+
+      const mail = yield* Arr.findFirst(
+        before,
+        ({ Type }) => Type === "MX",
+      ).pipe(Effect.fromOption);
+      const mismatch = yield* declare(
+        `${stackName}-mismatch`,
+        [mail],
+        (record) => Struct.assign(record, { TTL: 120 }),
+      );
+      const rejected = yield* stacks.apply(mismatch).pipe(Effect.flip);
+
+      assert.include(rejected.message, "different values");
+
+      yield* stacks.apply(
+        yield* declare(stackName, before, (record) => record),
+      );
+
+      const unchanged = yield* stacks.planPrepared(
+        yield* declare(stackName, before, (record) => record),
+      );
+
+      assert.deepStrictEqual(unchanged.plan.createOrUpdate, []);
+      assert.deepStrictEqual(yield* readRecords(), before);
+      assert.deepStrictEqual(yield* aliasAnswer(), answerBefore);
+
+      const competing = yield* declare(
+        `${stackName}-other`,
+        [mail],
+        (record) => record,
+      );
+      const conflict = yield* stacks.apply(competing).pipe(Effect.flip);
+
+      assert.include(conflict.message, "already belongs");
+
+      const update = (record: ResourceRecordSet) =>
+        Match.value(record.SetIdentifier).pipe(
+          Match.when("primary", () =>
+            Struct.assign(record, {
+              ResourceRecords: [{ Value: "192.0.2.33" }],
+            }),
+          ),
+          Match.orElse(() => record),
+        );
+
+      yield* stacks.apply(yield* declare(stackName, before, update));
+
+      assert.deepStrictEqual(yield* readRecords(), Arr.map(before, update));
+    }).pipe(Effect.scoped, Effect.provide(integrationLayer)),
+  360_000,
+);
+
 /**
  * A stack taking over a hosted zone needs to preserve delegation and DNS
  * records that were already in use before it recorded ownership.
@@ -80,15 +367,6 @@ it.live(
       const stackName = `nomoss-adopt-${yield* random.uuidV4()}`;
       const Name = `${stackName}.test.`;
       const bareId = Str.replace("/hostedzone/", "");
-      const waitForChange = Effect.fnUntraced(function* (Id: string) {
-        yield* route53.getChange({ Id: Str.replace("/change/", "")(Id) }).pipe(
-          Effect.repeat({
-            until: ({ ChangeInfo }) => ChangeInfo.Status === "INSYNC",
-            schedule: Schedule.spaced("1 second"),
-          }),
-          Effect.timeout("2 minutes"),
-        );
-      });
 
       const { DelegationSet } = yield* route53.createReusableDelegationSet({
         CallerReference: stackName,
@@ -410,15 +688,7 @@ it.live(
             ChangeBatch: { Changes: [{ Action, ResourceRecordSet }] },
           });
 
-          yield* route53
-            .getChange({ Id: Str.replace("/change/", "")(ChangeInfo.Id) })
-            .pipe(
-              Effect.repeat({
-                while: ({ ChangeInfo }) => ChangeInfo.Status === "PENDING",
-                schedule: Schedule.spaced("1 second"),
-              }),
-              Effect.timeout("2 minutes"),
-            );
+          yield* waitForChange(ChangeInfo.Id);
         },
       );
 

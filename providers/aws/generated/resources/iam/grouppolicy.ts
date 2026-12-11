@@ -1,39 +1,19 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
+  ResourceInputJsonSchema,
   type ResourceKey,
+  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
-interface ResourceInputProperties {
-  readonly [x: string]: Schema.Json;
-}
-
-const ResourceInputProperties = Schema.Record(
-  Schema.String,
-  Schema.Json.annotate({ expected: "JSON value" }),
-).annotate({
-  description:
-    "The policy document.\n You must provide policies in JSON format in IAM. However, for CFN templates formatted in YAML, you can provide the policy in JSON or YAML format. CFN always converts a YAML policy to JSON format before submitting it to IAM.\n The [regex pattern](https://docs.aws.amazon.com/http://wikipedia.org/wiki/regex) used to validate this parameter is a string of characters consisting of the following:\n  +  Any printable ASCII character ranging from the space character (``\\u0020``) through the end of the ASCII character range\n  +  The printable characters in the Basic Latin and Latin-1 Supplement character set (through ``\\u00FF``)\n  +  The special characters tab (``\\u0009``), line feed (``\\u000A``), and carriage return (``\\u000D``)",
-});
-
-export interface AWSGroupPolicyProps {
-  readonly PolicyDocument: ResourceInputProperties;
-  readonly PolicyName: string;
-  readonly GroupName:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "iam";
-        readonly resource: "group";
-      }>
-    | string;
-}
+export type AWSGroupPolicyProps = typeof AWSGroupPolicyPropsSchema.Type;
 
 export const AWSGroupPolicyResourceSchema = ResourceSchemaAnnotationSchema.make(
   {
@@ -52,7 +32,13 @@ export const AWSGroupPolicyResourceSchema = ResourceSchemaAnnotationSchema.make(
 
 export const AWSGroupPolicyPropsSchema = annotateResourceSchema(
   Schema.Struct({
-    PolicyDocument: ResourceInputProperties,
+    PolicyDocument: Schema.Record(
+      Schema.String,
+      ResourceInputJsonSchema,
+    ).annotate({
+      description:
+        "The policy document.\n You must provide policies in JSON format in IAM. However, for CFN templates formatted in YAML, you can provide the policy in JSON or YAML format. CFN always converts a YAML policy to JSON format before submitting it to IAM.\n The [regex pattern](https://docs.aws.amazon.com/http://wikipedia.org/wiki/regex) used to validate this parameter is a string of characters consisting of the following:\n  +  Any printable ASCII character ranging from the space character (``\\u0020``) through the end of the ASCII character range\n  +  The printable characters in the Basic Latin and Latin-1 Supplement character set (through ``\\u00FF``)\n  +  The special characters tab (``\\u0009``), line feed (``\\u000A``), and carriage return (``\\u000D``)",
+    }),
     PolicyName: Schema.String.annotate({
       description:
         "The name of the policy document.\n This parameter allows (through its [regex pattern](https://docs.aws.amazon.com/http://wikipedia.org/wiki/regex)) a string of characters consisting of upper and lowercase alphanumeric characters with no spaces. You can also include any of the following characters: _+=,.@-",
@@ -85,10 +71,7 @@ export const AWSGroupPolicyPropsSchema = annotateResourceSchema(
   AWSGroupPolicyResourceSchema,
 );
 
-export interface AWSGroupPolicyOutputs {
-  readonly PolicyName: string;
-  readonly GroupName: string;
-}
+export type AWSGroupPolicyOutputs = typeof AWSGroupPolicyOutputsSchema.Type;
 
 export const AWSGroupPolicyOutputsSchema = Schema.Struct({
   PolicyName: Schema.String.annotate({
@@ -101,14 +84,16 @@ export const AWSGroupPolicyOutputsSchema = Schema.Struct({
   }),
 });
 
-export interface AWSGroupPolicyRequest {
-  readonly PolicyDocument: ResourceInputProperties;
-  readonly PolicyName: string;
-  readonly GroupName: string;
-}
+export type AWSGroupPolicyRequest = typeof AWSGroupPolicyRequestSchema.Type;
 
 export const AWSGroupPolicyRequestSchema = Schema.Struct({
-  PolicyDocument: ResourceInputProperties,
+  PolicyDocument: Schema.Record(
+    Schema.String,
+    Schema.Json.annotate({ expected: "JSON value" }),
+  ).annotate({
+    description:
+      "The policy document.\n You must provide policies in JSON format in IAM. However, for CFN templates formatted in YAML, you can provide the policy in JSON or YAML format. CFN always converts a YAML policy to JSON format before submitting it to IAM.\n The [regex pattern](https://docs.aws.amazon.com/http://wikipedia.org/wiki/regex) used to validate this parameter is a string of characters consisting of the following:\n  +  Any printable ASCII character ranging from the space character (``\\u0020``) through the end of the ASCII character range\n  +  The printable characters in the Basic Latin and Latin-1 Supplement character set (through ``\\u00FF``)\n  +  The special characters tab (``\\u0009``), line feed (``\\u000A``), and carriage return (``\\u000D``)",
+  }),
   PolicyName: Schema.String.annotate({
     description:
       "The name of the policy document.\n This parameter allows (through its [regex pattern](https://docs.aws.amazon.com/http://wikipedia.org/wiki/regex)) a string of characters consisting of upper and lowercase alphanumeric characters with no spaces. You can also include any of the following characters: _+=,.@-",
@@ -119,13 +104,6 @@ export const AWSGroupPolicyRequestSchema = Schema.Struct({
   }),
 });
 
-/**
- * The AWSGroupPolicyRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSGroupPolicyRelationshipIssues = [];
-
 export const AWSGroupPolicyResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("iam"),
@@ -133,8 +111,8 @@ export const AWSGroupPolicyResourceTypeSchema = Schema.Struct({
 });
 
 /**
- * The AWSGroupPolicyResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSGroupPolicyResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSGroupPolicyResource<
   Props = AWSGroupPolicyProps,
@@ -157,10 +135,9 @@ export class AWSGroupPolicyResource<
       },
     });
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The PolicyName getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get PolicyName(): Required<AWSGroupPolicyOutputs>["PolicyName"] {
     const value: Required<AWSGroupPolicyOutputs>["PolicyName"] =
@@ -172,10 +149,9 @@ export class AWSGroupPolicyResource<
       );
     return value;
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The GroupName getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get GroupName(): Required<AWSGroupPolicyOutputs>["GroupName"] {
     const value: Required<AWSGroupPolicyOutputs>["GroupName"] =
@@ -187,12 +163,27 @@ export class AWSGroupPolicyResource<
       );
     return value;
   }
+  /**
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   */
+  output<Name extends keyof typeof AWSGroupPolicyOutputsSchema.fields>(
+    name: Name,
+  ) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSGroupPolicyOutputsSchema.fields[name]),
+    );
+  }
 }
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSGroupPolicyDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSGroupPolicyDeclaration<Props>(
   key: ResourceKey,
@@ -201,40 +192,29 @@ export function createAWSGroupPolicyDeclaration<Props>(
 ): AWSGroupPolicyResource<Props> {
   const resource: AWSGroupPolicyResource<Props> =
     new AWSGroupPolicyResource<Props>(key, props, binding);
-
   return resource;
 }
 
-/**
- * The AWSGroupPolicy resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
 export const AWSGroupPolicy = Effect.fn("AWSGroupPolicy")(function* (input: {
   logicalId: string;
   props: AWSGroupPolicyProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-
   const key: ResourceKey = { logicalId: input.logicalId };
-
   const declaration = yield* graph.resource(key);
-
   const props = yield* Schema.decodeEffect(AWSGroupPolicyPropsSchema)(
     input.props,
   );
-
   yield* declaration.registerEntity(AWSGroupPolicyResourceTypeSchema, {
     propsSchema: AWSGroupPolicyPropsSchema,
     requestSchema: AWSGroupPolicyRequestSchema,
     outputsSchema: AWSGroupPolicyOutputsSchema,
     props,
   });
-
   const resource: AWSGroupPolicyResource = createAWSGroupPolicyDeclaration(
     key,
     props,
     declaration.outputs,
   );
-
   return resource;
 });

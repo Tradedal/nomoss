@@ -1,28 +1,19 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
-export interface AWSRequestValidatorProps {
-  readonly Name?: string;
-  readonly RestApiId:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "apigateway";
-        readonly resource: "restapi";
-      }>
-    | string;
-  readonly ValidateRequestBody?: boolean;
-  readonly ValidateRequestParameters?: boolean;
-}
+export type AWSRequestValidatorProps =
+  typeof AWSRequestValidatorPropsSchema.Type;
 
 export const AWSRequestValidatorResourceSchema =
   ResourceSchemaAnnotationSchema.make({
@@ -75,10 +66,8 @@ export const AWSRequestValidatorPropsSchema = annotateResourceSchema(
   AWSRequestValidatorResourceSchema,
 );
 
-export interface AWSRequestValidatorOutputs {
-  readonly RequestValidatorId?: string;
-  readonly RestApiId: string;
-}
+export type AWSRequestValidatorOutputs =
+  typeof AWSRequestValidatorOutputsSchema.Type;
 
 export const AWSRequestValidatorOutputsSchema = Schema.Struct({
   RequestValidatorId: Schema.optionalKey(
@@ -87,12 +76,8 @@ export const AWSRequestValidatorOutputsSchema = Schema.Struct({
   RestApiId: Schema.String.annotate({ description: "" }),
 });
 
-export interface AWSRequestValidatorRequest {
-  readonly Name?: string;
-  readonly RestApiId: string;
-  readonly ValidateRequestBody?: boolean;
-  readonly ValidateRequestParameters?: boolean;
-}
+export type AWSRequestValidatorRequest =
+  typeof AWSRequestValidatorRequestSchema.Type;
 
 export const AWSRequestValidatorRequestSchema = Schema.Struct({
   Name: Schema.optionalKey(Schema.String.annotate({ description: "" })),
@@ -105,13 +90,6 @@ export const AWSRequestValidatorRequestSchema = Schema.Struct({
   ),
 });
 
-/**
- * The AWSRequestValidatorRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSRequestValidatorRelationshipIssues = [];
-
 export const AWSRequestValidatorResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("apigateway"),
@@ -119,8 +97,8 @@ export const AWSRequestValidatorResourceTypeSchema = Schema.Struct({
 });
 
 /**
- * The AWSRequestValidatorResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSRequestValidatorResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSRequestValidatorResource<
   Props = AWSRequestValidatorProps,
@@ -143,10 +121,9 @@ export class AWSRequestValidatorResource<
       },
     });
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The RequestValidatorId getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get RequestValidatorId(): Required<AWSRequestValidatorOutputs>["RequestValidatorId"] {
     const value: Required<AWSRequestValidatorOutputs>["RequestValidatorId"] =
@@ -160,10 +137,9 @@ export class AWSRequestValidatorResource<
       );
     return value;
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The RestApiId getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get RestApiId(): Required<AWSRequestValidatorOutputs>["RestApiId"] {
     const value: Required<AWSRequestValidatorOutputs>["RestApiId"] =
@@ -175,12 +151,27 @@ export class AWSRequestValidatorResource<
       );
     return value;
   }
+  /**
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   */
+  output<Name extends keyof typeof AWSRequestValidatorOutputsSchema.fields>(
+    name: Name,
+  ) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSRequestValidatorOutputsSchema.fields[name]),
+    );
+  }
 }
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSRequestValidatorDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSRequestValidatorDeclaration<Props>(
   key: ResourceKey,
@@ -189,36 +180,25 @@ export function createAWSRequestValidatorDeclaration<Props>(
 ): AWSRequestValidatorResource<Props> {
   const resource: AWSRequestValidatorResource<Props> =
     new AWSRequestValidatorResource<Props>(key, props, binding);
-
   return resource;
 }
 
-/**
- * The AWSRequestValidator resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
 export const AWSRequestValidator = Effect.fn("AWSRequestValidator")(
   function* (input: { logicalId: string; props: AWSRequestValidatorProps }) {
     const graph = yield* ResourceGraphBuilder;
-
     const key: ResourceKey = { logicalId: input.logicalId };
-
     const declaration = yield* graph.resource(key);
-
     const props = yield* Schema.decodeEffect(AWSRequestValidatorPropsSchema)(
       input.props,
     );
-
     yield* declaration.registerEntity(AWSRequestValidatorResourceTypeSchema, {
       propsSchema: AWSRequestValidatorPropsSchema,
       requestSchema: AWSRequestValidatorRequestSchema,
       outputsSchema: AWSRequestValidatorOutputsSchema,
       props,
     });
-
     const resource: AWSRequestValidatorResource =
       createAWSRequestValidatorDeclaration(key, props, declaration.outputs);
-
     return resource;
   },
 );

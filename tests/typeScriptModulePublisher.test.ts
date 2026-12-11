@@ -4,7 +4,7 @@ import { Effect, FileSystem, Layer, Path } from "effect";
 import {
   TypeScriptModulePublisher,
   typeScriptModulePublisherLayer,
-} from "../tools/typeScriptModulePublisher.js";
+} from "../tools/codegen/typeScriptModulePublisher.js";
 
 layer(
   typeScriptModulePublisherLayer.pipe(Layer.provideMerge(NodeServices.layer)),

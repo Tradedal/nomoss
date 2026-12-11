@@ -24,7 +24,7 @@ import {
   awsSdkDirectory,
   awsSdkPackage,
   awsServiceClients,
-} from "./tools/awsClientPackages.js";
+} from "./tools/awsServiceResources/awsClientPackages.js";
 import packageExports from "./tools/package-exports.json" with { type: "json" };
 
 const currentPackageVersion: string = packageManifest.version;
@@ -33,7 +33,7 @@ const providerVersion = Match.value(process.env.NOMOSS_RELEASE).pipe(
   Match.when("1", () => currentPackageVersion),
   Match.orElse(() => "0.0.1-dev"),
 );
-const effectVersion = "4.1.7";
+const effectVersion = "4.2.1";
 const typescriptVersion = "7.0.2";
 const awsDirectory = "providers/aws";
 const stripeDirectory = "src/providers/stripe";
@@ -64,6 +64,18 @@ const project = new javascript.NodeProject({
     // The AWS resource generator imports Registry metadata through the CDK service specification.
     "@aws-cdk/service-spec-importers@0.0.145",
     "@aws-cdk/service-spec-types@0.0.289",
+
+    // The Items API example uses CDK to deploy the workload for comparison with Nomoss.
+    // See examples/items-api/README.md (Deploy).
+    "@aws-cdk/cli-plugin-contract@2.182.2",
+    "@aws-cdk/toolkit-lib@1.46.2",
+    "aws-cdk-lib@2.278.0",
+
+    // The AWS SDK v3 clients provide the baseline for bundle size and request latency.
+    // See docs/development/testing.md (Compare SDK speed on AWS).
+    "@aws-sdk/client-lambda@^3",
+    "@aws-sdk/client-s3@^3",
+    "@aws-sdk/client-sts@^3",
 
     "@biomejs/biome@2.6.9",
     "@tradedal/linteffect@0.1.2-dev",
@@ -151,8 +163,13 @@ const awsSdkEntries = Record.fromEntries([
   ["./credentials", "credentials/index"],
   ["./decoder", "client-core/awsResponseDecoder"],
   ["./event-stream", "client-core/awsEventStream"],
+  ["./fetch", "client-core/awsClientFetch"],
+  ["./http-client", "client-core/awsHttpApiClient"],
   ["./json-codecs", "client-core/awsJsonCodecs"],
   ["./model", "client-core/awsClientModel"],
+  ["./node", "credentials/awsClientNode"],
+  ["./node-http", "credentials/awsClientNodeHttp"],
+  ["./node-http2", "credentials/awsClientNodeHttp2"],
   ["./rest-xml-codecs", "client-core/awsRestXmlCodecs"],
   ["./retry", "client-core/awsRetryPolicy"],
   ["./signer", "client-core/awsRequestSigner"],
@@ -180,6 +197,8 @@ const awsSdkEntries = Record.fromEntries([
 const awsClientEntries = Record.map(awsSdkEntries, (path) => `sdk/${path}`);
 const awsProviderEntries = {
   ...awsClientEntries,
+  "./bootstrap": "awsBootstrap",
+  "./events/targets": "resources/events/targets",
   "./provider": "runtime",
   "./provider/configuration": "management/resourceConfiguration",
   "./resources/*.commands": null,
@@ -232,7 +251,14 @@ new JsonFile(project, `${awsDirectory}/package.json`, {
       url: "git+https://github.com/Tradedal/nomoss.git",
       directory: awsDirectory,
     },
-    files: ["dist", "sdk/README.md", "*.ts", "management/**", "generated/**"],
+    files: [
+      "dist",
+      "sdk/README.md",
+      "*.ts",
+      "management/**",
+      "generated/**",
+      "resources/**",
+    ],
     exports: manifestExports(awsProviderEntries),
     scripts: {
       prepack:
@@ -242,7 +268,6 @@ new JsonFile(project, `${awsDirectory}/package.json`, {
       "@effect/platform-node": effectVersion,
       "@effect/platform-node-shared": effectVersion,
       "fast-xml-builder": "1.3.0",
-      "fast-xml-parser": "5.10.1",
     },
     devDependencies: { effect: effectVersion, typescript: typescriptVersion },
     peerDependencies: { effect: effectVersion, nomoss: "workspace:*" },
@@ -282,12 +307,9 @@ const awsSdkSources = [
 ];
 providerBuild(awsDirectory, [
   ...awsSdkSources,
-  "awsBootstrap.ts",
-  "awsBootstrapResources.ts",
-  "awsEnvironment.ts",
-  "runtime.ts",
-  "stack.ts",
+  "*.ts",
   "management/**/*.ts",
+  "resources/**/*.ts",
   "generated/managementRegistry.ts",
   "generated/resources/**/*.ts",
 ]);
@@ -458,6 +480,8 @@ project.gitignore.addPatterns(".nomoss/");
 project.gitignore.addPatterns("/.env");
 project.gitignore.addPatterns("/.vscode/");
 project.gitignore.addPatterns("refs/");
+project.gitignore.removePatterns("logs");
+project.gitignore.addPatterns("/logs/");
 project.gitignore.addPatterns(`/${awsSdkDirectory}/dist/`);
 project.gitignore.addPatterns(
   ...Arr.map(providerDirectories, (directory) => `/${directory}/dist/`),
@@ -546,6 +570,28 @@ new JsonFile(project, "tsconfig.json", {
           // The preferTypedSchemaDecoder override allows generated Stripe
           // bindings to check declaration values against Stripe's request schema.
           overrides: [
+            {
+              include: [
+                "providers/aws/sdk/**/*.ts",
+                "tests/support/awsPerformance/**/*.ts",
+                "tests/support/awsPerformanceNomoss.ts",
+              ],
+              // SDK bundles use public submodules. Barrel imports retain
+              // unrelated modules in the split SDK builds.
+              options: { barrelImportPackages: [] },
+            },
+            {
+              include: ["providers/aws/sdk/client-core/awsXmlReader.ts"],
+              options: {
+                barrelImportPackages: [],
+                allowedExperimentalApis: [
+                  "effect/encoding/Xml#Element",
+                  "effect/encoding/Xml#XmlError",
+                  "effect/encoding/Xml#decodeString",
+                  "effect/encoding/Xml#elements",
+                ],
+              },
+            },
             {
               include: [
                 "src/providers/stripe/client/generated/resourceBindings/**/*.ts",

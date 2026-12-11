@@ -1,94 +1,44 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceOutput,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
-interface TagsEntry {
-  readonly Key: string;
-  readonly Value: string;
-}
-
 const TagsEntry = Schema.Struct({
-  Key: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(128).annotate({
-      expected: "a string with at most 128 code points",
-    }),
-  ),
+  Key: Schema.String.check(Schema.isMinLength(1), Schema.isMaxCodePoints(128)),
   Value: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(256).annotate({
-      expected: "a string with at most 256 code points",
-    }),
+    Schema.isMinLength(1),
+    Schema.isMaxCodePoints(256),
   ),
 }).annotate({ identifier: "TagsEntry" });
 
-interface EncryptionConfiguration {
-  readonly KmsKeyId?: string;
-  readonly KmsDataKeyReusePeriodSeconds?: number;
-  readonly Type: "CUSTOMER_MANAGED_KMS_KEY" | "AWS_OWNED_KEY";
-}
-
 const EncryptionConfiguration = Schema.Struct({
   KmsKeyId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
-    ),
+    Schema.String.check(Schema.isMinLength(1), Schema.isMaxCodePoints(2048)),
   ),
   KmsDataKeyReusePeriodSeconds: Schema.optionalKey(
     Schema.Int.check(
-      Schema.isGreaterThanOrEqualTo(60).annotate({
-        expected: "a value greater than or equal to 60",
-      }),
-    ).check(
-      Schema.isLessThanOrEqualTo(900).annotate({
-        expected: "a value less than or equal to 900",
-      }),
+      Schema.isGreaterThanOrEqualTo(60),
+      Schema.isLessThanOrEqualTo(900),
     ),
   ),
   Type: Schema.Literals(["CUSTOMER_MANAGED_KMS_KEY", "AWS_OWNED_KEY"]),
 }).annotate({ identifier: "EncryptionConfiguration" });
 
-interface ResourceInputProperties {
-  readonly Name: string;
-  readonly Tags?: globalThis.ReadonlyArray<TagsEntry>;
-  readonly EncryptionConfiguration?: EncryptionConfiguration;
-}
-
 const ResourceInputProperties = Schema.Struct({
-  Name: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(80).annotate({
-      expected: "a string with at most 80 code points",
-    }),
-  ),
+  Name: Schema.String.check(Schema.isMinLength(1), Schema.isMaxCodePoints(80)),
   Tags: Schema.optionalKey(Schema.Array(TagsEntry)),
   EncryptionConfiguration: Schema.optionalKey(EncryptionConfiguration),
 });
 
-export type AWSActivityProps = ResourceInputProperties;
+export type AWSActivityProps = typeof AWSActivityPropsSchema.Type;
 
 export const AWSActivityResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
@@ -108,34 +58,17 @@ export const AWSActivityPropsSchema = annotateResourceSchema(
   AWSActivityResourceSchema,
 );
 
-export interface AWSActivityOutputs {
-  readonly Arn?: string;
-}
+export type AWSActivityOutputs = typeof AWSActivityOutputsSchema.Type;
 
 export const AWSActivityOutputsSchema = Schema.Struct({
   Arn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
-    ),
+    Schema.String.check(Schema.isMinLength(1), Schema.isMaxCodePoints(2048)),
   ),
 });
 
-export type AWSActivityRequest = ResourceInputProperties;
+export type AWSActivityRequest = typeof AWSActivityRequestSchema.Type;
 
 export const AWSActivityRequestSchema = ResourceInputProperties;
-
-/**
- * The AWSActivityRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSActivityRelationshipIssues = [];
 
 export const AWSActivityResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
@@ -144,8 +77,8 @@ export const AWSActivityResourceTypeSchema = Schema.Struct({
 });
 
 /**
- * The AWSActivityResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSActivityResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSActivityResource<
   Props = AWSActivityProps,
@@ -168,10 +101,9 @@ export class AWSActivityResource<
       },
     });
   }
-
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The Arn getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get Arn(): Required<AWSActivityOutputs>["Arn"] {
     const value: Required<AWSActivityOutputs>["Arn"] =
@@ -183,12 +115,27 @@ export class AWSActivityResource<
       );
     return value;
   }
+  /**
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   */
+  output<Name extends keyof typeof AWSActivityOutputsSchema.fields>(
+    name: Name,
+  ) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSActivityOutputsSchema.fields[name]),
+    );
+  }
 }
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSActivityDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSActivityDeclaration<Props>(
   key: ResourceKey,
@@ -200,38 +147,27 @@ export function createAWSActivityDeclaration<Props>(
     props,
     binding,
   );
-
   return resource;
 }
 
-/**
- * The AWSActivity resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
 export const AWSActivity = Effect.fn("AWSActivity")(function* (input: {
   logicalId: string;
   props: AWSActivityProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-
   const key: ResourceKey = { logicalId: input.logicalId };
-
   const declaration = yield* graph.resource(key);
-
   const props = yield* Schema.decodeEffect(AWSActivityPropsSchema)(input.props);
-
   yield* declaration.registerEntity(AWSActivityResourceTypeSchema, {
     propsSchema: AWSActivityPropsSchema,
     requestSchema: AWSActivityRequestSchema,
     outputsSchema: AWSActivityOutputsSchema,
     props,
   });
-
   const resource: AWSActivityResource = createAWSActivityDeclaration(
     key,
     props,
     declaration.outputs,
   );
-
   return resource;
 });
