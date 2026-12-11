@@ -1,0 +1,9 @@
+{
+  "serviceName": "Support",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/support/service/2013-04-15/support-2013-04-15.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "52b920f908367e01ad3b13485bb5287259984fb7525d0a57059945349c9dd96d",
+    "serviceId": "com.amazonaws.support#AWSSupport_20130415"
+  }
+}

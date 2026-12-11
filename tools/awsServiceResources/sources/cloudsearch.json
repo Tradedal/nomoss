@@ -1,0 +1,9 @@
+{
+  "serviceName": "CloudSearch",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/cloudsearch/service/2013-01-01/cloudsearch-2013-01-01.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "2e2724d7960b530d0bd9c7ec4d25f2201cb9abd312a9248c62a2362d27cf7c70",
+    "serviceId": "com.amazonaws.cloudsearch#A9SearchCloudConfigService2013"
+  }
+}

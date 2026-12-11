@@ -142,9 +142,19 @@ const readBody = (
     }),
   );
 
-export const compileAwsResponse = <Output>(output: Decoder<Output>) => {
+export const compileAwsResponse = <Output>(
+  output: Decoder<Output>,
+  textResponse = false,
+) => {
   const encoding = getResponseEncodingSchema(output);
-  const paired = getEncodeToWithHeadersParts(output) !== undefined;
+  const paired =
+    textResponse || getEncodeToWithHeadersParts(output) !== undefined;
+  const read = value(textResponse).pipe(
+    when(true, () => (response: HttpClientResponse) => response.text),
+    orElse(
+      () => (response: HttpClientResponse) => readBody(encoding, response),
+    ),
+  );
   const codec: Decoder<Output> = value(
     encoding._tag === "Json" && !paired,
   ).pipe(
@@ -155,7 +165,7 @@ export const compileAwsResponse = <Output>(output: Decoder<Output>) => {
   const encodesNull = encoding._tag === "Json" && isNull(toEncoded(codec.ast));
 
   return (response: HttpClientResponse) =>
-    readBody(encoding, response).pipe(
+    read(response).pipe(
       map((body) =>
         value({ paired, body, encodesNull }).pipe(
           when({ paired: true }, () => ({ body, headers: response.headers })),

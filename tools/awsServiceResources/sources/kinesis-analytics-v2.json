@@ -1,0 +1,9 @@
+{
+  "serviceName": "KinesisAnalyticsV2",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/kinesis-analytics-v2/service/2018-05-23/kinesis-analytics-v2-2018-05-23.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "1d3c0934c736946f431b3b940085abef3149a80c55fdb619c06425f36a2339e4",
+    "serviceId": "com.amazonaws.kinesisanalyticsv2#KinesisAnalytics_20180523"
+  }
+}

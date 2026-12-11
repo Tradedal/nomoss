@@ -127,7 +127,10 @@ export const makeAwsBufferedClient = ({
     operation: Operation<I, O>,
   ) => {
     const call = bindCall(service, operation);
-    const decode = compileAwsResponse(operation.output);
+    const decode = compileAwsResponse(
+      operation.output,
+      operation.rest?.textResponse,
+    );
     const bodyless = Match.value(operation.restXml).pipe(
       Match.when({ successBody: Match.is("empty", "headers") }, (rest) =>
         Option.some(rest),

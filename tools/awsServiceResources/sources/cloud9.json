@@ -1,0 +1,9 @@
+{
+  "serviceName": "Cloud9",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/cloud9/service/2017-09-23/cloud9-2017-09-23.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "6fc644a6959c8aa9c93fec5fee46673714be3e0888003d1e9adf7faa830d9f1d",
+    "serviceId": "com.amazonaws.cloud9#AWSCloud9WorkspaceManagementService"
+  }
+}

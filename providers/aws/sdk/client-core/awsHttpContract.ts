@@ -1,5 +1,6 @@
-import { all, gen, try as tryEffect } from "effect/Effect";
+import { all, gen, succeed, try as tryEffect } from "effect/Effect";
 import { asUint8Array } from "effect/http-api/HttpApiSchema";
+import { fromUndefinedOr, match } from "effect/Option";
 import { isReadonlyObject } from "effect/Predicate";
 import { singleton } from "effect/Record";
 import {
@@ -11,7 +12,6 @@ import {
   optionalKey,
   Record as RecordSchema,
   String as StringSchema,
-  Struct as StructSchema,
   toCodecStringTree,
   toType,
   Uint8Array as Uint8ArraySchema,
@@ -73,11 +73,16 @@ const decodeNamedQuery = decodeUnknownEffect(
 export const awsHttpQueryParams = <const Member extends string>(
   map: Encoder<Readonly<Partial<Record<Member, HttpQuery | null>>>>,
   member: Member,
-  named: Encoder<HttpQuery> = StructSchema({}),
+  named?: Encoder<HttpQuery>,
 ) => {
   const query = RecordSchema(StringSchema, UnknownSchema);
   const encodeMap = encodeUnknownEffect(map);
-  const encodeNamed = encodeUnknownEffect(toCodecStringTree(named));
+  const encodeNamed = fromUndefinedOr(named).pipe(
+    match({
+      onNone: () => () => succeed({}),
+      onSome: (schema) => encodeUnknownEffect(toCodecStringTree(schema)),
+    }),
+  );
 
   return query.pipe(
     encodeTo(query, {

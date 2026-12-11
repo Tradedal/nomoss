@@ -1,0 +1,37 @@
+{
+  "serviceName": "EMRContainers",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/emr-containers/service/2020-10-01/emr-containers-2020-10-01.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "f16774706d69e09ac97539883d5606b6d92ac89a445004ad8f48eca3337ccdba",
+    "serviceId": "com.amazonaws.emrcontainers#AwsChicagoWebService",
+    "corrections": [
+      {
+        "id": "parametriciamrolearn-unicode-pattern",
+        "reason": "The pattern treats the escaped punctuation as literal characters. Remove the redundant escapes so Effect can compile the same constraint in Unicode mode.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.emrcontainers#ParametricIAMRoleArn",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^(^arn:(aws[a-zA-Z0-9-]*):iam::(\\d{12})?:(role((\\u002F)|(\\u002F[\\u0021-\\u007F]+\\u002F))[\\w+=,.@-]+)$)|([\\.\\-_\\#A-Za-z0-9\\$\\{\\}]+)$",
+        "value": "^(^arn:(aws[a-zA-Z0-9-]*):iam::(\\d{12})?:(role((\\u002F)|(\\u002F[\\u0021-\\u007F]+\\u002F))[\\w+=,.@-]+)$)|([\\.\\-_#A-Za-z0-9\\$\\{\\}]+)$"
+      },
+      {
+        "id": "templateparametername-unicode-pattern",
+        "reason": "The pattern treats the escaped punctuation as literal characters. Remove the redundant escapes so Effect can compile the same constraint in Unicode mode.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.emrcontainers#TemplateParameterName",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[\\.\\-_\\#A-Za-z0-9]+$",
+        "value": "^[\\.\\-_#A-Za-z0-9]+$"
+      }
+    ]
+  }
+}

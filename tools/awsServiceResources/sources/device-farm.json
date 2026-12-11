@@ -1,0 +1,9 @@
+{
+  "serviceName": "DeviceFarm",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/device-farm/service/2015-06-23/device-farm-2015-06-23.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "124d2b93e15051225ad3aed68d1fb568ce2ba1c849f0865785fde1da7092cc34",
+    "serviceId": "com.amazonaws.devicefarm#DeviceFarm_20150623"
+  }
+}

@@ -387,13 +387,10 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
           onSome: (name) => access("Schemas", schemaNames[name]),
         });
 
-        // The operationPlan helper lets a client accept a successful REST
-        // response with an empty body at the status declared by Smithy. For
-        // a REST XML document, the modeled root element identifies the
-        // document whose fields the operation returns.
-        // See ../../refs/smithy/docs/source-2.0/spec/http-bindings.rst (http)
-        // and ../../refs/effect/packages/effect/src/http-api/HttpApiSchema.ts (Empty).
-        // See ../../refs/smithy/docs/source-2.0/spec/protocol-traits.rst (xmlName).
+        // In operationPlan, a Smithy payload binding takes precedence over the
+        // output structure. The structure can include fields that AWS sends
+        // in headers alongside the body.
+        // See ../../refs/smithy/docs/source-2.0/spec/http-bindings.rst (httpPayload).
         const response = Match.value({
           output,
           eventStream,
@@ -402,6 +399,9 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
           successStatus,
           protocol,
         }).pipe(
+          // REST JSON sends the initial event metadata in HTTP headers.
+          // Callers can read it before consuming the first event frame.
+          // See ../../refs/smithy/docs/source-2.0/aws/amazon-eventstream.rst (Initial Message Events).
           Match.when(
             {
               eventStream: Match.defined,
@@ -432,6 +432,9 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
               ],
             }),
           ),
+          // A streaming blob is a download. CodeArtifact callers can read
+          // the package revision from the headers while the file is in transit.
+          // See ../../refs/effect/packages/effect/src/http-api/HttpApiSchema.ts (WithHeaders).
           Match.when(
             { rest: { response: { payload: { streaming: true } } } },
             ({
@@ -465,6 +468,67 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
               return { expression, imports: [httpApiSchemaImport] };
             },
           ),
+          // SendApiAsset returns the API's original text, even when that
+          // text contains JSON. Its empty header prefix collects every
+          // response header under ResponseHeaders.
+          // See ../../refs/smithy/docs/source-2.0/spec/http-bindings.rst (httpPayload and httpPrefixHeaders).
+          Match.when(
+            { rest: { response: { payload: { text: true } } } },
+            ({
+              rest: {
+                response: {
+                  payload: { member },
+                  headers,
+                  prefixHeaders,
+                },
+              },
+            }) => {
+              const headerSchema = xmlResponses.responseHeaders(
+                outputSchema,
+                headers,
+                Option.map(
+                  Option.fromUndefinedOr(prefixHeaders),
+                  (binding) => [binding.member, binding] as const,
+                ),
+              );
+              const source = call(access("FxSchema", "Struct"), [
+                factory.createObjectLiteralExpression([
+                  property("body", access("FxSchema", "String")),
+                  property("headers", headerSchema),
+                ]),
+              ]);
+              const decoded = call(access("FxStruct", "assign"), [
+                access("response", "headers"),
+                factory.createObjectLiteralExpression([
+                  property(member, access("response", "body")),
+                ]),
+              ]);
+              const transform = factory.createObjectLiteralExpression([
+                property(
+                  "decode",
+                  call(access("FxSchemaGetter", "transform"), [
+                    expressionArrow("response", decoded),
+                  ]),
+                ),
+                property(
+                  "encode",
+                  access("FxSchemaGetter", "forbiddenEncoding"),
+                ),
+              ]);
+              return {
+                expression: call(access(source, "pipe"), [
+                  call(access("FxSchema", "decodeTo"), [
+                    call(access("FxSchema", "toType"), [outputSchema]),
+                    transform,
+                  ]),
+                ]),
+                imports: [],
+              };
+            },
+          ),
+          // A buffered blob keeps its bytes even when AWS labels the body
+          // as JSON. A required member must also represent a zero-byte file.
+          // See ../../refs/effect/packages/effect/src/http-api/HttpApiSchema.ts (asUint8Array).
           Match.when(
             { rest: { response: { payload: Match.defined } } },
             ({
@@ -494,6 +558,9 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
               imports: [httpApiSchemaImport, blobBodyImport],
             }),
           ),
+          // REST XML bindings distinguish an XML document from a raw body
+          // or a reply such as HeadObject that carries metadata in headers.
+          // See ../../refs/smithy/docs/source-2.0/aws/protocols/aws-restxml-protocol.rst (HTTP binding serialization).
           Match.when({ xml: Match.defined }, ({ xml, successStatus }) => {
             const expression = xmlResponses.responseExpression(
               xml,
@@ -518,26 +585,41 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
 
             return { expression, imports };
           }),
+          // AWS JSON sends the initial response inside the event stream.
+          // The frame reader needs the original bytes to verify each checksum.
+          // See ../../refs/smithy/docs/source-2.0/aws/amazon-eventstream.rst (Initial Message Events).
           Match.when({ eventStream: Match.defined }, () => ({
             expression: call(access("HttpApiSchema", "StreamUint8Array"), [
               jsonExpression({ contentType: operation.successMediaTypes[0] }),
             ]),
             imports: [httpApiSchemaImport, jsonEventPayloadImport],
           })),
+          // The Query client reads the XML envelope before the output
+          // schema validates the operation result.
+          // See ../../refs/smithy/docs/source-2.0/aws/protocols/aws-query-protocol.rst (Response serialization).
           Match.when({ protocol: Match.is("awsQuery", "ec2Query") }, () => ({
             expression: outputSchema,
             imports: [],
           })),
+          // For an ordinary JSON document the output schema describes
+          // the entire body, including the modeled names of its fields.
+          // See ../../refs/smithy/docs/source-2.0/aws/protocols/aws-restjson1-protocol.rst (JSON shape serialization).
           Match.when({ output: Match.string }, () => ({
             expression: outputSchema,
             imports: [],
           })),
+          // A REST operation with no output can signal success with a
+          // status such as 204. Reading JSON from that empty body would fail.
+          // See ../../refs/effect/packages/effect/src/http-api/HttpApiSchema.ts (Empty).
           Match.when({ rest: Match.defined }, ({ rest }) => ({
             expression: call(access("HttpApiSchema", "Empty"), [
               factory.createNumericLiteral(rest.status),
             ]),
             imports: [httpApiSchemaImport],
           })),
+          // AWS JSON operations without an output accept both an empty
+          // body and an empty JSON object. Both replies yield void.
+          // See ../../refs/smithy/docs/source-2.0/aws/protocols/aws-json.rst.template (Empty body serialization).
           Match.orElse(() => ({
             expression: call(identifier("awsJsonRpcEmptyOutput"), [
               literal(operation.headers["content-type"]),
@@ -562,6 +644,10 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
             ),
         );
 
+        // Query operations encode Action, Version and the input together
+        // as form data. REST bindings and JSON RPC payloads supply their
+        // own request codecs to the HTTP client.
+        // See ../../refs/smithy/docs/source-2.0/aws/protocols/aws-query-protocol.rst (Request serialization).
         const requestFields = Match.value(protocol).pipe(
           Match.when(Match.is("awsQuery", "ec2Query"), () => Option.none()),
           Match.orElse(() =>
@@ -616,15 +702,22 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
           ),
         );
 
-        const usesPrefixHeaders = Option.exists(
-          Option.fromUndefinedOr(operation.xml),
-          ({ requestPrefixHeaders, response }) =>
-            (Option.isSome(xmlRequest) &&
-              Option.isSome(requestPrefixHeaders)) ||
-            ((response._tag === "Headers" || response._tag === "Stream") &&
-              Option.isSome(response.prefixHeaders)),
-        );
+        const usesPrefixHeaders =
+          Option.exists(jsonRequest, (request) => request.usesPrefixHeaders) ||
+          rest?.response?.prefixHeaders !== undefined ||
+          Option.exists(
+            Option.fromUndefinedOr(operation.xml),
+            ({ requestPrefixHeaders, response }) =>
+              (Option.isSome(xmlRequest) &&
+                Option.isSome(requestPrefixHeaders)) ||
+              ((response._tag === "Headers" || response._tag === "Stream") &&
+                Option.isSome(response.prefixHeaders)),
+          );
 
+        // The event type selects the schema for each frame. REST JSON can
+        // bind a blob directly to the frame body, so parsing every frame
+        // as a JSON document would corrupt binary events.
+        // See ../../refs/smithy/docs/source-2.0/aws/amazon-eventstream.rst (Message Events).
         const events = Match.value({ eventStream, protocol, xml }).pipe(
           Match.when(
             { protocol: "restJson1", eventStream: Match.defined },
@@ -649,6 +742,9 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
                 usesXml: false,
               }),
           ),
+          // S3 Select sends record bytes and XML progress reports over
+          // the same stream. Each event has its own payload binding.
+          // See ../../refs/smithy/docs/source-2.0/spec/streaming.rst (eventPayload).
           Match.when(
             { protocol: "restXml", xml: { response: { _tag: "EventStream" } } },
             ({ xml }) =>
@@ -659,6 +755,9 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
                 ),
               ),
           ),
+          // AWS JSON encodes blobs as base64 fields inside the event
+          // document. The event schema decodes those fields for the caller.
+          // See ../../refs/smithy/docs/source-2.0/aws/protocols/aws-json.rst.template (Shape serialization).
           Match.when(
             {
               protocol: Match.is("awsJson1_0", "awsJson1_1"),
@@ -1472,6 +1571,8 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
         // and refs/effect/packages/effect/src/Schema.ts (Codec and suspend).
         const layout = Match.value({
           query: Option.isSome(document.query),
+          partitionModels:
+            service.service === "com.amazonaws.quicksight#QuickSight_20180401",
           large: Record.size(document.primary.references) > 750,
         }).pipe(
           Match.when({ query: true }, () => ({
@@ -1480,6 +1581,14 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
             rootModule: (_: string, projection: string) =>
               `schemas-${projection}-operations.ts`,
             referencesShareModule: true,
+          })),
+          Match.when({ partitionModels: true }, () => ({
+            referenceModule: (name: string) =>
+              Match.value(name < "M").pipe(
+                Match.when(true, () => "schemas-models-a-l.ts"),
+                Match.orElse(() => "schemas-models-m-z.ts"),
+              ),
+            rootModule: () => "schemas-operations.ts",
           })),
           Match.when({ large: true }, () => ({
             referenceModule: () => "schemas-models.ts",

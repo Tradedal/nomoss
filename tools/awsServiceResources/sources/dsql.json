@@ -1,0 +1,9 @@
+{
+  "serviceName": "DSQL",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/dsql/service/2018-05-10/dsql-2018-05-10.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "ec245f0d1b8325674a98221028a4c484092f53221b893e02f7efd51dadc1d9da",
+    "serviceId": "com.amazonaws.dsql#DSQL"
+  }
+}

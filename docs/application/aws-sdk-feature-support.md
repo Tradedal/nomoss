@@ -15,7 +15,7 @@ For operation counts and features specific to a service, see [AWS SDK service cl
 | Protocol | Supported | Remaining |
 | --- | --- | --- |
 | AWS JSON 1.0 and 1.1 | JSON request and response bodies and modeled service errors. | |
-| REST JSON 1 | JSON documents, query maps, and raw buffered blobs with modeled headers and status. | Whole-body string requests. |
+| REST JSON 1 | Operations can send JSON documents, text, blobs and query maps. Data Exchange forwards caller-supplied headers and returns the API response as text with its headers. | |
 | REST XML | XML documents and modeled service error envelopes. | |
 | AWS Query and EC2 Query | Form requests and XML success and error responses. EC2 Query uses the modeled EC2 form names. | |
 | Smithy RPC v2 CBOR | | Request serialization and response decoding. |
@@ -26,6 +26,7 @@ For operation counts and features specific to a service, see [AWS SDK service cl
 | --- | --- | --- |
 | Credentials | The [Node credential chain](../../providers/aws/sdk/README.md#how-the-sdk-chooses-credentials-and-a-region) covers environment keys, shared role profiles, IAM Identity Center, `aws login`, `credential_process`, web identity, container credentials, and EC2 instance roles through IMDSv2. Applications can supply a custom provider. | Automatic credential discovery for role profiles with `mfa_serial`. |
 | Signing | SigV4 uses current credentials on each attempt. A route that supplies a signing region set can select SigV4a, as SES v2 does for multi-region sending. | Browser verification for SigV4a and automatic clock skew correction. |
+| Bearer authentication | CodeCatalyst reads [AwsBearerToken](../../providers/aws/sdk/client-core/awsClientConfig.ts) from the calling Effect. Supply the token as `Option.some(Redacted.make(token))` with `Effect.provideService`. | |
 | FIPS and dual stack | `AWS_USE_FIPS_ENDPOINT` and `AWS_USE_DUALSTACK_ENDPOINT` select routes where the operation and region support them. | |
 | Custom service URLs | `AWS_ENDPOINT_URL` and `endpoint_url` in the selected profile. | Service-specific environment variables, shared config `services` sections, and a setting to ignore configured URLs. |
 | Routing by account ID | S3 Control can route by the account ID in the operation input. | Routing by the account ID in credentials. |

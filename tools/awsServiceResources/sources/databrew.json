@@ -1,0 +1,50 @@
+{
+  "serviceName": "DataBrew",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/databrew/service/2017-07-25/databrew-2017-07-25.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "2cbbd4bd7aa87cc6fcca42a35f242cc43c67a6f0737f52d322156e5dfef1dbbe",
+    "serviceId": "com.amazonaws.databrew#AWSGlueDataBrew",
+    "corrections": [
+      {
+        "id": "condition-unicode-pattern",
+        "reason": "The pattern treats the escaped punctuation as literal characters. Remove the redundant escapes so Effect can compile the same constraint in Unicode mode.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.databrew#Condition",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[A-Z\\_]+$",
+        "value": "^[A-Z_]+$"
+      },
+      {
+        "id": "operation-unicode-pattern",
+        "reason": "The pattern treats the escaped punctuation as literal characters. Remove the redundant escapes so Effect can compile the same constraint in Unicode mode.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.databrew#Operation",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[A-Z\\_]+$",
+        "value": "^[A-Z_]+$"
+      },
+      {
+        "id": "statistic-unicode-pattern",
+        "reason": "The pattern treats the escaped punctuation as literal characters. Remove the redundant escapes so Effect can compile the same constraint in Unicode mode.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.databrew#Statistic",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[A-Z\\_]+$",
+        "value": "^[A-Z_]+$"
+      }
+    ]
+  }
+}

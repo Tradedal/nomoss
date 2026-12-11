@@ -406,7 +406,9 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
                   blob: Option.liftPredicate(
                     rest?.response?.payload,
                     (blob): blob is NonNullable<typeof blob> =>
-                      blob !== undefined && eventStream === undefined,
+                      blob !== undefined &&
+                      blob.text === undefined &&
+                      eventStream === undefined,
                   ),
                 }).pipe(
                   Option.map(

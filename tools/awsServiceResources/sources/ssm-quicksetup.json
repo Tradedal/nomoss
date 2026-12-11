@@ -1,0 +1,9 @@
+{
+  "serviceName": "SSMQuickSetup",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/ssm-quicksetup/service/2018-05-10/ssm-quicksetup-2018-05-10.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "faa363535a435d522becae7ab4d0d8b1fba1f2a68433f8e20b6c26d6da3613b6",
+    "serviceId": "com.amazonaws.ssmquicksetup#QuickSetup"
+  }
+}

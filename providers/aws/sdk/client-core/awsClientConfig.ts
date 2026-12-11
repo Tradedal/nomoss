@@ -2,6 +2,7 @@ import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
+import type * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
 import { AwsRegionName } from "./awsArn.js";
 import { AwsClientConfigurationError } from "./awsClientConfigurationError.js";
@@ -24,6 +25,17 @@ export const AwsRegion = Context.Reference<Option.Option<AwsRegionName>>(
   "@nomoss/aws/region",
   { defaultValue: Option.none },
 );
+
+/**
+ * Provide the AwsBearerToken reference around a CodeCatalyst call. The
+ * transport requires a token before it sends the request.
+ *
+ * @see ../../../../refs/effect/packages/effect/src/Context.ts (Reference)
+ * @see ../../../../refs/effect/packages/effect/src/http/HttpClientRequest.ts (bearerToken)
+ */
+export const AwsBearerToken = Context.Reference<
+  Option.Option<Redacted.Redacted<string>>
+>("@nomoss/aws/bearerToken", { defaultValue: Option.none });
 
 /**
  * The AwsSessionToken schema distinguishes a temporary session token from

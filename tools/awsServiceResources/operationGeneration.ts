@@ -99,8 +99,8 @@ export class AwsServiceOperationGeneration extends Context.Service<AwsServiceOpe
         return source;
       });
 
-      const writeClient = Effect.fn(
-        "AwsServiceOperationGeneration.writeClient",
+      const prepareModules = Effect.fn(
+        "AwsServiceOperationGeneration.prepareModules",
       )(function* (
         prepared: AwsServiceOperationSource,
         serviceName: string,
@@ -125,31 +125,50 @@ export class AwsServiceOperationGeneration extends Context.Service<AwsServiceOpe
           source: client.entry.source,
         });
 
-        yield* publisher.checkModuleTypes(modules);
+        return { directory, entry, modules, stats: client.stats };
+      });
 
+      type Candidate = Effect.Success<ReturnType<typeof prepareModules>>;
+
+      /**
+       * The publishClients method checks the entire group before replacing
+       * any client. Callers can retry a rejected group one service at a time
+       * with the same rendered modules.
+       *
+       * @see TypeScriptModulePublisher.checkModuleTypes and publishModules.
+       * @see ../../refs/effect/packages/effect/src/Array.ts (flatMap)
+       */
+      const publishClients = Effect.fn(
+        "AwsServiceOperationGeneration.publishClients",
+      )(function* (
+        clients: ReadonlyArray<Candidate>,
+        directory = awsClientDirectory,
+      ) {
+        const modules = Arr.flatMap(clients, (client) => client.modules);
+        yield* publisher.checkModuleTypes(modules);
         const files = yield* publisher.publishModules(directory, modules);
 
         // The schema emitter can keep patterns in a separate module. Remove
         // an earlier copy when the published client declares patterns inline.
         // See tools/codegen/schemaEmitter.ts (emitSchemaModule layout).
-        const patterns = path.join(directory, "schemaPatterns.ts");
-        yield* fs
-          .remove(patterns, { force: true })
-          .pipe(Effect.when(Effect.succeed(!Arr.contains(files, patterns))));
+        yield* Effect.forEach(clients, (client) => {
+          const patterns = path.join(client.directory, "schemaPatterns.ts");
+          return fs
+            .remove(patterns, { force: true })
+            .pipe(Effect.when(Effect.succeed(!Arr.contains(files, patterns))));
+        });
 
-        return { entry, files, stats: client.stats };
+        return files;
       });
 
       /**
-       * The public SDK client includes every operation Smithy associates
-       * with the registered service. A failed type check or lint check on
-       * any generated file leaves the existing client available.
+       * The prepareClient method resolves the registered import directory
+       * before rendering all operations from the pinned model.
        *
        * @see ../../refs/smithy/docs/source-2.0/guides/building-codegen/using-the-semantic-model.rst (TopDownIndex.getContainedOperations)
-       * @see TypeScriptModulePublisher.checkModuleTypes and publishModules.
        */
-      const publishClient = Effect.fn(
-        "AwsServiceOperationGeneration.publishClient",
+      const prepareClient = Effect.fn(
+        "AwsServiceOperationGeneration.prepareClient",
       )(function* (
         smithy: Schema.JsonObject,
         serviceId: string,
@@ -165,13 +184,23 @@ export class AwsServiceOperationGeneration extends Context.Service<AwsServiceOpe
 
         const directory = path.join(awsClientDirectory, registration.service);
 
-        const published = yield* writeClient(
+        return yield* prepareModules(
           { smithy, source: { smithy: { serviceId } } },
           serviceName,
           directory,
         );
+      });
 
-        return published.entry;
+      /**
+       * The publishClient method returns the entry path after the service
+       * passes the same checks as a batch.
+       */
+      const publishClient = Effect.fn(
+        "AwsServiceOperationGeneration.publishClient",
+      )(function* (...args: Parameters<typeof prepareClient>) {
+        const client = yield* prepareClient(...args);
+        yield* publishClients([client], client.directory);
+        return client.entry;
       });
 
       /**
@@ -201,14 +230,23 @@ export class AwsServiceOperationGeneration extends Context.Service<AwsServiceOpe
           },
         };
 
-        return yield* writeClient(
+        const client = yield* prepareModules(
           { smithy, source: selection },
           serviceName,
           directory,
         );
+        const files = yield* publishClients([client], directory);
+        return { entry: client.entry, files, stats: client.stats };
       });
 
-      return { operationDocuments, renderClient, publishClient, inspectClient };
+      return {
+        operationDocuments,
+        renderClient,
+        prepareClient,
+        publishClients,
+        publishClient,
+        inspectClient,
+      };
     }),
   },
 ) {}

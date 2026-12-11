@@ -1,0 +1,9 @@
+{
+  "serviceName": "OAM",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/oam/service/2022-06-10/oam-2022-06-10.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "52f25b52eb74ff487d23e0a22c3b978bc7dc3ae441aefef7cb091ec17197e229",
+    "serviceId": "com.amazonaws.oam#oamservice"
+  }
+}

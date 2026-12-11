@@ -7,7 +7,11 @@ import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as Layer from "effect/Layer";
 import * as Match from "effect/Match";
 import * as Option from "effect/Option";
-import { AwsClientConfig } from "./awsClientConfig.js";
+import {
+  AwsBearerToken,
+  AwsClientConfig,
+  AwsClientConfigurationError,
+} from "./awsClientConfig.js";
 import type {
   AwsHttpOperation,
   AwsOperation,
@@ -125,7 +129,7 @@ const makeAwsHttpTransport = /* @__PURE__ */ Effect.gen(function* () {
       );
 
   const sign = Effect.fnUntraced(function* (
-    service: AwsServiceDefinition,
+    signingName: string,
     address: AwsAddress,
     request: HttpClientRequest.HttpClientRequest,
   ) {
@@ -152,7 +156,7 @@ const makeAwsHttpTransport = /* @__PURE__ */ Effect.gen(function* () {
       disableDoubleEncoding: address.disableDoubleEncoding,
       disableNormalizePath:
         address.disableNormalizePath ?? address.disableDoubleEncoding,
-      signingName: address.signingName ?? service.signingName,
+      signingName: address.signingName ?? signingName,
     });
   });
 
@@ -177,6 +181,27 @@ const makeAwsHttpTransport = /* @__PURE__ */ Effect.gen(function* () {
       operation,
       input,
     );
+    const authorizeBearer = Effect.fnUntraced(function* (
+      request: HttpClientRequest.HttpClientRequest,
+    ) {
+      const token = yield* AwsBearerToken;
+      const required = yield* Effect.fromOption(
+        token,
+        () =>
+          new AwsClientConfigurationError({
+            message: `${service.service} requires AwsBearerToken`,
+          }),
+      );
+      return HttpClientRequest.bearerToken(request, required);
+    });
+    const authorize = Match.value(service).pipe(
+      Match.when({ authScheme: "httpBearerAuth" }, () => authorizeBearer),
+      Match.orElse(
+        ({ signingName }) =>
+          (request: HttpClientRequest.HttpClientRequest) =>
+            sign(signingName, address, request),
+      ),
+    );
     const client = HttpClient.makeWith(
       Effect.flatMap((request: HttpClientRequest.HttpClientRequest) => {
         const attempts = Match.value(
@@ -188,7 +213,7 @@ const makeAwsHttpTransport = /* @__PURE__ */ Effect.gen(function* () {
 
         return Match.value(operation.unsigned).pipe(
           Match.when(true, () => Effect.succeed(request)),
-          Match.orElse(() => sign(service, address, request)),
+          Match.orElse(() => authorize(request)),
           Effect.flatMap((signed) => http.postprocess(Effect.succeed(signed))),
           Effect.filterOrElse(
             (response) => response.status < 300,
