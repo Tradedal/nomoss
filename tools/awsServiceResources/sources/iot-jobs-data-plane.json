@@ -1,0 +1,9 @@
+{
+  "serviceName": "IoTJobsDataPlane",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/iot-jobs-data-plane/service/2017-09-29/iot-jobs-data-plane-2017-09-29.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "ff22d51ac788226acfb4f3629d9679dbb1c01d5aad5f6ec3d4f9a0e2271add2a",
+    "serviceId": "com.amazonaws.iotjobsdataplane#IotLaserThingJobManagerExternalService"
+  }
+}

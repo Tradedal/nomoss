@@ -1,0 +1,9 @@
+{
+  "serviceName": "BCMDataExports",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/bcm-data-exports/service/2023-11-26/bcm-data-exports-2023-11-26.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "c015de9bf39157a1fbc537d87c57e2b2b986d3384cc6eece00a715badd94253f",
+    "serviceId": "com.amazonaws.bcmdataexports#AWSBillingAndCostManagementDataExports"
+  }
+}

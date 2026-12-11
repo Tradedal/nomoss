@@ -1,0 +1,9 @@
+{
+  "serviceName": "Chatbot",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/chatbot/service/2017-10-11/chatbot-2017-10-11.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "961871e816fc4cb786963aaad6f6341f50dc60a8e91b67b80b17c3d859631e85",
+    "serviceId": "com.amazonaws.chatbot#WheatleyOrchestration_20171011"
+  }
+}

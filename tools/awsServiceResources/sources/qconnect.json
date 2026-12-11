@@ -1,0 +1,9 @@
+{
+  "serviceName": "QConnect",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/qconnect/service/2020-10-19/qconnect-2020-10-19.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "6e67316ea2c228918952f0bb1af7296a432133036b5d1bd6cad3d38089948db9",
+    "serviceId": "com.amazonaws.qconnect#WisdomService"
+  }
+}

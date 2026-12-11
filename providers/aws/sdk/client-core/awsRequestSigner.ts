@@ -44,6 +44,7 @@ export { encodeUri } from "./awsUriEncoding.js";
 
 export interface AwsSigningContext {
   readonly credentials: AwsCredentials;
+  readonly unsignedPayload?: true | undefined;
   readonly authScheme?: "sigv4-s3express";
   readonly region: string;
   readonly regionSet?: ReadonlyArray<string> | undefined;
@@ -456,7 +457,21 @@ export class AwsRequestSigner extends Context.Service<AwsRequestSigner>()(
               request.headers["x-amz-content-sha256"] ===
                 eventStreamPayloadHash,
           );
-          const hashed = yield* hashPayload(request.body, url.protocol);
+          // The SigV4 canonical request uses the same marker for buffered and
+          // streamed input when Smithy exempts the payload. Streams still
+          // require HTTPS and signed event frames retain their own marker.
+          // See ../../../../refs/smithy/docs/source-2.0/aws/aws-auth.rst (aws.auth#unsignedPayload)
+          // and ../../../../refs/effect/packages/effect/src/Match.ts (when).
+          const hashed = yield* Match.value({
+            unsignedPayload: context.unsignedPayload,
+            body: request.body._tag,
+          }).pipe(
+            Match.when(
+              { unsignedPayload: true, body: Match.is("Empty", "Uint8Array") },
+              () => Effect.succeed("UNSIGNED-PAYLOAD"),
+            ),
+            Match.orElse(() => hashPayload(request.body, url.protocol)),
+          );
           const payloadHash = Option.match(events, {
             onNone: () => hashed,
             onSome: () => eventStreamPayloadHash,

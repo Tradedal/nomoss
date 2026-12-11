@@ -1,0 +1,9 @@
+{
+  "serviceName": "ResilienceHub",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/resiliencehub/service/2020-04-30/resiliencehub-2020-04-30.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "69dd940427af8e817fc9c64ab0f58ac4e8fc1bd65f378284f03642ab5988e522",
+    "serviceId": "com.amazonaws.resiliencehub#AwsResilienceHub"
+  }
+}

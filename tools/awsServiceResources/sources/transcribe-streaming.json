@@ -1,0 +1,9 @@
+{
+  "serviceName": "TranscribeStreaming",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/transcribe-streaming/service/2017-10-26/transcribe-streaming-2017-10-26.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "fc5e42b8fb0d07e5f4eb606658d1e3f4ecc6a45015fa70e8ae0d01784bd5265a",
+    "serviceId": "com.amazonaws.transcribestreaming#Transcribe"
+  }
+}

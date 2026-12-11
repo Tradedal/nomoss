@@ -1,0 +1,24 @@
+{
+  "serviceName": "CleanRoomsML",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/cleanroomsml/service/2023-09-06/cleanroomsml-2023-09-06.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "b5864764e76291c93dc4157a489771d073a8c6cbffecdd4e453a5149237b2937",
+    "serviceId": "com.amazonaws.cleanroomsml#AWSStarkControlService",
+    "corrections": [
+      {
+        "id": "customdataidentifier-unicode-pattern",
+        "reason": "Remove redundant escapes from literal punctuation so JavaScript accepts the pattern in Unicode mode.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.cleanroomsml#CustomDataIdentifier",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[a-zA-Z0-9\\_\\#\\=\\@/\\;\\,\\-\\ \\^\\$\\?\\[\\]\\{\\}\\|\\\\\\*\\+\\.\\(\\)]+$",
+        "value": "^[a-zA-Z0-9_#=@/;,\\- \\^\\$\\?\\[\\]\\{\\}\\|\\\\\\*\\+\\.\\(\\)]+$"
+      }
+    ]
+  }
+}

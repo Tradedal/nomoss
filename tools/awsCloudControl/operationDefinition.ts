@@ -62,6 +62,7 @@ export class AwsOperationDefinition extends Context.Service<AwsOperationDefiniti
           greedyLabelIndex: operation.restXml?.greedyLabelIndex,
           httpVersion: operation.eventStream?.httpVersion,
           unsigned: operation.unsigned,
+          unsignedPayload: operation.unsignedPayload,
           method: operation.method,
           path: operationPath(operation),
           headers: Option.liftPredicate(
@@ -160,8 +161,8 @@ export class AwsOperationDefinition extends Context.Service<AwsOperationDefiniti
                 ),
               onSome: (responseCode) =>
                 jsonExpression(
-                  Match.value(response?.payload).pipe(
-                    Match.when(undefined, () => ({
+                  Match.value(response?.statusOnly).pipe(
+                    Match.when(true, () => ({
                       status,
                       responseCode,
                       responseCodeOnly: true,

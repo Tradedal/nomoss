@@ -1,0 +1,9 @@
+{
+  "serviceName": "IVSChat",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/ivschat/service/2020-07-14/ivschat-2020-07-14.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "5629ed4ef708a281fbf1b7d95fb0ccf4a054bd46443cc55ff1ba47f2762b4c3b",
+    "serviceId": "com.amazonaws.ivschat#AmazonInteractiveVideoServiceChat"
+  }
+}

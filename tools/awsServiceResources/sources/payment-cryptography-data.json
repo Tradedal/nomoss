@@ -1,0 +1,9 @@
+{
+  "serviceName": "PaymentCryptographyData",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/payment-cryptography-data/service/2022-02-03/payment-cryptography-data-2022-02-03.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "cef44f396e864a1ccfb1a5fdc3db6cb8355aea055e4cd04fa7dbb2020d4ab296",
+    "serviceId": "com.amazonaws.paymentcryptographydata#PaymentCryptographyDataPlane"
+  }
+}

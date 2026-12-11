@@ -1,0 +1,9 @@
+{
+  "serviceName": "EntityResolution",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/entityresolution/service/2018-05-10/entityresolution-2018-05-10.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "dd59315e6bb76673dc5be3935c55aa2b785821b056b3bc5637eee5baaed1c7fd",
+    "serviceId": "com.amazonaws.entityresolution#AWSVeniceService"
+  }
+}

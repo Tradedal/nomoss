@@ -1,0 +1,9 @@
+{
+  "serviceName": "BCMDashboards",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/bcm-dashboards/service/2025-08-18/bcm-dashboards-2025-08-18.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "ce2e2ccbe11baf560316d4eb70fa105ec6cc6dfc6fec419b43aaaa56f4d5465b",
+    "serviceId": "com.amazonaws.bcmdashboards#AWSBCMDashboardsService"
+  }
+}

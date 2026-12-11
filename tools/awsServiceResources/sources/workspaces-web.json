@@ -1,0 +1,9 @@
+{
+  "serviceName": "WorkSpacesWeb",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/workspaces-web/service/2020-07-08/workspaces-web-2020-07-08.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "77098e3a28a21f6ec6cdef6c4772da2d1a84b1d542ff721a21c01549cfa3b6cc",
+    "serviceId": "com.amazonaws.workspacesweb#AWSErmineControlPlaneService"
+  }
+}

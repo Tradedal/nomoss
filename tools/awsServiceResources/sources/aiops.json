@@ -1,0 +1,9 @@
+{
+  "serviceName": "AIOps",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/aiops/service/2018-05-10/aiops-2018-05-10.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "86516ac92e1004e5978dc9d5b4c89adaf16756608910e2bc4a183dc996fb6cc3",
+    "serviceId": "com.amazonaws.aiops#AIOps"
+  }
+}

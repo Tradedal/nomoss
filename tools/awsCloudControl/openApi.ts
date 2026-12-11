@@ -364,6 +364,7 @@ export class AwsOpenApi extends Context.Service<AwsOpenApi>()(
             description: declaration.description,
             name: operationContract.operationId,
             unsigned,
+            unsignedPayload: operationContract["x-aws-unsigned-payload"],
 
             method,
             path,

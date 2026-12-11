@@ -1,0 +1,9 @@
+{
+  "serviceName": "BackupSearch",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/backupsearch/service/2018-05-10/backupsearch-2018-05-10.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "7b1a95d15f5863746042a0ac6eb395c32f04f05ac578e0e56334a321f36bdd47",
+    "serviceId": "com.amazonaws.backupsearch#CryoBackupSearchService"
+  }
+}

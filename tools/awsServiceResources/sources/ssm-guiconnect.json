@@ -1,0 +1,9 @@
+{
+  "serviceName": "SSMGuiConnect",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/ssm-guiconnect/service/2021-05-01/ssm-guiconnect-2021-05-01.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "185d4b9f576ba3acd7d4e1f2abcda13289e92fd89ad8c2e3e1a2c7fd6c641651",
+    "serviceId": "com.amazonaws.ssmguiconnect#SSMGuiConnect"
+  }
+}

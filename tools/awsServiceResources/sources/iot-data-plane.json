@@ -1,0 +1,9 @@
+{
+  "serviceName": "IoTDataPlane",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/iot-data-plane/service/2015-05-28/iot-data-plane-2015-05-28.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "5eb6675b77dc4f07926baaa31bd0f5d0f33fd47aa523154f62e9166669d8d179",
+    "serviceId": "com.amazonaws.iotdataplane#IotMoonrakerService"
+  }
+}

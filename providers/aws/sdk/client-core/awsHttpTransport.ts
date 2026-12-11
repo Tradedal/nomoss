@@ -132,6 +132,7 @@ const makeAwsHttpTransport = /* @__PURE__ */ Effect.gen(function* () {
     signingName: string,
     address: AwsAddress,
     request: HttpClientRequest.HttpClientRequest,
+    unsignedPayload: AwsHttpOperation["unsignedPayload"],
   ) {
     const override = yield* AwsSigningCredentials;
     const credentials = yield* Option.match(override, {
@@ -151,6 +152,7 @@ const makeAwsHttpTransport = /* @__PURE__ */ Effect.gen(function* () {
 
     return yield* signer.signRequest(request, {
       ...signing,
+      unsignedPayload,
       region: address.signingRegion,
       regionSet: address.signingRegionSet,
       disableDoubleEncoding: address.disableDoubleEncoding,
@@ -199,7 +201,7 @@ const makeAwsHttpTransport = /* @__PURE__ */ Effect.gen(function* () {
       Match.orElse(
         ({ signingName }) =>
           (request: HttpClientRequest.HttpClientRequest) =>
-            sign(signingName, address, request),
+            sign(signingName, address, request, operation.unsignedPayload),
       ),
     );
     const client = HttpClient.makeWith(

@@ -1,0 +1,9 @@
+{
+  "serviceName": "NovaAct",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/nova-act/service/2025-08-22/nova-act-2025-08-22.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "135733771a656e4a6b12663e065ff05d6679398e84e60216b73732277c08ab20",
+    "serviceId": "com.amazonaws.novaact#AmazonNovaAgentsDataPlane"
+  }
+}
