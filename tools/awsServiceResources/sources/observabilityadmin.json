@@ -1,0 +1,9 @@
+{
+  "serviceName": "ObservabilityAdmin",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/observabilityadmin/service/2018-05-10/observabilityadmin-2018-05-10.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "35e2f262db417bd978c552db37ed7558ed208a33674cbafa9d26e460d4dbfab9",
+    "serviceId": "com.amazonaws.observabilityadmin#ObservabilityAdmin"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "serviceName": "Neptune",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/neptune/service/2014-10-31/neptune-2014-10-31.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "dd3fc7307ebe18dd87cdc2587367027fe0ae6cdc4e73f9bd464868c1860cb8cb",
+    "serviceId": "com.amazonaws.neptune#AmazonRDSv19"
+  }
+}

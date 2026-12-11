@@ -1,0 +1,9 @@
+{
+  "serviceName": "Synthetics",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/synthetics/service/2017-10-11/synthetics-2017-10-11.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "09aab47f32663e52495eea396cf2321a87640b7becc9e64df027ae5318521d34",
+    "serviceId": "com.amazonaws.synthetics#Synthetics"
+  }
+}

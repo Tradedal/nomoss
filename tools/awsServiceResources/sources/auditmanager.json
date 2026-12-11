@@ -1,0 +1,75 @@
+{
+  "smithy": {
+    "specification": "refs/aws-api-models/models/auditmanager/service/2017-07-25/auditmanager-2017-07-25.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "f6798f7ac89573c663c92ecd3d56f0b0768fa5a75d0836a7a3912e8220219bcc",
+    "serviceId": "com.amazonaws.auditmanager#BedrockAssessmentManagerLambda",
+    "corrections": [
+      {
+        "id": "controlsetname-unicode-pattern",
+        "reason": "Use Unicode mode escapes for literal punctuation and keep hyphens separate from character classes.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.auditmanager#ControlSetName",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[^\\\\\\_]*$",
+        "value": "^[^\\\\_]*$"
+      },
+      {
+        "id": "createdby-unicode-pattern",
+        "reason": "Use Unicode mode escapes for literal punctuation and keep hyphens separate from character classes.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.auditmanager#CreatedBy",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[a-zA-Z0-9\\s-_()\\[\\]]+$",
+        "value": "^[a-zA-Z0-9\\s\\-_()\\[\\]]+$"
+      },
+      {
+        "id": "lastupdatedby-unicode-pattern",
+        "reason": "Use Unicode mode escapes for literal punctuation and keep hyphens separate from character classes.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.auditmanager#LastUpdatedBy",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[a-zA-Z0-9\\s-_()\\[\\]]+$",
+        "value": "^[a-zA-Z0-9\\s\\-_()\\[\\]]+$"
+      },
+      {
+        "id": "querystatement-unicode-pattern",
+        "reason": "The dotAll flag affects no characters after the start anchor.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.auditmanager#QueryStatement",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^(?s)",
+        "value": "^"
+      },
+      {
+        "id": "s3url-unicode-pattern",
+        "reason": "Use Unicode mode escapes for literal punctuation and keep hyphens separate from character classes.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.auditmanager#S3Url",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^(S|s)3:\\/\\/[a-zA-Z0-9\\-\\.\\(\\)\\'\\*\\_\\!\\=\\+\\@\\:\\s\\,\\?\\/]+$",
+        "value": "^(S|s)3:\\/\\/[a-zA-Z0-9\\-\\.\\(\\)'\\*_!=\\+@:\\s,\\?\\/]+$"
+      }
+    ]
+  }
+}

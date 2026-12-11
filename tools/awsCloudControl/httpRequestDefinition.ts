@@ -224,7 +224,30 @@ export class AwsHttpRequestDefinition extends Context.Service<AwsHttpRequestDefi
           })),
         );
 
-        return { fields: Record.fromEntries(Arr.getSomes(fields)), queryMap };
+        const ordinary = Record.fromEntries(Arr.getSomes(fields));
+        const prefix = Arr.head(grouped.PREFIX_HEADERS ?? []);
+        const headers = Option.map(prefix, (binding) =>
+          operations.prefixHeaders(
+            schema,
+            Record.fromEntries(
+              Arr.map(grouped.HEADER ?? [], ([member, header]) =>
+                Tuple.make(member, header.name),
+              ),
+            ),
+            binding,
+          ),
+        );
+
+        const boundFields = Option.match(headers, {
+          onNone: () => ordinary,
+          onSome: (codec) => Record.set(ordinary, "headers", codec),
+        });
+
+        return {
+          fields: boundFields,
+          queryMap,
+          usesPrefixHeaders: Option.isSome(prefix),
+        };
       };
 
       const requestFieldsExpression = (
@@ -237,7 +260,7 @@ export class AwsHttpRequestDefinition extends Context.Service<AwsHttpRequestDefi
 
       const restXmlFieldSchemas = (
         input: ts.Expression,
-        { bindings, requestPrefixHeaders }: RestXmlOperation,
+        { bindings }: RestXmlOperation,
         withRest: boolean,
       ) => {
         const { fields } = requestFieldSchemas(
@@ -247,25 +270,7 @@ export class AwsHttpRequestDefinition extends Context.Service<AwsHttpRequestDefi
           withRest,
         );
 
-        return Option.match(requestPrefixHeaders, {
-          onNone: () => fields,
-          onSome: (prefixHeaders) => {
-            const names = Record.map(
-              Record.filter(
-                bindings.request,
-                ({ location }) => location === "HEADER",
-              ),
-              ({ name }) => name,
-            );
-            const headers = operations.prefixHeaders(
-              inputStruct(input, withRest),
-              names,
-              prefixHeaders,
-            );
-
-            return Record.set(fields, "headers", headers);
-          },
-        });
+        return fields;
       };
 
       /**
@@ -569,7 +574,6 @@ export class AwsHttpRequestDefinition extends Context.Service<AwsHttpRequestDefi
         const payload = pipe(
           Record.toEntries(bindings),
           Arr.findFirst(([, binding]) => binding.location === "PAYLOAD"),
-          Option.map(([member]) => member),
         );
 
         const usesDocumentBody = Predicate.Struct({
@@ -577,7 +581,7 @@ export class AwsHttpRequestDefinition extends Context.Service<AwsHttpRequestDefi
           requestBlob: Predicate.isUndefined,
           payload: Option.isNone,
         });
-        const { fields, queryMap } = requestFieldSchemas(
+        const { fields, queryMap, usesPrefixHeaders } = requestFieldSchemas(
           input,
           bindings,
           usesDocumentBody({ body, requestBlob, payload }),
@@ -613,7 +617,11 @@ export class AwsHttpRequestDefinition extends Context.Service<AwsHttpRequestDefi
           ),
         ]);
 
-        const structuredPayload = Option.map(payload, (member) => {
+        const structuredPayload = Option.filter(
+          payload,
+          ([, binding]) => !binding.text,
+        );
+        const bodySchema = Option.map(payload, ([member, binding]) => {
           const contentType = Option.fromUndefinedOr(requestMediaType).pipe(
             Option.getOrThrowWith(
               () =>
@@ -626,12 +634,30 @@ export class AwsHttpRequestDefinition extends Context.Service<AwsHttpRequestDefi
             access(inputStruct(input, withRest), "fields"),
             member,
           );
-          return encodeOnly(
-            input,
-            call(identifier("awsJsonPayloadText"), [payloadSchema]),
-            access("value", member),
-            "asText",
-            contentType,
+          const field = access("value", member);
+          return Match.value(binding.text).pipe(
+            Match.when(true, () =>
+              encodeOnly(
+                input,
+                access(effectSchema, "String"),
+                factory.createBinaryExpression(
+                  field,
+                  ts.SyntaxKind.QuestionQuestionToken,
+                  literal(""),
+                ),
+                "asText",
+                contentType,
+              ),
+            ),
+            Match.orElse(() =>
+              encodeOnly(
+                input,
+                call(identifier("awsJsonPayloadText"), [payloadSchema]),
+                field,
+                "asText",
+                contentType,
+              ),
+            ),
           );
         });
 
@@ -642,7 +668,7 @@ export class AwsHttpRequestDefinition extends Context.Service<AwsHttpRequestDefi
             Record.set(fields, field, expression),
         );
 
-        const requestFields = Option.match(structuredPayload, {
+        const requestFields = Option.match(bodySchema, {
           onNone: () => encodedFields,
           onSome: (schema) => Record.set(encodedFields, "payload", schema),
         });
@@ -683,7 +709,8 @@ export class AwsHttpRequestDefinition extends Context.Service<AwsHttpRequestDefi
               ),
             ),
           ),
-          payload: Option.isSome(structuredPayload) || Option.isSome(stream),
+          usesPrefixHeaders,
+          payload: Option.isSome(bodySchema) || Option.isSome(stream),
         };
       };
 

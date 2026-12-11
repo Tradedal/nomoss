@@ -1,0 +1,9 @@
+{
+  "serviceName": "InternetMonitor",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/internetmonitor/service/2021-06-03/internetmonitor-2021-06-03.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "7290eac49fbb1bbff6c958df3b369590edc97c50b7f85112a2196a23e29d53e4",
+    "serviceId": "com.amazonaws.internetmonitor#InternetMonitor20210603"
+  }
+}

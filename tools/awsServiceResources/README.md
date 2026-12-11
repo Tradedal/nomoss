@@ -44,7 +44,7 @@ To inspect one operation, pass its Smithy name with `--operation`. The generator
 yarn exec tsx tools/compileAwsServiceResources.ts tools/awsServiceResources/sources/s3.json --operation GetBucketTagging
 ```
 
-Use `batch` to process several service manifests with one compiled Smithy converter. Each client passes its TypeScript and Biome checks before publication. A service failure leaves its previous client in place during validation. The batch finishes the other services and reports any failures with their manifest paths.
+Use `batch` to process several service manifests with one compiled Smithy converter. Up to eight clients share each TypeScript and Biome check. If a group fails validation, the generator checks the rendered clients individually. It publishes the clients that pass, keeps the previous versions of those that fail validation, and reports each failed manifest.
 
 ```sh
 yarn exec tsx tools/compileAwsServiceResources.ts batch tools/awsServiceResources/sources/{cloudcontrol,iam,sqs}.json

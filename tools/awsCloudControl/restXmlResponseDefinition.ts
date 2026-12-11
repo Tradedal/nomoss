@@ -11,11 +11,7 @@ import {
   strings,
 } from "../codegen/typeScriptNodes.js";
 import { AwsOperationDefinition } from "./operationDefinition.js";
-import type {
-  RestXmlOperation,
-  XmlPrefixHeaders,
-  XmlResponse,
-} from "./restXmlModelReader.js";
+import type { RestXmlOperation, XmlResponse } from "./restXmlModelReader.js";
 
 /**
  * The AwsRestXmlResponseDefinition service uses the modeled status to
@@ -165,7 +161,7 @@ export class AwsRestXmlResponseDefinition extends Context.Service<AwsRestXmlResp
       const responseHeaders = (
         output: ts.Expression,
         names: Readonly<Record<string, string>>,
-        prefix: Option.Option<XmlPrefixHeaders>,
+        prefix: Option.Option<readonly [string, { readonly name: string }]>,
       ) =>
         Option.match(prefix, {
           onNone: () => {

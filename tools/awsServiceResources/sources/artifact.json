@@ -1,0 +1,9 @@
+{
+  "serviceName": "Artifact",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/artifact/service/2018-05-10/artifact-2018-05-10.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "2bfee86ffa1404870d03ca9b584f42826773d2d12e4c401a66282d39475bb062",
+    "serviceId": "com.amazonaws.artifact#Artifact"
+  }
+}

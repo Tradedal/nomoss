@@ -1,0 +1,9 @@
+{
+  "serviceName": "Outposts",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/outposts/service/2019-12-03/outposts-2019-12-03.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "0c52837db231b007cd228ccb8de005b4498b6ec1abc37c905aa7053929cf79dc",
+    "serviceId": "com.amazonaws.outposts#OutpostsOlafService"
+  }
+}

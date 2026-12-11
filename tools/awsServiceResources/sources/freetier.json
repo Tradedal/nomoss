@@ -1,0 +1,24 @@
+{
+  "serviceName": "FreeTier",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/freetier/service/2023-09-07/freetier-2023-09-07.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "5a6dad6e096b03006585902beac1f287cd9185c23acd098e4b63dea78cd9f20f",
+    "serviceId": "com.amazonaws.freetier#AWSFreeTierService",
+    "corrections": [
+      {
+        "id": "value-unicode-pattern",
+        "reason": "The pattern treats the escaped punctuation as literal characters. Remove the redundant escapes so Effect can compile the same constraint in Unicode mode.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.freetier#Value",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[ a-zA-Z0-9\\-\\:\\.\\_\\/\\,\\$\\(\\)]*$",
+        "value": "^[ a-zA-Z0-9\\-:\\._\\/,\\$\\(\\)]*$"
+      }
+    ]
+  }
+}

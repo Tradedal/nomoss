@@ -1,0 +1,9 @@
+{
+  "serviceName": "MWAA",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/mwaa/service/2020-07-01/mwaa-2020-07-01.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "4b66b349f8f02d9bdbe7b84897364da4b9e7b95e8f7d2f2ef40e9bdc8745a8fb",
+    "serviceId": "com.amazonaws.mwaa#AmazonMWAA"
+  }
+}

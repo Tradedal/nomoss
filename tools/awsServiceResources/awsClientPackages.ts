@@ -392,4 +392,440 @@ export const awsServiceClients: ReadonlyArray<AwsServiceClient> = [
     service: "bedrock-runtime",
     serviceId: "com.amazonaws.bedrockruntime#AmazonBedrockFrontendService",
   },
+  {
+    service: "amp",
+    serviceId: "com.amazonaws.amp#AmazonPrometheusService",
+  },
+  {
+    service: "appflow",
+    serviceId: "com.amazonaws.appflow#SandstoneConfigurationServiceLambda",
+  },
+  {
+    service: "apprunner",
+    serviceId: "com.amazonaws.apprunner#AppRunner",
+  },
+  {
+    service: "arc-zonal-shift",
+    serviceId: "com.amazonaws.arczonalshift#PercDataPlane",
+  },
+  {
+    service: "artifact",
+    serviceId: "com.amazonaws.artifact#Artifact",
+  },
+  {
+    service: "aws-signer",
+    serviceId: "com.amazonaws.signer#WallabyService",
+  },
+  {
+    service: "backup-gateway",
+    serviceId: "com.amazonaws.backupgateway#BackupOnPremises_v20210101",
+  },
+  {
+    service: "bedrock",
+    serviceId: "com.amazonaws.bedrock#AmazonBedrockControlPlaneService",
+  },
+  {
+    service: "bedrock-agent",
+    serviceId: "com.amazonaws.bedrockagent#AmazonBedrockAgentBuildTimeLambda",
+  },
+  {
+    service: "billing",
+    serviceId: "com.amazonaws.billing#AWSBilling",
+  },
+  {
+    service: "billingconductor",
+    serviceId: "com.amazonaws.billingconductor#AWSBillingConductor",
+  },
+  {
+    service: "cloud9",
+    serviceId: "com.amazonaws.cloud9#AWSCloud9WorkspaceManagementService",
+  },
+  {
+    service: "cloudfront-keyvaluestore",
+    serviceId: "com.amazonaws.cloudfrontkeyvaluestore#CloudFrontKeyValueStore",
+  },
+  {
+    service: "cloudhsm-v2",
+    serviceId: "com.amazonaws.cloudhsmv2#BaldrApiService",
+  },
+  {
+    service: "cloudsearch",
+    serviceId: "com.amazonaws.cloudsearch#A9SearchCloudConfigService2013",
+  },
+  {
+    service: "cloudtrail-data",
+    serviceId: "com.amazonaws.cloudtraildata#CloudTrailDataService",
+  },
+  {
+    service: "codecommit",
+    serviceId: "com.amazonaws.codecommit#CodeCommit_20150413",
+  },
+  {
+    service: "codestar-notifications",
+    serviceId:
+      "com.amazonaws.codestarnotifications#CodeStarNotifications_20191015",
+  },
+  {
+    service: "comprehend",
+    serviceId: "com.amazonaws.comprehend#Comprehend_20171127",
+  },
+  {
+    service: "controlcatalog",
+    serviceId: "com.amazonaws.controlcatalog#ControlCatalog",
+  },
+  {
+    service: "controltower",
+    serviceId: "com.amazonaws.controltower#AWSControlTowerApis",
+  },
+  {
+    service: "database-migration-service",
+    serviceId: "com.amazonaws.databasemigrationservice#AmazonDMSv20160101",
+  },
+  {
+    service: "databrew",
+    serviceId: "com.amazonaws.databrew#AWSGlueDataBrew",
+  },
+  {
+    service: "datazone",
+    serviceId: "com.amazonaws.datazone#DataZone",
+  },
+  {
+    service: "dax",
+    serviceId: "com.amazonaws.dax#AmazonDAXV3",
+  },
+  {
+    service: "detective",
+    serviceId: "com.amazonaws.detective#AmazonDetective",
+  },
+  {
+    service: "device-farm",
+    serviceId: "com.amazonaws.devicefarm#DeviceFarm_20150623",
+  },
+  {
+    service: "devops-guru",
+    serviceId: "com.amazonaws.devopsguru#CapstoneControlPlaneService",
+  },
+  {
+    service: "directory-service-data",
+    serviceId: "com.amazonaws.directoryservicedata#DirectoryServiceData",
+  },
+  {
+    service: "docdb-elastic",
+    serviceId: "com.amazonaws.docdbelastic#ChimeraDbLionfishServiceLambda",
+  },
+  {
+    service: "drs",
+    serviceId: "com.amazonaws.drs#ElasticDisasterRecoveryService",
+  },
+  {
+    service: "dsql",
+    serviceId: "com.amazonaws.dsql#DSQL",
+  },
+  {
+    service: "ebs",
+    serviceId: "com.amazonaws.ebs#Ebs",
+  },
+  {
+    service: "ec2-instance-connect",
+    serviceId: "com.amazonaws.ec2instanceconnect#AWSEC2InstanceConnectService",
+  },
+  {
+    service: "eks-auth",
+    serviceId: "com.amazonaws.eksauth#EKSAuthFrontend",
+  },
+  {
+    service: "elastic-beanstalk",
+    serviceId: "com.amazonaws.elasticbeanstalk#AWSElasticBeanstalkService",
+  },
+  {
+    service: "elastic-load-balancing",
+    serviceId: "com.amazonaws.elasticloadbalancing#ElasticLoadBalancing_v7",
+  },
+  {
+    service: "emr",
+    serviceId: "com.amazonaws.emr#ElasticMapReduce",
+  },
+  {
+    service: "emr-containers",
+    serviceId: "com.amazonaws.emrcontainers#AwsChicagoWebService",
+  },
+  {
+    service: "emr-serverless",
+    serviceId: "com.amazonaws.emrserverless#AwsToledoWebService",
+  },
+  {
+    service: "evs",
+    serviceId: "com.amazonaws.evs#AmazonElasticVMwareService",
+  },
+  {
+    service: "fis",
+    serviceId: "com.amazonaws.fis#FaultInjectionSimulator",
+  },
+  {
+    service: "freetier",
+    serviceId: "com.amazonaws.freetier#AWSFreeTierService",
+  },
+  {
+    service: "grafana",
+    serviceId: "com.amazonaws.grafana#AWSGrafanaControlPlane",
+  },
+  {
+    service: "iam-toolbox",
+    serviceId: "com.amazonaws.iamtoolbox#AuthRequestService",
+  },
+  {
+    service: "imagebuilder",
+    serviceId: "com.amazonaws.imagebuilder#imagebuilder",
+  },
+  {
+    service: "inspector-scan",
+    serviceId: "com.amazonaws.inspectorscan#InspectorScan",
+  },
+  {
+    service: "internetmonitor",
+    serviceId: "com.amazonaws.internetmonitor#InternetMonitor20210603",
+  },
+  {
+    service: "kendra",
+    serviceId: "com.amazonaws.kendra#AWSKendraFrontendService",
+  },
+  {
+    service: "kendra-ranking",
+    serviceId: "com.amazonaws.kendraranking#AWSKendraRerankingFrontendService",
+  },
+  {
+    service: "keyspaces",
+    serviceId: "com.amazonaws.keyspaces#KeyspacesService",
+  },
+  {
+    service: "kinesis-analytics-v2",
+    serviceId: "com.amazonaws.kinesisanalyticsv2#KinesisAnalytics_20180523",
+  },
+  {
+    service: "launch-wizard",
+    serviceId: "com.amazonaws.launchwizard#LaunchWizard",
+  },
+  {
+    service: "lightsail",
+    serviceId: "com.amazonaws.lightsail#Lightsail_20161128",
+  },
+  {
+    service: "memorydb",
+    serviceId: "com.amazonaws.memorydb#AmazonMemoryDB",
+  },
+  {
+    service: "mgn",
+    serviceId: "com.amazonaws.mgn#ApplicationMigrationService",
+  },
+  {
+    service: "mq",
+    serviceId: "com.amazonaws.mq#mq",
+  },
+  {
+    service: "mwaa",
+    serviceId: "com.amazonaws.mwaa#AmazonMWAA",
+  },
+  {
+    service: "neptune",
+    serviceId: "com.amazonaws.neptune#AmazonRDSv19",
+  },
+  {
+    service: "neptunedata",
+    serviceId: "com.amazonaws.neptunedata#AmazonNeptuneDataplane",
+  },
+  {
+    service: "networkflowmonitor",
+    serviceId: "com.amazonaws.networkflowmonitor#NetworkFlowMonitor",
+  },
+  {
+    service: "networkmanager",
+    serviceId: "com.amazonaws.networkmanager#NetworkManager",
+  },
+  {
+    service: "networkmonitor",
+    serviceId: "com.amazonaws.networkmonitor#NetworkMonitor",
+  },
+  {
+    service: "notifications",
+    serviceId: "com.amazonaws.notifications#Notifications",
+  },
+  {
+    service: "oam",
+    serviceId: "com.amazonaws.oam#oamservice",
+  },
+  {
+    service: "observabilityadmin",
+    serviceId: "com.amazonaws.observabilityadmin#ObservabilityAdmin",
+  },
+  {
+    service: "osis",
+    serviceId: "com.amazonaws.osis#AmazonOpenSearchIngestionService",
+  },
+  {
+    service: "outposts",
+    serviceId: "com.amazonaws.outposts#OutpostsOlafService",
+  },
+  {
+    service: "pcs",
+    serviceId: "com.amazonaws.pcs#AWSParallelComputingService",
+  },
+  {
+    service: "pricing",
+    serviceId: "com.amazonaws.pricing#AWSPriceListService",
+  },
+  {
+    service: "proton",
+    serviceId: "com.amazonaws.proton#AwsProton20200720",
+  },
+  {
+    service: "rekognition",
+    serviceId: "com.amazonaws.rekognition#RekognitionService",
+  },
+  {
+    service: "rolesanywhere",
+    serviceId: "com.amazonaws.rolesanywhere#RolesAnywhere",
+  },
+  {
+    service: "route53-recovery-cluster",
+    serviceId: "com.amazonaws.route53recoverycluster#ToggleCustomerAPI",
+  },
+  {
+    service: "route53-recovery-control-config",
+    serviceId:
+      "com.amazonaws.route53recoverycontrolconfig#Route53RecoveryControlConfig",
+  },
+  {
+    service: "route53profiles",
+    serviceId: "com.amazonaws.route53profiles#Route53Profiles",
+  },
+  {
+    service: "s3outposts",
+    serviceId: "com.amazonaws.s3outposts#S3Outposts",
+  },
+  {
+    service: "s3vectors",
+    serviceId: "com.amazonaws.s3vectors#S3Vectors",
+  },
+  {
+    service: "securitylake",
+    serviceId: "com.amazonaws.securitylake#SecurityLake",
+  },
+  {
+    service: "serverlessapplicationrepository",
+    serviceId:
+      "com.amazonaws.serverlessapplicationrepository#ServerlessApplicationRepository",
+  },
+  {
+    service: "service-catalog",
+    serviceId: "com.amazonaws.servicecatalog#AWS242ServiceCatalogService",
+  },
+  {
+    service: "service-catalog-appregistry",
+    serviceId: "com.amazonaws.servicecatalogappregistry#AWS242AppRegistry",
+  },
+  {
+    service: "servicediscovery",
+    serviceId: "com.amazonaws.servicediscovery#Route53AutoNaming_v20170314",
+  },
+  {
+    service: "ses",
+    serviceId: "com.amazonaws.ses#SimpleEmailService",
+  },
+  {
+    service: "ssm-contacts",
+    serviceId: "com.amazonaws.ssmcontacts#SSMContacts",
+  },
+  {
+    service: "ssm-incidents",
+    serviceId: "com.amazonaws.ssmincidents#SSMIncidents",
+  },
+  {
+    service: "ssm-quicksetup",
+    serviceId: "com.amazonaws.ssmquicksetup#QuickSetup",
+  },
+  {
+    service: "support",
+    serviceId: "com.amazonaws.support#AWSSupport_20130415",
+  },
+  {
+    service: "support-app",
+    serviceId: "com.amazonaws.supportapp#SupportApp",
+  },
+  {
+    service: "swf",
+    serviceId: "com.amazonaws.swf#SimpleWorkflowService",
+  },
+  {
+    service: "synthetics",
+    serviceId: "com.amazonaws.synthetics#Synthetics",
+  },
+  {
+    service: "textract",
+    serviceId: "com.amazonaws.textract#Textract",
+  },
+  {
+    service: "timestream-query",
+    serviceId: "com.amazonaws.timestreamquery#Timestream_20181101",
+  },
+  {
+    service: "timestream-write",
+    serviceId: "com.amazonaws.timestreamwrite#Timestream_20181101",
+  },
+  {
+    service: "transcribe",
+    serviceId: "com.amazonaws.transcribe#Transcribe",
+  },
+  {
+    service: "trustedadvisor",
+    serviceId: "com.amazonaws.trustedadvisor#TrustedAdvisor",
+  },
+  {
+    service: "verifiedpermissions",
+    serviceId: "com.amazonaws.verifiedpermissions#VerifiedPermissions",
+  },
+  {
+    service: "vpc-lattice",
+    serviceId: "com.amazonaws.vpclattice#MercuryControlPlane",
+  },
+  {
+    service: "wellarchitected",
+    serviceId: "com.amazonaws.wellarchitected#WellArchitectedApiServiceLambda",
+  },
+  {
+    service: "auditmanager",
+    serviceId: "com.amazonaws.auditmanager#BedrockAssessmentManagerLambda",
+  },
+  {
+    service: "directory-service",
+    serviceId: "com.amazonaws.directoryservice#DirectoryService_20150416",
+  },
+  {
+    service: "dlm",
+    serviceId: "com.amazonaws.dlm#dlm_20180112",
+  },
+  {
+    service: "quicksight",
+    serviceId: "com.amazonaws.quicksight#QuickSight_20180401",
+  },
+  {
+    service: "rbin",
+    serviceId: "com.amazonaws.rbin#AmazonRecycleBin",
+  },
+  {
+    service: "route53-recovery-readiness",
+    serviceId:
+      "com.amazonaws.route53recoveryreadiness#Route53RecoveryReadiness",
+  },
+  {
+    service: "timestream-influxdb",
+    serviceId: "com.amazonaws.timestreaminfluxdb#AmazonTimestreamInfluxDB",
+  },
+  {
+    service: "codecatalyst",
+    serviceId: "com.amazonaws.codecatalyst#CodeCatalyst",
+  },
+  {
+    service: "dataexchange",
+    serviceId: "com.amazonaws.dataexchange#DataExchange",
+  },
 ];

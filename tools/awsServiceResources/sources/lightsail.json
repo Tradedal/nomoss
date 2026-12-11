@@ -1,0 +1,9 @@
+{
+  "serviceName": "Lightsail",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/lightsail/service/2016-11-28/lightsail-2016-11-28.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "535f686f1d9cdf5624db5674438a2173346b5d614d9373b81e90ce5e0606e951",
+    "serviceId": "com.amazonaws.lightsail#Lightsail_20161128"
+  }
+}

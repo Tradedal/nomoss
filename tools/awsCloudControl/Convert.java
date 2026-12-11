@@ -3,6 +3,7 @@ import java.nio.file.Path;
 import java.util.List;
 import java.util.stream.Collectors;
 import software.amazon.smithy.aws.traits.protocols.AwsJson1_0Trait;
+import software.amazon.smithy.aws.traits.protocols.RestJson1Trait;
 import software.amazon.smithy.build.FileManifest;
 import software.amazon.smithy.model.Model;
 import software.amazon.smithy.model.knowledge.TopDownIndex;
@@ -65,7 +66,7 @@ public final class Convert {
         .removeTrait("smithy.rules#endpointRuleSet").removeTrait("smithy.rules#endpointBdd")
         .removeTrait("smithy.rules#endpointTests");
     // These modeled names would shadow JavaScript globals in the generated SDK module.
-    for (String name : List.of("Error", "Object")) {
+    for (String name : List.of("Date", "Error", "Object")) {
       ShapeId id = ShapeId.fromParts(service.getId().getNamespace(), name);
       if (model.getShape(id).isPresent() && !service.getRename().containsKey(id)) {
         selectedBuilder.putRename(id, name + "Shape");
@@ -87,6 +88,9 @@ public final class Convert {
 
     OpenApiConfig config = new OpenApiConfig();
     config.setService(service.getId());
+    if (service.hasTrait(RestJson1Trait.ID)) {
+      config.setOnHttpPrefixHeaders(OpenApiConfig.HttpPrefixHeadersStrategy.WARN);
+    }
 
     // OpenApiConverter selects the service's protocol. Keep the existing
     // AWS JSON selection for services whose models expose multiple

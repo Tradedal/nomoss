@@ -147,11 +147,13 @@ export const AwsRestRequest = Schema.TaggedStruct("Rest", {
         "LABEL",
         "QUERY",
         "QUERY_PARAMS",
+        "PREFIX_HEADERS",
         "HEADER",
         "DOCUMENT",
         "PAYLOAD",
       ]),
       name: Schema.NonEmptyString,
+      text: Schema.optionalKey(Schema.Literal(true)),
     }),
   ),
   "x-aws-binary-request": Schema.optionalKey(
@@ -166,8 +168,15 @@ export const AwsRestRequest = Schema.TaggedStruct("Rest", {
   "x-aws-rest-response": Schema.optionalKey(
     Schema.Struct({
       output: OpenApiComponentReference,
+      prefixHeaders: Schema.optionalKey(
+        Schema.Struct({
+          member: Schema.NonEmptyString,
+          name: Schema.String,
+        }),
+      ),
       payload: Schema.optionalKey(
         Schema.Struct({
+          text: Schema.optionalKey(Schema.Literal(true)),
           member: Schema.NonEmptyString,
           contentType: Schema.NonEmptyString,
           streaming: Schema.optionalKey(Schema.Literal(true)),

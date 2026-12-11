@@ -1,0 +1,9 @@
+{
+  "serviceName": "Mq",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/mq/service/2017-11-27/mq-2017-11-27.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "705b4d3b9174ccb6e93ddf0750013631134fb5b6f2fec709ac9f863794cc6ce8",
+    "serviceId": "com.amazonaws.mq#mq"
+  }
+}

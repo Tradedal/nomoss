@@ -1,0 +1,9 @@
+{
+  "serviceName": "Comprehend",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/comprehend/service/2017-11-27/comprehend-2017-11-27.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "f2f9d5849c15fd367008e34d8b9de1f66bc1ff1db5e0ee4f656f718ea9e2e38a",
+    "serviceId": "com.amazonaws.comprehend#Comprehend_20171127"
+  }
+}

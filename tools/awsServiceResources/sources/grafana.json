@@ -1,0 +1,9 @@
+{
+  "serviceName": "Grafana",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/grafana/service/2020-08-18/grafana-2020-08-18.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "b473089ecf32b9b20aefe62c88b9d4667d8364b6d22ecf7a58db83930ed6bbdc",
+    "serviceId": "com.amazonaws.grafana#AWSGrafanaControlPlane"
+  }
+}

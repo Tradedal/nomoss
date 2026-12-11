@@ -1,0 +1,9 @@
+{
+  "serviceName": "BackupGateway",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/backup-gateway/service/2021-01-01/backup-gateway-2021-01-01.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "008b43cb3d3a82fa9c7030dccea9c75ec128d90f24fd7c806dc2f5fbb7df2417",
+    "serviceId": "com.amazonaws.backupgateway#BackupOnPremises_v20210101"
+  }
+}

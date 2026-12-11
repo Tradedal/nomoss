@@ -113,13 +113,7 @@ const AwsOperationRoutes = Schema.NonEmptyArray(
   }),
 );
 
-/**
- * The AwsServiceDefinition schema lets generation record which address
- * settings a service supports. At runtime a request for FIPS or dual stack
- * fails before signing if the service has no compiled route for the region
- * and requested settings.
- */
-export const AwsServiceDefinition = Schema.Struct({
+const serviceFields = {
   service: Schema.NonEmptyString,
   version: Schema.NonEmptyString,
   protocol: Schema.Literals([
@@ -131,14 +125,34 @@ export const AwsServiceDefinition = Schema.Struct({
     "restXml",
   ]),
   restXml: Schema.optionalKey(Schema.JsonObject),
-  signingName: Schema.NonEmptyString,
+};
 
+const routeFields = {
   routes: Schema.optionalKey(
     Schema.Union([AwsOperationAddress, AwsOperationRoutes]),
   ),
   awsQueryCompatible: Schema.optionalKey(Schema.Literal(true)),
   xmlNamespace: Schema.optionalKey(Schema.NonEmptyString),
-});
+};
+
+/**
+ * The AwsServiceDefinition schema requires a signing name for services that
+ * use AWS keys. A bearer service takes its token from the calling Effect.
+ *
+ * @see ../../../../refs/smithy/docs/source-2.0/spec/authentication-traits.rst (httpBearerAuth)
+ */
+export const AwsServiceDefinition = Schema.Union([
+  Schema.Struct({
+    ...serviceFields,
+    signingName: Schema.NonEmptyString,
+    ...routeFields,
+  }),
+  Schema.Struct({
+    ...serviceFields,
+    authScheme: Schema.Literal("httpBearerAuth"),
+    ...routeFields,
+  }),
+]);
 
 export type AwsServiceDefinition = typeof AwsServiceDefinition.Type;
 
@@ -257,6 +271,7 @@ export interface AwsRestJsonOperation extends AwsHttpOperation {
     readonly status: number | readonly number[];
     readonly responseCode?: string;
     readonly responseCodeOnly?: true;
+    readonly textResponse?: true;
   };
 }
 

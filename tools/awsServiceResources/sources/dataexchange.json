@@ -1,0 +1,9 @@
+{
+  "serviceName": "DataExchange",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/dataexchange/service/2017-07-25/dataexchange-2017-07-25.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "0891c22c6bd7a43cccbaf0055ae1511a9ccdc62054059f8cbacddd5e5a6ec834",
+    "serviceId": "com.amazonaws.dataexchange#DataExchange"
+  }
+}

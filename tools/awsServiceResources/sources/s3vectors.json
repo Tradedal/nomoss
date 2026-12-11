@@ -1,0 +1,9 @@
+{
+  "serviceName": "S3Vectors",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/s3vectors/service/2025-07-15/s3vectors-2025-07-15.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "79c682ccb510544341137f59164f35af4c7e6ed00154b5e8d262eb7fe3a8b9e1",
+    "serviceId": "com.amazonaws.s3vectors#S3Vectors"
+  }
+}
