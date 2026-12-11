@@ -52,6 +52,7 @@ import software.amazon.smithy.model.traits.LengthTrait;
 import software.amazon.smithy.model.traits.PaginatedTrait;
 import software.amazon.smithy.model.traits.PatternTrait;
 import software.amazon.smithy.model.traits.RetryableTrait;
+import software.amazon.smithy.model.traits.RequiredTrait;
 import software.amazon.smithy.model.traits.StreamingTrait;
 import software.amazon.smithy.model.traits.TimestampFormatTrait;
 import software.amazon.smithy.model.traits.Trait;
@@ -950,13 +951,15 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
    * @see EventStreamInfo#getEvents
    * @see AwsProtocolTrait#getEventStreamHttp
    */
-  static ObjectNode eventStreamMetadata(Context<? extends AwsProtocolTrait> context, EventStreamInfo info) {
+  static ObjectNode eventStreamMetadata(Context<? extends Trait> context, EventStreamInfo info) {
+    if (!(context.getProtocolTrait() instanceof AwsProtocolTrait protocol)) {
+      throw new IllegalArgumentException("AWS event streams require an AWS protocol");
+    }
     var events = info.getEvents().entrySet().stream()
         .sorted(Map.Entry.comparingByKey())
         .collect(ObjectNode.collectStringKeys(
             Map.Entry::getKey, event -> context.createRef(event.getValue()).toNode()));
 
-    var protocol = context.getProtocolTrait();
     var http2 = Stream.of(protocol.getEventStreamHttp(), protocol.getHttp())
         .filter(versions -> !versions.isEmpty())
         .findFirst()
@@ -1126,16 +1129,21 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
           .putExtension("x-aws-errors", errors)
           .putExtension("x-aws-http-bindings", fields);
 
+      // REST JSON sends the initial response fields in HTTP headers and status.
+      // See refs/smithy/docs/source-2.0/aws/amazon-eventstream.rst (Initial Message Events).
+      var events = EventStreamIndex.of(model).getOutputInfo(shape);
+      events.ifPresent(info -> result.putExtension("x-aws-event-stream",
+          eventStreamMetadata(context, info)));
+
       payload.ifPresent(metadata -> result.putExtension("x-aws-binary-request", metadata));
-      restJsonBinaryResponse(context, index, shape)
-          .ifPresent(metadata -> result.putExtension("x-aws-binary-response", metadata));
+      restJsonResponse(context, index, shape, events.isPresent())
+          .ifPresent(metadata -> result.putExtension("x-aws-rest-response", metadata));
     }
 
     /**
-     * The restJsonBinaryRequest method lets the emitter send a buffered blob
-     * using the media type Smithy derives from its payload shape. An operation
-     * that binds a stream or a non-blob shape to the entire body fails
-     * generation because this client has no request codec for it.
+     * The restJsonBinaryRequest method preserves the media type of a blob
+     * that occupies the request body. A streaming blob also accepts an
+     * Effect stream, and the required trait applies to both input forms.
      *
      * @see "refs/smithy/docs/source-2.0/aws/protocols/aws-restjson1-protocol.rst (Content-Type)"
      * @see HttpBindingIndex#determineRequestContentType
@@ -1143,7 +1151,7 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
     private static ObjectNode restJsonBinaryRequest(
         Model model, HttpBindingIndex index, OperationShape operation, MemberShape member, String name) {
       var target = model.expectShape(member.getTarget());
-      if (!isBufferedBlob(target)) {
+      if (!target.isBlobShape()) {
         throw new IllegalArgumentException(
             operation.getId() + " requires a REST JSON payload codec for " + target.getType());
       }
@@ -1153,51 +1161,55 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
 
       return Node.objectNode()
           .withMember("member", name)
-          .withMember("contentType", contentType);
+          .withMember("contentType", contentType)
+          .withMember("streaming", target.hasTrait(StreamingTrait.ID))
+          .withMember("required", member.hasTrait(RequiredTrait.ID));
     }
 
     /**
-     * The restJsonBinaryResponse method lets the emitter use the full output
-     * shape for replies such as Lambda Invoke. The body carries the raw bytes
-     * and a function error can arrive in the FunctionError header. The client
-     * fills an {@code httpResponseCode} member from the received HTTP status,
-     * which can vary by invocation type. Replies without a buffered blob use
-     * the OpenAPI response schema.
+     * The restJsonResponse method lets the emitter use the full output
+     * shape for Lambda invocation replies. Both a buffered payload and a stream
+     * can arrive with metadata in the response headers or status. Smithy gives
+     * an event stream its own media type while the other fields keep their
+     * modeled HTTP bindings.
      *
      * @see "refs/smithy/docs/source-2.0/spec/http-bindings.rst (httpPayload, httpHeader, and httpResponseCode)"
      * @see HttpBindingIndex#determineResponseContentType
      */
-    private static Optional<ObjectNode> restJsonBinaryResponse(
-        Context<? extends Trait> context, HttpBindingIndex index, OperationShape operation) {
-      var payload = index.getResponseBindings(operation, HttpBinding.Location.PAYLOAD);
-      if (payload.isEmpty()) {
-        return Optional.empty();
-      }
-
-      var member = payload.get(0).getMember();
-      var target = context.getModel().expectShape(member.getTarget());
-      if (!isBufferedBlob(target)) {
-        return Optional.empty();
-      }
-
+    private static Optional<ObjectNode> restJsonResponse(
+        Context<? extends Trait> context, HttpBindingIndex index, OperationShape operation, boolean eventStream) {
       var converter = context.getJsonSchemaConverter();
-      var headers = index.getResponseBindings(operation, HttpBinding.Location.HEADER).stream()
-          .collect(ObjectNode.collectStringKeys(
-              header -> converter.toPropertyName(header.getMember()),
-              header -> Node.from(header.getLocationName().toLowerCase(Locale.ROOT))));
+      var payload = index.getResponseBindings(operation, HttpBinding.Location.PAYLOAD).stream()
+          .findFirst()
+          .map(HttpBinding::getMember)
+          .filter(member -> eventStream || isBufferedBlob(context.getModel().expectShape(member.getTarget())))
+          .map(member -> Node.objectNode()
+              .withMember("member", converter.toPropertyName(member))
+              .withMember("contentType", index.determineResponseContentType(operation, "application/json",
+                  eventStream ? "application/vnd.amazon.eventstream" : null).orElseThrow()));
+
       var status = index.getResponseBindings(operation, HttpBinding.Location.RESPONSE_CODE)
           .stream()
           .findFirst()
           .map(binding -> Node.from(converter.toPropertyName(binding.getMember())));
+      if (payload.isEmpty() && (status.isEmpty()
+          || !index.getResponseBindings(operation, HttpBinding.Location.DOCUMENT).isEmpty())) {
+        return Optional.empty();
+      }
 
-      var contentType = index.determineResponseContentType(operation, "application/json")
-          .orElseThrow();
+      var headers = index.getResponseBindings(operation, HttpBinding.Location.HEADER).stream()
+          .collect(ObjectNode.collectStringKeys(
+              header -> converter.toPropertyName(header.getMember()),
+              header -> Node.from(header.getLocationName().toLowerCase(Locale.ROOT))));
+      if (payload.isEmpty() && !headers.getMembers().isEmpty()) {
+        throw new IllegalArgumentException(
+            operation.getId() + " requires a REST JSON codec for a status response with headers");
+      }
       var output = context.createRef(operation.getOutputShape()).toNode();
 
       return Optional.of(Node.objectNodeBuilder()
           .withMember("output", output)
-          .withMember("member", converter.toPropertyName(member))
-          .withMember("contentType", contentType)
+          .withOptionalMember("payload", payload)
           .withMember("headers", headers)
           .withOptionalMember("status", status)
           .build());

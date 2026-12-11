@@ -8,10 +8,11 @@ import {
   awsCredentialProviderLayer,
 } from "@nomoss/aws/config";
 import { AwsEventStream } from "@nomoss/aws/event-stream";
+import { makeLambdaClient } from "@nomoss/aws/lambda";
 import { AwsRegionName, AwsServiceError } from "@nomoss/aws/model";
 import { makeS3Client } from "@nomoss/aws/s3";
 import { s3Service } from "@nomoss/aws/s3/service";
-import { Effect, Layer, Option, Ref, Schema, Stream } from "effect";
+import { Deferred, Effect, Layer, Option, Ref, Schema, Stream } from "effect";
 import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http";
 
 const csvRow = new TextEncoder().encode("SKU-001\n");
@@ -39,6 +40,14 @@ const stats = Buffer.from(
   "AAAAaQAAACoquwODDTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQcABVN0YXRzPFN0YXRzPjxCeXRlc1JldHVybmVkPjg8L0J5dGVzUmV0dXJuZWQ+PC9TdGF0cz4Vt73m",
   "base64",
 );
+const lambdaPayload = Buffer.from(
+  "AAAAbQAAAFqPPtR/DTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQcADFBheWxvYWRDaHVuaw06Y29udGVudC10eXBlBwAYYXBwbGljYXRpb24vb2N0ZXQtc3RyZWFtAP8KGnWqmA==",
+  "base64",
+);
+const lambdaComplete = Buffer.from(
+  "AAAAnwAAAFRacvpFDTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQcADkludm9rZUNvbXBsZXRlDTpjb250ZW50LXR5cGUHABBhcHBsaWNhdGlvbi9qc29ueyJFcnJvckNvZGUiOiJVbmhhbmRsZWQiLCJFcnJvckRldGFpbHMiOiJGdW5jdGlvbiBzdG9wcGVkIn1fJZZ6",
+  "base64",
+);
 
 const selectionInput = {
   Bucket: "reports",
@@ -53,17 +62,20 @@ const selection = HttpClientRequest.post(
   "https://s3.us-west-2.amazonaws.com/reports/inventory.csv?select&select-type=2",
 );
 
-const inventoryConfiguration = Layer.provide(awsClientConfigLayerFromProvider, [
-  awsCredentialProviderLayer(() =>
-    Effect.succeed(
-      Schema.decodeSync(AwsCredentials)({
-        accessKeyId: "AKIDREPORTS",
-        secretAccessKey: "fixture-reports-secret",
-      }),
+const eventStreamConfiguration = Layer.provide(
+  awsClientConfigLayerFromProvider,
+  [
+    awsCredentialProviderLayer(() =>
+      Effect.succeed(
+        Schema.decodeSync(AwsCredentials)({
+          accessKeyId: "AKIDREPORTS",
+          secretAccessKey: "fixture-reports-secret",
+        }),
+      ),
     ),
-  ),
-  Layer.succeed(AwsRegion, Option.some(AwsRegionName.make("us-west-2"))),
-]);
+    Layer.succeed(AwsRegion, Option.some(AwsRegionName.make("us-west-2"))),
+  ],
+);
 
 const eventResponse = (
   request: HttpClientRequest.HttpClientRequest,
@@ -193,7 +205,7 @@ const readInventory = (http: HttpClient.HttpClient) =>
     ),
     Effect.provide(
       Layer.provide(awsClientLayer, [
-        inventoryConfiguration,
+        eventStreamConfiguration,
         Layer.succeed(HttpClient.HttpClient, http),
       ]),
     ),
@@ -216,6 +228,83 @@ it.effect(
         { eventType: "Stats", payload: { BytesReturned: 8 } },
       ]);
     }),
+);
+
+it.effect(
+  "A Lambda invocation delivers response bytes before it reports the function error",
+  () =>
+    Deferred.make<void>().pipe(
+      Effect.flatMap((payloadRead) => {
+        // The function sends a partial result and only later fails. The
+        // application must be able to read that result before completion.
+        const http = HttpClient.make((request) =>
+          Stream.make(
+            lambdaPayload.subarray(0, 23),
+            lambdaPayload.subarray(23),
+          ).pipe(
+            Stream.concat(
+              Stream.fromEffect(
+                Deferred.await(payloadRead).pipe(
+                  Effect.map(() => lambdaComplete),
+                ),
+              ),
+            ),
+            Stream.toReadableStreamEffect<Uint8Array>(),
+            Effect.map((body) =>
+              HttpClientResponse.fromWeb(
+                request,
+                new Response(body, {
+                  headers: {
+                    "content-type": "application/vnd.amazon.eventstream",
+                    "x-amz-executed-version": "12",
+                  },
+                }),
+              ),
+            ),
+          ),
+        );
+
+        return Effect.gen(function* () {
+          const lambda = yield* makeLambdaClient;
+          const result = yield* lambda.invokeWithResponseStream({
+            FunctionName: "report",
+          });
+
+          expect(result.ExecutedVersion).toBe("12");
+          const events = yield* result.EventStream.pipe(
+            Stream.tap((event) =>
+              Deferred.succeed(payloadRead, undefined).pipe(
+                Effect.when(Effect.succeed(event.eventType === "PayloadChunk")),
+                Effect.asVoid,
+              ),
+            ),
+            Stream.runCollect,
+          );
+
+          expect(events).toEqual([
+            {
+              eventType: "PayloadChunk",
+              payload: { Payload: Uint8Array.of(0, 255, 10) },
+            },
+            {
+              eventType: "InvokeComplete",
+              payload: {
+                ErrorCode: "Unhandled",
+                ErrorDetails: "Function stopped",
+              },
+            },
+          ]);
+        }).pipe(
+          Effect.scoped,
+          Effect.provide(
+            Layer.provide(awsClientLayer, [
+              eventStreamConfiguration,
+              Layer.succeed(HttpClient.HttpClient, http),
+            ]),
+          ),
+        );
+      }),
+    ),
 );
 
 it.effect(

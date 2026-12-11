@@ -52,6 +52,49 @@ export class AwsHttpRequestDefinition extends Context.Service<AwsHttpRequestDefi
         );
 
       /**
+       * A streaming blob has a separate HTTP encoding for each input form.
+       * The buffered encoder checks the same fields, with the body restricted
+       * to bytes. The stream encoder keeps the original input schema.
+       *
+       * @see ../../refs/smithy/docs/source-2.0/spec/streaming.rst (Streaming blobs)
+       * @see ../../refs/effect/packages/effect/src/http-api/HttpApiSchema.ts (StreamUint8Array)
+       */
+      const bufferedBlobInput = (
+        input: ts.Expression,
+        member: string,
+        required: boolean,
+      ) => {
+        const bytes = access(effectSchema, "Uint8Array");
+        const field = Match.value(required).pipe(
+          Match.when(true, () => bytes),
+          Match.orElse(() =>
+            call(access(effectSchema, "optionalKey"), [bytes]),
+          ),
+        );
+
+        return call(access(input, "mapFields"), [
+          call(access(struct, "assign"), [
+            factory.createObjectLiteralExpression([property(member, field)]),
+          ]),
+        ]);
+      };
+      const streamPayload = (
+        member: string,
+        input: ts.Expression,
+        contentType: string,
+      ) =>
+        factory.createObjectLiteralExpression([
+          property("member", literal(member)),
+          property("input", input),
+          property(
+            "schema",
+            call(access("HttpApiSchema", "StreamUint8Array"), [
+              jsonExpression({ contentType }),
+            ]),
+          ),
+        ]);
+
+      /**
        * The payloadEncoding helper applies the media type declared by Smithy.
        * AWS JSON RPC uses the version in that media type to interpret the request.
        *
@@ -345,22 +388,8 @@ export class AwsHttpRequestDefinition extends Context.Service<AwsHttpRequestDefi
         // See Effect HttpApiEndpoint (PayloadMap) and Smithy IDL, Streaming.
         const buffered = Option.match(stream, {
           onNone: () => selected,
-          onSome: ({ member, required }) => {
-            const bytes = access(effectSchema, "Uint8Array");
-            const field = Match.value(required).pipe(
-              Match.when(true, () => bytes),
-              Match.orElse(() =>
-                call(access(effectSchema, "optionalKey"), [bytes]),
-              ),
-            );
-            return call(access(selected, "mapFields"), [
-              call(access(struct, "assign"), [
-                factory.createObjectLiteralExpression([
-                  property(member, field),
-                ]),
-              ]),
-            ]);
-          },
+          onSome: ({ member, required }) =>
+            bufferedBlobInput(selected, member, required),
         });
 
         const value = identifier("value");
@@ -437,16 +466,7 @@ export class AwsHttpRequestDefinition extends Context.Service<AwsHttpRequestDefi
               Record.set(
                 fields,
                 "streamPayload",
-                factory.createObjectLiteralExpression([
-                  property("member", literal(member)),
-                  property("input", selected),
-                  property(
-                    "schema",
-                    call(access("HttpApiSchema", "StreamUint8Array"), [
-                      jsonExpression({ contentType: request.contentType }),
-                    ]),
-                  ),
-                ]),
+                streamPayload(member, selected, request.contentType),
               ),
           }),
         );
@@ -560,9 +580,18 @@ export class AwsHttpRequestDefinition extends Context.Service<AwsHttpRequestDefi
           }),
           Option.map(
             Option.fromUndefinedOr(requestBlob),
-            ({ member, contentType }) =>
+            ({ member, contentType, streaming, required }) =>
               blobRequest("payload", [
-                input,
+                Match.value(streaming).pipe(
+                  Match.when(true, () =>
+                    bufferedBlobInput(
+                      inputStruct(input, withRest),
+                      member,
+                      required,
+                    ),
+                  ),
+                  Match.orElse(() => input),
+                ),
                 expressionArrow("value", access("value", member)),
                 literal(contentType),
               ]),
@@ -582,12 +611,11 @@ export class AwsHttpRequestDefinition extends Context.Service<AwsHttpRequestDefi
             access(inputStruct(input, withRest), "fields"),
             member,
           );
-
           return encodeOnly(
             input,
-            payloadSchema,
+            call(identifier("awsJsonPayloadText"), [payloadSchema]),
             access("value", member),
-            "asJson",
+            "asText",
             contentType,
           );
         });
@@ -603,14 +631,30 @@ export class AwsHttpRequestDefinition extends Context.Service<AwsHttpRequestDefi
           onNone: () => encodedFields,
           onSome: (schema) => Record.set(encodedFields, "payload", schema),
         });
+        const stream = Option.fromUndefinedOr(requestBlob).pipe(
+          Option.filter(({ streaming }) => streaming),
+          Option.map(({ member, contentType }) =>
+            streamPayload(member, input, contentType),
+          ),
+        );
 
         return {
-          expression: requestFieldsExpression(requestFields),
-          imports: Arr.map(
-            codecs,
-            ({ importDeclaration }) => importDeclaration,
+          expression: requestFieldsExpression(
+            Option.match(stream, {
+              onNone: () => requestFields,
+              onSome: (payload) =>
+                Record.set(requestFields, "streamPayload", payload),
+            }),
           ),
-          payload: Option.isSome(structuredPayload),
+          imports: Arr.appendAll(
+            Arr.map(codecs, ({ importDeclaration }) => importDeclaration),
+            Option.toArray(
+              Option.map(structuredPayload, () =>
+                namedImport("@nomoss/aws/json-codecs", ["awsJsonPayloadText"]),
+              ),
+            ),
+          ),
+          payload: Option.isSome(structuredPayload) || Option.isSome(stream),
         };
       };
 

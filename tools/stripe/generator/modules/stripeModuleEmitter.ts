@@ -3,7 +3,6 @@ import {
   Context,
   Effect,
   Layer,
-  Match,
   Option,
   Path,
   Record,
@@ -11,13 +10,9 @@ import {
   Tuple,
 } from "effect";
 import {
-  type ImportDeclarationStructure,
-  Node,
-  type OptionalKind,
   Project,
   QuoteKind,
   type SourceFile,
-  ts,
   VariableDeclarationKind,
 } from "ts-morph";
 import type {
@@ -31,6 +26,7 @@ import type {
   ResourceOutputCatalog,
 } from "../../../codegen/resourceSchemas.js";
 import type { SchemaModuleEmission } from "../../../codegen/schemaEmitter.js";
+import { addSchemaModuleImports } from "../../../codegen/schemaModuleImports.js";
 import {
   literal,
   namedImport,
@@ -100,80 +96,7 @@ export class StripeModuleEmitter extends Context.Service<StripeModuleEmitter>()(
               modules,
               (module) =>
                 Effect.sync(() => {
-                  const current = path.relative("/", module.getFilePath());
-
-                  const importedNames = Arr.flatMap(
-                    module.getImportDeclarations(),
-                    (declaration) =>
-                      Arr.map(declaration.getNamedImports(), (binding) =>
-                        binding.getName(),
-                      ),
-                  );
-
-                  const references = Arr.flatMap(
-                    module.getDescendantsOfKind(ts.SyntaxKind.Identifier),
-                    (node) =>
-                      Record.get(owners, node.getText()).pipe(
-                        Option.filter(
-                          (owner) =>
-                            owner !== current &&
-                            !Arr.contains(importedNames, node.getText()),
-                        ),
-                        Option.map((owner) =>
-                          Tuple.make(
-                            owner,
-                            node.getText(),
-                            Arr.some(node.getAncestors(), Node.isTypeNode),
-                          ),
-                        ),
-                        Option.toArray,
-                      ),
-                  );
-
-                  const imports = Arr.map(
-                    Record.toEntries(
-                      Arr.groupBy(references, ([owner]) => owner),
-                    ),
-                    ([owner, references]) => {
-                      const relative = path.relative(
-                        path.dirname(current),
-                        owner,
-                      );
-                      const prefix = Match.value(
-                        Str.startsWith(".")(relative),
-                      ).pipe(
-                        Match.when(true, () => ""),
-                        Match.orElse(() => "./"),
-                      );
-
-                      const declaration: OptionalKind<ImportDeclarationStructure> =
-                        {
-                          moduleSpecifier: Str.replaceAll(
-                            path.sep,
-                            "/",
-                          )(
-                            Str.replace(/\.ts$/, ".js")(`${prefix}${relative}`),
-                          ),
-                          namedImports: Arr.map(
-                            Arr.dedupe(Arr.map(references, ([, name]) => name)),
-                            (name) => ({
-                              name,
-                              isTypeOnly: Arr.every(
-                                Arr.filter(
-                                  references,
-                                  ([, reference]) => reference === name,
-                                ),
-                                ([, , typeOnly]) => typeOnly,
-                              ),
-                            }),
-                          ),
-                        };
-
-                      return declaration;
-                    },
-                  );
-
-                  module.addImportDeclarations(imports);
+                  addSchemaModuleImports(path, module, owners);
                 }),
               { discard: true },
             );

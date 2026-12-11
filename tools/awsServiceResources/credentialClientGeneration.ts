@@ -6,18 +6,19 @@ import {
   FileSystem,
   Schema,
 } from "effect";
+import { SourceCorrection } from "../codegen/correctionSchemas.js";
+import { SourceCorrections } from "../codegen/sourceCorrections.js";
 import { SpecificationFile } from "../codegen/sourceSchemas.js";
 import { SpecificationSources } from "../codegen/specificationSources.js";
 import { awsCredentialClients } from "./awsClientPackages.js";
 import { AwsServiceOperationGeneration } from "./operationGeneration.js";
 import { AwsPartitionGeneration } from "./partitionGeneration.js";
 
-/** The CredentialClient schema requires at least one operation so an omitted selection cannot generate the whole service during credential setup. */
 const CredentialClient = SpecificationFile.pipe(
   Schema.fieldsAssign({
     serviceId: Schema.NonEmptyString,
     serviceName: Schema.NonEmptyString,
-    operations: Schema.NonEmptyArray(Schema.NonEmptyString),
+    corrections: Schema.optionalKey(Schema.Array(SourceCorrection)),
   }),
 );
 
@@ -32,9 +33,9 @@ class UnknownCredentialService extends Data.TaggedError(
 }
 
 /**
- * The AwsCredentialClientGeneration service builds the SDK modules used during
- * sign-in and credential renewal. Each manifest entry selects the operations
- * those workflows need from its pinned Smithy model.
+ * The SDK modules used for sign-in and credential renewal are also public
+ * clients. The credential manifest identifies each pinned service so its
+ * public exports and the operations used by the SDK share the same definitions.
  *
  * @see Effect Context (Service)
  */
@@ -44,13 +45,13 @@ export class AwsCredentialClientGeneration extends Context.Service<AwsCredential
     make: Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const sources = yield* SpecificationSources;
+      const corrections = yield* SourceCorrections;
       const operations = yield* AwsServiceOperationGeneration;
       const partitions = yield* AwsPartitionGeneration;
 
       /**
-       * The generateClient method publishes one credential client's selected
-       * operations and returns its entry file. The registered service ID
-       * determines which SDK directory receives the generated modules.
+       * The registered service ID determines the public import for the
+       * generated client. The returned path identifies that module's entry file.
        *
        * @see ./operationGeneration.ts (publishClient)
        */
@@ -65,17 +66,24 @@ export class AwsCredentialClientGeneration extends Context.Service<AwsCredential
           () => new UnknownCredentialService({ serviceId: client.serviceId }),
         );
 
-        const smithy = yield* sources.readJson(".", client);
+        const smithy = yield* sources
+          .readJson(".", client)
+          .pipe(
+            Effect.flatMap((model) =>
+              corrections.applyCorrections(model, client.corrections ?? []),
+            ),
+          );
 
         return yield* operations.publishClient(
-          { smithy, source: { smithy: client } },
+          smithy,
+          client.serviceId,
           client.serviceName,
         );
       });
 
       /**
        * The generate method reads the credential manifest and publishes the
-       * partition table followed by each selected client. The returned paths
+       * partition table followed by each listed client. The returned paths
        * identify the table and the client entry files in manifest order.
        * A failure stops publication of the remaining clients.
        *

@@ -152,11 +152,20 @@ export class AwsOperationDefinition extends Context.Service<AwsOperationDefiniti
       ) => {
         const rest = Option.map(
           Option.fromUndefinedOr(operation.rest),
-          ({ status, binaryResponse }) =>
-            Option.match(Option.fromUndefinedOr(binaryResponse?.status), {
+          ({ status, response }) =>
+            Option.match(Option.fromUndefinedOr(response?.status), {
               onNone: () => jsonExpression({ status }),
               onSome: (responseCode) =>
-                jsonExpression({ status, responseCode }),
+                jsonExpression(
+                  Match.value(response?.payload).pipe(
+                    Match.when(undefined, () => ({
+                      status,
+                      responseCode,
+                      responseCodeOnly: true,
+                    })),
+                    Match.orElse(() => ({ status, responseCode })),
+                  ),
+                ),
             }),
         );
 

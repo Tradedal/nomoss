@@ -1,5 +1,6 @@
-import { Array as Arr, Context, Effect } from "effect";
+import { Array as Arr, Context, Effect, Option, Path } from "effect";
 import { Project } from "ts-morph";
+import { addSchemaModuleImports } from "../codegen/schemaModuleImports.js";
 import { print } from "../codegen/typeScriptNodes.js";
 import type {
   ClientModuleDefinition,
@@ -14,7 +15,8 @@ import type {
 export class AwsClientModuleRenderer extends Context.Service<AwsClientModuleRenderer>()(
   "nomoss/tools/awsCloudControl/clientModuleRenderer/AwsClientModuleRenderer",
   {
-    make: Effect.sync(() => {
+    make: Effect.gen(function* () {
+      const path = yield* Path.Path;
       const entryProject = new Project({
         useInMemoryFileSystem: true,
         skipLoadingLibFiles: true,
@@ -48,10 +50,30 @@ export class AwsClientModuleRenderer extends Context.Service<AwsClientModuleRend
           .createSourceFile(entry.name, entry.source, { overwrite: true })
           .organizeImports()
           .getFullText();
+        const rendered = Arr.map(definition.dependencies, renderFile);
+        const dependencies = Option.match(
+          Option.fromUndefinedOr(definition.schemaOwners),
+          {
+            onNone: () => rendered,
+            onSome: (owners) =>
+              Arr.map(rendered, ({ name, source }) => {
+                const module = entryProject.createSourceFile(name, source, {
+                  overwrite: true,
+                });
+
+                addSchemaModuleImports(path, module, owners);
+
+                return {
+                  name,
+                  source: module.organizeImports().getFullText(),
+                };
+              }),
+          },
+        );
 
         return {
           entry: { ...entry, source },
-          dependencies: Arr.map(definition.dependencies, renderFile),
+          dependencies,
           stats: definition.stats,
         };
       };
