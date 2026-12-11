@@ -1,7 +1,6 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
-// Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// biome-ignore-all lint/complexity/useRegexLiterals: Registry patterns can contain control characters that Biome rejects in regex literals.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
@@ -16,28 +15,9 @@ import {
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 const resourcePattern_1 = Schema.isPattern(new globalThis.RegExp(".*", "u"));
-export interface AWSVpcLinkProps {
-  readonly SubnetIds: globalThis.ReadonlyArray<
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "ec2";
-        readonly resource: "subnet";
-      }>
-    | string
-  >;
-  readonly SecurityGroupIds?: globalThis.ReadonlyArray<
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "ec2";
-        readonly resource: "securitygroup";
-      }>
-    | string
-  >;
-  readonly Tags?: {
-    readonly [x: string]: string | ResourceOutput<string>;
-  };
-  readonly Name: string;
-}
+
+export type AWSVpcLinkProps = typeof AWSVpcLinkPropsSchema.Type;
+
 export const AWSVpcLinkResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
   service: "apigatewayv2",
@@ -50,6 +30,7 @@ export const AWSVpcLinkResourceSchema = ResourceSchemaAnnotationSchema.make({
   },
   primaryIdentifier: ["/properties/VpcLinkId"],
 });
+
 export const AWSVpcLinkPropsSchema = annotateResourceSchema(
   Schema.Struct({
     SubnetIds: Schema.Array(
@@ -106,11 +87,7 @@ export const AWSVpcLinkPropsSchema = annotateResourceSchema(
     ),
     Tags: Schema.optionalKey(
       Schema.Record(
-        Schema.String.check(
-          resourcePattern_1.annotate({
-            expected: "a string matching the RegExp .*",
-          }),
-        ),
+        Schema.String.check(resourcePattern_1),
         Schema.Union([
           Schema.String,
           ResourceOutputSchema(Schema.String).annotate({
@@ -126,20 +103,15 @@ export const AWSVpcLinkPropsSchema = annotateResourceSchema(
   }),
   AWSVpcLinkResourceSchema,
 );
-export interface AWSVpcLinkOutputs {
-  readonly VpcLinkId?: string;
-}
+
+export type AWSVpcLinkOutputs = typeof AWSVpcLinkOutputsSchema.Type;
+
 export const AWSVpcLinkOutputsSchema = Schema.Struct({
   VpcLinkId: Schema.optionalKey(Schema.String.annotate({ description: "" })),
 });
-export interface AWSVpcLinkRequest {
-  readonly SubnetIds: globalThis.ReadonlyArray<string>;
-  readonly SecurityGroupIds?: globalThis.ReadonlyArray<string>;
-  readonly Tags?: {
-    readonly [x: string]: string;
-  };
-  readonly Name: string;
-}
+
+export type AWSVpcLinkRequest = typeof AWSVpcLinkRequestSchema.Type;
+
 export const AWSVpcLinkRequestSchema = Schema.Struct({
   SubnetIds: Schema.Array(Schema.String).annotate({
     description: "A list of subnet IDs to include in the VPC link.",
@@ -151,11 +123,7 @@ export const AWSVpcLinkRequestSchema = Schema.Struct({
   ),
   Tags: Schema.optionalKey(
     Schema.Record(
-      Schema.String.check(
-        resourcePattern_1.annotate({
-          expected: "a string matching the RegExp .*",
-        }),
-      ),
+      Schema.String.check(resourcePattern_1),
       Schema.String,
     ).annotate({
       description:
@@ -164,20 +132,16 @@ export const AWSVpcLinkRequestSchema = Schema.Struct({
   ),
   Name: Schema.String.annotate({ description: "The name of the VPC link." }),
 });
-/**
- * The AWSVpcLinkRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSVpcLinkRelationshipIssues = [];
+
 export const AWSVpcLinkResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("apigatewayv2"),
   resource: Schema.Literal("vpclink"),
 });
+
 /**
- * The AWSVpcLinkResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSVpcLinkResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSVpcLinkResource<
   Props = AWSVpcLinkProps,
@@ -201,8 +165,8 @@ export class AWSVpcLinkResource<
     });
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The VpcLinkId getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get VpcLinkId(): Required<AWSVpcLinkOutputs>["VpcLinkId"] {
     const value: Required<AWSVpcLinkOutputs>["VpcLinkId"] =
@@ -215,8 +179,11 @@ export class AWSVpcLinkResource<
     return value;
   }
   /**
-   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
-   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
    */
   output<Name extends keyof typeof AWSVpcLinkOutputsSchema.fields>(name: Name) {
     return new ResourceOutput(
@@ -226,10 +193,10 @@ export class AWSVpcLinkResource<
     );
   }
 }
+
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSVpcLinkDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSVpcLinkDeclaration<Props>(
   key: ResourceKey,
@@ -243,10 +210,7 @@ export function createAWSVpcLinkDeclaration<Props>(
   );
   return resource;
 }
-/**
- * The AWSVpcLink resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
+
 export const AWSVpcLink = Effect.fn("AWSVpcLink")(function* (input: {
   logicalId: string;
   props: AWSVpcLinkProps;

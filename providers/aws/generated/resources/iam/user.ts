@@ -1,13 +1,10 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
-// Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
-  type ResourceInputJson,
   ResourceInputJsonSchema,
   type ResourceKey,
   ResourceOutput,
@@ -16,14 +13,6 @@ import {
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
-interface Policy {
-  readonly PolicyDocument:
-    | {
-        readonly [x: string]: ResourceInputJson;
-      }
-    | string;
-  readonly PolicyName: string;
-}
 const Policy = Schema.Struct({
   PolicyDocument: Schema.Union([
     Schema.Record(Schema.String, ResourceInputJsonSchema),
@@ -40,10 +29,7 @@ const Policy = Schema.Struct({
     "Contains information about an attached policy.\n An attached policy is a managed policy that has been attached to a user, group, or role.\n For more information about managed policies, refer to [Managed Policies and Inline Policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/policies-managed-vs-inline.html) in the *User Guide*.",
   identifier: "Policy",
 });
-interface LoginProfile {
-  readonly PasswordResetRequired?: boolean;
-  readonly Password: string;
-}
+
 const LoginProfile = Schema.Struct({
   PasswordResetRequired: Schema.optionalKey(
     Schema.Boolean.annotate({
@@ -57,10 +43,7 @@ const LoginProfile = Schema.Struct({
     "Creates a password for the specified user, giving the user the ability to access AWS services through the console. For more information about managing passwords, see [Managing Passwords](https://docs.aws.amazon.com/IAM/latest/UserGuide/Using_ManagingLogins.html) in the *User Guide*.",
   identifier: "LoginProfile",
 });
-interface Tag {
-  readonly Key: string;
-  readonly Value: string;
-}
+
 const Tag = Schema.Struct({
   Key: Schema.String.annotate({
     description:
@@ -75,19 +58,12 @@ const Tag = Schema.Struct({
     "A structure that represents user-provided metadata that can be associated with an IAM resource. For more information about tagging, see [Tagging IAM resources](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html) in the *IAM User Guide*.",
   identifier: "Tag",
 });
-type ResourceInputItems = globalThis.ReadonlyArray<Tag>;
+
 const ResourceInputItems = Schema.Array(Tag).annotate({
   description:
     "A list of tags that you want to attach to the new user. Each tag consists of a key name and an associated value. For more information about tagging, see [Tagging IAM resources](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html) in the *IAM User Guide*.\n  If any one of the tags is invalid or if you exceed the allowed maximum number of tags, then the entire request fails and the resource is not created.",
 });
-interface Policy_1 {
-  readonly PolicyDocument:
-    | {
-        readonly [x: string]: Schema.Json;
-      }
-    | string;
-  readonly PolicyName: string;
-}
+
 const Policy_1 = Schema.Struct({
   PolicyDocument: Schema.Union([
     Schema.Record(
@@ -107,36 +83,9 @@ const Policy_1 = Schema.Struct({
     "Contains information about an attached policy.\n An attached policy is a managed policy that has been attached to a user, group, or role.\n For more information about managed policies, refer to [Managed Policies and Inline Policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/policies-managed-vs-inline.html) in the *User Guide*.",
   identifier: "Policy_1",
 });
-export interface AWSUserProps {
-  readonly Path?: string;
-  readonly ManagedPolicyArns?: globalThis.ReadonlyArray<
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "iam";
-        readonly resource: "managedpolicy";
-      }>
-    | string
-  >;
-  readonly Policies?: globalThis.ReadonlyArray<Policy>;
-  readonly UserName?: string;
-  readonly Groups?: globalThis.ReadonlyArray<
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "iam";
-        readonly resource: "group";
-      }>
-    | string
-  >;
-  readonly LoginProfile?: LoginProfile;
-  readonly Tags?: ResourceInputItems;
-  readonly PermissionsBoundary?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "iam";
-        readonly resource: "managedpolicy";
-      }>
-    | string;
-}
+
+export type AWSUserProps = typeof AWSUserPropsSchema.Type;
+
 export const AWSUserResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
   service: "iam",
@@ -149,6 +98,7 @@ export const AWSUserResourceSchema = ResourceSchemaAnnotationSchema.make({
   },
   primaryIdentifier: ["/properties/UserName"],
 });
+
 export const AWSUserPropsSchema = annotateResourceSchema(
   Schema.Struct({
     Path: Schema.optionalKey(
@@ -185,11 +135,7 @@ export const AWSUserPropsSchema = annotateResourceSchema(
           description:
             "A list of Amazon Resource Names (ARNs) of the IAM managed policies that you want to attach to the user.\n For more information about ARNs, see [Amazon Resource Names (ARNs) and Service Namespaces](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html) in the *General Reference*.",
         })
-        .check(
-          Schema.isUnique().annotate({
-            expected: "an array with unique items",
-          }),
-        ),
+        .check(Schema.isUnique()),
     ),
     Policies: Schema.optionalKey(
       Schema.Array(Policy).annotate({
@@ -261,10 +207,9 @@ export const AWSUserPropsSchema = annotateResourceSchema(
   }),
   AWSUserResourceSchema,
 );
-export interface AWSUserOutputs {
-  readonly Arn?: string;
-  readonly UserName?: string;
-}
+
+export type AWSUserOutputs = typeof AWSUserOutputsSchema.Type;
+
 export const AWSUserOutputsSchema = Schema.Struct({
   Arn: Schema.optionalKey(Schema.String.annotate({ description: "" })),
   UserName: Schema.optionalKey(
@@ -274,16 +219,9 @@ export const AWSUserOutputsSchema = Schema.Struct({
     }),
   ),
 });
-export interface AWSUserRequest {
-  readonly Path?: string;
-  readonly ManagedPolicyArns?: globalThis.ReadonlyArray<string>;
-  readonly Policies?: globalThis.ReadonlyArray<Policy_1>;
-  readonly UserName?: string;
-  readonly Groups?: globalThis.ReadonlyArray<string>;
-  readonly LoginProfile?: LoginProfile;
-  readonly Tags?: ResourceInputItems;
-  readonly PermissionsBoundary?: string;
-}
+
+export type AWSUserRequest = typeof AWSUserRequestSchema.Type;
+
 export const AWSUserRequestSchema = Schema.Struct({
   Path: Schema.optionalKey(
     Schema.String.annotate({
@@ -297,9 +235,7 @@ export const AWSUserRequestSchema = Schema.Struct({
         description:
           "A list of Amazon Resource Names (ARNs) of the IAM managed policies that you want to attach to the user.\n For more information about ARNs, see [Amazon Resource Names (ARNs) and Service Namespaces](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html) in the *General Reference*.",
       })
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
+      .check(Schema.isUnique()),
   ),
   Policies: Schema.optionalKey(
     Schema.Array(Policy_1).annotate({
@@ -327,20 +263,16 @@ export const AWSUserRequestSchema = Schema.Struct({
     }),
   ),
 });
-/**
- * The AWSUserRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSUserRelationshipIssues = [];
+
 export const AWSUserResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("iam"),
   resource: Schema.Literal("user"),
 });
+
 /**
- * The AWSUserResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSUserResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSUserResource<Props = AWSUserProps> extends ResourceEntity<{
   readonly provider: "aws";
@@ -362,8 +294,8 @@ export class AWSUserResource<Props = AWSUserProps> extends ResourceEntity<{
     });
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The Arn getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get Arn(): Required<AWSUserOutputs>["Arn"] {
     const value: Required<AWSUserOutputs>["Arn"] = ResourceOutputBinding.value(
@@ -375,8 +307,8 @@ export class AWSUserResource<Props = AWSUserProps> extends ResourceEntity<{
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The UserName getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get UserName(): Required<AWSUserOutputs>["UserName"] {
     const value: Required<AWSUserOutputs>["UserName"] =
@@ -389,8 +321,11 @@ export class AWSUserResource<Props = AWSUserProps> extends ResourceEntity<{
     return value;
   }
   /**
-   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
-   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
    */
   output<Name extends keyof typeof AWSUserOutputsSchema.fields>(name: Name) {
     return new ResourceOutput(
@@ -400,10 +335,10 @@ export class AWSUserResource<Props = AWSUserProps> extends ResourceEntity<{
     );
   }
 }
+
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSUserDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSUserDeclaration<Props>(
   key: ResourceKey,
@@ -417,10 +352,7 @@ export function createAWSUserDeclaration<Props>(
   );
   return resource;
 }
-/**
- * The AWSUser resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
+
 export const AWSUser = Effect.fn("AWSUser")(function* (input: {
   logicalId: string;
   props: AWSUserProps;

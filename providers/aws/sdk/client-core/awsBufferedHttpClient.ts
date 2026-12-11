@@ -23,10 +23,9 @@ export const makeAwsBufferedClient = ({
   prepareInput,
 }: AwsClient["Service"]) => {
   /**
-   * A bound method shares the request and response codecs across calls.
-   * The supplied body can be a stream even when it uses the same media
-   * type as a buffered upload. The scope that calls this method owns the
-   * response and must stay open while an application reads its stream.
+   * The bindCall helper accepts a stream body for operations that also allow
+   * a buffered upload with the same media type. Keep the call's scope open
+   * until the application finishes reading the response stream.
    *
    * @see ../../../../refs/effect/packages/effect/src/http/HttpClient.ts (withScope)
    * @see ../../../../refs/effect/packages/effect/src/http/HttpBody.ts (stream)
@@ -58,6 +57,7 @@ export const makeAwsBufferedClient = ({
         Option.match({
           onNone: () => buffered.encodeRequest(payload, payload),
           onSome: (upload) =>
+            // biome-ignore lint/plugin/prevent-dynamic-imports: Only operations with streaming uploads need the upload codec.
             Effect.promise(() => import("./awsStreamingUpload.js")).pipe(
               Effect.flatMap(({ chooseUpload }) =>
                 chooseUpload(payload, upload, () =>
@@ -81,10 +81,9 @@ export const makeAwsBufferedClient = ({
   };
 
   /**
-   * A response with no body still has to match a declared success
-   * status. The output schema decodes any modeled
-   * headers from an accepted response. Completing a HEAD response lets
-   * Node return its connection to the pool before the request scope ends.
+   * The decodeBodylessResponse operation checks the success status before
+   * decoding modeled headers. Completing a HEAD response lets Node return
+   * its connection to the pool before the request scope ends.
    *
    * @see ../../../../refs/effect/packages/effect/src/http/HttpClient.ts (withScope)
    * @see ../../../../refs/effect/packages/effect/src/http/HttpClientResponse.ts (arrayBuffer)
@@ -116,9 +115,9 @@ export const makeAwsBufferedClient = ({
   );
 
   /**
-   * The returned operation closes the HTTP response before it returns
-   * a decoded result. HeadObject can return metadata from the headers
-   * without reading a body. A modeled response code uses the HTTP status.
+   * The bindScopedCall helper releases the HTTP response before the decoded
+   * result reaches the caller. HeadObject reads metadata from response headers,
+   * and a modeled response code takes its value from the HTTP status.
    *
    * @see ../../../../refs/effect/packages/effect/src/http/HttpClient.ts (withScope)
    * @see ../../../../refs/smithy/docs/source-2.0/spec/http-bindings.rst (httpResponseCode)

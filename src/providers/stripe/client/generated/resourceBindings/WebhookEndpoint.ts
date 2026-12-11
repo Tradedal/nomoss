@@ -155,8 +155,8 @@ export const StripeWebhookEndpointResourceTypeSchema = Schema.Struct({
 });
 
 /**
- * The StripeWebhookEndpointResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The StripeWebhookEndpointResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class StripeWebhookEndpointResource<
   Props = StripeWebhookEndpointDeclarationPropsEntity,
@@ -181,8 +181,8 @@ export class StripeWebhookEndpointResource<
   }
 
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The WebhookEndpointId getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get WebhookEndpointId(): Required<StripeWebhookEndpointOutputs>["WebhookEndpointId"] {
     const value: Required<StripeWebhookEndpointOutputs>["WebhookEndpointId"] =
@@ -196,8 +196,8 @@ export class StripeWebhookEndpointResource<
   }
 
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The WebhookSigningSecret getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get WebhookSigningSecret(): Required<StripeWebhookEndpointOutputs>["WebhookSigningSecret"] {
     const value: Required<StripeWebhookEndpointOutputs>["WebhookSigningSecret"] =
@@ -214,9 +214,8 @@ export class StripeWebhookEndpointResource<
 }
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createStripeWebhookEndpointDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createStripeWebhookEndpointDeclaration<Props>(
   key: ResourceKey,

@@ -46,7 +46,7 @@ const views: ReadonlyArray<DiagramView> = [
     },
   },
   {
-    file: "providers/aws/sdk/client-core/awsClientLayer.ts",
+    file: "providers/aws/sdk/client-core/awsHttpTransport.ts",
     service: "AwsHttpTransport",
     doc: "providers/aws/sdk/README.md",
     labels: {

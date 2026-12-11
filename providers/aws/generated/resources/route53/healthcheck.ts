@@ -1,7 +1,6 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
-// Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// biome-ignore-all lint/complexity/useRegexLiterals: Registry patterns can contain control characters that Biome rejects in regex literals.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
@@ -20,16 +19,7 @@ const resourcePattern_1 = Schema.isPattern(
     "u",
   ),
 );
-interface AlarmIdentifier {
-  readonly Name:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "cloudwatch";
-        readonly resource: "alarm";
-      }>
-    | string;
-  readonly Region: string;
-}
+
 const AlarmIdentifier = Schema.Struct({
   Name: Schema.Union([
     Schema.Union([
@@ -53,17 +43,7 @@ const AlarmIdentifier = Schema.Struct({
     Schema.String.annotate({
       description:
         "The name of the CloudWatch alarm that you want Amazon Route 53 health checkers to use to determine whether this health check is healthy.",
-    })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(256).annotate({
-          expected: "a string with at most 256 code points",
-        }),
-      ),
+    }).check(Schema.isMinLength(1), Schema.isMaxCodePoints(256)),
   ]),
   Region: Schema.String.annotate({
     description:
@@ -74,27 +54,17 @@ const AlarmIdentifier = Schema.Struct({
     "A complex type that identifies the CloudWatch alarm that you want Amazon Route 53 health checkers to use to determine whether the specified health check is healthy.",
   identifier: "AlarmIdentifier",
 });
-type ResourceInputAlternatives = "Healthy" | "LastKnownStatus" | "Unhealthy";
+
 const ResourceInputAlternatives = Schema.Literals([
   "Healthy",
   "LastKnownStatus",
   "Unhealthy",
 ]);
-type ResourceInputItems = globalThis.ReadonlyArray<string>;
+
 const ResourceInputItems = Schema.Array(Schema.String).check(
-  Schema.isMaxLength(64).annotate({
-    expected: "a value with a length of at most 64",
-  }),
+  Schema.isMaxLength(64),
 );
-type ResourceInputAlternatives_1 =
-  | "CALCULATED"
-  | "CLOUDWATCH_METRIC"
-  | "HTTP"
-  | "HTTP_STR_MATCH"
-  | "HTTPS"
-  | "HTTPS_STR_MATCH"
-  | "TCP"
-  | "RECOVERY_CONTROL";
+
 const ResourceInputAlternatives_1 = Schema.Literals([
   "CALCULATED",
   "CLOUDWATCH_METRIC",
@@ -105,56 +75,30 @@ const ResourceInputAlternatives_1 = Schema.Literals([
   "TCP",
   "RECOVERY_CONTROL",
 ]);
-interface HealthCheckTag {
-  readonly Key: string;
-  readonly Value: string;
-}
+
 const HealthCheckTag = Schema.Struct({
   Key: Schema.String.annotate({
     description: "The key name of the tag.",
-  }).check(
-    Schema.isMaxCodePoints(128).annotate({
-      expected: "a string with at most 128 code points",
-    }),
-  ),
+  }).check(Schema.isMaxCodePoints(128)),
   Value: Schema.String.annotate({
     description: "The value for the tag.",
-  }).check(
-    Schema.isMaxCodePoints(256).annotate({
-      expected: "a string with at most 256 code points",
-    }),
-  ),
+  }).check(Schema.isMaxCodePoints(256)),
 }).annotate({
   description: "A key-value pair to associate with a resource.",
   identifier: "HealthCheckTag",
 });
-type ResourceInputItems_1 = globalThis.ReadonlyArray<HealthCheckTag>;
+
 const ResourceInputItems_1 = Schema.Array(HealthCheckTag)
   .annotate({
     description: "An array of key-value pairs to apply to this resource.",
   })
-  .check(
-    Schema.isUnique().annotate({ expected: "an array with unique items" }),
-  );
-interface AlarmIdentifier_1 {
-  readonly Name: string;
-  readonly Region: string;
-}
+  .check(Schema.isUnique());
+
 const AlarmIdentifier_1 = Schema.Struct({
   Name: Schema.String.annotate({
     description:
       "The name of the CloudWatch alarm that you want Amazon Route 53 health checkers to use to determine whether this health check is healthy.",
-  })
-    .check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-    .check(
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
-    ),
+  }).check(Schema.isMinLength(1), Schema.isMaxCodePoints(256)),
   Region: Schema.String.annotate({
     description:
       "For the CloudWatch alarm that you want Route 53 health checkers to use to determine whether this health check is healthy, the region that the alarm was created in.",
@@ -164,41 +108,9 @@ const AlarmIdentifier_1 = Schema.Struct({
     "A complex type that identifies the CloudWatch alarm that you want Amazon Route 53 health checkers to use to determine whether the specified health check is healthy.",
   identifier: "AlarmIdentifier_1",
 });
-export interface AWSHealthCheckProps {
-  readonly HealthCheckConfig: {
-    readonly AlarmIdentifier?: AlarmIdentifier;
-    readonly ChildHealthChecks?: globalThis.ReadonlyArray<
-      | ResourceEntity<{
-          readonly provider: "aws";
-          readonly service: "route53";
-          readonly resource: "healthcheck";
-        }>
-      | string
-    >;
-    readonly EnableSNI?: boolean;
-    readonly FailureThreshold?: number;
-    readonly FullyQualifiedDomainName?: string;
-    readonly HealthThreshold?: number;
-    readonly InsufficientDataHealthStatus?: ResourceInputAlternatives;
-    readonly Inverted?: boolean;
-    readonly IPAddress?: string;
-    readonly MeasureLatency?: boolean;
-    readonly Port?: number;
-    readonly Regions?: ResourceInputItems;
-    readonly RequestInterval?: number;
-    readonly ResourcePath?: string;
-    readonly SearchString?: string;
-    readonly RoutingControlArn?:
-      | ResourceEntity<{
-          readonly provider: "aws";
-          readonly service: "route53recoverycontrol";
-          readonly resource: "routingcontrol";
-        }>
-      | string;
-    readonly Type: ResourceInputAlternatives_1;
-  };
-  readonly HealthCheckTags?: ResourceInputItems_1;
-}
+
+export type AWSHealthCheckProps = typeof AWSHealthCheckPropsSchema.Type;
+
 export const AWSHealthCheckResourceSchema = ResourceSchemaAnnotationSchema.make(
   {
     provider: "aws",
@@ -217,6 +129,7 @@ export const AWSHealthCheckResourceSchema = ResourceSchemaAnnotationSchema.make(
     primaryIdentifier: ["/properties/HealthCheckId"],
   },
 );
+
 export const AWSHealthCheckPropsSchema = annotateResourceSchema(
   Schema.Struct({
     HealthCheckConfig: Schema.Struct({
@@ -244,40 +157,22 @@ export const AWSHealthCheckPropsSchema = annotateResourceSchema(
             ]),
             Schema.String,
           ]),
-        ).check(
-          Schema.isMaxLength(256).annotate({
-            expected: "a value with a length of at most 256",
-          }),
-        ),
+        ).check(Schema.isMaxLength(256)),
       ),
       EnableSNI: Schema.optionalKey(Schema.Boolean),
       FailureThreshold: Schema.optionalKey(
         Schema.Int.check(
-          Schema.isGreaterThanOrEqualTo(1).annotate({
-            expected: "a value greater than or equal to 1",
-          }),
-        ).check(
-          Schema.isLessThanOrEqualTo(10).annotate({
-            expected: "a value less than or equal to 10",
-          }),
+          Schema.isGreaterThanOrEqualTo(1),
+          Schema.isLessThanOrEqualTo(10),
         ),
       ),
       FullyQualifiedDomainName: Schema.optionalKey(
-        Schema.String.check(
-          Schema.isMaxCodePoints(255).annotate({
-            expected: "a string with at most 255 code points",
-          }),
-        ),
+        Schema.String.check(Schema.isMaxCodePoints(255)),
       ),
       HealthThreshold: Schema.optionalKey(
         Schema.Int.check(
-          Schema.isGreaterThanOrEqualTo(0).annotate({
-            expected: "a value greater than or equal to 0",
-          }),
-        ).check(
-          Schema.isLessThanOrEqualTo(256).annotate({
-            expected: "a value less than or equal to 256",
-          }),
+          Schema.isGreaterThanOrEqualTo(0),
+          Schema.isLessThanOrEqualTo(256),
         ),
       ),
       InsufficientDataHealthStatus: Schema.optionalKey(
@@ -285,54 +180,27 @@ export const AWSHealthCheckPropsSchema = annotateResourceSchema(
       ),
       Inverted: Schema.optionalKey(Schema.Boolean),
       IPAddress: Schema.optionalKey(
-        Schema.String.check(
-          Schema.isMaxCodePoints(45).annotate({
-            expected: "a string with at most 45 code points",
-          }),
-        ).check(
-          resourcePattern_1.annotate({
-            expected:
-              "a string matching the RegExp ^((([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])\\.){3}([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5]))$|^(([0-9a-fA-F]{1,4}:){7,7}[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,7}:|([0-9a-fA-F]{1,4}:){1,6}:[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,5}(:[0-9a-fA-F]{1,4}){1,2}|([0-9a-fA-F]{1,4}:){1,4}(:[0-9a-fA-F]{1,4}){1,3}|([0-9a-fA-F]{1,4}:){1,3}(:[0-9a-fA-F]{1,4}){1,4}|([0-9a-fA-F]{1,4}:){1,2}(:[0-9a-fA-F]{1,4}){1,5}|[0-9a-fA-F]{1,4}:((:[0-9a-fA-F]{1,4}){1,6})|:((:[0-9a-fA-F]{1,4}){1,7}|:)|fe80:(:[0-9a-fA-F]{0,4}){0,4}%[0-9a-zA-Z]{1,}|::(ffff(:0{1,4}){0,1}:){0,1}((25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])\\.){3,3}(25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])|([0-9a-fA-F]{1,4}:){1,4}:((25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])\\.){3,3}(25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9]))$",
-          }),
-        ),
+        Schema.String.check(Schema.isMaxCodePoints(45), resourcePattern_1),
       ),
       MeasureLatency: Schema.optionalKey(Schema.Boolean),
       Port: Schema.optionalKey(
         Schema.Int.check(
-          Schema.isGreaterThanOrEqualTo(1).annotate({
-            expected: "a value greater than or equal to 1",
-          }),
-        ).check(
-          Schema.isLessThanOrEqualTo(65535).annotate({
-            expected: "a value less than or equal to 65535",
-          }),
+          Schema.isGreaterThanOrEqualTo(1),
+          Schema.isLessThanOrEqualTo(65535),
         ),
       ),
       Regions: Schema.optionalKey(ResourceInputItems),
       RequestInterval: Schema.optionalKey(
         Schema.Int.check(
-          Schema.isGreaterThanOrEqualTo(10).annotate({
-            expected: "a value greater than or equal to 10",
-          }),
-        ).check(
-          Schema.isLessThanOrEqualTo(30).annotate({
-            expected: "a value less than or equal to 30",
-          }),
+          Schema.isGreaterThanOrEqualTo(10),
+          Schema.isLessThanOrEqualTo(30),
         ),
       ),
       ResourcePath: Schema.optionalKey(
-        Schema.String.check(
-          Schema.isMaxCodePoints(255).annotate({
-            expected: "a string with at most 255 code points",
-          }),
-        ),
+        Schema.String.check(Schema.isMaxCodePoints(255)),
       ),
       SearchString: Schema.optionalKey(
-        Schema.String.check(
-          Schema.isMaxCodePoints(255).annotate({
-            expected: "a string with at most 255 code points",
-          }),
-        ),
+        Schema.String.check(Schema.isMaxCodePoints(255)),
       ),
       RoutingControlArn: Schema.optionalKey(
         Schema.Union([
@@ -355,13 +223,8 @@ export const AWSHealthCheckPropsSchema = annotateResourceSchema(
             ).annotate({ expected: "ResourceEntity" }),
           ]),
           Schema.String.check(
-            Schema.isMinLength(1).annotate({
-              expected: "a value with a length of at least 1",
-            }),
-          ).check(
-            Schema.isMaxCodePoints(255).annotate({
-              expected: "a string with at most 255 code points",
-            }),
+            Schema.isMinLength(1),
+            Schema.isMaxCodePoints(255),
           ),
         ]),
       ),
@@ -374,136 +237,64 @@ export const AWSHealthCheckPropsSchema = annotateResourceSchema(
   }),
   AWSHealthCheckResourceSchema,
 );
-export interface AWSHealthCheckOutputs {
-  readonly HealthCheckId?: string;
-}
+
+export type AWSHealthCheckOutputs = typeof AWSHealthCheckOutputsSchema.Type;
+
 export const AWSHealthCheckOutputsSchema = Schema.Struct({
   HealthCheckId: Schema.optionalKey(Schema.String),
 });
-export interface AWSHealthCheckRequest {
-  readonly HealthCheckConfig: {
-    readonly AlarmIdentifier?: AlarmIdentifier_1;
-    readonly ChildHealthChecks?: globalThis.ReadonlyArray<string>;
-    readonly EnableSNI?: boolean;
-    readonly FailureThreshold?: number;
-    readonly FullyQualifiedDomainName?: string;
-    readonly HealthThreshold?: number;
-    readonly InsufficientDataHealthStatus?: ResourceInputAlternatives;
-    readonly Inverted?: boolean;
-    readonly IPAddress?: string;
-    readonly MeasureLatency?: boolean;
-    readonly Port?: number;
-    readonly Regions?: ResourceInputItems;
-    readonly RequestInterval?: number;
-    readonly ResourcePath?: string;
-    readonly SearchString?: string;
-    readonly RoutingControlArn?: string;
-    readonly Type: ResourceInputAlternatives_1;
-  };
-  readonly HealthCheckTags?: ResourceInputItems_1;
-}
+
+export type AWSHealthCheckRequest = typeof AWSHealthCheckRequestSchema.Type;
+
 export const AWSHealthCheckRequestSchema = Schema.Struct({
   HealthCheckConfig: Schema.Struct({
     AlarmIdentifier: Schema.optionalKey(AlarmIdentifier_1),
     ChildHealthChecks: Schema.optionalKey(
-      Schema.Array(Schema.String).check(
-        Schema.isMaxLength(256).annotate({
-          expected: "a value with a length of at most 256",
-        }),
-      ),
+      Schema.Array(Schema.String).check(Schema.isMaxLength(256)),
     ),
     EnableSNI: Schema.optionalKey(Schema.Boolean),
     FailureThreshold: Schema.optionalKey(
       Schema.Int.check(
-        Schema.isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
-        }),
-      ).check(
-        Schema.isLessThanOrEqualTo(10).annotate({
-          expected: "a value less than or equal to 10",
-        }),
+        Schema.isGreaterThanOrEqualTo(1),
+        Schema.isLessThanOrEqualTo(10),
       ),
     ),
     FullyQualifiedDomainName: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMaxCodePoints(255).annotate({
-          expected: "a string with at most 255 code points",
-        }),
-      ),
+      Schema.String.check(Schema.isMaxCodePoints(255)),
     ),
     HealthThreshold: Schema.optionalKey(
       Schema.Int.check(
-        Schema.isGreaterThanOrEqualTo(0).annotate({
-          expected: "a value greater than or equal to 0",
-        }),
-      ).check(
-        Schema.isLessThanOrEqualTo(256).annotate({
-          expected: "a value less than or equal to 256",
-        }),
+        Schema.isGreaterThanOrEqualTo(0),
+        Schema.isLessThanOrEqualTo(256),
       ),
     ),
     InsufficientDataHealthStatus: Schema.optionalKey(ResourceInputAlternatives),
     Inverted: Schema.optionalKey(Schema.Boolean),
     IPAddress: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMaxCodePoints(45).annotate({
-          expected: "a string with at most 45 code points",
-        }),
-      ).check(
-        resourcePattern_1.annotate({
-          expected:
-            "a string matching the RegExp ^((([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])\\.){3}([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5]))$|^(([0-9a-fA-F]{1,4}:){7,7}[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,7}:|([0-9a-fA-F]{1,4}:){1,6}:[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,5}(:[0-9a-fA-F]{1,4}){1,2}|([0-9a-fA-F]{1,4}:){1,4}(:[0-9a-fA-F]{1,4}){1,3}|([0-9a-fA-F]{1,4}:){1,3}(:[0-9a-fA-F]{1,4}){1,4}|([0-9a-fA-F]{1,4}:){1,2}(:[0-9a-fA-F]{1,4}){1,5}|[0-9a-fA-F]{1,4}:((:[0-9a-fA-F]{1,4}){1,6})|:((:[0-9a-fA-F]{1,4}){1,7}|:)|fe80:(:[0-9a-fA-F]{0,4}){0,4}%[0-9a-zA-Z]{1,}|::(ffff(:0{1,4}){0,1}:){0,1}((25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])\\.){3,3}(25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])|([0-9a-fA-F]{1,4}:){1,4}:((25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])\\.){3,3}(25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9]))$",
-        }),
-      ),
+      Schema.String.check(Schema.isMaxCodePoints(45), resourcePattern_1),
     ),
     MeasureLatency: Schema.optionalKey(Schema.Boolean),
     Port: Schema.optionalKey(
       Schema.Int.check(
-        Schema.isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
-        }),
-      ).check(
-        Schema.isLessThanOrEqualTo(65535).annotate({
-          expected: "a value less than or equal to 65535",
-        }),
+        Schema.isGreaterThanOrEqualTo(1),
+        Schema.isLessThanOrEqualTo(65535),
       ),
     ),
     Regions: Schema.optionalKey(ResourceInputItems),
     RequestInterval: Schema.optionalKey(
       Schema.Int.check(
-        Schema.isGreaterThanOrEqualTo(10).annotate({
-          expected: "a value greater than or equal to 10",
-        }),
-      ).check(
-        Schema.isLessThanOrEqualTo(30).annotate({
-          expected: "a value less than or equal to 30",
-        }),
+        Schema.isGreaterThanOrEqualTo(10),
+        Schema.isLessThanOrEqualTo(30),
       ),
     ),
     ResourcePath: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMaxCodePoints(255).annotate({
-          expected: "a string with at most 255 code points",
-        }),
-      ),
+      Schema.String.check(Schema.isMaxCodePoints(255)),
     ),
     SearchString: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMaxCodePoints(255).annotate({
-          expected: "a string with at most 255 code points",
-        }),
-      ),
+      Schema.String.check(Schema.isMaxCodePoints(255)),
     ),
     RoutingControlArn: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(255).annotate({
-          expected: "a string with at most 255 code points",
-        }),
-      ),
+      Schema.String.check(Schema.isMinLength(1), Schema.isMaxCodePoints(255)),
     ),
     Type: ResourceInputAlternatives_1,
   }).annotate({
@@ -512,10 +303,11 @@ export const AWSHealthCheckRequestSchema = Schema.Struct({
   }),
   HealthCheckTags: Schema.optionalKey(ResourceInputItems_1),
 });
+
 /**
- * The AWSHealthCheckRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
+ * The AWSHealthCheckRelationshipIssues constant lists ambiguous output choices.
+ * Pass the raw AWS value for each listed field, or select a source
+ * output in relationshipOverrides to enable resource references.
  */
 export const AWSHealthCheckRelationshipIssues = [
   {
@@ -526,14 +318,16 @@ export const AWSHealthCheckRelationshipIssues = [
       "Choose one of the permitted source properties before using a resource reference",
   },
 ];
+
 export const AWSHealthCheckResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("route53"),
   resource: Schema.Literal("healthcheck"),
 });
+
 /**
- * The AWSHealthCheckResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSHealthCheckResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSHealthCheckResource<
   Props = AWSHealthCheckProps,
@@ -557,8 +351,8 @@ export class AWSHealthCheckResource<
     });
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The HealthCheckId getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get HealthCheckId(): Required<AWSHealthCheckOutputs>["HealthCheckId"] {
     const value: Required<AWSHealthCheckOutputs>["HealthCheckId"] =
@@ -571,8 +365,11 @@ export class AWSHealthCheckResource<
     return value;
   }
   /**
-   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
-   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
    */
   output<Name extends keyof typeof AWSHealthCheckOutputsSchema.fields>(
     name: Name,
@@ -584,10 +381,10 @@ export class AWSHealthCheckResource<
     );
   }
 }
+
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSHealthCheckDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSHealthCheckDeclaration<Props>(
   key: ResourceKey,
@@ -598,10 +395,7 @@ export function createAWSHealthCheckDeclaration<Props>(
     new AWSHealthCheckResource<Props>(key, props, binding);
   return resource;
 }
-/**
- * The AWSHealthCheck resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
+
 export const AWSHealthCheck = Effect.fn("AWSHealthCheck")(function* (input: {
   logicalId: string;
   props: AWSHealthCheckProps;

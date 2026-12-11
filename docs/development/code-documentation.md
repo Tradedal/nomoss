@@ -1,35 +1,66 @@
-# Document code for its consumers
+# Code documentation
 
-Write a comment when a caller or maintainer needs a fact the declaration and nearby code leave implicit. Start with that fact and explain what it means for the reader. Leave the code without a comment when the name, type, and implementation already give the reader what they need.
+Write ordinary, factual English in complete declarative sentences. Name the actual subjects and say what they do. State each relationship explicitly in the sentence that introduces it.
 
-## Put the explanation where the reader needs it
+## Write grounded English
 
-For a public method or exported function, explain how a caller can use the operation and interpret its result. Include input requirements or failure cases that change what the caller should do. If an operation can be interrupted after a provider accepts a write, explain what a retry does when callers need that guarantee.
+A comment explains the documented entity's behavior and purpose in its domain. Every claim must follow from requirements, contracts, or code behavior. Compression, noun chains, gerund phrases, contextless introductions, and slogans are prohibited.
 
-Above a class or service, explain the rules that apply across its operations. Describe what consumers can rely on and what they must supply. Keep a restriction that applies to a particular method beside that method. Explain a dependency's behavior beside the call that relies on it.
+The first sentence must identify the entity's name and kind, such as a function, helper, class, service or service method. For example, write "the Indexer property helper" or "the compileSchemas service method."
 
-For a schema, name the decision the application makes with the validated value. Explain what would go wrong if it accepted the wrong value. Give a regular expression a named declaration beside its use. Explain the distinction the pattern makes and show examples it accepts and rejects. For a search or replacement, show the effect on the example text.
+An inline comment must identify the domain entity or operation that its block implements. Name the schema module, client constructor, or other entity that the block concerns, then explain the behavior or constraint its consumer relies on. Every large body within a method needs this explanation beside that body.
 
-Use an inline comment where a local decision depends on a rule or assumption the reader would otherwise have to look up. Separate distinct steps with blank lines. When a comment explains a library integration, cite the relevant checked-in guide or API section and say how the operation uses it to meet the application's requirement. Apply the same standard to generated code by writing its documentation in the generator.
+A comment must add a supported contract, condition, failure, or consequence that the declaration and adjacent statements do not explain. Narrating code content and implementation stages is prohibited.
 
-## Explain what changes for the caller
+Write relationships in complete sentences with articles, verbs, and prepositions. Unpack phrases such as "provider field access" into ordinary English that says which field a helper reads and why its name needs quotes.
 
-During [resource removal](../application/resource-operations.md#remove-a-resource), the stack treats confirmed absence and a failed read differently. A policy author implementing the lookup callback needs to know when an empty result is valid:
+## Schemas
+
+Schema documentation explains why the application needs the value and what decision depends on it. The declaration already shows fields and types.
+
+For an output reference, another resource may need a provider value before that value exists. The documentation explains how the reference expresses that dependency and why the eventual value needs validation. Its representation remains visible in the schema.
+
+## Public methods
+
+Every public method gets documentation that explains what a caller can accomplish and how to interpret its result. Exported functions and helpers have the same requirement. Generated APIs must receive documentation through their generator so their consumers get the same explanation.
+
+Input requirements and failures describe conditions that affect the call. Lifecycle constraints explain cancellation, refreshed credentials, or recovery after interruption when those affect the caller.
+
+Comments must follow both the humanizer skill and the [writing guidance](unslop.md). Check noun chains, gerund phrases, repeated facts, unsupported claims, and paragraph structure.
+
+## Comment format
+
+Use JSDoc for comments attached to declarations. Put `/**` and `*/` on separate lines in a multiline comment. Use a blank `*` line between paragraphs and before `@see` tags. For library behavior, cite the checked-in guide or the documented API beside the operation that relies on it.
+
+## Comment remediation
+
+Read each comment with its declaration, complete operation, and consumers. Replace comments that open with a validation scenario, a contextless statement, a bare identifier or narration and then expand parameter details. Write the replacement from the entity's domain purpose and supported behavior.
+
+In this example, "Stripe requests can..." makes the validation scenario the subject while the invocation method remains implicit. Even when factually correct, this comment violated specs:
 
 ```ts
 /**
- * Return an empty result only when the provider confirms the saved object
- * is gone. Report a failed read as an error so the stack keeps the saved
- * record for a retry.
+ * Stripe requests can pass input validation with values that
+ * violate a parameter's constraints when a body field has the
+ * same name. A caller cannot supply different values for those
+ * two request locations through the current invocation contract.
  */
-readonly lookup: (
-  identity: Identity,
-  node: ResourceNode,
-) => Effect.Effect<Option.Option<Outputs>, Failure, Services>;
 ```
 
-## Review the comment with its code
+Replace the entire comment with an explanation of the documented method.
 
-Read the declaration, the complete operation, and its consumers before making or judging a claim. Verify each guarantee against the code or the requirement that governs it. Ask what the reader would lose if a sentence were removed. Delete sentences that repeat a name, type, or visible step. Keep the remaining sentences together when they explain the same decision.
+The replacement identifies the method and explains the capability:
 
-Use JSDoc for documentation attached to a declaration. Put the opening and closing delimiters on separate lines for a multiline comment, and use blank lines to separate paragraphs. Review the finished prose against the [writing guidance](unslop.md).
+```ts
+/**
+ * The invoke service method binds a Stripe operation to its request and response
+ * schemas so generated clients can validate caller input and decode Stripe
+ * responses.
+ */
+```
+
+## Reject descriptive slogans
+
+Claims such as "must remain usable" and "ensures seamless synchronization" are prohibited. They assert a goal or a benefit while leaving the action unspecified. State what the subject does, as in "The stack uses the saved resource identity to send a delete request." Explain a reason through the particular action and its consequence.
+
+A catalogue of facts presented as prose is prohibited. Connect the facts through explicit relationships between the documented entity, its consumers and the results they require.

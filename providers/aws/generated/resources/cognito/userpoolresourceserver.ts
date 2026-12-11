@@ -1,7 +1,5 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
-// Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
@@ -14,28 +12,16 @@ import {
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
-interface ResourceServerScopeType {
-  readonly ScopeDescription: string;
-  readonly ScopeName: string;
-}
 const ResourceServerScopeType = Schema.Struct({
   ScopeDescription: Schema.String,
   ScopeName: Schema.String,
 }).annotate({ identifier: "ResourceServerScopeType" });
-type ResourceInputItems = globalThis.ReadonlyArray<ResourceServerScopeType>;
+
 const ResourceInputItems = Schema.Array(ResourceServerScopeType);
-export interface AWSUserPoolResourceServerProps {
-  readonly UserPoolId:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "cognito";
-        readonly resource: "userpool";
-      }>
-    | string;
-  readonly Identifier: string;
-  readonly Name: string;
-  readonly Scopes?: ResourceInputItems;
-}
+
+export type AWSUserPoolResourceServerProps =
+  typeof AWSUserPoolResourceServerPropsSchema.Type;
+
 export const AWSUserPoolResourceServerResourceSchema =
   ResourceSchemaAnnotationSchema.make({
     provider: "aws",
@@ -49,6 +35,7 @@ export const AWSUserPoolResourceServerResourceSchema =
     },
     primaryIdentifier: ["/properties/UserPoolId", "/properties/Identifier"],
   });
+
 export const AWSUserPoolResourceServerPropsSchema = annotateResourceSchema(
   Schema.Struct({
     UserPoolId: Schema.Union([
@@ -78,40 +65,34 @@ export const AWSUserPoolResourceServerPropsSchema = annotateResourceSchema(
   }),
   AWSUserPoolResourceServerResourceSchema,
 );
-export interface AWSUserPoolResourceServerOutputs {
-  readonly UserPoolId: string;
-  readonly Identifier: string;
-}
+
+export type AWSUserPoolResourceServerOutputs =
+  typeof AWSUserPoolResourceServerOutputsSchema.Type;
+
 export const AWSUserPoolResourceServerOutputsSchema = Schema.Struct({
   UserPoolId: Schema.String,
   Identifier: Schema.String,
 });
-export interface AWSUserPoolResourceServerRequest {
-  readonly UserPoolId: string;
-  readonly Identifier: string;
-  readonly Name: string;
-  readonly Scopes?: ResourceInputItems;
-}
+
+export type AWSUserPoolResourceServerRequest =
+  typeof AWSUserPoolResourceServerRequestSchema.Type;
+
 export const AWSUserPoolResourceServerRequestSchema = Schema.Struct({
   UserPoolId: Schema.String,
   Identifier: Schema.String,
   Name: Schema.String,
   Scopes: Schema.optionalKey(ResourceInputItems),
 });
-/**
- * The AWSUserPoolResourceServerRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSUserPoolResourceServerRelationshipIssues = [];
+
 export const AWSUserPoolResourceServerResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("cognito"),
   resource: Schema.Literal("userpoolresourceserver"),
 });
+
 /**
- * The AWSUserPoolResourceServerResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSUserPoolResourceServerResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSUserPoolResourceServerResource<
   Props = AWSUserPoolResourceServerProps,
@@ -135,8 +116,8 @@ export class AWSUserPoolResourceServerResource<
     });
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The UserPoolId getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get UserPoolId(): Required<AWSUserPoolResourceServerOutputs>["UserPoolId"] {
     const value: Required<AWSUserPoolResourceServerOutputs>["UserPoolId"] =
@@ -149,8 +130,8 @@ export class AWSUserPoolResourceServerResource<
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The Identifier getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get Identifier(): Required<AWSUserPoolResourceServerOutputs>["Identifier"] {
     const value: Required<AWSUserPoolResourceServerOutputs>["Identifier"] =
@@ -163,8 +144,11 @@ export class AWSUserPoolResourceServerResource<
     return value;
   }
   /**
-   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
-   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
    */
   output<
     Name extends keyof typeof AWSUserPoolResourceServerOutputsSchema.fields,
@@ -176,10 +160,10 @@ export class AWSUserPoolResourceServerResource<
     );
   }
 }
+
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSUserPoolResourceServerDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSUserPoolResourceServerDeclaration<Props>(
   key: ResourceKey,
@@ -190,10 +174,7 @@ export function createAWSUserPoolResourceServerDeclaration<Props>(
     new AWSUserPoolResourceServerResource<Props>(key, props, binding);
   return resource;
 }
-/**
- * The AWSUserPoolResourceServer resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
+
 export const AWSUserPoolResourceServer = Effect.fn("AWSUserPoolResourceServer")(
   function* (input: {
     logicalId: string;

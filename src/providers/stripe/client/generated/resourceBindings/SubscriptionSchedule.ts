@@ -142,8 +142,8 @@ export const StripeSubscriptionScheduleResourceTypeSchema = Schema.Struct({
 });
 
 /**
- * The StripeSubscriptionScheduleResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The StripeSubscriptionScheduleResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class StripeSubscriptionScheduleResource<
   Props = StripeSubscriptionSchedulePropsEntity,
@@ -168,8 +168,8 @@ export class StripeSubscriptionScheduleResource<
   }
 
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The SubscriptionScheduleId getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get SubscriptionScheduleId(): Required<StripeSubscriptionScheduleOutputs>["SubscriptionScheduleId"] {
     const value: Required<StripeSubscriptionScheduleOutputs>["SubscriptionScheduleId"] =
@@ -184,9 +184,8 @@ export class StripeSubscriptionScheduleResource<
 }
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createStripeSubscriptionScheduleDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createStripeSubscriptionScheduleDeclaration<Props>(
   key: ResourceKey,

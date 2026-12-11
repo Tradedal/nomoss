@@ -1,7 +1,5 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
-// Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
@@ -13,16 +11,9 @@ import {
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
-export interface AWSLogStreamProps {
-  readonly LogStreamName?: string;
-  readonly LogGroupName:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "logs";
-        readonly resource: "loggroup";
-      }>
-    | string;
-}
+
+export type AWSLogStreamProps = typeof AWSLogStreamPropsSchema.Type;
+
 export const AWSLogStreamResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
   service: "logs",
@@ -35,6 +26,7 @@ export const AWSLogStreamResourceSchema = ResourceSchemaAnnotationSchema.make({
   },
   primaryIdentifier: ["/properties/LogGroupName", "/properties/LogStreamName"],
 });
+
 export const AWSLogStreamPropsSchema = annotateResourceSchema(
   Schema.Struct({
     LogStreamName: Schema.optionalKey(
@@ -70,10 +62,9 @@ export const AWSLogStreamPropsSchema = annotateResourceSchema(
   }),
   AWSLogStreamResourceSchema,
 );
-export interface AWSLogStreamOutputs {
-  readonly LogGroupName: string;
-  readonly LogStreamName?: string;
-}
+
+export type AWSLogStreamOutputs = typeof AWSLogStreamOutputsSchema.Type;
+
 export const AWSLogStreamOutputsSchema = Schema.Struct({
   LogGroupName: Schema.String.annotate({
     description: "The name of the log group where the log stream is created.",
@@ -85,10 +76,9 @@ export const AWSLogStreamOutputsSchema = Schema.Struct({
     }),
   ),
 });
-export interface AWSLogStreamRequest {
-  readonly LogStreamName?: string;
-  readonly LogGroupName: string;
-}
+
+export type AWSLogStreamRequest = typeof AWSLogStreamRequestSchema.Type;
+
 export const AWSLogStreamRequestSchema = Schema.Struct({
   LogStreamName: Schema.optionalKey(
     Schema.String.annotate({
@@ -100,20 +90,16 @@ export const AWSLogStreamRequestSchema = Schema.Struct({
     description: "The name of the log group where the log stream is created.",
   }),
 });
-/**
- * The AWSLogStreamRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSLogStreamRelationshipIssues = [];
+
 export const AWSLogStreamResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("logs"),
   resource: Schema.Literal("logstream"),
 });
+
 /**
- * The AWSLogStreamResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSLogStreamResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSLogStreamResource<
   Props = AWSLogStreamProps,
@@ -137,8 +123,8 @@ export class AWSLogStreamResource<
     });
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The LogGroupName getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get LogGroupName(): Required<AWSLogStreamOutputs>["LogGroupName"] {
     const value: Required<AWSLogStreamOutputs>["LogGroupName"] =
@@ -151,8 +137,8 @@ export class AWSLogStreamResource<
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The LogStreamName getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get LogStreamName(): Required<AWSLogStreamOutputs>["LogStreamName"] {
     const value: Required<AWSLogStreamOutputs>["LogStreamName"] =
@@ -165,8 +151,11 @@ export class AWSLogStreamResource<
     return value;
   }
   /**
-   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
-   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
    */
   output<Name extends keyof typeof AWSLogStreamOutputsSchema.fields>(
     name: Name,
@@ -178,10 +167,10 @@ export class AWSLogStreamResource<
     );
   }
 }
+
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSLogStreamDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSLogStreamDeclaration<Props>(
   key: ResourceKey,
@@ -195,10 +184,7 @@ export function createAWSLogStreamDeclaration<Props>(
   );
   return resource;
 }
-/**
- * The AWSLogStream resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
+
 export const AWSLogStream = Effect.fn("AWSLogStream")(function* (input: {
   logicalId: string;
   props: AWSLogStreamProps;

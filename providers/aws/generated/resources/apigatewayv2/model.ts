@@ -1,13 +1,10 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
-// Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
-  type ResourceInputJson,
   ResourceInputJsonSchema,
   type ResourceKey,
   ResourceOutput,
@@ -15,21 +12,9 @@ import {
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
-export interface AWSModelProps {
-  readonly Description?: string;
-  readonly ContentType?: string;
-  readonly Schema: {
-    readonly [x: string]: ResourceInputJson;
-  };
-  readonly ApiId:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "apigatewayv2";
-        readonly resource: "api";
-      }>
-    | string;
-  readonly Name: string;
-}
+
+export type AWSModelProps = typeof AWSModelPropsSchema.Type;
+
 export const AWSModelResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
   service: "apigatewayv2",
@@ -42,6 +27,7 @@ export const AWSModelResourceSchema = ResourceSchemaAnnotationSchema.make({
   },
   primaryIdentifier: ["/properties/ApiId", "/properties/ModelId"],
 });
+
 export const AWSModelPropsSchema = annotateResourceSchema(
   Schema.Struct({
     Description: Schema.optionalKey(
@@ -82,23 +68,16 @@ export const AWSModelPropsSchema = annotateResourceSchema(
   }),
   AWSModelResourceSchema,
 );
-export interface AWSModelOutputs {
-  readonly ModelId?: string;
-  readonly ApiId: string;
-}
+
+export type AWSModelOutputs = typeof AWSModelOutputsSchema.Type;
+
 export const AWSModelOutputsSchema = Schema.Struct({
   ModelId: Schema.optionalKey(Schema.String.annotate({ description: "" })),
   ApiId: Schema.String.annotate({ description: "The API identifier." }),
 });
-export interface AWSModelRequest {
-  readonly Description?: string;
-  readonly ContentType?: string;
-  readonly Schema: {
-    readonly [x: string]: Schema.Json;
-  };
-  readonly ApiId: string;
-  readonly Name: string;
-}
+
+export type AWSModelRequest = typeof AWSModelRequestSchema.Type;
+
 export const AWSModelRequestSchema = Schema.Struct({
   Description: Schema.optionalKey(
     Schema.String.annotate({ description: "The description of the model." }),
@@ -119,20 +98,16 @@ export const AWSModelRequestSchema = Schema.Struct({
   ApiId: Schema.String.annotate({ description: "The API identifier." }),
   Name: Schema.String.annotate({ description: "The name of the model." }),
 });
-/**
- * The AWSModelRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSModelRelationshipIssues = [];
+
 export const AWSModelResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("apigatewayv2"),
   resource: Schema.Literal("model"),
 });
+
 /**
- * The AWSModelResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSModelResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSModelResource<Props = AWSModelProps> extends ResourceEntity<{
   readonly provider: "aws";
@@ -154,8 +129,8 @@ export class AWSModelResource<Props = AWSModelProps> extends ResourceEntity<{
     });
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The ModelId getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get ModelId(): Required<AWSModelOutputs>["ModelId"] {
     const value: Required<AWSModelOutputs>["ModelId"] =
@@ -168,8 +143,8 @@ export class AWSModelResource<Props = AWSModelProps> extends ResourceEntity<{
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The ApiId getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get ApiId(): Required<AWSModelOutputs>["ApiId"] {
     const value: Required<AWSModelOutputs>["ApiId"] =
@@ -182,8 +157,11 @@ export class AWSModelResource<Props = AWSModelProps> extends ResourceEntity<{
     return value;
   }
   /**
-   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
-   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
    */
   output<Name extends keyof typeof AWSModelOutputsSchema.fields>(name: Name) {
     return new ResourceOutput(
@@ -193,10 +171,10 @@ export class AWSModelResource<Props = AWSModelProps> extends ResourceEntity<{
     );
   }
 }
+
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSModelDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSModelDeclaration<Props>(
   key: ResourceKey,
@@ -210,10 +188,7 @@ export function createAWSModelDeclaration<Props>(
   );
   return resource;
 }
-/**
- * The AWSModel resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
+
 export const AWSModel = Effect.fn("AWSModel")(function* (input: {
   logicalId: string;
   props: AWSModelProps;

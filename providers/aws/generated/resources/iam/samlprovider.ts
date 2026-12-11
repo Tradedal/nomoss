@@ -1,7 +1,6 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
-// Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// biome-ignore-all lint/complexity/useRegexLiterals: Registry patterns can contain control characters that Biome rejects in regex literals.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
@@ -16,72 +15,37 @@ import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBindin
 const resourcePattern_1 = Schema.isPattern(
   new globalThis.RegExp("[A-Z0-9]+", "u"),
 );
+
 const resourcePattern_2 = Schema.isPattern(
   new globalThis.RegExp("[\\w._-]+", "u"),
 );
+
 const resourcePattern_3 = Schema.isPattern(
   new globalThis.RegExp("[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+", "u"),
 );
-interface Tag {
-  readonly Value: string;
-  readonly Key: string;
-}
+
 const Tag = Schema.Struct({
   Value: Schema.String.annotate({
     description:
       "The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.",
-  })
-    .check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-    .check(
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
-    ),
+  }).check(Schema.isMinLength(1), Schema.isMaxCodePoints(256)),
   Key: Schema.String.annotate({
     description:
       "The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.",
-  })
-    .check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-    .check(
-      Schema.isMaxCodePoints(128).annotate({
-        expected: "a string with at most 128 code points",
-      }),
-    ),
+  }).check(Schema.isMinLength(1), Schema.isMaxCodePoints(128)),
 }).annotate({
   description: "A key-value pair to associate with a resource.",
   identifier: "Tag",
 });
-interface SAMLPrivateKey {
-  readonly KeyId: string;
-  readonly Timestamp: string;
-}
+
 const SAMLPrivateKey = Schema.Struct({
   KeyId: Schema.String.annotate({
     description: "The unique identifier for the SAML private key.",
-  })
-    .check(
-      Schema.isMinCodePoints(22).annotate({
-        expected: "a string with at least 22 code points",
-      }),
-    )
-    .check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    )
-    .check(
-      resourcePattern_1.annotate({
-        expected: "a string matching the RegExp [A-Z0-9]+",
-      }),
-    ),
+  }).check(
+    Schema.isMinCodePoints(22),
+    Schema.isMaxCodePoints(64),
+    resourcePattern_1,
+  ),
   Timestamp: Schema.String.annotate({
     description:
       'The date and time, in <a href=\\"http://www.iso.org/iso/iso8601\\">ISO 8601 date-time </a> format, when the private key was uploaded.',
@@ -91,42 +55,19 @@ const SAMLPrivateKey = Schema.Struct({
   description: "The private key metadata for the SAML provider",
   identifier: "SAMLPrivateKey",
 });
-interface ResourceInputProperties {
-  readonly Name?: string;
-  readonly SamlMetadataDocument?: string;
-  readonly Tags?: globalThis.ReadonlyArray<Tag>;
-  readonly AssertionEncryptionMode?: "Allowed" | "Required";
-  readonly AddPrivateKey?: string;
-  readonly RemovePrivateKey?: string;
-  readonly PrivateKeyList?: globalThis.ReadonlyArray<SAMLPrivateKey>;
-}
+
 const ResourceInputProperties = Schema.Struct({
   Name: Schema.optionalKey(
     Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        resourcePattern_2.annotate({
-          expected: "a string matching the RegExp [\\w._-]+",
-        }),
-      ),
+      Schema.isMinLength(1),
+      Schema.isMaxCodePoints(128),
+      resourcePattern_2,
+    ),
   ),
   SamlMetadataDocument: Schema.optionalKey(
     Schema.String.check(
-      Schema.isMinCodePoints(1000).annotate({
-        expected: "a string with at least 1000 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(10000000).annotate({
-        expected: "a string with at most 10000000 code points",
-      }),
+      Schema.isMinCodePoints(1000),
+      Schema.isMaxCodePoints(10000000),
     ),
   ),
   Tags: Schema.optionalKey(Schema.Array(Tag)),
@@ -138,53 +79,28 @@ const ResourceInputProperties = Schema.Struct({
   AddPrivateKey: Schema.optionalKey(
     Schema.String.annotate({
       description: "The private key from your external identity provider",
-    })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(16384).annotate({
-          expected: "a string with at most 16384 code points",
-        }),
-      )
-      .check(
-        resourcePattern_3.annotate({
-          expected:
-            "a string matching the RegExp [\\u0009\\u000A\\u000D\\u0020-\\u00FF]+",
-        }),
-      ),
+    }).check(
+      Schema.isMinLength(1),
+      Schema.isMaxCodePoints(16384),
+      resourcePattern_3,
+    ),
   ),
   RemovePrivateKey: Schema.optionalKey(
     Schema.String.annotate({
       description: "The Key ID of the private key to remove",
-    })
-      .check(
-        Schema.isMinCodePoints(22).annotate({
-          expected: "a string with at least 22 code points",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
-        }),
-      )
-      .check(
-        resourcePattern_1.annotate({
-          expected: "a string matching the RegExp [A-Z0-9]+",
-        }),
-      ),
-  ),
-  PrivateKeyList: Schema.optionalKey(
-    Schema.Array(SAMLPrivateKey).check(
-      Schema.isMaxLength(2).annotate({
-        expected: "a value with a length of at most 2",
-      }),
+    }).check(
+      Schema.isMinCodePoints(22),
+      Schema.isMaxCodePoints(64),
+      resourcePattern_1,
     ),
   ),
+  PrivateKeyList: Schema.optionalKey(
+    Schema.Array(SAMLPrivateKey).check(Schema.isMaxLength(2)),
+  ),
 });
-export type AWSSAMLProviderProps = ResourceInputProperties;
+
+export type AWSSAMLProviderProps = typeof AWSSAMLProviderPropsSchema.Type;
+
 export const AWSSAMLProviderResourceSchema =
   ResourceSchemaAnnotationSchema.make({
     provider: "aws",
@@ -198,67 +114,44 @@ export const AWSSAMLProviderResourceSchema =
     },
     primaryIdentifier: ["/properties/Arn"],
   });
+
 export const AWSSAMLProviderPropsSchema = annotateResourceSchema(
   ResourceInputProperties,
   AWSSAMLProviderResourceSchema,
 );
-export interface AWSSAMLProviderOutputs {
-  readonly Arn?: string;
-  readonly SamlProviderUUID?: string;
-}
+
+export type AWSSAMLProviderOutputs = typeof AWSSAMLProviderOutputsSchema.Type;
+
 export const AWSSAMLProviderOutputsSchema = Schema.Struct({
   Arn: Schema.optionalKey(
     Schema.String.annotate({
       description: "Amazon Resource Name (ARN) of the SAML provider",
-    })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(1600).annotate({
-          expected: "a string with at most 1600 code points",
-        }),
-      ),
+    }).check(Schema.isMinLength(1), Schema.isMaxCodePoints(1600)),
   ),
   SamlProviderUUID: Schema.optionalKey(
     Schema.String.annotate({
       description: "The unique identifier assigned to the SAML provider",
-    })
-      .check(
-        Schema.isMinCodePoints(22).annotate({
-          expected: "a string with at least 22 code points",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
-        }),
-      )
-      .check(
-        resourcePattern_1.annotate({
-          expected: "a string matching the RegExp [A-Z0-9]+",
-        }),
-      ),
+    }).check(
+      Schema.isMinCodePoints(22),
+      Schema.isMaxCodePoints(64),
+      resourcePattern_1,
+    ),
   ),
 });
-export type AWSSAMLProviderRequest = ResourceInputProperties;
+
+export type AWSSAMLProviderRequest = typeof AWSSAMLProviderRequestSchema.Type;
+
 export const AWSSAMLProviderRequestSchema = ResourceInputProperties;
-/**
- * The AWSSAMLProviderRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSSAMLProviderRelationshipIssues = [];
+
 export const AWSSAMLProviderResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("iam"),
   resource: Schema.Literal("samlprovider"),
 });
+
 /**
- * The AWSSAMLProviderResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSSAMLProviderResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSSAMLProviderResource<
   Props = AWSSAMLProviderProps,
@@ -282,8 +175,8 @@ export class AWSSAMLProviderResource<
     });
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The Arn getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get Arn(): Required<AWSSAMLProviderOutputs>["Arn"] {
     const value: Required<AWSSAMLProviderOutputs>["Arn"] =
@@ -296,8 +189,8 @@ export class AWSSAMLProviderResource<
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The SamlProviderUUID getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get SamlProviderUUID(): Required<AWSSAMLProviderOutputs>["SamlProviderUUID"] {
     const value: Required<AWSSAMLProviderOutputs>["SamlProviderUUID"] =
@@ -312,8 +205,11 @@ export class AWSSAMLProviderResource<
     return value;
   }
   /**
-   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
-   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
    */
   output<Name extends keyof typeof AWSSAMLProviderOutputsSchema.fields>(
     name: Name,
@@ -325,10 +221,10 @@ export class AWSSAMLProviderResource<
     );
   }
 }
+
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSSAMLProviderDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSSAMLProviderDeclaration<Props>(
   key: ResourceKey,
@@ -339,10 +235,7 @@ export function createAWSSAMLProviderDeclaration<Props>(
     new AWSSAMLProviderResource<Props>(key, props, binding);
   return resource;
 }
-/**
- * The AWSSAMLProvider resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
+
 export const AWSSAMLProvider = Effect.fn("AWSSAMLProvider")(function* (input: {
   logicalId: string;
   props: AWSSAMLProviderProps;

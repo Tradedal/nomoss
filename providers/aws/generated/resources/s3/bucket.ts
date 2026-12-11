@@ -1,7 +1,6 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
-// Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// biome-ignore-all lint/complexity/useRegexLiterals: Registry patterns can contain control characters that Biome rejects in regex literals.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
@@ -20,12 +19,11 @@ const resourcePattern_1 = Schema.isPattern(
     "u",
   ),
 );
+
 const resourcePattern_2 = Schema.isPattern(
   new globalThis.RegExp("[0-9]+", "u"),
 );
-interface AccelerateConfiguration {
-  readonly AccelerationStatus: "Enabled" | "Suspended";
-}
+
 const AccelerateConfiguration = Schema.Struct({
   AccelerationStatus: Schema.Literals(["Enabled", "Suspended"]).annotate({
     description: "Specifies the transfer acceleration status of the bucket.",
@@ -35,15 +33,7 @@ const AccelerateConfiguration = Schema.Struct({
     "Configures the transfer acceleration state for an Amazon S3 bucket. For more information, see [Amazon S3 Transfer Acceleration](https://docs.aws.amazon.com/AmazonS3/latest/dev/transfer-acceleration.html) in the *Amazon S3 User Guide*.",
   identifier: "AccelerateConfiguration",
 });
-type ResourceInputAlternatives =
-  | "AuthenticatedRead"
-  | "AwsExecRead"
-  | "BucketOwnerFullControl"
-  | "BucketOwnerRead"
-  | "LogDeliveryWrite"
-  | "Private"
-  | "PublicRead"
-  | "PublicReadWrite";
+
 const ResourceInputAlternatives = Schema.Literals([
   "AuthenticatedRead",
   "AwsExecRead",
@@ -57,10 +47,7 @@ const ResourceInputAlternatives = Schema.Literals([
   description:
     "This is a legacy property, and it is not recommended for most use cases. A majority of modern use cases in Amazon S3 no longer require the use of ACLs, and we recommend that you keep ACLs disabled. For more information, see [Controlling object ownership](https://docs.aws.amazon.com//AmazonS3/latest/userguide/about-object-ownership.html) in the *Amazon S3 User Guide*.\n  A canned access control list (ACL) that grants predefined permissions to the bucket. For more information about canned ACLs, see [Canned ACL](https://docs.aws.amazon.com/AmazonS3/latest/dev/acl-overview.html#canned-acl) in the *Amazon S3 User Guide*.\n  S3 buckets are created with ACLs disabled by default. Therefore, unless you explicitly set the [AWS::S3::OwnershipControls](https://docs.aws.amazon.com//AWSCloudFormation/latest/UserGuide/aws-properties-s3-bucket-ownershipcontrols.html) property to enable ACLs, your resource will fail to deploy with any value other than Private. Use cases requiring ACLs are uncommon.\n  The majority of access control configurations can be successfully and more easily achieved with bucket policies. For more information, see [AWS::S3::BucketPolicy](https://docs.aws.amazon.com//AWSCloudFormation/latest/UserGuide/aws-properties-s3-policy.html). For examples of common policy configurations, including S3 Server Access Logs buckets and more, see [Bucket policy examples](https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies.html) in the *Amazon S3 User Guide*.",
 });
-interface TagFilter {
-  readonly Value: string;
-  readonly Key: string;
-}
+
 const TagFilter = Schema.Struct({
   Value: Schema.String.annotate({ description: "The tag value." }),
   Key: Schema.String.annotate({ description: "The tag key." }),
@@ -69,16 +56,14 @@ const TagFilter = Schema.Struct({
     "Specifies tags to use to identify a subset of objects for an Amazon S3 bucket. For more information, see [Categorizing your storage using tags](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-tagging.html) in the *Amazon Simple Storage Service User Guide*.",
   identifier: "TagFilter",
 });
-type ResourceInputItems = globalThis.ReadonlyArray<TagFilter>;
+
 const ResourceInputItems = Schema.Array(TagFilter)
   .annotate({
     description:
       "The tags to use when evaluating an analytics filter.\n The analytics only includes objects that meet the filter's criteria. If no filter is specified, all of the contents of the bucket are included in the analysis.",
   })
-  .check(
-    Schema.isUnique().annotate({ expected: "an array with unique items" }),
-  );
-type ResourceInputAlternatives_1 = "CSV" | "ORC" | "Parquet";
+  .check(Schema.isUnique());
+
 const ResourceInputAlternatives_1 = Schema.Literals([
   "CSV",
   "ORC",
@@ -87,18 +72,7 @@ const ResourceInputAlternatives_1 = Schema.Literals([
   description:
     "Specifies the file format used when exporting data to Amazon S3.\n *Allowed values*: ``CSV`` | ``ORC`` | ``Parquet``",
 });
-interface Destination {
-  readonly BucketArn:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "s3";
-        readonly resource: "bucket";
-      }>
-    | string;
-  readonly BucketAccountId?: string;
-  readonly Format: ResourceInputAlternatives_1;
-  readonly Prefix?: string;
-}
+
 const Destination = Schema.Struct({
   BucketArn: Schema.Union([
     Schema.Union([
@@ -142,10 +116,7 @@ const Destination = Schema.Struct({
     "Specifies information about where to publish analysis or configuration results for an Amazon S3 bucket.",
   identifier: "Destination",
 });
-interface DataExport {
-  readonly Destination: Destination;
-  readonly OutputSchemaVersion: "V_1";
-}
+
 const DataExport = Schema.Struct({
   Destination: Destination,
   OutputSchemaVersion: Schema.Literal("V_1").annotate({
@@ -157,9 +128,7 @@ const DataExport = Schema.Struct({
     "Specifies how data related to the storage class analysis for an Amazon S3 bucket should be exported.",
   identifier: "DataExport",
 });
-interface StorageClassAnalysis {
-  readonly DataExport?: DataExport;
-}
+
 const StorageClassAnalysis = Schema.Struct({
   DataExport: Schema.optionalKey(DataExport),
 }).annotate({
@@ -167,12 +136,7 @@ const StorageClassAnalysis = Schema.Struct({
     "Specifies data related to access patterns to be collected and made available to analyze the tradeoffs between different storage classes for an Amazon S3 bucket.",
   identifier: "StorageClassAnalysis",
 });
-interface AnalyticsConfiguration {
-  readonly TagFilters?: ResourceInputItems;
-  readonly StorageClassAnalysis: StorageClassAnalysis;
-  readonly Id: string;
-  readonly Prefix?: string;
-}
+
 const AnalyticsConfiguration = Schema.Struct({
   TagFilters: Schema.optionalKey(ResourceInputItems),
   StorageClassAnalysis: StorageClassAnalysis,
@@ -190,7 +154,7 @@ const AnalyticsConfiguration = Schema.Struct({
     "Specifies the configuration and any analyses for the analytics filter of an Amazon S3 bucket.",
   identifier: "AnalyticsConfiguration",
 });
-type ResourceInputAlternatives_2 = "aws:kms" | "AES256" | "aws:kms:dsse";
+
 const ResourceInputAlternatives_2 = Schema.Literals([
   "aws:kms",
   "AES256",
@@ -199,16 +163,7 @@ const ResourceInputAlternatives_2 = Schema.Literals([
   description:
     "Server-side encryption algorithm to use for the default encryption.\n  For directory buckets, there are only two supported values for server-side encryption: ``AES256`` and ``aws:kms``.",
 });
-interface ServerSideEncryptionByDefault {
-  readonly KMSMasterKeyID?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "kms";
-        readonly resource: "alias";
-      }>
-    | string;
-  readonly SSEAlgorithm: ResourceInputAlternatives_2;
-}
+
 const ServerSideEncryptionByDefault = Schema.Struct({
   KMSMasterKeyID: Schema.optionalKey(
     Schema.Union([
@@ -242,7 +197,7 @@ const ServerSideEncryptionByDefault = Schema.Struct({
     "Describes the default server-side encryption to apply to new objects in the bucket. If a PUT Object request doesn't specify any server-side encryption, this default encryption will be applied. For more information, see [PutBucketEncryption](https://docs.aws.amazon.com/AmazonS3/latest/API/RESTBucketPUTencryption.html).\n   +  *General purpose buckets* - If you don't specify a customer managed key at configuration, Amazon S3 automatically creates an AWS KMS key (``aws/s3``) in your AWS account the first time that you add an object encrypted with SSE-KMS to a bucket. By default, Amazon S3 uses this KMS key for SSE-KMS. \n  +  *Directory buckets* - Your SSE-KMS configuration can only support 1 [customer managed key](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#customer-cmk) per directory bucket's lifetime. The [managed key](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#aws-managed-cmk) (``aws/s3``) isn't supported. \n  +  *Directory buckets* - For directory buckets, there are only two supported options for server-side encryption: SSE-S3 and SSE-KMS.",
   identifier: "ServerSideEncryptionByDefault",
 });
-type BlockedEncryptionTypeList = globalThis.ReadonlyArray<"NONE" | "SSE-C">;
+
 const BlockedEncryptionTypeList = Schema.Array(
   Schema.Literals(["NONE", "SSE-C"]),
 )
@@ -253,9 +208,7 @@ const BlockedEncryptionTypeList = Schema.Array(
       identifier: "BlockedEncryptionTypeList",
     }),
   );
-interface BlockedEncryptionTypes {
-  readonly EncryptionType?: BlockedEncryptionTypeList;
-}
+
 const BlockedEncryptionTypes = Schema.Struct({
   EncryptionType: Schema.optionalKey(BlockedEncryptionTypeList),
 }).annotate({
@@ -263,11 +216,7 @@ const BlockedEncryptionTypes = Schema.Struct({
     "A bucket-level setting for Amazon S3 general purpose buckets used to prevent the upload of new objects encrypted with the specified server-side encryption type. For example, blocking an encryption type will block ``PutObject``, ``CopyObject``, ``PostObject``, multipart upload, and replication requests to the bucket for objects with the specified encryption type. However, you can continue to read and list any pre-existing objects already encrypted with the specified encryption type. For more information, see [Blocking or unblocking SSE-C for a general purpose bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/blocking-unblocking-s3-c-encryption-gpb.html).\n This data type is used with the following actions:\n  +   [PutBucketEncryption](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketEncryption.html) \n  +   [GetBucketEncryption](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketEncryption.html) \n  +   [DeleteBucketEncryption](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketEncryption.html) \n  \n  + Permissions You must have the s3:PutEncryptionConfiguration permission to block or unblock an encryption type for a bucket. You must have the s3:GetEncryptionConfiguration permission to view a bucket's encryption type.",
   identifier: "BlockedEncryptionTypes",
 });
-interface ServerSideEncryptionRule {
-  readonly BucketKeyEnabled?: boolean;
-  readonly ServerSideEncryptionByDefault?: ServerSideEncryptionByDefault;
-  readonly BlockedEncryptionTypes?: BlockedEncryptionTypes;
-}
+
 const ServerSideEncryptionRule = Schema.Struct({
   BucketKeyEnabled: Schema.optionalKey(
     Schema.Boolean.annotate({
@@ -284,38 +233,25 @@ const ServerSideEncryptionRule = Schema.Struct({
     "Specifies the default server-side encryption configuration.\n   +  *General purpose buckets* - If you're specifying a customer managed KMS key, we recommend using a fully qualified KMS key ARN. If you use a KMS key alias instead, then KMS resolves the key within the requester’s account. This behavior can result in data that's encrypted with a KMS key that belongs to the requester, and not the bucket owner.\n  +  *Directory buckets* - When you specify an [customer managed key](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#customer-cmk) for encryption in your directory bucket, only use the key ID or key ARN. The key alias format of the KMS key isn't supported.",
   identifier: "ServerSideEncryptionRule",
 });
-interface BucketEncryption {
-  readonly ServerSideEncryptionConfiguration: globalThis.ReadonlyArray<ServerSideEncryptionRule>;
-}
+
 const BucketEncryption = Schema.Struct({
   ServerSideEncryptionConfiguration: Schema.Array(ServerSideEncryptionRule)
     .annotate({
       description:
         "Specifies the default server-side-encryption configuration.",
     })
-    .check(
-      Schema.isUnique().annotate({ expected: "an array with unique items" }),
-    ),
+    .check(Schema.isUnique()),
 }).annotate({
   description:
     "Specifies default encryption for a bucket using server-side encryption with Amazon S3-managed keys (SSE-S3), AWS KMS-managed keys (SSE-KMS), or dual-layer server-side encryption with KMS-managed keys (DSSE-KMS). For information about the Amazon S3 default encryption feature, see [Amazon S3 Default Encryption for S3 Buckets](https://docs.aws.amazon.com/AmazonS3/latest/dev/bucket-encryption.html) in the *Amazon S3 User Guide*.",
   identifier: "BucketEncryption",
 });
-type ResourceInputAlternatives_3 = "global" | "account-regional";
+
 const ResourceInputAlternatives_3 = Schema.Literals([
   "global",
   "account-regional",
 ]).annotate({ description: "" });
-interface CorsRule {
-  readonly AllowedHeaders?: globalThis.ReadonlyArray<string>;
-  readonly AllowedMethods: globalThis.ReadonlyArray<
-    "GET" | "PUT" | "HEAD" | "POST" | "DELETE"
-  >;
-  readonly AllowedOrigins: globalThis.ReadonlyArray<string>;
-  readonly ExposedHeaders?: globalThis.ReadonlyArray<string>;
-  readonly Id?: string;
-  readonly MaxAge?: number;
-}
+
 const CorsRule = Schema.Struct({
   AllowedHeaders: Schema.optionalKey(
     Schema.Array(Schema.String)
@@ -323,9 +259,7 @@ const CorsRule = Schema.Struct({
         description:
           "Headers that are specified in the ``Access-Control-Request-Headers`` header. These headers are allowed in a preflight OPTIONS request. In response to any preflight OPTIONS request, Amazon S3 returns any requested headers that are allowed.",
       })
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
+      .check(Schema.isUnique()),
   ),
   AllowedMethods: Schema.Array(
     Schema.Literals(["GET", "PUT", "HEAD", "POST", "DELETE"]),
@@ -334,74 +268,51 @@ const CorsRule = Schema.Struct({
       description:
         "An HTTP method that you allow the origin to run.\n *Allowed values*: ``GET`` | ``PUT`` | ``HEAD`` | ``POST`` | ``DELETE``",
     })
-    .check(
-      Schema.isUnique().annotate({ expected: "an array with unique items" }),
-    ),
+    .check(Schema.isUnique()),
   AllowedOrigins: Schema.Array(Schema.String)
     .annotate({
       description:
         "One or more origins you want customers to be able to access the bucket from.",
     })
-    .check(
-      Schema.isUnique().annotate({ expected: "an array with unique items" }),
-    ),
+    .check(Schema.isUnique()),
   ExposedHeaders: Schema.optionalKey(
     Schema.Array(Schema.String)
       .annotate({
         description:
           "One or more headers in the response that you want customers to be able to access from their applications (for example, from a JavaScript ``XMLHttpRequest`` object).",
       })
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
+      .check(Schema.isUnique()),
   ),
   Id: Schema.optionalKey(
     Schema.String.annotate({
       description:
         "A unique identifier for this rule. The value must be no more than 255 characters.",
-    }).check(
-      Schema.isMaxCodePoints(255).annotate({
-        expected: "a string with at most 255 code points",
-      }),
-    ),
+    }).check(Schema.isMaxCodePoints(255)),
   ),
   MaxAge: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "The time in seconds that your browser is to cache the preflight response for the specified resource.",
-    })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(0).annotate({
-          expected: "a value greater than or equal to 0",
-        }),
-      ),
+    }).check(Schema.isInt(), Schema.isGreaterThanOrEqualTo(0)),
   ),
 }).annotate({
   description: "Specifies a cross-origin access rule for an Amazon S3 bucket.",
   identifier: "CorsRule",
 });
-interface CorsConfiguration {
-  readonly CorsRules: globalThis.ReadonlyArray<CorsRule>;
-}
+
 const CorsConfiguration = Schema.Struct({
   CorsRules: Schema.Array(CorsRule)
     .annotate({
       description:
         "A set of origins and methods (cross-origin access that you want to allow). You can add up to 100 rules to the configuration.",
     })
-    .check(
-      Schema.isUnique().annotate({ expected: "an array with unique items" }),
-    ),
+    .check(Schema.isUnique()),
 }).annotate({
   description:
     "Describes the cross-origin access configuration for objects in an Amazon S3 bucket. For more information, see [Enabling Cross-Origin Resource Sharing](https://docs.aws.amazon.com/AmazonS3/latest/dev/cors.html) in the *Amazon S3 User Guide*.",
   identifier: "CorsConfiguration",
 });
-interface Tiering {
-  readonly AccessTier: "ARCHIVE_ACCESS" | "DEEP_ARCHIVE_ACCESS";
-  readonly Days: number;
-}
+
 const Tiering = Schema.Struct({
   AccessTier: Schema.Literals([
     "ARCHIVE_ACCESS",
@@ -413,19 +324,13 @@ const Tiering = Schema.Struct({
   Days: Schema.Number.annotate({
     description:
       "The number of consecutive days of no access after which an object will be eligible to be transitioned to the corresponding tier. The minimum number of days specified for Archive Access tier must be at least 90 days and Deep Archive Access tier must be at least 180 days. The maximum can be up to 2 years (730 days).",
-  }).check(Schema.isInt().annotate({ expected: "an integer" })),
+  }).check(Schema.isInt()),
 }).annotate({
   description:
     "The S3 Intelligent-Tiering storage class is designed to optimize storage costs by automatically moving data to the most cost-effective storage access tier, without additional operational overhead.",
   identifier: "Tiering",
 });
-interface IntelligentTieringConfiguration {
-  readonly Id: string;
-  readonly Prefix?: string;
-  readonly Status: "Disabled" | "Enabled";
-  readonly TagFilters?: globalThis.ReadonlyArray<TagFilter>;
-  readonly Tierings: globalThis.ReadonlyArray<Tiering>;
-}
+
 const IntelligentTieringConfiguration = Schema.Struct({
   Id: Schema.String.annotate({
     description:
@@ -443,44 +348,26 @@ const IntelligentTieringConfiguration = Schema.Struct({
   TagFilters: Schema.optionalKey(
     Schema.Array(TagFilter)
       .annotate({ description: "A container for a key-value pair." })
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
+      .check(Schema.isUnique()),
   ),
   Tierings: Schema.Array(Tiering)
     .annotate({
       description:
         "Specifies a list of S3 Intelligent-Tiering storage class tiers in the configuration. At least one tier must be defined in the list. At most, you can specify two tiers in the list, one for each available AccessTier: ``ARCHIVE_ACCESS`` and ``DEEP_ARCHIVE_ACCESS``.\n  You only need Intelligent Tiering Configuration enabled on a bucket if you want to automatically move objects stored in the Intelligent-Tiering storage class to Archive Access or Deep Archive Access tiers.",
     })
-    .check(
-      Schema.isUnique().annotate({ expected: "an array with unique items" }),
-    ),
+    .check(Schema.isUnique()),
 }).annotate({
   description:
     "Specifies the S3 Intelligent-Tiering configuration for an Amazon S3 bucket.\n For information about the S3 Intelligent-Tiering storage class, see [Storage class for automatically optimizing frequently and infrequently accessed objects](https://docs.aws.amazon.com/AmazonS3/latest/dev/storage-class-intro.html#sc-dynamic-data-access).",
   identifier: "IntelligentTieringConfiguration",
 });
-type ResourceInputItems_1 =
-  globalThis.ReadonlyArray<IntelligentTieringConfiguration>;
+
 const ResourceInputItems_1 = Schema.Array(IntelligentTieringConfiguration)
   .annotate({
     description: "Defines how Amazon S3 handles Intelligent-Tiering storage.",
   })
-  .check(
-    Schema.isUnique().annotate({ expected: "an array with unique items" }),
-  );
-interface Destination_1 {
-  readonly BucketArn:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "s3";
-        readonly resource: "bucket";
-      }>
-    | string;
-  readonly BucketAccountId?: string;
-  readonly Format: ResourceInputAlternatives_1;
-  readonly Prefix?: string;
-}
+  .check(Schema.isUnique());
+
 const Destination_1 = Schema.Struct({
   BucketArn: Schema.Union([
     Schema.Union([
@@ -524,7 +411,7 @@ const Destination_1 = Schema.Struct({
     "Specifies information about where to publish analysis or configuration results for an Amazon S3 bucket.",
   identifier: "Destination_1",
 });
-type ResourceInputAlternatives_4 = "All" | "Current";
+
 const ResourceInputAlternatives_4 = Schema.Literals([
   "All",
   "Current",
@@ -532,24 +419,7 @@ const ResourceInputAlternatives_4 = Schema.Literals([
   description:
     "Object versions to include in the inventory list. If set to ``All``, the list includes all the object versions, which adds the version-related fields ``VersionId``, ``IsLatest``, and ``DeleteMarker`` to the list. If set to ``Current``, the list does not contain these version-related fields.",
 });
-type ResourceInputItems_2 = globalThis.ReadonlyArray<
-  | "Size"
-  | "LastModifiedDate"
-  | "StorageClass"
-  | "ETag"
-  | "IsMultipartUploaded"
-  | "ReplicationStatus"
-  | "EncryptionStatus"
-  | "ObjectLockRetainUntilDate"
-  | "ObjectLockMode"
-  | "ObjectLockLegalHoldStatus"
-  | "IntelligentTieringAccessTier"
-  | "BucketKeyStatus"
-  | "ChecksumAlgorithm"
-  | "ObjectAccessControlList"
-  | "ObjectOwner"
-  | "LifecycleExpirationDate"
->;
+
 const ResourceInputItems_2 = Schema.Array(
   Schema.Literals([
     "Size",
@@ -574,25 +444,15 @@ const ResourceInputItems_2 = Schema.Array(
     description:
       "Contains the optional fields that are included in the inventory results.",
   })
-  .check(
-    Schema.isUnique().annotate({ expected: "an array with unique items" }),
-  );
-type ResourceInputAlternatives_5 = "Daily" | "Weekly";
+  .check(Schema.isUnique());
+
 const ResourceInputAlternatives_5 = Schema.Literals([
   "Daily",
   "Weekly",
 ]).annotate({
   description: "Specifies the schedule for generating inventory results.",
 });
-interface InventoryConfiguration {
-  readonly Destination: Destination_1;
-  readonly Enabled: boolean;
-  readonly Id: string;
-  readonly IncludedObjectVersions: ResourceInputAlternatives_4;
-  readonly OptionalFields?: ResourceInputItems_2;
-  readonly Prefix?: string;
-  readonly ScheduleFrequency: ResourceInputAlternatives_5;
-}
+
 const InventoryConfiguration = Schema.Struct({
   Destination: Destination_1,
   Enabled: Schema.Boolean.annotate({
@@ -615,26 +475,18 @@ const InventoryConfiguration = Schema.Struct({
     "Specifies the S3 Inventory configuration for an Amazon S3 bucket. For more information, see [GET Bucket inventory](https://docs.aws.amazon.com/AmazonS3/latest/API/RESTBucketGETInventoryConfig.html) in the *Amazon S3 API Reference*.",
   identifier: "InventoryConfiguration",
 });
-interface AbortIncompleteMultipartUpload {
-  readonly DaysAfterInitiation: number;
-}
+
 const AbortIncompleteMultipartUpload = Schema.Struct({
   DaysAfterInitiation: Schema.Number.annotate({
     description:
       "Specifies the number of days after which Amazon S3 stops an incomplete multipart upload.",
-  })
-    .check(Schema.isInt().annotate({ expected: "an integer" }))
-    .check(
-      Schema.isGreaterThanOrEqualTo(0).annotate({
-        expected: "a value greater than or equal to 0",
-      }),
-    ),
+  }).check(Schema.isInt(), Schema.isGreaterThanOrEqualTo(0)),
 }).annotate({
   description:
     "Specifies the days since the initiation of an incomplete multipart upload that Amazon S3 will wait before permanently removing all parts of the upload. For more information, see [Stopping Incomplete Multipart Uploads Using a Bucket Lifecycle Policy](https://docs.aws.amazon.com/AmazonS3/latest/dev/mpuoverview.html#mpu-abort-incomplete-mpu-lifecycle-config) in the *Amazon S3 User Guide*.",
   identifier: "AbortIncompleteMultipartUpload",
 });
-type Iso8601UTC = string;
+
 const Iso8601UTC = Schema.String.annotate({
   description:
     "The date value in ISO 8601 format. The timezone is always UTC. (YYYY-MM-DDThh:mm:ssZ)",
@@ -645,38 +497,24 @@ const Iso8601UTC = Schema.String.annotate({
     identifier: "iso8601UTC",
   }),
 );
-interface NoncurrentVersionExpiration {
-  readonly NoncurrentDays: number;
-  readonly NewerNoncurrentVersions?: number;
-}
+
 const NoncurrentVersionExpiration = Schema.Struct({
   NoncurrentDays: Schema.Number.annotate({
     description:
       "Specifies the number of days an object is noncurrent before S3 can perform the associated action. For information about the noncurrent days calculations, see [How Amazon S3 Calculates When an Object Became Noncurrent](https://docs.aws.amazon.com/AmazonS3/latest/dev/intro-lifecycle-rules.html#non-current-days-calculations) in the *Amazon S3 User Guide*.",
-  }).check(Schema.isInt().annotate({ expected: "an integer" })),
+  }).check(Schema.isInt()),
   NewerNoncurrentVersions: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "Specifies how many noncurrent versions S3 will retain. If there are this many more recent noncurrent versions, S3 will take the associated action. For more information about noncurrent versions, see [Lifecycle configuration elements](https://docs.aws.amazon.com/AmazonS3/latest/userguide/intro-lifecycle-rules.html) in the *Amazon S3 User Guide*.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
 }).annotate({
   description:
     "Specifies when noncurrent object versions expire. Upon expiration, S3 permanently deletes the noncurrent object versions. You set this lifecycle configuration action on a bucket that has versioning enabled (or suspended) to request that S3 delete noncurrent object versions at a specific period in the object's lifetime. For more information about setting a lifecycle rule configuration, see [AWS::S3::Bucket Rule](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-s3-bucket-lifecycleconfig-rule.html).",
   identifier: "NoncurrentVersionExpiration",
 });
-interface NoncurrentVersionTransition {
-  readonly StorageClass:
-    | "DEEP_ARCHIVE"
-    | "GLACIER"
-    | "Glacier"
-    | "GLACIER_IR"
-    | "INTELLIGENT_TIERING"
-    | "ONEZONE_IA"
-    | "STANDARD_IA";
-  readonly TransitionInDays: number;
-  readonly NewerNoncurrentVersions?: number;
-}
+
 const NoncurrentVersionTransition = Schema.Struct({
   StorageClass: Schema.Literals([
     "DEEP_ARCHIVE",
@@ -692,30 +530,19 @@ const NoncurrentVersionTransition = Schema.Struct({
   TransitionInDays: Schema.Number.annotate({
     description:
       "Specifies the number of days an object is noncurrent before Amazon S3 can perform the associated action. For information about the noncurrent days calculations, see [How Amazon S3 Calculates How Long an Object Has Been Noncurrent](https://docs.aws.amazon.com/AmazonS3/latest/dev/intro-lifecycle-rules.html#non-current-days-calculations) in the *Amazon S3 User Guide*.",
-  }).check(Schema.isInt().annotate({ expected: "an integer" })),
+  }).check(Schema.isInt()),
   NewerNoncurrentVersions: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "Specifies how many noncurrent versions S3 will retain. If there are this many more recent noncurrent versions, S3 will take the associated action. For more information about noncurrent versions, see [Lifecycle configuration elements](https://docs.aws.amazon.com/AmazonS3/latest/userguide/intro-lifecycle-rules.html) in the *Amazon S3 User Guide*.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
 }).annotate({
   description:
     "Container for the transition rule that describes when noncurrent objects transition to the ``STANDARD_IA``, ``ONEZONE_IA``, ``INTELLIGENT_TIERING``, ``GLACIER_IR``, ``GLACIER``, or ``DEEP_ARCHIVE`` storage class. If your bucket is versioning-enabled (or versioning is suspended), you can set this action to request that Amazon S3 transition noncurrent object versions to the ``STANDARD_IA``, ``ONEZONE_IA``, ``INTELLIGENT_TIERING``, ``GLACIER_IR``, ``GLACIER``, or ``DEEP_ARCHIVE`` storage class at a specific period in the object's lifetime. If you specify this property, don't specify the ``NoncurrentVersionTransitions`` property.",
   identifier: "NoncurrentVersionTransition",
 });
-interface Transition {
-  readonly StorageClass:
-    | "DEEP_ARCHIVE"
-    | "GLACIER"
-    | "Glacier"
-    | "GLACIER_IR"
-    | "INTELLIGENT_TIERING"
-    | "ONEZONE_IA"
-    | "STANDARD_IA";
-  readonly TransitionDate?: Iso8601UTC;
-  readonly TransitionInDays?: number;
-}
+
 const Transition = Schema.Struct({
   StorageClass: Schema.Literals([
     "DEEP_ARCHIVE",
@@ -734,31 +561,14 @@ const Transition = Schema.Struct({
     Schema.Number.annotate({
       description:
         "Indicates the number of days after creation when objects are transitioned to the specified storage class. If the specified storage class is ``INTELLIGENT_TIERING``, ``GLACIER_IR``, ``GLACIER``, or ``DEEP_ARCHIVE``, valid values are ``0`` or positive integers. If the specified storage class is ``STANDARD_IA`` or ``ONEZONE_IA``, valid values are positive integers greater than ``30``. Be aware that some storage classes have a minimum storage duration and that you're charged for transitioning objects before their minimum storage duration. For more information, see [Constraints and considerations for transitions](https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-transition-general-considerations.html#lifecycle-configuration-constraints) in the *Amazon S3 User Guide*.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
 }).annotate({
   description:
     "Specifies when an object transitions to a specified storage class. For more information about Amazon S3 lifecycle configuration rules, see [Transitioning Objects Using Amazon S3 Lifecycle](https://docs.aws.amazon.com/AmazonS3/latest/dev/lifecycle-transition-general-considerations.html) in the *Amazon S3 User Guide*.",
   identifier: "Transition",
 });
-interface Rule {
-  readonly AbortIncompleteMultipartUpload?: AbortIncompleteMultipartUpload;
-  readonly ExpirationDate?: Iso8601UTC;
-  readonly ExpirationInDays?: number;
-  readonly ExpiredObjectDeleteMarker?: boolean;
-  readonly Id?: string;
-  readonly NoncurrentVersionExpirationInDays?: number;
-  readonly NoncurrentVersionExpiration?: NoncurrentVersionExpiration;
-  readonly NoncurrentVersionTransition?: NoncurrentVersionTransition;
-  readonly NoncurrentVersionTransitions?: globalThis.ReadonlyArray<NoncurrentVersionTransition>;
-  readonly Prefix?: string;
-  readonly Status: "Enabled" | "Disabled";
-  readonly TagFilters?: globalThis.ReadonlyArray<TagFilter>;
-  readonly ObjectSizeGreaterThan?: string;
-  readonly ObjectSizeLessThan?: string;
-  readonly Transition?: Transition;
-  readonly Transitions?: globalThis.ReadonlyArray<Transition>;
-}
+
 const Rule = Schema.Struct({
   AbortIncompleteMultipartUpload: Schema.optionalKey(
     AbortIncompleteMultipartUpload,
@@ -768,7 +578,7 @@ const Rule = Schema.Struct({
     Schema.Number.annotate({
       description:
         "Indicates the number of days after creation when objects are deleted from Amazon S3 and Amazon S3 Glacier. If you specify an expiration and transition time, you must use the same time unit for both properties (either in days or by date). The expiration time must also be later than the transition time.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   ExpiredObjectDeleteMarker: Schema.optionalKey(
     Schema.Boolean.annotate({
@@ -780,17 +590,13 @@ const Rule = Schema.Struct({
     Schema.String.annotate({
       description:
         "Unique identifier for the rule. The value can't be longer than 255 characters.",
-    }).check(
-      Schema.isMaxCodePoints(255).annotate({
-        expected: "a string with at most 255 code points",
-      }),
-    ),
+    }).check(Schema.isMaxCodePoints(255)),
   ),
   NoncurrentVersionExpirationInDays: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "(Deprecated.) For buckets with versioning enabled (or suspended), specifies the time, in days, between when a new version of the object is uploaded to the bucket and when old versions of the object expire. When object versions expire, Amazon S3 permanently deletes them. If you specify a transition and expiration time, the expiration time must be later than the transition time.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   NoncurrentVersionExpiration: Schema.optionalKey(NoncurrentVersionExpiration),
   NoncurrentVersionTransition: Schema.optionalKey(NoncurrentVersionTransition),
@@ -800,9 +606,7 @@ const Rule = Schema.Struct({
         description:
           "For buckets with versioning enabled (or suspended), one or more transition rules that specify when non-current objects transition to a specified storage class. If you specify a transition and expiration time, the expiration time must be later than the transition time. If you specify this property, don't specify the ``NoncurrentVersionTransition`` property.",
       })
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
+      .check(Schema.isUnique()),
   ),
   Prefix: Schema.optionalKey(
     Schema.String.annotate({
@@ -820,41 +624,19 @@ const Rule = Schema.Struct({
         description:
           "Tags to use to identify a subset of objects to which the lifecycle rule applies.",
       })
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
+      .check(Schema.isUnique()),
   ),
   ObjectSizeGreaterThan: Schema.optionalKey(
     Schema.String.annotate({
       description:
         "Specifies the minimum object size in bytes for this rule to apply to. Objects must be larger than this value in bytes. For more information about size based rules, see [Lifecycle configuration using size-based rules](https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-configuration-examples.html#lc-size-rules) in the *Amazon S3 User Guide*.",
-    })
-      .check(
-        Schema.isMaxCodePoints(20).annotate({
-          expected: "a string with at most 20 code points",
-        }),
-      )
-      .check(
-        resourcePattern_2.annotate({
-          expected: "a string matching the RegExp [0-9]+",
-        }),
-      ),
+    }).check(Schema.isMaxCodePoints(20), resourcePattern_2),
   ),
   ObjectSizeLessThan: Schema.optionalKey(
     Schema.String.annotate({
       description:
         "Specifies the maximum object size in bytes for this rule to apply to. Objects must be smaller than this value in bytes. For more information about sized based rules, see [Lifecycle configuration using size-based rules](https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-configuration-examples.html#lc-size-rules) in the *Amazon S3 User Guide*.",
-    })
-      .check(
-        Schema.isMaxCodePoints(20).annotate({
-          expected: "a string with at most 20 code points",
-        }),
-      )
-      .check(
-        resourcePattern_2.annotate({
-          expected: "a string matching the RegExp [0-9]+",
-        }),
-      ),
+    }).check(Schema.isMaxCodePoints(20), resourcePattern_2),
   ),
   Transition: Schema.optionalKey(Transition),
   Transitions: Schema.optionalKey(
@@ -863,30 +645,21 @@ const Rule = Schema.Struct({
         description:
           "One or more transition rules that specify when an object transitions to a specified storage class. If you specify an expiration and transition time, you must use the same time unit for both properties (either in days or by date). The expiration time must also be later than the transition time. If you specify this property, don't specify the ``Transition`` property.",
       })
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
+      .check(Schema.isUnique()),
   ),
 }).annotate({
   description:
     "Specifies lifecycle rules for an Amazon S3 bucket. For more information, see [Put Bucket Lifecycle Configuration](https://docs.aws.amazon.com/AmazonS3/latest/API/RESTBucketPUTlifecycle.html) in the *Amazon S3 API Reference*.\n You must specify at least one of the following properties: ``AbortIncompleteMultipartUpload``, ``ExpirationDate``, ``ExpirationInDays``, ``NoncurrentVersionExpirationInDays``, ``NoncurrentVersionTransition``, ``NoncurrentVersionTransitions``, ``Transition``, or ``Transitions``.",
   identifier: "Rule",
 });
-interface LifecycleConfiguration {
-  readonly Rules: globalThis.ReadonlyArray<Rule>;
-  readonly TransitionDefaultMinimumObjectSize?:
-    | "varies_by_storage_class"
-    | "all_storage_classes_128K";
-}
+
 const LifecycleConfiguration = Schema.Struct({
   Rules: Schema.Array(Rule)
     .annotate({
       description:
         "A lifecycle rule for individual objects in an Amazon S3 bucket.",
     })
-    .check(
-      Schema.isUnique().annotate({ expected: "an array with unique items" }),
-    ),
+    .check(Schema.isUnique()),
   TransitionDefaultMinimumObjectSize: Schema.optionalKey(
     Schema.Literals([
       "varies_by_storage_class",
@@ -901,9 +674,7 @@ const LifecycleConfiguration = Schema.Struct({
     "Specifies the lifecycle configuration for objects in an Amazon S3 bucket. For more information, see [Object Lifecycle Management](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lifecycle-mgmt.html) in the *Amazon S3 User Guide*.",
   identifier: "LifecycleConfiguration",
 });
-interface PartitionedPrefix {
-  readonly PartitionDateSource?: "EventTime" | "DeliveryTime";
-}
+
 const PartitionedPrefix = Schema.Struct({
   PartitionDateSource: Schema.optionalKey(
     Schema.Literals(["EventTime", "DeliveryTime"]).annotate({
@@ -916,15 +687,7 @@ const PartitionedPrefix = Schema.Struct({
     "Amazon S3 keys for log objects are partitioned in the following format:\n  ``[DestinationPrefix][SourceAccountId]/[SourceRegion]/[SourceBucket]/[YYYY]/[MM]/[DD]/[YYYY]-[MM]-[DD]-[hh]-[mm]-[ss]-[UniqueString]`` \n PartitionedPrefix defaults to EventTime delivery when server access logs are delivered.",
   identifier: "PartitionedPrefix",
 });
-type TargetObjectKeyFormat =
-  | {
-      readonly SimplePrefix: {
-        readonly [x: string]: never;
-      };
-    }
-  | {
-      readonly PartitionedPrefix: PartitionedPrefix;
-    };
+
 const TargetObjectKeyFormat = Schema.Union(
   [
     Schema.Struct({
@@ -943,17 +706,7 @@ const TargetObjectKeyFormat = Schema.Union(
   ],
   { mode: "oneOf" },
 ).annotate({ identifier: "TargetObjectKeyFormat" });
-interface LoggingConfiguration {
-  readonly DestinationBucketName?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "s3";
-        readonly resource: "bucket";
-      }>
-    | string;
-  readonly LogFilePrefix?: string;
-  readonly TargetObjectKeyFormat?: TargetObjectKeyFormat;
-}
+
 const LoggingConfiguration = Schema.Struct({
   DestinationBucketName: Schema.optionalKey(
     Schema.Union([
@@ -993,12 +746,7 @@ const LoggingConfiguration = Schema.Struct({
     "Describes where logs are stored and the prefix that Amazon S3 assigns to all log object keys for a bucket. For examples and more information, see [PUT Bucket logging](https://docs.aws.amazon.com/AmazonS3/latest/API/RESTBucketPUTlogging.html) in the *Amazon S3 API Reference*.\n  To successfully complete the ``AWS::S3::Bucket LoggingConfiguration`` request, you must have ``s3:PutObject`` and ``s3:PutObjectAcl`` in your IAM permissions.",
   identifier: "LoggingConfiguration",
 });
-interface MetricsConfiguration {
-  readonly AccessPointArn?: string;
-  readonly Id: string;
-  readonly Prefix?: string;
-  readonly TagFilters?: globalThis.ReadonlyArray<TagFilter>;
-}
+
 const MetricsConfiguration = Schema.Struct({
   AccessPointArn: Schema.optionalKey(
     Schema.String.annotate({
@@ -1022,30 +770,21 @@ const MetricsConfiguration = Schema.Struct({
         description:
           "Specifies a list of tag filters to use as a metrics configuration filter. The metrics configuration includes only objects that meet the filter's criteria.",
       })
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
+      .check(Schema.isUnique()),
   ),
 }).annotate({
   description:
     "Specifies a metrics configuration for the CloudWatch request metrics (specified by the metrics configuration ID) from an Amazon S3 bucket. If you're updating an existing metrics configuration, note that this is a full replacement of the existing metrics configuration. If you don't include the elements you want to keep, they are erased. For examples, see [AWS::S3::Bucket](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-s3-bucket.html#aws-properties-s3-bucket--examples). For more information, see [PUT Bucket metrics](https://docs.aws.amazon.com/AmazonS3/latest/API/RESTBucketPUTMetricConfiguration.html) in the *Amazon S3 API Reference*.",
   identifier: "MetricsConfiguration",
 });
-type ResourceInputItems_3 = globalThis.ReadonlyArray<MetricsConfiguration>;
+
 const ResourceInputItems_3 = Schema.Array(MetricsConfiguration)
   .annotate({
     description:
       "Specifies a metrics configuration for the CloudWatch request metrics (specified by the metrics configuration ID) from an Amazon S3 bucket. If you're updating an existing metrics configuration, note that this is a full replacement of the existing metrics configuration. If you don't include the elements you want to keep, they are erased. For more information, see [PutBucketMetricsConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/RESTBucketPUTMetricConfiguration.html).",
   })
-  .check(
-    Schema.isUnique().annotate({ expected: "an array with unique items" }),
-  );
-interface S3TablesDestination {
-  readonly TableBucketArn: string;
-  readonly TableName: string;
-  readonly TableNamespace?: string;
-  readonly TableArn?: string;
-}
+  .check(Schema.isUnique());
+
 const S3TablesDestination = Schema.Struct({
   TableBucketArn: Schema.String.annotate({
     description:
@@ -1072,9 +811,7 @@ const S3TablesDestination = Schema.Struct({
     "The destination information for a V1 S3 Metadata configuration. The destination table bucket must be in the same Region and AWS-account as the general purpose bucket. The specified metadata table name must be unique within the ``aws_s3_metadata`` namespace in the destination table bucket.",
   identifier: "S3TablesDestination",
 });
-interface MetadataTableConfiguration {
-  readonly S3TablesDestination: S3TablesDestination;
-}
+
 const MetadataTableConfiguration = Schema.Struct({
   S3TablesDestination: S3TablesDestination,
 }).annotate({
@@ -1082,10 +819,7 @@ const MetadataTableConfiguration = Schema.Struct({
     "We recommend that you create your S3 Metadata configurations by using the V2 [MetadataConfiguration](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-properties-s3-bucket-metadataconfiguration.html) resource type. We no longer recommend using the V1 ``MetadataTableConfiguration`` resource type. \n If you created your S3 Metadata configuration before July 15, 2025, we recommend that you delete and re-create your configuration by using the [MetadataConfiguration](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-properties-s3-bucket-metadataconfiguration.html) resource type so that you can expire journal table records and create a live inventory table.\n  Creates a V1 S3 Metadata configuration for a general purpose bucket. For more information, see [Accelerating data discovery with S3 Metadata](https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-overview.html) in the *Amazon S3 User Guide*.",
   identifier: "MetadataTableConfiguration",
 });
-interface RecordExpiration {
-  readonly Expiration: "ENABLED" | "DISABLED";
-  readonly Days?: number;
-}
+
 const RecordExpiration = Schema.Struct({
   Expiration: Schema.Literals(["ENABLED", "DISABLED"]).annotate({
     description:
@@ -1095,17 +829,14 @@ const RecordExpiration = Schema.Struct({
     Schema.Number.annotate({
       description:
         "If you enable journal table record expiration, you can set the number of days to retain your journal table records. Journal table records must be retained for a minimum of 7 days. To set this value, specify any whole number from ``7`` to ``2147483647``. For example, to retain your journal table records for one year, set this value to ``365``.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
 }).annotate({
   description:
     "The journal table record expiration settings for a journal table in an S3 Metadata configuration.",
   identifier: "RecordExpiration",
 });
-interface MetadataTableEncryptionConfiguration {
-  readonly SseAlgorithm: "aws:kms" | "AES256";
-  readonly KmsKeyArn?: string;
-}
+
 const MetadataTableEncryptionConfiguration = Schema.Struct({
   SseAlgorithm: Schema.Literals(["aws:kms", "AES256"]).annotate({
     description:
@@ -1122,10 +853,7 @@ const MetadataTableEncryptionConfiguration = Schema.Struct({
     "The encryption settings for an S3 Metadata journal table or inventory table configuration.",
   identifier: "MetadataTableEncryptionConfiguration",
 });
-interface JournalTableConfiguration {
-  readonly RecordExpiration: RecordExpiration;
-  readonly EncryptionConfiguration?: MetadataTableEncryptionConfiguration;
-}
+
 const JournalTableConfiguration = Schema.Struct({
   RecordExpiration: RecordExpiration,
   EncryptionConfiguration: Schema.optionalKey(
@@ -1136,10 +864,7 @@ const JournalTableConfiguration = Schema.Struct({
     "The journal table configuration for an S3 Metadata configuration.",
   identifier: "JournalTableConfiguration",
 });
-interface InventoryTableConfiguration {
-  readonly ConfigurationState: "ENABLED" | "DISABLED";
-  readonly EncryptionConfiguration?: MetadataTableEncryptionConfiguration;
-}
+
 const InventoryTableConfiguration = Schema.Struct({
   ConfigurationState: Schema.Literals(["ENABLED", "DISABLED"]).annotate({
     description:
@@ -1153,11 +878,7 @@ const InventoryTableConfiguration = Schema.Struct({
     "The inventory table configuration for an S3 Metadata configuration.",
   identifier: "InventoryTableConfiguration",
 });
-interface AnnotationTableConfiguration {
-  readonly ConfigurationState: "ENABLED" | "DISABLED";
-  readonly EncryptionConfiguration?: MetadataTableEncryptionConfiguration;
-  readonly Role?: string;
-}
+
 const AnnotationTableConfiguration = Schema.Struct({
   ConfigurationState: Schema.Literals(["ENABLED", "DISABLED"]).annotate({
     description:
@@ -1173,11 +894,7 @@ const AnnotationTableConfiguration = Schema.Struct({
     }),
   ),
 }).annotate({ description: "", identifier: "AnnotationTableConfiguration" });
-interface MetadataConfiguration {
-  readonly JournalTableConfiguration: JournalTableConfiguration;
-  readonly InventoryTableConfiguration?: InventoryTableConfiguration;
-  readonly AnnotationTableConfiguration?: AnnotationTableConfiguration;
-}
+
 const MetadataConfiguration = Schema.Struct({
   JournalTableConfiguration: JournalTableConfiguration,
   InventoryTableConfiguration: Schema.optionalKey(InventoryTableConfiguration),
@@ -1189,9 +906,7 @@ const MetadataConfiguration = Schema.Struct({
     "Creates a V2 S3 Metadata configuration of a general purpose bucket. For more information, see [Accelerating data discovery with S3 Metadata](https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-overview.html) in the *Amazon S3 User Guide*.",
   identifier: "MetadataConfiguration",
 });
-interface EventBridgeConfiguration {
-  readonly EventBridgeEnabled: boolean;
-}
+
 const EventBridgeConfiguration = Schema.Struct({
   EventBridgeEnabled: Schema.Boolean.annotate({
     description: "Enables delivery of events to Amazon EventBridge.",
@@ -1201,19 +916,12 @@ const EventBridgeConfiguration = Schema.Struct({
     "Amazon S3 can send events to Amazon EventBridge whenever certain events happen in your bucket, see [Using EventBridge](https://docs.aws.amazon.com/AmazonS3/latest/userguide/EventBridge.html) in the *Amazon S3 User Guide*.\n Unlike other destinations, delivery of events to EventBridge can be either enabled or disabled for a bucket. If enabled, all events will be sent to EventBridge and you can use EventBridge rules to route events to additional targets. For more information, see [What Is Amazon EventBridge](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html) in the *Amazon EventBridge User Guide*",
   identifier: "EventBridgeConfiguration",
 });
-interface FilterRule {
-  readonly Name: string;
-  readonly Value: string;
-}
+
 const FilterRule = Schema.Struct({
   Name: Schema.String.annotate({
     description:
       "The object key name prefix or suffix identifying one or more objects to which the filtering rule applies. The maximum length is 1,024 characters. Overlapping prefixes and suffixes are not supported. For more information, see [Configuring Event Notifications](https://docs.aws.amazon.com/AmazonS3/latest/dev/NotificationHowTo.html) in the *Amazon S3 User Guide*.",
-  }).check(
-    Schema.isMaxCodePoints(1024).annotate({
-      expected: "a string with at most 1024 code points",
-    }),
-  ),
+  }).check(Schema.isMaxCodePoints(1024)),
   Value: Schema.String.annotate({
     description: "The value that the filter searches for in object key names.",
   }),
@@ -1222,42 +930,26 @@ const FilterRule = Schema.Struct({
     "Specifies the Amazon S3 object key name to filter on. An object key name is the name assigned to an object in your Amazon S3 bucket. You specify whether to filter on the suffix or prefix of the object key name. A prefix is a specific string of characters at the beginning of an object key name, which you can use to organize objects. For example, you can start the key names of related objects with a prefix, such as ``2023-`` or ``engineering/``. Then, you can use ``FilterRule`` to find objects in a bucket with key names that have the same prefix. A suffix is similar to a prefix, but it is at the end of the object key name instead of at the beginning.",
   identifier: "FilterRule",
 });
-interface S3KeyFilter {
-  readonly Rules: globalThis.ReadonlyArray<FilterRule>;
-}
+
 const S3KeyFilter = Schema.Struct({
   Rules: Schema.Array(FilterRule)
     .annotate({
       description:
         "A list of containers for the key-value pair that defines the criteria for the filter rule.",
     })
-    .check(
-      Schema.isUnique().annotate({ expected: "an array with unique items" }),
-    ),
+    .check(Schema.isUnique()),
 }).annotate({
   description:
     "A container for object key name prefix and suffix filtering rules. For more information about object key name filtering, see [Configuring event notifications using object key name filtering](https://docs.aws.amazon.com/AmazonS3/latest/userguide/notification-how-to-filtering.html) in the *Amazon S3 User Guide*.\n  The same type of filter rule cannot be used more than once. For example, you cannot specify two prefix rules.",
   identifier: "S3KeyFilter",
 });
-interface NotificationFilter {
-  readonly S3Key: S3KeyFilter;
-}
+
 const NotificationFilter = Schema.Struct({ S3Key: S3KeyFilter }).annotate({
   description:
     "Specifies object key name filtering rules. For information about key name filtering, see [Configuring event notifications using object key name filtering](https://docs.aws.amazon.com/AmazonS3/latest/userguide/notification-how-to-filtering.html) in the *Amazon S3 User Guide*.",
   identifier: "NotificationFilter",
 });
-interface LambdaConfiguration {
-  readonly Event: string;
-  readonly Filter?: NotificationFilter;
-  readonly Function:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "lambda";
-        readonly resource: "function";
-      }>
-    | string;
-}
+
 const LambdaConfiguration = Schema.Struct({
   Event: Schema.String.annotate({
     description:
@@ -1293,17 +985,7 @@ const LambdaConfiguration = Schema.Struct({
     "Describes the LAMlong functions to invoke and the events for which to invoke them.",
   identifier: "LambdaConfiguration",
 });
-interface QueueConfiguration {
-  readonly Event: string;
-  readonly Filter?: NotificationFilter;
-  readonly Queue:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "sqs";
-        readonly resource: "queue";
-      }>
-    | string;
-}
+
 const QueueConfiguration = Schema.Struct({
   Event: Schema.String.annotate({
     description:
@@ -1339,17 +1021,7 @@ const QueueConfiguration = Schema.Struct({
     "Specifies the configuration for publishing messages to an Amazon Simple Queue Service (Amazon SQS) queue when Amazon S3 detects specified events.",
   identifier: "QueueConfiguration",
 });
-interface TopicConfiguration {
-  readonly Event: string;
-  readonly Filter?: NotificationFilter;
-  readonly Topic:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "sns";
-        readonly resource: "topic";
-      }>
-    | string;
-}
+
 const TopicConfiguration = Schema.Struct({
   Event: Schema.String.annotate({
     description:
@@ -1385,12 +1057,7 @@ const TopicConfiguration = Schema.Struct({
     "A container for specifying the configuration for publication of messages to an Amazon Simple Notification Service (Amazon SNS) topic when Amazon S3 detects specified events.",
   identifier: "TopicConfiguration",
 });
-interface NotificationConfiguration {
-  readonly EventBridgeConfiguration?: EventBridgeConfiguration;
-  readonly LambdaConfigurations?: globalThis.ReadonlyArray<LambdaConfiguration>;
-  readonly QueueConfigurations?: globalThis.ReadonlyArray<QueueConfiguration>;
-  readonly TopicConfigurations?: globalThis.ReadonlyArray<TopicConfiguration>;
-}
+
 const NotificationConfiguration = Schema.Struct({
   EventBridgeConfiguration: Schema.optionalKey(EventBridgeConfiguration),
   LambdaConfigurations: Schema.optionalKey(
@@ -1399,9 +1066,7 @@ const NotificationConfiguration = Schema.Struct({
         description:
           "Describes the LAMlong functions to invoke and the events for which to invoke them.",
       })
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
+      .check(Schema.isUnique()),
   ),
   QueueConfigurations: Schema.optionalKey(
     Schema.Array(QueueConfiguration)
@@ -1409,9 +1074,7 @@ const NotificationConfiguration = Schema.Struct({
         description:
           "The Amazon Simple Queue Service queues to publish messages to and the events for which to publish messages.",
       })
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
+      .check(Schema.isUnique()),
   ),
   TopicConfigurations: Schema.optionalKey(
     Schema.Array(TopicConfiguration)
@@ -1419,32 +1082,26 @@ const NotificationConfiguration = Schema.Struct({
         description:
           "The topic to which notifications are sent and the events for which notifications are generated.",
       })
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
+      .check(Schema.isUnique()),
   ),
 }).annotate({
   description:
     "Describes the notification configuration for an Amazon S3 bucket.\n  If you create the target resource and related permissions in the same template, you might have a circular dependency.\n For example, you might use the ``AWS::Lambda::Permission`` resource to grant the bucket permission to invoke an AWS Lambda function. However, AWS CloudFormation can't create the bucket until the bucket has permission to invoke the function (AWS CloudFormation checks whether the bucket can invoke the function). If you're using Refs to pass the bucket name, this leads to a circular dependency.\n To avoid this dependency, you can create all resources without specifying the notification configuration. Then, update the stack with a notification configuration.\n For more information on permissions, see [AWS::Lambda::Permission](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-lambda-permission.html) and [Granting Permissions to Publish Event Notification Messages to a Destination](https://docs.aws.amazon.com/AmazonS3/latest/dev/NotificationHowTo.html#grant-destinations-permissions-to-s3).",
   identifier: "NotificationConfiguration",
 });
-interface DefaultRetention {
-  readonly Years?: number;
-  readonly Days?: number;
-  readonly Mode?: "COMPLIANCE" | "GOVERNANCE";
-}
+
 const DefaultRetention = Schema.Struct({
   Years: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "The number of years that you want to specify for the default retention period. If Object Lock is turned on, you must specify ``Mode`` and specify either ``Days`` or ``Years``.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   Days: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "The number of days that you want to specify for the default retention period. If Object Lock is turned on, you must specify ``Mode`` and specify either ``Days`` or ``Years``.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   Mode: Schema.optionalKey(
     Schema.Literals(["COMPLIANCE", "GOVERNANCE"]).annotate({
@@ -1457,9 +1114,7 @@ const DefaultRetention = Schema.Struct({
     "The container element for optionally specifying the default Object Lock retention settings for new objects placed in the specified bucket.\n   +  The ``DefaultRetention`` settings require both a mode and a period.\n  +  The ``DefaultRetention`` period can be either ``Days`` or ``Years`` but you must select one. You cannot specify ``Days`` and ``Years`` at the same time.",
   identifier: "DefaultRetention",
 });
-interface ObjectLockRule {
-  readonly DefaultRetention?: DefaultRetention;
-}
+
 const ObjectLockRule = Schema.Struct({
   DefaultRetention: Schema.optionalKey(DefaultRetention),
 }).annotate({
@@ -1467,10 +1122,7 @@ const ObjectLockRule = Schema.Struct({
     "Specifies the Object Lock rule for the specified object. Enable the this rule when you apply ``ObjectLockConfiguration`` to a bucket.",
   identifier: "ObjectLockRule",
 });
-interface ObjectLockConfiguration {
-  readonly ObjectLockEnabled?: "Enabled";
-  readonly Rule?: ObjectLockRule;
-}
+
 const ObjectLockConfiguration = Schema.Struct({
   ObjectLockEnabled: Schema.optionalKey(
     Schema.Literal("Enabled").annotate({
@@ -1484,12 +1136,7 @@ const ObjectLockConfiguration = Schema.Struct({
     "Places an Object Lock configuration on the specified bucket. The rule specified in the Object Lock configuration will be applied by default to every new object placed in the specified bucket. For more information, see [Locking Objects](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock.html).",
   identifier: "ObjectLockConfiguration",
 });
-interface OwnershipControlsRule {
-  readonly ObjectOwnership?:
-    | "ObjectWriter"
-    | "BucketOwnerPreferred"
-    | "BucketOwnerEnforced";
-}
+
 const OwnershipControlsRule = Schema.Struct({
   ObjectOwnership: Schema.optionalKey(
     Schema.Literals([
@@ -1503,29 +1150,20 @@ const OwnershipControlsRule = Schema.Struct({
     "Specifies an Object Ownership rule.\n S3 Object Ownership is an Amazon S3 bucket-level setting that you can use to disable access control lists (ACLs) and take ownership of every object in your bucket, simplifying access management for data stored in Amazon S3. For more information, see [Controlling ownership of objects and disabling ACLs](https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html) in the *Amazon S3 User Guide*.",
   identifier: "OwnershipControlsRule",
 });
-interface OwnershipControls {
-  readonly Rules: globalThis.ReadonlyArray<OwnershipControlsRule>;
-}
+
 const OwnershipControls = Schema.Struct({
   Rules: Schema.Array(OwnershipControlsRule)
     .annotate({
       description:
         "Specifies the container element for Object Ownership rules.",
     })
-    .check(
-      Schema.isUnique().annotate({ expected: "an array with unique items" }),
-    ),
+    .check(Schema.isUnique()),
 }).annotate({
   description:
     "Specifies the container element for Object Ownership rules.\n S3 Object Ownership is an Amazon S3 bucket-level setting that you can use to disable access control lists (ACLs) and take ownership of every object in your bucket, simplifying access management for data stored in Amazon S3. For more information, see [Controlling ownership of objects and disabling ACLs](https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html) in the *Amazon S3 User Guide*.",
   identifier: "OwnershipControls",
 });
-interface PublicAccessBlockConfiguration {
-  readonly BlockPublicAcls?: boolean;
-  readonly BlockPublicPolicy?: boolean;
-  readonly IgnorePublicAcls?: boolean;
-  readonly RestrictPublicBuckets?: boolean;
-}
+
 const PublicAccessBlockConfiguration = Schema.Struct({
   BlockPublicAcls: Schema.optionalKey(
     Schema.Boolean.annotate({
@@ -1556,9 +1194,7 @@ const PublicAccessBlockConfiguration = Schema.Struct({
     'The PublicAccessBlock configuration that you want to apply to this Amazon S3 bucket. You can enable the configuration options in any combination. Bucket-level settings work alongside account-level settings (which may inherit from organization-level policies). For more information about when Amazon S3 considers a bucket or object public, see [The Meaning of "Public"](https://docs.aws.amazon.com/AmazonS3/latest/dev/access-control-block-public-access.html#access-control-block-public-access-policy-status) in the *Amazon S3 User Guide*.',
   identifier: "PublicAccessBlockConfiguration",
 });
-interface DeleteMarkerReplication {
-  readonly Status?: "Disabled" | "Enabled";
-}
+
 const DeleteMarkerReplication = Schema.Struct({
   Status: Schema.optionalKey(
     Schema.Literals(["Disabled", "Enabled"]).annotate({
@@ -1570,9 +1206,7 @@ const DeleteMarkerReplication = Schema.Struct({
     "Specifies whether Amazon S3 replicates delete markers. If you specify a ``Filter`` in your replication configuration, you must also include a ``DeleteMarkerReplication`` element. If your ``Filter`` includes a ``Tag`` element, the ``DeleteMarkerReplication````Status`` must be set to Disabled, because Amazon S3 does not support replicating delete markers for tag-based rules. For an example configuration, see [Basic Rule Configuration](https://docs.aws.amazon.com/AmazonS3/latest/dev/replication-add-config.html#replication-config-min-rule-config). \n For more information about delete marker replication, see [Basic Rule Configuration](https://docs.aws.amazon.com/AmazonS3/latest/dev/delete-marker-replication.html). \n  If you are using an earlier version of the replication configuration, Amazon S3 handles replication of delete markers differently. For more information, see [Backward Compatibility](https://docs.aws.amazon.com/AmazonS3/latest/dev/replication-add-config.html#replication-backward-compat-considerations).",
   identifier: "DeleteMarkerReplication",
 });
-interface AccessControlTranslation {
-  readonly Owner: "Destination";
-}
+
 const AccessControlTranslation = Schema.Struct({
   Owner: Schema.Literal("Destination").annotate({
     description:
@@ -1583,15 +1217,7 @@ const AccessControlTranslation = Schema.Struct({
     "Specify this only in a cross-account scenario (where source and destination bucket owners are not the same), and you want to change replica ownership to the AWS-account that owns the destination bucket. If this is not specified in the replication configuration, the replicas are owned by same AWS-account that owns the source object.",
   identifier: "AccessControlTranslation",
 });
-interface EncryptionConfiguration {
-  readonly ReplicaKmsKeyID:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "kms";
-        readonly resource: "key";
-      }>
-    | string;
-}
+
 const EncryptionConfiguration = Schema.Struct({
   ReplicaKmsKeyID: Schema.Union([
     Schema.Union([
@@ -1622,23 +1248,18 @@ const EncryptionConfiguration = Schema.Struct({
     "Specifies encryption-related information for an Amazon S3 bucket that is a destination for replicated objects.\n  If you're specifying a customer managed KMS key, we recommend using a fully qualified KMS key ARN. If you use a KMS key alias instead, then KMS resolves the key within the requester’s account. This behavior can result in data that's encrypted with a KMS key that belongs to the requester, and not the bucket owner.",
   identifier: "EncryptionConfiguration",
 });
-interface ReplicationTimeValue {
-  readonly Minutes: number;
-}
+
 const ReplicationTimeValue = Schema.Struct({
   Minutes: Schema.Number.annotate({
     description:
       "Contains an integer specifying time in minutes. \n  Valid value: 15",
-  }).check(Schema.isInt().annotate({ expected: "an integer" })),
+  }).check(Schema.isInt()),
 }).annotate({
   description:
     "A container specifying the time value for S3 Replication Time Control (S3 RTC) and replication metrics ``EventThreshold``.",
   identifier: "ReplicationTimeValue",
 });
-interface Metrics {
-  readonly EventThreshold?: ReplicationTimeValue;
-  readonly Status: "Disabled" | "Enabled";
-}
+
 const Metrics = Schema.Struct({
   EventThreshold: Schema.optionalKey(ReplicationTimeValue),
   Status: Schema.Literals(["Disabled", "Enabled"]).annotate({
@@ -1649,10 +1270,7 @@ const Metrics = Schema.Struct({
     "A container specifying replication metrics-related settings enabling replication metrics and events.",
   identifier: "Metrics",
 });
-interface ReplicationTime {
-  readonly Status: "Disabled" | "Enabled";
-  readonly Time: ReplicationTimeValue;
-}
+
 const ReplicationTime = Schema.Struct({
   Status: Schema.Literals(["Disabled", "Enabled"]).annotate({
     description: "Specifies whether the replication time is enabled.",
@@ -1663,15 +1281,7 @@ const ReplicationTime = Schema.Struct({
     "A container specifying S3 Replication Time Control (S3 RTC) related information, including whether S3 RTC is enabled and the time when all objects and operations on objects must be replicated. Must be specified together with a ``Metrics`` block.",
   identifier: "ReplicationTime",
 });
-type ResourceInputAlternatives_6 =
-  | "DEEP_ARCHIVE"
-  | "GLACIER"
-  | "GLACIER_IR"
-  | "INTELLIGENT_TIERING"
-  | "ONEZONE_IA"
-  | "REDUCED_REDUNDANCY"
-  | "STANDARD"
-  | "STANDARD_IA";
+
 const ResourceInputAlternatives_6 = Schema.Literals([
   "DEEP_ARCHIVE",
   "GLACIER",
@@ -1685,21 +1295,7 @@ const ResourceInputAlternatives_6 = Schema.Literals([
   description:
     "The storage class to use when replicating objects, such as S3 Standard or reduced redundancy. By default, Amazon S3 uses the storage class of the source object to create the object replica. \n For valid values, see the ``StorageClass`` element of the [PUT Bucket replication](https://docs.aws.amazon.com/AmazonS3/latest/API/RESTBucketPUTreplication.html) action in the *Amazon S3 API Reference*.\n ``FSX_OPENZFS`` is not an accepted value when replicating objects.",
 });
-interface ReplicationDestination {
-  readonly AccessControlTranslation?: AccessControlTranslation;
-  readonly Account?: string;
-  readonly Bucket:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "s3";
-        readonly resource: "bucket";
-      }>
-    | string;
-  readonly EncryptionConfiguration?: EncryptionConfiguration;
-  readonly Metrics?: Metrics;
-  readonly ReplicationTime?: ReplicationTime;
-  readonly StorageClass?: ResourceInputAlternatives_6;
-}
+
 const ReplicationDestination = Schema.Struct({
   AccessControlTranslation: Schema.optionalKey(AccessControlTranslation),
   Account: Schema.optionalKey(
@@ -1741,10 +1337,7 @@ const ReplicationDestination = Schema.Struct({
     "A container for information about the replication destination and its configurations including enabling the S3 Replication Time Control (S3 RTC).",
   identifier: "ReplicationDestination",
 });
-interface ReplicationRuleAndOperator {
-  readonly Prefix?: string;
-  readonly TagFilters?: globalThis.ReadonlyArray<TagFilter>;
-}
+
 const ReplicationRuleAndOperator = Schema.Struct({
   Prefix: Schema.optionalKey(
     Schema.String.annotate({
@@ -1757,20 +1350,14 @@ const ReplicationRuleAndOperator = Schema.Struct({
       .annotate({
         description: "An array of tags containing key and value pairs.",
       })
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
+      .check(Schema.isUnique()),
   ),
 }).annotate({
   description:
     "A container for specifying rule filters. The filters determine the subset of objects to which the rule applies. This element is required only if you specify more than one filter. \n For example:\n  +  If you specify both a ``Prefix`` and a ``TagFilter``, wrap these filters in an ``And`` tag. \n  +  If you specify a filter based on multiple tags, wrap the ``TagFilter`` elements in an ``And`` tag",
   identifier: "ReplicationRuleAndOperator",
 });
-interface ReplicationRuleFilter {
-  readonly And?: ReplicationRuleAndOperator;
-  readonly Prefix?: string;
-  readonly TagFilter?: TagFilter;
-}
+
 const ReplicationRuleFilter = Schema.Struct({
   And: Schema.optionalKey(ReplicationRuleAndOperator),
   Prefix: Schema.optionalKey(
@@ -1785,9 +1372,7 @@ const ReplicationRuleFilter = Schema.Struct({
     "A filter that identifies the subset of objects to which the replication rule applies. A ``Filter`` must specify exactly one ``Prefix``, ``TagFilter``, or an ``And`` child element.",
   identifier: "ReplicationRuleFilter",
 });
-interface ReplicaModifications {
-  readonly Status: "Enabled" | "Disabled";
-}
+
 const ReplicaModifications = Schema.Struct({
   Status: Schema.Literals(["Enabled", "Disabled"]).annotate({
     description:
@@ -1798,9 +1383,7 @@ const ReplicaModifications = Schema.Struct({
     "A filter that you can specify for selection for modifications on replicas.",
   identifier: "ReplicaModifications",
 });
-interface SseKmsEncryptedObjects {
-  readonly Status: "Disabled" | "Enabled";
-}
+
 const SseKmsEncryptedObjects = Schema.Struct({
   Status: Schema.Literals(["Disabled", "Enabled"]).annotate({
     description:
@@ -1811,10 +1394,7 @@ const SseKmsEncryptedObjects = Schema.Struct({
     "A container for filter information for the selection of S3 objects encrypted with AWS KMS.",
   identifier: "SseKmsEncryptedObjects",
 });
-interface SourceSelectionCriteria {
-  readonly ReplicaModifications?: ReplicaModifications;
-  readonly SseKmsEncryptedObjects?: SseKmsEncryptedObjects;
-}
+
 const SourceSelectionCriteria = Schema.Struct({
   ReplicaModifications: Schema.optionalKey(ReplicaModifications),
   SseKmsEncryptedObjects: Schema.optionalKey(SseKmsEncryptedObjects),
@@ -1823,21 +1403,12 @@ const SourceSelectionCriteria = Schema.Struct({
     "A container that describes additional filters for identifying the source objects that you want to replicate. You can choose to enable or disable the replication of these objects.",
   identifier: "SourceSelectionCriteria",
 });
-type ResourceInputAlternatives_7 = "Disabled" | "Enabled";
+
 const ResourceInputAlternatives_7 = Schema.Literals([
   "Disabled",
   "Enabled",
 ]).annotate({ description: "Specifies whether the rule is enabled." });
-interface ReplicationRule {
-  readonly DeleteMarkerReplication?: DeleteMarkerReplication;
-  readonly Destination: ReplicationDestination;
-  readonly Filter?: ReplicationRuleFilter;
-  readonly Id?: string;
-  readonly Prefix?: string;
-  readonly Priority?: number;
-  readonly SourceSelectionCriteria?: SourceSelectionCriteria;
-  readonly Status: ResourceInputAlternatives_7;
-}
+
 const ReplicationRule = Schema.Struct({
   DeleteMarkerReplication: Schema.optionalKey(DeleteMarkerReplication),
   Destination: ReplicationDestination,
@@ -1846,27 +1417,19 @@ const ReplicationRule = Schema.Struct({
     Schema.String.annotate({
       description:
         'A unique identifier for the rule. The maximum value is 255 characters. If you don\'t specify a value, AWS CloudFormation generates a random ID. When using a V2 replication configuration this property is capitalized as "ID".',
-    }).check(
-      Schema.isMaxCodePoints(255).annotate({
-        expected: "a string with at most 255 code points",
-      }),
-    ),
+    }).check(Schema.isMaxCodePoints(255)),
   ),
   Prefix: Schema.optionalKey(
     Schema.String.annotate({
       description:
         "An object key name prefix that identifies the object or objects to which the rule applies. The maximum prefix length is 1,024 characters. To include all objects in a bucket, specify an empty string. To filter using a V1 replication configuration, add the ``Prefix`` directly as a child element of the ``Rule`` element.\n  Replacement must be made for object keys containing special characters (such as carriage returns) when using XML requests. For more information, see [XML related object key constraints](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-keys.html#object-key-xml-related-constraints).",
-    }).check(
-      Schema.isMaxCodePoints(1024).annotate({
-        expected: "a string with at most 1024 code points",
-      }),
-    ),
+    }).check(Schema.isMaxCodePoints(1024)),
   ),
   Priority: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "The priority indicates which rule has precedence whenever two or more replication rules conflict. Amazon S3 will attempt to replicate objects according to all replication rules. However, if there are two or more rules with the same destination bucket, then objects will be replicated according to the rule with the highest priority. The higher the number, the higher the priority. \n For more information, see [Replication](https://docs.aws.amazon.com/AmazonS3/latest/dev/replication.html) in the *Amazon S3 User Guide*.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   SourceSelectionCriteria: Schema.optionalKey(SourceSelectionCriteria),
   Status: ResourceInputAlternatives_7,
@@ -1875,16 +1438,7 @@ const ReplicationRule = Schema.Struct({
     "Specifies which Amazon S3 objects to replicate and where to store the replicas.",
   identifier: "ReplicationRule",
 });
-interface ReplicationConfiguration {
-  readonly Role:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "iam";
-        readonly resource: "role";
-      }>
-    | string;
-  readonly Rules: globalThis.ReadonlyArray<ReplicationRule>;
-}
+
 const ReplicationConfiguration = Schema.Struct({
   Role: Schema.Union([
     Schema.Union([
@@ -1915,44 +1469,30 @@ const ReplicationConfiguration = Schema.Struct({
       description:
         "A container for one or more replication rules. A replication configuration must have at least one rule and can contain a maximum of 1,000 rules.",
     })
-    .check(
-      Schema.isUnique().annotate({ expected: "an array with unique items" }),
-    ),
+    .check(Schema.isUnique()),
 }).annotate({
   description:
     "A container for replication rules. You can add up to 1,000 rules. The maximum size of a replication configuration is 2 MB. The latest version of the replication configuration XML is V2. For more information about XML V2 replication configurations, see [Replication configuration](https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-add-config.html) in the *Amazon S3 User Guide*.",
   identifier: "ReplicationConfiguration",
 });
-interface Tag {
-  readonly Key: string;
-  readonly Value: string;
-}
+
 const Tag = Schema.Struct({
-  Key: Schema.String.annotate({ description: "Name of the object key." })
-    .check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-    .check(
-      Schema.isMaxCodePoints(128).annotate({
-        expected: "a string with at most 128 code points",
-      }),
-    ),
+  Key: Schema.String.annotate({ description: "Name of the object key." }).check(
+    Schema.isMinLength(1),
+    Schema.isMaxCodePoints(128),
+  ),
   Value: Schema.String.annotate({ description: "Value of the tag." }).check(
-    Schema.isMaxCodePoints(256).annotate({
-      expected: "a string with at most 256 code points",
-    }),
+    Schema.isMaxCodePoints(256),
   ),
 }).annotate({
   description: "A container of a key value name pair.",
   identifier: "Tag",
 });
-type ResourceInputItems_4 = globalThis.ReadonlyArray<Tag>;
+
 const ResourceInputItems_4 = Schema.Array(Tag).annotate({
   description: "An arbitrary set of tags (key-value pairs) for this S3 bucket.",
 });
-type ResourceInputAlternatives_8 = "Enabled" | "Disabled";
+
 const ResourceInputAlternatives_8 = Schema.Literals([
   "Enabled",
   "Disabled",
@@ -1960,9 +1500,7 @@ const ResourceInputAlternatives_8 = Schema.Literals([
   description:
     "The ABAC status of the general purpose bucket. When ABAC is enabled for the general purpose bucket, you can use tags to manage access to the general purpose buckets as well as for cost tracking purposes. When ABAC is disabled for the general purpose buckets, you can only use tags for cost tracking purposes. For more information, see [Using tags with S3 general purpose buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/buckets-tagging.html).",
 });
-interface VersioningConfiguration {
-  readonly Status: "Enabled" | "Suspended";
-}
+
 const VersioningConfiguration = Schema.Struct({
   Status: Schema.Literals(["Enabled", "Suspended"]).annotate({
     description: "The versioning state of the bucket.",
@@ -1972,13 +1510,7 @@ const VersioningConfiguration = Schema.Struct({
     "Describes the versioning state of an Amazon S3 bucket. For more information, see [PUT Bucket versioning](https://docs.aws.amazon.com/AmazonS3/latest/API/RESTBucketPUTVersioningStatus.html) in the *Amazon S3 API Reference*.\n Keep the following timing in mind when enabling, suspending, or transitioning between versioning states:\n  +  *Enabling versioning* - Changes may take up to 15 minutes to propagate across all AWS regions for full consistency.\n  +  *Suspending versioning* - Takes effect immediately with no propagation delay.\n  +  *Transitioning between states* - Any change from Suspended to Enabled has a 15-minute delay.",
   identifier: "VersioningConfiguration",
 });
-interface RedirectRule {
-  readonly HostName?: string;
-  readonly HttpRedirectCode?: string;
-  readonly Protocol?: "http" | "https";
-  readonly ReplaceKeyPrefixWith?: string;
-  readonly ReplaceKeyWith?: string;
-}
+
 const RedirectRule = Schema.Struct({
   HostName: Schema.optionalKey(
     Schema.String.annotate({
@@ -2014,10 +1546,7 @@ const RedirectRule = Schema.Struct({
     "Specifies how requests are redirected. In the event of an error, you can specify a different error code to return.",
   identifier: "RedirectRule",
 });
-interface RoutingRuleCondition {
-  readonly KeyPrefixEquals?: string;
-  readonly HttpErrorCodeReturnedEquals?: string;
-}
+
 const RoutingRuleCondition = Schema.Struct({
   KeyPrefixEquals: Schema.optionalKey(
     Schema.String.annotate({
@@ -2036,10 +1565,7 @@ const RoutingRuleCondition = Schema.Struct({
     "A container for describing a condition that must be met for the specified redirect to apply. For example, 1. If request is for pages in the ``/docs`` folder, redirect to the ``/documents`` folder. 2. If request results in HTTP error 4xx, redirect request to another host where you might process the error.",
   identifier: "RoutingRuleCondition",
 });
-interface RoutingRule {
-  readonly RedirectRule: RedirectRule;
-  readonly RoutingRuleCondition?: RoutingRuleCondition;
-}
+
 const RoutingRule = Schema.Struct({
   RedirectRule: RedirectRule,
   RoutingRuleCondition: Schema.optionalKey(RoutingRuleCondition),
@@ -2048,10 +1574,7 @@ const RoutingRule = Schema.Struct({
     "Specifies the redirect behavior and when a redirect is applied. For more information about routing rules, see [Configuring advanced conditional redirects](https://docs.aws.amazon.com/AmazonS3/latest/dev/how-to-page-redirect.html#advanced-conditional-redirects) in the *Amazon S3 User Guide*.",
   identifier: "RoutingRule",
 });
-interface RedirectAllRequestsTo {
-  readonly HostName: string;
-  readonly Protocol?: "http" | "https";
-}
+
 const RedirectAllRequestsTo = Schema.Struct({
   HostName: Schema.String.annotate({
     description: "Name of the host where requests are redirected.",
@@ -2067,12 +1590,7 @@ const RedirectAllRequestsTo = Schema.Struct({
     "Specifies the redirect behavior of all requests to a website endpoint of an Amazon S3 bucket.",
   identifier: "RedirectAllRequestsTo",
 });
-interface WebsiteConfiguration {
-  readonly ErrorDocument?: string;
-  readonly IndexDocument?: string;
-  readonly RoutingRules?: globalThis.ReadonlyArray<RoutingRule>;
-  readonly RedirectAllRequestsTo?: RedirectAllRequestsTo;
-}
+
 const WebsiteConfiguration = Schema.Struct({
   ErrorDocument: Schema.optionalKey(
     Schema.String.annotate({
@@ -2096,16 +1614,12 @@ const WebsiteConfiguration = Schema.Struct({
     "Specifies website configuration parameters for an Amazon S3 bucket.",
   identifier: "WebsiteConfiguration",
 });
-type Arn = string;
+
 const Arn = Schema.String.annotate({
   description: "the Amazon Resource Name (ARN) of the specified bucket.",
   identifier: "Arn",
 });
-interface MetadataDestination {
-  readonly TableBucketType: "aws" | "customer";
-  readonly TableBucketArn?: string;
-  readonly TableNamespace?: string;
-}
+
 const MetadataDestination = Schema.Struct({
   TableBucketType: Schema.Literals(["aws", "customer"]).annotate({
     description:
@@ -2127,10 +1641,7 @@ const MetadataDestination = Schema.Struct({
   description: "The destination information for the S3 Metadata configuration.",
   identifier: "MetadataDestination",
 });
-interface JournalTableConfiguration_1 {
-  readonly TableName?: string;
-  readonly TableArn?: string;
-}
+
 const JournalTableConfiguration_1 = Schema.Struct({
   TableName: Schema.optionalKey(
     Schema.String.annotate({ description: "The name of the journal table." }),
@@ -2145,10 +1656,7 @@ const JournalTableConfiguration_1 = Schema.Struct({
     "The journal table configuration for an S3 Metadata configuration.",
   identifier: "JournalTableConfiguration_1",
 });
-interface InventoryTableConfiguration_1 {
-  readonly TableName?: string;
-  readonly TableArn?: string;
-}
+
 const InventoryTableConfiguration_1 = Schema.Struct({
   TableName: Schema.optionalKey(
     Schema.String.annotate({ description: "The name of the inventory table." }),
@@ -2163,10 +1671,7 @@ const InventoryTableConfiguration_1 = Schema.Struct({
     "The inventory table configuration for an S3 Metadata configuration.",
   identifier: "InventoryTableConfiguration_1",
 });
-interface AnnotationTableConfiguration_1 {
-  readonly TableName?: string;
-  readonly TableArn?: string;
-}
+
 const AnnotationTableConfiguration_1 = Schema.Struct({
   TableName: Schema.optionalKey(
     Schema.String.annotate({
@@ -2177,12 +1682,7 @@ const AnnotationTableConfiguration_1 = Schema.Struct({
     Schema.String.annotate({ description: "The ARN of the annotation table." }),
   ),
 }).annotate({ description: "", identifier: "AnnotationTableConfiguration_1" });
-interface MetadataConfiguration_1 {
-  readonly Destination?: MetadataDestination;
-  readonly JournalTableConfiguration: JournalTableConfiguration_1;
-  readonly InventoryTableConfiguration?: InventoryTableConfiguration_1;
-  readonly AnnotationTableConfiguration?: AnnotationTableConfiguration_1;
-}
+
 const MetadataConfiguration_1 = Schema.Struct({
   Destination: Schema.optionalKey(MetadataDestination),
   JournalTableConfiguration: JournalTableConfiguration_1,
@@ -2197,12 +1697,7 @@ const MetadataConfiguration_1 = Schema.Struct({
     "Creates a V2 S3 Metadata configuration of a general purpose bucket. For more information, see [Accelerating data discovery with S3 Metadata](https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-overview.html) in the *Amazon S3 User Guide*.",
   identifier: "MetadataConfiguration_1",
 });
-interface Destination_2 {
-  readonly BucketArn: string;
-  readonly BucketAccountId?: string;
-  readonly Format: ResourceInputAlternatives_1;
-  readonly Prefix?: string;
-}
+
 const Destination_2 = Schema.Struct({
   BucketArn: Schema.String.annotate({
     description:
@@ -2226,10 +1721,7 @@ const Destination_2 = Schema.Struct({
     "Specifies information about where to publish analysis or configuration results for an Amazon S3 bucket.",
   identifier: "Destination_2",
 });
-interface DataExport_1 {
-  readonly Destination: Destination_2;
-  readonly OutputSchemaVersion: "V_1";
-}
+
 const DataExport_1 = Schema.Struct({
   Destination: Destination_2,
   OutputSchemaVersion: Schema.Literal("V_1").annotate({
@@ -2241,9 +1733,7 @@ const DataExport_1 = Schema.Struct({
     "Specifies how data related to the storage class analysis for an Amazon S3 bucket should be exported.",
   identifier: "DataExport_1",
 });
-interface StorageClassAnalysis_1 {
-  readonly DataExport?: DataExport_1;
-}
+
 const StorageClassAnalysis_1 = Schema.Struct({
   DataExport: Schema.optionalKey(DataExport_1),
 }).annotate({
@@ -2251,12 +1741,7 @@ const StorageClassAnalysis_1 = Schema.Struct({
     "Specifies data related to access patterns to be collected and made available to analyze the tradeoffs between different storage classes for an Amazon S3 bucket.",
   identifier: "StorageClassAnalysis_1",
 });
-interface AnalyticsConfiguration_1 {
-  readonly TagFilters?: ResourceInputItems;
-  readonly StorageClassAnalysis: StorageClassAnalysis_1;
-  readonly Id: string;
-  readonly Prefix?: string;
-}
+
 const AnalyticsConfiguration_1 = Schema.Struct({
   TagFilters: Schema.optionalKey(ResourceInputItems),
   StorageClassAnalysis: StorageClassAnalysis_1,
@@ -2274,10 +1759,7 @@ const AnalyticsConfiguration_1 = Schema.Struct({
     "Specifies the configuration and any analyses for the analytics filter of an Amazon S3 bucket.",
   identifier: "AnalyticsConfiguration_1",
 });
-interface ServerSideEncryptionByDefault_1 {
-  readonly KMSMasterKeyID?: string;
-  readonly SSEAlgorithm: ResourceInputAlternatives_2;
-}
+
 const ServerSideEncryptionByDefault_1 = Schema.Struct({
   KMSMasterKeyID: Schema.optionalKey(
     Schema.String.annotate({
@@ -2291,11 +1773,7 @@ const ServerSideEncryptionByDefault_1 = Schema.Struct({
     "Describes the default server-side encryption to apply to new objects in the bucket. If a PUT Object request doesn't specify any server-side encryption, this default encryption will be applied. For more information, see [PutBucketEncryption](https://docs.aws.amazon.com/AmazonS3/latest/API/RESTBucketPUTencryption.html).\n   +  *General purpose buckets* - If you don't specify a customer managed key at configuration, Amazon S3 automatically creates an AWS KMS key (``aws/s3``) in your AWS account the first time that you add an object encrypted with SSE-KMS to a bucket. By default, Amazon S3 uses this KMS key for SSE-KMS. \n  +  *Directory buckets* - Your SSE-KMS configuration can only support 1 [customer managed key](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#customer-cmk) per directory bucket's lifetime. The [managed key](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#aws-managed-cmk) (``aws/s3``) isn't supported. \n  +  *Directory buckets* - For directory buckets, there are only two supported options for server-side encryption: SSE-S3 and SSE-KMS.",
   identifier: "ServerSideEncryptionByDefault_1",
 });
-interface ServerSideEncryptionRule_1 {
-  readonly BucketKeyEnabled?: boolean;
-  readonly ServerSideEncryptionByDefault?: ServerSideEncryptionByDefault_1;
-  readonly BlockedEncryptionTypes?: BlockedEncryptionTypes;
-}
+
 const ServerSideEncryptionRule_1 = Schema.Struct({
   BucketKeyEnabled: Schema.optionalKey(
     Schema.Boolean.annotate({
@@ -2312,32 +1790,20 @@ const ServerSideEncryptionRule_1 = Schema.Struct({
     "Specifies the default server-side encryption configuration.\n   +  *General purpose buckets* - If you're specifying a customer managed KMS key, we recommend using a fully qualified KMS key ARN. If you use a KMS key alias instead, then KMS resolves the key within the requester’s account. This behavior can result in data that's encrypted with a KMS key that belongs to the requester, and not the bucket owner.\n  +  *Directory buckets* - When you specify an [customer managed key](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#customer-cmk) for encryption in your directory bucket, only use the key ID or key ARN. The key alias format of the KMS key isn't supported.",
   identifier: "ServerSideEncryptionRule_1",
 });
-interface BucketEncryption_1 {
-  readonly ServerSideEncryptionConfiguration: globalThis.ReadonlyArray<ServerSideEncryptionRule_1>;
-}
+
 const BucketEncryption_1 = Schema.Struct({
   ServerSideEncryptionConfiguration: Schema.Array(ServerSideEncryptionRule_1)
     .annotate({
       description:
         "Specifies the default server-side-encryption configuration.",
     })
-    .check(
-      Schema.isUnique().annotate({ expected: "an array with unique items" }),
-    ),
+    .check(Schema.isUnique()),
 }).annotate({
   description:
     "Specifies default encryption for a bucket using server-side encryption with Amazon S3-managed keys (SSE-S3), AWS KMS-managed keys (SSE-KMS), or dual-layer server-side encryption with KMS-managed keys (DSSE-KMS). For information about the Amazon S3 default encryption feature, see [Amazon S3 Default Encryption for S3 Buckets](https://docs.aws.amazon.com/AmazonS3/latest/dev/bucket-encryption.html) in the *Amazon S3 User Guide*.",
   identifier: "BucketEncryption_1",
 });
-interface InventoryConfiguration_1 {
-  readonly Destination: Destination_2;
-  readonly Enabled: boolean;
-  readonly Id: string;
-  readonly IncludedObjectVersions: ResourceInputAlternatives_4;
-  readonly OptionalFields?: ResourceInputItems_2;
-  readonly Prefix?: string;
-  readonly ScheduleFrequency: ResourceInputAlternatives_5;
-}
+
 const InventoryConfiguration_1 = Schema.Struct({
   Destination: Destination_2,
   Enabled: Schema.Boolean.annotate({
@@ -2360,11 +1826,7 @@ const InventoryConfiguration_1 = Schema.Struct({
     "Specifies the S3 Inventory configuration for an Amazon S3 bucket. For more information, see [GET Bucket inventory](https://docs.aws.amazon.com/AmazonS3/latest/API/RESTBucketGETInventoryConfig.html) in the *Amazon S3 API Reference*.",
   identifier: "InventoryConfiguration_1",
 });
-interface LoggingConfiguration_1 {
-  readonly DestinationBucketName?: string;
-  readonly LogFilePrefix?: string;
-  readonly TargetObjectKeyFormat?: TargetObjectKeyFormat;
-}
+
 const LoggingConfiguration_1 = Schema.Struct({
   DestinationBucketName: Schema.optionalKey(
     Schema.String.annotate({
@@ -2384,11 +1846,7 @@ const LoggingConfiguration_1 = Schema.Struct({
     "Describes where logs are stored and the prefix that Amazon S3 assigns to all log object keys for a bucket. For examples and more information, see [PUT Bucket logging](https://docs.aws.amazon.com/AmazonS3/latest/API/RESTBucketPUTlogging.html) in the *Amazon S3 API Reference*.\n  To successfully complete the ``AWS::S3::Bucket LoggingConfiguration`` request, you must have ``s3:PutObject`` and ``s3:PutObjectAcl`` in your IAM permissions.",
   identifier: "LoggingConfiguration_1",
 });
-interface LambdaConfiguration_1 {
-  readonly Event: string;
-  readonly Filter?: NotificationFilter;
-  readonly Function: string;
-}
+
 const LambdaConfiguration_1 = Schema.Struct({
   Event: Schema.String.annotate({
     description:
@@ -2404,11 +1862,7 @@ const LambdaConfiguration_1 = Schema.Struct({
     "Describes the LAMlong functions to invoke and the events for which to invoke them.",
   identifier: "LambdaConfiguration_1",
 });
-interface QueueConfiguration_1 {
-  readonly Event: string;
-  readonly Filter?: NotificationFilter;
-  readonly Queue: string;
-}
+
 const QueueConfiguration_1 = Schema.Struct({
   Event: Schema.String.annotate({
     description:
@@ -2424,11 +1878,7 @@ const QueueConfiguration_1 = Schema.Struct({
     "Specifies the configuration for publishing messages to an Amazon Simple Queue Service (Amazon SQS) queue when Amazon S3 detects specified events.",
   identifier: "QueueConfiguration_1",
 });
-interface TopicConfiguration_1 {
-  readonly Event: string;
-  readonly Filter?: NotificationFilter;
-  readonly Topic: string;
-}
+
 const TopicConfiguration_1 = Schema.Struct({
   Event: Schema.String.annotate({
     description:
@@ -2444,12 +1894,7 @@ const TopicConfiguration_1 = Schema.Struct({
     "A container for specifying the configuration for publication of messages to an Amazon Simple Notification Service (Amazon SNS) topic when Amazon S3 detects specified events.",
   identifier: "TopicConfiguration_1",
 });
-interface NotificationConfiguration_1 {
-  readonly EventBridgeConfiguration?: EventBridgeConfiguration;
-  readonly LambdaConfigurations?: globalThis.ReadonlyArray<LambdaConfiguration_1>;
-  readonly QueueConfigurations?: globalThis.ReadonlyArray<QueueConfiguration_1>;
-  readonly TopicConfigurations?: globalThis.ReadonlyArray<TopicConfiguration_1>;
-}
+
 const NotificationConfiguration_1 = Schema.Struct({
   EventBridgeConfiguration: Schema.optionalKey(EventBridgeConfiguration),
   LambdaConfigurations: Schema.optionalKey(
@@ -2458,9 +1903,7 @@ const NotificationConfiguration_1 = Schema.Struct({
         description:
           "Describes the LAMlong functions to invoke and the events for which to invoke them.",
       })
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
+      .check(Schema.isUnique()),
   ),
   QueueConfigurations: Schema.optionalKey(
     Schema.Array(QueueConfiguration_1)
@@ -2468,9 +1911,7 @@ const NotificationConfiguration_1 = Schema.Struct({
         description:
           "The Amazon Simple Queue Service queues to publish messages to and the events for which to publish messages.",
       })
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
+      .check(Schema.isUnique()),
   ),
   TopicConfigurations: Schema.optionalKey(
     Schema.Array(TopicConfiguration_1)
@@ -2478,18 +1919,14 @@ const NotificationConfiguration_1 = Schema.Struct({
         description:
           "The topic to which notifications are sent and the events for which notifications are generated.",
       })
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
+      .check(Schema.isUnique()),
   ),
 }).annotate({
   description:
     "Describes the notification configuration for an Amazon S3 bucket.\n  If you create the target resource and related permissions in the same template, you might have a circular dependency.\n For example, you might use the ``AWS::Lambda::Permission`` resource to grant the bucket permission to invoke an AWS Lambda function. However, AWS CloudFormation can't create the bucket until the bucket has permission to invoke the function (AWS CloudFormation checks whether the bucket can invoke the function). If you're using Refs to pass the bucket name, this leads to a circular dependency.\n To avoid this dependency, you can create all resources without specifying the notification configuration. Then, update the stack with a notification configuration.\n For more information on permissions, see [AWS::Lambda::Permission](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-lambda-permission.html) and [Granting Permissions to Publish Event Notification Messages to a Destination](https://docs.aws.amazon.com/AmazonS3/latest/dev/NotificationHowTo.html#grant-destinations-permissions-to-s3).",
   identifier: "NotificationConfiguration_1",
 });
-interface EncryptionConfiguration_1 {
-  readonly ReplicaKmsKeyID: string;
-}
+
 const EncryptionConfiguration_1 = Schema.Struct({
   ReplicaKmsKeyID: Schema.String.annotate({
     description:
@@ -2500,15 +1937,7 @@ const EncryptionConfiguration_1 = Schema.Struct({
     "Specifies encryption-related information for an Amazon S3 bucket that is a destination for replicated objects.\n  If you're specifying a customer managed KMS key, we recommend using a fully qualified KMS key ARN. If you use a KMS key alias instead, then KMS resolves the key within the requester’s account. This behavior can result in data that's encrypted with a KMS key that belongs to the requester, and not the bucket owner.",
   identifier: "EncryptionConfiguration_1",
 });
-interface ReplicationDestination_1 {
-  readonly AccessControlTranslation?: AccessControlTranslation;
-  readonly Account?: string;
-  readonly Bucket: string;
-  readonly EncryptionConfiguration?: EncryptionConfiguration_1;
-  readonly Metrics?: Metrics;
-  readonly ReplicationTime?: ReplicationTime;
-  readonly StorageClass?: ResourceInputAlternatives_6;
-}
+
 const ReplicationDestination_1 = Schema.Struct({
   AccessControlTranslation: Schema.optionalKey(AccessControlTranslation),
   Account: Schema.optionalKey(
@@ -2530,16 +1959,7 @@ const ReplicationDestination_1 = Schema.Struct({
     "A container for information about the replication destination and its configurations including enabling the S3 Replication Time Control (S3 RTC).",
   identifier: "ReplicationDestination_1",
 });
-interface ReplicationRule_1 {
-  readonly DeleteMarkerReplication?: DeleteMarkerReplication;
-  readonly Destination: ReplicationDestination_1;
-  readonly Filter?: ReplicationRuleFilter;
-  readonly Id?: string;
-  readonly Prefix?: string;
-  readonly Priority?: number;
-  readonly SourceSelectionCriteria?: SourceSelectionCriteria;
-  readonly Status: ResourceInputAlternatives_7;
-}
+
 const ReplicationRule_1 = Schema.Struct({
   DeleteMarkerReplication: Schema.optionalKey(DeleteMarkerReplication),
   Destination: ReplicationDestination_1,
@@ -2548,27 +1968,19 @@ const ReplicationRule_1 = Schema.Struct({
     Schema.String.annotate({
       description:
         'A unique identifier for the rule. The maximum value is 255 characters. If you don\'t specify a value, AWS CloudFormation generates a random ID. When using a V2 replication configuration this property is capitalized as "ID".',
-    }).check(
-      Schema.isMaxCodePoints(255).annotate({
-        expected: "a string with at most 255 code points",
-      }),
-    ),
+    }).check(Schema.isMaxCodePoints(255)),
   ),
   Prefix: Schema.optionalKey(
     Schema.String.annotate({
       description:
         "An object key name prefix that identifies the object or objects to which the rule applies. The maximum prefix length is 1,024 characters. To include all objects in a bucket, specify an empty string. To filter using a V1 replication configuration, add the ``Prefix`` directly as a child element of the ``Rule`` element.\n  Replacement must be made for object keys containing special characters (such as carriage returns) when using XML requests. For more information, see [XML related object key constraints](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-keys.html#object-key-xml-related-constraints).",
-    }).check(
-      Schema.isMaxCodePoints(1024).annotate({
-        expected: "a string with at most 1024 code points",
-      }),
-    ),
+    }).check(Schema.isMaxCodePoints(1024)),
   ),
   Priority: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "The priority indicates which rule has precedence whenever two or more replication rules conflict. Amazon S3 will attempt to replicate objects according to all replication rules. However, if there are two or more rules with the same destination bucket, then objects will be replicated according to the rule with the highest priority. The higher the number, the higher the priority. \n For more information, see [Replication](https://docs.aws.amazon.com/AmazonS3/latest/dev/replication.html) in the *Amazon S3 User Guide*.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   SourceSelectionCriteria: Schema.optionalKey(SourceSelectionCriteria),
   Status: ResourceInputAlternatives_7,
@@ -2577,10 +1989,7 @@ const ReplicationRule_1 = Schema.Struct({
     "Specifies which Amazon S3 objects to replicate and where to store the replicas.",
   identifier: "ReplicationRule_1",
 });
-interface ReplicationConfiguration_1 {
-  readonly Role: string;
-  readonly Rules: globalThis.ReadonlyArray<ReplicationRule_1>;
-}
+
 const ReplicationConfiguration_1 = Schema.Struct({
   Role: Schema.String.annotate({
     description:
@@ -2591,47 +2000,15 @@ const ReplicationConfiguration_1 = Schema.Struct({
       description:
         "A container for one or more replication rules. A replication configuration must have at least one rule and can contain a maximum of 1,000 rules.",
     })
-    .check(
-      Schema.isUnique().annotate({ expected: "an array with unique items" }),
-    ),
+    .check(Schema.isUnique()),
 }).annotate({
   description:
     "A container for replication rules. You can add up to 1,000 rules. The maximum size of a replication configuration is 2 MB. The latest version of the replication configuration XML is V2. For more information about XML V2 replication configurations, see [Replication configuration](https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-add-config.html) in the *Amazon S3 User Guide*.",
   identifier: "ReplicationConfiguration_1",
 });
-export interface AWSBucketProps {
-  readonly AccelerateConfiguration?: AccelerateConfiguration;
-  readonly AccessControl?: ResourceInputAlternatives;
-  readonly AnalyticsConfigurations?: globalThis.ReadonlyArray<AnalyticsConfiguration>;
-  readonly BucketEncryption?: BucketEncryption;
-  readonly BucketName?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "s3";
-        readonly resource: "bucketpolicy";
-      }>
-    | string;
-  readonly BucketNamePrefix?: string;
-  readonly BucketNamespace?: ResourceInputAlternatives_3;
-  readonly CorsConfiguration?: CorsConfiguration;
-  readonly IntelligentTieringConfigurations?: ResourceInputItems_1;
-  readonly InventoryConfigurations?: globalThis.ReadonlyArray<InventoryConfiguration>;
-  readonly LifecycleConfiguration?: LifecycleConfiguration;
-  readonly LoggingConfiguration?: LoggingConfiguration;
-  readonly MetricsConfigurations?: ResourceInputItems_3;
-  readonly MetadataTableConfiguration?: MetadataTableConfiguration;
-  readonly MetadataConfiguration?: MetadataConfiguration;
-  readonly NotificationConfiguration?: NotificationConfiguration;
-  readonly ObjectLockConfiguration?: ObjectLockConfiguration;
-  readonly ObjectLockEnabled?: boolean;
-  readonly OwnershipControls?: OwnershipControls;
-  readonly PublicAccessBlockConfiguration?: PublicAccessBlockConfiguration;
-  readonly ReplicationConfiguration?: ReplicationConfiguration;
-  readonly Tags?: ResourceInputItems_4;
-  readonly AbacStatus?: ResourceInputAlternatives_8;
-  readonly VersioningConfiguration?: VersioningConfiguration;
-  readonly WebsiteConfiguration?: WebsiteConfiguration;
-}
+
+export type AWSBucketProps = typeof AWSBucketPropsSchema.Type;
+
 export const AWSBucketResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
   service: "s3",
@@ -2644,6 +2021,7 @@ export const AWSBucketResourceSchema = ResourceSchemaAnnotationSchema.make({
   },
   primaryIdentifier: ["/properties/BucketName"],
 });
+
 export const AWSBucketPropsSchema = annotateResourceSchema(
   Schema.Struct({
     AccelerateConfiguration: Schema.optionalKey(AccelerateConfiguration),
@@ -2654,11 +2032,7 @@ export const AWSBucketPropsSchema = annotateResourceSchema(
           description:
             "Specifies the configuration and any analyses for the analytics filter of an Amazon S3 bucket.",
         })
-        .check(
-          Schema.isUnique().annotate({
-            expected: "an array with unique items",
-          }),
-        ),
+        .check(Schema.isUnique()),
     ),
     BucketEncryption: Schema.optionalKey(BucketEncryption),
     BucketName: Schema.optionalKey(
@@ -2699,11 +2073,7 @@ export const AWSBucketPropsSchema = annotateResourceSchema(
           description:
             "Specifies the S3 Inventory configuration for an Amazon S3 bucket. For more information, see [GET Bucket inventory](https://docs.aws.amazon.com/AmazonS3/latest/API/RESTBucketGETInventoryConfig.html) in the *Amazon S3 API Reference*.",
         })
-        .check(
-          Schema.isUnique().annotate({
-            expected: "an array with unique items",
-          }),
-        ),
+        .check(Schema.isUnique()),
     ),
     LifecycleConfiguration: Schema.optionalKey(LifecycleConfiguration),
     LoggingConfiguration: Schema.optionalKey(LoggingConfiguration),
@@ -2730,15 +2100,9 @@ export const AWSBucketPropsSchema = annotateResourceSchema(
   }),
   AWSBucketResourceSchema,
 );
-export interface AWSBucketOutputs {
-  readonly Arn?: Arn;
-  readonly DomainName?: string;
-  readonly DualStackDomainName?: string;
-  readonly RegionalDomainName?: string;
-  readonly MetadataConfiguration?: MetadataConfiguration_1;
-  readonly WebsiteURL?: string;
-  readonly BucketName?: string;
-}
+
+export type AWSBucketOutputs = typeof AWSBucketOutputsSchema.Type;
+
 export const AWSBucketOutputsSchema = Schema.Struct({
   Arn: Schema.optionalKey(Arn),
   DomainName: Schema.optionalKey(
@@ -2779,33 +2143,9 @@ export const AWSBucketOutputsSchema = Schema.Struct({
     }),
   ),
 });
-export interface AWSBucketRequest {
-  readonly AccelerateConfiguration?: AccelerateConfiguration;
-  readonly AccessControl?: ResourceInputAlternatives;
-  readonly AnalyticsConfigurations?: globalThis.ReadonlyArray<AnalyticsConfiguration_1>;
-  readonly BucketEncryption?: BucketEncryption_1;
-  readonly BucketName?: string;
-  readonly BucketNamePrefix?: string;
-  readonly BucketNamespace?: ResourceInputAlternatives_3;
-  readonly CorsConfiguration?: CorsConfiguration;
-  readonly IntelligentTieringConfigurations?: ResourceInputItems_1;
-  readonly InventoryConfigurations?: globalThis.ReadonlyArray<InventoryConfiguration_1>;
-  readonly LifecycleConfiguration?: LifecycleConfiguration;
-  readonly LoggingConfiguration?: LoggingConfiguration_1;
-  readonly MetricsConfigurations?: ResourceInputItems_3;
-  readonly MetadataTableConfiguration?: MetadataTableConfiguration;
-  readonly MetadataConfiguration?: MetadataConfiguration;
-  readonly NotificationConfiguration?: NotificationConfiguration_1;
-  readonly ObjectLockConfiguration?: ObjectLockConfiguration;
-  readonly ObjectLockEnabled?: boolean;
-  readonly OwnershipControls?: OwnershipControls;
-  readonly PublicAccessBlockConfiguration?: PublicAccessBlockConfiguration;
-  readonly ReplicationConfiguration?: ReplicationConfiguration_1;
-  readonly Tags?: ResourceInputItems_4;
-  readonly AbacStatus?: ResourceInputAlternatives_8;
-  readonly VersioningConfiguration?: VersioningConfiguration;
-  readonly WebsiteConfiguration?: WebsiteConfiguration;
-}
+
+export type AWSBucketRequest = typeof AWSBucketRequestSchema.Type;
+
 export const AWSBucketRequestSchema = Schema.Struct({
   AccelerateConfiguration: Schema.optionalKey(AccelerateConfiguration),
   AccessControl: Schema.optionalKey(ResourceInputAlternatives),
@@ -2815,9 +2155,7 @@ export const AWSBucketRequestSchema = Schema.Struct({
         description:
           "Specifies the configuration and any analyses for the analytics filter of an Amazon S3 bucket.",
       })
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
+      .check(Schema.isUnique()),
   ),
   BucketEncryption: Schema.optionalKey(BucketEncryption_1),
   BucketName: Schema.optionalKey(
@@ -2838,9 +2176,7 @@ export const AWSBucketRequestSchema = Schema.Struct({
         description:
           "Specifies the S3 Inventory configuration for an Amazon S3 bucket. For more information, see [GET Bucket inventory](https://docs.aws.amazon.com/AmazonS3/latest/API/RESTBucketGETInventoryConfig.html) in the *Amazon S3 API Reference*.",
       })
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
+      .check(Schema.isUnique()),
   ),
   LifecycleConfiguration: Schema.optionalKey(LifecycleConfiguration),
   LoggingConfiguration: Schema.optionalKey(LoggingConfiguration_1),
@@ -2865,10 +2201,11 @@ export const AWSBucketRequestSchema = Schema.Struct({
   VersioningConfiguration: Schema.optionalKey(VersioningConfiguration),
   WebsiteConfiguration: Schema.optionalKey(WebsiteConfiguration),
 });
+
 /**
- * The AWSBucketRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
+ * The AWSBucketRelationshipIssues constant lists ambiguous output choices.
+ * Pass the raw AWS value for each listed field, or select a source
+ * output in relationshipOverrides to enable resource references.
  */
 export const AWSBucketRelationshipIssues = [
   {
@@ -2885,14 +2222,16 @@ export const AWSBucketRelationshipIssues = [
       "Choose one of the permitted source properties before using a resource reference",
   },
 ];
+
 export const AWSBucketResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("s3"),
   resource: Schema.Literal("bucket"),
 });
+
 /**
- * The AWSBucketResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSBucketResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSBucketResource<Props = AWSBucketProps> extends ResourceEntity<{
   readonly provider: "aws";
@@ -2914,8 +2253,8 @@ export class AWSBucketResource<Props = AWSBucketProps> extends ResourceEntity<{
     });
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The Arn getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get Arn(): Required<AWSBucketOutputs>["Arn"] {
     const value: Required<AWSBucketOutputs>["Arn"] =
@@ -2928,8 +2267,8 @@ export class AWSBucketResource<Props = AWSBucketProps> extends ResourceEntity<{
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The DomainName getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get DomainName(): Required<AWSBucketOutputs>["DomainName"] {
     const value: Required<AWSBucketOutputs>["DomainName"] =
@@ -2942,8 +2281,8 @@ export class AWSBucketResource<Props = AWSBucketProps> extends ResourceEntity<{
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The DualStackDomainName getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get DualStackDomainName(): Required<AWSBucketOutputs>["DualStackDomainName"] {
     const value: Required<AWSBucketOutputs>["DualStackDomainName"] =
@@ -2956,8 +2295,8 @@ export class AWSBucketResource<Props = AWSBucketProps> extends ResourceEntity<{
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The RegionalDomainName getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get RegionalDomainName(): Required<AWSBucketOutputs>["RegionalDomainName"] {
     const value: Required<AWSBucketOutputs>["RegionalDomainName"] =
@@ -2970,8 +2309,8 @@ export class AWSBucketResource<Props = AWSBucketProps> extends ResourceEntity<{
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The MetadataConfiguration getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get MetadataConfiguration(): Required<AWSBucketOutputs>["MetadataConfiguration"] {
     const value: Required<AWSBucketOutputs>["MetadataConfiguration"] =
@@ -2984,8 +2323,8 @@ export class AWSBucketResource<Props = AWSBucketProps> extends ResourceEntity<{
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The WebsiteURL getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get WebsiteURL(): Required<AWSBucketOutputs>["WebsiteURL"] {
     const value: Required<AWSBucketOutputs>["WebsiteURL"] =
@@ -2998,8 +2337,8 @@ export class AWSBucketResource<Props = AWSBucketProps> extends ResourceEntity<{
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The BucketName getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get BucketName(): Required<AWSBucketOutputs>["BucketName"] {
     const value: Required<AWSBucketOutputs>["BucketName"] =
@@ -3012,8 +2351,11 @@ export class AWSBucketResource<Props = AWSBucketProps> extends ResourceEntity<{
     return value;
   }
   /**
-   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
-   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
    */
   output<Name extends keyof typeof AWSBucketOutputsSchema.fields>(name: Name) {
     return new ResourceOutput(
@@ -3023,10 +2365,10 @@ export class AWSBucketResource<Props = AWSBucketProps> extends ResourceEntity<{
     );
   }
 }
+
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSBucketDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSBucketDeclaration<Props>(
   key: ResourceKey,
@@ -3040,10 +2382,7 @@ export function createAWSBucketDeclaration<Props>(
   );
   return resource;
 }
-/**
- * The AWSBucket resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
+
 export const AWSBucket = Effect.fn("AWSBucket")(function* (input: {
   logicalId: string;
   props: AWSBucketProps;

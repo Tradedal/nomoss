@@ -16,8 +16,8 @@ import {
 import type { AwsClientConfiguration } from "./awsClientConfig.js";
 import {
   type AwsAddressRoutes,
-  AwsRequestError,
   type AwsArnRoutes,
+  AwsRequestError,
   type AwsRouteTable,
 } from "./awsClientModel.js";
 import { dnsLabel, hostLabel, partitionFor } from "./awsRequestAddress.js";
@@ -215,11 +215,10 @@ export const validateS3ControlAddress = (
       ),
     );
 
-  return requiresSpecialAddress
-    ? Effect.fail(
-        new AwsRequestError({
-          message: `Unsupported S3 Control resource address for ${operation}`,
-        }),
-      )
-    : Effect.void;
+  return Effect.failSync(
+    () =>
+      new AwsRequestError({
+        message: `Unsupported S3 Control resource address for ${operation}`,
+      }),
+  ).pipe(Effect.when(Effect.succeed(requiresSpecialAddress)), Effect.asVoid);
 };

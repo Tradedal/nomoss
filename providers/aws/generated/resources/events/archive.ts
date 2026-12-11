@@ -1,13 +1,11 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
-// Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// biome-ignore-all lint/complexity/useRegexLiterals: Registry patterns can contain control characters that Biome rejects in regex literals.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
-  type ResourceInputJson,
   ResourceInputJsonSchema,
   type ResourceKey,
   ResourceOutput,
@@ -19,28 +17,16 @@ import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBindin
 const resourcePattern_1 = Schema.isPattern(
   new globalThis.RegExp("[\\.\\-_A-Za-z0-9]+", "u"),
 );
+
 const resourcePattern_2 = Schema.isPattern(
   new globalThis.RegExp(
     "^arn:aws([a-z]|-)*:events:([a-z]|\\d|-)*:([0-9]{12})?:.+\\/.+$",
     "u",
   ),
 );
-export interface AWSArchiveProps {
-  readonly ArchiveName?: string;
-  readonly SourceArn:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "events";
-        readonly resource: "eventbus";
-      }>
-    | string;
-  readonly Description?: string;
-  readonly EventPattern?: {
-    readonly [x: string]: ResourceInputJson;
-  };
-  readonly RetentionDays?: number;
-  readonly KmsKeyIdentifier?: string;
-}
+
+export type AWSArchiveProps = typeof AWSArchivePropsSchema.Type;
+
 export const AWSArchiveResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
   service: "events",
@@ -53,24 +39,15 @@ export const AWSArchiveResourceSchema = ResourceSchemaAnnotationSchema.make({
   },
   primaryIdentifier: ["/properties/ArchiveName"],
 });
+
 export const AWSArchivePropsSchema = annotateResourceSchema(
   Schema.Struct({
     ArchiveName: Schema.optionalKey(
       Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-        .check(
-          Schema.isMaxCodePoints(48).annotate({
-            expected: "a string with at most 48 code points",
-          }),
-        )
-        .check(
-          resourcePattern_1.annotate({
-            expected: "a string matching the RegExp [\\.\\-_A-Za-z0-9]+",
-          }),
-        ),
+        Schema.isMinLength(1),
+        Schema.isMaxCodePoints(48),
+        resourcePattern_1,
+      ),
     ),
     SourceArn: Schema.Union([
       Schema.Union([
@@ -99,77 +76,34 @@ export const AWSArchivePropsSchema = annotateResourceSchema(
     ),
     RetentionDays: Schema.optionalKey(Schema.Int),
     KmsKeyIdentifier: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMinCodePoints(0).annotate({
-          expected: "a string with at least 0 code points",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(2048).annotate({
-          expected: "a string with at most 2048 code points",
-        }),
-      ),
+      Schema.String.check(Schema.isMaxCodePoints(2048)),
     ),
   }),
   AWSArchiveResourceSchema,
 );
-export interface AWSArchiveOutputs {
-  readonly Arn?: string;
-  readonly ArchiveName?: string;
-}
+
+export type AWSArchiveOutputs = typeof AWSArchiveOutputsSchema.Type;
+
 export const AWSArchiveOutputsSchema = Schema.Struct({
-  Arn: Schema.optionalKey(
-    Schema.String.check(
-      resourcePattern_2.annotate({
-        expected:
-          "a string matching the RegExp ^arn:aws([a-z]|-)*:events:([a-z]|\\d|-)*:([0-9]{12})?:.+\\/.+$",
-      }),
-    ),
-  ),
+  Arn: Schema.optionalKey(Schema.String.check(resourcePattern_2)),
   ArchiveName: Schema.optionalKey(
     Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(48).annotate({
-          expected: "a string with at most 48 code points",
-        }),
-      )
-      .check(
-        resourcePattern_1.annotate({
-          expected: "a string matching the RegExp [\\.\\-_A-Za-z0-9]+",
-        }),
-      ),
+      Schema.isMinLength(1),
+      Schema.isMaxCodePoints(48),
+      resourcePattern_1,
+    ),
   ),
 });
-export interface AWSArchiveRequest {
-  readonly ArchiveName?: string;
-  readonly SourceArn: string;
-  readonly Description?: string;
-  readonly EventPattern?: {
-    readonly [x: string]: Schema.Json;
-  };
-  readonly RetentionDays?: number;
-  readonly KmsKeyIdentifier?: string;
-}
+
+export type AWSArchiveRequest = typeof AWSArchiveRequestSchema.Type;
+
 export const AWSArchiveRequestSchema = Schema.Struct({
   ArchiveName: Schema.optionalKey(
     Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(48).annotate({
-          expected: "a string with at most 48 code points",
-        }),
-      )
-      .check(
-        resourcePattern_1.annotate({
-          expected: "a string matching the RegExp [\\.\\-_A-Za-z0-9]+",
-        }),
-      ),
+      Schema.isMinLength(1),
+      Schema.isMaxCodePoints(48),
+      resourcePattern_1,
+    ),
   ),
   SourceArn: Schema.String,
   Description: Schema.optionalKey(Schema.String),
@@ -181,31 +115,19 @@ export const AWSArchiveRequestSchema = Schema.Struct({
   ),
   RetentionDays: Schema.optionalKey(Schema.Int),
   KmsKeyIdentifier: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
-    ),
+    Schema.String.check(Schema.isMaxCodePoints(2048)),
   ),
 });
-/**
- * The AWSArchiveRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSArchiveRelationshipIssues = [];
+
 export const AWSArchiveResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("events"),
   resource: Schema.Literal("archive"),
 });
+
 /**
- * The AWSArchiveResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSArchiveResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSArchiveResource<
   Props = AWSArchiveProps,
@@ -229,8 +151,8 @@ export class AWSArchiveResource<
     });
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The Arn getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get Arn(): Required<AWSArchiveOutputs>["Arn"] {
     const value: Required<AWSArchiveOutputs>["Arn"] =
@@ -243,8 +165,8 @@ export class AWSArchiveResource<
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The ArchiveName getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get ArchiveName(): Required<AWSArchiveOutputs>["ArchiveName"] {
     const value: Required<AWSArchiveOutputs>["ArchiveName"] =
@@ -257,8 +179,11 @@ export class AWSArchiveResource<
     return value;
   }
   /**
-   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
-   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
    */
   output<Name extends keyof typeof AWSArchiveOutputsSchema.fields>(name: Name) {
     return new ResourceOutput(
@@ -268,10 +193,10 @@ export class AWSArchiveResource<
     );
   }
 }
+
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSArchiveDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSArchiveDeclaration<Props>(
   key: ResourceKey,
@@ -285,10 +210,7 @@ export function createAWSArchiveDeclaration<Props>(
   );
   return resource;
 }
-/**
- * The AWSArchive resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
+
 export const AWSArchive = Effect.fn("AWSArchive")(function* (input: {
   logicalId: string;
   props: AWSArchiveProps;

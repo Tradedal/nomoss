@@ -1,13 +1,10 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
-// Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
-  type ResourceInputJson,
   ResourceInputJsonSchema,
   type ResourceKey,
   ResourceOutput,
@@ -15,28 +12,19 @@ import {
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
-interface Tag {
-  readonly Key: string;
-  readonly Value: string;
-}
 const Tag = Schema.Struct({
   Key: Schema.String,
   Value: Schema.String,
 }).annotate({ identifier: "Tag" });
-type ResourceInputItems = globalThis.ReadonlyArray<Tag>;
+
 const ResourceInputItems = Schema.Array(Tag).annotate({
   description: "Any tags assigned to the event bus.",
 });
-interface ResourceInputProperties {
-  readonly Arn?: string;
-}
+
 const ResourceInputProperties = Schema.Struct({
   Arn: Schema.optionalKey(Schema.String),
 }).annotate({ description: "Dead Letter Queue for the event bus." });
-interface ResourceInputProperties_1 {
-  readonly IncludeDetail?: "FULL" | "NONE";
-  readonly Level?: "INFO" | "ERROR" | "TRACE" | "OFF";
-}
+
 const ResourceInputProperties_1 = Schema.Struct({
   IncludeDetail: Schema.optionalKey(
     Schema.Literals(["FULL", "NONE"]).annotate({
@@ -53,20 +41,9 @@ const ResourceInputProperties_1 = Schema.Struct({
 }).annotate({
   description: "The logging configuration settings for vended logs.",
 });
-export interface AWSEventBusProps {
-  readonly EventSourceName?: string;
-  readonly Name: string;
-  readonly Tags?: ResourceInputItems;
-  readonly Description?: string;
-  readonly KmsKeyIdentifier?: string;
-  readonly Policy?:
-    | {
-        readonly [x: string]: ResourceInputJson;
-      }
-    | string;
-  readonly DeadLetterConfig?: ResourceInputProperties;
-  readonly LogConfig?: ResourceInputProperties_1;
-}
+
+export type AWSEventBusProps = typeof AWSEventBusPropsSchema.Type;
+
 export const AWSEventBusResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
   service: "events",
@@ -79,6 +56,7 @@ export const AWSEventBusResourceSchema = ResourceSchemaAnnotationSchema.make({
   },
   primaryIdentifier: ["/properties/Name"],
 });
+
 export const AWSEventBusPropsSchema = annotateResourceSchema(
   Schema.Struct({
     EventSourceName: Schema.optionalKey(
@@ -114,10 +92,9 @@ export const AWSEventBusPropsSchema = annotateResourceSchema(
   }),
   AWSEventBusResourceSchema,
 );
-export interface AWSEventBusOutputs {
-  readonly Arn?: string;
-  readonly Name: string;
-}
+
+export type AWSEventBusOutputs = typeof AWSEventBusOutputsSchema.Type;
+
 export const AWSEventBusOutputsSchema = Schema.Struct({
   Arn: Schema.optionalKey(
     Schema.String.annotate({
@@ -126,20 +103,9 @@ export const AWSEventBusOutputsSchema = Schema.Struct({
   ),
   Name: Schema.String.annotate({ description: "The name of the event bus." }),
 });
-export interface AWSEventBusRequest {
-  readonly EventSourceName?: string;
-  readonly Name: string;
-  readonly Tags?: ResourceInputItems;
-  readonly Description?: string;
-  readonly KmsKeyIdentifier?: string;
-  readonly Policy?:
-    | {
-        readonly [x: string]: Schema.Json;
-      }
-    | string;
-  readonly DeadLetterConfig?: ResourceInputProperties;
-  readonly LogConfig?: ResourceInputProperties_1;
-}
+
+export type AWSEventBusRequest = typeof AWSEventBusRequestSchema.Type;
+
 export const AWSEventBusRequestSchema = Schema.Struct({
   EventSourceName: Schema.optionalKey(
     Schema.String.annotate({
@@ -175,20 +141,16 @@ export const AWSEventBusRequestSchema = Schema.Struct({
   DeadLetterConfig: Schema.optionalKey(ResourceInputProperties),
   LogConfig: Schema.optionalKey(ResourceInputProperties_1),
 });
-/**
- * The AWSEventBusRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSEventBusRelationshipIssues = [];
+
 export const AWSEventBusResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("events"),
   resource: Schema.Literal("eventbus"),
 });
+
 /**
- * The AWSEventBusResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSEventBusResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSEventBusResource<
   Props = AWSEventBusProps,
@@ -212,8 +174,8 @@ export class AWSEventBusResource<
     });
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The Arn getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get Arn(): Required<AWSEventBusOutputs>["Arn"] {
     const value: Required<AWSEventBusOutputs>["Arn"] =
@@ -226,8 +188,8 @@ export class AWSEventBusResource<
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The Name getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get Name(): Required<AWSEventBusOutputs>["Name"] {
     const value: Required<AWSEventBusOutputs>["Name"] =
@@ -240,8 +202,11 @@ export class AWSEventBusResource<
     return value;
   }
   /**
-   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
-   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
    */
   output<Name extends keyof typeof AWSEventBusOutputsSchema.fields>(
     name: Name,
@@ -253,10 +218,10 @@ export class AWSEventBusResource<
     );
   }
 }
+
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSEventBusDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSEventBusDeclaration<Props>(
   key: ResourceKey,
@@ -270,10 +235,7 @@ export function createAWSEventBusDeclaration<Props>(
   );
   return resource;
 }
-/**
- * The AWSEventBus resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
+
 export const AWSEventBus = Effect.fn("AWSEventBus")(function* (input: {
   logicalId: string;
   props: AWSEventBusProps;

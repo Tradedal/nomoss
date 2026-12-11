@@ -138,8 +138,8 @@ export const StripeCouponResourceTypeSchema = Schema.Struct({
 });
 
 /**
- * The StripeCouponResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The StripeCouponResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class StripeCouponResource<
   Props = StripeCouponPropsEntity,
@@ -164,8 +164,8 @@ export class StripeCouponResource<
   }
 
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The CouponId getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get CouponId(): Required<StripeCouponOutputs>["CouponId"] {
     const value: Required<StripeCouponOutputs>["CouponId"] =
@@ -180,9 +180,8 @@ export class StripeCouponResource<
 }
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createStripeCouponDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createStripeCouponDeclaration<Props>(
   key: ResourceKey,

@@ -16,7 +16,6 @@ import * as Data from "effect/Data";
 import {
   all,
   asSome,
-  cached,
   fail,
   flatMap,
   fn,
@@ -30,7 +29,6 @@ import {
   repeat,
   succeed,
   tap,
-  tryPromise,
   when,
 } from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -57,8 +55,8 @@ import type {
   awsCredentialExchangeRegion,
   awsProfileRoleRequest,
 } from "./awsAssumeRole.js";
-import { credentialModuleLoadError } from "./awsCredentialModule.js";
-import { awsSharedProfilesLayer } from "./awsSharedProfilesLayer.js";
+import { awsSharedProfilesLayer } from "./awsClientConfig.js";
+import { loadCredentialProvider } from "./awsCredentialModule.js";
 
 /**
  * The staticCredentials schema requires both keys before an environment or
@@ -126,10 +124,10 @@ type ProfileResolution = Data.TaggedEnum<{
 const ProfileResolution = Data.taggedEnum<ProfileResolution>();
 
 /**
- * A selected profile with `role_arn` gives the role precedence over static
- * keys. A profile reached through `source_profile` can supply its static
- * keys first or name a `credential_source` without a role of its own.
- * Either source can sign the enclosing profile's role request directly.
+ * The selectProfileCredentialSource helper gives the selected profile's
+ * `role_arn` precedence over static keys. A profile reached through
+ * `source_profile` can supply static keys or name a `credential_source`
+ * that signs the enclosing profile's STS request directly.
  *
  * @see ../../../../refs/aws-sdk-js-v3/packages-internal/credential-provider-ini/src/resolveProfileData.ts (source profile precedence)
  * @see ../../../../refs/aws-sdk-js-v3/packages-internal/credential-provider-ini/src/resolveAssumeRoleCredentials.ts (isCredentialSourceWithoutRoleArn)
@@ -239,11 +237,11 @@ const selectProfileCredentialSource = (
 };
 
 /**
- * A profile selected by the application or `AWS_PROFILE` takes precedence
- * over environment keys. The default profile and workload sources are
- * available when neither supplies credentials. Supply an HTTP client for
- * exchanges and metadata requests. Identity Center requires an AWS CLI
- * sign-in on disk.
+ * The awsDefaultCredentialChainLayer Layer checks a profile chosen by
+ * the application or `AWS_PROFILE` before it checks environment keys.
+ * The default profile and workload sources handle requests when neither
+ * provides credentials. Credential exchanges and metadata calls need an
+ * HTTP client, and Identity Center needs an AWS CLI sign-in on disk.
  *
  * @see ../../../../refs/aws-sdk-js-v3/packages-internal/credential-provider-node/src/defaultProvider.ts (profile precedence)
  * @see ../../../../refs/effect/packages/effect/src/Layer.ts (fromBuildMemo and buildWithMemoMap)
@@ -269,93 +267,75 @@ export const awsDefaultCredentialChainLayer = fromBuildMemo((memoMap, scope) =>
       ),
     );
 
-    // The provider modules load only when their profile or workload source is
-    // selected. Concurrent acquisitions then share the selected Layer.
-    // See refs/aws-sdk-js-v3/packages-internal/credential-provider-node/src/defaultProvider.ts
-    // (provider selection) and refs/effect/packages/effect/src/Effect.ts (cached).
-    const identityCenter = yield* tryPromise({
-      try: () => import("./awsIdentityCenter.js"),
-      catch: credentialModuleLoadError,
-    }).pipe(
-      flatMap(({ AwsIdentityCenter, IdentityCenterProfile }) =>
+    // The default chain builds the selected provider in its own scope so
+    // profile lookups and credential exchanges use the same platform services.
+    // See refs/effect/packages/effect/src/Layer.ts (buildWithMemoMap).
+    const identityCenter = yield* loadCredentialProvider(
+      // biome-ignore lint/plugin/prevent-dynamic-imports: Only the selected Identity Center profile loads the token provider.
+      () => import("./awsIdentityCenter.js"),
+      ({ AwsIdentityCenter, IdentityCenterProfile }) =>
         AwsIdentityCenter.layer.pipe(
           provide,
           build,
-          map(Context.get(AwsIdentityCenter)),
-          map((service) => ({ service, IdentityCenterProfile })),
+          map((context) => ({
+            service: Context.get(context, AwsIdentityCenter),
+            IdentityCenterProfile,
+          })),
         ),
-      ),
-      cached,
     );
 
-    const role = yield* tryPromise({
-      try: () => import("./awsAssumeRole.js"),
-      catch: credentialModuleLoadError,
-    }).pipe(
-      flatMap(
-        ({
-          AwsAssumeRole,
-          awsProfileRoleRequest,
-          awsCredentialExchangeRegion,
-        }) =>
-          AwsAssumeRole.layer.pipe(
-            provide,
-            build,
-            map((context) => ({
-              assumeRole: Context.get(context, AwsAssumeRole).assumeRole,
-              awsProfileRoleRequest,
-              awsCredentialExchangeRegion,
-            })),
-          ),
-      ),
-      cached,
+    const role = yield* loadCredentialProvider(
+      // biome-ignore lint/plugin/prevent-dynamic-imports: Only role credentials need the STS role provider.
+      () => import("./awsAssumeRole.js"),
+      ({ AwsAssumeRole, awsProfileRoleRequest, awsCredentialExchangeRegion }) =>
+        AwsAssumeRole.layer.pipe(
+          provide,
+          build,
+          map((context) => ({
+            assumeRole: Context.get(context, AwsAssumeRole).assumeRole,
+            awsProfileRoleRequest,
+            awsCredentialExchangeRegion,
+          })),
+        ),
     );
 
-    const workload = yield* tryPromise({
-      try: () => import("./awsWorkloadCredentials.js"),
-      catch: credentialModuleLoadError,
-    }).pipe(
-      flatMap(({ AwsWorkloadCredentials }) =>
+    const workload = yield* loadCredentialProvider(
+      // biome-ignore lint/plugin/prevent-dynamic-imports: Only workload credentials need the web identity and metadata providers.
+      () => import("./awsWorkloadCredentials.js"),
+      ({ AwsWorkloadCredentials }) =>
         AwsWorkloadCredentials.layer.pipe(
           provide,
           build,
           map(Context.get(AwsWorkloadCredentials)),
         ),
-      ),
-      cached,
     );
 
-    const login = yield* tryPromise({
-      try: () => import("./awsLoginCredentials.js"),
-      catch: credentialModuleLoadError,
-    }).pipe(
-      flatMap(({ AwsLoginCredentials }) =>
+    const login = yield* loadCredentialProvider(
+      // biome-ignore lint/plugin/prevent-dynamic-imports: Only a login profile needs the Sign-In provider.
+      () => import("./awsLoginCredentials.js"),
+      ({ AwsLoginCredentials }) =>
         AwsLoginCredentials.layer.pipe(
           provide,
           build,
           map(Context.get(AwsLoginCredentials)),
         ),
-      ),
-      cached,
     );
 
-    const processCredentials = yield* tryPromise({
-      try: () => import("./awsProcessCredentials.js"),
-      catch: credentialModuleLoadError,
-    }).pipe(
-      flatMap(({ AwsProcessCredentials }) =>
+    const processCredentials = yield* loadCredentialProvider(
+      // biome-ignore lint/plugin/prevent-dynamic-imports: Only a credential_process profile needs the process provider.
+      () => import("./awsProcessCredentials.js"),
+      ({ AwsProcessCredentials }) =>
         AwsProcessCredentials.layer.pipe(
           provide,
           build,
           map(Context.get(AwsProcessCredentials)),
         ),
-      ),
-      cached,
     );
 
     /**
-     * A role profile that names a provider needs credentials from that
-     * provider before it can request a session from STS.
+     * The resolveCredentialSource operation gets the credentials that sign
+     * the profile's STS request. A named source with no usable credentials
+     * fails before the role can be assumed.
      *
      * @see ../../../../refs/aws-sdk-js-v3/packages-internal/credential-provider-ini/src/resolveCredentialSource.ts (source providers)
      */
@@ -398,8 +378,9 @@ export const awsDefaultCredentialChainLayer = fromBuildMemo((memoMap, scope) =>
     });
 
     /**
-     * A role and account use the region from the named Identity Center
-     * session. Legacy profiles carry the sign-in region themselves.
+     * The resolveIdentityCenter operation uses the region from the named
+     * session to fetch role credentials. Legacy profiles supply the sign-in
+     * region directly.
      */
     const resolveIdentityCenter = fnUntraced(function* (
       profile: SharedProfile["profile"],
@@ -437,9 +418,8 @@ export const awsDefaultCredentialChainLayer = fromBuildMemo((memoMap, scope) =>
     });
 
     /**
-     * Validate the role's STS request and region before resolving its source
-     * credentials. An invalid request fails before any role in the source
-     * chain is assumed.
+     * The prepareProfileRole operation validates the STS request and region
+     * before the credential chain assumes any of the profile's roles.
      *
      * @see ../../../../refs/aws-sdk-js-v3/packages-internal/credential-provider-ini/src/resolveAssumeRoleCredentials.ts (source credentials and the STS region)
      * @see ../../../../refs/effect/packages/effect/src/Match.ts (when)
@@ -529,9 +509,9 @@ export const awsDefaultCredentialChainLayer = fromBuildMemo((memoMap, scope) =>
     });
 
     /**
-     * An enclosing role needs credentials from the deepest source first.
-     * A missing or cyclic profile fails before STS receives any of the
-     * validated requests.
+     * The readProfileStep operation follows the next source profile without
+     * sending an STS request. A missing or cyclic profile fails before any
+     * of the prepared exchanges runs.
      *
      * @see ../../../../refs/aws-sdk-js-v3/packages/credential-providers/README.md (fromIni and profiles with source profiles)
      * @see ../../../../refs/effect/packages/effect/src/Match.ts (tag)
@@ -683,9 +663,9 @@ export const awsDefaultCredentialChainLayer = fromBuildMemo((memoMap, scope) =>
     });
 
     /**
-     * A profile chain lists the requested role first. After resolving the
-     * source credentials, start with the innermost role so every exchange
-     * can sign with the credentials from the preceding exchange.
+     * The readProfile operation starts with the innermost role after it finds
+     * source credentials. Each exchange then signs with the credentials
+     * returned by the preceding exchange.
      *
      * @see ../../../../refs/effect/packages/effect/src/Effect.ts (repeat with until and reduce)
      */

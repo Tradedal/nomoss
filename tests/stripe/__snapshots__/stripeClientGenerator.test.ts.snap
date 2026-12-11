@@ -207,8 +207,8 @@ export const exampleThingResourceClientLayer = (Layer.effect)(ExampleThingResour
 export const ExampleThingResourceTypeSchema = (Schema.Struct)({ provider: (Schema.Literal)("stripe"), service: (Schema.Literal)("core"), resource: (Schema.Literal)("thing") });
 
 /**
- * The ExampleThingResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The ExampleThingResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class ExampleThingResource<Props = ExampleThingDeclarationPropsEntity> extends ResourceEntity<{
         readonly provider: "stripe";
@@ -224,8 +224,8 @@ export class ExampleThingResource<Props = ExampleThingDeclarationPropsEntity> ex
     }
 
     /**
-     * Successful lifecycle writes update this value for declarations owned by the stack.
-     * Reading an unavailable value throws ResourceOutputResolutionMissing.
+     * The ThingId getter reads the value from the stack's saved outputs.
+     * It throws ResourceOutputResolutionMissing if the value is not available.
      */
     get ThingId(): Required<ExampleThingOutputs>["ThingId"] {
         const value: Required<ExampleThingOutputs>["ThingId"] = (ResourceOutputBinding.value)(this.binding, this.key, "ThingId", ExampleThingOutputsSchema.fields.ThingId);
@@ -235,9 +235,8 @@ export class ExampleThingResource<Props = ExampleThingDeclarationPropsEntity> ex
 
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createExampleThingDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createExampleThingDeclaration<Props>(key: ResourceKey, props: Props, binding?: ResourceOutputBinding): ExampleThingResource<Props> {
     const resource: ExampleThingResource<Props> = new ExampleThingResource<Props>(key, props, binding);
@@ -438,20 +437,13 @@ import { ExampleThingDeclarationPropsEntitySchema, type ExampleThingDeclarationP
 import { ExampleThingOutputsSchema } from "./resourceOutputs.js";
 
 /**
- * The makeStripeResourceDeclarations Effect supplies the declaration methods
- * used by StripeResources. Run it in the stack's shared graph so declarations
- * register schemas in the resource model that will validate applied outputs.
+ * The makeStripeResourceDeclarations Effect must run in the stack's graph.
+ * Its methods register output schemas in the model that validates saved values.
  *
  */
 export const makeStripeResourceDeclarations = (Effect.gen)(function* () {
         const graph = yield* ResourceGraphBuilder;
 
-        /**
-         * The Thing declaration method registers a managed resource and its
-         * dependencies for the stack to apply. Relationship fields accept compatible
-         * resource entities before their applied values exist. The returned entity
-         * exposes output values after apply through the stack that owns the declaration.
-         */
         const Thing = (Effect.fn)("StripeResources.Thing")(function* (input: {
             readonly logicalId: string;
             readonly props: ExampleThingDeclarationPropsEntity["configuration"];
@@ -822,8 +814,8 @@ import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBindin
 export const ExampleCatalogExportResourceTypeSchema = (Schema.Struct)({ provider: (Schema.Literal)("stripe"), service: (Schema.Literal)("core"), resource: (Schema.Literal)("catalog-export") });
 
 /**
- * The ExampleCatalogExportResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The ExampleCatalogExportResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class ExampleCatalogExportResource<Props = ExampleCatalogExportPropsEntity> extends ResourceEntity<{
         readonly provider: "stripe";
@@ -839,8 +831,8 @@ export class ExampleCatalogExportResource<Props = ExampleCatalogExportPropsEntit
     }
 
     /**
-     * Successful lifecycle writes update this value for declarations owned by the stack.
-     * Reading an unavailable value throws ResourceOutputResolutionMissing.
+     * The OutputPath getter reads the value from the stack's saved outputs.
+     * It throws ResourceOutputResolutionMissing if the value is not available.
      */
     get OutputPath(): Required<ExampleCatalogExportOutputs>["OutputPath"] {
         const value: Required<ExampleCatalogExportOutputs>["OutputPath"] = (ResourceOutputBinding.value)(this.binding, this.key, "OutputPath", ExampleCatalogExportOutputsSchema.fields.OutputPath);
@@ -850,9 +842,8 @@ export class ExampleCatalogExportResource<Props = ExampleCatalogExportPropsEntit
 
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createExampleCatalogExportDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createExampleCatalogExportDeclaration<Props>(key: ResourceKey, props: Props, binding?: ResourceOutputBinding): ExampleCatalogExportResource<Props> {
     const resource: ExampleCatalogExportResource<Props> = new ExampleCatalogExportResource<Props>(key, props, binding);
@@ -946,8 +937,8 @@ export const exampleThingResourceClientLayer = (Layer.effect)(ExampleThingResour
 export const ExampleThingResourceTypeSchema = (Schema.Struct)({ provider: (Schema.Literal)("stripe"), service: (Schema.Literal)("core"), resource: (Schema.Literal)("thing") });
 
 /**
- * The ExampleThingResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The ExampleThingResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class ExampleThingResource<Props = ExampleThingPropsEntity> extends ResourceEntity<{
         readonly provider: "stripe";
@@ -963,8 +954,8 @@ export class ExampleThingResource<Props = ExampleThingPropsEntity> extends Resou
     }
 
     /**
-     * Successful lifecycle writes update this value for declarations owned by the stack.
-     * Reading an unavailable value throws ResourceOutputResolutionMissing.
+     * The ThingId getter reads the value from the stack's saved outputs.
+     * It throws ResourceOutputResolutionMissing if the value is not available.
      */
     get ThingId(): Required<ExampleThingOutputs>["ThingId"] {
         const value: Required<ExampleThingOutputs>["ThingId"] = (ResourceOutputBinding.value)(this.binding, this.key, "ThingId", ExampleThingOutputsSchema.fields.ThingId);
@@ -974,9 +965,8 @@ export class ExampleThingResource<Props = ExampleThingPropsEntity> extends Resou
 
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createExampleThingDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createExampleThingDeclaration<Props>(key: ResourceKey, props: Props, binding?: ResourceOutputBinding): ExampleThingResource<Props> {
     const resource: ExampleThingResource<Props> = new ExampleThingResource<Props>(key, props, binding);
@@ -1229,20 +1219,13 @@ import { ExampleCatalogExportPropsEntitySchema, type ExampleCatalogExportPropsEn
 import { ExampleCatalogExportOutputsSchema } from "./resourceOutputs.js";
 
 /**
- * The makeStripeResourceDeclarations Effect supplies the declaration methods
- * used by StripeResources. Run it in the stack's shared graph so declarations
- * register schemas in the resource model that will validate applied outputs.
+ * The makeStripeResourceDeclarations Effect must run in the stack's graph.
+ * Its methods register output schemas in the model that validates saved values.
  *
  */
 export const makeStripeResourceDeclarations = (Effect.gen)(function* () {
         const graph = yield* ResourceGraphBuilder;
 
-        /**
-         * The Thing declaration method registers a managed resource and its
-         * dependencies for the stack to apply. Relationship fields accept compatible
-         * resource entities before their applied values exist. The returned entity
-         * exposes output values after apply through the stack that owns the declaration.
-         */
         const Thing = (Effect.fn)("StripeResources.Thing")(function* (input: {
             readonly logicalId: string;
             readonly props: ExampleThingPropsEntity;
@@ -1265,12 +1248,6 @@ export const makeStripeResourceDeclarations = (Effect.gen)(function* () {
             return resource;
         });
 
-        /**
-         * The CatalogExport declaration method registers a managed resource and its
-         * dependencies for the stack to apply. Relationship fields accept compatible
-         * resource entities before their applied values exist. The returned entity
-         * exposes output values after apply through the stack that owns the declaration.
-         */
         const CatalogExport = (Effect.fn)("StripeResources.CatalogExport")(function* (input: {
             readonly logicalId: string;
             readonly props: ExampleCatalogExportPropsEntity;
@@ -1762,8 +1739,8 @@ export const exampleThingResourceClientLayer = (Layer.effect)(ExampleThingResour
 export const ExampleThingResourceTypeSchema = (Schema.Struct)({ provider: (Schema.Literal)("stripe"), service: (Schema.Literal)("core"), resource: (Schema.Literal)("thing") });
 
 /**
- * The ExampleThingResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The ExampleThingResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class ExampleThingResource<Props = ExampleThingPropsEntity> extends ResourceEntity<{
         readonly provider: "stripe";
@@ -1779,8 +1756,8 @@ export class ExampleThingResource<Props = ExampleThingPropsEntity> extends Resou
     }
 
     /**
-     * Successful lifecycle writes update this value for declarations owned by the stack.
-     * Reading an unavailable value throws ResourceOutputResolutionMissing.
+     * The ThingId getter reads the value from the stack's saved outputs.
+     * It throws ResourceOutputResolutionMissing if the value is not available.
      */
     get ThingId(): Required<ExampleThingOutputs>["ThingId"] {
         const value: Required<ExampleThingOutputs>["ThingId"] = (ResourceOutputBinding.value)(this.binding, this.key, "ThingId", ExampleThingOutputsSchema.fields.ThingId);
@@ -1790,9 +1767,8 @@ export class ExampleThingResource<Props = ExampleThingPropsEntity> extends Resou
 
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createExampleThingDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createExampleThingDeclaration<Props>(key: ResourceKey, props: Props, binding?: ResourceOutputBinding): ExampleThingResource<Props> {
     const resource: ExampleThingResource<Props> = new ExampleThingResource<Props>(key, props, binding);
@@ -1980,20 +1956,13 @@ import { ExampleThingPropsEntitySchema, type ExampleThingPropsEntity } from "./r
 import { ExampleThingOutputsSchema } from "./resourceOutputs.js";
 
 /**
- * The makeStripeResourceDeclarations Effect supplies the declaration methods
- * used by StripeResources. Run it in the stack's shared graph so declarations
- * register schemas in the resource model that will validate applied outputs.
+ * The makeStripeResourceDeclarations Effect must run in the stack's graph.
+ * Its methods register output schemas in the model that validates saved values.
  *
  */
 export const makeStripeResourceDeclarations = (Effect.gen)(function* () {
         const graph = yield* ResourceGraphBuilder;
 
-        /**
-         * The Thing declaration method registers a managed resource and its
-         * dependencies for the stack to apply. Relationship fields accept compatible
-         * resource entities before their applied values exist. The returned entity
-         * exposes output values after apply through the stack that owns the declaration.
-         */
         const Thing = (Effect.fn)("StripeResources.Thing")(function* (input: {
             readonly logicalId: string;
             readonly props: ExampleThingPropsEntity;
@@ -3127,8 +3096,8 @@ export const exampleDependentResourceClientLayer = (Layer.effect)(ExampleDepende
 export const ExampleDependentResourceTypeSchema = (Schema.Struct)({ provider: (Schema.Literal)("stripe"), service: (Schema.Literal)("core"), resource: (Schema.Literal)("dependent") });
 
 /**
- * The ExampleDependentResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The ExampleDependentResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class ExampleDependentResource<Props = ExampleDependentPropsEntity> extends ResourceEntity<{
         readonly provider: "stripe";
@@ -3144,8 +3113,8 @@ export class ExampleDependentResource<Props = ExampleDependentPropsEntity> exten
     }
 
     /**
-     * Successful lifecycle writes update this value for declarations owned by the stack.
-     * Reading an unavailable value throws ResourceOutputResolutionMissing.
+     * The DependentId getter reads the value from the stack's saved outputs.
+     * It throws ResourceOutputResolutionMissing if the value is not available.
      */
     get DependentId(): Required<ExampleDependentOutputs>["DependentId"] {
         const value: Required<ExampleDependentOutputs>["DependentId"] = (ResourceOutputBinding.value)(this.binding, this.key, "DependentId", ExampleDependentOutputsSchema.fields.DependentId);
@@ -3155,9 +3124,8 @@ export class ExampleDependentResource<Props = ExampleDependentPropsEntity> exten
 
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createExampleDependentDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createExampleDependentDeclaration<Props>(key: ResourceKey, props: Props, binding?: ResourceOutputBinding): ExampleDependentResource<Props> {
     const resource: ExampleDependentResource<Props> = new ExampleDependentResource<Props>(key, props, binding);
@@ -3254,8 +3222,8 @@ export const exampleOtherThingResourceClientLayer = (Layer.effect)(ExampleOtherT
 export const ExampleOtherThingResourceTypeSchema = (Schema.Struct)({ provider: (Schema.Literal)("stripe"), service: (Schema.Literal)("core"), resource: (Schema.Literal)("other-thing") });
 
 /**
- * The ExampleOtherThingResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The ExampleOtherThingResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class ExampleOtherThingResource<Props = ExampleOtherThingPropsEntity> extends ResourceEntity<{
         readonly provider: "stripe";
@@ -3271,8 +3239,8 @@ export class ExampleOtherThingResource<Props = ExampleOtherThingPropsEntity> ext
     }
 
     /**
-     * Successful lifecycle writes update this value for declarations owned by the stack.
-     * Reading an unavailable value throws ResourceOutputResolutionMissing.
+     * The OtherThingId getter reads the value from the stack's saved outputs.
+     * It throws ResourceOutputResolutionMissing if the value is not available.
      */
     get OtherThingId(): Required<ExampleOtherThingOutputs>["OtherThingId"] {
         const value: Required<ExampleOtherThingOutputs>["OtherThingId"] = (ResourceOutputBinding.value)(this.binding, this.key, "OtherThingId", ExampleOtherThingOutputsSchema.fields.OtherThingId);
@@ -3280,8 +3248,8 @@ export class ExampleOtherThingResource<Props = ExampleOtherThingPropsEntity> ext
     }
 
     /**
-     * Successful lifecycle writes update this value for declarations owned by the stack.
-     * Reading an unavailable value throws ResourceOutputResolutionMissing.
+     * The ParentId getter reads the value from the stack's saved outputs.
+     * It throws ResourceOutputResolutionMissing if the value is not available.
      */
     get ParentId(): Required<ExampleOtherThingOutputs>["ParentId"] {
         const value: Required<ExampleOtherThingOutputs>["ParentId"] = (ResourceOutputBinding.value)(this.binding, this.key, "ParentId", ExampleOtherThingOutputsSchema.fields.ParentId);
@@ -3291,9 +3259,8 @@ export class ExampleOtherThingResource<Props = ExampleOtherThingPropsEntity> ext
 
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createExampleOtherThingDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createExampleOtherThingDeclaration<Props>(key: ResourceKey, props: Props, binding?: ResourceOutputBinding): ExampleOtherThingResource<Props> {
     const resource: ExampleOtherThingResource<Props> = new ExampleOtherThingResource<Props>(key, props, binding);
@@ -3387,8 +3354,8 @@ export const exampleOwnerResourceClientLayer = (Layer.effect)(ExampleOwnerResour
 export const ExampleOwnerResourceTypeSchema = (Schema.Struct)({ provider: (Schema.Literal)("stripe"), service: (Schema.Literal)("core"), resource: (Schema.Literal)("owner") });
 
 /**
- * The ExampleOwnerResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The ExampleOwnerResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class ExampleOwnerResource<Props = ExampleOwnerPropsEntity> extends ResourceEntity<{
         readonly provider: "stripe";
@@ -3404,8 +3371,8 @@ export class ExampleOwnerResource<Props = ExampleOwnerPropsEntity> extends Resou
     }
 
     /**
-     * Successful lifecycle writes update this value for declarations owned by the stack.
-     * Reading an unavailable value throws ResourceOutputResolutionMissing.
+     * The OwnerId getter reads the value from the stack's saved outputs.
+     * It throws ResourceOutputResolutionMissing if the value is not available.
      */
     get OwnerId(): Required<ExampleOwnerOutputs>["OwnerId"] {
         const value: Required<ExampleOwnerOutputs>["OwnerId"] = (ResourceOutputBinding.value)(this.binding, this.key, "OwnerId", ExampleOwnerOutputsSchema.fields.OwnerId);
@@ -3415,9 +3382,8 @@ export class ExampleOwnerResource<Props = ExampleOwnerPropsEntity> extends Resou
 
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createExampleOwnerDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createExampleOwnerDeclaration<Props>(key: ResourceKey, props: Props, binding?: ResourceOutputBinding): ExampleOwnerResource<Props> {
     const resource: ExampleOwnerResource<Props> = new ExampleOwnerResource<Props>(key, props, binding);
@@ -3514,8 +3480,8 @@ export const exampleThingResourceClientLayer = (Layer.effect)(ExampleThingResour
 export const ExampleThingResourceTypeSchema = (Schema.Struct)({ provider: (Schema.Literal)("stripe"), service: (Schema.Literal)("core"), resource: (Schema.Literal)("thing") });
 
 /**
- * The ExampleThingResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The ExampleThingResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class ExampleThingResource<Props = ExampleThingPropsEntity> extends ResourceEntity<{
         readonly provider: "stripe";
@@ -3531,8 +3497,8 @@ export class ExampleThingResource<Props = ExampleThingPropsEntity> extends Resou
     }
 
     /**
-     * Successful lifecycle writes update this value for declarations owned by the stack.
-     * Reading an unavailable value throws ResourceOutputResolutionMissing.
+     * The ThingId getter reads the value from the stack's saved outputs.
+     * It throws ResourceOutputResolutionMissing if the value is not available.
      */
     get ThingId(): Required<ExampleThingOutputs>["ThingId"] {
         const value: Required<ExampleThingOutputs>["ThingId"] = (ResourceOutputBinding.value)(this.binding, this.key, "ThingId", ExampleThingOutputsSchema.fields.ThingId);
@@ -3540,8 +3506,8 @@ export class ExampleThingResource<Props = ExampleThingPropsEntity> extends Resou
     }
 
     /**
-     * Successful lifecycle writes update this value for declarations owned by the stack.
-     * Reading an unavailable value throws ResourceOutputResolutionMissing.
+     * The ParentId getter reads the value from the stack's saved outputs.
+     * It throws ResourceOutputResolutionMissing if the value is not available.
      */
     get ParentId(): Required<ExampleThingOutputs>["ParentId"] {
         const value: Required<ExampleThingOutputs>["ParentId"] = (ResourceOutputBinding.value)(this.binding, this.key, "ParentId", ExampleThingOutputsSchema.fields.ParentId);
@@ -3551,9 +3517,8 @@ export class ExampleThingResource<Props = ExampleThingPropsEntity> extends Resou
 
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createExampleThingDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createExampleThingDeclaration<Props>(key: ResourceKey, props: Props, binding?: ResourceOutputBinding): ExampleThingResource<Props> {
     const resource: ExampleThingResource<Props> = new ExampleThingResource<Props>(key, props, binding);
@@ -4071,20 +4036,13 @@ import { ExampleDependentPropsEntitySchema, type ExampleDependentPropsEntity } f
 import { ExampleDependentOutputsSchema } from "./resourceOutputs.js";
 
 /**
- * The makeStripeResourceDeclarations Effect supplies the declaration methods
- * used by StripeResources. Run it in the stack's shared graph so declarations
- * register schemas in the resource model that will validate applied outputs.
+ * The makeStripeResourceDeclarations Effect must run in the stack's graph.
+ * Its methods register output schemas in the model that validates saved values.
  *
  */
 export const makeStripeResourceDeclarations = (Effect.gen)(function* () {
         const graph = yield* ResourceGraphBuilder;
 
-        /**
-         * The Owner declaration method registers a managed resource and its
-         * dependencies for the stack to apply. Relationship fields accept compatible
-         * resource entities before their applied values exist. The returned entity
-         * exposes output values after apply through the stack that owns the declaration.
-         */
         const Owner = (Effect.fn)("StripeResources.Owner")(function* (input: {
             readonly logicalId: string;
             readonly props: ExampleOwnerPropsEntity;
@@ -4107,12 +4065,6 @@ export const makeStripeResourceDeclarations = (Effect.gen)(function* () {
             return resource;
         });
 
-        /**
-         * The Thing declaration method registers a managed resource and its
-         * dependencies for the stack to apply. Relationship fields accept compatible
-         * resource entities before their applied values exist. The returned entity
-         * exposes output values after apply through the stack that owns the declaration.
-         */
         const Thing = (Effect.fn)("StripeResources.Thing")(function* (input: {
             readonly logicalId: string;
             readonly props: ExampleThingPropsEntity;
@@ -4135,12 +4087,6 @@ export const makeStripeResourceDeclarations = (Effect.gen)(function* () {
             return resource;
         });
 
-        /**
-         * The OtherThing declaration method registers a managed resource and its
-         * dependencies for the stack to apply. Relationship fields accept compatible
-         * resource entities before their applied values exist. The returned entity
-         * exposes output values after apply through the stack that owns the declaration.
-         */
         const OtherThing = (Effect.fn)("StripeResources.OtherThing")(function* (input: {
             readonly logicalId: string;
             readonly props: ExampleOtherThingPropsEntity;
@@ -4163,12 +4109,6 @@ export const makeStripeResourceDeclarations = (Effect.gen)(function* () {
             return resource;
         });
 
-        /**
-         * The Dependent declaration method registers a managed resource and its
-         * dependencies for the stack to apply. Relationship fields accept compatible
-         * resource entities before their applied values exist. The returned entity
-         * exposes output values after apply through the stack that owns the declaration.
-         */
         const Dependent = (Effect.fn)("StripeResources.Dependent")(function* (input: {
             readonly logicalId: string;
             readonly props: ExampleDependentPropsEntity;
@@ -4629,8 +4569,8 @@ export const exampleThingResourceClientLayer = (Layer.effect)(ExampleThingResour
 export const ExampleThingResourceTypeSchema = (Schema.Struct)({ provider: (Schema.Literal)("stripe"), service: (Schema.Literal)("core"), resource: (Schema.Literal)("thing") });
 
 /**
- * The ExampleThingResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The ExampleThingResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class ExampleThingResource<Props = ExampleThingPropsEntity> extends ResourceEntity<{
         readonly provider: "stripe";
@@ -4646,8 +4586,8 @@ export class ExampleThingResource<Props = ExampleThingPropsEntity> extends Resou
     }
 
     /**
-     * Successful lifecycle writes update this value for declarations owned by the stack.
-     * Reading an unavailable value throws ResourceOutputResolutionMissing.
+     * The ThingId getter reads the value from the stack's saved outputs.
+     * It throws ResourceOutputResolutionMissing if the value is not available.
      */
     get ThingId(): Required<ExampleThingOutputs>["ThingId"] {
         const value: Required<ExampleThingOutputs>["ThingId"] = (ResourceOutputBinding.value)(this.binding, this.key, "ThingId", ExampleThingOutputsSchema.fields.ThingId);
@@ -4657,9 +4597,8 @@ export class ExampleThingResource<Props = ExampleThingPropsEntity> extends Resou
 
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createExampleThingDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createExampleThingDeclaration<Props>(key: ResourceKey, props: Props, binding?: ResourceOutputBinding): ExampleThingResource<Props> {
     const resource: ExampleThingResource<Props> = new ExampleThingResource<Props>(key, props, binding);
@@ -4847,20 +4786,13 @@ import { ExampleThingPropsEntitySchema, type ExampleThingPropsEntity } from "./r
 import { ExampleThingOutputsSchema } from "./resourceOutputs.js";
 
 /**
- * The makeStripeResourceDeclarations Effect supplies the declaration methods
- * used by StripeResources. Run it in the stack's shared graph so declarations
- * register schemas in the resource model that will validate applied outputs.
+ * The makeStripeResourceDeclarations Effect must run in the stack's graph.
+ * Its methods register output schemas in the model that validates saved values.
  *
  */
 export const makeStripeResourceDeclarations = (Effect.gen)(function* () {
         const graph = yield* ResourceGraphBuilder;
 
-        /**
-         * The Thing declaration method registers a managed resource and its
-         * dependencies for the stack to apply. Relationship fields accept compatible
-         * resource entities before their applied values exist. The returned entity
-         * exposes output values after apply through the stack that owns the declaration.
-         */
         const Thing = (Effect.fn)("StripeResources.Thing")(function* (input: {
             readonly logicalId: string;
             readonly props: ExampleThingPropsEntity;
@@ -5259,8 +5191,8 @@ export const exampleThingResourceClientLayer = (Layer.effect)(ExampleThingResour
 export const ExampleThingResourceTypeSchema = (Schema.Struct)({ provider: (Schema.Literal)("stripe"), service: (Schema.Literal)("core"), resource: (Schema.Literal)("thing") });
 
 /**
- * The ExampleThingResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The ExampleThingResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class ExampleThingResource<Props = ExampleThingPropsEntity> extends ResourceEntity<{
         readonly provider: "stripe";
@@ -5276,8 +5208,8 @@ export class ExampleThingResource<Props = ExampleThingPropsEntity> extends Resou
     }
 
     /**
-     * Successful lifecycle writes update this value for declarations owned by the stack.
-     * Reading an unavailable value throws ResourceOutputResolutionMissing.
+     * The ThingId getter reads the value from the stack's saved outputs.
+     * It throws ResourceOutputResolutionMissing if the value is not available.
      */
     get ThingId(): Required<ExampleThingOutputs>["ThingId"] {
         const value: Required<ExampleThingOutputs>["ThingId"] = (ResourceOutputBinding.value)(this.binding, this.key, "ThingId", ExampleThingOutputsSchema.fields.ThingId);
@@ -5287,9 +5219,8 @@ export class ExampleThingResource<Props = ExampleThingPropsEntity> extends Resou
 
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createExampleThingDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createExampleThingDeclaration<Props>(key: ResourceKey, props: Props, binding?: ResourceOutputBinding): ExampleThingResource<Props> {
     const resource: ExampleThingResource<Props> = new ExampleThingResource<Props>(key, props, binding);
@@ -5477,20 +5408,13 @@ import { ExampleThingPropsEntitySchema, type ExampleThingPropsEntity } from "./r
 import { ExampleThingOutputsSchema } from "./resourceOutputs.js";
 
 /**
- * The makeStripeResourceDeclarations Effect supplies the declaration methods
- * used by StripeResources. Run it in the stack's shared graph so declarations
- * register schemas in the resource model that will validate applied outputs.
+ * The makeStripeResourceDeclarations Effect must run in the stack's graph.
+ * Its methods register output schemas in the model that validates saved values.
  *
  */
 export const makeStripeResourceDeclarations = (Effect.gen)(function* () {
         const graph = yield* ResourceGraphBuilder;
 
-        /**
-         * The Thing declaration method registers a managed resource and its
-         * dependencies for the stack to apply. Relationship fields accept compatible
-         * resource entities before their applied values exist. The returned entity
-         * exposes output values after apply through the stack that owns the declaration.
-         */
         const Thing = (Effect.fn)("StripeResources.Thing")(function* (input: {
             readonly logicalId: string;
             readonly props: ExampleThingPropsEntity;
@@ -5940,8 +5864,8 @@ export const exampleThingResourceClientLayer = (Layer.effect)(ExampleThingResour
 export const ExampleThingResourceTypeSchema = (Schema.Struct)({ provider: (Schema.Literal)("stripe"), service: (Schema.Literal)("core"), resource: (Schema.Literal)("thing") });
 
 /**
- * The ExampleThingResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The ExampleThingResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class ExampleThingResource<Props = ExampleThingPropsEntity> extends ResourceEntity<{
         readonly provider: "stripe";
@@ -5957,8 +5881,8 @@ export class ExampleThingResource<Props = ExampleThingPropsEntity> extends Resou
     }
 
     /**
-     * Successful lifecycle writes update this value for declarations owned by the stack.
-     * Reading an unavailable value throws ResourceOutputResolutionMissing.
+     * The ThingId getter reads the value from the stack's saved outputs.
+     * It throws ResourceOutputResolutionMissing if the value is not available.
      */
     get ThingId(): Required<ExampleThingOutputs>["ThingId"] {
         const value: Required<ExampleThingOutputs>["ThingId"] = (ResourceOutputBinding.value)(this.binding, this.key, "ThingId", ExampleThingOutputsSchema.fields.ThingId);
@@ -5968,9 +5892,8 @@ export class ExampleThingResource<Props = ExampleThingPropsEntity> extends Resou
 
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createExampleThingDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createExampleThingDeclaration<Props>(key: ResourceKey, props: Props, binding?: ResourceOutputBinding): ExampleThingResource<Props> {
     const resource: ExampleThingResource<Props> = new ExampleThingResource<Props>(key, props, binding);
@@ -6158,20 +6081,13 @@ import { ExampleThingPropsEntitySchema, type ExampleThingPropsEntity } from "./r
 import { ExampleThingOutputsSchema } from "./resourceOutputs.js";
 
 /**
- * The makeStripeResourceDeclarations Effect supplies the declaration methods
- * used by StripeResources. Run it in the stack's shared graph so declarations
- * register schemas in the resource model that will validate applied outputs.
+ * The makeStripeResourceDeclarations Effect must run in the stack's graph.
+ * Its methods register output schemas in the model that validates saved values.
  *
  */
 export const makeStripeResourceDeclarations = (Effect.gen)(function* () {
         const graph = yield* ResourceGraphBuilder;
 
-        /**
-         * The Thing declaration method registers a managed resource and its
-         * dependencies for the stack to apply. Relationship fields accept compatible
-         * resource entities before their applied values exist. The returned entity
-         * exposes output values after apply through the stack that owns the declaration.
-         */
         const Thing = (Effect.fn)("StripeResources.Thing")(function* (input: {
             readonly logicalId: string;
             readonly props: ExampleThingPropsEntity;

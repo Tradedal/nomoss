@@ -1,7 +1,5 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
-// Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
@@ -13,19 +11,6 @@ import {
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
-interface HostedRotationLambda {
-  readonly Runtime?: string;
-  readonly KmsKeyArn?: string;
-  readonly MasterSecretArn?: string;
-  readonly RotationLambdaName?: string;
-  readonly RotationType: string;
-  readonly ExcludeCharacters?: string;
-  readonly VpcSecurityGroupIds?: string;
-  readonly MasterSecretKmsKeyArn?: string;
-  readonly SuperuserSecretArn?: string;
-  readonly SuperuserSecretKmsKeyArn?: string;
-  readonly VpcSubnetIds?: string;
-}
 const HostedRotationLambda = Schema.Struct({
   Runtime: Schema.optionalKey(
     Schema.String.annotate({
@@ -89,10 +74,7 @@ const HostedRotationLambda = Schema.Struct({
     }),
   ),
 }).annotate({ identifier: "HostedRotationLambda" });
-interface ExternalSecretRotationMetadataItem {
-  readonly Value: string;
-  readonly Key: string;
-}
+
 const ExternalSecretRotationMetadataItem = Schema.Struct({
   Value: Schema.String.annotate({
     description:
@@ -107,11 +89,7 @@ const ExternalSecretRotationMetadataItem = Schema.Struct({
     "The metadata needed to successfully rotate a managed external secret. Each metadata item is a key and value pair of strings in a JSON text string.",
   identifier: "ExternalSecretRotationMetadataItem",
 });
-interface RotationRules {
-  readonly ScheduleExpression?: string;
-  readonly Duration?: string;
-  readonly AutomaticallyAfterDays?: number;
-}
+
 const RotationRules = Schema.Struct({
   ScheduleExpression: Schema.optionalKey(
     Schema.String.annotate({
@@ -129,18 +107,10 @@ const RotationRules = Schema.Struct({
     Schema.Number.annotate({
       description:
         "The number of days between automatic scheduled rotations of the secret. You can use this value to check that your secret meets your compliance guidelines for how often secrets must be rotated.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
 }).annotate({ identifier: "RotationRules" });
-interface ResourceInputProperties {
-  readonly HostedRotationLambda?: HostedRotationLambda;
-  readonly SecretId: string;
-  readonly ExternalSecretRotationMetadata?: globalThis.ReadonlyArray<ExternalSecretRotationMetadataItem>;
-  readonly ExternalSecretRotationRoleArn?: string;
-  readonly RotateImmediatelyOnUpdate?: boolean;
-  readonly RotationLambdaARN?: string;
-  readonly RotationRules?: RotationRules;
-}
+
 const ResourceInputProperties = Schema.Struct({
   HostedRotationLambda: Schema.optionalKey(HostedRotationLambda),
   SecretId: Schema.String.annotate({
@@ -172,7 +142,10 @@ const ResourceInputProperties = Schema.Struct({
   ),
   RotationRules: Schema.optionalKey(RotationRules),
 });
-export type AWSRotationScheduleProps = ResourceInputProperties;
+
+export type AWSRotationScheduleProps =
+  typeof AWSRotationSchedulePropsSchema.Type;
+
 export const AWSRotationScheduleResourceSchema =
   ResourceSchemaAnnotationSchema.make({
     provider: "aws",
@@ -186,34 +159,35 @@ export const AWSRotationScheduleResourceSchema =
     },
     primaryIdentifier: ["/properties/Id"],
   });
+
 export const AWSRotationSchedulePropsSchema = annotateResourceSchema(
   ResourceInputProperties,
   AWSRotationScheduleResourceSchema,
 );
-export interface AWSRotationScheduleOutputs {
-  readonly Id?: string;
-}
+
+export type AWSRotationScheduleOutputs =
+  typeof AWSRotationScheduleOutputsSchema.Type;
+
 export const AWSRotationScheduleOutputsSchema = Schema.Struct({
   Id: Schema.optionalKey(
     Schema.String.annotate({ description: "The ARN of the secret." }),
   ),
 });
-export type AWSRotationScheduleRequest = ResourceInputProperties;
+
+export type AWSRotationScheduleRequest =
+  typeof AWSRotationScheduleRequestSchema.Type;
+
 export const AWSRotationScheduleRequestSchema = ResourceInputProperties;
-/**
- * The AWSRotationScheduleRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSRotationScheduleRelationshipIssues = [];
+
 export const AWSRotationScheduleResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("secretsmanager"),
   resource: Schema.Literal("rotationschedule"),
 });
+
 /**
- * The AWSRotationScheduleResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSRotationScheduleResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSRotationScheduleResource<
   Props = AWSRotationScheduleProps,
@@ -237,8 +211,8 @@ export class AWSRotationScheduleResource<
     });
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The Id getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get Id(): Required<AWSRotationScheduleOutputs>["Id"] {
     const value: Required<AWSRotationScheduleOutputs>["Id"] =
@@ -251,8 +225,11 @@ export class AWSRotationScheduleResource<
     return value;
   }
   /**
-   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
-   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
    */
   output<Name extends keyof typeof AWSRotationScheduleOutputsSchema.fields>(
     name: Name,
@@ -264,10 +241,10 @@ export class AWSRotationScheduleResource<
     );
   }
 }
+
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSRotationScheduleDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSRotationScheduleDeclaration<Props>(
   key: ResourceKey,
@@ -278,10 +255,7 @@ export function createAWSRotationScheduleDeclaration<Props>(
     new AWSRotationScheduleResource<Props>(key, props, binding);
   return resource;
 }
-/**
- * The AWSRotationSchedule resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
+
 export const AWSRotationSchedule = Effect.fn("AWSRotationSchedule")(
   function* (input: { logicalId: string; props: AWSRotationScheduleProps }) {
     const graph = yield* ResourceGraphBuilder;

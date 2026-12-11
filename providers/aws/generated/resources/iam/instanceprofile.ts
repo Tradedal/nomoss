@@ -1,7 +1,5 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
-// Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
@@ -13,18 +11,9 @@ import {
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
-export interface AWSInstanceProfileProps {
-  readonly Path?: string;
-  readonly Roles: globalThis.ReadonlyArray<
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "iam";
-        readonly resource: "role";
-      }>
-    | string
-  >;
-  readonly InstanceProfileName?: string;
-}
+
+export type AWSInstanceProfileProps = typeof AWSInstanceProfilePropsSchema.Type;
+
 export const AWSInstanceProfileResourceSchema =
   ResourceSchemaAnnotationSchema.make({
     provider: "aws",
@@ -38,6 +27,7 @@ export const AWSInstanceProfileResourceSchema =
     },
     primaryIdentifier: ["/properties/InstanceProfileName"],
   });
+
 export const AWSInstanceProfilePropsSchema = annotateResourceSchema(
   Schema.Struct({
     Path: Schema.optionalKey(
@@ -73,9 +63,7 @@ export const AWSInstanceProfilePropsSchema = annotateResourceSchema(
         description:
           "The name of the role to associate with the instance profile. Only one role can be assigned to an EC2 instance at a time, and all applications on the instance share the same role and permissions.",
       })
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
+      .check(Schema.isUnique()),
     InstanceProfileName: Schema.optionalKey(
       Schema.String.annotate({
         description:
@@ -85,10 +73,10 @@ export const AWSInstanceProfilePropsSchema = annotateResourceSchema(
   }),
   AWSInstanceProfileResourceSchema,
 );
-export interface AWSInstanceProfileOutputs {
-  readonly Arn?: string;
-  readonly InstanceProfileName?: string;
-}
+
+export type AWSInstanceProfileOutputs =
+  typeof AWSInstanceProfileOutputsSchema.Type;
+
 export const AWSInstanceProfileOutputsSchema = Schema.Struct({
   Arn: Schema.optionalKey(Schema.String.annotate({ description: "" })),
   InstanceProfileName: Schema.optionalKey(
@@ -98,11 +86,10 @@ export const AWSInstanceProfileOutputsSchema = Schema.Struct({
     }),
   ),
 });
-export interface AWSInstanceProfileRequest {
-  readonly Path?: string;
-  readonly Roles: globalThis.ReadonlyArray<string>;
-  readonly InstanceProfileName?: string;
-}
+
+export type AWSInstanceProfileRequest =
+  typeof AWSInstanceProfileRequestSchema.Type;
+
 export const AWSInstanceProfileRequestSchema = Schema.Struct({
   Path: Schema.optionalKey(
     Schema.String.annotate({
@@ -115,9 +102,7 @@ export const AWSInstanceProfileRequestSchema = Schema.Struct({
       description:
         "The name of the role to associate with the instance profile. Only one role can be assigned to an EC2 instance at a time, and all applications on the instance share the same role and permissions.",
     })
-    .check(
-      Schema.isUnique().annotate({ expected: "an array with unique items" }),
-    ),
+    .check(Schema.isUnique()),
   InstanceProfileName: Schema.optionalKey(
     Schema.String.annotate({
       description:
@@ -125,20 +110,16 @@ export const AWSInstanceProfileRequestSchema = Schema.Struct({
     }),
   ),
 });
-/**
- * The AWSInstanceProfileRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSInstanceProfileRelationshipIssues = [];
+
 export const AWSInstanceProfileResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("iam"),
   resource: Schema.Literal("instanceprofile"),
 });
+
 /**
- * The AWSInstanceProfileResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSInstanceProfileResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSInstanceProfileResource<
   Props = AWSInstanceProfileProps,
@@ -162,8 +143,8 @@ export class AWSInstanceProfileResource<
     });
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The Arn getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get Arn(): Required<AWSInstanceProfileOutputs>["Arn"] {
     const value: Required<AWSInstanceProfileOutputs>["Arn"] =
@@ -176,8 +157,8 @@ export class AWSInstanceProfileResource<
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The InstanceProfileName getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get InstanceProfileName(): Required<AWSInstanceProfileOutputs>["InstanceProfileName"] {
     const value: Required<AWSInstanceProfileOutputs>["InstanceProfileName"] =
@@ -192,8 +173,11 @@ export class AWSInstanceProfileResource<
     return value;
   }
   /**
-   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
-   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
    */
   output<Name extends keyof typeof AWSInstanceProfileOutputsSchema.fields>(
     name: Name,
@@ -205,10 +189,10 @@ export class AWSInstanceProfileResource<
     );
   }
 }
+
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSInstanceProfileDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSInstanceProfileDeclaration<Props>(
   key: ResourceKey,
@@ -219,10 +203,7 @@ export function createAWSInstanceProfileDeclaration<Props>(
     new AWSInstanceProfileResource<Props>(key, props, binding);
   return resource;
 }
-/**
- * The AWSInstanceProfile resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
+
 export const AWSInstanceProfile = Effect.fn("AWSInstanceProfile")(
   function* (input: { logicalId: string; props: AWSInstanceProfileProps }) {
     const graph = yield* ResourceGraphBuilder;

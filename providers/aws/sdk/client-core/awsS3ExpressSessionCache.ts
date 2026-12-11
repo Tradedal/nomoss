@@ -14,7 +14,7 @@ import {
   credentialSessionTtl,
 } from "./awsCredentialSession.js";
 
-import { type S3ExpressSessionProvider } from "./awsS3ExpressSession.js";
+import type { S3ExpressSessionProvider } from "./awsS3ExpressSession.js";
 
 class S3ExpressSessionKey extends Data.Class<{
   readonly bucket: string;
@@ -23,9 +23,9 @@ class S3ExpressSessionKey extends Data.Class<{
 }> {}
 
 /**
- * Concurrent requests for the same bucket, origin, and AWS access key share
- * a CreateSession call. A failed exchange is eligible to run again on the
- * next request, and a session is renewed before its expiration.
+ * The makeS3ExpressSessionCache factory lets concurrent requests for the
+ * same bucket, origin, and access key share a CreateSession call. A later
+ * request can retry a failed exchange, and the cache renews expiring sessions.
  *
  * @see ../../../../refs/aws-sdk-js-v3/packages-internal/middleware-sdk-s3/src/submodules/s3/middleware-s3-express/classes/S3ExpressIdentityProviderImpl.ts (getS3ExpressIdentity)
  * @see ../../../../refs/effect/packages/effect/src/Cache.ts (makeWith and get)

@@ -1,13 +1,10 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
-// Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
-  type ResourceInputJson,
   ResourceInputJsonSchema,
   type ResourceKey,
   ResourceOutput,
@@ -16,21 +13,11 @@ import {
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
-interface AccessLogSettings {
-  readonly Format?: string;
-  readonly DestinationArn?: string;
-}
 const AccessLogSettings = Schema.Struct({
   Format: Schema.optionalKey(Schema.String),
   DestinationArn: Schema.optionalKey(Schema.String),
 }).annotate({ identifier: "AccessLogSettings" });
-interface RouteSettings {
-  readonly LoggingLevel?: string;
-  readonly DataTraceEnabled?: boolean;
-  readonly ThrottlingBurstLimit?: number;
-  readonly DetailedMetricsEnabled?: boolean;
-  readonly ThrottlingRateLimit?: number;
-}
+
 const RouteSettings = Schema.Struct({
   LoggingLevel: Schema.optionalKey(Schema.String),
   DataTraceEnabled: Schema.optionalKey(Schema.Boolean),
@@ -38,31 +25,9 @@ const RouteSettings = Schema.Struct({
   DetailedMetricsEnabled: Schema.optionalKey(Schema.Boolean),
   ThrottlingRateLimit: Schema.optionalKey(Schema.Finite),
 }).annotate({ identifier: "RouteSettings" });
-export interface AWSStageProps {
-  readonly ClientCertificateId?: string;
-  readonly DeploymentId?: string;
-  readonly Description?: string;
-  readonly AutoDeploy?: boolean;
-  readonly AccessLogSettings?: AccessLogSettings;
-  readonly RouteSettings?: {
-    readonly [x: string]: ResourceInputJson;
-  };
-  readonly StageName: string;
-  readonly StageVariables?: {
-    readonly [x: string]: ResourceInputJson;
-  };
-  readonly ApiId:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "apigatewayv2";
-        readonly resource: "api";
-      }>
-    | string;
-  readonly DefaultRouteSettings?: RouteSettings;
-  readonly Tags?: {
-    readonly [x: string]: ResourceInputJson;
-  };
-}
+
+export type AWSStageProps = typeof AWSStagePropsSchema.Type;
+
 export const AWSStageResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
   service: "apigatewayv2",
@@ -75,6 +40,7 @@ export const AWSStageResourceSchema = ResourceSchemaAnnotationSchema.make({
   },
   primaryIdentifier: ["/properties/ApiId", "/properties/StageName"],
 });
+
 export const AWSStagePropsSchema = annotateResourceSchema(
   Schema.Struct({
     ClientCertificateId: Schema.optionalKey(
@@ -147,10 +113,9 @@ export const AWSStagePropsSchema = annotateResourceSchema(
   }),
   AWSStageResourceSchema,
 );
-export interface AWSStageOutputs {
-  readonly ApiId: string;
-  readonly StageName: string;
-}
+
+export type AWSStageOutputs = typeof AWSStageOutputsSchema.Type;
+
 export const AWSStageOutputsSchema = Schema.Struct({
   ApiId: Schema.String.annotate({ description: "The API identifier." }),
   StageName: Schema.String.annotate({
@@ -158,25 +123,9 @@ export const AWSStageOutputsSchema = Schema.Struct({
       "The stage name. Stage names can contain only alphanumeric characters, hyphens, and underscores, or be $default. Maximum length is 128 characters.",
   }),
 });
-export interface AWSStageRequest {
-  readonly ClientCertificateId?: string;
-  readonly DeploymentId?: string;
-  readonly Description?: string;
-  readonly AutoDeploy?: boolean;
-  readonly AccessLogSettings?: AccessLogSettings;
-  readonly RouteSettings?: {
-    readonly [x: string]: Schema.Json;
-  };
-  readonly StageName: string;
-  readonly StageVariables?: {
-    readonly [x: string]: Schema.Json;
-  };
-  readonly ApiId: string;
-  readonly DefaultRouteSettings?: RouteSettings;
-  readonly Tags?: {
-    readonly [x: string]: Schema.Json;
-  };
-}
+
+export type AWSStageRequest = typeof AWSStageRequestSchema.Type;
+
 export const AWSStageRequestSchema = Schema.Struct({
   ClientCertificateId: Schema.optionalKey(
     Schema.String.annotate({
@@ -233,20 +182,16 @@ export const AWSStageRequestSchema = Schema.Struct({
     }),
   ),
 });
-/**
- * The AWSStageRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSStageRelationshipIssues = [];
+
 export const AWSStageResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("apigatewayv2"),
   resource: Schema.Literal("stage"),
 });
+
 /**
- * The AWSStageResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSStageResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSStageResource<Props = AWSStageProps> extends ResourceEntity<{
   readonly provider: "aws";
@@ -268,8 +213,8 @@ export class AWSStageResource<Props = AWSStageProps> extends ResourceEntity<{
     });
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The ApiId getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get ApiId(): Required<AWSStageOutputs>["ApiId"] {
     const value: Required<AWSStageOutputs>["ApiId"] =
@@ -282,8 +227,8 @@ export class AWSStageResource<Props = AWSStageProps> extends ResourceEntity<{
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The StageName getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get StageName(): Required<AWSStageOutputs>["StageName"] {
     const value: Required<AWSStageOutputs>["StageName"] =
@@ -296,8 +241,11 @@ export class AWSStageResource<Props = AWSStageProps> extends ResourceEntity<{
     return value;
   }
   /**
-   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
-   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
    */
   output<Name extends keyof typeof AWSStageOutputsSchema.fields>(name: Name) {
     return new ResourceOutput(
@@ -307,10 +255,10 @@ export class AWSStageResource<Props = AWSStageProps> extends ResourceEntity<{
     );
   }
 }
+
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSStageDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSStageDeclaration<Props>(
   key: ResourceKey,
@@ -324,10 +272,7 @@ export function createAWSStageDeclaration<Props>(
   );
   return resource;
 }
-/**
- * The AWSStage resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
+
 export const AWSStage = Effect.fn("AWSStage")(function* (input: {
   logicalId: string;
   props: AWSStageProps;

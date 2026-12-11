@@ -14,8 +14,9 @@ export type QueryOperation<I, O> = Operation<I, O> &
   Pick<ReturnType<ReturnType<typeof awsQueryOperation>>, "makeRequest">;
 
 /**
- * AWS Query submits the fields as a form. EC2 Query signs the RFC 3986
- * representation, which the text body sends unchanged.
+ * The makeQueryHttpRequest function creates the form that the transport
+ * signs. EC2 Query uses RFC 3986 escaping, so the function supplies the
+ * encoded text as the body to preserve those bytes on the wire.
  *
  * @see ../../../../refs/smithy/docs/source-2.0/aws/protocols/aws-ec2-query-protocol.rst (Request serialization)
  * @see ../../../../refs/effect/packages/effect/src/http/HttpClientRequest.ts (bodyText and bodyUrlParams)
@@ -41,14 +42,22 @@ export const makeQueryHttpRequest = (
   );
 };
 
+/**
+ * The makeQueryCall factory accepts either an application's input or a
+ * request with a continuation token supplied by the paginator. The operation's
+ * request schema validates both before the transport sends a signed request.
+ *
+ * @see ../../../../refs/effect/packages/effect/src/Schema.ts (encodeUnknownEffect)
+ * @see ../../../../refs/smithy/docs/source-2.0/aws/protocols/aws-query-protocol.rst (Request serialization)
+ */
 export const makeQueryCall = ({
   forOperation,
   prepareInput,
 }: AwsClient["Service"]) => {
   /**
-   * AWS Query replies carry the operation result inside a single XML
-   * document. Read that document inside the request scope before returning
-   * the decoded value to the caller.
+   * The bindQueryCall function returns a decoded result after reading the
+   * operation's XML document in the request scope. A response with a success
+   * status other than 200 fails before the operation interprets its body.
    *
    * @see ../../../../refs/smithy/docs/source-2.0/aws/protocols/aws-query-protocol.rst (Response serialization)
    * @see ../../../../refs/effect/packages/effect/src/http/HttpClient.ts (withScope)
@@ -95,7 +104,12 @@ export const makeQueryCall = ({
   return bindQueryCall;
 };
 
-const makeQueryOperation =
+/**
+ * The bindQueryOperation function keeps the generated request type on the
+ * callable given to applications. The shared call can also accept a record
+ * from the paginator, whose continuation token comes from a decoded response.
+ */
+export const bindQueryOperation =
   (bindQueryCall: ReturnType<typeof makeQueryCall>) =>
   (service: AwsServiceDefinition) =>
   <I, O>(operation: QueryOperation<I, O>) => {
@@ -104,6 +118,10 @@ const makeQueryOperation =
     return (input: I) => call(input);
   };
 
+/**
+ * The makeAwsQueryOperationClient factory binds generated Query calls to the
+ * supplied transport and exposes each call with its modeled input type.
+ */
 export const makeAwsQueryOperationClient = (client: AwsClient["Service"]) => ({
-  bindOperation: makeQueryOperation(makeQueryCall(client)),
+  bindOperation: bindQueryOperation(makeQueryCall(client)),
 });

@@ -1,19 +1,21 @@
 import type { AssumeRoleRequest } from "@nomoss/aws/sts/schemas";
 import { map, tryPromise } from "effect/Effect";
 import { provideMerge, unwrap } from "effect/Layer";
-import { awsClientConfigLayer } from "./awsClientConfigLayer.js";
-import { awsNodeHttpClientLayer } from "./awsNodeHttpClientLayer.js";
+import { awsClientConfigLayer } from "./awsClientNode.js";
+import { awsNodeHttpClientLayer } from "./awsClientNodeHttp.js";
 import { credentialModuleLoadError } from "./awsCredentialModule.js";
 
 export { AwsSessionCredentials as AwsStsCredentials } from "../client-core/awsCredentialSession.js";
-export { awsClientConfigLayer } from "./awsClientConfigLayer.js";
-export { awsClientNodeLayer as awsClientLayerLive } from "./awsClientNode.js";
-export { awsNodeHttpClientLayer as awsHttpClientLayer } from "./awsNodeHttpClientLayer.js";
-export { awsDefaultCredentialsLayer } from "./awsDefaultCredentials.js";
+export {
+  awsClientConfigLayer,
+  awsClientNodeLayer as awsClientLayerLive,
+  awsDefaultCredentialsLayer,
+} from "./awsClientNode.js";
+export { awsNodeHttpClientLayer as awsHttpClientLayer } from "./awsClientNodeHttp.js";
 
 /**
- * Supply the source credentials for the role. Building this Layer loads the
- * STS exchange used to obtain and renew that role's session.
+ * The awsAssumeRoleCredentialsLayer factory needs source credentials to sign
+ * the STS request that obtains and renews the role session.
  *
  * @see ../../../../refs/effect/packages/effect/src/Layer.ts (unwrap)
  */
@@ -23,6 +25,7 @@ export const awsAssumeRoleCredentialsLayer = (
 ) =>
   unwrap(
     tryPromise({
+      // biome-ignore lint/plugin/prevent-dynamic-imports: Only callers that assume a role need the STS role provider.
       try: () => import("./awsAssumeRole.js"),
       catch: credentialModuleLoadError,
     }).pipe(
@@ -33,8 +36,8 @@ export const awsAssumeRoleCredentialsLayer = (
   );
 
 /**
- * Supply the shared credential session and the native HTTP/1 transport to
- * callers that also need to resolve region or credentials directly.
+ * The awsClientConfigurationLayerLive Layer gives callers direct access
+ * to region and credential resolution alongside the native HTTP/1 client.
  *
  * @see ../../../../refs/effect/packages/effect/src/Layer.ts (provideMerge)
  */
