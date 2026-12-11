@@ -828,4 +828,443 @@ export const awsServiceClients: ReadonlyArray<AwsServiceClient> = [
     service: "dataexchange",
     serviceId: "com.amazonaws.dataexchange#DataExchange",
   },
+  {
+    service: "agent-registry-control",
+    serviceId: "com.amazonaws.agentregistrycontrol#AgentRegistryControl",
+  },
+  {
+    service: "agent-registry",
+    serviceId: "com.amazonaws.agentregistry#AgentRegistry",
+  },
+  {
+    service: "aiops",
+    serviceId: "com.amazonaws.aiops#AIOps",
+  },
+  {
+    service: "apigatewaymanagementapi",
+    serviceId: "com.amazonaws.apigatewaymanagementapi#ApiGatewayManagementApi",
+  },
+  {
+    service: "application-signals",
+    serviceId: "com.amazonaws.applicationsignals#ApplicationSignals",
+  },
+  {
+    service: "arc-region-switch",
+    serviceId: "com.amazonaws.arcregionswitch#ArcRegionSwitch",
+  },
+  {
+    service: "backupsearch",
+    serviceId: "com.amazonaws.backupsearch#CryoBackupSearchService",
+  },
+  {
+    service: "bcm-dashboards",
+    serviceId: "com.amazonaws.bcmdashboards#AWSBCMDashboardsService",
+  },
+  {
+    service: "bcm-data-exports",
+    serviceId:
+      "com.amazonaws.bcmdataexports#AWSBillingAndCostManagementDataExports",
+  },
+  {
+    service: "bcm-pricing-calculator",
+    serviceId: "com.amazonaws.bcmpricingcalculator#AWSBCMPricingCalculator",
+  },
+  {
+    service: "bcm-recommended-actions",
+    serviceId:
+      "com.amazonaws.bcmrecommendedactions#AWSBillingAndCostManagementRecommendedActions",
+  },
+  {
+    service: "bedrock-agentcore-control",
+    serviceId:
+      "com.amazonaws.bedrockagentcorecontrol#AmazonBedrockAgentCoreControl",
+  },
+  {
+    service: "bedrock-data-automation-runtime",
+    serviceId:
+      "com.amazonaws.bedrockdataautomationruntime#AmazonBedrockKeystoneRuntimeService",
+  },
+  {
+    service: "chatbot",
+    serviceId: "com.amazonaws.chatbot#WheatleyOrchestration_20171011",
+  },
+  {
+    service: "cleanrooms",
+    serviceId: "com.amazonaws.cleanrooms#AWSBastionControlPlaneServiceLambda",
+  },
+  {
+    service: "connect-contact-lens",
+    serviceId: "com.amazonaws.connectcontactlens#AmazonConnectContactLens",
+  },
+  {
+    service: "connectcases",
+    serviceId: "com.amazonaws.connectcases#AmazonConnectCases",
+  },
+  {
+    service: "customer-profiles",
+    serviceId: "com.amazonaws.customerprofiles#CustomerProfiles_20200815",
+  },
+  {
+    service: "endusermessaging",
+    serviceId: "com.amazonaws.endusermessaging#EndUserMessaging",
+  },
+  {
+    service: "entityresolution",
+    serviceId: "com.amazonaws.entityresolution#AWSVeniceService",
+  },
+  {
+    service: "gameliftstreams",
+    serviceId: "com.amazonaws.gameliftstreams#GameLiftStreams",
+  },
+  {
+    service: "geo-maps",
+    serviceId: "com.amazonaws.geomaps#MapsService",
+  },
+  {
+    service: "geo-places",
+    serviceId: "com.amazonaws.geoplaces#PlacesService",
+  },
+  {
+    service: "geo-routes",
+    serviceId: "com.amazonaws.georoutes#RoutesService",
+  },
+  {
+    service: "greengrassv2",
+    serviceId: "com.amazonaws.greengrassv2#GreengrassV2",
+  },
+  {
+    service: "iot-data-plane",
+    serviceId: "com.amazonaws.iotdataplane#IotMoonrakerService",
+  },
+  {
+    service: "iot-jobs-data-plane",
+    serviceId:
+      "com.amazonaws.iotjobsdataplane#IotLaserThingJobManagerExternalService",
+  },
+  {
+    service: "iotdeviceadvisor",
+    serviceId: "com.amazonaws.iotdeviceadvisor#IotSenateService",
+  },
+  {
+    service: "iotsecuretunneling",
+    serviceId: "com.amazonaws.iotsecuretunneling#IoTSecuredTunneling",
+  },
+  {
+    service: "ivs-realtime",
+    serviceId:
+      "com.amazonaws.ivsrealtime#AmazonInteractiveVideoServiceRealTime",
+  },
+  {
+    service: "ivs",
+    serviceId: "com.amazonaws.ivs#AmazonInteractiveVideoService",
+  },
+  {
+    service: "ivschat",
+    serviceId: "com.amazonaws.ivschat#AmazonInteractiveVideoServiceChat",
+  },
+  {
+    service: "keyspacesstreams",
+    serviceId: "com.amazonaws.keyspacesstreams#KeyspacesStreams",
+  },
+  {
+    service: "kinesis-video-archived-media",
+    serviceId: "com.amazonaws.kinesisvideoarchivedmedia#AWSAcuityReader",
+  },
+  {
+    service: "kinesis-video-media",
+    serviceId: "com.amazonaws.kinesisvideomedia#AWSAcuityInletService",
+  },
+  {
+    service: "kinesis-video-signaling",
+    serviceId: "com.amazonaws.kinesisvideosignaling#AWSAcuitySignalingService",
+  },
+  {
+    service: "kinesis-video-webrtc-storage",
+    serviceId:
+      "com.amazonaws.kinesisvideowebrtcstorage#AWSAcuityRoutingServiceLambda",
+  },
+  {
+    service: "kinesis-video",
+    serviceId: "com.amazonaws.kinesisvideo#KinesisVideo_20170930",
+  },
+  {
+    service: "lakeformation",
+    serviceId: "com.amazonaws.lakeformation#AWSLakeFormation",
+  },
+  {
+    service: "lambda-core",
+    serviceId: "com.amazonaws.lambdacore#LambdaCoreApiService",
+  },
+  {
+    service: "lambda-microvms",
+    serviceId: "com.amazonaws.lambdamicrovms#LambdaMicrovms",
+  },
+  {
+    service: "lambda-web",
+    serviceId: "com.amazonaws.lambdaweb#LambdaWeb",
+  },
+  {
+    service: "lex-runtime-v2",
+    serviceId: "com.amazonaws.lexruntimev2#AWSDeepSenseRunTimeServiceApi2_0",
+  },
+  {
+    service: "license-manager",
+    serviceId: "com.amazonaws.licensemanager#AWSLicenseManager",
+  },
+  {
+    service: "mediaconnect",
+    serviceId: "com.amazonaws.mediaconnect#MediaConnect",
+  },
+  {
+    service: "mediaconvert",
+    serviceId: "com.amazonaws.mediaconvert#MediaConvert",
+  },
+  {
+    service: "medialive",
+    serviceId: "com.amazonaws.medialive#MediaLive",
+  },
+  {
+    service: "mediapackagev2",
+    serviceId: "com.amazonaws.mediapackagev2#mediapackagev2",
+  },
+  {
+    service: "mediatailor",
+    serviceId: "com.amazonaws.mediatailor#MediaTailor",
+  },
+  {
+    service: "mwaa-serverless",
+    serviceId: "com.amazonaws.mwaaserverless#AmazonMWAAServerless",
+  },
+  {
+    service: "nova-act",
+    serviceId: "com.amazonaws.novaact#AmazonNovaAgentsDataPlane",
+  },
+  {
+    service: "payment-cryptography-data",
+    serviceId:
+      "com.amazonaws.paymentcryptographydata#PaymentCryptographyDataPlane",
+  },
+  {
+    service: "personalize-events",
+    serviceId: "com.amazonaws.personalizeevents#AmazonPersonalizeEvents",
+  },
+  {
+    service: "personalize-runtime",
+    serviceId: "com.amazonaws.personalizeruntime#AmazonPersonalizeRuntime",
+  },
+  {
+    service: "personalize",
+    serviceId: "com.amazonaws.personalize#AmazonPersonalize",
+  },
+  {
+    service: "pinpoint-sms-voice-v2",
+    serviceId: "com.amazonaws.pinpointsmsvoicev2#PinpointSMSVoiceV2",
+  },
+  {
+    service: "qapps",
+    serviceId: "com.amazonaws.qapps#QAppsService",
+  },
+  {
+    service: "qconnect",
+    serviceId: "com.amazonaws.qconnect#WisdomService",
+  },
+  {
+    service: "resiliencehub",
+    serviceId: "com.amazonaws.resiliencehub#AwsResilienceHub",
+  },
+  {
+    service: "resiliencehubv2",
+    serviceId: "com.amazonaws.resiliencehubv2#NGRHServiceCore",
+  },
+  {
+    service: "route53globalresolver",
+    serviceId:
+      "com.amazonaws.route53globalresolver#EC2DNSGlobalResolverCustomerAPI",
+  },
+  {
+    service: "rum",
+    serviceId: "com.amazonaws.rum#RUM",
+  },
+  {
+    service: "sagemaker-featurestore-runtime",
+    serviceId:
+      "com.amazonaws.sagemakerfeaturestoreruntime#AmazonSageMakerFeatureStoreRuntime",
+  },
+  {
+    service: "sagemaker-metrics",
+    serviceId: "com.amazonaws.sagemakermetrics#SageMakerMetricsService",
+  },
+  {
+    service: "sagemaker-runtime-http2",
+    serviceId:
+      "com.amazonaws.sagemakerruntimehttp2#AmazonSageMakerRuntimeHttp2",
+  },
+  {
+    service: "sagemakerjobruntime",
+    serviceId: "com.amazonaws.sagemakerjobruntime#AgenticRFTRuntimeService",
+  },
+  {
+    service: "sagemakertrainingsessionruntime",
+    serviceId:
+      "com.amazonaws.sagemakertrainingsessionruntime#LegoRouterService",
+  },
+  {
+    service: "security-ir",
+    serviceId: "com.amazonaws.securityir#SecurityIncidentResponse",
+  },
+  {
+    service: "securityagent",
+    serviceId: "com.amazonaws.securityagent#SecurityAgent",
+  },
+  {
+    service: "signer-data",
+    serviceId: "com.amazonaws.signerdata#SignerDataPlane",
+  },
+  {
+    service: "socialmessaging",
+    serviceId: "com.amazonaws.socialmessaging#SocialMessaging",
+  },
+  {
+    service: "transcribe-streaming",
+    serviceId: "com.amazonaws.transcribestreaming#Transcribe",
+  },
+  {
+    service: "workspaces-instances",
+    serviceId: "com.amazonaws.workspacesinstances#EUCMIFrontendAPIService",
+  },
+  {
+    service: "workspaces-web",
+    serviceId: "com.amazonaws.workspacesweb#AWSErmineControlPlaneService",
+  },
+  {
+    service: "amplify",
+    serviceId: "com.amazonaws.amplify#Amplify",
+  },
+  {
+    service: "appintegrations",
+    serviceId: "com.amazonaws.appintegrations#AmazonAppIntegrationService",
+  },
+  {
+    service: "bedrock-agent-runtime",
+    serviceId:
+      "com.amazonaws.bedrockagentruntime#AmazonBedrockAgentRunTimeService",
+  },
+  {
+    service: "bedrock-data-automation",
+    serviceId:
+      "com.amazonaws.bedrockdataautomation#AmazonBedrockKeystoneBuildTimeService",
+  },
+  {
+    service: "chime-sdk-identity",
+    serviceId: "com.amazonaws.chimesdkidentity#ChimeIdentityService",
+  },
+  {
+    service: "chime-sdk-media-pipelines",
+    serviceId:
+      "com.amazonaws.chimesdkmediapipelines#ChimeSDKMediaPipelinesService",
+  },
+  {
+    service: "chime-sdk-meetings",
+    serviceId: "com.amazonaws.chimesdkmeetings#ChimeMeetingsSDKService",
+  },
+  {
+    service: "chime-sdk-messaging",
+    serviceId: "com.amazonaws.chimesdkmessaging#ChimeMessagingService",
+  },
+  {
+    service: "chime-sdk-voice",
+    serviceId: "com.amazonaws.chimesdkvoice#ChimeSDKTelephonyService",
+  },
+  {
+    service: "cleanroomsml",
+    serviceId: "com.amazonaws.cleanroomsml#AWSStarkControlService",
+  },
+  {
+    service: "compute-optimizer-automation",
+    serviceId:
+      "com.amazonaws.computeoptimizerautomation#ComputeOptimizerAutomationService",
+  },
+  {
+    service: "connectcampaignsv2",
+    serviceId:
+      "com.amazonaws.connectcampaignsv2#AmazonConnectCampaignServiceV2",
+  },
+  {
+    service: "connectparticipant",
+    serviceId:
+      "com.amazonaws.connectparticipant#AmazonConnectParticipantServiceLambda",
+  },
+  {
+    service: "devops-agent",
+    serviceId: "com.amazonaws.devopsagent#DevOpsAgent",
+  },
+  {
+    service: "iot-managed-integrations",
+    serviceId: "com.amazonaws.iotmanagedintegrations#IotManagedIntegrations",
+  },
+  {
+    service: "iotsitewise",
+    serviceId: "com.amazonaws.iotsitewise#AWSIoTSiteWise",
+  },
+  {
+    service: "lex-models-v2",
+    serviceId: "com.amazonaws.lexmodelsv2#LexModelBuildingServiceV2",
+  },
+  {
+    service: "location",
+    serviceId: "com.amazonaws.location#LocationService",
+  },
+  {
+    service: "mailmanager",
+    serviceId: "com.amazonaws.mailmanager#MailManagerSvc",
+  },
+  {
+    service: "notificationscontacts",
+    serviceId: "com.amazonaws.notificationscontacts#NotificationsContacts",
+  },
+  {
+    service: "payment-cryptography",
+    serviceId:
+      "com.amazonaws.paymentcryptography#PaymentCryptographyControlPlane",
+  },
+  {
+    service: "s3files",
+    serviceId: "com.amazonaws.s3files#S3Files",
+  },
+  {
+    service: "sagemaker-runtime",
+    serviceId: "com.amazonaws.sagemakerruntime#AmazonSageMakerRuntime",
+  },
+  {
+    service: "workspaces",
+    serviceId: "com.amazonaws.workspaces#WorkspacesService",
+  },
+  {
+    service: "account-access",
+    serviceId: "com.amazonaws.accountaccess#AWSAccountAccess",
+  },
+  {
+    service: "invoicing",
+    serviceId: "com.amazonaws.invoicing#Invoicing",
+  },
+  {
+    service: "mpa",
+    serviceId: "com.amazonaws.mpa#AWSFluffyCoreService",
+  },
+  {
+    service: "pca-connector-ad",
+    serviceId: "com.amazonaws.pcaconnectorad#PcaConnectorAd",
+  },
+  {
+    service: "pca-connector-scep",
+    serviceId: "com.amazonaws.pcaconnectorscep#PcaConnectorScep",
+  },
+  {
+    service: "sagemaker-a2i-runtime",
+    serviceId: "com.amazonaws.sagemakera2iruntime#AmazonSageMakerA2IRuntime",
+  },
+  {
+    service: "ssm-guiconnect",
+    serviceId: "com.amazonaws.ssmguiconnect#SSMGuiConnect",
+  },
 ];

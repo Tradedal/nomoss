@@ -219,6 +219,7 @@ export interface AwsHttpOperation {
   readonly httpVersion?: "h2";
   readonly name: string;
   readonly unsigned?: boolean;
+  readonly unsignedPayload?: true;
   readonly method: HttpMethod.HttpMethod;
   readonly path: `/${string}`;
   readonly headers?: Readonly<Record<string, string>>;

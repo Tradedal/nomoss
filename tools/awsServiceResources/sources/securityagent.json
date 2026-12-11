@@ -1,0 +1,9 @@
+{
+  "serviceName": "SecurityAgent",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/securityagent/service/2025-09-06/securityagent-2025-09-06.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "fe523291e1669179c975b4f3eddeb5cbb6b7baa4619e74ae5a148beef63c0e41",
+    "serviceId": "com.amazonaws.securityagent#SecurityAgent"
+  }
+}

@@ -130,24 +130,12 @@ export class AwsServiceOperationGeneration extends Context.Service<AwsServiceOpe
 
       type Candidate = Effect.Success<ReturnType<typeof prepareModules>>;
 
-      /**
-       * The publishClients method checks the entire group before replacing
-       * any client. Callers can retry a rejected group one service at a time
-       * with the same rendered modules.
-       *
-       * @see TypeScriptModulePublisher.checkModuleTypes and publishModules.
-       * @see ../../refs/effect/packages/effect/src/Array.ts (flatMap)
-       */
-      const publishClients = Effect.fn(
-        "AwsServiceOperationGeneration.publishClients",
+      const removeStalePatterns = Effect.fn(
+        "AwsServiceOperationGeneration.removeStalePatterns",
       )(function* (
         clients: ReadonlyArray<Candidate>,
-        directory = awsClientDirectory,
+        files: ReadonlyArray<string>,
       ) {
-        const modules = Arr.flatMap(clients, (client) => client.modules);
-        yield* publisher.checkModuleTypes(modules);
-        const files = yield* publisher.publishModules(directory, modules);
-
         // The schema emitter can keep patterns in a separate module. Remove
         // an earlier copy when the published client declares patterns inline.
         // See tools/codegen/schemaEmitter.ts (emitSchemaModule layout).
@@ -157,7 +145,35 @@ export class AwsServiceOperationGeneration extends Context.Service<AwsServiceOpe
             .remove(patterns, { force: true })
             .pipe(Effect.when(Effect.succeed(!Arr.contains(files, patterns))));
         });
+      });
 
+      /**
+       * The publishClients method checks all rendered services in one temporary
+       * project. A compiler or Biome error preserves the previous clients.
+       *
+       * @see ../../refs/effect/packages/effect/src/Array.ts (flatMap)
+       */
+      const publishClients = Effect.fn(
+        "AwsServiceOperationGeneration.publishClients",
+      )(function* (clients: ReadonlyArray<Candidate>) {
+        const modules = Arr.flatMap(clients, (client) => client.modules);
+        const files = yield* publisher.publishProject(
+          awsClientDirectory,
+          modules,
+        );
+        yield* removeStalePatterns(clients, files);
+        return files;
+      });
+
+      const publishCandidate = Effect.fn(
+        "AwsServiceOperationGeneration.publishCandidate",
+      )(function* (client: Candidate) {
+        yield* publisher.checkModuleTypes(client.modules);
+        const files = yield* publisher.publishModules(
+          client.directory,
+          client.modules,
+        );
+        yield* removeStalePatterns([client], files);
         return files;
       });
 
@@ -192,14 +208,14 @@ export class AwsServiceOperationGeneration extends Context.Service<AwsServiceOpe
       });
 
       /**
-       * The publishClient method returns the entry path after the service
-       * passes the same checks as a batch.
+       * The publishClient method returns the entry path after the individual
+       * client passes type checking, formatting and lint validation.
        */
       const publishClient = Effect.fn(
         "AwsServiceOperationGeneration.publishClient",
       )(function* (...args: Parameters<typeof prepareClient>) {
         const client = yield* prepareClient(...args);
-        yield* publishClients([client], client.directory);
+        yield* publishCandidate(client);
         return client.entry;
       });
 
@@ -235,7 +251,7 @@ export class AwsServiceOperationGeneration extends Context.Service<AwsServiceOpe
           serviceName,
           directory,
         );
-        const files = yield* publishClients([client], directory);
+        const files = yield* publishCandidate(client);
         return { entry: client.entry, files, stats: client.stats };
       });
 

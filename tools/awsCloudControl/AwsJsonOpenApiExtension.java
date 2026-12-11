@@ -14,6 +14,7 @@ import java.util.function.Predicate;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import software.amazon.smithy.aws.traits.auth.SigV4Trait;
+import software.amazon.smithy.aws.traits.auth.UnsignedPayloadTrait;
 import software.amazon.smithy.aws.traits.protocols.AwsJson1_0Trait;
 import software.amazon.smithy.aws.traits.protocols.AwsJson1_1Trait;
 import software.amazon.smithy.aws.traits.protocols.AwsProtocolTrait;
@@ -1068,6 +1069,13 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
       var result = operation.toBuilder()
           .putExtension("x-aws-idempotency-tokens", tokenNames(converter, input));
 
+      // Lex RecognizeUtterance still requires SigV4 credentials when the caller
+      // supplies buffered audio. Shape#getTrait carries the payload exemption
+      // independently of OpenAPI security (refs/smithy/docs/source-2.0/aws/aws-auth.rst,
+      // aws.auth#unsignedPayload).
+      shape.getTrait(UnsignedPayloadTrait.class)
+          .ifPresent(trait -> result.putExtension("x-aws-unsigned-payload", Node.from(true)));
+
       if (shape.hasTrait(PaginatedTrait.ID)) {
         var pagination = PaginatedIndex.of(context.getModel())
             .getPaginationInfo(context.getService(), shape)
@@ -1234,10 +1242,15 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
           .stream()
           .findFirst()
           .map(binding -> Node.from(converter.toPropertyName(binding.getMember())));
-      if (payload.isEmpty() && (status.isEmpty()
-          || !index.getResponseBindings(operation, HttpBinding.Location.DOCUMENT).isEmpty())) {
+      if (payload.isEmpty() && status.isEmpty()) {
         return Optional.empty();
       }
+
+      // Customer Profiles sends JSON beside the HTTP status. Only a response
+      // with neither a payload nor document fields can skip body decoding.
+      // See HttpBindingIndex#getResponseBindings and refs/smithy/docs/source-2.0/spec/http-bindings.rst (httpResponseCode).
+      var statusOnly = status.filter(ignored -> payload.isEmpty()
+          && index.getResponseBindings(operation, HttpBinding.Location.DOCUMENT).isEmpty());
 
       var headers = index.getResponseBindings(operation, HttpBinding.Location.HEADER).stream()
           .collect(ObjectNode.collectStringKeys(
@@ -1255,6 +1268,7 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
           .withOptionalMember("prefixHeaders", prefix)
           .withMember("headers", headers)
           .withOptionalMember("status", status)
+          .withOptionalMember("statusOnly", statusOnly.map(ignored -> Node.from(true)))
           .build());
     }
 

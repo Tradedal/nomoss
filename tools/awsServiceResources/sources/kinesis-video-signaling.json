@@ -1,0 +1,9 @@
+{
+  "serviceName": "KinesisVideoSignaling",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/kinesis-video-signaling/service/2019-12-04/kinesis-video-signaling-2019-12-04.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "c51d410883c1cf17cb6aa7f064785bdd5f19d654768a7bfc18d64d0c6f4b074a",
+    "serviceId": "com.amazonaws.kinesisvideosignaling#AWSAcuitySignalingService"
+  }
+}

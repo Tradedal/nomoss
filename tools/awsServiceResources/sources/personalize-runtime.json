@@ -1,0 +1,9 @@
+{
+  "serviceName": "PersonalizeRuntime",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/personalize-runtime/service/2018-05-22/personalize-runtime-2018-05-22.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "2dd276869b90acfb2170449b79674b555cd750d5a9f00309131032c8eb75252e",
+    "serviceId": "com.amazonaws.personalizeruntime#AmazonPersonalizeRuntime"
+  }
+}

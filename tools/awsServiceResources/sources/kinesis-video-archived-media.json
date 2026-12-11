@@ -1,0 +1,9 @@
+{
+  "serviceName": "KinesisVideoArchivedMedia",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/kinesis-video-archived-media/service/2017-09-30/kinesis-video-archived-media-2017-09-30.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "9f754cf3e7c448a1670fda12ff969dabfa39acfb9ff0237cb6c52e5e3f367f80",
+    "serviceId": "com.amazonaws.kinesisvideoarchivedmedia#AWSAcuityReader"
+  }
+}

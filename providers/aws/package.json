@@ -479,6 +479,216 @@
     "./codecatalyst/schemas": "./sdk/generated/clients/codecatalyst/schemas.ts",
     "./dataexchange": "./sdk/generated/clients/dataexchange/client.ts",
     "./dataexchange/schemas": "./sdk/generated/clients/dataexchange/schemas.ts",
+    "./agent-registry-control": "./sdk/generated/clients/agent-registry-control/client.ts",
+    "./agent-registry-control/schemas": "./sdk/generated/clients/agent-registry-control/schemas.ts",
+    "./agent-registry": "./sdk/generated/clients/agent-registry/client.ts",
+    "./agent-registry/schemas": "./sdk/generated/clients/agent-registry/schemas.ts",
+    "./aiops": "./sdk/generated/clients/aiops/client.ts",
+    "./aiops/schemas": "./sdk/generated/clients/aiops/schemas.ts",
+    "./apigatewaymanagementapi": "./sdk/generated/clients/apigatewaymanagementapi/client.ts",
+    "./apigatewaymanagementapi/schemas": "./sdk/generated/clients/apigatewaymanagementapi/schemas.ts",
+    "./application-signals": "./sdk/generated/clients/application-signals/client.ts",
+    "./application-signals/schemas": "./sdk/generated/clients/application-signals/schemas.ts",
+    "./arc-region-switch": "./sdk/generated/clients/arc-region-switch/client.ts",
+    "./arc-region-switch/schemas": "./sdk/generated/clients/arc-region-switch/schemas.ts",
+    "./backupsearch": "./sdk/generated/clients/backupsearch/client.ts",
+    "./backupsearch/schemas": "./sdk/generated/clients/backupsearch/schemas.ts",
+    "./bcm-dashboards": "./sdk/generated/clients/bcm-dashboards/client.ts",
+    "./bcm-dashboards/schemas": "./sdk/generated/clients/bcm-dashboards/schemas.ts",
+    "./bcm-data-exports": "./sdk/generated/clients/bcm-data-exports/client.ts",
+    "./bcm-data-exports/schemas": "./sdk/generated/clients/bcm-data-exports/schemas.ts",
+    "./bcm-pricing-calculator": "./sdk/generated/clients/bcm-pricing-calculator/client.ts",
+    "./bcm-pricing-calculator/schemas": "./sdk/generated/clients/bcm-pricing-calculator/schemas.ts",
+    "./bcm-recommended-actions": "./sdk/generated/clients/bcm-recommended-actions/client.ts",
+    "./bcm-recommended-actions/schemas": "./sdk/generated/clients/bcm-recommended-actions/schemas.ts",
+    "./bedrock-agentcore-control": "./sdk/generated/clients/bedrock-agentcore-control/client.ts",
+    "./bedrock-agentcore-control/schemas": "./sdk/generated/clients/bedrock-agentcore-control/schemas.ts",
+    "./bedrock-data-automation-runtime": "./sdk/generated/clients/bedrock-data-automation-runtime/client.ts",
+    "./bedrock-data-automation-runtime/schemas": "./sdk/generated/clients/bedrock-data-automation-runtime/schemas.ts",
+    "./chatbot": "./sdk/generated/clients/chatbot/client.ts",
+    "./chatbot/schemas": "./sdk/generated/clients/chatbot/schemas.ts",
+    "./cleanrooms": "./sdk/generated/clients/cleanrooms/client.ts",
+    "./cleanrooms/schemas": "./sdk/generated/clients/cleanrooms/schemas.ts",
+    "./connect-contact-lens": "./sdk/generated/clients/connect-contact-lens/client.ts",
+    "./connect-contact-lens/schemas": "./sdk/generated/clients/connect-contact-lens/schemas.ts",
+    "./connectcases": "./sdk/generated/clients/connectcases/client.ts",
+    "./connectcases/schemas": "./sdk/generated/clients/connectcases/schemas.ts",
+    "./customer-profiles": "./sdk/generated/clients/customer-profiles/client.ts",
+    "./customer-profiles/schemas": "./sdk/generated/clients/customer-profiles/schemas.ts",
+    "./endusermessaging": "./sdk/generated/clients/endusermessaging/client.ts",
+    "./endusermessaging/schemas": "./sdk/generated/clients/endusermessaging/schemas.ts",
+    "./entityresolution": "./sdk/generated/clients/entityresolution/client.ts",
+    "./entityresolution/schemas": "./sdk/generated/clients/entityresolution/schemas.ts",
+    "./gameliftstreams": "./sdk/generated/clients/gameliftstreams/client.ts",
+    "./gameliftstreams/schemas": "./sdk/generated/clients/gameliftstreams/schemas.ts",
+    "./geo-maps": "./sdk/generated/clients/geo-maps/client.ts",
+    "./geo-maps/schemas": "./sdk/generated/clients/geo-maps/schemas.ts",
+    "./geo-places": "./sdk/generated/clients/geo-places/client.ts",
+    "./geo-places/schemas": "./sdk/generated/clients/geo-places/schemas.ts",
+    "./geo-routes": "./sdk/generated/clients/geo-routes/client.ts",
+    "./geo-routes/schemas": "./sdk/generated/clients/geo-routes/schemas.ts",
+    "./greengrassv2": "./sdk/generated/clients/greengrassv2/client.ts",
+    "./greengrassv2/schemas": "./sdk/generated/clients/greengrassv2/schemas.ts",
+    "./iot-data-plane": "./sdk/generated/clients/iot-data-plane/client.ts",
+    "./iot-data-plane/schemas": "./sdk/generated/clients/iot-data-plane/schemas.ts",
+    "./iot-jobs-data-plane": "./sdk/generated/clients/iot-jobs-data-plane/client.ts",
+    "./iot-jobs-data-plane/schemas": "./sdk/generated/clients/iot-jobs-data-plane/schemas.ts",
+    "./iotdeviceadvisor": "./sdk/generated/clients/iotdeviceadvisor/client.ts",
+    "./iotdeviceadvisor/schemas": "./sdk/generated/clients/iotdeviceadvisor/schemas.ts",
+    "./iotsecuretunneling": "./sdk/generated/clients/iotsecuretunneling/client.ts",
+    "./iotsecuretunneling/schemas": "./sdk/generated/clients/iotsecuretunneling/schemas.ts",
+    "./ivs-realtime": "./sdk/generated/clients/ivs-realtime/client.ts",
+    "./ivs-realtime/schemas": "./sdk/generated/clients/ivs-realtime/schemas.ts",
+    "./ivs": "./sdk/generated/clients/ivs/client.ts",
+    "./ivs/schemas": "./sdk/generated/clients/ivs/schemas.ts",
+    "./ivschat": "./sdk/generated/clients/ivschat/client.ts",
+    "./ivschat/schemas": "./sdk/generated/clients/ivschat/schemas.ts",
+    "./keyspacesstreams": "./sdk/generated/clients/keyspacesstreams/client.ts",
+    "./keyspacesstreams/schemas": "./sdk/generated/clients/keyspacesstreams/schemas.ts",
+    "./kinesis-video-archived-media": "./sdk/generated/clients/kinesis-video-archived-media/client.ts",
+    "./kinesis-video-archived-media/schemas": "./sdk/generated/clients/kinesis-video-archived-media/schemas.ts",
+    "./kinesis-video-media": "./sdk/generated/clients/kinesis-video-media/client.ts",
+    "./kinesis-video-media/schemas": "./sdk/generated/clients/kinesis-video-media/schemas.ts",
+    "./kinesis-video-signaling": "./sdk/generated/clients/kinesis-video-signaling/client.ts",
+    "./kinesis-video-signaling/schemas": "./sdk/generated/clients/kinesis-video-signaling/schemas.ts",
+    "./kinesis-video-webrtc-storage": "./sdk/generated/clients/kinesis-video-webrtc-storage/client.ts",
+    "./kinesis-video-webrtc-storage/schemas": "./sdk/generated/clients/kinesis-video-webrtc-storage/schemas.ts",
+    "./kinesis-video": "./sdk/generated/clients/kinesis-video/client.ts",
+    "./kinesis-video/schemas": "./sdk/generated/clients/kinesis-video/schemas.ts",
+    "./lakeformation": "./sdk/generated/clients/lakeformation/client.ts",
+    "./lakeformation/schemas": "./sdk/generated/clients/lakeformation/schemas.ts",
+    "./lambda-core": "./sdk/generated/clients/lambda-core/client.ts",
+    "./lambda-core/schemas": "./sdk/generated/clients/lambda-core/schemas.ts",
+    "./lambda-microvms": "./sdk/generated/clients/lambda-microvms/client.ts",
+    "./lambda-microvms/schemas": "./sdk/generated/clients/lambda-microvms/schemas.ts",
+    "./lambda-web": "./sdk/generated/clients/lambda-web/client.ts",
+    "./lambda-web/schemas": "./sdk/generated/clients/lambda-web/schemas.ts",
+    "./lex-runtime-v2": "./sdk/generated/clients/lex-runtime-v2/client.ts",
+    "./lex-runtime-v2/schemas": "./sdk/generated/clients/lex-runtime-v2/schemas.ts",
+    "./license-manager": "./sdk/generated/clients/license-manager/client.ts",
+    "./license-manager/schemas": "./sdk/generated/clients/license-manager/schemas.ts",
+    "./mediaconnect": "./sdk/generated/clients/mediaconnect/client.ts",
+    "./mediaconnect/schemas": "./sdk/generated/clients/mediaconnect/schemas.ts",
+    "./mediaconvert": "./sdk/generated/clients/mediaconvert/client.ts",
+    "./mediaconvert/schemas": "./sdk/generated/clients/mediaconvert/schemas.ts",
+    "./medialive": "./sdk/generated/clients/medialive/client.ts",
+    "./medialive/schemas": "./sdk/generated/clients/medialive/schemas.ts",
+    "./mediapackagev2": "./sdk/generated/clients/mediapackagev2/client.ts",
+    "./mediapackagev2/schemas": "./sdk/generated/clients/mediapackagev2/schemas.ts",
+    "./mediatailor": "./sdk/generated/clients/mediatailor/client.ts",
+    "./mediatailor/schemas": "./sdk/generated/clients/mediatailor/schemas.ts",
+    "./mwaa-serverless": "./sdk/generated/clients/mwaa-serverless/client.ts",
+    "./mwaa-serverless/schemas": "./sdk/generated/clients/mwaa-serverless/schemas.ts",
+    "./nova-act": "./sdk/generated/clients/nova-act/client.ts",
+    "./nova-act/schemas": "./sdk/generated/clients/nova-act/schemas.ts",
+    "./payment-cryptography-data": "./sdk/generated/clients/payment-cryptography-data/client.ts",
+    "./payment-cryptography-data/schemas": "./sdk/generated/clients/payment-cryptography-data/schemas.ts",
+    "./personalize-events": "./sdk/generated/clients/personalize-events/client.ts",
+    "./personalize-events/schemas": "./sdk/generated/clients/personalize-events/schemas.ts",
+    "./personalize-runtime": "./sdk/generated/clients/personalize-runtime/client.ts",
+    "./personalize-runtime/schemas": "./sdk/generated/clients/personalize-runtime/schemas.ts",
+    "./personalize": "./sdk/generated/clients/personalize/client.ts",
+    "./personalize/schemas": "./sdk/generated/clients/personalize/schemas.ts",
+    "./pinpoint-sms-voice-v2": "./sdk/generated/clients/pinpoint-sms-voice-v2/client.ts",
+    "./pinpoint-sms-voice-v2/schemas": "./sdk/generated/clients/pinpoint-sms-voice-v2/schemas.ts",
+    "./qapps": "./sdk/generated/clients/qapps/client.ts",
+    "./qapps/schemas": "./sdk/generated/clients/qapps/schemas.ts",
+    "./qconnect": "./sdk/generated/clients/qconnect/client.ts",
+    "./qconnect/schemas": "./sdk/generated/clients/qconnect/schemas.ts",
+    "./resiliencehub": "./sdk/generated/clients/resiliencehub/client.ts",
+    "./resiliencehub/schemas": "./sdk/generated/clients/resiliencehub/schemas.ts",
+    "./resiliencehubv2": "./sdk/generated/clients/resiliencehubv2/client.ts",
+    "./resiliencehubv2/schemas": "./sdk/generated/clients/resiliencehubv2/schemas.ts",
+    "./route53globalresolver": "./sdk/generated/clients/route53globalresolver/client.ts",
+    "./route53globalresolver/schemas": "./sdk/generated/clients/route53globalresolver/schemas.ts",
+    "./rum": "./sdk/generated/clients/rum/client.ts",
+    "./rum/schemas": "./sdk/generated/clients/rum/schemas.ts",
+    "./sagemaker-featurestore-runtime": "./sdk/generated/clients/sagemaker-featurestore-runtime/client.ts",
+    "./sagemaker-featurestore-runtime/schemas": "./sdk/generated/clients/sagemaker-featurestore-runtime/schemas.ts",
+    "./sagemaker-metrics": "./sdk/generated/clients/sagemaker-metrics/client.ts",
+    "./sagemaker-metrics/schemas": "./sdk/generated/clients/sagemaker-metrics/schemas.ts",
+    "./sagemaker-runtime-http2": "./sdk/generated/clients/sagemaker-runtime-http2/client.ts",
+    "./sagemaker-runtime-http2/schemas": "./sdk/generated/clients/sagemaker-runtime-http2/schemas.ts",
+    "./sagemakerjobruntime": "./sdk/generated/clients/sagemakerjobruntime/client.ts",
+    "./sagemakerjobruntime/schemas": "./sdk/generated/clients/sagemakerjobruntime/schemas.ts",
+    "./sagemakertrainingsessionruntime": "./sdk/generated/clients/sagemakertrainingsessionruntime/client.ts",
+    "./sagemakertrainingsessionruntime/schemas": "./sdk/generated/clients/sagemakertrainingsessionruntime/schemas.ts",
+    "./security-ir": "./sdk/generated/clients/security-ir/client.ts",
+    "./security-ir/schemas": "./sdk/generated/clients/security-ir/schemas.ts",
+    "./securityagent": "./sdk/generated/clients/securityagent/client.ts",
+    "./securityagent/schemas": "./sdk/generated/clients/securityagent/schemas.ts",
+    "./signer-data": "./sdk/generated/clients/signer-data/client.ts",
+    "./signer-data/schemas": "./sdk/generated/clients/signer-data/schemas.ts",
+    "./socialmessaging": "./sdk/generated/clients/socialmessaging/client.ts",
+    "./socialmessaging/schemas": "./sdk/generated/clients/socialmessaging/schemas.ts",
+    "./transcribe-streaming": "./sdk/generated/clients/transcribe-streaming/client.ts",
+    "./transcribe-streaming/schemas": "./sdk/generated/clients/transcribe-streaming/schemas.ts",
+    "./workspaces-instances": "./sdk/generated/clients/workspaces-instances/client.ts",
+    "./workspaces-instances/schemas": "./sdk/generated/clients/workspaces-instances/schemas.ts",
+    "./workspaces-web": "./sdk/generated/clients/workspaces-web/client.ts",
+    "./workspaces-web/schemas": "./sdk/generated/clients/workspaces-web/schemas.ts",
+    "./amplify": "./sdk/generated/clients/amplify/client.ts",
+    "./amplify/schemas": "./sdk/generated/clients/amplify/schemas.ts",
+    "./appintegrations": "./sdk/generated/clients/appintegrations/client.ts",
+    "./appintegrations/schemas": "./sdk/generated/clients/appintegrations/schemas.ts",
+    "./bedrock-agent-runtime": "./sdk/generated/clients/bedrock-agent-runtime/client.ts",
+    "./bedrock-agent-runtime/schemas": "./sdk/generated/clients/bedrock-agent-runtime/schemas.ts",
+    "./bedrock-data-automation": "./sdk/generated/clients/bedrock-data-automation/client.ts",
+    "./bedrock-data-automation/schemas": "./sdk/generated/clients/bedrock-data-automation/schemas.ts",
+    "./chime-sdk-identity": "./sdk/generated/clients/chime-sdk-identity/client.ts",
+    "./chime-sdk-identity/schemas": "./sdk/generated/clients/chime-sdk-identity/schemas.ts",
+    "./chime-sdk-media-pipelines": "./sdk/generated/clients/chime-sdk-media-pipelines/client.ts",
+    "./chime-sdk-media-pipelines/schemas": "./sdk/generated/clients/chime-sdk-media-pipelines/schemas.ts",
+    "./chime-sdk-meetings": "./sdk/generated/clients/chime-sdk-meetings/client.ts",
+    "./chime-sdk-meetings/schemas": "./sdk/generated/clients/chime-sdk-meetings/schemas.ts",
+    "./chime-sdk-messaging": "./sdk/generated/clients/chime-sdk-messaging/client.ts",
+    "./chime-sdk-messaging/schemas": "./sdk/generated/clients/chime-sdk-messaging/schemas.ts",
+    "./chime-sdk-voice": "./sdk/generated/clients/chime-sdk-voice/client.ts",
+    "./chime-sdk-voice/schemas": "./sdk/generated/clients/chime-sdk-voice/schemas.ts",
+    "./cleanroomsml": "./sdk/generated/clients/cleanroomsml/client.ts",
+    "./cleanroomsml/schemas": "./sdk/generated/clients/cleanroomsml/schemas.ts",
+    "./compute-optimizer-automation": "./sdk/generated/clients/compute-optimizer-automation/client.ts",
+    "./compute-optimizer-automation/schemas": "./sdk/generated/clients/compute-optimizer-automation/schemas.ts",
+    "./connectcampaignsv2": "./sdk/generated/clients/connectcampaignsv2/client.ts",
+    "./connectcampaignsv2/schemas": "./sdk/generated/clients/connectcampaignsv2/schemas.ts",
+    "./connectparticipant": "./sdk/generated/clients/connectparticipant/client.ts",
+    "./connectparticipant/schemas": "./sdk/generated/clients/connectparticipant/schemas.ts",
+    "./devops-agent": "./sdk/generated/clients/devops-agent/client.ts",
+    "./devops-agent/schemas": "./sdk/generated/clients/devops-agent/schemas.ts",
+    "./iot-managed-integrations": "./sdk/generated/clients/iot-managed-integrations/client.ts",
+    "./iot-managed-integrations/schemas": "./sdk/generated/clients/iot-managed-integrations/schemas.ts",
+    "./iotsitewise": "./sdk/generated/clients/iotsitewise/client.ts",
+    "./iotsitewise/schemas": "./sdk/generated/clients/iotsitewise/schemas.ts",
+    "./lex-models-v2": "./sdk/generated/clients/lex-models-v2/client.ts",
+    "./lex-models-v2/schemas": "./sdk/generated/clients/lex-models-v2/schemas.ts",
+    "./location": "./sdk/generated/clients/location/client.ts",
+    "./location/schemas": "./sdk/generated/clients/location/schemas.ts",
+    "./mailmanager": "./sdk/generated/clients/mailmanager/client.ts",
+    "./mailmanager/schemas": "./sdk/generated/clients/mailmanager/schemas.ts",
+    "./notificationscontacts": "./sdk/generated/clients/notificationscontacts/client.ts",
+    "./notificationscontacts/schemas": "./sdk/generated/clients/notificationscontacts/schemas.ts",
+    "./payment-cryptography": "./sdk/generated/clients/payment-cryptography/client.ts",
+    "./payment-cryptography/schemas": "./sdk/generated/clients/payment-cryptography/schemas.ts",
+    "./s3files": "./sdk/generated/clients/s3files/client.ts",
+    "./s3files/schemas": "./sdk/generated/clients/s3files/schemas.ts",
+    "./sagemaker-runtime": "./sdk/generated/clients/sagemaker-runtime/client.ts",
+    "./sagemaker-runtime/schemas": "./sdk/generated/clients/sagemaker-runtime/schemas.ts",
+    "./workspaces": "./sdk/generated/clients/workspaces/client.ts",
+    "./workspaces/schemas": "./sdk/generated/clients/workspaces/schemas.ts",
+    "./account-access": "./sdk/generated/clients/account-access/client.ts",
+    "./account-access/schemas": "./sdk/generated/clients/account-access/schemas.ts",
+    "./invoicing": "./sdk/generated/clients/invoicing/client.ts",
+    "./invoicing/schemas": "./sdk/generated/clients/invoicing/schemas.ts",
+    "./mpa": "./sdk/generated/clients/mpa/client.ts",
+    "./mpa/schemas": "./sdk/generated/clients/mpa/schemas.ts",
+    "./pca-connector-ad": "./sdk/generated/clients/pca-connector-ad/client.ts",
+    "./pca-connector-ad/schemas": "./sdk/generated/clients/pca-connector-ad/schemas.ts",
+    "./pca-connector-scep": "./sdk/generated/clients/pca-connector-scep/client.ts",
+    "./pca-connector-scep/schemas": "./sdk/generated/clients/pca-connector-scep/schemas.ts",
+    "./sagemaker-a2i-runtime": "./sdk/generated/clients/sagemaker-a2i-runtime/client.ts",
+    "./sagemaker-a2i-runtime/schemas": "./sdk/generated/clients/sagemaker-a2i-runtime/schemas.ts",
+    "./ssm-guiconnect": "./sdk/generated/clients/ssm-guiconnect/client.ts",
+    "./ssm-guiconnect/schemas": "./sdk/generated/clients/ssm-guiconnect/schemas.ts",
     "./bootstrap": "./awsBootstrap.ts",
     "./events/targets": "./resources/events/targets.ts",
     "./provider": "./runtime.ts",
@@ -2274,6 +2484,846 @@
       "./dataexchange/schemas": {
         "types": "./dist/sdk/generated/clients/dataexchange/schemas.d.ts",
         "default": "./dist/sdk/generated/clients/dataexchange/schemas.js"
+      },
+      "./agent-registry-control": {
+        "types": "./dist/sdk/generated/clients/agent-registry-control/client.d.ts",
+        "default": "./dist/sdk/generated/clients/agent-registry-control/client.js"
+      },
+      "./agent-registry-control/schemas": {
+        "types": "./dist/sdk/generated/clients/agent-registry-control/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/agent-registry-control/schemas.js"
+      },
+      "./agent-registry": {
+        "types": "./dist/sdk/generated/clients/agent-registry/client.d.ts",
+        "default": "./dist/sdk/generated/clients/agent-registry/client.js"
+      },
+      "./agent-registry/schemas": {
+        "types": "./dist/sdk/generated/clients/agent-registry/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/agent-registry/schemas.js"
+      },
+      "./aiops": {
+        "types": "./dist/sdk/generated/clients/aiops/client.d.ts",
+        "default": "./dist/sdk/generated/clients/aiops/client.js"
+      },
+      "./aiops/schemas": {
+        "types": "./dist/sdk/generated/clients/aiops/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/aiops/schemas.js"
+      },
+      "./apigatewaymanagementapi": {
+        "types": "./dist/sdk/generated/clients/apigatewaymanagementapi/client.d.ts",
+        "default": "./dist/sdk/generated/clients/apigatewaymanagementapi/client.js"
+      },
+      "./apigatewaymanagementapi/schemas": {
+        "types": "./dist/sdk/generated/clients/apigatewaymanagementapi/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/apigatewaymanagementapi/schemas.js"
+      },
+      "./application-signals": {
+        "types": "./dist/sdk/generated/clients/application-signals/client.d.ts",
+        "default": "./dist/sdk/generated/clients/application-signals/client.js"
+      },
+      "./application-signals/schemas": {
+        "types": "./dist/sdk/generated/clients/application-signals/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/application-signals/schemas.js"
+      },
+      "./arc-region-switch": {
+        "types": "./dist/sdk/generated/clients/arc-region-switch/client.d.ts",
+        "default": "./dist/sdk/generated/clients/arc-region-switch/client.js"
+      },
+      "./arc-region-switch/schemas": {
+        "types": "./dist/sdk/generated/clients/arc-region-switch/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/arc-region-switch/schemas.js"
+      },
+      "./backupsearch": {
+        "types": "./dist/sdk/generated/clients/backupsearch/client.d.ts",
+        "default": "./dist/sdk/generated/clients/backupsearch/client.js"
+      },
+      "./backupsearch/schemas": {
+        "types": "./dist/sdk/generated/clients/backupsearch/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/backupsearch/schemas.js"
+      },
+      "./bcm-dashboards": {
+        "types": "./dist/sdk/generated/clients/bcm-dashboards/client.d.ts",
+        "default": "./dist/sdk/generated/clients/bcm-dashboards/client.js"
+      },
+      "./bcm-dashboards/schemas": {
+        "types": "./dist/sdk/generated/clients/bcm-dashboards/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/bcm-dashboards/schemas.js"
+      },
+      "./bcm-data-exports": {
+        "types": "./dist/sdk/generated/clients/bcm-data-exports/client.d.ts",
+        "default": "./dist/sdk/generated/clients/bcm-data-exports/client.js"
+      },
+      "./bcm-data-exports/schemas": {
+        "types": "./dist/sdk/generated/clients/bcm-data-exports/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/bcm-data-exports/schemas.js"
+      },
+      "./bcm-pricing-calculator": {
+        "types": "./dist/sdk/generated/clients/bcm-pricing-calculator/client.d.ts",
+        "default": "./dist/sdk/generated/clients/bcm-pricing-calculator/client.js"
+      },
+      "./bcm-pricing-calculator/schemas": {
+        "types": "./dist/sdk/generated/clients/bcm-pricing-calculator/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/bcm-pricing-calculator/schemas.js"
+      },
+      "./bcm-recommended-actions": {
+        "types": "./dist/sdk/generated/clients/bcm-recommended-actions/client.d.ts",
+        "default": "./dist/sdk/generated/clients/bcm-recommended-actions/client.js"
+      },
+      "./bcm-recommended-actions/schemas": {
+        "types": "./dist/sdk/generated/clients/bcm-recommended-actions/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/bcm-recommended-actions/schemas.js"
+      },
+      "./bedrock-agentcore-control": {
+        "types": "./dist/sdk/generated/clients/bedrock-agentcore-control/client.d.ts",
+        "default": "./dist/sdk/generated/clients/bedrock-agentcore-control/client.js"
+      },
+      "./bedrock-agentcore-control/schemas": {
+        "types": "./dist/sdk/generated/clients/bedrock-agentcore-control/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/bedrock-agentcore-control/schemas.js"
+      },
+      "./bedrock-data-automation-runtime": {
+        "types": "./dist/sdk/generated/clients/bedrock-data-automation-runtime/client.d.ts",
+        "default": "./dist/sdk/generated/clients/bedrock-data-automation-runtime/client.js"
+      },
+      "./bedrock-data-automation-runtime/schemas": {
+        "types": "./dist/sdk/generated/clients/bedrock-data-automation-runtime/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/bedrock-data-automation-runtime/schemas.js"
+      },
+      "./chatbot": {
+        "types": "./dist/sdk/generated/clients/chatbot/client.d.ts",
+        "default": "./dist/sdk/generated/clients/chatbot/client.js"
+      },
+      "./chatbot/schemas": {
+        "types": "./dist/sdk/generated/clients/chatbot/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/chatbot/schemas.js"
+      },
+      "./cleanrooms": {
+        "types": "./dist/sdk/generated/clients/cleanrooms/client.d.ts",
+        "default": "./dist/sdk/generated/clients/cleanrooms/client.js"
+      },
+      "./cleanrooms/schemas": {
+        "types": "./dist/sdk/generated/clients/cleanrooms/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/cleanrooms/schemas.js"
+      },
+      "./connect-contact-lens": {
+        "types": "./dist/sdk/generated/clients/connect-contact-lens/client.d.ts",
+        "default": "./dist/sdk/generated/clients/connect-contact-lens/client.js"
+      },
+      "./connect-contact-lens/schemas": {
+        "types": "./dist/sdk/generated/clients/connect-contact-lens/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/connect-contact-lens/schemas.js"
+      },
+      "./connectcases": {
+        "types": "./dist/sdk/generated/clients/connectcases/client.d.ts",
+        "default": "./dist/sdk/generated/clients/connectcases/client.js"
+      },
+      "./connectcases/schemas": {
+        "types": "./dist/sdk/generated/clients/connectcases/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/connectcases/schemas.js"
+      },
+      "./customer-profiles": {
+        "types": "./dist/sdk/generated/clients/customer-profiles/client.d.ts",
+        "default": "./dist/sdk/generated/clients/customer-profiles/client.js"
+      },
+      "./customer-profiles/schemas": {
+        "types": "./dist/sdk/generated/clients/customer-profiles/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/customer-profiles/schemas.js"
+      },
+      "./endusermessaging": {
+        "types": "./dist/sdk/generated/clients/endusermessaging/client.d.ts",
+        "default": "./dist/sdk/generated/clients/endusermessaging/client.js"
+      },
+      "./endusermessaging/schemas": {
+        "types": "./dist/sdk/generated/clients/endusermessaging/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/endusermessaging/schemas.js"
+      },
+      "./entityresolution": {
+        "types": "./dist/sdk/generated/clients/entityresolution/client.d.ts",
+        "default": "./dist/sdk/generated/clients/entityresolution/client.js"
+      },
+      "./entityresolution/schemas": {
+        "types": "./dist/sdk/generated/clients/entityresolution/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/entityresolution/schemas.js"
+      },
+      "./gameliftstreams": {
+        "types": "./dist/sdk/generated/clients/gameliftstreams/client.d.ts",
+        "default": "./dist/sdk/generated/clients/gameliftstreams/client.js"
+      },
+      "./gameliftstreams/schemas": {
+        "types": "./dist/sdk/generated/clients/gameliftstreams/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/gameliftstreams/schemas.js"
+      },
+      "./geo-maps": {
+        "types": "./dist/sdk/generated/clients/geo-maps/client.d.ts",
+        "default": "./dist/sdk/generated/clients/geo-maps/client.js"
+      },
+      "./geo-maps/schemas": {
+        "types": "./dist/sdk/generated/clients/geo-maps/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/geo-maps/schemas.js"
+      },
+      "./geo-places": {
+        "types": "./dist/sdk/generated/clients/geo-places/client.d.ts",
+        "default": "./dist/sdk/generated/clients/geo-places/client.js"
+      },
+      "./geo-places/schemas": {
+        "types": "./dist/sdk/generated/clients/geo-places/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/geo-places/schemas.js"
+      },
+      "./geo-routes": {
+        "types": "./dist/sdk/generated/clients/geo-routes/client.d.ts",
+        "default": "./dist/sdk/generated/clients/geo-routes/client.js"
+      },
+      "./geo-routes/schemas": {
+        "types": "./dist/sdk/generated/clients/geo-routes/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/geo-routes/schemas.js"
+      },
+      "./greengrassv2": {
+        "types": "./dist/sdk/generated/clients/greengrassv2/client.d.ts",
+        "default": "./dist/sdk/generated/clients/greengrassv2/client.js"
+      },
+      "./greengrassv2/schemas": {
+        "types": "./dist/sdk/generated/clients/greengrassv2/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/greengrassv2/schemas.js"
+      },
+      "./iot-data-plane": {
+        "types": "./dist/sdk/generated/clients/iot-data-plane/client.d.ts",
+        "default": "./dist/sdk/generated/clients/iot-data-plane/client.js"
+      },
+      "./iot-data-plane/schemas": {
+        "types": "./dist/sdk/generated/clients/iot-data-plane/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/iot-data-plane/schemas.js"
+      },
+      "./iot-jobs-data-plane": {
+        "types": "./dist/sdk/generated/clients/iot-jobs-data-plane/client.d.ts",
+        "default": "./dist/sdk/generated/clients/iot-jobs-data-plane/client.js"
+      },
+      "./iot-jobs-data-plane/schemas": {
+        "types": "./dist/sdk/generated/clients/iot-jobs-data-plane/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/iot-jobs-data-plane/schemas.js"
+      },
+      "./iotdeviceadvisor": {
+        "types": "./dist/sdk/generated/clients/iotdeviceadvisor/client.d.ts",
+        "default": "./dist/sdk/generated/clients/iotdeviceadvisor/client.js"
+      },
+      "./iotdeviceadvisor/schemas": {
+        "types": "./dist/sdk/generated/clients/iotdeviceadvisor/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/iotdeviceadvisor/schemas.js"
+      },
+      "./iotsecuretunneling": {
+        "types": "./dist/sdk/generated/clients/iotsecuretunneling/client.d.ts",
+        "default": "./dist/sdk/generated/clients/iotsecuretunneling/client.js"
+      },
+      "./iotsecuretunneling/schemas": {
+        "types": "./dist/sdk/generated/clients/iotsecuretunneling/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/iotsecuretunneling/schemas.js"
+      },
+      "./ivs-realtime": {
+        "types": "./dist/sdk/generated/clients/ivs-realtime/client.d.ts",
+        "default": "./dist/sdk/generated/clients/ivs-realtime/client.js"
+      },
+      "./ivs-realtime/schemas": {
+        "types": "./dist/sdk/generated/clients/ivs-realtime/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/ivs-realtime/schemas.js"
+      },
+      "./ivs": {
+        "types": "./dist/sdk/generated/clients/ivs/client.d.ts",
+        "default": "./dist/sdk/generated/clients/ivs/client.js"
+      },
+      "./ivs/schemas": {
+        "types": "./dist/sdk/generated/clients/ivs/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/ivs/schemas.js"
+      },
+      "./ivschat": {
+        "types": "./dist/sdk/generated/clients/ivschat/client.d.ts",
+        "default": "./dist/sdk/generated/clients/ivschat/client.js"
+      },
+      "./ivschat/schemas": {
+        "types": "./dist/sdk/generated/clients/ivschat/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/ivschat/schemas.js"
+      },
+      "./keyspacesstreams": {
+        "types": "./dist/sdk/generated/clients/keyspacesstreams/client.d.ts",
+        "default": "./dist/sdk/generated/clients/keyspacesstreams/client.js"
+      },
+      "./keyspacesstreams/schemas": {
+        "types": "./dist/sdk/generated/clients/keyspacesstreams/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/keyspacesstreams/schemas.js"
+      },
+      "./kinesis-video-archived-media": {
+        "types": "./dist/sdk/generated/clients/kinesis-video-archived-media/client.d.ts",
+        "default": "./dist/sdk/generated/clients/kinesis-video-archived-media/client.js"
+      },
+      "./kinesis-video-archived-media/schemas": {
+        "types": "./dist/sdk/generated/clients/kinesis-video-archived-media/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/kinesis-video-archived-media/schemas.js"
+      },
+      "./kinesis-video-media": {
+        "types": "./dist/sdk/generated/clients/kinesis-video-media/client.d.ts",
+        "default": "./dist/sdk/generated/clients/kinesis-video-media/client.js"
+      },
+      "./kinesis-video-media/schemas": {
+        "types": "./dist/sdk/generated/clients/kinesis-video-media/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/kinesis-video-media/schemas.js"
+      },
+      "./kinesis-video-signaling": {
+        "types": "./dist/sdk/generated/clients/kinesis-video-signaling/client.d.ts",
+        "default": "./dist/sdk/generated/clients/kinesis-video-signaling/client.js"
+      },
+      "./kinesis-video-signaling/schemas": {
+        "types": "./dist/sdk/generated/clients/kinesis-video-signaling/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/kinesis-video-signaling/schemas.js"
+      },
+      "./kinesis-video-webrtc-storage": {
+        "types": "./dist/sdk/generated/clients/kinesis-video-webrtc-storage/client.d.ts",
+        "default": "./dist/sdk/generated/clients/kinesis-video-webrtc-storage/client.js"
+      },
+      "./kinesis-video-webrtc-storage/schemas": {
+        "types": "./dist/sdk/generated/clients/kinesis-video-webrtc-storage/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/kinesis-video-webrtc-storage/schemas.js"
+      },
+      "./kinesis-video": {
+        "types": "./dist/sdk/generated/clients/kinesis-video/client.d.ts",
+        "default": "./dist/sdk/generated/clients/kinesis-video/client.js"
+      },
+      "./kinesis-video/schemas": {
+        "types": "./dist/sdk/generated/clients/kinesis-video/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/kinesis-video/schemas.js"
+      },
+      "./lakeformation": {
+        "types": "./dist/sdk/generated/clients/lakeformation/client.d.ts",
+        "default": "./dist/sdk/generated/clients/lakeformation/client.js"
+      },
+      "./lakeformation/schemas": {
+        "types": "./dist/sdk/generated/clients/lakeformation/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/lakeformation/schemas.js"
+      },
+      "./lambda-core": {
+        "types": "./dist/sdk/generated/clients/lambda-core/client.d.ts",
+        "default": "./dist/sdk/generated/clients/lambda-core/client.js"
+      },
+      "./lambda-core/schemas": {
+        "types": "./dist/sdk/generated/clients/lambda-core/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/lambda-core/schemas.js"
+      },
+      "./lambda-microvms": {
+        "types": "./dist/sdk/generated/clients/lambda-microvms/client.d.ts",
+        "default": "./dist/sdk/generated/clients/lambda-microvms/client.js"
+      },
+      "./lambda-microvms/schemas": {
+        "types": "./dist/sdk/generated/clients/lambda-microvms/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/lambda-microvms/schemas.js"
+      },
+      "./lambda-web": {
+        "types": "./dist/sdk/generated/clients/lambda-web/client.d.ts",
+        "default": "./dist/sdk/generated/clients/lambda-web/client.js"
+      },
+      "./lambda-web/schemas": {
+        "types": "./dist/sdk/generated/clients/lambda-web/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/lambda-web/schemas.js"
+      },
+      "./lex-runtime-v2": {
+        "types": "./dist/sdk/generated/clients/lex-runtime-v2/client.d.ts",
+        "default": "./dist/sdk/generated/clients/lex-runtime-v2/client.js"
+      },
+      "./lex-runtime-v2/schemas": {
+        "types": "./dist/sdk/generated/clients/lex-runtime-v2/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/lex-runtime-v2/schemas.js"
+      },
+      "./license-manager": {
+        "types": "./dist/sdk/generated/clients/license-manager/client.d.ts",
+        "default": "./dist/sdk/generated/clients/license-manager/client.js"
+      },
+      "./license-manager/schemas": {
+        "types": "./dist/sdk/generated/clients/license-manager/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/license-manager/schemas.js"
+      },
+      "./mediaconnect": {
+        "types": "./dist/sdk/generated/clients/mediaconnect/client.d.ts",
+        "default": "./dist/sdk/generated/clients/mediaconnect/client.js"
+      },
+      "./mediaconnect/schemas": {
+        "types": "./dist/sdk/generated/clients/mediaconnect/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/mediaconnect/schemas.js"
+      },
+      "./mediaconvert": {
+        "types": "./dist/sdk/generated/clients/mediaconvert/client.d.ts",
+        "default": "./dist/sdk/generated/clients/mediaconvert/client.js"
+      },
+      "./mediaconvert/schemas": {
+        "types": "./dist/sdk/generated/clients/mediaconvert/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/mediaconvert/schemas.js"
+      },
+      "./medialive": {
+        "types": "./dist/sdk/generated/clients/medialive/client.d.ts",
+        "default": "./dist/sdk/generated/clients/medialive/client.js"
+      },
+      "./medialive/schemas": {
+        "types": "./dist/sdk/generated/clients/medialive/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/medialive/schemas.js"
+      },
+      "./mediapackagev2": {
+        "types": "./dist/sdk/generated/clients/mediapackagev2/client.d.ts",
+        "default": "./dist/sdk/generated/clients/mediapackagev2/client.js"
+      },
+      "./mediapackagev2/schemas": {
+        "types": "./dist/sdk/generated/clients/mediapackagev2/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/mediapackagev2/schemas.js"
+      },
+      "./mediatailor": {
+        "types": "./dist/sdk/generated/clients/mediatailor/client.d.ts",
+        "default": "./dist/sdk/generated/clients/mediatailor/client.js"
+      },
+      "./mediatailor/schemas": {
+        "types": "./dist/sdk/generated/clients/mediatailor/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/mediatailor/schemas.js"
+      },
+      "./mwaa-serverless": {
+        "types": "./dist/sdk/generated/clients/mwaa-serverless/client.d.ts",
+        "default": "./dist/sdk/generated/clients/mwaa-serverless/client.js"
+      },
+      "./mwaa-serverless/schemas": {
+        "types": "./dist/sdk/generated/clients/mwaa-serverless/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/mwaa-serverless/schemas.js"
+      },
+      "./nova-act": {
+        "types": "./dist/sdk/generated/clients/nova-act/client.d.ts",
+        "default": "./dist/sdk/generated/clients/nova-act/client.js"
+      },
+      "./nova-act/schemas": {
+        "types": "./dist/sdk/generated/clients/nova-act/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/nova-act/schemas.js"
+      },
+      "./payment-cryptography-data": {
+        "types": "./dist/sdk/generated/clients/payment-cryptography-data/client.d.ts",
+        "default": "./dist/sdk/generated/clients/payment-cryptography-data/client.js"
+      },
+      "./payment-cryptography-data/schemas": {
+        "types": "./dist/sdk/generated/clients/payment-cryptography-data/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/payment-cryptography-data/schemas.js"
+      },
+      "./personalize-events": {
+        "types": "./dist/sdk/generated/clients/personalize-events/client.d.ts",
+        "default": "./dist/sdk/generated/clients/personalize-events/client.js"
+      },
+      "./personalize-events/schemas": {
+        "types": "./dist/sdk/generated/clients/personalize-events/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/personalize-events/schemas.js"
+      },
+      "./personalize-runtime": {
+        "types": "./dist/sdk/generated/clients/personalize-runtime/client.d.ts",
+        "default": "./dist/sdk/generated/clients/personalize-runtime/client.js"
+      },
+      "./personalize-runtime/schemas": {
+        "types": "./dist/sdk/generated/clients/personalize-runtime/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/personalize-runtime/schemas.js"
+      },
+      "./personalize": {
+        "types": "./dist/sdk/generated/clients/personalize/client.d.ts",
+        "default": "./dist/sdk/generated/clients/personalize/client.js"
+      },
+      "./personalize/schemas": {
+        "types": "./dist/sdk/generated/clients/personalize/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/personalize/schemas.js"
+      },
+      "./pinpoint-sms-voice-v2": {
+        "types": "./dist/sdk/generated/clients/pinpoint-sms-voice-v2/client.d.ts",
+        "default": "./dist/sdk/generated/clients/pinpoint-sms-voice-v2/client.js"
+      },
+      "./pinpoint-sms-voice-v2/schemas": {
+        "types": "./dist/sdk/generated/clients/pinpoint-sms-voice-v2/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/pinpoint-sms-voice-v2/schemas.js"
+      },
+      "./qapps": {
+        "types": "./dist/sdk/generated/clients/qapps/client.d.ts",
+        "default": "./dist/sdk/generated/clients/qapps/client.js"
+      },
+      "./qapps/schemas": {
+        "types": "./dist/sdk/generated/clients/qapps/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/qapps/schemas.js"
+      },
+      "./qconnect": {
+        "types": "./dist/sdk/generated/clients/qconnect/client.d.ts",
+        "default": "./dist/sdk/generated/clients/qconnect/client.js"
+      },
+      "./qconnect/schemas": {
+        "types": "./dist/sdk/generated/clients/qconnect/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/qconnect/schemas.js"
+      },
+      "./resiliencehub": {
+        "types": "./dist/sdk/generated/clients/resiliencehub/client.d.ts",
+        "default": "./dist/sdk/generated/clients/resiliencehub/client.js"
+      },
+      "./resiliencehub/schemas": {
+        "types": "./dist/sdk/generated/clients/resiliencehub/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/resiliencehub/schemas.js"
+      },
+      "./resiliencehubv2": {
+        "types": "./dist/sdk/generated/clients/resiliencehubv2/client.d.ts",
+        "default": "./dist/sdk/generated/clients/resiliencehubv2/client.js"
+      },
+      "./resiliencehubv2/schemas": {
+        "types": "./dist/sdk/generated/clients/resiliencehubv2/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/resiliencehubv2/schemas.js"
+      },
+      "./route53globalresolver": {
+        "types": "./dist/sdk/generated/clients/route53globalresolver/client.d.ts",
+        "default": "./dist/sdk/generated/clients/route53globalresolver/client.js"
+      },
+      "./route53globalresolver/schemas": {
+        "types": "./dist/sdk/generated/clients/route53globalresolver/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/route53globalresolver/schemas.js"
+      },
+      "./rum": {
+        "types": "./dist/sdk/generated/clients/rum/client.d.ts",
+        "default": "./dist/sdk/generated/clients/rum/client.js"
+      },
+      "./rum/schemas": {
+        "types": "./dist/sdk/generated/clients/rum/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/rum/schemas.js"
+      },
+      "./sagemaker-featurestore-runtime": {
+        "types": "./dist/sdk/generated/clients/sagemaker-featurestore-runtime/client.d.ts",
+        "default": "./dist/sdk/generated/clients/sagemaker-featurestore-runtime/client.js"
+      },
+      "./sagemaker-featurestore-runtime/schemas": {
+        "types": "./dist/sdk/generated/clients/sagemaker-featurestore-runtime/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/sagemaker-featurestore-runtime/schemas.js"
+      },
+      "./sagemaker-metrics": {
+        "types": "./dist/sdk/generated/clients/sagemaker-metrics/client.d.ts",
+        "default": "./dist/sdk/generated/clients/sagemaker-metrics/client.js"
+      },
+      "./sagemaker-metrics/schemas": {
+        "types": "./dist/sdk/generated/clients/sagemaker-metrics/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/sagemaker-metrics/schemas.js"
+      },
+      "./sagemaker-runtime-http2": {
+        "types": "./dist/sdk/generated/clients/sagemaker-runtime-http2/client.d.ts",
+        "default": "./dist/sdk/generated/clients/sagemaker-runtime-http2/client.js"
+      },
+      "./sagemaker-runtime-http2/schemas": {
+        "types": "./dist/sdk/generated/clients/sagemaker-runtime-http2/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/sagemaker-runtime-http2/schemas.js"
+      },
+      "./sagemakerjobruntime": {
+        "types": "./dist/sdk/generated/clients/sagemakerjobruntime/client.d.ts",
+        "default": "./dist/sdk/generated/clients/sagemakerjobruntime/client.js"
+      },
+      "./sagemakerjobruntime/schemas": {
+        "types": "./dist/sdk/generated/clients/sagemakerjobruntime/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/sagemakerjobruntime/schemas.js"
+      },
+      "./sagemakertrainingsessionruntime": {
+        "types": "./dist/sdk/generated/clients/sagemakertrainingsessionruntime/client.d.ts",
+        "default": "./dist/sdk/generated/clients/sagemakertrainingsessionruntime/client.js"
+      },
+      "./sagemakertrainingsessionruntime/schemas": {
+        "types": "./dist/sdk/generated/clients/sagemakertrainingsessionruntime/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/sagemakertrainingsessionruntime/schemas.js"
+      },
+      "./security-ir": {
+        "types": "./dist/sdk/generated/clients/security-ir/client.d.ts",
+        "default": "./dist/sdk/generated/clients/security-ir/client.js"
+      },
+      "./security-ir/schemas": {
+        "types": "./dist/sdk/generated/clients/security-ir/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/security-ir/schemas.js"
+      },
+      "./securityagent": {
+        "types": "./dist/sdk/generated/clients/securityagent/client.d.ts",
+        "default": "./dist/sdk/generated/clients/securityagent/client.js"
+      },
+      "./securityagent/schemas": {
+        "types": "./dist/sdk/generated/clients/securityagent/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/securityagent/schemas.js"
+      },
+      "./signer-data": {
+        "types": "./dist/sdk/generated/clients/signer-data/client.d.ts",
+        "default": "./dist/sdk/generated/clients/signer-data/client.js"
+      },
+      "./signer-data/schemas": {
+        "types": "./dist/sdk/generated/clients/signer-data/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/signer-data/schemas.js"
+      },
+      "./socialmessaging": {
+        "types": "./dist/sdk/generated/clients/socialmessaging/client.d.ts",
+        "default": "./dist/sdk/generated/clients/socialmessaging/client.js"
+      },
+      "./socialmessaging/schemas": {
+        "types": "./dist/sdk/generated/clients/socialmessaging/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/socialmessaging/schemas.js"
+      },
+      "./transcribe-streaming": {
+        "types": "./dist/sdk/generated/clients/transcribe-streaming/client.d.ts",
+        "default": "./dist/sdk/generated/clients/transcribe-streaming/client.js"
+      },
+      "./transcribe-streaming/schemas": {
+        "types": "./dist/sdk/generated/clients/transcribe-streaming/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/transcribe-streaming/schemas.js"
+      },
+      "./workspaces-instances": {
+        "types": "./dist/sdk/generated/clients/workspaces-instances/client.d.ts",
+        "default": "./dist/sdk/generated/clients/workspaces-instances/client.js"
+      },
+      "./workspaces-instances/schemas": {
+        "types": "./dist/sdk/generated/clients/workspaces-instances/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/workspaces-instances/schemas.js"
+      },
+      "./workspaces-web": {
+        "types": "./dist/sdk/generated/clients/workspaces-web/client.d.ts",
+        "default": "./dist/sdk/generated/clients/workspaces-web/client.js"
+      },
+      "./workspaces-web/schemas": {
+        "types": "./dist/sdk/generated/clients/workspaces-web/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/workspaces-web/schemas.js"
+      },
+      "./amplify": {
+        "types": "./dist/sdk/generated/clients/amplify/client.d.ts",
+        "default": "./dist/sdk/generated/clients/amplify/client.js"
+      },
+      "./amplify/schemas": {
+        "types": "./dist/sdk/generated/clients/amplify/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/amplify/schemas.js"
+      },
+      "./appintegrations": {
+        "types": "./dist/sdk/generated/clients/appintegrations/client.d.ts",
+        "default": "./dist/sdk/generated/clients/appintegrations/client.js"
+      },
+      "./appintegrations/schemas": {
+        "types": "./dist/sdk/generated/clients/appintegrations/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/appintegrations/schemas.js"
+      },
+      "./bedrock-agent-runtime": {
+        "types": "./dist/sdk/generated/clients/bedrock-agent-runtime/client.d.ts",
+        "default": "./dist/sdk/generated/clients/bedrock-agent-runtime/client.js"
+      },
+      "./bedrock-agent-runtime/schemas": {
+        "types": "./dist/sdk/generated/clients/bedrock-agent-runtime/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/bedrock-agent-runtime/schemas.js"
+      },
+      "./bedrock-data-automation": {
+        "types": "./dist/sdk/generated/clients/bedrock-data-automation/client.d.ts",
+        "default": "./dist/sdk/generated/clients/bedrock-data-automation/client.js"
+      },
+      "./bedrock-data-automation/schemas": {
+        "types": "./dist/sdk/generated/clients/bedrock-data-automation/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/bedrock-data-automation/schemas.js"
+      },
+      "./chime-sdk-identity": {
+        "types": "./dist/sdk/generated/clients/chime-sdk-identity/client.d.ts",
+        "default": "./dist/sdk/generated/clients/chime-sdk-identity/client.js"
+      },
+      "./chime-sdk-identity/schemas": {
+        "types": "./dist/sdk/generated/clients/chime-sdk-identity/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/chime-sdk-identity/schemas.js"
+      },
+      "./chime-sdk-media-pipelines": {
+        "types": "./dist/sdk/generated/clients/chime-sdk-media-pipelines/client.d.ts",
+        "default": "./dist/sdk/generated/clients/chime-sdk-media-pipelines/client.js"
+      },
+      "./chime-sdk-media-pipelines/schemas": {
+        "types": "./dist/sdk/generated/clients/chime-sdk-media-pipelines/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/chime-sdk-media-pipelines/schemas.js"
+      },
+      "./chime-sdk-meetings": {
+        "types": "./dist/sdk/generated/clients/chime-sdk-meetings/client.d.ts",
+        "default": "./dist/sdk/generated/clients/chime-sdk-meetings/client.js"
+      },
+      "./chime-sdk-meetings/schemas": {
+        "types": "./dist/sdk/generated/clients/chime-sdk-meetings/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/chime-sdk-meetings/schemas.js"
+      },
+      "./chime-sdk-messaging": {
+        "types": "./dist/sdk/generated/clients/chime-sdk-messaging/client.d.ts",
+        "default": "./dist/sdk/generated/clients/chime-sdk-messaging/client.js"
+      },
+      "./chime-sdk-messaging/schemas": {
+        "types": "./dist/sdk/generated/clients/chime-sdk-messaging/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/chime-sdk-messaging/schemas.js"
+      },
+      "./chime-sdk-voice": {
+        "types": "./dist/sdk/generated/clients/chime-sdk-voice/client.d.ts",
+        "default": "./dist/sdk/generated/clients/chime-sdk-voice/client.js"
+      },
+      "./chime-sdk-voice/schemas": {
+        "types": "./dist/sdk/generated/clients/chime-sdk-voice/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/chime-sdk-voice/schemas.js"
+      },
+      "./cleanroomsml": {
+        "types": "./dist/sdk/generated/clients/cleanroomsml/client.d.ts",
+        "default": "./dist/sdk/generated/clients/cleanroomsml/client.js"
+      },
+      "./cleanroomsml/schemas": {
+        "types": "./dist/sdk/generated/clients/cleanroomsml/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/cleanroomsml/schemas.js"
+      },
+      "./compute-optimizer-automation": {
+        "types": "./dist/sdk/generated/clients/compute-optimizer-automation/client.d.ts",
+        "default": "./dist/sdk/generated/clients/compute-optimizer-automation/client.js"
+      },
+      "./compute-optimizer-automation/schemas": {
+        "types": "./dist/sdk/generated/clients/compute-optimizer-automation/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/compute-optimizer-automation/schemas.js"
+      },
+      "./connectcampaignsv2": {
+        "types": "./dist/sdk/generated/clients/connectcampaignsv2/client.d.ts",
+        "default": "./dist/sdk/generated/clients/connectcampaignsv2/client.js"
+      },
+      "./connectcampaignsv2/schemas": {
+        "types": "./dist/sdk/generated/clients/connectcampaignsv2/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/connectcampaignsv2/schemas.js"
+      },
+      "./connectparticipant": {
+        "types": "./dist/sdk/generated/clients/connectparticipant/client.d.ts",
+        "default": "./dist/sdk/generated/clients/connectparticipant/client.js"
+      },
+      "./connectparticipant/schemas": {
+        "types": "./dist/sdk/generated/clients/connectparticipant/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/connectparticipant/schemas.js"
+      },
+      "./devops-agent": {
+        "types": "./dist/sdk/generated/clients/devops-agent/client.d.ts",
+        "default": "./dist/sdk/generated/clients/devops-agent/client.js"
+      },
+      "./devops-agent/schemas": {
+        "types": "./dist/sdk/generated/clients/devops-agent/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/devops-agent/schemas.js"
+      },
+      "./iot-managed-integrations": {
+        "types": "./dist/sdk/generated/clients/iot-managed-integrations/client.d.ts",
+        "default": "./dist/sdk/generated/clients/iot-managed-integrations/client.js"
+      },
+      "./iot-managed-integrations/schemas": {
+        "types": "./dist/sdk/generated/clients/iot-managed-integrations/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/iot-managed-integrations/schemas.js"
+      },
+      "./iotsitewise": {
+        "types": "./dist/sdk/generated/clients/iotsitewise/client.d.ts",
+        "default": "./dist/sdk/generated/clients/iotsitewise/client.js"
+      },
+      "./iotsitewise/schemas": {
+        "types": "./dist/sdk/generated/clients/iotsitewise/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/iotsitewise/schemas.js"
+      },
+      "./lex-models-v2": {
+        "types": "./dist/sdk/generated/clients/lex-models-v2/client.d.ts",
+        "default": "./dist/sdk/generated/clients/lex-models-v2/client.js"
+      },
+      "./lex-models-v2/schemas": {
+        "types": "./dist/sdk/generated/clients/lex-models-v2/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/lex-models-v2/schemas.js"
+      },
+      "./location": {
+        "types": "./dist/sdk/generated/clients/location/client.d.ts",
+        "default": "./dist/sdk/generated/clients/location/client.js"
+      },
+      "./location/schemas": {
+        "types": "./dist/sdk/generated/clients/location/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/location/schemas.js"
+      },
+      "./mailmanager": {
+        "types": "./dist/sdk/generated/clients/mailmanager/client.d.ts",
+        "default": "./dist/sdk/generated/clients/mailmanager/client.js"
+      },
+      "./mailmanager/schemas": {
+        "types": "./dist/sdk/generated/clients/mailmanager/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/mailmanager/schemas.js"
+      },
+      "./notificationscontacts": {
+        "types": "./dist/sdk/generated/clients/notificationscontacts/client.d.ts",
+        "default": "./dist/sdk/generated/clients/notificationscontacts/client.js"
+      },
+      "./notificationscontacts/schemas": {
+        "types": "./dist/sdk/generated/clients/notificationscontacts/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/notificationscontacts/schemas.js"
+      },
+      "./payment-cryptography": {
+        "types": "./dist/sdk/generated/clients/payment-cryptography/client.d.ts",
+        "default": "./dist/sdk/generated/clients/payment-cryptography/client.js"
+      },
+      "./payment-cryptography/schemas": {
+        "types": "./dist/sdk/generated/clients/payment-cryptography/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/payment-cryptography/schemas.js"
+      },
+      "./s3files": {
+        "types": "./dist/sdk/generated/clients/s3files/client.d.ts",
+        "default": "./dist/sdk/generated/clients/s3files/client.js"
+      },
+      "./s3files/schemas": {
+        "types": "./dist/sdk/generated/clients/s3files/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/s3files/schemas.js"
+      },
+      "./sagemaker-runtime": {
+        "types": "./dist/sdk/generated/clients/sagemaker-runtime/client.d.ts",
+        "default": "./dist/sdk/generated/clients/sagemaker-runtime/client.js"
+      },
+      "./sagemaker-runtime/schemas": {
+        "types": "./dist/sdk/generated/clients/sagemaker-runtime/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/sagemaker-runtime/schemas.js"
+      },
+      "./workspaces": {
+        "types": "./dist/sdk/generated/clients/workspaces/client.d.ts",
+        "default": "./dist/sdk/generated/clients/workspaces/client.js"
+      },
+      "./workspaces/schemas": {
+        "types": "./dist/sdk/generated/clients/workspaces/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/workspaces/schemas.js"
+      },
+      "./account-access": {
+        "types": "./dist/sdk/generated/clients/account-access/client.d.ts",
+        "default": "./dist/sdk/generated/clients/account-access/client.js"
+      },
+      "./account-access/schemas": {
+        "types": "./dist/sdk/generated/clients/account-access/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/account-access/schemas.js"
+      },
+      "./invoicing": {
+        "types": "./dist/sdk/generated/clients/invoicing/client.d.ts",
+        "default": "./dist/sdk/generated/clients/invoicing/client.js"
+      },
+      "./invoicing/schemas": {
+        "types": "./dist/sdk/generated/clients/invoicing/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/invoicing/schemas.js"
+      },
+      "./mpa": {
+        "types": "./dist/sdk/generated/clients/mpa/client.d.ts",
+        "default": "./dist/sdk/generated/clients/mpa/client.js"
+      },
+      "./mpa/schemas": {
+        "types": "./dist/sdk/generated/clients/mpa/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/mpa/schemas.js"
+      },
+      "./pca-connector-ad": {
+        "types": "./dist/sdk/generated/clients/pca-connector-ad/client.d.ts",
+        "default": "./dist/sdk/generated/clients/pca-connector-ad/client.js"
+      },
+      "./pca-connector-ad/schemas": {
+        "types": "./dist/sdk/generated/clients/pca-connector-ad/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/pca-connector-ad/schemas.js"
+      },
+      "./pca-connector-scep": {
+        "types": "./dist/sdk/generated/clients/pca-connector-scep/client.d.ts",
+        "default": "./dist/sdk/generated/clients/pca-connector-scep/client.js"
+      },
+      "./pca-connector-scep/schemas": {
+        "types": "./dist/sdk/generated/clients/pca-connector-scep/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/pca-connector-scep/schemas.js"
+      },
+      "./sagemaker-a2i-runtime": {
+        "types": "./dist/sdk/generated/clients/sagemaker-a2i-runtime/client.d.ts",
+        "default": "./dist/sdk/generated/clients/sagemaker-a2i-runtime/client.js"
+      },
+      "./sagemaker-a2i-runtime/schemas": {
+        "types": "./dist/sdk/generated/clients/sagemaker-a2i-runtime/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/sagemaker-a2i-runtime/schemas.js"
+      },
+      "./ssm-guiconnect": {
+        "types": "./dist/sdk/generated/clients/ssm-guiconnect/client.d.ts",
+        "default": "./dist/sdk/generated/clients/ssm-guiconnect/client.js"
+      },
+      "./ssm-guiconnect/schemas": {
+        "types": "./dist/sdk/generated/clients/ssm-guiconnect/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/ssm-guiconnect/schemas.js"
       },
       "./bootstrap": {
         "types": "./awsBootstrap.ts",

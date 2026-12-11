@@ -1,0 +1,9 @@
+{
+  "serviceName": "MediaLive",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/medialive/service/2017-10-14/medialive-2017-10-14.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "8d5e3aa72450182150682e007fd74831b42eff67189c7432f79c8ab0139ab8a6",
+    "serviceId": "com.amazonaws.medialive#MediaLive"
+  }
+}

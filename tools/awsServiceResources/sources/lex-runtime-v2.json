@@ -1,0 +1,9 @@
+{
+  "serviceName": "LexRuntimeV2",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/lex-runtime-v2/service/2020-08-07/lex-runtime-v2-2020-08-07.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "ff65ea611b9eb7f4896aa3def174d7f57031acf15a4d39d1ba1ff8d67f363c8b",
+    "serviceId": "com.amazonaws.lexruntimev2#AWSDeepSenseRunTimeServiceApi2_0"
+  }
+}

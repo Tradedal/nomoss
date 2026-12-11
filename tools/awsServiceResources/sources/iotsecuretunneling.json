@@ -1,0 +1,9 @@
+{
+  "serviceName": "IoTSecureTunneling",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/iotsecuretunneling/service/2018-10-05/iotsecuretunneling-2018-10-05.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "822fedfee2d6ef4fea291eca95d9eed921eec6c5f5f72c0a17d5656c4bf35027",
+    "serviceId": "com.amazonaws.iotsecuretunneling#IoTSecuredTunneling"
+  }
+}

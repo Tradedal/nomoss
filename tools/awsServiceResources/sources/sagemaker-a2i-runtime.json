@@ -1,0 +1,9 @@
+{
+  "serviceName": "SageMakerA2IRuntime",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/sagemaker-a2i-runtime/service/2019-11-07/sagemaker-a2i-runtime-2019-11-07.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "789d98a957f9fc8aaecdf2fc8b0e07086699cfdd261b8c2b0843e3e571b163db",
+    "serviceId": "com.amazonaws.sagemakera2iruntime#AmazonSageMakerA2IRuntime"
+  }
+}

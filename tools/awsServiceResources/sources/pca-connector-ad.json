@@ -1,0 +1,9 @@
+{
+  "serviceName": "PcaConnectorAd",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/pca-connector-ad/service/2018-05-10/pca-connector-ad-2018-05-10.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "3a5b35be7e8064b62f7d92f816693bbaf016da2dbc47f46df8d6a7eef7059148",
+    "serviceId": "com.amazonaws.pcaconnectorad#PcaConnectorAd"
+  }
+}

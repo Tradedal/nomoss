@@ -185,6 +185,7 @@ export const AwsRestRequest = Schema.TaggedStruct("Rest", {
       ),
       headers: Schema.Record(Schema.String, Schema.String),
       status: Schema.optionalKey(Schema.NonEmptyString),
+      statusOnly: Schema.optionalKey(Schema.Literal(true)),
     }),
   ),
 });
@@ -210,6 +211,7 @@ export const AwsOpenApiOperation = Schema.Struct({
   operationId: Identifier,
   responses: ClientOperation.fields.responses,
   "x-aws-idempotency-tokens": Schema.Array(Identifier),
+  "x-aws-unsigned-payload": Schema.optionalKey(Schema.Literal(true)),
   "x-aws-pagination": Schema.optionalKey(AwsPagination),
   "x-aws-event-stream": Schema.optionalKey(
     Schema.Struct({
@@ -257,6 +259,7 @@ export interface AwsOpenApiInvocation {
   readonly description: string | undefined;
   readonly name: string;
   readonly unsigned: true | undefined;
+  readonly unsignedPayload: true | undefined;
 
   readonly method: typeof AwsOpenApiMethod.Type;
   readonly path: `/${string}`;

@@ -1,0 +1,89 @@
+{
+  "serviceName": "WorkSpaces",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/workspaces/service/2015-04-08/workspaces-2015-04-08.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "54407f2e433ce11b298405691b6aa679e5ea7dda58dfd2487c902a8003e27c9c",
+    "serviceId": "com.amazonaws.workspaces#WorkspacesService",
+    "corrections": [
+      {
+        "id": "addinurl-unicode-pattern",
+        "reason": "Remove redundant escapes from literal punctuation so JavaScript accepts the pattern in Unicode mode.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.workspaces#AddInUrl",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^(http|https)\\://\\S+$",
+        "value": "^(http|https)://\\S+$"
+      },
+      {
+        "id": "alphanumericdashunderscorenonemptystring-unicode-pattern",
+        "reason": "Remove redundant escapes from literal punctuation so JavaScript accepts the pattern in Unicode mode.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.workspaces#AlphanumericDashUnderscoreNonEmptyString",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[a-zA-Z0-9\\_\\-]{1,1000}$",
+        "value": "^[a-zA-Z0-9_\\-]{1,1000}$"
+      },
+      {
+        "id": "clienturl-unicode-pattern",
+        "reason": "Remove redundant escapes from literal punctuation so JavaScript accepts the pattern in Unicode mode.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.workspaces#ClientUrl",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^(http|https)\\://\\S+$",
+        "value": "^(http|https)://\\S+$"
+      },
+      {
+        "id": "ec2imageid-unicode-pattern",
+        "reason": "A hyphen outside a character class matches literally. Remove its escape for Unicode mode.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.workspaces#Ec2ImageId",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^ami\\-([a-f0-9]{8}|[a-f0-9]{17})$",
+        "value": "^ami-([a-f0-9]{8}|[a-f0-9]{17})$"
+      },
+      {
+        "id": "ec2importtaskid-unicode-pattern",
+        "reason": "A hyphen outside a character class matches literally. Remove its escape for Unicode mode.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.workspaces#Ec2ImportTaskId",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^import-ami\\-([a-zA-Z0-9]{8}|[a-zA-Z0-9]{17})$",
+        "value": "^import-ami-([a-zA-Z0-9]{8}|[a-zA-Z0-9]{17})$"
+      },
+      {
+        "id": "samluseraccessurl-unicode-pattern",
+        "reason": "Remove redundant escapes from literal punctuation so JavaScript accepts the pattern in Unicode mode.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.workspaces#SamlUserAccessUrl",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^(http|https)\\://\\S+$",
+        "value": "^(http|https)://\\S+$"
+      }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "serviceName": "SecurityIR",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/security-ir/service/2018-05-10/security-ir-2018-05-10.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "576727bb0768749b610104881387169e51325cb7410049f5319be6f4f2691488",
+    "serviceId": "com.amazonaws.securityir#SecurityIncidentResponse"
+  }
+}

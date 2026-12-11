@@ -1,0 +1,9 @@
+{
+  "serviceName": "KinesisVideo",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/kinesis-video/service/2017-09-30/kinesis-video-2017-09-30.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "1913e53822ef95ac902b3b233cc79f3b2e23526277e580148989eee1ab6681c3",
+    "serviceId": "com.amazonaws.kinesisvideo#KinesisVideo_20170930"
+  }
+}

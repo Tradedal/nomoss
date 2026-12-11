@@ -1,0 +1,9 @@
+{
+  "serviceName": "IVSRealTime",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/ivs-realtime/service/2020-07-14/ivs-realtime-2020-07-14.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "d21e05af70314bc16e93d76148915803df968e306c9e1f8dfe8f3c0c96cec84b",
+    "serviceId": "com.amazonaws.ivsrealtime#AmazonInteractiveVideoServiceRealTime"
+  }
+}

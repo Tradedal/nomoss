@@ -1,0 +1,466 @@
+{
+  "serviceName": "Amplify",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/amplify/service/2017-07-25/amplify-2017-07-25.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "9033c233888c2fb8bd4bdf91d86a14933c5b046e89daf13680c126b5ea73a77d",
+    "serviceId": "com.amazonaws.amplify#Amplify",
+    "corrections": [
+      {
+        "id": "accesstoken-unicode-pattern",
+        "reason": "Match line breaks as well as other characters, as required by the dotAll flag.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.amplify#AccessToken",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^(?s).+$",
+        "value": "^[\\s\\S]+$"
+      },
+      {
+        "id": "artifactid-unicode-pattern",
+        "reason": "The dotAll flag has no effect after the start anchor because the pattern contains no dot.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.amplify#ArtifactId",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^(?s)",
+        "value": "^"
+      },
+      {
+        "id": "autobranchcreationpattern-unicode-pattern",
+        "reason": "Match line breaks as well as other characters, as required by the dotAll flag.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.amplify#AutoBranchCreationPattern",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^(?s).+$",
+        "value": "^[\\s\\S]+$"
+      },
+      {
+        "id": "autosubdomaincreationpattern-unicode-pattern",
+        "reason": "Match line breaks as well as other characters, as required by the dotAll flag.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.amplify#AutoSubDomainCreationPattern",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^(?s).+$",
+        "value": "^[\\s\\S]+$"
+      },
+      {
+        "id": "backendenvironmentarn-unicode-pattern",
+        "reason": "The dotAll flag has no effect after the start anchor because the pattern contains no dot.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.amplify#BackendEnvironmentArn",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^(?s)",
+        "value": "^"
+      },
+      {
+        "id": "basicauthcredentials-unicode-pattern",
+        "reason": "The dotAll flag has no effect after the start anchor because the pattern contains no dot.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.amplify#BasicAuthCredentials",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^(?s)",
+        "value": "^"
+      },
+      {
+        "id": "brancharn-unicode-pattern",
+        "reason": "The dotAll flag has no effect after the start anchor because the pattern contains no dot.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.amplify#BranchArn",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^(?s)",
+        "value": "^"
+      },
+      {
+        "id": "branchname-unicode-pattern",
+        "reason": "Match line breaks as well as other characters, as required by the dotAll flag.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.amplify#BranchName",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^(?s).+$",
+        "value": "^[\\s\\S]+$"
+      },
+      {
+        "id": "buildspec-unicode-pattern",
+        "reason": "Match line breaks as well as other characters, as required by the dotAll flag.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.amplify#BuildSpec",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^(?s).+$",
+        "value": "^[\\s\\S]+$"
+      },
+      {
+        "id": "commitid-unicode-pattern",
+        "reason": "The dotAll flag has no effect after the start anchor because the pattern contains no dot.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.amplify#CommitId",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^(?s)",
+        "value": "^"
+      },
+      {
+        "id": "commitmessage-unicode-pattern",
+        "reason": "The dotAll flag has no effect after the start anchor because the pattern contains no dot.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.amplify#CommitMessage",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^(?s)",
+        "value": "^"
+      },
+      {
+        "id": "computerolearn-unicode-pattern",
+        "reason": "The dotAll flag has no effect after the start anchor because the pattern contains no dot.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.amplify#ComputeRoleArn",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^(?s)",
+        "value": "^"
+      },
+      {
+        "id": "condition-unicode-pattern",
+        "reason": "The dotAll flag has no effect after the start anchor because the pattern contains no dot.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.amplify#Condition",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^(?s)",
+        "value": "^"
+      },
+      {
+        "id": "customheaders-unicode-pattern",
+        "reason": "The dotAll flag has no effect after the start anchor because the pattern contains no dot.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.amplify#CustomHeaders",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^(?s)",
+        "value": "^"
+      },
+      {
+        "id": "deploymentartifacts-unicode-pattern",
+        "reason": "Match line breaks as well as other characters, as required by the dotAll flag.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.amplify#DeploymentArtifacts",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^(?s).+$",
+        "value": "^[\\s\\S]+$"
+      },
+      {
+        "id": "description-unicode-pattern",
+        "reason": "The dotAll flag has no effect after the start anchor because the pattern contains no dot.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.amplify#Description",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^(?s)",
+        "value": "^"
+      },
+      {
+        "id": "displayname-unicode-pattern",
+        "reason": "The dotAll flag has no effect after the start anchor because the pattern contains no dot.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.amplify#DisplayName",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^(?s)",
+        "value": "^"
+      },
+      {
+        "id": "domainprefix-unicode-pattern",
+        "reason": "The dotAll flag has no effect after the start anchor because the pattern contains no dot.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.amplify#DomainPrefix",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^(?s)",
+        "value": "^"
+      },
+      {
+        "id": "envkey-unicode-pattern",
+        "reason": "The dotAll flag has no effect after the start anchor because the pattern contains no dot.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.amplify#EnvKey",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^(?s)",
+        "value": "^"
+      },
+      {
+        "id": "envvalue-unicode-pattern",
+        "reason": "The dotAll flag has no effect after the start anchor because the pattern contains no dot.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.amplify#EnvValue",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^(?s)",
+        "value": "^"
+      },
+      {
+        "id": "environmentname-unicode-pattern",
+        "reason": "Match line breaks as well as other characters, as required by the dotAll flag.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.amplify#EnvironmentName",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^(?s).+$",
+        "value": "^[\\s\\S]+$"
+      },
+      {
+        "id": "filename-unicode-pattern",
+        "reason": "The dotAll flag has no effect after the start anchor because the pattern contains no dot.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.amplify#FileName",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^(?s)",
+        "value": "^"
+      },
+      {
+        "id": "framework-unicode-pattern",
+        "reason": "The dotAll flag has no effect after the start anchor because the pattern contains no dot.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.amplify#Framework",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^(?s)",
+        "value": "^"
+      },
+      {
+        "id": "jobreason-unicode-pattern",
+        "reason": "The dotAll flag has no effect after the start anchor because the pattern contains no dot.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.amplify#JobReason",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^(?s)",
+        "value": "^"
+      },
+      {
+        "id": "md5hash-unicode-pattern",
+        "reason": "The dotAll flag has no effect after the start anchor because the pattern contains no dot.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.amplify#MD5Hash",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^(?s)",
+        "value": "^"
+      },
+      {
+        "id": "name-unicode-pattern",
+        "reason": "Match line breaks as well as other characters, as required by the dotAll flag.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.amplify#Name",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^(?s).+$",
+        "value": "^[\\s\\S]+$"
+      },
+      {
+        "id": "nexttoken-unicode-pattern",
+        "reason": "The dotAll flag has no effect after the start anchor because the pattern contains no dot.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.amplify#NextToken",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^(?s)",
+        "value": "^"
+      },
+      {
+        "id": "oauthtoken-unicode-pattern",
+        "reason": "The dotAll flag has no effect after the start anchor because the pattern contains no dot.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.amplify#OauthToken",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^(?s)",
+        "value": "^"
+      },
+      {
+        "id": "pullrequestenvironmentname-unicode-pattern",
+        "reason": "The dotAll flag has no effect after the start anchor because the pattern contains no dot.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.amplify#PullRequestEnvironmentName",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^(?s)",
+        "value": "^"
+      },
+      {
+        "id": "repository-unicode-pattern",
+        "reason": "The dotAll flag has no effect after the start anchor because the pattern contains no dot.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.amplify#Repository",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^(?s)",
+        "value": "^"
+      },
+      {
+        "id": "servicerolearn-unicode-pattern",
+        "reason": "The dotAll flag has no effect after the start anchor because the pattern contains no dot.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.amplify#ServiceRoleArn",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^(?s)",
+        "value": "^"
+      },
+      {
+        "id": "source-unicode-pattern",
+        "reason": "Match line breaks as well as other characters, as required by the dotAll flag.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.amplify#Source",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^(?s).+$",
+        "value": "^[\\s\\S]+$"
+      },
+      {
+        "id": "stackname-unicode-pattern",
+        "reason": "Match line breaks as well as other characters, as required by the dotAll flag.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.amplify#StackName",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^(?s).+$",
+        "value": "^[\\s\\S]+$"
+      },
+      {
+        "id": "target-unicode-pattern",
+        "reason": "Match line breaks as well as other characters, as required by the dotAll flag.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.amplify#Target",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^(?s).+$",
+        "value": "^[\\s\\S]+$"
+      },
+      {
+        "id": "webhookid-unicode-pattern",
+        "reason": "The dotAll flag has no effect after the start anchor because the pattern contains no dot.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.amplify#WebhookId",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^(?s)",
+        "value": "^"
+      }
+    ]
+  }
+}

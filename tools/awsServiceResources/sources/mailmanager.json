@@ -1,0 +1,24 @@
+{
+  "serviceName": "MailManager",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/mailmanager/service/2023-10-17/mailmanager-2023-10-17.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "7e6d05d13cac582d3799813fee7936b00013762bfe5314aa4552fb5c8d9800a8",
+    "serviceId": "com.amazonaws.mailmanager#MailManagerSvc",
+    "corrections": [
+      {
+        "id": "headername-unicode-pattern",
+        "reason": "A hyphen outside a character class matches literally. Remove its escape for Unicode mode.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.mailmanager#HeaderName",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[xX]\\-[a-zA-Z0-9\\-]+$",
+        "value": "^[xX]-[a-zA-Z0-9\\-]+$"
+      }
+    ]
+  }
+}

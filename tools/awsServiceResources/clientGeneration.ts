@@ -4,7 +4,6 @@ import {
   Data,
   Effect,
   FileSystem,
-  Match,
   Schema,
 } from "effect";
 import { SourceCorrections } from "../codegen/sourceCorrections.js";
@@ -152,61 +151,42 @@ export class AwsServiceClientGeneration extends Context.Service<AwsServiceClient
       });
 
       /**
-       * The generateBatch method attempts each distinct manifest and returns
-       * the published entry files. If any manifest fails, callers can inspect
-       * AwsClientBatchFailed for both the published paths and individual errors.
+       * The generateBatch method reports manifest errors separately so other
+       * services can still publish. A shared validation failure keeps every
+       * previous client in place and reports the compiler or Biome error once.
        *
-       * @see ../../refs/effect/packages/effect/src/Effect.ts (partition and matchEffect)
-       * @see ../../refs/effect/packages/effect/src/Array.ts (chunksOf)
+       * @see ../../refs/effect/packages/effect/src/Effect.ts (partition)
+       * @see ../../refs/effect/packages/effect/src/Array.ts (dedupeWith)
        */
       const generateBatch = Effect.fn("codegen.aws.batch")(function* (
         manifests: ReadonlyArray<string>,
       ) {
-        // Each group shares a TypeScript project. Limiting the group to eight
-        // clients lets the compiler release their schemas between checks.
-        // See ../../refs/effect/packages/effect/src/Array.ts (chunksOf).
-        const groups = Arr.chunksOf(Arr.dedupe(manifests), 8);
-        const results = yield* Effect.forEach(
-          groups,
-          Effect.fnUntraced(function* (group) {
-            const [ready, rejected] = yield* Effect.partition(
-              group,
-              (manifest) =>
-                prepare(manifest).pipe(Effect.mapError(failure(manifest))),
-            );
-            const clients = Arr.map(ready, ({ client }) => client);
-            const entries = Arr.map(clients, ({ entry }) => entry);
-
-            // A rejected group can still contain valid clients. Retry their
-            // checks separately so each failure identifies its own manifest.
-            // See ../../refs/effect/packages/effect/src/Effect.ts (partition).
-            const individually = Effect.fnUntraced(function* () {
-              return yield* Effect.partition(ready, ({ manifest, client }) =>
-                operations.publishClients([client], client.directory).pipe(
-                  Effect.map(() => client.entry),
-                  Effect.mapError(failure(manifest)),
-                ),
-              );
-            });
-            const distinct =
-              entries.length > 1 &&
-              Arr.dedupe(entries).length === entries.length;
-            const [published, failed] = yield* Match.value(distinct).pipe(
-              Match.when(true, () =>
-                operations.publishClients(clients).pipe(
-                  Effect.matchEffect({
-                    onSuccess: () => Effect.succeed([entries, []] as const),
-                    onFailure: () => individually(),
-                  }),
-                ),
-              ),
-              Match.orElse(() => individually()),
-            );
-            return { published, failures: Arr.appendAll(rejected, failed) };
-          }),
+        const [ready, rejected] = yield* Effect.partition(
+          Arr.dedupe(manifests),
+          (manifest) =>
+            prepare(manifest).pipe(Effect.mapError(failure(manifest))),
+          { concurrency: 1 },
         );
-        const published = Arr.flatMap(results, (result) => result.published);
-        const failures = Arr.flatMap(results, (result) => result.failures);
+
+        const distinct = Arr.dedupeWith(
+          ready,
+          (left, right) => left.client.entry === right.client.entry,
+        );
+        const clients = Arr.map(distinct, ({ client }) => client);
+        const entries = Arr.map(clients, ({ entry }) => entry);
+
+        const { published, failures } = yield* operations
+          .publishClients(clients)
+          .pipe(
+            Effect.when(Effect.succeed(entries.length > 0)),
+            Effect.match({
+              onSuccess: () => ({ published: entries, failures: rejected }),
+              onFailure: (error) => ({
+                published: [],
+                failures: Arr.append(rejected, failure("batch")(error)),
+              }),
+            }),
+          );
 
         yield* Effect.fail(
           new AwsClientBatchFailed({ published, failures }),

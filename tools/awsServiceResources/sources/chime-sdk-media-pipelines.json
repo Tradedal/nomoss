@@ -1,0 +1,37 @@
+{
+  "serviceName": "ChimeSDKMediaPipelines",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/chime-sdk-media-pipelines/service/2021-07-15/chime-sdk-media-pipelines-2021-07-15.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "251918ed38214f2ce08f24acab3d185b8f974494d89b79807f882bc5ad2b9dae",
+    "serviceId": "com.amazonaws.chimesdkmediapipelines#ChimeSDKMediaPipelinesService",
+    "corrections": [
+      {
+        "id": "amazonresourcename-unicode-pattern",
+        "reason": "Remove redundant escapes from literal punctuation so JavaScript accepts the pattern in Unicode mode.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.chimesdkmediapipelines#AmazonResourceName",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^arn[\\/\\:\\-\\_\\.a-zA-Z0-9]+$",
+        "value": "^arn[\\/:\\-_\\.a-zA-Z0-9]+$"
+      },
+      {
+        "id": "arn-unicode-pattern",
+        "reason": "Remove redundant escapes from literal punctuation so JavaScript accepts the pattern in Unicode mode.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.chimesdkmediapipelines#Arn",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^arn[\\/\\:\\-\\_\\.a-zA-Z0-9]+$",
+        "value": "^arn[\\/:\\-_\\.a-zA-Z0-9]+$"
+      }
+    ]
+  }
+}
