@@ -6,6 +6,30 @@
 
 `@nomoss/aws` contains the [AWS](https://docs.aws.amazon.com/) SDK and the Nomoss stack provider. Use imports such as `@nomoss/aws/sts` to call the API directly. Import `@nomoss/aws/provider` and declarations from `@nomoss/aws/resources/<service>/<resource>` when you deploy a stack. The [SDK guide](sdk/README.md) shows how to use AWS clients without the stack engine.
 
+## SDK size and latency
+
+Nomoss uses AWS service models to generate typed operations. The SDK rejects invalid inputs before it sends a request and checks successful responses against their schemas before it returns data. These checks add work to each call, and Nomoss aims to keep that cost low. The generator shares repeated schema definitions and lets bundlers discard declarations for operations an application never imports. The goal is for an application to load as little code at startup as it would with AWS SDK v3, or less.
+
+The [bundle benchmark](https://github.com/Tradedal/nomoss/blob/dev/docs/development/testing.md#compare-sdk-speed-on-aws) builds one operation at a time with the same esbuild settings for both SDKs. Startup size counts the minified Node.js code that static imports load. Deployment size also counts code the SDK can load on demand, such as credential providers. Both builds include default credential discovery.
+
+| Operation | Nomoss startup (KiB) | AWS SDK v3 startup (KiB) | Nomoss deployment (KiB) | AWS SDK v3 deployment (KiB) |
+| --- | ---: | ---: | ---: | ---: |
+| S3 `HeadObject` | 323.5 | 311.8 | 462.8 | 400.5 |
+| Lambda `GetFunctionConfiguration` | 262.9 | 253.5 | 424.3 | 346.1 |
+| STS `GetCallerIdentity` | 251.8 | 192.7 | 411.8 | 295.0 |
+
+Nomoss loaded about 4% more code at startup for S3 and Lambda and 31% more for STS. All three Nomoss deployment bundles were larger.
+
+The live benchmark used the same AWS resources and credential session in `us-east-1`. It alternated which SDK went first across 30 request pairs per operation after warmup.
+
+| Operation | Nomoss median / p95 (ms) | AWS SDK v3 median / p95 (ms) |
+| --- | ---: | ---: |
+| S3 `HeadObject` | 40.99 / 49.64 | 39.53 / 56.59 |
+| Lambda `GetFunctionConfiguration` | 112.46 / 157.53 | 115.15 / 164.28 |
+| STS `GetCallerIdentity` | 30.34 / 44.42 | 27.71 / 34.21 |
+
+Median latency differed by less than 3 ms for each operation. Nomoss had a lower p95 for S3 and Lambda and a higher p95 for STS. These figures include the AWS network round trip and all client work. They measure the cost of the full call; a separate benchmark would be needed to measure validation alone.
+
 ## Support
 
 Nomoss can deploy, update, and remove supported resources such as VPCs, subnets, IAM roles, S3 buckets, and Lambda functions. Some AWS types have a generated declaration but no management policy. Use the [resource coverage guide](../../docs/application/aws-resource-coverage.md) to check which types have a lifecycle and which operations have run against AWS.
