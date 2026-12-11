@@ -11,15 +11,11 @@ on:
         description: Run an explicitly approved stable release on main
         type: boolean
         default: false
-      retry_staging_run:
-        description: Retry Stripe and Tastytrade staging from this verified run
-        type: string
-        default: ""
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
 jobs:
   prepare_archives:
-    if: (github.ref_name == 'dev' || (github.ref_name == 'main' && github.event_name == 'workflow_dispatch' && inputs.stable_release)) && inputs.retry_staging_run == ''
+    if: github.ref_name == 'dev' || (github.ref_name == 'main' && github.event_name == 'workflow_dispatch' && inputs.stable_release)
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -162,54 +158,6 @@ jobs:
           for archive in nomoss.tgz @nomoss-aws.tgz @nomoss-stripe.tgz @nomoss-tastytrade.tgz; do
             package_version=$(tar -xOf "$archive" package/package.json | node -p 'JSON.parse(require("fs").readFileSync(0, "utf8")).version')
             test "$package_version" = "$EXPECTED_VERSION"
-            npm stage publish "$archive" --access public
-          done
-  retry_stage_npm:
-    if: github.ref_name == 'main' && github.event_name == 'workflow_dispatch' && inputs.retry_staging_run != '' && !inputs.stable_release
-    runs-on: ubuntu-latest
-    permissions:
-      actions: read
-      contents: read
-      id-token: write
-    env:
-      GH_TOKEN: ${{ github.token }}
-      SOURCE_RUN: ${{ inputs.retry_staging_run }}
-      NPM_CONFIG_PROVENANCE: "true"
-    steps:
-      - name: Setup Node.js
-        uses: actions/setup-node@v5
-        with:
-          node-version: 24.11.1
-          package-manager-cache: false
-      - name: Install npm
-        run: npm install --global npm@11.21.3
-      - name: Download previously verified archives
-        run: |
-          case "$SOURCE_RUN" in
-            ''|*[!0-9]*) echo "Expected a numeric workflow run ID"; exit 1 ;;
-          esac
-          run_path="repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN"
-          source_sha=$(gh api "$run_path" --jq 'select(.head_branch == "main" and .path == ".github/workflows/release.yml" and .repository.full_name == env.GITHUB_REPOSITORY) | .head_sha')
-          test -n "$source_sha"
-          for job in prepare_archives release_please; do
-            result=$(gh api "$run_path/jobs" --paginate --jq ".jobs[] | select(.name == \"$job\") | .conclusion")
-            test "$result" = success
-          done
-          gh run download "$SOURCE_RUN" --repo "$GITHUB_REPOSITORY" --name "verified-npm-$source_sha" --dir "$RUNNER_TEMP/nomoss-release"
-          printf 'SOURCE_SHA=%s\n' "$source_sha" >> "$GITHUB_ENV"
-      - name: Stage remaining provider archives
-        working-directory: ${{ runner.temp }}/nomoss-release
-        run: |
-          sha256sum -c SHA256SUMS
-          expected_version=$(tar -xOf nomoss.tgz package/package.json | node -p 'JSON.parse(require("fs").readFileSync(0, "utf8")).version')
-          case "$expected_version" in
-            ''|*-*) echo "Expected a stable package version"; exit 1 ;;
-          esac
-          release_sha=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/v$expected_version" --jq .object.sha)
-          test "$release_sha" = "$SOURCE_SHA"
-          for archive in @nomoss-stripe.tgz @nomoss-tastytrade.tgz; do
-            package_version=$(tar -xOf "$archive" package/package.json | node -p 'JSON.parse(require("fs").readFileSync(0, "utf8")).version')
-            test "$package_version" = "$expected_version"
             npm stage publish "$archive" --access public
           done
   publish_dev:
