@@ -6,6 +6,8 @@
 
 `@nomoss/aws` is a TypeScript SDK for AWS. Import the service you need, such as `@nomoss/aws/s3` for S3 or `@nomoss/aws/sts` for Security Token Service. The SDK uses Effect to validate inputs and decode responses. The [SDK guide](sdk/README.md) covers service imports, credentials, and browser use.
 
+Nomoss uses the same SDK to apply AWS stack changes. When a stack needs a new SQS queue, for example, Nomoss calls `CreateQueue` through the `@nomoss/aws/sqs` client.
+
 ## Install
 
 For Node.js applications, use Node.js 24 or later.
