@@ -138,8 +138,8 @@ export const StripeSourceResourceTypeSchema = Schema.Struct({
 });
 
 /**
- * The StripeSourceResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The StripeSourceResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class StripeSourceResource<
   Props = StripeSourcePropsEntity,
@@ -164,8 +164,8 @@ export class StripeSourceResource<
   }
 
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The SourceId getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get SourceId(): Required<StripeSourceOutputs>["SourceId"] {
     const value: Required<StripeSourceOutputs>["SourceId"] =
@@ -180,9 +180,8 @@ export class StripeSourceResource<
 }
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createStripeSourceDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createStripeSourceDeclaration<Props>(
   key: ResourceKey,

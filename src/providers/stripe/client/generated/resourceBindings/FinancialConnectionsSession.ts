@@ -118,8 +118,8 @@ export const StripeFinancialConnectionsSessionResourceTypeSchema =
   });
 
 /**
- * The StripeFinancialConnectionsSessionResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The StripeFinancialConnectionsSessionResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class StripeFinancialConnectionsSessionResource<
   Props = StripeFinancialConnectionsSessionPropsEntity,
@@ -144,8 +144,8 @@ export class StripeFinancialConnectionsSessionResource<
   }
 
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The FinancialConnectionsSessionId getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get FinancialConnectionsSessionId(): Required<StripeFinancialConnectionsSessionOutputs>["FinancialConnectionsSessionId"] {
     const value: Required<StripeFinancialConnectionsSessionOutputs>["FinancialConnectionsSessionId"] =
@@ -161,9 +161,8 @@ export class StripeFinancialConnectionsSessionResource<
 }
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createStripeFinancialConnectionsSessionDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createStripeFinancialConnectionsSessionDeclaration<Props>(
   key: ResourceKey,

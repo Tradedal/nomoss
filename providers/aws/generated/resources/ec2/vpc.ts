@@ -1,7 +1,5 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
-// Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
@@ -13,10 +11,6 @@ import {
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
-interface Tag {
-  readonly Value: string;
-  readonly Key: string;
-}
 const Tag = Schema.Struct({
   Value: Schema.String.annotate({ description: "The tag value." }),
   Key: Schema.String.annotate({ description: "The tag key." }),
@@ -25,15 +19,7 @@ const Tag = Schema.Struct({
     "Specifies a tag. For more information, see [Resource tags](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-resource-tags.html).",
   identifier: "Tag",
 });
-interface ResourceInputProperties {
-  readonly InstanceTenancy?: string;
-  readonly Ipv4NetmaskLength?: number;
-  readonly CidrBlock?: string;
-  readonly Ipv4IpamPoolId?: string;
-  readonly EnableDnsSupport?: boolean;
-  readonly EnableDnsHostnames?: boolean;
-  readonly Tags?: globalThis.ReadonlyArray<Tag>;
-}
+
 const ResourceInputProperties = Schema.Struct({
   InstanceTenancy: Schema.optionalKey(
     Schema.String.annotate({
@@ -45,7 +31,7 @@ const ResourceInputProperties = Schema.Struct({
     Schema.Number.annotate({
       description:
         "The netmask length of the IPv4 CIDR you want to allocate to this VPC from an Amazon VPC IP Address Manager (IPAM) pool. For more information about IPAM, see [What is IPAM?](https://docs.aws.amazon.com//vpc/latest/ipam/what-is-it-ipam.html) in the *Amazon VPC IPAM User Guide*.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   CidrBlock: Schema.optionalKey(
     Schema.String.annotate({
@@ -75,7 +61,9 @@ const ResourceInputProperties = Schema.Struct({
     Schema.Array(Tag).annotate({ description: "The tags for the VPC." }),
   ),
 });
-export type AWSVPCProps = ResourceInputProperties;
+
+export type AWSVPCProps = typeof AWSVPCPropsSchema.Type;
+
 export const AWSVPCResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
   service: "ec2",
@@ -88,17 +76,14 @@ export const AWSVPCResourceSchema = ResourceSchemaAnnotationSchema.make({
   },
   primaryIdentifier: ["/properties/VpcId"],
 });
+
 export const AWSVPCPropsSchema = annotateResourceSchema(
   ResourceInputProperties,
   AWSVPCResourceSchema,
 );
-export interface AWSVPCOutputs {
-  readonly CidrBlockAssociations?: globalThis.ReadonlyArray<string>;
-  readonly DefaultNetworkAcl?: string;
-  readonly DefaultSecurityGroup?: string;
-  readonly Ipv6CidrBlocks?: globalThis.ReadonlyArray<string>;
-  readonly VpcId?: string;
-}
+
+export type AWSVPCOutputs = typeof AWSVPCOutputsSchema.Type;
+
 export const AWSVPCOutputsSchema = Schema.Struct({
   CidrBlockAssociations: Schema.optionalKey(
     Schema.Array(Schema.String).annotate({ description: "" }),
@@ -114,22 +99,20 @@ export const AWSVPCOutputsSchema = Schema.Struct({
   ),
   VpcId: Schema.optionalKey(Schema.String.annotate({ description: "" })),
 });
-export type AWSVPCRequest = ResourceInputProperties;
+
+export type AWSVPCRequest = typeof AWSVPCRequestSchema.Type;
+
 export const AWSVPCRequestSchema = ResourceInputProperties;
-/**
- * The AWSVPCRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSVPCRelationshipIssues = [];
+
 export const AWSVPCResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("ec2"),
   resource: Schema.Literal("vpc"),
 });
+
 /**
- * The AWSVPCResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSVPCResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSVPCResource<Props = AWSVPCProps> extends ResourceEntity<{
   readonly provider: "aws";
@@ -151,8 +134,8 @@ export class AWSVPCResource<Props = AWSVPCProps> extends ResourceEntity<{
     });
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The CidrBlockAssociations getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get CidrBlockAssociations(): Required<AWSVPCOutputs>["CidrBlockAssociations"] {
     const value: Required<AWSVPCOutputs>["CidrBlockAssociations"] =
@@ -165,8 +148,8 @@ export class AWSVPCResource<Props = AWSVPCProps> extends ResourceEntity<{
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The DefaultNetworkAcl getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get DefaultNetworkAcl(): Required<AWSVPCOutputs>["DefaultNetworkAcl"] {
     const value: Required<AWSVPCOutputs>["DefaultNetworkAcl"] =
@@ -179,8 +162,8 @@ export class AWSVPCResource<Props = AWSVPCProps> extends ResourceEntity<{
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The DefaultSecurityGroup getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get DefaultSecurityGroup(): Required<AWSVPCOutputs>["DefaultSecurityGroup"] {
     const value: Required<AWSVPCOutputs>["DefaultSecurityGroup"] =
@@ -193,8 +176,8 @@ export class AWSVPCResource<Props = AWSVPCProps> extends ResourceEntity<{
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The Ipv6CidrBlocks getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get Ipv6CidrBlocks(): Required<AWSVPCOutputs>["Ipv6CidrBlocks"] {
     const value: Required<AWSVPCOutputs>["Ipv6CidrBlocks"] =
@@ -207,8 +190,8 @@ export class AWSVPCResource<Props = AWSVPCProps> extends ResourceEntity<{
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The VpcId getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get VpcId(): Required<AWSVPCOutputs>["VpcId"] {
     const value: Required<AWSVPCOutputs>["VpcId"] = ResourceOutputBinding.value(
@@ -220,8 +203,11 @@ export class AWSVPCResource<Props = AWSVPCProps> extends ResourceEntity<{
     return value;
   }
   /**
-   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
-   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
    */
   output<Name extends keyof typeof AWSVPCOutputsSchema.fields>(name: Name) {
     return new ResourceOutput(
@@ -231,10 +217,10 @@ export class AWSVPCResource<Props = AWSVPCProps> extends ResourceEntity<{
     );
   }
 }
+
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSVPCDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSVPCDeclaration<Props>(
   key: ResourceKey,
@@ -248,10 +234,7 @@ export function createAWSVPCDeclaration<Props>(
   );
   return resource;
 }
-/**
- * The AWSVPC resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
+
 export const AWSVPC = Effect.fn("AWSVPC")(function* (input: {
   logicalId: string;
   props: AWSVPCProps;

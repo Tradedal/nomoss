@@ -6,15 +6,7 @@ import {
 } from "@nomoss/aws/config";
 import * as Config from "effect/Config";
 import * as Context from "effect/Context";
-import {
-  cached,
-  flatMap,
-  fn,
-  gen,
-  map,
-  mapError,
-  tryPromise,
-} from "effect/Effect";
+import { flatMap, fn, gen, map, mapError } from "effect/Effect";
 import { FileSystem } from "effect/FileSystem";
 import { HttpClient } from "effect/http/HttpClient";
 import {
@@ -29,7 +21,7 @@ import {
 import * as Option from "effect/Option";
 import type { Scope } from "effect/Scope";
 import { cacheCredentialSession } from "../client-core/awsCredentialSession.js";
-import { credentialModuleLoadError } from "./awsCredentialModule.js";
+import { loadCredentialProvider } from "./awsCredentialModule.js";
 import type { AwsWebIdentitySettings } from "./awsWebIdentityCredentials.js";
 
 const optional = (name: string) => Config.option(Config.NonEmptyString(name));
@@ -45,32 +37,26 @@ const makeAwsWorkloadCredentials = (memoMap: MemoMap, scope: Scope) =>
     );
     const build = buildWithMemoMap(memoMap, scope);
 
-    const webIdentity = yield* tryPromise({
-      try: () => import("./awsWebIdentityCredentials.js"),
-      catch: credentialModuleLoadError,
-    }).pipe(
-      flatMap(({ AwsWebIdentityCredentials }) =>
+    const webIdentity = yield* loadCredentialProvider(
+      // biome-ignore lint/plugin/prevent-dynamic-imports: Only web identity credentials need the token exchange provider.
+      () => import("./awsWebIdentityCredentials.js"),
+      ({ AwsWebIdentityCredentials }) =>
         AwsWebIdentityCredentials.layer.pipe(
           provide(dependencies),
           build,
           map(Context.get(AwsWebIdentityCredentials)),
         ),
-      ),
-      cached,
     );
 
-    const metadata = yield* tryPromise({
-      try: () => import("./awsMetadataCredentials.js"),
-      catch: credentialModuleLoadError,
-    }).pipe(
-      flatMap(({ AwsMetadataCredentials }) =>
+    const metadata = yield* loadCredentialProvider(
+      // biome-ignore lint/plugin/prevent-dynamic-imports: Only metadata credentials need the metadata provider.
+      () => import("./awsMetadataCredentials.js"),
+      ({ AwsMetadataCredentials }) =>
         AwsMetadataCredentials.layer.pipe(
           provide(dependencies),
           build,
           map(Context.get(AwsMetadataCredentials)),
         ),
-      ),
-      cached,
     );
 
     const resolveWebIdentity = (settings: AwsWebIdentitySettings) =>
@@ -85,9 +71,9 @@ const makeAwsWorkloadCredentials = (memoMap: MemoMap, scope: Scope) =>
       metadata.pipe(flatMap((service) => service.resolveInstance()));
 
     /**
-     * An environment token file selects web identity. A failed exchange
-     * leaves credentials unavailable rather than selecting another role.
-     * Workloads without a token file use the configured metadata source.
+     * The resolveWorkload method selects web identity when the environment
+     * names a token file. A failed exchange fails discovery. Without a token
+     * file, the method checks the configured metadata source.
      *
      * @see ../../../../refs/aws-sdk-js-v3/packages-internal/credential-provider-node/src/defaultProvider.ts (provider order)
      * @see ../../../../refs/effect/packages/effect/src/Config.ts (all)
@@ -135,8 +121,9 @@ const makeAwsWorkloadCredentials = (memoMap: MemoMap, scope: Scope) =>
   });
 
 /**
- * Web identity exchanges a token with STS. ECS and EC2 metadata already
- * return signing credentials and can serve requests without loading STS.
+ * The AwsWorkloadCredentials service uses STS to exchange a web identity
+ * token. ECS and EC2 metadata already return signing credentials, so those
+ * sources do not load STS.
  *
  * @see ../../../../refs/effect/packages/effect/src/Layer.ts (fromBuildMemo and buildWithMemoMap)
  */
@@ -152,9 +139,9 @@ export class AwsWorkloadCredentials extends Context.Service<AwsWorkloadCredentia
 }
 
 /**
- * Use workload credentials when AWS assigns the application a role through
- * web identity, ECS, or EC2. The platform supplies HTTP and filesystem
- * services. Signing waits for renewal when the cached session expires.
+ * The awsWorkloadCredentialProviderLayer Layer signs with the role assigned
+ * through web identity, ECS, or EC2. It needs the platform's HTTP and
+ * filesystem services. Signing waits for renewal when the session expires.
  *
  * @see ../../../../refs/effect/packages/effect/src/Layer.ts (effect and provide)
  */

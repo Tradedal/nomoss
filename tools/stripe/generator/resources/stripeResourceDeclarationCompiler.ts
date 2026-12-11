@@ -15,11 +15,10 @@ import type { TypeScriptModuleSource } from "../../../codegen/typeScriptModulePu
 import { StripeResourceBindingsEmitter } from "./stripeResourceBindingsEmitter.js";
 
 /**
- * The StripeResourceDeclarationCompiler service lets generation changes refresh
- * resource declarations without recompiling provider requests and responses.
- * It reads the published catalog and existing bindings, then uses the full
- * generator's emitters to replace the entity classes and declaration factories.
- * Provider clients and output projections remain in the candidate modules.
+ * The StripeResourceDeclarationCompiler service refreshes published resource
+ * declarations from the existing catalog. A change to the shared emitter can
+ * update entity classes and factories without regenerating provider clients or
+ * output projections.
  */
 export class StripeResourceDeclarationCompiler extends Context.Service<StripeResourceDeclarationCompiler>()(
   "nomoss/tools/stripe/generator/resources/stripeResourceDeclarationCompiler",
@@ -31,13 +30,11 @@ export class StripeResourceDeclarationCompiler extends Context.Service<StripeRes
       const emitter = yield* StripeResourceBindingsEmitter;
 
       /**
-       * The prepareModules service method returns candidate sources for the
-       * publisher to validate before replacing existing files. The catalog
-       * selects the bindings to refresh under outputDirectory. Each binding
-       * must contain its generated entity class, identity schema, and factory;
-       * a missing declaration or unreadable binding stops preparation. The
-       * returned set also includes the factory module that applications use
-       * to register declarations in the shared resource graph.
+       * The prepareModules service method requires a published binding for
+       * every executable resource in the catalog. A missing file, entity
+       * class, identity schema, or factory stops preparation. The returned
+       * files include the factory module that registers declarations in the
+       * shared graph. The publisher validates them before writing.
        */
       const prepareModules = Effect.fn(
         "StripeResourceDeclarationCompiler.prepareModules",

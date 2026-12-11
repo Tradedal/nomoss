@@ -1,7 +1,6 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
-// Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// biome-ignore-all lint/complexity/useRegexLiterals: Registry patterns can contain control characters that Biome rejects in regex literals.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
@@ -17,22 +16,15 @@ import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBindin
 const resourcePattern_1 = Schema.isPattern(
   new globalThis.RegExp("^$|^[a-zA-Z]{1}(?:-?[a-zA-Z0-9]){0,62}$", "u"),
 );
+
 const resourcePattern_2 = Schema.isPattern(
   new globalThis.RegExp("^[a-zA-Z]{1}(?:-?[a-zA-Z0-9]){0,62}$", "u"),
 );
+
 const resourcePattern_3 = Schema.isPattern(
   new globalThis.RegExp("^[a-zA-Z]{1}[a-zA-Z0-9_]*$", "u"),
 );
-interface DBClusterRole {
-  readonly FeatureName?: string;
-  readonly RoleArn:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "iam";
-        readonly resource: "role";
-      }>
-    | string;
-}
+
 const DBClusterRole = Schema.Struct({
   FeatureName: Schema.optionalKey(
     Schema.String.annotate({
@@ -69,34 +61,21 @@ const DBClusterRole = Schema.Struct({
     "Describes an AWS Identity and Access Management (IAM) role that is associated with a DB cluster.",
   identifier: "DBClusterRole",
 });
-type ResourceInputItems = globalThis.ReadonlyArray<string>;
+
 const ResourceInputItems = Schema.Array(Schema.String)
   .annotate({
     description:
       "A list of Availability Zones (AZs) where instances in the DB cluster can be created. For information on AWS Regions and Availability Zones, see [Choosing the Regions and Availability Zones](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Concepts.RegionsAndAvailabilityZones.html) in the *Amazon Aurora User Guide*. \n Valid for: Aurora DB clusters only",
   })
-  .check(
-    Schema.isUnique().annotate({ expected: "an array with unique items" }),
-  );
-type ResourceInputItems_1 = globalThis.ReadonlyArray<string>;
+  .check(Schema.isUnique());
+
 const ResourceInputItems_1 = Schema.Array(Schema.String)
   .annotate({
     description:
       "The list of log types that need to be enabled for exporting to CloudWatch Logs. The values in the list depend on the DB engine being used. For more information, see [Publishing Database Logs to Amazon CloudWatch Logs](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/USER_LogAccess.html#USER_LogAccess.Procedural.UploadtoCloudWatch) in the *Amazon Aurora User Guide*.\n  *Aurora MySQL* \n Valid values: ``audit``, ``error``, ``general``, ``slowquery``\n  *Aurora PostgreSQL* \n Valid values: ``postgresql``\n Valid for: Aurora DB clusters and Multi-AZ DB clusters",
   })
-  .check(
-    Schema.isUnique().annotate({ expected: "an array with unique items" }),
-  );
-interface MasterUserSecret {
-  readonly SecretArn?: string;
-  readonly KmsKeyId?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "kms";
-        readonly resource: "key";
-      }>
-    | string;
-}
+  .check(Schema.isUnique());
+
 const MasterUserSecret = Schema.Struct({
   SecretArn: Schema.optionalKey(
     Schema.String.annotate({
@@ -135,43 +114,32 @@ const MasterUserSecret = Schema.Struct({
     "The ``MasterUserSecret`` return value specifies the secret managed by RDS in AWS Secrets Manager for the master user password.\n For more information, see [Password management with Secrets Manager](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-secrets-manager.html) in the *Amazon RDS User Guide* and [Password management with Secrets Manager](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/rds-secrets-manager.html) in the *Amazon Aurora User Guide.*",
   identifier: "MasterUserSecret",
 });
-interface ServerlessV2ScalingConfiguration {
-  readonly MinCapacity?: number;
-  readonly MaxCapacity?: number;
-  readonly SecondsUntilAutoPause?: number;
-}
+
 const ServerlessV2ScalingConfiguration = Schema.Struct({
   MinCapacity: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "The minimum number of Aurora capacity units (ACUs) for a DB instance in an Aurora Serverless v2 cluster. You can specify ACU values in half-step increments, such as 8, 8.5, 9, and so on. For Aurora versions that support the Aurora Serverless v2 auto-pause feature, the smallest value that you can use is 0. For versions that don't support Aurora Serverless v2 auto-pause, the smallest value that you can use is 0.5.",
-    }).check(Schema.isFinite().annotate({ expected: "a finite number" })),
+    }).check(Schema.isFinite()),
   ),
   MaxCapacity: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "The maximum number of Aurora capacity units (ACUs) for a DB instance in an Aurora Serverless v2 cluster. You can specify ACU values in half-step increments, such as 40, 40.5, 41, and so on. The largest value that you can use is 128.\n The maximum capacity must be higher than 0.5 ACUs. For more information, see [Choosing the maximum Aurora Serverless v2 capacity setting for a cluster](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.setting-capacity.html#aurora-serverless-v2.max_capacity_considerations) in the *Amazon Aurora User Guide*.\n Aurora automatically sets certain parameters for Aurora Serverless V2 DB instances to values that depend on the maximum ACU value in the capacity range. When you update the maximum capacity value, the ``ParameterApplyStatus`` value for the DB instance changes to ``pending-reboot``. You can update the parameter values by rebooting the DB instance after changing the capacity range.",
-    }).check(Schema.isFinite().annotate({ expected: "a finite number" })),
+    }).check(Schema.isFinite()),
   ),
   SecondsUntilAutoPause: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "Specifies the number of seconds an Aurora Serverless v2 DB instance must be idle before Aurora attempts to automatically pause it. \n Specify a value between 300 seconds (five minutes) and 86,400 seconds (one day). The default is 300 seconds.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
 }).annotate({
   description:
     "The ``ServerlessV2ScalingConfiguration`` property type specifies the scaling configuration of an Aurora Serverless V2 DB cluster. For more information, see [Using Amazon Aurora Serverless v2](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.html) in the *Amazon Aurora User Guide*.\n If you have an Aurora cluster, you must set this attribute before you add a DB instance that uses the ``db.serverless`` DB instance class. For more information, see [Clusters that use Aurora Serverless v2 must have a capacity range specified](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.requirements.html#aurora-serverless-v2.requirements.capacity-range) in the *Amazon Aurora User Guide*.\n This property is only supported for Aurora Serverless v2. For Aurora Serverless v1, use the ``ScalingConfiguration`` property.\n Valid for: Aurora Serverless v2 DB clusters",
   identifier: "ServerlessV2ScalingConfiguration",
 });
-interface ScalingConfiguration {
-  readonly AutoPause?: boolean;
-  readonly MaxCapacity?: number;
-  readonly MinCapacity?: number;
-  readonly SecondsBeforeTimeout?: number;
-  readonly SecondsUntilAutoPause?: number;
-  readonly TimeoutAction?: string;
-}
+
 const ScalingConfiguration = Schema.Struct({
   AutoPause: Schema.optionalKey(
     Schema.Boolean.annotate({
@@ -183,25 +151,25 @@ const ScalingConfiguration = Schema.Struct({
     Schema.Number.annotate({
       description:
         "The maximum capacity for an Aurora DB cluster in ``serverless`` DB engine mode.\n For Aurora MySQL, valid capacity values are ``1``, ``2``, ``4``, ``8``, ``16``, ``32``, ``64``, ``128``, and ``256``.\n For Aurora PostgreSQL, valid capacity values are ``2``, ``4``, ``8``, ``16``, ``32``, ``64``, ``192``, and ``384``.\n The maximum capacity must be greater than or equal to the minimum capacity.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   MinCapacity: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "The minimum capacity for an Aurora DB cluster in ``serverless`` DB engine mode.\n For Aurora MySQL, valid capacity values are ``1``, ``2``, ``4``, ``8``, ``16``, ``32``, ``64``, ``128``, and ``256``.\n For Aurora PostgreSQL, valid capacity values are ``2``, ``4``, ``8``, ``16``, ``32``, ``64``, ``192``, and ``384``.\n The minimum capacity must be less than or equal to the maximum capacity.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   SecondsBeforeTimeout: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "The amount of time, in seconds, that Aurora Serverless v1 tries to find a scaling point to perform seamless scaling before enforcing the timeout action. The default is 300.\n Specify a value between 60 and 600 seconds.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   SecondsUntilAutoPause: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "The time, in seconds, before an Aurora DB cluster in ``serverless`` mode is paused.\n Specify a value between 300 and 86,400 seconds.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   TimeoutAction: Schema.optionalKey(
     Schema.String.annotate({
@@ -214,64 +182,31 @@ const ScalingConfiguration = Schema.Struct({
     "The ``ScalingConfiguration`` property type specifies the scaling configuration of an Aurora Serverless v1 DB cluster. \n For more information, see [Using Amazon Aurora Serverless](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless.html) in the *Amazon Aurora User Guide*.\n This property is only supported for Aurora Serverless v1. For Aurora Serverless v2, Use the ``ServerlessV2ScalingConfiguration`` property.\n Valid for: Aurora Serverless v1 DB clusters only",
   identifier: "ScalingConfiguration",
 });
-interface Tag {
-  readonly Key: string;
-  readonly Value?: string;
-}
+
 const Tag = Schema.Struct({
   Key: Schema.String.annotate({
     description:
       "A key is the required name of the tag. The string value can be from 1 to 128 Unicode characters in length and can't be prefixed with ``aws:`` or ``rds:``. The string can only contain only the set of Unicode letters, digits, white-space, '_', '.', ':', '/', '=', '+', '-', '@' (Java regex: \"^([\\\\p{L}\\\\p{Z}\\\\p{N}_.:/=+\\\\-@]*)$\").",
-  })
-    .check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-    .check(
-      Schema.isMaxCodePoints(128).annotate({
-        expected: "a string with at most 128 code points",
-      }),
-    ),
+  }).check(Schema.isMinLength(1), Schema.isMaxCodePoints(128)),
   Value: Schema.optionalKey(
     Schema.String.annotate({
       description:
         "A value is the optional value of the tag. The string value can be from 1 to 256 Unicode characters in length and can't be prefixed with ``aws:`` or ``rds:``. The string can only contain only the set of Unicode letters, digits, white-space, '_', '.', ':', '/', '=', '+', '-', '@' (Java regex: \"^([\\\\p{L}\\\\p{Z}\\\\p{N}_.:/=+\\\\-@]*)$\").",
-    })
-      .check(
-        Schema.isMinCodePoints(0).annotate({
-          expected: "a string with at least 0 code points",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(256).annotate({
-          expected: "a string with at most 256 code points",
-        }),
-      ),
+    }).check(Schema.isMaxCodePoints(256)),
   ),
 }).annotate({
   description:
     "Metadata assigned to an Amazon RDS resource consisting of a key-value pair.\n For more information, see [Tagging Amazon RDS resources](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_Tagging.html) in the *Amazon RDS User Guide* or [Tagging Amazon Aurora and Amazon RDS resources](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/USER_Tagging.html) in the *Amazon Aurora User Guide*.",
   identifier: "Tag",
 });
-type ResourceInputItems_2 = globalThis.ReadonlyArray<Tag>;
+
 const ResourceInputItems_2 = Schema.Array(Tag)
   .annotate({
     description:
       "Tags to assign to the DB cluster.\n Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters",
   })
-  .check(
-    Schema.isMaxLength(50).annotate({
-      expected: "a value with a length of at most 50",
-    }),
-  )
-  .check(
-    Schema.isUnique().annotate({ expected: "an array with unique items" }),
-  );
-interface Endpoint {
-  readonly Address?: string;
-  readonly Port?: string;
-}
+  .check(Schema.isMaxLength(50), Schema.isUnique());
+
 const Endpoint = Schema.Struct({
   Address: Schema.optionalKey(
     Schema.String.annotate({
@@ -290,9 +225,7 @@ const Endpoint = Schema.Struct({
     "The ``Endpoint`` return value specifies the connection endpoint for the primary instance of the DB cluster.",
   identifier: "Endpoint",
 });
-interface ReadEndpoint {
-  readonly Address?: string;
-}
+
 const ReadEndpoint = Schema.Struct({
   Address: Schema.optionalKey(
     Schema.String.annotate({
@@ -304,10 +237,7 @@ const ReadEndpoint = Schema.Struct({
     "The ``ReadEndpoint`` return value specifies the reader endpoint for the DB cluster.\n The reader endpoint for a DB cluster load-balances connections across the Aurora Replicas that are available in a DB cluster. As clients request new connections to the reader endpoint, Aurora distributes the connection requests among the Aurora Replicas in the DB cluster. This functionality can help balance your read workload across multiple Aurora Replicas in your DB cluster.\n If a failover occurs, and the Aurora Replica that you are connected to is promoted to be the primary instance, your connection is dropped. To continue sending your read workload to other Aurora Replicas in the cluster, you can then reconnect to the reader endpoint.\n For more information about Aurora endpoints, see [Amazon Aurora connection management](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.Endpoints.html) in the *Amazon Aurora User Guide*.",
   identifier: "ReadEndpoint",
 });
-interface DBClusterRole_1 {
-  readonly FeatureName?: string;
-  readonly RoleArn: string;
-}
+
 const DBClusterRole_1 = Schema.Struct({
   FeatureName: Schema.optionalKey(
     Schema.String.annotate({
@@ -324,10 +254,7 @@ const DBClusterRole_1 = Schema.Struct({
     "Describes an AWS Identity and Access Management (IAM) role that is associated with a DB cluster.",
   identifier: "DBClusterRole_1",
 });
-interface MasterUserSecret_1 {
-  readonly SecretArn?: string;
-  readonly KmsKeyId?: string;
-}
+
 const MasterUserSecret_1 = Schema.Struct({
   SecretArn: Schema.optionalKey(
     Schema.String.annotate({
@@ -346,94 +273,9 @@ const MasterUserSecret_1 = Schema.Struct({
     "The ``MasterUserSecret`` return value specifies the secret managed by RDS in AWS Secrets Manager for the master user password.\n For more information, see [Password management with Secrets Manager](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-secrets-manager.html) in the *Amazon RDS User Guide* and [Password management with Secrets Manager](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/rds-secrets-manager.html) in the *Amazon Aurora User Guide.*",
   identifier: "MasterUserSecret_1",
 });
-export interface AWSDBClusterProps {
-  readonly AllocatedStorage?: number;
-  readonly AssociatedRoles?: globalThis.ReadonlyArray<DBClusterRole>;
-  readonly AvailabilityZones?: ResourceInputItems;
-  readonly AutoMinorVersionUpgrade?: boolean;
-  readonly BacktrackWindow?: number;
-  readonly BackupRetentionPeriod?: number;
-  readonly ClusterScalabilityType?: string;
-  readonly CopyTagsToSnapshot?: boolean;
-  readonly DatabaseInsightsMode?: string;
-  readonly DatabaseName?: string;
-  readonly DBClusterInstanceClass?: string;
-  readonly DBInstanceParameterGroupName?: string;
-  readonly DBSystemId?: string;
-  readonly GlobalClusterIdentifier?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "rds";
-        readonly resource: "globalcluster";
-      }>
-    | string;
-  readonly DBClusterIdentifier?: string;
-  readonly DBClusterParameterGroupName?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "rds";
-        readonly resource: "dbclusterparametergroup";
-      }>
-    | string;
-  readonly DBSubnetGroupName?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "rds";
-        readonly resource: "dbsubnetgroup";
-      }>
-    | string;
-  readonly DeleteAutomatedBackups?: boolean;
-  readonly DeletionProtection?: boolean;
-  readonly Domain?: string;
-  readonly DomainIAMRoleName?: string;
-  readonly EnableCloudwatchLogsExports?: ResourceInputItems_1;
-  readonly EnableGlobalWriteForwarding?: boolean;
-  readonly EnableHttpEndpoint?: boolean;
-  readonly EnableIAMDatabaseAuthentication?: boolean;
-  readonly EnableLocalWriteForwarding?: boolean;
-  readonly Engine?: string;
-  readonly EngineLifecycleSupport?: string;
-  readonly EngineMode?: string;
-  readonly EngineVersion?: string;
-  readonly ManageMasterUserPassword?: boolean;
-  readonly Iops?: number;
-  readonly KmsKeyId?: string;
-  readonly MasterUserAuthenticationType?: string;
-  readonly MasterUsername?: string;
-  readonly MasterUserPassword?: string;
-  readonly MasterUserSecret?: MasterUserSecret;
-  readonly MonitoringInterval?: number;
-  readonly MonitoringRoleArn?: string;
-  readonly NetworkType?: string;
-  readonly PerformanceInsightsEnabled?: boolean;
-  readonly PerformanceInsightsKmsKeyId?: string;
-  readonly PerformanceInsightsRetentionPeriod?: number;
-  readonly Port?: number;
-  readonly PreferredBackupWindow?: string;
-  readonly PreferredMaintenanceWindow?: string;
-  readonly PubliclyAccessible?: boolean;
-  readonly ReplicationSourceIdentifier?: string;
-  readonly RestoreToTime?: string;
-  readonly RestoreType?: string;
-  readonly ServerlessV2ScalingConfiguration?: ServerlessV2ScalingConfiguration;
-  readonly ScalingConfiguration?: ScalingConfiguration;
-  readonly SnapshotIdentifier?: string;
-  readonly SourceDBClusterIdentifier?: string;
-  readonly SourceDbClusterResourceId?: string;
-  readonly SourceRegion?: string;
-  readonly StorageEncrypted?: boolean;
-  readonly StorageType?: string;
-  readonly Tags?: ResourceInputItems_2;
-  readonly UseLatestRestorableTime?: boolean;
-  readonly VpcSecurityGroupIds?: globalThis.ReadonlyArray<
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "ec2";
-        readonly resource: "securitygroup";
-      }>
-    | string
-  >;
-}
+
+export type AWSDBClusterProps = typeof AWSDBClusterPropsSchema.Type;
+
 export const AWSDBClusterResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
   service: "rds",
@@ -464,13 +306,14 @@ export const AWSDBClusterResourceSchema = ResourceSchemaAnnotationSchema.make({
   },
   primaryIdentifier: ["/properties/DBClusterIdentifier"],
 });
+
 export const AWSDBClusterPropsSchema = annotateResourceSchema(
   Schema.Struct({
     AllocatedStorage: Schema.optionalKey(
       Schema.Number.annotate({
         description:
           "The amount of storage in gibibytes (GiB) to allocate to each DB instance in the Multi-AZ DB cluster.\n Valid for Cluster Type: Multi-AZ DB clusters only\n This setting is required to create a Multi-AZ DB cluster.",
-      }).check(Schema.isInt().annotate({ expected: "an integer" })),
+      }).check(Schema.isInt()),
     ),
     AssociatedRoles: Schema.optionalKey(
       Schema.Array(DBClusterRole)
@@ -478,11 +321,7 @@ export const AWSDBClusterPropsSchema = annotateResourceSchema(
           description:
             "Provides a list of the AWS Identity and Access Management (IAM) roles that are associated with the DB cluster. IAM roles that are associated with a DB cluster grant permission for the DB cluster to access other Amazon Web Services on your behalf.\n Valid for: Aurora DB clusters and Multi-AZ DB clusters",
         })
-        .check(
-          Schema.isUnique().annotate({
-            expected: "an array with unique items",
-          }),
-        ),
+        .check(Schema.isUnique()),
     ),
     AvailabilityZones: Schema.optionalKey(ResourceInputItems),
     AutoMinorVersionUpgrade: Schema.optionalKey(
@@ -495,25 +334,13 @@ export const AWSDBClusterPropsSchema = annotateResourceSchema(
       Schema.Number.annotate({
         description:
           "The target backtrack window, in seconds. To disable backtracking, set this value to ``0``.\n Valid for Cluster Type: Aurora MySQL DB clusters only\n Default: ``0``\n Constraints:\n  +  If specified, this value must be set to a number from 0 to 259,200 (72 hours).",
-      })
-        .check(Schema.isInt().annotate({ expected: "an integer" }))
-        .check(
-          Schema.isGreaterThanOrEqualTo(0).annotate({
-            expected: "a value greater than or equal to 0",
-          }),
-        ),
+      }).check(Schema.isInt(), Schema.isGreaterThanOrEqualTo(0)),
     ),
     BackupRetentionPeriod: Schema.optionalKey(
       Schema.Number.annotate({
         description:
           "The number of days for which automated backups are retained.\n Default: 1\n Constraints:\n  +  Must be a value from 1 to 35\n  \n Valid for: Aurora DB clusters and Multi-AZ DB clusters",
-      })
-        .check(Schema.isInt().annotate({ expected: "an integer" }))
-        .check(
-          Schema.isGreaterThanOrEqualTo(1).annotate({
-            expected: "a value greater than or equal to 1",
-          }),
-        ),
+      }).check(Schema.isInt(), Schema.isGreaterThanOrEqualTo(1)),
     ),
     ClusterScalabilityType: Schema.optionalKey(
       Schema.String.annotate({
@@ -577,46 +404,18 @@ export const AWSDBClusterPropsSchema = annotateResourceSchema(
         Schema.String.annotate({
           description:
             "If you are configuring an Aurora global database cluster and want your Aurora DB cluster to be a secondary member in the global database cluster, specify the global cluster ID of the global database cluster. To define the primary database cluster of the global cluster, use the [AWS::RDS::GlobalCluster](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-rds-globalcluster.html) resource. \n  If you aren't configuring a global database cluster, don't specify this property. \n  To remove the DB cluster from a global database cluster, specify an empty value for the ``GlobalClusterIdentifier`` property.\n  For information about Aurora global databases, see [Working with Amazon Aurora Global Databases](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html) in the *Amazon Aurora User Guide*.\n Valid for: Aurora DB clusters only",
-        })
-          .check(
-            Schema.isMinCodePoints(0).annotate({
-              expected: "a string with at least 0 code points",
-            }),
-          )
-          .check(
-            Schema.isMaxCodePoints(63).annotate({
-              expected: "a string with at most 63 code points",
-            }),
-          )
-          .check(
-            resourcePattern_1.annotate({
-              expected:
-                "a string matching the RegExp ^$|^[a-zA-Z]{1}(?:-?[a-zA-Z0-9]){0,62}$",
-            }),
-          ),
+        }).check(Schema.isMaxCodePoints(63), resourcePattern_1),
       ]),
     ),
     DBClusterIdentifier: Schema.optionalKey(
       Schema.String.annotate({
         description:
           "The DB cluster identifier. This parameter is stored as a lowercase string.\n Constraints:\n  +  Must contain from 1 to 63 letters, numbers, or hyphens.\n  +  First character must be a letter.\n  +  Can't end with a hyphen or contain two consecutive hyphens.\n  \n Example: ``my-cluster1``\n Valid for: Aurora DB clusters and Multi-AZ DB clusters",
-      })
-        .check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-        )
-        .check(
-          Schema.isMaxCodePoints(63).annotate({
-            expected: "a string with at most 63 code points",
-          }),
-        )
-        .check(
-          resourcePattern_2.annotate({
-            expected:
-              "a string matching the RegExp ^[a-zA-Z]{1}(?:-?[a-zA-Z0-9]){0,62}$",
-          }),
-        ),
+      }).check(
+        Schema.isMinLength(1),
+        Schema.isMaxCodePoints(63),
+        resourcePattern_2,
+      ),
     ),
     DBClusterParameterGroupName: Schema.optionalKey(
       Schema.Union([
@@ -753,7 +552,7 @@ export const AWSDBClusterPropsSchema = annotateResourceSchema(
       Schema.Number.annotate({
         description:
           "The amount of Provisioned IOPS (input/output operations per second) to be initially allocated for each DB instance in the Multi-AZ DB cluster.\n For information about valid IOPS values, see [Provisioned IOPS storage](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Storage.html#USER_PIOPS) in the *Amazon RDS User Guide*.\n This setting is required to create a Multi-AZ DB cluster.\n Valid for Cluster Type: Multi-AZ DB clusters only\n Constraints:\n  +  Must be a multiple between .5 and 50 of the storage amount for the DB cluster.",
-      }).check(Schema.isInt().annotate({ expected: "an integer" })),
+      }).check(Schema.isInt()),
     ),
     KmsKeyId: Schema.optionalKey(
       Schema.String.annotate({
@@ -771,17 +570,7 @@ export const AWSDBClusterPropsSchema = annotateResourceSchema(
       Schema.String.annotate({
         description:
           "The name of the master user for the DB cluster.\n  If you specify the ``SourceDBClusterIdentifier``, ``SnapshotIdentifier``, or ``GlobalClusterIdentifier`` property, don't specify this property. The value is inherited from the source DB cluster, the snapshot, or the primary DB cluster for the global database cluster, respectively.\n  Valid for: Aurora DB clusters and Multi-AZ DB clusters",
-      })
-        .check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-        )
-        .check(
-          resourcePattern_3.annotate({
-            expected: "a string matching the RegExp ^[a-zA-Z]{1}[a-zA-Z0-9_]*$",
-          }),
-        ),
+      }).check(Schema.isMinLength(1), resourcePattern_3),
     ),
     MasterUserPassword: Schema.optionalKey(
       Schema.String.annotate({
@@ -794,7 +583,7 @@ export const AWSDBClusterPropsSchema = annotateResourceSchema(
       Schema.Number.annotate({
         description:
           "The interval, in seconds, between points when Enhanced Monitoring metrics are collected for the DB cluster. To turn off collecting Enhanced Monitoring metrics, specify ``0``.\n If ``MonitoringRoleArn`` is specified, also set ``MonitoringInterval`` to a value other than ``0``.\n Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters\n Valid Values: ``0 | 1 | 5 | 10 | 15 | 30 | 60``\n Default: ``0``",
-      }).check(Schema.isInt().annotate({ expected: "an integer" })),
+      }).check(Schema.isInt()),
     ),
     MonitoringRoleArn: Schema.optionalKey(
       Schema.String.annotate({
@@ -824,13 +613,13 @@ export const AWSDBClusterPropsSchema = annotateResourceSchema(
       Schema.Number.annotate({
         description:
           "The number of days to retain Performance Insights data. When creating a DB cluster without enabling Performance Insights, you can't specify the parameter ``PerformanceInsightsRetentionPeriod``.\n Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters\n Valid Values:\n  +   ``7`` \n  +  *month* * 31, where *month* is a number of months from 1-23. Examples: ``93`` (3 months * 31), ``341`` (11 months * 31), ``589`` (19 months * 31)\n  +   ``731`` \n  \n Default: ``7`` days\n If you specify a retention period that isn't valid, such as ``94``, Amazon RDS issues an error.",
-      }).check(Schema.isInt().annotate({ expected: "an integer" })),
+      }).check(Schema.isInt()),
     ),
     Port: Schema.optionalKey(
       Schema.Number.annotate({
         description:
           "The port number on which the DB instances in the DB cluster accept connections.\n Default:\n  +  RDS for MySQL and Aurora MySQL - ``3306``\n  +  RDS for PostgreSQL and Aurora PostgreSQL - ``5432``\n  \n  The ``No interruption`` on update behavior only applies to DB clusters. If you are updating a DB instance, see [Port](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-rds-database-instance.html#cfn-rds-dbinstance-port) for the AWS::RDS::DBInstance resource.\n  Valid for: Aurora DB clusters and Multi-AZ DB clusters",
-      }).check(Schema.isInt().annotate({ expected: "an integer" })),
+      }).check(Schema.isInt()),
     ),
     PreferredBackupWindow: Schema.optionalKey(
       Schema.String.annotate({
@@ -943,24 +732,14 @@ export const AWSDBClusterPropsSchema = annotateResourceSchema(
           description:
             "A list of EC2 VPC security groups to associate with this DB cluster.\n If you plan to update the resource, don't specify VPC security groups in a shared VPC.\n Valid for: Aurora DB clusters and Multi-AZ DB clusters",
         })
-        .check(
-          Schema.isUnique().annotate({
-            expected: "an array with unique items",
-          }),
-        ),
+        .check(Schema.isUnique()),
     ),
   }),
   AWSDBClusterResourceSchema,
 );
-export interface AWSDBClusterOutputs {
-  readonly DBClusterArn?: string;
-  readonly DBClusterResourceId?: string;
-  readonly Endpoint?: Endpoint;
-  readonly ReadEndpoint?: ReadEndpoint;
-  readonly StorageEncryptionType?: string;
-  readonly StorageThroughput?: number;
-  readonly DBClusterIdentifier?: string;
-}
+
+export type AWSDBClusterOutputs = typeof AWSDBClusterOutputsSchema.Type;
+
 export const AWSDBClusterOutputsSchema = Schema.Struct({
   DBClusterArn: Schema.optionalKey(Schema.String.annotate({ description: "" })),
   DBClusterResourceId: Schema.optionalKey(
@@ -972,102 +751,28 @@ export const AWSDBClusterOutputsSchema = Schema.Struct({
     Schema.String.annotate({ description: "" }),
   ),
   StorageThroughput: Schema.optionalKey(
-    Schema.Number.annotate({ description: "" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-    ),
+    Schema.Number.annotate({ description: "" }).check(Schema.isInt()),
   ),
   DBClusterIdentifier: Schema.optionalKey(
     Schema.String.annotate({
       description:
         "The DB cluster identifier. This parameter is stored as a lowercase string.\n Constraints:\n  +  Must contain from 1 to 63 letters, numbers, or hyphens.\n  +  First character must be a letter.\n  +  Can't end with a hyphen or contain two consecutive hyphens.\n  \n Example: ``my-cluster1``\n Valid for: Aurora DB clusters and Multi-AZ DB clusters",
-    })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(63).annotate({
-          expected: "a string with at most 63 code points",
-        }),
-      )
-      .check(
-        resourcePattern_2.annotate({
-          expected:
-            "a string matching the RegExp ^[a-zA-Z]{1}(?:-?[a-zA-Z0-9]){0,62}$",
-        }),
-      ),
+    }).check(
+      Schema.isMinLength(1),
+      Schema.isMaxCodePoints(63),
+      resourcePattern_2,
+    ),
   ),
 });
-export interface AWSDBClusterRequest {
-  readonly AllocatedStorage?: number;
-  readonly AssociatedRoles?: globalThis.ReadonlyArray<DBClusterRole_1>;
-  readonly AvailabilityZones?: ResourceInputItems;
-  readonly AutoMinorVersionUpgrade?: boolean;
-  readonly BacktrackWindow?: number;
-  readonly BackupRetentionPeriod?: number;
-  readonly ClusterScalabilityType?: string;
-  readonly CopyTagsToSnapshot?: boolean;
-  readonly DatabaseInsightsMode?: string;
-  readonly DatabaseName?: string;
-  readonly DBClusterInstanceClass?: string;
-  readonly DBInstanceParameterGroupName?: string;
-  readonly DBSystemId?: string;
-  readonly GlobalClusterIdentifier?: string;
-  readonly DBClusterIdentifier?: string;
-  readonly DBClusterParameterGroupName?: string;
-  readonly DBSubnetGroupName?: string;
-  readonly DeleteAutomatedBackups?: boolean;
-  readonly DeletionProtection?: boolean;
-  readonly Domain?: string;
-  readonly DomainIAMRoleName?: string;
-  readonly EnableCloudwatchLogsExports?: ResourceInputItems_1;
-  readonly EnableGlobalWriteForwarding?: boolean;
-  readonly EnableHttpEndpoint?: boolean;
-  readonly EnableIAMDatabaseAuthentication?: boolean;
-  readonly EnableLocalWriteForwarding?: boolean;
-  readonly Engine?: string;
-  readonly EngineLifecycleSupport?: string;
-  readonly EngineMode?: string;
-  readonly EngineVersion?: string;
-  readonly ManageMasterUserPassword?: boolean;
-  readonly Iops?: number;
-  readonly KmsKeyId?: string;
-  readonly MasterUserAuthenticationType?: string;
-  readonly MasterUsername?: string;
-  readonly MasterUserPassword?: string;
-  readonly MasterUserSecret?: MasterUserSecret_1;
-  readonly MonitoringInterval?: number;
-  readonly MonitoringRoleArn?: string;
-  readonly NetworkType?: string;
-  readonly PerformanceInsightsEnabled?: boolean;
-  readonly PerformanceInsightsKmsKeyId?: string;
-  readonly PerformanceInsightsRetentionPeriod?: number;
-  readonly Port?: number;
-  readonly PreferredBackupWindow?: string;
-  readonly PreferredMaintenanceWindow?: string;
-  readonly PubliclyAccessible?: boolean;
-  readonly ReplicationSourceIdentifier?: string;
-  readonly RestoreToTime?: string;
-  readonly RestoreType?: string;
-  readonly ServerlessV2ScalingConfiguration?: ServerlessV2ScalingConfiguration;
-  readonly ScalingConfiguration?: ScalingConfiguration;
-  readonly SnapshotIdentifier?: string;
-  readonly SourceDBClusterIdentifier?: string;
-  readonly SourceDbClusterResourceId?: string;
-  readonly SourceRegion?: string;
-  readonly StorageEncrypted?: boolean;
-  readonly StorageType?: string;
-  readonly Tags?: ResourceInputItems_2;
-  readonly UseLatestRestorableTime?: boolean;
-  readonly VpcSecurityGroupIds?: globalThis.ReadonlyArray<string>;
-}
+
+export type AWSDBClusterRequest = typeof AWSDBClusterRequestSchema.Type;
+
 export const AWSDBClusterRequestSchema = Schema.Struct({
   AllocatedStorage: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "The amount of storage in gibibytes (GiB) to allocate to each DB instance in the Multi-AZ DB cluster.\n Valid for Cluster Type: Multi-AZ DB clusters only\n This setting is required to create a Multi-AZ DB cluster.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   AssociatedRoles: Schema.optionalKey(
     Schema.Array(DBClusterRole_1)
@@ -1075,9 +780,7 @@ export const AWSDBClusterRequestSchema = Schema.Struct({
         description:
           "Provides a list of the AWS Identity and Access Management (IAM) roles that are associated with the DB cluster. IAM roles that are associated with a DB cluster grant permission for the DB cluster to access other Amazon Web Services on your behalf.\n Valid for: Aurora DB clusters and Multi-AZ DB clusters",
       })
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
+      .check(Schema.isUnique()),
   ),
   AvailabilityZones: Schema.optionalKey(ResourceInputItems),
   AutoMinorVersionUpgrade: Schema.optionalKey(
@@ -1090,25 +793,13 @@ export const AWSDBClusterRequestSchema = Schema.Struct({
     Schema.Number.annotate({
       description:
         "The target backtrack window, in seconds. To disable backtracking, set this value to ``0``.\n Valid for Cluster Type: Aurora MySQL DB clusters only\n Default: ``0``\n Constraints:\n  +  If specified, this value must be set to a number from 0 to 259,200 (72 hours).",
-    })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(0).annotate({
-          expected: "a value greater than or equal to 0",
-        }),
-      ),
+    }).check(Schema.isInt(), Schema.isGreaterThanOrEqualTo(0)),
   ),
   BackupRetentionPeriod: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "The number of days for which automated backups are retained.\n Default: 1\n Constraints:\n  +  Must be a value from 1 to 35\n  \n Valid for: Aurora DB clusters and Multi-AZ DB clusters",
-    })
-      .check(Schema.isInt().annotate({ expected: "an integer" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
-        }),
-      ),
+    }).check(Schema.isInt(), Schema.isGreaterThanOrEqualTo(1)),
   ),
   ClusterScalabilityType: Schema.optionalKey(
     Schema.String.annotate({
@@ -1153,45 +844,17 @@ export const AWSDBClusterRequestSchema = Schema.Struct({
     Schema.String.annotate({
       description:
         "If you are configuring an Aurora global database cluster and want your Aurora DB cluster to be a secondary member in the global database cluster, specify the global cluster ID of the global database cluster. To define the primary database cluster of the global cluster, use the [AWS::RDS::GlobalCluster](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-rds-globalcluster.html) resource. \n  If you aren't configuring a global database cluster, don't specify this property. \n  To remove the DB cluster from a global database cluster, specify an empty value for the ``GlobalClusterIdentifier`` property.\n  For information about Aurora global databases, see [Working with Amazon Aurora Global Databases](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html) in the *Amazon Aurora User Guide*.\n Valid for: Aurora DB clusters only",
-    })
-      .check(
-        Schema.isMinCodePoints(0).annotate({
-          expected: "a string with at least 0 code points",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(63).annotate({
-          expected: "a string with at most 63 code points",
-        }),
-      )
-      .check(
-        resourcePattern_1.annotate({
-          expected:
-            "a string matching the RegExp ^$|^[a-zA-Z]{1}(?:-?[a-zA-Z0-9]){0,62}$",
-        }),
-      ),
+    }).check(Schema.isMaxCodePoints(63), resourcePattern_1),
   ),
   DBClusterIdentifier: Schema.optionalKey(
     Schema.String.annotate({
       description:
         "The DB cluster identifier. This parameter is stored as a lowercase string.\n Constraints:\n  +  Must contain from 1 to 63 letters, numbers, or hyphens.\n  +  First character must be a letter.\n  +  Can't end with a hyphen or contain two consecutive hyphens.\n  \n Example: ``my-cluster1``\n Valid for: Aurora DB clusters and Multi-AZ DB clusters",
-    })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(63).annotate({
-          expected: "a string with at most 63 code points",
-        }),
-      )
-      .check(
-        resourcePattern_2.annotate({
-          expected:
-            "a string matching the RegExp ^[a-zA-Z]{1}(?:-?[a-zA-Z0-9]){0,62}$",
-        }),
-      ),
+    }).check(
+      Schema.isMinLength(1),
+      Schema.isMaxCodePoints(63),
+      resourcePattern_2,
+    ),
   ),
   DBClusterParameterGroupName: Schema.optionalKey(
     Schema.String.annotate({
@@ -1288,7 +951,7 @@ export const AWSDBClusterRequestSchema = Schema.Struct({
     Schema.Number.annotate({
       description:
         "The amount of Provisioned IOPS (input/output operations per second) to be initially allocated for each DB instance in the Multi-AZ DB cluster.\n For information about valid IOPS values, see [Provisioned IOPS storage](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Storage.html#USER_PIOPS) in the *Amazon RDS User Guide*.\n This setting is required to create a Multi-AZ DB cluster.\n Valid for Cluster Type: Multi-AZ DB clusters only\n Constraints:\n  +  Must be a multiple between .5 and 50 of the storage amount for the DB cluster.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   KmsKeyId: Schema.optionalKey(
     Schema.String.annotate({
@@ -1306,17 +969,7 @@ export const AWSDBClusterRequestSchema = Schema.Struct({
     Schema.String.annotate({
       description:
         "The name of the master user for the DB cluster.\n  If you specify the ``SourceDBClusterIdentifier``, ``SnapshotIdentifier``, or ``GlobalClusterIdentifier`` property, don't specify this property. The value is inherited from the source DB cluster, the snapshot, or the primary DB cluster for the global database cluster, respectively.\n  Valid for: Aurora DB clusters and Multi-AZ DB clusters",
-    })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        resourcePattern_3.annotate({
-          expected: "a string matching the RegExp ^[a-zA-Z]{1}[a-zA-Z0-9_]*$",
-        }),
-      ),
+    }).check(Schema.isMinLength(1), resourcePattern_3),
   ),
   MasterUserPassword: Schema.optionalKey(
     Schema.String.annotate({
@@ -1329,7 +982,7 @@ export const AWSDBClusterRequestSchema = Schema.Struct({
     Schema.Number.annotate({
       description:
         "The interval, in seconds, between points when Enhanced Monitoring metrics are collected for the DB cluster. To turn off collecting Enhanced Monitoring metrics, specify ``0``.\n If ``MonitoringRoleArn`` is specified, also set ``MonitoringInterval`` to a value other than ``0``.\n Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters\n Valid Values: ``0 | 1 | 5 | 10 | 15 | 30 | 60``\n Default: ``0``",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   MonitoringRoleArn: Schema.optionalKey(
     Schema.String.annotate({
@@ -1359,13 +1012,13 @@ export const AWSDBClusterRequestSchema = Schema.Struct({
     Schema.Number.annotate({
       description:
         "The number of days to retain Performance Insights data. When creating a DB cluster without enabling Performance Insights, you can't specify the parameter ``PerformanceInsightsRetentionPeriod``.\n Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters\n Valid Values:\n  +   ``7`` \n  +  *month* * 31, where *month* is a number of months from 1-23. Examples: ``93`` (3 months * 31), ``341`` (11 months * 31), ``589`` (19 months * 31)\n  +   ``731`` \n  \n Default: ``7`` days\n If you specify a retention period that isn't valid, such as ``94``, Amazon RDS issues an error.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   Port: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "The port number on which the DB instances in the DB cluster accept connections.\n Default:\n  +  RDS for MySQL and Aurora MySQL - ``3306``\n  +  RDS for PostgreSQL and Aurora PostgreSQL - ``5432``\n  \n  The ``No interruption`` on update behavior only applies to DB clusters. If you are updating a DB instance, see [Port](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-rds-database-instance.html#cfn-rds-dbinstance-port) for the AWS::RDS::DBInstance resource.\n  Valid for: Aurora DB clusters and Multi-AZ DB clusters",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   PreferredBackupWindow: Schema.optionalKey(
     Schema.String.annotate({
@@ -1456,15 +1109,14 @@ export const AWSDBClusterRequestSchema = Schema.Struct({
         description:
           "A list of EC2 VPC security groups to associate with this DB cluster.\n If you plan to update the resource, don't specify VPC security groups in a shared VPC.\n Valid for: Aurora DB clusters and Multi-AZ DB clusters",
       })
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
+      .check(Schema.isUnique()),
   ),
 });
+
 /**
- * The AWSDBClusterRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
+ * The AWSDBClusterRelationshipIssues constant lists ambiguous output choices.
+ * Pass the raw AWS value for each listed field, or select a source
+ * output in relationshipOverrides to enable resource references.
  */
 export const AWSDBClusterRelationshipIssues = [
   {
@@ -1475,14 +1127,16 @@ export const AWSDBClusterRelationshipIssues = [
       "Choose one of the permitted source properties before using a resource reference",
   },
 ];
+
 export const AWSDBClusterResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("rds"),
   resource: Schema.Literal("dbcluster"),
 });
+
 /**
- * The AWSDBClusterResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSDBClusterResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSDBClusterResource<
   Props = AWSDBClusterProps,
@@ -1506,8 +1160,8 @@ export class AWSDBClusterResource<
     });
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The DBClusterArn getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get DBClusterArn(): Required<AWSDBClusterOutputs>["DBClusterArn"] {
     const value: Required<AWSDBClusterOutputs>["DBClusterArn"] =
@@ -1520,8 +1174,8 @@ export class AWSDBClusterResource<
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The DBClusterResourceId getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get DBClusterResourceId(): Required<AWSDBClusterOutputs>["DBClusterResourceId"] {
     const value: Required<AWSDBClusterOutputs>["DBClusterResourceId"] =
@@ -1536,8 +1190,8 @@ export class AWSDBClusterResource<
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The Endpoint getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get Endpoint(): Required<AWSDBClusterOutputs>["Endpoint"] {
     const value: Required<AWSDBClusterOutputs>["Endpoint"] =
@@ -1550,8 +1204,8 @@ export class AWSDBClusterResource<
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The ReadEndpoint getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get ReadEndpoint(): Required<AWSDBClusterOutputs>["ReadEndpoint"] {
     const value: Required<AWSDBClusterOutputs>["ReadEndpoint"] =
@@ -1564,8 +1218,8 @@ export class AWSDBClusterResource<
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The StorageEncryptionType getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get StorageEncryptionType(): Required<AWSDBClusterOutputs>["StorageEncryptionType"] {
     const value: Required<AWSDBClusterOutputs>["StorageEncryptionType"] =
@@ -1580,8 +1234,8 @@ export class AWSDBClusterResource<
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The StorageThroughput getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get StorageThroughput(): Required<AWSDBClusterOutputs>["StorageThroughput"] {
     const value: Required<AWSDBClusterOutputs>["StorageThroughput"] =
@@ -1594,8 +1248,8 @@ export class AWSDBClusterResource<
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The DBClusterIdentifier getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get DBClusterIdentifier(): Required<AWSDBClusterOutputs>["DBClusterIdentifier"] {
     const value: Required<AWSDBClusterOutputs>["DBClusterIdentifier"] =
@@ -1610,8 +1264,11 @@ export class AWSDBClusterResource<
     return value;
   }
   /**
-   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
-   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
    */
   output<Name extends keyof typeof AWSDBClusterOutputsSchema.fields>(
     name: Name,
@@ -1623,10 +1280,10 @@ export class AWSDBClusterResource<
     );
   }
 }
+
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSDBClusterDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSDBClusterDeclaration<Props>(
   key: ResourceKey,
@@ -1640,10 +1297,7 @@ export function createAWSDBClusterDeclaration<Props>(
   );
   return resource;
 }
-/**
- * The AWSDBCluster resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
+
 export const AWSDBCluster = Effect.fn("AWSDBCluster")(function* (input: {
   logicalId: string;
   props: AWSDBClusterProps;

@@ -110,8 +110,8 @@ export const StripeTreasuryInboundTransferResourceTypeSchema = Schema.Struct({
 });
 
 /**
- * The StripeTreasuryInboundTransferResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The StripeTreasuryInboundTransferResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class StripeTreasuryInboundTransferResource<
   Props = StripeTreasuryInboundTransferPropsEntity,
@@ -136,8 +136,8 @@ export class StripeTreasuryInboundTransferResource<
   }
 
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The TreasuryInboundTransferId getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get TreasuryInboundTransferId(): Required<StripeTreasuryInboundTransferOutputs>["TreasuryInboundTransferId"] {
     const value: Required<StripeTreasuryInboundTransferOutputs>["TreasuryInboundTransferId"] =
@@ -153,9 +153,8 @@ export class StripeTreasuryInboundTransferResource<
 }
 
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createStripeTreasuryInboundTransferDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createStripeTreasuryInboundTransferDeclaration<Props>(
   key: ResourceKey,

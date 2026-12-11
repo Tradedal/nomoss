@@ -1,13 +1,11 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
-// Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// biome-ignore-all lint/complexity/useRegexLiterals: Registry patterns can contain control characters that Biome rejects in regex literals.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
-  type ResourceInputJson,
   ResourceInputJsonSchema,
   type ResourceKey,
   ResourceOutput,
@@ -18,22 +16,27 @@ import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBindin
 const resourcePattern_1 = Schema.isPattern(
   new globalThis.RegExp("([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)", "u"),
 );
+
 const resourcePattern_2 = Schema.isPattern(
   new globalThis.RegExp("^[a-zA-Z0-9_\\-.:/]{3,200}$", "u"),
 );
+
 const resourcePattern_3 = Schema.isPattern(
   new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$", "u"),
 );
+
 const resourcePattern_4 = Schema.isPattern(
   new globalThis.RegExp("^\\/[\\w\\.\\-:\\/]*$", "u"),
 );
+
 const resourcePattern_5 = Schema.isPattern(
   new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{1,128}$", "u"),
 );
+
 const resourcePattern_6 = Schema.isPattern(
   new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{3,128}$", "u"),
 );
-type ResourceInputAlternatives = "YAML" | "JSON" | "TEXT";
+
 const ResourceInputAlternatives = Schema.Literals([
   "YAML",
   "JSON",
@@ -42,71 +45,28 @@ const ResourceInputAlternatives = Schema.Literals([
   description:
     "Specify the document format for the request. The document format can be either JSON or YAML. JSON is the default format.",
 });
-interface DocumentRequires {
-  readonly Version?: string;
-  readonly Name?: string;
-}
+
 const DocumentRequires = Schema.Struct({
   Version: Schema.optionalKey(
     Schema.String.annotate({
       description: "The document version required by the current document.",
-    })
-      .check(
-        Schema.isMaxCodePoints(8).annotate({
-          expected: "a string with at most 8 code points",
-        }),
-      )
-      .check(
-        resourcePattern_1.annotate({
-          expected:
-            "a string matching the RegExp ([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)",
-        }),
-      ),
+    }).check(Schema.isMaxCodePoints(8), resourcePattern_1),
   ),
   Name: Schema.optionalKey(
     Schema.String.annotate({
       description:
         "The name of the required SSM document. The name can be an Amazon Resource Name (ARN).",
-    })
-      .check(
-        Schema.isMaxCodePoints(200).annotate({
-          expected: "a string with at most 200 code points",
-        }),
-      )
-      .check(
-        resourcePattern_2.annotate({
-          expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.:/]{3,200}$",
-        }),
-      ),
+    }).check(Schema.isMaxCodePoints(200), resourcePattern_2),
   ),
 }).annotate({ identifier: "DocumentRequires" });
-type ResourceInputItems = globalThis.ReadonlyArray<DocumentRequires>;
+
 const ResourceInputItems = Schema.Array(DocumentRequires)
   .annotate({
     description:
       "A list of SSM documents required by a document. For example, an ApplicationConfiguration document requires an ApplicationConfigurationSchema document.",
   })
-  .check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  );
-type ResourceInputAlternatives_1 =
-  | "ApplicationConfiguration"
-  | "ApplicationConfigurationSchema"
-  | "Automation"
-  | "Automation.ChangeTemplate"
-  | "AutoApprovalPolicy"
-  | "ChangeCalendar"
-  | "CloudFormation"
-  | "Command"
-  | "DeploymentStrategy"
-  | "ManualApprovalPolicy"
-  | "Package"
-  | "Policy"
-  | "ProblemAnalysis"
-  | "ProblemAnalysisTemplate"
-  | "Session";
+  .check(Schema.isMinLength(1));
+
 const ResourceInputAlternatives_1 = Schema.Literals([
   "ApplicationConfiguration",
   "ApplicationConfigurationSchema",
@@ -124,7 +84,7 @@ const ResourceInputAlternatives_1 = Schema.Literals([
   "ProblemAnalysisTemplate",
   "Session",
 ]).annotate({ description: "The type of document to create." });
-type ResourceInputAlternatives_2 = "Replace" | "NewVersion";
+
 const ResourceInputAlternatives_2 = Schema.Literals([
   "Replace",
   "NewVersion",
@@ -132,38 +92,20 @@ const ResourceInputAlternatives_2 = Schema.Literals([
   description:
     "Update method - when set to 'Replace', the update will replace the existing document; when set to 'NewVersion', the update will create a new version.",
 });
-interface AttachmentsSource {
-  readonly Values?: globalThis.ReadonlyArray<string>;
-  readonly Key?: "SourceUrl" | "S3FileUrl" | "AttachmentReference";
-  readonly Name?: string;
-}
+
 const AttachmentsSource = Schema.Struct({
   Values: Schema.optionalKey(
     Schema.Array(
       Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(100000).annotate({
-          expected: "a string with at most 100000 code points",
-        }),
+        Schema.isMinLength(1),
+        Schema.isMaxCodePoints(100000),
       ),
     )
       .annotate({
         description:
           "The value of a key-value pair that identifies the location of an attachment to a document. The format for Value depends on the type of key you specify.",
       })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(1).annotate({
-          expected: "a value with a length of at most 1",
-        }),
-      ),
+      .check(Schema.isMinLength(1), Schema.isMaxLength(1)),
   ),
   Key: Schema.optionalKey(
     Schema.Literals(["SourceUrl", "S3FileUrl", "AttachmentReference"]).annotate(
@@ -176,112 +118,47 @@ const AttachmentsSource = Schema.Struct({
   Name: Schema.optionalKey(
     Schema.String.annotate({
       description: "The name of the document attachment file.",
-    })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        resourcePattern_3.annotate({
-          expected:
-            "a string matching the RegExp ^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$",
-        }),
-      ),
+    }).check(
+      Schema.isMinLength(1),
+      Schema.isMaxCodePoints(128),
+      resourcePattern_3,
+    ),
   ),
 }).annotate({ identifier: "AttachmentsSource" });
-type ResourceInputItems_1 = globalThis.ReadonlyArray<AttachmentsSource>;
+
 const ResourceInputItems_1 = Schema.Array(AttachmentsSource)
   .annotate({
     description:
       "A list of key and value pairs that describe attachments to a version of a document.",
   })
-  .check(
-    Schema.isMinLength(0).annotate({
-      expected: "a value with a length of at least 0",
-    }),
-  )
-  .check(
-    Schema.isMaxLength(20).annotate({
-      expected: "a value with a length of at most 20",
-    }),
-  );
-interface Tag {
-  readonly Value?: string;
-  readonly Key?: string;
-}
+  .check(Schema.isMinLength(0), Schema.isMaxLength(20));
+
 const Tag = Schema.Struct({
   Value: Schema.optionalKey(
-    Schema.String.annotate({ description: "The value of the tag." })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(256).annotate({
-          expected: "a string with at most 256 code points",
-        }),
-      )
-      .check(
-        resourcePattern_3.annotate({
-          expected:
-            "a string matching the RegExp ^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$",
-        }),
-      ),
+    Schema.String.annotate({ description: "The value of the tag." }).check(
+      Schema.isMinLength(1),
+      Schema.isMaxCodePoints(256),
+      resourcePattern_3,
+    ),
   ),
   Key: Schema.optionalKey(
-    Schema.String.annotate({ description: "The name of the tag." })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        resourcePattern_3.annotate({
-          expected:
-            "a string matching the RegExp ^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$",
-        }),
-      ),
+    Schema.String.annotate({ description: "The name of the tag." }).check(
+      Schema.isMinLength(1),
+      Schema.isMaxCodePoints(128),
+      resourcePattern_3,
+    ),
   ),
 }).annotate({ identifier: "Tag" });
-type ResourceInputItems_2 = globalThis.ReadonlyArray<Tag>;
+
 const ResourceInputItems_2 = Schema.Array(Tag)
   .annotate({
     description:
       "Optional metadata that you assign to a resource. Tags enable you to categorize a resource in different ways, such as by purpose, owner, or environment.",
   })
-  .check(
-    Schema.isMaxLength(1000).annotate({
-      expected: "a value with a length of at most 1000",
-    }),
-  );
-export interface AWSDocumentProps {
-  readonly DocumentFormat?: ResourceInputAlternatives;
-  readonly Requires?: ResourceInputItems;
-  readonly Content:
-    | {
-        readonly [x: string]: ResourceInputJson;
-      }
-    | string;
-  readonly TargetType?: string;
-  readonly DocumentType?: ResourceInputAlternatives_1;
-  readonly VersionName?: string;
-  readonly UpdateMethod?: ResourceInputAlternatives_2;
-  readonly Attachments?: ResourceInputItems_1;
-  readonly Tags?: ResourceInputItems_2;
-  readonly Name?: string;
-}
+  .check(Schema.isMaxLength(1000));
+
+export type AWSDocumentProps = typeof AWSDocumentPropsSchema.Type;
+
 export const AWSDocumentResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
   service: "ssm",
@@ -294,6 +171,7 @@ export const AWSDocumentResourceSchema = ResourceSchemaAnnotationSchema.make({
   },
   primaryIdentifier: ["/properties/Name"],
 });
+
 export const AWSDocumentPropsSchema = annotateResourceSchema(
   Schema.Struct({
     DocumentFormat: Schema.optionalKey(ResourceInputAlternatives),
@@ -309,22 +187,14 @@ export const AWSDocumentPropsSchema = annotateResourceSchema(
       Schema.String.annotate({
         description:
           "Specify a target type to define the kinds of resources the document can run on.",
-      }).check(
-        resourcePattern_4.annotate({
-          expected: "a string matching the RegExp ^\\/[\\w\\.\\-:\\/]*$",
-        }),
-      ),
+      }).check(resourcePattern_4),
     ),
     DocumentType: Schema.optionalKey(ResourceInputAlternatives_1),
     VersionName: Schema.optionalKey(
       Schema.String.annotate({
         description:
           "An optional field specifying the version of the artifact you are creating with the document. This value is unique across all versions of a document, and cannot be changed.",
-      }).check(
-        resourcePattern_5.annotate({
-          expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{1,128}$",
-        }),
-      ),
+      }).check(resourcePattern_5),
     ),
     UpdateMethod: Schema.optionalKey(ResourceInputAlternatives_2),
     Attachments: Schema.optionalKey(ResourceInputItems_1),
@@ -332,45 +202,24 @@ export const AWSDocumentPropsSchema = annotateResourceSchema(
     Name: Schema.optionalKey(
       Schema.String.annotate({
         description: "A name for the Systems Manager document.",
-      }).check(
-        resourcePattern_6.annotate({
-          expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{3,128}$",
-        }),
-      ),
+      }).check(resourcePattern_6),
     ),
   }),
   AWSDocumentResourceSchema,
 );
-export interface AWSDocumentOutputs {
-  readonly Name?: string;
-}
+
+export type AWSDocumentOutputs = typeof AWSDocumentOutputsSchema.Type;
+
 export const AWSDocumentOutputsSchema = Schema.Struct({
   Name: Schema.optionalKey(
     Schema.String.annotate({
       description: "A name for the Systems Manager document.",
-    }).check(
-      resourcePattern_6.annotate({
-        expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{3,128}$",
-      }),
-    ),
+    }).check(resourcePattern_6),
   ),
 });
-export interface AWSDocumentRequest {
-  readonly DocumentFormat?: ResourceInputAlternatives;
-  readonly Requires?: ResourceInputItems;
-  readonly Content:
-    | {
-        readonly [x: string]: Schema.Json;
-      }
-    | string;
-  readonly TargetType?: string;
-  readonly DocumentType?: ResourceInputAlternatives_1;
-  readonly VersionName?: string;
-  readonly UpdateMethod?: ResourceInputAlternatives_2;
-  readonly Attachments?: ResourceInputItems_1;
-  readonly Tags?: ResourceInputItems_2;
-  readonly Name?: string;
-}
+
+export type AWSDocumentRequest = typeof AWSDocumentRequestSchema.Type;
+
 export const AWSDocumentRequestSchema = Schema.Struct({
   DocumentFormat: Schema.optionalKey(ResourceInputAlternatives),
   Requires: Schema.optionalKey(ResourceInputItems),
@@ -388,22 +237,14 @@ export const AWSDocumentRequestSchema = Schema.Struct({
     Schema.String.annotate({
       description:
         "Specify a target type to define the kinds of resources the document can run on.",
-    }).check(
-      resourcePattern_4.annotate({
-        expected: "a string matching the RegExp ^\\/[\\w\\.\\-:\\/]*$",
-      }),
-    ),
+    }).check(resourcePattern_4),
   ),
   DocumentType: Schema.optionalKey(ResourceInputAlternatives_1),
   VersionName: Schema.optionalKey(
     Schema.String.annotate({
       description:
         "An optional field specifying the version of the artifact you are creating with the document. This value is unique across all versions of a document, and cannot be changed.",
-    }).check(
-      resourcePattern_5.annotate({
-        expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{1,128}$",
-      }),
-    ),
+    }).check(resourcePattern_5),
   ),
   UpdateMethod: Schema.optionalKey(ResourceInputAlternatives_2),
   Attachments: Schema.optionalKey(ResourceInputItems_1),
@@ -411,27 +252,19 @@ export const AWSDocumentRequestSchema = Schema.Struct({
   Name: Schema.optionalKey(
     Schema.String.annotate({
       description: "A name for the Systems Manager document.",
-    }).check(
-      resourcePattern_6.annotate({
-        expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{3,128}$",
-      }),
-    ),
+    }).check(resourcePattern_6),
   ),
 });
-/**
- * The AWSDocumentRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSDocumentRelationshipIssues = [];
+
 export const AWSDocumentResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("ssm"),
   resource: Schema.Literal("document"),
 });
+
 /**
- * The AWSDocumentResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSDocumentResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSDocumentResource<
   Props = AWSDocumentProps,
@@ -455,8 +288,8 @@ export class AWSDocumentResource<
     });
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The Name getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get Name(): Required<AWSDocumentOutputs>["Name"] {
     const value: Required<AWSDocumentOutputs>["Name"] =
@@ -469,8 +302,11 @@ export class AWSDocumentResource<
     return value;
   }
   /**
-   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
-   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
    */
   output<Name extends keyof typeof AWSDocumentOutputsSchema.fields>(
     name: Name,
@@ -482,10 +318,10 @@ export class AWSDocumentResource<
     );
   }
 }
+
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSDocumentDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSDocumentDeclaration<Props>(
   key: ResourceKey,
@@ -499,10 +335,7 @@ export function createAWSDocumentDeclaration<Props>(
   );
   return resource;
 }
-/**
- * The AWSDocument resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
+
 export const AWSDocument = Effect.fn("AWSDocument")(function* (input: {
   logicalId: string;
   props: AWSDocumentProps;

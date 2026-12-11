@@ -1,13 +1,10 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
-// Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
-  type ResourceInputJson,
   ResourceInputJsonSchema,
   type ResourceKey,
   ResourceOutput,
@@ -16,51 +13,18 @@ import {
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
-interface Tag {
-  readonly Key: string;
-  readonly Value: string;
-}
 const Tag = Schema.Struct({
   Key: Schema.String.annotate({ description: "" }),
   Value: Schema.String.annotate({ description: "" }),
 }).annotate({ description: "", identifier: "Tag" });
-type ResourceInputItems = globalThis.ReadonlyArray<Tag>;
+
 const ResourceInputItems = Schema.Array(Tag).annotate({
   description:
     "The tags that you attach to this queue. For more information, see [Resource tag](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-resource-tags.html) in the *User Guide*.",
 });
-export interface AWSQueueProps {
-  readonly ContentBasedDeduplication?: boolean;
-  readonly DeduplicationScope?: string;
-  readonly DelaySeconds?: number;
-  readonly FifoQueue?: boolean;
-  readonly FifoThroughputLimit?: string;
-  readonly KmsDataKeyReusePeriodSeconds?: number;
-  readonly KmsMasterKeyId?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "kms";
-        readonly resource: "alias";
-      }>
-    | string;
-  readonly SqsManagedSseEnabled?: boolean;
-  readonly MaximumMessageSize?: number;
-  readonly MessageRetentionPeriod?: number;
-  readonly QueueName?: string;
-  readonly ReceiveMessageWaitTimeSeconds?: number;
-  readonly RedriveAllowPolicy?:
-    | {
-        readonly [x: string]: ResourceInputJson;
-      }
-    | string;
-  readonly RedrivePolicy?:
-    | {
-        readonly [x: string]: ResourceInputJson;
-      }
-    | string;
-  readonly Tags?: ResourceInputItems;
-  readonly VisibilityTimeout?: number;
-}
+
+export type AWSQueueProps = typeof AWSQueuePropsSchema.Type;
+
 export const AWSQueueResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
   service: "sqs",
@@ -73,6 +37,7 @@ export const AWSQueueResourceSchema = ResourceSchemaAnnotationSchema.make({
   },
   primaryIdentifier: ["/properties/QueueUrl"],
 });
+
 export const AWSQueuePropsSchema = annotateResourceSchema(
   Schema.Struct({
     ContentBasedDeduplication: Schema.optionalKey(
@@ -91,7 +56,7 @@ export const AWSQueuePropsSchema = annotateResourceSchema(
       Schema.Number.annotate({
         description:
           "The time in seconds for which the delivery of all messages in the queue is delayed. You can specify an integer value of ``0`` to ``900`` (15 minutes). The default value is ``0``.",
-      }).check(Schema.isInt().annotate({ expected: "an integer" })),
+      }).check(Schema.isInt()),
     ),
     FifoQueue: Schema.optionalKey(
       Schema.Boolean.annotate({
@@ -109,7 +74,7 @@ export const AWSQueuePropsSchema = annotateResourceSchema(
       Schema.Number.annotate({
         description:
           "The length of time in seconds for which SQS can reuse a data key to encrypt or decrypt messages before calling KMS again. The value must be an integer between 60 (1 minute) and 86,400 (24 hours). The default is 300 (5 minutes).\n  A shorter time period provides better security, but results in more calls to KMS, which might incur charges after Free Tier. For more information, see [Encryption at rest](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-server-side-encryption.html#sqs-how-does-the-data-key-reuse-period-work) in the *Developer Guide*.",
-      }).check(Schema.isInt().annotate({ expected: "an integer" })),
+      }).check(Schema.isInt()),
     ),
     KmsMasterKeyId: Schema.optionalKey(
       Schema.Union([
@@ -147,13 +112,13 @@ export const AWSQueuePropsSchema = annotateResourceSchema(
       Schema.Number.annotate({
         description:
           "The limit of how many bytes that a message can contain before SQS rejects it. You can specify an integer from 1,024 bytes (1 KiB) to 1,048,576 bytes (1 MiB). Default: 1,048,576 bytes (1 MiB).",
-      }).check(Schema.isInt().annotate({ expected: "an integer" })),
+      }).check(Schema.isInt()),
     ),
     MessageRetentionPeriod: Schema.optionalKey(
       Schema.Number.annotate({
         description:
           "The number of seconds that SQS retains a message. You can specify an integer value from ``60`` seconds (1 minute) to ``1,209,600`` seconds (14 days). The default value is ``345,600`` seconds (4 days).",
-      }).check(Schema.isInt().annotate({ expected: "an integer" })),
+      }).check(Schema.isInt()),
     ),
     QueueName: Schema.optionalKey(
       Schema.String.annotate({
@@ -165,7 +130,7 @@ export const AWSQueuePropsSchema = annotateResourceSchema(
       Schema.Number.annotate({
         description:
           "Specifies the duration, in seconds, that the ReceiveMessage action call waits until a message is in the queue in order to include it in the response, rather than returning an empty response if a message isn't yet available. You can specify an integer from 1 to 20. Short polling is used as the default or when you specify 0 for this property. For more information, see [Consuming messages using long polling](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-short-and-long-polling.html#sqs-long-polling) in the *Developer Guide*.",
-      }).check(Schema.isInt().annotate({ expected: "an integer" })),
+      }).check(Schema.isInt()),
     ),
     RedriveAllowPolicy: Schema.optionalKey(
       Schema.Union([
@@ -190,45 +155,21 @@ export const AWSQueuePropsSchema = annotateResourceSchema(
       Schema.Number.annotate({
         description:
           "The length of time during which a message will be unavailable after a message is delivered from the queue. This blocks other components from receiving the same message and gives the initial component time to process and delete the message from the queue.\n Values must be from 0 to 43,200 seconds (12 hours). If you don't specify a value, AWS CloudFormation uses the default value of 30 seconds.\n For more information about SQS queue visibility timeouts, see [Visibility timeout](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html) in the *Developer Guide*.",
-      }).check(Schema.isInt().annotate({ expected: "an integer" })),
+      }).check(Schema.isInt()),
     ),
   }),
   AWSQueueResourceSchema,
 );
-export interface AWSQueueOutputs {
-  readonly QueueUrl?: string;
-  readonly Arn?: string;
-}
+
+export type AWSQueueOutputs = typeof AWSQueueOutputsSchema.Type;
+
 export const AWSQueueOutputsSchema = Schema.Struct({
   QueueUrl: Schema.optionalKey(Schema.String.annotate({ description: "" })),
   Arn: Schema.optionalKey(Schema.String.annotate({ description: "" })),
 });
-export interface AWSQueueRequest {
-  readonly ContentBasedDeduplication?: boolean;
-  readonly DeduplicationScope?: string;
-  readonly DelaySeconds?: number;
-  readonly FifoQueue?: boolean;
-  readonly FifoThroughputLimit?: string;
-  readonly KmsDataKeyReusePeriodSeconds?: number;
-  readonly KmsMasterKeyId?: string;
-  readonly SqsManagedSseEnabled?: boolean;
-  readonly MaximumMessageSize?: number;
-  readonly MessageRetentionPeriod?: number;
-  readonly QueueName?: string;
-  readonly ReceiveMessageWaitTimeSeconds?: number;
-  readonly RedriveAllowPolicy?:
-    | {
-        readonly [x: string]: Schema.Json;
-      }
-    | string;
-  readonly RedrivePolicy?:
-    | {
-        readonly [x: string]: Schema.Json;
-      }
-    | string;
-  readonly Tags?: ResourceInputItems;
-  readonly VisibilityTimeout?: number;
-}
+
+export type AWSQueueRequest = typeof AWSQueueRequestSchema.Type;
+
 export const AWSQueueRequestSchema = Schema.Struct({
   ContentBasedDeduplication: Schema.optionalKey(
     Schema.Boolean.annotate({
@@ -246,7 +187,7 @@ export const AWSQueueRequestSchema = Schema.Struct({
     Schema.Number.annotate({
       description:
         "The time in seconds for which the delivery of all messages in the queue is delayed. You can specify an integer value of ``0`` to ``900`` (15 minutes). The default value is ``0``.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   FifoQueue: Schema.optionalKey(
     Schema.Boolean.annotate({
@@ -264,7 +205,7 @@ export const AWSQueueRequestSchema = Schema.Struct({
     Schema.Number.annotate({
       description:
         "The length of time in seconds for which SQS can reuse a data key to encrypt or decrypt messages before calling KMS again. The value must be an integer between 60 (1 minute) and 86,400 (24 hours). The default is 300 (5 minutes).\n  A shorter time period provides better security, but results in more calls to KMS, which might incur charges after Free Tier. For more information, see [Encryption at rest](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-server-side-encryption.html#sqs-how-does-the-data-key-reuse-period-work) in the *Developer Guide*.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   KmsMasterKeyId: Schema.optionalKey(
     Schema.String.annotate({
@@ -282,13 +223,13 @@ export const AWSQueueRequestSchema = Schema.Struct({
     Schema.Number.annotate({
       description:
         "The limit of how many bytes that a message can contain before SQS rejects it. You can specify an integer from 1,024 bytes (1 KiB) to 1,048,576 bytes (1 MiB). Default: 1,048,576 bytes (1 MiB).",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   MessageRetentionPeriod: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "The number of seconds that SQS retains a message. You can specify an integer value from ``60`` seconds (1 minute) to ``1,209,600`` seconds (14 days). The default value is ``345,600`` seconds (4 days).",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   QueueName: Schema.optionalKey(
     Schema.String.annotate({
@@ -300,7 +241,7 @@ export const AWSQueueRequestSchema = Schema.Struct({
     Schema.Number.annotate({
       description:
         "Specifies the duration, in seconds, that the ReceiveMessage action call waits until a message is in the queue in order to include it in the response, rather than returning an empty response if a message isn't yet available. You can specify an integer from 1 to 20. Short polling is used as the default or when you specify 0 for this property. For more information, see [Consuming messages using long polling](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-short-and-long-polling.html#sqs-long-polling) in the *Developer Guide*.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   RedriveAllowPolicy: Schema.optionalKey(
     Schema.Union([
@@ -331,13 +272,14 @@ export const AWSQueueRequestSchema = Schema.Struct({
     Schema.Number.annotate({
       description:
         "The length of time during which a message will be unavailable after a message is delivered from the queue. This blocks other components from receiving the same message and gives the initial component time to process and delete the message from the queue.\n Values must be from 0 to 43,200 seconds (12 hours). If you don't specify a value, AWS CloudFormation uses the default value of 30 seconds.\n For more information about SQS queue visibility timeouts, see [Visibility timeout](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html) in the *Developer Guide*.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
 });
+
 /**
- * The AWSQueueRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
+ * The AWSQueueRelationshipIssues constant lists ambiguous output choices.
+ * Pass the raw AWS value for each listed field, or select a source
+ * output in relationshipOverrides to enable resource references.
  */
 export const AWSQueueRelationshipIssues = [
   {
@@ -348,14 +290,16 @@ export const AWSQueueRelationshipIssues = [
       "Choose one of the permitted source properties before using a resource reference",
   },
 ];
+
 export const AWSQueueResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("sqs"),
   resource: Schema.Literal("queue"),
 });
+
 /**
- * The AWSQueueResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSQueueResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSQueueResource<Props = AWSQueueProps> extends ResourceEntity<{
   readonly provider: "aws";
@@ -377,8 +321,8 @@ export class AWSQueueResource<Props = AWSQueueProps> extends ResourceEntity<{
     });
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The QueueUrl getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get QueueUrl(): Required<AWSQueueOutputs>["QueueUrl"] {
     const value: Required<AWSQueueOutputs>["QueueUrl"] =
@@ -391,8 +335,8 @@ export class AWSQueueResource<Props = AWSQueueProps> extends ResourceEntity<{
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The Arn getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get Arn(): Required<AWSQueueOutputs>["Arn"] {
     const value: Required<AWSQueueOutputs>["Arn"] = ResourceOutputBinding.value(
@@ -404,8 +348,11 @@ export class AWSQueueResource<Props = AWSQueueProps> extends ResourceEntity<{
     return value;
   }
   /**
-   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
-   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
    */
   output<Name extends keyof typeof AWSQueueOutputsSchema.fields>(name: Name) {
     return new ResourceOutput(
@@ -415,10 +362,10 @@ export class AWSQueueResource<Props = AWSQueueProps> extends ResourceEntity<{
     );
   }
 }
+
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSQueueDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSQueueDeclaration<Props>(
   key: ResourceKey,
@@ -432,10 +379,7 @@ export function createAWSQueueDeclaration<Props>(
   );
   return resource;
 }
-/**
- * The AWSQueue resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
+
 export const AWSQueue = Effect.fn("AWSQueue")(function* (input: {
   logicalId: string;
   props: AWSQueueProps;

@@ -1,7 +1,5 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
-// Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
@@ -14,10 +12,6 @@ import {
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
-interface Matcher {
-  readonly GrpcCode?: string;
-  readonly HttpCode?: string;
-}
 const Matcher = Schema.Struct({
   GrpcCode: Schema.optionalKey(
     Schema.String.annotate({
@@ -32,28 +26,7 @@ const Matcher = Schema.Struct({
     }),
   ),
 }).annotate({ identifier: "Matcher" });
-interface TargetDescription {
-  readonly AvailabilityZone?: string;
-  readonly Id:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "elasticloadbalancingv2";
-        readonly resource: "loadbalancer";
-      }>
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "lambda";
-        readonly resource: "function";
-      }>
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "lambda";
-        readonly resource: "alias";
-      }>
-    | string;
-  readonly Port?: number;
-  readonly QuicServerId?: string;
-}
+
 const TargetDescription = Schema.Struct({
   AvailabilityZone: Schema.optionalKey(
     Schema.String.annotate({
@@ -121,7 +94,7 @@ const TargetDescription = Schema.Struct({
     Schema.Number.annotate({
       description:
         "The port on which the target is listening. If the target group protocol is GENEVE, the supported port is 6081. If the target type is alb, the targeted Application Load Balancer must have at least one listener whose port matches the target group port. Not used if the target is a Lambda function.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   QuicServerId: Schema.optionalKey(
     Schema.String.annotate({
@@ -130,10 +103,7 @@ const TargetDescription = Schema.Struct({
     }),
   ),
 }).annotate({ identifier: "TargetDescription" });
-interface TargetGroupAttribute {
-  readonly Value?: string;
-  readonly Key?: string;
-}
+
 const TargetGroupAttribute = Schema.Struct({
   Value: Schema.optionalKey(
     Schema.String.annotate({ description: "The name of the attribute." }),
@@ -142,30 +112,20 @@ const TargetGroupAttribute = Schema.Struct({
     Schema.String.annotate({ description: "The value of the attribute." }),
   ),
 }).annotate({ identifier: "TargetGroupAttribute" });
-type ResourceInputItems = globalThis.ReadonlyArray<TargetGroupAttribute>;
+
 const ResourceInputItems = Schema.Array(TargetGroupAttribute)
   .annotate({ description: "The attributes." })
-  .check(
-    Schema.isUnique().annotate({ expected: "an array with unique items" }),
-  );
-interface Tag {
-  readonly Value: string;
-  readonly Key: string;
-}
+  .check(Schema.isUnique());
+
 const Tag = Schema.Struct({
   Value: Schema.String.annotate({ description: "The key name of the tag. " }),
   Key: Schema.String.annotate({ description: "The value for the tag. " }),
 }).annotate({ identifier: "Tag" });
-type ResourceInputItems_1 = globalThis.ReadonlyArray<Tag>;
+
 const ResourceInputItems_1 = Schema.Array(Tag).annotate({
   description: "The tags.",
 });
-interface TargetDescription_1 {
-  readonly AvailabilityZone?: string;
-  readonly Id: string;
-  readonly Port?: number;
-  readonly QuicServerId?: string;
-}
+
 const TargetDescription_1 = Schema.Struct({
   AvailabilityZone: Schema.optionalKey(
     Schema.String.annotate({
@@ -181,7 +141,7 @@ const TargetDescription_1 = Schema.Struct({
     Schema.Number.annotate({
       description:
         "The port on which the target is listening. If the target group protocol is GENEVE, the supported port is 6081. If the target type is alb, the targeted Application Load Balancer must have at least one listener whose port matches the target group port. Not used if the target is a Lambda function.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   QuicServerId: Schema.optionalKey(
     Schema.String.annotate({
@@ -190,34 +150,9 @@ const TargetDescription_1 = Schema.Struct({
     }),
   ),
 }).annotate({ identifier: "TargetDescription_1" });
-export interface AWSTargetGroupProps {
-  readonly IpAddressType?: string;
-  readonly HealthCheckIntervalSeconds?: number;
-  readonly Matcher?: Matcher;
-  readonly HealthCheckPath?: string;
-  readonly Port?: number;
-  readonly Targets?: globalThis.ReadonlyArray<TargetDescription>;
-  readonly HealthCheckEnabled?: boolean;
-  readonly ProtocolVersion?: string;
-  readonly UnhealthyThresholdCount?: number;
-  readonly HealthCheckTimeoutSeconds?: number;
-  readonly Name?: string;
-  readonly VpcId?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "ec2";
-        readonly resource: "vpc";
-      }>
-    | string;
-  readonly HealthyThresholdCount?: number;
-  readonly HealthCheckProtocol?: string;
-  readonly TargetGroupAttributes?: ResourceInputItems;
-  readonly TargetType?: string;
-  readonly HealthCheckPort?: string;
-  readonly Protocol?: string;
-  readonly Tags?: ResourceInputItems_1;
-  readonly TargetControlPort?: number;
-}
+
+export type AWSTargetGroupProps = typeof AWSTargetGroupPropsSchema.Type;
+
 export const AWSTargetGroupResourceSchema = ResourceSchemaAnnotationSchema.make(
   {
     provider: "aws",
@@ -240,6 +175,7 @@ export const AWSTargetGroupResourceSchema = ResourceSchemaAnnotationSchema.make(
     primaryIdentifier: ["/properties/TargetGroupArn"],
   },
 );
+
 export const AWSTargetGroupPropsSchema = annotateResourceSchema(
   Schema.Struct({
     IpAddressType: Schema.optionalKey(
@@ -252,7 +188,7 @@ export const AWSTargetGroupPropsSchema = annotateResourceSchema(
       Schema.Number.annotate({
         description:
           "The approximate amount of time, in seconds, between health checks of an individual target.",
-      }).check(Schema.isInt().annotate({ expected: "an integer" })),
+      }).check(Schema.isInt()),
     ),
     Matcher: Schema.optionalKey(Matcher),
     HealthCheckPath: Schema.optionalKey(
@@ -265,16 +201,12 @@ export const AWSTargetGroupPropsSchema = annotateResourceSchema(
       Schema.Number.annotate({
         description:
           "The port on which the targets receive traffic. This port is used unless you specify a port override when registering the target. If the target is a Lambda function, this parameter does not apply. If the protocol is GENEVE, the supported port is 6081.",
-      }).check(Schema.isInt().annotate({ expected: "an integer" })),
+      }).check(Schema.isInt()),
     ),
     Targets: Schema.optionalKey(
       Schema.Array(TargetDescription)
         .annotate({ description: "The targets." })
-        .check(
-          Schema.isUnique().annotate({
-            expected: "an array with unique items",
-          }),
-        ),
+        .check(Schema.isUnique()),
     ),
     HealthCheckEnabled: Schema.optionalKey(
       Schema.Boolean.annotate({
@@ -292,13 +224,13 @@ export const AWSTargetGroupPropsSchema = annotateResourceSchema(
       Schema.Number.annotate({
         description:
           "The number of consecutive health check failures required before considering a target unhealthy.",
-      }).check(Schema.isInt().annotate({ expected: "an integer" })),
+      }).check(Schema.isInt()),
     ),
     HealthCheckTimeoutSeconds: Schema.optionalKey(
       Schema.Number.annotate({
         description:
           "The amount of time, in seconds, during which no response from a target means a failed health check.",
-      }).check(Schema.isInt().annotate({ expected: "an integer" })),
+      }).check(Schema.isInt()),
     ),
     Name: Schema.optionalKey(
       Schema.String.annotate({ description: "The name of the target group." }),
@@ -333,7 +265,7 @@ export const AWSTargetGroupPropsSchema = annotateResourceSchema(
       Schema.Number.annotate({
         description:
           "The number of consecutive health checks successes required before considering an unhealthy target healthy. ",
-      }).check(Schema.isInt().annotate({ expected: "an integer" })),
+      }).check(Schema.isInt()),
     ),
     HealthCheckProtocol: Schema.optionalKey(
       Schema.String.annotate({
@@ -364,17 +296,14 @@ export const AWSTargetGroupPropsSchema = annotateResourceSchema(
       Schema.Number.annotate({
         description:
           "The port that the target control agent uses to communicate the available capacity of targets to the load balancer.",
-      }).check(Schema.isInt().annotate({ expected: "an integer" })),
+      }).check(Schema.isInt()),
     ),
   }),
   AWSTargetGroupResourceSchema,
 );
-export interface AWSTargetGroupOutputs {
-  readonly LoadBalancerArns?: globalThis.ReadonlyArray<string>;
-  readonly TargetGroupArn?: string;
-  readonly TargetGroupName?: string;
-  readonly TargetGroupFullName?: string;
-}
+
+export type AWSTargetGroupOutputs = typeof AWSTargetGroupOutputsSchema.Type;
+
 export const AWSTargetGroupOutputsSchema = Schema.Struct({
   LoadBalancerArns: Schema.optionalKey(
     Schema.Array(Schema.String).annotate({
@@ -394,28 +323,9 @@ export const AWSTargetGroupOutputsSchema = Schema.Struct({
     }),
   ),
 });
-export interface AWSTargetGroupRequest {
-  readonly IpAddressType?: string;
-  readonly HealthCheckIntervalSeconds?: number;
-  readonly Matcher?: Matcher;
-  readonly HealthCheckPath?: string;
-  readonly Port?: number;
-  readonly Targets?: globalThis.ReadonlyArray<TargetDescription_1>;
-  readonly HealthCheckEnabled?: boolean;
-  readonly ProtocolVersion?: string;
-  readonly UnhealthyThresholdCount?: number;
-  readonly HealthCheckTimeoutSeconds?: number;
-  readonly Name?: string;
-  readonly VpcId?: string;
-  readonly HealthyThresholdCount?: number;
-  readonly HealthCheckProtocol?: string;
-  readonly TargetGroupAttributes?: ResourceInputItems;
-  readonly TargetType?: string;
-  readonly HealthCheckPort?: string;
-  readonly Protocol?: string;
-  readonly Tags?: ResourceInputItems_1;
-  readonly TargetControlPort?: number;
-}
+
+export type AWSTargetGroupRequest = typeof AWSTargetGroupRequestSchema.Type;
+
 export const AWSTargetGroupRequestSchema = Schema.Struct({
   IpAddressType: Schema.optionalKey(
     Schema.String.annotate({
@@ -427,7 +337,7 @@ export const AWSTargetGroupRequestSchema = Schema.Struct({
     Schema.Number.annotate({
       description:
         "The approximate amount of time, in seconds, between health checks of an individual target.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   Matcher: Schema.optionalKey(Matcher),
   HealthCheckPath: Schema.optionalKey(
@@ -440,14 +350,12 @@ export const AWSTargetGroupRequestSchema = Schema.Struct({
     Schema.Number.annotate({
       description:
         "The port on which the targets receive traffic. This port is used unless you specify a port override when registering the target. If the target is a Lambda function, this parameter does not apply. If the protocol is GENEVE, the supported port is 6081.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   Targets: Schema.optionalKey(
     Schema.Array(TargetDescription_1)
       .annotate({ description: "The targets." })
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
+      .check(Schema.isUnique()),
   ),
   HealthCheckEnabled: Schema.optionalKey(
     Schema.Boolean.annotate({
@@ -465,13 +373,13 @@ export const AWSTargetGroupRequestSchema = Schema.Struct({
     Schema.Number.annotate({
       description:
         "The number of consecutive health check failures required before considering a target unhealthy.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   HealthCheckTimeoutSeconds: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "The amount of time, in seconds, during which no response from a target means a failed health check.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   Name: Schema.optionalKey(
     Schema.String.annotate({ description: "The name of the target group." }),
@@ -486,7 +394,7 @@ export const AWSTargetGroupRequestSchema = Schema.Struct({
     Schema.Number.annotate({
       description:
         "The number of consecutive health checks successes required before considering an unhealthy target healthy. ",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   HealthCheckProtocol: Schema.optionalKey(
     Schema.String.annotate({
@@ -517,13 +425,14 @@ export const AWSTargetGroupRequestSchema = Schema.Struct({
     Schema.Number.annotate({
       description:
         "The port that the target control agent uses to communicate the available capacity of targets to the load balancer.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
 });
+
 /**
- * The AWSTargetGroupRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
+ * The AWSTargetGroupRelationshipIssues constant lists ambiguous output choices.
+ * Pass the raw AWS value for each listed field, or select a source
+ * output in relationshipOverrides to enable resource references.
  */
 export const AWSTargetGroupRelationshipIssues = [
   {
@@ -534,14 +443,16 @@ export const AWSTargetGroupRelationshipIssues = [
       "Choose one of the permitted source properties before using a resource reference",
   },
 ];
+
 export const AWSTargetGroupResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("elasticloadbalancingv2"),
   resource: Schema.Literal("targetgroup"),
 });
+
 /**
- * The AWSTargetGroupResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSTargetGroupResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSTargetGroupResource<
   Props = AWSTargetGroupProps,
@@ -565,8 +476,8 @@ export class AWSTargetGroupResource<
     });
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The LoadBalancerArns getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get LoadBalancerArns(): Required<AWSTargetGroupOutputs>["LoadBalancerArns"] {
     const value: Required<AWSTargetGroupOutputs>["LoadBalancerArns"] =
@@ -579,8 +490,8 @@ export class AWSTargetGroupResource<
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The TargetGroupArn getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get TargetGroupArn(): Required<AWSTargetGroupOutputs>["TargetGroupArn"] {
     const value: Required<AWSTargetGroupOutputs>["TargetGroupArn"] =
@@ -593,8 +504,8 @@ export class AWSTargetGroupResource<
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The TargetGroupName getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get TargetGroupName(): Required<AWSTargetGroupOutputs>["TargetGroupName"] {
     const value: Required<AWSTargetGroupOutputs>["TargetGroupName"] =
@@ -607,8 +518,8 @@ export class AWSTargetGroupResource<
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The TargetGroupFullName getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get TargetGroupFullName(): Required<AWSTargetGroupOutputs>["TargetGroupFullName"] {
     const value: Required<AWSTargetGroupOutputs>["TargetGroupFullName"] =
@@ -623,8 +534,11 @@ export class AWSTargetGroupResource<
     return value;
   }
   /**
-   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
-   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
    */
   output<Name extends keyof typeof AWSTargetGroupOutputsSchema.fields>(
     name: Name,
@@ -636,10 +550,10 @@ export class AWSTargetGroupResource<
     );
   }
 }
+
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSTargetGroupDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSTargetGroupDeclaration<Props>(
   key: ResourceKey,
@@ -650,10 +564,7 @@ export function createAWSTargetGroupDeclaration<Props>(
     new AWSTargetGroupResource<Props>(key, props, binding);
   return resource;
 }
-/**
- * The AWSTargetGroup resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
+
 export const AWSTargetGroup = Effect.fn("AWSTargetGroup")(function* (input: {
   logicalId: string;
   props: AWSTargetGroupProps;

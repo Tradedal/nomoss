@@ -1,5 +1,5 @@
 import * as Effect from "effect/Effect";
-import * as HttpClientResponse from "effect/http/HttpClientResponse";
+import type * as HttpClientResponse from "effect/http/HttpClientResponse";
 import {
   type StreamUint8Array,
   type WithHeaders,
@@ -10,15 +10,15 @@ import * as Option from "effect/Option";
 import * as Record from "effect/Record";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
-import {
-  type AwsJsonEventStreamOperation,
-  type AwsRestXmlStreamOperation,
-  type AwsServiceDefinition,
-  type AwsStreamingOutput,
+import { makeAwsBufferedClient } from "./awsBufferedHttpClient.js";
+import type {
+  AwsJsonEventStreamOperation,
+  AwsRestXmlStreamOperation,
+  AwsServiceDefinition,
+  AwsStreamingOutput,
 } from "./awsClientModel.js";
 import type { AwsClient, Operation } from "./awsClientService.js";
 import type { readAwsEventStream } from "./awsEventStream.js";
-import { makeAwsBufferedClient } from "./awsBufferedHttpClient.js";
 import { paginateOperation } from "./awsPagination.js";
 import {
   makeS3ExpressSessions,
@@ -49,8 +49,9 @@ type StreamResponseDecoder<Output extends AwsStreamingOutput> = (
 ) => Effect.Effect<StreamResult<Output>, Schema.SchemaError>;
 
 /**
- * The HTTP response owns the stream and its transport failures. A caller
- * can inspect modeled headers before it starts consuming the body.
+ * The compileStreamingResponse helper lets a caller inspect modeled
+ * headers before it consumes the body. Reads report transport failures
+ * from the open HTTP response.
  *
  * @see ../../../../refs/effect/packages/effect/src/http/HttpClientResponse.ts (stream)
  * @see ../../../../refs/effect/packages/effect/src/http-api/HttpApiSchema.ts (withHeaders)
@@ -113,10 +114,9 @@ export const makeAwsRestClient = (client: AwsClient["Service"]) => {
     };
 
   /**
-   * A method bound by bindEventStreamOperation opens the response when
-   * the caller starts reading. If the caller stops after one event, the
-   * stream closes the response. An event name absent from the model
-   * arrives as `$unknown`, with its original name and bytes.
+   * The bindEventStreamOperation method opens the response when the caller
+   * starts reading and closes it when the caller stops. An event absent
+   * from the model arrives as `$unknown` with its original name and bytes.
    *
    * Generated event operations supply the reader for their framed
    * response. Other operation factories share the HTTP client without

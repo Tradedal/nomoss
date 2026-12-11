@@ -1,7 +1,5 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
-// Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
@@ -13,27 +11,11 @@ import {
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
-interface Tag {
-  readonly Value: string;
-  readonly Key: string;
-}
 const Tag = Schema.Struct({
   Value: Schema.String.annotate({ description: "The value of the tag." }),
   Key: Schema.String.annotate({ description: "The name of the tag." }),
 }).annotate({ identifier: "Tag" });
-interface ResourceInputProperties {
-  readonly StartDate?: string;
-  readonly Description?: string;
-  readonly AllowUnassociatedTargets: boolean;
-  readonly Cutoff: number;
-  readonly Schedule: string;
-  readonly Duration: number;
-  readonly ScheduleOffset?: number;
-  readonly EndDate?: string;
-  readonly Tags?: globalThis.ReadonlyArray<Tag>;
-  readonly Name: string;
-  readonly ScheduleTimezone?: string;
-}
+
 const ResourceInputProperties = Schema.Struct({
   StartDate: Schema.optionalKey(
     Schema.String.annotate({
@@ -53,19 +35,19 @@ const ResourceInputProperties = Schema.Struct({
   Cutoff: Schema.Number.annotate({
     description:
       "The number of hours before the end of the maintenance window that AWS Systems Manager stops scheduling new tasks for execution.",
-  }).check(Schema.isInt().annotate({ expected: "an integer" })),
+  }).check(Schema.isInt()),
   Schedule: Schema.String.annotate({
     description:
       "The schedule of the maintenance window in the form of a cron or rate expression.",
   }),
   Duration: Schema.Number.annotate({
     description: "The duration of the maintenance window in hours.",
-  }).check(Schema.isInt().annotate({ expected: "an integer" })),
+  }).check(Schema.isInt()),
   ScheduleOffset: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "The number of days to wait to run a maintenance window after the scheduled cron expression date and time.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   EndDate: Schema.optionalKey(
     Schema.String.annotate({
@@ -89,7 +71,10 @@ const ResourceInputProperties = Schema.Struct({
     }),
   ),
 });
-export type AWSMaintenanceWindowProps = ResourceInputProperties;
+
+export type AWSMaintenanceWindowProps =
+  typeof AWSMaintenanceWindowPropsSchema.Type;
+
 export const AWSMaintenanceWindowResourceSchema =
   ResourceSchemaAnnotationSchema.make({
     provider: "aws",
@@ -99,13 +84,15 @@ export const AWSMaintenanceWindowResourceSchema =
     stateSecretOutputKeys: [],
     primaryIdentifier: ["/properties/WindowId"],
   });
+
 export const AWSMaintenanceWindowPropsSchema = annotateResourceSchema(
   ResourceInputProperties,
   AWSMaintenanceWindowResourceSchema,
 );
-export interface AWSMaintenanceWindowOutputs {
-  readonly WindowId?: string;
-}
+
+export type AWSMaintenanceWindowOutputs =
+  typeof AWSMaintenanceWindowOutputsSchema.Type;
+
 export const AWSMaintenanceWindowOutputsSchema = Schema.Struct({
   WindowId: Schema.optionalKey(
     Schema.String.annotate({
@@ -113,22 +100,21 @@ export const AWSMaintenanceWindowOutputsSchema = Schema.Struct({
     }),
   ),
 });
-export type AWSMaintenanceWindowRequest = ResourceInputProperties;
+
+export type AWSMaintenanceWindowRequest =
+  typeof AWSMaintenanceWindowRequestSchema.Type;
+
 export const AWSMaintenanceWindowRequestSchema = ResourceInputProperties;
-/**
- * The AWSMaintenanceWindowRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSMaintenanceWindowRelationshipIssues = [];
+
 export const AWSMaintenanceWindowResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("ssm"),
   resource: Schema.Literal("maintenancewindow"),
 });
+
 /**
- * The AWSMaintenanceWindowResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSMaintenanceWindowResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSMaintenanceWindowResource<
   Props = AWSMaintenanceWindowProps,
@@ -152,8 +138,8 @@ export class AWSMaintenanceWindowResource<
     });
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The WindowId getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get WindowId(): Required<AWSMaintenanceWindowOutputs>["WindowId"] {
     const value: Required<AWSMaintenanceWindowOutputs>["WindowId"] =
@@ -166,8 +152,11 @@ export class AWSMaintenanceWindowResource<
     return value;
   }
   /**
-   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
-   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
    */
   output<Name extends keyof typeof AWSMaintenanceWindowOutputsSchema.fields>(
     name: Name,
@@ -179,10 +168,10 @@ export class AWSMaintenanceWindowResource<
     );
   }
 }
+
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSMaintenanceWindowDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSMaintenanceWindowDeclaration<Props>(
   key: ResourceKey,
@@ -193,10 +182,7 @@ export function createAWSMaintenanceWindowDeclaration<Props>(
     new AWSMaintenanceWindowResource<Props>(key, props, binding);
   return resource;
 }
-/**
- * The AWSMaintenanceWindow resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
+
 export const AWSMaintenanceWindow = Effect.fn("AWSMaintenanceWindow")(
   function* (input: { logicalId: string; props: AWSMaintenanceWindowProps }) {
     const graph = yield* ResourceGraphBuilder;

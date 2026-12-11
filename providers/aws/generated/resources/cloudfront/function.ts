@@ -1,7 +1,6 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
-// Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// biome-ignore-all lint/complexity/useRegexLiterals: Registry patterns can contain control characters that Biome rejects in regex literals.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
@@ -16,9 +15,7 @@ import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBindin
 const resourcePattern_1 = Schema.isPattern(
   new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$", "u"),
 );
-interface KeyValueStoreAssociation {
-  readonly KeyValueStoreARN: string;
-}
+
 const KeyValueStoreAssociation = Schema.Struct({
   KeyValueStoreARN: Schema.String.annotate({
     description:
@@ -28,11 +25,7 @@ const KeyValueStoreAssociation = Schema.Struct({
   description: "The key value store association.",
   identifier: "KeyValueStoreAssociation",
 });
-interface FunctionConfig {
-  readonly Comment: string;
-  readonly Runtime: string;
-  readonly KeyValueStoreAssociations?: globalThis.ReadonlyArray<KeyValueStoreAssociation>;
-}
+
 const FunctionConfig = Schema.Struct({
   Comment: Schema.String.annotate({
     description:
@@ -46,18 +39,14 @@ const FunctionConfig = Schema.Struct({
       .annotate({
         description: "The configuration for the key value store associations.",
       })
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
+      .check(Schema.isUnique()),
   ),
 }).annotate({
   description:
     "Contains configuration information about a CloudFront function.",
   identifier: "FunctionConfig",
 });
-interface FunctionMetadata {
-  readonly FunctionARN?: string;
-}
+
 const FunctionMetadata = Schema.Struct({
   FunctionARN: Schema.optionalKey(
     Schema.String.annotate({
@@ -69,63 +58,25 @@ const FunctionMetadata = Schema.Struct({
   description: "Contains metadata about a CloudFront function.",
   identifier: "FunctionMetadata",
 });
-interface Tag {
-  readonly Key: string;
-  readonly Value: string;
-}
+
 const Tag = Schema.Struct({
   Key: Schema.String.annotate({
     description:
       "A string that contains ``Tag`` key.\n The string length should be between 1 and 128 characters. Valid characters include ``a-z``, ``A-Z``, ``0-9``, space, and the special characters ``_ - . : / = + @``.",
-  })
-    .check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-    .check(
-      Schema.isMaxCodePoints(128).annotate({
-        expected: "a string with at most 128 code points",
-      }),
-    )
-    .check(
-      resourcePattern_1.annotate({
-        expected:
-          "a string matching the RegExp ^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$",
-      }),
-    ),
+  }).check(
+    Schema.isMinLength(1),
+    Schema.isMaxCodePoints(128),
+    resourcePattern_1,
+  ),
   Value: Schema.String.annotate({
     description:
       "A string that contains an optional ``Tag`` value.\n The string length should be between 0 and 256 characters. Valid characters include ``a-z``, ``A-Z``, ``0-9``, space, and the special characters ``_ - . : / = + @``.",
-  })
-    .check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    )
-    .check(
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
-    )
-    .check(
-      resourcePattern_1.annotate({
-        expected:
-          "a string matching the RegExp ^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$",
-      }),
-    ),
+  }).check(Schema.isMaxCodePoints(256), resourcePattern_1),
 }).annotate({
   description: "A complex type that contains ``Tag`` key and ``Tag`` value.",
   identifier: "Tag",
 });
-interface ResourceInputProperties {
-  readonly AutoPublish?: boolean;
-  readonly FunctionCode: string;
-  readonly FunctionConfig: FunctionConfig;
-  readonly FunctionMetadata?: FunctionMetadata;
-  readonly Name: string;
-  readonly Tags?: globalThis.ReadonlyArray<Tag>;
-}
+
 const ResourceInputProperties = Schema.Struct({
   AutoPublish: Schema.optionalKey(
     Schema.Boolean.annotate({
@@ -149,7 +100,9 @@ const ResourceInputProperties = Schema.Struct({
     }),
   ),
 });
-export type AWSFunctionProps = ResourceInputProperties;
+
+export type AWSFunctionProps = typeof AWSFunctionPropsSchema.Type;
+
 export const AWSFunctionResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
   service: "cloudfront",
@@ -162,34 +115,32 @@ export const AWSFunctionResourceSchema = ResourceSchemaAnnotationSchema.make({
   },
   primaryIdentifier: ["/properties/FunctionARN"],
 });
+
 export const AWSFunctionPropsSchema = annotateResourceSchema(
   ResourceInputProperties,
   AWSFunctionResourceSchema,
 );
-export interface AWSFunctionOutputs {
-  readonly FunctionARN?: string;
-  readonly Stage?: string;
-}
+
+export type AWSFunctionOutputs = typeof AWSFunctionOutputsSchema.Type;
+
 export const AWSFunctionOutputsSchema = Schema.Struct({
   FunctionARN: Schema.optionalKey(Schema.String.annotate({ description: "" })),
   Stage: Schema.optionalKey(Schema.String.annotate({ description: "" })),
 });
-export type AWSFunctionRequest = ResourceInputProperties;
+
+export type AWSFunctionRequest = typeof AWSFunctionRequestSchema.Type;
+
 export const AWSFunctionRequestSchema = ResourceInputProperties;
-/**
- * The AWSFunctionRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSFunctionRelationshipIssues = [];
+
 export const AWSFunctionResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("cloudfront"),
   resource: Schema.Literal("function"),
 });
+
 /**
- * The AWSFunctionResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSFunctionResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSFunctionResource<
   Props = AWSFunctionProps,
@@ -213,8 +164,8 @@ export class AWSFunctionResource<
     });
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The FunctionARN getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get FunctionARN(): Required<AWSFunctionOutputs>["FunctionARN"] {
     const value: Required<AWSFunctionOutputs>["FunctionARN"] =
@@ -227,8 +178,8 @@ export class AWSFunctionResource<
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The Stage getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get Stage(): Required<AWSFunctionOutputs>["Stage"] {
     const value: Required<AWSFunctionOutputs>["Stage"] =
@@ -241,8 +192,11 @@ export class AWSFunctionResource<
     return value;
   }
   /**
-   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
-   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
    */
   output<Name extends keyof typeof AWSFunctionOutputsSchema.fields>(
     name: Name,
@@ -254,10 +208,10 @@ export class AWSFunctionResource<
     );
   }
 }
+
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSFunctionDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSFunctionDeclaration<Props>(
   key: ResourceKey,
@@ -271,10 +225,7 @@ export function createAWSFunctionDeclaration<Props>(
   );
   return resource;
 }
-/**
- * The AWSFunction resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
+
 export const AWSFunction = Effect.fn("AWSFunction")(function* (input: {
   logicalId: string;
   props: AWSFunctionProps;

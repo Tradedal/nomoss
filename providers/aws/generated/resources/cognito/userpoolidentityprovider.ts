@@ -1,7 +1,6 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
-// Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// biome-ignore-all lint/complexity/useRegexLiterals: Registry patterns can contain control characters that Biome rejects in regex literals.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
@@ -17,20 +16,12 @@ import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBindin
 const resourcePattern_1 = Schema.isPattern(
   new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$", "u"),
 );
-type ResourceInputItems = globalThis.ReadonlyArray<string>;
+
 const ResourceInputItems = Schema.Array(Schema.String);
-export interface AWSUserPoolIdentityProviderProps {
-  readonly UserPoolId: string;
-  readonly ProviderName: string;
-  readonly ProviderType: string;
-  readonly ProviderDetails: {
-    readonly [x: string]: string | ResourceOutput<string>;
-  };
-  readonly IdpIdentifiers?: ResourceInputItems;
-  readonly AttributeMapping?: {
-    readonly [x: string]: string | ResourceOutput<string>;
-  };
-}
+
+export type AWSUserPoolIdentityProviderProps =
+  typeof AWSUserPoolIdentityProviderPropsSchema.Type;
+
 export const AWSUserPoolIdentityProviderResourceSchema =
   ResourceSchemaAnnotationSchema.make({
     provider: "aws",
@@ -44,18 +35,14 @@ export const AWSUserPoolIdentityProviderResourceSchema =
     },
     primaryIdentifier: ["/properties/UserPoolId", "/properties/ProviderName"],
   });
+
 export const AWSUserPoolIdentityProviderPropsSchema = annotateResourceSchema(
   Schema.Struct({
     UserPoolId: Schema.String,
     ProviderName: Schema.String,
     ProviderType: Schema.String,
     ProviderDetails: Schema.Record(
-      Schema.String.check(
-        resourcePattern_1.annotate({
-          expected:
-            "a string matching the RegExp ^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$",
-        }),
-      ),
+      Schema.String.check(resourcePattern_1),
       Schema.Union([
         Schema.String,
         ResourceOutputSchema(Schema.String).annotate({
@@ -66,12 +53,7 @@ export const AWSUserPoolIdentityProviderPropsSchema = annotateResourceSchema(
     IdpIdentifiers: Schema.optionalKey(ResourceInputItems),
     AttributeMapping: Schema.optionalKey(
       Schema.Record(
-        Schema.String.check(
-          resourcePattern_1.annotate({
-            expected:
-              "a string matching the RegExp ^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$",
-          }),
-        ),
+        Schema.String.check(resourcePattern_1),
         Schema.Union([
           Schema.String,
           ResourceOutputSchema(Schema.String).annotate({
@@ -83,66 +65,41 @@ export const AWSUserPoolIdentityProviderPropsSchema = annotateResourceSchema(
   }),
   AWSUserPoolIdentityProviderResourceSchema,
 );
-export interface AWSUserPoolIdentityProviderOutputs {
-  readonly UserPoolId: string;
-  readonly ProviderName: string;
-}
+
+export type AWSUserPoolIdentityProviderOutputs =
+  typeof AWSUserPoolIdentityProviderOutputsSchema.Type;
+
 export const AWSUserPoolIdentityProviderOutputsSchema = Schema.Struct({
   UserPoolId: Schema.String,
   ProviderName: Schema.String,
 });
-export interface AWSUserPoolIdentityProviderRequest {
-  readonly UserPoolId: string;
-  readonly ProviderName: string;
-  readonly ProviderType: string;
-  readonly ProviderDetails: {
-    readonly [x: string]: string;
-  };
-  readonly IdpIdentifiers?: ResourceInputItems;
-  readonly AttributeMapping?: {
-    readonly [x: string]: string;
-  };
-}
+
+export type AWSUserPoolIdentityProviderRequest =
+  typeof AWSUserPoolIdentityProviderRequestSchema.Type;
+
 export const AWSUserPoolIdentityProviderRequestSchema = Schema.Struct({
   UserPoolId: Schema.String,
   ProviderName: Schema.String,
   ProviderType: Schema.String,
   ProviderDetails: Schema.Record(
-    Schema.String.check(
-      resourcePattern_1.annotate({
-        expected:
-          "a string matching the RegExp ^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$",
-      }),
-    ),
+    Schema.String.check(resourcePattern_1),
     Schema.String,
   ),
   IdpIdentifiers: Schema.optionalKey(ResourceInputItems),
   AttributeMapping: Schema.optionalKey(
-    Schema.Record(
-      Schema.String.check(
-        resourcePattern_1.annotate({
-          expected:
-            "a string matching the RegExp ^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$",
-        }),
-      ),
-      Schema.String,
-    ),
+    Schema.Record(Schema.String.check(resourcePattern_1), Schema.String),
   ),
 });
-/**
- * The AWSUserPoolIdentityProviderRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSUserPoolIdentityProviderRelationshipIssues = [];
+
 export const AWSUserPoolIdentityProviderResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("cognito"),
   resource: Schema.Literal("userpoolidentityprovider"),
 });
+
 /**
- * The AWSUserPoolIdentityProviderResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSUserPoolIdentityProviderResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSUserPoolIdentityProviderResource<
   Props = AWSUserPoolIdentityProviderProps,
@@ -166,8 +123,8 @@ export class AWSUserPoolIdentityProviderResource<
     });
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The UserPoolId getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get UserPoolId(): Required<AWSUserPoolIdentityProviderOutputs>["UserPoolId"] {
     const value: Required<AWSUserPoolIdentityProviderOutputs>["UserPoolId"] =
@@ -180,8 +137,8 @@ export class AWSUserPoolIdentityProviderResource<
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The ProviderName getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get ProviderName(): Required<AWSUserPoolIdentityProviderOutputs>["ProviderName"] {
     const value: Required<AWSUserPoolIdentityProviderOutputs>["ProviderName"] =
@@ -194,8 +151,11 @@ export class AWSUserPoolIdentityProviderResource<
     return value;
   }
   /**
-   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
-   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
    */
   output<
     Name extends keyof typeof AWSUserPoolIdentityProviderOutputsSchema.fields,
@@ -207,10 +167,10 @@ export class AWSUserPoolIdentityProviderResource<
     );
   }
 }
+
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSUserPoolIdentityProviderDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSUserPoolIdentityProviderDeclaration<Props>(
   key: ResourceKey,
@@ -221,10 +181,7 @@ export function createAWSUserPoolIdentityProviderDeclaration<Props>(
     new AWSUserPoolIdentityProviderResource<Props>(key, props, binding);
   return resource;
 }
-/**
- * The AWSUserPoolIdentityProvider resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
+
 export const AWSUserPoolIdentityProvider = Effect.fn(
   "AWSUserPoolIdentityProvider",
 )(function* (input: {

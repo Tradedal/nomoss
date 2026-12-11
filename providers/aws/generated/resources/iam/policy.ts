@@ -1,13 +1,10 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
-// Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
-  type ResourceInputJson,
   ResourceInputJsonSchema,
   type ResourceKey,
   ResourceOutput,
@@ -15,32 +12,23 @@ import {
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
-type ResourceInputItems = globalThis.ReadonlyArray<string>;
 const ResourceInputItems = Schema.Array(Schema.String).annotate({
   description:
     "The name of the group to associate the policy with.\n This parameter allows (through its [regex pattern](https://docs.aws.amazon.com/http://wikipedia.org/wiki/regex)) a string of characters consisting of upper and lowercase alphanumeric characters with no spaces. You can also include any of the following characters: _+=,.@-.",
 });
-type ResourceInputItems_1 = globalThis.ReadonlyArray<string>;
+
 const ResourceInputItems_1 = Schema.Array(Schema.String).annotate({
   description:
     "The name of the role to associate the policy with.\n This parameter allows (per its [regex pattern](https://docs.aws.amazon.com/http://wikipedia.org/wiki/regex)) a string of characters consisting of upper and lowercase alphanumeric characters with no spaces. You can also include any of the following characters: _+=,.@-\n  If an external policy (such as ``AWS::IAM::Policy`` or ``AWS::IAM::ManagedPolicy``) has a ``Ref`` to a role and if a resource (such as ``AWS::ECS::Service``) also has a ``Ref`` to the same role, add a ``DependsOn`` attribute to the resource to make the resource depend on the external policy. This dependency ensures that the role's policy is available throughout the resource's lifecycle. For example, when you delete a stack with an ``AWS::ECS::Service`` resource, the ``DependsOn`` attribute ensures that CFN deletes the ``AWS::ECS::Service`` resource before deleting its role's policy.",
 });
-type ResourceInputItems_2 = globalThis.ReadonlyArray<string>;
+
 const ResourceInputItems_2 = Schema.Array(Schema.String).annotate({
   description:
     "The name of the user to associate the policy with.\n This parameter allows (through its [regex pattern](https://docs.aws.amazon.com/http://wikipedia.org/wiki/regex)) a string of characters consisting of upper and lowercase alphanumeric characters with no spaces. You can also include any of the following characters: _+=,.@-",
 });
-export interface AWSPolicyProps {
-  readonly Groups?: ResourceInputItems;
-  readonly PolicyName: string;
-  readonly PolicyDocument:
-    | {
-        readonly [x: string]: ResourceInputJson;
-      }
-    | string;
-  readonly Roles?: ResourceInputItems_1;
-  readonly Users?: ResourceInputItems_2;
-}
+
+export type AWSPolicyProps = typeof AWSPolicyPropsSchema.Type;
+
 export const AWSPolicyResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
   service: "iam",
@@ -49,33 +37,19 @@ export const AWSPolicyResourceSchema = ResourceSchemaAnnotationSchema.make({
   stateSecretOutputKeys: [],
   primaryIdentifier: ["/properties/Id"],
 });
+
 export const AWSPolicyPropsSchema = annotateResourceSchema(
   Schema.Struct({
     Groups: Schema.optionalKey(ResourceInputItems),
     PolicyName: Schema.String.annotate({
       description:
         "The name of the policy document.\n This parameter allows (through its [regex pattern](https://docs.aws.amazon.com/http://wikipedia.org/wiki/regex)) a string of characters consisting of upper and lowercase alphanumeric characters with no spaces. You can also include any of the following characters: _+=,.@-",
-    })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      ),
+    }).check(Schema.isMinLength(1), Schema.isMaxCodePoints(128)),
     PolicyDocument: Schema.Union([
       Schema.Record(Schema.String, ResourceInputJsonSchema),
       Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(131072).annotate({
-          expected: "a string with at most 131072 code points",
-        }),
+        Schema.isMinLength(1),
+        Schema.isMaxCodePoints(131072),
       ),
     ]).annotate({
       description:
@@ -86,53 +60,27 @@ export const AWSPolicyPropsSchema = annotateResourceSchema(
   }),
   AWSPolicyResourceSchema,
 );
-export interface AWSPolicyOutputs {
-  readonly Id?: string;
-}
+
+export type AWSPolicyOutputs = typeof AWSPolicyOutputsSchema.Type;
+
 export const AWSPolicyOutputsSchema = Schema.Struct({
   Id: Schema.optionalKey(Schema.String.annotate({ description: "" })),
 });
-export interface AWSPolicyRequest {
-  readonly Groups?: ResourceInputItems;
-  readonly PolicyName: string;
-  readonly PolicyDocument:
-    | {
-        readonly [x: string]: Schema.Json;
-      }
-    | string;
-  readonly Roles?: ResourceInputItems_1;
-  readonly Users?: ResourceInputItems_2;
-}
+
+export type AWSPolicyRequest = typeof AWSPolicyRequestSchema.Type;
+
 export const AWSPolicyRequestSchema = Schema.Struct({
   Groups: Schema.optionalKey(ResourceInputItems),
   PolicyName: Schema.String.annotate({
     description:
       "The name of the policy document.\n This parameter allows (through its [regex pattern](https://docs.aws.amazon.com/http://wikipedia.org/wiki/regex)) a string of characters consisting of upper and lowercase alphanumeric characters with no spaces. You can also include any of the following characters: _+=,.@-",
-  })
-    .check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-    .check(
-      Schema.isMaxCodePoints(128).annotate({
-        expected: "a string with at most 128 code points",
-      }),
-    ),
+  }).check(Schema.isMinLength(1), Schema.isMaxCodePoints(128)),
   PolicyDocument: Schema.Union([
     Schema.Record(
       Schema.String,
       Schema.Json.annotate({ expected: "JSON value" }),
     ),
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(131072).annotate({
-        expected: "a string with at most 131072 code points",
-      }),
-    ),
+    Schema.String.check(Schema.isMinLength(1), Schema.isMaxCodePoints(131072)),
   ]).annotate({
     description:
       "The policy document.\n You must provide policies in JSON format in IAM. However, for CFN templates formatted in YAML, you can provide the policy in JSON or YAML format. CFN always converts a YAML policy to JSON format before submitting it to IAM.\n The [regex pattern](https://docs.aws.amazon.com/http://wikipedia.org/wiki/regex) used to validate this parameter is a string of characters consisting of the following:\n  +  Any printable ASCII character ranging from the space character (``\\u0020``) through the end of the ASCII character range\n  +  The printable characters in the Basic Latin and Latin-1 Supplement character set (through ``\\u00FF``)\n  +  The special characters tab (``\\u0009``), line feed (``\\u000A``), and carriage return (``\\u000D``)",
@@ -140,20 +88,16 @@ export const AWSPolicyRequestSchema = Schema.Struct({
   Roles: Schema.optionalKey(ResourceInputItems_1),
   Users: Schema.optionalKey(ResourceInputItems_2),
 });
-/**
- * The AWSPolicyRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSPolicyRelationshipIssues = [];
+
 export const AWSPolicyResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("iam"),
   resource: Schema.Literal("policy"),
 });
+
 /**
- * The AWSPolicyResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSPolicyResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSPolicyResource<Props = AWSPolicyProps> extends ResourceEntity<{
   readonly provider: "aws";
@@ -175,8 +119,8 @@ export class AWSPolicyResource<Props = AWSPolicyProps> extends ResourceEntity<{
     });
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The Id getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get Id(): Required<AWSPolicyOutputs>["Id"] {
     const value: Required<AWSPolicyOutputs>["Id"] = ResourceOutputBinding.value(
@@ -188,8 +132,11 @@ export class AWSPolicyResource<Props = AWSPolicyProps> extends ResourceEntity<{
     return value;
   }
   /**
-   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
-   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
    */
   output<Name extends keyof typeof AWSPolicyOutputsSchema.fields>(name: Name) {
     return new ResourceOutput(
@@ -199,10 +146,10 @@ export class AWSPolicyResource<Props = AWSPolicyProps> extends ResourceEntity<{
     );
   }
 }
+
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSPolicyDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSPolicyDeclaration<Props>(
   key: ResourceKey,
@@ -216,10 +163,7 @@ export function createAWSPolicyDeclaration<Props>(
   );
   return resource;
 }
-/**
- * The AWSPolicy resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
+
 export const AWSPolicy = Effect.fn("AWSPolicy")(function* (input: {
   logicalId: string;
   props: AWSPolicyProps;

@@ -1,7 +1,5 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
-// Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
@@ -14,39 +12,21 @@ import {
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
-interface CustomDomainConfigType {
-  readonly CertificateArn?: string;
-}
 const CustomDomainConfigType = Schema.Struct({
   CertificateArn: Schema.optionalKey(Schema.String),
 }).annotate({ identifier: "CustomDomainConfigType" });
-interface FailoverType {
-  readonly SecondaryRegion: string;
-  readonly PrimaryRoute53HealthCheckId: string;
-}
+
 const FailoverType = Schema.Struct({
   SecondaryRegion: Schema.String,
   PrimaryRoute53HealthCheckId: Schema.String,
 }).annotate({ identifier: "FailoverType" });
-interface RoutingType {
-  readonly Failover?: FailoverType;
-}
+
 const RoutingType = Schema.Struct({
   Failover: Schema.optionalKey(FailoverType),
 }).annotate({ identifier: "RoutingType" });
-export interface AWSUserPoolDomainProps {
-  readonly UserPoolId:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "cognito";
-        readonly resource: "userpool";
-      }>
-    | string;
-  readonly Domain: string;
-  readonly CustomDomainConfig?: CustomDomainConfigType;
-  readonly ManagedLoginVersion?: number;
-  readonly Routing?: RoutingType;
-}
+
+export type AWSUserPoolDomainProps = typeof AWSUserPoolDomainPropsSchema.Type;
+
 export const AWSUserPoolDomainResourceSchema =
   ResourceSchemaAnnotationSchema.make({
     provider: "aws",
@@ -60,6 +40,7 @@ export const AWSUserPoolDomainResourceSchema =
     },
     primaryIdentifier: ["/properties/UserPoolId", "/properties/Domain"],
   });
+
 export const AWSUserPoolDomainPropsSchema = annotateResourceSchema(
   Schema.Struct({
     UserPoolId: Schema.Union([
@@ -90,23 +71,19 @@ export const AWSUserPoolDomainPropsSchema = annotateResourceSchema(
   }),
   AWSUserPoolDomainResourceSchema,
 );
-export interface AWSUserPoolDomainOutputs {
-  readonly CloudFrontDistribution?: string;
-  readonly UserPoolId: string;
-  readonly Domain: string;
-}
+
+export type AWSUserPoolDomainOutputs =
+  typeof AWSUserPoolDomainOutputsSchema.Type;
+
 export const AWSUserPoolDomainOutputsSchema = Schema.Struct({
   CloudFrontDistribution: Schema.optionalKey(Schema.String),
   UserPoolId: Schema.String,
   Domain: Schema.String,
 });
-export interface AWSUserPoolDomainRequest {
-  readonly UserPoolId: string;
-  readonly Domain: string;
-  readonly CustomDomainConfig?: CustomDomainConfigType;
-  readonly ManagedLoginVersion?: number;
-  readonly Routing?: RoutingType;
-}
+
+export type AWSUserPoolDomainRequest =
+  typeof AWSUserPoolDomainRequestSchema.Type;
+
 export const AWSUserPoolDomainRequestSchema = Schema.Struct({
   UserPoolId: Schema.String,
   Domain: Schema.String,
@@ -114,20 +91,16 @@ export const AWSUserPoolDomainRequestSchema = Schema.Struct({
   ManagedLoginVersion: Schema.optionalKey(Schema.Int),
   Routing: Schema.optionalKey(RoutingType),
 });
-/**
- * The AWSUserPoolDomainRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSUserPoolDomainRelationshipIssues = [];
+
 export const AWSUserPoolDomainResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("cognito"),
   resource: Schema.Literal("userpooldomain"),
 });
+
 /**
- * The AWSUserPoolDomainResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSUserPoolDomainResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSUserPoolDomainResource<
   Props = AWSUserPoolDomainProps,
@@ -151,8 +124,8 @@ export class AWSUserPoolDomainResource<
     });
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The CloudFrontDistribution getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get CloudFrontDistribution(): Required<AWSUserPoolDomainOutputs>["CloudFrontDistribution"] {
     const value: Required<AWSUserPoolDomainOutputs>["CloudFrontDistribution"] =
@@ -167,8 +140,8 @@ export class AWSUserPoolDomainResource<
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The UserPoolId getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get UserPoolId(): Required<AWSUserPoolDomainOutputs>["UserPoolId"] {
     const value: Required<AWSUserPoolDomainOutputs>["UserPoolId"] =
@@ -181,8 +154,8 @@ export class AWSUserPoolDomainResource<
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The Domain getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get Domain(): Required<AWSUserPoolDomainOutputs>["Domain"] {
     const value: Required<AWSUserPoolDomainOutputs>["Domain"] =
@@ -195,8 +168,11 @@ export class AWSUserPoolDomainResource<
     return value;
   }
   /**
-   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
-   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
    */
   output<Name extends keyof typeof AWSUserPoolDomainOutputsSchema.fields>(
     name: Name,
@@ -208,10 +184,10 @@ export class AWSUserPoolDomainResource<
     );
   }
 }
+
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSUserPoolDomainDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSUserPoolDomainDeclaration<Props>(
   key: ResourceKey,
@@ -222,10 +198,7 @@ export function createAWSUserPoolDomainDeclaration<Props>(
     new AWSUserPoolDomainResource<Props>(key, props, binding);
   return resource;
 }
-/**
- * The AWSUserPoolDomain resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
+
 export const AWSUserPoolDomain = Effect.fn("AWSUserPoolDomain")(
   function* (input: { logicalId: string; props: AWSUserPoolDomainProps }) {
     const graph = yield* ResourceGraphBuilder;

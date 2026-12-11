@@ -1,7 +1,6 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
-// Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// biome-ignore-all lint/complexity/useRegexLiterals: Registry patterns can contain control characters that Biome rejects in regex literals.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
@@ -16,94 +15,57 @@ import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBindin
 const resourcePattern_1 = Schema.isPattern(
   new globalThis.RegExp("[\\.\\-_A-Za-z0-9]+", "u"),
 );
+
 const resourcePattern_2 = Schema.isPattern(
   new globalThis.RegExp(
     "^arn:aws([a-z]|-)*:events:([a-z]|\\d|-)*:([0-9]{12})?:connection\\/[\\.\\-_A-Za-z0-9]+\\/[\\-A-Za-z0-9]+$",
     "u",
   ),
 );
+
 const resourcePattern_3 = Schema.isPattern(
   new globalThis.RegExp(
     "^((%[0-9A-Fa-f]{2}|[-()_.!~*';/?:@\\x26=+$,A-Za-z0-9])+)([).!';/?:,])?$",
     "u",
   ),
 );
+
 const resourcePattern_4 = Schema.isPattern(
   new globalThis.RegExp(
     "^arn:aws([a-z]|-)*:events:([a-z]|\\d|-)*:([0-9]{12})?:api-destination\\/[\\.\\-_A-Za-z0-9]+\\/[\\-A-Za-z0-9]+$",
     "u",
   ),
 );
+
 const resourcePattern_5 = Schema.isPattern(
   new globalThis.RegExp(
     "^arn:aws([a-z]|-)*:events:([a-z]|\\d|-)*:([0-9]{12})?:api-destination\\/[\\.\\-_A-Za-z0-9]+$",
     "u",
   ),
 );
-interface ResourceInputProperties {
-  readonly Name?: string;
-  readonly Description?: string;
-  readonly ConnectionArn: string;
-  readonly InvocationRateLimitPerSecond?: number;
-  readonly InvocationEndpoint: string;
-  readonly HttpMethod:
-    | "GET"
-    | "HEAD"
-    | "POST"
-    | "OPTIONS"
-    | "PUT"
-    | "DELETE"
-    | "PATCH";
-}
+
 const ResourceInputProperties = Schema.Struct({
   Name: Schema.optionalKey(
-    Schema.String.annotate({ description: "Name of the apiDestination." })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
-        }),
-      )
-      .check(
-        resourcePattern_1.annotate({
-          expected: "a string matching the RegExp [\\.\\-_A-Za-z0-9]+",
-        }),
-      ),
+    Schema.String.annotate({
+      description: "Name of the apiDestination.",
+    }).check(
+      Schema.isMinLength(1),
+      Schema.isMaxCodePoints(64),
+      resourcePattern_1,
+    ),
   ),
   Description: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMaxCodePoints(512).annotate({
-        expected: "a string with at most 512 code points",
-      }),
-    ),
+    Schema.String.check(Schema.isMaxCodePoints(512)),
   ),
   ConnectionArn: Schema.String.annotate({
     description: "The arn of the connection.",
-  }).check(
-    resourcePattern_2.annotate({
-      expected:
-        "a string matching the RegExp ^arn:aws([a-z]|-)*:events:([a-z]|\\d|-)*:([0-9]{12})?:connection\\/[\\.\\-_A-Za-z0-9]+\\/[\\-A-Za-z0-9]+$",
-    }),
-  ),
+  }).check(resourcePattern_2),
   InvocationRateLimitPerSecond: Schema.optionalKey(
-    Schema.Int.check(
-      Schema.isGreaterThanOrEqualTo(1).annotate({
-        expected: "a value greater than or equal to 1",
-      }),
-    ),
+    Schema.Int.check(Schema.isGreaterThanOrEqualTo(1)),
   ),
   InvocationEndpoint: Schema.String.annotate({
     description: "Url endpoint to invoke.",
-  }).check(
-    resourcePattern_3.annotate({
-      expected:
-        "a string matching the RegExp ^((%[0-9A-Fa-f]{2}|[-()_.!~*';/?:@\\x26=+$,A-Za-z0-9])+)([).!';/?:,])?$",
-    }),
-  ),
+  }).check(resourcePattern_3),
   HttpMethod: Schema.Literals([
     "GET",
     "HEAD",
@@ -114,7 +76,9 @@ const ResourceInputProperties = Schema.Struct({
     "PATCH",
   ]),
 });
-export type AWSApiDestinationProps = ResourceInputProperties;
+
+export type AWSApiDestinationProps = typeof AWSApiDestinationPropsSchema.Type;
+
 export const AWSApiDestinationResourceSchema =
   ResourceSchemaAnnotationSchema.make({
     provider: "aws",
@@ -128,71 +92,51 @@ export const AWSApiDestinationResourceSchema =
     },
     primaryIdentifier: ["/properties/Name"],
   });
+
 export const AWSApiDestinationPropsSchema = annotateResourceSchema(
   ResourceInputProperties,
   AWSApiDestinationResourceSchema,
 );
-export interface AWSApiDestinationOutputs {
-  readonly Arn?: string;
-  readonly ArnForPolicy?: string;
-  readonly Name?: string;
-}
+
+export type AWSApiDestinationOutputs =
+  typeof AWSApiDestinationOutputsSchema.Type;
+
 export const AWSApiDestinationOutputsSchema = Schema.Struct({
   Arn: Schema.optionalKey(
     Schema.String.annotate({
       description: "The arn of the api destination.",
-    }).check(
-      resourcePattern_4.annotate({
-        expected:
-          "a string matching the RegExp ^arn:aws([a-z]|-)*:events:([a-z]|\\d|-)*:([0-9]{12})?:api-destination\\/[\\.\\-_A-Za-z0-9]+\\/[\\-A-Za-z0-9]+$",
-      }),
-    ),
+    }).check(resourcePattern_4),
   ),
   ArnForPolicy: Schema.optionalKey(
     Schema.String.annotate({
       description: "The arn of the api destination to be used in IAM policies.",
-    }).check(
-      resourcePattern_5.annotate({
-        expected:
-          "a string matching the RegExp ^arn:aws([a-z]|-)*:events:([a-z]|\\d|-)*:([0-9]{12})?:api-destination\\/[\\.\\-_A-Za-z0-9]+$",
-      }),
-    ),
+    }).check(resourcePattern_5),
   ),
   Name: Schema.optionalKey(
-    Schema.String.annotate({ description: "Name of the apiDestination." })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
-        }),
-      )
-      .check(
-        resourcePattern_1.annotate({
-          expected: "a string matching the RegExp [\\.\\-_A-Za-z0-9]+",
-        }),
-      ),
+    Schema.String.annotate({
+      description: "Name of the apiDestination.",
+    }).check(
+      Schema.isMinLength(1),
+      Schema.isMaxCodePoints(64),
+      resourcePattern_1,
+    ),
   ),
 });
-export type AWSApiDestinationRequest = ResourceInputProperties;
+
+export type AWSApiDestinationRequest =
+  typeof AWSApiDestinationRequestSchema.Type;
+
 export const AWSApiDestinationRequestSchema = ResourceInputProperties;
-/**
- * The AWSApiDestinationRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSApiDestinationRelationshipIssues = [];
+
 export const AWSApiDestinationResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("events"),
   resource: Schema.Literal("apidestination"),
 });
+
 /**
- * The AWSApiDestinationResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSApiDestinationResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSApiDestinationResource<
   Props = AWSApiDestinationProps,
@@ -216,8 +160,8 @@ export class AWSApiDestinationResource<
     });
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The Arn getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get Arn(): Required<AWSApiDestinationOutputs>["Arn"] {
     const value: Required<AWSApiDestinationOutputs>["Arn"] =
@@ -230,8 +174,8 @@ export class AWSApiDestinationResource<
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The ArnForPolicy getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get ArnForPolicy(): Required<AWSApiDestinationOutputs>["ArnForPolicy"] {
     const value: Required<AWSApiDestinationOutputs>["ArnForPolicy"] =
@@ -244,8 +188,8 @@ export class AWSApiDestinationResource<
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The Name getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get Name(): Required<AWSApiDestinationOutputs>["Name"] {
     const value: Required<AWSApiDestinationOutputs>["Name"] =
@@ -258,8 +202,11 @@ export class AWSApiDestinationResource<
     return value;
   }
   /**
-   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
-   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
    */
   output<Name extends keyof typeof AWSApiDestinationOutputsSchema.fields>(
     name: Name,
@@ -271,10 +218,10 @@ export class AWSApiDestinationResource<
     );
   }
 }
+
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSApiDestinationDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSApiDestinationDeclaration<Props>(
   key: ResourceKey,
@@ -285,10 +232,7 @@ export function createAWSApiDestinationDeclaration<Props>(
     new AWSApiDestinationResource<Props>(key, props, binding);
   return resource;
 }
-/**
- * The AWSApiDestination resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
+
 export const AWSApiDestination = Effect.fn("AWSApiDestination")(
   function* (input: { logicalId: string; props: AWSApiDestinationProps }) {
     const graph = yield* ResourceGraphBuilder;

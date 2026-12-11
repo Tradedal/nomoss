@@ -1,7 +1,5 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
-// Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
@@ -14,117 +12,48 @@ import {
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
-interface S3Destination {
-  readonly KMSKeyArn?: string;
-  readonly BucketPrefix?: string;
-  readonly BucketName: string;
-  readonly BucketRegion: string;
-  readonly SyncFormat: string;
-}
 const S3Destination = Schema.Struct({
   KMSKeyArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(512).annotate({
-        expected: "a string with at most 512 code points",
-      }),
-    ),
+    Schema.String.check(Schema.isMinLength(1), Schema.isMaxCodePoints(512)),
   ),
   BucketPrefix: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
-    ),
+    Schema.String.check(Schema.isMinLength(1), Schema.isMaxCodePoints(256)),
   ),
   BucketName: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(2048).annotate({
-      expected: "a string with at most 2048 code points",
-    }),
+    Schema.isMinLength(1),
+    Schema.isMaxCodePoints(2048),
   ),
   BucketRegion: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(64).annotate({
-      expected: "a string with at most 64 code points",
-    }),
+    Schema.isMinLength(1),
+    Schema.isMaxCodePoints(64),
   ),
   SyncFormat: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(1024).annotate({
-      expected: "a string with at most 1024 code points",
-    }),
+    Schema.isMinLength(1),
+    Schema.isMaxCodePoints(1024),
   ),
 }).annotate({ identifier: "S3Destination" });
-interface AwsOrganizationsSource {
-  readonly OrganizationalUnits?: globalThis.ReadonlyArray<string>;
-  readonly OrganizationSourceType: string;
-}
+
 const AwsOrganizationsSource = Schema.Struct({
   OrganizationalUnits: Schema.optionalKey(Schema.Array(Schema.String)),
   OrganizationSourceType: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(64).annotate({
-      expected: "a string with at most 64 code points",
-    }),
+    Schema.isMinLength(1),
+    Schema.isMaxCodePoints(64),
   ),
 }).annotate({ identifier: "AwsOrganizationsSource" });
-interface SyncSource {
-  readonly IncludeFutureRegions?: boolean;
-  readonly SourceRegions: globalThis.ReadonlyArray<string>;
-  readonly SourceType: string;
-  readonly AwsOrganizationsSource?: AwsOrganizationsSource;
-}
+
 const SyncSource = Schema.Struct({
   IncludeFutureRegions: Schema.optionalKey(Schema.Boolean),
   SourceRegions: Schema.Array(Schema.String),
   SourceType: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(64).annotate({
-      expected: "a string with at most 64 code points",
-    }),
+    Schema.isMinLength(1),
+    Schema.isMaxCodePoints(64),
   ),
   AwsOrganizationsSource: Schema.optionalKey(AwsOrganizationsSource),
 }).annotate({ identifier: "SyncSource" });
-export interface AWSResourceDataSyncProps {
-  readonly S3Destination?: S3Destination;
-  readonly KMSKeyArn?: string;
-  readonly SyncSource?: SyncSource;
-  readonly BucketName?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "s3";
-        readonly resource: "bucket";
-      }>
-    | string;
-  readonly BucketRegion?: string;
-  readonly SyncFormat?: string;
-  readonly SyncName: string;
-  readonly SyncType?: string;
-  readonly BucketPrefix?: string;
-}
+
+export type AWSResourceDataSyncProps =
+  typeof AWSResourceDataSyncPropsSchema.Type;
+
 export const AWSResourceDataSyncResourceSchema =
   ResourceSchemaAnnotationSchema.make({
     provider: "aws",
@@ -147,19 +76,12 @@ export const AWSResourceDataSyncResourceSchema =
     },
     primaryIdentifier: ["/properties/SyncName"],
   });
+
 export const AWSResourceDataSyncPropsSchema = annotateResourceSchema(
   Schema.Struct({
     S3Destination: Schema.optionalKey(S3Destination),
     KMSKeyArn: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMinCodePoints(0).annotate({
-          expected: "a string with at least 0 code points",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(512).annotate({
-          expected: "a string with at most 512 code points",
-        }),
-      ),
+      Schema.String.check(Schema.isMaxCodePoints(512)),
     ),
     SyncSource: Schema.optionalKey(SyncSource),
     BucketName: Schema.optionalKey(
@@ -183,190 +105,80 @@ export const AWSResourceDataSyncPropsSchema = annotateResourceSchema(
           ).annotate({ expected: "ResourceEntity" }),
         ]),
         Schema.String.check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-        ).check(
-          Schema.isMaxCodePoints(2048).annotate({
-            expected: "a string with at most 2048 code points",
-          }),
+          Schema.isMinLength(1),
+          Schema.isMaxCodePoints(2048),
         ),
       ]),
     ),
     BucketRegion: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
-        }),
-      ),
+      Schema.String.check(Schema.isMinLength(1), Schema.isMaxCodePoints(64)),
     ),
     SyncFormat: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMinCodePoints(0).annotate({
-          expected: "a string with at least 0 code points",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(1024).annotate({
-          expected: "a string with at most 1024 code points",
-        }),
-      ),
+      Schema.String.check(Schema.isMaxCodePoints(1024)),
     ),
     SyncName: Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
+      Schema.isMinLength(1),
+      Schema.isMaxCodePoints(64),
     ),
     SyncType: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
-        }),
-      ),
+      Schema.String.check(Schema.isMinLength(1), Schema.isMaxCodePoints(64)),
     ),
     BucketPrefix: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMinCodePoints(0).annotate({
-          expected: "a string with at least 0 code points",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
-        }),
-      ),
+      Schema.String.check(Schema.isMaxCodePoints(64)),
     ),
   }),
   AWSResourceDataSyncResourceSchema,
 );
-export interface AWSResourceDataSyncOutputs {
-  readonly SyncName: string;
-}
+
+export type AWSResourceDataSyncOutputs =
+  typeof AWSResourceDataSyncOutputsSchema.Type;
+
 export const AWSResourceDataSyncOutputsSchema = Schema.Struct({
   SyncName: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(64).annotate({
-      expected: "a string with at most 64 code points",
-    }),
+    Schema.isMinLength(1),
+    Schema.isMaxCodePoints(64),
   ),
 });
-export interface AWSResourceDataSyncRequest {
-  readonly S3Destination?: S3Destination;
-  readonly KMSKeyArn?: string;
-  readonly SyncSource?: SyncSource;
-  readonly BucketName?: string;
-  readonly BucketRegion?: string;
-  readonly SyncFormat?: string;
-  readonly SyncName: string;
-  readonly SyncType?: string;
-  readonly BucketPrefix?: string;
-}
+
+export type AWSResourceDataSyncRequest =
+  typeof AWSResourceDataSyncRequestSchema.Type;
+
 export const AWSResourceDataSyncRequestSchema = Schema.Struct({
   S3Destination: Schema.optionalKey(S3Destination),
   KMSKeyArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(512).annotate({
-        expected: "a string with at most 512 code points",
-      }),
-    ),
+    Schema.String.check(Schema.isMaxCodePoints(512)),
   ),
   SyncSource: Schema.optionalKey(SyncSource),
   BucketName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
-    ),
+    Schema.String.check(Schema.isMinLength(1), Schema.isMaxCodePoints(2048)),
   ),
   BucketRegion: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
+    Schema.String.check(Schema.isMinLength(1), Schema.isMaxCodePoints(64)),
   ),
   SyncFormat: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(1024).annotate({
-        expected: "a string with at most 1024 code points",
-      }),
-    ),
+    Schema.String.check(Schema.isMaxCodePoints(1024)),
   ),
   SyncName: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(64).annotate({
-      expected: "a string with at most 64 code points",
-    }),
+    Schema.isMinLength(1),
+    Schema.isMaxCodePoints(64),
   ),
   SyncType: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
+    Schema.String.check(Schema.isMinLength(1), Schema.isMaxCodePoints(64)),
   ),
   BucketPrefix: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
+    Schema.String.check(Schema.isMaxCodePoints(64)),
   ),
 });
-/**
- * The AWSResourceDataSyncRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSResourceDataSyncRelationshipIssues = [];
+
 export const AWSResourceDataSyncResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("ssm"),
   resource: Schema.Literal("resourcedatasync"),
 });
+
 /**
- * The AWSResourceDataSyncResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSResourceDataSyncResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSResourceDataSyncResource<
   Props = AWSResourceDataSyncProps,
@@ -390,8 +202,8 @@ export class AWSResourceDataSyncResource<
     });
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The SyncName getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get SyncName(): Required<AWSResourceDataSyncOutputs>["SyncName"] {
     const value: Required<AWSResourceDataSyncOutputs>["SyncName"] =
@@ -404,8 +216,11 @@ export class AWSResourceDataSyncResource<
     return value;
   }
   /**
-   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
-   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
    */
   output<Name extends keyof typeof AWSResourceDataSyncOutputsSchema.fields>(
     name: Name,
@@ -417,10 +232,10 @@ export class AWSResourceDataSyncResource<
     );
   }
 }
+
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSResourceDataSyncDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSResourceDataSyncDeclaration<Props>(
   key: ResourceKey,
@@ -431,10 +246,7 @@ export function createAWSResourceDataSyncDeclaration<Props>(
     new AWSResourceDataSyncResource<Props>(key, props, binding);
   return resource;
 }
-/**
- * The AWSResourceDataSync resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
+
 export const AWSResourceDataSync = Effect.fn("AWSResourceDataSync")(
   function* (input: { logicalId: string; props: AWSResourceDataSyncProps }) {
     const graph = yield* ResourceGraphBuilder;

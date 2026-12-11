@@ -1,7 +1,5 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
-// Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
@@ -14,30 +12,26 @@ import {
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
-type ResourceInputItems = globalThis.ReadonlyArray<string>;
 const ResourceInputItems = Schema.Array(Schema.String).annotate({
   description:
     "This field only supports standard distributions. You can't specify this field for multi-tenant distributions. For more information, see [Unsupported features for SaaS Manager for Amazon CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas) in the *Amazon CloudFront Developer Guide*.\n  A complex type that contains information about CNAMEs (alternate domain names), if any, for this distribution.",
 });
-type ResourceInputItems_1 = globalThis.ReadonlyArray<string>;
+
 const ResourceInputItems_1 = Schema.Array(Schema.String).annotate({
   description:
     "An alias for the CF distribution's domain name.\n  This property is legacy. We recommend that you use [Aliases](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudfront-distribution-distributionconfig.html#cfn-cloudfront-distribution-distributionconfig-aliases) instead.",
 });
-type ResourceInputItems_2 = globalThis.ReadonlyArray<string>;
+
 const ResourceInputItems_2 = Schema.Array(Schema.String).annotate({
   description:
     "A complex type that controls which HTTP methods CloudFront processes and forwards to your Amazon S3 bucket or your custom origin. There are three choices:\n  +  CloudFront forwards only ``GET`` and ``HEAD`` requests.\n  +  CloudFront forwards only ``GET``, ``HEAD``, and ``OPTIONS`` requests.\n  +  CloudFront forwards ``GET, HEAD, OPTIONS, PUT, PATCH, POST``, and ``DELETE`` requests.\n  \n If you pick the third choice, you may need to restrict access to your Amazon S3 bucket or to your custom origin so users can't perform operations that you don't want them to. For example, you might not want users to have permissions to delete objects from your origin.",
 });
-type ResourceInputItems_3 = globalThis.ReadonlyArray<string>;
+
 const ResourceInputItems_3 = Schema.Array(Schema.String).annotate({
   description:
     "A complex type that controls whether CloudFront caches the response to requests using the specified HTTP methods. There are two choices:\n  +  CloudFront caches responses to ``GET`` and ``HEAD`` requests.\n  +  CloudFront caches responses to ``GET``, ``HEAD``, and ``OPTIONS`` requests.\n  \n If you pick the second choice for your Amazon S3 Origin, you may need to forward Access-Control-Request-Method, Access-Control-Request-Headers, and Origin headers for the responses to be cached correctly.",
 });
-interface Cookies {
-  readonly Forward: string;
-  readonly WhitelistedNames?: globalThis.ReadonlyArray<string>;
-}
+
 const Cookies = Schema.Struct({
   Forward: Schema.String.annotate({
     description:
@@ -54,12 +48,7 @@ const Cookies = Schema.Struct({
     "This field is deprecated. We recommend that you use a cache policy or an origin request policy instead of this field.\n If you want to include cookies in the cache key, use a cache policy. For more information, see [Creating cache policies](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/controlling-the-cache-key.html#cache-key-create-cache-policy) in the *Amazon CloudFront Developer Guide*.\n If you want to send cookies to the origin but not include them in the cache key, use an origin request policy. For more information, see [Creating origin request policies](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/controlling-origin-requests.html#origin-request-create-origin-request-policy) in the *Amazon CloudFront Developer Guide*.\n A complex type that specifies whether you want CloudFront to forward cookies to the origin and, if so, which ones. For more information about forwarding cookies to the origin, see [How CloudFront Forwards, Caches, and Logs Cookies](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Cookies.html) in the *Amazon CloudFront Developer Guide*.",
   identifier: "Cookies",
 });
-interface ForwardedValues {
-  readonly Cookies?: Cookies;
-  readonly Headers?: globalThis.ReadonlyArray<string>;
-  readonly QueryString: boolean;
-  readonly QueryStringCacheKeys?: globalThis.ReadonlyArray<string>;
-}
+
 const ForwardedValues = Schema.Struct({
   Cookies: Schema.optionalKey(Cookies),
   Headers: Schema.optionalKey(
@@ -83,16 +72,7 @@ const ForwardedValues = Schema.Struct({
     "This field only supports standard distributions. You can't specify this field for multi-tenant distributions. For more information, see [Unsupported features for SaaS Manager for Amazon CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas) in the *Amazon CloudFront Developer Guide*.\n  This field is deprecated. We recommend that you use a cache policy or an origin request policy instead of this field.\n If you want to include values in the cache key, use a cache policy. For more information, see [Creating cache policies](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/controlling-the-cache-key.html#cache-key-create-cache-policy) in the *Amazon CloudFront Developer Guide*.\n If you want to send values to the origin but not include them in the cache key, use an origin request policy. For more information, see [Creating origin request policies](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/controlling-origin-requests.html#origin-request-create-origin-request-policy) in the *Amazon CloudFront Developer Guide*.\n A complex type that specifies how CloudFront handles query strings, cookies, and HTTP headers.",
   identifier: "ForwardedValues",
 });
-interface FunctionAssociation {
-  readonly EventType?: string;
-  readonly FunctionARN?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "cloudfront";
-        readonly resource: "function";
-      }>
-    | string;
-}
+
 const FunctionAssociation = Schema.Struct({
   EventType: Schema.optionalKey(
     Schema.String.annotate({
@@ -130,9 +110,7 @@ const FunctionAssociation = Schema.Struct({
     "A CloudFront function that is associated with a cache behavior in a CloudFront distribution.",
   identifier: "FunctionAssociation",
 });
-interface GrpcConfig {
-  readonly Enabled: boolean;
-}
+
 const GrpcConfig = Schema.Struct({
   Enabled: Schema.Boolean.annotate({
     description:
@@ -143,17 +121,7 @@ const GrpcConfig = Schema.Struct({
     "Amazon CloudFront supports gRPC, an open-source remote procedure call (RPC) framework built on HTTP/2. gRPC offers bi-directional streaming and binary protocol that buffers payloads, making it suitable for applications that require low latency communications.\n To enable your distribution to handle gRPC requests, you must include HTTP/2 as one of the supported ``HTTP`` versions and allow ``HTTP`` methods, including ``POST``.\n For more information, see [Using gRPC with CloudFront distributions](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-using-grpc.html) in the *Amazon CloudFront Developer Guide*.",
   identifier: "GrpcConfig",
 });
-interface LambdaFunctionAssociation {
-  readonly EventType?: string;
-  readonly IncludeBody?: boolean;
-  readonly LambdaFunctionARN?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "lambda";
-        readonly resource: "version";
-      }>
-    | string;
-}
+
 const LambdaFunctionAssociation = Schema.Struct({
   EventType: Schema.optionalKey(
     Schema.String.annotate({
@@ -198,59 +166,12 @@ const LambdaFunctionAssociation = Schema.Struct({
     "A complex type that contains a Lambda@Edge function association.",
   identifier: "LambdaFunctionAssociation",
 });
-type ResourceInputItems_4 = globalThis.ReadonlyArray<string>;
+
 const ResourceInputItems_4 = Schema.Array(Schema.String).annotate({
   description:
     "We recommend using ``TrustedKeyGroups`` instead of ``TrustedSigners``.\n   This field only supports standard distributions. You can't specify this field for multi-tenant distributions. For more information, see [Unsupported features for SaaS Manager for Amazon CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas) in the *Amazon CloudFront Developer Guide*.\n  A list of AWS-account IDs whose public keys CloudFront can use to validate signed URLs or signed cookies.\n When a cache behavior contains trusted signers, CloudFront requires signed URLs or signed cookies for all requests that match the cache behavior. The URLs or cookies must be signed with the private key of a CloudFront key pair in the trusted signer's AWS-account. The signed URL or cookie contains information about which public key CloudFront should use to verify the signature. For more information, see [Serving private content](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/PrivateContent.html) in the *Amazon CloudFront Developer Guide*.",
 });
-interface CacheBehavior {
-  readonly AllowedMethods?: ResourceInputItems_2;
-  readonly CachePolicyId?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "cloudfront";
-        readonly resource: "cachepolicy";
-      }>
-    | string;
-  readonly CachedMethods?: ResourceInputItems_3;
-  readonly Compress?: boolean;
-  readonly DefaultTTL?: number;
-  readonly FieldLevelEncryptionId?: string;
-  readonly ForwardedValues?: ForwardedValues;
-  readonly FunctionAssociations?: globalThis.ReadonlyArray<FunctionAssociation>;
-  readonly GrpcConfig?: GrpcConfig;
-  readonly LambdaFunctionAssociations?: globalThis.ReadonlyArray<LambdaFunctionAssociation>;
-  readonly MaxTTL?: number;
-  readonly MinTTL?: number;
-  readonly OriginRequestPolicyId?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "cloudfront";
-        readonly resource: "originrequestpolicy";
-      }>
-    | string;
-  readonly PathPattern: string;
-  readonly RealtimeLogConfigArn?: string;
-  readonly ResponseHeadersPolicyId?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "cloudfront";
-        readonly resource: "responseheaderspolicy";
-      }>
-    | string;
-  readonly SmoothStreaming?: boolean;
-  readonly TargetOriginId: string;
-  readonly TrustedKeyGroups?: globalThis.ReadonlyArray<
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "cloudfront";
-        readonly resource: "keygroup";
-      }>
-    | string
-  >;
-  readonly TrustedSigners?: ResourceInputItems_4;
-  readonly ViewerProtocolPolicy: string;
-}
+
 const CacheBehavior = Schema.Struct({
   AllowedMethods: Schema.optionalKey(ResourceInputItems_2),
   CachePolicyId: Schema.optionalKey(
@@ -290,7 +211,7 @@ const CacheBehavior = Schema.Struct({
     Schema.Number.annotate({
       description:
         "This field only supports standard distributions. You can't specify this field for multi-tenant distributions. For more information, see [Unsupported features for SaaS Manager for Amazon CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas) in the *Amazon CloudFront Developer Guide*.\n  This field is deprecated. We recommend that you use the ``DefaultTTL`` field in a cache policy instead of this field. For more information, see [Creating cache policies](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/controlling-the-cache-key.html#cache-key-create-cache-policy) or [Using the managed cache policies](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/using-managed-cache-policies.html) in the *Amazon CloudFront Developer Guide*.\n The default amount of time that you want objects to stay in CloudFront caches before CloudFront forwards another request to your origin to determine whether the object has been updated. The value that you specify applies only when your origin does not add HTTP headers such as ``Cache-Control max-age``, ``Cache-Control s-maxage``, and ``Expires`` to objects. For more information, see [Managing How Long Content Stays in an Edge Cache (Expiration)](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Expiration.html) in the *Amazon CloudFront Developer Guide*.",
-    }).check(Schema.isFinite().annotate({ expected: "a finite number" })),
+    }).check(Schema.isFinite()),
   ),
   FieldLevelEncryptionId: Schema.optionalKey(
     Schema.String.annotate({
@@ -316,13 +237,13 @@ const CacheBehavior = Schema.Struct({
     Schema.Number.annotate({
       description:
         "This field only supports standard distributions. You can't specify this field for multi-tenant distributions. For more information, see [Unsupported features for SaaS Manager for Amazon CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas) in the *Amazon CloudFront Developer Guide*.\n  This field is deprecated. We recommend that you use the ``MaxTTL`` field in a cache policy instead of this field. For more information, see [Creating cache policies](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/controlling-the-cache-key.html#cache-key-create-cache-policy) or [Using the managed cache policies](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/using-managed-cache-policies.html) in the *Amazon CloudFront Developer Guide*.\n The maximum amount of time that you want objects to stay in CloudFront caches before CloudFront forwards another request to your origin to determine whether the object has been updated. The value that you specify applies only when your origin adds HTTP headers such as ``Cache-Control max-age``, ``Cache-Control s-maxage``, and ``Expires`` to objects. For more information, see [Managing How Long Content Stays in an Edge Cache (Expiration)](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Expiration.html) in the *Amazon CloudFront Developer Guide*.",
-    }).check(Schema.isFinite().annotate({ expected: "a finite number" })),
+    }).check(Schema.isFinite()),
   ),
   MinTTL: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "This field only supports standard distributions. You can't specify this field for multi-tenant distributions. For more information, see [Unsupported features for SaaS Manager for Amazon CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas) in the *Amazon CloudFront Developer Guide*.\n  This field is deprecated. We recommend that you use the ``MinTTL`` field in a cache policy instead of this field. For more information, see [Creating cache policies](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/controlling-the-cache-key.html#cache-key-create-cache-policy) or [Using the managed cache policies](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/using-managed-cache-policies.html) in the *Amazon CloudFront Developer Guide*.\n The minimum amount of time that you want objects to stay in CloudFront caches before CloudFront forwards another request to your origin to determine whether the object has been updated. For more information, see [Managing How Long Content Stays in an Edge Cache (Expiration)](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Expiration.html) in the *Amazon CloudFront Developer Guide*.\n You must specify ``0`` for ``MinTTL`` if you configure CloudFront to forward all headers to your origin (under ``Headers``, if you specify ``1`` for ``Quantity`` and ``*`` for ``Name``).",
-    }).check(Schema.isFinite().annotate({ expected: "a finite number" })),
+    }).check(Schema.isFinite()),
   ),
   OriginRequestPolicyId: Schema.optionalKey(
     Schema.Union([
@@ -433,41 +354,34 @@ const CacheBehavior = Schema.Struct({
     "A complex type that describes how CloudFront processes requests.\n You must create at least as many cache behaviors (including the default cache behavior) as you have origins if you want CloudFront to serve objects from all of the origins. Each cache behavior specifies the one origin from which you want CloudFront to get objects. If you have two origins and only the default cache behavior, the default cache behavior will cause CloudFront to get objects from one of the origins, but the other origin is never used.\n For the current quota (formerly known as limit) on the number of cache behaviors that you can add to a distribution, see [Quotas](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cloudfront-limits.html) in the *Amazon CloudFront Developer Guide*.\n If you don't want to specify any cache behaviors, include only an empty ``CacheBehaviors`` element. Don't specify an empty individual ``CacheBehavior`` element, because this is invalid. For more information, see [CacheBehaviors](https://docs.aws.amazon.com/cloudfront/latest/APIReference/API_CacheBehaviors.html). \n To delete all cache behaviors in an existing distribution, update the distribution configuration and include only an empty ``CacheBehaviors`` element.\n To add, change, or remove one or more cache behaviors, update the distribution configuration and specify all of the cache behaviors that you want to include in the updated distribution.\n  If your minimum TTL is greater than 0, CloudFront will cache content for at least the duration specified in the cache policy's minimum TTL, even if the ``Cache-Control: no-cache``, ``no-store``, or ``private`` directives are present in the origin headers.\n  For more information about cache behaviors, see [Cache Behavior Settings](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-web-values-specify.html#DownloadDistValuesCacheBehavior) in the *Amazon CloudFront Developer Guide*.",
   identifier: "CacheBehavior",
 });
-type ConnectionMode = "direct" | "tenant-only";
+
 const ConnectionMode = Schema.Literals(["direct", "tenant-only"]).annotate({
   identifier: "ConnectionMode",
 });
-interface ConnectionFunctionAssociation {
-  readonly Id: string;
-}
+
 const ConnectionFunctionAssociation = Schema.Struct({
   Id: Schema.String.annotate({ description: "The association's ID." }),
 }).annotate({
   description: "A connection function association.",
   identifier: "ConnectionFunctionAssociation",
 });
-interface CustomErrorResponse {
-  readonly ErrorCachingMinTTL?: number;
-  readonly ErrorCode: number;
-  readonly ResponseCode?: number;
-  readonly ResponsePagePath?: string;
-}
+
 const CustomErrorResponse = Schema.Struct({
   ErrorCachingMinTTL: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "The minimum amount of time, in seconds, that you want CloudFront to cache the HTTP status code specified in ``ErrorCode``. When this time period has elapsed, CloudFront queries your origin to see whether the problem that caused the error has been resolved and the requested object is now available.\n For more information, see [Customizing Error Responses](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/custom-error-pages.html) in the *Amazon CloudFront Developer Guide*.",
-    }).check(Schema.isFinite().annotate({ expected: "a finite number" })),
+    }).check(Schema.isFinite()),
   ),
   ErrorCode: Schema.Number.annotate({
     description:
       "The HTTP status code for which you want to specify a custom error page and/or a caching duration.",
-  }).check(Schema.isInt().annotate({ expected: "an integer" })),
+  }).check(Schema.isInt()),
   ResponseCode: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "The HTTP status code that you want CloudFront to return to the viewer along with the custom error page. There are a variety of reasons that you might want CloudFront to return a status code different from the status code that your origin returned to CloudFront, for example:\n  +  Some Internet devices (some firewalls and corporate proxies, for example) intercept HTTP 4xx and 5xx and prevent the response from being returned to the viewer. If you substitute ``200``, the response typically won't be intercepted.\n  +  If you don't care about distinguishing among different client errors or server errors, you can specify ``400`` or ``500`` as the ``ResponseCode`` for all 4xx or 5xx errors.\n  +  You might want to return a ``200`` status code (OK) and static website so your customers don't know that your website is down.\n  \n If you specify a value for ``ResponseCode``, you must also specify a value for ``ResponsePagePath``.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   ResponsePagePath: Schema.optionalKey(
     Schema.String.annotate({
@@ -480,18 +394,12 @@ const CustomErrorResponse = Schema.Struct({
     "A complex type that controls:\n  +  Whether CloudFront replaces HTTP status codes in the 4xx and 5xx range with custom error messages before returning the response to the viewer.\n  +  How long CloudFront caches HTTP status codes in the 4xx and 5xx range.\n  \n For more information about custom error pages, see [Customizing Error Responses](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/custom-error-pages.html) in the *Amazon CloudFront Developer Guide*.",
   identifier: "CustomErrorResponse",
 });
-type ResourceInputItems_5 = globalThis.ReadonlyArray<CustomErrorResponse>;
+
 const ResourceInputItems_5 = Schema.Array(CustomErrorResponse).annotate({
   description:
     "A complex type that controls the following:\n  +  Whether CloudFront replaces HTTP status codes in the 4xx and 5xx range with custom error messages before returning the response to the viewer.\n  +  How long CloudFront caches HTTP status codes in the 4xx and 5xx range.\n  \n For more information about custom error pages, see [Customizing Error Responses](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/custom-error-pages.html) in the *Amazon CloudFront Developer Guide*.",
 });
-interface LegacyCustomOrigin {
-  readonly DNSName: string;
-  readonly HTTPPort?: number;
-  readonly HTTPSPort?: number;
-  readonly OriginProtocolPolicy: string;
-  readonly OriginSSLProtocols: globalThis.ReadonlyArray<string>;
-}
+
 const LegacyCustomOrigin = Schema.Struct({
   DNSName: Schema.String.annotate({
     description: "The domain name assigned to your CF distribution.",
@@ -500,13 +408,13 @@ const LegacyCustomOrigin = Schema.Struct({
     Schema.Number.annotate({
       description:
         "The HTTP port that CF uses to connect to the origin. Specify the HTTP port that the origin listens on.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   HTTPSPort: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "The HTTPS port that CF uses to connect to the origin. Specify the HTTPS port that the origin listens on.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   OriginProtocolPolicy: Schema.String.annotate({
     description:
@@ -521,26 +429,17 @@ const LegacyCustomOrigin = Schema.Struct({
     "A custom origin. A custom origin is any origin that is *not* an S3 bucket, with one exception. An S3 bucket that is [configured with static website hosting](https://docs.aws.amazon.com/AmazonS3/latest/dev/WebsiteHosting.html)*is* a custom origin.\n  This property is legacy. We recommend that you use [Origin](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudfront-distribution-origin.html) instead.",
   identifier: "LegacyCustomOrigin",
 });
-type ResourceInputItems_6 = globalThis.ReadonlyArray<string>;
+
 const ResourceInputItems_6 = Schema.Array(Schema.String).annotate({
   description:
     "A complex type that controls which HTTP methods CloudFront processes and forwards to your Amazon S3 bucket or your custom origin. There are three choices:\n  +  CloudFront forwards only ``GET`` and ``HEAD`` requests.\n  +  CloudFront forwards only ``GET``, ``HEAD``, and ``OPTIONS`` requests.\n  +  CloudFront forwards ``GET, HEAD, OPTIONS, PUT, PATCH, POST``, and ``DELETE`` requests.\n  \n If you pick the third choice, you may need to restrict access to your Amazon S3 bucket or to your custom origin so users can't perform operations that you don't want them to. For example, you might not want users to have permissions to delete objects from your origin.",
 });
-type ResourceInputItems_7 = globalThis.ReadonlyArray<string>;
+
 const ResourceInputItems_7 = Schema.Array(Schema.String).annotate({
   description:
     "A complex type that controls whether CloudFront caches the response to requests using the specified HTTP methods. There are two choices:\n  +  CloudFront caches responses to ``GET`` and ``HEAD`` requests.\n  +  CloudFront caches responses to ``GET``, ``HEAD``, and ``OPTIONS`` requests.\n  \n If you pick the second choice for your Amazon S3 Origin, you may need to forward Access-Control-Request-Method, Access-Control-Request-Headers, and Origin headers for the responses to be cached correctly.",
 });
-interface FunctionAssociation_1 {
-  readonly EventType?: string;
-  readonly FunctionARN?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "cloudfront";
-        readonly resource: "function";
-      }>
-    | string;
-}
+
 const FunctionAssociation_1 = Schema.Struct({
   EventType: Schema.optionalKey(
     Schema.String.annotate({
@@ -578,17 +477,7 @@ const FunctionAssociation_1 = Schema.Struct({
     "A CloudFront function that is associated with a cache behavior in a CloudFront distribution.",
   identifier: "FunctionAssociation_1",
 });
-interface LambdaFunctionAssociation_1 {
-  readonly EventType?: string;
-  readonly IncludeBody?: boolean;
-  readonly LambdaFunctionARN?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "lambda";
-        readonly resource: "version";
-      }>
-    | string;
-}
+
 const LambdaFunctionAssociation_1 = Schema.Struct({
   EventType: Schema.optionalKey(
     Schema.String.annotate({
@@ -633,70 +522,12 @@ const LambdaFunctionAssociation_1 = Schema.Struct({
     "A complex type that contains a Lambda@Edge function association.",
   identifier: "LambdaFunctionAssociation_1",
 });
-type ResourceInputItems_8 = globalThis.ReadonlyArray<string>;
+
 const ResourceInputItems_8 = Schema.Array(Schema.String).annotate({
   description:
     "We recommend using ``TrustedKeyGroups`` instead of ``TrustedSigners``.\n   This field only supports standard distributions. You can't specify this field for multi-tenant distributions. For more information, see [Unsupported features for SaaS Manager for Amazon CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas) in the *Amazon CloudFront Developer Guide*.\n  A list of AWS-account IDs whose public keys CloudFront can use to validate signed URLs or signed cookies.\n When a cache behavior contains trusted signers, CloudFront requires signed URLs or signed cookies for all requests that match the cache behavior. The URLs or cookies must be signed with the private key of a CloudFront key pair in a trusted signer's AWS-account. The signed URL or cookie contains information about which public key CloudFront should use to verify the signature. For more information, see [Serving private content](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/PrivateContent.html) in the *Amazon CloudFront Developer Guide*.",
 });
-interface DefaultCacheBehavior {
-  readonly AllowedMethods?: ResourceInputItems_6;
-  readonly CachePolicyId?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "cloudfront";
-        readonly resource: "cachepolicy";
-      }>
-    | string;
-  readonly CachedMethods?: ResourceInputItems_7;
-  readonly Compress?: boolean;
-  readonly DefaultTTL?: number;
-  readonly FieldLevelEncryptionId?: string;
-  readonly ForwardedValues?: ForwardedValues;
-  readonly FunctionAssociations?: globalThis.ReadonlyArray<FunctionAssociation_1>;
-  readonly GrpcConfig?: GrpcConfig;
-  readonly LambdaFunctionAssociations?: globalThis.ReadonlyArray<LambdaFunctionAssociation_1>;
-  readonly MaxTTL?: number;
-  readonly MinTTL?: number;
-  readonly OriginRequestPolicyId?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "cloudfront";
-        readonly resource: "originrequestpolicy";
-      }>
-    | string;
-  readonly RealtimeLogConfigArn?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "cloudfront";
-        readonly resource: "realtimelogconfig";
-      }>
-    | string;
-  readonly ResponseHeadersPolicyId?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "cloudfront";
-        readonly resource: "responseheaderspolicy";
-      }>
-    | string;
-  readonly SmoothStreaming?: boolean;
-  readonly TargetOriginId:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "elasticloadbalancingv2";
-        readonly resource: "loadbalancer";
-      }>
-    | string;
-  readonly TrustedKeyGroups?: globalThis.ReadonlyArray<
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "cloudfront";
-        readonly resource: "keygroup";
-      }>
-    | string
-  >;
-  readonly TrustedSigners?: ResourceInputItems_8;
-  readonly ViewerProtocolPolicy: string;
-}
+
 const DefaultCacheBehavior = Schema.Struct({
   AllowedMethods: Schema.optionalKey(ResourceInputItems_6),
   CachePolicyId: Schema.optionalKey(
@@ -736,7 +567,7 @@ const DefaultCacheBehavior = Schema.Struct({
     Schema.Number.annotate({
       description:
         "This field only supports standard distributions. You can't specify this field for multi-tenant distributions. For more information, see [Unsupported features for SaaS Manager for Amazon CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas) in the *Amazon CloudFront Developer Guide*.\n  This field is deprecated. We recommend that you use the ``DefaultTTL`` field in a cache policy instead of this field. For more information, see [Creating cache policies](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/controlling-the-cache-key.html#cache-key-create-cache-policy) or [Using the managed cache policies](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/using-managed-cache-policies.html) in the *Amazon CloudFront Developer Guide*.\n The default amount of time that you want objects to stay in CloudFront caches before CloudFront forwards another request to your origin to determine whether the object has been updated. The value that you specify applies only when your origin does not add HTTP headers such as ``Cache-Control max-age``, ``Cache-Control s-maxage``, and ``Expires`` to objects. For more information, see [Managing How Long Content Stays in an Edge Cache (Expiration)](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Expiration.html) in the *Amazon CloudFront Developer Guide*.",
-    }).check(Schema.isFinite().annotate({ expected: "a finite number" })),
+    }).check(Schema.isFinite()),
   ),
   FieldLevelEncryptionId: Schema.optionalKey(
     Schema.String.annotate({
@@ -762,13 +593,13 @@ const DefaultCacheBehavior = Schema.Struct({
     Schema.Number.annotate({
       description:
         "This field only supports standard distributions. You can't specify this field for multi-tenant distributions. For more information, see [Unsupported features for SaaS Manager for Amazon CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas) in the *Amazon CloudFront Developer Guide*.\n  This field is deprecated. We recommend that you use the ``MaxTTL`` field in a cache policy instead of this field. For more information, see [Creating cache policies](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/controlling-the-cache-key.html#cache-key-create-cache-policy) or [Using the managed cache policies](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/using-managed-cache-policies.html) in the *Amazon CloudFront Developer Guide*.\n The maximum amount of time that you want objects to stay in CloudFront caches before CloudFront forwards another request to your origin to determine whether the object has been updated. The value that you specify applies only when your origin adds HTTP headers such as ``Cache-Control max-age``, ``Cache-Control s-maxage``, and ``Expires`` to objects. For more information, see [Managing How Long Content Stays in an Edge Cache (Expiration)](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Expiration.html) in the *Amazon CloudFront Developer Guide*.",
-    }).check(Schema.isFinite().annotate({ expected: "a finite number" })),
+    }).check(Schema.isFinite()),
   ),
   MinTTL: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "This field only supports standard distributions. You can't specify this field for multi-tenant distributions. For more information, see [Unsupported features for SaaS Manager for Amazon CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas) in the *Amazon CloudFront Developer Guide*.\n  This field is deprecated. We recommend that you use the ``MinTTL`` field in a cache policy instead of this field. For more information, see [Creating cache policies](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/controlling-the-cache-key.html#cache-key-create-cache-policy) or [Using the managed cache policies](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/using-managed-cache-policies.html) in the *Amazon CloudFront Developer Guide*.\n The minimum amount of time that you want objects to stay in CloudFront caches before CloudFront forwards another request to your origin to determine whether the object has been updated. For more information, see [Managing How Long Content Stays in an Edge Cache (Expiration)](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Expiration.html) in the *Amazon CloudFront Developer Guide*.\n You must specify ``0`` for ``MinTTL`` if you configure CloudFront to forward all headers to your origin (under ``Headers``, if you specify ``1`` for ``Quantity`` and ``*`` for ``Name``).",
-    }).check(Schema.isFinite().annotate({ expected: "a finite number" })),
+    }).check(Schema.isFinite()),
   ),
   OriginRequestPolicyId: Schema.optionalKey(
     Schema.Union([
@@ -915,11 +746,7 @@ const DefaultCacheBehavior = Schema.Struct({
     "A complex type that describes the default cache behavior if you don't specify a ``CacheBehavior`` element or if request URLs don't match any of the values of ``PathPattern`` in ``CacheBehavior`` elements. You must create exactly one default cache behavior.\n  If your minimum TTL is greater than 0, CloudFront will cache content for at least the duration specified in the cache policy's minimum TTL, even if the ``Cache-Control: no-cache``, ``no-store``, or ``private`` directives are present in the origin headers.",
   identifier: "DefaultCacheBehavior",
 });
-interface Logging {
-  readonly Bucket?: string;
-  readonly IncludeCookies?: boolean;
-  readonly Prefix?: string;
-}
+
 const Logging = Schema.Struct({
   Bucket: Schema.optionalKey(
     Schema.String.annotate({
@@ -944,25 +771,20 @@ const Logging = Schema.Struct({
     "A complex type that specifies whether access logs are written for the distribution.\n  If you already enabled standard logging (legacy) and you want to enable standard logging (v2) to send your access logs to Amazon S3, we recommend that you specify a *different* Amazon S3 bucket or use a *separate path* in the same bucket (for example, use a log prefix or partitioning). This helps you keep track of which log files are associated with which logging subscription and prevents log files from overwriting each other. For more information, see [Standard logging (access logs)](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/AccessLogs.html) in the *Amazon CloudFront Developer Guide*.",
   identifier: "Logging",
 });
-interface StatusCodes {
-  readonly Items: globalThis.ReadonlyArray<number>;
-  readonly Quantity: number;
-}
+
 const StatusCodes = Schema.Struct({
   Items: Schema.Array(Schema.Int).annotate({
     description: "The items (status codes) for an origin group.",
   }),
   Quantity: Schema.Number.annotate({
     description: "The number of status codes.",
-  }).check(Schema.isInt().annotate({ expected: "an integer" })),
+  }).check(Schema.isInt()),
 }).annotate({
   description:
     "A complex data type for the status codes that you specify that, when returned by a primary origin, trigger CloudFront to failover to a second origin.",
   identifier: "StatusCodes",
 });
-interface OriginGroupFailoverCriteria {
-  readonly StatusCodes: StatusCodes;
-}
+
 const OriginGroupFailoverCriteria = Schema.Struct({
   StatusCodes: StatusCodes,
 }).annotate({
@@ -970,9 +792,7 @@ const OriginGroupFailoverCriteria = Schema.Struct({
     "A complex data type that includes information about the failover criteria for an origin group, including the status codes for which CloudFront will failover from the primary origin to the second origin.",
   identifier: "OriginGroupFailoverCriteria",
 });
-interface OriginGroupMember {
-  readonly OriginId: string;
-}
+
 const OriginGroupMember = Schema.Struct({
   OriginId: Schema.String.annotate({
     description: "The ID for an origin in an origin group.",
@@ -981,33 +801,25 @@ const OriginGroupMember = Schema.Struct({
   description: "An origin in an origin group.",
   identifier: "OriginGroupMember",
 });
-interface OriginGroupMembers {
-  readonly Items: globalThis.ReadonlyArray<OriginGroupMember>;
-  readonly Quantity: number;
-}
+
 const OriginGroupMembers = Schema.Struct({
   Items: Schema.Array(OriginGroupMember).annotate({
     description: "Items (origins) in an origin group.",
   }),
   Quantity: Schema.Number.annotate({
     description: "The number of origins in an origin group.",
-  }).check(Schema.isInt().annotate({ expected: "an integer" })),
+  }).check(Schema.isInt()),
 }).annotate({
   description:
     "A complex data type for the origins included in an origin group.",
   identifier: "OriginGroupMembers",
 });
-type OriginGroupSelectionCriteria = "default" | "media-quality-based";
+
 const OriginGroupSelectionCriteria = Schema.Literals([
   "default",
   "media-quality-based",
 ]).annotate({ identifier: "OriginGroupSelectionCriteria" });
-interface OriginGroup {
-  readonly FailoverCriteria: OriginGroupFailoverCriteria;
-  readonly Id: string;
-  readonly Members: OriginGroupMembers;
-  readonly SelectionCriteria?: OriginGroupSelectionCriteria;
-}
+
 const OriginGroup = Schema.Struct({
   FailoverCriteria: OriginGroupFailoverCriteria,
   Id: Schema.String.annotate({ description: "The origin group's ID." }),
@@ -1018,10 +830,7 @@ const OriginGroup = Schema.Struct({
     "An origin group includes two origins (a primary origin and a secondary origin to failover to) and a failover criteria that you specify. You create an origin group to support origin failover in CloudFront. When you create or update a distribution, you can specify the origin group instead of a single origin, and CloudFront will failover from the primary origin to the secondary origin under the failover conditions that you've chosen.\n Optionally, you can choose selection criteria for your origin group to specify how your origins are selected when your distribution routes viewer requests.",
   identifier: "OriginGroup",
 });
-interface OriginGroups {
-  readonly Items?: globalThis.ReadonlyArray<OriginGroup>;
-  readonly Quantity: number;
-}
+
 const OriginGroups = Schema.Struct({
   Items: Schema.optionalKey(
     Schema.Array(OriginGroup).annotate({
@@ -1030,15 +839,13 @@ const OriginGroups = Schema.Struct({
   ),
   Quantity: Schema.Number.annotate({
     description: "The number of origin groups.",
-  }).check(Schema.isInt().annotate({ expected: "an integer" })),
+  }).check(Schema.isInt()),
 }).annotate({
   description:
     "A complex data type for the origin groups specified for a distribution.",
   identifier: "OriginGroups",
 });
-interface OriginMtlsConfig {
-  readonly ClientCertificateArn: string;
-}
+
 const OriginMtlsConfig = Schema.Struct({
   ClientCertificateArn: Schema.String.annotate({
     description:
@@ -1049,34 +856,25 @@ const OriginMtlsConfig = Schema.Struct({
     "Configures mutual TLS authentication between CloudFront and your origin server.",
   identifier: "OriginMtlsConfig",
 });
-interface CustomOriginConfig {
-  readonly HTTPPort?: number;
-  readonly HTTPSPort?: number;
-  readonly OriginKeepaliveTimeout?: number;
-  readonly OriginProtocolPolicy: string;
-  readonly OriginReadTimeout?: number;
-  readonly OriginSSLProtocols?: globalThis.ReadonlyArray<string>;
-  readonly IpAddressType?: "ipv4" | "ipv6" | "dualstack";
-  readonly OriginMtlsConfig?: OriginMtlsConfig;
-}
+
 const CustomOriginConfig = Schema.Struct({
   HTTPPort: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "The HTTP port that CloudFront uses to connect to the origin. Specify the HTTP port that the origin listens on.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   HTTPSPort: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "The HTTPS port that CloudFront uses to connect to the origin. Specify the HTTPS port that the origin listens on.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   OriginKeepaliveTimeout: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "Specifies how long, in seconds, CloudFront persists its connection to the origin. The minimum timeout is 1 second, the maximum is 300 seconds, and the default (if you don't specify otherwise) is 5 seconds.\n For more information, see [Keep-alive timeout (custom origins only)](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistValuesOrigin.html#DownloadDistValuesOriginKeepaliveTimeout) in the *Amazon CloudFront Developer Guide*.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   OriginProtocolPolicy: Schema.String.annotate({
     description:
@@ -1086,7 +884,7 @@ const CustomOriginConfig = Schema.Struct({
     Schema.Number.annotate({
       description:
         "Specifies how long, in seconds, CloudFront waits for a response from the origin. This is also known as the *origin response timeout*. The minimum timeout is 1 second, the maximum is 120 seconds, and the default (if you don't specify otherwise) is 30 seconds.\n For more information, see [Response timeout](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistValuesOrigin.html#DownloadDistValuesOriginResponseTimeout) in the *Amazon CloudFront Developer Guide*.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   OriginSSLProtocols: Schema.optionalKey(
     Schema.Array(Schema.String).annotate({
@@ -1106,10 +904,7 @@ const CustomOriginConfig = Schema.Struct({
     "A custom origin. A custom origin is any origin that is *not* an Amazon S3 bucket, with one exception. An Amazon S3 bucket that is [configured with static website hosting](https://docs.aws.amazon.com/AmazonS3/latest/dev/WebsiteHosting.html)*is* a custom origin.",
   identifier: "CustomOriginConfig",
 });
-interface OriginCustomHeader {
-  readonly HeaderName: string;
-  readonly HeaderValue: string;
-}
+
 const OriginCustomHeader = Schema.Struct({
   HeaderName: Schema.String.annotate({
     description:
@@ -1124,15 +919,12 @@ const OriginCustomHeader = Schema.Struct({
     "A complex type that contains ``HeaderName`` and ``HeaderValue`` elements, if any, for this distribution.",
   identifier: "OriginCustomHeader",
 });
-type ResourceInputItems_9 = globalThis.ReadonlyArray<OriginCustomHeader>;
+
 const ResourceInputItems_9 = Schema.Array(OriginCustomHeader).annotate({
   description:
     "A list of HTTP header names and values that CloudFront adds to the requests that it sends to the origin.\n For more information, see [Adding Custom Headers to Origin Requests](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/add-origin-custom-headers.html) in the *Amazon CloudFront Developer Guide*.",
 });
-interface OriginShield {
-  readonly Enabled?: boolean;
-  readonly OriginShieldRegion?: string;
-}
+
 const OriginShield = Schema.Struct({
   Enabled: Schema.optionalKey(
     Schema.Boolean.annotate({
@@ -1151,10 +943,7 @@ const OriginShield = Schema.Struct({
     "CloudFront Origin Shield.\n Using Origin Shield can help reduce the load on your origin. For more information, see [Using Origin Shield](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/origin-shield.html) in the *Amazon CloudFront Developer Guide*.",
   identifier: "OriginShield",
 });
-interface S3OriginConfig {
-  readonly OriginAccessIdentity?: string;
-  readonly OriginReadTimeout?: number;
-}
+
 const S3OriginConfig = Schema.Struct({
   OriginAccessIdentity: Schema.optionalKey(
     Schema.String.annotate({
@@ -1166,31 +955,26 @@ const S3OriginConfig = Schema.Struct({
     Schema.Number.annotate({
       description:
         "Specifies how long, in seconds, CloudFront waits for a response from the origin. This is also known as the *origin response timeout*. The minimum timeout is 1 second, the maximum is 120 seconds, and the default (if you don't specify otherwise) is 30 seconds.\n For more information, see [Response timeout](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistValuesOrigin.html#DownloadDistValuesOriginResponseTimeout) in the *Amazon CloudFront Developer Guide*.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
 }).annotate({
   description:
     "A complex type that contains information about the Amazon S3 origin. If the origin is a custom origin or an S3 bucket that is configured as a website endpoint, use the ``CustomOriginConfig`` element instead.",
   identifier: "S3OriginConfig",
 });
-interface VpcOriginConfig {
-  readonly OriginKeepaliveTimeout?: number;
-  readonly OriginReadTimeout?: number;
-  readonly OwnerAccountId?: string;
-  readonly VpcOriginId: string;
-}
+
 const VpcOriginConfig = Schema.Struct({
   OriginKeepaliveTimeout: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "Specifies how long, in seconds, CloudFront persists its connection to the origin. The minimum timeout is 1 second, the maximum is 300 seconds, and the default (if you don't specify otherwise) is 5 seconds.\n For more information, see [Keep-alive timeout (custom origins only)](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistValuesOrigin.html#DownloadDistValuesOriginKeepaliveTimeout) in the *Amazon CloudFront Developer Guide*.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   OriginReadTimeout: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "Specifies how long, in seconds, CloudFront waits for a response from the origin. This is also known as the *origin response timeout*. The minimum timeout is 1 second, the maximum is 120 seconds, and the default (if you don't specify otherwise) is 30 seconds.\n For more information, see [Response timeout](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistValuesOrigin.html#DownloadDistValuesOriginResponseTimeout) in the *Amazon CloudFront Developer Guide*.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   OwnerAccountId: Schema.optionalKey(
     Schema.String.annotate({
@@ -1203,61 +987,25 @@ const VpcOriginConfig = Schema.Struct({
   description: "An Amazon CloudFront VPC origin configuration.",
   identifier: "VpcOriginConfig",
 });
-interface Origin {
-  readonly ConnectionAttempts?: number;
-  readonly ConnectionTimeout?: number;
-  readonly ResponseCompletionTimeout?: number;
-  readonly CustomOriginConfig?: CustomOriginConfig;
-  readonly DomainName:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "apigateway";
-        readonly resource: "domainname";
-      }>
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "elasticloadbalancingv2";
-        readonly resource: "loadbalancer";
-      }>
-    | string;
-  readonly Id:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "elasticloadbalancingv2";
-        readonly resource: "loadbalancer";
-      }>
-    | string;
-  readonly OriginAccessControlId?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "cloudfront";
-        readonly resource: "originaccesscontrol";
-      }>
-    | string;
-  readonly OriginCustomHeaders?: ResourceInputItems_9;
-  readonly OriginPath?: string;
-  readonly OriginShield?: OriginShield;
-  readonly S3OriginConfig?: S3OriginConfig;
-  readonly VpcOriginConfig?: VpcOriginConfig;
-}
+
 const Origin = Schema.Struct({
   ConnectionAttempts: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "The number of times that CloudFront attempts to connect to the origin. The minimum number is 1, the maximum is 3, and the default (if you don't specify otherwise) is 3.\n For a custom origin (including an Amazon S3 bucket that's configured with static website hosting), this value also specifies the number of times that CloudFront attempts to get a response from the origin, in the case of an [Origin Response Timeout](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-web-values-specify.html#DownloadDistValuesOriginResponseTimeout).\n For more information, see [Origin Connection Attempts](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-web-values-specify.html#origin-connection-attempts) in the *Amazon CloudFront Developer Guide*.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   ConnectionTimeout: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "The number of seconds that CloudFront waits when trying to establish a connection to the origin. The minimum timeout is 1 second, the maximum is 10 seconds, and the default (if you don't specify otherwise) is 10 seconds.\n For more information, see [Origin Connection Timeout](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-web-values-specify.html#origin-connection-timeout) in the *Amazon CloudFront Developer Guide*.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   ResponseCompletionTimeout: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "The time (in seconds) that a request from CloudFront to the origin can stay open and wait for a response. If the complete response isn't received from the origin by this time, CloudFront ends the connection.\n The value for ``ResponseCompletionTimeout`` must be equal to or greater than the value for ``OriginReadTimeout``. If you don't set a value for ``ResponseCompletionTimeout``, CloudFront doesn't enforce a maximum value.\n For more information, see [Response completion timeout](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistValuesOrigin.html#response-completion-timeout) in the *Amazon CloudFront Developer Guide*.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   CustomOriginConfig: Schema.optionalKey(CustomOriginConfig),
   DomainName: Schema.Union([
@@ -1365,10 +1113,7 @@ const Origin = Schema.Struct({
     "An origin.\n An origin is the location where content is stored, and from which CloudFront gets content to serve to viewers. To specify an origin:\n  +  Use ``S3OriginConfig`` to specify an Amazon S3 bucket that is not configured with static website hosting.\n  +  Use ``VpcOriginConfig`` to specify a VPC origin.\n  +  Use ``CustomOriginConfig`` to specify all other kinds of origins, including:\n  +  An Amazon S3 bucket that is configured with static website hosting\n  +  An Elastic Load Balancing load balancer\n  +  An EMPlong endpoint\n  +  An EMSlong container\n  +  Any other HTTP server, running on an Amazon EC2 instance or any other kind of host\n  \n  \n For the current maximum number of origins that you can specify per distribution, see [General Quotas on Web Distributions](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cloudfront-limits.html#limits-web-distributions) in the *Amazon CloudFront Developer Guide* (quotas were formerly referred to as limits).",
   identifier: "Origin",
 });
-interface GeoRestriction {
-  readonly Locations?: globalThis.ReadonlyArray<string>;
-  readonly RestrictionType: string;
-}
+
 const GeoRestriction = Schema.Struct({
   Locations: Schema.optionalKey(
     Schema.Array(Schema.String).annotate({
@@ -1385,9 +1130,7 @@ const GeoRestriction = Schema.Struct({
     "A complex type that controls the countries in which your content is distributed. CF determines the location of your users using ``MaxMind`` GeoIP databases. To disable geo restriction, remove the [Restrictions](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudfront-distribution-distributionconfig.html#cfn-cloudfront-distribution-distributionconfig-restrictions) property from your stack template.",
   identifier: "GeoRestriction",
 });
-interface Restrictions {
-  readonly GeoRestriction: GeoRestriction;
-}
+
 const Restrictions = Schema.Struct({ GeoRestriction: GeoRestriction }).annotate(
   {
     description:
@@ -1395,10 +1138,7 @@ const Restrictions = Schema.Struct({ GeoRestriction: GeoRestriction }).annotate(
     identifier: "Restrictions",
   },
 );
-interface LegacyS3Origin {
-  readonly DNSName: string;
-  readonly OriginAccessIdentity?: string;
-}
+
 const LegacyS3Origin = Schema.Struct({
   DNSName: Schema.String.annotate({
     description: "The domain name assigned to your CF distribution.",
@@ -1414,16 +1154,7 @@ const LegacyS3Origin = Schema.Struct({
     "The origin as an S3 bucket. \n  This property is legacy. We recommend that you use [Origin](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudfront-distribution-origin.html) instead.",
   identifier: "LegacyS3Origin",
 });
-interface ParameterDefinition {
-  readonly Name: string;
-  readonly Definition: {
-    readonly StringSchema?: {
-      readonly Comment?: string;
-      readonly DefaultValue?: string;
-      readonly Required: boolean;
-    };
-  };
-}
+
 const ParameterDefinition = Schema.Struct({
   Name: Schema.String.annotate({ description: "The name of the parameter." }),
   Definition: Schema.Struct({
@@ -1440,18 +1171,14 @@ const ParameterDefinition = Schema.Struct({
     "A list of parameter values to add to the resource. A parameter is specified as a key-value pair. A valid parameter value must exist for any parameter that is marked as required in the multi-tenant distribution.",
   identifier: "ParameterDefinition",
 });
-interface ResourceInputProperties {
-  readonly ParameterDefinitions?: globalThis.ReadonlyArray<ParameterDefinition>;
-}
+
 const ResourceInputProperties = Schema.Struct({
   ParameterDefinitions: Schema.optionalKey(Schema.Array(ParameterDefinition)),
 }).annotate({
   description:
     "This field only supports multi-tenant distributions. You can't specify this field for standard distributions. For more information, see [Unsupported features for SaaS Manager for Amazon CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas) in the *Amazon CloudFront Developer Guide*.\n  A distribution tenant configuration.",
 });
-interface CacheTagConfig {
-  readonly HeaderName: string;
-}
+
 const CacheTagConfig = Schema.Struct({
   HeaderName: Schema.String.annotate({
     description:
@@ -1462,17 +1189,13 @@ const CacheTagConfig = Schema.Struct({
     "A complex type that specifies the HTTP header name from which CloudFront extracts cache tags from origin responses. When you add ``CacheTagConfig`` to a distribution, CloudFront reads the specified header from origin responses, parses the comma-separated tag values, and stores them with the cached object. You can then invalidate cached objects by tag using the ``CreateInvalidation`` API.",
   identifier: "CacheTagConfig",
 });
-type ViewerMtlsMode = "required" | "optional" | "passthrough";
+
 const ViewerMtlsMode = Schema.Literals([
   "required",
   "optional",
   "passthrough",
 ]).annotate({ identifier: "ViewerMtlsMode" });
-interface TrustStoreConfig {
-  readonly TrustStoreId: string;
-  readonly AdvertiseTrustStoreCaNames?: boolean;
-  readonly IgnoreCertificateExpiry?: boolean;
-}
+
 const TrustStoreConfig = Schema.Struct({
   TrustStoreId: Schema.String.annotate({ description: "The trust store ID." }),
   AdvertiseTrustStoreCaNames: Schema.optionalKey(
@@ -1490,10 +1213,7 @@ const TrustStoreConfig = Schema.Struct({
   description: "A trust store configuration.",
   identifier: "TrustStoreConfig",
 });
-interface ViewerMtlsConfig {
-  readonly Mode?: ViewerMtlsMode;
-  readonly TrustStoreConfig?: TrustStoreConfig;
-}
+
 const ViewerMtlsConfig = Schema.Struct({
   Mode: Schema.optionalKey(ViewerMtlsMode),
   TrustStoreConfig: Schema.optionalKey(TrustStoreConfig),
@@ -1501,13 +1221,7 @@ const ViewerMtlsConfig = Schema.Struct({
   description: "A viewer mTLS configuration.",
   identifier: "ViewerMtlsConfig",
 });
-interface ViewerCertificate {
-  readonly AcmCertificateArn?: string;
-  readonly CloudFrontDefaultCertificate?: boolean;
-  readonly IamCertificateId?: string;
-  readonly MinimumProtocolVersion?: string;
-  readonly SslSupportMethod?: string;
-}
+
 const ViewerCertificate = Schema.Struct({
   AcmCertificateArn: Schema.optionalKey(
     Schema.String.annotate({
@@ -1544,41 +1258,7 @@ const ViewerCertificate = Schema.Struct({
     "A complex type that determines the distribution's SSL/TLS configuration for communicating with viewers.\n If the distribution doesn't use ``Aliases`` (also known as alternate domain names or CNAMEs)—that is, if the distribution uses the CloudFront domain name such as ``d111111abcdef8.cloudfront.net``—set ``CloudFrontDefaultCertificate`` to ``true`` and leave all other fields empty.\n If the distribution uses ``Aliases`` (alternate domain names or CNAMEs), use the fields in this type to specify the following settings:\n  +  Which viewers the distribution accepts HTTPS connections from: only viewers that support [server name indication (SNI)](https://docs.aws.amazon.com/https://en.wikipedia.org/wiki/Server_Name_Indication) (recommended), or all viewers including those that don't support SNI.\n  +  To accept HTTPS connections from only viewers that support SNI, set ``SSLSupportMethod`` to ``sni-only``. This is recommended. Most browsers and clients support SNI. (In CloudFormation, the field name is ``SslSupportMethod``. Note the different capitalization.)\n  +  To accept HTTPS connections from all viewers, including those that don't support SNI, set ``SSLSupportMethod`` to ``vip``. This is not recommended, and results in additional monthly charges from CloudFront. (In CloudFormation, the field name is ``SslSupportMethod``. Note the different capitalization.)\n  \n  +  The minimum SSL/TLS protocol version that the distribution can use to communicate with viewers. To specify a minimum version, choose a value for ``MinimumProtocolVersion``. For more information, see [Security Policy](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-web-values-specify.html#DownloadDistValues-security-policy) in the *Amazon CloudFront Developer Guide*.\n  +  The location of the SSL/TLS certificate, [(ACM)](https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html) (recommended) or [(IAM)](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_server-certs.html). You specify the location by setting a value in one of the following fields (not both):\n  +  ``ACMCertificateArn`` (In CloudFormation, this field name is ``AcmCertificateArn``. Note the different capitalization.)\n  +  ``IAMCertificateId`` (In CloudFormation, this field name is ``IamCertificateId``. Note the different capitalization.)\n  \n  \n All distributions support HTTPS connections from viewers. To require viewers to use HTTPS only, or to redirect them from HTTP to HTTPS, use ``ViewerProtocolPolicy`` in the ``CacheBehavior`` or ``DefaultCacheBehavior``. To specify how CloudFront should use SSL/TLS to communicate with your custom origin, use ``CustomOriginConfig``.\n For more information, see [Using HTTPS with CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/using-https.html) and [Using Alternate Domain Names and HTTPS](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/using-https-alternate-domain-names.html) in the *Amazon CloudFront Developer Guide*.",
   identifier: "ViewerCertificate",
 });
-interface DistributionConfig {
-  readonly Aliases?: ResourceInputItems;
-  readonly AnycastIpListId?: string;
-  readonly CNAMEs?: ResourceInputItems_1;
-  readonly CacheBehaviors?: globalThis.ReadonlyArray<CacheBehavior>;
-  readonly Comment?: string;
-  readonly ConnectionMode?: ConnectionMode;
-  readonly ConnectionFunctionAssociation?: ConnectionFunctionAssociation;
-  readonly ContinuousDeploymentPolicyId?: string;
-  readonly CustomErrorResponses?: ResourceInputItems_5;
-  readonly CustomOrigin?: LegacyCustomOrigin;
-  readonly DefaultCacheBehavior: DefaultCacheBehavior;
-  readonly DefaultRootObject?: string;
-  readonly Enabled: boolean;
-  readonly HttpVersion?: string;
-  readonly IPV6Enabled?: boolean;
-  readonly Logging?: Logging;
-  readonly OriginGroups?: OriginGroups;
-  readonly Origins?: globalThis.ReadonlyArray<Origin>;
-  readonly PriceClass?: string;
-  readonly Restrictions?: Restrictions;
-  readonly S3Origin?: LegacyS3Origin;
-  readonly Staging?: boolean;
-  readonly TenantConfig?: ResourceInputProperties;
-  readonly CacheTagConfig?: CacheTagConfig;
-  readonly ViewerMtlsConfig?: ViewerMtlsConfig;
-  readonly ViewerCertificate?: ViewerCertificate;
-  readonly WebACLId?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "wafv2";
-        readonly resource: "webacl";
-      }>
-    | string;
-}
+
 const DistributionConfig = Schema.Struct({
   Aliases: Schema.optionalKey(ResourceInputItems),
   AnycastIpListId: Schema.optionalKey(
@@ -1691,10 +1371,7 @@ const DistributionConfig = Schema.Struct({
   description: "A distribution configuration.",
   identifier: "DistributionConfig",
 });
-interface Tag {
-  readonly Key: string;
-  readonly Value: string;
-}
+
 const Tag = Schema.Struct({
   Key: Schema.String.annotate({
     description:
@@ -1708,14 +1385,11 @@ const Tag = Schema.Struct({
   description: "A complex type that contains ``Tag`` key and ``Tag`` value.",
   identifier: "Tag",
 });
-type ResourceInputItems_10 = globalThis.ReadonlyArray<Tag>;
+
 const ResourceInputItems_10 = Schema.Array(Tag).annotate({
   description: "A complex type that contains zero or more ``Tag`` elements.",
 });
-interface FunctionAssociation_2 {
-  readonly EventType?: string;
-  readonly FunctionARN?: string;
-}
+
 const FunctionAssociation_2 = Schema.Struct({
   EventType: Schema.optionalKey(
     Schema.String.annotate({
@@ -1733,11 +1407,7 @@ const FunctionAssociation_2 = Schema.Struct({
     "A CloudFront function that is associated with a cache behavior in a CloudFront distribution.",
   identifier: "FunctionAssociation_2",
 });
-interface LambdaFunctionAssociation_2 {
-  readonly EventType?: string;
-  readonly IncludeBody?: boolean;
-  readonly LambdaFunctionARN?: string;
-}
+
 const LambdaFunctionAssociation_2 = Schema.Struct({
   EventType: Schema.optionalKey(
     Schema.String.annotate({
@@ -1762,29 +1432,7 @@ const LambdaFunctionAssociation_2 = Schema.Struct({
     "A complex type that contains a Lambda@Edge function association.",
   identifier: "LambdaFunctionAssociation_2",
 });
-interface CacheBehavior_1 {
-  readonly AllowedMethods?: ResourceInputItems_2;
-  readonly CachePolicyId?: string;
-  readonly CachedMethods?: ResourceInputItems_3;
-  readonly Compress?: boolean;
-  readonly DefaultTTL?: number;
-  readonly FieldLevelEncryptionId?: string;
-  readonly ForwardedValues?: ForwardedValues;
-  readonly FunctionAssociations?: globalThis.ReadonlyArray<FunctionAssociation_2>;
-  readonly GrpcConfig?: GrpcConfig;
-  readonly LambdaFunctionAssociations?: globalThis.ReadonlyArray<LambdaFunctionAssociation_2>;
-  readonly MaxTTL?: number;
-  readonly MinTTL?: number;
-  readonly OriginRequestPolicyId?: string;
-  readonly PathPattern: string;
-  readonly RealtimeLogConfigArn?: string;
-  readonly ResponseHeadersPolicyId?: string;
-  readonly SmoothStreaming?: boolean;
-  readonly TargetOriginId: string;
-  readonly TrustedKeyGroups?: globalThis.ReadonlyArray<string>;
-  readonly TrustedSigners?: ResourceInputItems_4;
-  readonly ViewerProtocolPolicy: string;
-}
+
 const CacheBehavior_1 = Schema.Struct({
   AllowedMethods: Schema.optionalKey(ResourceInputItems_2),
   CachePolicyId: Schema.optionalKey(
@@ -1804,7 +1452,7 @@ const CacheBehavior_1 = Schema.Struct({
     Schema.Number.annotate({
       description:
         "This field only supports standard distributions. You can't specify this field for multi-tenant distributions. For more information, see [Unsupported features for SaaS Manager for Amazon CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas) in the *Amazon CloudFront Developer Guide*.\n  This field is deprecated. We recommend that you use the ``DefaultTTL`` field in a cache policy instead of this field. For more information, see [Creating cache policies](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/controlling-the-cache-key.html#cache-key-create-cache-policy) or [Using the managed cache policies](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/using-managed-cache-policies.html) in the *Amazon CloudFront Developer Guide*.\n The default amount of time that you want objects to stay in CloudFront caches before CloudFront forwards another request to your origin to determine whether the object has been updated. The value that you specify applies only when your origin does not add HTTP headers such as ``Cache-Control max-age``, ``Cache-Control s-maxage``, and ``Expires`` to objects. For more information, see [Managing How Long Content Stays in an Edge Cache (Expiration)](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Expiration.html) in the *Amazon CloudFront Developer Guide*.",
-    }).check(Schema.isFinite().annotate({ expected: "a finite number" })),
+    }).check(Schema.isFinite()),
   ),
   FieldLevelEncryptionId: Schema.optionalKey(
     Schema.String.annotate({
@@ -1830,13 +1478,13 @@ const CacheBehavior_1 = Schema.Struct({
     Schema.Number.annotate({
       description:
         "This field only supports standard distributions. You can't specify this field for multi-tenant distributions. For more information, see [Unsupported features for SaaS Manager for Amazon CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas) in the *Amazon CloudFront Developer Guide*.\n  This field is deprecated. We recommend that you use the ``MaxTTL`` field in a cache policy instead of this field. For more information, see [Creating cache policies](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/controlling-the-cache-key.html#cache-key-create-cache-policy) or [Using the managed cache policies](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/using-managed-cache-policies.html) in the *Amazon CloudFront Developer Guide*.\n The maximum amount of time that you want objects to stay in CloudFront caches before CloudFront forwards another request to your origin to determine whether the object has been updated. The value that you specify applies only when your origin adds HTTP headers such as ``Cache-Control max-age``, ``Cache-Control s-maxage``, and ``Expires`` to objects. For more information, see [Managing How Long Content Stays in an Edge Cache (Expiration)](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Expiration.html) in the *Amazon CloudFront Developer Guide*.",
-    }).check(Schema.isFinite().annotate({ expected: "a finite number" })),
+    }).check(Schema.isFinite()),
   ),
   MinTTL: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "This field only supports standard distributions. You can't specify this field for multi-tenant distributions. For more information, see [Unsupported features for SaaS Manager for Amazon CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas) in the *Amazon CloudFront Developer Guide*.\n  This field is deprecated. We recommend that you use the ``MinTTL`` field in a cache policy instead of this field. For more information, see [Creating cache policies](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/controlling-the-cache-key.html#cache-key-create-cache-policy) or [Using the managed cache policies](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/using-managed-cache-policies.html) in the *Amazon CloudFront Developer Guide*.\n The minimum amount of time that you want objects to stay in CloudFront caches before CloudFront forwards another request to your origin to determine whether the object has been updated. For more information, see [Managing How Long Content Stays in an Edge Cache (Expiration)](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Expiration.html) in the *Amazon CloudFront Developer Guide*.\n You must specify ``0`` for ``MinTTL`` if you configure CloudFront to forward all headers to your origin (under ``Headers``, if you specify ``1`` for ``Quantity`` and ``*`` for ``Name``).",
-    }).check(Schema.isFinite().annotate({ expected: "a finite number" })),
+    }).check(Schema.isFinite()),
   ),
   OriginRequestPolicyId: Schema.optionalKey(
     Schema.String.annotate({
@@ -1885,28 +1533,7 @@ const CacheBehavior_1 = Schema.Struct({
     "A complex type that describes how CloudFront processes requests.\n You must create at least as many cache behaviors (including the default cache behavior) as you have origins if you want CloudFront to serve objects from all of the origins. Each cache behavior specifies the one origin from which you want CloudFront to get objects. If you have two origins and only the default cache behavior, the default cache behavior will cause CloudFront to get objects from one of the origins, but the other origin is never used.\n For the current quota (formerly known as limit) on the number of cache behaviors that you can add to a distribution, see [Quotas](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cloudfront-limits.html) in the *Amazon CloudFront Developer Guide*.\n If you don't want to specify any cache behaviors, include only an empty ``CacheBehaviors`` element. Don't specify an empty individual ``CacheBehavior`` element, because this is invalid. For more information, see [CacheBehaviors](https://docs.aws.amazon.com/cloudfront/latest/APIReference/API_CacheBehaviors.html). \n To delete all cache behaviors in an existing distribution, update the distribution configuration and include only an empty ``CacheBehaviors`` element.\n To add, change, or remove one or more cache behaviors, update the distribution configuration and specify all of the cache behaviors that you want to include in the updated distribution.\n  If your minimum TTL is greater than 0, CloudFront will cache content for at least the duration specified in the cache policy's minimum TTL, even if the ``Cache-Control: no-cache``, ``no-store``, or ``private`` directives are present in the origin headers.\n  For more information about cache behaviors, see [Cache Behavior Settings](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-web-values-specify.html#DownloadDistValuesCacheBehavior) in the *Amazon CloudFront Developer Guide*.",
   identifier: "CacheBehavior_1",
 });
-interface DefaultCacheBehavior_1 {
-  readonly AllowedMethods?: ResourceInputItems_6;
-  readonly CachePolicyId?: string;
-  readonly CachedMethods?: ResourceInputItems_7;
-  readonly Compress?: boolean;
-  readonly DefaultTTL?: number;
-  readonly FieldLevelEncryptionId?: string;
-  readonly ForwardedValues?: ForwardedValues;
-  readonly FunctionAssociations?: globalThis.ReadonlyArray<FunctionAssociation_2>;
-  readonly GrpcConfig?: GrpcConfig;
-  readonly LambdaFunctionAssociations?: globalThis.ReadonlyArray<LambdaFunctionAssociation_2>;
-  readonly MaxTTL?: number;
-  readonly MinTTL?: number;
-  readonly OriginRequestPolicyId?: string;
-  readonly RealtimeLogConfigArn?: string;
-  readonly ResponseHeadersPolicyId?: string;
-  readonly SmoothStreaming?: boolean;
-  readonly TargetOriginId: string;
-  readonly TrustedKeyGroups?: globalThis.ReadonlyArray<string>;
-  readonly TrustedSigners?: ResourceInputItems_8;
-  readonly ViewerProtocolPolicy: string;
-}
+
 const DefaultCacheBehavior_1 = Schema.Struct({
   AllowedMethods: Schema.optionalKey(ResourceInputItems_6),
   CachePolicyId: Schema.optionalKey(
@@ -1926,7 +1553,7 @@ const DefaultCacheBehavior_1 = Schema.Struct({
     Schema.Number.annotate({
       description:
         "This field only supports standard distributions. You can't specify this field for multi-tenant distributions. For more information, see [Unsupported features for SaaS Manager for Amazon CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas) in the *Amazon CloudFront Developer Guide*.\n  This field is deprecated. We recommend that you use the ``DefaultTTL`` field in a cache policy instead of this field. For more information, see [Creating cache policies](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/controlling-the-cache-key.html#cache-key-create-cache-policy) or [Using the managed cache policies](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/using-managed-cache-policies.html) in the *Amazon CloudFront Developer Guide*.\n The default amount of time that you want objects to stay in CloudFront caches before CloudFront forwards another request to your origin to determine whether the object has been updated. The value that you specify applies only when your origin does not add HTTP headers such as ``Cache-Control max-age``, ``Cache-Control s-maxage``, and ``Expires`` to objects. For more information, see [Managing How Long Content Stays in an Edge Cache (Expiration)](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Expiration.html) in the *Amazon CloudFront Developer Guide*.",
-    }).check(Schema.isFinite().annotate({ expected: "a finite number" })),
+    }).check(Schema.isFinite()),
   ),
   FieldLevelEncryptionId: Schema.optionalKey(
     Schema.String.annotate({
@@ -1952,13 +1579,13 @@ const DefaultCacheBehavior_1 = Schema.Struct({
     Schema.Number.annotate({
       description:
         "This field only supports standard distributions. You can't specify this field for multi-tenant distributions. For more information, see [Unsupported features for SaaS Manager for Amazon CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas) in the *Amazon CloudFront Developer Guide*.\n  This field is deprecated. We recommend that you use the ``MaxTTL`` field in a cache policy instead of this field. For more information, see [Creating cache policies](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/controlling-the-cache-key.html#cache-key-create-cache-policy) or [Using the managed cache policies](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/using-managed-cache-policies.html) in the *Amazon CloudFront Developer Guide*.\n The maximum amount of time that you want objects to stay in CloudFront caches before CloudFront forwards another request to your origin to determine whether the object has been updated. The value that you specify applies only when your origin adds HTTP headers such as ``Cache-Control max-age``, ``Cache-Control s-maxage``, and ``Expires`` to objects. For more information, see [Managing How Long Content Stays in an Edge Cache (Expiration)](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Expiration.html) in the *Amazon CloudFront Developer Guide*.",
-    }).check(Schema.isFinite().annotate({ expected: "a finite number" })),
+    }).check(Schema.isFinite()),
   ),
   MinTTL: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "This field only supports standard distributions. You can't specify this field for multi-tenant distributions. For more information, see [Unsupported features for SaaS Manager for Amazon CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas) in the *Amazon CloudFront Developer Guide*.\n  This field is deprecated. We recommend that you use the ``MinTTL`` field in a cache policy instead of this field. For more information, see [Creating cache policies](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/controlling-the-cache-key.html#cache-key-create-cache-policy) or [Using the managed cache policies](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/using-managed-cache-policies.html) in the *Amazon CloudFront Developer Guide*.\n The minimum amount of time that you want objects to stay in CloudFront caches before CloudFront forwards another request to your origin to determine whether the object has been updated. For more information, see [Managing How Long Content Stays in an Edge Cache (Expiration)](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Expiration.html) in the *Amazon CloudFront Developer Guide*.\n You must specify ``0`` for ``MinTTL`` if you configure CloudFront to forward all headers to your origin (under ``Headers``, if you specify ``1`` for ``Quantity`` and ``*`` for ``Name``).",
-    }).check(Schema.isFinite().annotate({ expected: "a finite number" })),
+    }).check(Schema.isFinite()),
   ),
   OriginRequestPolicyId: Schema.optionalKey(
     Schema.String.annotate({
@@ -2003,38 +1630,25 @@ const DefaultCacheBehavior_1 = Schema.Struct({
     "A complex type that describes the default cache behavior if you don't specify a ``CacheBehavior`` element or if request URLs don't match any of the values of ``PathPattern`` in ``CacheBehavior`` elements. You must create exactly one default cache behavior.\n  If your minimum TTL is greater than 0, CloudFront will cache content for at least the duration specified in the cache policy's minimum TTL, even if the ``Cache-Control: no-cache``, ``no-store``, or ``private`` directives are present in the origin headers.",
   identifier: "DefaultCacheBehavior_1",
 });
-interface Origin_1 {
-  readonly ConnectionAttempts?: number;
-  readonly ConnectionTimeout?: number;
-  readonly ResponseCompletionTimeout?: number;
-  readonly CustomOriginConfig?: CustomOriginConfig;
-  readonly DomainName: string;
-  readonly Id: string;
-  readonly OriginAccessControlId?: string;
-  readonly OriginCustomHeaders?: ResourceInputItems_9;
-  readonly OriginPath?: string;
-  readonly OriginShield?: OriginShield;
-  readonly S3OriginConfig?: S3OriginConfig;
-  readonly VpcOriginConfig?: VpcOriginConfig;
-}
+
 const Origin_1 = Schema.Struct({
   ConnectionAttempts: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "The number of times that CloudFront attempts to connect to the origin. The minimum number is 1, the maximum is 3, and the default (if you don't specify otherwise) is 3.\n For a custom origin (including an Amazon S3 bucket that's configured with static website hosting), this value also specifies the number of times that CloudFront attempts to get a response from the origin, in the case of an [Origin Response Timeout](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-web-values-specify.html#DownloadDistValuesOriginResponseTimeout).\n For more information, see [Origin Connection Attempts](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-web-values-specify.html#origin-connection-attempts) in the *Amazon CloudFront Developer Guide*.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   ConnectionTimeout: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "The number of seconds that CloudFront waits when trying to establish a connection to the origin. The minimum timeout is 1 second, the maximum is 10 seconds, and the default (if you don't specify otherwise) is 10 seconds.\n For more information, see [Origin Connection Timeout](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-web-values-specify.html#origin-connection-timeout) in the *Amazon CloudFront Developer Guide*.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   ResponseCompletionTimeout: Schema.optionalKey(
     Schema.Number.annotate({
       description:
         "The time (in seconds) that a request from CloudFront to the origin can stay open and wait for a response. If the complete response isn't received from the origin by this time, CloudFront ends the connection.\n The value for ``ResponseCompletionTimeout`` must be equal to or greater than the value for ``OriginReadTimeout``. If you don't set a value for ``ResponseCompletionTimeout``, CloudFront doesn't enforce a maximum value.\n For more information, see [Response completion timeout](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistValuesOrigin.html#response-completion-timeout) in the *Amazon CloudFront Developer Guide*.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(Schema.isInt()),
   ),
   CustomOriginConfig: Schema.optionalKey(CustomOriginConfig),
   DomainName: Schema.String.annotate({
@@ -2066,35 +1680,7 @@ const Origin_1 = Schema.Struct({
     "An origin.\n An origin is the location where content is stored, and from which CloudFront gets content to serve to viewers. To specify an origin:\n  +  Use ``S3OriginConfig`` to specify an Amazon S3 bucket that is not configured with static website hosting.\n  +  Use ``VpcOriginConfig`` to specify a VPC origin.\n  +  Use ``CustomOriginConfig`` to specify all other kinds of origins, including:\n  +  An Amazon S3 bucket that is configured with static website hosting\n  +  An Elastic Load Balancing load balancer\n  +  An EMPlong endpoint\n  +  An EMSlong container\n  +  Any other HTTP server, running on an Amazon EC2 instance or any other kind of host\n  \n  \n For the current maximum number of origins that you can specify per distribution, see [General Quotas on Web Distributions](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cloudfront-limits.html#limits-web-distributions) in the *Amazon CloudFront Developer Guide* (quotas were formerly referred to as limits).",
   identifier: "Origin_1",
 });
-interface DistributionConfig_1 {
-  readonly Aliases?: ResourceInputItems;
-  readonly AnycastIpListId?: string;
-  readonly CNAMEs?: ResourceInputItems_1;
-  readonly CacheBehaviors?: globalThis.ReadonlyArray<CacheBehavior_1>;
-  readonly Comment?: string;
-  readonly ConnectionMode?: ConnectionMode;
-  readonly ConnectionFunctionAssociation?: ConnectionFunctionAssociation;
-  readonly ContinuousDeploymentPolicyId?: string;
-  readonly CustomErrorResponses?: ResourceInputItems_5;
-  readonly CustomOrigin?: LegacyCustomOrigin;
-  readonly DefaultCacheBehavior: DefaultCacheBehavior_1;
-  readonly DefaultRootObject?: string;
-  readonly Enabled: boolean;
-  readonly HttpVersion?: string;
-  readonly IPV6Enabled?: boolean;
-  readonly Logging?: Logging;
-  readonly OriginGroups?: OriginGroups;
-  readonly Origins?: globalThis.ReadonlyArray<Origin_1>;
-  readonly PriceClass?: string;
-  readonly Restrictions?: Restrictions;
-  readonly S3Origin?: LegacyS3Origin;
-  readonly Staging?: boolean;
-  readonly TenantConfig?: ResourceInputProperties;
-  readonly CacheTagConfig?: CacheTagConfig;
-  readonly ViewerMtlsConfig?: ViewerMtlsConfig;
-  readonly ViewerCertificate?: ViewerCertificate;
-  readonly WebACLId?: string;
-}
+
 const DistributionConfig_1 = Schema.Struct({
   Aliases: Schema.optionalKey(ResourceInputItems),
   AnycastIpListId: Schema.optionalKey(
@@ -2187,10 +1773,9 @@ const DistributionConfig_1 = Schema.Struct({
   description: "A distribution configuration.",
   identifier: "DistributionConfig_1",
 });
-export interface AWSDistributionProps {
-  readonly DistributionConfig: DistributionConfig;
-  readonly Tags?: ResourceInputItems_10;
-}
+
+export type AWSDistributionProps = typeof AWSDistributionPropsSchema.Type;
+
 export const AWSDistributionResourceSchema =
   ResourceSchemaAnnotationSchema.make({
     provider: "aws",
@@ -2200,6 +1785,7 @@ export const AWSDistributionResourceSchema =
     stateSecretOutputKeys: [],
     primaryIdentifier: ["/properties/Id"],
   });
+
 export const AWSDistributionPropsSchema = annotateResourceSchema(
   Schema.Struct({
     DistributionConfig: DistributionConfig,
@@ -2207,26 +1793,25 @@ export const AWSDistributionPropsSchema = annotateResourceSchema(
   }),
   AWSDistributionResourceSchema,
 );
-export interface AWSDistributionOutputs {
-  readonly Id?: string;
-  readonly DomainName?: string;
-}
+
+export type AWSDistributionOutputs = typeof AWSDistributionOutputsSchema.Type;
+
 export const AWSDistributionOutputsSchema = Schema.Struct({
   Id: Schema.optionalKey(Schema.String.annotate({ description: "" })),
   DomainName: Schema.optionalKey(Schema.String.annotate({ description: "" })),
 });
-export interface AWSDistributionRequest {
-  readonly DistributionConfig: DistributionConfig_1;
-  readonly Tags?: ResourceInputItems_10;
-}
+
+export type AWSDistributionRequest = typeof AWSDistributionRequestSchema.Type;
+
 export const AWSDistributionRequestSchema = Schema.Struct({
   DistributionConfig: DistributionConfig_1,
   Tags: Schema.optionalKey(ResourceInputItems_10),
 });
+
 /**
- * The AWSDistributionRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
+ * The AWSDistributionRelationshipIssues constant lists ambiguous output choices.
+ * Pass the raw AWS value for each listed field, or select a source
+ * output in relationshipOverrides to enable resource references.
  */
 export const AWSDistributionRelationshipIssues = [
   {
@@ -2244,14 +1829,16 @@ export const AWSDistributionRelationshipIssues = [
       "Choose one of the permitted source properties before using a resource reference",
   },
 ];
+
 export const AWSDistributionResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("cloudfront"),
   resource: Schema.Literal("distribution"),
 });
+
 /**
- * The AWSDistributionResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSDistributionResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSDistributionResource<
   Props = AWSDistributionProps,
@@ -2275,8 +1862,8 @@ export class AWSDistributionResource<
     });
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The Id getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get Id(): Required<AWSDistributionOutputs>["Id"] {
     const value: Required<AWSDistributionOutputs>["Id"] =
@@ -2289,8 +1876,8 @@ export class AWSDistributionResource<
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The DomainName getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get DomainName(): Required<AWSDistributionOutputs>["DomainName"] {
     const value: Required<AWSDistributionOutputs>["DomainName"] =
@@ -2303,8 +1890,11 @@ export class AWSDistributionResource<
     return value;
   }
   /**
-   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
-   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
    */
   output<Name extends keyof typeof AWSDistributionOutputsSchema.fields>(
     name: Name,
@@ -2316,10 +1906,10 @@ export class AWSDistributionResource<
     );
   }
 }
+
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSDistributionDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSDistributionDeclaration<Props>(
   key: ResourceKey,
@@ -2330,10 +1920,7 @@ export function createAWSDistributionDeclaration<Props>(
     new AWSDistributionResource<Props>(key, props, binding);
   return resource;
 }
-/**
- * The AWSDistribution resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
+
 export const AWSDistribution = Effect.fn("AWSDistribution")(function* (input: {
   logicalId: string;
   props: AWSDistributionProps;

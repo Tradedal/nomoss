@@ -1,7 +1,6 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
-// Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// biome-ignore-all lint/complexity/useRegexLiterals: Registry patterns can contain control characters that Biome rejects in regex literals.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
@@ -19,211 +18,113 @@ const resourcePattern_1 = Schema.isPattern(
     "u",
   ),
 );
+
 const resourcePattern_2 = Schema.isPattern(
   new globalThis.RegExp(
     "^((%[0-9A-Fa-f]{2}|[-()_.!~*';/?:@\\x26=+$,A-Za-z0-9])+)([).!';/?:,])?$",
     "u",
   ),
 );
+
 const resourcePattern_3 = Schema.isPattern(
   new globalThis.RegExp(
     "^arn:[a-z0-9f\\-]+:vpc-lattice:[a-zA-Z0-9\\-]+:\\d{12}:resourceconfiguration\\/rcfg-[0-9a-z]{17}$",
     "u",
   ),
 );
+
 const resourcePattern_4 = Schema.isPattern(
   new globalThis.RegExp(
     "^arn:[a-z0-9\\-]+:vpc-lattice:[a-zA-Z0-9\\-]+:\\d{12}:servicenetworkresourceassociation\\/snra-[0-9a-z]{17}$",
     "u",
   ),
 );
+
 const resourcePattern_5 = Schema.isPattern(
   new globalThis.RegExp("[\\.\\-_A-Za-z0-9]+", "u"),
 );
+
 const resourcePattern_6 = Schema.isPattern(
   new globalThis.RegExp("^[a-zA-Z0-9_\\-/:]*$", "u"),
 );
+
 const resourcePattern_7 = Schema.isPattern(
   new globalThis.RegExp(
     "^arn:aws([a-z]|-)*:events:([a-z]|\\d|-)*:([0-9]{12})?:connection\\/[\\.\\-_A-Za-z0-9]+\\/[\\-A-Za-z0-9]+$",
     "u",
   ),
 );
+
 const resourcePattern_8 = Schema.isPattern(
   new globalThis.RegExp(
     "^arn:aws([a-z]|-)*:events:([a-z]|\\d|-)*:([0-9]{12})?:connection\\/[\\.\\-_A-Za-z0-9]+$",
     "u",
   ),
 );
+
 const resourcePattern_9 = Schema.isPattern(
   new globalThis.RegExp(
     "^arn:aws([a-z]|-)*:secretsmanager:([a-z]|\\d|-)*:([0-9]{12})?:secret:([a-z]|\\d|-)*(!)*[\\/_+=\\.@\\-A-Za-z0-9]+$",
     "u",
   ),
 );
-interface BasicAuthParameters {
-  readonly Username: string;
-  readonly Password: string;
-}
+
 const BasicAuthParameters = Schema.Struct({
-  Username: Schema.String.check(
-    resourcePattern_1.annotate({
-      expected:
-        "a string matching the RegExp ^[ \\t]*[^\\x00-\\x1F\\x7F]+([ \\t]+[^\\x00-\\x1F\\x7F]+)*[ \\t]*$",
-    }),
-  ),
-  Password: Schema.String.check(
-    resourcePattern_1.annotate({
-      expected:
-        "a string matching the RegExp ^[ \\t]*[^\\x00-\\x1F\\x7F]+([ \\t]+[^\\x00-\\x1F\\x7F]+)*[ \\t]*$",
-    }),
-  ),
+  Username: Schema.String.check(resourcePattern_1),
+  Password: Schema.String.check(resourcePattern_1),
 }).annotate({ identifier: "BasicAuthParameters" });
-interface ApiKeyAuthParameters {
-  readonly ApiKeyName: string;
-  readonly ApiKeyValue: string;
-}
+
 const ApiKeyAuthParameters = Schema.Struct({
-  ApiKeyName: Schema.String.check(
-    resourcePattern_1.annotate({
-      expected:
-        "a string matching the RegExp ^[ \\t]*[^\\x00-\\x1F\\x7F]+([ \\t]+[^\\x00-\\x1F\\x7F]+)*[ \\t]*$",
-    }),
-  ),
-  ApiKeyValue: Schema.String.check(
-    resourcePattern_1.annotate({
-      expected:
-        "a string matching the RegExp ^[ \\t]*[^\\x00-\\x1F\\x7F]+([ \\t]+[^\\x00-\\x1F\\x7F]+)*[ \\t]*$",
-    }),
-  ),
+  ApiKeyName: Schema.String.check(resourcePattern_1),
+  ApiKeyValue: Schema.String.check(resourcePattern_1),
 }).annotate({ identifier: "ApiKeyAuthParameters" });
-interface ClientParameters {
-  readonly ClientID: string;
-  readonly ClientSecret: string;
-}
+
 const ClientParameters = Schema.Struct({
-  ClientID: Schema.String.check(
-    resourcePattern_1.annotate({
-      expected:
-        "a string matching the RegExp ^[ \\t]*[^\\x00-\\x1F\\x7F]+([ \\t]+[^\\x00-\\x1F\\x7F]+)*[ \\t]*$",
-    }),
-  ),
-  ClientSecret: Schema.String.check(
-    resourcePattern_1.annotate({
-      expected:
-        "a string matching the RegExp ^[ \\t]*[^\\x00-\\x1F\\x7F]+([ \\t]+[^\\x00-\\x1F\\x7F]+)*[ \\t]*$",
-    }),
-  ),
+  ClientID: Schema.String.check(resourcePattern_1),
+  ClientSecret: Schema.String.check(resourcePattern_1),
 }).annotate({ identifier: "ClientParameters" });
-interface Parameter {
-  readonly Key: string;
-  readonly Value: string;
-  readonly IsValueSecret?: boolean;
-}
+
 const Parameter = Schema.Struct({
   Key: Schema.String,
   Value: Schema.String,
   IsValueSecret: Schema.optionalKey(Schema.Boolean),
 }).annotate({ identifier: "Parameter" });
-interface ConnectionHttpParameters {
-  readonly HeaderParameters?: globalThis.ReadonlyArray<Parameter>;
-  readonly QueryStringParameters?: globalThis.ReadonlyArray<Parameter>;
-  readonly BodyParameters?: globalThis.ReadonlyArray<Parameter>;
-}
+
 const ConnectionHttpParameters = Schema.Struct({
   HeaderParameters: Schema.optionalKey(Schema.Array(Parameter)),
   QueryStringParameters: Schema.optionalKey(Schema.Array(Parameter)),
   BodyParameters: Schema.optionalKey(Schema.Array(Parameter)),
 }).annotate({ identifier: "ConnectionHttpParameters" });
-interface OAuthParameters {
-  readonly ClientParameters: ClientParameters;
-  readonly AuthorizationEndpoint: string;
-  readonly HttpMethod: "GET" | "POST" | "PUT";
-  readonly OAuthHttpParameters?: ConnectionHttpParameters;
-}
+
 const OAuthParameters = Schema.Struct({
   ClientParameters: ClientParameters,
   AuthorizationEndpoint: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
-    )
-    .check(
-      resourcePattern_2.annotate({
-        expected:
-          "a string matching the RegExp ^((%[0-9A-Fa-f]{2}|[-()_.!~*';/?:@\\x26=+$,A-Za-z0-9])+)([).!';/?:,])?$",
-      }),
-    ),
+    Schema.isMinLength(1),
+    Schema.isMaxCodePoints(2048),
+    resourcePattern_2,
+  ),
   HttpMethod: Schema.Literals(["GET", "POST", "PUT"]),
   OAuthHttpParameters: Schema.optionalKey(ConnectionHttpParameters),
 }).annotate({ identifier: "OAuthParameters" });
-interface ResourceParameters {
-  readonly ResourceConfigurationArn: string;
-  readonly ResourceAssociationArn?: string;
-}
+
 const ResourceParameters = Schema.Struct({
   ResourceConfigurationArn: Schema.String.check(
-    Schema.isMaxCodePoints(2048).annotate({
-      expected: "a string with at most 2048 code points",
-    }),
-  ).check(
-    resourcePattern_3.annotate({
-      expected:
-        "a string matching the RegExp ^arn:[a-z0-9f\\-]+:vpc-lattice:[a-zA-Z0-9\\-]+:\\d{12}:resourceconfiguration\\/rcfg-[0-9a-z]{17}$",
-    }),
+    Schema.isMaxCodePoints(2048),
+    resourcePattern_3,
   ),
   ResourceAssociationArn: Schema.optionalKey(
     Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(2048).annotate({
-          expected: "a string with at most 2048 code points",
-        }),
-      )
-      .check(
-        resourcePattern_4.annotate({
-          expected:
-            "a string matching the RegExp ^arn:[a-z0-9\\-]+:vpc-lattice:[a-zA-Z0-9\\-]+:\\d{12}:servicenetworkresourceassociation\\/snra-[0-9a-z]{17}$",
-        }),
-      ),
+      Schema.isMinCodePoints(20),
+      Schema.isMaxCodePoints(2048),
+      resourcePattern_4,
+    ),
   ),
 }).annotate({ identifier: "ResourceParameters" });
-interface ConnectivityParameters {
-  readonly ResourceParameters: ResourceParameters;
-}
+
 const ConnectivityParameters = Schema.Struct({
   ResourceParameters: ResourceParameters,
 }).annotate({ identifier: "ConnectivityParameters" });
-type AuthParameters =
-  | {
-      readonly BasicAuthParameters: BasicAuthParameters;
-      readonly ApiKeyAuthParameters?: ApiKeyAuthParameters;
-      readonly OAuthParameters?: OAuthParameters;
-      readonly InvocationHttpParameters?: ConnectionHttpParameters;
-      readonly ConnectivityParameters?: ConnectivityParameters;
-    }
-  | {
-      readonly OAuthParameters: OAuthParameters;
-      readonly ApiKeyAuthParameters?: ApiKeyAuthParameters;
-      readonly BasicAuthParameters?: BasicAuthParameters;
-      readonly InvocationHttpParameters?: ConnectionHttpParameters;
-      readonly ConnectivityParameters?: ConnectivityParameters;
-    }
-  | {
-      readonly ApiKeyAuthParameters: ApiKeyAuthParameters;
-      readonly BasicAuthParameters?: BasicAuthParameters;
-      readonly OAuthParameters?: OAuthParameters;
-      readonly InvocationHttpParameters?: ConnectionHttpParameters;
-      readonly ConnectivityParameters?: ConnectivityParameters;
-    };
+
 const AuthParameters = Schema.Union(
   [
     Schema.Struct({
@@ -232,91 +133,37 @@ const AuthParameters = Schema.Union(
       OAuthParameters: Schema.optionalKey(OAuthParameters),
       InvocationHttpParameters: Schema.optionalKey(ConnectionHttpParameters),
       ConnectivityParameters: Schema.optionalKey(ConnectivityParameters),
-    })
-      .check(
-        Schema.isMinProperties(1).annotate({
-          expected: "a value with at least 1 entry",
-        }),
-      )
-      .check(
-        Schema.isMaxProperties(2).annotate({
-          expected: "a value with at most 2 entries",
-        }),
-      ),
+    }).check(Schema.isMinProperties(1), Schema.isMaxProperties(2)),
     Schema.Struct({
       OAuthParameters: OAuthParameters,
       ApiKeyAuthParameters: Schema.optionalKey(ApiKeyAuthParameters),
       BasicAuthParameters: Schema.optionalKey(BasicAuthParameters),
       InvocationHttpParameters: Schema.optionalKey(ConnectionHttpParameters),
       ConnectivityParameters: Schema.optionalKey(ConnectivityParameters),
-    })
-      .check(
-        Schema.isMinProperties(1).annotate({
-          expected: "a value with at least 1 entry",
-        }),
-      )
-      .check(
-        Schema.isMaxProperties(2).annotate({
-          expected: "a value with at most 2 entries",
-        }),
-      ),
+    }).check(Schema.isMinProperties(1), Schema.isMaxProperties(2)),
     Schema.Struct({
       ApiKeyAuthParameters: ApiKeyAuthParameters,
       BasicAuthParameters: Schema.optionalKey(BasicAuthParameters),
       OAuthParameters: Schema.optionalKey(OAuthParameters),
       InvocationHttpParameters: Schema.optionalKey(ConnectionHttpParameters),
       ConnectivityParameters: Schema.optionalKey(ConnectivityParameters),
-    })
-      .check(
-        Schema.isMinProperties(1).annotate({
-          expected: "a value with at least 1 entry",
-        }),
-      )
-      .check(
-        Schema.isMaxProperties(2).annotate({
-          expected: "a value with at most 2 entries",
-        }),
-      ),
+    }).check(Schema.isMinProperties(1), Schema.isMaxProperties(2)),
   ],
   { mode: "oneOf" },
 ).annotate({ identifier: "AuthParameters" });
-interface ResourceInputProperties {
-  readonly Name?: string;
-  readonly Description?: string;
-  readonly AuthorizationType?: "API_KEY" | "BASIC" | "OAUTH_CLIENT_CREDENTIALS";
-  readonly AuthParameters?: AuthParameters;
-  readonly InvocationConnectivityParameters?: {
-    readonly ResourceParameters: ResourceParameters;
-  };
-  readonly KmsKeyIdentifier?: string;
-}
+
 const ResourceInputProperties = Schema.Struct({
   Name: Schema.optionalKey(
-    Schema.String.annotate({ description: "Name of the connection." })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
-        }),
-      )
-      .check(
-        resourcePattern_5.annotate({
-          expected: "a string matching the RegExp [\\.\\-_A-Za-z0-9]+",
-        }),
-      ),
+    Schema.String.annotate({ description: "Name of the connection." }).check(
+      Schema.isMinLength(1),
+      Schema.isMaxCodePoints(64),
+      resourcePattern_5,
+    ),
   ),
   Description: Schema.optionalKey(
     Schema.String.annotate({
       description: "Description of the connection.",
-    }).check(
-      Schema.isMaxCodePoints(512).annotate({
-        expected: "a string with at most 512 code points",
-      }),
-    ),
+    }).check(Schema.isMaxCodePoints(512)),
   ),
   AuthorizationType: Schema.optionalKey(
     Schema.Literals(["API_KEY", "BASIC", "OAUTH_CLIENT_CREDENTIALS"]),
@@ -328,18 +175,12 @@ const ResourceInputProperties = Schema.Struct({
     }),
   ),
   KmsKeyIdentifier: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
-    ).check(
-      resourcePattern_6.annotate({
-        expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-/:]*$",
-      }),
-    ),
+    Schema.String.check(Schema.isMaxCodePoints(2048), resourcePattern_6),
   ),
 });
-export type AWSConnectionProps = ResourceInputProperties;
+
+export type AWSConnectionProps = typeof AWSConnectionPropsSchema.Type;
+
 export const AWSConnectionResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
   service: "events",
@@ -352,84 +193,54 @@ export const AWSConnectionResourceSchema = ResourceSchemaAnnotationSchema.make({
   },
   primaryIdentifier: ["/properties/Name"],
 });
+
 export const AWSConnectionPropsSchema = annotateResourceSchema(
   ResourceInputProperties,
   AWSConnectionResourceSchema,
 );
-export interface AWSConnectionOutputs {
-  readonly Arn?: string;
-  readonly ArnForPolicy?: string;
-  readonly SecretArn?: string;
-  readonly Name?: string;
-}
+
+export type AWSConnectionOutputs = typeof AWSConnectionOutputsSchema.Type;
+
 export const AWSConnectionOutputsSchema = Schema.Struct({
   Arn: Schema.optionalKey(
     Schema.String.annotate({
       description: "The arn of the connection resource.",
-    }).check(
-      resourcePattern_7.annotate({
-        expected:
-          "a string matching the RegExp ^arn:aws([a-z]|-)*:events:([a-z]|\\d|-)*:([0-9]{12})?:connection\\/[\\.\\-_A-Za-z0-9]+\\/[\\-A-Za-z0-9]+$",
-      }),
-    ),
+    }).check(resourcePattern_7),
   ),
   ArnForPolicy: Schema.optionalKey(
     Schema.String.annotate({
       description:
         "The arn of the connection resource to be used in IAM policies.",
-    }).check(
-      resourcePattern_8.annotate({
-        expected:
-          "a string matching the RegExp ^arn:aws([a-z]|-)*:events:([a-z]|\\d|-)*:([0-9]{12})?:connection\\/[\\.\\-_A-Za-z0-9]+$",
-      }),
-    ),
+    }).check(resourcePattern_8),
   ),
   SecretArn: Schema.optionalKey(
     Schema.String.annotate({
       description:
         "The arn of the secrets manager secret created in the customer account.",
-    }).check(
-      resourcePattern_9.annotate({
-        expected:
-          "a string matching the RegExp ^arn:aws([a-z]|-)*:secretsmanager:([a-z]|\\d|-)*:([0-9]{12})?:secret:([a-z]|\\d|-)*(!)*[\\/_+=\\.@\\-A-Za-z0-9]+$",
-      }),
-    ),
+    }).check(resourcePattern_9),
   ),
   Name: Schema.optionalKey(
-    Schema.String.annotate({ description: "Name of the connection." })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
-        }),
-      )
-      .check(
-        resourcePattern_5.annotate({
-          expected: "a string matching the RegExp [\\.\\-_A-Za-z0-9]+",
-        }),
-      ),
+    Schema.String.annotate({ description: "Name of the connection." }).check(
+      Schema.isMinLength(1),
+      Schema.isMaxCodePoints(64),
+      resourcePattern_5,
+    ),
   ),
 });
-export type AWSConnectionRequest = ResourceInputProperties;
+
+export type AWSConnectionRequest = typeof AWSConnectionRequestSchema.Type;
+
 export const AWSConnectionRequestSchema = ResourceInputProperties;
-/**
- * The AWSConnectionRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSConnectionRelationshipIssues = [];
+
 export const AWSConnectionResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("events"),
   resource: Schema.Literal("connection"),
 });
+
 /**
- * The AWSConnectionResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSConnectionResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSConnectionResource<
   Props = AWSConnectionProps,
@@ -453,8 +264,8 @@ export class AWSConnectionResource<
     });
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The Arn getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get Arn(): Required<AWSConnectionOutputs>["Arn"] {
     const value: Required<AWSConnectionOutputs>["Arn"] =
@@ -467,8 +278,8 @@ export class AWSConnectionResource<
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The ArnForPolicy getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get ArnForPolicy(): Required<AWSConnectionOutputs>["ArnForPolicy"] {
     const value: Required<AWSConnectionOutputs>["ArnForPolicy"] =
@@ -481,8 +292,8 @@ export class AWSConnectionResource<
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The SecretArn getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get SecretArn(): Required<AWSConnectionOutputs>["SecretArn"] {
     const value: Required<AWSConnectionOutputs>["SecretArn"] =
@@ -495,8 +306,8 @@ export class AWSConnectionResource<
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The Name getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get Name(): Required<AWSConnectionOutputs>["Name"] {
     const value: Required<AWSConnectionOutputs>["Name"] =
@@ -509,8 +320,11 @@ export class AWSConnectionResource<
     return value;
   }
   /**
-   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
-   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
    */
   output<Name extends keyof typeof AWSConnectionOutputsSchema.fields>(
     name: Name,
@@ -522,10 +336,10 @@ export class AWSConnectionResource<
     );
   }
 }
+
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSConnectionDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSConnectionDeclaration<Props>(
   key: ResourceKey,
@@ -536,10 +350,7 @@ export function createAWSConnectionDeclaration<Props>(
     new AWSConnectionResource<Props>(key, props, binding);
   return resource;
 }
-/**
- * The AWSConnection resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
+
 export const AWSConnection = Effect.fn("AWSConnection")(function* (input: {
   logicalId: string;
   props: AWSConnectionProps;

@@ -1,7 +1,6 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
-// Generated from the CloudFormation Registry resource schema. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// biome-ignore-all lint/complexity/useRegexLiterals: Registry patterns can contain control characters that Biome rejects in regex literals.
+
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
@@ -20,17 +19,18 @@ const resourcePattern_1 = Schema.isPattern(
     "u",
   ),
 );
+
 const resourcePattern_2 = Schema.isPattern(
   new globalThis.RegExp("((?!^[0-9]+$)([a-zA-Z0-9-_]+))", "u"),
 );
-type ResourceInputAlternatives = "AWS_IAM" | "NONE";
+
 const ResourceInputAlternatives = Schema.Literals(["AWS_IAM", "NONE"]).annotate(
   {
     description:
       "Can be either AWS_IAM if the requests are authorized via IAM, or NONE if no authorization is configured on the Function URL.",
   },
 );
-type ResourceInputAlternatives_1 = "BUFFERED" | "RESPONSE_STREAM";
+
 const ResourceInputAlternatives_1 = Schema.Literals([
   "BUFFERED",
   "RESPONSE_STREAM",
@@ -38,100 +38,47 @@ const ResourceInputAlternatives_1 = Schema.Literals([
   description:
     "The invocation mode for the function's URL. Set to BUFFERED if you want to buffer responses before returning them to the client. Set to RESPONSE_STREAM if you want to stream responses, allowing faster time to first byte and larger response payload sizes. If not set, defaults to BUFFERED.",
 });
-type AllowHeaders = globalThis.ReadonlyArray<string>;
+
 const AllowHeaders = Schema.Array(
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(1024).annotate({
-      expected: "a string with at most 1024 code points",
-    }),
-  ),
-)
-  .check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-  .check(
-    Schema.isMaxLength(100).annotate({
-      expected: "a value with a length of at most 100",
-      identifier: "AllowHeaders",
-    }),
-  );
-type AllowMethods = globalThis.ReadonlyArray<
-  "GET" | "PUT" | "HEAD" | "POST" | "PATCH" | "DELETE" | "*"
->;
+  Schema.String.check(Schema.isMinLength(1), Schema.isMaxCodePoints(1024)),
+).check(
+  Schema.isMinLength(1),
+  Schema.isMaxLength(100).annotate({
+    expected: "a value with a length of at most 100",
+    identifier: "AllowHeaders",
+  }),
+);
+
 const AllowMethods = Schema.Array(
   Schema.Literals(["GET", "PUT", "HEAD", "POST", "PATCH", "DELETE", "*"]),
-)
-  .check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-  .check(
-    Schema.isMaxLength(6).annotate({
-      expected: "a value with a length of at most 6",
-      identifier: "AllowMethods",
-    }),
-  );
-type AllowOrigins = globalThis.ReadonlyArray<string>;
+).check(
+  Schema.isMinLength(1),
+  Schema.isMaxLength(6).annotate({
+    expected: "a value with a length of at most 6",
+    identifier: "AllowMethods",
+  }),
+);
+
 const AllowOrigins = Schema.Array(
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(253).annotate({
-      expected: "a string with at most 253 code points",
-    }),
-  ),
-)
-  .check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-  .check(
-    Schema.isMaxLength(100).annotate({
-      expected: "a value with a length of at most 100",
-      identifier: "AllowOrigins",
-    }),
-  );
-type ExposeHeaders = globalThis.ReadonlyArray<string>;
+  Schema.String.check(Schema.isMinLength(1), Schema.isMaxCodePoints(253)),
+).check(
+  Schema.isMinLength(1),
+  Schema.isMaxLength(100).annotate({
+    expected: "a value with a length of at most 100",
+    identifier: "AllowOrigins",
+  }),
+);
+
 const ExposeHeaders = Schema.Array(
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(1024).annotate({
-      expected: "a string with at most 1024 code points",
-    }),
-  ),
-)
-  .check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-  .check(
-    Schema.isMaxLength(100).annotate({
-      expected: "a value with a length of at most 100",
-      identifier: "ExposeHeaders",
-    }),
-  );
-interface Cors {
-  readonly AllowCredentials?: boolean;
-  readonly AllowHeaders?: AllowHeaders;
-  readonly AllowMethods?: AllowMethods;
-  readonly AllowOrigins?: AllowOrigins;
-  readonly ExposeHeaders?: ExposeHeaders;
-  readonly MaxAge?: number;
-}
+  Schema.String.check(Schema.isMinLength(1), Schema.isMaxCodePoints(1024)),
+).check(
+  Schema.isMinLength(1),
+  Schema.isMaxLength(100).annotate({
+    expected: "a value with a length of at most 100",
+    identifier: "ExposeHeaders",
+  }),
+);
+
 const Cors = Schema.Struct({
   AllowCredentials: Schema.optionalKey(
     Schema.Boolean.annotate({
@@ -145,29 +92,14 @@ const Cors = Schema.Struct({
   ExposeHeaders: Schema.optionalKey(ExposeHeaders),
   MaxAge: Schema.optionalKey(
     Schema.Int.check(
-      Schema.isGreaterThanOrEqualTo(0).annotate({
-        expected: "a value greater than or equal to 0",
-      }),
-    ).check(
-      Schema.isLessThanOrEqualTo(86400).annotate({
-        expected: "a value less than or equal to 86400",
-      }),
+      Schema.isGreaterThanOrEqualTo(0),
+      Schema.isLessThanOrEqualTo(86400),
     ),
   ),
 }).annotate({ identifier: "Cors" });
-export interface AWSUrlProps {
-  readonly TargetFunctionArn:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "lambda";
-        readonly resource: "function";
-      }>
-    | string;
-  readonly Qualifier?: string;
-  readonly AuthType: ResourceInputAlternatives;
-  readonly InvokeMode?: ResourceInputAlternatives_1;
-  readonly Cors?: Cors;
-}
+
+export type AWSUrlProps = typeof AWSUrlPropsSchema.Type;
+
 export const AWSUrlResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
   service: "lambda",
@@ -180,6 +112,7 @@ export const AWSUrlResourceSchema = ResourceSchemaAnnotationSchema.make({
   },
   primaryIdentifier: ["/properties/FunctionArn"],
 });
+
 export const AWSUrlPropsSchema = annotateResourceSchema(
   Schema.Struct({
     TargetFunctionArn: Schema.Union([
@@ -204,34 +137,17 @@ export const AWSUrlPropsSchema = annotateResourceSchema(
       Schema.String.annotate({
         description:
           "The Amazon Resource Name (ARN) of the function associated with the Function URL.",
-      }).check(
-        resourcePattern_1.annotate({
-          expected:
-            "a string matching the RegExp ^(arn:(aws[a-zA-Z-]*)?:lambda:)?([a-z]{2}((-gov)|(-iso(b?)))?-[a-z]+-\\d{1}:)?(\\d{12}:)?(function:)?([a-zA-Z0-9-_]+)(:((?!\\d+)[0-9a-zA-Z-_]+))?$",
-        }),
-      ),
+      }).check(resourcePattern_1),
     ]),
     Qualifier: Schema.optionalKey(
       Schema.String.annotate({
         description:
           "The alias qualifier for the target function. If TargetFunctionArn is unqualified then Qualifier must be passed.",
-      })
-        .check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-        )
-        .check(
-          Schema.isMaxCodePoints(128).annotate({
-            expected: "a string with at most 128 code points",
-          }),
-        )
-        .check(
-          resourcePattern_2.annotate({
-            expected:
-              "a string matching the RegExp ((?!^[0-9]+$)([a-zA-Z0-9-_]+))",
-          }),
-        ),
+      }).check(
+        Schema.isMinLength(1),
+        Schema.isMaxCodePoints(128),
+        resourcePattern_2,
+      ),
     ),
     AuthType: ResourceInputAlternatives,
     InvokeMode: Schema.optionalKey(ResourceInputAlternatives_1),
@@ -239,10 +155,9 @@ export const AWSUrlPropsSchema = annotateResourceSchema(
   }),
   AWSUrlResourceSchema,
 );
-export interface AWSUrlOutputs {
-  readonly FunctionUrl?: string;
-  readonly FunctionArn?: string;
-}
+
+export type AWSUrlOutputs = typeof AWSUrlOutputsSchema.Type;
+
 export const AWSUrlOutputsSchema = Schema.Struct({
   FunctionUrl: Schema.optionalKey(
     Schema.String.annotate({
@@ -253,71 +168,41 @@ export const AWSUrlOutputsSchema = Schema.Struct({
     Schema.String.annotate({
       description:
         "The full Amazon Resource Name (ARN) of the function associated with the Function URL.",
-    }).check(
-      resourcePattern_1.annotate({
-        expected:
-          "a string matching the RegExp ^(arn:(aws[a-zA-Z-]*)?:lambda:)?([a-z]{2}((-gov)|(-iso(b?)))?-[a-z]+-\\d{1}:)?(\\d{12}:)?(function:)?([a-zA-Z0-9-_]+)(:((?!\\d+)[0-9a-zA-Z-_]+))?$",
-      }),
-    ),
+    }).check(resourcePattern_1),
   ),
 });
-export interface AWSUrlRequest {
-  readonly TargetFunctionArn: string;
-  readonly Qualifier?: string;
-  readonly AuthType: ResourceInputAlternatives;
-  readonly InvokeMode?: ResourceInputAlternatives_1;
-  readonly Cors?: Cors;
-}
+
+export type AWSUrlRequest = typeof AWSUrlRequestSchema.Type;
+
 export const AWSUrlRequestSchema = Schema.Struct({
   TargetFunctionArn: Schema.String.annotate({
     description:
       "The Amazon Resource Name (ARN) of the function associated with the Function URL.",
-  }).check(
-    resourcePattern_1.annotate({
-      expected:
-        "a string matching the RegExp ^(arn:(aws[a-zA-Z-]*)?:lambda:)?([a-z]{2}((-gov)|(-iso(b?)))?-[a-z]+-\\d{1}:)?(\\d{12}:)?(function:)?([a-zA-Z0-9-_]+)(:((?!\\d+)[0-9a-zA-Z-_]+))?$",
-    }),
-  ),
+  }).check(resourcePattern_1),
   Qualifier: Schema.optionalKey(
     Schema.String.annotate({
       description:
         "The alias qualifier for the target function. If TargetFunctionArn is unqualified then Qualifier must be passed.",
-    })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        resourcePattern_2.annotate({
-          expected:
-            "a string matching the RegExp ((?!^[0-9]+$)([a-zA-Z0-9-_]+))",
-        }),
-      ),
+    }).check(
+      Schema.isMinLength(1),
+      Schema.isMaxCodePoints(128),
+      resourcePattern_2,
+    ),
   ),
   AuthType: ResourceInputAlternatives,
   InvokeMode: Schema.optionalKey(ResourceInputAlternatives_1),
   Cors: Schema.optionalKey(Cors),
 });
-/**
- * The AWSUrlRelationshipIssues array lists inputs that can use several outputs
- * from one source type. Each input retains its provider value until a reviewed
- * mapping chooses an output.
- */
-export const AWSUrlRelationshipIssues = [];
+
 export const AWSUrlResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("lambda"),
   resource: Schema.Literal("url"),
 });
+
 /**
- * The AWSUrlResource class retains its owning stack across declarations.
- * Applied output properties are ordinary values maintained by the lifecycle.
+ * The AWSUrlResource class identifies a declaration by its stack key.
+ * Use the entity in fields that accept this resource type before it has a provider ID.
  */
 export class AWSUrlResource<Props = AWSUrlProps> extends ResourceEntity<{
   readonly provider: "aws";
@@ -339,8 +224,8 @@ export class AWSUrlResource<Props = AWSUrlProps> extends ResourceEntity<{
     });
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The FunctionUrl getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get FunctionUrl(): Required<AWSUrlOutputs>["FunctionUrl"] {
     const value: Required<AWSUrlOutputs>["FunctionUrl"] =
@@ -353,8 +238,8 @@ export class AWSUrlResource<Props = AWSUrlProps> extends ResourceEntity<{
     return value;
   }
   /**
-   * Successful lifecycle writes update this value for declarations owned by the stack.
-   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   * The FunctionArn getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
    */
   get FunctionArn(): Required<AWSUrlOutputs>["FunctionArn"] {
     const value: Required<AWSUrlOutputs>["FunctionArn"] =
@@ -367,8 +252,11 @@ export class AWSUrlResource<Props = AWSUrlProps> extends ResourceEntity<{
     return value;
   }
   /**
-   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
-   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   * The output method lets a dependent declaration select one field before
+   * its value exists. Apply reads that field from the current resource
+   * instance and validates it as a decoded value.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
    */
   output<Name extends keyof typeof AWSUrlOutputsSchema.fields>(name: Name) {
     return new ResourceOutput(
@@ -378,10 +266,10 @@ export class AWSUrlResource<Props = AWSUrlProps> extends ResourceEntity<{
     );
   }
 }
+
 /**
- * Callers must validate properties before constructing the declaration.
- * Compatible resources can depend on it before apply supplies provider values.
- * Reading applied outputs requires a binding to the owning stack.
+ * The createAWSUrlDeclaration function requires already validated properties.
+ * Supply the owning stack's binding if the entity needs to read saved outputs.
  */
 export function createAWSUrlDeclaration<Props>(
   key: ResourceKey,
@@ -395,10 +283,7 @@ export function createAWSUrlDeclaration<Props>(
   );
   return resource;
 }
-/**
- * The AWSUrl resource factory registers a validated declaration in the
- * stack graph. Its outputs become available after apply saves the resource.
- */
+
 export const AWSUrl = Effect.fn("AWSUrl")(function* (input: {
   logicalId: string;
   props: AWSUrlProps;

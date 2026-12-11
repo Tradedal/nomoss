@@ -1,53 +1,28 @@
 import * as SecureRandom from "effect/crypto/SecureRandom";
-import * as Context from "effect/Context";
-import * as Digest from "effect/crypto/Digest";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Record from "effect/Record";
 import * as Schema from "effect/Schema";
 import type { AwsOperation } from "./awsClientModel.js";
 import { AwsClient, AwsRequestInput } from "./awsClientService.js";
-import { makeAwsHttpTransport } from "./awsHttpTransport.js";
-import { awsRequestSignerLayer } from "./awsRequestSigner.js";
-import { awsResponseDecoderLayer } from "./awsResponseDecoder.js";
-import { AwsRetryPolicy } from "./awsRetryPolicy.js";
-
-export {
-  AwsClientConfig,
-  AwsClientConfiguration,
-  AwsCredentials,
-} from "./awsClientConfig.js";
+import { AwsHttpTransport } from "./awsHttpTransport.js";
 
 /**
- * Each instance captures its client's HTTP and AWS settings. Clients built in
- * the same Effect scope share the signer, rejection decoder, and retry policy.
+ * The makeAwsClient effect supplies tokens for generated operations that allow
+ * AWS to deduplicate a request. A test or platform can supply its own secure
+ * random service and HTTP transport through the caller's Layer.
  *
- * @see ../../../../refs/effect/packages/effect/src/Layer.ts (provide and MemoMap)
+ * @see ../../../../refs/smithy/docs/source-2.0/spec/behavior-traits.rst (idempotencyToken)
+ * @see ../../../../refs/effect/packages/effect/src/crypto/SecureRandom.ts (uuidV4)
  */
-export class AwsHttpTransport extends Context.Service<AwsHttpTransport>()(
-  "@nomoss/aws/sdk/client-core/awsClientLayer/AwsHttpTransport",
-  { make: makeAwsHttpTransport },
-) {
-  static readonly makeLayer = () =>
-    Layer.effect(AwsHttpTransport, AwsHttpTransport.make).pipe(
-      Layer.provide([
-        awsResponseDecoderLayer,
-        awsRequestSignerLayer,
-        Digest.layerWebCrypto,
-        AwsRetryPolicy.layer,
-      ]),
-    );
-
-  static readonly layer = /* @__PURE__ */ AwsHttpTransport.makeLayer();
-}
-
 export const makeAwsClient = /* @__PURE__ */ Effect.gen(function* () {
   const transport = yield* AwsHttpTransport;
   const random = yield* SecureRandom.SecureRandom;
 
   /**
-   * A retry uses the same idempotency token as the original attempt. A caller
-   * can also provide a token to reuse it across separate calls.
+   * The prepareInput operation supplies any missing idempotency tokens
+   * before transport retries begin. A caller can supply a token to reuse it
+   * across separate calls.
    */
   const prepareInput = Effect.fn("AwsClient.prepareInput")(function* (
     operation: Pick<AwsOperation, "idempotencyTokens">,
@@ -68,9 +43,24 @@ export const makeAwsClient = /* @__PURE__ */ Effect.gen(function* () {
   return { forOperation: transport.forOperation, prepareInput };
 });
 
+/**
+ * The makeAwsClientLayer factory creates a client for an independent set of
+ * AWS request settings. Credential exchanges use it so their requests stay
+ * separate from application URL overrides while the runtime can share the
+ * signer and retry policy.
+ *
+ * @see ../../../../refs/effect/packages/effect/src/Layer.ts (provide and MemoMap)
+ */
 export const makeAwsClientLayer = () =>
   Layer.effect(AwsClient, makeAwsClient).pipe(
     Layer.provide([AwsHttpTransport.makeLayer(), SecureRandom.layerWebCrypto]),
   );
 
+/**
+ * The awsClientLayer Layer binds generated calls to the application's
+ * AwsClientConfig and HttpClient services. Clients in the same runtime can
+ * provide it once and share those service instances.
+ *
+ * @see ../../../../refs/effect/packages/effect/src/Layer.ts (effect and provide)
+ */
 export const awsClientLayer = /* @__PURE__ */ makeAwsClientLayer();
