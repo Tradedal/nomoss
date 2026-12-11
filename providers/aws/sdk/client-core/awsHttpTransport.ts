@@ -148,6 +148,7 @@ const makeAwsHttpTransport = /* @__PURE__ */ Effect.gen(function* () {
     return yield* signer.signRequest(request, {
       ...signing,
       region: address.signingRegion,
+      regionSet: address.signingRegionSet,
       disableDoubleEncoding: address.disableDoubleEncoding,
       disableNormalizePath:
         address.disableNormalizePath ?? address.disableDoubleEncoding,

@@ -122,6 +122,7 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
       ]);
       const blobBodyImport = namedImport("@nomoss/aws/json-codecs", [
         "awsHttpBlobBody",
+        "awsHttpRequiredBlobBody",
       ]);
       const xmlOutputImport = namespaceImport(
         "@nomoss/aws/rest-xml-codecs",
@@ -157,9 +158,28 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
           { name, contract, operation: operation.name },
           () => isSessionExchange,
         );
-        const streaming = Option.fromUndefinedOr(operation.xml).pipe(
-          Option.map(({ response }) => response),
-          Option.filter((response) => response._tag === "Stream"),
+        const streaming = Option.orElse(
+          Option.fromUndefinedOr(operation.xml).pipe(
+            Option.map(({ response }) => response),
+            Option.filter((response) => response._tag === "Stream"),
+            Option.map(({ member, names, prefixHeaders }) => ({
+              member,
+              hasHeaders:
+                !Record.isEmptyRecord(names) || Option.isSome(prefixHeaders),
+            })),
+          ),
+          () =>
+            Option.flatMap(
+              Option.fromUndefinedOr(operation.rest?.response),
+              ({ headers, payload }) =>
+                Option.fromUndefinedOr(payload).pipe(
+                  Option.filter(({ streaming }) => streaming === true),
+                  Option.map(({ member }) => ({
+                    member,
+                    hasHeaders: !Record.isEmptyRecord(headers),
+                  })),
+                ),
+            ),
         );
         const eventResponse = Option.liftPredicate(
           operation.rest?.response?.payload,
@@ -265,10 +285,9 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
             status: operation.rest?.response?.status,
           })),
           () =>
-            Option.map(streaming, ({ member, names, prefixHeaders }) => ({
+            Option.map(streaming, ({ member, hasHeaders }) => ({
               member,
-              hasHeaders:
-                !Record.isEmptyRecord(names) || Option.isSome(prefixHeaders),
+              hasHeaders,
               status: undefined,
             })),
         );
@@ -414,11 +433,44 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
             }),
           ),
           Match.when(
+            { rest: { response: { payload: { streaming: true } } } },
+            ({
+              rest: {
+                response: {
+                  payload: { contentType },
+                  headers,
+                },
+              },
+            }) => {
+              const body = call(access("HttpApiSchema", "StreamUint8Array"), [
+                jsonExpression({ contentType }),
+              ]);
+
+              const expression = Match.value(
+                Record.isEmptyRecord(headers),
+              ).pipe(
+                Match.when(true, () => body),
+                Match.orElse(() =>
+                  call(access("HttpApiSchema", "WithHeaders"), [
+                    body,
+                    xmlResponses.responseHeaders(
+                      outputSchema,
+                      headers,
+                      Option.none(),
+                    ),
+                  ]),
+                ),
+              );
+
+              return { expression, imports: [httpApiSchemaImport] };
+            },
+          ),
+          Match.when(
             { rest: { response: { payload: Match.defined } } },
             ({
               rest: {
                 response: {
-                  payload: { member, contentType },
+                  payload: { member, contentType, required },
                   headers,
                 },
               },
@@ -427,10 +479,15 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
                 outputSchema,
                 headers,
                 {
-                  schema: call(identifier("awsHttpBlobBody"), [
-                    literal(member),
-                    literal(contentType),
-                  ]),
+                  schema: call(
+                    identifier(
+                      Match.value(required).pipe(
+                        Match.when(true, () => "awsHttpRequiredBlobBody"),
+                        Match.orElse(() => "awsHttpBlobBody"),
+                      ),
+                    ),
+                    [literal(member), literal(contentType)],
+                  ),
                   members: [member],
                 },
               ),
@@ -1407,17 +1464,29 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
       )(function* (serviceName: string, model: AwsClientModel) {
         const { service, schemas } = model;
         const { document, structsWithRest } = schemas;
-        // Effect gives each projection its own reference table. Its model
-        // validators can initialize together, and operation schemas import
-        // them from a separate file so EC2 stays within the publisher's limit.
-        // See refs/effect/packages/effect/src/SchemaRepresentation.ts (toRepresentations).
-        const layout = Option.map(document.query, () => ({
-          referenceModule: (_: string, projection: string) =>
-            `schemas-${projection}-models.ts`,
-          rootModule: (_: string, projection: string) =>
-            `schemas-${projection}-operations.ts`,
-          referencesShareModule: true,
-        })).pipe(Option.getOrUndefined);
+        // The schema layout gives Security Hub findings named codec types.
+        // TypeScript can emit a finding's declaration without expanding every
+        // resource type that AWS can include in it.
+        // EC2's separate projections can infer their codecs in each module.
+        // See refs/effect/packages/effect/src/SchemaRepresentation.ts (toRepresentations)
+        // and refs/effect/packages/effect/src/Schema.ts (Codec and suspend).
+        const layout = Match.value({
+          query: Option.isSome(document.query),
+          large: Record.size(document.primary.references) > 750,
+        }).pipe(
+          Match.when({ query: true }, () => ({
+            referenceModule: (_: string, projection: string) =>
+              `schemas-${projection}-models.ts`,
+            rootModule: (_: string, projection: string) =>
+              `schemas-${projection}-operations.ts`,
+            referencesShareModule: true,
+          })),
+          Match.when({ large: true }, () => ({
+            referenceModule: () => "schemas-models.ts",
+            rootModule: () => "schemas-operations.ts",
+          })),
+          Match.orElse(() => undefined),
+        );
 
         const compiled = yield* schemaEmitter.emitSchemaModule(
           Option.match(document.query, {

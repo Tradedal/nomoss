@@ -1,0 +1,76 @@
+{
+  "serviceName": "OpenSearch",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/opensearch/service/2021-01-01/opensearch-2021-01-01.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "fd49be9d3df6303373d962a8b9be2413274ebef281170510469e6b2bbd3aa212",
+    "serviceId": "com.amazonaws.opensearch#AmazonOpenSearchService",
+    "corrections": [
+      {
+        "id": "opensearch-connectionalias-unicode-pattern",
+        "reason": "Use ECMAScript Unicode syntax for the literal punctuation in the Smithy pattern.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.opensearch#ConnectionAlias",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[a-zA-Z][a-zA-Z0-9\\-\\_]+$",
+        "value": "^[a-zA-Z][a-zA-Z0-9\\-_]+$"
+      },
+      {
+        "id": "opensearch-describepackagesfiltervalue-unicode-pattern",
+        "reason": "Use ECMAScript Unicode syntax for the literal punctuation in the Smithy pattern.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.opensearch#DescribePackagesFilterValue",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[0-9a-zA-Z\\*\\.\\_\\\\\\/\\?-]+$",
+        "value": "^[0-9a-zA-Z*\\._\\\\\\/?-]+$"
+      },
+      {
+        "id": "opensearch-guid-unicode-pattern",
+        "reason": "The Java POSIX XDigit class uses ASCII ranges by default.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.opensearch#GUID",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^\\p{XDigit}{8}-\\p{XDigit}{4}-\\p{XDigit}{4}-\\p{XDigit}{4}-\\p{XDigit}{12}$",
+        "value": "^[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}$"
+      },
+      {
+        "id": "opensearch-nonemptystring-unicode-pattern",
+        "reason": "Use ECMAScript Unicode syntax for the literal punctuation in the Smithy pattern.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.opensearch#NonEmptyString",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[a-zA-Z0-9\\-\\_\\.]+$",
+        "value": "^[a-zA-Z0-9\\-_\\.]+$"
+      },
+      {
+        "id": "opensearch-rolearn-unicode-pattern",
+        "reason": "Use ECMAScript Unicode syntax for the literal punctuation in the Smithy pattern.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.opensearch#RoleArn",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^arn:(aws|aws\\-cn|aws\\-us\\-gov|aws\\-iso|aws\\-iso\\-b):iam::[0-9]+:role\\/",
+        "value": "^arn:(aws|aws-cn|aws-us-gov|aws-iso|aws-iso-b):iam::[0-9]+:role/"
+      }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "serviceName": "Kafka",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/kafka/service/2018-11-14/kafka-2018-11-14.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "de7e38ca7f771821cbf0adcc537f8caf3eeac10675d4d00e77753a7cf1c3d799",
+    "serviceId": "com.amazonaws.kafka#Kafka"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "serviceName": "Batch",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/batch/service/2016-08-10/batch-2016-08-10.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "57cf9c4c336dbf820d1ef189326dac3afa50cb89aa923d1c4a70f8c376c9cd17",
+    "serviceId": "com.amazonaws.batch#AWSBatchV20160810"
+  }
+}

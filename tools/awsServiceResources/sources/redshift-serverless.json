@@ -1,0 +1,9 @@
+{
+  "serviceName": "RedshiftServerless",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/redshift-serverless/service/2021-04-21/redshift-serverless-2021-04-21.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "74c00be3f5cb8d617e4be09025cb0b9d459f82f6de856bd0468c5b5dd31fc7f4",
+    "serviceId": "com.amazonaws.redshiftserverless#RedshiftServerless"
+  }
+}

@@ -211,14 +211,20 @@ export class SchemaEmitter extends Context.Service<SchemaEmitter>()(
         layout?: SchemaModuleLayout,
       ) {
         const grouped = layout !== undefined;
+        // The schema name registry reserves global names because AWS can
+        // use names such as String and Proxy for modeled shapes.
+        // See docs/development/sdk-schema-emission.md (Verify generated schemas).
         const names = MutableHashSet.fromIterable(
           Arr.appendAll(
             [
               "Schema",
               "Array",
+              "Function",
               "ReadonlyArray",
               "Record",
               "Readonly",
+              "Proxy",
+              "String",
               "apply",
               "initializeSchema",
             ],

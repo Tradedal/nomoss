@@ -1,0 +1,9 @@
+{
+  "serviceName": "Redshift",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/redshift/service/2012-12-01/redshift-2012-12-01.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "aeabcfbb9f6fd6617f73fbcf69b0fdeb06c72174d6b10778b742ae4135557ab8",
+    "serviceId": "com.amazonaws.redshift#RedshiftServiceVersion20121201"
+  }
+}

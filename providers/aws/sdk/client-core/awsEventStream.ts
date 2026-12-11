@@ -2,6 +2,7 @@ import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import type { HttpClientResponse } from "effect/http/HttpClientResponse";
 import * as Layer from "effect/Layer";
+import { declare, type Top } from "effect/Schema";
 import * as Stream from "effect/Stream";
 import type { AwsServiceDefinition } from "./awsClientModel.js";
 
@@ -14,6 +15,22 @@ export interface AwsEventMessage {
   readonly eventType: string;
   readonly payload: Uint8Array;
 }
+
+/**
+ * The awsEventStreamInput schema requires a stream when the operation opens
+ * a request. The client validates each event against the modeled union when
+ * the application produces it.
+ *
+ * @see ../../../../refs/smithy/docs/source-2.0/spec/streaming.rst (Input event streams)
+ * @see ../../../../refs/effect/packages/effect/src/Schema.ts (declare)
+ */
+export const awsEventStreamInput = <Event extends Top>(event: Event) =>
+  Object.assign(
+    declare((value): value is Stream.Stream<Event["Type"], unknown> =>
+      Stream.isStream(value),
+    ),
+    { event },
+  );
 
 /**
  * The readAwsEventStream function can return records before an AwsServiceError

@@ -13,7 +13,7 @@ import * as Stream from "effect/Stream";
 import { makeAwsBufferedClient } from "./awsBufferedHttpClient.js";
 import type {
   AwsJsonEventStreamOperation,
-  AwsRestJsonEventStreamOperation,
+  AwsRestJsonOperation,
   AwsRestXmlStreamOperation,
   AwsServiceDefinition,
   AwsStreamingOutput,
@@ -30,7 +30,7 @@ import {
 type AwsStreamOperation =
   | AwsRestXmlStreamOperation
   | AwsJsonEventStreamOperation
-  | AwsRestJsonEventStreamOperation;
+  | AwsRestJsonOperation;
 
 type StreamingOperation<
   I,

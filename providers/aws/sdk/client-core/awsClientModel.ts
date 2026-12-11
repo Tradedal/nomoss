@@ -34,9 +34,14 @@ const AwsCompiledRoute = Schema.Struct({
   headers: Schema.optionalKey(
     Schema.Record(Schema.String, Schema.Array(Schema.String)),
   ),
-  authScheme: Schema.optionalKey(Schema.Literal("sigv4-s3express")),
+  authScheme: Schema.optionalKey(
+    Schema.Literals(["sigv4-s3express", "sigv4a"]),
+  ),
   signingName: Schema.optionalKey(Schema.NonEmptyString),
   signingRegion: Schema.optionalKey(Schema.NonEmptyString),
+  signingRegionSet: Schema.optionalKey(
+    Schema.NonEmptyArray(Schema.NonEmptyString),
+  ),
   disableDoubleEncoding: Schema.optionalKey(Schema.Boolean),
   disableNormalizePath: Schema.optionalKey(Schema.Boolean),
   accountPrefix: Schema.optionalKey(Schema.Literal(true)),
@@ -83,6 +88,11 @@ const AwsAddressRoutes = Schema.Union([
   Schema.TaggedStruct("Account", {
     member: Schema.NonEmptyString,
     routes: AwsRouteTable,
+  }),
+  Schema.TaggedStruct("OptionalHost", {
+    member: Schema.NonEmptyString,
+    absent: AwsRouteTable,
+    present: AwsRouteTable,
   }),
 ]);
 
@@ -167,16 +177,19 @@ export interface AwsHttpRequestFields {
   readonly headers?: Schema.Codec<unknown, unknown>;
   readonly payload?: Schema.Codec<unknown, unknown>;
   /**
-   * A streamPayload declaration applies when the caller passes a stream
-   * to its modeled member. Effect accepts one payload encoding per media
-   * type, so the buffered request uses the ordinary payload declaration.
+   * The streamPayload declaration applies when the caller passes a stream
+   * to its modeled member. The request codec uses one payload encoding per
+   * media type. A separate buffered declaration accepts bytes, and the
+   * optional events schema validates each event as the caller produces it.
    *
-   * @see Effect HttpApiEndpoint (PayloadMap)
+   * @see ../../../../refs/effect/packages/effect/src/http-api/HttpApiEndpoint.ts (PayloadMap)
+   * @see ../../../../refs/smithy/docs/source-2.0/spec/streaming.rst (Event streams)
    */
   readonly streamPayload?: {
     readonly member: string;
     readonly input: Schema.Decoder<unknown>;
     readonly schema: HttpApiSchema.StreamUint8Array;
+    readonly events?: Schema.Encoder<unknown>;
   };
 }
 

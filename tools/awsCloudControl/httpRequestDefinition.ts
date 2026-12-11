@@ -78,14 +78,27 @@ export class AwsHttpRequestDefinition extends Context.Service<AwsHttpRequestDefi
           ]),
         ]);
       };
+      /**
+       * The streamPayload helper gives event uploads their modeled union.
+       * The client uses it to frame individual events while the request is open.
+       *
+       * @see ../../refs/smithy/docs/source-2.0/spec/streaming.rst (Event streams)
+       * @see ../../refs/effect/packages/effect/src/http-api/HttpApiSchema.ts (StreamUint8Array)
+       */
       const streamPayload = (
         member: string,
         input: ts.Expression,
         contentType: string,
+        events?: ts.Expression,
       ) =>
         factory.createObjectLiteralExpression([
           property("member", literal(member)),
           property("input", input),
+          ...Option.toArray(
+            Option.map(Option.fromUndefinedOr(events), (events) =>
+              property("events", events),
+            ),
+          ),
           property(
             "schema",
             call(access("HttpApiSchema", "StreamUint8Array"), [
@@ -579,7 +592,9 @@ export class AwsHttpRequestDefinition extends Context.Service<AwsHttpRequestDefi
             return queryParams("query", args);
           }),
           Option.map(
-            Option.fromUndefinedOr(requestBlob),
+            Option.fromUndefinedOr(requestBlob).pipe(
+              Option.filter(({ eventStream }) => eventStream === undefined),
+            ),
             ({ member, contentType, streaming, required }) =>
               blobRequest("payload", [
                 Match.value(streaming).pipe(
@@ -633,8 +648,22 @@ export class AwsHttpRequestDefinition extends Context.Service<AwsHttpRequestDefi
         });
         const stream = Option.fromUndefinedOr(requestBlob).pipe(
           Option.filter(({ streaming }) => streaming),
-          Option.map(({ member, contentType }) =>
-            streamPayload(member, input, contentType),
+          Option.map(({ member, contentType, eventStream }) =>
+            streamPayload(
+              member,
+              input,
+              contentType,
+              Option.liftPredicate(
+                access(
+                  access(
+                    access(inputStruct(input, withRest), "fields"),
+                    member,
+                  ),
+                  "event",
+                ),
+                () => eventStream === true,
+              ).pipe(Option.getOrUndefined),
+            ),
           ),
         );
 

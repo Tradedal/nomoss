@@ -153,6 +153,7 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
         blob: Option.Option<{
           readonly member: string;
           readonly streaming: boolean;
+          readonly eventStream?: true;
         }>,
       ) =>
         Match.value({
@@ -160,8 +161,14 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
           optional: member.isOptional,
         }).pipe(
           Match.when({ rawBlob: Option.isSome }, ({ rawBlob }) => {
-            const type = Match.value(rawBlob.value.streaming).pipe(
-              Match.when(true, () =>
+            const type = Match.value(rawBlob.value).pipe(
+              Match.when({ eventStream: true }, () =>
+                awsSchemaDeclaration(
+                  "awsEventStreamInput",
+                  Option.some(member.type),
+                ),
+              ),
+              Match.when({ streaming: true }, () =>
                 awsSchemaDeclaration(streamingBody.upload, Option.none()),
               ),
               Match.orElse(() => binaryBytes),
@@ -392,10 +399,7 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
             Arr.flatMap(operations, ({ input, output, rest, eventStream }) =>
               Arr.getSomes([
                 Option.fromUndefinedOr(rest?.requestBlob).pipe(
-                  Option.map(
-                    ({ member, streaming }) =>
-                      [input, { member, streaming }] as const,
-                  ),
+                  Option.map((binding) => [input, binding] as const),
                 ),
                 Option.all({
                   name: Option.fromNullOr(output),
