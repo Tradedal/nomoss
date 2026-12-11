@@ -20,8 +20,11 @@ import {
 } from "./awsXmlDocument.js";
 
 export { AwsEventPayloadText } from "./awsHttpContract.js";
-export { awsQueryClient, awsQueryOperationClient } from "./awsQueryClient.js";
-export { awsQueryOperation } from "./awsQueryCodec.js";
+export {
+  awsQueryClient,
+  awsQueryOperation,
+  awsQueryOperationClient,
+} from "./awsQueryCodec.js";
 export {
   AwsXmlDocument,
   awsXmlElement,

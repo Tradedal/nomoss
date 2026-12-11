@@ -2,12 +2,12 @@ import * as NodeHttpClient from "@effect/platform-node/NodeHttpClient";
 import { buildConnector, H2CClient, Pool } from "@effect/platform-node/Undici";
 import { Effect, Layer, Match, Option } from "effect";
 import { HttpClient } from "effect/http";
-import { awsClientRuntimeLayer } from "../client-core/awsClientRuntime.js";
 import { AwsHttpVersion } from "../client-core/awsHttpVersion.js";
+import { awsClientConfigLayer } from "./awsClientNode.js";
 import {
-  awsClientConfigLayer,
+  awsClientRuntimeLayer,
   awsNodeHttpClientLayer,
-} from "./awsClientNode.js";
+} from "./awsClientNodeHttp.js";
 
 /**
  * The HTTP/2 connector rejects a TLS downgrade before sending the signed

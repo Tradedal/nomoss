@@ -42,7 +42,7 @@ console.log(await Effect.runPromise(whoami));
 
 Nomoss uses AWS service models to generate typed operations. The SDK rejects invalid inputs before it sends a request and checks successful responses against their schemas before it returns data. These checks add work to each call, and Nomoss aims to keep that cost low. The generator shares repeated schema definitions and lets bundlers discard declarations for operations an application never imports. The goal is for an application to load as little code at startup as it would with AWS SDK v3, or less.
 
-The [bundle benchmark](https://github.com/Tradedal/nomoss/blob/dev/docs/development/testing.md#compare-sdk-speed-on-aws) builds one operation at a time with the same esbuild settings for both SDKs. Startup size counts the minified Node.js code that static imports load. Deployment size also counts code the SDK can load on demand, such as credential providers. Both builds include default credential discovery.
+The [bundle benchmark](https://github.com/Tradedal/nomoss/blob/dev/docs/development/testing.md#compare-sdk-speed-on-aws) bundles the imports for one operation per SDK with the same esbuild settings. Startup size counts the minified Node.js code that static imports load. Deployment size also counts code the SDK can load on demand, such as credential providers. Both builds include default credential discovery.
 
 | Operation | Nomoss startup (KiB) | AWS SDK v3 startup (KiB) | Nomoss deployment (KiB) | AWS SDK v3 deployment (KiB) |
 | --- | ---: | ---: | ---: | ---: |
@@ -56,11 +56,11 @@ The live benchmark used the same AWS resources and credential session in `us-eas
 
 | Operation | Nomoss median / p95 (ms) | AWS SDK v3 median / p95 (ms) |
 | --- | ---: | ---: |
-| S3 `HeadObject` | 41 / 50 | 40 / 57 |
-| Lambda `GetFunctionConfiguration` | 112 / 158 | 115 / 164 |
-| STS `GetCallerIdentity` | 30 / 44 | 28 / 34 |
+| S3 `HeadObject` | 48 / 60 | 45 / 55 |
+| Lambda `GetFunctionConfiguration` | 120 / 182 | 111 / 161 |
+| STS `GetCallerIdentity` | 33 / 39 | 30 / 35 |
 
-The two SDKs' median latencies were within 3 ms of each other for every operation. Nomoss had a lower p95 for S3 and Lambda and a higher p95 for STS. These figures include the AWS network round trip and all client work. They measure the cost of the full call; a separate benchmark would be needed to measure validation alone.
+Nomoss's median latency was about 3 ms higher for S3 and STS and 9 ms higher for Lambda. Nomoss also had a higher p95 for all three operations in this run. These figures cover all client work and the AWS network round trip. A separate benchmark would isolate validation cost.
 
 ## License
 

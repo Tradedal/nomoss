@@ -37,7 +37,7 @@ const AwsRequestSettings = Schema.Struct({
 
 const readSetting = (key: string) => Config.option(Config.NonEmptyString(key));
 
-type RequestProfile = {
+export type RequestProfile = {
   readonly profiles: AwsSharedProfiles["Service"];
   readonly configuredName: Option.Option<string>;
 };

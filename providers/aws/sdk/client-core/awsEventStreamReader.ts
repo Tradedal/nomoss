@@ -13,9 +13,8 @@ import * as Stream from "effect/Stream";
 import * as Tuple from "effect/Tuple";
 import type { AwsServiceDefinition } from "./awsClientModel.js";
 import { awsCrc32 } from "./awsCrc32.js";
-import { awsEventError } from "./awsResponseDecoder.js";
-
 import type { AwsEventMessage } from "./awsEventStream.js";
+import { awsEventError } from "./awsResponseDecoder.js";
 
 type EventResponse = HttpClientResponse.HttpClientResponse;
 
