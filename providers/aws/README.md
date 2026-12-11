@@ -14,9 +14,9 @@ The [bundle benchmark](https://github.com/Tradedal/nomoss/blob/dev/docs/developm
 
 | Operation | Nomoss startup (KiB) | AWS SDK v3 startup (KiB) | Nomoss deployment (KiB) | AWS SDK v3 deployment (KiB) |
 | --- | ---: | ---: | ---: | ---: |
-| S3 `HeadObject` | 323.5 | 311.8 | 462.8 | 400.5 |
-| Lambda `GetFunctionConfiguration` | 262.9 | 253.5 | 424.3 | 346.1 |
-| STS `GetCallerIdentity` | 251.8 | 192.7 | 411.8 | 295.0 |
+| S3 `HeadObject` | 323 | 312 | 463 | 400 |
+| Lambda `GetFunctionConfiguration` | 263 | 253 | 424 | 346 |
+| STS `GetCallerIdentity` | 252 | 193 | 412 | 295 |
 
 Nomoss loaded about 4% more code at startup for S3 and Lambda and 31% more for STS. All three Nomoss deployment bundles were larger.
 
@@ -24,11 +24,11 @@ The live benchmark used the same AWS resources and credential session in `us-eas
 
 | Operation | Nomoss median / p95 (ms) | AWS SDK v3 median / p95 (ms) |
 | --- | ---: | ---: |
-| S3 `HeadObject` | 40.99 / 49.64 | 39.53 / 56.59 |
-| Lambda `GetFunctionConfiguration` | 112.46 / 157.53 | 115.15 / 164.28 |
-| STS `GetCallerIdentity` | 30.34 / 44.42 | 27.71 / 34.21 |
+| S3 `HeadObject` | 41 / 50 | 40 / 57 |
+| Lambda `GetFunctionConfiguration` | 112 / 158 | 115 / 164 |
+| STS `GetCallerIdentity` | 30 / 44 | 28 / 34 |
 
-Median latency differed by less than 3 ms for each operation. Nomoss had a lower p95 for S3 and Lambda and a higher p95 for STS. These figures include the AWS network round trip and all client work. They measure the cost of the full call; a separate benchmark would be needed to measure validation alone.
+The two SDKs' median latencies were within 3 ms of each other for every operation. Nomoss had a lower p95 for S3 and Lambda and a higher p95 for STS. These figures include the AWS network round trip and all client work. They measure the cost of the full call; a separate benchmark would be needed to measure validation alone.
 
 ## Support
 
