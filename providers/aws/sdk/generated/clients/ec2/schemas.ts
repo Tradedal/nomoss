@@ -23,6 +23,21 @@ export const CreateRouteResult = /* @__PURE__ */ initializeSchema(() =>
 
 export type CreateRouteResult = typeof CreateRouteResult.Type;
 
+export const DeleteNatGatewayResult = /* @__PURE__ */ initializeSchema(() =>
+  Schema.revealCodec(
+    awsXmlStruct(
+      Schema.Struct({
+        NatGatewayId: Schema.optionalKey(Schema.String),
+      }),
+      {
+        NatGatewayId: "natGatewayId",
+      },
+    ),
+  ),
+);
+
+export type DeleteNatGatewayResult = typeof DeleteNatGatewayResult.Type;
+
 export const ModifyVpcEndpointResult = CreateRouteResult;
 
 export type ModifyVpcEndpointResult = typeof ModifyVpcEndpointResult.Type;
@@ -41,6 +56,14 @@ export const ModifyVpcTenancyResult = /* @__PURE__ */ initializeSchema(() =>
 );
 
 export type ModifyVpcTenancyResult = typeof ModifyVpcTenancyResult.Type;
+
+export const DomainType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([Schema.Literal("vpc"), Schema.Literal("standard")]).annotate({
+    identifier: "DomainType",
+  }),
+);
+
+export type DomainType = typeof DomainType.Type;
 
 export const AttributeBooleanValue = /* @__PURE__ */ initializeSchema(() =>
   Schema.revealCodec(
@@ -117,6 +140,79 @@ export const Tag = /* @__PURE__ */ initializeSchema(() =>
 );
 
 export type Tag = typeof Tag.Type;
+
+export const ProvisionedBandwidth = /* @__PURE__ */ initializeSchema(() =>
+  Schema.revealCodec(
+    awsXmlStruct(
+      Schema.Struct({
+        ProvisionTime: Schema.optionalKey(
+          Schema.String.annotate({ format: "date-time" }),
+        ),
+        Provisioned: Schema.optionalKey(Schema.String),
+        RequestTime: Schema.optionalKey(
+          Schema.String.annotate({ format: "date-time" }),
+        ),
+        Requested: Schema.optionalKey(Schema.String),
+        Status: Schema.optionalKey(Schema.String),
+      }).annotate({ identifier: "ProvisionedBandwidth" }),
+      {
+        ProvisionTime: "provisionTime",
+        Provisioned: "provisioned",
+        RequestTime: "requestTime",
+        Requested: "requested",
+        Status: "status",
+      },
+    ),
+  ),
+);
+
+export type ProvisionedBandwidth = typeof ProvisionedBandwidth.Type;
+
+export const NatGatewayState = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("pending"),
+    Schema.Literal("failed"),
+    Schema.Literal("available"),
+    Schema.Literal("deleting"),
+    Schema.Literal("deleted"),
+  ]).annotate({ identifier: "NatGatewayState" }),
+);
+
+export type NatGatewayState = typeof NatGatewayState.Type;
+
+export const ConnectivityType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([Schema.Literal("private"), Schema.Literal("public")]).annotate({
+    identifier: "ConnectivityType",
+  }),
+);
+
+export type ConnectivityType = typeof ConnectivityType.Type;
+
+export const AvailabilityMode = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([Schema.Literal("zonal"), Schema.Literal("regional")]).annotate({
+    identifier: "AvailabilityMode",
+  }),
+);
+
+export type AvailabilityMode = typeof AvailabilityMode.Type;
+
+export const AutoScalingIpsState = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("enabled"),
+    Schema.Literal("disabled"),
+  ]).annotate({ identifier: "AutoScalingIpsState" }),
+);
+
+export type AutoScalingIpsState = typeof AutoScalingIpsState.Type;
+
+export const AutoProvisionZonesState = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("enabled"),
+    Schema.Literal("disabled"),
+  ]).annotate({ identifier: "AutoProvisionZonesState" }),
+);
+
+export type AutoProvisionZonesState = typeof AutoProvisionZonesState.Type;
 
 export const PropagatingVgw = /* @__PURE__ */ initializeSchema(() =>
   Schema.revealCodec(
@@ -291,6 +387,17 @@ export const UnsuccessfulItemError = /* @__PURE__ */ initializeSchema(() =>
 
 export type UnsuccessfulItemError = typeof UnsuccessfulItemError.Type;
 
+export const ServiceManaged = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("alb"),
+    Schema.Literal("nlb"),
+    Schema.Literal("rnat"),
+    Schema.Literal("rds"),
+  ]).annotate({ identifier: "ServiceManaged" }),
+);
+
+export type ServiceManaged = typeof ServiceManaged.Type;
+
 export const NetworkAclAssociation = /* @__PURE__ */ initializeSchema(() =>
   Schema.revealCodec(
     awsXmlStruct(
@@ -345,19 +452,13 @@ export const ConnectionTrackingConfiguration = /* @__PURE__ */ initializeSchema(
       awsXmlStruct(
         Schema.Struct({
           TcpEstablishedTimeout: Schema.optionalKey(
-            Schema.Number.check(
-              Schema.isFinite().annotate({ expected: "a finite number" }),
-            ),
+            Schema.Number.check(Schema.isFinite()),
           ),
           UdpStreamTimeout: Schema.optionalKey(
-            Schema.Number.check(
-              Schema.isFinite().annotate({ expected: "a finite number" }),
-            ),
+            Schema.Number.check(Schema.isFinite()),
           ),
           UdpTimeout: Schema.optionalKey(
-            Schema.Number.check(
-              Schema.isFinite().annotate({ expected: "a finite number" }),
-            ),
+            Schema.Number.check(Schema.isFinite()),
           ),
         }).annotate({ identifier: "ConnectionTrackingConfiguration" }),
         {
@@ -547,6 +648,52 @@ export const SubnetCidrBlockStateCode = /* @__PURE__ */ initializeSchema(() =>
 
 export type SubnetCidrBlockStateCode = typeof SubnetCidrBlockStateCode.Type;
 
+export const NatGatewayAddressStatus = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("assigning"),
+    Schema.Literal("unassigning"),
+    Schema.Literal("associating"),
+    Schema.Literal("disassociating"),
+    Schema.Literal("succeeded"),
+    Schema.Literal("failed"),
+  ]).annotate({ identifier: "NatGatewayAddressStatus" }),
+);
+
+export type NatGatewayAddressStatus = typeof NatGatewayAddressStatus.Type;
+
+export const NatGatewayApplianceType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Literal("network-firewall-proxy").annotate({
+    identifier: "NatGatewayApplianceType",
+  }),
+);
+
+export type NatGatewayApplianceType = typeof NatGatewayApplianceType.Type;
+
+export const NatGatewayApplianceState = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("attaching"),
+    Schema.Literal("attached"),
+    Schema.Literal("detaching"),
+    Schema.Literal("detached"),
+    Schema.Literal("attach-failed"),
+    Schema.Literal("detach-failed"),
+  ]).annotate({ identifier: "NatGatewayApplianceState" }),
+);
+
+export type NatGatewayApplianceState = typeof NatGatewayApplianceState.Type;
+
+export const NatGatewayApplianceModifyState = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Union([
+      Schema.Literal("modifying"),
+      Schema.Literal("completed"),
+      Schema.Literal("failed"),
+    ]).annotate({ identifier: "NatGatewayApplianceModifyState" }),
+);
+
+export type NatGatewayApplianceModifyState =
+  typeof NatGatewayApplianceModifyState.Type;
+
 export const RouteOrigin = /* @__PURE__ */ initializeSchema(() =>
   Schema.Union([
     Schema.Literal("CreateRouteTable"),
@@ -645,16 +792,8 @@ export const IcmpTypeCode = /* @__PURE__ */ initializeSchema(() =>
   Schema.revealCodec(
     awsXmlStruct(
       Schema.Struct({
-        Code: Schema.optionalKey(
-          Schema.Number.check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
-        ),
-        Type: Schema.optionalKey(
-          Schema.Number.check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
-        ),
+        Code: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
+        Type: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
       }).annotate({ identifier: "IcmpTypeCode" }),
       {
         Code: "code",
@@ -670,16 +809,8 @@ export const PortRange = /* @__PURE__ */ initializeSchema(() =>
   Schema.revealCodec(
     awsXmlStruct(
       Schema.Struct({
-        From: Schema.optionalKey(
-          Schema.Number.check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
-        ),
-        To: Schema.optionalKey(
-          Schema.Number.check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
-        ),
+        From: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
+        To: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
       }).annotate({ identifier: "PortRange" }),
       {
         From: "from",
@@ -837,9 +968,7 @@ export const AssociateSubnetCidrBlockRequest = /* @__PURE__ */ initializeSchema(
     Schema.Struct({
       Ipv6IpamPoolId: Schema.optionalKey(Schema.String),
       Ipv6NetmaskLength: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema.Number.check(Schema.isFinite()),
       ),
       SubnetId: Schema.String,
       Ipv6CidrBlock: Schema.optionalKey(Schema.String),
@@ -905,6 +1034,15 @@ export const DeleteInternetGatewayRequest = /* @__PURE__ */ initializeSchema(
 
 export type DeleteInternetGatewayRequest =
   typeof DeleteInternetGatewayRequest.Type;
+
+export const DeleteNatGatewayRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    DryRun: Schema.optionalKey(Schema.Boolean),
+    NatGatewayId: Schema.String,
+  }),
+);
+
+export type DeleteNatGatewayRequest = typeof DeleteNatGatewayRequest.Type;
 
 export const DeleteRouteRequest = /* @__PURE__ */ initializeSchema(() =>
   Schema.Struct({
@@ -988,6 +1126,17 @@ export const DisassociateSubnetCidrBlockRequest =
 export type DisassociateSubnetCidrBlockRequest =
   typeof DisassociateSubnetCidrBlockRequest.Type;
 
+export const ReleaseAddressRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    AllocationId: Schema.optionalKey(Schema.String),
+    PublicIp: Schema.optionalKey(Schema.String),
+    NetworkBorderGroup: Schema.optionalKey(Schema.String),
+    DryRun: Schema.optionalKey(Schema.Boolean),
+  }),
+);
+
+export type ReleaseAddressRequest = typeof ReleaseAddressRequest.Type;
+
 export const ReplaceRouteRequest = /* @__PURE__ */ initializeSchema(() =>
   Schema.Struct({
     DestinationPrefixListId: Schema.optionalKey(Schema.String),
@@ -1012,6 +1161,34 @@ export const ReplaceRouteRequest = /* @__PURE__ */ initializeSchema(() =>
 );
 
 export type ReplaceRouteRequest = typeof ReplaceRouteRequest.Type;
+
+export const DomainType1 = DomainType;
+
+export type DomainType1 = typeof DomainType1.Type;
+
+export const AvailabilityMode1 = AvailabilityMode;
+
+export type AvailabilityMode1 = typeof AvailabilityMode1.Type;
+
+export const AvailabilityZoneAddress = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    AvailabilityZone: Schema.optionalKey(Schema.String),
+    AvailabilityZoneId: Schema.optionalKey(Schema.String),
+    AllocationIds: Schema.optionalKey(Schema.Array(Schema.String)),
+  })
+    .annotate({ identifier: "AvailabilityZoneAddress" })
+    .pipe(
+      encodeKeys({
+        AllocationIds: "AllocationId",
+      }),
+    ),
+);
+
+export type AvailabilityZoneAddress = typeof AvailabilityZoneAddress.Type;
+
+export const ConnectivityType1 = ConnectivityType;
+
+export type ConnectivityType1 = typeof ConnectivityType1.Type;
 
 export const Tag1 = /* @__PURE__ */ initializeSchema(() =>
   Schema.Struct({
@@ -1227,6 +1404,35 @@ export const DnsRecordIpType1 = DnsRecordIpType;
 
 export type DnsRecordIpType1 = typeof DnsRecordIpType1.Type;
 
+export const AllocateAddressResult = /* @__PURE__ */ initializeSchema(() =>
+  Schema.revealCodec(
+    awsXmlStruct(
+      Schema.Struct({
+        AllocationId: Schema.optionalKey(Schema.String),
+        PublicIpv4Pool: Schema.optionalKey(Schema.String),
+        NetworkBorderGroup: Schema.optionalKey(Schema.String),
+        Domain: Schema.optionalKey(DomainType),
+        CustomerOwnedIp: Schema.optionalKey(Schema.String),
+        CustomerOwnedIpv4Pool: Schema.optionalKey(Schema.String),
+        CarrierIp: Schema.optionalKey(Schema.String),
+        PublicIp: Schema.optionalKey(Schema.String),
+      }),
+      {
+        AllocationId: "allocationId",
+        PublicIpv4Pool: "publicIpv4Pool",
+        NetworkBorderGroup: "networkBorderGroup",
+        Domain: "domain",
+        CustomerOwnedIp: "customerOwnedIp",
+        CustomerOwnedIpv4Pool: "customerOwnedIpv4Pool",
+        CarrierIp: "carrierIp",
+        PublicIp: "publicIp",
+      },
+    ),
+  ),
+);
+
+export type AllocateAddressResult = typeof AllocateAddressResult.Type;
+
 export const DescribeVpcAttributeResult = /* @__PURE__ */ initializeSchema(() =>
   Schema.revealCodec(
     awsXmlStruct(
@@ -1318,6 +1524,51 @@ export const UnsuccessfulItem = /* @__PURE__ */ initializeSchema(() =>
 
 export type UnsuccessfulItem = typeof UnsuccessfulItem.Type;
 
+export const Address = /* @__PURE__ */ initializeSchema(() =>
+  Schema.revealCodec(
+    awsXmlStruct(
+      Schema.Struct({
+        AllocationId: Schema.optionalKey(Schema.String),
+        AssociationId: Schema.optionalKey(Schema.String),
+        Domain: Schema.optionalKey(DomainType),
+        NetworkInterfaceId: Schema.optionalKey(Schema.String),
+        NetworkInterfaceOwnerId: Schema.optionalKey(Schema.String),
+        PrivateIpAddress: Schema.optionalKey(Schema.String),
+        Tags: Schema.optionalKey(awsXmlList(Schema.Array(Tag), "item")),
+        PublicIpv4Pool: Schema.optionalKey(Schema.String),
+        NetworkBorderGroup: Schema.optionalKey(Schema.String),
+        CustomerOwnedIp: Schema.optionalKey(Schema.String),
+        CustomerOwnedIpv4Pool: Schema.optionalKey(Schema.String),
+        CarrierIp: Schema.optionalKey(Schema.String),
+        SubnetId: Schema.optionalKey(Schema.String),
+        ServiceManaged: Schema.optionalKey(ServiceManaged),
+        InstanceId: Schema.optionalKey(Schema.String),
+        PublicIp: Schema.optionalKey(Schema.String),
+      }).annotate({ identifier: "Address" }),
+      {
+        AllocationId: "allocationId",
+        AssociationId: "associationId",
+        Domain: "domain",
+        NetworkInterfaceId: "networkInterfaceId",
+        NetworkInterfaceOwnerId: "networkInterfaceOwnerId",
+        PrivateIpAddress: "privateIpAddress",
+        Tags: "tagSet",
+        PublicIpv4Pool: "publicIpv4Pool",
+        NetworkBorderGroup: "networkBorderGroup",
+        CustomerOwnedIp: "customerOwnedIp",
+        CustomerOwnedIpv4Pool: "customerOwnedIpv4Pool",
+        CarrierIp: "carrierIp",
+        SubnetId: "subnetId",
+        ServiceManaged: "serviceManaged",
+        InstanceId: "instanceId",
+        PublicIp: "publicIp",
+      },
+    ),
+  ),
+);
+
+export type Address = typeof Address.Type;
+
 export const NetworkInterfacePrivateIpAddress =
   /* @__PURE__ */ initializeSchema(() =>
     Schema.revealCodec(
@@ -1357,6 +1608,68 @@ export const SubnetCidrBlockState = /* @__PURE__ */ initializeSchema(() =>
 );
 
 export type SubnetCidrBlockState = typeof SubnetCidrBlockState.Type;
+
+export const NatGatewayAddress = /* @__PURE__ */ initializeSchema(() =>
+  Schema.revealCodec(
+    awsXmlStruct(
+      Schema.Struct({
+        AllocationId: Schema.optionalKey(Schema.String),
+        NetworkInterfaceId: Schema.optionalKey(Schema.String),
+        PrivateIp: Schema.optionalKey(Schema.String),
+        PublicIp: Schema.optionalKey(Schema.String),
+        AssociationId: Schema.optionalKey(Schema.String),
+        IsPrimary: Schema.optionalKey(Schema.Boolean),
+        FailureMessage: Schema.optionalKey(Schema.String),
+        Status: Schema.optionalKey(NatGatewayAddressStatus),
+        AvailabilityZone: Schema.optionalKey(Schema.String),
+        AvailabilityZoneId: Schema.optionalKey(Schema.String),
+      }).annotate({ identifier: "NatGatewayAddress" }),
+      {
+        AllocationId: "allocationId",
+        NetworkInterfaceId: "networkInterfaceId",
+        PrivateIp: "privateIp",
+        PublicIp: "publicIp",
+        AssociationId: "associationId",
+        IsPrimary: "isPrimary",
+        FailureMessage: "failureMessage",
+        Status: "status",
+        AvailabilityZone: "availabilityZone",
+        AvailabilityZoneId: "availabilityZoneId",
+      },
+    ),
+  ),
+);
+
+export type NatGatewayAddress = typeof NatGatewayAddress.Type;
+
+export const NatGatewayAttachedAppliance = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.revealCodec(
+      awsXmlStruct(
+        Schema.Struct({
+          Type: Schema.optionalKey(NatGatewayApplianceType),
+          ApplianceArn: Schema.optionalKey(Schema.String),
+          VpcEndpointId: Schema.optionalKey(Schema.String),
+          AttachmentState: Schema.optionalKey(NatGatewayApplianceState),
+          ModificationState: Schema.optionalKey(NatGatewayApplianceModifyState),
+          FailureCode: Schema.optionalKey(Schema.String),
+          FailureMessage: Schema.optionalKey(Schema.String),
+        }).annotate({ identifier: "NatGatewayAttachedAppliance" }),
+        {
+          Type: "type",
+          ApplianceArn: "applianceArn",
+          VpcEndpointId: "vpcEndpointId",
+          AttachmentState: "attachmentState",
+          ModificationState: "modificationState",
+          FailureCode: "failureCode",
+          FailureMessage: "failureMessage",
+        },
+      ),
+    ),
+);
+
+export type NatGatewayAttachedAppliance =
+  typeof NatGatewayAttachedAppliance.Type;
 
 export const Route = /* @__PURE__ */ initializeSchema(() =>
   Schema.revealCodec(
@@ -1455,12 +1768,8 @@ export const DnsOptions = /* @__PURE__ */ initializeSchema(() =>
         PrivateDnsSpecifiedDomains: Schema.optionalKey(
           awsXmlList(
             Schema.Array(Schema.String).check(
-              Schema.isMinLength(0).annotate({
-                expected: "a value with a length of at least 0",
-              }),
-              Schema.isMaxLength(10).annotate({
-                expected: "a value with a length of at most 10",
-              }),
+              Schema.isMinLength(0),
+              Schema.isMaxLength(10),
             ),
             "item",
           ),
@@ -1507,11 +1816,7 @@ export const NetworkAclEntry = /* @__PURE__ */ initializeSchema(() =>
         PortRange: Schema.optionalKey(PortRange),
         Protocol: Schema.optionalKey(Schema.String),
         RuleAction: Schema.optionalKey(RuleAction),
-        RuleNumber: Schema.optionalKey(
-          Schema.Number.check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
-        ),
+        RuleNumber: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
       }).annotate({ identifier: "NetworkAclEntry" }),
       {
         CidrBlock: "cidrBlock",
@@ -1534,16 +1839,8 @@ export const IpPermission = /* @__PURE__ */ initializeSchema(() =>
     awsXmlStruct(
       Schema.Struct({
         IpProtocol: Schema.optionalKey(Schema.String),
-        FromPort: Schema.optionalKey(
-          Schema.Number.check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
-        ),
-        ToPort: Schema.optionalKey(
-          Schema.Number.check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
-        ),
+        FromPort: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
+        ToPort: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
         UserIdGroupPairs: Schema.optionalKey(
           awsXmlList(Schema.Array(UserIdGroupPair), "item"),
         ),
@@ -1657,13 +1954,30 @@ export const DeleteTagsRequest = /* @__PURE__ */ initializeSchema(() =>
 
 export type DeleteTagsRequest = typeof DeleteTagsRequest.Type;
 
+export const DescribeAddressesRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    PublicIps: Schema.optionalKey(Schema.Array(Schema.String)),
+    DryRun: Schema.optionalKey(Schema.Boolean),
+    Filters: Schema.optionalKey(Schema.Array(Filter)),
+    AllocationIds: Schema.optionalKey(Schema.Array(Schema.String)),
+  }).pipe(
+    encodeKeys({
+      PublicIps: "PublicIp",
+      Filters: "Filter",
+      AllocationIds: "AllocationId",
+    }),
+  ),
+);
+
+export type DescribeAddressesRequest = typeof DescribeAddressesRequest.Type;
+
 export const DescribeInternetGatewaysRequest = /* @__PURE__ */ initializeSchema(
   () =>
     Schema.Struct({
       NextToken: Schema.optionalKey(Schema.String),
       MaxResults: Schema.optionalKey(
         Schema.Number.check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
+          Schema.isFinite(),
           Schema.isGreaterThanOrEqualTo(5).annotate({
             expected: "a value greater than or equal to 5",
           }),
@@ -1686,12 +2000,38 @@ export const DescribeInternetGatewaysRequest = /* @__PURE__ */ initializeSchema(
 export type DescribeInternetGatewaysRequest =
   typeof DescribeInternetGatewaysRequest.Type;
 
+export const DescribeNatGatewaysRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    DryRun: Schema.optionalKey(Schema.Boolean),
+    Filter: Schema.optionalKey(Schema.Array(Filter)),
+    MaxResults: Schema.optionalKey(
+      Schema.Number.check(
+        Schema.isFinite(),
+        Schema.isGreaterThanOrEqualTo(5).annotate({
+          expected: "a value greater than or equal to 5",
+        }),
+        Schema.isLessThanOrEqualTo(1000).annotate({
+          expected: "a value less than or equal to 1000",
+        }),
+      ),
+    ),
+    NatGatewayIds: Schema.optionalKey(Schema.Array(Schema.String)),
+    NextToken: Schema.optionalKey(Schema.String),
+  }).pipe(
+    encodeKeys({
+      NatGatewayIds: "NatGatewayId",
+    }),
+  ),
+);
+
+export type DescribeNatGatewaysRequest = typeof DescribeNatGatewaysRequest.Type;
+
 export const DescribeNetworkAclsRequest = /* @__PURE__ */ initializeSchema(() =>
   Schema.Struct({
     NextToken: Schema.optionalKey(Schema.String),
     MaxResults: Schema.optionalKey(
       Schema.Number.check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
+        Schema.isFinite(),
         Schema.isGreaterThanOrEqualTo(5).annotate({
           expected: "a value greater than or equal to 5",
         }),
@@ -1719,7 +2059,7 @@ export const DescribeNetworkInterfacesRequest =
       NextToken: Schema.optionalKey(Schema.String),
       MaxResults: Schema.optionalKey(
         Schema.Number.check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
+          Schema.isFinite(),
           Schema.isGreaterThanOrEqualTo(5).annotate({
             expected: "a value greater than or equal to 5",
           }),
@@ -1748,7 +2088,7 @@ export const DescribeRouteTablesRequest = /* @__PURE__ */ initializeSchema(() =>
     NextToken: Schema.optionalKey(Schema.String),
     MaxResults: Schema.optionalKey(
       Schema.Number.check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
+        Schema.isFinite(),
         Schema.isGreaterThanOrEqualTo(5).annotate({
           expected: "a value greater than or equal to 5",
         }),
@@ -1778,7 +2118,7 @@ export const DescribeSecurityGroupsRequest = /* @__PURE__ */ initializeSchema(
       NextToken: Schema.optionalKey(Schema.String),
       MaxResults: Schema.optionalKey(
         Schema.Number.check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
+          Schema.isFinite(),
           Schema.isGreaterThanOrEqualTo(5).annotate({
             expected: "a value greater than or equal to 5",
           }),
@@ -1808,7 +2148,7 @@ export const DescribeSubnetsRequest = /* @__PURE__ */ initializeSchema(() =>
     NextToken: Schema.optionalKey(Schema.String),
     MaxResults: Schema.optionalKey(
       Schema.Number.check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
+        Schema.isFinite(),
         Schema.isGreaterThanOrEqualTo(5).annotate({
           expected: "a value greater than or equal to 5",
         }),
@@ -1834,11 +2174,7 @@ export const DescribeVpcEndpointsRequest = /* @__PURE__ */ initializeSchema(
       DryRun: Schema.optionalKey(Schema.Boolean),
       VpcEndpointIds: Schema.optionalKey(Schema.Array(Schema.String)),
       Filters: Schema.optionalKey(Schema.Array(Filter)),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
-      ),
+      MaxResults: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
       NextToken: Schema.optionalKey(Schema.String),
     }).pipe(
       encodeKeys({
@@ -1858,7 +2194,7 @@ export const DescribeVpcsRequest = /* @__PURE__ */ initializeSchema(() =>
     NextToken: Schema.optionalKey(Schema.String),
     MaxResults: Schema.optionalKey(
       Schema.Number.check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
+        Schema.isFinite(),
         Schema.isGreaterThanOrEqualTo(5).annotate({
           expected: "a value greater than or equal to 5",
         }),
@@ -1935,9 +2271,7 @@ export const ModifySubnetAttributeRequest = /* @__PURE__ */ initializeSchema(
         AttributeBooleanValue1,
       ),
       EnableLniAtDeviceIndex: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema.Number.check(Schema.isFinite()),
       ),
       DisableLniAtDeviceIndex: Schema.optionalKey(AttributeBooleanValue1),
     }),
@@ -2014,12 +2348,8 @@ export const DnsOptionsSpecification = /* @__PURE__ */ initializeSchema(() =>
     PrivateDnsPreference: Schema.optionalKey(Schema.String),
     PrivateDnsSpecifiedDomains: Schema.optionalKey(
       Schema.Array(Schema.String).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(10).annotate({
-          expected: "a value with a length of at most 10",
-        }),
+        Schema.isMinLength(0),
+        Schema.isMaxLength(10),
       ),
     ),
   })
@@ -2097,9 +2427,7 @@ export const VpnGateway = /* @__PURE__ */ initializeSchema(() =>
     awsXmlStruct(
       Schema.Struct({
         AmazonSideAsn: Schema.optionalKey(
-          Schema.Number.check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema.Number.check(Schema.isFinite()),
         ),
         Tags: Schema.optionalKey(awsXmlList(Schema.Array(Tag), "item")),
         VpnGatewayId: Schema.optionalKey(Schema.String),
@@ -2165,6 +2493,23 @@ export const DeleteVpcEndpointsResult = /* @__PURE__ */ initializeSchema(() =>
 
 export type DeleteVpcEndpointsResult = typeof DeleteVpcEndpointsResult.Type;
 
+export const DescribeAddressesResult = /* @__PURE__ */ initializeSchema(() =>
+  Schema.revealCodec(
+    awsXmlStruct(
+      Schema.Struct({
+        Addresses: Schema.optionalKey(
+          awsXmlList(Schema.Array(Address), "item"),
+        ),
+      }),
+      {
+        Addresses: "addressesSet",
+      },
+    ),
+  ),
+);
+
+export type DescribeAddressesResult = typeof DescribeAddressesResult.Type;
+
 export const SubnetIpv6CidrBlockAssociation = /* @__PURE__ */ initializeSchema(
   () =>
     Schema.revealCodec(
@@ -2189,6 +2534,61 @@ export const SubnetIpv6CidrBlockAssociation = /* @__PURE__ */ initializeSchema(
 
 export type SubnetIpv6CidrBlockAssociation =
   typeof SubnetIpv6CidrBlockAssociation.Type;
+
+export const NatGateway = /* @__PURE__ */ initializeSchema(() =>
+  Schema.revealCodec(
+    awsXmlStruct(
+      Schema.Struct({
+        CreateTime: Schema.optionalKey(
+          Schema.String.annotate({ format: "date-time" }),
+        ),
+        DeleteTime: Schema.optionalKey(
+          Schema.String.annotate({ format: "date-time" }),
+        ),
+        FailureCode: Schema.optionalKey(Schema.String),
+        FailureMessage: Schema.optionalKey(Schema.String),
+        NatGatewayAddresses: Schema.optionalKey(
+          awsXmlList(Schema.Array(NatGatewayAddress), "item"),
+        ),
+        NatGatewayId: Schema.optionalKey(Schema.String),
+        ProvisionedBandwidth: Schema.optionalKey(ProvisionedBandwidth),
+        State: Schema.optionalKey(NatGatewayState),
+        SubnetId: Schema.optionalKey(Schema.String),
+        VpcId: Schema.optionalKey(Schema.String),
+        Tags: Schema.optionalKey(awsXmlList(Schema.Array(Tag), "item")),
+        ConnectivityType: Schema.optionalKey(ConnectivityType),
+        AvailabilityMode: Schema.optionalKey(AvailabilityMode),
+        AutoScalingIps: Schema.optionalKey(AutoScalingIpsState),
+        AutoProvisionZones: Schema.optionalKey(AutoProvisionZonesState),
+        AttachedAppliances: Schema.optionalKey(
+          awsXmlList(Schema.Array(NatGatewayAttachedAppliance), "item"),
+        ),
+        RouteTableId: Schema.optionalKey(Schema.String),
+      }).annotate({ identifier: "NatGateway" }),
+      {
+        CreateTime: "createTime",
+        DeleteTime: "deleteTime",
+        FailureCode: "failureCode",
+        FailureMessage: "failureMessage",
+        NatGatewayAddresses: "natGatewayAddressSet",
+        NatGatewayId: "natGatewayId",
+        ProvisionedBandwidth: "provisionedBandwidth",
+        State: "state",
+        SubnetId: "subnetId",
+        VpcId: "vpcId",
+        Tags: "tagSet",
+        ConnectivityType: "connectivityType",
+        AvailabilityMode: "availabilityMode",
+        AutoScalingIps: "autoScalingIps",
+        AutoProvisionZones: "autoProvisionZones",
+        AttachedAppliances: "attachedApplianceSet",
+        RouteTableId: "routeTableId",
+      },
+    ),
+  ),
+);
+
+export type NatGateway = typeof NatGateway.Type;
 
 export const VpcEndpoint = /* @__PURE__ */ initializeSchema(() =>
   Schema.revealCodec(
@@ -2396,24 +2796,16 @@ export const NetworkInterfaceAttachment = /* @__PURE__ */ initializeSchema(() =>
         ),
         AttachmentId: Schema.optionalKey(Schema.String),
         DeleteOnTermination: Schema.optionalKey(Schema.Boolean),
-        DeviceIndex: Schema.optionalKey(
-          Schema.Number.check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
-        ),
+        DeviceIndex: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
         NetworkCardIndex: Schema.optionalKey(
-          Schema.Number.check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema.Number.check(Schema.isFinite()),
         ),
         InstanceId: Schema.optionalKey(Schema.String),
         InstanceOwnerId: Schema.optionalKey(Schema.String),
         Status: Schema.optionalKey(AttachmentStatus),
         EnaSrdSpecification: Schema.optionalKey(AttachmentEnaSrdSpecification),
         EnaQueueCount: Schema.optionalKey(
-          Schema.Number.check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema.Number.check(Schema.isFinite()),
         ),
       }).annotate({ identifier: "NetworkInterfaceAttachment" }),
       {
@@ -2469,6 +2861,25 @@ export const VpcEncryptionControlExclusions = /* @__PURE__ */ initializeSchema(
 export type VpcEncryptionControlExclusions =
   typeof VpcEncryptionControlExclusions.Type;
 
+export const AllocateAddressRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    Domain: Schema.optionalKey(DomainType1),
+    Address: Schema.optionalKey(Schema.String),
+    PublicIpv4Pool: Schema.optionalKey(Schema.String),
+    NetworkBorderGroup: Schema.optionalKey(Schema.String),
+    CustomerOwnedIpv4Pool: Schema.optionalKey(Schema.String),
+    TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification)),
+    IpamPoolId: Schema.optionalKey(Schema.String),
+    DryRun: Schema.optionalKey(Schema.Boolean),
+  }).pipe(
+    encodeKeys({
+      TagSpecifications: "TagSpecification",
+    }),
+  ),
+);
+
+export type AllocateAddressRequest = typeof AllocateAddressRequest.Type;
+
 export const CreateInternetGatewayRequest = /* @__PURE__ */ initializeSchema(
   () =>
     Schema.Struct({
@@ -2483,6 +2894,47 @@ export const CreateInternetGatewayRequest = /* @__PURE__ */ initializeSchema(
 
 export type CreateInternetGatewayRequest =
   typeof CreateInternetGatewayRequest.Type;
+
+export const CreateNatGatewayRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    AvailabilityMode: Schema.optionalKey(AvailabilityMode1),
+    AllocationId: Schema.optionalKey(Schema.String),
+    ClientToken: Schema.optionalKey(Schema.String),
+    DryRun: Schema.optionalKey(Schema.Boolean),
+    SubnetId: Schema.optionalKey(Schema.String),
+    VpcId: Schema.optionalKey(Schema.String),
+    AvailabilityZoneAddresses: Schema.optionalKey(
+      Schema.Array(AvailabilityZoneAddress),
+    ),
+    TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification)),
+    ConnectivityType: Schema.optionalKey(ConnectivityType1),
+    PrivateIpAddress: Schema.optionalKey(Schema.String),
+    SecondaryAllocationIds: Schema.optionalKey(Schema.Array(Schema.String)),
+    SecondaryPrivateIpAddresses: Schema.optionalKey(
+      Schema.Array(Schema.String),
+    ),
+    SecondaryPrivateIpAddressCount: Schema.optionalKey(
+      Schema.Number.check(
+        Schema.isFinite(),
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+        Schema.isLessThanOrEqualTo(31).annotate({
+          expected: "a value less than or equal to 31",
+        }),
+      ),
+    ),
+  }).pipe(
+    encodeKeys({
+      AvailabilityZoneAddresses: "AvailabilityZoneAddress",
+      TagSpecifications: "TagSpecification",
+      SecondaryAllocationIds: "SecondaryAllocationId",
+      SecondaryPrivateIpAddresses: "SecondaryPrivateIpAddress",
+    }),
+  ),
+);
+
+export type CreateNatGatewayRequest = typeof CreateNatGatewayRequest.Type;
 
 export const CreateRouteTableRequest = /* @__PURE__ */ initializeSchema(() =>
   Schema.Struct({
@@ -2511,15 +2963,11 @@ export const CreateSubnetRequest = /* @__PURE__ */ initializeSchema(() =>
     Ipv6Native: Schema.optionalKey(Schema.Boolean),
     Ipv4IpamPoolId: Schema.optionalKey(Schema.String),
     Ipv4NetmaskLength: Schema.optionalKey(
-      Schema.Number.check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+      Schema.Number.check(Schema.isFinite()),
     ),
     Ipv6IpamPoolId: Schema.optionalKey(Schema.String),
     Ipv6NetmaskLength: Schema.optionalKey(
-      Schema.Number.check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+      Schema.Number.check(Schema.isFinite()),
     ),
     DryRun: Schema.optionalKey(Schema.Boolean),
   }).pipe(
@@ -2538,15 +2986,11 @@ export const CreateVpcRequest = /* @__PURE__ */ initializeSchema(() =>
     Ipv6CidrBlock: Schema.optionalKey(Schema.String),
     Ipv4IpamPoolId: Schema.optionalKey(Schema.String),
     Ipv4NetmaskLength: Schema.optionalKey(
-      Schema.Number.check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+      Schema.Number.check(Schema.isFinite()),
     ),
     Ipv6IpamPoolId: Schema.optionalKey(Schema.String),
     Ipv6NetmaskLength: Schema.optionalKey(
-      Schema.Number.check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+      Schema.Number.check(Schema.isFinite()),
     ),
     Ipv6CidrBlockNetworkBorderGroup: Schema.optionalKey(Schema.String),
     VpcEncryptionControl: Schema.optionalKey(VpcEncryptionControlConfiguration),
@@ -2744,9 +3188,7 @@ export const Subnet = /* @__PURE__ */ initializeSchema(() =>
       Schema.Struct({
         AvailabilityZoneId: Schema.optionalKey(Schema.String),
         EnableLniAtDeviceIndex: Schema.optionalKey(
-          Schema.Number.check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema.Number.check(Schema.isFinite()),
         ),
         MapCustomerOwnedIpOnLaunch: Schema.optionalKey(Schema.Boolean),
         CustomerOwnedIpv4Pool: Schema.optionalKey(Schema.String),
@@ -2770,9 +3212,7 @@ export const Subnet = /* @__PURE__ */ initializeSchema(() =>
         VpcId: Schema.optionalKey(Schema.String),
         CidrBlock: Schema.optionalKey(Schema.String),
         AvailableIpAddressCount: Schema.optionalKey(
-          Schema.Number.check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema.Number.check(Schema.isFinite()),
         ),
         AvailabilityZone: Schema.optionalKey(Schema.String),
         DefaultForAz: Schema.optionalKey(Schema.Boolean),
@@ -2808,6 +3248,42 @@ export const Subnet = /* @__PURE__ */ initializeSchema(() =>
 );
 
 export type Subnet = typeof Subnet.Type;
+
+export const CreateNatGatewayResult = /* @__PURE__ */ initializeSchema(() =>
+  Schema.revealCodec(
+    awsXmlStruct(
+      Schema.Struct({
+        ClientToken: Schema.optionalKey(Schema.String),
+        NatGateway: Schema.optionalKey(NatGateway),
+      }),
+      {
+        ClientToken: "clientToken",
+        NatGateway: "natGateway",
+      },
+    ),
+  ),
+);
+
+export type CreateNatGatewayResult = typeof CreateNatGatewayResult.Type;
+
+export const DescribeNatGatewaysResult = /* @__PURE__ */ initializeSchema(() =>
+  Schema.revealCodec(
+    awsXmlStruct(
+      Schema.Struct({
+        NatGateways: Schema.optionalKey(
+          awsXmlList(Schema.Array(NatGateway), "item"),
+        ),
+        NextToken: Schema.optionalKey(Schema.String),
+      }),
+      {
+        NatGateways: "natGatewaySet",
+        NextToken: "nextToken",
+      },
+    ),
+  ),
+);
+
+export type DescribeNatGatewaysResult = typeof DescribeNatGatewaysResult.Type;
 
 export const CreateVpcEndpointResult = /* @__PURE__ */ initializeSchema(() =>
   Schema.revealCodec(

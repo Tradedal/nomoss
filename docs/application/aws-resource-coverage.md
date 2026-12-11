@@ -13,7 +13,7 @@ The [management registry](../../providers/aws/generated/managementRegistry.ts) l
 | CloudWatch Logs | LogGroup |
 | Cognito | UserPool, UserPoolClient, UserPoolDomain |
 | DynamoDB | Table |
-| EC2 | InternetGateway, Route, RouteTable, Subnet, SubnetRouteTableAssociation, VPC, VPCEndpoint, VPCGatewayAttachment |
+| EC2 | Elastic IP (EIP), InternetGateway, NatGateway, Route, RouteTable, Subnet, SubnetRouteTableAssociation, VPC, VPCEndpoint, VPCGatewayAttachment |
 | EventBridge | Rule |
 | IAM | Role |
 | Lambda | EventInvokeConfig, Function, Permission |
@@ -83,6 +83,10 @@ Declare an [internet gateway](../../providers/aws/generated/resources/ec2/intern
 
 For a public subnet, declare the [VPC gateway attachment](../../providers/aws/generated/resources/ec2/vpcgatewayattachment.ts) and the [default route](../../providers/aws/generated/resources/ec2/route.ts). Pass the gateway to the route as its target. Call `requireBefore(attachment.key, route.key, reason)` inside the stack declaration to make apply confirm the attachment first and teardown remove the route first. The [live routing case](../../tests/aws/native/ec2/routeTable.integration.test.ts) verifies that replacing the VPC restores the subnet's active default route through the same internet gateway.
 
+For IPv4 egress from a private subnet, pass an [Elastic IP](../../providers/aws/generated/resources/ec2/eip.ts) as the `AllocationId` of a [public NAT gateway](../../providers/aws/generated/resources/ec2/natgateway.ts) in a public subnet. Make the gateway depend on the public subnet's route table association and internet route with `requireBefore`. Use the NAT gateway as the target of the private route table's default route. Keep an isolated subnet in a separate table without a default route. The [local routing case](../../tests/aws/ec2PrivateRouting.test.ts) verifies the route and recovery after an interrupted allocation.
+
+The Elastic IP policy manages allocations and tags. Instance association and address transfer require separate support. The NAT gateway policy updates tags in place. To replace a public NAT gateway while it still serves traffic, use a different Elastic IP allocation for the replacement.
+
 ## Public DNS and TLS
 
 Nomoss manages [Route 53 public hosted zones](../../providers/aws/management/route53/hostedZone.ts) and [record sets](../../providers/aws/management/route53/recordSet.ts). The record policy accepts every record type in the Route 53 model, including aliases and records with routing policies. Use [record adoption](resource-operations.md#adopt-an-existing-record-set) to claim a retained record while keeping its DNS answers.
@@ -130,7 +134,7 @@ The [SDK feature table](aws-sdk-feature-support.md) describes protocol, routing,
 | DataSync | [datasync.json](../../tools/awsServiceResources/sources/datasync.json) | Published all 53 operations. | `ListTasks` found no tasks. [Trace](http://localhost:16686/trace/d73dde96fe50b807ecf3e18b1c5cb21d) |
 | Direct Connect | [direct-connect.json](../../tools/awsServiceResources/sources/direct-connect.json) | Published all 73 operations. | `DescribeLocations` returned 14 locations. [Trace](http://localhost:16686/trace/18fa611665110c127c295a03ebbe2de5) |
 | DynamoDB | [dynamodb.json](../../tools/awsServiceResources/sources/dynamodb.json) | Published all 58 operations. | Pending. |
-| EC2 | [ec2.json](../../tools/awsServiceResources/sources/ec2.json) | Exports operations for VPCs, subnets, route tables, subnet route table associations, routes, internet gateways, and VPC gateway attachments. Describe operations for VPCs, subnets, route tables, and internet gateways have page streams. | Live stacks verified subnet updates, route table reassignment, gateway tag ownership, and restoration of an active default route after VPC replacement. |
+| EC2 | [ec2.json](../../tools/awsServiceResources/sources/ec2.json) | Exports operations for VPCs, subnets, routes, route tables, subnet route table associations, internet gateways, gateway attachments, Elastic IPs, and NAT gateways. Describe operations for VPCs, subnets, route tables, internet gateways, and NAT gateways have page streams. | Live stacks verified subnet updates, route table reassignment, gateway tag ownership, and restoration of an active default route after VPC replacement. The local private routing case verifies Elastic IP recovery, NAT routing, and teardown. |
 | ECR | [ecr.json](../../tools/awsServiceResources/sources/ecr.json) | Published all 62 operations. | `DescribeRepositories` returned a repository. [Trace](http://localhost:16686/trace/2a9b05a299113e0e3847d7170f8b0d5d) |
 | ECS | [ecs.json](../../tools/awsServiceResources/sources/ecs.json) | Published all 88 operations. | Pending. |
 | EFS | [efs.json](../../tools/awsServiceResources/sources/efs.json) | Published all 31 operations. | `DescribeFileSystems` returned a file system. [Trace](http://localhost:16686/trace/75d549855a41c88915f6a274c1f03d1c) |

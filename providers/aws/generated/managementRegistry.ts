@@ -300,6 +300,23 @@ export const awsManagementCatalog = {
       };
     },
   },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:ec2:eip:create": {
+    resourceType: {
+      provider: "aws",
+      service: "ec2",
+      resource: "eip",
+      operation: "create",
+    },
+    load: async () => {
+      const policyModule = await import("../management/ec2/elasticIp.js");
+      const declaration = await import("./resources/ec2/eip.js");
+      return {
+        policy: policyModule.ElasticIpPolicy,
+        schema: declaration.AWSEIPResourceSchema,
+        outputsSchema: declaration.AWSEIPOutputsSchema,
+      };
+    },
+  },
   "nomoss/providers/resourceCommandPolicyLayer/aws:ec2:internetgateway:create":
     {
       resourceType: {
@@ -320,6 +337,23 @@ export const awsManagementCatalog = {
         };
       },
     },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:ec2:natgateway:create": {
+    resourceType: {
+      provider: "aws",
+      service: "ec2",
+      resource: "natgateway",
+      operation: "create",
+    },
+    load: async () => {
+      const policyModule = await import("../management/ec2/natGateway.js");
+      const declaration = await import("./resources/ec2/natgateway.js");
+      return {
+        policy: policyModule.NatGatewayPolicy,
+        schema: declaration.AWSNatGatewayResourceSchema,
+        outputsSchema: declaration.AWSNatGatewayOutputsSchema,
+      };
+    },
+  },
   "nomoss/providers/resourceCommandPolicyLayer/aws:ec2:route:create": {
     resourceType: {
       provider: "aws",
