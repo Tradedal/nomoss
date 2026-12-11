@@ -1,5 +1,57 @@
 # Changelog
 
+## [0.0.11-dev](https://github.com/Tradedal/nomoss/compare/v0.0.9-dev...v0.0.11-dev) (2026-12-11)
+
+
+### Features
+
+* **aws:** bootstrap stack targets and select roles automatically ([3d8eb76](https://github.com/Tradedal/nomoss/commit/3d8eb764a097b1918a59f6fcb8fc1e35bfa35ace))
+* **aws:** connect EventBridge rules to Lambda and manage failure reporting ([96ca6e9](https://github.com/Tradedal/nomoss/commit/96ca6e95a3f8039f4a4b066a80c43f59c10cb64b))
+* **aws:** integrate private subnet egress through NAT gateways ([4a5884d](https://github.com/Tradedal/nomoss/commit/4a5884d0472837a820d9f03554a812698af2f797))
+* **aws:** manage cross-account resource shares through RAM ([00cb057](https://github.com/Tradedal/nomoss/commit/00cb0578ce756422a709eed95469b5c733972e30))
+* **aws:** manage Items API resources and resume Lambda VPC teardown ([2c79b69](https://github.com/Tradedal/nomoss/commit/2c79b6986ddbff6ef7c7fcfbc7474a37aaf69705))
+* **aws:** manage private subnet egress through NAT gateways ([c03e123](https://github.com/Tradedal/nomoss/commit/c03e123b015bae7e2dd16f6414bb53472c1adb48))
+* **aws:** manage Systems Manager parameters in native stacks ([6622379](https://github.com/Tradedal/nomoss/commit/662237904090a2fbbe1bc71afa556a7b7a41a773))
+* **aws:** publish standalone clients for Node and browser runtimes ([cdd15b9](https://github.com/Tradedal/nomoss/commit/cdd15b919fde7e070d9ef5302d43d9c02569fc28))
+* **aws:** reference resource outputs in dependent inputs ([b219df1](https://github.com/Tradedal/nomoss/commit/b219df1d201fad8090c0fa45010b5a1014a45524))
+* **aws:** run application commands with the bootstrap deploy role ([e528e35](https://github.com/Tradedal/nomoss/commit/e528e35c15803679390dc95239c2790a9728df9a))
+* **aws:** run native resource policies as Effect services ([97cbadc](https://github.com/Tradedal/nomoss/commit/97cbadcfd2966ec83f8a2290c8301e5335316cb8))
+* **aws:** serve private S3 sites through CloudFront with ACM and Route 53 ([335f82b](https://github.com/Tradedal/nomoss/commit/335f82b6abdfad31b3c93575692c2455f1b659bd))
+* **core:** support adopting existing resources into stacks ([ff7a18c](https://github.com/Tradedal/nomoss/commit/ff7a18c8dff685451e4d0cd91951045b6fb53905))
+* **examples:** deploy a private Items API with Nomoss ([1295b08](https://github.com/Tradedal/nomoss/commit/1295b08eea07f52f8cdef3fa4eafe534743bbee3))
+* **route53:** adopt and manage all DNS record types ([1fcd857](https://github.com/Tradedal/nomoss/commit/1fcd8572d5ec1c52244ad645a750c0d69cbae30b))
+* **route53:** manage public hosted zones and DNS records ([5c62de2](https://github.com/Tradedal/nomoss/commit/5c62de21a112dce49e5f1bd7942a359e1628e720))
+* **stack:** persist cleanup data for interrupted resource removals ([8044b96](https://github.com/Tradedal/nomoss/commit/8044b969ebb5ed44efe7223f9e4a7b2be7ef2eb9))
+
+
+### Bug Fixes
+
+* **aws:** load the XML reader through a static import ([e3dadcc](https://github.com/Tradedal/nomoss/commit/e3dadcc4d916dadbdec82423e543e7ad0a4e637b))
+* **aws:** resolve shared profile credentials before assuming roles ([57f121c](https://github.com/Tradedal/nomoss/commit/57f121ca803337102e24254bfae7778393c70687))
+* **aws:** retry ACM deletion while certificates are associated ([3dd8b63](https://github.com/Tradedal/nomoss/commit/3dd8b63bcecc0def95d343d6bf51db2d041b3d5b))
+* **aws:** ship all generated CloudWatch Logs declarations ([7c1c62f](https://github.com/Tradedal/nomoss/commit/7c1c62f2a5134076ef2f3cfa8683feb07812b447))
+* **aws:** validate the split XML reader with the Effect compiler ([cae31bc](https://github.com/Tradedal/nomoss/commit/cae31bc4708316822546ef99bf1bca9884c56ee4))
+* **codegen:** validate generated CloudWatch Logs declarations ([9c576ab](https://github.com/Tradedal/nomoss/commit/9c576ab91ec37a1470b5f81ae8077141f707099b))
+* **core:** keep dependent resources unchanged when their inputs stay the same ([8d99029](https://github.com/Tradedal/nomoss/commit/8d9902950462ac0b52943bbe070e64b17a6f1536))
+* **core:** preserve stack state after interrupted changes ([217fa7b](https://github.com/Tradedal/nomoss/commit/217fa7b2417338789f2f04022a4f433ac0a682b8))
+* **route53:** plan replacements when record identities change ([35738dd](https://github.com/Tradedal/nomoss/commit/35738dd8b82282443e180afa63887ee7ecb2fded))
+* **s3:** accept the no-content response after applying a bucket policy ([a5845ce](https://github.com/Tradedal/nomoss/commit/a5845ce35bffc5f0d160fd14a9e2fcdbec8815fd))
+* **stack:** preserve resource identity and manage apply execution ([a4eed72](https://github.com/Tradedal/nomoss/commit/a4eed72163eb28e4cf8754982ad599387d34f525))
+* **stack:** resolve inputs from resource output references only ([8a0fcb4](https://github.com/Tradedal/nomoss/commit/8a0fcb48c2092027cea6f28bd20b030600419e0d))
+* **stack:** retain AWS identifiers during in-place updates ([258a96f](https://github.com/Tradedal/nomoss/commit/258a96fe50485d45a935c0f6e09e40e151801008))
+* **stack:** stop in-progress declarations when the runtime closes ([8dc53bc](https://github.com/Tradedal/nomoss/commit/8dc53bc69e5d528c4868b3e65fcef33d2d6ba84e))
+* **stripe:** recover interrupted creates and confirm resource changes ([b54f43d](https://github.com/Tradedal/nomoss/commit/b54f43df481a1129a457999cec995e91ebd9d810))
+
+
+### Performance Improvements
+
+* **stack:** start resources as soon as their prerequisites finish ([496ddf3](https://github.com/Tradedal/nomoss/commit/496ddf3a79be17ab8ae06a0ad63879f0cf6dcc5e))
+
+
+### Miscellaneous Chores
+
+* **release:** prepare the 0.0.11-dev preview ([5df7421](https://github.com/Tradedal/nomoss/commit/5df7421165946206dd3efda93e573bb90dbef544))
+
 ## [0.0.9-dev](https://github.com/Tradedal/nomoss/compare/v0.0.8...v0.0.9-dev) (2026-12-02)
 
 
