@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.11-dev.1](https://github.com/Tradedal/nomoss/compare/v0.0.11-dev...v0.0.11-dev.1) (2026-12-11)
+
+
+### Bug Fixes
+
+* **aws:** restore typed inputs on full Query clients ([21229ff](https://github.com/Tradedal/nomoss/commit/21229ff8d937f9e0d4557b490408fc5f805c0880))
+* **codegen:** keep generated resource types aligned with their schemas ([f112f9b](https://github.com/Tradedal/nomoss/commit/f112f9b3d5a26ac71d73da1228beb5ea15f0d2fa))
+
 ## [0.0.11-dev](https://github.com/Tradedal/nomoss/compare/v0.0.9-dev...v0.0.11-dev) (2026-12-11)
 
 
