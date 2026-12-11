@@ -7,12 +7,6 @@
 
 * **aws:** ship standalone clients and native networking resources ([0759fe1](https://github.com/Tradedal/nomoss/commit/0759fe17bd480faf0f1fd09d0b468273ce4af2d8))
 
-
-### Bug Fixes
-
-* **release:** retry only the remaining verified provider stages ([a29a65a](https://github.com/Tradedal/nomoss/commit/a29a65a51d4a275fef55d657f3dd55bf6ce28eaa))
-* **release:** retry remaining provider stages from verified archives ([119e631](https://github.com/Tradedal/nomoss/commit/119e6314d585be9c2987d4397b64e055a7a10184))
-
 ## [0.0.10](https://github.com/Tradedal/nomoss/compare/v0.0.9...v0.0.10) (2026-12-07)
 
 
