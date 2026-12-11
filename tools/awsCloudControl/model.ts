@@ -160,6 +160,7 @@ export const AwsRestRequest = Schema.TaggedStruct("Rest", {
       contentType: Schema.NonEmptyString,
       streaming: Schema.Boolean,
       required: Schema.Boolean,
+      eventStream: Schema.optionalKey(Schema.Literal(true)),
     }),
   ),
   "x-aws-rest-response": Schema.optionalKey(
@@ -169,6 +170,8 @@ export const AwsRestRequest = Schema.TaggedStruct("Rest", {
         Schema.Struct({
           member: Schema.NonEmptyString,
           contentType: Schema.NonEmptyString,
+          streaming: Schema.optionalKey(Schema.Literal(true)),
+          required: Schema.optionalKey(Schema.Literal(true)),
         }),
       ),
       headers: Schema.Record(Schema.String, Schema.String),

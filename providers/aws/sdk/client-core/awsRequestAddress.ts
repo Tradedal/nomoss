@@ -32,6 +32,7 @@ export type AwsAddress = {
   readonly headers?: Headers.Input | undefined;
   readonly signingName?: string | undefined;
   readonly signingRegion: string;
+  readonly signingRegionSet?: ReadonlyArray<string> | undefined;
   readonly disableDoubleEncoding: boolean;
   readonly disableNormalizePath?: boolean | undefined;
   readonly bucketInAddress?: boolean | undefined;
@@ -160,6 +161,38 @@ const resolveRoute = Effect.fn("AwsHttpTransport.resolveRoute")(function* (
         Effect.flatMap(({ selectAccountAddress }) =>
           selectAccountAddress(selection, input, settings),
         ),
+      ),
+    ),
+    // The OptionalHost route uses the regional rules when the member is
+    // missing. A supplied SES global ID can contain multiple DNS labels.
+    // See refs/smithy/docs/source-2.0/additional-specs/rules-engine/parameters.rst (contextParam).
+    Match.tag("OptionalHost", ({ member, absent, present }) =>
+      Option.fromNullishOr(input[member]).pipe(
+        Option.match({
+          onNone: () => Effect.succeed({ routes: absent, member: "" }),
+          onSome: (value) =>
+            Schema.decodeUnknownEffect(Schema.String)(value).pipe(
+              Effect.flatMap((label) =>
+                Schema.decodeEffect(hostLabels)(label.split(".")).pipe(
+                  Effect.map(() => ({ routes: present, member: label })),
+                ),
+              ),
+              Effect.mapError(
+                () =>
+                  new AwsRequestError({
+                    message: `Invalid ${member} for ${operation}`,
+                  }),
+              ),
+            ),
+        }),
+        Effect.map((route) => ({
+          ...route,
+          placement: "Resolved" as const,
+          region: settings.Region,
+          fields: {},
+          bucketInAddress: false,
+          accountInAddress: false,
+        })),
       ),
     ),
     Match.orElse((routes) =>
@@ -324,10 +357,14 @@ export const resolveAwsAddress = Effect.fn("AwsHttpTransport.resolveAddress")(
       headers: route.headers,
       signingName: route.signingName,
       signingRegion: route.signingRegion,
+      signingRegionSet: route.signingRegionSet,
       disableDoubleEncoding: route.disableDoubleEncoding ?? false,
       disableNormalizePath: route.disableNormalizePath,
       bucketInAddress: route.bucketInAddress,
-      s3Express: Option.fromUndefinedOr(route.authScheme).pipe(
+      s3Express: Option.liftPredicate(
+        route.authScheme,
+        (scheme) => scheme === "sigv4-s3express",
+      ).pipe(
         Option.map(() => ({
           bucket: route.member,
           origin: resolved.origin,

@@ -1,0 +1,9 @@
+{
+  "serviceName": "ACMPCA",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/acm-pca/service/2017-08-22/acm-pca-2017-08-22.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "9cf0f2b185ec56f60e3739eef881a431208098f2af2757b3d5384958d09f9b8f",
+    "serviceId": "com.amazonaws.acmpca#ACMPrivateCA"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "serviceName": "DynamoDBStreams",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/dynamodb-streams/service/2012-08-10/dynamodb-streams-2012-08-10.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "a5723166fba32c1a59e8de923a0919c4e959645722e4f48f728ac3fded793332",
+    "serviceId": "com.amazonaws.dynamodbstreams#DynamoDBStreams_20120810"
+  }
+}

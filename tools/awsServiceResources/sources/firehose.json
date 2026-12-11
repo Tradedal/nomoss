@@ -1,0 +1,50 @@
+{
+  "serviceName": "Firehose",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/firehose/service/2015-08-04/firehose-2015-08-04.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "467874a2c6ed3341efcecfc3c6057939af28fb19eb129baa03e94787f03a4ce5",
+    "serviceId": "com.amazonaws.firehose#Firehose_20150804",
+    "corrections": [
+      {
+        "id": "firehose-snowflakeprivatelinkvpceid-unicode-pattern",
+        "reason": "Use ECMAScript Unicode syntax for the literal punctuation in the Smithy pattern.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.firehose#SnowflakePrivateLinkVpceId",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^([a-zA-Z0-9\\-\\_]+\\.){2,3}vpce\\.[a-zA-Z0-9\\-]*\\.vpce-svc\\-[a-zA-Z0-9\\-]{17}$",
+        "value": "^([a-zA-Z0-9\\-_]+\\.){2,3}vpce\\.[a-zA-Z0-9\\-]*\\.vpce-svc-[a-zA-Z0-9\\-]{17}$"
+      },
+      {
+        "id": "firehose-stringwithlettersdigitsunderscoresdots-unicode-pattern",
+        "reason": "Use ECMAScript Unicode syntax for the literal punctuation in the Smithy pattern.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.firehose#StringWithLettersDigitsUnderscoresDots",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[a-zA-Z0-9\\.\\_]+$",
+        "value": "^[a-zA-Z0-9\\._]+$"
+      },
+      {
+        "id": "firehose-vpcendpointservicename-unicode-pattern",
+        "reason": "Use ECMAScript Unicode syntax for the literal punctuation in the Smithy pattern.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.firehose#VpcEndpointServiceName",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^([a-zA-Z0-9\\-\\_]+\\.){2,3}vpce\\.[a-zA-Z0-9\\-]*\\.vpce-svc\\-[a-zA-Z0-9\\-]{17}$",
+        "value": "^([a-zA-Z0-9\\-_]+\\.){2,3}vpce\\.[a-zA-Z0-9\\-]*\\.vpce-svc-[a-zA-Z0-9\\-]{17}$"
+      }
+    ]
+  }
+}

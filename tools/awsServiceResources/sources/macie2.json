@@ -1,0 +1,9 @@
+{
+  "serviceName": "Macie2",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/macie2/service/2020-01-01/macie2-2020-01-01.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "955d6cb7818b30536daa0a7f928044b0349f7e84cec9400022b024b10c70a6cf",
+    "serviceId": "com.amazonaws.macie2#Macie2"
+  }
+}

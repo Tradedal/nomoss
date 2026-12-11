@@ -1,0 +1,37 @@
+{
+  "serviceName": "Budgets",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/budgets/service/2016-10-20/budgets-2016-10-20.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "93e3e3c3c1998595f61f0e5b50a75247dbcee421bee3d0b72f6ade0e9d931cfc",
+    "serviceId": "com.amazonaws.budgets#AWSBudgetServiceGateway",
+    "corrections": [
+      {
+        "id": "budgets-budgetname-unicode-pattern",
+        "reason": "The script tag branch matches case insensitively. ECMAScript uses a scoped modifier group for that branch.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.budgets#BudgetName",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^(?![^:\\\\]*/action/|(?i).*<script>.*</script>.*)[^:\\\\]+$",
+        "value": "^(?![^:\\\\]*/action/|(?i:.*<script>.*</script>.*))[^:\\\\]+$"
+      },
+      {
+        "id": "budgets-subscriberaddress-unicode-pattern",
+        "reason": "Use ECMAScript Unicode syntax for the literal punctuation in the Smithy pattern.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.budgets#SubscriberAddress",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^(.*[\\n\\r\\t\\f\\ ]?)*$",
+        "value": "^(.*[\\n\\r\\t\\f ]?)*$"
+      }
+    ]
+  }
+}

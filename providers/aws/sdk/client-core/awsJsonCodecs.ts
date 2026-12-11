@@ -10,6 +10,7 @@ export {
   awsHttpBlobBody,
   awsHttpBlobRequest,
   awsHttpQueryParams,
+  awsHttpRequiredBlobBody,
 } from "./awsHttpContract.js";
 
 /**

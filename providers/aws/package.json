@@ -179,6 +179,90 @@
     "./eventbridge/schemas": "./sdk/generated/clients/eventbridge/schemas.ts",
     "./secrets-manager": "./sdk/generated/clients/secrets-manager/client.ts",
     "./secrets-manager/schemas": "./sdk/generated/clients/secrets-manager/schemas.ts",
+    "./accessanalyzer": "./sdk/generated/clients/accessanalyzer/client.ts",
+    "./accessanalyzer/schemas": "./sdk/generated/clients/accessanalyzer/schemas.ts",
+    "./acm-pca": "./sdk/generated/clients/acm-pca/client.ts",
+    "./acm-pca/schemas": "./sdk/generated/clients/acm-pca/schemas.ts",
+    "./appconfig": "./sdk/generated/clients/appconfig/client.ts",
+    "./appconfig/schemas": "./sdk/generated/clients/appconfig/schemas.ts",
+    "./appconfigdata": "./sdk/generated/clients/appconfigdata/client.ts",
+    "./appconfigdata/schemas": "./sdk/generated/clients/appconfigdata/schemas.ts",
+    "./athena": "./sdk/generated/clients/athena/client.ts",
+    "./athena/schemas": "./sdk/generated/clients/athena/schemas.ts",
+    "./batch": "./sdk/generated/clients/batch/client.ts",
+    "./batch/schemas": "./sdk/generated/clients/batch/schemas.ts",
+    "./budgets": "./sdk/generated/clients/budgets/client.ts",
+    "./budgets/schemas": "./sdk/generated/clients/budgets/schemas.ts",
+    "./codeartifact": "./sdk/generated/clients/codeartifact/client.ts",
+    "./codeartifact/schemas": "./sdk/generated/clients/codeartifact/schemas.ts",
+    "./codeconnections": "./sdk/generated/clients/codeconnections/client.ts",
+    "./codeconnections/schemas": "./sdk/generated/clients/codeconnections/schemas.ts",
+    "./compute-optimizer": "./sdk/generated/clients/compute-optimizer/client.ts",
+    "./compute-optimizer/schemas": "./sdk/generated/clients/compute-optimizer/schemas.ts",
+    "./cost-and-usage-report-service": "./sdk/generated/clients/cost-and-usage-report-service/client.ts",
+    "./cost-and-usage-report-service/schemas": "./sdk/generated/clients/cost-and-usage-report-service/schemas.ts",
+    "./cost-explorer": "./sdk/generated/clients/cost-explorer/client.ts",
+    "./cost-explorer/schemas": "./sdk/generated/clients/cost-explorer/schemas.ts",
+    "./cost-optimization-hub": "./sdk/generated/clients/cost-optimization-hub/client.ts",
+    "./cost-optimization-hub/schemas": "./sdk/generated/clients/cost-optimization-hub/schemas.ts",
+    "./docdb": "./sdk/generated/clients/docdb/client.ts",
+    "./docdb/schemas": "./sdk/generated/clients/docdb/schemas.ts",
+    "./dynamodb-streams": "./sdk/generated/clients/dynamodb-streams/client.ts",
+    "./dynamodb-streams/schemas": "./sdk/generated/clients/dynamodb-streams/schemas.ts",
+    "./ecr-public": "./sdk/generated/clients/ecr-public/client.ts",
+    "./ecr-public/schemas": "./sdk/generated/clients/ecr-public/schemas.ts",
+    "./elasticache": "./sdk/generated/clients/elasticache/client.ts",
+    "./elasticache/schemas": "./sdk/generated/clients/elasticache/schemas.ts",
+    "./firehose": "./sdk/generated/clients/firehose/client.ts",
+    "./firehose/schemas": "./sdk/generated/clients/firehose/schemas.ts",
+    "./global-accelerator": "./sdk/generated/clients/global-accelerator/client.ts",
+    "./global-accelerator/schemas": "./sdk/generated/clients/global-accelerator/schemas.ts",
+    "./glue": "./sdk/generated/clients/glue/client.ts",
+    "./glue/schemas": "./sdk/generated/clients/glue/schemas.ts",
+    "./guardduty": "./sdk/generated/clients/guardduty/client.ts",
+    "./guardduty/schemas": "./sdk/generated/clients/guardduty/schemas.ts",
+    "./inspector2": "./sdk/generated/clients/inspector2/client.ts",
+    "./inspector2/schemas": "./sdk/generated/clients/inspector2/schemas.ts",
+    "./kafka": "./sdk/generated/clients/kafka/client.ts",
+    "./kafka/schemas": "./sdk/generated/clients/kafka/schemas.ts",
+    "./kafkaconnect": "./sdk/generated/clients/kafkaconnect/client.ts",
+    "./kafkaconnect/schemas": "./sdk/generated/clients/kafkaconnect/schemas.ts",
+    "./macie2": "./sdk/generated/clients/macie2/client.ts",
+    "./macie2/schemas": "./sdk/generated/clients/macie2/schemas.ts",
+    "./network-firewall": "./sdk/generated/clients/network-firewall/client.ts",
+    "./network-firewall/schemas": "./sdk/generated/clients/network-firewall/schemas.ts",
+    "./opensearch": "./sdk/generated/clients/opensearch/client.ts",
+    "./opensearch/schemas": "./sdk/generated/clients/opensearch/schemas.ts",
+    "./opensearchserverless": "./sdk/generated/clients/opensearchserverless/client.ts",
+    "./opensearchserverless/schemas": "./sdk/generated/clients/opensearchserverless/schemas.ts",
+    "./rds-data": "./sdk/generated/clients/rds-data/client.ts",
+    "./rds-data/schemas": "./sdk/generated/clients/rds-data/schemas.ts",
+    "./redshift": "./sdk/generated/clients/redshift/client.ts",
+    "./redshift/schemas": "./sdk/generated/clients/redshift/schemas.ts",
+    "./redshift-data": "./sdk/generated/clients/redshift-data/client.ts",
+    "./redshift-data/schemas": "./sdk/generated/clients/redshift-data/schemas.ts",
+    "./redshift-serverless": "./sdk/generated/clients/redshift-serverless/client.ts",
+    "./redshift-serverless/schemas": "./sdk/generated/clients/redshift-serverless/schemas.ts",
+    "./resource-explorer-2": "./sdk/generated/clients/resource-explorer-2/client.ts",
+    "./resource-explorer-2/schemas": "./sdk/generated/clients/resource-explorer-2/schemas.ts",
+    "./resource-groups": "./sdk/generated/clients/resource-groups/client.ts",
+    "./resource-groups/schemas": "./sdk/generated/clients/resource-groups/schemas.ts",
+    "./resource-groups-tagging-api": "./sdk/generated/clients/resource-groups-tagging-api/client.ts",
+    "./resource-groups-tagging-api/schemas": "./sdk/generated/clients/resource-groups-tagging-api/schemas.ts",
+    "./savingsplans": "./sdk/generated/clients/savingsplans/client.ts",
+    "./savingsplans/schemas": "./sdk/generated/clients/savingsplans/schemas.ts",
+    "./securityhub": "./sdk/generated/clients/securityhub/client.ts",
+    "./securityhub/schemas": "./sdk/generated/clients/securityhub/schemas.ts",
+    "./service-quotas": "./sdk/generated/clients/service-quotas/client.ts",
+    "./service-quotas/schemas": "./sdk/generated/clients/service-quotas/schemas.ts",
+    "./transfer": "./sdk/generated/clients/transfer/client.ts",
+    "./transfer/schemas": "./sdk/generated/clients/transfer/schemas.ts",
+    "./xray": "./sdk/generated/clients/xray/client.ts",
+    "./xray/schemas": "./sdk/generated/clients/xray/schemas.ts",
+    "./sesv2": "./sdk/generated/clients/sesv2/client.ts",
+    "./sesv2/schemas": "./sdk/generated/clients/sesv2/schemas.ts",
+    "./bedrock-runtime": "./sdk/generated/clients/bedrock-runtime/client.ts",
+    "./bedrock-runtime/schemas": "./sdk/generated/clients/bedrock-runtime/schemas.ts",
     "./bootstrap": "./awsBootstrap.ts",
     "./events/targets": "./resources/events/targets.ts",
     "./provider": "./runtime.ts",
@@ -774,6 +858,342 @@
       "./secrets-manager/schemas": {
         "types": "./dist/sdk/generated/clients/secrets-manager/schemas.d.ts",
         "default": "./dist/sdk/generated/clients/secrets-manager/schemas.js"
+      },
+      "./accessanalyzer": {
+        "types": "./dist/sdk/generated/clients/accessanalyzer/client.d.ts",
+        "default": "./dist/sdk/generated/clients/accessanalyzer/client.js"
+      },
+      "./accessanalyzer/schemas": {
+        "types": "./dist/sdk/generated/clients/accessanalyzer/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/accessanalyzer/schemas.js"
+      },
+      "./acm-pca": {
+        "types": "./dist/sdk/generated/clients/acm-pca/client.d.ts",
+        "default": "./dist/sdk/generated/clients/acm-pca/client.js"
+      },
+      "./acm-pca/schemas": {
+        "types": "./dist/sdk/generated/clients/acm-pca/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/acm-pca/schemas.js"
+      },
+      "./appconfig": {
+        "types": "./dist/sdk/generated/clients/appconfig/client.d.ts",
+        "default": "./dist/sdk/generated/clients/appconfig/client.js"
+      },
+      "./appconfig/schemas": {
+        "types": "./dist/sdk/generated/clients/appconfig/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/appconfig/schemas.js"
+      },
+      "./appconfigdata": {
+        "types": "./dist/sdk/generated/clients/appconfigdata/client.d.ts",
+        "default": "./dist/sdk/generated/clients/appconfigdata/client.js"
+      },
+      "./appconfigdata/schemas": {
+        "types": "./dist/sdk/generated/clients/appconfigdata/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/appconfigdata/schemas.js"
+      },
+      "./athena": {
+        "types": "./dist/sdk/generated/clients/athena/client.d.ts",
+        "default": "./dist/sdk/generated/clients/athena/client.js"
+      },
+      "./athena/schemas": {
+        "types": "./dist/sdk/generated/clients/athena/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/athena/schemas.js"
+      },
+      "./batch": {
+        "types": "./dist/sdk/generated/clients/batch/client.d.ts",
+        "default": "./dist/sdk/generated/clients/batch/client.js"
+      },
+      "./batch/schemas": {
+        "types": "./dist/sdk/generated/clients/batch/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/batch/schemas.js"
+      },
+      "./budgets": {
+        "types": "./dist/sdk/generated/clients/budgets/client.d.ts",
+        "default": "./dist/sdk/generated/clients/budgets/client.js"
+      },
+      "./budgets/schemas": {
+        "types": "./dist/sdk/generated/clients/budgets/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/budgets/schemas.js"
+      },
+      "./codeartifact": {
+        "types": "./dist/sdk/generated/clients/codeartifact/client.d.ts",
+        "default": "./dist/sdk/generated/clients/codeartifact/client.js"
+      },
+      "./codeartifact/schemas": {
+        "types": "./dist/sdk/generated/clients/codeartifact/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/codeartifact/schemas.js"
+      },
+      "./codeconnections": {
+        "types": "./dist/sdk/generated/clients/codeconnections/client.d.ts",
+        "default": "./dist/sdk/generated/clients/codeconnections/client.js"
+      },
+      "./codeconnections/schemas": {
+        "types": "./dist/sdk/generated/clients/codeconnections/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/codeconnections/schemas.js"
+      },
+      "./compute-optimizer": {
+        "types": "./dist/sdk/generated/clients/compute-optimizer/client.d.ts",
+        "default": "./dist/sdk/generated/clients/compute-optimizer/client.js"
+      },
+      "./compute-optimizer/schemas": {
+        "types": "./dist/sdk/generated/clients/compute-optimizer/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/compute-optimizer/schemas.js"
+      },
+      "./cost-and-usage-report-service": {
+        "types": "./dist/sdk/generated/clients/cost-and-usage-report-service/client.d.ts",
+        "default": "./dist/sdk/generated/clients/cost-and-usage-report-service/client.js"
+      },
+      "./cost-and-usage-report-service/schemas": {
+        "types": "./dist/sdk/generated/clients/cost-and-usage-report-service/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/cost-and-usage-report-service/schemas.js"
+      },
+      "./cost-explorer": {
+        "types": "./dist/sdk/generated/clients/cost-explorer/client.d.ts",
+        "default": "./dist/sdk/generated/clients/cost-explorer/client.js"
+      },
+      "./cost-explorer/schemas": {
+        "types": "./dist/sdk/generated/clients/cost-explorer/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/cost-explorer/schemas.js"
+      },
+      "./cost-optimization-hub": {
+        "types": "./dist/sdk/generated/clients/cost-optimization-hub/client.d.ts",
+        "default": "./dist/sdk/generated/clients/cost-optimization-hub/client.js"
+      },
+      "./cost-optimization-hub/schemas": {
+        "types": "./dist/sdk/generated/clients/cost-optimization-hub/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/cost-optimization-hub/schemas.js"
+      },
+      "./docdb": {
+        "types": "./dist/sdk/generated/clients/docdb/client.d.ts",
+        "default": "./dist/sdk/generated/clients/docdb/client.js"
+      },
+      "./docdb/schemas": {
+        "types": "./dist/sdk/generated/clients/docdb/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/docdb/schemas.js"
+      },
+      "./dynamodb-streams": {
+        "types": "./dist/sdk/generated/clients/dynamodb-streams/client.d.ts",
+        "default": "./dist/sdk/generated/clients/dynamodb-streams/client.js"
+      },
+      "./dynamodb-streams/schemas": {
+        "types": "./dist/sdk/generated/clients/dynamodb-streams/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/dynamodb-streams/schemas.js"
+      },
+      "./ecr-public": {
+        "types": "./dist/sdk/generated/clients/ecr-public/client.d.ts",
+        "default": "./dist/sdk/generated/clients/ecr-public/client.js"
+      },
+      "./ecr-public/schemas": {
+        "types": "./dist/sdk/generated/clients/ecr-public/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/ecr-public/schemas.js"
+      },
+      "./elasticache": {
+        "types": "./dist/sdk/generated/clients/elasticache/client.d.ts",
+        "default": "./dist/sdk/generated/clients/elasticache/client.js"
+      },
+      "./elasticache/schemas": {
+        "types": "./dist/sdk/generated/clients/elasticache/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/elasticache/schemas.js"
+      },
+      "./firehose": {
+        "types": "./dist/sdk/generated/clients/firehose/client.d.ts",
+        "default": "./dist/sdk/generated/clients/firehose/client.js"
+      },
+      "./firehose/schemas": {
+        "types": "./dist/sdk/generated/clients/firehose/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/firehose/schemas.js"
+      },
+      "./global-accelerator": {
+        "types": "./dist/sdk/generated/clients/global-accelerator/client.d.ts",
+        "default": "./dist/sdk/generated/clients/global-accelerator/client.js"
+      },
+      "./global-accelerator/schemas": {
+        "types": "./dist/sdk/generated/clients/global-accelerator/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/global-accelerator/schemas.js"
+      },
+      "./glue": {
+        "types": "./dist/sdk/generated/clients/glue/client.d.ts",
+        "default": "./dist/sdk/generated/clients/glue/client.js"
+      },
+      "./glue/schemas": {
+        "types": "./dist/sdk/generated/clients/glue/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/glue/schemas.js"
+      },
+      "./guardduty": {
+        "types": "./dist/sdk/generated/clients/guardduty/client.d.ts",
+        "default": "./dist/sdk/generated/clients/guardduty/client.js"
+      },
+      "./guardduty/schemas": {
+        "types": "./dist/sdk/generated/clients/guardduty/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/guardduty/schemas.js"
+      },
+      "./inspector2": {
+        "types": "./dist/sdk/generated/clients/inspector2/client.d.ts",
+        "default": "./dist/sdk/generated/clients/inspector2/client.js"
+      },
+      "./inspector2/schemas": {
+        "types": "./dist/sdk/generated/clients/inspector2/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/inspector2/schemas.js"
+      },
+      "./kafka": {
+        "types": "./dist/sdk/generated/clients/kafka/client.d.ts",
+        "default": "./dist/sdk/generated/clients/kafka/client.js"
+      },
+      "./kafka/schemas": {
+        "types": "./dist/sdk/generated/clients/kafka/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/kafka/schemas.js"
+      },
+      "./kafkaconnect": {
+        "types": "./dist/sdk/generated/clients/kafkaconnect/client.d.ts",
+        "default": "./dist/sdk/generated/clients/kafkaconnect/client.js"
+      },
+      "./kafkaconnect/schemas": {
+        "types": "./dist/sdk/generated/clients/kafkaconnect/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/kafkaconnect/schemas.js"
+      },
+      "./macie2": {
+        "types": "./dist/sdk/generated/clients/macie2/client.d.ts",
+        "default": "./dist/sdk/generated/clients/macie2/client.js"
+      },
+      "./macie2/schemas": {
+        "types": "./dist/sdk/generated/clients/macie2/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/macie2/schemas.js"
+      },
+      "./network-firewall": {
+        "types": "./dist/sdk/generated/clients/network-firewall/client.d.ts",
+        "default": "./dist/sdk/generated/clients/network-firewall/client.js"
+      },
+      "./network-firewall/schemas": {
+        "types": "./dist/sdk/generated/clients/network-firewall/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/network-firewall/schemas.js"
+      },
+      "./opensearch": {
+        "types": "./dist/sdk/generated/clients/opensearch/client.d.ts",
+        "default": "./dist/sdk/generated/clients/opensearch/client.js"
+      },
+      "./opensearch/schemas": {
+        "types": "./dist/sdk/generated/clients/opensearch/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/opensearch/schemas.js"
+      },
+      "./opensearchserverless": {
+        "types": "./dist/sdk/generated/clients/opensearchserverless/client.d.ts",
+        "default": "./dist/sdk/generated/clients/opensearchserverless/client.js"
+      },
+      "./opensearchserverless/schemas": {
+        "types": "./dist/sdk/generated/clients/opensearchserverless/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/opensearchserverless/schemas.js"
+      },
+      "./rds-data": {
+        "types": "./dist/sdk/generated/clients/rds-data/client.d.ts",
+        "default": "./dist/sdk/generated/clients/rds-data/client.js"
+      },
+      "./rds-data/schemas": {
+        "types": "./dist/sdk/generated/clients/rds-data/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/rds-data/schemas.js"
+      },
+      "./redshift": {
+        "types": "./dist/sdk/generated/clients/redshift/client.d.ts",
+        "default": "./dist/sdk/generated/clients/redshift/client.js"
+      },
+      "./redshift/schemas": {
+        "types": "./dist/sdk/generated/clients/redshift/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/redshift/schemas.js"
+      },
+      "./redshift-data": {
+        "types": "./dist/sdk/generated/clients/redshift-data/client.d.ts",
+        "default": "./dist/sdk/generated/clients/redshift-data/client.js"
+      },
+      "./redshift-data/schemas": {
+        "types": "./dist/sdk/generated/clients/redshift-data/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/redshift-data/schemas.js"
+      },
+      "./redshift-serverless": {
+        "types": "./dist/sdk/generated/clients/redshift-serverless/client.d.ts",
+        "default": "./dist/sdk/generated/clients/redshift-serverless/client.js"
+      },
+      "./redshift-serverless/schemas": {
+        "types": "./dist/sdk/generated/clients/redshift-serverless/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/redshift-serverless/schemas.js"
+      },
+      "./resource-explorer-2": {
+        "types": "./dist/sdk/generated/clients/resource-explorer-2/client.d.ts",
+        "default": "./dist/sdk/generated/clients/resource-explorer-2/client.js"
+      },
+      "./resource-explorer-2/schemas": {
+        "types": "./dist/sdk/generated/clients/resource-explorer-2/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/resource-explorer-2/schemas.js"
+      },
+      "./resource-groups": {
+        "types": "./dist/sdk/generated/clients/resource-groups/client.d.ts",
+        "default": "./dist/sdk/generated/clients/resource-groups/client.js"
+      },
+      "./resource-groups/schemas": {
+        "types": "./dist/sdk/generated/clients/resource-groups/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/resource-groups/schemas.js"
+      },
+      "./resource-groups-tagging-api": {
+        "types": "./dist/sdk/generated/clients/resource-groups-tagging-api/client.d.ts",
+        "default": "./dist/sdk/generated/clients/resource-groups-tagging-api/client.js"
+      },
+      "./resource-groups-tagging-api/schemas": {
+        "types": "./dist/sdk/generated/clients/resource-groups-tagging-api/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/resource-groups-tagging-api/schemas.js"
+      },
+      "./savingsplans": {
+        "types": "./dist/sdk/generated/clients/savingsplans/client.d.ts",
+        "default": "./dist/sdk/generated/clients/savingsplans/client.js"
+      },
+      "./savingsplans/schemas": {
+        "types": "./dist/sdk/generated/clients/savingsplans/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/savingsplans/schemas.js"
+      },
+      "./securityhub": {
+        "types": "./dist/sdk/generated/clients/securityhub/client.d.ts",
+        "default": "./dist/sdk/generated/clients/securityhub/client.js"
+      },
+      "./securityhub/schemas": {
+        "types": "./dist/sdk/generated/clients/securityhub/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/securityhub/schemas.js"
+      },
+      "./service-quotas": {
+        "types": "./dist/sdk/generated/clients/service-quotas/client.d.ts",
+        "default": "./dist/sdk/generated/clients/service-quotas/client.js"
+      },
+      "./service-quotas/schemas": {
+        "types": "./dist/sdk/generated/clients/service-quotas/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/service-quotas/schemas.js"
+      },
+      "./transfer": {
+        "types": "./dist/sdk/generated/clients/transfer/client.d.ts",
+        "default": "./dist/sdk/generated/clients/transfer/client.js"
+      },
+      "./transfer/schemas": {
+        "types": "./dist/sdk/generated/clients/transfer/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/transfer/schemas.js"
+      },
+      "./xray": {
+        "types": "./dist/sdk/generated/clients/xray/client.d.ts",
+        "default": "./dist/sdk/generated/clients/xray/client.js"
+      },
+      "./xray/schemas": {
+        "types": "./dist/sdk/generated/clients/xray/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/xray/schemas.js"
+      },
+      "./sesv2": {
+        "types": "./dist/sdk/generated/clients/sesv2/client.d.ts",
+        "default": "./dist/sdk/generated/clients/sesv2/client.js"
+      },
+      "./sesv2/schemas": {
+        "types": "./dist/sdk/generated/clients/sesv2/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/sesv2/schemas.js"
+      },
+      "./bedrock-runtime": {
+        "types": "./dist/sdk/generated/clients/bedrock-runtime/client.d.ts",
+        "default": "./dist/sdk/generated/clients/bedrock-runtime/client.js"
+      },
+      "./bedrock-runtime/schemas": {
+        "types": "./dist/sdk/generated/clients/bedrock-runtime/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/bedrock-runtime/schemas.js"
       },
       "./bootstrap": {
         "types": "./awsBootstrap.ts",

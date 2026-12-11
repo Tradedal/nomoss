@@ -141,4 +141,28 @@ export const awsHttpBlobBody = <const Member extends string>(
     asUint8Array({ contentType }),
   );
 
+/**
+ * The awsHttpRequiredBlobBody codec keeps an empty byte array as the
+ * response member when the service returns an empty body. A caller can read
+ * the member without checking whether AWS supplied bytes.
+ *
+ * @see ../../../../refs/smithy/docs/source-2.0/spec/http-bindings.rst (httpPayload)
+ * @see ../../../../refs/effect/packages/effect/src/Schema.ts (decodeTo)
+ */
+export const awsHttpRequiredBlobBody = <const Member extends string>(
+  member: Member,
+  contentType: string,
+) =>
+  Uint8ArraySchema.pipe(
+    decodeTo(
+      RecordSchema(Literal(member), Uint8ArraySchema),
+      transformSchema({
+        decode: (bytes): Readonly<Record<Member, Uint8Array>> =>
+          singleton(member, bytes),
+        encode: (value) => value[member],
+      }),
+    ),
+    asUint8Array({ contentType }),
+  );
+
 export { AwsHttpVersion } from "./awsHttpVersion.js";
