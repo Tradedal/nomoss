@@ -150,15 +150,25 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
        */
       const projectRestJsonMember = (
         member: SchemaRepresentation.PropertySignature,
-        blob: Option.Option<string>,
+        blob: Option.Option<{
+          readonly member: string;
+          readonly streaming: boolean;
+        }>,
       ) =>
         Match.value({
-          rawBlob: Option.contains(blob, member.name),
+          rawBlob: Option.filter(blob, (blob) => blob.member === member.name),
           optional: member.isOptional,
         }).pipe(
-          Match.when({ rawBlob: true }, () =>
-            Struct.assign(member, { type: binaryBytes }),
-          ),
+          Match.when({ rawBlob: Option.isSome }, ({ rawBlob }) => {
+            const type = Match.value(rawBlob.value.streaming).pipe(
+              Match.when(true, () =>
+                awsSchemaDeclaration(streamingBody.upload, Option.none()),
+              ),
+              Match.orElse(() => binaryBytes),
+            );
+
+            return Struct.assign(member, { type });
+          }),
           Match.when({ optional: true }, () =>
             Struct.assign(member, {
               type: awsSchemaDeclaration(
@@ -379,16 +389,26 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
           memberTraits: ReturnType<typeof xml.memberTraitsReader>,
         ) {
           const restJsonBlobs = Record.fromEntries(
-            Arr.flatMap(operations, ({ input, output, rest }) =>
+            Arr.flatMap(operations, ({ input, output, rest, eventStream }) =>
               Arr.getSomes([
                 Option.fromUndefinedOr(rest?.requestBlob).pipe(
-                  Option.map(({ member }) => [input, member] as const),
+                  Option.map(
+                    ({ member, streaming }) =>
+                      [input, { member, streaming }] as const,
+                  ),
                 ),
                 Option.all({
                   name: Option.fromNullOr(output),
-                  blob: Option.fromUndefinedOr(rest?.binaryResponse),
+                  blob: Option.liftPredicate(
+                    rest?.response?.payload,
+                    (blob): blob is NonNullable<typeof blob> =>
+                      blob !== undefined && eventStream === undefined,
+                  ),
                 }).pipe(
-                  Option.map(({ name, blob }) => [name, blob.member] as const),
+                  Option.map(
+                    ({ name, blob: { member } }) =>
+                      [name, { member, streaming: false }] as const,
+                  ),
                 ),
               ]),
             ),
@@ -769,19 +789,59 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
               ),
             ).pipe(
               Effect.flatMap(Effect.fromResult),
-              Effect.map((restXml) => {
-                Arr.forEach(operation.errors, (error) =>
-                  MutableHashMap.modifyAt(
-                    errors,
-                    error.name,
-                    Option.orElse(() => Option.some(error)),
-                  ),
-                );
+              Effect.flatMap((restXml) =>
+                Effect.gen(function* () {
+                  Arr.forEach(operation.errors, (error) =>
+                    MutableHashMap.modifyAt(
+                      errors,
+                      error.name,
+                      Option.orElse(() => Option.some(error)),
+                    ),
+                  );
 
-                return Struct.assign(operation, {
-                  xml: Option.getOrUndefined(restXml),
-                });
-              }),
+                  // REST JSON uses a JSON document for an ordinary event. An
+                  // eventPayload binding can assign the original bytes to one
+                  // member instead. Both use the existing member metadata.
+                  // See refs/smithy/docs/source-2.0/spec/streaming.rst (eventPayload).
+                  const eventPayloads = yield* Effect.forEach(
+                    Record.toEntries(
+                      Option.fromUndefinedOr(operation.rest).pipe(
+                        Option.flatMap(() =>
+                          Option.fromUndefinedOr(operation.eventStream?.events),
+                        ),
+                        Option.getOrElse(() => ({})),
+                      ),
+                    ),
+                    ([event, component]) => {
+                      const member = Arr.findFirst(
+                        Record.toEntries(memberTraits(component) ?? {}),
+                        ([, traits]) => traits.eventPayload !== undefined,
+                      ).pipe(Option.getOrUndefined);
+                      const blobMember = member?.[0];
+
+                      return Effect.succeed([
+                        event,
+                        { component, blobMember },
+                      ] as const).pipe(
+                        Effect.filterOrFail(
+                          () =>
+                            member === undefined ||
+                            member[1].eventPayload?.type === "blob",
+                          () =>
+                            new AwsClientModelReaderError({
+                              message: `${component} uses an unsupported REST JSON event payload type`,
+                            }),
+                        ),
+                      );
+                    },
+                  );
+
+                  return Struct.assign(operation, {
+                    xml: Option.getOrUndefined(restXml),
+                    restJsonEvents: Record.fromEntries(eventPayloads),
+                  });
+                }),
+              ),
             ),
           );
 

@@ -52,6 +52,29 @@ export const awsJsonEventPayload = <Payload extends Schema.Top>(
   payload: Payload,
 ) => AwsEventPayloadText.pipe(Schema.decodeTo(Schema.fromJsonString(payload)));
 
+const NoJsonPayload = /* @__PURE__ */ Schema.Literal("").pipe(
+  Schema.decodeTo(Schema.Undefined, {
+    decode: SchemaGetter.transform(() => undefined),
+    encode: SchemaGetter.transform(() => "" as const),
+  }),
+);
+
+/**
+ * The JSON text codec distinguishes an omitted HTTP payload from a JSON null.
+ * An omitted member produces empty text. A present member uses the canonical
+ * JSON codec for its modeled fields.
+ *
+ * @see ../../../../refs/smithy/docs/source-2.0/spec/http-bindings.rst (httpPayload)
+ * @see ../../../../refs/effect/packages/effect/src/Schema.ts (fromJsonString and toCodecJson)
+ */
+export const awsJsonPayloadText = <Payload extends Schema.Top>(
+  payload: Payload,
+) =>
+  Schema.Union([
+    NoJsonPayload,
+    Schema.fromJsonString(Schema.toCodecJson(payload)),
+  ]);
+
 /**
  * The optionalRestJsonMember schema omits a null structure member when the
  * HTTP API derives its JSON codec. The generated schema keeps the member's

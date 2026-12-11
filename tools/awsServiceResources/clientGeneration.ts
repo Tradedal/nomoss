@@ -4,7 +4,6 @@ import {
   Data,
   Effect,
   FileSystem,
-  Match,
   Schema,
 } from "effect";
 import { SourceCorrections } from "../codegen/sourceCorrections.js";
@@ -48,10 +47,6 @@ const SmithyService = Schema.Struct({
     "aws.api#service": Schema.Struct({ sdkId: Schema.NonEmptyString }),
   }),
 });
-
-class MissingAwsOperationSelection extends Data.TaggedError(
-  "MissingAwsOperationSelection",
-)<{ readonly message: string }> {}
 
 /**
  * The AwsServiceClientGeneration service publishes a TypeScript client from a pinned AWS manifest.
@@ -107,30 +102,12 @@ export class AwsServiceClientGeneration extends Context.Service<AwsServiceClient
        */
       const generate = Effect.fn("codegen.aws.client")(function* (
         manifest: string,
-        selection: { readonly manifestOperations?: boolean } = {},
       ) {
         const { source, smithy, serviceName } = yield* readManifest(manifest);
-        const { serviceId } = source.smithy;
-        const selected = yield* Match.value({
-          useManifest: selection.manifestOperations,
-          operations: source.smithy.operations,
-        }).pipe(
-          Match.when(
-            { useManifest: true, operations: Match.defined },
-            ({ operations }) => Effect.succeed({ serviceId, operations }),
-          ),
-          Match.when({ useManifest: true }, () =>
-            Effect.fail(
-              new MissingAwsOperationSelection({
-                message: `No Smithy operations are declared in ${manifest}.`,
-              }),
-            ),
-          ),
-          Match.orElse(() => Effect.succeed({ serviceId })),
-        );
 
         return yield* operations.publishClient(
-          { source: { smithy: selected }, smithy },
+          smithy,
+          source.smithy.serviceId,
           serviceName,
         );
       });

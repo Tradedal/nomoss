@@ -11,6 +11,7 @@ import software.amazon.smithy.aws.traits.protocols.AwsQueryTrait;
 import software.amazon.smithy.aws.traits.protocols.Ec2QueryNameTrait;
 import software.amazon.smithy.aws.traits.protocols.Ec2QueryTrait;
 import software.amazon.smithy.aws.traits.protocols.RestXmlTrait;
+import software.amazon.smithy.aws.traits.protocols.RestJson1Trait;
 import software.amazon.smithy.jsonschema.JsonSchemaMapper;
 import software.amazon.smithy.jsonschema.JsonSchemaMapperContext;
 import software.amazon.smithy.jsonschema.Schema;
@@ -575,13 +576,14 @@ public final class AwsRestXmlOpenApiProtocol implements OpenApiProtocol<RestXmlT
       var service = model.expectShape(context.getConfig().getService());
       var shape = context.getShape();
       var ec2Query = service.hasTrait(Ec2QueryTrait.ID);
-      if (!(service.hasTrait(RestXmlTrait.ID) || service.hasTrait(AwsQueryTrait.ID) || ec2Query)
+      var restJson = service.hasTrait(RestJson1Trait.ID);
+      if (!(service.hasTrait(RestXmlTrait.ID) || service.hasTrait(AwsQueryTrait.ID) || ec2Query || restJson)
           || !isXmlContainer(shape)) {
         return builder;
       }
 
       var metadata = shape.members().stream()
-          .map(member -> Map.entry(member.getMemberName(), memberMetadata(model, member, ec2Query)))
+          .map(member -> Map.entry(member.getMemberName(), memberMetadata(model, member, ec2Query, restJson)))
           .filter(entry -> !entry.getValue().getMembers().isEmpty())
           .collect(ObjectNode.collectStringKeys(Map.Entry::getKey, Map.Entry::getValue));
 
@@ -603,8 +605,19 @@ public final class AwsRestXmlOpenApiProtocol implements OpenApiProtocol<RestXmlT
      * @see StringUtils#capitalize
      * @see "refs/smithy/docs/source-2.0/aws/protocols/aws-ec2-query-protocol.rst (Query key resolution)"
      */
-    private static ObjectNode memberMetadata(Model model, MemberShape member, boolean ec2Query) {
+    private static ObjectNode memberMetadata(Model model, MemberShape member, boolean ec2Query, boolean restJson) {
       var target = model.expectShape(member.getTarget());
+      // REST JSON also uses eventPayload to assign a frame body to one member.
+      // See refs/smithy/docs/source-2.0/spec/streaming.rst (eventPayload trait).
+      var eventPayload = member.getTrait(EventPayloadTrait.class).map(trait ->
+          Node.objectNodeBuilder()
+              .withMember("type", target.getType().toString())
+              .withMember("root", xmlName(target).orElse(target.getId().getName()))
+              .build());
+      if (restJson) {
+        return Node.objectNodeBuilder().withOptionalMember("eventPayload", eventPayload).build();
+      }
+
       var itemName = target.asListShape()
           .map(list -> Node.from(collectionName(list.getMember())))
           .or(() -> target.asSetShape().map(set -> Node.from(collectionName(set.getMember()))));
@@ -617,12 +630,6 @@ public final class AwsRestXmlOpenApiProtocol implements OpenApiProtocol<RestXmlT
           .flatMap(field -> field.getTrait(Ec2QueryNameTrait.class).map(Ec2QueryNameTrait::getValue)
               .or(() -> Optional.of(StringUtils.capitalize(xmlName(field).orElseGet(field::getMemberName))))
               .filter(name -> !name.equals(field.getMemberName())));
-
-      var eventPayload = member.getTrait(EventPayloadTrait.class).map(trait ->
-          Node.objectNodeBuilder()
-              .withMember("type", target.getType().toString())
-              .withMember("root", xmlName(target).orElse(target.getId().getName()))
-              .build());
 
       // See Smithy streaming.rst (streaming trait). The same blob is bytes
       // in the HTTP body and Base64 text inside an XML document.

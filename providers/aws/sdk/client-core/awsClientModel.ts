@@ -243,6 +243,7 @@ export interface AwsRestJsonOperation extends AwsHttpOperation {
   readonly rest: {
     readonly status: number | readonly number[];
     readonly responseCode?: string;
+    readonly responseCodeOnly?: true;
   };
 }
 
@@ -412,6 +413,16 @@ export interface AwsRestXmlStreamOperation extends AwsHttpOperation {
  * @see ../../../../refs/smithy/docs/source-2.0/aws/protocols/aws-json-1_1-protocol.rst (eventStreamHttp)
  */
 export interface AwsJsonEventStreamOperation extends AwsJsonRpcOperation {
+  readonly output: AwsStreamingOutput;
+}
+
+/**
+ * A REST JSON event response delivers the modeled headers and status before
+ * the caller reads the first event.
+ *
+ * @see ../../../../refs/smithy/docs/source-2.0/aws/amazon-eventstream.rst (Initial Message Events)
+ */
+export interface AwsRestJsonEventStreamOperation extends AwsRestJsonOperation {
   readonly output: AwsStreamingOutput;
 }
 

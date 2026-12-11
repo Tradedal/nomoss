@@ -87,7 +87,9 @@ const rootModule = "schemas.ts";
 const patternModule = "schemaPatterns.ts";
 
 interface SchemaModuleLayout {
-  readonly referenceModule: (binding: string) => string;
+  readonly referenceModule: (binding: string, projection: string) => string;
+  readonly rootModule?: (binding: string, projection: string) => string;
+  readonly referencesShareModule?: boolean;
   readonly roots?: Readonly<
     Record<string, { readonly module: string; readonly typeName?: string }>
   >;
@@ -398,7 +400,10 @@ export class SchemaEmitter extends Context.Service<SchemaEmitter>()(
               typeName,
               file,
               deferModel:
-                model && layout !== undefined && MutableHashSet.size(eager) > 0,
+                model &&
+                layout !== undefined &&
+                !layout.referencesShareModule &&
+                MutableHashSet.size(eager) > 0,
               value: expression.value,
               type: expression.type,
             },
@@ -426,8 +431,11 @@ export class SchemaEmitter extends Context.Service<SchemaEmitter>()(
                 ([source, value]) => {
                   const path = [projection, source];
                   const location = layout?.roots?.[source];
+                  const module =
+                    location?.module ??
+                    layout?.rootModule?.(source, projection);
                   const reuse =
-                    location === undefined &&
+                    module === undefined &&
                     value._tag === "Reference" &&
                     value.$ref === source;
 
@@ -456,7 +464,7 @@ export class SchemaEmitter extends Context.Service<SchemaEmitter>()(
                           value,
                           path,
                           references,
-                          location?.module,
+                          module,
                           typeName,
                         );
 
@@ -497,7 +505,7 @@ export class SchemaEmitter extends Context.Service<SchemaEmitter>()(
                           document.references[source],
                           [projection, source],
                           references,
-                          layout?.referenceModule(name),
+                          layout?.referenceModule(name, projection),
                           name,
                           true,
                         );
