@@ -98,11 +98,13 @@
       }
     ],
     "operations": [
+      "AllocateAddress",
       "AssociateRouteTable",
       "AssociateSubnetCidrBlock",
       "AttachInternetGateway",
       "AttachVpnGateway",
       "CreateInternetGateway",
+      "CreateNatGateway",
       "CreateRoute",
       "CreateRouteTable",
       "CreateSubnet",
@@ -110,13 +112,16 @@
       "CreateVpc",
       "CreateVpcEndpoint",
       "DeleteInternetGateway",
+      "DeleteNatGateway",
       "DeleteRoute",
       "DeleteRouteTable",
       "DeleteSubnet",
       "DeleteTags",
       "DeleteVpc",
       "DeleteVpcEndpoints",
+      "DescribeAddresses",
       "DescribeInternetGateways",
+      "DescribeNatGateways",
       "DescribeNetworkAcls",
       "DescribeNetworkInterfaces",
       "DescribeRouteTables",
@@ -134,6 +139,7 @@
       "ModifyVpcAttribute",
       "ModifyVpcEndpoint",
       "ModifyVpcTenancy",
+      "ReleaseAddress",
       "ReplaceRoute"
     ]
   }
