@@ -8,14 +8,14 @@
 
 ## Support
 
-The SDK validates requests and decodes responses for generated Stripe operations. For stack management of billing resources, use [Stripe Provider](https://github.com/Tradedal/nomoss/tree/dev/src/providers/stripe#readme).
+The SDK validates requests and decodes responses for generated Stripe operations. For stack management of billing resources, use [Stripe Provider](https://github.com/Tradedal/nomoss/tree/v0.0.12/src/providers/stripe#readme).
 
 ## Install
 
 Use Node.js 24 or later.
 
 ```sh
-npm install @nomoss/stripe-sdk@dev effect@4.2.1
+npm install @nomoss/stripe-sdk effect@4.2.1
 ```
 
 ## Configure

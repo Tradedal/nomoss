@@ -31,7 +31,7 @@ A stack can [adopt an SNS topic, SQS queue or ECR repository by ARN](resource-op
 
 ## Core AWS declarations
 
-Import a [generated resource declaration](../../providers/aws/generated/resources/) from `@nomoss/aws/resources/<service>/<resource>`, for example `@nomoss/aws/resources/sqs/queue`. The [declaration manifest](../../tools/awsServiceResources/sources/resources.json) records the pinned AWS Registry source for each type. A stack rejects apply for a type that has a declaration but lacks a management policy.
+Import a [generated resource declaration](../../providers/aws/generated/resources/) from `@nomoss/aws-provider/resources/<service>/<resource>`, for example `@nomoss/aws-provider/resources/sqs/queue`. The [declaration manifest](../../tools/awsServiceResources/sources/resources.json) records the pinned AWS Registry source for each type. A stack rejects apply for a type that has a declaration but lacks a management policy.
 
 | Application need | Services with declarations |
 | --- | --- |
@@ -59,7 +59,7 @@ Declare a [portal product](../../providers/aws/generated/resources/apigatewayv2/
 
 The [Lambda Function policy](../../providers/aws/management/lambda/functionPolicy.ts) lets a stack create, update, reconcile, and remove a function through the native Lambda API. A stack can deploy new code to the same function and clear its environment by removing the declared settings. The stack keeps tags added outside its declaration. See the [Lambda tracker](../../attempts/dev-attempts_aws-lambda.md#lambda-function-rewrite) for the validation results.
 
-Import [eventBridgeRuleWithLambdaTargets](../../providers/aws/resources/events/targets.ts) from `@nomoss/aws/events/targets` to send events from a declared rule to functions in the same stack. Nomoss grants EventBridge invocation permission for that rule's ARN. The [live test](../../tests/aws/native/lambda/eventBridge.integration.test.ts) changed the payload sent to a report writer and removed the connection while keeping the function available.
+Import [eventBridgeRuleWithLambdaTargets](../../providers/aws/resources/events/targets.ts) from `@nomoss/aws-provider/events/targets` to send events from a declared rule to functions in the same stack. Nomoss grants EventBridge invocation permission for that rule's ARN. The [live test](../../tests/aws/native/lambda/eventBridge.integration.test.ts) changed the payload sent to a report writer and removed the connection while keeping the function available.
 
 A stack can manage [Lambda invocation settings](../../providers/aws/management/lambda/eventInvokeConfig.ts) and the [SQS queue](../../providers/aws/management/sqs/queue.ts) used for delivery of invocation records. The [live stack test](../../tests/aws/native/lambda/eventInvokeConfig.integration.test.ts) changed which outcomes were reported, then removed reporting while leaving the function and queue available.
 

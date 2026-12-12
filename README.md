@@ -8,14 +8,14 @@
 
 ## Support
 
-Install the stack providers your application uses. [AWS Provider](providers/aws/README.md) manages resources such as SQS queues and S3 buckets. [Stripe Provider](src/providers/stripe/README.md) manages billing resources such as products, prices, and billing portals. Use the [package guide](https://github.com/Tradedal/nomoss/blob/dev/docs/application/provider-packages.md) to choose an SDK for direct API calls.
+Install the stack providers your application uses. [AWS Provider](providers/aws/README.md) manages resources such as SQS queues and S3 buckets. [Stripe Provider](src/providers/stripe/README.md) manages billing resources such as products, prices, and billing portals. Use the [package guide](https://github.com/Tradedal/nomoss/blob/v0.0.12/docs/application/provider-packages.md) to choose an SDK for direct API calls.
 
 ## Install
 
 Use Node.js 24 or later. The example below uses the Stripe provider. If your project runs the TypeScript compiler, include the Node.js types.
 
 ```sh
-npm install nomoss@dev @nomoss/stripe-provider@dev effect@4.2.1 @effect/platform-node@4.2.1
+npm install nomoss @nomoss/stripe-provider effect@4.2.1 @effect/platform-node@4.2.1
 ```
 
 ## Configure
@@ -89,11 +89,11 @@ The [example guide](examples/README.md) lists the commands each stack supports. 
 
 Each resource definition selects provider operations and maps resource properties to their inputs. If a provider requires a specific sequence or decision, the definition can use a typed [Effect](https://effect.website/) operation. When a provider specification changes, contributors can regenerate the corresponding types and validators together.
 
-![Nomoss generates TypeScript resource definitions and API clients from provider specifications. You write a stack using those definitions, and Nomoss deploys it through the clients.](https://raw.githubusercontent.com/Tradedal/nomoss/dev/media/nomoss-stack-flow.png)
+![Nomoss generates TypeScript resource definitions and API clients from provider specifications. You write a stack using those definitions, and Nomoss deploys it through the clients.](https://raw.githubusercontent.com/Tradedal/nomoss/v0.0.12/media/nomoss-stack-flow.png)
 
 ## Demo
 
-![Nomoss HTTP terminal demo](https://raw.githubusercontent.com/Tradedal/nomoss/dev/media/nomoss-http-demo.gif)
+![Nomoss HTTP terminal demo](https://raw.githubusercontent.com/Tradedal/nomoss/v0.0.12/media/nomoss-http-demo.gif)
 
 ## Documentation
 

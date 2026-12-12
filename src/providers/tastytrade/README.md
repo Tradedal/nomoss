@@ -15,7 +15,7 @@ The SDK can list accounts and read balances and positions. The instruments API i
 Use Node.js 24 or later. The example uses the Node platform package to read the configuration file and send HTTP requests.
 
 ```sh
-npm install @nomoss/tastytrade-sdk@dev effect@4.2.1 @effect/platform-node@4.2.1
+npm install @nomoss/tastytrade-sdk effect@4.2.1 @effect/platform-node@4.2.1
 ```
 
 ## Configure OAuth

@@ -4,10 +4,10 @@ A Nomoss stack can manage Stripe products, prices, and billing portal configurat
 
 ## Install
 
-Use Node.js 24 or later and install a matching preview of Nomoss and the provider.
+Use Node.js 24 or later. Install the same version of Nomoss and the provider.
 
 ```sh
-npm install nomoss@dev @nomoss/stripe-provider@dev effect@4.2.1
+npm install nomoss @nomoss/stripe-provider effect@4.2.1
 ```
 
 Set `STRIPE_API_KEY` to a secret key from the Stripe sandbox before running the billing example.
@@ -31,4 +31,4 @@ The [CLI guide](../../../docs/application/cli-workflow.md) explains how to revie
 [MIT](LICENSE)
 
 
-Use [Stripe SDK](https://github.com/Tradedal/nomoss/tree/dev/src/providers/stripe/client#readme) when an application calls the Stripe API directly.
+Use [Stripe SDK](https://github.com/Tradedal/nomoss/tree/v0.0.12/src/providers/stripe/client#readme) when an application calls the Stripe API directly.

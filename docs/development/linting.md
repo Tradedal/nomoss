@@ -16,7 +16,7 @@ Run `yarn format` to organize imports and apply formatting and lint fixes to han
 
 After changing a generator, run `yarn lint:generated` to print and lint up to five randomly selected TypeScript files from the generated provider directories. Each run draws a fresh sample. Fix violations in the generator and regenerate the affected files.
 
-The project compiler follows imports into generated AWS clients. Run `yarn check:aws-sdk` to type-check the entire SDK. GitHub runs that command for pull requests that change the SDK or its build configuration. When Yarn packs the AWS provider, TypeScript checks groups of up to 64 clients in sequence. The package provides declarations for clients whose types fit the TypeScript declaration format. MediaConvert exceeds the compiler's size limit, so the package provides its checked TypeScript source for type information. All clients run compiled JavaScript.
+The project compiler follows imports into generated AWS clients. Run `yarn check:aws-sdk` to check the entire AWS catalog in groups of up to 64 clients. GitHub runs this check for changes to the SDK or its package configuration. The archive contains compiled JavaScript for execution and generated TypeScript for request and response types.
 
 Define tooling versions and scripts in Projen and keep the generated dependency records, package manifest, and lockfile consistent with those definitions. After dependencies are installed, postinstall must run tsgo:patch so the workspace TypeScript SDK includes Effect's language service for the editor.
 
