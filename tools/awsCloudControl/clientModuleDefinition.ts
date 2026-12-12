@@ -402,19 +402,23 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
           // RPC v2 reserves a bodyless success for Smithy Unit. An empty
           // output structure still carries an encoded map.
           // See refs/smithy/docs/source-2.0/additional-specs/protocols/smithy-rpc-v2-cbor.rst (Response serialization).
-          Match.when({ protocol: "rpcv2Cbor" }, () => ({
-            expression: Option.match(Option.fromNullOr(output), {
+          Match.when({ protocol: "rpcv2Cbor" }, () => {
+            const expression = Option.match(Option.fromNullOr(output), {
               onNone: () =>
                 call(access("HttpApiSchema", "Empty"), [
                   factory.createNumericLiteral(200),
                 ]),
               onSome: () => call(identifier("awsCborPayload"), [outputSchema]),
-            }),
-            imports: [
-              namedImport("@nomoss/aws/cbor-codecs", ["awsCborPayload"]),
-              httpApiSchemaImport,
-            ],
-          })),
+            });
+
+            return {
+              expression,
+              imports: [
+                namedImport("@nomoss/aws/cbor-codecs", ["awsCborPayload"]),
+                httpApiSchemaImport,
+              ],
+            };
+          }),
           // REST JSON sends the initial event metadata in HTTP headers.
           // Callers can read it before consuming the first event frame.
           // See ../../refs/smithy/docs/source-2.0/aws/amazon-eventstream.rst (Initial Message Events).
