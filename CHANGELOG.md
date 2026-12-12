@@ -2,26 +2,27 @@
 
 ## [0.0.12](https://github.com/Tradedal/nomoss/compare/v0.0.11...v0.0.12) (2026-12-12)
 
+### Choosing a package
 
-### Features
+Nomoss now publishes API clients separately from stack providers. For example, an application that reads a product catalog can import `@nomoss/stripe-sdk/products` and use its existing Effect HTTP client. A team that manages the catalog in a stack installs `nomoss` and `@nomoss/stripe-provider`. The provider uses the same SDK and tracks which product each declaration manages.
 
-* **aws:** acquire Route 53 domains and adopt delegated zones ([a913590](https://github.com/Tradedal/nomoss/commit/a913590d5d16458affef017ab430f0b8b64562de))
-* **aws:** adopt SQS queues, SNS topics and ECR repositories by ARN ([94660a6](https://github.com/Tradedal/nomoss/commit/94660a6416075e39a1de9b409931951e4922e742))
-* **aws:** declare Internet Monitor monitors from the Registry schema ([94aa5ff](https://github.com/Tradedal/nomoss/commit/94aa5ffd991558a1f40b36ac394a7aabfee5c34b))
-* **aws:** manage all 17 declared API Gateway V2 resource types ([a71f235](https://github.com/Tradedal/nomoss/commit/a71f235d7f3584fdf210938e340bf99923cb3140))
-* **aws:** manage Amplify apps, branches, domains, environments, webhooks, jobs and deployments ([09f7ed0](https://github.com/Tradedal/nomoss/commit/09f7ed07ca1bdd99ebd13e1d9d4f16f6cc57c0d0))
-* **aws:** manage inline IAM policies on roles, users and groups ([993e0ac](https://github.com/Tradedal/nomoss/commit/993e0acfcaf9f9ebda64c2300b3ea2ded80b3a37))
-* **aws:** manage private ECR repositories and image tag mutability ([d230494](https://github.com/Tradedal/nomoss/commit/d230494854ef7ba0907825ef3d0c6f897c6274b1))
-* **aws:** support 435 service clients and buffered Smithy RPC v2 CBOR ([258bd99](https://github.com/Tradedal/nomoss/commit/258bd998c1b3ba113cc2f5ade2faf96e717378f5))
-* **aws:** use shared declarations for typed stack resources ([e5483d0](https://github.com/Tradedal/nomoss/commit/e5483d09328f103af81121ec15ae3f994c8128be))
-* **core:** let resource declarations serve as references to their outputs ([9f30d6f](https://github.com/Tradedal/nomoss/commit/9f30d6f9c87be9ed0d18810d8dc20bf03ba210bc))
-* **packages:** separate SDK clients from stack providers ([e946ee5](https://github.com/Tradedal/nomoss/commit/e946ee59466f0e15f6cc76e285aaab683b82ee5c))
-* **stripe:** expose typed output references through shared resource declarations ([57993cd](https://github.com/Tradedal/nomoss/commit/57993cdafa48278a84ec2ee981b1652fc1a5d268))
+**Package names and imports have changed.** The stack engine keeps the name `nomoss`. For AWS stacks, install `@nomoss/aws-provider` alongside it. Direct AWS calls use `@nomoss/aws-sdk`, and brokerage applications use `@nomoss/tastytrade-sdk`.
 
+### AWS service clients
 
-### Bug Fixes
+The AWS SDK now covers 435 services in one package. Applications that supply credentials can use Fetch without installing the Node transport. Local profile discovery is available through `@nomoss/aws-credentials`, independently of the native HTTP support in `@nomoss/aws-http-node`.
 
-* **aws:** load Route 53 registration transport from the SDK core package ([51b7689](https://github.com/Tradedal/nomoss/commit/51b768921b1964c745c5d9a9001f0ca8d4c0b1df))
+### Working with stack resources
+
+A resource declaration can now stand in for its output when another resource needs that value. For example, a billing stack can pass a product directly to a price declaration. Nomoss resolves the product ID when it creates the price.
+
+Existing SQS queues, SNS topics and private ECR repositories can join a stack by ARN. Adoption gives the stack control over removal. To keep a queue or repository after teardown, apply `retainOnDelete: true` before removing it from the stack. Stacks can also manage image tag mutability on private repositories and inline IAM policies on roles, users and groups.
+
+API Gateway V2 management now covers all 17 declared resource types. Amplify stacks can manage an application and its branches through deployment, including custom domains and webhooks.
+
+### Route 53 domains
+
+Domain purchases require explicit authorization outside the stack. After registration, Nomoss can find the public hosted zone by matching its name servers to the registrar's delegation. The stack can adopt that zone and use its ID for DNS records. Removing the stack preserves the registration and the adopted zone. Records declared separately follow their own removal policies.
 
 ## [0.0.11](https://github.com/Tradedal/nomoss/compare/v0.0.10...v0.0.11) (2026-12-11)
 
