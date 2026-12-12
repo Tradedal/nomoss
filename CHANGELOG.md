@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.0.12-dev.1](https://github.com/Tradedal/nomoss/compare/v0.0.12-dev...v0.0.12-dev.1) (2026-12-12)
+
+
+### Features
+
+* **aws:** add 105 clients and check generated batches once ([dd73dcb](https://github.com/Tradedal/nomoss/commit/dd73dcbd28303c9ef2dc46c4df99347400f9f61c))
+* **aws:** add 108 service clients and batch their validation ([eda384d](https://github.com/Tradedal/nomoss/commit/eda384d969138ebd2ff117c47e024a9eb2721c82))
+* **aws:** add 42 service clients ([64eb3da](https://github.com/Tradedal/nomoss/commit/64eb3da0fcc2f5997421a013a9ecff5a19267b3e))
+* **aws:** add the remaining 119 clients and buffered Smithy RPC v2 CBOR ([47bc331](https://github.com/Tradedal/nomoss/commit/47bc33192f474cfd908f4559354fa5c51ccc33a2))
+
+
+### Bug Fixes
+
+* **aws:** generate complete SDK clients for six services ([90a2152](https://github.com/Tradedal/nomoss/commit/90a215232f94eac742f1c835d236d8bcd1ca2107))
+
 ## [0.0.12-dev](https://github.com/Tradedal/nomoss/compare/v0.0.11-dev.1...v0.0.12-dev) (2026-12-12)
 
 
