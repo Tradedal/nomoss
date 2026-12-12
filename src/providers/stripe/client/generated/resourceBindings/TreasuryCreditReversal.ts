@@ -1,6 +1,10 @@
 import { Context, Effect, Layer, Schema } from "effect";
-import { ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import {
+  ResourceDeclaration,
+  type ResourceEntity,
+  type ResourceKey,
+} from "nomoss/core/resource/model";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import { StripeClient } from "../../stripeClient.js";
 import type { StripeTreasuryCreditReversalPropsEntity } from "../resourceInputs/StripeTreasuryCreditReversalPropsEntitySchema.js";
 import type { StripeTreasuryCreditReversalProps } from "../resourceInputs/StripeTreasuryCreditReversalPropsSchema.js";
@@ -106,66 +110,59 @@ export const stripeTreasuryCreditReversalResourceClientLayer = Layer.effect(
   StripeTreasuryCreditReversalResourceClient,
   StripeTreasuryCreditReversalResourceClient.make,
 );
+/**
+ * The StripeTreasuryCreditReversalResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const StripeTreasuryCreditReversalResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("stripe"),
-  service: Schema.Literal("billing"),
-  resource: Schema.Literal("treasury-credit-reversal"),
+  provider: Schema.tag("stripe"),
+  service: Schema.tag("billing"),
+  resource: Schema.tag("treasury-credit-reversal"),
 });
 
 /**
- * The StripeTreasuryCreditReversalResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The StripeTreasuryCreditReversalResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class StripeTreasuryCreditReversalResource<
   Props = StripeTreasuryCreditReversalPropsEntity,
-> extends ResourceEntity<{
-  readonly provider: "stripe";
-  readonly service: "billing";
-  readonly resource: "treasury-credit-reversal";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "stripe",
-        service: "billing",
-        resource: "treasury-credit-reversal",
-      },
-    });
-  }
-
+> extends ResourceDeclaration<
+  typeof StripeTreasuryCreditReversalResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The TreasuryCreditReversalId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The TreasuryCreditReversalId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get TreasuryCreditReversalId(): Required<StripeTreasuryCreditReversalOutputs>["TreasuryCreditReversalId"] {
-    const value: Required<StripeTreasuryCreditReversalOutputs>["TreasuryCreditReversalId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "TreasuryCreditReversalId",
-        StripeTreasuryCreditReversalOutputsSchema.fields
-          .TreasuryCreditReversalId,
-      );
-    return value;
+  get TreasuryCreditReversalId() {
+    return this.readOutput(
+      "TreasuryCreditReversalId",
+      StripeTreasuryCreditReversalOutputsSchema.fields.TreasuryCreditReversalId,
+    );
   }
 }
 
 /**
- * The createStripeTreasuryCreditReversalDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createStripeTreasuryCreditReversalDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createStripeTreasuryCreditReversalDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<
+        typeof StripeTreasuryCreditReversalResourceTypeSchema.Type
+      >,
   props: Props,
   binding?: ResourceOutputBinding,
 ): StripeTreasuryCreditReversalResource<Props> {
-  const resource: StripeTreasuryCreditReversalResource<Props> =
-    new StripeTreasuryCreditReversalResource<Props>(key, props, binding);
-
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => StripeTreasuryCreditReversalResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new StripeTreasuryCreditReversalResource(fields);
 }

@@ -1,6 +1,10 @@
 import { Context, Effect, Layer, Schema } from "effect";
-import { ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import {
+  ResourceDeclaration,
+  type ResourceEntity,
+  type ResourceKey,
+} from "nomoss/core/resource/model";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import { StripeClient } from "../../stripeClient.js";
 import type {
   GetPaymentLinksPaymentLinkInput,
@@ -132,65 +136,57 @@ export const stripePaymentLinkResourceClientLayer = Layer.effect(
   StripePaymentLinkResourceClient,
   StripePaymentLinkResourceClient.make,
 );
+/**
+ * The StripePaymentLinkResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const StripePaymentLinkResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("stripe"),
-  service: Schema.Literal("billing"),
-  resource: Schema.Literal("payment-link"),
+  provider: Schema.tag("stripe"),
+  service: Schema.tag("billing"),
+  resource: Schema.tag("payment-link"),
 });
 
 /**
- * The StripePaymentLinkResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The StripePaymentLinkResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class StripePaymentLinkResource<
   Props = StripePaymentLinkPropsEntity,
-> extends ResourceEntity<{
-  readonly provider: "stripe";
-  readonly service: "billing";
-  readonly resource: "payment-link";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "stripe",
-        service: "billing",
-        resource: "payment-link",
-      },
-    });
-  }
-
+> extends ResourceDeclaration<
+  typeof StripePaymentLinkResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The PaymentLinkId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The PaymentLinkId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get PaymentLinkId(): Required<StripePaymentLinkOutputs>["PaymentLinkId"] {
-    const value: Required<StripePaymentLinkOutputs>["PaymentLinkId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "PaymentLinkId",
-        StripePaymentLinkOutputsSchema.fields.PaymentLinkId,
-      );
-    return value;
+  get PaymentLinkId() {
+    return this.readOutput(
+      "PaymentLinkId",
+      StripePaymentLinkOutputsSchema.fields.PaymentLinkId,
+    );
   }
 }
 
 /**
- * The createStripePaymentLinkDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createStripePaymentLinkDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createStripePaymentLinkDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof StripePaymentLinkResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): StripePaymentLinkResource<Props> {
-  const resource: StripePaymentLinkResource<Props> =
-    new StripePaymentLinkResource<Props>(key, props, binding);
-
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => StripePaymentLinkResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new StripePaymentLinkResource(fields);
 }

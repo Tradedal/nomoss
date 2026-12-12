@@ -1,6 +1,10 @@
 import { Context, Effect, Layer, Schema } from "effect";
-import { ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import {
+  ResourceDeclaration,
+  type ResourceEntity,
+  type ResourceKey,
+} from "nomoss/core/resource/model";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import { StripeClient } from "../../stripeClient.js";
 import type {
   GetCustomersCustomerInput,
@@ -132,65 +136,57 @@ export const stripeCustomerResourceClientLayer = Layer.effect(
   StripeCustomerResourceClient,
   StripeCustomerResourceClient.make,
 );
+/**
+ * The StripeCustomerResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const StripeCustomerResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("stripe"),
-  service: Schema.Literal("billing"),
-  resource: Schema.Literal("customer"),
+  provider: Schema.tag("stripe"),
+  service: Schema.tag("billing"),
+  resource: Schema.tag("customer"),
 });
 
 /**
- * The StripeCustomerResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The StripeCustomerResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class StripeCustomerResource<
   Props = StripeCustomerPropsEntity,
-> extends ResourceEntity<{
-  readonly provider: "stripe";
-  readonly service: "billing";
-  readonly resource: "customer";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "stripe",
-        service: "billing",
-        resource: "customer",
-      },
-    });
-  }
-
+> extends ResourceDeclaration<
+  typeof StripeCustomerResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The CustomerId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The CustomerId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get CustomerId(): Required<StripeCustomerOutputs>["CustomerId"] {
-    const value: Required<StripeCustomerOutputs>["CustomerId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "CustomerId",
-        StripeCustomerOutputsSchema.fields.CustomerId,
-      );
-    return value;
+  get CustomerId() {
+    return this.readOutput(
+      "CustomerId",
+      StripeCustomerOutputsSchema.fields.CustomerId,
+    );
   }
 }
 
 /**
- * The createStripeCustomerDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createStripeCustomerDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createStripeCustomerDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof StripeCustomerResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): StripeCustomerResource<Props> {
-  const resource: StripeCustomerResource<Props> =
-    new StripeCustomerResource<Props>(key, props, binding);
-
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => StripeCustomerResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new StripeCustomerResource(fields);
 }

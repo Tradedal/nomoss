@@ -1,6 +1,10 @@
 import { Context, Effect, Layer, Schema } from "effect";
-import { ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import {
+  ResourceDeclaration,
+  type ResourceEntity,
+  type ResourceKey,
+} from "nomoss/core/resource/model";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import { StripeClient } from "../../stripeClient.js";
 import type {
   GetClimateOrdersOrderInput,
@@ -133,65 +137,57 @@ export const stripeClimateOrderResourceClientLayer = Layer.effect(
   StripeClimateOrderResourceClient,
   StripeClimateOrderResourceClient.make,
 );
+/**
+ * The StripeClimateOrderResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const StripeClimateOrderResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("stripe"),
-  service: Schema.Literal("billing"),
-  resource: Schema.Literal("climate-order"),
+  provider: Schema.tag("stripe"),
+  service: Schema.tag("billing"),
+  resource: Schema.tag("climate-order"),
 });
 
 /**
- * The StripeClimateOrderResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The StripeClimateOrderResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class StripeClimateOrderResource<
   Props = StripeClimateOrderPropsEntity,
-> extends ResourceEntity<{
-  readonly provider: "stripe";
-  readonly service: "billing";
-  readonly resource: "climate-order";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "stripe",
-        service: "billing",
-        resource: "climate-order",
-      },
-    });
-  }
-
+> extends ResourceDeclaration<
+  typeof StripeClimateOrderResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The ClimateOrderId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The ClimateOrderId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get ClimateOrderId(): Required<StripeClimateOrderOutputs>["ClimateOrderId"] {
-    const value: Required<StripeClimateOrderOutputs>["ClimateOrderId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "ClimateOrderId",
-        StripeClimateOrderOutputsSchema.fields.ClimateOrderId,
-      );
-    return value;
+  get ClimateOrderId() {
+    return this.readOutput(
+      "ClimateOrderId",
+      StripeClimateOrderOutputsSchema.fields.ClimateOrderId,
+    );
   }
 }
 
 /**
- * The createStripeClimateOrderDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createStripeClimateOrderDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createStripeClimateOrderDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof StripeClimateOrderResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): StripeClimateOrderResource<Props> {
-  const resource: StripeClimateOrderResource<Props> =
-    new StripeClimateOrderResource<Props>(key, props, binding);
-
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => StripeClimateOrderResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new StripeClimateOrderResource(fields);
 }

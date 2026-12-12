@@ -1,6 +1,10 @@
 import { Context, Effect, Layer, Schema } from "effect";
-import { ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import {
+  ResourceDeclaration,
+  type ResourceEntity,
+  type ResourceKey,
+} from "nomoss/core/resource/model";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import { StripeClient } from "../../stripeClient.js";
 import type {
   GetAppsInstallsIdInput,
@@ -133,65 +137,57 @@ export const stripeAppsInstallResourceClientLayer = Layer.effect(
   StripeAppsInstallResourceClient,
   StripeAppsInstallResourceClient.make,
 );
+/**
+ * The StripeAppsInstallResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const StripeAppsInstallResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("stripe"),
-  service: Schema.Literal("billing"),
-  resource: Schema.Literal("apps-install"),
+  provider: Schema.tag("stripe"),
+  service: Schema.tag("billing"),
+  resource: Schema.tag("apps-install"),
 });
 
 /**
- * The StripeAppsInstallResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The StripeAppsInstallResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class StripeAppsInstallResource<
   Props = StripeAppsInstallPropsEntity,
-> extends ResourceEntity<{
-  readonly provider: "stripe";
-  readonly service: "billing";
-  readonly resource: "apps-install";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "stripe",
-        service: "billing",
-        resource: "apps-install",
-      },
-    });
-  }
-
+> extends ResourceDeclaration<
+  typeof StripeAppsInstallResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The AppsInstallId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The AppsInstallId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get AppsInstallId(): Required<StripeAppsInstallOutputs>["AppsInstallId"] {
-    const value: Required<StripeAppsInstallOutputs>["AppsInstallId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "AppsInstallId",
-        StripeAppsInstallOutputsSchema.fields.AppsInstallId,
-      );
-    return value;
+  get AppsInstallId() {
+    return this.readOutput(
+      "AppsInstallId",
+      StripeAppsInstallOutputsSchema.fields.AppsInstallId,
+    );
   }
 }
 
 /**
- * The createStripeAppsInstallDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createStripeAppsInstallDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createStripeAppsInstallDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof StripeAppsInstallResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): StripeAppsInstallResource<Props> {
-  const resource: StripeAppsInstallResource<Props> =
-    new StripeAppsInstallResource<Props>(key, props, binding);
-
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => StripeAppsInstallResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new StripeAppsInstallResource(fields);
 }

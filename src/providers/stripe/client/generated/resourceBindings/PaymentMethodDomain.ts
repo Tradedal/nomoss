@@ -1,6 +1,10 @@
 import { Context, Effect, Layer, Schema } from "effect";
-import { ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import {
+  ResourceDeclaration,
+  type ResourceEntity,
+  type ResourceKey,
+} from "nomoss/core/resource/model";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import { StripeClient } from "../../stripeClient.js";
 import type {
   GetPaymentMethodDomainsPaymentMethodDomainInput,
@@ -140,65 +144,57 @@ export const stripePaymentMethodDomainResourceClientLayer = Layer.effect(
   StripePaymentMethodDomainResourceClient,
   StripePaymentMethodDomainResourceClient.make,
 );
+/**
+ * The StripePaymentMethodDomainResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const StripePaymentMethodDomainResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("stripe"),
-  service: Schema.Literal("billing"),
-  resource: Schema.Literal("payment-method-domain"),
+  provider: Schema.tag("stripe"),
+  service: Schema.tag("billing"),
+  resource: Schema.tag("payment-method-domain"),
 });
 
 /**
- * The StripePaymentMethodDomainResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The StripePaymentMethodDomainResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class StripePaymentMethodDomainResource<
   Props = StripePaymentMethodDomainPropsEntity,
-> extends ResourceEntity<{
-  readonly provider: "stripe";
-  readonly service: "billing";
-  readonly resource: "payment-method-domain";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "stripe",
-        service: "billing",
-        resource: "payment-method-domain",
-      },
-    });
-  }
-
+> extends ResourceDeclaration<
+  typeof StripePaymentMethodDomainResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The PaymentMethodDomainId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The PaymentMethodDomainId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get PaymentMethodDomainId(): Required<StripePaymentMethodDomainOutputs>["PaymentMethodDomainId"] {
-    const value: Required<StripePaymentMethodDomainOutputs>["PaymentMethodDomainId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "PaymentMethodDomainId",
-        StripePaymentMethodDomainOutputsSchema.fields.PaymentMethodDomainId,
-      );
-    return value;
+  get PaymentMethodDomainId() {
+    return this.readOutput(
+      "PaymentMethodDomainId",
+      StripePaymentMethodDomainOutputsSchema.fields.PaymentMethodDomainId,
+    );
   }
 }
 
 /**
- * The createStripePaymentMethodDomainDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createStripePaymentMethodDomainDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createStripePaymentMethodDomainDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof StripePaymentMethodDomainResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): StripePaymentMethodDomainResource<Props> {
-  const resource: StripePaymentMethodDomainResource<Props> =
-    new StripePaymentMethodDomainResource<Props>(key, props, binding);
-
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => StripePaymentMethodDomainResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new StripePaymentMethodDomainResource(fields);
 }

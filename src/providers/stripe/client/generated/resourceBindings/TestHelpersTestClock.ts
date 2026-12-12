@@ -1,6 +1,10 @@
 import { Context, Effect, Layer, Schema } from "effect";
-import { ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import {
+  ResourceDeclaration,
+  type ResourceEntity,
+  type ResourceKey,
+} from "nomoss/core/resource/model";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import { StripeClient } from "../../stripeClient.js";
 import type { StripeTestHelpersTestClockPropsEntity } from "../resourceInputs/StripeTestHelpersTestClockPropsEntitySchema.js";
 import type { StripeTestHelpersTestClockProps } from "../resourceInputs/StripeTestHelpersTestClockPropsSchema.js";
@@ -140,65 +144,57 @@ export const stripeTestHelpersTestClockResourceClientLayer = Layer.effect(
   StripeTestHelpersTestClockResourceClient,
   StripeTestHelpersTestClockResourceClient.make,
 );
+/**
+ * The StripeTestHelpersTestClockResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const StripeTestHelpersTestClockResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("stripe"),
-  service: Schema.Literal("billing"),
-  resource: Schema.Literal("test-helpers-test-clock"),
+  provider: Schema.tag("stripe"),
+  service: Schema.tag("billing"),
+  resource: Schema.tag("test-helpers-test-clock"),
 });
 
 /**
- * The StripeTestHelpersTestClockResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The StripeTestHelpersTestClockResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class StripeTestHelpersTestClockResource<
   Props = StripeTestHelpersTestClockPropsEntity,
-> extends ResourceEntity<{
-  readonly provider: "stripe";
-  readonly service: "billing";
-  readonly resource: "test-helpers-test-clock";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "stripe",
-        service: "billing",
-        resource: "test-helpers-test-clock",
-      },
-    });
-  }
-
+> extends ResourceDeclaration<
+  typeof StripeTestHelpersTestClockResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The TestHelpersTestClockId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The TestHelpersTestClockId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get TestHelpersTestClockId(): Required<StripeTestHelpersTestClockOutputs>["TestHelpersTestClockId"] {
-    const value: Required<StripeTestHelpersTestClockOutputs>["TestHelpersTestClockId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "TestHelpersTestClockId",
-        StripeTestHelpersTestClockOutputsSchema.fields.TestHelpersTestClockId,
-      );
-    return value;
+  get TestHelpersTestClockId() {
+    return this.readOutput(
+      "TestHelpersTestClockId",
+      StripeTestHelpersTestClockOutputsSchema.fields.TestHelpersTestClockId,
+    );
   }
 }
 
 /**
- * The createStripeTestHelpersTestClockDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createStripeTestHelpersTestClockDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createStripeTestHelpersTestClockDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof StripeTestHelpersTestClockResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): StripeTestHelpersTestClockResource<Props> {
-  const resource: StripeTestHelpersTestClockResource<Props> =
-    new StripeTestHelpersTestClockResource<Props>(key, props, binding);
-
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => StripeTestHelpersTestClockResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new StripeTestHelpersTestClockResource(fields);
 }

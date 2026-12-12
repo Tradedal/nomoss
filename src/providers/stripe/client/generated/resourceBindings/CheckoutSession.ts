@@ -1,6 +1,10 @@
 import { Context, Effect, Layer, Schema } from "effect";
-import { ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import {
+  ResourceDeclaration,
+  type ResourceEntity,
+  type ResourceKey,
+} from "nomoss/core/resource/model";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import { StripeClient } from "../../stripeClient.js";
 import type {
   GetCheckoutSessionsSessionInput,
@@ -131,65 +135,57 @@ export const stripeCheckoutSessionResourceClientLayer = Layer.effect(
   StripeCheckoutSessionResourceClient,
   StripeCheckoutSessionResourceClient.make,
 );
+/**
+ * The StripeCheckoutSessionResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const StripeCheckoutSessionResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("stripe"),
-  service: Schema.Literal("billing"),
-  resource: Schema.Literal("checkout-session"),
+  provider: Schema.tag("stripe"),
+  service: Schema.tag("billing"),
+  resource: Schema.tag("checkout-session"),
 });
 
 /**
- * The StripeCheckoutSessionResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The StripeCheckoutSessionResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class StripeCheckoutSessionResource<
   Props = StripeCheckoutSessionPropsEntity,
-> extends ResourceEntity<{
-  readonly provider: "stripe";
-  readonly service: "billing";
-  readonly resource: "checkout-session";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "stripe",
-        service: "billing",
-        resource: "checkout-session",
-      },
-    });
-  }
-
+> extends ResourceDeclaration<
+  typeof StripeCheckoutSessionResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The CheckoutSessionId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The CheckoutSessionId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get CheckoutSessionId(): Required<StripeCheckoutSessionOutputs>["CheckoutSessionId"] {
-    const value: Required<StripeCheckoutSessionOutputs>["CheckoutSessionId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "CheckoutSessionId",
-        StripeCheckoutSessionOutputsSchema.fields.CheckoutSessionId,
-      );
-    return value;
+  get CheckoutSessionId() {
+    return this.readOutput(
+      "CheckoutSessionId",
+      StripeCheckoutSessionOutputsSchema.fields.CheckoutSessionId,
+    );
   }
 }
 
 /**
- * The createStripeCheckoutSessionDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createStripeCheckoutSessionDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createStripeCheckoutSessionDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof StripeCheckoutSessionResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): StripeCheckoutSessionResource<Props> {
-  const resource: StripeCheckoutSessionResource<Props> =
-    new StripeCheckoutSessionResource<Props>(key, props, binding);
-
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => StripeCheckoutSessionResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new StripeCheckoutSessionResource(fields);
 }

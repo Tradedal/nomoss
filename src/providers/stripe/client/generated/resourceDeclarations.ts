@@ -1,329 +1,409 @@
 import { Effect, Predicate, Record, Schema } from "effect";
-import type { ResourceKey } from "nomoss/core/resource/model";
 import { ResourceGraphBuilder } from "nomoss/core/resource/resourceGraphBuilder";
 import {
   createStripeAccountDeclaration,
   type StripeAccountResource,
+  StripeAccountResourceTypeSchema,
 } from "./resourceBindings/Account.js";
 import {
   createStripeAccountTokenDeclaration,
   type StripeAccountTokenResource,
+  StripeAccountTokenResourceTypeSchema,
 } from "./resourceBindings/AccountToken.js";
 import {
   createStripeApplePayDomainDeclaration,
   type StripeApplePayDomainResource,
+  StripeApplePayDomainResourceTypeSchema,
 } from "./resourceBindings/ApplePayDomain.js";
 import {
   createStripeAppsInstallDeclaration,
   type StripeAppsInstallResource,
+  StripeAppsInstallResourceTypeSchema,
 } from "./resourceBindings/AppsInstall.js";
 import {
   createStripeBankAccountDeclaration,
   type StripeBankAccountResource,
+  StripeBankAccountResourceTypeSchema,
 } from "./resourceBindings/BankAccount.js";
 import {
   createStripeBillingAlertDeclaration,
   type StripeBillingAlertResource,
+  StripeBillingAlertResourceTypeSchema,
 } from "./resourceBindings/BillingAlert.js";
 import {
   createStripeBillingConfigurationExportDeclaration,
   type StripeBillingConfigurationExportResource,
+  StripeBillingConfigurationExportResourceTypeSchema,
 } from "./resourceBindings/BillingConfigurationExport.js";
 import {
   createStripeBillingCreditGrantDeclaration,
   type StripeBillingCreditGrantResource,
+  StripeBillingCreditGrantResourceTypeSchema,
 } from "./resourceBindings/BillingCreditGrant.js";
 import {
   createStripeBillingFeedbackOptionDeclaration,
   type StripeBillingFeedbackOptionResource,
+  StripeBillingFeedbackOptionResourceTypeSchema,
 } from "./resourceBindings/BillingFeedbackOption.js";
 import {
   createStripeBillingMeterDeclaration,
   type StripeBillingMeterResource,
+  StripeBillingMeterResourceTypeSchema,
 } from "./resourceBindings/BillingMeter.js";
 import {
   createStripeBillingPortalConfigurationDeclaration,
   type StripeBillingPortalConfigurationResource,
+  StripeBillingPortalConfigurationResourceTypeSchema,
 } from "./resourceBindings/BillingPortalConfiguration.js";
 import {
   createStripeCardDeclaration,
   type StripeCardResource,
+  StripeCardResourceTypeSchema,
 } from "./resourceBindings/Card.js";
 import {
   createStripeChargeDeclaration,
   type StripeChargeResource,
+  StripeChargeResourceTypeSchema,
 } from "./resourceBindings/Charge.js";
 import {
   createStripeCheckoutSessionDeclaration,
   type StripeCheckoutSessionResource,
+  StripeCheckoutSessionResourceTypeSchema,
 } from "./resourceBindings/CheckoutSession.js";
 import {
   createStripeClimateOrderDeclaration,
   type StripeClimateOrderResource,
+  StripeClimateOrderResourceTypeSchema,
 } from "./resourceBindings/ClimateOrder.js";
 import {
   createStripeCouponDeclaration,
   type StripeCouponResource,
+  StripeCouponResourceTypeSchema,
 } from "./resourceBindings/Coupon.js";
 import {
   createStripeCreditNoteDeclaration,
   type StripeCreditNoteResource,
+  StripeCreditNoteResourceTypeSchema,
 } from "./resourceBindings/CreditNote.js";
 import {
   createStripeCustomerDeclaration,
   type StripeCustomerResource,
+  StripeCustomerResourceTypeSchema,
 } from "./resourceBindings/Customer.js";
 import {
   createStripeEntitlementsFeatureDeclaration,
   type StripeEntitlementsFeatureResource,
+  StripeEntitlementsFeatureResourceTypeSchema,
 } from "./resourceBindings/EntitlementsFeature.js";
 import {
   createStripeEventDestinationDeclaration,
   type StripeEventDestinationResource,
+  StripeEventDestinationResourceTypeSchema,
 } from "./resourceBindings/EventDestination.js";
 import {
   createStripeFileLinkDeclaration,
   type StripeFileLinkResource,
+  StripeFileLinkResourceTypeSchema,
 } from "./resourceBindings/FileLink.js";
 import {
   createStripeFinancialAddressDeclaration,
   type StripeFinancialAddressResource,
+  StripeFinancialAddressResourceTypeSchema,
 } from "./resourceBindings/FinancialAddress.js";
 import {
   createStripeFinancialConnectionsSessionDeclaration,
   type StripeFinancialConnectionsSessionResource,
+  StripeFinancialConnectionsSessionResourceTypeSchema,
 } from "./resourceBindings/FinancialConnectionsSession.js";
 import {
   createStripeForwardingRequestDeclaration,
   type StripeForwardingRequestResource,
+  StripeForwardingRequestResourceTypeSchema,
 } from "./resourceBindings/ForwardingRequest.js";
 import {
   createStripeGBBankAccountDeclaration,
   type StripeGBBankAccountResource,
+  StripeGBBankAccountResourceTypeSchema,
 } from "./resourceBindings/GBBankAccount.js";
 import {
   createStripeIdentityVerificationSessionDeclaration,
   type StripeIdentityVerificationSessionResource,
+  StripeIdentityVerificationSessionResourceTypeSchema,
 } from "./resourceBindings/IdentityVerificationSession.js";
 import {
   createStripeInboundTransferDeclaration,
   type StripeInboundTransferResource,
+  StripeInboundTransferResourceTypeSchema,
 } from "./resourceBindings/InboundTransfer.js";
 import {
   createStripeInvoiceDeclaration,
   type StripeInvoiceResource,
+  StripeInvoiceResourceTypeSchema,
 } from "./resourceBindings/Invoice.js";
 import {
   createStripeInvoiceitemDeclaration,
   type StripeInvoiceitemResource,
+  StripeInvoiceitemResourceTypeSchema,
 } from "./resourceBindings/Invoiceitem.js";
 import {
   createStripeIssuingCardDeclaration,
   type StripeIssuingCardResource,
+  StripeIssuingCardResourceTypeSchema,
 } from "./resourceBindings/IssuingCard.js";
 import {
   createStripeIssuingCardholderDeclaration,
   type StripeIssuingCardholderResource,
+  StripeIssuingCardholderResourceTypeSchema,
 } from "./resourceBindings/IssuingCardholder.js";
 import {
   createStripeIssuingDisputeDeclaration,
   type StripeIssuingDisputeResource,
+  StripeIssuingDisputeResourceTypeSchema,
 } from "./resourceBindings/IssuingDispute.js";
 import {
   createStripeIssuingPersonalizationDesignDeclaration,
   type StripeIssuingPersonalizationDesignResource,
+  StripeIssuingPersonalizationDesignResourceTypeSchema,
 } from "./resourceBindings/IssuingPersonalizationDesign.js";
 import {
   createStripeOutboundPaymentDeclaration,
   type StripeOutboundPaymentResource,
+  StripeOutboundPaymentResourceTypeSchema,
 } from "./resourceBindings/OutboundPayment.js";
 import {
   createStripeOutboundSetupIntentDeclaration,
   type StripeOutboundSetupIntentResource,
+  StripeOutboundSetupIntentResourceTypeSchema,
 } from "./resourceBindings/OutboundSetupIntent.js";
 import {
   createStripePaymentIntentDeclaration,
   type StripePaymentIntentResource,
+  StripePaymentIntentResourceTypeSchema,
 } from "./resourceBindings/PaymentIntent.js";
 import {
   createStripePaymentLinkDeclaration,
   type StripePaymentLinkResource,
+  StripePaymentLinkResourceTypeSchema,
 } from "./resourceBindings/PaymentLink.js";
 import {
   createStripePaymentMethodDeclaration,
   type StripePaymentMethodResource,
+  StripePaymentMethodResourceTypeSchema,
 } from "./resourceBindings/PaymentMethod.js";
 import {
   createStripePaymentMethodConfigurationDeclaration,
   type StripePaymentMethodConfigurationResource,
+  StripePaymentMethodConfigurationResourceTypeSchema,
 } from "./resourceBindings/PaymentMethodConfiguration.js";
 import {
   createStripePaymentMethodDomainDeclaration,
   type StripePaymentMethodDomainResource,
+  StripePaymentMethodDomainResourceTypeSchema,
 } from "./resourceBindings/PaymentMethodDomain.js";
 import {
   createStripePayoutDeclaration,
   type StripePayoutResource,
+  StripePayoutResourceTypeSchema,
 } from "./resourceBindings/Payout.js";
 import {
   createStripePayoutIntentDeclaration,
   type StripePayoutIntentResource,
+  StripePayoutIntentResourceTypeSchema,
 } from "./resourceBindings/PayoutIntent.js";
 import {
   createStripePlanDeclaration,
   type StripePlanResource,
+  StripePlanResourceTypeSchema,
 } from "./resourceBindings/Plan.js";
 import {
   createStripePriceDeclaration,
   type StripePriceResource,
+  StripePriceResourceTypeSchema,
 } from "./resourceBindings/Price.js";
 import {
   createStripeProductDeclaration,
   type StripeProductResource,
+  StripeProductResourceTypeSchema,
 } from "./resourceBindings/Product.js";
 import {
   createStripeProductCatalogImportDeclaration,
   type StripeProductCatalogImportResource,
+  StripeProductCatalogImportResourceTypeSchema,
 } from "./resourceBindings/ProductCatalogImport.js";
 import {
   createStripeProductCatalogTrialOfferDeclaration,
   type StripeProductCatalogTrialOfferResource,
+  StripeProductCatalogTrialOfferResourceTypeSchema,
 } from "./resourceBindings/ProductCatalogTrialOffer.js";
 import {
   createStripePromotionCodeDeclaration,
   type StripePromotionCodeResource,
+  StripePromotionCodeResourceTypeSchema,
 } from "./resourceBindings/PromotionCode.js";
 import {
   createStripeQuoteDeclaration,
   type StripeQuoteResource,
+  StripeQuoteResourceTypeSchema,
 } from "./resourceBindings/Quote.js";
 import {
   createStripeRadarValueListDeclaration,
   type StripeRadarValueListResource,
+  StripeRadarValueListResourceTypeSchema,
 } from "./resourceBindings/RadarValueList.js";
 import {
   createStripeRadarValueListItemDeclaration,
   type StripeRadarValueListItemResource,
+  StripeRadarValueListItemResourceTypeSchema,
 } from "./resourceBindings/RadarValueListItem.js";
 import {
   createStripeRecipientVerificationDeclaration,
   type StripeRecipientVerificationResource,
+  StripeRecipientVerificationResourceTypeSchema,
 } from "./resourceBindings/RecipientVerification.js";
 import {
   createStripeRefundDeclaration,
   type StripeRefundResource,
+  StripeRefundResourceTypeSchema,
 } from "./resourceBindings/Refund.js";
 import {
   createStripeReportingReportRunDeclaration,
   type StripeReportingReportRunResource,
+  StripeReportingReportRunResourceTypeSchema,
 } from "./resourceBindings/ReportingReportRun.js";
 import {
   createStripeSetupIntentDeclaration,
   type StripeSetupIntentResource,
+  StripeSetupIntentResourceTypeSchema,
 } from "./resourceBindings/SetupIntent.js";
 import {
   createStripeShippingRateDeclaration,
   type StripeShippingRateResource,
+  StripeShippingRateResourceTypeSchema,
 } from "./resourceBindings/ShippingRate.js";
 import {
   createStripeSourceDeclaration,
   type StripeSourceResource,
+  StripeSourceResourceTypeSchema,
 } from "./resourceBindings/Source.js";
 import {
   createStripeSubscriptionDeclaration,
   type StripeSubscriptionResource,
+  StripeSubscriptionResourceTypeSchema,
 } from "./resourceBindings/Subscription.js";
 import {
   createStripeSubscriptionItemDeclaration,
   type StripeSubscriptionItemResource,
+  StripeSubscriptionItemResourceTypeSchema,
 } from "./resourceBindings/SubscriptionItem.js";
 import {
   createStripeSubscriptionScheduleDeclaration,
   type StripeSubscriptionScheduleResource,
+  StripeSubscriptionScheduleResourceTypeSchema,
 } from "./resourceBindings/SubscriptionSchedule.js";
 import {
   createStripeTaxIdDeclaration,
   type StripeTaxIdResource,
+  StripeTaxIdResourceTypeSchema,
 } from "./resourceBindings/TaxId.js";
 import {
   createStripeTaxLocationDeclaration,
   type StripeTaxLocationResource,
+  StripeTaxLocationResourceTypeSchema,
 } from "./resourceBindings/TaxLocation.js";
 import {
   createStripeTaxRateDeclaration,
   type StripeTaxRateResource,
+  StripeTaxRateResourceTypeSchema,
 } from "./resourceBindings/TaxRate.js";
 import {
   createStripeTaxRegistrationDeclaration,
   type StripeTaxRegistrationResource,
+  StripeTaxRegistrationResourceTypeSchema,
 } from "./resourceBindings/TaxRegistration.js";
 import {
   createStripeTerminalConfigurationDeclaration,
   type StripeTerminalConfigurationResource,
+  StripeTerminalConfigurationResourceTypeSchema,
 } from "./resourceBindings/TerminalConfiguration.js";
 import {
   createStripeTerminalLocationDeclaration,
   type StripeTerminalLocationResource,
+  StripeTerminalLocationResourceTypeSchema,
 } from "./resourceBindings/TerminalLocation.js";
 import {
   createStripeTerminalReaderDeclaration,
   type StripeTerminalReaderResource,
+  StripeTerminalReaderResourceTypeSchema,
 } from "./resourceBindings/TerminalReader.js";
 import {
   createStripeTestHelpersTestClockDeclaration,
   type StripeTestHelpersTestClockResource,
+  StripeTestHelpersTestClockResourceTypeSchema,
 } from "./resourceBindings/TestHelpersTestClock.js";
 import {
   createStripeThreeDSecureAuthenticationDeclaration,
   type StripeThreeDSecureAuthenticationResource,
+  StripeThreeDSecureAuthenticationResourceTypeSchema,
 } from "./resourceBindings/ThreeDSecureAuthentication.js";
 import {
   createStripeTokenDeclaration,
   type StripeTokenResource,
+  StripeTokenResourceTypeSchema,
 } from "./resourceBindings/Token.js";
 import {
   createStripeTopupDeclaration,
   type StripeTopupResource,
+  StripeTopupResourceTypeSchema,
 } from "./resourceBindings/Topup.js";
 import {
   createStripeTransferDeclaration,
   type StripeTransferResource,
+  StripeTransferResourceTypeSchema,
 } from "./resourceBindings/Transfer.js";
 import {
   createStripeTreasuryCreditReversalDeclaration,
   type StripeTreasuryCreditReversalResource,
+  StripeTreasuryCreditReversalResourceTypeSchema,
 } from "./resourceBindings/TreasuryCreditReversal.js";
 import {
   createStripeTreasuryDebitReversalDeclaration,
   type StripeTreasuryDebitReversalResource,
+  StripeTreasuryDebitReversalResourceTypeSchema,
 } from "./resourceBindings/TreasuryDebitReversal.js";
 import {
   createStripeTreasuryFinancialAccountDeclaration,
   type StripeTreasuryFinancialAccountResource,
+  StripeTreasuryFinancialAccountResourceTypeSchema,
 } from "./resourceBindings/TreasuryFinancialAccount.js";
 import {
   createStripeTreasuryInboundTransferDeclaration,
   type StripeTreasuryInboundTransferResource,
+  StripeTreasuryInboundTransferResourceTypeSchema,
 } from "./resourceBindings/TreasuryInboundTransfer.js";
 import {
   createStripeTreasuryOutboundPaymentDeclaration,
   type StripeTreasuryOutboundPaymentResource,
+  StripeTreasuryOutboundPaymentResourceTypeSchema,
 } from "./resourceBindings/TreasuryOutboundPayment.js";
 import {
   createStripeTreasuryOutboundTransferDeclaration,
   type StripeTreasuryOutboundTransferResource,
+  StripeTreasuryOutboundTransferResourceTypeSchema,
 } from "./resourceBindings/TreasuryOutboundTransfer.js";
 import {
   createStripeUSBankAccountDeclaration,
   type StripeUSBankAccountResource,
+  StripeUSBankAccountResourceTypeSchema,
 } from "./resourceBindings/USBankAccount.js";
 import {
   createStripeV1AccountDeclaration,
   type StripeV1AccountResource,
+  StripeV1AccountResourceTypeSchema,
 } from "./resourceBindings/V1Account.js";
 import {
   createStripeWebhookEndpointDeclaration,
   type StripeWebhookEndpointResource,
+  StripeWebhookEndpointResourceTypeSchema,
 } from "./resourceBindings/WebhookEndpoint.js";
 import {
   type StripeAccountPropsEntity,
@@ -826,23 +906,24 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     readonly logicalId: string;
     readonly props: StripeV1AccountPropsEntity;
   }) {
-    const key: ResourceKey = { logicalId: input.logicalId };
-
-    const declaration = yield* graph.resource(key);
-
     const props = yield* Schema.decodeEffect(
       Schema.toType(StripeV1AccountPropsEntitySchema),
     )(input.props);
 
-    yield* declaration.register({
-      propsSchema: StripeV1AccountPropsEntitySchema,
-      outputsSchema: StripeV1AccountOutputsSchema,
-      requestSchema: StripeV1AccountPropsSchema,
-      props,
-    });
+    const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+    const entity = yield* declaration.registerEntity(
+      StripeV1AccountResourceTypeSchema,
+      {
+        propsSchema: StripeV1AccountPropsEntitySchema,
+        requestSchema: StripeV1AccountPropsSchema,
+        outputsSchema: StripeV1AccountOutputsSchema,
+        props,
+      },
+    );
 
     const resource: StripeV1AccountResource = createStripeV1AccountDeclaration(
-      key,
+      entity,
       props,
       declaration.outputs,
     );
@@ -855,23 +936,24 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
       readonly logicalId: string;
       readonly props: StripeBankAccountPropsEntity;
     }) {
-      const key: ResourceKey = { logicalId: input.logicalId };
-
-      const declaration = yield* graph.resource(key);
-
       const props = yield* Schema.decodeEffect(
         Schema.toType(StripeBankAccountPropsEntitySchema),
       )(input.props);
 
-      yield* declaration.register({
-        propsSchema: StripeBankAccountPropsEntitySchema,
-        outputsSchema: StripeBankAccountOutputsSchema,
-        requestSchema: StripeBankAccountPropsSchema,
-        props,
-      });
+      const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+      const entity = yield* declaration.registerEntity(
+        StripeBankAccountResourceTypeSchema,
+        {
+          propsSchema: StripeBankAccountPropsEntitySchema,
+          requestSchema: StripeBankAccountPropsSchema,
+          outputsSchema: StripeBankAccountOutputsSchema,
+          props,
+        },
+      );
 
       const resource: StripeBankAccountResource =
-        createStripeBankAccountDeclaration(key, props, declaration.outputs);
+        createStripeBankAccountDeclaration(entity, props, declaration.outputs);
 
       return resource;
     },
@@ -881,23 +963,24 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     readonly logicalId: string;
     readonly props: StripeCardPropsEntity;
   }) {
-    const key: ResourceKey = { logicalId: input.logicalId };
-
-    const declaration = yield* graph.resource(key);
-
     const props = yield* Schema.decodeEffect(
       Schema.toType(StripeCardPropsEntitySchema),
     )(input.props);
 
-    yield* declaration.register({
-      propsSchema: StripeCardPropsEntitySchema,
-      outputsSchema: StripeCardOutputsSchema,
-      requestSchema: StripeCardPropsSchema,
-      props,
-    });
+    const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+    const entity = yield* declaration.registerEntity(
+      StripeCardResourceTypeSchema,
+      {
+        propsSchema: StripeCardPropsEntitySchema,
+        requestSchema: StripeCardPropsSchema,
+        outputsSchema: StripeCardOutputsSchema,
+        props,
+      },
+    );
 
     const resource: StripeCardResource = createStripeCardDeclaration(
-      key,
+      entity,
       props,
       declaration.outputs,
     );
@@ -910,23 +993,28 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
       readonly logicalId: string;
       readonly props: StripeApplePayDomainPropsEntity;
     }) {
-      const key: ResourceKey = { logicalId: input.logicalId };
-
-      const declaration = yield* graph.resource(key);
-
       const props = yield* Schema.decodeEffect(
         Schema.toType(StripeApplePayDomainPropsEntitySchema),
       )(input.props);
 
-      yield* declaration.register({
-        propsSchema: StripeApplePayDomainPropsEntitySchema,
-        outputsSchema: StripeApplePayDomainOutputsSchema,
-        requestSchema: StripeApplePayDomainPropsSchema,
-        props,
-      });
+      const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+      const entity = yield* declaration.registerEntity(
+        StripeApplePayDomainResourceTypeSchema,
+        {
+          propsSchema: StripeApplePayDomainPropsEntitySchema,
+          requestSchema: StripeApplePayDomainPropsSchema,
+          outputsSchema: StripeApplePayDomainOutputsSchema,
+          props,
+        },
+      );
 
       const resource: StripeApplePayDomainResource =
-        createStripeApplePayDomainDeclaration(key, props, declaration.outputs);
+        createStripeApplePayDomainDeclaration(
+          entity,
+          props,
+          declaration.outputs,
+        );
 
       return resource;
     },
@@ -937,23 +1025,24 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
       readonly logicalId: string;
       readonly props: StripeAppsInstallPropsEntity;
     }) {
-      const key: ResourceKey = { logicalId: input.logicalId };
-
-      const declaration = yield* graph.resource(key);
-
       const props = yield* Schema.decodeEffect(
         Schema.toType(StripeAppsInstallPropsEntitySchema),
       )(input.props);
 
-      yield* declaration.register({
-        propsSchema: StripeAppsInstallPropsEntitySchema,
-        outputsSchema: StripeAppsInstallOutputsSchema,
-        requestSchema: StripeAppsInstallPropsSchema,
-        props,
-      });
+      const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+      const entity = yield* declaration.registerEntity(
+        StripeAppsInstallResourceTypeSchema,
+        {
+          propsSchema: StripeAppsInstallPropsEntitySchema,
+          requestSchema: StripeAppsInstallPropsSchema,
+          outputsSchema: StripeAppsInstallOutputsSchema,
+          props,
+        },
+      );
 
       const resource: StripeAppsInstallResource =
-        createStripeAppsInstallDeclaration(key, props, declaration.outputs);
+        createStripeAppsInstallDeclaration(entity, props, declaration.outputs);
 
       return resource;
     },
@@ -964,23 +1053,24 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
       readonly logicalId: string;
       readonly props: StripeBillingAlertPropsEntity;
     }) {
-      const key: ResourceKey = { logicalId: input.logicalId };
-
-      const declaration = yield* graph.resource(key);
-
       const props = yield* Schema.decodeEffect(
         Schema.toType(StripeBillingAlertPropsEntitySchema),
       )(input.props);
 
-      yield* declaration.register({
-        propsSchema: StripeBillingAlertPropsEntitySchema,
-        outputsSchema: StripeBillingAlertOutputsSchema,
-        requestSchema: StripeBillingAlertPropsSchema,
-        props,
-      });
+      const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+      const entity = yield* declaration.registerEntity(
+        StripeBillingAlertResourceTypeSchema,
+        {
+          propsSchema: StripeBillingAlertPropsEntitySchema,
+          requestSchema: StripeBillingAlertPropsSchema,
+          outputsSchema: StripeBillingAlertOutputsSchema,
+          props,
+        },
+      );
 
       const resource: StripeBillingAlertResource =
-        createStripeBillingAlertDeclaration(key, props, declaration.outputs);
+        createStripeBillingAlertDeclaration(entity, props, declaration.outputs);
 
       return resource;
     },
@@ -991,24 +1081,25 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
       readonly logicalId: string;
       readonly props: StripeBillingCreditGrantPropsEntity;
     }) {
-      const key: ResourceKey = { logicalId: input.logicalId };
-
-      const declaration = yield* graph.resource(key);
-
       const props = yield* Schema.decodeEffect(
         Schema.toType(StripeBillingCreditGrantPropsEntitySchema),
       )(input.props);
 
-      yield* declaration.register({
-        propsSchema: StripeBillingCreditGrantPropsEntitySchema,
-        outputsSchema: StripeBillingCreditGrantOutputsSchema,
-        requestSchema: StripeBillingCreditGrantPropsSchema,
-        props,
-      });
+      const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+      const entity = yield* declaration.registerEntity(
+        StripeBillingCreditGrantResourceTypeSchema,
+        {
+          propsSchema: StripeBillingCreditGrantPropsEntitySchema,
+          requestSchema: StripeBillingCreditGrantPropsSchema,
+          outputsSchema: StripeBillingCreditGrantOutputsSchema,
+          props,
+        },
+      );
 
       const resource: StripeBillingCreditGrantResource =
         createStripeBillingCreditGrantDeclaration(
-          key,
+          entity,
           props,
           declaration.outputs,
         );
@@ -1023,24 +1114,25 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     readonly logicalId: string;
     readonly props: StripeBillingFeedbackOptionPropsEntity;
   }) {
-    const key: ResourceKey = { logicalId: input.logicalId };
-
-    const declaration = yield* graph.resource(key);
-
     const props = yield* Schema.decodeEffect(
       Schema.toType(StripeBillingFeedbackOptionPropsEntitySchema),
     )(input.props);
 
-    yield* declaration.register({
-      propsSchema: StripeBillingFeedbackOptionPropsEntitySchema,
-      outputsSchema: StripeBillingFeedbackOptionOutputsSchema,
-      requestSchema: StripeBillingFeedbackOptionPropsSchema,
-      props,
-    });
+    const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+    const entity = yield* declaration.registerEntity(
+      StripeBillingFeedbackOptionResourceTypeSchema,
+      {
+        propsSchema: StripeBillingFeedbackOptionPropsEntitySchema,
+        requestSchema: StripeBillingFeedbackOptionPropsSchema,
+        outputsSchema: StripeBillingFeedbackOptionOutputsSchema,
+        props,
+      },
+    );
 
     const resource: StripeBillingFeedbackOptionResource =
       createStripeBillingFeedbackOptionDeclaration(
-        key,
+        entity,
         props,
         declaration.outputs,
       );
@@ -1053,23 +1145,24 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
       readonly logicalId: string;
       readonly props: StripeBillingMeterPropsEntity;
     }) {
-      const key: ResourceKey = { logicalId: input.logicalId };
-
-      const declaration = yield* graph.resource(key);
-
       const props = yield* Schema.decodeEffect(
         Schema.toType(StripeBillingMeterPropsEntitySchema),
       )(input.props);
 
-      yield* declaration.register({
-        propsSchema: StripeBillingMeterPropsEntitySchema,
-        outputsSchema: StripeBillingMeterOutputsSchema,
-        requestSchema: StripeBillingMeterPropsSchema,
-        props,
-      });
+      const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+      const entity = yield* declaration.registerEntity(
+        StripeBillingMeterResourceTypeSchema,
+        {
+          propsSchema: StripeBillingMeterPropsEntitySchema,
+          requestSchema: StripeBillingMeterPropsSchema,
+          outputsSchema: StripeBillingMeterOutputsSchema,
+          props,
+        },
+      );
 
       const resource: StripeBillingMeterResource =
-        createStripeBillingMeterDeclaration(key, props, declaration.outputs);
+        createStripeBillingMeterDeclaration(entity, props, declaration.outputs);
 
       return resource;
     },
@@ -1081,24 +1174,25 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     readonly logicalId: string;
     readonly props: StripeBillingPortalConfigurationPropsEntity;
   }) {
-    const key: ResourceKey = { logicalId: input.logicalId };
-
-    const declaration = yield* graph.resource(key);
-
     const props = yield* Schema.decodeEffect(
       Schema.toType(StripeBillingPortalConfigurationPropsEntitySchema),
     )(input.props);
 
-    yield* declaration.register({
-      propsSchema: StripeBillingPortalConfigurationPropsEntitySchema,
-      outputsSchema: StripeBillingPortalConfigurationOutputsSchema,
-      requestSchema: StripeBillingPortalConfigurationPropsSchema,
-      props,
-    });
+    const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+    const entity = yield* declaration.registerEntity(
+      StripeBillingPortalConfigurationResourceTypeSchema,
+      {
+        propsSchema: StripeBillingPortalConfigurationPropsEntitySchema,
+        requestSchema: StripeBillingPortalConfigurationPropsSchema,
+        outputsSchema: StripeBillingPortalConfigurationOutputsSchema,
+        props,
+      },
+    );
 
     const resource: StripeBillingPortalConfigurationResource =
       createStripeBillingPortalConfigurationDeclaration(
-        key,
+        entity,
         props,
         declaration.outputs,
       );
@@ -1110,23 +1204,24 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     readonly logicalId: string;
     readonly props: StripeChargePropsEntity;
   }) {
-    const key: ResourceKey = { logicalId: input.logicalId };
-
-    const declaration = yield* graph.resource(key);
-
     const props = yield* Schema.decodeEffect(
       Schema.toType(StripeChargePropsEntitySchema),
     )(input.props);
 
-    yield* declaration.register({
-      propsSchema: StripeChargePropsEntitySchema,
-      outputsSchema: StripeChargeOutputsSchema,
-      requestSchema: StripeChargePropsSchema,
-      props,
-    });
+    const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+    const entity = yield* declaration.registerEntity(
+      StripeChargeResourceTypeSchema,
+      {
+        propsSchema: StripeChargePropsEntitySchema,
+        requestSchema: StripeChargePropsSchema,
+        outputsSchema: StripeChargeOutputsSchema,
+        props,
+      },
+    );
 
     const resource: StripeChargeResource = createStripeChargeDeclaration(
-      key,
+      entity,
       props,
       declaration.outputs,
     );
@@ -1138,23 +1233,24 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     readonly logicalId: string;
     readonly props: StripeRefundPropsEntity;
   }) {
-    const key: ResourceKey = { logicalId: input.logicalId };
-
-    const declaration = yield* graph.resource(key);
-
     const props = yield* Schema.decodeEffect(
       Schema.toType(StripeRefundPropsEntitySchema),
     )(input.props);
 
-    yield* declaration.register({
-      propsSchema: StripeRefundPropsEntitySchema,
-      outputsSchema: StripeRefundOutputsSchema,
-      requestSchema: StripeRefundPropsSchema,
-      props,
-    });
+    const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+    const entity = yield* declaration.registerEntity(
+      StripeRefundResourceTypeSchema,
+      {
+        propsSchema: StripeRefundPropsEntitySchema,
+        requestSchema: StripeRefundPropsSchema,
+        outputsSchema: StripeRefundOutputsSchema,
+        props,
+      },
+    );
 
     const resource: StripeRefundResource = createStripeRefundDeclaration(
-      key,
+      entity,
       props,
       declaration.outputs,
     );
@@ -1167,23 +1263,28 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
       readonly logicalId: string;
       readonly props: StripeCheckoutSessionPropsEntity;
     }) {
-      const key: ResourceKey = { logicalId: input.logicalId };
-
-      const declaration = yield* graph.resource(key);
-
       const props = yield* Schema.decodeEffect(
         Schema.toType(StripeCheckoutSessionPropsEntitySchema),
       )(input.props);
 
-      yield* declaration.register({
-        propsSchema: StripeCheckoutSessionPropsEntitySchema,
-        outputsSchema: StripeCheckoutSessionOutputsSchema,
-        requestSchema: StripeCheckoutSessionPropsSchema,
-        props,
-      });
+      const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+      const entity = yield* declaration.registerEntity(
+        StripeCheckoutSessionResourceTypeSchema,
+        {
+          propsSchema: StripeCheckoutSessionPropsEntitySchema,
+          requestSchema: StripeCheckoutSessionPropsSchema,
+          outputsSchema: StripeCheckoutSessionOutputsSchema,
+          props,
+        },
+      );
 
       const resource: StripeCheckoutSessionResource =
-        createStripeCheckoutSessionDeclaration(key, props, declaration.outputs);
+        createStripeCheckoutSessionDeclaration(
+          entity,
+          props,
+          declaration.outputs,
+        );
 
       return resource;
     },
@@ -1194,23 +1295,24 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
       readonly logicalId: string;
       readonly props: StripeClimateOrderPropsEntity;
     }) {
-      const key: ResourceKey = { logicalId: input.logicalId };
-
-      const declaration = yield* graph.resource(key);
-
       const props = yield* Schema.decodeEffect(
         Schema.toType(StripeClimateOrderPropsEntitySchema),
       )(input.props);
 
-      yield* declaration.register({
-        propsSchema: StripeClimateOrderPropsEntitySchema,
-        outputsSchema: StripeClimateOrderOutputsSchema,
-        requestSchema: StripeClimateOrderPropsSchema,
-        props,
-      });
+      const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+      const entity = yield* declaration.registerEntity(
+        StripeClimateOrderResourceTypeSchema,
+        {
+          propsSchema: StripeClimateOrderPropsEntitySchema,
+          requestSchema: StripeClimateOrderPropsSchema,
+          outputsSchema: StripeClimateOrderOutputsSchema,
+          props,
+        },
+      );
 
       const resource: StripeClimateOrderResource =
-        createStripeClimateOrderDeclaration(key, props, declaration.outputs);
+        createStripeClimateOrderDeclaration(entity, props, declaration.outputs);
 
       return resource;
     },
@@ -1220,23 +1322,24 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     readonly logicalId: string;
     readonly props: StripeCouponPropsEntity;
   }) {
-    const key: ResourceKey = { logicalId: input.logicalId };
-
-    const declaration = yield* graph.resource(key);
-
     const props = yield* Schema.decodeEffect(
       Schema.toType(StripeCouponPropsEntitySchema),
     )(input.props);
 
-    yield* declaration.register({
-      propsSchema: StripeCouponPropsEntitySchema,
-      outputsSchema: StripeCouponOutputsSchema,
-      requestSchema: StripeCouponPropsSchema,
-      props,
-    });
+    const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+    const entity = yield* declaration.registerEntity(
+      StripeCouponResourceTypeSchema,
+      {
+        propsSchema: StripeCouponPropsEntitySchema,
+        requestSchema: StripeCouponPropsSchema,
+        outputsSchema: StripeCouponOutputsSchema,
+        props,
+      },
+    );
 
     const resource: StripeCouponResource = createStripeCouponDeclaration(
-      key,
+      entity,
       props,
       declaration.outputs,
     );
@@ -1248,23 +1351,24 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     readonly logicalId: string;
     readonly props: StripeCreditNotePropsEntity;
   }) {
-    const key: ResourceKey = { logicalId: input.logicalId };
-
-    const declaration = yield* graph.resource(key);
-
     const props = yield* Schema.decodeEffect(
       Schema.toType(StripeCreditNotePropsEntitySchema),
     )(input.props);
 
-    yield* declaration.register({
-      propsSchema: StripeCreditNotePropsEntitySchema,
-      outputsSchema: StripeCreditNoteOutputsSchema,
-      requestSchema: StripeCreditNotePropsSchema,
-      props,
-    });
+    const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+    const entity = yield* declaration.registerEntity(
+      StripeCreditNoteResourceTypeSchema,
+      {
+        propsSchema: StripeCreditNotePropsEntitySchema,
+        requestSchema: StripeCreditNotePropsSchema,
+        outputsSchema: StripeCreditNoteOutputsSchema,
+        props,
+      },
+    );
 
     const resource: StripeCreditNoteResource =
-      createStripeCreditNoteDeclaration(key, props, declaration.outputs);
+      createStripeCreditNoteDeclaration(entity, props, declaration.outputs);
 
     return resource;
   });
@@ -1273,23 +1377,24 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     readonly logicalId: string;
     readonly props: StripeCustomerPropsEntity;
   }) {
-    const key: ResourceKey = { logicalId: input.logicalId };
-
-    const declaration = yield* graph.resource(key);
-
     const props = yield* Schema.decodeEffect(
       Schema.toType(StripeCustomerPropsEntitySchema),
     )(input.props);
 
-    yield* declaration.register({
-      propsSchema: StripeCustomerPropsEntitySchema,
-      outputsSchema: StripeCustomerOutputsSchema,
-      requestSchema: StripeCustomerPropsSchema,
-      props,
-    });
+    const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+    const entity = yield* declaration.registerEntity(
+      StripeCustomerResourceTypeSchema,
+      {
+        propsSchema: StripeCustomerPropsEntitySchema,
+        requestSchema: StripeCustomerPropsSchema,
+        outputsSchema: StripeCustomerOutputsSchema,
+        props,
+      },
+    );
 
     const resource: StripeCustomerResource = createStripeCustomerDeclaration(
-      key,
+      entity,
       props,
       declaration.outputs,
     );
@@ -1302,23 +1407,24 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
       readonly logicalId: string;
       readonly props: StripeSubscriptionPropsEntity;
     }) {
-      const key: ResourceKey = { logicalId: input.logicalId };
-
-      const declaration = yield* graph.resource(key);
-
       const props = yield* Schema.decodeEffect(
         Schema.toType(StripeSubscriptionPropsEntitySchema),
       )(input.props);
 
-      yield* declaration.register({
-        propsSchema: StripeSubscriptionPropsEntitySchema,
-        outputsSchema: StripeSubscriptionOutputsSchema,
-        requestSchema: StripeSubscriptionPropsSchema,
-        props,
-      });
+      const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+      const entity = yield* declaration.registerEntity(
+        StripeSubscriptionResourceTypeSchema,
+        {
+          propsSchema: StripeSubscriptionPropsEntitySchema,
+          requestSchema: StripeSubscriptionPropsSchema,
+          outputsSchema: StripeSubscriptionOutputsSchema,
+          props,
+        },
+      );
 
       const resource: StripeSubscriptionResource =
-        createStripeSubscriptionDeclaration(key, props, declaration.outputs);
+        createStripeSubscriptionDeclaration(entity, props, declaration.outputs);
 
       return resource;
     },
@@ -1328,23 +1434,24 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     readonly logicalId: string;
     readonly props: StripeTaxIdPropsEntity;
   }) {
-    const key: ResourceKey = { logicalId: input.logicalId };
-
-    const declaration = yield* graph.resource(key);
-
     const props = yield* Schema.decodeEffect(
       Schema.toType(StripeTaxIdPropsEntitySchema),
     )(input.props);
 
-    yield* declaration.register({
-      propsSchema: StripeTaxIdPropsEntitySchema,
-      outputsSchema: StripeTaxIdOutputsSchema,
-      requestSchema: StripeTaxIdPropsSchema,
-      props,
-    });
+    const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+    const entity = yield* declaration.registerEntity(
+      StripeTaxIdResourceTypeSchema,
+      {
+        propsSchema: StripeTaxIdPropsEntitySchema,
+        requestSchema: StripeTaxIdPropsSchema,
+        outputsSchema: StripeTaxIdOutputsSchema,
+        props,
+      },
+    );
 
     const resource: StripeTaxIdResource = createStripeTaxIdDeclaration(
-      key,
+      entity,
       props,
       declaration.outputs,
     );
@@ -1357,24 +1464,25 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
       readonly logicalId: string;
       readonly props: StripeEntitlementsFeaturePropsEntity;
     }) {
-      const key: ResourceKey = { logicalId: input.logicalId };
-
-      const declaration = yield* graph.resource(key);
-
       const props = yield* Schema.decodeEffect(
         Schema.toType(StripeEntitlementsFeaturePropsEntitySchema),
       )(input.props);
 
-      yield* declaration.register({
-        propsSchema: StripeEntitlementsFeaturePropsEntitySchema,
-        outputsSchema: StripeEntitlementsFeatureOutputsSchema,
-        requestSchema: StripeEntitlementsFeaturePropsSchema,
-        props,
-      });
+      const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+      const entity = yield* declaration.registerEntity(
+        StripeEntitlementsFeatureResourceTypeSchema,
+        {
+          propsSchema: StripeEntitlementsFeaturePropsEntitySchema,
+          requestSchema: StripeEntitlementsFeaturePropsSchema,
+          outputsSchema: StripeEntitlementsFeatureOutputsSchema,
+          props,
+        },
+      );
 
       const resource: StripeEntitlementsFeatureResource =
         createStripeEntitlementsFeatureDeclaration(
-          key,
+          entity,
           props,
           declaration.outputs,
         );
@@ -1387,23 +1495,24 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     readonly logicalId: string;
     readonly props: StripeFileLinkPropsEntity;
   }) {
-    const key: ResourceKey = { logicalId: input.logicalId };
-
-    const declaration = yield* graph.resource(key);
-
     const props = yield* Schema.decodeEffect(
       Schema.toType(StripeFileLinkPropsEntitySchema),
     )(input.props);
 
-    yield* declaration.register({
-      propsSchema: StripeFileLinkPropsEntitySchema,
-      outputsSchema: StripeFileLinkOutputsSchema,
-      requestSchema: StripeFileLinkPropsSchema,
-      props,
-    });
+    const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+    const entity = yield* declaration.registerEntity(
+      StripeFileLinkResourceTypeSchema,
+      {
+        propsSchema: StripeFileLinkPropsEntitySchema,
+        requestSchema: StripeFileLinkPropsSchema,
+        outputsSchema: StripeFileLinkOutputsSchema,
+        props,
+      },
+    );
 
     const resource: StripeFileLinkResource = createStripeFileLinkDeclaration(
-      key,
+      entity,
       props,
       declaration.outputs,
     );
@@ -1417,24 +1526,25 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     readonly logicalId: string;
     readonly props: StripeFinancialConnectionsSessionPropsEntity;
   }) {
-    const key: ResourceKey = { logicalId: input.logicalId };
-
-    const declaration = yield* graph.resource(key);
-
     const props = yield* Schema.decodeEffect(
       Schema.toType(StripeFinancialConnectionsSessionPropsEntitySchema),
     )(input.props);
 
-    yield* declaration.register({
-      propsSchema: StripeFinancialConnectionsSessionPropsEntitySchema,
-      outputsSchema: StripeFinancialConnectionsSessionOutputsSchema,
-      requestSchema: StripeFinancialConnectionsSessionPropsSchema,
-      props,
-    });
+    const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+    const entity = yield* declaration.registerEntity(
+      StripeFinancialConnectionsSessionResourceTypeSchema,
+      {
+        propsSchema: StripeFinancialConnectionsSessionPropsEntitySchema,
+        requestSchema: StripeFinancialConnectionsSessionPropsSchema,
+        outputsSchema: StripeFinancialConnectionsSessionOutputsSchema,
+        props,
+      },
+    );
 
     const resource: StripeFinancialConnectionsSessionResource =
       createStripeFinancialConnectionsSessionDeclaration(
-        key,
+        entity,
         props,
         declaration.outputs,
       );
@@ -1447,24 +1557,25 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
       readonly logicalId: string;
       readonly props: StripeForwardingRequestPropsEntity;
     }) {
-      const key: ResourceKey = { logicalId: input.logicalId };
-
-      const declaration = yield* graph.resource(key);
-
       const props = yield* Schema.decodeEffect(
         Schema.toType(StripeForwardingRequestPropsEntitySchema),
       )(input.props);
 
-      yield* declaration.register({
-        propsSchema: StripeForwardingRequestPropsEntitySchema,
-        outputsSchema: StripeForwardingRequestOutputsSchema,
-        requestSchema: StripeForwardingRequestPropsSchema,
-        props,
-      });
+      const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+      const entity = yield* declaration.registerEntity(
+        StripeForwardingRequestResourceTypeSchema,
+        {
+          propsSchema: StripeForwardingRequestPropsEntitySchema,
+          requestSchema: StripeForwardingRequestPropsSchema,
+          outputsSchema: StripeForwardingRequestOutputsSchema,
+          props,
+        },
+      );
 
       const resource: StripeForwardingRequestResource =
         createStripeForwardingRequestDeclaration(
-          key,
+          entity,
           props,
           declaration.outputs,
         );
@@ -1479,24 +1590,25 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     readonly logicalId: string;
     readonly props: StripeIdentityVerificationSessionPropsEntity;
   }) {
-    const key: ResourceKey = { logicalId: input.logicalId };
-
-    const declaration = yield* graph.resource(key);
-
     const props = yield* Schema.decodeEffect(
       Schema.toType(StripeIdentityVerificationSessionPropsEntitySchema),
     )(input.props);
 
-    yield* declaration.register({
-      propsSchema: StripeIdentityVerificationSessionPropsEntitySchema,
-      outputsSchema: StripeIdentityVerificationSessionOutputsSchema,
-      requestSchema: StripeIdentityVerificationSessionPropsSchema,
-      props,
-    });
+    const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+    const entity = yield* declaration.registerEntity(
+      StripeIdentityVerificationSessionResourceTypeSchema,
+      {
+        propsSchema: StripeIdentityVerificationSessionPropsEntitySchema,
+        requestSchema: StripeIdentityVerificationSessionPropsSchema,
+        outputsSchema: StripeIdentityVerificationSessionOutputsSchema,
+        props,
+      },
+    );
 
     const resource: StripeIdentityVerificationSessionResource =
       createStripeIdentityVerificationSessionDeclaration(
-        key,
+        entity,
         props,
         declaration.outputs,
       );
@@ -1509,23 +1621,24 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
       readonly logicalId: string;
       readonly props: StripeInvoiceitemPropsEntity;
     }) {
-      const key: ResourceKey = { logicalId: input.logicalId };
-
-      const declaration = yield* graph.resource(key);
-
       const props = yield* Schema.decodeEffect(
         Schema.toType(StripeInvoiceitemPropsEntitySchema),
       )(input.props);
 
-      yield* declaration.register({
-        propsSchema: StripeInvoiceitemPropsEntitySchema,
-        outputsSchema: StripeInvoiceitemOutputsSchema,
-        requestSchema: StripeInvoiceitemPropsSchema,
-        props,
-      });
+      const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+      const entity = yield* declaration.registerEntity(
+        StripeInvoiceitemResourceTypeSchema,
+        {
+          propsSchema: StripeInvoiceitemPropsEntitySchema,
+          requestSchema: StripeInvoiceitemPropsSchema,
+          outputsSchema: StripeInvoiceitemOutputsSchema,
+          props,
+        },
+      );
 
       const resource: StripeInvoiceitemResource =
-        createStripeInvoiceitemDeclaration(key, props, declaration.outputs);
+        createStripeInvoiceitemDeclaration(entity, props, declaration.outputs);
 
       return resource;
     },
@@ -1535,23 +1648,24 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     readonly logicalId: string;
     readonly props: StripeInvoicePropsEntity;
   }) {
-    const key: ResourceKey = { logicalId: input.logicalId };
-
-    const declaration = yield* graph.resource(key);
-
     const props = yield* Schema.decodeEffect(
       Schema.toType(StripeInvoicePropsEntitySchema),
     )(input.props);
 
-    yield* declaration.register({
-      propsSchema: StripeInvoicePropsEntitySchema,
-      outputsSchema: StripeInvoiceOutputsSchema,
-      requestSchema: StripeInvoicePropsSchema,
-      props,
-    });
+    const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+    const entity = yield* declaration.registerEntity(
+      StripeInvoiceResourceTypeSchema,
+      {
+        propsSchema: StripeInvoicePropsEntitySchema,
+        requestSchema: StripeInvoicePropsSchema,
+        outputsSchema: StripeInvoiceOutputsSchema,
+        props,
+      },
+    );
 
     const resource: StripeInvoiceResource = createStripeInvoiceDeclaration(
-      key,
+      entity,
       props,
       declaration.outputs,
     );
@@ -1564,24 +1678,25 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
       readonly logicalId: string;
       readonly props: StripeIssuingCardholderPropsEntity;
     }) {
-      const key: ResourceKey = { logicalId: input.logicalId };
-
-      const declaration = yield* graph.resource(key);
-
       const props = yield* Schema.decodeEffect(
         Schema.toType(StripeIssuingCardholderPropsEntitySchema),
       )(input.props);
 
-      yield* declaration.register({
-        propsSchema: StripeIssuingCardholderPropsEntitySchema,
-        outputsSchema: StripeIssuingCardholderOutputsSchema,
-        requestSchema: StripeIssuingCardholderPropsSchema,
-        props,
-      });
+      const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+      const entity = yield* declaration.registerEntity(
+        StripeIssuingCardholderResourceTypeSchema,
+        {
+          propsSchema: StripeIssuingCardholderPropsEntitySchema,
+          requestSchema: StripeIssuingCardholderPropsSchema,
+          outputsSchema: StripeIssuingCardholderOutputsSchema,
+          props,
+        },
+      );
 
       const resource: StripeIssuingCardholderResource =
         createStripeIssuingCardholderDeclaration(
-          key,
+          entity,
           props,
           declaration.outputs,
         );
@@ -1595,23 +1710,24 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
       readonly logicalId: string;
       readonly props: StripeIssuingCardPropsEntity;
     }) {
-      const key: ResourceKey = { logicalId: input.logicalId };
-
-      const declaration = yield* graph.resource(key);
-
       const props = yield* Schema.decodeEffect(
         Schema.toType(StripeIssuingCardPropsEntitySchema),
       )(input.props);
 
-      yield* declaration.register({
-        propsSchema: StripeIssuingCardPropsEntitySchema,
-        outputsSchema: StripeIssuingCardOutputsSchema,
-        requestSchema: StripeIssuingCardPropsSchema,
-        props,
-      });
+      const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+      const entity = yield* declaration.registerEntity(
+        StripeIssuingCardResourceTypeSchema,
+        {
+          propsSchema: StripeIssuingCardPropsEntitySchema,
+          requestSchema: StripeIssuingCardPropsSchema,
+          outputsSchema: StripeIssuingCardOutputsSchema,
+          props,
+        },
+      );
 
       const resource: StripeIssuingCardResource =
-        createStripeIssuingCardDeclaration(key, props, declaration.outputs);
+        createStripeIssuingCardDeclaration(entity, props, declaration.outputs);
 
       return resource;
     },
@@ -1622,23 +1738,28 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
       readonly logicalId: string;
       readonly props: StripeIssuingDisputePropsEntity;
     }) {
-      const key: ResourceKey = { logicalId: input.logicalId };
-
-      const declaration = yield* graph.resource(key);
-
       const props = yield* Schema.decodeEffect(
         Schema.toType(StripeIssuingDisputePropsEntitySchema),
       )(input.props);
 
-      yield* declaration.register({
-        propsSchema: StripeIssuingDisputePropsEntitySchema,
-        outputsSchema: StripeIssuingDisputeOutputsSchema,
-        requestSchema: StripeIssuingDisputePropsSchema,
-        props,
-      });
+      const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+      const entity = yield* declaration.registerEntity(
+        StripeIssuingDisputeResourceTypeSchema,
+        {
+          propsSchema: StripeIssuingDisputePropsEntitySchema,
+          requestSchema: StripeIssuingDisputePropsSchema,
+          outputsSchema: StripeIssuingDisputeOutputsSchema,
+          props,
+        },
+      );
 
       const resource: StripeIssuingDisputeResource =
-        createStripeIssuingDisputeDeclaration(key, props, declaration.outputs);
+        createStripeIssuingDisputeDeclaration(
+          entity,
+          props,
+          declaration.outputs,
+        );
 
       return resource;
     },
@@ -1650,24 +1771,25 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     readonly logicalId: string;
     readonly props: StripeIssuingPersonalizationDesignPropsEntity;
   }) {
-    const key: ResourceKey = { logicalId: input.logicalId };
-
-    const declaration = yield* graph.resource(key);
-
     const props = yield* Schema.decodeEffect(
       Schema.toType(StripeIssuingPersonalizationDesignPropsEntitySchema),
     )(input.props);
 
-    yield* declaration.register({
-      propsSchema: StripeIssuingPersonalizationDesignPropsEntitySchema,
-      outputsSchema: StripeIssuingPersonalizationDesignOutputsSchema,
-      requestSchema: StripeIssuingPersonalizationDesignPropsSchema,
-      props,
-    });
+    const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+    const entity = yield* declaration.registerEntity(
+      StripeIssuingPersonalizationDesignResourceTypeSchema,
+      {
+        propsSchema: StripeIssuingPersonalizationDesignPropsEntitySchema,
+        requestSchema: StripeIssuingPersonalizationDesignPropsSchema,
+        outputsSchema: StripeIssuingPersonalizationDesignOutputsSchema,
+        props,
+      },
+    );
 
     const resource: StripeIssuingPersonalizationDesignResource =
       createStripeIssuingPersonalizationDesignDeclaration(
-        key,
+        entity,
         props,
         declaration.outputs,
       );
@@ -1680,23 +1802,28 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
       readonly logicalId: string;
       readonly props: StripePaymentIntentPropsEntity;
     }) {
-      const key: ResourceKey = { logicalId: input.logicalId };
-
-      const declaration = yield* graph.resource(key);
-
       const props = yield* Schema.decodeEffect(
         Schema.toType(StripePaymentIntentPropsEntitySchema),
       )(input.props);
 
-      yield* declaration.register({
-        propsSchema: StripePaymentIntentPropsEntitySchema,
-        outputsSchema: StripePaymentIntentOutputsSchema,
-        requestSchema: StripePaymentIntentPropsSchema,
-        props,
-      });
+      const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+      const entity = yield* declaration.registerEntity(
+        StripePaymentIntentResourceTypeSchema,
+        {
+          propsSchema: StripePaymentIntentPropsEntitySchema,
+          requestSchema: StripePaymentIntentPropsSchema,
+          outputsSchema: StripePaymentIntentOutputsSchema,
+          props,
+        },
+      );
 
       const resource: StripePaymentIntentResource =
-        createStripePaymentIntentDeclaration(key, props, declaration.outputs);
+        createStripePaymentIntentDeclaration(
+          entity,
+          props,
+          declaration.outputs,
+        );
 
       return resource;
     },
@@ -1707,23 +1834,24 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
       readonly logicalId: string;
       readonly props: StripePaymentLinkPropsEntity;
     }) {
-      const key: ResourceKey = { logicalId: input.logicalId };
-
-      const declaration = yield* graph.resource(key);
-
       const props = yield* Schema.decodeEffect(
         Schema.toType(StripePaymentLinkPropsEntitySchema),
       )(input.props);
 
-      yield* declaration.register({
-        propsSchema: StripePaymentLinkPropsEntitySchema,
-        outputsSchema: StripePaymentLinkOutputsSchema,
-        requestSchema: StripePaymentLinkPropsSchema,
-        props,
-      });
+      const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+      const entity = yield* declaration.registerEntity(
+        StripePaymentLinkResourceTypeSchema,
+        {
+          propsSchema: StripePaymentLinkPropsEntitySchema,
+          requestSchema: StripePaymentLinkPropsSchema,
+          outputsSchema: StripePaymentLinkOutputsSchema,
+          props,
+        },
+      );
 
       const resource: StripePaymentLinkResource =
-        createStripePaymentLinkDeclaration(key, props, declaration.outputs);
+        createStripePaymentLinkDeclaration(entity, props, declaration.outputs);
 
       return resource;
     },
@@ -1735,24 +1863,25 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     readonly logicalId: string;
     readonly props: StripePaymentMethodConfigurationPropsEntity;
   }) {
-    const key: ResourceKey = { logicalId: input.logicalId };
-
-    const declaration = yield* graph.resource(key);
-
     const props = yield* Schema.decodeEffect(
       Schema.toType(StripePaymentMethodConfigurationPropsEntitySchema),
     )(input.props);
 
-    yield* declaration.register({
-      propsSchema: StripePaymentMethodConfigurationPropsEntitySchema,
-      outputsSchema: StripePaymentMethodConfigurationOutputsSchema,
-      requestSchema: StripePaymentMethodConfigurationPropsSchema,
-      props,
-    });
+    const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+    const entity = yield* declaration.registerEntity(
+      StripePaymentMethodConfigurationResourceTypeSchema,
+      {
+        propsSchema: StripePaymentMethodConfigurationPropsEntitySchema,
+        requestSchema: StripePaymentMethodConfigurationPropsSchema,
+        outputsSchema: StripePaymentMethodConfigurationOutputsSchema,
+        props,
+      },
+    );
 
     const resource: StripePaymentMethodConfigurationResource =
       createStripePaymentMethodConfigurationDeclaration(
-        key,
+        entity,
         props,
         declaration.outputs,
       );
@@ -1765,24 +1894,25 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
       readonly logicalId: string;
       readonly props: StripePaymentMethodDomainPropsEntity;
     }) {
-      const key: ResourceKey = { logicalId: input.logicalId };
-
-      const declaration = yield* graph.resource(key);
-
       const props = yield* Schema.decodeEffect(
         Schema.toType(StripePaymentMethodDomainPropsEntitySchema),
       )(input.props);
 
-      yield* declaration.register({
-        propsSchema: StripePaymentMethodDomainPropsEntitySchema,
-        outputsSchema: StripePaymentMethodDomainOutputsSchema,
-        requestSchema: StripePaymentMethodDomainPropsSchema,
-        props,
-      });
+      const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+      const entity = yield* declaration.registerEntity(
+        StripePaymentMethodDomainResourceTypeSchema,
+        {
+          propsSchema: StripePaymentMethodDomainPropsEntitySchema,
+          requestSchema: StripePaymentMethodDomainPropsSchema,
+          outputsSchema: StripePaymentMethodDomainOutputsSchema,
+          props,
+        },
+      );
 
       const resource: StripePaymentMethodDomainResource =
         createStripePaymentMethodDomainDeclaration(
-          key,
+          entity,
           props,
           declaration.outputs,
         );
@@ -1796,23 +1926,28 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
       readonly logicalId: string;
       readonly props: StripePaymentMethodPropsEntity;
     }) {
-      const key: ResourceKey = { logicalId: input.logicalId };
-
-      const declaration = yield* graph.resource(key);
-
       const props = yield* Schema.decodeEffect(
         Schema.toType(StripePaymentMethodPropsEntitySchema),
       )(input.props);
 
-      yield* declaration.register({
-        propsSchema: StripePaymentMethodPropsEntitySchema,
-        outputsSchema: StripePaymentMethodOutputsSchema,
-        requestSchema: StripePaymentMethodPropsSchema,
-        props,
-      });
+      const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+      const entity = yield* declaration.registerEntity(
+        StripePaymentMethodResourceTypeSchema,
+        {
+          propsSchema: StripePaymentMethodPropsEntitySchema,
+          requestSchema: StripePaymentMethodPropsSchema,
+          outputsSchema: StripePaymentMethodOutputsSchema,
+          props,
+        },
+      );
 
       const resource: StripePaymentMethodResource =
-        createStripePaymentMethodDeclaration(key, props, declaration.outputs);
+        createStripePaymentMethodDeclaration(
+          entity,
+          props,
+          declaration.outputs,
+        );
 
       return resource;
     },
@@ -1822,23 +1957,24 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     readonly logicalId: string;
     readonly props: StripePayoutPropsEntity;
   }) {
-    const key: ResourceKey = { logicalId: input.logicalId };
-
-    const declaration = yield* graph.resource(key);
-
     const props = yield* Schema.decodeEffect(
       Schema.toType(StripePayoutPropsEntitySchema),
     )(input.props);
 
-    yield* declaration.register({
-      propsSchema: StripePayoutPropsEntitySchema,
-      outputsSchema: StripePayoutOutputsSchema,
-      requestSchema: StripePayoutPropsSchema,
-      props,
-    });
+    const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+    const entity = yield* declaration.registerEntity(
+      StripePayoutResourceTypeSchema,
+      {
+        propsSchema: StripePayoutPropsEntitySchema,
+        requestSchema: StripePayoutPropsSchema,
+        outputsSchema: StripePayoutOutputsSchema,
+        props,
+      },
+    );
 
     const resource: StripePayoutResource = createStripePayoutDeclaration(
-      key,
+      entity,
       props,
       declaration.outputs,
     );
@@ -1850,23 +1986,24 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     readonly logicalId: string;
     readonly props: StripePlanPropsEntity;
   }) {
-    const key: ResourceKey = { logicalId: input.logicalId };
-
-    const declaration = yield* graph.resource(key);
-
     const props = yield* Schema.decodeEffect(
       Schema.toType(StripePlanPropsEntitySchema),
     )(input.props);
 
-    yield* declaration.register({
-      propsSchema: StripePlanPropsEntitySchema,
-      outputsSchema: StripePlanOutputsSchema,
-      requestSchema: StripePlanPropsSchema,
-      props,
-    });
+    const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+    const entity = yield* declaration.registerEntity(
+      StripePlanResourceTypeSchema,
+      {
+        propsSchema: StripePlanPropsEntitySchema,
+        requestSchema: StripePlanPropsSchema,
+        outputsSchema: StripePlanOutputsSchema,
+        props,
+      },
+    );
 
     const resource: StripePlanResource = createStripePlanDeclaration(
-      key,
+      entity,
       props,
       declaration.outputs,
     );
@@ -1878,23 +2015,24 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     readonly logicalId: string;
     readonly props: StripePricePropsEntity;
   }) {
-    const key: ResourceKey = { logicalId: input.logicalId };
-
-    const declaration = yield* graph.resource(key);
-
     const props = yield* Schema.decodeEffect(
       Schema.toType(StripePricePropsEntitySchema),
     )(input.props);
 
-    yield* declaration.register({
-      propsSchema: StripePricePropsEntitySchema,
-      outputsSchema: StripePriceOutputsSchema,
-      requestSchema: StripePricePropsSchema,
-      props,
-    });
+    const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+    const entity = yield* declaration.registerEntity(
+      StripePriceResourceTypeSchema,
+      {
+        propsSchema: StripePricePropsEntitySchema,
+        requestSchema: StripePricePropsSchema,
+        outputsSchema: StripePriceOutputsSchema,
+        props,
+      },
+    );
 
     const resource: StripePriceResource = createStripePriceDeclaration(
-      key,
+      entity,
       props,
       declaration.outputs,
     );
@@ -1908,24 +2046,25 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     readonly logicalId: string;
     readonly props: StripeProductCatalogTrialOfferPropsEntity;
   }) {
-    const key: ResourceKey = { logicalId: input.logicalId };
-
-    const declaration = yield* graph.resource(key);
-
     const props = yield* Schema.decodeEffect(
       Schema.toType(StripeProductCatalogTrialOfferPropsEntitySchema),
     )(input.props);
 
-    yield* declaration.register({
-      propsSchema: StripeProductCatalogTrialOfferPropsEntitySchema,
-      outputsSchema: StripeProductCatalogTrialOfferOutputsSchema,
-      requestSchema: StripeProductCatalogTrialOfferPropsSchema,
-      props,
-    });
+    const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+    const entity = yield* declaration.registerEntity(
+      StripeProductCatalogTrialOfferResourceTypeSchema,
+      {
+        propsSchema: StripeProductCatalogTrialOfferPropsEntitySchema,
+        requestSchema: StripeProductCatalogTrialOfferPropsSchema,
+        outputsSchema: StripeProductCatalogTrialOfferOutputsSchema,
+        props,
+      },
+    );
 
     const resource: StripeProductCatalogTrialOfferResource =
       createStripeProductCatalogTrialOfferDeclaration(
-        key,
+        entity,
         props,
         declaration.outputs,
       );
@@ -1937,23 +2076,24 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     readonly logicalId: string;
     readonly props: StripeProductPropsEntity;
   }) {
-    const key: ResourceKey = { logicalId: input.logicalId };
-
-    const declaration = yield* graph.resource(key);
-
     const props = yield* Schema.decodeEffect(
       Schema.toType(StripeProductPropsEntitySchema),
     )(input.props);
 
-    yield* declaration.register({
-      propsSchema: StripeProductPropsEntitySchema,
-      outputsSchema: StripeProductOutputsSchema,
-      requestSchema: StripeProductPropsSchema,
-      props,
-    });
+    const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+    const entity = yield* declaration.registerEntity(
+      StripeProductResourceTypeSchema,
+      {
+        propsSchema: StripeProductPropsEntitySchema,
+        requestSchema: StripeProductPropsSchema,
+        outputsSchema: StripeProductOutputsSchema,
+        props,
+      },
+    );
 
     const resource: StripeProductResource = createStripeProductDeclaration(
-      key,
+      entity,
       props,
       declaration.outputs,
     );
@@ -1966,23 +2106,28 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
       readonly logicalId: string;
       readonly props: StripePromotionCodePropsEntity;
     }) {
-      const key: ResourceKey = { logicalId: input.logicalId };
-
-      const declaration = yield* graph.resource(key);
-
       const props = yield* Schema.decodeEffect(
         Schema.toType(StripePromotionCodePropsEntitySchema),
       )(input.props);
 
-      yield* declaration.register({
-        propsSchema: StripePromotionCodePropsEntitySchema,
-        outputsSchema: StripePromotionCodeOutputsSchema,
-        requestSchema: StripePromotionCodePropsSchema,
-        props,
-      });
+      const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+      const entity = yield* declaration.registerEntity(
+        StripePromotionCodeResourceTypeSchema,
+        {
+          propsSchema: StripePromotionCodePropsEntitySchema,
+          requestSchema: StripePromotionCodePropsSchema,
+          outputsSchema: StripePromotionCodeOutputsSchema,
+          props,
+        },
+      );
 
       const resource: StripePromotionCodeResource =
-        createStripePromotionCodeDeclaration(key, props, declaration.outputs);
+        createStripePromotionCodeDeclaration(
+          entity,
+          props,
+          declaration.outputs,
+        );
 
       return resource;
     },
@@ -1992,23 +2137,24 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     readonly logicalId: string;
     readonly props: StripeQuotePropsEntity;
   }) {
-    const key: ResourceKey = { logicalId: input.logicalId };
-
-    const declaration = yield* graph.resource(key);
-
     const props = yield* Schema.decodeEffect(
       Schema.toType(StripeQuotePropsEntitySchema),
     )(input.props);
 
-    yield* declaration.register({
-      propsSchema: StripeQuotePropsEntitySchema,
-      outputsSchema: StripeQuoteOutputsSchema,
-      requestSchema: StripeQuotePropsSchema,
-      props,
-    });
+    const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+    const entity = yield* declaration.registerEntity(
+      StripeQuoteResourceTypeSchema,
+      {
+        propsSchema: StripeQuotePropsEntitySchema,
+        requestSchema: StripeQuotePropsSchema,
+        outputsSchema: StripeQuoteOutputsSchema,
+        props,
+      },
+    );
 
     const resource: StripeQuoteResource = createStripeQuoteDeclaration(
-      key,
+      entity,
       props,
       declaration.outputs,
     );
@@ -2021,24 +2167,25 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
       readonly logicalId: string;
       readonly props: StripeRadarValueListItemPropsEntity;
     }) {
-      const key: ResourceKey = { logicalId: input.logicalId };
-
-      const declaration = yield* graph.resource(key);
-
       const props = yield* Schema.decodeEffect(
         Schema.toType(StripeRadarValueListItemPropsEntitySchema),
       )(input.props);
 
-      yield* declaration.register({
-        propsSchema: StripeRadarValueListItemPropsEntitySchema,
-        outputsSchema: StripeRadarValueListItemOutputsSchema,
-        requestSchema: StripeRadarValueListItemPropsSchema,
-        props,
-      });
+      const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+      const entity = yield* declaration.registerEntity(
+        StripeRadarValueListItemResourceTypeSchema,
+        {
+          propsSchema: StripeRadarValueListItemPropsEntitySchema,
+          requestSchema: StripeRadarValueListItemPropsSchema,
+          outputsSchema: StripeRadarValueListItemOutputsSchema,
+          props,
+        },
+      );
 
       const resource: StripeRadarValueListItemResource =
         createStripeRadarValueListItemDeclaration(
-          key,
+          entity,
           props,
           declaration.outputs,
         );
@@ -2052,23 +2199,28 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
       readonly logicalId: string;
       readonly props: StripeRadarValueListPropsEntity;
     }) {
-      const key: ResourceKey = { logicalId: input.logicalId };
-
-      const declaration = yield* graph.resource(key);
-
       const props = yield* Schema.decodeEffect(
         Schema.toType(StripeRadarValueListPropsEntitySchema),
       )(input.props);
 
-      yield* declaration.register({
-        propsSchema: StripeRadarValueListPropsEntitySchema,
-        outputsSchema: StripeRadarValueListOutputsSchema,
-        requestSchema: StripeRadarValueListPropsSchema,
-        props,
-      });
+      const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+      const entity = yield* declaration.registerEntity(
+        StripeRadarValueListResourceTypeSchema,
+        {
+          propsSchema: StripeRadarValueListPropsEntitySchema,
+          requestSchema: StripeRadarValueListPropsSchema,
+          outputsSchema: StripeRadarValueListOutputsSchema,
+          props,
+        },
+      );
 
       const resource: StripeRadarValueListResource =
-        createStripeRadarValueListDeclaration(key, props, declaration.outputs);
+        createStripeRadarValueListDeclaration(
+          entity,
+          props,
+          declaration.outputs,
+        );
 
       return resource;
     },
@@ -2079,24 +2231,25 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
       readonly logicalId: string;
       readonly props: StripeReportingReportRunPropsEntity;
     }) {
-      const key: ResourceKey = { logicalId: input.logicalId };
-
-      const declaration = yield* graph.resource(key);
-
       const props = yield* Schema.decodeEffect(
         Schema.toType(StripeReportingReportRunPropsEntitySchema),
       )(input.props);
 
-      yield* declaration.register({
-        propsSchema: StripeReportingReportRunPropsEntitySchema,
-        outputsSchema: StripeReportingReportRunOutputsSchema,
-        requestSchema: StripeReportingReportRunPropsSchema,
-        props,
-      });
+      const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+      const entity = yield* declaration.registerEntity(
+        StripeReportingReportRunResourceTypeSchema,
+        {
+          propsSchema: StripeReportingReportRunPropsEntitySchema,
+          requestSchema: StripeReportingReportRunPropsSchema,
+          outputsSchema: StripeReportingReportRunOutputsSchema,
+          props,
+        },
+      );
 
       const resource: StripeReportingReportRunResource =
         createStripeReportingReportRunDeclaration(
-          key,
+          entity,
           props,
           declaration.outputs,
         );
@@ -2110,23 +2263,24 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
       readonly logicalId: string;
       readonly props: StripeSetupIntentPropsEntity;
     }) {
-      const key: ResourceKey = { logicalId: input.logicalId };
-
-      const declaration = yield* graph.resource(key);
-
       const props = yield* Schema.decodeEffect(
         Schema.toType(StripeSetupIntentPropsEntitySchema),
       )(input.props);
 
-      yield* declaration.register({
-        propsSchema: StripeSetupIntentPropsEntitySchema,
-        outputsSchema: StripeSetupIntentOutputsSchema,
-        requestSchema: StripeSetupIntentPropsSchema,
-        props,
-      });
+      const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+      const entity = yield* declaration.registerEntity(
+        StripeSetupIntentResourceTypeSchema,
+        {
+          propsSchema: StripeSetupIntentPropsEntitySchema,
+          requestSchema: StripeSetupIntentPropsSchema,
+          outputsSchema: StripeSetupIntentOutputsSchema,
+          props,
+        },
+      );
 
       const resource: StripeSetupIntentResource =
-        createStripeSetupIntentDeclaration(key, props, declaration.outputs);
+        createStripeSetupIntentDeclaration(entity, props, declaration.outputs);
 
       return resource;
     },
@@ -2137,23 +2291,24 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
       readonly logicalId: string;
       readonly props: StripeShippingRatePropsEntity;
     }) {
-      const key: ResourceKey = { logicalId: input.logicalId };
-
-      const declaration = yield* graph.resource(key);
-
       const props = yield* Schema.decodeEffect(
         Schema.toType(StripeShippingRatePropsEntitySchema),
       )(input.props);
 
-      yield* declaration.register({
-        propsSchema: StripeShippingRatePropsEntitySchema,
-        outputsSchema: StripeShippingRateOutputsSchema,
-        requestSchema: StripeShippingRatePropsSchema,
-        props,
-      });
+      const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+      const entity = yield* declaration.registerEntity(
+        StripeShippingRateResourceTypeSchema,
+        {
+          propsSchema: StripeShippingRatePropsEntitySchema,
+          requestSchema: StripeShippingRatePropsSchema,
+          outputsSchema: StripeShippingRateOutputsSchema,
+          props,
+        },
+      );
 
       const resource: StripeShippingRateResource =
-        createStripeShippingRateDeclaration(key, props, declaration.outputs);
+        createStripeShippingRateDeclaration(entity, props, declaration.outputs);
 
       return resource;
     },
@@ -2163,23 +2318,24 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     readonly logicalId: string;
     readonly props: StripeSourcePropsEntity;
   }) {
-    const key: ResourceKey = { logicalId: input.logicalId };
-
-    const declaration = yield* graph.resource(key);
-
     const props = yield* Schema.decodeEffect(
       Schema.toType(StripeSourcePropsEntitySchema),
     )(input.props);
 
-    yield* declaration.register({
-      propsSchema: StripeSourcePropsEntitySchema,
-      outputsSchema: StripeSourceOutputsSchema,
-      requestSchema: StripeSourcePropsSchema,
-      props,
-    });
+    const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+    const entity = yield* declaration.registerEntity(
+      StripeSourceResourceTypeSchema,
+      {
+        propsSchema: StripeSourcePropsEntitySchema,
+        requestSchema: StripeSourcePropsSchema,
+        outputsSchema: StripeSourceOutputsSchema,
+        props,
+      },
+    );
 
     const resource: StripeSourceResource = createStripeSourceDeclaration(
-      key,
+      entity,
       props,
       declaration.outputs,
     );
@@ -2192,24 +2348,25 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
       readonly logicalId: string;
       readonly props: StripeSubscriptionItemPropsEntity;
     }) {
-      const key: ResourceKey = { logicalId: input.logicalId };
-
-      const declaration = yield* graph.resource(key);
-
       const props = yield* Schema.decodeEffect(
         Schema.toType(StripeSubscriptionItemPropsEntitySchema),
       )(input.props);
 
-      yield* declaration.register({
-        propsSchema: StripeSubscriptionItemPropsEntitySchema,
-        outputsSchema: StripeSubscriptionItemOutputsSchema,
-        requestSchema: StripeSubscriptionItemPropsSchema,
-        props,
-      });
+      const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+      const entity = yield* declaration.registerEntity(
+        StripeSubscriptionItemResourceTypeSchema,
+        {
+          propsSchema: StripeSubscriptionItemPropsEntitySchema,
+          requestSchema: StripeSubscriptionItemPropsSchema,
+          outputsSchema: StripeSubscriptionItemOutputsSchema,
+          props,
+        },
+      );
 
       const resource: StripeSubscriptionItemResource =
         createStripeSubscriptionItemDeclaration(
-          key,
+          entity,
           props,
           declaration.outputs,
         );
@@ -2224,24 +2381,25 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     readonly logicalId: string;
     readonly props: StripeSubscriptionSchedulePropsEntity;
   }) {
-    const key: ResourceKey = { logicalId: input.logicalId };
-
-    const declaration = yield* graph.resource(key);
-
     const props = yield* Schema.decodeEffect(
       Schema.toType(StripeSubscriptionSchedulePropsEntitySchema),
     )(input.props);
 
-    yield* declaration.register({
-      propsSchema: StripeSubscriptionSchedulePropsEntitySchema,
-      outputsSchema: StripeSubscriptionScheduleOutputsSchema,
-      requestSchema: StripeSubscriptionSchedulePropsSchema,
-      props,
-    });
+    const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+    const entity = yield* declaration.registerEntity(
+      StripeSubscriptionScheduleResourceTypeSchema,
+      {
+        propsSchema: StripeSubscriptionSchedulePropsEntitySchema,
+        requestSchema: StripeSubscriptionSchedulePropsSchema,
+        outputsSchema: StripeSubscriptionScheduleOutputsSchema,
+        props,
+      },
+    );
 
     const resource: StripeSubscriptionScheduleResource =
       createStripeSubscriptionScheduleDeclaration(
-        key,
+        entity,
         props,
         declaration.outputs,
       );
@@ -2254,23 +2412,24 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
       readonly logicalId: string;
       readonly props: StripeTaxLocationPropsEntity;
     }) {
-      const key: ResourceKey = { logicalId: input.logicalId };
-
-      const declaration = yield* graph.resource(key);
-
       const props = yield* Schema.decodeEffect(
         Schema.toType(StripeTaxLocationPropsEntitySchema),
       )(input.props);
 
-      yield* declaration.register({
-        propsSchema: StripeTaxLocationPropsEntitySchema,
-        outputsSchema: StripeTaxLocationOutputsSchema,
-        requestSchema: StripeTaxLocationPropsSchema,
-        props,
-      });
+      const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+      const entity = yield* declaration.registerEntity(
+        StripeTaxLocationResourceTypeSchema,
+        {
+          propsSchema: StripeTaxLocationPropsEntitySchema,
+          requestSchema: StripeTaxLocationPropsSchema,
+          outputsSchema: StripeTaxLocationOutputsSchema,
+          props,
+        },
+      );
 
       const resource: StripeTaxLocationResource =
-        createStripeTaxLocationDeclaration(key, props, declaration.outputs);
+        createStripeTaxLocationDeclaration(entity, props, declaration.outputs);
 
       return resource;
     },
@@ -2281,23 +2440,28 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
       readonly logicalId: string;
       readonly props: StripeTaxRegistrationPropsEntity;
     }) {
-      const key: ResourceKey = { logicalId: input.logicalId };
-
-      const declaration = yield* graph.resource(key);
-
       const props = yield* Schema.decodeEffect(
         Schema.toType(StripeTaxRegistrationPropsEntitySchema),
       )(input.props);
 
-      yield* declaration.register({
-        propsSchema: StripeTaxRegistrationPropsEntitySchema,
-        outputsSchema: StripeTaxRegistrationOutputsSchema,
-        requestSchema: StripeTaxRegistrationPropsSchema,
-        props,
-      });
+      const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+      const entity = yield* declaration.registerEntity(
+        StripeTaxRegistrationResourceTypeSchema,
+        {
+          propsSchema: StripeTaxRegistrationPropsEntitySchema,
+          requestSchema: StripeTaxRegistrationPropsSchema,
+          outputsSchema: StripeTaxRegistrationOutputsSchema,
+          props,
+        },
+      );
 
       const resource: StripeTaxRegistrationResource =
-        createStripeTaxRegistrationDeclaration(key, props, declaration.outputs);
+        createStripeTaxRegistrationDeclaration(
+          entity,
+          props,
+          declaration.outputs,
+        );
 
       return resource;
     },
@@ -2307,23 +2471,24 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     readonly logicalId: string;
     readonly props: StripeTaxRatePropsEntity;
   }) {
-    const key: ResourceKey = { logicalId: input.logicalId };
-
-    const declaration = yield* graph.resource(key);
-
     const props = yield* Schema.decodeEffect(
       Schema.toType(StripeTaxRatePropsEntitySchema),
     )(input.props);
 
-    yield* declaration.register({
-      propsSchema: StripeTaxRatePropsEntitySchema,
-      outputsSchema: StripeTaxRateOutputsSchema,
-      requestSchema: StripeTaxRatePropsSchema,
-      props,
-    });
+    const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+    const entity = yield* declaration.registerEntity(
+      StripeTaxRateResourceTypeSchema,
+      {
+        propsSchema: StripeTaxRatePropsEntitySchema,
+        requestSchema: StripeTaxRatePropsSchema,
+        outputsSchema: StripeTaxRateOutputsSchema,
+        props,
+      },
+    );
 
     const resource: StripeTaxRateResource = createStripeTaxRateDeclaration(
-      key,
+      entity,
       props,
       declaration.outputs,
     );
@@ -2337,24 +2502,25 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     readonly logicalId: string;
     readonly props: StripeTerminalConfigurationPropsEntity;
   }) {
-    const key: ResourceKey = { logicalId: input.logicalId };
-
-    const declaration = yield* graph.resource(key);
-
     const props = yield* Schema.decodeEffect(
       Schema.toType(StripeTerminalConfigurationPropsEntitySchema),
     )(input.props);
 
-    yield* declaration.register({
-      propsSchema: StripeTerminalConfigurationPropsEntitySchema,
-      outputsSchema: StripeTerminalConfigurationOutputsSchema,
-      requestSchema: StripeTerminalConfigurationPropsSchema,
-      props,
-    });
+    const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+    const entity = yield* declaration.registerEntity(
+      StripeTerminalConfigurationResourceTypeSchema,
+      {
+        propsSchema: StripeTerminalConfigurationPropsEntitySchema,
+        requestSchema: StripeTerminalConfigurationPropsSchema,
+        outputsSchema: StripeTerminalConfigurationOutputsSchema,
+        props,
+      },
+    );
 
     const resource: StripeTerminalConfigurationResource =
       createStripeTerminalConfigurationDeclaration(
-        key,
+        entity,
         props,
         declaration.outputs,
       );
@@ -2367,24 +2533,25 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
       readonly logicalId: string;
       readonly props: StripeTerminalLocationPropsEntity;
     }) {
-      const key: ResourceKey = { logicalId: input.logicalId };
-
-      const declaration = yield* graph.resource(key);
-
       const props = yield* Schema.decodeEffect(
         Schema.toType(StripeTerminalLocationPropsEntitySchema),
       )(input.props);
 
-      yield* declaration.register({
-        propsSchema: StripeTerminalLocationPropsEntitySchema,
-        outputsSchema: StripeTerminalLocationOutputsSchema,
-        requestSchema: StripeTerminalLocationPropsSchema,
-        props,
-      });
+      const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+      const entity = yield* declaration.registerEntity(
+        StripeTerminalLocationResourceTypeSchema,
+        {
+          propsSchema: StripeTerminalLocationPropsEntitySchema,
+          requestSchema: StripeTerminalLocationPropsSchema,
+          outputsSchema: StripeTerminalLocationOutputsSchema,
+          props,
+        },
+      );
 
       const resource: StripeTerminalLocationResource =
         createStripeTerminalLocationDeclaration(
-          key,
+          entity,
           props,
           declaration.outputs,
         );
@@ -2398,23 +2565,28 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
       readonly logicalId: string;
       readonly props: StripeTerminalReaderPropsEntity;
     }) {
-      const key: ResourceKey = { logicalId: input.logicalId };
-
-      const declaration = yield* graph.resource(key);
-
       const props = yield* Schema.decodeEffect(
         Schema.toType(StripeTerminalReaderPropsEntitySchema),
       )(input.props);
 
-      yield* declaration.register({
-        propsSchema: StripeTerminalReaderPropsEntitySchema,
-        outputsSchema: StripeTerminalReaderOutputsSchema,
-        requestSchema: StripeTerminalReaderPropsSchema,
-        props,
-      });
+      const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+      const entity = yield* declaration.registerEntity(
+        StripeTerminalReaderResourceTypeSchema,
+        {
+          propsSchema: StripeTerminalReaderPropsEntitySchema,
+          requestSchema: StripeTerminalReaderPropsSchema,
+          outputsSchema: StripeTerminalReaderOutputsSchema,
+          props,
+        },
+      );
 
       const resource: StripeTerminalReaderResource =
-        createStripeTerminalReaderDeclaration(key, props, declaration.outputs);
+        createStripeTerminalReaderDeclaration(
+          entity,
+          props,
+          declaration.outputs,
+        );
 
       return resource;
     },
@@ -2426,24 +2598,25 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     readonly logicalId: string;
     readonly props: StripeTestHelpersTestClockPropsEntity;
   }) {
-    const key: ResourceKey = { logicalId: input.logicalId };
-
-    const declaration = yield* graph.resource(key);
-
     const props = yield* Schema.decodeEffect(
       Schema.toType(StripeTestHelpersTestClockPropsEntitySchema),
     )(input.props);
 
-    yield* declaration.register({
-      propsSchema: StripeTestHelpersTestClockPropsEntitySchema,
-      outputsSchema: StripeTestHelpersTestClockOutputsSchema,
-      requestSchema: StripeTestHelpersTestClockPropsSchema,
-      props,
-    });
+    const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+    const entity = yield* declaration.registerEntity(
+      StripeTestHelpersTestClockResourceTypeSchema,
+      {
+        propsSchema: StripeTestHelpersTestClockPropsEntitySchema,
+        requestSchema: StripeTestHelpersTestClockPropsSchema,
+        outputsSchema: StripeTestHelpersTestClockOutputsSchema,
+        props,
+      },
+    );
 
     const resource: StripeTestHelpersTestClockResource =
       createStripeTestHelpersTestClockDeclaration(
-        key,
+        entity,
         props,
         declaration.outputs,
       );
@@ -2457,24 +2630,25 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     readonly logicalId: string;
     readonly props: StripeThreeDSecureAuthenticationPropsEntity;
   }) {
-    const key: ResourceKey = { logicalId: input.logicalId };
-
-    const declaration = yield* graph.resource(key);
-
     const props = yield* Schema.decodeEffect(
       Schema.toType(StripeThreeDSecureAuthenticationPropsEntitySchema),
     )(input.props);
 
-    yield* declaration.register({
-      propsSchema: StripeThreeDSecureAuthenticationPropsEntitySchema,
-      outputsSchema: StripeThreeDSecureAuthenticationOutputsSchema,
-      requestSchema: StripeThreeDSecureAuthenticationPropsSchema,
-      props,
-    });
+    const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+    const entity = yield* declaration.registerEntity(
+      StripeThreeDSecureAuthenticationResourceTypeSchema,
+      {
+        propsSchema: StripeThreeDSecureAuthenticationPropsEntitySchema,
+        requestSchema: StripeThreeDSecureAuthenticationPropsSchema,
+        outputsSchema: StripeThreeDSecureAuthenticationOutputsSchema,
+        props,
+      },
+    );
 
     const resource: StripeThreeDSecureAuthenticationResource =
       createStripeThreeDSecureAuthenticationDeclaration(
-        key,
+        entity,
         props,
         declaration.outputs,
       );
@@ -2486,23 +2660,24 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     readonly logicalId: string;
     readonly props: StripeTokenPropsEntity;
   }) {
-    const key: ResourceKey = { logicalId: input.logicalId };
-
-    const declaration = yield* graph.resource(key);
-
     const props = yield* Schema.decodeEffect(
       Schema.toType(StripeTokenPropsEntitySchema),
     )(input.props);
 
-    yield* declaration.register({
-      propsSchema: StripeTokenPropsEntitySchema,
-      outputsSchema: StripeTokenOutputsSchema,
-      requestSchema: StripeTokenPropsSchema,
-      props,
-    });
+    const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+    const entity = yield* declaration.registerEntity(
+      StripeTokenResourceTypeSchema,
+      {
+        propsSchema: StripeTokenPropsEntitySchema,
+        requestSchema: StripeTokenPropsSchema,
+        outputsSchema: StripeTokenOutputsSchema,
+        props,
+      },
+    );
 
     const resource: StripeTokenResource = createStripeTokenDeclaration(
-      key,
+      entity,
       props,
       declaration.outputs,
     );
@@ -2514,23 +2689,24 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     readonly logicalId: string;
     readonly props: StripeTopupPropsEntity;
   }) {
-    const key: ResourceKey = { logicalId: input.logicalId };
-
-    const declaration = yield* graph.resource(key);
-
     const props = yield* Schema.decodeEffect(
       Schema.toType(StripeTopupPropsEntitySchema),
     )(input.props);
 
-    yield* declaration.register({
-      propsSchema: StripeTopupPropsEntitySchema,
-      outputsSchema: StripeTopupOutputsSchema,
-      requestSchema: StripeTopupPropsSchema,
-      props,
-    });
+    const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+    const entity = yield* declaration.registerEntity(
+      StripeTopupResourceTypeSchema,
+      {
+        propsSchema: StripeTopupPropsEntitySchema,
+        requestSchema: StripeTopupPropsSchema,
+        outputsSchema: StripeTopupOutputsSchema,
+        props,
+      },
+    );
 
     const resource: StripeTopupResource = createStripeTopupDeclaration(
-      key,
+      entity,
       props,
       declaration.outputs,
     );
@@ -2542,23 +2718,24 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     readonly logicalId: string;
     readonly props: StripeTransferPropsEntity;
   }) {
-    const key: ResourceKey = { logicalId: input.logicalId };
-
-    const declaration = yield* graph.resource(key);
-
     const props = yield* Schema.decodeEffect(
       Schema.toType(StripeTransferPropsEntitySchema),
     )(input.props);
 
-    yield* declaration.register({
-      propsSchema: StripeTransferPropsEntitySchema,
-      outputsSchema: StripeTransferOutputsSchema,
-      requestSchema: StripeTransferPropsSchema,
-      props,
-    });
+    const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+    const entity = yield* declaration.registerEntity(
+      StripeTransferResourceTypeSchema,
+      {
+        propsSchema: StripeTransferPropsEntitySchema,
+        requestSchema: StripeTransferPropsSchema,
+        outputsSchema: StripeTransferOutputsSchema,
+        props,
+      },
+    );
 
     const resource: StripeTransferResource = createStripeTransferDeclaration(
-      key,
+      entity,
       props,
       declaration.outputs,
     );
@@ -2572,24 +2749,25 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     readonly logicalId: string;
     readonly props: StripeTreasuryCreditReversalPropsEntity;
   }) {
-    const key: ResourceKey = { logicalId: input.logicalId };
-
-    const declaration = yield* graph.resource(key);
-
     const props = yield* Schema.decodeEffect(
       Schema.toType(StripeTreasuryCreditReversalPropsEntitySchema),
     )(input.props);
 
-    yield* declaration.register({
-      propsSchema: StripeTreasuryCreditReversalPropsEntitySchema,
-      outputsSchema: StripeTreasuryCreditReversalOutputsSchema,
-      requestSchema: StripeTreasuryCreditReversalPropsSchema,
-      props,
-    });
+    const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+    const entity = yield* declaration.registerEntity(
+      StripeTreasuryCreditReversalResourceTypeSchema,
+      {
+        propsSchema: StripeTreasuryCreditReversalPropsEntitySchema,
+        requestSchema: StripeTreasuryCreditReversalPropsSchema,
+        outputsSchema: StripeTreasuryCreditReversalOutputsSchema,
+        props,
+      },
+    );
 
     const resource: StripeTreasuryCreditReversalResource =
       createStripeTreasuryCreditReversalDeclaration(
-        key,
+        entity,
         props,
         declaration.outputs,
       );
@@ -2603,24 +2781,25 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     readonly logicalId: string;
     readonly props: StripeTreasuryDebitReversalPropsEntity;
   }) {
-    const key: ResourceKey = { logicalId: input.logicalId };
-
-    const declaration = yield* graph.resource(key);
-
     const props = yield* Schema.decodeEffect(
       Schema.toType(StripeTreasuryDebitReversalPropsEntitySchema),
     )(input.props);
 
-    yield* declaration.register({
-      propsSchema: StripeTreasuryDebitReversalPropsEntitySchema,
-      outputsSchema: StripeTreasuryDebitReversalOutputsSchema,
-      requestSchema: StripeTreasuryDebitReversalPropsSchema,
-      props,
-    });
+    const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+    const entity = yield* declaration.registerEntity(
+      StripeTreasuryDebitReversalResourceTypeSchema,
+      {
+        propsSchema: StripeTreasuryDebitReversalPropsEntitySchema,
+        requestSchema: StripeTreasuryDebitReversalPropsSchema,
+        outputsSchema: StripeTreasuryDebitReversalOutputsSchema,
+        props,
+      },
+    );
 
     const resource: StripeTreasuryDebitReversalResource =
       createStripeTreasuryDebitReversalDeclaration(
-        key,
+        entity,
         props,
         declaration.outputs,
       );
@@ -2634,24 +2813,25 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     readonly logicalId: string;
     readonly props: StripeTreasuryFinancialAccountPropsEntity;
   }) {
-    const key: ResourceKey = { logicalId: input.logicalId };
-
-    const declaration = yield* graph.resource(key);
-
     const props = yield* Schema.decodeEffect(
       Schema.toType(StripeTreasuryFinancialAccountPropsEntitySchema),
     )(input.props);
 
-    yield* declaration.register({
-      propsSchema: StripeTreasuryFinancialAccountPropsEntitySchema,
-      outputsSchema: StripeTreasuryFinancialAccountOutputsSchema,
-      requestSchema: StripeTreasuryFinancialAccountPropsSchema,
-      props,
-    });
+    const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+    const entity = yield* declaration.registerEntity(
+      StripeTreasuryFinancialAccountResourceTypeSchema,
+      {
+        propsSchema: StripeTreasuryFinancialAccountPropsEntitySchema,
+        requestSchema: StripeTreasuryFinancialAccountPropsSchema,
+        outputsSchema: StripeTreasuryFinancialAccountOutputsSchema,
+        props,
+      },
+    );
 
     const resource: StripeTreasuryFinancialAccountResource =
       createStripeTreasuryFinancialAccountDeclaration(
-        key,
+        entity,
         props,
         declaration.outputs,
       );
@@ -2665,24 +2845,25 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     readonly logicalId: string;
     readonly props: StripeTreasuryInboundTransferPropsEntity;
   }) {
-    const key: ResourceKey = { logicalId: input.logicalId };
-
-    const declaration = yield* graph.resource(key);
-
     const props = yield* Schema.decodeEffect(
       Schema.toType(StripeTreasuryInboundTransferPropsEntitySchema),
     )(input.props);
 
-    yield* declaration.register({
-      propsSchema: StripeTreasuryInboundTransferPropsEntitySchema,
-      outputsSchema: StripeTreasuryInboundTransferOutputsSchema,
-      requestSchema: StripeTreasuryInboundTransferPropsSchema,
-      props,
-    });
+    const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+    const entity = yield* declaration.registerEntity(
+      StripeTreasuryInboundTransferResourceTypeSchema,
+      {
+        propsSchema: StripeTreasuryInboundTransferPropsEntitySchema,
+        requestSchema: StripeTreasuryInboundTransferPropsSchema,
+        outputsSchema: StripeTreasuryInboundTransferOutputsSchema,
+        props,
+      },
+    );
 
     const resource: StripeTreasuryInboundTransferResource =
       createStripeTreasuryInboundTransferDeclaration(
-        key,
+        entity,
         props,
         declaration.outputs,
       );
@@ -2696,24 +2877,25 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     readonly logicalId: string;
     readonly props: StripeTreasuryOutboundPaymentPropsEntity;
   }) {
-    const key: ResourceKey = { logicalId: input.logicalId };
-
-    const declaration = yield* graph.resource(key);
-
     const props = yield* Schema.decodeEffect(
       Schema.toType(StripeTreasuryOutboundPaymentPropsEntitySchema),
     )(input.props);
 
-    yield* declaration.register({
-      propsSchema: StripeTreasuryOutboundPaymentPropsEntitySchema,
-      outputsSchema: StripeTreasuryOutboundPaymentOutputsSchema,
-      requestSchema: StripeTreasuryOutboundPaymentPropsSchema,
-      props,
-    });
+    const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+    const entity = yield* declaration.registerEntity(
+      StripeTreasuryOutboundPaymentResourceTypeSchema,
+      {
+        propsSchema: StripeTreasuryOutboundPaymentPropsEntitySchema,
+        requestSchema: StripeTreasuryOutboundPaymentPropsSchema,
+        outputsSchema: StripeTreasuryOutboundPaymentOutputsSchema,
+        props,
+      },
+    );
 
     const resource: StripeTreasuryOutboundPaymentResource =
       createStripeTreasuryOutboundPaymentDeclaration(
-        key,
+        entity,
         props,
         declaration.outputs,
       );
@@ -2727,24 +2909,25 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     readonly logicalId: string;
     readonly props: StripeTreasuryOutboundTransferPropsEntity;
   }) {
-    const key: ResourceKey = { logicalId: input.logicalId };
-
-    const declaration = yield* graph.resource(key);
-
     const props = yield* Schema.decodeEffect(
       Schema.toType(StripeTreasuryOutboundTransferPropsEntitySchema),
     )(input.props);
 
-    yield* declaration.register({
-      propsSchema: StripeTreasuryOutboundTransferPropsEntitySchema,
-      outputsSchema: StripeTreasuryOutboundTransferOutputsSchema,
-      requestSchema: StripeTreasuryOutboundTransferPropsSchema,
-      props,
-    });
+    const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+    const entity = yield* declaration.registerEntity(
+      StripeTreasuryOutboundTransferResourceTypeSchema,
+      {
+        propsSchema: StripeTreasuryOutboundTransferPropsEntitySchema,
+        requestSchema: StripeTreasuryOutboundTransferPropsSchema,
+        outputsSchema: StripeTreasuryOutboundTransferOutputsSchema,
+        props,
+      },
+    );
 
     const resource: StripeTreasuryOutboundTransferResource =
       createStripeTreasuryOutboundTransferDeclaration(
-        key,
+        entity,
         props,
         declaration.outputs,
       );
@@ -2759,10 +2942,6 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
         readonly props: StripeWebhookEndpointDeclarationPropsEntity["endpoint"];
       } & Omit<StripeWebhookEndpointDeclarationPropsEntity, "endpoint">,
     ) {
-      const key: ResourceKey = { logicalId: input.logicalId };
-
-      const declaration = yield* graph.resource(key);
-
       const props = yield* Schema.decodeUnknownEffect(
         Schema.toType(StripeWebhookEndpointDeclarationPropsEntitySchema),
       )(
@@ -2775,15 +2954,24 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
         ),
       );
 
-      yield* declaration.register({
-        propsSchema: StripeWebhookEndpointDeclarationPropsEntitySchema,
-        outputsSchema: StripeWebhookEndpointOutputsSchema,
-        requestSchema: StripeWebhookEndpointDeclarationPropsSchema,
-        props,
-      });
+      const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+      const entity = yield* declaration.registerEntity(
+        StripeWebhookEndpointResourceTypeSchema,
+        {
+          propsSchema: StripeWebhookEndpointDeclarationPropsEntitySchema,
+          requestSchema: StripeWebhookEndpointDeclarationPropsSchema,
+          outputsSchema: StripeWebhookEndpointOutputsSchema,
+          props,
+        },
+      );
 
       const resource: StripeWebhookEndpointResource =
-        createStripeWebhookEndpointDeclaration(key, props, declaration.outputs);
+        createStripeWebhookEndpointDeclaration(
+          entity,
+          props,
+          declaration.outputs,
+        );
 
       return resource;
     },
@@ -2795,24 +2983,25 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     readonly logicalId: string;
     readonly props: StripeProductCatalogImportPropsEntity;
   }) {
-    const key: ResourceKey = { logicalId: input.logicalId };
-
-    const declaration = yield* graph.resource(key);
-
     const props = yield* Schema.decodeEffect(
       Schema.toType(StripeProductCatalogImportPropsEntitySchema),
     )(input.props);
 
-    yield* declaration.register({
-      propsSchema: StripeProductCatalogImportPropsEntitySchema,
-      outputsSchema: StripeProductCatalogImportOutputsSchema,
-      requestSchema: StripeProductCatalogImportPropsSchema,
-      props,
-    });
+    const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+    const entity = yield* declaration.registerEntity(
+      StripeProductCatalogImportResourceTypeSchema,
+      {
+        propsSchema: StripeProductCatalogImportPropsEntitySchema,
+        requestSchema: StripeProductCatalogImportPropsSchema,
+        outputsSchema: StripeProductCatalogImportOutputsSchema,
+        props,
+      },
+    );
 
     const resource: StripeProductCatalogImportResource =
       createStripeProductCatalogImportDeclaration(
-        key,
+        entity,
         props,
         declaration.outputs,
       );
@@ -2825,23 +3014,24 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
       readonly logicalId: string;
       readonly props: StripeAccountTokenPropsEntity;
     }) {
-      const key: ResourceKey = { logicalId: input.logicalId };
-
-      const declaration = yield* graph.resource(key);
-
       const props = yield* Schema.decodeEffect(
         Schema.toType(StripeAccountTokenPropsEntitySchema),
       )(input.props);
 
-      yield* declaration.register({
-        propsSchema: StripeAccountTokenPropsEntitySchema,
-        outputsSchema: StripeAccountTokenOutputsSchema,
-        requestSchema: StripeAccountTokenPropsSchema,
-        props,
-      });
+      const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+      const entity = yield* declaration.registerEntity(
+        StripeAccountTokenResourceTypeSchema,
+        {
+          propsSchema: StripeAccountTokenPropsEntitySchema,
+          requestSchema: StripeAccountTokenPropsSchema,
+          outputsSchema: StripeAccountTokenOutputsSchema,
+          props,
+        },
+      );
 
       const resource: StripeAccountTokenResource =
-        createStripeAccountTokenDeclaration(key, props, declaration.outputs);
+        createStripeAccountTokenDeclaration(entity, props, declaration.outputs);
 
       return resource;
     },
@@ -2851,23 +3041,24 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     readonly logicalId: string;
     readonly props: StripeAccountPropsEntity;
   }) {
-    const key: ResourceKey = { logicalId: input.logicalId };
-
-    const declaration = yield* graph.resource(key);
-
     const props = yield* Schema.decodeEffect(
       Schema.toType(StripeAccountPropsEntitySchema),
     )(input.props);
 
-    yield* declaration.register({
-      propsSchema: StripeAccountPropsEntitySchema,
-      outputsSchema: StripeAccountOutputsSchema,
-      requestSchema: StripeAccountPropsSchema,
-      props,
-    });
+    const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+    const entity = yield* declaration.registerEntity(
+      StripeAccountResourceTypeSchema,
+      {
+        propsSchema: StripeAccountPropsEntitySchema,
+        requestSchema: StripeAccountPropsSchema,
+        outputsSchema: StripeAccountOutputsSchema,
+        props,
+      },
+    );
 
     const resource: StripeAccountResource = createStripeAccountDeclaration(
-      key,
+      entity,
       props,
       declaration.outputs,
     );
@@ -2880,24 +3071,25 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
       readonly logicalId: string;
       readonly props: StripeEventDestinationPropsEntity;
     }) {
-      const key: ResourceKey = { logicalId: input.logicalId };
-
-      const declaration = yield* graph.resource(key);
-
       const props = yield* Schema.decodeEffect(
         Schema.toType(StripeEventDestinationPropsEntitySchema),
       )(input.props);
 
-      yield* declaration.register({
-        propsSchema: StripeEventDestinationPropsEntitySchema,
-        outputsSchema: StripeEventDestinationOutputsSchema,
-        requestSchema: StripeEventDestinationPropsSchema,
-        props,
-      });
+      const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+      const entity = yield* declaration.registerEntity(
+        StripeEventDestinationResourceTypeSchema,
+        {
+          propsSchema: StripeEventDestinationPropsEntitySchema,
+          requestSchema: StripeEventDestinationPropsSchema,
+          outputsSchema: StripeEventDestinationOutputsSchema,
+          props,
+        },
+      );
 
       const resource: StripeEventDestinationResource =
         createStripeEventDestinationDeclaration(
-          key,
+          entity,
           props,
           declaration.outputs,
         );
@@ -2911,23 +3103,28 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
       readonly logicalId: string;
       readonly props: StripeGBBankAccountPropsEntity;
     }) {
-      const key: ResourceKey = { logicalId: input.logicalId };
-
-      const declaration = yield* graph.resource(key);
-
       const props = yield* Schema.decodeEffect(
         Schema.toType(StripeGBBankAccountPropsEntitySchema),
       )(input.props);
 
-      yield* declaration.register({
-        propsSchema: StripeGBBankAccountPropsEntitySchema,
-        outputsSchema: StripeGBBankAccountOutputsSchema,
-        requestSchema: StripeGBBankAccountPropsSchema,
-        props,
-      });
+      const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+      const entity = yield* declaration.registerEntity(
+        StripeGBBankAccountResourceTypeSchema,
+        {
+          propsSchema: StripeGBBankAccountPropsEntitySchema,
+          requestSchema: StripeGBBankAccountPropsSchema,
+          outputsSchema: StripeGBBankAccountOutputsSchema,
+          props,
+        },
+      );
 
       const resource: StripeGBBankAccountResource =
-        createStripeGBBankAccountDeclaration(key, props, declaration.outputs);
+        createStripeGBBankAccountDeclaration(
+          entity,
+          props,
+          declaration.outputs,
+        );
 
       return resource;
     },
@@ -2938,23 +3135,28 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
       readonly logicalId: string;
       readonly props: StripeUSBankAccountPropsEntity;
     }) {
-      const key: ResourceKey = { logicalId: input.logicalId };
-
-      const declaration = yield* graph.resource(key);
-
       const props = yield* Schema.decodeEffect(
         Schema.toType(StripeUSBankAccountPropsEntitySchema),
       )(input.props);
 
-      yield* declaration.register({
-        propsSchema: StripeUSBankAccountPropsEntitySchema,
-        outputsSchema: StripeUSBankAccountOutputsSchema,
-        requestSchema: StripeUSBankAccountPropsSchema,
-        props,
-      });
+      const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+      const entity = yield* declaration.registerEntity(
+        StripeUSBankAccountResourceTypeSchema,
+        {
+          propsSchema: StripeUSBankAccountPropsEntitySchema,
+          requestSchema: StripeUSBankAccountPropsSchema,
+          outputsSchema: StripeUSBankAccountOutputsSchema,
+          props,
+        },
+      );
 
       const resource: StripeUSBankAccountResource =
-        createStripeUSBankAccountDeclaration(key, props, declaration.outputs);
+        createStripeUSBankAccountDeclaration(
+          entity,
+          props,
+          declaration.outputs,
+        );
 
       return resource;
     },
@@ -2965,24 +3167,25 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
       readonly logicalId: string;
       readonly props: StripeFinancialAddressPropsEntity;
     }) {
-      const key: ResourceKey = { logicalId: input.logicalId };
-
-      const declaration = yield* graph.resource(key);
-
       const props = yield* Schema.decodeEffect(
         Schema.toType(StripeFinancialAddressPropsEntitySchema),
       )(input.props);
 
-      yield* declaration.register({
-        propsSchema: StripeFinancialAddressPropsEntitySchema,
-        outputsSchema: StripeFinancialAddressOutputsSchema,
-        requestSchema: StripeFinancialAddressPropsSchema,
-        props,
-      });
+      const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+      const entity = yield* declaration.registerEntity(
+        StripeFinancialAddressResourceTypeSchema,
+        {
+          propsSchema: StripeFinancialAddressPropsEntitySchema,
+          requestSchema: StripeFinancialAddressPropsSchema,
+          outputsSchema: StripeFinancialAddressOutputsSchema,
+          props,
+        },
+      );
 
       const resource: StripeFinancialAddressResource =
         createStripeFinancialAddressDeclaration(
-          key,
+          entity,
           props,
           declaration.outputs,
         );
@@ -2996,23 +3199,28 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
       readonly logicalId: string;
       readonly props: StripeInboundTransferPropsEntity;
     }) {
-      const key: ResourceKey = { logicalId: input.logicalId };
-
-      const declaration = yield* graph.resource(key);
-
       const props = yield* Schema.decodeEffect(
         Schema.toType(StripeInboundTransferPropsEntitySchema),
       )(input.props);
 
-      yield* declaration.register({
-        propsSchema: StripeInboundTransferPropsEntitySchema,
-        outputsSchema: StripeInboundTransferOutputsSchema,
-        requestSchema: StripeInboundTransferPropsSchema,
-        props,
-      });
+      const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+      const entity = yield* declaration.registerEntity(
+        StripeInboundTransferResourceTypeSchema,
+        {
+          propsSchema: StripeInboundTransferPropsEntitySchema,
+          requestSchema: StripeInboundTransferPropsSchema,
+          outputsSchema: StripeInboundTransferOutputsSchema,
+          props,
+        },
+      );
 
       const resource: StripeInboundTransferResource =
-        createStripeInboundTransferDeclaration(key, props, declaration.outputs);
+        createStripeInboundTransferDeclaration(
+          entity,
+          props,
+          declaration.outputs,
+        );
 
       return resource;
     },
@@ -3023,23 +3231,28 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
       readonly logicalId: string;
       readonly props: StripeOutboundPaymentPropsEntity;
     }) {
-      const key: ResourceKey = { logicalId: input.logicalId };
-
-      const declaration = yield* graph.resource(key);
-
       const props = yield* Schema.decodeEffect(
         Schema.toType(StripeOutboundPaymentPropsEntitySchema),
       )(input.props);
 
-      yield* declaration.register({
-        propsSchema: StripeOutboundPaymentPropsEntitySchema,
-        outputsSchema: StripeOutboundPaymentOutputsSchema,
-        requestSchema: StripeOutboundPaymentPropsSchema,
-        props,
-      });
+      const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+      const entity = yield* declaration.registerEntity(
+        StripeOutboundPaymentResourceTypeSchema,
+        {
+          propsSchema: StripeOutboundPaymentPropsEntitySchema,
+          requestSchema: StripeOutboundPaymentPropsSchema,
+          outputsSchema: StripeOutboundPaymentOutputsSchema,
+          props,
+        },
+      );
 
       const resource: StripeOutboundPaymentResource =
-        createStripeOutboundPaymentDeclaration(key, props, declaration.outputs);
+        createStripeOutboundPaymentDeclaration(
+          entity,
+          props,
+          declaration.outputs,
+        );
 
       return resource;
     },
@@ -3050,24 +3263,25 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
       readonly logicalId: string;
       readonly props: StripeOutboundSetupIntentPropsEntity;
     }) {
-      const key: ResourceKey = { logicalId: input.logicalId };
-
-      const declaration = yield* graph.resource(key);
-
       const props = yield* Schema.decodeEffect(
         Schema.toType(StripeOutboundSetupIntentPropsEntitySchema),
       )(input.props);
 
-      yield* declaration.register({
-        propsSchema: StripeOutboundSetupIntentPropsEntitySchema,
-        outputsSchema: StripeOutboundSetupIntentOutputsSchema,
-        requestSchema: StripeOutboundSetupIntentPropsSchema,
-        props,
-      });
+      const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+      const entity = yield* declaration.registerEntity(
+        StripeOutboundSetupIntentResourceTypeSchema,
+        {
+          propsSchema: StripeOutboundSetupIntentPropsEntitySchema,
+          requestSchema: StripeOutboundSetupIntentPropsSchema,
+          outputsSchema: StripeOutboundSetupIntentOutputsSchema,
+          props,
+        },
+      );
 
       const resource: StripeOutboundSetupIntentResource =
         createStripeOutboundSetupIntentDeclaration(
-          key,
+          entity,
           props,
           declaration.outputs,
         );
@@ -3081,23 +3295,24 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
       readonly logicalId: string;
       readonly props: StripePayoutIntentPropsEntity;
     }) {
-      const key: ResourceKey = { logicalId: input.logicalId };
-
-      const declaration = yield* graph.resource(key);
-
       const props = yield* Schema.decodeEffect(
         Schema.toType(StripePayoutIntentPropsEntitySchema),
       )(input.props);
 
-      yield* declaration.register({
-        propsSchema: StripePayoutIntentPropsEntitySchema,
-        outputsSchema: StripePayoutIntentOutputsSchema,
-        requestSchema: StripePayoutIntentPropsSchema,
-        props,
-      });
+      const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+      const entity = yield* declaration.registerEntity(
+        StripePayoutIntentResourceTypeSchema,
+        {
+          propsSchema: StripePayoutIntentPropsEntitySchema,
+          requestSchema: StripePayoutIntentPropsSchema,
+          outputsSchema: StripePayoutIntentOutputsSchema,
+          props,
+        },
+      );
 
       const resource: StripePayoutIntentResource =
-        createStripePayoutIntentDeclaration(key, props, declaration.outputs);
+        createStripePayoutIntentDeclaration(entity, props, declaration.outputs);
 
       return resource;
     },
@@ -3109,24 +3324,25 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     readonly logicalId: string;
     readonly props: StripeRecipientVerificationPropsEntity;
   }) {
-    const key: ResourceKey = { logicalId: input.logicalId };
-
-    const declaration = yield* graph.resource(key);
-
     const props = yield* Schema.decodeEffect(
       Schema.toType(StripeRecipientVerificationPropsEntitySchema),
     )(input.props);
 
-    yield* declaration.register({
-      propsSchema: StripeRecipientVerificationPropsEntitySchema,
-      outputsSchema: StripeRecipientVerificationOutputsSchema,
-      requestSchema: StripeRecipientVerificationPropsSchema,
-      props,
-    });
+    const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+    const entity = yield* declaration.registerEntity(
+      StripeRecipientVerificationResourceTypeSchema,
+      {
+        propsSchema: StripeRecipientVerificationPropsEntitySchema,
+        requestSchema: StripeRecipientVerificationPropsSchema,
+        outputsSchema: StripeRecipientVerificationOutputsSchema,
+        props,
+      },
+    );
 
     const resource: StripeRecipientVerificationResource =
       createStripeRecipientVerificationDeclaration(
-        key,
+        entity,
         props,
         declaration.outputs,
       );
@@ -3140,24 +3356,25 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     readonly logicalId: string;
     readonly props: StripeBillingConfigurationExportPropsEntity;
   }) {
-    const key: ResourceKey = { logicalId: input.logicalId };
-
-    const declaration = yield* graph.resource(key);
-
     const props = yield* Schema.decodeEffect(
       Schema.toType(StripeBillingConfigurationExportPropsEntitySchema),
     )(input.props);
 
-    yield* declaration.register({
-      propsSchema: StripeBillingConfigurationExportPropsEntitySchema,
-      outputsSchema: StripeBillingConfigurationExportOutputsSchema,
-      requestSchema: StripeBillingConfigurationExportPropsSchema,
-      props,
-    });
+    const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+    const entity = yield* declaration.registerEntity(
+      StripeBillingConfigurationExportResourceTypeSchema,
+      {
+        propsSchema: StripeBillingConfigurationExportPropsEntitySchema,
+        requestSchema: StripeBillingConfigurationExportPropsSchema,
+        outputsSchema: StripeBillingConfigurationExportOutputsSchema,
+        props,
+      },
+    );
 
     const resource: StripeBillingConfigurationExportResource =
       createStripeBillingConfigurationExportDeclaration(
-        key,
+        entity,
         props,
         declaration.outputs,
       );

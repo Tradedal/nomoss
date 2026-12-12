@@ -1,6 +1,10 @@
 import { Context, Effect, Layer, Schema } from "effect";
-import { ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import {
+  ResourceDeclaration,
+  type ResourceEntity,
+  type ResourceKey,
+} from "nomoss/core/resource/model";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import { StripeClient } from "../../stripeClient.js";
 import type {
   GetBillingMetersIdInput,
@@ -133,65 +137,57 @@ export const stripeBillingMeterResourceClientLayer = Layer.effect(
   StripeBillingMeterResourceClient,
   StripeBillingMeterResourceClient.make,
 );
+/**
+ * The StripeBillingMeterResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const StripeBillingMeterResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("stripe"),
-  service: Schema.Literal("billing"),
-  resource: Schema.Literal("billing-meter"),
+  provider: Schema.tag("stripe"),
+  service: Schema.tag("billing"),
+  resource: Schema.tag("billing-meter"),
 });
 
 /**
- * The StripeBillingMeterResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The StripeBillingMeterResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class StripeBillingMeterResource<
   Props = StripeBillingMeterPropsEntity,
-> extends ResourceEntity<{
-  readonly provider: "stripe";
-  readonly service: "billing";
-  readonly resource: "billing-meter";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "stripe",
-        service: "billing",
-        resource: "billing-meter",
-      },
-    });
-  }
-
+> extends ResourceDeclaration<
+  typeof StripeBillingMeterResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The BillingMeterId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The BillingMeterId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get BillingMeterId(): Required<StripeBillingMeterOutputs>["BillingMeterId"] {
-    const value: Required<StripeBillingMeterOutputs>["BillingMeterId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "BillingMeterId",
-        StripeBillingMeterOutputsSchema.fields.BillingMeterId,
-      );
-    return value;
+  get BillingMeterId() {
+    return this.readOutput(
+      "BillingMeterId",
+      StripeBillingMeterOutputsSchema.fields.BillingMeterId,
+    );
   }
 }
 
 /**
- * The createStripeBillingMeterDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createStripeBillingMeterDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createStripeBillingMeterDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof StripeBillingMeterResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): StripeBillingMeterResource<Props> {
-  const resource: StripeBillingMeterResource<Props> =
-    new StripeBillingMeterResource<Props>(key, props, binding);
-
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => StripeBillingMeterResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new StripeBillingMeterResource(fields);
 }

@@ -1,6 +1,10 @@
 import { Context, Effect, Layer, Schema } from "effect";
-import { ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import {
+  ResourceDeclaration,
+  type ResourceEntity,
+  type ResourceKey,
+} from "nomoss/core/resource/model";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import { StripeClient } from "../../stripeClient.js";
 import type {
   GetPayoutsPayoutInput,
@@ -131,68 +135,57 @@ export const stripePayoutResourceClientLayer = Layer.effect(
   StripePayoutResourceClient,
   StripePayoutResourceClient.make,
 );
+/**
+ * The StripePayoutResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const StripePayoutResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("stripe"),
-  service: Schema.Literal("billing"),
-  resource: Schema.Literal("payout"),
+  provider: Schema.tag("stripe"),
+  service: Schema.tag("billing"),
+  resource: Schema.tag("payout"),
 });
 
 /**
- * The StripePayoutResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The StripePayoutResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class StripePayoutResource<
   Props = StripePayoutPropsEntity,
-> extends ResourceEntity<{
-  readonly provider: "stripe";
-  readonly service: "billing";
-  readonly resource: "payout";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "stripe",
-        service: "billing",
-        resource: "payout",
-      },
-    });
-  }
-
+> extends ResourceDeclaration<
+  typeof StripePayoutResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The PayoutId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The PayoutId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get PayoutId(): Required<StripePayoutOutputs>["PayoutId"] {
-    const value: Required<StripePayoutOutputs>["PayoutId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "PayoutId",
-        StripePayoutOutputsSchema.fields.PayoutId,
-      );
-    return value;
+  get PayoutId() {
+    return this.readOutput(
+      "PayoutId",
+      StripePayoutOutputsSchema.fields.PayoutId,
+    );
   }
 }
 
 /**
- * The createStripePayoutDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createStripePayoutDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createStripePayoutDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof StripePayoutResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): StripePayoutResource<Props> {
-  const resource: StripePayoutResource<Props> = new StripePayoutResource<Props>(
-    key,
+  const fields = ResourceDeclaration.fields(
+    () => StripePayoutResourceTypeSchema.make({}),
+    source,
     props,
     binding,
   );
-
-  return resource;
+  return new StripePayoutResource(fields);
 }

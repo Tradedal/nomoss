@@ -1,6 +1,10 @@
 import { Context, Effect, Layer, Schema } from "effect";
-import { ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import {
+  ResourceDeclaration,
+  type ResourceEntity,
+  type ResourceKey,
+} from "nomoss/core/resource/model";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import { StripeClient } from "../../stripeClient.js";
 import type {
   GetBillingFeedbackOptionsIdInput,
@@ -129,65 +133,57 @@ export const stripeBillingFeedbackOptionResourceClientLayer = Layer.effect(
   StripeBillingFeedbackOptionResourceClient,
   StripeBillingFeedbackOptionResourceClient.make,
 );
+/**
+ * The StripeBillingFeedbackOptionResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const StripeBillingFeedbackOptionResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("stripe"),
-  service: Schema.Literal("billing"),
-  resource: Schema.Literal("billing-feedback-option"),
+  provider: Schema.tag("stripe"),
+  service: Schema.tag("billing"),
+  resource: Schema.tag("billing-feedback-option"),
 });
 
 /**
- * The StripeBillingFeedbackOptionResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The StripeBillingFeedbackOptionResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class StripeBillingFeedbackOptionResource<
   Props = StripeBillingFeedbackOptionPropsEntity,
-> extends ResourceEntity<{
-  readonly provider: "stripe";
-  readonly service: "billing";
-  readonly resource: "billing-feedback-option";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "stripe",
-        service: "billing",
-        resource: "billing-feedback-option",
-      },
-    });
-  }
-
+> extends ResourceDeclaration<
+  typeof StripeBillingFeedbackOptionResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The BillingFeedbackOptionId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The BillingFeedbackOptionId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get BillingFeedbackOptionId(): Required<StripeBillingFeedbackOptionOutputs>["BillingFeedbackOptionId"] {
-    const value: Required<StripeBillingFeedbackOptionOutputs>["BillingFeedbackOptionId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "BillingFeedbackOptionId",
-        StripeBillingFeedbackOptionOutputsSchema.fields.BillingFeedbackOptionId,
-      );
-    return value;
+  get BillingFeedbackOptionId() {
+    return this.readOutput(
+      "BillingFeedbackOptionId",
+      StripeBillingFeedbackOptionOutputsSchema.fields.BillingFeedbackOptionId,
+    );
   }
 }
 
 /**
- * The createStripeBillingFeedbackOptionDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createStripeBillingFeedbackOptionDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createStripeBillingFeedbackOptionDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof StripeBillingFeedbackOptionResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): StripeBillingFeedbackOptionResource<Props> {
-  const resource: StripeBillingFeedbackOptionResource<Props> =
-    new StripeBillingFeedbackOptionResource<Props>(key, props, binding);
-
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => StripeBillingFeedbackOptionResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new StripeBillingFeedbackOptionResource(fields);
 }
