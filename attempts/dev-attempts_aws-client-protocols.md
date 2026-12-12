@@ -6,7 +6,7 @@ Keep this section at the top. Combine related tasks as they finish and record th
 
 ## Scope statement
 
-`@nomoss/aws` has 316 service clients on `feat/aws-remaining-sdk-clients` in `.nomoss/worktrees/aws-remaining-sdk-clients`. The current batch adds 105 clients with 3,580 modeled operations. The integration target is local `dev`. See the [coverage reference](../docs/application/aws-sdk-client-coverage.md) for each import and its call verification.
+`@nomoss/aws` exports clients for all 435 services in the pinned catalog. Commit `ebcb46a5` on `feat/aws-remaining-sdk-clients` in `.nomoss/worktrees/aws-remaining-sdk-clients` completes generation. The integration target is local `dev`. See the [coverage reference](../docs/application/aws-sdk-client-coverage.md) for each import and its call verification.
 
 ## Direction
 
@@ -31,11 +31,11 @@ Use the existing Smithy rule evaluator and event stream index for operation meta
 - [x] Preserve the HTTP `StatusCode` alongside the JSON response fields for Customer Profiles `CreateSegmentEstimate`, `GetSegmentEstimate` and `ListProfileAttributeValues`. All three generated operations bind the response code and keep body decoding enabled.
 - [x] Apply Smithy's `aws.auth#unsignedPayload` to Lex Runtime V2 `RecognizeUtterance`. The signer uses `UNSIGNED-PAYLOAD` for buffered audio and HTTPS streams while signing the request. Both regenerated clients and the affected generator and transport code passed scoped TypeScript checks.
 
-## Tasks
+- [x] Commit the 105 clients in `06cac57f` and the remaining 119 in `ebcb46a5`. The final batch exports 4,854 operations, including all 26 operations attached to HealthLake. Both package export maps retain the previous entries and add 238 client and schema paths plus the CBOR codec. Generated clients, the generator and transport passed scoped TypeScript checks. Validation for this batch was static.
+- [x] Generate buffered RPC v2 CBOR calls for EventBridge V2, CloudWatch Omni and Partner Central Revenue Measurement. Services offering both AWS JSON and CBOR use their modeled AWS JSON version.
+- [x] Preserve Polly's optional input stream, Neptune Graph's host prefix and header, AgentCore's session headers and response status, and Medical Imaging's JSON union payload. Translate the Thin Client Unicode property during schema import and apply pinned pattern corrections to Network Security Manager. IoT Wireless retains the certificate length constraint after removal of the malformed pattern.
 
-- [ ] Prioritize SageMaker, Connect and IoT in a later batch. Keep legacy and niche services deferred.
-- [ ] Resolve Smithy protocol selection for Health, Translate, Performance Insights, Application Insights, Firewall Manager, AppStream and GameLift. Their models declare both AWS JSON and RPC v2 CBOR.
-- [ ] Handle Polly's optional event stream, Neptune Graph's host label and the status response headers on Bedrock AgentCore's `GetAgentCard`. Check the WorkSpaces Thin Client device name pattern and investigate the Network Security Manager conversion error.
+## Tasks
 
 - [ ] Record live validation separately when AWS resources and permissions are available. For Security Hub, use the read-only `GetFindings` operation in an enabled region and record the result.
 - [ ] Verify SES v2 SigV4a in browser runtimes. The signer imports the derived P-256 scalar through WebCrypto. Record which runtimes accept the import and verify a global send with the AWS CRT test public key.
