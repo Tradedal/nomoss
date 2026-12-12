@@ -1,7 +1,7 @@
 // Generated from Smithy's official OpenAPI transformation. Do not edit.
 // biome-ignore-all lint/complexity/useRegexLiterals: Smithy patterns can include control characters such as tabs and newlines.
 
-import { optionalRestJsonMember } from "@nomoss/aws/json-codecs";
+import { optionalRestJsonMember } from "@nomoss/aws-sdk-core/json-codecs";
 import { Function as Fn } from "effect";
 import {
   Array as Schema_Array,

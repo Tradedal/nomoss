@@ -1,4 +1,4 @@
-import { makeAmplifyClient } from "@nomoss/aws/amplify";
+import { makeAmplifyClient } from "@nomoss/aws-sdk/amplify";
 import {
   Certificate,
   CertificateSettings,
@@ -7,8 +7,8 @@ import {
   GetDomainAssociationRequest,
   type GetDomainAssociationResponseContent,
   SubDomainSetting,
-} from "@nomoss/aws/amplify/schemas";
-import { AwsArn } from "@nomoss/aws/model";
+} from "@nomoss/aws-sdk/amplify/schemas";
+import { AwsArn } from "@nomoss/aws-sdk-core/model";
 import {
   Array as Arr,
   Context,
@@ -110,7 +110,7 @@ const observe =
  * @see ../../../../refs/effect/packages/effect/src/UndefinedOr.ts (match)
  */
 export class AmplifyDomainPolicy extends Context.Service<AmplifyDomainPolicy>()(
-  "@nomoss/aws/management/amplify/domain/AmplifyDomainPolicy",
+  "@nomoss/aws-provider/management/amplify/domain/AmplifyDomainPolicy",
   {
     make: Effect.gen(function* () {
       const amplify = yield* makeAmplifyClient;

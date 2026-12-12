@@ -1,5 +1,5 @@
-import { awsHttpOperationClient as AwsClient } from "@nomoss/aws/http-client";
-import type { AwsServiceDefinition } from "@nomoss/aws/model";
+import { awsHttpOperationClient as AwsClient } from "@nomoss/aws-sdk-core/http-client";
+import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
 import * as FxEffect from "effect/Effect";
 import * as FxStruct from "effect/Struct";
 import * as Schemas from "./schemas.js";

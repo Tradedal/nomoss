@@ -1,9 +1,9 @@
-import { awsCborPayload } from "@nomoss/aws/cbor-codecs";
+import { awsCborPayload } from "@nomoss/aws-sdk-core/cbor-codecs";
 import {
   awsHttpApiClient as AwsClient,
   awsHttpOperationClient as AwsOperationClient,
-} from "@nomoss/aws/http-client";
-import type { AwsServiceDefinition } from "@nomoss/aws/model";
+} from "@nomoss/aws-sdk-core/http-client";
+import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
 import { map as FxEffect_map } from "effect/Effect";
 import { Empty as HttpApiSchema_Empty } from "effect/http-api/HttpApiSchema";
 import {

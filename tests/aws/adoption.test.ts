@@ -1,13 +1,13 @@
 import { assert, it } from "@effect/vitest";
-import { makeEC2Client } from "@nomoss/aws/ec2";
-import { makeECRClient } from "@nomoss/aws/ecr";
 import {
   adoptQueue,
   adoptRepository,
   adoptTopic,
-} from "@nomoss/aws/provider/adoption";
-import { AWSVPC } from "@nomoss/aws/resources/ec2/vpc";
-import { makeGetQueueAttributes } from "@nomoss/aws/sqs";
+} from "@nomoss/aws-provider/adoption";
+import { AWSVPC } from "@nomoss/aws-provider/resources/ec2/vpc";
+import { makeEC2Client } from "@nomoss/aws-sdk/ec2";
+import { makeECRClient } from "@nomoss/aws-sdk/ecr";
+import { makeGetQueueAttributes } from "@nomoss/aws-sdk/sqs";
 import { Boolean as Bool, Effect } from "effect";
 import { ResourceStackOperations } from "../../src/core/stack/resourceStackOperations.js";
 import { ResourceStateStore } from "../../src/core/state/stateStore.js";

@@ -34,7 +34,7 @@ const printInspection = Effect.fn("compileAwsServiceResources.printInspection")(
 /**
  * The compileAwsServiceResources command generates the AWS client selected by its manifest.
  * Run `yarn exec tsx tools/compileAwsServiceResources.ts <manifest>` from the project root.
- * The package registry assigns the directory used by both single and batch runs.
+ * The pinned model supplies the SDK name used for the import path.
  */
 Command.make(
   "compileAwsServiceResources",

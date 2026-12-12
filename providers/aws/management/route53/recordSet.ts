@@ -1,10 +1,10 @@
-import { AwsAccountId, AwsServiceError } from "@nomoss/aws/model";
-import { makeRoute53Client } from "@nomoss/aws/route-53";
+import { makeRoute53Client } from "@nomoss/aws-sdk/route-53";
 import {
   type Change,
   ResourceRecordSet,
   RRType,
-} from "@nomoss/aws/route-53/schemas";
+} from "@nomoss/aws-sdk/route-53/schemas";
+import { AwsAccountId, AwsServiceError } from "@nomoss/aws-sdk-core/model";
 import {
   Array as Arr,
   Context,
@@ -88,7 +88,7 @@ const bareZone = bareRoute53Id("/hostedzone/");
  * @see ../../../../refs/aws-api-models/models/route-53/service/2013-04-01/route-53-2013-04-01.json (ChangeResourceRecordSets)
  */
 export class RecordSetPolicy extends Context.Service<RecordSetPolicy>()(
-  "@nomoss/aws/management/route53/recordSet/RecordSetPolicy",
+  "@nomoss/aws-provider/management/route53/recordSet/RecordSetPolicy",
   {
     make: Effect.gen(function* () {
       const route53 = yield* makeRoute53Client;

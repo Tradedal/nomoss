@@ -1,8 +1,8 @@
 import { NodeServices } from "@effect/platform-node";
 import { assert, it } from "@effect/vitest";
-import { makeLambdaClient } from "@nomoss/aws/lambda";
-import { AwsServiceError } from "@nomoss/aws/model";
-import { makeS3Client } from "@nomoss/aws/s3";
+import { makeLambdaClient } from "@nomoss/aws-sdk/lambda";
+import { makeS3Client } from "@nomoss/aws-sdk/s3";
+import { AwsServiceError } from "@nomoss/aws-sdk-core/model";
 import { Effect, Exit, Layer, Match, Option, Schema } from "effect";
 import { SecureRandom } from "effect/crypto";
 import { KeyValueStore } from "effect/persistence";

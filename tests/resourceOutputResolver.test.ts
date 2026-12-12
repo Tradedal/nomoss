@@ -1,15 +1,18 @@
 import { assert, layer } from "@effect/vitest";
-import { AWSTable } from "@nomoss/aws/resources/dynamodb/table";
-import { AWSRole, AWSRoleRequestSchema } from "@nomoss/aws/resources/iam/role";
+import { AWSTable } from "@nomoss/aws-provider/resources/dynamodb/table";
+import {
+  AWSRole,
+  AWSRoleRequestSchema,
+} from "@nomoss/aws-provider/resources/iam/role";
 import {
   AWSBucketOutputsSchema as BucketOutputsSchema,
   AWSBucketPropsSchema as BucketPropsSchema,
   AWSBucketRequestSchema as BucketRequestSchema,
-} from "@nomoss/aws/resources/s3/bucket";
+} from "@nomoss/aws-provider/resources/s3/bucket";
 import {
   AWSQueueOutputsSchema as QueueOutputsSchema,
   AWSQueuePropsSchema as QueuePropsSchema,
-} from "@nomoss/aws/resources/sqs/queue";
+} from "@nomoss/aws-provider/resources/sqs/queue";
 import { Effect, Graph, Layer, Option, Schema } from "effect";
 import { ResourceModel, ResourceOutput } from "../src/core/resource/model.js";
 import { resourceGraphBuilderLayer } from "../src/core/resource/resourceGraphBuilder.js";

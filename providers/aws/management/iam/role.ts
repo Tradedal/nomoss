@@ -1,6 +1,14 @@
-import { makeIAMClient } from "@nomoss/aws/iam";
-import { AttachRolePolicyRequest, Role, Tag } from "@nomoss/aws/iam/schemas";
-import { AwsAccountId, AwsArn, AwsRegionName } from "@nomoss/aws/model";
+import { makeIAMClient } from "@nomoss/aws-sdk/iam";
+import {
+  AttachRolePolicyRequest,
+  Role,
+  Tag,
+} from "@nomoss/aws-sdk/iam/schemas";
+import {
+  AwsAccountId,
+  AwsArn,
+  AwsRegionName,
+} from "@nomoss/aws-sdk-core/model";
 import {
   Array as Arr,
   Context,
@@ -112,7 +120,7 @@ const roleNameSeed = Schema.fromJsonString(
  * @see ../../../../refs/effect/migration/services.md (Context.Service with make)
  */
 export class IamRolePolicy extends Context.Service<IamRolePolicy>()(
-  "@nomoss/aws/management/iam/role/IamRolePolicy",
+  "@nomoss/aws-provider/management/iam/role/IamRolePolicy",
   {
     make: Effect.gen(function* () {
       const iam = yield* makeIAMClient;

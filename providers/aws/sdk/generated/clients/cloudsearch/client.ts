@@ -1,8 +1,8 @@
-import type { AwsServiceDefinition } from "@nomoss/aws/model";
+import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
 import {
   awsQueryOperationClient as AwsClient,
   awsQueryOperation,
-} from "@nomoss/aws/rest-xml-codecs";
+} from "@nomoss/aws-sdk/rest-xml-codecs";
 import { map as FxEffect_map } from "effect/Effect";
 import {
   BaseException as Schemas_BaseException,

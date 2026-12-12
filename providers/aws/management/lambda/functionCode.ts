@@ -1,4 +1,4 @@
-import * as Lambda from "@nomoss/aws/lambda/schemas";
+import * as Lambda from "@nomoss/aws-sdk/lambda/schemas";
 import {
   Context,
   Data,
@@ -28,7 +28,7 @@ export class InvalidLambdaFunctionConfiguration extends Data.TaggedError(
  * @see ../../../../refs/aws-api-models/models/lambda/service/2015-03-31/lambda-2015-03-31.json (FunctionCode)
  */
 export class LambdaFunctionCode extends Context.Service<LambdaFunctionCode>()(
-  "@nomoss/aws/management/lambda/functionCode/LambdaFunctionCode",
+  "@nomoss/aws-provider/management/lambda/functionCode/LambdaFunctionCode",
   {
     make: Effect.gen(function* () {
       const digest = yield* Digest.Digest;

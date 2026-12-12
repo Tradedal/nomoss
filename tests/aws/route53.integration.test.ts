@@ -1,13 +1,13 @@
 import { assert, it } from "@effect/vitest";
-import { awsClientLayer } from "@nomoss/aws";
-import { AwsAccountId } from "@nomoss/aws/model";
-import { makeRoute53Client } from "@nomoss/aws/route-53";
+import { makeRoute53Client } from "@nomoss/aws-sdk/route-53";
 import type {
   ChangeAction,
   GetChangeResponse,
   ResourceRecordSet,
-} from "@nomoss/aws/route-53/schemas";
-import { makeSTSClient } from "@nomoss/aws/sts";
+} from "@nomoss/aws-sdk/route-53/schemas";
+import { makeSTSClient } from "@nomoss/aws-sdk/sts";
+import { awsClientLayer } from "@nomoss/aws-sdk-core";
+import { AwsAccountId } from "@nomoss/aws-sdk-core/model";
 import {
   Array as Arr,
   Config,

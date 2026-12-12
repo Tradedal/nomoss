@@ -1,6 +1,6 @@
 import { assert, it } from "@effect/vitest";
-import { makeLambdaClient } from "@nomoss/aws/lambda";
-import { AwsServiceError } from "@nomoss/aws/model";
+import { makeLambdaClient } from "@nomoss/aws-sdk/lambda";
+import { AwsServiceError } from "@nomoss/aws-sdk-core/model";
 import { Effect } from "effect";
 import {
   AWSFunction,

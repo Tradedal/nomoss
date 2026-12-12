@@ -1,5 +1,5 @@
-import { makeS3Client } from "@nomoss/aws/s3";
-import * as S3 from "@nomoss/aws/s3/schemas";
+import { makeS3Client } from "@nomoss/aws-sdk/s3";
+import * as S3 from "@nomoss/aws-sdk/s3/schemas";
 import {
   Array as Arr,
   Context,
@@ -103,7 +103,7 @@ const rejectFailedTable = (
  * @see ../../../../refs/aws-api-models/models/s3/service/2006-03-01/s3-2006-03-01.json (GetBucketMetadataTableConfiguration)
  */
 export class S3BucketMetadata extends Context.Service<S3BucketMetadata>()(
-  "@nomoss/aws/management/s3/bucketMetadata/S3BucketMetadata",
+  "@nomoss/aws-provider/management/s3/bucketMetadata/S3BucketMetadata",
   {
     make: Effect.gen(function* () {
       const s3 = yield* makeS3Client;

@@ -1,5 +1,5 @@
-import { makeS3Client } from "@nomoss/aws/s3";
-import * as S3 from "@nomoss/aws/s3/schemas";
+import { makeS3Client } from "@nomoss/aws-sdk/s3";
+import * as S3 from "@nomoss/aws-sdk/s3/schemas";
 import { Context, Effect, Equal, Layer, Option, Schema } from "effect";
 import type { AWSBucketRequest } from "../../generated/resources/s3/bucket.js";
 import {
@@ -25,7 +25,7 @@ const notification = (Filter?: {
  * @see ../../../../refs/effect/packages/effect/src/Context.ts (Service)
  */
 export class S3BucketSettings extends Context.Service<S3BucketSettings>()(
-  "@nomoss/aws/management/s3/bucketSettings/S3BucketSettings",
+  "@nomoss/aws-provider/management/s3/bucketSettings/S3BucketSettings",
   {
     make: Effect.gen(function* () {
       const s3 = yield* makeS3Client;

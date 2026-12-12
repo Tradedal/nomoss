@@ -1,6 +1,5 @@
-import { awsClientLayer } from "@nomoss/aws";
-import { AwsRegion } from "@nomoss/aws/config";
-import { awsClientConfigurationLayerLive } from "@nomoss/aws/credentials";
+import { awsClientLayer } from "@nomoss/aws-sdk-core";
+import { AwsRegion } from "@nomoss/aws-sdk-core/config";
 import { Data, Effect, Layer, Option, Schema } from "effect";
 import { Command } from "effect/cli";
 import { stackCommandRuntimeLayer, stackCommands } from "nomoss/cli";
@@ -8,11 +7,12 @@ import { resourceStackRuntimeLayer } from "nomoss/core/runtime/stackRuntimeLayer
 import { providerResourceCommandPolicyLayerLive } from "nomoss/providers/commands";
 import { AwsTarget, awsTargetClientLayer } from "./awsBootstrap.js";
 import { AwsEnvironment } from "./awsEnvironment.js";
+import { awsClientConfigurationLayerLive } from "./clientConfiguration.js";
 import { awsResourcePoliciesLayer } from "./management/resourcePolicies.js";
 import { awsResourceLifecycleLayer } from "./stack.js";
 
-export { AwsClientConfig, AwsRegion } from "@nomoss/aws/config";
-export { awsClientConfigLayer } from "@nomoss/aws/credentials";
+export { awsClientConfigLayer } from "@nomoss/aws-credentials";
+export { AwsClientConfig, AwsRegion } from "@nomoss/aws-sdk-core/config";
 export {
   AwsTarget,
   awsBootstrap,

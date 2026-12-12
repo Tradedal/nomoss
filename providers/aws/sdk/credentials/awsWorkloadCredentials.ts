@@ -3,7 +3,8 @@ import {
   AwsCredentialProvider,
   type AwsCredentials,
   AwsRegion,
-} from "@nomoss/aws/config";
+} from "@nomoss/aws-sdk-core/config";
+import { cacheCredentialSession } from "@nomoss/aws-sdk-core/credential-session";
 import * as Config from "effect/Config";
 import * as Context from "effect/Context";
 import { flatMap, fn, gen, map, mapError } from "effect/Effect";
@@ -20,7 +21,6 @@ import {
 } from "effect/Layer";
 import * as Option from "effect/Option";
 import type { Scope } from "effect/Scope";
-import { cacheCredentialSession } from "../client-core/awsCredentialSession.js";
 import { loadCredentialProvider } from "./awsCredentialModule.js";
 import type { AwsWebIdentitySettings } from "./awsWebIdentityCredentials.js";
 
@@ -128,7 +128,7 @@ const makeAwsWorkloadCredentials = (memoMap: MemoMap, scope: Scope) =>
  * @see ../../../../refs/effect/packages/effect/src/Layer.ts (fromBuildMemo and buildWithMemoMap)
  */
 export class AwsWorkloadCredentials extends Context.Service<AwsWorkloadCredentials>()(
-  "@nomoss/aws/sdk/credentials/awsWorkloadCredentials",
+  "@nomoss/aws-credentials/awsWorkloadCredentials",
   { make: makeAwsWorkloadCredentials },
 ) {
   static readonly layer = fromBuildMemo((memoMap, scope) =>

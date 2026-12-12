@@ -95,7 +95,7 @@ export class AwsCredentialProvider extends Context.Service<
       AwsClientConfigurationError
     >;
   }
->()("@nomoss/aws/sdk/client-core/awsClientConfig/AwsCredentialProvider") {}
+>()("@nomoss/aws-sdk-core/awsClientConfig/AwsCredentialProvider") {}
 
 /**
  * The awsCredentialProviderLayer factory accepts an application-owned resolver.
@@ -167,7 +167,7 @@ const makeAwsClientConfig = Effect.fnUntraced(function* (
  * signing with credentials from a role obtained elsewhere.
  */
 export class AwsClientConfig extends Context.Service<AwsClientConfig>()(
-  "@nomoss/aws/sdk/client-core/awsClientConfig",
+  "@nomoss/aws-sdk-core/awsClientConfig",
   {
     make: Effect.gen(function* () {
       const configuredName = yield* AwsProfile;

@@ -1,16 +1,16 @@
 import {
   Array as Arr,
   Context,
-  Data,
   Effect,
   FileSystem,
   Path,
   Schema,
+  String as Str,
 } from "effect";
 import { AwsClientGenerator } from "../awsCloudControl/clientGenerator.js";
 import { makeGenerationWorkspace } from "../codegen/generationWorkspace.js";
 import { TypeScriptModulePublisher } from "../codegen/typeScriptModulePublisher.js";
-import { awsClientDirectory, awsServiceClients } from "./awsClientPackages.js";
+import { awsClientDirectory } from "./awsClientPackages.js";
 import type { AwsServiceResourceManifest } from "./model.js";
 
 interface AwsServiceOperationSource {
@@ -23,16 +23,15 @@ interface AwsServiceOperationSource {
   };
 }
 
-/** An UnregisteredAwsClient error identifies a Smithy service that has no SDK publication directory in the package registry. */
-export class UnregisteredAwsClient extends Data.TaggedError(
-  "UnregisteredAwsClient",
-)<{
-  readonly serviceId: string;
-}> {
-  override get message() {
-    return `No registered AWS client directory for ${this.serviceId}`;
-  }
-}
+const SmithyService = Schema.Struct({
+  traits: Schema.Struct({
+    "aws.api#service": Schema.Struct({
+      sdkId: Schema.String.check(
+        Schema.isPattern(/^[A-Za-z][A-Za-z0-9]*(?: [A-Za-z0-9]+)*$/),
+      ),
+    }),
+  }),
+});
 
 /**
  * The AwsServiceOperationGeneration service uses a verified Smithy document
@@ -51,6 +50,34 @@ export class AwsServiceOperationGeneration extends Context.Service<AwsServiceOpe
       const classpath = yield* converter
         .prepareSmithyConverter("tools/awsCloudControl")
         .pipe(Effect.withSpan("codegen.smithy.prepare"));
+
+      /**
+       * Read the ID on the service selected by the pinned manifest. Smithy's
+       * syntax for the ID also constrains the resulting module path.
+       *
+       * @see ../../refs/aws-api-models/README.md (Directory Structure)
+       * @see ../../refs/smithy/docs/source-2.0/aws/aws-core.rst (sdkId)
+       */
+      const readClientIdentity = Effect.fn(
+        "AwsServiceOperationGeneration.readClientIdentity",
+      )(function* (smithy: Schema.JsonObject, serviceId: string) {
+        const shapes = yield* Schema.decodeUnknownEffect(Schema.JsonObject)(
+          smithy.shapes,
+        );
+        const service = yield* Schema.decodeUnknownEffect(SmithyService)(
+          shapes[serviceId],
+        );
+        return { sdkId: service.traits["aws.api#service"].sdkId };
+      });
+
+      /**
+       * The canonical AWS model directory uses the lowercase SDK ID with
+       * spaces replaced by hyphens. Use the same name for the published client.
+       *
+       * @see ../../refs/aws-api-models/README.md (Directory Structure)
+       */
+      const packageName = (sdkId: string) =>
+        Str.replaceAll(" ", "-")(Str.toLowerCase(sdkId));
 
       /**
        * The operationDocuments service method returns the selected operation
@@ -178,8 +205,8 @@ export class AwsServiceOperationGeneration extends Context.Service<AwsServiceOpe
       });
 
       /**
-       * The prepareClient method resolves the registered import directory
-       * before rendering all operations from the pinned model.
+       * The output path lets the caller publish a complete service client
+       * under its public SDK import after checking the generated modules.
        *
        * @see ../../refs/smithy/docs/source-2.0/guides/building-codegen/using-the-semantic-model.rst (TopDownIndex.getContainedOperations)
        */
@@ -189,21 +216,12 @@ export class AwsServiceOperationGeneration extends Context.Service<AwsServiceOpe
         smithy: Schema.JsonObject,
         serviceId: string,
         serviceName: string,
+        packageName: string,
       ) {
-        const registration = yield* Effect.fromOption(
-          Arr.findFirst(
-            awsServiceClients,
-            (entry) => entry.serviceId === serviceId,
-          ),
-          () => new UnregisteredAwsClient({ serviceId }),
-        );
-
-        const directory = path.join(awsClientDirectory, registration.service);
-
         return yield* prepareModules(
           { smithy, source: { smithy: { serviceId } } },
           serviceName,
-          directory,
+          path.join(awsClientDirectory, packageName),
         );
       });
 
@@ -256,6 +274,8 @@ export class AwsServiceOperationGeneration extends Context.Service<AwsServiceOpe
       });
 
       return {
+        readClientIdentity,
+        packageName,
         operationDocuments,
         renderClient,
         prepareClient,

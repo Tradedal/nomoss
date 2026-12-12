@@ -1,10 +1,10 @@
-# @nomoss/tastytrade
+# @nomoss/tastytrade-sdk
 
 <p align="center"><strong>Rolling infra gathers</strong> <img src="https://raw.githubusercontent.com/Tradedal/nomoss/v0.0.7/media/nomoss-logo.png" alt="Nomoss" width="168" align="middle"></p>
 
 **Status:** Experimental
 
-`@nomoss/tastytrade` is the client for the [Tastytrade HTTP API](https://developer.tastytrade.com/). It gives TypeScript applications typed requests and results for brokerage operations.
+`@nomoss/tastytrade-sdk` is the client for the [Tastytrade HTTP API](https://developer.tastytrade.com/). It gives TypeScript applications typed requests and results for brokerage operations.
 
 ## Support
 
@@ -12,10 +12,10 @@ The SDK can list accounts and read balances and positions. The instruments API i
 
 ## Install
 
-Use Node.js 24 or later. Install the SDK and the Effect packages:
+Use Node.js 24 or later. The example uses the Node platform package to read the configuration file and send HTTP requests.
 
 ```sh
-npm install @nomoss/tastytrade@dev effect@4.1.7 @effect/platform-node@4.1.7
+npm install @nomoss/tastytrade-sdk@dev effect@4.2.1 @effect/platform-node@4.2.1
 ```
 
 ## Configure OAuth
@@ -36,7 +36,7 @@ import { Effect, Layer } from "effect";
 import {
   TastytradeClient,
   tastytradeClientConfigFromEnv,
-} from "@nomoss/tastytrade";
+} from "@nomoss/tastytrade-sdk";
 
 const clientLayer = TastytradeClient.layer.pipe(
   Layer.provide([

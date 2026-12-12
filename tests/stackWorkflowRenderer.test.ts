@@ -2,7 +2,7 @@ import { assert, layer } from "@effect/vitest";
 import {
   AWSQueueOutputsSchema as QueueOutputsSchema,
   AWSQueuePropsSchema as QueuePropsSchema,
-} from "@nomoss/aws/resources/sqs/queue";
+} from "@nomoss/aws-provider/resources/sqs/queue";
 import { Array as Arr, Effect } from "effect";
 import { TestConsole } from "effect/testing";
 import { PlanAction, ResourceModel } from "../src/core/resource/model.js";

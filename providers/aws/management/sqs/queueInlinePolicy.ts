@@ -1,5 +1,5 @@
-import { AwsArnFromString, AwsServiceError } from "@nomoss/aws/model";
-import { makeSQSClient } from "@nomoss/aws/sqs";
+import { makeSQSClient } from "@nomoss/aws-sdk/sqs";
+import { AwsArnFromString, AwsServiceError } from "@nomoss/aws-sdk-core/model";
 import {
   Context,
   Data,
@@ -57,7 +57,7 @@ class SqsInlinePolicyChangedOutsideStack extends Data.TaggedError(
  * @see ../../../../refs/terraform-provider-aws/internal/service/sqs/attribute_funcs.go (clear the Policy attribute)
  */
 export class SqsQueueInlinePolicy extends Context.Service<SqsQueueInlinePolicy>()(
-  "@nomoss/aws/management/sqs/queueInlinePolicy/SqsQueueInlinePolicy",
+  "@nomoss/aws-provider/management/sqs/queueInlinePolicy/SqsQueueInlinePolicy",
   {
     make: Effect.gen(function* () {
       const sqs = yield* makeSQSClient;

@@ -534,9 +534,10 @@ export class AwsHttpRequestDefinition extends Context.Service<AwsHttpRequestDefi
        * @see ../../refs/effect/packages/effect/src/Array.ts (dedupe)
        */
       const jsonCodec = (name: string) => {
-        const importDeclaration = namedImport("@nomoss/aws/json-codecs", [
-          name,
-        ]);
+        const importDeclaration = namedImport(
+          "@nomoss/aws-sdk-core/json-codecs",
+          [name],
+        );
 
         return (
           field: "query" | "payload",
@@ -710,7 +711,9 @@ export class AwsHttpRequestDefinition extends Context.Service<AwsHttpRequestDefi
             Arr.map(codecs, ({ importDeclaration }) => importDeclaration),
             Option.toArray(
               Option.map(structuredPayload, () =>
-                namedImport("@nomoss/aws/json-codecs", ["awsJsonPayloadText"]),
+                namedImport("@nomoss/aws-sdk-core/json-codecs", [
+                  "awsJsonPayloadText",
+                ]),
               ),
             ),
           ),

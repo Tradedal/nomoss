@@ -1,6 +1,6 @@
 import { NodeServices } from "@effect/platform-node";
 import { assert, it } from "@effect/vitest";
-import { makeEC2Client } from "@nomoss/aws/ec2";
+import { makeEC2Client } from "@nomoss/aws-sdk/ec2";
 import { Array as Arr, Effect, Exit, Layer } from "effect";
 import { SecureRandom } from "effect/crypto";
 import { KeyValueStore } from "effect/persistence";

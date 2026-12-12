@@ -1,15 +1,15 @@
-import { readAwsEventStream } from "@nomoss/aws/event-stream";
+import { readAwsEventStream } from "@nomoss/aws-sdk-core/event-stream";
 import {
   awsHttpApiClient as AwsClient,
   awsHttpOperationClient as AwsOperationClient,
-} from "@nomoss/aws/http-client";
+} from "@nomoss/aws-sdk-core/http-client";
 import {
   awsHttpBlobBody,
   awsHttpBlobRequest,
   awsJsonEventPayload,
   awsJsonPayloadText,
-} from "@nomoss/aws/json-codecs";
-import type { AwsServiceDefinition } from "@nomoss/aws/model";
+} from "@nomoss/aws-sdk-core/json-codecs";
+import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
 import * as FxEffect from "effect/Effect";
 import * as FxFunction from "effect/Function";
 import * as HttpApiSchema from "effect/http-api/HttpApiSchema";

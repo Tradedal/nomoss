@@ -1,4 +1,4 @@
-import { makeApiGatewayV2Client } from "@nomoss/aws/apigatewayv2";
+import { makeApiGatewayV2Client } from "@nomoss/aws-sdk/apigatewayv2";
 import {
   CreateAuthorizerRequest,
   CreateIntegrationRequest,
@@ -14,8 +14,8 @@ import {
   UpdateIntegrationResponseRequest,
   UpdateRouteRequest,
   UpdateRouteResponseRequest,
-} from "@nomoss/aws/apigatewayv2/schemas";
-import { AwsServiceError } from "@nomoss/aws/model";
+} from "@nomoss/aws-sdk/apigatewayv2/schemas";
+import { AwsServiceError } from "@nomoss/aws-sdk-core/model";
 import {
   Context,
   Effect,
@@ -195,7 +195,7 @@ const gatewayPolicy = Effect.fn("ApiGateway.gatewayPolicy")(function* <
  * @see ../../../../refs/aws-api-models/models/apigatewayv2/service/2018-11-29/apigatewayv2-2018-11-29.json (GetAuthorizer)
  */
 export class GatewayAuthorizerPolicy extends Context.Service<GatewayAuthorizerPolicy>()(
-  "@nomoss/aws/management/apigatewayv2/routing/GatewayAuthorizerPolicy",
+  "@nomoss/aws-provider/management/apigatewayv2/routing/GatewayAuthorizerPolicy",
   {
     make: gatewayPolicy((gateway) => ({
       props: AWSAuthorizerRequestSchema,
@@ -256,7 +256,7 @@ const responseParameters = Schema.Struct({
  * @see ../../../../refs/aws-api-models/models/apigatewayv2/service/2018-11-29/apigatewayv2-2018-11-29.json (UpdateIntegration)
  */
 export class GatewayIntegrationPolicy extends Context.Service<GatewayIntegrationPolicy>()(
-  "@nomoss/aws/management/apigatewayv2/routing/GatewayIntegrationPolicy",
+  "@nomoss/aws-provider/management/apigatewayv2/routing/GatewayIntegrationPolicy",
   {
     make: gatewayPolicy((gateway) => ({
       props: AWSIntegrationRequestSchema,
@@ -294,7 +294,7 @@ export class GatewayIntegrationPolicy extends Context.Service<GatewayIntegration
  * @see ../../../../refs/effect/packages/effect/src/Schema.ts (flip)
  */
 export class GatewayRoutePolicy extends Context.Service<GatewayRoutePolicy>()(
-  "@nomoss/aws/management/apigatewayv2/routing/GatewayRoutePolicy",
+  "@nomoss/aws-provider/management/apigatewayv2/routing/GatewayRoutePolicy",
   {
     make: gatewayPolicy((gateway) => ({
       props: AWSRouteRequestSchema,
@@ -330,7 +330,7 @@ export class GatewayRoutePolicy extends Context.Service<GatewayRoutePolicy>()(
  * @see ../../../../refs/aws-api-models/models/apigatewayv2/service/2018-11-29/apigatewayv2-2018-11-29.json (DeleteIntegrationResponse)
  */
 export class GatewayIntegrationResponsePolicy extends Context.Service<GatewayIntegrationResponsePolicy>()(
-  "@nomoss/aws/management/apigatewayv2/routing/GatewayIntegrationResponsePolicy",
+  "@nomoss/aws-provider/management/apigatewayv2/routing/GatewayIntegrationResponsePolicy",
   {
     make: gatewayPolicy((gateway) => ({
       props: AWSIntegrationResponseRequestSchema,
@@ -365,7 +365,7 @@ export class GatewayIntegrationResponsePolicy extends Context.Service<GatewayInt
  * @see ../../../../refs/aws-api-models/models/apigatewayv2/service/2018-11-29/apigatewayv2-2018-11-29.json (UpdateRouteResponse and ParameterConstraints)
  */
 export class GatewayRouteResponsePolicy extends Context.Service<GatewayRouteResponsePolicy>()(
-  "@nomoss/aws/management/apigatewayv2/routing/GatewayRouteResponsePolicy",
+  "@nomoss/aws-provider/management/apigatewayv2/routing/GatewayRouteResponsePolicy",
   {
     make: gatewayPolicy((gateway) => ({
       props: AWSRouteResponseRequestSchema,

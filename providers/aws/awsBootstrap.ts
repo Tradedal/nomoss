@@ -1,15 +1,17 @@
-import { awsClientLayer } from "@nomoss/aws";
-import {
-  AwsRegion,
-  awsClientConfigLayerFromProvider,
-} from "@nomoss/aws/config";
 import {
   awsAssumeRoleCredentialsLayer,
+  awsClientConfigLayerFromProvider,
   awsDefaultCredentialsLayer,
-  awsHttpClientLayer,
-} from "@nomoss/aws/credentials";
-import { AwsAccountId, AwsPartition, AwsRegionName } from "@nomoss/aws/model";
-import { makeSSMClient } from "@nomoss/aws/ssm";
+} from "@nomoss/aws-credentials";
+import { awsNodeHttpClientLayer } from "@nomoss/aws-http-node";
+import { makeSSMClient } from "@nomoss/aws-sdk/ssm";
+import { awsClientLayer } from "@nomoss/aws-sdk-core";
+import { AwsRegion } from "@nomoss/aws-sdk-core/config";
+import {
+  AwsAccountId,
+  AwsPartition,
+  AwsRegionName,
+} from "@nomoss/aws-sdk-core/model";
 import { Data, Effect, Layer, Option, Schema } from "effect";
 
 const qualifier = "default";
@@ -128,7 +130,7 @@ export const awsTargetClientLayer = (
 
       const configuration = awsClientConfigLayerFromProvider.pipe(
         Layer.provide(credentials),
-        Layer.provideMerge(awsHttpClientLayer),
+        Layer.provideMerge(awsNodeHttpClientLayer),
         Layer.provide(Layer.succeed(AwsRegion, Option.some(target.region))),
       );
 

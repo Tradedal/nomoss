@@ -1,8 +1,8 @@
 // Generated from Smithy's official OpenAPI transformation. Do not edit.
 // biome-ignore-all lint/complexity/useRegexLiterals: Smithy patterns can include control characters such as tabs and newlines.
 
-import { awsEventStreamInput } from "@nomoss/aws/event-stream";
-import { optionalRestJsonMember } from "@nomoss/aws/json-codecs";
+import { awsEventStreamInput } from "@nomoss/aws-sdk-core/event-stream";
+import { optionalRestJsonMember } from "@nomoss/aws-sdk-core/json-codecs";
 import { apply } from "effect/Function";
 import {
   isFinite as Schema_isFinite,

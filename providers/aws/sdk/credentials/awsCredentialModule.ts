@@ -1,5 +1,5 @@
+import { AwsClientConfigurationError } from "@nomoss/aws-sdk-core/config";
 import * as Effect from "effect/Effect";
-import { AwsClientConfigurationError } from "../client-core/awsClientConfigurationError.js";
 
 export const credentialModuleLoadError = () =>
   new AwsClientConfigurationError({

@@ -1,11 +1,11 @@
 import { Array as Arr, Context, Effect, Layer, Option, Record } from "effect";
 import { stripeApiVersion } from "../../src/providers/stripe/client/generated/configuration.js";
-import type { StripeBillingConfigurationExportResource } from "../../src/providers/stripe/client/generated/resourceBindings/BillingConfigurationExport.js";
-import type { StripeBillingPortalConfigurationResource } from "../../src/providers/stripe/client/generated/resourceBindings/BillingPortalConfiguration.js";
-import type { StripePriceResource } from "../../src/providers/stripe/client/generated/resourceBindings/Price.js";
-import type { StripeProductResource } from "../../src/providers/stripe/client/generated/resourceBindings/Product.js";
-import type { StripeWebhookEndpointResource } from "../../src/providers/stripe/client/generated/resourceBindings/WebhookEndpoint.js";
-import type { StripeBillingConfigurationExportPropsEntity } from "../../src/providers/stripe/client/generated/resourceInputs/StripeBillingConfigurationExportPropsEntitySchema.js";
+import type { StripeBillingConfigurationExportResource } from "../../src/providers/stripe/generated/resourceBindings/BillingConfigurationExport.js";
+import type { StripeBillingPortalConfigurationResource } from "../../src/providers/stripe/generated/resourceBindings/BillingPortalConfiguration.js";
+import type { StripePriceResource } from "../../src/providers/stripe/generated/resourceBindings/Price.js";
+import type { StripeProductResource } from "../../src/providers/stripe/generated/resourceBindings/Product.js";
+import type { StripeWebhookEndpointResource } from "../../src/providers/stripe/generated/resourceBindings/WebhookEndpoint.js";
+import type { StripeBillingConfigurationExportPropsEntity } from "../../src/providers/stripe/generated/resourceInputs/StripeBillingConfigurationExportPropsEntitySchema.js";
 import { StripeResources } from "../../src/providers/stripe/management/resources.js";
 
 export interface StripeOfferDeclaration {

@@ -3,8 +3,8 @@ import {
   EndpointDisplayContent,
   TagResourceRequest,
   Tags,
-} from "@nomoss/aws/apigatewayv2/schemas";
-import { awsJsonEventPayload } from "@nomoss/aws/json-codecs";
+} from "@nomoss/aws-sdk/apigatewayv2/schemas";
+import { awsJsonEventPayload } from "@nomoss/aws-sdk-core/json-codecs";
 import {
   Array as Arr,
   Boolean as Bool,

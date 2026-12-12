@@ -1,10 +1,10 @@
-import { makeIAMClient } from "@nomoss/aws/iam";
+import { makeIAMClient } from "@nomoss/aws-sdk/iam";
 import {
   GetGroupPolicyRequest,
   GetRolePolicyRequest,
   GetUserPolicyRequest,
-} from "@nomoss/aws/iam/schemas";
-import { AwsServiceError } from "@nomoss/aws/model";
+} from "@nomoss/aws-sdk/iam/schemas";
+import { AwsServiceError } from "@nomoss/aws-sdk-core/model";
 import {
   Context,
   Data,
@@ -89,7 +89,7 @@ class InlinePolicyCreateRejected extends Data.TaggedError(
  * @see ../../../../src/core/resource/resourceLifecycle.ts (create and remove)
  */
 export class IamInlinePolicy extends Context.Service<IamInlinePolicy>()(
-  "@nomoss/aws/management/iam/inlinePolicy/IamInlinePolicy",
+  "@nomoss/aws-provider/management/iam/inlinePolicy/IamInlinePolicy",
   {
     make: Effect.gen(function* () {
       const iam = yield* makeIAMClient;

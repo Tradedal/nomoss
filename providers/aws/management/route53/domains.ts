@@ -1,12 +1,12 @@
-import { AwsAccountId, AwsServiceError } from "@nomoss/aws/model";
-import { makeRoute53Client } from "@nomoss/aws/route-53";
-import type { ListHostedZonesByNameRequest } from "@nomoss/aws/route-53/schemas";
-import { makeRoute53DomainsClient } from "@nomoss/aws/route-53-domains";
+import { makeRoute53Client } from "@nomoss/aws-sdk/route-53";
+import type { ListHostedZonesByNameRequest } from "@nomoss/aws-sdk/route-53/schemas";
+import { makeRoute53DomainsClient } from "@nomoss/aws-sdk/route-53-domains";
 import {
   DomainName,
   OperationId,
   OperationStatus,
-} from "@nomoss/aws/route-53-domains/schemas";
+} from "@nomoss/aws-sdk/route-53-domains/schemas";
+import { AwsAccountId, AwsServiceError } from "@nomoss/aws-sdk-core/model";
 import {
   Array as Arr,
   Context,
@@ -111,7 +111,7 @@ export const sameDelegation = (
  * @see ../../../../refs/aws-api-models/models/route-53-domains/service/2014-05-15/route-53-domains-2014-05-15.json (GetDomainDetail and RegisterDomain)
  */
 export class DomainRegistrations extends Context.Service<DomainRegistrations>()(
-  "@nomoss/aws/management/route53/domains/DomainRegistrations",
+  "@nomoss/aws-provider/management/route53/domains/DomainRegistrations",
   {
     make: Effect.gen(function* () {
       const domains = yield* makeRoute53DomainsClient;

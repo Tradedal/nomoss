@@ -1,12 +1,12 @@
-import { makeApiGatewayV2Client } from "@nomoss/aws/apigatewayv2";
+import { makeApiGatewayV2Client } from "@nomoss/aws-sdk/apigatewayv2";
 import {
   Cors,
   CreateApiRequest,
   GetApiResponseContent,
   UpdateApiRequest,
-} from "@nomoss/aws/apigatewayv2/schemas";
-import { AwsServiceError } from "@nomoss/aws/model";
-import { makeS3Client } from "@nomoss/aws/s3";
+} from "@nomoss/aws-sdk/apigatewayv2/schemas";
+import { makeS3Client } from "@nomoss/aws-sdk/s3";
+import { AwsServiceError } from "@nomoss/aws-sdk-core/model";
 import {
   Context,
   Data,
@@ -105,7 +105,7 @@ class ApiConfigurationRejected extends Data.TaggedError(
  * @see ../../../../refs/aws-api-models/models/apigatewayv2/service/2018-11-29/apigatewayv2-2018-11-29.json (CreateApiRequest.Target and ReimportApi)
  */
 export class GatewayApiPolicy extends Context.Service<GatewayApiPolicy>()(
-  "@nomoss/aws/management/apigatewayv2/api/GatewayApiPolicy",
+  "@nomoss/aws-provider/management/apigatewayv2/api/GatewayApiPolicy",
   {
     make: Effect.gen(function* () {
       const gateway = yield* makeApiGatewayV2Client;

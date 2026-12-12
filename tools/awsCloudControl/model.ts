@@ -2,7 +2,7 @@ import {
   AwsPagination,
   AwsServiceDefinition,
   AwsXmlBindings,
-} from "@nomoss/aws/model";
+} from "@nomoss/aws-sdk-core/model";
 import { Schema, SchemaTransformation, String as Str } from "effect";
 import { ClientOperation } from "../codegen/operationSchemas.js";
 

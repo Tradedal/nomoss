@@ -1,18 +1,21 @@
-import { makeDescribeRepositories } from "@nomoss/aws/ecr";
-import { AwsArn, AwsArnFromString } from "@nomoss/aws/model";
 import {
   AWSRepository,
   type AWSRepositoryProps,
-} from "@nomoss/aws/resources/ecr/repository";
+} from "@nomoss/aws-provider/resources/ecr/repository";
 import {
   AWSHostedZone,
   type AWSHostedZoneProps,
-} from "@nomoss/aws/resources/route53/hostedzone";
-import { AWSTopic } from "@nomoss/aws/resources/sns/topic";
-import { AWSQueue, type AWSQueueProps } from "@nomoss/aws/resources/sqs/queue";
-import { OperationId } from "@nomoss/aws/route-53-domains/schemas";
-import { makeGetTopicAttributes } from "@nomoss/aws/sns";
-import { makeGetQueueAttributes, makeGetQueueUrl } from "@nomoss/aws/sqs";
+} from "@nomoss/aws-provider/resources/route53/hostedzone";
+import { AWSTopic } from "@nomoss/aws-provider/resources/sns/topic";
+import {
+  AWSQueue,
+  type AWSQueueProps,
+} from "@nomoss/aws-provider/resources/sqs/queue";
+import { makeDescribeRepositories } from "@nomoss/aws-sdk/ecr";
+import { OperationId } from "@nomoss/aws-sdk/route-53-domains/schemas";
+import { makeGetTopicAttributes } from "@nomoss/aws-sdk/sns";
+import { makeGetQueueAttributes, makeGetQueueUrl } from "@nomoss/aws-sdk/sqs";
+import { AwsArn, AwsArnFromString } from "@nomoss/aws-sdk-core/model";
 import {
   Array as Arr,
   Data,

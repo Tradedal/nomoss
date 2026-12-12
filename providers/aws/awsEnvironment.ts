@@ -1,4 +1,5 @@
-import { AwsClientConfig } from "@nomoss/aws/config";
+import { makeSTSClient } from "@nomoss/aws-sdk/sts";
+import { AwsClientConfig } from "@nomoss/aws-sdk-core/config";
 import {
   AwsAccountId,
   AwsArn,
@@ -6,8 +7,7 @@ import {
   AwsArnFromString,
   AwsPartition,
   AwsRegionName,
-} from "@nomoss/aws/model";
-import { makeSTSClient } from "@nomoss/aws/sts";
+} from "@nomoss/aws-sdk-core/model";
 import { Context, Effect, Layer, Schema, Struct } from "effect";
 
 const principal = Schema.Struct({
@@ -46,7 +46,7 @@ const arnResource = AwsArnComponents.mapFields((fields) => ({
  * @see ../../refs/aws-cdk/packages/aws-cdk-lib/core/lib/stack.ts (account, region, partition, and formatArn)
  */
 export class AwsEnvironment extends Context.Service<AwsEnvironment>()(
-  "@nomoss/aws/awsEnvironment",
+  "@nomoss/aws-provider/awsEnvironment",
   {
     make: Effect.gen(function* () {
       const config = yield* AwsClientConfig;

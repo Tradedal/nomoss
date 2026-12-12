@@ -60,7 +60,7 @@ export const readAwsEventStream = (
  * check for that event before it reports completion.
  */
 export class AwsEventStream extends Context.Service<AwsEventStream>()(
-  "@nomoss/aws/sdk/client-core/awsEventStream",
+  "@nomoss/aws-sdk-core/awsEventStream",
   {
     make: Effect.sync(() => ({ read: readAwsEventStream })),
   },

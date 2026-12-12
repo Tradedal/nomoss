@@ -1,10 +1,10 @@
-import { makeApiGatewayV2Client } from "@nomoss/aws/apigatewayv2";
+import { makeApiGatewayV2Client } from "@nomoss/aws-sdk/apigatewayv2";
 import {
   CreateDeploymentRequest,
   GetDeploymentResponseContent,
   UpdateDeploymentRequest,
-} from "@nomoss/aws/apigatewayv2/schemas";
-import { AwsServiceError } from "@nomoss/aws/model";
+} from "@nomoss/aws-sdk/apigatewayv2/schemas";
+import { AwsServiceError } from "@nomoss/aws-sdk-core/model";
 import { Context, Data, Effect, Layer, Option, Schema, Struct } from "effect";
 import {
   ResourceIdentityMismatch,
@@ -66,7 +66,7 @@ class GatewayDeploymentStageRequired extends Data.TaggedError(
  * @see ../../../../refs/effect/packages/effect/src/Schema.ts (encodeKeys)
  */
 export class GatewayDeploymentPolicy extends Context.Service<GatewayDeploymentPolicy>()(
-  "@nomoss/aws/management/apigatewayv2/deployment/GatewayDeploymentPolicy",
+  "@nomoss/aws-provider/management/apigatewayv2/deployment/GatewayDeploymentPolicy",
   {
     make: Effect.gen(function* () {
       const gateway = yield* makeApiGatewayV2Client;

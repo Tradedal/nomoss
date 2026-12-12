@@ -56,17 +56,42 @@
       "type": "build"
     },
     {
-      "name": "@nomoss/aws",
+      "name": "@nomoss/aws-credentials",
       "version": "workspace:*",
       "type": "build"
     },
     {
-      "name": "@nomoss/stripe",
+      "name": "@nomoss/aws-http-node",
       "version": "workspace:*",
       "type": "build"
     },
     {
-      "name": "@nomoss/tastytrade",
+      "name": "@nomoss/aws-provider",
+      "version": "workspace:*",
+      "type": "build"
+    },
+    {
+      "name": "@nomoss/aws-sdk-core",
+      "version": "workspace:*",
+      "type": "build"
+    },
+    {
+      "name": "@nomoss/aws-sdk",
+      "version": "workspace:*",
+      "type": "build"
+    },
+    {
+      "name": "@nomoss/stripe-provider",
+      "version": "workspace:*",
+      "type": "build"
+    },
+    {
+      "name": "@nomoss/stripe-sdk",
+      "version": "workspace:*",
+      "type": "build"
+    },
+    {
+      "name": "@nomoss/tastytrade-sdk",
       "version": "workspace:*",
       "type": "build"
     },

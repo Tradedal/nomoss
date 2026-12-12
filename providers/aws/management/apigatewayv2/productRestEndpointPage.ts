@@ -1,10 +1,10 @@
-import { makeApiGatewayV2Client } from "@nomoss/aws/apigatewayv2";
+import { makeApiGatewayV2Client } from "@nomoss/aws-sdk/apigatewayv2";
 import {
   type CreateProductRestEndpointPageRequest,
   GetProductRestEndpointPageResponseContent,
   UpdateProductRestEndpointPageRequest,
-} from "@nomoss/aws/apigatewayv2/schemas";
-import { AwsServiceError } from "@nomoss/aws/model";
+} from "@nomoss/aws-sdk/apigatewayv2/schemas";
+import { AwsServiceError } from "@nomoss/aws-sdk-core/model";
 import {
   Boolean as Bool,
   Context,
@@ -104,7 +104,7 @@ class GatewayProductRestPageFailed extends Data.TaggedError(
  * @see ../../../../refs/effect/packages/effect/src/Stream.ts (filter)
  */
 export class GatewayProductRestEndpointPagePolicy extends Context.Service<GatewayProductRestEndpointPagePolicy>()(
-  "@nomoss/aws/management/apigatewayv2/productRestEndpointPage/GatewayProductRestEndpointPagePolicy",
+  "@nomoss/aws-provider/management/apigatewayv2/productRestEndpointPage/GatewayProductRestEndpointPagePolicy",
   {
     make: Effect.gen(function* () {
       const gateway = yield* makeApiGatewayV2Client;

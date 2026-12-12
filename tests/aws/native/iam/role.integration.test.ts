@@ -1,6 +1,6 @@
 import { NodeServices } from "@effect/platform-node";
 import { assert, it } from "@effect/vitest";
-import { makeIAMClient } from "@nomoss/aws/iam";
+import { makeIAMClient } from "@nomoss/aws-sdk/iam";
 import { Effect, Exit, Layer, Option, Schema } from "effect";
 import { SecureRandom } from "effect/crypto";
 import { KeyValueStore } from "effect/persistence";

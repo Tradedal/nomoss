@@ -1,13 +1,13 @@
+import {
+  StripeClientConfig,
+  stripeClientConfigLayer,
+  stripeClientLayer,
+} from "@nomoss/stripe-sdk";
 import { Layer, Option } from "effect";
 import { FetchHttpClient, HttpClient } from "effect/http";
 import { resourceStackRuntimeLayer } from "nomoss/core/runtime/stackRuntimeLayer";
 import { providerResourceCommandPolicyLayerLive } from "nomoss/providers/commands";
-import { stripeGeneratedResourceCommandLayer } from "./client/generated/resourceCommands.js";
-import { stripeClientLayer } from "./client/stripeClient.js";
-import {
-  StripeClientConfig,
-  stripeClientConfigLayer,
-} from "./client/stripeClientConfig.js";
+import { stripeGeneratedResourceCommandLayer } from "./generated/resourceCommands.js";
 import { stripeResourcesLayer } from "./management/resources.js";
 
 /**

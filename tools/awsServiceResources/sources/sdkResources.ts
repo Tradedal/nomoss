@@ -3,7 +3,7 @@ import {
   CreatePortalResponseContent,
   CreateProductPageResponseContent,
   CreateProductRestEndpointPageResponseContent,
-} from "@nomoss/aws/apigatewayv2/schemas";
+} from "@nomoss/aws-sdk/apigatewayv2/schemas";
 import { Struct } from "effect";
 import {
   amplifyRequests,

@@ -1,9 +1,9 @@
 import { assert, it } from "@effect/vitest";
-import { makeEventBridgeClient } from "@nomoss/aws/eventbridge";
-import { eventBridgeRuleWithLambdaTargets } from "@nomoss/aws/events/targets";
-import { makeLambdaClient } from "@nomoss/aws/lambda";
-import { AwsArn, AwsServiceError } from "@nomoss/aws/model";
-import { makeS3Client } from "@nomoss/aws/s3";
+import { eventBridgeRuleWithLambdaTargets } from "@nomoss/aws-provider/events/targets";
+import { makeEventBridgeClient } from "@nomoss/aws-sdk/eventbridge";
+import { makeLambdaClient } from "@nomoss/aws-sdk/lambda";
+import { makeS3Client } from "@nomoss/aws-sdk/s3";
+import { AwsArn, AwsServiceError } from "@nomoss/aws-sdk-core/model";
 import { Effect, Match, Schema, Stream } from "effect";
 import { AWSRole } from "../../../../providers/aws/generated/resources/iam/role.js";
 import { AWSFunction } from "../../../../providers/aws/generated/resources/lambda/function.js";

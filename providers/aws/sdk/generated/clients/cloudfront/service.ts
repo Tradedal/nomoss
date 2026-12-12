@@ -1,4 +1,4 @@
-import type { AwsServiceDefinition } from "@nomoss/aws/model";
+import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
 
 export const cloudFrontService: AwsServiceDefinition = {
   service: "com.amazonaws.cloudfront#Cloudfront2020_05_31",

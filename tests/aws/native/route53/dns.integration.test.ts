@@ -1,14 +1,14 @@
 import { NodeServices } from "@effect/platform-node";
 import { assert, it } from "@effect/vitest";
-import { AwsAccountId, AwsServiceError } from "@nomoss/aws/model";
-import { makeRoute53Client } from "@nomoss/aws/route-53";
+import { makeRoute53Client } from "@nomoss/aws-sdk/route-53";
 import type {
   Change,
   GetChangeResponse,
   ResourceRecordSet,
   RRType,
-} from "@nomoss/aws/route-53/schemas";
-import { makeSTSClient } from "@nomoss/aws/sts";
+} from "@nomoss/aws-sdk/route-53/schemas";
+import { makeSTSClient } from "@nomoss/aws-sdk/sts";
+import { AwsAccountId, AwsServiceError } from "@nomoss/aws-sdk-core/model";
 import {
   Array as Arr,
   Config,

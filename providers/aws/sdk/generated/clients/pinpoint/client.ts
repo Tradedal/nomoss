@@ -1,6 +1,6 @@
-import { awsHttpOperationClient as AwsClient } from "@nomoss/aws/http-client";
-import { awsJsonPayloadText } from "@nomoss/aws/json-codecs";
-import type { AwsServiceDefinition } from "@nomoss/aws/model";
+import { awsHttpOperationClient as AwsClient } from "@nomoss/aws-sdk-core/http-client";
+import { awsJsonPayloadText } from "@nomoss/aws-sdk-core/json-codecs";
+import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
 import { map as FxEffect_map } from "effect/Effect";
 import {
   asText as HttpApiSchema_asText,

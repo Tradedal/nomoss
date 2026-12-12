@@ -114,18 +114,20 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
         "effect/http-api/HttpApiSchema",
         "HttpApiSchema",
       );
-      const emptyRpcOutputImport = namedImport("@nomoss/aws/json-codecs", [
-        "awsJsonRpcEmptyOutput",
-      ]);
-      const jsonEventPayloadImport = namedImport("@nomoss/aws/json-codecs", [
-        "awsJsonEventPayload",
-      ]);
-      const blobBodyImport = namedImport("@nomoss/aws/json-codecs", [
+      const emptyRpcOutputImport = namedImport(
+        "@nomoss/aws-sdk-core/json-codecs",
+        ["awsJsonRpcEmptyOutput"],
+      );
+      const jsonEventPayloadImport = namedImport(
+        "@nomoss/aws-sdk-core/json-codecs",
+        ["awsJsonEventPayload"],
+      );
+      const blobBodyImport = namedImport("@nomoss/aws-sdk-core/json-codecs", [
         "awsHttpBlobBody",
         "awsHttpRequiredBlobBody",
       ]);
       const xmlOutputImport = namespaceImport(
-        "@nomoss/aws/rest-xml-codecs",
+        "@nomoss/aws-sdk/rest-xml-codecs",
         "AwsXml",
       );
       const documented = <Node extends ts.Node>(
@@ -414,7 +416,9 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
             return {
               expression,
               imports: [
-                namedImport("@nomoss/aws/cbor-codecs", ["awsCborPayload"]),
+                namedImport("@nomoss/aws-sdk-core/cbor-codecs", [
+                  "awsCborPayload",
+                ]),
                 httpApiSchemaImport,
               ],
             };
@@ -887,7 +891,9 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
               () => needsRequestHttpApiSchema,
             ),
             Option.map(events, () =>
-              namedImport("@nomoss/aws/event-stream", ["readAwsEventStream"]),
+              namedImport("@nomoss/aws-sdk-core/event-stream", [
+                "readAwsEventStream",
+              ]),
             ),
           ]),
         ]);
@@ -1697,7 +1703,7 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
 
         const serviceIdentifier = `${Str.camelCase(serviceName)}Service`;
         const serviceImport = namedImport(
-          "@nomoss/aws/model",
+          "@nomoss/aws-sdk-core/model",
           ["AwsServiceDefinition"],
           true,
         );
@@ -1777,7 +1783,7 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
           files.imports,
           Match.value(queryProtocol).pipe(
             Match.when(true, () => [
-              namedImport("@nomoss/aws/rest-xml-codecs", [
+              namedImport("@nomoss/aws-sdk/rest-xml-codecs", [
                 { name: clientName, alias: "AwsClient" },
                 ...Option.toArray(
                   Option.liftPredicate(
@@ -1793,7 +1799,7 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
             ]),
             Match.orElse(() => [
               namedImport(
-                "@nomoss/aws/http-client",
+                "@nomoss/aws-sdk-core/http-client",
                 Arr.appendAll(
                   [
                     { name: clientName, alias: "AwsClient" },

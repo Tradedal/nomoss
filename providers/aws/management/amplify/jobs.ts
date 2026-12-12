@@ -1,9 +1,9 @@
-import { makeAmplifyClient } from "@nomoss/aws/amplify";
+import { makeAmplifyClient } from "@nomoss/aws-sdk/amplify";
 import type {
   GetBranchRequest,
   GetJobRequest,
   JobSummary,
-} from "@nomoss/aws/amplify/schemas";
+} from "@nomoss/aws-sdk/amplify/schemas";
 import {
   Context,
   Data,
@@ -135,7 +135,7 @@ const execution = Effect.fn("Amplify.execution")(function* <
  * @see ../../../../refs/effect/packages/effect/src/Context.ts (Service)
  */
 export class AmplifyJobPolicy extends Context.Service<AmplifyJobPolicy>()(
-  "@nomoss/aws/management/amplify/jobs/AmplifyJobPolicy",
+  "@nomoss/aws-provider/management/amplify/jobs/AmplifyJobPolicy",
   {
     make: execution(
       amplifyRequests.job,
@@ -155,7 +155,7 @@ export class AmplifyJobPolicy extends Context.Service<AmplifyJobPolicy>()(
  * @see ../../../../refs/effect/packages/effect/src/Context.ts (Service)
  */
 export class AmplifyDeploymentPolicy extends Context.Service<AmplifyDeploymentPolicy>()(
-  "@nomoss/aws/management/amplify/jobs/AmplifyDeploymentPolicy",
+  "@nomoss/aws-provider/management/amplify/jobs/AmplifyDeploymentPolicy",
   {
     make: execution(
       amplifyRequests.deployment,

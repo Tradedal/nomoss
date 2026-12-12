@@ -1,4 +1,4 @@
-import type { AwsServiceDefinition } from "@nomoss/aws/model";
+import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
 
 export const route53Service: AwsServiceDefinition = {
   service: "com.amazonaws.route53#AWSDnsV20130401",

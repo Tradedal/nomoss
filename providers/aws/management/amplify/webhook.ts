@@ -1,6 +1,6 @@
-import { makeAmplifyClient } from "@nomoss/aws/amplify";
-import type { GetWebhookResponseContent } from "@nomoss/aws/amplify/schemas";
-import { AwsArn } from "@nomoss/aws/model";
+import { makeAmplifyClient } from "@nomoss/aws-sdk/amplify";
+import type { GetWebhookResponseContent } from "@nomoss/aws-sdk/amplify/schemas";
+import { AwsArn } from "@nomoss/aws-sdk-core/model";
 import { Context, Effect, Layer, Schema, Struct } from "effect";
 import {
   ResourceIdentityMismatch,
@@ -61,7 +61,7 @@ const observeWebhook =
  * @see ../../../../refs/effect/packages/effect/src/Context.ts (Service)
  */
 export class AmplifyWebhookPolicy extends Context.Service<AmplifyWebhookPolicy>()(
-  "@nomoss/aws/management/amplify/webhook/AmplifyWebhookPolicy",
+  "@nomoss/aws-provider/management/amplify/webhook/AmplifyWebhookPolicy",
   {
     make: Effect.gen(function* () {
       const amplify = yield* makeAmplifyClient;

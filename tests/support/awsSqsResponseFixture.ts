@@ -1,4 +1,4 @@
-import * as Sqs from "@nomoss/aws/sqs/schemas";
+import * as Sqs from "@nomoss/aws-sdk/sqs/schemas";
 import {
   Boolean as Bool,
   Effect,

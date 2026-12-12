@@ -6,8 +6,10 @@ import {
   AwsRegion,
   type AwsSharedProfile,
   AwsSharedProfiles,
-} from "@nomoss/aws/config";
-import { AwsServiceError } from "@nomoss/aws/model";
+  readAwsEnvironmentCredentials,
+} from "@nomoss/aws-sdk-core/config";
+import { cacheCredentialSession } from "@nomoss/aws-sdk-core/credential-session";
+import { AwsServiceError } from "@nomoss/aws-sdk-core/model";
 import * as Clock from "effect/Clock";
 import * as Config from "effect/Config";
 import * as Context from "effect/Context";
@@ -49,8 +51,6 @@ import * as Ref from "effect/Ref";
 import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
 import * as Struct from "effect/Struct";
-import { readAwsEnvironmentCredentials } from "../client-core/awsClientConfig.js";
-import { cacheCredentialSession } from "../client-core/awsCredentialSession.js";
 import type {
   awsCredentialExchangeRegion,
   awsProfileRoleRequest,

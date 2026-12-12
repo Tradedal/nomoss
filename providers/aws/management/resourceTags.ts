@@ -22,7 +22,7 @@ type TagSet<Tag> = Readonly<Record<string, Tag>>;
  * @see ../../../refs/effect/packages/effect/src/Context.ts (Service)
  */
 export class AwsResourceTags extends Context.Service<AwsResourceTags>()(
-  "@nomoss/aws/management/resourceTags/AwsResourceTags",
+  "@nomoss/aws-provider/management/resourceTags/AwsResourceTags",
   {
     make: Effect.gen(function* () {
       const entries = yield* AwsResourceEntries;

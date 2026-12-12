@@ -1,6 +1,6 @@
 import { NodeCrypto, NodeRuntime, NodeServices } from "@effect/platform-node";
 import { Effect, Layer } from "effect";
-import { stripeResourceCatalog } from "../src/providers/stripe/client/generated/resourceCatalog.js";
+import { stripeResourceCatalog } from "../src/providers/stripe/generated/resourceCatalog.js";
 import {
   TypeScriptModulePublisher,
   typeScriptModulePublisherLayer,
@@ -11,7 +11,7 @@ import { StripeResourceDeclarationCompiler } from "./stripe/generator/resources/
 Effect.gen(function* () {
   const compiler = yield* StripeResourceDeclarationCompiler;
   const publisher = yield* TypeScriptModulePublisher;
-  const outputDirectory = "src/providers/stripe/client/generated";
+  const outputDirectory = "src/providers/stripe/generated";
 
   const modules = yield* compiler.prepareModules(
     outputDirectory,

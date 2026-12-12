@@ -1,4 +1,4 @@
-import { encodeUri } from "@nomoss/aws/signer";
+import { encodeUri } from "@nomoss/aws-sdk-core/signer";
 import {
   Array as Arr,
   Effect,

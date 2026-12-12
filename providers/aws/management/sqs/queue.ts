@@ -1,6 +1,6 @@
-import { AwsArn, AwsServiceError } from "@nomoss/aws/model";
-import { makeSQSClient } from "@nomoss/aws/sqs";
-import { QueueAttributeMap } from "@nomoss/aws/sqs/schemas";
+import { makeSQSClient } from "@nomoss/aws-sdk/sqs";
+import { QueueAttributeMap } from "@nomoss/aws-sdk/sqs/schemas";
+import { AwsArn, AwsServiceError } from "@nomoss/aws-sdk-core/model";
 import {
   Array as Arr,
   Context,
@@ -67,7 +67,7 @@ class SqsQueueCreateRejected extends Data.TaggedError(
 )<{ readonly cause: unknown }> {}
 
 export class SqsQueuePolicy extends Context.Service<SqsQueuePolicy>()(
-  "@nomoss/aws/management/sqs/queue/SqsQueuePolicy",
+  "@nomoss/aws-provider/management/sqs/queue/SqsQueuePolicy",
   {
     make: Effect.gen(function* () {
       const sqs = yield* makeSQSClient;

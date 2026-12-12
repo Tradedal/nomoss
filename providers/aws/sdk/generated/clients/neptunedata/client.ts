@@ -1,9 +1,9 @@
-import { awsHttpOperationClient as AwsClient } from "@nomoss/aws/http-client";
+import { awsHttpOperationClient as AwsClient } from "@nomoss/aws-sdk-core/http-client";
 import {
   awsHttpBlobBody,
   awsHttpRequiredBlobBody,
-} from "@nomoss/aws/json-codecs";
-import type { AwsServiceDefinition } from "@nomoss/aws/model";
+} from "@nomoss/aws-sdk-core/json-codecs";
+import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
 import { map as FxEffect_map } from "effect/Effect";
 import { encodeToWithHeaders as HttpApiSchema_encodeToWithHeaders } from "effect/http-api/HttpApiSchema";
 import { encodeKeys as FxSchema_encodeKeys } from "effect/Schema";

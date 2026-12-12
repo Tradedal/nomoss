@@ -1,9 +1,9 @@
 import { Context, Layer } from "effect";
 import { resourceGraphBuilderLayer } from "nomoss/core/resource/resourceGraphBuilder";
-import { makeStripeResourceDeclarations } from "../client/generated/resourceDeclarations.js";
-import type { StripeBillingPortalConfigurationPropsEntity } from "../client/generated/resourceInputs/StripeBillingPortalConfigurationPropsEntitySchema.js";
-import type { StripeCustomerPropsEntity } from "../client/generated/resourceInputs/StripeCustomerPropsEntitySchema.js";
-import type { StripeProductPropsEntity } from "../client/generated/resourceInputs/StripeProductPropsEntitySchema.js";
+import { makeStripeResourceDeclarations } from "../generated/resourceDeclarations.js";
+import type { StripeBillingPortalConfigurationPropsEntity } from "../generated/resourceInputs/StripeBillingPortalConfigurationPropsEntitySchema.js";
+import type { StripeCustomerPropsEntity } from "../generated/resourceInputs/StripeCustomerPropsEntitySchema.js";
+import type { StripeProductPropsEntity } from "../generated/resourceInputs/StripeProductPropsEntitySchema.js";
 
 export interface StripeCustomerInput {
   readonly logicalId: string;
@@ -24,7 +24,7 @@ export interface StripeBillingPortalConfigurationInput {
  * graph; provider requests run when the stack applies the declarations.
  */
 export class StripeResources extends Context.Service<StripeResources>()(
-  "@nomoss/stripe/management/resources/StripeResources",
+  "@nomoss/stripe-provider/management/resources/StripeResources",
   {
     make: makeStripeResourceDeclarations,
   },

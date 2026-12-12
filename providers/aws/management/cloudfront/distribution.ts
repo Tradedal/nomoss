@@ -1,6 +1,10 @@
-import { makeCloudFrontClient } from "@nomoss/aws/cloudfront";
-import * as CloudFront from "@nomoss/aws/cloudfront/schemas";
-import { AwsAccountId, AwsArn, AwsServiceError } from "@nomoss/aws/model";
+import { makeCloudFrontClient } from "@nomoss/aws-sdk/cloudfront";
+import * as CloudFront from "@nomoss/aws-sdk/cloudfront/schemas";
+import {
+  AwsAccountId,
+  AwsArn,
+  AwsServiceError,
+} from "@nomoss/aws-sdk-core/model";
 import {
   Array as Arr,
   Context,
@@ -84,7 +88,7 @@ class DistributionRejected extends Data.TaggedError("DistributionRejected")<{
  * @see ../../../../refs/aws-api-models/models/cloudfront/service/2020-05-31/cloudfront-2020-05-31.json (GetDistribution, UpdateDistribution and DeleteDistribution)
  */
 export class CloudFrontDistributionPolicy extends Context.Service<CloudFrontDistributionPolicy>()(
-  "@nomoss/aws/management/cloudfront/distribution/CloudFrontDistributionPolicy",
+  "@nomoss/aws-provider/management/cloudfront/distribution/CloudFrontDistributionPolicy",
   {
     make: Effect.gen(function* () {
       const cloudFront = yield* makeCloudFrontClient;

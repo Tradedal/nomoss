@@ -1,16 +1,9 @@
-import {
-  Array as Arr,
-  Context,
-  Data,
-  Effect,
-  FileSystem,
-  Schema,
-} from "effect";
+import { Context, Effect, FileSystem, Schema } from "effect";
 import { SourceCorrection } from "../codegen/correctionSchemas.js";
 import { SourceCorrections } from "../codegen/sourceCorrections.js";
 import { SpecificationFile } from "../codegen/sourceSchemas.js";
 import { SpecificationSources } from "../codegen/specificationSources.js";
-import { awsCredentialClients } from "./awsClientPackages.js";
+import { AwsClientPackageName } from "./model.js";
 import { AwsServiceOperationGeneration } from "./operationGeneration.js";
 import { AwsPartitionGeneration } from "./partitionGeneration.js";
 
@@ -18,19 +11,10 @@ const CredentialClient = SpecificationFile.pipe(
   Schema.fieldsAssign({
     serviceId: Schema.NonEmptyString,
     serviceName: Schema.NonEmptyString,
+    packageName: Schema.optionalKey(AwsClientPackageName),
     corrections: Schema.optionalKey(Schema.Array(SourceCorrection)),
   }),
 );
-
-class UnknownCredentialService extends Data.TaggedError(
-  "UnknownCredentialService",
-)<{
-  readonly serviceId: string;
-}> {
-  override get message() {
-    return `Unregistered AWS credential service: ${this.serviceId}`;
-  }
-}
 
 /**
  * The SDK modules used for sign-in and credential renewal are also public
@@ -50,22 +34,14 @@ export class AwsCredentialClientGeneration extends Context.Service<AwsCredential
       const partitions = yield* AwsPartitionGeneration;
 
       /**
-       * The registered service ID determines the public import for the
-       * generated client. The returned path identifies that module's entry file.
+       * The public client and credential exchange use the same pinned model.
+       * The path identifies the checked client entry within the SDK catalog.
        *
        * @see ./operationGeneration.ts (publishClient)
        */
       const generateClient = Effect.fn(
         "AwsCredentialClientGeneration.generateClient",
       )(function* (client: typeof CredentialClient.Type) {
-        yield* Effect.fromOption(
-          Arr.findFirst(
-            awsCredentialClients,
-            (entry) => entry.serviceId === client.serviceId,
-          ),
-          () => new UnknownCredentialService({ serviceId: client.serviceId }),
-        );
-
         const smithy = yield* sources
           .readJson(".", client)
           .pipe(
@@ -74,10 +50,15 @@ export class AwsCredentialClientGeneration extends Context.Service<AwsCredential
             ),
           );
 
+        const { sdkId } = yield* operations.readClientIdentity(
+          smithy,
+          client.serviceId,
+        );
         return yield* operations.publishClient(
           smithy,
           client.serviceId,
           client.serviceName,
+          client.packageName ?? operations.packageName(sdkId),
         );
       });
 

@@ -1,10 +1,10 @@
+import { makeHeadObject } from "@nomoss/aws-sdk/s3";
 import {
   AwsClientConfig,
   AwsClientConfiguration,
   AwsCredentials,
-} from "@nomoss/aws";
-import { awsClientFetchLayer } from "@nomoss/aws/fetch";
-import { makeHeadObject } from "@nomoss/aws/s3";
+} from "@nomoss/aws-sdk-core";
+import { awsClientFetchLayer } from "@nomoss/aws-sdk-core/fetch";
 import { Effect, Layer, Schema } from "effect";
 import { FetchHttpClient } from "effect/http";
 

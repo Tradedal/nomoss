@@ -1,6 +1,6 @@
-import { makeLambdaClient } from "@nomoss/aws/lambda";
-import { AddPermissionRequest } from "@nomoss/aws/lambda/schemas";
-import { AwsArn, AwsServiceError } from "@nomoss/aws/model";
+import { makeLambdaClient } from "@nomoss/aws-sdk/lambda";
+import { AddPermissionRequest } from "@nomoss/aws-sdk/lambda/schemas";
+import { AwsArn, AwsServiceError } from "@nomoss/aws-sdk-core/model";
 import {
   Array as Arr,
   Context,
@@ -50,7 +50,7 @@ const seed = Schema.fromJsonString(
 const missing = AwsServiceError.hasCode("ResourceNotFoundException");
 
 export class LambdaPermissionPolicy extends Context.Service<LambdaPermissionPolicy>()(
-  "@nomoss/aws/management/lambda/permission/LambdaPermissionPolicy",
+  "@nomoss/aws-provider/management/lambda/permission/LambdaPermissionPolicy",
   {
     make: Effect.gen(function* () {
       const lambda = yield* makeLambdaClient;

@@ -5,7 +5,7 @@ Run compiler commands from the repository root. The commands select inputs and s
 | Directory | What belongs there |
 | --- | --- |
 | [codegen](codegen) | Shared schema compilation, TypeScript emission, and validation before writing generated modules. |
-| [awsCloudControl](awsCloudControl) and [awsServiceResources](awsServiceResources) | Smithy and OpenAPI conversion, AWS client generation, and the SDK package registry. |
+| [awsCloudControl](awsCloudControl) and [awsServiceResources](awsServiceResources) | Smithy and OpenAPI conversion, AWS client generation, and resource declarations. |
 | [awsResources](awsResources) | AWS resource definitions, integration setup commands, and the local performance report server. |
 | [stripe](stripe) and [tastytrade](tastytrade) | Provider models and client generation. |
 | [docs](docs) | Commands that derive documentation from repository source. |

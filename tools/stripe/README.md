@@ -94,7 +94,7 @@ git -C refs/stripe-openapi checkout --detach FETCH_HEAD
 yarn generate:stripe-client
 ```
 
-Run yarn generate:stripe-client to publish the full supported API, including the registered local BillingConfigurationExport contract. For a focused run, call StripeClientGenerator.generate with selected operation IDs and a separate destination directory. That selection restricts discovery and compilation, and publication replaces the destination with the selected output. A focused run can still require many shared model modules because Stripe's error response refers to expanded provider objects.
+Run `yarn generate:stripe-client` to generate the supported API and stack resource modules, including the BillingConfigurationExport contract. The SDK and stack provider each receive their own generated directory. For a focused run, call `StripeClientGenerator.generate` with selected operation IDs and separate destinations for both packages. Stripe's shared error response can still require many model modules.
 
 After regeneration, check that generated clients follow the discovered resource paths. For each resource binding, verify that its imported request and response schemas belong to the intended operation. An incorrect binding changes the contract used to validate a resolved creation request or to address the saved object during a later read.
 

@@ -9,8 +9,8 @@ import {
   StartDeploymentRequest,
   StartJobRequest,
   Webhook,
-} from "@nomoss/aws/amplify/schemas";
-import { AwsServiceError } from "@nomoss/aws/model";
+} from "@nomoss/aws-sdk/amplify/schemas";
+import { AwsServiceError } from "@nomoss/aws-sdk-core/model";
 import { Record, Schema, Struct } from "effect";
 import { resourceRequest } from "../resourceRequest.js";
 

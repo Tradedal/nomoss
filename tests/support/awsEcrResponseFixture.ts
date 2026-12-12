@@ -1,4 +1,4 @@
-import * as Ecr from "@nomoss/aws/ecr/schemas";
+import * as Ecr from "@nomoss/aws-sdk/ecr/schemas";
 import {
   Array as Arr,
   Boolean as Bool,

@@ -1,4 +1,4 @@
-import { makeAmplifyClient } from "@nomoss/aws/amplify";
+import { makeAmplifyClient } from "@nomoss/aws-sdk/amplify";
 import {
   App,
   AutoBranchCreationConfig,
@@ -17,8 +17,8 @@ import {
   TagMap,
   UpdateAppRequest,
   UpdateBranchRequest,
-} from "@nomoss/aws/amplify/schemas";
-import { AwsArn } from "@nomoss/aws/model";
+} from "@nomoss/aws-sdk/amplify/schemas";
+import { AwsArn } from "@nomoss/aws-sdk-core/model";
 import {
   Array as Arr,
   Context,
@@ -251,7 +251,7 @@ const hostingSettings = Schema.Struct({
  * @see ../../../../refs/effect/packages/effect/src/Layer.ts (provide)
  */
 class AmplifyHosting extends Context.Service<AmplifyHosting>()(
-  "@nomoss/aws/management/amplify/applications/AmplifyHosting",
+  "@nomoss/aws-provider/management/amplify/applications/AmplifyHosting",
   {
     make: Effect.gen(function* () {
       const entries = yield* AwsResourceEntries;
@@ -408,7 +408,7 @@ class AmplifyHosting extends Context.Service<AmplifyHosting>()(
  * @see ../../../../refs/effect/packages/effect/src/UndefinedOr.ts (map and match)
  */
 export class AmplifyAppPolicy extends Context.Service<AmplifyAppPolicy>()(
-  "@nomoss/aws/management/amplify/applications/AmplifyAppPolicy",
+  "@nomoss/aws-provider/management/amplify/applications/AmplifyAppPolicy",
   {
     make: Effect.gen(function* () {
       const amplify = yield* makeAmplifyClient;
@@ -538,7 +538,7 @@ export class AmplifyAppPolicy extends Context.Service<AmplifyAppPolicy>()(
  * @see ../../../../refs/effect/packages/effect/src/Schema.ts (decodeUnknownEffect)
  */
 export class AmplifyBranchPolicy extends Context.Service<AmplifyBranchPolicy>()(
-  "@nomoss/aws/management/amplify/applications/AmplifyBranchPolicy",
+  "@nomoss/aws-provider/management/amplify/applications/AmplifyBranchPolicy",
   {
     make: Effect.gen(function* () {
       const amplify = yield* makeAmplifyClient;

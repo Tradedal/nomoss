@@ -1,7 +1,7 @@
-import { makeS3Client } from "@nomoss/aws/s3";
-import * as S3 from "@nomoss/aws/s3/schemas";
-import { makeS3ControlClient } from "@nomoss/aws/s3-control";
-import * as S3Control from "@nomoss/aws/s3-control/schemas";
+import { makeS3Client } from "@nomoss/aws-sdk/s3";
+import * as S3 from "@nomoss/aws-sdk/s3/schemas";
+import { makeS3ControlClient } from "@nomoss/aws-sdk/s3-control";
+import * as S3Control from "@nomoss/aws-sdk/s3-control/schemas";
 import {
   Array as Arr,
   Context,
@@ -36,7 +36,7 @@ const controlTags = Schema.toType(S3Control.TagResourceRequest.fields.Tags);
  * @see ../../../../refs/effect/migration/services.md (Context.Service with make)
  */
 export class S3BucketTags extends Context.Service<S3BucketTags>()(
-  "@nomoss/aws/management/s3/bucketTags/S3BucketTags",
+  "@nomoss/aws-provider/management/s3/bucketTags/S3BucketTags",
   {
     make: Effect.gen(function* () {
       const s3 = yield* makeS3Client;

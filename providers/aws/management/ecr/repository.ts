@@ -1,10 +1,10 @@
-import { makeECRClient } from "@nomoss/aws/ecr";
+import { makeECRClient } from "@nomoss/aws-sdk/ecr";
 import {
   CreateRepositoryRequest,
   Repository,
   Tag,
-} from "@nomoss/aws/ecr/schemas";
-import { AwsServiceError } from "@nomoss/aws/model";
+} from "@nomoss/aws-sdk/ecr/schemas";
+import { AwsServiceError } from "@nomoss/aws-sdk-core/model";
 import {
   Array as Arr,
   Boolean as Bool,
@@ -140,7 +140,7 @@ const imageSettings = (
  * @see ../../../../src/core/resource/resourceLifecycle.ts (create and remove)
  */
 export class EcrRepositoryPolicy extends Context.Service<EcrRepositoryPolicy>()(
-  "@nomoss/aws/management/ecr/repository/EcrRepositoryPolicy",
+  "@nomoss/aws-provider/management/ecr/repository/EcrRepositoryPolicy",
   {
     make: Effect.gen(function* () {
       const ecr = yield* makeECRClient;

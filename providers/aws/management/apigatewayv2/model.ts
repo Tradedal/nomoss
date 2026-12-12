@@ -1,10 +1,10 @@
-import { makeApiGatewayV2Client } from "@nomoss/aws/apigatewayv2";
+import { makeApiGatewayV2Client } from "@nomoss/aws-sdk/apigatewayv2";
 import {
   CreateModelRequest,
   GetModelResponseContent,
   UpdateModelRequest,
-} from "@nomoss/aws/apigatewayv2/schemas";
-import { AwsServiceError } from "@nomoss/aws/model";
+} from "@nomoss/aws-sdk/apigatewayv2/schemas";
+import { AwsServiceError } from "@nomoss/aws-sdk-core/model";
 import { Context, Effect, Equal, Layer, Option, Schema, Struct } from "effect";
 import {
   ResourceIdentityMismatch,
@@ -33,7 +33,7 @@ const document = Schema.fromJsonString(Schema.JsonObject);
  * @see ../../../../refs/effect/packages/effect/src/Schema.ts (fromJsonString)
  */
 export class GatewayModelPolicy extends Context.Service<GatewayModelPolicy>()(
-  "@nomoss/aws/management/apigatewayv2/model/GatewayModelPolicy",
+  "@nomoss/aws-provider/management/apigatewayv2/model/GatewayModelPolicy",
   {
     make: Effect.gen(function* () {
       const gateway = yield* makeApiGatewayV2Client;

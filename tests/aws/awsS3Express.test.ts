@@ -1,11 +1,11 @@
 import { expect, it } from "@effect/vitest";
-import { awsClientLayer } from "@nomoss/aws";
+import { awsClientConfigLayerFromProvider } from "@nomoss/aws-credentials";
+import { makeGetObject } from "@nomoss/aws-sdk/s3";
+import { awsClientLayer } from "@nomoss/aws-sdk-core";
 import {
   AwsCredentials,
-  awsClientConfigLayerFromProvider,
   awsCredentialProviderLayer,
-} from "@nomoss/aws/config";
-import { makeGetObject } from "@nomoss/aws/s3";
+} from "@nomoss/aws-sdk-core/config";
 import {
   ConfigProvider,
   DateTime,

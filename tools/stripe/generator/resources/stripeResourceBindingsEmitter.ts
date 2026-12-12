@@ -324,7 +324,7 @@ const emitStripePolicyRegistration = (
         })),
       );
       module.addImportDeclaration({
-        moduleSpecifier: "../../management/resourcePolicy.js",
+        moduleSpecifier: "../management/resourcePolicy.js",
         namedImports: [
           "stripeResourcePolicyDefinition",
           "stripeResourcePoliciesLayer",

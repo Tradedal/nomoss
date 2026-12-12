@@ -1,8 +1,8 @@
-import { makeRegisterDomain } from "@nomoss/aws/route-53-domains";
+import { makeRegisterDomain } from "@nomoss/aws-sdk/route-53-domains";
 import {
   OperationId,
   RegisterDomainRequest,
-} from "@nomoss/aws/route-53-domains/schemas";
+} from "@nomoss/aws-sdk/route-53-domains/schemas";
 import { Context, Effect, FileSystem, Layer, Option, Schema } from "effect";
 import { ResourceGraphBuilder } from "nomoss/core/resource/resourceGraphBuilder";
 import { AwsSingleAttempt } from "../../sdk/client-core/awsHttpTransport.js";
@@ -44,7 +44,7 @@ const receipt = Schema.fromJsonString(
  * @see ../../../../refs/aws-api-models/models/route-53-domains/service/2014-05-15/route-53-domains-2014-05-15.json (RegisterDomain)
  */
 export class DomainAcquisition extends Context.Service<DomainAcquisition>()(
-  "@nomoss/aws/management/route53/domainAcquisition",
+  "@nomoss/aws-provider/management/route53/domainAcquisition",
   {
     make: Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;

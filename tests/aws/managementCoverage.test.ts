@@ -1,16 +1,16 @@
 import { assert, it } from "@effect/vitest";
-import { makeAmplifyClient } from "@nomoss/aws/amplify";
-import { makeECRClient } from "@nomoss/aws/ecr";
-import { makeIAMClient } from "@nomoss/aws/iam";
-import { AWSDeployment } from "@nomoss/aws/resources/amplify/deployment";
-import { AWSJob } from "@nomoss/aws/resources/amplify/job";
+import { AWSDeployment } from "@nomoss/aws-provider/resources/amplify/deployment";
+import { AWSJob } from "@nomoss/aws-provider/resources/amplify/job";
 import {
   AWSRepository,
   type AWSRepositoryProps,
-} from "@nomoss/aws/resources/ecr/repository";
-import { AWSGroupPolicy } from "@nomoss/aws/resources/iam/grouppolicy";
-import { AWSRolePolicy } from "@nomoss/aws/resources/iam/rolepolicy";
-import { AWSUserPolicy } from "@nomoss/aws/resources/iam/userpolicy";
+} from "@nomoss/aws-provider/resources/ecr/repository";
+import { AWSGroupPolicy } from "@nomoss/aws-provider/resources/iam/grouppolicy";
+import { AWSRolePolicy } from "@nomoss/aws-provider/resources/iam/rolepolicy";
+import { AWSUserPolicy } from "@nomoss/aws-provider/resources/iam/userpolicy";
+import { makeAmplifyClient } from "@nomoss/aws-sdk/amplify";
+import { makeECRClient } from "@nomoss/aws-sdk/ecr";
+import { makeIAMClient } from "@nomoss/aws-sdk/iam";
 import { Effect, Schema, Struct } from "effect";
 import { ResourceStackOperations } from "../../src/core/stack/resourceStackOperations.js";
 import { ResourceStateStore } from "../../src/core/state/stateStore.js";

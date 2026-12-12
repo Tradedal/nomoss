@@ -1,11 +1,11 @@
 // Generated from Smithy's official OpenAPI transformation. Do not edit.
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
 
-import { awsHttpApiClient as AwsClient } from "@nomoss/aws";
+import { awsHttpApiClient as AwsClient } from "@nomoss/aws-sdk-core";
 import type {
   AwsJsonRpcOperation,
   AwsServiceDefinition,
-} from "@nomoss/aws/model";
+} from "@nomoss/aws-sdk-core/model";
 import { Effect, Schema } from "effect";
 import {
   HttpApi,

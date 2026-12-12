@@ -1,11 +1,11 @@
 import { NodeServices } from "@effect/platform-node";
 import { assert, it } from "@effect/vitest";
-import { makeEC2Client } from "@nomoss/aws/ec2";
+import { makeEC2Client } from "@nomoss/aws-sdk/ec2";
 import { Effect, FileSystem, Layer, Option, Redacted, Schema } from "effect";
 import { AWSSubnet } from "../../providers/aws/generated/resources/ec2/subnet.js";
 import { AWSVPC } from "../../providers/aws/generated/resources/ec2/vpc.js";
 import { ResourceStackOperations } from "../../src/core/stack/resourceStackOperations.js";
-import { StripeBillingConfigurationExportDocumentSchema } from "../../src/providers/stripe/client/generated/resourceInputs/StripeBillingConfigurationExportDocumentSchema.js";
+import { StripeBillingConfigurationExportDocumentSchema } from "../../src/providers/stripe/generated/resourceInputs/StripeBillingConfigurationExportDocumentSchema.js";
 import { providers as stripeProviders } from "../../src/providers/stripe/runtime.js";
 import {
   AwsResponseFixture,

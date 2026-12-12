@@ -1,7 +1,7 @@
 import { NodeServices } from "@effect/platform-node";
 import { assert, it } from "@effect/vitest";
-import { AwsServiceError } from "@nomoss/aws/model";
-import { makeSSMClient } from "@nomoss/aws/ssm";
+import { makeSSMClient } from "@nomoss/aws-sdk/ssm";
+import { AwsServiceError } from "@nomoss/aws-sdk-core/model";
 import { Effect, Exit, Layer } from "effect";
 import { SecureRandom } from "effect/crypto";
 import { KeyValueStore } from "effect/persistence";

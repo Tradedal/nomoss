@@ -3,7 +3,7 @@ import {
   CreatePortalRequest,
   CreateProductPageRequest,
   CreateProductRestEndpointPageRequest,
-} from "@nomoss/aws/apigatewayv2/schemas";
+} from "@nomoss/aws-sdk/apigatewayv2/schemas";
 import { Effect, Schema } from "effect";
 import { resourceRequest } from "../resourceRequest.js";
 

@@ -1,10 +1,10 @@
-import { AwsArn, AwsServiceError } from "@nomoss/aws/model";
-import { makeSSMClient } from "@nomoss/aws/ssm";
+import { makeSSMClient } from "@nomoss/aws-sdk/ssm";
 import {
   GetParameterRequest,
   PutParameterRequest,
   Tag,
-} from "@nomoss/aws/ssm/schemas";
+} from "@nomoss/aws-sdk/ssm/schemas";
+import { AwsArn, AwsServiceError } from "@nomoss/aws-sdk-core/model";
 import {
   Array as Arr,
   Context,
@@ -66,7 +66,7 @@ const dataType = <A extends string>(value: A | undefined) => value ?? "text";
  * @see ../../../../refs/aws-api-models/models/ssm/service/2014-11-06/ssm-2014-11-06.json (PutParameter and GetParameter)
  */
 export class SsmParameterPolicy extends Context.Service<SsmParameterPolicy>()(
-  "@nomoss/aws/management/ssm/parameter/SsmParameterPolicy",
+  "@nomoss/aws-provider/management/ssm/parameter/SsmParameterPolicy",
   {
     make: Effect.gen(function* () {
       const ssm = yield* makeSSMClient;

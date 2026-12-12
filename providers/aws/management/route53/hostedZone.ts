@@ -1,6 +1,6 @@
-import { AwsAccountId, AwsServiceError } from "@nomoss/aws/model";
-import { makeRoute53Client } from "@nomoss/aws/route-53";
-import { CreateHostedZoneRequest } from "@nomoss/aws/route-53/schemas";
+import { makeRoute53Client } from "@nomoss/aws-sdk/route-53";
+import { CreateHostedZoneRequest } from "@nomoss/aws-sdk/route-53/schemas";
+import { AwsAccountId, AwsServiceError } from "@nomoss/aws-sdk-core/model";
 import {
   Array as Arr,
   Clock,
@@ -104,7 +104,7 @@ class InvalidHostedZoneConfiguration extends Data.TaggedError(
  * @see ../../../../refs/aws-api-models/models/route-53/service/2013-04-01/route-53-2013-04-01.json (CreateHostedZone, UpdateHostedZoneComment, and DeleteHostedZone)
  */
 export class HostedZonePolicy extends Context.Service<HostedZonePolicy>()(
-  "@nomoss/aws/management/route53/hostedZone/HostedZonePolicy",
+  "@nomoss/aws-provider/management/route53/hostedZone/HostedZonePolicy",
   {
     make: Effect.gen(function* () {
       const route53 = yield* makeRoute53Client;

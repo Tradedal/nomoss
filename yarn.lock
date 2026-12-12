@@ -1721,43 +1721,101 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@nomoss/aws@workspace:*, @nomoss/aws@workspace:providers/aws":
+"@nomoss/aws-credentials@workspace:*, @nomoss/aws-credentials@workspace:providers/aws/sdk/credentials":
   version: 0.0.0-use.local
-  resolution: "@nomoss/aws@workspace:providers/aws"
+  resolution: "@nomoss/aws-credentials@workspace:providers/aws/sdk/credentials"
+  dependencies:
+    "@effect/platform-node-shared": "npm:4.2.1"
+    "@nomoss/aws-sdk": "workspace:*"
+    "@nomoss/aws-sdk-core": "workspace:*"
+    effect: "npm:4.2.1"
+    typescript: "npm:7.0.2"
+  peerDependencies:
+    effect: 4.2.1
+  languageName: unknown
+  linkType: soft
+
+"@nomoss/aws-http-node@workspace:*, @nomoss/aws-http-node@workspace:providers/aws/sdk/http-node":
+  version: 0.0.0-use.local
+  resolution: "@nomoss/aws-http-node@workspace:providers/aws/sdk/http-node"
   dependencies:
     "@effect/platform-node": "npm:4.2.1"
-    "@effect/platform-node-shared": "npm:4.2.1"
+    "@nomoss/aws-sdk-core": "workspace:*"
+    effect: "npm:4.2.1"
+    typescript: "npm:7.0.2"
+  peerDependencies:
+    effect: 4.2.1
+  languageName: unknown
+  linkType: soft
+
+"@nomoss/aws-provider@workspace:*, @nomoss/aws-provider@workspace:providers/aws":
+  version: 0.0.0-use.local
+  resolution: "@nomoss/aws-provider@workspace:providers/aws"
+  dependencies:
+    "@nomoss/aws-credentials": "workspace:*"
+    "@nomoss/aws-http-node": "workspace:*"
+    "@nomoss/aws-sdk": "workspace:*"
+    "@nomoss/aws-sdk-core": "workspace:*"
+    effect: "npm:4.2.1"
+    typescript: "npm:7.0.2"
+  peerDependencies:
+    effect: 4.2.1
+    nomoss: "workspace:*"
+  languageName: unknown
+  linkType: soft
+
+"@nomoss/aws-sdk-core@workspace:*, @nomoss/aws-sdk-core@workspace:providers/aws/sdk/client-core":
+  version: 0.0.0-use.local
+  resolution: "@nomoss/aws-sdk-core@workspace:providers/aws/sdk/client-core"
+  dependencies:
     cbor-x: "npm:1.6.0"
+    effect: "npm:4.2.1"
+    typescript: "npm:7.0.2"
+  peerDependencies:
+    effect: 4.2.1
+  languageName: unknown
+  linkType: soft
+
+"@nomoss/aws-sdk@workspace:*, @nomoss/aws-sdk@workspace:providers/aws/sdk":
+  version: 0.0.0-use.local
+  resolution: "@nomoss/aws-sdk@workspace:providers/aws/sdk"
+  dependencies:
+    "@nomoss/aws-sdk-core": "workspace:*"
     effect: "npm:4.2.1"
     fast-xml-builder: "npm:1.3.0"
     typescript: "npm:7.0.2"
   peerDependencies:
     effect: 4.2.1
-    nomoss: "workspace:*"
-  peerDependenciesMeta:
-    nomoss:
-      optional: true
   languageName: unknown
   linkType: soft
 
-"@nomoss/stripe@workspace:*, @nomoss/stripe@workspace:src/providers/stripe":
+"@nomoss/stripe-provider@workspace:*, @nomoss/stripe-provider@workspace:src/providers/stripe":
   version: 0.0.0-use.local
-  resolution: "@nomoss/stripe@workspace:src/providers/stripe"
+  resolution: "@nomoss/stripe-provider@workspace:src/providers/stripe"
   dependencies:
+    "@nomoss/stripe-sdk": "workspace:*"
     effect: "npm:4.2.1"
     typescript: "npm:7.0.2"
   peerDependencies:
     effect: 4.2.1
     nomoss: "workspace:*"
-  peerDependenciesMeta:
-    nomoss:
-      optional: true
   languageName: unknown
   linkType: soft
 
-"@nomoss/tastytrade@workspace:*, @nomoss/tastytrade@workspace:src/providers/tastytrade":
+"@nomoss/stripe-sdk@workspace:*, @nomoss/stripe-sdk@workspace:src/providers/stripe/client":
   version: 0.0.0-use.local
-  resolution: "@nomoss/tastytrade@workspace:src/providers/tastytrade"
+  resolution: "@nomoss/stripe-sdk@workspace:src/providers/stripe/client"
+  dependencies:
+    effect: "npm:4.2.1"
+    typescript: "npm:7.0.2"
+  peerDependencies:
+    effect: 4.2.1
+  languageName: unknown
+  linkType: soft
+
+"@nomoss/tastytrade-sdk@workspace:*, @nomoss/tastytrade-sdk@workspace:src/providers/tastytrade":
+  version: 0.0.0-use.local
+  resolution: "@nomoss/tastytrade-sdk@workspace:src/providers/tastytrade"
   dependencies:
     effect: "npm:4.2.1"
     typescript: "npm:7.0.2"
@@ -4649,9 +4707,14 @@ __metadata:
     "@effect/platform-node": "npm:4.2.1"
     "@effect/tsgo": "npm:0.73.4"
     "@effect/vitest": "npm:4.2.1"
-    "@nomoss/aws": "workspace:*"
-    "@nomoss/stripe": "workspace:*"
-    "@nomoss/tastytrade": "workspace:*"
+    "@nomoss/aws-credentials": "workspace:*"
+    "@nomoss/aws-http-node": "workspace:*"
+    "@nomoss/aws-provider": "workspace:*"
+    "@nomoss/aws-sdk": "workspace:*"
+    "@nomoss/aws-sdk-core": "workspace:*"
+    "@nomoss/stripe-provider": "workspace:*"
+    "@nomoss/stripe-sdk": "workspace:*"
+    "@nomoss/tastytrade-sdk": "workspace:*"
     "@tradedal/linteffect": "npm:0.1.2-dev"
     "@types/node": "npm:^24.0.0"
     aws-cdk-lib: "npm:2.278.0"

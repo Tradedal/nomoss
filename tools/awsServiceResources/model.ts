@@ -10,6 +10,14 @@ import { SpecificationFile } from "../codegen/sourceSchemas.js";
 import { sdkResources } from "./sources/sdkResources.js";
 
 /**
+ * A manifest can preserve an established service import when the normalized
+ * SDK ID differs. The name identifies one directory inside the catalog.
+ */
+export const AwsClientPackageName = Schema.String.check(
+  Schema.isPattern(/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/),
+);
+
+/**
  * The AwsServiceResourceManifest schema pins the Registry and Smithy source
  * files together. Optional corrections apply to the verified Smithy model
  * before OpenAPI conversion.

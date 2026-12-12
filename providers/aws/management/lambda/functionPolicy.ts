@@ -1,7 +1,7 @@
-import { makeEC2Client } from "@nomoss/aws/ec2";
-import { makeLambdaClient } from "@nomoss/aws/lambda";
-import * as Lambda from "@nomoss/aws/lambda/schemas";
-import { AwsServiceError } from "@nomoss/aws/model";
+import { makeEC2Client } from "@nomoss/aws-sdk/ec2";
+import { makeLambdaClient } from "@nomoss/aws-sdk/lambda";
+import * as Lambda from "@nomoss/aws-sdk/lambda/schemas";
+import { AwsServiceError } from "@nomoss/aws-sdk-core/model";
 import {
   Array as Arr,
   Clock,
@@ -207,7 +207,7 @@ const requestFields = (properties: AWSFunctionRequest) =>
  * @see ../../../../docs/application/resource-operations.md (Read a saved resource and Remove a resource)
  */
 export class LambdaFunctionPolicy extends Context.Service<LambdaFunctionPolicy>()(
-  "@nomoss/aws/management/lambda/functionPolicy/LambdaFunctionPolicy",
+  "@nomoss/aws-provider/management/lambda/functionPolicy/LambdaFunctionPolicy",
   {
     make: Effect.gen(function* () {
       const lambda = yield* makeLambdaClient;

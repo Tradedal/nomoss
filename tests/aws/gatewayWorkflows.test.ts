@@ -1,11 +1,11 @@
 import { assert, it } from "@effect/vitest";
-import { makeApiGatewayV2Client } from "@nomoss/aws/apigatewayv2";
-import { AWSApi } from "@nomoss/aws/resources/apigatewayv2/api";
-import { AWSDeployment } from "@nomoss/aws/resources/apigatewayv2/deployment";
-import { AWSIntegration } from "@nomoss/aws/resources/apigatewayv2/integration";
-import { AWSRoutingRule } from "@nomoss/aws/resources/apigatewayv2/routingrule";
-import { AWSStage } from "@nomoss/aws/resources/apigatewayv2/stage";
-import { AWSVpcLink } from "@nomoss/aws/resources/apigatewayv2/vpclink";
+import { AWSApi } from "@nomoss/aws-provider/resources/apigatewayv2/api";
+import { AWSDeployment } from "@nomoss/aws-provider/resources/apigatewayv2/deployment";
+import { AWSIntegration } from "@nomoss/aws-provider/resources/apigatewayv2/integration";
+import { AWSRoutingRule } from "@nomoss/aws-provider/resources/apigatewayv2/routingrule";
+import { AWSStage } from "@nomoss/aws-provider/resources/apigatewayv2/stage";
+import { AWSVpcLink } from "@nomoss/aws-provider/resources/apigatewayv2/vpclink";
+import { makeApiGatewayV2Client } from "@nomoss/aws-sdk/apigatewayv2";
 import { Boolean as Bool, Effect, Schema, Struct } from "effect";
 import { ResourceStackOperations } from "../../src/core/stack/resourceStackOperations.js";
 import { ResourceStateStore } from "../../src/core/state/stateStore.js";

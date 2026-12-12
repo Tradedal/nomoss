@@ -1,13 +1,13 @@
 import { assert, it } from "@effect/vitest";
-import { makeApiGatewayV2Client } from "@nomoss/aws/apigatewayv2";
-import { AWSIntegration } from "@nomoss/aws/resources/apigatewayv2/integration";
-import { AWSIntegrationResponse } from "@nomoss/aws/resources/apigatewayv2/integrationresponse";
+import { AWSIntegration } from "@nomoss/aws-provider/resources/apigatewayv2/integration";
+import { AWSIntegrationResponse } from "@nomoss/aws-provider/resources/apigatewayv2/integrationresponse";
 import {
   AWSModel,
   type AWSModelProps,
-} from "@nomoss/aws/resources/apigatewayv2/model";
-import { AWSRoute } from "@nomoss/aws/resources/apigatewayv2/route";
-import { AWSRouteResponse } from "@nomoss/aws/resources/apigatewayv2/routeresponse";
+} from "@nomoss/aws-provider/resources/apigatewayv2/model";
+import { AWSRoute } from "@nomoss/aws-provider/resources/apigatewayv2/route";
+import { AWSRouteResponse } from "@nomoss/aws-provider/resources/apigatewayv2/routeresponse";
+import { makeApiGatewayV2Client } from "@nomoss/aws-sdk/apigatewayv2";
 import { Effect, Schema, Struct } from "effect";
 import { ResourceStackOperations } from "../../src/core/stack/resourceStackOperations.js";
 import { ResourceStateStore } from "../../src/core/state/stateStore.js";

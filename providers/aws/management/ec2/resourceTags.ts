@@ -1,10 +1,10 @@
-import { makeEC2Client } from "@nomoss/aws/ec2";
+import { makeEC2Client } from "@nomoss/aws-sdk/ec2";
 import {
   type Tag as ObservedTag,
   type ResourceType,
   Tag1,
   type TagSpecification,
-} from "@nomoss/aws/ec2/schemas";
+} from "@nomoss/aws-sdk/ec2/schemas";
 import {
   Array as Arr,
   Effect,

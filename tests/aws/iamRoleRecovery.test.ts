@@ -1,13 +1,13 @@
 import { NodeServices } from "@effect/platform-node";
 import { assert, it } from "@effect/vitest";
+import { awsClientConfigLayerFromProvider } from "@nomoss/aws-credentials";
+import { makeIAMClient } from "@nomoss/aws-sdk/iam";
 import {
   AwsCredentials,
   AwsRegion,
-  awsClientConfigLayerFromProvider,
   awsCredentialProviderLayer,
-} from "@nomoss/aws/config";
-import { makeIAMClient } from "@nomoss/aws/iam";
-import { AwsRegionName } from "@nomoss/aws/model";
+} from "@nomoss/aws-sdk-core/config";
+import { AwsRegionName } from "@nomoss/aws-sdk-core/model";
 import { Effect, HashSet, Layer, Match, Option, Ref, Schema } from "effect";
 import { HttpClient, HttpClientResponse } from "effect/http";
 import { KeyValueStore } from "effect/persistence";

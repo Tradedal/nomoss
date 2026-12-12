@@ -1,6 +1,9 @@
-import { makeEC2Client } from "@nomoss/aws/ec2";
-import { CreateNatGatewayRequest, NatGateway } from "@nomoss/aws/ec2/schemas";
-import { AwsServiceError } from "@nomoss/aws/model";
+import { makeEC2Client } from "@nomoss/aws-sdk/ec2";
+import {
+  CreateNatGatewayRequest,
+  NatGateway,
+} from "@nomoss/aws-sdk/ec2/schemas";
+import { AwsServiceError } from "@nomoss/aws-sdk-core/model";
 import {
   Array as Arr,
   Context,
@@ -74,7 +77,7 @@ class NatGatewayConfigurationUnsupported extends Data.TaggedError(
  * @see ../../../../refs/aws-api-models/models/ec2/service/2016-11-15/ec2-2016-11-15.json (CreateNatGateway, NatGatewayState, and DeleteNatGateway)
  */
 export class NatGatewayPolicy extends Context.Service<NatGatewayPolicy>()(
-  "@nomoss/aws/management/ec2/natGateway/NatGatewayPolicy",
+  "@nomoss/aws-provider/management/ec2/natGateway/NatGatewayPolicy",
   {
     make: Effect.gen(function* () {
       const ec2 = yield* makeEC2Client;

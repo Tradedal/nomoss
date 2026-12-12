@@ -1,5 +1,5 @@
-import { makeS3Client } from "@nomoss/aws/s3";
-import * as S3 from "@nomoss/aws/s3/schemas";
+import { makeS3Client } from "@nomoss/aws-sdk/s3";
+import * as S3 from "@nomoss/aws-sdk/s3/schemas";
 import {
   Array as Arr,
   Context,
@@ -46,7 +46,7 @@ const transitionStorageClass = (storageClass: string) =>
  * @see ../../../../refs/effect/packages/effect/src/Context.ts (Service)
  */
 export class S3BucketLifecycle extends Context.Service<S3BucketLifecycle>()(
-  "@nomoss/aws/management/s3/bucketLifecycle/S3BucketLifecycle",
+  "@nomoss/aws-provider/management/s3/bucketLifecycle/S3BucketLifecycle",
   {
     make: Effect.gen(function* () {
       const s3 = yield* makeS3Client;

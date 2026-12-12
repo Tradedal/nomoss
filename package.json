@@ -1,6 +1,6 @@
 {
   "name": "nomoss",
-  "description": "Effect-native infrastructure automation for TypeScript.",
+  "description": "Infrastructure as code for TypeScript and Effect. Nomoss plans and applies changes to infrastructure stacks and tracks resource state.",
   "repository": {
     "type": "git",
     "url": "https://github.com/Tradedal/nomoss.git"
@@ -8,7 +8,7 @@
   "scripts": {
     "check": "yarn check:aws-client-generator && yarn format && effect-tsgo tsc --build . --checkers 1 && vitest run --pool forks --passWithNoTests --exclude 'tests/**/*.integration.test.ts'",
     "check:aws-client-generator": "tsx tools/checkAwsClientGenerator.ts",
-    "check:aws-sdk": "tsc --build providers/aws/tsconfig.sdk-types.json --noEmit --builders 1 --checkers 1",
+    "check:aws-sdk": "tsc --build providers/aws/sdk/tsconfig.sdk-types.json --noEmit --builders 1 --checkers 1",
     "check:ci": "yarn check:aws-client-generator && biome ci && effect-tsgo tsc --build . --checkers 1 && vitest run --pool forks --passWithNoTests --exclude 'tests/**/*.integration.test.ts'",
     "format": "biome check --write",
     "format:staged": "biome check --write --staged --no-errors-on-unmatched",
@@ -39,9 +39,14 @@
     "@effect/openapi-generator": "4.2.1",
     "@effect/tsgo": "0.73.4",
     "@effect/vitest": "4.2.1",
-    "@nomoss/aws": "workspace:*",
-    "@nomoss/stripe": "workspace:*",
-    "@nomoss/tastytrade": "workspace:*",
+    "@nomoss/aws-credentials": "workspace:*",
+    "@nomoss/aws-http-node": "workspace:*",
+    "@nomoss/aws-provider": "workspace:*",
+    "@nomoss/aws-sdk": "workspace:*",
+    "@nomoss/aws-sdk-core": "workspace:*",
+    "@nomoss/stripe-provider": "workspace:*",
+    "@nomoss/stripe-sdk": "workspace:*",
+    "@nomoss/tastytrade-sdk": "workspace:*",
     "@tradedal/linteffect": "0.1.2-dev",
     "@types/node": "^24.0.0",
     "aws-cdk-lib": "2.278.0",
@@ -67,6 +72,13 @@
     "fflate": "^0.8.3",
     "yaml": "^2.6.0"
   },
+  "keywords": [
+    "deployment",
+    "effect",
+    "infrastructure-as-code",
+    "stacks",
+    "typescript"
+  ],
   "engines": {
     "node": ">=24"
   },
@@ -164,17 +176,18 @@
     "./package.json": "./package.json"
   },
   "workspaces": [
+    "providers/aws/sdk/client-core",
+    "providers/aws/sdk",
+    "providers/aws/sdk/credentials",
+    "providers/aws/sdk/http-node",
     "providers/aws",
+    "src/providers/stripe/client",
     "src/providers/stripe",
     "src/providers/tastytrade"
   ],
   "files": [
     "/README.md",
-    "/ROADMAP.md",
     "/LICENSE",
-    "/docs/**",
-    "/examples/**",
-    "/media/**",
     "/src/*.ts",
     "/src/core/**",
     "/src/providers/*.ts",

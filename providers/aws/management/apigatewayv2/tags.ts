@@ -1,6 +1,6 @@
-import { makeApiGatewayV2Client } from "@nomoss/aws/apigatewayv2";
-import { Tags } from "@nomoss/aws/apigatewayv2/schemas";
-import { AwsArnComponents, AwsArnFromString } from "@nomoss/aws/model";
+import { makeApiGatewayV2Client } from "@nomoss/aws-sdk/apigatewayv2";
+import { Tags } from "@nomoss/aws-sdk/apigatewayv2/schemas";
+import { AwsArnComponents, AwsArnFromString } from "@nomoss/aws-sdk-core/model";
 import {
   Boolean as Bool,
   Context,
@@ -34,7 +34,7 @@ class GatewayTagArnMissing extends Data.TaggedError("GatewayTagArnMissing")<{
  * @see ../../../../refs/aws-api-models/models/apigatewayv2/service/2018-11-29/apigatewayv2-2018-11-29.json (GetTags, TagResource and UntagResource)
  */
 export class GatewayTags extends Context.Service<GatewayTags>()(
-  "@nomoss/aws/management/apigatewayv2/tags/GatewayTags",
+  "@nomoss/aws-provider/management/apigatewayv2/tags/GatewayTags",
   {
     make: Effect.gen(function* () {
       const client = yield* makeApiGatewayV2Client;

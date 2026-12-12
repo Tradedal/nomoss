@@ -1,10 +1,10 @@
-import { makeCloudWatchClient } from "@nomoss/aws/cloudwatch";
+import { makeCloudWatchClient } from "@nomoss/aws-sdk/cloudwatch";
 import {
   type MetricAlarm,
   PutMetricAlarmInput,
   Tag,
-} from "@nomoss/aws/cloudwatch/schemas";
-import { AwsArn } from "@nomoss/aws/model";
+} from "@nomoss/aws-sdk/cloudwatch/schemas";
+import { AwsArn } from "@nomoss/aws-sdk-core/model";
 import {
   Array as Arr,
   Context,
@@ -112,7 +112,7 @@ const normalize = (input: PutMetricAlarmInput | MetricAlarm) => {
  * @see ../../../../refs/aws-api-models/models/cloudwatch/service/2010-08-01/cloudwatch-2010-08-01.json (PutMetricAlarm and DescribeAlarms)
  */
 export class CloudWatchAlarmPolicy extends Context.Service<CloudWatchAlarmPolicy>()(
-  "@nomoss/aws/management/cloudwatch/alarm/CloudWatchAlarmPolicy",
+  "@nomoss/aws-provider/management/cloudwatch/alarm/CloudWatchAlarmPolicy",
   {
     make: Effect.gen(function* () {
       const cloudwatch = yield* makeCloudWatchClient;

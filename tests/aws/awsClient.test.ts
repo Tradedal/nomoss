@@ -1,30 +1,32 @@
 import { expect, it, layer } from "@effect/vitest";
-import { awsClientLayer } from "@nomoss/aws";
-import { makeAcceptPrimaryEmailUpdate } from "@nomoss/aws/account";
+import {
+  awsAssumeRoleCredentialsLayer,
+  awsClientConfigLayerFromProvider,
+} from "@nomoss/aws-credentials";
+import { makeAcceptPrimaryEmailUpdate } from "@nomoss/aws-sdk/account";
 import {
   AccessDeniedException,
   ConflictException,
-} from "@nomoss/aws/account/schemas";
-import { makeACMClient } from "@nomoss/aws/acm";
-import { makeAPIGatewayClient } from "@nomoss/aws/apigateway";
-import { makeAppSyncClient } from "@nomoss/aws/appsync";
-import { makeAutoScalingClient } from "@nomoss/aws/auto-scaling";
-import { makeCloudControlClient } from "@nomoss/aws/cloudcontrol";
-import { makeCloudFrontClient } from "@nomoss/aws/cloudfront";
-import { makeGetPackageVersionAsset } from "@nomoss/aws/codeartifact";
-import { makeVerifySession } from "@nomoss/aws/codecatalyst";
+} from "@nomoss/aws-sdk/account/schemas";
+import { makeACMClient } from "@nomoss/aws-sdk/acm";
+import { makeAPIGatewayClient } from "@nomoss/aws-sdk/apigateway";
+import { makeAppSyncClient } from "@nomoss/aws-sdk/appsync";
+import { makeAutoScalingClient } from "@nomoss/aws-sdk/auto-scaling";
+import { makeCloudControlClient } from "@nomoss/aws-sdk/cloudcontrol";
+import { makeCloudFrontClient } from "@nomoss/aws-sdk/cloudfront";
+import { makeGetPackageVersionAsset } from "@nomoss/aws-sdk/codeartifact";
+import { makeVerifySession } from "@nomoss/aws-sdk/codecatalyst";
+import { makeSendApiAsset } from "@nomoss/aws-sdk/dataexchange";
+import { makeIAMClient } from "@nomoss/aws-sdk/iam";
+import { makeS3Client } from "@nomoss/aws-sdk/s3";
+import { awsClientLayer } from "@nomoss/aws-sdk-core";
 import {
   AwsBearerToken,
   AwsCredentials,
   AwsRegion,
-  awsClientConfigLayerFromProvider,
   awsCredentialProviderLayer,
-} from "@nomoss/aws/config";
-import { awsAssumeRoleCredentialsLayer } from "@nomoss/aws/credentials";
-import { makeSendApiAsset } from "@nomoss/aws/dataexchange";
-import { makeIAMClient } from "@nomoss/aws/iam";
-import { AwsRegionName } from "@nomoss/aws/model";
-import { makeS3Client } from "@nomoss/aws/s3";
+} from "@nomoss/aws-sdk-core/config";
+import { AwsRegionName } from "@nomoss/aws-sdk-core/model";
 import {
   ConfigProvider,
   DateTime,

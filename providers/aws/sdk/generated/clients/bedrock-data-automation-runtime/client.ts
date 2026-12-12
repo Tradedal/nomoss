@@ -1,6 +1,6 @@
-import { awsHttpOperationClient as AwsClient } from "@nomoss/aws/http-client";
-import { awsJsonRpcEmptyOutput } from "@nomoss/aws/json-codecs";
-import type { AwsServiceDefinition } from "@nomoss/aws/model";
+import { awsHttpOperationClient as AwsClient } from "@nomoss/aws-sdk-core/http-client";
+import { awsJsonRpcEmptyOutput } from "@nomoss/aws-sdk-core/json-codecs";
+import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
 import { map as FxEffect_map } from "effect/Effect";
 import { asJson as HttpApiSchema_asJson } from "effect/http-api/HttpApiSchema";
 import {

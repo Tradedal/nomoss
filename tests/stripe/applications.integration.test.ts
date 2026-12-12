@@ -20,8 +20,8 @@ import { ResourceStateStore } from "../../src/core/state/stateStore.js";
 import { makeBillingPortalConfigurationsClient } from "../../src/providers/stripe/client/generated/billingPortalConfigurations.js";
 import { makePricesClient } from "../../src/providers/stripe/client/generated/prices.js";
 import { makeProductsClient } from "../../src/providers/stripe/client/generated/products.js";
-import { StripeBillingConfigurationExportDocumentSchema } from "../../src/providers/stripe/client/generated/resourceInputs/StripeBillingConfigurationExportDocumentSchema.js";
 import { makeWebhookEndpointsClient } from "../../src/providers/stripe/client/generated/webhookEndpoints.js";
+import { StripeBillingConfigurationExportDocumentSchema } from "../../src/providers/stripe/generated/resourceInputs/StripeBillingConfigurationExportDocumentSchema.js";
 import { StripeResources } from "../../src/providers/stripe/management/resources.js";
 import {
   StripeApplicationIntegrationFixture,

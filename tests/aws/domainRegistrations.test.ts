@@ -1,10 +1,10 @@
 import { assert, it } from "@effect/vitest";
-import { DomainAcquisition, DomainRegistrations } from "@nomoss/aws/provider";
-import { adoptRegisteredDomainHostedZone } from "@nomoss/aws/provider/adoption";
+import { DomainAcquisition, DomainRegistrations } from "@nomoss/aws-provider";
+import { adoptRegisteredDomainHostedZone } from "@nomoss/aws-provider/adoption";
 import {
   makeGetHostedZone,
   makeListTagsForResource,
-} from "@nomoss/aws/route-53";
+} from "@nomoss/aws-sdk/route-53";
 import { Effect, FileSystem, Layer } from "effect";
 import { SecureRandom } from "effect/crypto";
 import { ResourceStackOperations } from "../../src/core/stack/resourceStackOperations.js";

@@ -5,7 +5,7 @@ import {
   awsXmlEmptyStructure,
   awsXmlList,
   awsXmlStruct,
-} from "@nomoss/aws/rest-xml-codecs";
+} from "@nomoss/aws-sdk/rest-xml-codecs";
 import { apply } from "effect/Function";
 import * as Schema from "effect/Schema";
 

@@ -1,5 +1,5 @@
-import type { JobSummary } from "@nomoss/aws/amplify/schemas";
-import { awsJsonEventPayload } from "@nomoss/aws/json-codecs";
+import type { JobSummary } from "@nomoss/aws-sdk/amplify/schemas";
+import { awsJsonEventPayload } from "@nomoss/aws-sdk-core/json-codecs";
 import {
   Boolean as Bool,
   Effect,

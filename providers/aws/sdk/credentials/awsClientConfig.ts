@@ -1,10 +1,12 @@
+import {
+  AwsSharedProfiles,
+  awsClientConfigLayerFromProvider as configWithProvider,
+} from "@nomoss/aws-sdk-core/config";
 import { get, make } from "effect/Context";
 import { cached, flatMap, map, promise } from "effect/Effect";
 import * as Layer from "effect/Layer";
-import { awsClientConfigLayerFromProvider as configWithProvider } from "../client-core/awsClientConfig.js";
-import { AwsSharedProfiles } from "../client-core/awsSharedProfiles.js";
 
-export * from "../client-core/awsClientConfig.js";
+export * from "@nomoss/aws-sdk-core/config";
 
 /**
  * The awsSharedProfilesLayer Layer gives Node credential providers the same

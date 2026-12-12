@@ -1,9 +1,9 @@
-import { makeApiGatewayV2Client } from "@nomoss/aws/apigatewayv2";
+import { makeApiGatewayV2Client } from "@nomoss/aws-sdk/apigatewayv2";
 import {
   CreateDomainNameRequest,
   GetDomainNameResponseContent,
-} from "@nomoss/aws/apigatewayv2/schemas";
-import { AwsArn, AwsServiceError } from "@nomoss/aws/model";
+} from "@nomoss/aws-sdk/apigatewayv2/schemas";
+import { AwsArn, AwsServiceError } from "@nomoss/aws-sdk-core/model";
 import {
   Context,
   Effect,
@@ -56,7 +56,7 @@ const regional = (value: GetDomainNameResponseContent) =>
  * @see ../../../../refs/aws-api-models/models/apigatewayv2/service/2018-11-29/apigatewayv2-2018-11-29.json (GetDomainName and DomainNameStatus)
  */
 export class GatewayDomainNamePolicy extends Context.Service<GatewayDomainNamePolicy>()(
-  "@nomoss/aws/management/apigatewayv2/domainName/GatewayDomainNamePolicy",
+  "@nomoss/aws-provider/management/apigatewayv2/domainName/GatewayDomainNamePolicy",
   {
     make: Effect.gen(function* () {
       const gateway = yield* makeApiGatewayV2Client;

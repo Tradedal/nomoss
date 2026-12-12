@@ -2,9 +2,9 @@ import {
   awsHttpApiClient as AwsClient,
   awsHttpOperationClient as AwsOperationClient,
   awsPrefixHeaders,
-} from "@nomoss/aws/http-client";
-import { awsHttpQueryParams } from "@nomoss/aws/json-codecs";
-import type { AwsServiceDefinition } from "@nomoss/aws/model";
+} from "@nomoss/aws-sdk-core/http-client";
+import { awsHttpQueryParams } from "@nomoss/aws-sdk-core/json-codecs";
+import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
 import { map as FxEffect_map } from "effect/Effect";
 import {
   asText as HttpApiSchema_asText,

@@ -8,7 +8,7 @@ import {
 } from "effect";
 import { SourceCorrections } from "../codegen/sourceCorrections.js";
 import { SpecificationSources } from "../codegen/specificationSources.js";
-import { AwsServiceResourceManifest } from "./model.js";
+import { AwsClientPackageName, AwsServiceResourceManifest } from "./model.js";
 import { AwsServiceOperationGeneration } from "./operationGeneration.js";
 
 /** The AwsClientBatchFailed error identifies the clients already published and the manifest and cause of each failure. */
@@ -39,18 +39,13 @@ const ClientManifest = Schema.fromJsonString(
   Schema.Struct({
     smithy: AwsServiceResourceManifest.fields.smithy,
     serviceName: Schema.optionalKey(Schema.NonEmptyString),
+    packageName: Schema.optionalKey(AwsClientPackageName),
   }),
 );
 
-const SmithyService = Schema.Struct({
-  traits: Schema.Struct({
-    "aws.api#service": Schema.Struct({ sdkId: Schema.NonEmptyString }),
-  }),
-});
-
 /**
- * The AwsServiceClientGeneration service publishes a TypeScript client from a pinned AWS manifest.
- * The SDK registry determines where applications import the published service.
+ * A manifest pins the AWS model that defines the client's requests and
+ * responses. It may supply the name of the client shown in application code.
  */
 export class AwsServiceClientGeneration extends Context.Service<AwsServiceClientGeneration>()(
   "nomoss/tools/awsServiceResources/clientGeneration/AwsServiceClientGeneration",
@@ -82,17 +77,16 @@ export class AwsServiceClientGeneration extends Context.Service<AwsServiceClient
             "codegen.aws.service": serviceId,
           });
 
-          const shapes = yield* Schema.decodeUnknownEffect(Schema.JsonObject)(
-            smithy.shapes,
+          const { sdkId } = yield* operations.readClientIdentity(
+            smithy,
+            serviceId,
           );
-          const service = yield* Schema.decodeUnknownEffect(SmithyService)(
-            shapes[serviceId],
-          );
-
-          const serviceName =
-            source.serviceName ?? service.traits["aws.api#service"].sdkId;
-
-          return { source, smithy, serviceName };
+          return {
+            source,
+            smithy,
+            serviceName: source.serviceName ?? sdkId,
+            packageName: source.packageName ?? operations.packageName(sdkId),
+          };
         },
       );
 
@@ -103,12 +97,14 @@ export class AwsServiceClientGeneration extends Context.Service<AwsServiceClient
       const generate = Effect.fn("codegen.aws.client")(function* (
         manifest: string,
       ) {
-        const { source, smithy, serviceName } = yield* readManifest(manifest);
+        const { source, smithy, serviceName, packageName } =
+          yield* readManifest(manifest);
 
         return yield* operations.publishClient(
           smithy,
           source.smithy.serviceId,
           serviceName,
+          packageName,
         );
       });
 
@@ -135,11 +131,13 @@ export class AwsServiceClientGeneration extends Context.Service<AwsServiceClient
       const prepare = Effect.fn("codegen.aws.client.prepare")(function* (
         manifest: string,
       ) {
-        const { source, smithy, serviceName } = yield* readManifest(manifest);
+        const { source, smithy, serviceName, packageName } =
+          yield* readManifest(manifest);
         const client = yield* operations.prepareClient(
           smithy,
           source.smithy.serviceId,
           serviceName,
+          packageName,
         );
         return { manifest, client };
       });

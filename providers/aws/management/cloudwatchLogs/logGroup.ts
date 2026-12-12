@@ -1,10 +1,10 @@
-import { makeCloudWatchLogsClient } from "@nomoss/aws/cloudwatch-logs";
+import { makeCloudWatchLogsClient } from "@nomoss/aws-sdk/cloudwatch-logs";
 import {
   CreateLogGroupRequest,
   type DescribeLogGroupsRequest,
   LogGroup,
-} from "@nomoss/aws/cloudwatch-logs/schemas";
-import { AwsArn, AwsServiceError } from "@nomoss/aws/model";
+} from "@nomoss/aws-sdk/cloudwatch-logs/schemas";
+import { AwsArn, AwsServiceError } from "@nomoss/aws-sdk-core/model";
 import {
   Array as Arr,
   Context,
@@ -59,7 +59,7 @@ const tagMap = (tags: ReadonlyArray<typeof tag.Type>) =>
   Record.fromEntries(Arr.map(tags, ({ Key, Value }) => [Key, Value] as const));
 
 export class CloudWatchLogGroupPolicy extends Context.Service<CloudWatchLogGroupPolicy>()(
-  "@nomoss/aws/management/cloudwatchLogs/logGroup/CloudWatchLogGroupPolicy",
+  "@nomoss/aws-provider/management/cloudwatchLogs/logGroup/CloudWatchLogGroupPolicy",
   {
     make: Effect.gen(function* () {
       const logs = yield* makeCloudWatchLogsClient;

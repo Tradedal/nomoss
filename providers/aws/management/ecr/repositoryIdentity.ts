@@ -1,5 +1,5 @@
-import { type Repository, RepositoryName } from "@nomoss/aws/ecr/schemas";
-import { AwsArn } from "@nomoss/aws/model";
+import { type Repository, RepositoryName } from "@nomoss/aws-sdk/ecr/schemas";
+import { AwsArn } from "@nomoss/aws-sdk-core/model";
 import { Schema } from "effect";
 
 /**

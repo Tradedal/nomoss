@@ -1,6 +1,6 @@
-import { makeEventBridgeClient } from "@nomoss/aws/eventbridge";
-import * as Events from "@nomoss/aws/eventbridge/schemas";
-import { AwsArn, AwsServiceError } from "@nomoss/aws/model";
+import { makeEventBridgeClient } from "@nomoss/aws-sdk/eventbridge";
+import * as Events from "@nomoss/aws-sdk/eventbridge/schemas";
+import { AwsArn, AwsServiceError } from "@nomoss/aws-sdk-core/model";
 import {
   Array as Arr,
   Context,
@@ -98,7 +98,7 @@ const ruleMatches = (
   equivalentPattern(request.EventPattern, seen.EventPattern);
 
 export class EventBridgeRulePolicy extends Context.Service<EventBridgeRulePolicy>()(
-  "@nomoss/aws/management/events/rule/EventBridgeRulePolicy",
+  "@nomoss/aws-provider/management/events/rule/EventBridgeRulePolicy",
   {
     make: Effect.gen(function* () {
       const events = yield* makeEventBridgeClient;

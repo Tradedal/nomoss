@@ -1,17 +1,17 @@
 import { Buffer } from "node:buffer";
 import { expect, it, layer } from "@effect/vitest";
-import { awsClientLayer } from "@nomoss/aws";
+import { awsClientConfigLayerFromProvider } from "@nomoss/aws-credentials";
+import { makeLambdaClient } from "@nomoss/aws-sdk/lambda";
+import { makeS3Client } from "@nomoss/aws-sdk/s3";
+import { s3Service } from "@nomoss/aws-sdk/s3/service";
+import { awsClientLayer } from "@nomoss/aws-sdk-core";
 import {
   AwsCredentials,
   AwsRegion,
-  awsClientConfigLayerFromProvider,
   awsCredentialProviderLayer,
-} from "@nomoss/aws/config";
-import { AwsEventStream } from "@nomoss/aws/event-stream";
-import { makeLambdaClient } from "@nomoss/aws/lambda";
-import { AwsRegionName, AwsServiceError } from "@nomoss/aws/model";
-import { makeS3Client } from "@nomoss/aws/s3";
-import { s3Service } from "@nomoss/aws/s3/service";
+} from "@nomoss/aws-sdk-core/config";
+import { AwsEventStream } from "@nomoss/aws-sdk-core/event-stream";
+import { AwsRegionName, AwsServiceError } from "@nomoss/aws-sdk-core/model";
 import { Deferred, Effect, Layer, Option, Ref, Schema, Stream } from "effect";
 import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http";
 

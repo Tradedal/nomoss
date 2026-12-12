@@ -1,4 +1,4 @@
-import { makeApiGatewayV2Client } from "@nomoss/aws/apigatewayv2";
+import { makeApiGatewayV2Client } from "@nomoss/aws-sdk/apigatewayv2";
 import {
   type CreatePortalRequest,
   GetPortalProductResponseContent,
@@ -7,8 +7,8 @@ import {
   UpdatePortalProductRequest,
   UpdatePortalRequest,
   UpdateProductPageRequest,
-} from "@nomoss/aws/apigatewayv2/schemas";
-import { AwsServiceError } from "@nomoss/aws/model";
+} from "@nomoss/aws-sdk/apigatewayv2/schemas";
+import { AwsServiceError } from "@nomoss/aws-sdk-core/model";
 import {
   Context,
   Data,
@@ -121,7 +121,7 @@ class GatewayPortalLogoRemovalUnconfirmed extends Data.TaggedError(
  * @see ../../../../refs/effect/packages/effect/src/Stream.ts (filter and filterEffect)
  */
 export class GatewayPortalPolicy extends Context.Service<GatewayPortalPolicy>()(
-  "@nomoss/aws/management/apigatewayv2/portal/GatewayPortalPolicy",
+  "@nomoss/aws-provider/management/apigatewayv2/portal/GatewayPortalPolicy",
   {
     make: Effect.gen(function* () {
       const gateway = yield* makeApiGatewayV2Client;
@@ -320,7 +320,7 @@ const productSettingsMatch = (
  * @see ../../../../refs/effect/packages/effect/src/Stream.ts (filterEffect)
  */
 export class GatewayPortalProductPolicy extends Context.Service<GatewayPortalProductPolicy>()(
-  "@nomoss/aws/management/apigatewayv2/portal/GatewayPortalProductPolicy",
+  "@nomoss/aws-provider/management/apigatewayv2/portal/GatewayPortalProductPolicy",
   {
     make: Effect.gen(function* () {
       const gateway = yield* makeApiGatewayV2Client;
@@ -479,7 +479,7 @@ const updatePage = Schema.decodeUnknownEffect(UpdateProductPageRequest);
  * @see ../../../../refs/effect/packages/effect/src/Schema.ts (encodeKeys and decodeUnknownEffect)
  */
 export class GatewayProductPagePolicy extends Context.Service<GatewayProductPagePolicy>()(
-  "@nomoss/aws/management/apigatewayv2/portal/GatewayProductPagePolicy",
+  "@nomoss/aws-provider/management/apigatewayv2/portal/GatewayProductPagePolicy",
   {
     make: Effect.gen(function* () {
       const gateway = yield* makeApiGatewayV2Client;

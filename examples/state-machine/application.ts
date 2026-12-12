@@ -1,6 +1,6 @@
-import { AwsProviderLive, awsClientConfigLayer } from "@nomoss/aws/provider";
-import { AWSRole } from "@nomoss/aws/resources/iam/role";
-import { AWSStateMachine } from "@nomoss/aws/resources/stepfunctions/statemachine";
+import { AwsProviderLive, awsClientConfigLayer } from "@nomoss/aws-provider";
+import { AWSRole } from "@nomoss/aws-provider/resources/iam/role";
+import { AWSStateMachine } from "@nomoss/aws-provider/resources/stepfunctions/statemachine";
 import { Effect, Layer } from "effect";
 import { FetchHttpClient } from "effect/http";
 import { localState } from "nomoss/core";

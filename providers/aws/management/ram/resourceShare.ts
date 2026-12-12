@@ -1,9 +1,13 @@
-import { AwsArn, AwsArnFromString, AwsServiceError } from "@nomoss/aws/model";
-import { makeRAMClient } from "@nomoss/aws/ram";
+import { makeRAMClient } from "@nomoss/aws-sdk/ram";
 import {
   CreateResourceShareRequest,
   type ResourceShare,
-} from "@nomoss/aws/ram/schemas";
+} from "@nomoss/aws-sdk/ram/schemas";
+import {
+  AwsArn,
+  AwsArnFromString,
+  AwsServiceError,
+} from "@nomoss/aws-sdk-core/model";
 import {
   Array as Arr,
   Context,
@@ -104,7 +108,7 @@ const observeShare = (share: ResourceShare | undefined) =>
  * @see ../../../../refs/aws-api-models/models/ram/service/2018-01-04/ram-2018-01-04.json (CreateResourceShare and GetResourceShareAssociations)
  */
 export class ResourceSharePolicy extends Context.Service<ResourceSharePolicy>()(
-  "@nomoss/aws/management/ram/resourceShare/ResourceSharePolicy",
+  "@nomoss/aws-provider/management/ram/resourceShare/ResourceSharePolicy",
   {
     make: Effect.gen(function* () {
       const ram = yield* makeRAMClient;

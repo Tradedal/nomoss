@@ -1,10 +1,10 @@
-import { makeDynamoDBClient } from "@nomoss/aws/dynamodb";
+import { makeDynamoDBClient } from "@nomoss/aws-sdk/dynamodb";
 import {
   CreateTableInput,
   TableDescription,
   UpdateTableInput,
-} from "@nomoss/aws/dynamodb/schemas";
-import { AwsArn, AwsServiceError } from "@nomoss/aws/model";
+} from "@nomoss/aws-sdk/dynamodb/schemas";
+import { AwsArn, AwsServiceError } from "@nomoss/aws-sdk-core/model";
 import {
   Context,
   Effect,
@@ -41,7 +41,7 @@ const active = (table: typeof observation.Type) =>
   );
 
 export class DynamoDBTablePolicy extends Context.Service<DynamoDBTablePolicy>()(
-  "@nomoss/aws/management/dynamodb/table/DynamoDBTablePolicy",
+  "@nomoss/aws-provider/management/dynamodb/table/DynamoDBTablePolicy",
   {
     make: Effect.gen(function* () {
       const dynamodb = yield* makeDynamoDBClient;

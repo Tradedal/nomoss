@@ -230,7 +230,7 @@ const canonicalizeTarget = (url: URL, context: AwsSigningContext) => {
  * caller supplies the current credentials and the AWS signing scope.
  */
 export class AwsRequestSigner extends Context.Service<AwsRequestSigner>()(
-  "@nomoss/aws/sdk/client-core/awsRequestSigner",
+  "@nomoss/aws-sdk-core/awsRequestSigner",
   {
     make: Effect.gen(function* () {
       const digest = yield* Digest.Digest;

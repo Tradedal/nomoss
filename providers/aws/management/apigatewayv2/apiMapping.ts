@@ -1,9 +1,9 @@
-import { makeApiGatewayV2Client } from "@nomoss/aws/apigatewayv2";
+import { makeApiGatewayV2Client } from "@nomoss/aws-sdk/apigatewayv2";
 import {
   CreateApiMappingRequest,
   GetApiMappingResponseContent,
-} from "@nomoss/aws/apigatewayv2/schemas";
-import { AwsServiceError } from "@nomoss/aws/model";
+} from "@nomoss/aws-sdk/apigatewayv2/schemas";
+import { AwsServiceError } from "@nomoss/aws-sdk-core/model";
 import { Context, Effect, Layer, Schema, Stream, Struct } from "effect";
 import { ResourceModel, type ResourceNode } from "nomoss/core/resource/model";
 import {
@@ -31,7 +31,7 @@ const absent = AwsServiceError.hasCode("NotFoundException");
  * @see ../../../../refs/aws-api-models/models/apigatewayv2/service/2018-11-29/apigatewayv2-2018-11-29.json (UpdateApiMapping)
  */
 export class ApiMappingPolicy extends Context.Service<ApiMappingPolicy>()(
-  "@nomoss/aws/management/apigatewayv2/apiMapping/ApiMappingPolicy",
+  "@nomoss/aws-provider/management/apigatewayv2/apiMapping/ApiMappingPolicy",
   {
     make: Effect.gen(function* () {
       const gateway = yield* makeApiGatewayV2Client;

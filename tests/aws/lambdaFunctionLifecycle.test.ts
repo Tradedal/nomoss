@@ -1,7 +1,7 @@
 import { assert, it } from "@effect/vitest";
-import { makeEC2Client } from "@nomoss/aws/ec2";
-import { makeLambdaClient } from "@nomoss/aws/lambda";
-import { AwsServiceError } from "@nomoss/aws/model";
+import { makeEC2Client } from "@nomoss/aws-sdk/ec2";
+import { makeLambdaClient } from "@nomoss/aws-sdk/lambda";
+import { AwsServiceError } from "@nomoss/aws-sdk-core/model";
 import {
   Array as Arr,
   Deferred,

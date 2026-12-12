@@ -1,5 +1,6 @@
 {
   "serviceName": "Signer",
+  "packageName": "aws-signer",
   "smithy": {
     "specification": "refs/aws-api-models/models/signer/service/2017-08-25/signer-2017-08-25.json",
     "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",

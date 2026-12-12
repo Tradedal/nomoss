@@ -1,4 +1,4 @@
-import { AwsAccountId } from "@nomoss/aws/model";
+import { AwsAccountId } from "@nomoss/aws-sdk-core/model";
 import { Array as Arr, Config, Data, Effect, Option, Schema } from "effect";
 import { ResourceStackOperations } from "nomoss/core";
 import { AwsEnvironment } from "../../providers/aws/awsEnvironment.js";

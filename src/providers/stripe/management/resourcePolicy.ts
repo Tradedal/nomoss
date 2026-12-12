@@ -1,3 +1,5 @@
+import type { StripePayload } from "@nomoss/stripe-sdk";
+import { StripeClient } from "@nomoss/stripe-sdk";
 import {
   Array as Arr,
   Clock,
@@ -47,8 +49,6 @@ import {
   providerCommandPolicyTag,
   registerResourceCommands,
 } from "nomoss/providers/commands";
-import { StripeClient } from "../client/stripeClient.js";
-import type { StripePayload } from "../client/stripeClientModel.js";
 import type {
   StripeResourceConfiguration,
   StripeResourceOperation,
@@ -110,7 +110,7 @@ class StripeUpdateUnobservable extends Data.TaggedError(
  * of a different Stripe object cannot replace the owned resource.
  */
 export class StripeResourcePolicy extends Context.Service<StripeResourcePolicy>()(
-  "@nomoss/stripe/management/resourcePolicy/StripeResourcePolicy",
+  "@nomoss/stripe-provider/management/resourcePolicy/StripeResourcePolicy",
   {
     make: Effect.gen(function* () {
       const client = yield* StripeClient;

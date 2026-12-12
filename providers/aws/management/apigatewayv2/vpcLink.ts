@@ -1,10 +1,10 @@
-import { makeApiGatewayV2Client } from "@nomoss/aws/apigatewayv2";
+import { makeApiGatewayV2Client } from "@nomoss/aws-sdk/apigatewayv2";
 import {
   CreateVpcLinkRequest,
   GetVpcLinkResponseContent,
   UpdateVpcLinkRequest,
-} from "@nomoss/aws/apigatewayv2/schemas";
-import { AwsServiceError } from "@nomoss/aws/model";
+} from "@nomoss/aws-sdk/apigatewayv2/schemas";
+import { AwsServiceError } from "@nomoss/aws-sdk-core/model";
 import {
   Context,
   Data,
@@ -77,7 +77,7 @@ class GatewayVpcLinkFailed extends Data.TaggedError("GatewayVpcLinkFailed")<{
  * @see ../../../../refs/effect/packages/effect/src/Stream.ts (filterEffect)
  */
 export class GatewayVpcLinkPolicy extends Context.Service<GatewayVpcLinkPolicy>()(
-  "@nomoss/aws/management/apigatewayv2/vpcLink/GatewayVpcLinkPolicy",
+  "@nomoss/aws-provider/management/apigatewayv2/vpcLink/GatewayVpcLinkPolicy",
   {
     make: Effect.gen(function* () {
       const gateway = yield* makeApiGatewayV2Client;

@@ -1,6 +1,6 @@
-import { makeAmplifyClient } from "@nomoss/aws/amplify";
-import type { GetBackendEnvironmentResponseContent } from "@nomoss/aws/amplify/schemas";
-import { AwsArn } from "@nomoss/aws/model";
+import { makeAmplifyClient } from "@nomoss/aws-sdk/amplify";
+import type { GetBackendEnvironmentResponseContent } from "@nomoss/aws-sdk/amplify/schemas";
+import { AwsArn } from "@nomoss/aws-sdk-core/model";
 import { Context, Effect, Layer, Schema, Struct } from "effect";
 import { ResourceLifecycle } from "nomoss/core/resource/resourceLifecycle";
 import {
@@ -47,7 +47,7 @@ const request = Schema.decodeUnknownEffect(
  * @see ../../../../refs/effect/packages/effect/src/Schema.ts (encodeKeys)
  */
 export class AmplifyBackendEnvironmentPolicy extends Context.Service<AmplifyBackendEnvironmentPolicy>()(
-  "@nomoss/aws/management/amplify/backendEnvironment/AmplifyBackendEnvironmentPolicy",
+  "@nomoss/aws-provider/management/amplify/backendEnvironment/AmplifyBackendEnvironmentPolicy",
   {
     make: Effect.gen(function* () {
       const amplify = yield* makeAmplifyClient;

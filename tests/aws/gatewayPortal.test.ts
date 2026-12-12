@@ -1,13 +1,13 @@
 import { assert, it } from "@effect/vitest";
-import { makeApiGatewayV2Client } from "@nomoss/aws/apigatewayv2";
-import { AwsArn } from "@nomoss/aws/model";
-import { AWSPortal } from "@nomoss/aws/resources/apigatewayv2/portal";
-import { AWSPortalProduct } from "@nomoss/aws/resources/apigatewayv2/portalproduct";
-import { AWSProductPage } from "@nomoss/aws/resources/apigatewayv2/productpage";
+import { AWSPortal } from "@nomoss/aws-provider/resources/apigatewayv2/portal";
+import { AWSPortalProduct } from "@nomoss/aws-provider/resources/apigatewayv2/portalproduct";
+import { AWSProductPage } from "@nomoss/aws-provider/resources/apigatewayv2/productpage";
 import {
   AWSProductRestEndpointPage,
   type AWSProductRestEndpointPageProps,
-} from "@nomoss/aws/resources/apigatewayv2/productrestendpointpage";
+} from "@nomoss/aws-provider/resources/apigatewayv2/productrestendpointpage";
+import { makeApiGatewayV2Client } from "@nomoss/aws-sdk/apigatewayv2";
+import { AwsArn } from "@nomoss/aws-sdk-core/model";
 import { Effect, Option, Schema } from "effect";
 import { ResourceStackOperations } from "../../src/core/stack/resourceStackOperations.js";
 import {

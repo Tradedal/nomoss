@@ -4,21 +4,19 @@
 
 **Status:** Experimental
 
-`nomoss` manages infrastructure declared in TypeScript. It generates resource declarations and API clients from provider specifications so your application uses the provider's types and validation rules. A stack compares its declarations with saved state, then calls the provider to apply the plan.
+`nomoss` is the infrastructure as code engine for TypeScript and Effect. It plans and applies changes to infrastructure stacks and tracks resource state. A stack provider supplies resource declarations and decides how to carry out the plan through its API.
 
 ## Support
 
-Install the provider packages your application uses. [`@nomoss/aws`](https://github.com/Tradedal/nomoss/blob/dev/providers/aws/README.md) provides the AWS SDK and manages resources such as VPC networks, IAM roles, S3 buckets, and Lambda functions. Check the [AWS coverage guide](docs/application/aws-resource-coverage.md) before you deploy a generated declaration. [`@nomoss/stripe`](https://github.com/Tradedal/nomoss/blob/dev/src/providers/stripe/README.md) manages products, prices, and billing portals. [`@nomoss/tastytrade`](https://github.com/Tradedal/nomoss/blob/dev/src/providers/tastytrade/README.md) calls the brokerage API for accounts, positions, option chains, and orders.
+Install the stack providers your application uses. [AWS Provider](providers/aws/README.md) manages resources such as SQS queues and S3 buckets. [Stripe Provider](src/providers/stripe/README.md) manages billing resources such as products, prices, and billing portals. Use the [package guide](https://github.com/Tradedal/nomoss/blob/dev/docs/application/provider-packages.md) to choose an SDK for direct API calls.
 
 ## Install
 
 Use Node.js 24 or later. The example below uses the Stripe provider. If your project runs the TypeScript compiler, include the Node.js types.
 
 ```sh
-npm install nomoss@dev @nomoss/stripe@dev effect@4.1.7 @effect/platform-node@4.1.7
+npm install nomoss@dev @nomoss/stripe-provider@dev effect@4.2.1 @effect/platform-node@4.2.1
 ```
-
-If you used the earlier provider imports, follow the [package migration guide](docs/application/provider-packages.md).
 
 ## Configure
 
@@ -37,7 +35,7 @@ import { NodeServices } from "@effect/platform-node";
 import { Effect, Layer } from "effect";
 import { stackCommandRuntimeLayer } from "nomoss/cli";
 import { localState, ResourceStackOperations } from "nomoss/core";
-import { providers, StripeResources } from "@nomoss/stripe";
+import { providers, StripeResources } from "@nomoss/stripe-provider";
 
 const resources = Effect.gen(function* () {
   const stripe = yield* StripeResources;
@@ -91,11 +89,11 @@ The [example guide](examples/README.md) lists the commands each stack supports. 
 
 Each resource definition selects provider operations and maps resource properties to their inputs. If a provider requires a specific sequence or decision, the definition can use a typed [Effect](https://effect.website/) operation. When a provider specification changes, contributors can regenerate the corresponding types and validators together.
 
-![Nomoss generates TypeScript resource definitions and API clients from provider specifications. You write a stack using those definitions, and Nomoss deploys it through the clients.](media/nomoss-stack-flow.png)
+![Nomoss generates TypeScript resource definitions and API clients from provider specifications. You write a stack using those definitions, and Nomoss deploys it through the clients.](https://raw.githubusercontent.com/Tradedal/nomoss/dev/media/nomoss-stack-flow.png)
 
 ## Demo
 
-![Nomoss HTTP terminal demo](media/nomoss-http-demo.gif)
+![Nomoss HTTP terminal demo](https://raw.githubusercontent.com/Tradedal/nomoss/dev/media/nomoss-http-demo.gif)
 
 ## Documentation
 

@@ -1,15 +1,15 @@
 import { expect, it } from "@effect/vitest";
-import { awsClientLayer } from "@nomoss/aws";
+import { awsClientConfigLayerFromProvider } from "@nomoss/aws-credentials";
+import { makeElasticLoadBalancingV2Client } from "@nomoss/aws-sdk/elastic-load-balancing-v2";
+import { makeIAMClient } from "@nomoss/aws-sdk/iam";
+import { makeSNSClient } from "@nomoss/aws-sdk/sns";
+import { awsClientLayer } from "@nomoss/aws-sdk-core";
 import {
   AwsCredentials,
   AwsRegion,
-  awsClientConfigLayerFromProvider,
   awsCredentialProviderLayer,
-} from "@nomoss/aws/config";
-import { makeElasticLoadBalancingV2Client } from "@nomoss/aws/elastic-load-balancing-v2";
-import { makeIAMClient } from "@nomoss/aws/iam";
-import { AwsRegionName } from "@nomoss/aws/model";
-import { makeSNSClient } from "@nomoss/aws/sns";
+} from "@nomoss/aws-sdk-core/config";
+import { AwsRegionName } from "@nomoss/aws-sdk-core/model";
 import { Effect, Layer, Match, Option, Schema } from "effect";
 import { HttpClient, HttpClientResponse } from "effect/http";
 

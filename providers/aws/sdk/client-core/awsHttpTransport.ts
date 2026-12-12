@@ -257,7 +257,7 @@ const makeAwsHttpTransport = /* @__PURE__ */ Effect.gen(function* () {
  * @see ../../../../refs/effect/packages/effect/src/http/HttpClient.ts (makeWith and withScope)
  */
 export class AwsHttpTransport extends Context.Service<AwsHttpTransport>()(
-  "@nomoss/aws/sdk/client-core/awsHttpTransport",
+  "@nomoss/aws-sdk-core/awsHttpTransport",
   { make: makeAwsHttpTransport },
 ) {
   /**

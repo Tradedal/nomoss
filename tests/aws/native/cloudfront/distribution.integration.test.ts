@@ -1,6 +1,6 @@
 import { assert, it } from "@effect/vitest";
-import { AwsAccountId } from "@nomoss/aws/model";
-import { makeS3Client } from "@nomoss/aws/s3";
+import { makeS3Client } from "@nomoss/aws-sdk/s3";
+import { AwsAccountId } from "@nomoss/aws-sdk-core/model";
 import { Config, Data, Effect, Layer } from "effect";
 import { SecureRandom } from "effect/crypto";
 import { FetchHttpClient, HttpClient } from "effect/http";

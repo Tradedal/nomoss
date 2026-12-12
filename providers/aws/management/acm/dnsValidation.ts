@@ -1,7 +1,7 @@
-import type { ResourceRecord } from "@nomoss/aws/acm/schemas";
-import { AwsServiceError } from "@nomoss/aws/model";
-import { makeRoute53Client } from "@nomoss/aws/route-53";
-import type { ResourceRecordSet } from "@nomoss/aws/route-53/schemas";
+import type { ResourceRecord } from "@nomoss/aws-sdk/acm/schemas";
+import { makeRoute53Client } from "@nomoss/aws-sdk/route-53";
+import type { ResourceRecordSet } from "@nomoss/aws-sdk/route-53/schemas";
+import { AwsServiceError } from "@nomoss/aws-sdk-core/model";
 import {
   Array as Arr,
   Context,
@@ -36,7 +36,7 @@ class CertificateDnsValidationConflict extends Data.TaggedError(
  * @see ../../../../refs/aws-api-models/models/route-53/service/2013-04-01/route-53-2013-04-01.json (ChangeResourceRecordSets)
  */
 export class AcmDnsValidation extends Context.Service<AcmDnsValidation>()(
-  "@nomoss/aws/management/acm/dnsValidation/AcmDnsValidation",
+  "@nomoss/aws-provider/management/acm/dnsValidation/AcmDnsValidation",
   {
     make: Effect.gen(function* () {
       const route53 = yield* makeRoute53Client;

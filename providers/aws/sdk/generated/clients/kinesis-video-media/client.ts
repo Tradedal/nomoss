@@ -1,5 +1,5 @@
-import { awsHttpApiClient as AwsClient } from "@nomoss/aws/http-client";
-import type { AwsServiceDefinition } from "@nomoss/aws/model";
+import { awsHttpApiClient as AwsClient } from "@nomoss/aws-sdk-core/http-client";
+import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
 import { map as FxEffect_map } from "effect/Effect";
 import { flow as FxFunction_flow } from "effect/Function";
 import {

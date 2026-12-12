@@ -1,10 +1,10 @@
 import { isIPv4 } from "node:net";
+import { GetRoleRequest } from "@nomoss/aws-sdk/iam/schemas";
 import {
   AwsClientConfigurationError,
   AwsCredentials,
   AwsSessionToken,
-} from "@nomoss/aws/config";
-import { GetRoleRequest } from "@nomoss/aws/iam/schemas";
+} from "@nomoss/aws-sdk-core/config";
 import * as Config from "effect/Config";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -88,7 +88,7 @@ const containerRelativePath = Schema.NonEmptyString.check(
  * IMDSv2. Expiration comes from the selected metadata service.
  */
 export class AwsMetadataCredentials extends Context.Service<AwsMetadataCredentials>()(
-  "@nomoss/aws/sdk/credentials/awsMetadataCredentials",
+  "@nomoss/aws-credentials/awsMetadataCredentials",
   {
     make: Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;

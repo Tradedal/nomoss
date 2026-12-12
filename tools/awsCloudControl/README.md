@@ -14,6 +14,6 @@ The [model reader](clientModelReader.ts) checks that the selected operations use
 
 `AwsClient.bindOperation` connects a generated service operation to the shared AWS execution services. It encodes caller input through the generated schema and supplies any absent modeled idempotency token before serialization. The request executes through Effect's HTTP client, and the generated output schema validates the response. The shared AWS graph supplies signing, credential refresh, regional resolution, modeled error validation, retries, and interruption behavior.
 
-Import `makeCloudControlClient` from `@nomoss/aws/cloudcontrol` to call the API directly.
+Import `makeCloudControlClient` from `@nomoss/aws-sdk/cloudcontrol` to call the API directly.
 
 The [generation architecture](../../docs/application/generation-architecture.md) explains how provider definitions become validated operation contracts and resource declarations, and how lifecycle services use those contracts to execute requests and save provider results.

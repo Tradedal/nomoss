@@ -1,6 +1,7 @@
-import { makeEC2Client } from "@nomoss/aws/ec2";
-import { AllocateAddressRequest, Tag } from "@nomoss/aws/ec2/schemas";
-import { AwsServiceError } from "@nomoss/aws/model";
+import { makeEC2Client } from "@nomoss/aws-sdk/ec2";
+import { AllocateAddressRequest, Tag } from "@nomoss/aws-sdk/ec2/schemas";
+import { AwsSingleAttempt } from "@nomoss/aws-sdk-core/http-transport";
+import { AwsServiceError } from "@nomoss/aws-sdk-core/model";
 import {
   Array as Arr,
   Context,
@@ -20,7 +21,6 @@ import {
   type ResourceUpdate,
 } from "nomoss/core/resource/resourceLifecycle";
 import { AWSEIPRequestSchema } from "../../generated/resources/ec2/eip.js";
-import { AwsSingleAttempt } from "../../sdk/client-core/awsHttpTransport.js";
 import { makeEc2CreateAttempt } from "./createAttempt.js";
 import { ec2ResourceTags } from "./resourceTags.js";
 
@@ -88,7 +88,7 @@ class ElasticIpIdentityMismatch extends Data.TaggedError(
  * @see ../../../../refs/aws-api-models/models/ec2/service/2016-11-15/ec2-2016-11-15.json (AllocateAddressRequest and DescribeAddressesRequest.Filters)
  */
 export class ElasticIpPolicy extends Context.Service<ElasticIpPolicy>()(
-  "@nomoss/aws/management/ec2/elasticIp/ElasticIpPolicy",
+  "@nomoss/aws-provider/management/ec2/elasticIp/ElasticIpPolicy",
   {
     make: Effect.gen(function* () {
       const ec2 = yield* makeEC2Client;

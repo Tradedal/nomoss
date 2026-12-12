@@ -79,15 +79,6 @@ export const stripeApiBaseUrl = "https://example.invalid";
 ",
   "/index.ts": "export * from "./configuration.js";
 export * from "./catalog.js";
-export * from "./resourceCatalog.js";
-export * from "./resourceOutputs.js";
-export * from "./resourceCommands.js";
-export * from "./resourceDeclarations.js";
-export * from "./resourceBindings/Thing.js";
-export * from "./resourceInputs/ExampleThingPropsSchema.js";
-export * from "./resourceInputs/ExampleThingPropsEntitySchema.js";
-export * from "./resourceInputs/ExampleThingDeclarationPropsSchema.js";
-export * from "./resourceInputs/ExampleThingDeclarationPropsEntitySchema.js";
 export * from "./things.js";
 ",
   "/models/common.ts": "// biome-ignore-all lint/complexity/useRegexLiterals: Preserve the provider pattern source and flags.
@@ -127,10 +118,10 @@ import { ResourceDeclaration, type ResourceEntity, type ResourceKey } from "nomo
 import type { ExampleThingProps } from "../resourceInputs/ExampleThingPropsSchema.js";
 import type { ExampleThingDeclarationPropsEntity } from "../resourceInputs/ExampleThingDeclarationPropsEntitySchema.js";
 import { ExampleThingOutputsSchema, type ExampleThingOutputs } from "../resourceOutputs.js";
-import { CreateThingInput, type CreateThingOutput } from "../things.js";
-import type { ReadThingInput, ReadThingOutput } from "../things.js";
-import { StripeClient } from "../../stripeClient.js";
-import { CreateThingOperation, ReadThingOperation } from "../things.js";
+import { CreateThingInput, type CreateThingOutput } from "@nomoss/stripe-sdk/things";
+import type { ReadThingInput, ReadThingOutput } from "@nomoss/stripe-sdk/things";
+import { StripeClient } from "@nomoss/stripe-sdk";
+import { CreateThingOperation, ReadThingOperation } from "@nomoss/stripe-sdk/things";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 /**
@@ -167,7 +158,7 @@ export function bindExampleThingReadInput(outputs: ExampleThingOutputs): ReadThi
  * Its reads identify the provider object through saved outputs. The application
  * supplies credentials and transport through its StripeClient service.
  */
-export class ExampleThingResourceClient extends (Context.Service)<ExampleThingResourceClient>()("@nomoss/stripe/client/generated/resourceBindings/Thing/ExampleThingResourceClient", {
+export class ExampleThingResourceClient extends (Context.Service)<ExampleThingResourceClient>()("@nomoss/stripe-provider/generated/resourceBindings/Thing/ExampleThingResourceClient", {
         make: (Effect.gen)(function* () {
             const client = yield* StripeClient;
 
@@ -386,9 +377,9 @@ import { stripeResourceCatalog } from "./resourceCatalog.js";
 import { ExampleThingDeclarationPropsSchema } from "./resourceInputs/ExampleThingDeclarationPropsSchema.js";
 import { ExampleThingOutputsSchema } from "./resourceOutputs.js";
 import { bindExampleThingReadInput, projectExampleThingOutputs } from "./resourceBindings/Thing.js";
-import { CreateThingOperation } from "./things.js";
-import { ReadThingOperation } from "./things.js";
-import { stripeResourcePolicyDefinition, stripeResourcePoliciesLayer } from "../../management/resourcePolicy.js";
+import { CreateThingOperation } from "@nomoss/stripe-sdk/things";
+import { ReadThingOperation } from "@nomoss/stripe-sdk/things";
+import { stripeResourcePolicyDefinition, stripeResourcePoliciesLayer } from "../management/resourcePolicy.js";
 
 const stripeThingResourcePolicyDefinition = stripeResourcePolicyDefinition({
         propsSchema: ExampleThingDeclarationPropsSchema,
@@ -749,17 +740,6 @@ export const stripeApiBaseUrl = "https://example.invalid";
 ",
   "/index.ts": "export * from "./configuration.js";
 export * from "./catalog.js";
-export * from "./resourceCatalog.js";
-export * from "./resourceOutputs.js";
-export * from "./resourceCommands.js";
-export * from "./resourceDeclarations.js";
-export * from "./resourceBindings/Thing.js";
-export * from "./resourceBindings/CatalogExport.js";
-export * from "./resourceInputs/ExampleThingPropsSchema.js";
-export * from "./resourceInputs/ExampleThingPropsEntitySchema.js";
-export * from "./resourceInputs/ExampleCatalogExportPropsSchema.js";
-export * from "./resourceInputs/ExampleCatalogExportPropsEntitySchema.js";
-export * from "./resourceInputs/ExampleCatalogExportDocumentSchema.js";
 export * from "./things.js";
 ",
   "/models/common.ts": "// biome-ignore-all lint/complexity/useRegexLiterals: Preserve the provider pattern source and flags.
@@ -838,10 +818,10 @@ import { ResourceDeclaration, type ResourceEntity, type ResourceKey } from "nomo
 import type { ExampleThingProps } from "../resourceInputs/ExampleThingPropsSchema.js";
 import type { ExampleThingPropsEntity } from "../resourceInputs/ExampleThingPropsEntitySchema.js";
 import { ExampleThingOutputsSchema, type ExampleThingOutputs } from "../resourceOutputs.js";
-import { CreateThingInput, type CreateThingOutput } from "../things.js";
-import type { ReadThingInput, ReadThingOutput } from "../things.js";
-import { StripeClient } from "../../stripeClient.js";
-import { CreateThingOperation, ReadThingOperation } from "../things.js";
+import { CreateThingInput, type CreateThingOutput } from "@nomoss/stripe-sdk/things";
+import type { ReadThingInput, ReadThingOutput } from "@nomoss/stripe-sdk/things";
+import { StripeClient } from "@nomoss/stripe-sdk";
+import { CreateThingOperation, ReadThingOperation } from "@nomoss/stripe-sdk/things";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 /**
@@ -878,7 +858,7 @@ export function bindExampleThingReadInput(outputs: ExampleThingOutputs): ReadThi
  * Its reads identify the provider object through saved outputs. The application
  * supplies credentials and transport through its StripeClient service.
  */
-export class ExampleThingResourceClient extends (Context.Service)<ExampleThingResourceClient>()("@nomoss/stripe/client/generated/resourceBindings/Thing/ExampleThingResourceClient", {
+export class ExampleThingResourceClient extends (Context.Service)<ExampleThingResourceClient>()("@nomoss/stripe-provider/generated/resourceBindings/Thing/ExampleThingResourceClient", {
         make: (Effect.gen)(function* () {
             const client = yield* StripeClient;
 
@@ -1140,9 +1120,9 @@ import { ExampleCatalogExportPropsSchema } from "./resourceInputs/ExampleCatalog
 import { ExampleCatalogExportDocumentSchema } from "./resourceInputs/ExampleCatalogExportDocumentSchema.js";
 import { ExampleCatalogExportOutputsSchema } from "./resourceOutputs.js";
 import { jsonFileResourcePolicyRegistration } from "nomoss/providers/file";
-import { CreateThingOperation } from "./things.js";
-import { ReadThingOperation } from "./things.js";
-import { stripeResourcePolicyDefinition, stripeResourcePoliciesLayer } from "../../management/resourcePolicy.js";
+import { CreateThingOperation } from "@nomoss/stripe-sdk/things";
+import { ReadThingOperation } from "@nomoss/stripe-sdk/things";
+import { stripeResourcePolicyDefinition, stripeResourcePoliciesLayer } from "../management/resourcePolicy.js";
 
 const stripeThingResourcePolicyDefinition = stripeResourcePolicyDefinition({
         propsSchema: ExampleThingPropsSchema,
@@ -1581,13 +1561,6 @@ export const stripeApiBaseUrl = "https://example.invalid";
 ",
   "/index.ts": "export * from "./configuration.js";
 export * from "./catalog.js";
-export * from "./resourceCatalog.js";
-export * from "./resourceOutputs.js";
-export * from "./resourceCommands.js";
-export * from "./resourceDeclarations.js";
-export * from "./resourceBindings/Thing.js";
-export * from "./resourceInputs/ExampleThingPropsSchema.js";
-export * from "./resourceInputs/ExampleThingPropsEntitySchema.js";
 export * from "./things.js";
 ",
   "/models/common.ts": "// biome-ignore-all lint/complexity/useRegexLiterals: Preserve the provider pattern source and flags.
@@ -1627,10 +1600,10 @@ import { ResourceDeclaration, type ResourceEntity, type ResourceKey } from "nomo
 import type { ExampleThingProps } from "../resourceInputs/ExampleThingPropsSchema.js";
 import type { ExampleThingPropsEntity } from "../resourceInputs/ExampleThingPropsEntitySchema.js";
 import { ExampleThingOutputsSchema, type ExampleThingOutputs } from "../resourceOutputs.js";
-import { CreateThingInput, type CreateThingOutput } from "../things.js";
-import type { ReadThingInput, ReadThingOutput } from "../things.js";
-import { StripeClient } from "../../stripeClient.js";
-import { CreateThingOperation, ReadThingOperation } from "../things.js";
+import { CreateThingInput, type CreateThingOutput } from "@nomoss/stripe-sdk/things";
+import type { ReadThingInput, ReadThingOutput } from "@nomoss/stripe-sdk/things";
+import { StripeClient } from "@nomoss/stripe-sdk";
+import { CreateThingOperation, ReadThingOperation } from "@nomoss/stripe-sdk/things";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 /**
@@ -1667,7 +1640,7 @@ export function bindExampleThingReadInput(outputs: ExampleThingOutputs): ReadThi
  * Its reads identify the provider object through saved outputs. The application
  * supplies credentials and transport through its StripeClient service.
  */
-export class ExampleThingResourceClient extends (Context.Service)<ExampleThingResourceClient>()("@nomoss/stripe/client/generated/resourceBindings/Thing/ExampleThingResourceClient", {
+export class ExampleThingResourceClient extends (Context.Service)<ExampleThingResourceClient>()("@nomoss/stripe-provider/generated/resourceBindings/Thing/ExampleThingResourceClient", {
         make: (Effect.gen)(function* () {
             const client = yield* StripeClient;
 
@@ -1876,10 +1849,10 @@ import { stripeResourceCatalog } from "./resourceCatalog.js";
 import { ExampleThingPropsSchema } from "./resourceInputs/ExampleThingPropsSchema.js";
 import { ExampleThingOutputsSchema } from "./resourceOutputs.js";
 import { bindExampleThingReadInput, projectExampleThingOutputs } from "./resourceBindings/Thing.js";
-import { CreateThingOperation } from "./things.js";
-import { ReadThingOperation } from "./things.js";
-import { RemoveThingOperation } from "./things.js";
-import { stripeResourcePolicyDefinition, stripeResourcePoliciesLayer } from "../../management/resourcePolicy.js";
+import { CreateThingOperation } from "@nomoss/stripe-sdk/things";
+import { ReadThingOperation } from "@nomoss/stripe-sdk/things";
+import { RemoveThingOperation } from "@nomoss/stripe-sdk/things";
+import { stripeResourcePolicyDefinition, stripeResourcePoliciesLayer } from "../management/resourcePolicy.js";
 
 const stripeThingResourcePolicyDefinition = stripeResourcePolicyDefinition({
         propsSchema: ExampleThingPropsSchema,
@@ -2619,22 +2592,6 @@ export const makeDependentsClient = /* @__PURE__ */ (Effect.gen)(function* () {
 ",
   "/index.ts": "export * from "./configuration.js";
 export * from "./catalog.js";
-export * from "./resourceCatalog.js";
-export * from "./resourceOutputs.js";
-export * from "./resourceCommands.js";
-export * from "./resourceDeclarations.js";
-export * from "./resourceBindings/Owner.js";
-export * from "./resourceBindings/Thing.js";
-export * from "./resourceBindings/OtherThing.js";
-export * from "./resourceBindings/Dependent.js";
-export * from "./resourceInputs/ExampleOwnerPropsSchema.js";
-export * from "./resourceInputs/ExampleOwnerPropsEntitySchema.js";
-export * from "./resourceInputs/ExampleThingPropsSchema.js";
-export * from "./resourceInputs/ExampleThingPropsEntitySchema.js";
-export * from "./resourceInputs/ExampleOtherThingPropsSchema.js";
-export * from "./resourceInputs/ExampleOtherThingPropsEntitySchema.js";
-export * from "./resourceInputs/ExampleDependentPropsSchema.js";
-export * from "./resourceInputs/ExampleDependentPropsEntitySchema.js";
 export * from "./owners.js";
 export * from "./ownersThings.js";
 export * from "./dependents.js";
@@ -2973,10 +2930,10 @@ import { ResourceDeclaration, type ResourceEntity, type ResourceKey } from "nomo
 import type { ExampleDependentProps } from "../resourceInputs/ExampleDependentPropsSchema.js";
 import type { ExampleDependentPropsEntity } from "../resourceInputs/ExampleDependentPropsEntitySchema.js";
 import { ExampleDependentOutputsSchema, type ExampleDependentOutputs } from "../resourceOutputs.js";
-import { CreateDependentInput, type CreateDependentOutput } from "../dependents.js";
-import type { ReadDependentInput, ReadDependentOutput } from "../dependents.js";
-import { StripeClient } from "../../stripeClient.js";
-import { CreateDependentOperation, ReadDependentOperation } from "../dependents.js";
+import { CreateDependentInput, type CreateDependentOutput } from "@nomoss/stripe-sdk/dependents";
+import type { ReadDependentInput, ReadDependentOutput } from "@nomoss/stripe-sdk/dependents";
+import { StripeClient } from "@nomoss/stripe-sdk";
+import { CreateDependentOperation, ReadDependentOperation } from "@nomoss/stripe-sdk/dependents";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 /**
@@ -3013,7 +2970,7 @@ export function bindExampleDependentReadInput(outputs: ExampleDependentOutputs):
  * Its reads identify the provider object through saved outputs. The application
  * supplies credentials and transport through its StripeClient service.
  */
-export class ExampleDependentResourceClient extends (Context.Service)<ExampleDependentResourceClient>()("@nomoss/stripe/client/generated/resourceBindings/Dependent/ExampleDependentResourceClient", {
+export class ExampleDependentResourceClient extends (Context.Service)<ExampleDependentResourceClient>()("@nomoss/stripe-provider/generated/resourceBindings/Dependent/ExampleDependentResourceClient", {
         make: (Effect.gen)(function* () {
             const client = yield* StripeClient;
 
@@ -3088,10 +3045,10 @@ import { ResourceDeclaration, type ResourceEntity, type ResourceKey } from "nomo
 import type { ExampleOtherThingProps } from "../resourceInputs/ExampleOtherThingPropsSchema.js";
 import type { ExampleOtherThingPropsEntity } from "../resourceInputs/ExampleOtherThingPropsEntitySchema.js";
 import { ExampleOtherThingOutputsSchema, type ExampleOtherThingOutputs } from "../resourceOutputs.js";
-import { CreateThingInput, type CreateThingOutput } from "../ownersThings.js";
-import type { ReadThingInput, ReadThingOutput } from "../ownersThings.js";
-import { StripeClient } from "../../stripeClient.js";
-import { CreateThingOperation, ReadThingOperation } from "../ownersThings.js";
+import { CreateThingInput, type CreateThingOutput } from "@nomoss/stripe-sdk/ownersThings";
+import type { ReadThingInput, ReadThingOutput } from "@nomoss/stripe-sdk/ownersThings";
+import { StripeClient } from "@nomoss/stripe-sdk";
+import { CreateThingOperation, ReadThingOperation } from "@nomoss/stripe-sdk/ownersThings";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 /**
@@ -3131,7 +3088,7 @@ export function bindExampleOtherThingReadInput(outputs: ExampleOtherThingOutputs
  * Its reads identify the provider object through saved outputs. The application
  * supplies credentials and transport through its StripeClient service.
  */
-export class ExampleOtherThingResourceClient extends (Context.Service)<ExampleOtherThingResourceClient>()("@nomoss/stripe/client/generated/resourceBindings/OtherThing/ExampleOtherThingResourceClient", {
+export class ExampleOtherThingResourceClient extends (Context.Service)<ExampleOtherThingResourceClient>()("@nomoss/stripe-provider/generated/resourceBindings/OtherThing/ExampleOtherThingResourceClient", {
         make: (Effect.gen)(function* () {
             const client = yield* StripeClient;
 
@@ -3214,10 +3171,10 @@ import { ResourceDeclaration, type ResourceEntity, type ResourceKey } from "nomo
 import type { ExampleOwnerProps } from "../resourceInputs/ExampleOwnerPropsSchema.js";
 import type { ExampleOwnerPropsEntity } from "../resourceInputs/ExampleOwnerPropsEntitySchema.js";
 import { ExampleOwnerOutputsSchema, type ExampleOwnerOutputs } from "../resourceOutputs.js";
-import { CreateOwnerInput, type CreateOwnerOutput } from "../owners.js";
-import type { ReadOwnerInput, ReadOwnerOutput } from "../owners.js";
-import { StripeClient } from "../../stripeClient.js";
-import { CreateOwnerOperation, ReadOwnerOperation } from "../owners.js";
+import { CreateOwnerInput, type CreateOwnerOutput } from "@nomoss/stripe-sdk/owners";
+import type { ReadOwnerInput, ReadOwnerOutput } from "@nomoss/stripe-sdk/owners";
+import { StripeClient } from "@nomoss/stripe-sdk";
+import { CreateOwnerOperation, ReadOwnerOperation } from "@nomoss/stripe-sdk/owners";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 /**
@@ -3254,7 +3211,7 @@ export function bindExampleOwnerReadInput(outputs: ExampleOwnerOutputs): ReadOwn
  * Its reads identify the provider object through saved outputs. The application
  * supplies credentials and transport through its StripeClient service.
  */
-export class ExampleOwnerResourceClient extends (Context.Service)<ExampleOwnerResourceClient>()("@nomoss/stripe/client/generated/resourceBindings/Owner/ExampleOwnerResourceClient", {
+export class ExampleOwnerResourceClient extends (Context.Service)<ExampleOwnerResourceClient>()("@nomoss/stripe-provider/generated/resourceBindings/Owner/ExampleOwnerResourceClient", {
         make: (Effect.gen)(function* () {
             const client = yield* StripeClient;
 
@@ -3329,10 +3286,10 @@ import { ResourceDeclaration, type ResourceEntity, type ResourceKey } from "nomo
 import type { ExampleThingProps } from "../resourceInputs/ExampleThingPropsSchema.js";
 import type { ExampleThingPropsEntity } from "../resourceInputs/ExampleThingPropsEntitySchema.js";
 import { ExampleThingOutputsSchema, type ExampleThingOutputs } from "../resourceOutputs.js";
-import { CreateThingInput, type CreateThingOutput } from "../ownersThings.js";
-import type { ReadThingInput, ReadThingOutput } from "../ownersThings.js";
-import { StripeClient } from "../../stripeClient.js";
-import { CreateThingOperation, ReadThingOperation } from "../ownersThings.js";
+import { CreateThingInput, type CreateThingOutput } from "@nomoss/stripe-sdk/ownersThings";
+import type { ReadThingInput, ReadThingOutput } from "@nomoss/stripe-sdk/ownersThings";
+import { StripeClient } from "@nomoss/stripe-sdk";
+import { CreateThingOperation, ReadThingOperation } from "@nomoss/stripe-sdk/ownersThings";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 /**
@@ -3372,7 +3329,7 @@ export function bindExampleThingReadInput(outputs: ExampleThingOutputs): ReadThi
  * Its reads identify the provider object through saved outputs. The application
  * supplies credentials and transport through its StripeClient service.
  */
-export class ExampleThingResourceClient extends (Context.Service)<ExampleThingResourceClient>()("@nomoss/stripe/client/generated/resourceBindings/Thing/ExampleThingResourceClient", {
+export class ExampleThingResourceClient extends (Context.Service)<ExampleThingResourceClient>()("@nomoss/stripe-provider/generated/resourceBindings/Thing/ExampleThingResourceClient", {
         make: (Effect.gen)(function* () {
             const client = yield* StripeClient;
 
@@ -3845,16 +3802,16 @@ import { bindExampleOtherThingReadInput, projectExampleOtherThingOutputs } from 
 import { ExampleDependentPropsSchema } from "./resourceInputs/ExampleDependentPropsSchema.js";
 import { ExampleDependentOutputsSchema } from "./resourceOutputs.js";
 import { bindExampleDependentReadInput, projectExampleDependentOutputs } from "./resourceBindings/Dependent.js";
-import { CreateOwnerOperation } from "./owners.js";
-import { ReadOwnerOperation } from "./owners.js";
-import { RemoveOwnerOperation } from "./owners.js";
-import { CreateThingOperation } from "./ownersThings.js";
-import { ReadThingOperation } from "./ownersThings.js";
-import { RemoveThingOperation } from "./ownersThings.js";
-import { CreateDependentOperation } from "./dependents.js";
-import { ReadDependentOperation } from "./dependents.js";
-import { RemoveDependentOperation } from "./dependents.js";
-import { stripeResourcePolicyDefinition, stripeResourcePoliciesLayer } from "../../management/resourcePolicy.js";
+import { CreateOwnerOperation } from "@nomoss/stripe-sdk/owners";
+import { ReadOwnerOperation } from "@nomoss/stripe-sdk/owners";
+import { RemoveOwnerOperation } from "@nomoss/stripe-sdk/owners";
+import { CreateThingOperation } from "@nomoss/stripe-sdk/ownersThings";
+import { ReadThingOperation } from "@nomoss/stripe-sdk/ownersThings";
+import { RemoveThingOperation } from "@nomoss/stripe-sdk/ownersThings";
+import { CreateDependentOperation } from "@nomoss/stripe-sdk/dependents";
+import { ReadDependentOperation } from "@nomoss/stripe-sdk/dependents";
+import { RemoveDependentOperation } from "@nomoss/stripe-sdk/dependents";
+import { stripeResourcePolicyDefinition, stripeResourcePoliciesLayer } from "../management/resourcePolicy.js";
 
 const stripeOwnerResourcePolicyDefinition = stripeResourcePolicyDefinition({
         propsSchema: ExampleOwnerPropsSchema,
@@ -4250,7 +4207,7 @@ export const ExampleThingPropsSchemaInputResourceInputItems = Schema.Array(Schem
   "/resourceOutputs.ts": "// biome-ignore-all lint/complexity/useRegexLiterals: Preserve the provider pattern source and flags.
 import { Schema } from "effect";
 import { Function as Fn } from "effect";
-import { Stripething, Stripeother_thing } from "./models/common.js";
+import { Stripething, Stripeother_thing } from "@nomoss/stripe-sdk/models/common";
 
 const initializeSchema = /* @__PURE__ */ (Fn.apply)(undefined);
 export const ExampleOwnerOutputsSchema = /* @__PURE__ */ initializeSchema(() => (Schema.Struct)({
@@ -4357,13 +4314,6 @@ export const stripeApiBaseUrl = "https://example.invalid";
 ",
   "/index.ts": "export * from "./configuration.js";
 export * from "./catalog.js";
-export * from "./resourceCatalog.js";
-export * from "./resourceOutputs.js";
-export * from "./resourceCommands.js";
-export * from "./resourceDeclarations.js";
-export * from "./resourceBindings/Thing.js";
-export * from "./resourceInputs/ExampleThingPropsSchema.js";
-export * from "./resourceInputs/ExampleThingPropsEntitySchema.js";
 export * from "./things.js";
 ",
   "/models/common.ts": "// biome-ignore-all lint/complexity/useRegexLiterals: Preserve the provider pattern source and flags.
@@ -4403,10 +4353,10 @@ import { ResourceDeclaration, type ResourceEntity, type ResourceKey } from "nomo
 import type { ExampleThingProps } from "../resourceInputs/ExampleThingPropsSchema.js";
 import type { ExampleThingPropsEntity } from "../resourceInputs/ExampleThingPropsEntitySchema.js";
 import { ExampleThingOutputsSchema, type ExampleThingOutputs } from "../resourceOutputs.js";
-import { CreateThingInput, type CreateThingOutput } from "../things.js";
-import type { ReadThingInput, ReadThingOutput } from "../things.js";
-import { StripeClient } from "../../stripeClient.js";
-import { CreateThingOperation, ReadThingOperation } from "../things.js";
+import { CreateThingInput, type CreateThingOutput } from "@nomoss/stripe-sdk/things";
+import type { ReadThingInput, ReadThingOutput } from "@nomoss/stripe-sdk/things";
+import { StripeClient } from "@nomoss/stripe-sdk";
+import { CreateThingOperation, ReadThingOperation } from "@nomoss/stripe-sdk/things";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 /**
@@ -4443,7 +4393,7 @@ export function bindExampleThingReadInput(outputs: ExampleThingOutputs): ReadThi
  * Its reads identify the provider object through saved outputs. The application
  * supplies credentials and transport through its StripeClient service.
  */
-export class ExampleThingResourceClient extends (Context.Service)<ExampleThingResourceClient>()("@nomoss/stripe/client/generated/resourceBindings/Thing/ExampleThingResourceClient", {
+export class ExampleThingResourceClient extends (Context.Service)<ExampleThingResourceClient>()("@nomoss/stripe-provider/generated/resourceBindings/Thing/ExampleThingResourceClient", {
         make: (Effect.gen)(function* () {
             const client = yield* StripeClient;
 
@@ -4654,9 +4604,9 @@ import { stripeResourceCatalog } from "./resourceCatalog.js";
 import { ExampleThingPropsSchema } from "./resourceInputs/ExampleThingPropsSchema.js";
 import { ExampleThingOutputsSchema } from "./resourceOutputs.js";
 import { bindExampleThingReadInput, projectExampleThingOutputs } from "./resourceBindings/Thing.js";
-import { CreateThingOperation } from "./things.js";
-import { ReadThingOperation } from "./things.js";
-import { stripeResourcePolicyDefinition, stripeResourcePoliciesLayer } from "../../management/resourcePolicy.js";
+import { CreateThingOperation } from "@nomoss/stripe-sdk/things";
+import { ReadThingOperation } from "@nomoss/stripe-sdk/things";
+import { stripeResourcePolicyDefinition, stripeResourcePoliciesLayer } from "../management/resourcePolicy.js";
 
 const stripeThingResourcePolicyDefinition = stripeResourcePolicyDefinition({
         propsSchema: ExampleThingPropsSchema,
@@ -4962,13 +4912,6 @@ export const stripeApiBaseUrl = "https://example.invalid";
 ",
   "/index.ts": "export * from "./configuration.js";
 export * from "./catalog.js";
-export * from "./resourceCatalog.js";
-export * from "./resourceOutputs.js";
-export * from "./resourceCommands.js";
-export * from "./resourceDeclarations.js";
-export * from "./resourceBindings/Thing.js";
-export * from "./resourceInputs/ExampleThingPropsSchema.js";
-export * from "./resourceInputs/ExampleThingPropsEntitySchema.js";
 export * from "./things.js";
 ",
   "/models/common.ts": "// biome-ignore-all lint/complexity/useRegexLiterals: Preserve the provider pattern source and flags.
@@ -5014,10 +4957,10 @@ import { ResourceDeclaration, type ResourceEntity, type ResourceKey } from "nomo
 import type { ExampleThingProps } from "../resourceInputs/ExampleThingPropsSchema.js";
 import type { ExampleThingPropsEntity } from "../resourceInputs/ExampleThingPropsEntitySchema.js";
 import { ExampleThingOutputsSchema, type ExampleThingOutputs } from "../resourceOutputs.js";
-import { CreateThingInput, type CreateThingOutput } from "../things.js";
-import type { ReadThingInput, ReadThingOutput } from "../things.js";
-import { StripeClient } from "../../stripeClient.js";
-import { CreateThingOperation, ReadThingOperation } from "../things.js";
+import { CreateThingInput, type CreateThingOutput } from "@nomoss/stripe-sdk/things";
+import type { ReadThingInput, ReadThingOutput } from "@nomoss/stripe-sdk/things";
+import { StripeClient } from "@nomoss/stripe-sdk";
+import { CreateThingOperation, ReadThingOperation } from "@nomoss/stripe-sdk/things";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 /**
@@ -5054,7 +4997,7 @@ export function bindExampleThingReadInput(outputs: ExampleThingOutputs): ReadThi
  * Its reads identify the provider object through saved outputs. The application
  * supplies credentials and transport through its StripeClient service.
  */
-export class ExampleThingResourceClient extends (Context.Service)<ExampleThingResourceClient>()("@nomoss/stripe/client/generated/resourceBindings/Thing/ExampleThingResourceClient", {
+export class ExampleThingResourceClient extends (Context.Service)<ExampleThingResourceClient>()("@nomoss/stripe-provider/generated/resourceBindings/Thing/ExampleThingResourceClient", {
         make: (Effect.gen)(function* () {
             const client = yield* StripeClient;
 
@@ -5265,9 +5208,9 @@ import { stripeResourceCatalog } from "./resourceCatalog.js";
 import { ExampleThingPropsSchema } from "./resourceInputs/ExampleThingPropsSchema.js";
 import { ExampleThingOutputsSchema } from "./resourceOutputs.js";
 import { bindExampleThingReadInput, projectExampleThingOutputs } from "./resourceBindings/Thing.js";
-import { CreateThingOperation } from "./things.js";
-import { ReadThingOperation } from "./things.js";
-import { stripeResourcePolicyDefinition, stripeResourcePoliciesLayer } from "../../management/resourcePolicy.js";
+import { CreateThingOperation } from "@nomoss/stripe-sdk/things";
+import { ReadThingOperation } from "@nomoss/stripe-sdk/things";
+import { stripeResourcePolicyDefinition, stripeResourcePoliciesLayer } from "../management/resourcePolicy.js";
 
 const stripeThingResourcePolicyDefinition = stripeResourcePolicyDefinition({
         propsSchema: ExampleThingPropsSchema,
@@ -5613,13 +5556,6 @@ export const stripeApiBaseUrl = "https://example.invalid";
 ",
   "/index.ts": "export * from "./configuration.js";
 export * from "./catalog.js";
-export * from "./resourceCatalog.js";
-export * from "./resourceOutputs.js";
-export * from "./resourceCommands.js";
-export * from "./resourceDeclarations.js";
-export * from "./resourceBindings/Thing.js";
-export * from "./resourceInputs/ExampleThingPropsSchema.js";
-export * from "./resourceInputs/ExampleThingPropsEntitySchema.js";
 export * from "./things.js";
 ",
   "/models/common.ts": "// biome-ignore-all lint/complexity/useRegexLiterals: Preserve the provider pattern source and flags.
@@ -5659,11 +5595,11 @@ import { ResourceDeclaration, type ResourceEntity, type ResourceKey } from "nomo
 import type { ExampleThingProps } from "../resourceInputs/ExampleThingPropsSchema.js";
 import type { ExampleThingPropsEntity } from "../resourceInputs/ExampleThingPropsEntitySchema.js";
 import { ExampleThingOutputsSchema, type ExampleThingOutputs } from "../resourceOutputs.js";
-import { CreateThingInput, type CreateThingOutput } from "../things.js";
-import type { ReadThingInput, ReadThingOutput } from "../things.js";
-import { UpdateThingInput, type UpdateThingOutput } from "../things.js";
-import { StripeClient } from "../../stripeClient.js";
-import { CreateThingOperation, ReadThingOperation, UpdateThingOperation } from "../things.js";
+import { CreateThingInput, type CreateThingOutput } from "@nomoss/stripe-sdk/things";
+import type { ReadThingInput, ReadThingOutput } from "@nomoss/stripe-sdk/things";
+import { UpdateThingInput, type UpdateThingOutput } from "@nomoss/stripe-sdk/things";
+import { StripeClient } from "@nomoss/stripe-sdk";
+import { CreateThingOperation, ReadThingOperation, UpdateThingOperation } from "@nomoss/stripe-sdk/things";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 /**
@@ -5700,7 +5636,7 @@ export function bindExampleThingReadInput(outputs: ExampleThingOutputs): ReadThi
  * Its reads identify the provider object through saved outputs. The application
  * supplies credentials and transport through its StripeClient service.
  */
-export class ExampleThingResourceClient extends (Context.Service)<ExampleThingResourceClient>()("@nomoss/stripe/client/generated/resourceBindings/Thing/ExampleThingResourceClient", {
+export class ExampleThingResourceClient extends (Context.Service)<ExampleThingResourceClient>()("@nomoss/stripe-provider/generated/resourceBindings/Thing/ExampleThingResourceClient", {
         make: (Effect.gen)(function* () {
             const client = yield* StripeClient;
 
@@ -5925,10 +5861,10 @@ import { stripeResourceCatalog } from "./resourceCatalog.js";
 import { ExampleThingPropsSchema } from "./resourceInputs/ExampleThingPropsSchema.js";
 import { ExampleThingOutputsSchema } from "./resourceOutputs.js";
 import { bindExampleThingReadInput, projectExampleThingOutputs } from "./resourceBindings/Thing.js";
-import { CreateThingOperation } from "./things.js";
-import { ReadThingOperation } from "./things.js";
-import { UpdateThingOperation } from "./things.js";
-import { stripeResourcePolicyDefinition, stripeResourcePoliciesLayer } from "../../management/resourcePolicy.js";
+import { CreateThingOperation } from "@nomoss/stripe-sdk/things";
+import { ReadThingOperation } from "@nomoss/stripe-sdk/things";
+import { UpdateThingOperation } from "@nomoss/stripe-sdk/things";
+import { stripeResourcePolicyDefinition, stripeResourcePoliciesLayer } from "../management/resourcePolicy.js";
 
 const stripeThingResourcePolicyDefinition = stripeResourcePolicyDefinition({
         propsSchema: ExampleThingPropsSchema,

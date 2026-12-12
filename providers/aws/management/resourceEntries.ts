@@ -14,7 +14,7 @@ import {
  * @see ../../../refs/effect/packages/effect/src/Context.ts (Service)
  */
 export class AwsResourceEntries extends Context.Service<AwsResourceEntries>()(
-  "@nomoss/aws/management/resourceEntries/AwsResourceEntries",
+  "@nomoss/aws-provider/management/resourceEntries/AwsResourceEntries",
   {
     make: Effect.sync(() => {
       /**

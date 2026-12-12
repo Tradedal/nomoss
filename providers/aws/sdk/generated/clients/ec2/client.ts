@@ -1,9 +1,9 @@
-import type { AwsServiceDefinition } from "@nomoss/aws/model";
+import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
 import {
   awsQueryClient as AwsClient,
   awsQueryOperationClient as AwsOperationClient,
   awsQueryOperation,
-} from "@nomoss/aws/rest-xml-codecs";
+} from "@nomoss/aws-sdk/rest-xml-codecs";
 import * as FxEffect from "effect/Effect";
 import * as FxSchema from "effect/Schema";
 import * as FxStruct from "effect/Struct";

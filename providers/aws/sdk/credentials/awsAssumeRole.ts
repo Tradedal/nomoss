@@ -1,12 +1,16 @@
+import { makeAssumeRole } from "@nomoss/aws-sdk/sts";
+import { AssumeRoleRequest } from "@nomoss/aws-sdk/sts/schemas";
 import {
   AwsClientConfigurationError,
   AwsCredentialProvider,
   type AwsCredentials,
   AwsRegion,
-} from "@nomoss/aws/config";
-import { AwsArn, AwsRegionName } from "@nomoss/aws/model";
-import { makeAssumeRole } from "@nomoss/aws/sts";
-import { AssumeRoleRequest } from "@nomoss/aws/sts/schemas";
+} from "@nomoss/aws-sdk-core/config";
+import {
+  AwsSessionCredentials,
+  cacheCredentialSession,
+} from "@nomoss/aws-sdk-core/credential-session";
+import { AwsArn, AwsRegionName } from "@nomoss/aws-sdk-core/model";
 import * as Context from "effect/Context";
 import {
   fn,
@@ -20,10 +24,6 @@ import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import { effect as effectLayer, provide as provideLayer } from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
-import {
-  AwsSessionCredentials,
-  cacheCredentialSession,
-} from "../client-core/awsCredentialSession.js";
 import { awsCredentialExchangeClientLayer } from "./awsCredentialExchange.js";
 
 export { awsCredentialExchangeRegion } from "./awsCredentialExchange.js";
@@ -86,7 +86,7 @@ const makeAwsAssumeRole = gen(function* () {
 });
 
 export class AwsAssumeRole extends Context.Service<AwsAssumeRole>()(
-  "@nomoss/aws/sdk/credentials/awsAssumeRole",
+  "@nomoss/aws-credentials/awsAssumeRole",
   { make: makeAwsAssumeRole },
 ) {
   static readonly layer = effectLayer(AwsAssumeRole, AwsAssumeRole.make).pipe(

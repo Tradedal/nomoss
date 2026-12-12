@@ -1,9 +1,9 @@
 import { NodeFileSystem, NodePath } from "@effect/platform-node";
 import { expect, layer } from "@effect/vitest";
-import { awsClientLayer } from "@nomoss/aws";
-import { awsClientConfigLayerFromEnvironment } from "@nomoss/aws/config";
-import { awsClientConfigLayer } from "@nomoss/aws/credentials";
-import { makeSTSClient } from "@nomoss/aws/sts";
+import { awsClientConfigLayer } from "@nomoss/aws-credentials";
+import { makeSTSClient } from "@nomoss/aws-sdk/sts";
+import { awsClientLayer } from "@nomoss/aws-sdk-core";
+import { awsClientConfigLayerFromEnvironment } from "@nomoss/aws-sdk-core/config";
 import {
   Array as Arr,
   ConfigProvider,

@@ -1,4 +1,4 @@
-import { Target } from "@nomoss/aws/eventbridge/schemas";
+import { Target } from "@nomoss/aws-sdk/eventbridge/schemas";
 import { Array as Arr, Effect, Schema, Struct } from "effect";
 import type { ResourceEntity } from "nomoss/core";
 import {

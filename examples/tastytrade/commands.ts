@@ -1,7 +1,7 @@
 import {
   TastytradeClient,
   tastytradeClientConfigFromEnv,
-} from "@nomoss/tastytrade";
+} from "@nomoss/tastytrade-sdk";
 import { Console, Effect, Layer, Schema } from "effect";
 import { Command } from "effect/cli";
 

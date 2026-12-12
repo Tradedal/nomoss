@@ -1,11 +1,11 @@
 import { NodeServices } from "@effect/platform-node";
+import { awsClientConfigLayerFromProvider } from "@nomoss/aws-credentials";
 import {
   AwsCredentials,
   AwsRegion,
-  awsClientConfigLayerFromProvider,
   awsCredentialProviderLayer,
-} from "@nomoss/aws/config";
-import { AwsRegionName } from "@nomoss/aws/model";
+} from "@nomoss/aws-sdk-core/config";
+import { AwsRegionName } from "@nomoss/aws-sdk-core/model";
 import {
   Boolean as Bool,
   Context,

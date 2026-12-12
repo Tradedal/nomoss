@@ -1,12 +1,12 @@
 import {
   awsHttpApiClient as AwsClient,
   awsHttpOperationClient as AwsOperationClient,
-} from "@nomoss/aws/http-client";
+} from "@nomoss/aws-sdk-core/http-client";
 import {
   awsHttpBlobRequest,
   awsHttpRequiredBlobBody,
-} from "@nomoss/aws/json-codecs";
-import type { AwsServiceDefinition } from "@nomoss/aws/model";
+} from "@nomoss/aws-sdk-core/json-codecs";
+import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
 import { map as FxEffect_map } from "effect/Effect";
 import {
   Empty as HttpApiSchema_Empty,

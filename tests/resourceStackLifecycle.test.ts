@@ -1,7 +1,7 @@
 import { NodeFileSystem, NodePath } from "@effect/platform-node";
 import { assert, describe, it } from "@effect/vitest";
-import { AWSRecordSet } from "@nomoss/aws/resources/route53/recordset";
-import { AWSQueue } from "@nomoss/aws/resources/sqs/queue";
+import { AWSRecordSet } from "@nomoss/aws-provider/resources/route53/recordset";
+import { AWSQueue } from "@nomoss/aws-provider/resources/sqs/queue";
 import {
   Array as Arr,
   ConfigProvider,
@@ -60,7 +60,7 @@ import {
   StateSecretServiceDefaultLayer,
 } from "../src/core/state/stateSecretService.js";
 import { ResourceStateStore } from "../src/core/state/stateStore.js";
-import type { StripeProductPropsEntity } from "../src/providers/stripe/client/generated/resourceInputs/StripeProductPropsEntitySchema.js";
+import type { StripeProductPropsEntity } from "../src/providers/stripe/generated/resourceInputs/StripeProductPropsEntitySchema.js";
 import { StripeResources } from "../src/providers/stripe/management/resources.js";
 import { providers as stripeProviders } from "../src/providers/stripe/runtime.js";
 

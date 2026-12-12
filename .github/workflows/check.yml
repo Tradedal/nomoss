@@ -4,8 +4,7 @@ on:
   pull_request:
     paths:
       - "providers/aws/sdk/**"
-      - "providers/aws/tsconfig.sdk-types*.json"
-      - "providers/aws/tsconfig.build.json"
+      - "tools/package-workspaces.ts"
   push:
     branches:
       - main
