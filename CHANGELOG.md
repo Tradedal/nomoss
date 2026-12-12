@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.0.12-dev.6](https://github.com/Tradedal/nomoss/compare/v0.0.12-dev.5...v0.0.12-dev.6) (2026-12-12)
+
+
+### Features
+
+* **aws:** adopt SQS queues, SNS topics and ECR repositories by ARN ([88765ca](https://github.com/Tradedal/nomoss/commit/88765caa74fed6efb2d7a7577eca67d0b182e3ad))
+* **aws:** declare Internet Monitor monitors from the Registry schema ([953cff0](https://github.com/Tradedal/nomoss/commit/953cff07347e3cc31fca83dbea739bf778e503ba))
+* **aws:** manage Amplify apps, branches, domains, environments, webhooks, jobs and deployments ([b5fd86d](https://github.com/Tradedal/nomoss/commit/b5fd86dc33d83f8cb9a4b84aa1fed0c0882a8412))
+* **aws:** manage inline IAM policies on roles, users and groups ([409e135](https://github.com/Tradedal/nomoss/commit/409e1350def926f7053634fb05ce87250904bf81))
+* **aws:** manage private ECR repositories and image tag mutability ([2699be9](https://github.com/Tradedal/nomoss/commit/2699be9c5a169dbc433a6a9b0bb00775646df4c9))
+* **aws:** use shared declarations for typed stack resources ([852818c](https://github.com/Tradedal/nomoss/commit/852818c0dbc2a42597c70abd3ef043e867dbdb7f))
+* **core:** let resource declarations serve as references to their outputs ([53a5b9c](https://github.com/Tradedal/nomoss/commit/53a5b9c91691d8a0c95e840f67b3b0565f7aa1a9))
+* **stripe:** expose typed output references through shared resource declarations ([5916c8e](https://github.com/Tradedal/nomoss/commit/5916c8e1c7ccb10680d218c98b4ede8837b66c6a))
+
 ## [0.0.12-dev.5](https://github.com/Tradedal/nomoss/compare/v0.0.12-dev.4...v0.0.12-dev.5) (2026-12-12)
 
 
