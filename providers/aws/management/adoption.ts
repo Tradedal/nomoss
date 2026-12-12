@@ -4,14 +4,35 @@ import {
   AWSRepository,
   type AWSRepositoryProps,
 } from "@nomoss/aws/resources/ecr/repository";
+import {
+  AWSHostedZone,
+  type AWSHostedZoneProps,
+} from "@nomoss/aws/resources/route53/hostedzone";
 import { AWSTopic } from "@nomoss/aws/resources/sns/topic";
 import { AWSQueue, type AWSQueueProps } from "@nomoss/aws/resources/sqs/queue";
+import { OperationId } from "@nomoss/aws/route-53-domains/schemas";
 import { makeGetTopicAttributes } from "@nomoss/aws/sns";
 import { makeGetQueueAttributes, makeGetQueueUrl } from "@nomoss/aws/sqs";
-import { Array as Arr, Data, Effect, Schema, Struct } from "effect";
+import {
+  Array as Arr,
+  Data,
+  Effect,
+  Predicate,
+  Record,
+  Schema,
+  Struct,
+} from "effect";
 import { ResourceStackOperations } from "nomoss/core";
 import { AwsEnvironment } from "../awsEnvironment.js";
 import { repositoryOutputs } from "./ecr/repositoryIdentity.js";
+import { domainSelection } from "./route53/domains.js";
+
+const registrarZoneSelection = domainSelection.pipe(
+  Schema.fieldsAssign({
+    hostedZoneId: Schema.NonEmptyString,
+    operationId: Schema.optionalKey(OperationId),
+  }),
+);
 
 class AdoptionTargetMismatch extends Data.TaggedError(
   "AdoptionTargetMismatch",
@@ -175,4 +196,44 @@ export const adoptQueue = Effect.fn("adoptQueue")(function* (
   );
 
   return queue;
+});
+
+/**
+ * Declare the retained public zone selected for a registered domain. Plan
+ * preparation uses the saved zone ID. Apply verifies that the registrar
+ * still delegates to that zone before the existing adoption policy claims
+ * it. Supply the registration operation ID to verify a recent purchase.
+ *
+ * @see ../../../docs/application/resource-operations.md (Adopt a public hosted zone)
+ * @see ../../../refs/aws-api-models/models/route-53-domains/service/2014-05-15/route-53-domains-2014-05-15.json (GetOperationDetail and GetDomainDetail)
+ */
+export const adoptRegisteredDomainHostedZone = Effect.fn(
+  "adoptRegisteredDomainHostedZone",
+)(function* (
+  input: typeof registrarZoneSelection.Encoded & {
+    readonly logicalId: string;
+    readonly props?: Omit<AWSHostedZoneProps, "Name">;
+  },
+) {
+  const stacks = yield* ResourceStackOperations;
+  const { account, domainName, hostedZoneId, operationId } =
+    yield* Schema.decodeEffect(registrarZoneSelection)(input);
+  const zone = yield* AWSHostedZone({
+    logicalId: input.logicalId,
+    props: { ...input.props, Name: domainName },
+    retainOnDelete: true,
+  });
+
+  const identity = Record.filter(
+    {
+      account,
+      domainName,
+      hostedZoneId,
+      registrationOperationId: operationId,
+    },
+    Predicate.isNotUndefined,
+  );
+  yield* stacks.requireAdoption(zone.key, identity);
+
+  return zone;
 });
