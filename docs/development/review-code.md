@@ -32,6 +32,24 @@ Clamping means statements from different logical steps are stacked together with
 
 - [ ] Resolve changed imports to their existing declarations. Stop the affected implementation when a declaration is missing and report the missing reference. Keep deleted symbols absent until the user supplies a reference or authorizes their implementation.
 
+## Review what a resource policy adds
+
+The [resource management development guide](effect-native-development.md#combine-generation-declarations-and-code) requires a resource that follows an existing lifecycle to use that lifecycle through its definition and generator inputs alone. If a contributor still has to assemble the lifecycle by hand, treat that as a design defect and fix it before extending the pattern to another resource.
+
+- [ ] Read the generated SDK operation and its input and response schemas beside the resource declaration and policy. Trace a nested or optional field through a write and the next read. Check the full contract for fields that a handwritten list silently drops. Remove duplicate schemas and validators. When only the names differ, declare the mapping once where the generator reads it.
+
+- [ ] For a resource described only by the SDK, check how the declaration is derived from the selected operations. Record choices the SDK leaves open in declarative configuration. For example, a job request can identify an earlier run to retry. The stack must save the ID returned for the new run. Trace both IDs through the generated declaration and the retry path.
+
+- [ ] Compare two policies that use the same lifecycle. Follow their callbacks into the shared service. Check who decides when a write is confirmed and what a retry can recover from saved state. If both callers coordinate the same steps, move that sequence into the service. Check that the generator emits definitions that select the shared operation.
+
+- [ ] Inspect the work inside each Effect callback. Reject a policy that rebuilds an SDK request field by field inside `Effect.gen` or uses nested `Option` callbacks to reproduce a schema default. Use the canonical schema for conversion. Keep the decision to reset a previously managed setting in the resource definition, since an omitted field alone cannot establish what the stack owned.
+
+- [ ] For each handwritten operation, identify the provider rule the [shared lifecycle](../application/generation-architecture.md#generate-lifecycle-operations) cannot express and the consequence of omitting it. For example, a running job may require cancellation before deletion. Keep that decision at the deletion step. When several resources follow the rule, implement it once and check that each definition can select it.
+
+- [ ] Trace how the runtime finds each resource's management definition. A new type that uses an existing lifecycle must leave provider Layer composition unchanged. Check that the stack loads definitions by type and can manage a resource it knows only from saved state.
+
+- [ ] Before accepting a claim that policy development is simpler, show what the next resource author can omit. Point to the definitions that use the same implementation and explain which provider decisions each author still has to make. If the author must reproduce the same procedure inside callbacks or configuration, reopen the shared design.
+
 ## Effect types and service composition
 
 - [ ] Inspect changed Effect and Layer types for manual success, error, or dependency declarations, casts, and caller annotations that hide missing services. Remove those declarations and supply the dependency in the operation or Layer that needs it. Construct dependencies before their consumers and check that the producing operation infers its public types without any or unknown.
@@ -53,8 +71,6 @@ Clamping means statements from different logical steps are stacked together with
 - [ ] Check conditions that combine several independent tests. Give each reusable rule a named predicate and use Effect's `Predicate.Struct`, `Predicate.and`, or `Predicate.or` to compose the rules. The branch should read as a decision, such as accepting an IMDS token request, and reuse any predicate that another branch needs.
 
 - [ ] Read each rejection condition as a rule a caller must satisfy. For example, a configured value prefix requires a string property with a relationship at that exact path. Express the conditions in those terms and keep the typed failure beside the decision. Check that a reader can identify invalid input without reversing several nested tests.
-
-- [ ] Trace how the runtime finds each resource's management definition. A new type that uses an existing lifecycle must leave provider Layer composition unchanged. Check that the stack loads definitions by type and can manage a resource it knows only from saved state. Use the [resource management development guide](effect-native-development.md#develop-resource-management) to assess the design at catalog scale.
 
 - [ ] Read the generator beside one emitted module. Check the source comment where the generator makes a domain decision and the emitted documentation where the application author uses the result. For a generated import, follow the imported symbol to the expression that needs it and document the reason for that dependency beside the owning block. Cite the checked-in library guide or API that supports the operation. Apply the [code documentation requirements](code-documentation.md) to both files.
 
