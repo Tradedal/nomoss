@@ -1,0 +1,9 @@
+{
+  "serviceName": "MachineLearning",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/machine-learning/service/2014-12-12/machine-learning-2014-12-12.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "a31377a5f1fc866c4ccd612161916509e7146d8b10103b430453ca6196464551",
+    "serviceId": "com.amazonaws.machinelearning#AmazonML_20141212"
+  }
+}

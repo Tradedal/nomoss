@@ -1,0 +1,24 @@
+{
+  "serviceName": "MigrationHubConfig",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/migrationhub-config/service/2019-06-30/migrationhub-config-2019-06-30.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "c380c187e0ee73f12915e8b23b2f28b4136ed456f96c7f3f3b6a3b018f79f42e",
+    "serviceId": "com.amazonaws.migrationhubconfig#AWSMigrationHubMultiAccountService",
+    "corrections": [
+      {
+        "id": "token-unicode-pattern",
+        "reason": "Use literal punctuation where Unicode regular expressions reject identity escapes.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.migrationhubconfig#Token",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[a-zA-Z0-9\\/\\+\\=]{0,2048}$",
+        "value": "^[a-zA-Z0-9\\/\\+=]{0,2048}$"
+      }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "serviceName": "Chime",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/chime/service/2018-05-01/chime-2018-05-01.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "de978d5637819ce057eed7be9620934721d47509331cac52d22a1b8598c04d4f",
+    "serviceId": "com.amazonaws.chime#UCBuzzConsoleService"
+  }
+}

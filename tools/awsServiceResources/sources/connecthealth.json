@@ -1,0 +1,9 @@
+{
+  "serviceName": "ConnectHealth",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/connecthealth/service/2025-01-29/connecthealth-2025-01-29.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "b8a39db72d49f6cdb52e67bd3378b1de69df38b43ca69643a1275f3c2e5add19",
+    "serviceId": "com.amazonaws.connecthealth#ConnectHealth"
+  }
+}

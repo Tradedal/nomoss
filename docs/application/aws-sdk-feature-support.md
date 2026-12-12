@@ -18,7 +18,7 @@ For operation counts and features specific to a service, see [AWS SDK service cl
 | REST JSON 1 | Operations can send JSON documents, text, blobs and query maps. Data Exchange forwards caller-supplied headers and returns the API response as text with its headers. | |
 | REST XML | XML documents and modeled service error envelopes. | |
 | AWS Query and EC2 Query | Form requests and XML success and error responses. EC2 Query uses the modeled EC2 form names. | |
-| Smithy RPC v2 CBOR | | Request serialization and response decoding. |
+| [Smithy RPC v2 CBOR](../../refs/smithy/docs/source-2.0/additional-specs/protocols/smithy-rpc-v2-cbor.rst) | CloudWatch Omni, EventBridge V2 and Partner Central Revenue Measurement use buffered CBOR requests, responses and modeled errors. Timestamps use `Date` and blobs use `Uint8Array`. | CBOR event streams and requests with Smithy Unit input. |
 
 ## Credentials, signing, and routing
 

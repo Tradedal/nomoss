@@ -7,6 +7,8 @@ import java.util.function.Predicate;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import software.amazon.smithy.aws.traits.protocols.AwsJson1_0Trait;
+import software.amazon.smithy.aws.traits.protocols.AwsJson1_1Trait;
+import software.amazon.smithy.protocol.traits.Rpcv2CborTrait;
 import software.amazon.smithy.aws.traits.protocols.RestJson1Trait;
 import software.amazon.smithy.build.FileManifest;
 import software.amazon.smithy.model.Model;
@@ -18,6 +20,7 @@ import software.amazon.smithy.model.shapes.ServiceShape;
 import software.amazon.smithy.model.shapes.Shape;
 import software.amazon.smithy.model.shapes.ShapeId;
 import software.amazon.smithy.model.traits.EndpointTrait;
+import software.amazon.smithy.model.traits.HostLabelTrait;
 import software.amazon.smithy.model.transform.ModelTransformer;
 import software.amazon.smithy.openapi.OpenApiConfig;
 import software.amazon.smithy.openapi.OpenApiVersion;
@@ -125,10 +128,15 @@ public final class Convert {
     var builder = model.toBuilder().addShape(selected);
     var shape = model.expectShape(operation, OperationShape.class);
     var prefix = shape.getTrait(EndpointTrait.class).map(EndpointTrait::getHostPrefix);
-    prefix.ifPresent(pattern ->
-        builder.addShape(shape.toBuilder().removeTrait(EndpointTrait.ID).build()));
-
-    var projection = ModelTransformer.create().removeUnreferencedShapes(builder.build());
+    // OpenAPI rejects host labels. The prefix retains each substitution
+    // for resolveAwsAddress, while Neptune's graphIdentifier also keeps its
+    // HTTP header binding. See refs/smithy/smithy-model ModelTransformer#removeTraitsIf
+    // and refs/smithy/docs/source-2.0/spec/endpoint-traits.rst (hostLabel).
+    var transformer = ModelTransformer.create();
+    var closure = transformer.removeUnreferencedShapes(builder.build());
+    var projection = prefix.map(pattern -> transformer.removeTraitsIf(closure,
+        (owner, trait) -> trait instanceof EndpointTrait || trait instanceof HostLabelTrait))
+        .orElse(closure);
     var converted = OpenApiConverter.create()
         .config(openApiConfig(service))
         .convertToNode(projection)
@@ -142,8 +150,8 @@ public final class Convert {
   }
 
   /**
-   * The openApiConfig method selects AWS JSON 1.0 when a service offers it
-   * alongside other protocols. The client also needs schemas referenced
+   * The openApiConfig method selects the modeled AWS JSON version when
+   * a service also offers RPC v2 CBOR. The client needs schemas referenced
    * only by AWS extensions, which OpenAPI would otherwise discard.
    *
    * @see refs/smithy/docs/source-2.0/guides/model-translations/converting-to-openapi.rst (protocol and keepUnusedComponents)
@@ -156,6 +164,8 @@ public final class Convert {
 
     service.getTrait(AwsJson1_0Trait.class)
         .map(AwsJson1_0Trait::toShapeId)
+        .or(() -> service.getTrait(AwsJson1_1Trait.class).map(AwsJson1_1Trait::toShapeId))
+        .or(() -> service.getTrait(Rpcv2CborTrait.class).map(Rpcv2CborTrait::toShapeId))
         .ifPresent(config::setProtocol);
 
     // The REST JSON mapper preserves header maps in AWS extensions because

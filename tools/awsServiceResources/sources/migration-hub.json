@@ -1,0 +1,37 @@
+{
+  "serviceName": "MigrationHub",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/migration-hub/service/2017-05-31/migration-hub-2017-05-31.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "a09f3b17f016ed5134dbc98d3007b511d1f17fbbb6205a8b1c012349a7dbb8ce",
+    "serviceId": "com.amazonaws.migrationhub#AWSMigrationHub",
+    "corrections": [
+      {
+        "id": "progressupdatestream-unicode-pattern",
+        "reason": "Represent the excluded control characters with hexadecimal escapes instead of octal escapes.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.migrationhub#ProgressUpdateStream",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[^/:|\\000-\\037]+$",
+        "value": "^[^/:|\\x00-\\x1f]+$"
+      },
+      {
+        "id": "token-unicode-pattern",
+        "reason": "Use literal punctuation where Unicode regular expressions reject identity escapes.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.migrationhub#Token",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[a-zA-Z0-9\\/\\+\\=]{0,2048}$",
+        "value": "^[a-zA-Z0-9\\/\\+=]{0,2048}$"
+      }
+    ]
+  }
+}

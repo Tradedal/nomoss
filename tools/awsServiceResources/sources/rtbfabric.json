@@ -1,0 +1,9 @@
+{
+  "serviceName": "RTBFabric",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/rtbfabric/service/2023-05-15/rtbfabric-2023-05-15.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "7c6730040211a8e741a7354005c65fa725f788bfccf70c8b0dfd8f4b5dcd38ce",
+    "serviceId": "com.amazonaws.rtbfabric#RTBFabric"
+  }
+}

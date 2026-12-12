@@ -43,7 +43,7 @@ type StreamingOperation<
 type ResponseStream = HttpClientResponse.HttpClientResponse["stream"];
 type StreamResult<Output extends AwsStreamingOutput> =
   Output extends WithHeaders<StreamUint8Array, infer Header>
-    ? withHeaders<ResponseStream, Header["Type"]>
+    ? withHeaders<ResponseStream, Header["Type"]> & { readonly status: number }
     : ResponseStream;
 
 type StreamResponseDecoder<Output extends AwsStreamingOutput> = (
@@ -81,9 +81,10 @@ function compileStreamingResponse(output: AwsStreamingOutput) {
       Option.match({
         onNone: () => Effect.succeed(response.stream),
         onSome: (decode) =>
-          Effect.map(decode(response.headers), (headers) =>
-            withHeaders({ body: response.stream, headers }),
-          ),
+          Effect.map(decode(response.headers), (headers) => ({
+            ...withHeaders({ body: response.stream, headers }),
+            status: response.status,
+          })),
       }),
     );
 }

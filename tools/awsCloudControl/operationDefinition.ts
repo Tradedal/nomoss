@@ -161,7 +161,10 @@ export class AwsOperationDefinition extends Context.Service<AwsOperationDefiniti
                 ),
               onSome: (responseCode) =>
                 jsonExpression(
-                  Match.value(response?.statusOnly).pipe(
+                  Match.value(
+                    response?.statusOnly &&
+                      Record.isEmptyRecord(response.headers),
+                  ).pipe(
                     Match.when(true, () => ({
                       status,
                       responseCode,

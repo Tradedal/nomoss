@@ -1,0 +1,9 @@
+{
+  "serviceName": "MTurk",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/mturk/service/2017-01-17/mturk-2017-01-17.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "d1e0c67b6036532e330b8f38be97ab82f1733926b5dc73fd401b7d28cc618939",
+    "serviceId": "com.amazonaws.mturk#MTurkRequesterServiceV20170117"
+  }
+}

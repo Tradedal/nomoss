@@ -1,0 +1,9 @@
+{
+  "serviceName": "NeptuneGraph",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/neptune-graph/service/2023-11-29/neptune-graph-2023-11-29.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "5cb0dc79ea08ef0e24e9edf876796f5be4e9d96cee0932b3a80547f1bd685ada",
+    "serviceId": "com.amazonaws.neptunegraph#AmazonNeptuneGraph"
+  }
+}

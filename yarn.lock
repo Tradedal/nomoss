@@ -1031,6 +1031,48 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@cbor-extract/cbor-extract-darwin-arm64@npm:2.2.3":
+  version: 2.2.3
+  resolution: "@cbor-extract/cbor-extract-darwin-arm64@npm:2.2.3"
+  conditions: os=darwin & cpu=arm64
+  languageName: node
+  linkType: hard
+
+"@cbor-extract/cbor-extract-darwin-x64@npm:2.2.3":
+  version: 2.2.3
+  resolution: "@cbor-extract/cbor-extract-darwin-x64@npm:2.2.3"
+  conditions: os=darwin & cpu=x64
+  languageName: node
+  linkType: hard
+
+"@cbor-extract/cbor-extract-linux-arm64@npm:2.2.3":
+  version: 2.2.3
+  resolution: "@cbor-extract/cbor-extract-linux-arm64@npm:2.2.3"
+  conditions: os=linux & cpu=arm64
+  languageName: node
+  linkType: hard
+
+"@cbor-extract/cbor-extract-linux-arm@npm:2.2.3":
+  version: 2.2.3
+  resolution: "@cbor-extract/cbor-extract-linux-arm@npm:2.2.3"
+  conditions: os=linux & cpu=arm
+  languageName: node
+  linkType: hard
+
+"@cbor-extract/cbor-extract-linux-x64@npm:2.2.3":
+  version: 2.2.3
+  resolution: "@cbor-extract/cbor-extract-linux-x64@npm:2.2.3"
+  conditions: os=linux & cpu=x64
+  languageName: node
+  linkType: hard
+
+"@cbor-extract/cbor-extract-win32-x64@npm:2.2.3":
+  version: 2.2.3
+  resolution: "@cbor-extract/cbor-extract-win32-x64@npm:2.2.3"
+  conditions: os=win32 & cpu=x64
+  languageName: node
+  linkType: hard
+
 "@cdklabs/tskb@npm:^0.0.4":
   version: 0.0.4
   resolution: "@cdklabs/tskb@npm:0.0.4"
@@ -1685,6 +1727,7 @@ __metadata:
   dependencies:
     "@effect/platform-node": "npm:4.2.1"
     "@effect/platform-node-shared": "npm:4.2.1"
+    cbor-x: "npm:1.6.0"
     effect: "npm:4.2.1"
     fast-xml-builder: "npm:1.3.0"
     typescript: "npm:7.0.2"
@@ -2620,6 +2663,49 @@ __metadata:
   languageName: node
   linkType: hard
 
+"cbor-extract@npm:^2.2.0":
+  version: 2.2.3
+  resolution: "cbor-extract@npm:2.2.3"
+  dependencies:
+    "@cbor-extract/cbor-extract-darwin-arm64": "npm:2.2.3"
+    "@cbor-extract/cbor-extract-darwin-x64": "npm:2.2.3"
+    "@cbor-extract/cbor-extract-linux-arm": "npm:2.2.3"
+    "@cbor-extract/cbor-extract-linux-arm64": "npm:2.2.3"
+    "@cbor-extract/cbor-extract-linux-x64": "npm:2.2.3"
+    "@cbor-extract/cbor-extract-win32-x64": "npm:2.2.3"
+    node-gyp: "npm:latest"
+    node-gyp-build-optional-packages: "npm:5.1.1"
+  dependenciesMeta:
+    "@cbor-extract/cbor-extract-darwin-arm64":
+      optional: true
+    "@cbor-extract/cbor-extract-darwin-x64":
+      optional: true
+    "@cbor-extract/cbor-extract-linux-arm":
+      optional: true
+    "@cbor-extract/cbor-extract-linux-arm64":
+      optional: true
+    "@cbor-extract/cbor-extract-linux-x64":
+      optional: true
+    "@cbor-extract/cbor-extract-win32-x64":
+      optional: true
+  bin:
+    download-cbor-prebuilds: bin/download-prebuilds.js
+  checksum: 10c0/5c799c442a37ace16638937fd0fe07a691e011d31e3bb8e37b8e7b1714d246031cfbfa03d83bfa7c0db889aa983d4c7da7ef3d188e944c165a78af07eee0bfd5
+  languageName: node
+  linkType: hard
+
+"cbor-x@npm:1.6.0":
+  version: 1.6.0
+  resolution: "cbor-x@npm:1.6.0"
+  dependencies:
+    cbor-extract: "npm:^2.2.0"
+  dependenciesMeta:
+    cbor-extract:
+      optional: true
+  checksum: 10c0/c6ab391e935a60c8a768080806f2c9aee01b2b124de68997e3e4cb700753757286860186094a92f510b595d7f8c77b3023d9125a05247afcbfea08cae45a0615
+  languageName: node
+  linkType: hard
+
 "cdk-from-cfn@npm:^0.342.0":
   version: 0.342.0
   resolution: "cdk-from-cfn@npm:0.342.0"
@@ -3068,7 +3154,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"detect-libc@npm:^2.0.3":
+"detect-libc@npm:^2.0.1, detect-libc@npm:^2.0.3":
   version: 2.1.2
   resolution: "detect-libc@npm:2.1.2"
   checksum: 10c0/acc675c29a5649fa1fb6e255f993b8ee829e510b6b56b0910666949c80c364738833417d0edb5f90e4e46be17228b0f2b66a010513984e18b15deeeac49369c4
@@ -4502,6 +4588,19 @@ __metadata:
     encoding:
       optional: true
   checksum: 10c0/b55786b6028208e6fbe594ccccc213cab67a72899c9234eb59dba51062a299ea853210fcf526998eaa2867b0963ad72338824450905679ff0fa304b8c5093ae8
+  languageName: node
+  linkType: hard
+
+"node-gyp-build-optional-packages@npm:5.1.1":
+  version: 5.1.1
+  resolution: "node-gyp-build-optional-packages@npm:5.1.1"
+  dependencies:
+    detect-libc: "npm:^2.0.1"
+  bin:
+    node-gyp-build-optional-packages: bin.js
+    node-gyp-build-optional-packages-optional: optional.js
+    node-gyp-build-optional-packages-test: build-test.js
+  checksum: 10c0/f9fad2061c48fb0fc90831cd11d6a7670d731d22a5b00c7d3441b43b4003543299ff64ff2729afe2cefd7d14928e560d469336e5bb00f613932ec2cd56b3665b
   languageName: node
   linkType: hard
 

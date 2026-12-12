@@ -1,0 +1,102 @@
+{
+  "serviceName": "CloudWatchEvents",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/cloudwatch-events/service/2015-10-07/cloudwatch-events-2015-10-07.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "893cbb4e881172510ef092442a7681476f74b281a4a0bd6d5a91c5d89b3dcfec",
+    "serviceId": "com.amazonaws.cloudwatchevents#AWSEvents",
+    "corrections": [
+      {
+        "id": "apidestinationarn-unicode-pattern",
+        "reason": "Use literal punctuation where Unicode regular expressions reject identity escapes.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.cloudwatchevents#ApiDestinationArn",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^arn:aws([a-z]|\\-)*:events:([a-z]|\\d|\\-)*:([0-9]{12})?:api-destination\\/[\\.\\-_A-Za-z0-9]+\\/[\\-A-Za-z0-9]+$",
+        "value": "^arn:aws([a-z]|-)*:events:([a-z]|\\d|-)*:([0-9]{12})?:api-destination\\/[\\.\\-_A-Za-z0-9]+\\/[\\-A-Za-z0-9]+$"
+      },
+      {
+        "id": "archivearn-unicode-pattern",
+        "reason": "Use literal punctuation where Unicode regular expressions reject identity escapes.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.cloudwatchevents#ArchiveArn",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^arn:aws([a-z]|\\-)*:events:([a-z]|\\d|\\-)*:([0-9]{12})?:.+\\/.+$",
+        "value": "^arn:aws([a-z]|-)*:events:([a-z]|\\d|-)*:([0-9]{12})?:.+\\/.+$"
+      },
+      {
+        "id": "connectionarn-unicode-pattern",
+        "reason": "Use literal punctuation where Unicode regular expressions reject identity escapes.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.cloudwatchevents#ConnectionArn",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^arn:aws([a-z]|\\-)*:events:([a-z]|\\d|\\-)*:([0-9]{12})?:connection\\/[\\.\\-_A-Za-z0-9]+\\/[\\-A-Za-z0-9]+$",
+        "value": "^arn:aws([a-z]|-)*:events:([a-z]|\\d|-)*:([0-9]{12})?:connection\\/[\\.\\-_A-Za-z0-9]+\\/[\\-A-Za-z0-9]+$"
+      },
+      {
+        "id": "inputtransformerpathkey-unicode-pattern",
+        "reason": "Use literal punctuation where Unicode regular expressions reject identity escapes.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.cloudwatchevents#InputTransformerPathKey",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[A-Za-z0-9\\_\\-]+$",
+        "value": "^[A-Za-z0-9_\\-]+$"
+      },
+      {
+        "id": "redshiftsecretmanagerarn-unicode-pattern",
+        "reason": "Use literal punctuation where Unicode regular expressions reject identity escapes.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.cloudwatchevents#RedshiftSecretManagerArn",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^(^arn:aws([a-z]|\\-)*:secretsmanager:[a-z0-9-.]+:.*)|(\\$(\\.[\\w_-]+(\\[(\\d+|\\*)\\])*)*)$",
+        "value": "^(^arn:aws([a-z]|-)*:secretsmanager:[a-z0-9-.]+:.*)|(\\$(\\.[\\w_-]+(\\[(\\d+|\\*)\\])*)*)$"
+      },
+      {
+        "id": "replayarn-unicode-pattern",
+        "reason": "Use literal punctuation where Unicode regular expressions reject identity escapes.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.cloudwatchevents#ReplayArn",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^arn:aws([a-z]|\\-)*:events:([a-z]|\\d|\\-)*:([0-9]{12})?:.+\\/[\\.\\-_A-Za-z0-9]+$",
+        "value": "^arn:aws([a-z]|-)*:events:([a-z]|\\d|-)*:([0-9]{12})?:.+\\/[\\.\\-_A-Za-z0-9]+$"
+      },
+      {
+        "id": "secretsmanagersecretarn-unicode-pattern",
+        "reason": "Use literal punctuation where Unicode regular expressions reject identity escapes.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.cloudwatchevents#SecretsManagerSecretArn",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^arn:aws([a-z]|\\-)*:secretsmanager:([a-z]|\\d|\\-)*:([0-9]{12})?:secret:[\\/_+=\\.@\\-A-Za-z0-9]+$",
+        "value": "^arn:aws([a-z]|-)*:secretsmanager:([a-z]|\\d|-)*:([0-9]{12})?:secret:[\\/_+=\\.@\\-A-Za-z0-9]+$"
+      }
+    ]
+  }
+}

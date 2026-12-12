@@ -1,0 +1,50 @@
+{
+  "serviceName": "MigrationHubRefactorSpaces",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/migration-hub-refactor-spaces/service/2021-10-26/migration-hub-refactor-spaces-2021-10-26.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "63b6dcd8f689440750bd5f2983d524b0b988d8a7d1f7428f126f68edf05b429f",
+    "serviceId": "com.amazonaws.migrationhubrefactorspaces#RefactorSpaces",
+    "corrections": [
+      {
+        "id": "description-unicode-pattern",
+        "reason": "Use literal punctuation where Unicode regular expressions reject identity escapes.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.migrationhubrefactorspaces#Description",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[a-zA-Z0-9-_\\s\\.\\!\\*\\#\\@\\']+$",
+        "value": "^[a-zA-Z0-9-_\\s\\.!\\*#@']+$"
+      },
+      {
+        "id": "errormessage-unicode-pattern",
+        "reason": "Express Java POSIX character classes as their ASCII ranges for the generated Unicode regular expression.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.migrationhubrefactorspaces#ErrorMessage",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[\\p{Alnum}\\p{Punct}\\p{Blank}]*$",
+        "value": "^[\\t -~]*$"
+      },
+      {
+        "id": "nexttoken-unicode-pattern",
+        "reason": "Use literal punctuation where Unicode regular expressions reject identity escapes.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.migrationhubrefactorspaces#NextToken",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[a-zA-Z0-9/\\+\\=]{0,2048}$",
+        "value": "^[a-zA-Z0-9/\\+=]{0,2048}$"
+      }
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "serviceName": "FraudDetector",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/frauddetector/service/2019-11-15/frauddetector-2019-11-15.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "b62ca8071df7c5e21ba09d01ab2bea8e410db5a2bbb103b596748dd26d2dc8d9",
+    "serviceId": "com.amazonaws.frauddetector#AWSHawksNestServiceFacade",
+    "corrections": [
+      {
+        "id": "frauddetectorarn-unicode-pattern",
+        "reason": "Use literal punctuation where Unicode regular expressions reject identity escapes.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.frauddetector#fraudDetectorArn",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^arn\\:aws[a-z-]{0,15}\\:frauddetector\\:[a-z0-9-]{3,20}\\:[0-9]{12}\\:[^\\s]{2,128}$",
+        "value": "^arn:aws[a-z-]{0,15}:frauddetector:[a-z0-9-]{3,20}:[0-9]{12}:[^\\s]{2,128}$"
+      },
+      {
+        "id": "iamrolearn-unicode-pattern",
+        "reason": "Use literal punctuation where Unicode regular expressions reject identity escapes.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.frauddetector#iamRoleArn",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^arn\\:aws[a-z-]{0,15}\\:iam\\:\\:[0-9]{12}\\:role\\/[^\\s]{2,64}$",
+        "value": "^arn:aws[a-z-]{0,15}:iam::[0-9]{12}:role\\/[^\\s]{2,64}$"
+      }
+    ]
+  }
+}

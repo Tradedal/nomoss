@@ -1,0 +1,9 @@
+{
+  "serviceName": "CloudDirectory",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/clouddirectory/service/2017-01-11/clouddirectory-2017-01-11.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "c2a1ae6f492e6c1e7a8734dac997f4476df99959307656379276e5bfebedc2b2",
+    "serviceId": "com.amazonaws.clouddirectory#AmazonCloudDirectory_20170111"
+  }
+}

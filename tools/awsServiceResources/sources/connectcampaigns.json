@@ -1,0 +1,9 @@
+{
+  "serviceName": "ConnectCampaigns",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/connectcampaigns/service/2021-01-30/connectcampaigns-2021-01-30.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "40e4834e444a2b5bda2c9950b39ba690d871aa628c696764865e6292530363c1",
+    "serviceId": "com.amazonaws.connectcampaigns#AmazonConnectCampaignService"
+  }
+}

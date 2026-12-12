@@ -1,0 +1,9 @@
+{
+  "serviceName": "PartnerCentralAccount",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/partnercentral-account/service/2025-04-04/partnercentral-account-2025-04-04.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "cb94c6335ac6666413affb116612292cda3f30c9382c71d6c9203cb1479d5940",
+    "serviceId": "com.amazonaws.partnercentralaccount#PartnerCentralAccount"
+  }
+}

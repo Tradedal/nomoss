@@ -1,0 +1,9 @@
+{
+  "serviceName": "Greengrass",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/greengrass/service/2017-06-07/greengrass-2017-06-07.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "61ce1ab56cd3063833b3bd5e3a7cd9a535fb9e77ecb0a1a165e4a660f354e89b",
+    "serviceId": "com.amazonaws.greengrass#Greengrass"
+  }
+}

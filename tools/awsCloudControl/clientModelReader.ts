@@ -87,6 +87,9 @@ const streamingBody = {
 const binaryBytes = SchemaRepresentation.toRepresentation(
   Schema.Uint8Array.ast,
 ).representation;
+const cborDate = SchemaRepresentation.toRepresentation(
+  Schema.Date.ast,
+).representation;
 type XmlMembers = typeof AwsXmlMembers.Type;
 
 /**
@@ -408,6 +411,7 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
                     (blob): blob is NonNullable<typeof blob> =>
                       blob !== undefined &&
                       blob.text === undefined &&
+                      blob.document === undefined &&
                       eventStream === undefined,
                   ),
                 }).pipe(
@@ -535,7 +539,22 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
                 Match.orElse(() => Struct.omit(input, ["description"])),
               );
 
-              return importNode(model);
+              // Smithy's JsonSchemaShapeVisitor preserves Java's Unicode property
+              // spelling. Effect's FromJsonSchemaOptions.onEnter lets the ECMAScript
+              // validator use the same Alphabetic set for Thin Client names.
+              // See ../../refs/effect/packages/effect/src/SchemaRepresentation.ts (onEnter).
+              return Match.value(input.pattern).pipe(
+                Match.when(Match.string, (pattern) =>
+                  Struct.assign(model, {
+                    pattern: pattern.replaceAll(
+                      "\\p{IsAlphabetic}",
+                      "\\p{Alphabetic}",
+                    ),
+                  }),
+                ),
+                Match.orElse(() => model),
+                importNode,
+              );
             },
           });
 
@@ -575,6 +594,22 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
               const traits = memberTraits(name) ?? {};
 
               return Match.value(protocol).pipe(
+                // CBOR tag 1 decodes to Date and byte strings decode to Uint8Array.
+                // See refs/smithy/docs/source-2.0/additional-specs/protocols/smithy-rpc-v2-cbor.rst
+                // (Shape serialization) and refs/effect/packages/effect/src/Schema.ts (Date, Uint8Array).
+                Match.when("rpcv2Cbor", () =>
+                  projectJsonSchema(schema, (member) =>
+                    Match.value(traits[String(member.name)]?.cborType).pipe(
+                      Match.when("timestamp", () =>
+                        Struct.assign(member, { type: cborDate }),
+                      ),
+                      Match.when("blob", () =>
+                        Struct.assign(member, { type: binaryBytes }),
+                      ),
+                      Match.orElse(() => member),
+                    ),
+                  ),
+                ),
                 Match.when("restJson1", () => {
                   const blob = Record.get(restJsonBlobs, name);
 

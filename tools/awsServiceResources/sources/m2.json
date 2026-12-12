@@ -1,0 +1,9 @@
+{
+  "serviceName": "m2",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/m2/service/2021-04-28/m2-2021-04-28.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "0828b076e8b231ec4ad5c9e6dd06cc95181c2dbe47a5502c62445998b6b1acfb",
+    "serviceId": "com.amazonaws.m2#AwsSupernovaControlPlaneService"
+  }
+}

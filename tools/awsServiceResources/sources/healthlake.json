@@ -1,0 +1,9 @@
+{
+  "serviceName": "HealthLake",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/healthlake/service/2017-07-01/healthlake-2017-07-01.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "4e943cbb8b5d81ee4ffa9f422fda3a7fd8ef50e120116c5fa614dbad4843bb8d",
+    "serviceId": "com.amazonaws.healthlake#HealthLake"
+  }
+}

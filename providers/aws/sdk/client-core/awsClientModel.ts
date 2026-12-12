@@ -118,6 +118,7 @@ const serviceFields = {
   version: Schema.NonEmptyString,
   protocol: Schema.Literals([
     "awsJson1_0",
+    "rpcv2Cbor",
     "awsJson1_1",
     "restJson1",
     "awsQuery",
@@ -339,6 +340,7 @@ export const AwsXmlMembers = Schema.Record(
     timestampFormat: Schema.optionalKey(
       Schema.Literals(["date-time", "http-date", "epoch-seconds"]),
     ),
+    cborType: Schema.optionalKey(Schema.Literals(["timestamp", "blob"])),
     eventPayload: Schema.optionalKey(
       Schema.Struct({
         type: Schema.NonEmptyString,

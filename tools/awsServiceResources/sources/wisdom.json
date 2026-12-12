@@ -1,0 +1,9 @@
+{
+  "serviceName": "Wisdom",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/wisdom/service/2020-10-19/wisdom-2020-10-19.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "df80009b85d6dd9e51bcc8288ad9972006b21ba8ac41bb353e7e24ac4f54dbae",
+    "serviceId": "com.amazonaws.wisdom#WisdomService"
+  }
+}

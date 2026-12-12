@@ -1,0 +1,9 @@
+{
+  "serviceName": "ElementalInference",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/elementalinference/service/2018-11-14/elementalinference-2018-11-14.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "aee42ae314c75e3221126e8f9dc171988f4f35bbbbb4ebaecb3d3bce6d9527f6",
+    "serviceId": "com.amazonaws.elementalinference#ElementalInference"
+  }
+}

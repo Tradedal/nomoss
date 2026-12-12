@@ -1,0 +1,24 @@
+{
+  "serviceName": "Polly",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/polly/service/2016-06-10/polly-2016-06-10.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "a296a916200f635e21b1a97faa840a42e506d01dadb718f795257c53af580e19",
+    "serviceId": "com.amazonaws.polly#Parrot_v1",
+    "corrections": [
+      {
+        "id": "outputs3keyprefix-unicode-pattern",
+        "reason": "Remove redundant escapes from literal punctuation so JavaScript accepts the pattern in Unicode mode.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.polly#OutputS3KeyPrefix",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[0-9a-zA-Z\\/\\!\\-_\\.\\*\\'\\(\\):;\\$@=+\\,\\?&]{0,800}$",
+        "value": "^[0-9a-zA-Z\\/!\\-_\\.\\*'\\(\\):;\\$@=+,\\?&]{0,800}$"
+      }
+    ]
+  }
+}

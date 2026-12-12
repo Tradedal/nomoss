@@ -1,0 +1,9 @@
+{
+  "serviceName": "Snowball",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/snowball/service/2016-06-30/snowball-2016-06-30.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "eaabe03510034feb946cbef1c7b3cb830fcbee2341f37b69d75a873982fb7a8e",
+    "serviceId": "com.amazonaws.snowball#AWSIESnowballJobManagementService"
+  }
+}

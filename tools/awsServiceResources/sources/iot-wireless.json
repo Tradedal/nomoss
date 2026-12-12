@@ -1,0 +1,36 @@
+{
+  "serviceName": "IoTWireless",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/iot-wireless/service/2020-11-22/iot-wireless-2020-11-22.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "49e3026ae5e95dc6182212baa61d0d253e83379b1225c4b3e644d82655c7b4e8",
+    "serviceId": "com.amazonaws.iotwireless#iotwireless",
+    "corrections": [
+      {
+        "id": "iot-wireless-certificatepem-pattern",
+        "path": [
+          "shapes",
+          "com.amazonaws.iotwireless#CertificatePEM",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[^-A-Za-z0-9+/=]|=[^=]|={3,}${1,4096}$",
+        "op": "remove",
+        "reason": "The pattern quantifies the end anchor and matches invalid certificate characters. The modeled length still requires 1 to 4096 characters."
+      },
+      {
+        "id": "iot-wireless-isodatetimestring-pattern",
+        "path": [
+          "shapes",
+          "com.amazonaws.iotwireless#ISODateTimeString",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^([\\+-]?\\d{4}(?!\\d{2}\\b))((-?)((0[1-9]|1[0-2])(\\3([12]\\d|0[1-9]|3[01]))?|W([0-4]\\d|5[0-2])(-?[1-7])?|(00[1-9]|0[1-9]\\d|[12]\\d{2}|3([0-5]\\d|6[1-6])))([T\\s]((([01]\\d|2[0-3])((:?)[0-5]\\d)?|24\\:?00)([\\.,]\\d+(?!:))?)?(\\17[0-5]\\d([\\.,]\\d+)?)?([zZ]|([\\+-])([01]\\d|2[0-3]):?([0-5]\\d)?)?)?)?$",
+        "op": "replace",
+        "value": "^([\\+-]?\\d{4}(?!\\d{2}\\b))((-?)((0[1-9]|1[0-2])(\\3([12]\\d|0[1-9]|3[01]))?|W([0-4]\\d|5[0-2])(-?[1-7])?|(00[1-9]|0[1-9]\\d|[12]\\d{2}|3([0-5]\\d|6[1-6])))([T\\s]((([01]\\d|2[0-3])((:?)[0-5]\\d)?|24:?00)([\\.,]\\d+(?!:))?)?(\\17[0-5]\\d([\\.,]\\d+)?)?([zZ]|([\\+-])([01]\\d|2[0-3]):?([0-5]\\d)?)?)?)?$",
+        "reason": "ECMAScript Unicode patterns treat the colon as a literal and reject the escaped spelling."
+      }
+    ]
+  }
+}

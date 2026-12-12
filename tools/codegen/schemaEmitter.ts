@@ -148,6 +148,7 @@ export interface SchemaModuleEmission {
 // These representation IDs resolve to public Schema values without a child
 // schema. Provider constructors register separately and require one child.
 const builtinDeclarations: Readonly<Record<string, string>> = {
+  "effect/schema/Date": "Date",
   "effect/schema/Json": "Json",
   "effect/schema/MutableJson": "MutableJson",
   "effect/schema/Uint8Array": "Uint8Array",

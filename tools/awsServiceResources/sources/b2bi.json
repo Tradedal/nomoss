@@ -1,0 +1,9 @@
+{
+  "serviceName": "b2bi",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/b2bi/service/2022-06-23/b2bi-2022-06-23.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "57ddb6317ceb7c2d1255ac2ab7d7d1807949ecd1a2324cf7e378ad9113d54c40",
+    "serviceId": "com.amazonaws.b2bi#B2BI"
+  }
+}

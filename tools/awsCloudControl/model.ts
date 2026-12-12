@@ -176,6 +176,7 @@ export const AwsRestRequest = Schema.TaggedStruct("Rest", {
       ),
       payload: Schema.optionalKey(
         Schema.Struct({
+          document: Schema.optionalKey(Schema.Literal(true)),
           text: Schema.optionalKey(Schema.Literal(true)),
           member: Schema.NonEmptyString,
           contentType: Schema.NonEmptyString,
