@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.0.12-dev.5](https://github.com/Tradedal/nomoss/compare/v0.0.12-dev.4...v0.0.12-dev.5) (2026-12-12)
+
+
+### Features
+
+* **aws:** complete API Gateway V2 stack management ([b646ef3](https://github.com/Tradedal/nomoss/commit/b646ef36dff8cc11b952206565bfbc633487347f))
+* **aws:** manage all declared API Gateway V2 resource types ([b646ef3](https://github.com/Tradedal/nomoss/commit/b646ef36dff8cc11b952206565bfbc633487347f))
+* **aws:** manage all declared API Gateway V2 resource types ([ea28b06](https://github.com/Tradedal/nomoss/commit/ea28b06586b7e0e9af24ef5923c54ea14ec43dcc))
+
 ## [0.0.12-dev.4](https://github.com/Tradedal/nomoss/compare/v0.0.12-dev.3...v0.0.12-dev.4) (2026-12-12)
 
 
