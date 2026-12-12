@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.0.12-dev.2](https://github.com/Tradedal/nomoss/compare/v0.0.12-dev.1...v0.0.12-dev.2) (2026-12-12)
+
+
+### Bug Fixes
+
+* **aws:** clear lint errors in the full SDK preview ([f14bbe3](https://github.com/Tradedal/nomoss/commit/f14bbe3f7af56b7bb0dbfbab30b19988550c53db))
+
 ## [0.0.12-dev.1](https://github.com/Tradedal/nomoss/compare/v0.0.12-dev...v0.0.12-dev.1) (2026-12-12)
 
 
