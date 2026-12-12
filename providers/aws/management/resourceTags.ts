@@ -52,6 +52,7 @@ export class AwsResourceTags extends Context.Service<AwsResourceTags>()(
           key,
           equivalent ?? Equal.equals,
         );
+
         const decodeObserved = Schema.decodeUnknownEffect(observed);
 
         /**
@@ -142,7 +143,12 @@ export class AwsResourceTags extends Context.Service<AwsResourceTags>()(
             comparison.confirmed,
           );
 
-          return { managed: comparison.managed, planWrites, confirm };
+          return {
+            managed: comparison.managed,
+            matches: comparison.matches,
+            planWrites,
+            confirm,
+          };
         };
 
         return { prepare, reconcile };

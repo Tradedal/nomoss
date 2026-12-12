@@ -102,10 +102,30 @@ export const AWSIntegrationPropsSchema = annotateResourceSchema(
       Schema.String.annotate({ description: "The API identifier." }),
     ]),
     ConnectionId: Schema.optionalKey(
-      Schema.String.annotate({
-        description:
-          "The ID of the VPC link for a private integration. Supported only for HTTP APIs.",
-      }),
+      Schema.Union([
+        Schema.Union([
+          ResourceReferenceSchema(
+            Schema.Struct({
+              provider: Schema.Literal("aws"),
+              service: Schema.Literal("apigatewayv2"),
+              resource: Schema.Literal("vpclink"),
+            }),
+            {
+              value: null,
+              outputs: [
+                {
+                  source: ["VpcLinkId"],
+                  target: [],
+                },
+              ],
+            },
+          ).annotate({ expected: "ResourceEntity" }),
+        ]),
+        Schema.String.annotate({
+          description:
+            "The ID of the VPC link for a private integration. Supported only for HTTP APIs.",
+        }),
+      ]),
     ),
     ConnectionType: Schema.optionalKey(
       Schema.String.annotate({

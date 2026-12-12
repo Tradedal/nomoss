@@ -55,6 +55,28 @@ import type { AwsServiceResourcePreparation } from "./model.js";
 
 const factory = ts.factory;
 
+/**
+ * Registry entries and generated modules must use the same resource type.
+ * A registry-only update can use the validated AWS type name to locate the
+ * published module without compiling the declaration.
+ *
+ * @see ../awsResources/awsResourceDefinition.ts (RegistryResourceSchema)
+ * @see ../../refs/effect/packages/effect/src/String.ts (split)
+ */
+export const resourceDeclarationType = (typeName: string) => {
+  const [provider, service, resource] = Str.split(typeName, "::");
+
+  return {
+    name: `${provider}${resource}`,
+    type: {
+      provider: "aws",
+      service: Str.toLowerCase(service),
+      resource: Str.toLowerCase(resource),
+      operation: "create",
+    },
+  } as const;
+};
+
 class ResourcePattern extends Data.Class<{
   readonly source: string;
   readonly flags: string;
@@ -226,7 +248,7 @@ const hasDefaultExpected = (annotation: ts.CallExpression) => {
  *
  * @see ../../refs/effect/packages/effect/src/SchemaAST.ts (Filter.annotate)
  */
-const printResourceModule = (module: SourceFile): string => {
+const printResourceModule = (module: SourceFile, fromSdk: boolean): string => {
   const patterns = MutableHashMap.empty<
     ResourcePattern,
     { readonly name: ts.Identifier; readonly check: ts.CallExpression }
@@ -343,7 +365,16 @@ const printResourceModule = (module: SourceFile): string => {
   const statementText = (statement: Node) => statement.getFullText().trim();
 
   const header = [
-    "// Generated from the CloudFormation Registry resource schema. Do not edit.",
+    Match.value(fromSdk).pipe(
+      Match.when(
+        true,
+        () => "// Generated from the native AWS SDK schemas. Do not edit.",
+      ),
+      Match.orElse(
+        () =>
+          "// Generated from the CloudFormation Registry resource schema. Do not edit.",
+      ),
+    ),
     ...Option.toArray(
       Option.some(
         "// biome-ignore-all lint/complexity/useRegexLiterals: Registry patterns can contain control characters that Biome rejects in regex literals.",
@@ -512,11 +543,8 @@ export class AwsServiceResourceDeclarations extends Context.Service<AwsServiceRe
           (resource) => resource.definition.typeName === typeName,
         ).pipe(Effect.fromOption);
 
-        const [provider, service, resource] = Str.split(typeName, "::");
-
-        const name = `${provider}${resource}`;
-        const serviceId = Str.toLowerCase(service);
-        const resourceId = Str.toLowerCase(resource);
+        const { name, type } = resourceDeclarationType(typeName);
+        const { service: serviceId, resource: resourceId } = type;
 
         // Native resource identities use the service and resource names in the
         // Registry type. Output classifications retain the selected Registry
@@ -962,7 +990,14 @@ export class AwsServiceResourceDeclarations extends Context.Service<AwsServiceRe
 
         yield* emitRegistration(module, name);
 
-        return { source: printResourceModule(module), annotation, name };
+        return {
+          source: printResourceModule(
+            module,
+            prepared.outputCatalog.source.format === "Effect",
+          ),
+          annotation,
+          name,
+        };
       });
 
       return { renderResource };
