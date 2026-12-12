@@ -4,13 +4,13 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
-  ResourceOutput,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 const resourcePattern_1 = Schema.isPattern(
   new globalThis.RegExp(
@@ -232,143 +232,128 @@ export type AWSConnectionRequest = typeof AWSConnectionRequestSchema.Type;
 
 export const AWSConnectionRequestSchema = ResourceInputProperties;
 
+/**
+ * The AWSConnectionResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSConnectionResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("events"),
-  resource: Schema.Literal("connection"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("events"),
+  resource: Schema.tag("connection"),
 });
 
 /**
- * The AWSConnectionResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSConnectionResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class AWSConnectionResource<
   Props = AWSConnectionProps,
-> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "events";
-  readonly resource: "connection";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "events",
-        resource: "connection",
-      },
-    });
-  }
+> extends ResourceDeclaration<
+  typeof AWSConnectionResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The Arn getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The Arn getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get Arn(): Required<AWSConnectionOutputs>["Arn"] {
-    const value: Required<AWSConnectionOutputs>["Arn"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "Arn",
-        Schema.requiredKey(AWSConnectionOutputsSchema.fields.Arn),
-      );
-    return value;
+  get Arn() {
+    return this.readOutput(
+      "Arn",
+      Schema.requiredKey(AWSConnectionOutputsSchema.fields.Arn),
+    );
   }
   /**
-   * The ArnForPolicy getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The ArnForPolicy getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get ArnForPolicy(): Required<AWSConnectionOutputs>["ArnForPolicy"] {
-    const value: Required<AWSConnectionOutputs>["ArnForPolicy"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "ArnForPolicy",
-        Schema.requiredKey(AWSConnectionOutputsSchema.fields.ArnForPolicy),
-      );
-    return value;
+  get ArnForPolicy() {
+    return this.readOutput(
+      "ArnForPolicy",
+      Schema.requiredKey(AWSConnectionOutputsSchema.fields.ArnForPolicy),
+    );
   }
   /**
-   * The SecretArn getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The SecretArn getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get SecretArn(): Required<AWSConnectionOutputs>["SecretArn"] {
-    const value: Required<AWSConnectionOutputs>["SecretArn"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "SecretArn",
-        Schema.requiredKey(AWSConnectionOutputsSchema.fields.SecretArn),
-      );
-    return value;
+  get SecretArn() {
+    return this.readOutput(
+      "SecretArn",
+      Schema.requiredKey(AWSConnectionOutputsSchema.fields.SecretArn),
+    );
   }
   /**
-   * The Name getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The Name getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get Name(): Required<AWSConnectionOutputs>["Name"] {
-    const value: Required<AWSConnectionOutputs>["Name"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "Name",
-        Schema.requiredKey(AWSConnectionOutputsSchema.fields.Name),
-      );
-    return value;
+  get Name() {
+    return this.readOutput(
+      "Name",
+      Schema.requiredKey(AWSConnectionOutputsSchema.fields.Name),
+    );
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<Name extends keyof typeof AWSConnectionOutputsSchema.fields>(
     name: Name,
   ) {
-    return new ResourceOutput(
-      this.key,
-      name,
-      Schema.toType(AWSConnectionOutputsSchema.fields[name]),
-    );
+    return this.outputReference(AWSConnectionOutputsSchema.fields, name);
   }
 }
 
 /**
- * The createAWSConnectionDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSConnectionDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSConnectionDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof AWSConnectionResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSConnectionResource<Props> {
-  const resource: AWSConnectionResource<Props> =
-    new AWSConnectionResource<Props>(key, props, binding);
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => AWSConnectionResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new AWSConnectionResource(fields);
 }
 
+/**
+ * The AWSConnection function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSConnection = Effect.fn("AWSConnection")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSConnectionProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-  const key: ResourceKey = { logicalId: input.logicalId };
-  const declaration = yield* graph.resource(key);
   const props = yield* Schema.decodeEffect(AWSConnectionPropsSchema)(
     input.props,
   );
-  yield* declaration.registerEntity(AWSConnectionResourceTypeSchema, {
-    propsSchema: AWSConnectionPropsSchema,
-    requestSchema: AWSConnectionRequestSchema,
-    outputsSchema: AWSConnectionOutputsSchema,
-    props,
-  });
+  const declaration = yield* graph.resource({ logicalId: input.logicalId });
+  const entity = yield* declaration.registerEntity(
+    AWSConnectionResourceTypeSchema,
+    {
+      propsSchema: AWSConnectionPropsSchema,
+      requestSchema: AWSConnectionRequestSchema,
+      outputsSchema: AWSConnectionOutputsSchema,
+      props,
+      retainOnDelete: input.retainOnDelete,
+    },
+  );
   const resource: AWSConnectionResource = createAWSConnectionDeclaration(
-    key,
+    entity,
     props,
     declaration.outputs,
   );

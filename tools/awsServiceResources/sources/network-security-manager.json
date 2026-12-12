@@ -1,0 +1,26 @@
+{
+  "serviceName": "NetworkSecurityManager",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/network-security-manager/service/2025-10-30/network-security-manager-2025-10-30.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "2f43244cfa6971298f9331aac8aa6796ec089f73cc75eb9ffcabffefe3425afc",
+    "serviceId": "com.amazonaws.networksecuritymanager#PiccoloCustomerAPIService",
+    "corrections": [
+      {
+        "id": "generateruleconfigurationrequest-prompt-unicode-pattern",
+        "reason": "Match the literal number sign without an invalid Unicode escape.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.networksecuritymanager#GenerateRuleConfigurationRequest",
+          "members",
+          "prompt",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[A-Za-z0-9.,?!@&:;()'\"\\s\\-\\/\\n_=<>+*\\#\\[\\]{}]*$",
+        "value": "^[A-Za-z0-9.,?!@&:;()'\"\\s\\-\\/\\n_=<>+*#\\[\\]{}]*$"
+      }
+    ]
+  }
+}

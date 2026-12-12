@@ -1,10 +1,10 @@
-import { makeEC2Client } from "@nomoss/aws/ec2";
+import { makeEC2Client } from "@nomoss/aws-sdk/ec2";
 import {
   CreateVpcRequest,
   Tag,
   type Vpc,
   VpcState,
-} from "@nomoss/aws/ec2/schemas";
+} from "@nomoss/aws-sdk/ec2/schemas";
 import {
   Array as Arr,
   Context,
@@ -85,7 +85,7 @@ class InvalidVpcConfiguration extends Data.TaggedError(
  * @see ../../../../refs/aws-api-models/models/ec2/service/2016-11-15/ec2-2016-11-15.json (CreateVpc, VpcAvailable, and DeleteVpc)
  */
 export class VpcPolicy extends Context.Service<VpcPolicy>()(
-  "@nomoss/aws/management/ec2/vpc/VpcPolicy",
+  "@nomoss/aws-provider/management/ec2/vpc/VpcPolicy",
   {
     make: Effect.gen(function* () {
       const ec2 = yield* makeEC2Client;

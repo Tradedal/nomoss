@@ -130,7 +130,7 @@
           },
           {
             "include": [
-              "src/providers/stripe/client/generated/resourceBindings/**/*.ts"
+              "src/providers/stripe/generated/resourceBindings/**/*.ts"
             ],
             "options": {
               "diagnosticSeverity": {
@@ -164,8 +164,13 @@
     "vitest.integration.config.ts"
   ],
   "exclude": [
+    "providers/aws/sdk/generated/clients",
+    "providers/aws/sdk/client-core/dist",
     "providers/aws/sdk/dist",
+    "providers/aws/sdk/credentials/dist",
+    "providers/aws/sdk/http-node/dist",
     "providers/aws/dist",
+    "src/providers/stripe/client/dist",
     "src/providers/stripe/dist",
     "src/providers/tastytrade/dist"
   ],

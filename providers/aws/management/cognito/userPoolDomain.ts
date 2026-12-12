@@ -1,9 +1,9 @@
-import { makeCognitoIdentityProviderClient } from "@nomoss/aws/cognito-identity-provider";
+import { makeCognitoIdentityProviderClient } from "@nomoss/aws-sdk/cognito-identity-provider";
 import {
   CreateUserPoolDomainRequest,
   UpdateUserPoolDomainRequest,
-} from "@nomoss/aws/cognito-identity-provider/schemas";
-import { AwsServiceError } from "@nomoss/aws/model";
+} from "@nomoss/aws-sdk/cognito-identity-provider/schemas";
+import { AwsServiceError } from "@nomoss/aws-sdk-core/model";
 import { Context, Effect, Layer, Match, Schema, Stream, Struct } from "effect";
 import { ResourceModel, type ResourceNode } from "nomoss/core/resource/model";
 import {
@@ -25,7 +25,7 @@ const observation = identity.mapFields(
 const absent = AwsServiceError.hasCode("ResourceNotFoundException");
 
 export class UserPoolDomainPolicy extends Context.Service<UserPoolDomainPolicy>()(
-  "@nomoss/aws/management/cognito/userPoolDomain/UserPoolDomainPolicy",
+  "@nomoss/aws-provider/management/cognito/userPoolDomain/UserPoolDomainPolicy",
   {
     make: Effect.gen(function* () {
       const cognito = yield* makeCognitoIdentityProviderClient;

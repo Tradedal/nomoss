@@ -1,0 +1,9 @@
+{
+  "serviceName": "Glacier",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/glacier/service/2012-06-01/glacier-2012-06-01.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "7dfb18c29d86494ab93544f6862e6fc2e94012fb44a746be32f32a536868e112",
+    "serviceId": "com.amazonaws.glacier#Glacier"
+  }
+}

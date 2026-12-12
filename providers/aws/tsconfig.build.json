@@ -15,14 +15,10 @@
     "verbatimModuleSyntax": true
   },
   "include": [
-    "sdk/client-core/**/*.ts",
-    "sdk/credentials/*.ts",
-    "sdk/generated/clients/**/*.ts",
     "*.ts",
     "management/**/*.ts",
     "resources/**/*.ts",
-    "generated/managementRegistry.ts",
-    "generated/resources/**/*.ts"
+    "generated/**/*.ts"
   ],
   "exclude": [
     "dist",

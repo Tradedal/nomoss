@@ -1,0 +1,50 @@
+{
+  "serviceName": "ApplicationInsights",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/application-insights/service/2018-11-25/application-insights-2018-11-25.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "0ad569df3a276e3f6fc4484631e75faa784a5683e44b2fe0b2f1fd1e4b151bd3",
+    "serviceId": "com.amazonaws.applicationinsights#EC2WindowsBarleyService",
+    "corrections": [
+      {
+        "id": "observationid-unicode-pattern",
+        "reason": "A hyphen outside a character class matches literally. Remove its escape for Unicode mode.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.applicationinsights#ObservationId",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^o-[0-9a-fA-F]{8}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{12}$",
+        "value": "^o-[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+      },
+      {
+        "id": "problemid-unicode-pattern",
+        "reason": "A hyphen outside a character class matches literally. Remove its escape for Unicode mode.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.applicationinsights#ProblemId",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^p-[0-9a-fA-F]{8}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{12}$",
+        "value": "^p-[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+      },
+      {
+        "id": "workloadid-unicode-pattern",
+        "reason": "A hyphen outside a character class matches literally. Remove its escape for Unicode mode.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.applicationinsights#WorkloadId",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^w-[0-9a-fA-F]{8}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{12}$",
+        "value": "^w-[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+      }
+    ]
+  }
+}

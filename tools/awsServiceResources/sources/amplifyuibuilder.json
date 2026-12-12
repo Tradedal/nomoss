@@ -1,0 +1,9 @@
+{
+  "serviceName": "AmplifyUIBuilder",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/amplifyuibuilder/service/2021-08-11/amplifyuibuilder-2021-08-11.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "f9e0b9d33d8b13ecc797df1efa9a1f1152b22e5b8efbf53ebce96fb59b5bbade",
+    "serviceId": "com.amazonaws.amplifyuibuilder#AmplifyUIBuilder"
+  }
+}

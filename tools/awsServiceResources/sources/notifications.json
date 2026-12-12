@@ -1,0 +1,9 @@
+{
+  "serviceName": "Notifications",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/notifications/service/2018-05-10/notifications-2018-05-10.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "d872475b481d272ae1b26198a730907ba85d03a1f7fa7b60e6023baf3e5dd551",
+    "serviceId": "com.amazonaws.notifications#Notifications"
+  }
+}

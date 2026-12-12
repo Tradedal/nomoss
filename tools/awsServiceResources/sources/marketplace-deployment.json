@@ -1,0 +1,9 @@
+{
+  "serviceName": "MarketplaceDeployment",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/marketplace-deployment/service/2023-01-25/marketplace-deployment-2023-01-25.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "5a73ec91f60916994bb3b58221d33f8ef6b18ba7a773957fa862d80bca5854ab",
+    "serviceId": "com.amazonaws.marketplacedeployment#AWSMPDeploymentParametersService"
+  }
+}

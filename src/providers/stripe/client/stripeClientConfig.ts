@@ -10,7 +10,7 @@ export class StripeClientConfig extends Context.Service<
     readonly apiKey: Redacted.Redacted<string>;
     readonly apiBaseUrl?: string;
   }
->()("@nomoss/stripe/client/stripeClientConfig") {}
+>()("@nomoss/stripe-sdk/stripeClientConfig") {}
 
 export const stripeClientConfigLayer = Layer.effect(
   StripeClientConfig,

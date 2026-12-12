@@ -4,13 +4,13 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
-  ResourceOutput,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 const resourcePattern_1 = Schema.isPattern(
   new globalThis.RegExp(
@@ -138,237 +138,205 @@ export type AWSSourceApiAssociationRequest =
 
 export const AWSSourceApiAssociationRequestSchema = ResourceInputProperties;
 
+/**
+ * The AWSSourceApiAssociationResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSSourceApiAssociationResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("appsync"),
-  resource: Schema.Literal("sourceapiassociation"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("appsync"),
+  resource: Schema.tag("sourceapiassociation"),
 });
 
 /**
- * The AWSSourceApiAssociationResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSSourceApiAssociationResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class AWSSourceApiAssociationResource<
   Props = AWSSourceApiAssociationProps,
-> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "appsync";
-  readonly resource: "sourceapiassociation";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "appsync",
-        resource: "sourceapiassociation",
-      },
-    });
-  }
+> extends ResourceDeclaration<
+  typeof AWSSourceApiAssociationResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The AssociationId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The AssociationId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get AssociationId(): Required<AWSSourceApiAssociationOutputs>["AssociationId"] {
-    const value: Required<AWSSourceApiAssociationOutputs>["AssociationId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "AssociationId",
-        Schema.requiredKey(
-          AWSSourceApiAssociationOutputsSchema.fields.AssociationId,
-        ),
-      );
-    return value;
+  get AssociationId() {
+    return this.readOutput(
+      "AssociationId",
+      Schema.requiredKey(
+        AWSSourceApiAssociationOutputsSchema.fields.AssociationId,
+      ),
+    );
   }
   /**
-   * The AssociationArn getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The AssociationArn getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get AssociationArn(): Required<AWSSourceApiAssociationOutputs>["AssociationArn"] {
-    const value: Required<AWSSourceApiAssociationOutputs>["AssociationArn"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "AssociationArn",
-        Schema.requiredKey(
-          AWSSourceApiAssociationOutputsSchema.fields.AssociationArn,
-        ),
-      );
-    return value;
+  get AssociationArn() {
+    return this.readOutput(
+      "AssociationArn",
+      Schema.requiredKey(
+        AWSSourceApiAssociationOutputsSchema.fields.AssociationArn,
+      ),
+    );
   }
   /**
-   * The SourceApiId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The SourceApiId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get SourceApiId(): Required<AWSSourceApiAssociationOutputs>["SourceApiId"] {
-    const value: Required<AWSSourceApiAssociationOutputs>["SourceApiId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "SourceApiId",
-        Schema.requiredKey(
-          AWSSourceApiAssociationOutputsSchema.fields.SourceApiId,
-        ),
-      );
-    return value;
+  get SourceApiId() {
+    return this.readOutput(
+      "SourceApiId",
+      Schema.requiredKey(
+        AWSSourceApiAssociationOutputsSchema.fields.SourceApiId,
+      ),
+    );
   }
   /**
-   * The SourceApiArn getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The SourceApiArn getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get SourceApiArn(): Required<AWSSourceApiAssociationOutputs>["SourceApiArn"] {
-    const value: Required<AWSSourceApiAssociationOutputs>["SourceApiArn"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "SourceApiArn",
-        Schema.requiredKey(
-          AWSSourceApiAssociationOutputsSchema.fields.SourceApiArn,
-        ),
-      );
-    return value;
+  get SourceApiArn() {
+    return this.readOutput(
+      "SourceApiArn",
+      Schema.requiredKey(
+        AWSSourceApiAssociationOutputsSchema.fields.SourceApiArn,
+      ),
+    );
   }
   /**
-   * The MergedApiId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The MergedApiId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get MergedApiId(): Required<AWSSourceApiAssociationOutputs>["MergedApiId"] {
-    const value: Required<AWSSourceApiAssociationOutputs>["MergedApiId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "MergedApiId",
-        Schema.requiredKey(
-          AWSSourceApiAssociationOutputsSchema.fields.MergedApiId,
-        ),
-      );
-    return value;
+  get MergedApiId() {
+    return this.readOutput(
+      "MergedApiId",
+      Schema.requiredKey(
+        AWSSourceApiAssociationOutputsSchema.fields.MergedApiId,
+      ),
+    );
   }
   /**
-   * The MergedApiArn getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The MergedApiArn getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get MergedApiArn(): Required<AWSSourceApiAssociationOutputs>["MergedApiArn"] {
-    const value: Required<AWSSourceApiAssociationOutputs>["MergedApiArn"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "MergedApiArn",
-        Schema.requiredKey(
-          AWSSourceApiAssociationOutputsSchema.fields.MergedApiArn,
-        ),
-      );
-    return value;
+  get MergedApiArn() {
+    return this.readOutput(
+      "MergedApiArn",
+      Schema.requiredKey(
+        AWSSourceApiAssociationOutputsSchema.fields.MergedApiArn,
+      ),
+    );
   }
   /**
-   * The SourceApiAssociationStatus getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The SourceApiAssociationStatus getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get SourceApiAssociationStatus(): Required<AWSSourceApiAssociationOutputs>["SourceApiAssociationStatus"] {
-    const value: Required<AWSSourceApiAssociationOutputs>["SourceApiAssociationStatus"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "SourceApiAssociationStatus",
-        Schema.requiredKey(
-          AWSSourceApiAssociationOutputsSchema.fields
-            .SourceApiAssociationStatus,
-        ),
-      );
-    return value;
+  get SourceApiAssociationStatus() {
+    return this.readOutput(
+      "SourceApiAssociationStatus",
+      Schema.requiredKey(
+        AWSSourceApiAssociationOutputsSchema.fields.SourceApiAssociationStatus,
+      ),
+    );
   }
   /**
-   * The SourceApiAssociationStatusDetail getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The SourceApiAssociationStatusDetail getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get SourceApiAssociationStatusDetail(): Required<AWSSourceApiAssociationOutputs>["SourceApiAssociationStatusDetail"] {
-    const value: Required<AWSSourceApiAssociationOutputs>["SourceApiAssociationStatusDetail"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "SourceApiAssociationStatusDetail",
-        Schema.requiredKey(
-          AWSSourceApiAssociationOutputsSchema.fields
-            .SourceApiAssociationStatusDetail,
-        ),
-      );
-    return value;
+  get SourceApiAssociationStatusDetail() {
+    return this.readOutput(
+      "SourceApiAssociationStatusDetail",
+      Schema.requiredKey(
+        AWSSourceApiAssociationOutputsSchema.fields
+          .SourceApiAssociationStatusDetail,
+      ),
+    );
   }
   /**
-   * The LastSuccessfulMergeDate getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The LastSuccessfulMergeDate getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get LastSuccessfulMergeDate(): Required<AWSSourceApiAssociationOutputs>["LastSuccessfulMergeDate"] {
-    const value: Required<AWSSourceApiAssociationOutputs>["LastSuccessfulMergeDate"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "LastSuccessfulMergeDate",
-        Schema.requiredKey(
-          AWSSourceApiAssociationOutputsSchema.fields.LastSuccessfulMergeDate,
-        ),
-      );
-    return value;
+  get LastSuccessfulMergeDate() {
+    return this.readOutput(
+      "LastSuccessfulMergeDate",
+      Schema.requiredKey(
+        AWSSourceApiAssociationOutputsSchema.fields.LastSuccessfulMergeDate,
+      ),
+    );
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<Name extends keyof typeof AWSSourceApiAssociationOutputsSchema.fields>(
     name: Name,
   ) {
-    return new ResourceOutput(
-      this.key,
+    return this.outputReference(
+      AWSSourceApiAssociationOutputsSchema.fields,
       name,
-      Schema.toType(AWSSourceApiAssociationOutputsSchema.fields[name]),
     );
   }
 }
 
 /**
- * The createAWSSourceApiAssociationDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSSourceApiAssociationDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSSourceApiAssociationDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof AWSSourceApiAssociationResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSSourceApiAssociationResource<Props> {
-  const resource: AWSSourceApiAssociationResource<Props> =
-    new AWSSourceApiAssociationResource<Props>(key, props, binding);
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => AWSSourceApiAssociationResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new AWSSourceApiAssociationResource(fields);
 }
 
+/**
+ * The AWSSourceApiAssociation function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSSourceApiAssociation = Effect.fn("AWSSourceApiAssociation")(
   function* (input: {
     logicalId: string;
+    retainOnDelete?: boolean;
     props: AWSSourceApiAssociationProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
-    const key: ResourceKey = { logicalId: input.logicalId };
-    const declaration = yield* graph.resource(key);
     const props = yield* Schema.decodeEffect(
       AWSSourceApiAssociationPropsSchema,
     )(input.props);
-    yield* declaration.registerEntity(
+    const declaration = yield* graph.resource({ logicalId: input.logicalId });
+    const entity = yield* declaration.registerEntity(
       AWSSourceApiAssociationResourceTypeSchema,
       {
         propsSchema: AWSSourceApiAssociationPropsSchema,
         requestSchema: AWSSourceApiAssociationRequestSchema,
         outputsSchema: AWSSourceApiAssociationOutputsSchema,
         props,
+        retainOnDelete: input.retainOnDelete,
       },
     );
     const resource: AWSSourceApiAssociationResource =
-      createAWSSourceApiAssociationDeclaration(key, props, declaration.outputs);
+      createAWSSourceApiAssociationDeclaration(
+        entity,
+        props,
+        declaration.outputs,
+      );
     return resource;
   },
 );

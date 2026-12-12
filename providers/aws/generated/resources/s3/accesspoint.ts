@@ -4,15 +4,15 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
-  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 const resourcePattern_1 = Schema.isPattern(
   new globalThis.RegExp("^[a-z0-9]([a-z0-9\\-]*[a-z0-9])?$", "u"),
@@ -312,143 +312,128 @@ export const AWSAccessPointRequestSchema = Schema.Struct({
   Tags: Schema.optionalKey(ResourceInputItems),
 });
 
+/**
+ * The AWSAccessPointResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSAccessPointResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("s3"),
-  resource: Schema.Literal("accesspoint"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("s3"),
+  resource: Schema.tag("accesspoint"),
 });
 
 /**
- * The AWSAccessPointResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSAccessPointResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class AWSAccessPointResource<
   Props = AWSAccessPointProps,
-> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "s3";
-  readonly resource: "accesspoint";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "s3",
-        resource: "accesspoint",
-      },
-    });
-  }
+> extends ResourceDeclaration<
+  typeof AWSAccessPointResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The Alias getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The Alias getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get Alias(): Required<AWSAccessPointOutputs>["Alias"] {
-    const value: Required<AWSAccessPointOutputs>["Alias"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "Alias",
-        Schema.requiredKey(AWSAccessPointOutputsSchema.fields.Alias),
-      );
-    return value;
+  get Alias() {
+    return this.readOutput(
+      "Alias",
+      Schema.requiredKey(AWSAccessPointOutputsSchema.fields.Alias),
+    );
   }
   /**
-   * The NetworkOrigin getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The NetworkOrigin getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get NetworkOrigin(): Required<AWSAccessPointOutputs>["NetworkOrigin"] {
-    const value: Required<AWSAccessPointOutputs>["NetworkOrigin"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "NetworkOrigin",
-        Schema.requiredKey(AWSAccessPointOutputsSchema.fields.NetworkOrigin),
-      );
-    return value;
+  get NetworkOrigin() {
+    return this.readOutput(
+      "NetworkOrigin",
+      Schema.requiredKey(AWSAccessPointOutputsSchema.fields.NetworkOrigin),
+    );
   }
   /**
-   * The Arn getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The Arn getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get Arn(): Required<AWSAccessPointOutputs>["Arn"] {
-    const value: Required<AWSAccessPointOutputs>["Arn"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "Arn",
-        Schema.requiredKey(AWSAccessPointOutputsSchema.fields.Arn),
-      );
-    return value;
+  get Arn() {
+    return this.readOutput(
+      "Arn",
+      Schema.requiredKey(AWSAccessPointOutputsSchema.fields.Arn),
+    );
   }
   /**
-   * The Name getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The Name getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get Name(): Required<AWSAccessPointOutputs>["Name"] {
-    const value: Required<AWSAccessPointOutputs>["Name"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "Name",
-        Schema.requiredKey(AWSAccessPointOutputsSchema.fields.Name),
-      );
-    return value;
+  get Name() {
+    return this.readOutput(
+      "Name",
+      Schema.requiredKey(AWSAccessPointOutputsSchema.fields.Name),
+    );
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<Name extends keyof typeof AWSAccessPointOutputsSchema.fields>(
     name: Name,
   ) {
-    return new ResourceOutput(
-      this.key,
-      name,
-      Schema.toType(AWSAccessPointOutputsSchema.fields[name]),
-    );
+    return this.outputReference(AWSAccessPointOutputsSchema.fields, name);
   }
 }
 
 /**
- * The createAWSAccessPointDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSAccessPointDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSAccessPointDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof AWSAccessPointResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSAccessPointResource<Props> {
-  const resource: AWSAccessPointResource<Props> =
-    new AWSAccessPointResource<Props>(key, props, binding);
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => AWSAccessPointResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new AWSAccessPointResource(fields);
 }
 
+/**
+ * The AWSAccessPoint function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSAccessPoint = Effect.fn("AWSAccessPoint")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSAccessPointProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-  const key: ResourceKey = { logicalId: input.logicalId };
-  const declaration = yield* graph.resource(key);
   const props = yield* Schema.decodeEffect(AWSAccessPointPropsSchema)(
     input.props,
   );
-  yield* declaration.registerEntity(AWSAccessPointResourceTypeSchema, {
-    propsSchema: AWSAccessPointPropsSchema,
-    requestSchema: AWSAccessPointRequestSchema,
-    outputsSchema: AWSAccessPointOutputsSchema,
-    props,
-  });
+  const declaration = yield* graph.resource({ logicalId: input.logicalId });
+  const entity = yield* declaration.registerEntity(
+    AWSAccessPointResourceTypeSchema,
+    {
+      propsSchema: AWSAccessPointPropsSchema,
+      requestSchema: AWSAccessPointRequestSchema,
+      outputsSchema: AWSAccessPointOutputsSchema,
+      props,
+      retainOnDelete: input.retainOnDelete,
+    },
+  );
   const resource: AWSAccessPointResource = createAWSAccessPointDeclaration(
-    key,
+    entity,
     props,
     declaration.outputs,
   );

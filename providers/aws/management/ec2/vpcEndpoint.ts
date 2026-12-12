@@ -1,10 +1,10 @@
-import { makeEC2Client } from "@nomoss/aws/ec2";
+import { makeEC2Client } from "@nomoss/aws-sdk/ec2";
 import {
   CreateVpcEndpointRequest,
   ModifyVpcEndpointRequest,
   VpcEndpoint,
-} from "@nomoss/aws/ec2/schemas";
-import { AwsServiceError } from "@nomoss/aws/model";
+} from "@nomoss/aws-sdk/ec2/schemas";
+import { AwsServiceError } from "@nomoss/aws-sdk-core/model";
 import {
   Array as Arr,
   Context,
@@ -62,7 +62,7 @@ class VpcEndpointRemovalFailed extends Data.TaggedError(
 }> {}
 
 export class VpcEndpointPolicy extends Context.Service<VpcEndpointPolicy>()(
-  "@nomoss/aws/management/ec2/vpcEndpoint/VpcEndpointPolicy",
+  "@nomoss/aws-provider/management/ec2/vpcEndpoint/VpcEndpointPolicy",
   {
     make: Effect.gen(function* () {
       const ec2 = yield* makeEC2Client;

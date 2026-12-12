@@ -1,0 +1,9 @@
+{
+  "serviceName": "SageMakerFeatureStoreRuntime",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/sagemaker-featurestore-runtime/service/2020-07-01/sagemaker-featurestore-runtime-2020-07-01.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "e06ac753993fd310a2e39e2698f0d02391b1a2d0071bfc46b4b3292eb6c53ac2",
+    "serviceId": "com.amazonaws.sagemakerfeaturestoreruntime#AmazonSageMakerFeatureStoreRuntime"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "name": "@nomoss/aws-http-node",
+  "version": "0.0.1-dev",
+  "description": "Effect HTTP/1 and HTTP/2 transports for applications that call AWS on Node.js.",
+  "keywords": [
+    "aws",
+    "http",
+    "http2",
+    "node",
+    "effect"
+  ],
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Tradedal/nomoss.git",
+    "directory": "providers/aws/sdk/http-node"
+  },
+  "files": [
+    "*.ts",
+    "dist/*.js"
+  ],
+  "exports": {
+    ".": "./awsClientNodeHttp.ts",
+    "./http2": "./awsClientNodeHttp2.ts"
+  },
+  "scripts": {
+    "prepack": "tsc --project tsconfig.build.json"
+  },
+  "dependencies": {
+    "@effect/platform-node": "4.2.1",
+    "@nomoss/aws-sdk-core": "workspace:*"
+  },
+  "devDependencies": {
+    "effect": "4.2.1",
+    "typescript": "7.0.2"
+  },
+  "peerDependencies": {
+    "effect": "4.2.1"
+  },
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": {
+        "types": "./awsClientNodeHttp.ts",
+        "default": "./dist/awsClientNodeHttp.js"
+      },
+      "./http2": {
+        "types": "./awsClientNodeHttp2.ts",
+        "default": "./dist/awsClientNodeHttp2.js"
+      }
+    }
+  }
+}

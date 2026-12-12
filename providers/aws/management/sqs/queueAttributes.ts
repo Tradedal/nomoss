@@ -1,4 +1,4 @@
-import { QueueAttributeMap } from "@nomoss/aws/sqs/schemas";
+import { QueueAttributeMap } from "@nomoss/aws-sdk/sqs/schemas";
 import {
   Array as Arr,
   Effect,

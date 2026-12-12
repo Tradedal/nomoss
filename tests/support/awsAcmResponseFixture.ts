@@ -1,4 +1,4 @@
-import * as Acm from "@nomoss/aws/acm/schemas";
+import * as Acm from "@nomoss/aws-sdk/acm/schemas";
 import {
   Boolean as Bool,
   Effect,

@@ -4,16 +4,16 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
-  ResourceOutput,
   ResourceOutputSchema,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 const resourcePattern_1 = Schema.isPattern(
   new globalThis.RegExp("[a-zA-Z0-9]+", "u"),
@@ -366,114 +366,101 @@ export const AWSRestApiRequestSchema = Schema.Struct({
   ),
 });
 
+/**
+ * The AWSRestApiResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSRestApiResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("apigateway"),
-  resource: Schema.Literal("restapi"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("apigateway"),
+  resource: Schema.tag("restapi"),
 });
 
 /**
- * The AWSRestApiResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSRestApiResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class AWSRestApiResource<
   Props = AWSRestApiProps,
-> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "apigateway";
-  readonly resource: "restapi";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "apigateway",
-        resource: "restapi",
-      },
-    });
-  }
+> extends ResourceDeclaration<typeof AWSRestApiResourceTypeSchema.Type, Props> {
   /**
-   * The RestApiId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The RestApiId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get RestApiId(): Required<AWSRestApiOutputs>["RestApiId"] {
-    const value: Required<AWSRestApiOutputs>["RestApiId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "RestApiId",
-        Schema.requiredKey(AWSRestApiOutputsSchema.fields.RestApiId),
-      );
-    return value;
+  get RestApiId() {
+    return this.readOutput(
+      "RestApiId",
+      Schema.requiredKey(AWSRestApiOutputsSchema.fields.RestApiId),
+    );
   }
   /**
-   * The RootResourceId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The RootResourceId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get RootResourceId(): Required<AWSRestApiOutputs>["RootResourceId"] {
-    const value: Required<AWSRestApiOutputs>["RootResourceId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "RootResourceId",
-        Schema.requiredKey(AWSRestApiOutputsSchema.fields.RootResourceId),
-      );
-    return value;
+  get RootResourceId() {
+    return this.readOutput(
+      "RootResourceId",
+      Schema.requiredKey(AWSRestApiOutputsSchema.fields.RootResourceId),
+    );
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<Name extends keyof typeof AWSRestApiOutputsSchema.fields>(name: Name) {
-    return new ResourceOutput(
-      this.key,
-      name,
-      Schema.toType(AWSRestApiOutputsSchema.fields[name]),
-    );
+    return this.outputReference(AWSRestApiOutputsSchema.fields, name);
   }
 }
 
 /**
- * The createAWSRestApiDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSRestApiDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSRestApiDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof AWSRestApiResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSRestApiResource<Props> {
-  const resource: AWSRestApiResource<Props> = new AWSRestApiResource<Props>(
-    key,
+  const fields = ResourceDeclaration.fields(
+    () => AWSRestApiResourceTypeSchema.make({}),
+    source,
     props,
     binding,
   );
-  return resource;
+  return new AWSRestApiResource(fields);
 }
 
+/**
+ * The AWSRestApi function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSRestApi = Effect.fn("AWSRestApi")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSRestApiProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-  const key: ResourceKey = { logicalId: input.logicalId };
-  const declaration = yield* graph.resource(key);
   const props = yield* Schema.decodeEffect(AWSRestApiPropsSchema)(input.props);
-  yield* declaration.registerEntity(AWSRestApiResourceTypeSchema, {
-    propsSchema: AWSRestApiPropsSchema,
-    requestSchema: AWSRestApiRequestSchema,
-    outputsSchema: AWSRestApiOutputsSchema,
-    props,
-  });
+  const declaration = yield* graph.resource({ logicalId: input.logicalId });
+  const entity = yield* declaration.registerEntity(
+    AWSRestApiResourceTypeSchema,
+    {
+      propsSchema: AWSRestApiPropsSchema,
+      requestSchema: AWSRestApiRequestSchema,
+      outputsSchema: AWSRestApiOutputsSchema,
+      props,
+      retainOnDelete: input.retainOnDelete,
+    },
+  );
   const resource: AWSRestApiResource = createAWSRestApiDeclaration(
-    key,
+    entity,
     props,
     declaration.outputs,
   );

@@ -4,13 +4,13 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
-  ResourceOutput,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 const resourcePattern_1 = Schema.isPattern(
   new globalThis.RegExp("[A-Za-z0-9_\\- ]+", "u"),
@@ -233,124 +233,107 @@ export type AWSApiRequest = typeof AWSApiRequestSchema.Type;
 
 export const AWSApiRequestSchema = ResourceInputProperties;
 
+/**
+ * The AWSApiResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSApiResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("appsync"),
-  resource: Schema.Literal("api"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("appsync"),
+  resource: Schema.tag("api"),
 });
 
 /**
- * The AWSApiResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSApiResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
-export class AWSApiResource<Props = AWSApiProps> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "appsync";
-  readonly resource: "api";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "appsync",
-        resource: "api",
-      },
-    });
-  }
+export class AWSApiResource<Props = AWSApiProps> extends ResourceDeclaration<
+  typeof AWSApiResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The ApiId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The ApiId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get ApiId(): Required<AWSApiOutputs>["ApiId"] {
-    const value: Required<AWSApiOutputs>["ApiId"] = ResourceOutputBinding.value(
-      this.binding,
-      this.key,
+  get ApiId() {
+    return this.readOutput(
       "ApiId",
       Schema.requiredKey(AWSApiOutputsSchema.fields.ApiId),
     );
-    return value;
   }
   /**
-   * The Dns getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The Dns getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get Dns(): Required<AWSApiOutputs>["Dns"] {
-    const value: Required<AWSApiOutputs>["Dns"] = ResourceOutputBinding.value(
-      this.binding,
-      this.key,
+  get Dns() {
+    return this.readOutput(
       "Dns",
       Schema.requiredKey(AWSApiOutputsSchema.fields.Dns),
     );
-    return value;
   }
   /**
-   * The ApiArn getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The ApiArn getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get ApiArn(): Required<AWSApiOutputs>["ApiArn"] {
-    const value: Required<AWSApiOutputs>["ApiArn"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "ApiArn",
-        Schema.requiredKey(AWSApiOutputsSchema.fields.ApiArn),
-      );
-    return value;
+  get ApiArn() {
+    return this.readOutput(
+      "ApiArn",
+      Schema.requiredKey(AWSApiOutputsSchema.fields.ApiArn),
+    );
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<Name extends keyof typeof AWSApiOutputsSchema.fields>(name: Name) {
-    return new ResourceOutput(
-      this.key,
-      name,
-      Schema.toType(AWSApiOutputsSchema.fields[name]),
-    );
+    return this.outputReference(AWSApiOutputsSchema.fields, name);
   }
 }
 
 /**
- * The createAWSApiDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSApiDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSApiDeclaration<Props>(
-  key: ResourceKey,
+  source: ResourceKey | ResourceEntity<typeof AWSApiResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSApiResource<Props> {
-  const resource: AWSApiResource<Props> = new AWSApiResource<Props>(
-    key,
+  const fields = ResourceDeclaration.fields(
+    () => AWSApiResourceTypeSchema.make({}),
+    source,
     props,
     binding,
   );
-  return resource;
+  return new AWSApiResource(fields);
 }
 
+/**
+ * The AWSApi function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSApi = Effect.fn("AWSApi")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSApiProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-  const key: ResourceKey = { logicalId: input.logicalId };
-  const declaration = yield* graph.resource(key);
   const props = yield* Schema.decodeEffect(AWSApiPropsSchema)(input.props);
-  yield* declaration.registerEntity(AWSApiResourceTypeSchema, {
+  const declaration = yield* graph.resource({ logicalId: input.logicalId });
+  const entity = yield* declaration.registerEntity(AWSApiResourceTypeSchema, {
     propsSchema: AWSApiPropsSchema,
     requestSchema: AWSApiRequestSchema,
     outputsSchema: AWSApiOutputsSchema,
     props,
+    retainOnDelete: input.retainOnDelete,
   });
   const resource: AWSApiResource = createAWSApiDeclaration(
-    key,
+    entity,
     props,
     declaration.outputs,
   );

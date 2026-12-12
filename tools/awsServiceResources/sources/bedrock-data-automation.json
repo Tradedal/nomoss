@@ -1,0 +1,37 @@
+{
+  "serviceName": "BedrockDataAutomation",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/bedrock-data-automation/service/2023-07-26/bedrock-data-automation-2023-07-26.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "57a9478257e596708233bf3e7b1113a6df8e1dcd0016380aff8a615c867be128",
+    "serviceId": "com.amazonaws.bedrockdataautomation#AmazonBedrockKeystoneBuildTimeService",
+    "corrections": [
+      {
+        "id": "dataautomationlibrarydescription-unicode-pattern",
+        "reason": "Remove redundant escapes from literal punctuation so JavaScript accepts the pattern in Unicode mode.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.bedrockdataautomation#DataAutomationLibraryDescription",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[a-zA-Z0-9\\s!\"\\#\\$%'&\\(\\)\\*\\+\\,\\-\\./:;=\\?@\\[\\\\\\]\\^_`\\{\\|\\}~><À-ÖØ-Üßà-öø-üẞ¿¡Œ-œ°£¥₹€§©ª®™¹±-µ✓⑆-⑉฿₽₱₦₣₩₫₺]*$",
+        "value": "^[a-zA-Z0-9\\s!\"#\\$%'&\\(\\)\\*\\+,\\-\\./:;=\\?@\\[\\\\\\]\\^_`\\{\\|\\}~><À-ÖØ-Üßà-öø-üẞ¿¡Œ-œ°£¥₹€§©ª®™¹±-µ✓⑆-⑉฿₽₱₦₣₩₫₺]*$"
+      },
+      {
+        "id": "entitydescription-unicode-pattern",
+        "reason": "Remove redundant escapes from literal punctuation so JavaScript accepts the pattern in Unicode mode.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.bedrockdataautomation#EntityDescription",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[a-zA-Z0-9\\s!\"\\#\\$%'&\\(\\)\\*\\+\\,\\-\\./:;=\\?@\\[\\\\\\]\\^_`\\{\\|\\}~><À-ÖØ-Üßà-öø-üẞ¿¡Œ-œ°£¥₹€§©ª®™¹±-µ✓⑆-⑉฿₽₱₦₣₩₫₺]*$",
+        "value": "^[a-zA-Z0-9\\s!\"#\\$%'&\\(\\)\\*\\+,\\-\\./:;=\\?@\\[\\\\\\]\\^_`\\{\\|\\}~><À-ÖØ-Üßà-öø-üẞ¿¡Œ-œ°£¥₹€§©ª®™¹±-µ✓⑆-⑉฿₽₱₦₣₩₫₺]*$"
+      }
+    ]
+  }
+}

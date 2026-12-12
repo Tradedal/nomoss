@@ -3,14 +3,14 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
-  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 const CustomDomainConfigType = Schema.Struct({
   CertificateArn: Schema.optionalKey(Schema.String),
@@ -92,129 +92,121 @@ export const AWSUserPoolDomainRequestSchema = Schema.Struct({
   Routing: Schema.optionalKey(RoutingType),
 });
 
+/**
+ * The AWSUserPoolDomainResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSUserPoolDomainResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("cognito"),
-  resource: Schema.Literal("userpooldomain"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("cognito"),
+  resource: Schema.tag("userpooldomain"),
 });
 
 /**
- * The AWSUserPoolDomainResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSUserPoolDomainResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class AWSUserPoolDomainResource<
   Props = AWSUserPoolDomainProps,
-> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "cognito";
-  readonly resource: "userpooldomain";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "cognito",
-        resource: "userpooldomain",
-      },
-    });
-  }
+> extends ResourceDeclaration<
+  typeof AWSUserPoolDomainResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The CloudFrontDistribution getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The CloudFrontDistribution getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get CloudFrontDistribution(): Required<AWSUserPoolDomainOutputs>["CloudFrontDistribution"] {
-    const value: Required<AWSUserPoolDomainOutputs>["CloudFrontDistribution"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "CloudFrontDistribution",
-        Schema.requiredKey(
-          AWSUserPoolDomainOutputsSchema.fields.CloudFrontDistribution,
-        ),
-      );
-    return value;
+  get CloudFrontDistribution() {
+    return this.readOutput(
+      "CloudFrontDistribution",
+      Schema.requiredKey(
+        AWSUserPoolDomainOutputsSchema.fields.CloudFrontDistribution,
+      ),
+    );
   }
   /**
-   * The UserPoolId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The UserPoolId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get UserPoolId(): Required<AWSUserPoolDomainOutputs>["UserPoolId"] {
-    const value: Required<AWSUserPoolDomainOutputs>["UserPoolId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "UserPoolId",
-        AWSUserPoolDomainOutputsSchema.fields.UserPoolId,
-      );
-    return value;
+  get UserPoolId() {
+    return this.readOutput(
+      "UserPoolId",
+      AWSUserPoolDomainOutputsSchema.fields.UserPoolId,
+    );
   }
   /**
-   * The Domain getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The Domain getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get Domain(): Required<AWSUserPoolDomainOutputs>["Domain"] {
-    const value: Required<AWSUserPoolDomainOutputs>["Domain"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "Domain",
-        AWSUserPoolDomainOutputsSchema.fields.Domain,
-      );
-    return value;
+  get Domain() {
+    return this.readOutput(
+      "Domain",
+      AWSUserPoolDomainOutputsSchema.fields.Domain,
+    );
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<Name extends keyof typeof AWSUserPoolDomainOutputsSchema.fields>(
     name: Name,
   ) {
-    return new ResourceOutput(
-      this.key,
-      name,
-      Schema.toType(AWSUserPoolDomainOutputsSchema.fields[name]),
-    );
+    return this.outputReference(AWSUserPoolDomainOutputsSchema.fields, name);
   }
 }
 
 /**
- * The createAWSUserPoolDomainDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSUserPoolDomainDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSUserPoolDomainDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof AWSUserPoolDomainResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSUserPoolDomainResource<Props> {
-  const resource: AWSUserPoolDomainResource<Props> =
-    new AWSUserPoolDomainResource<Props>(key, props, binding);
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => AWSUserPoolDomainResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new AWSUserPoolDomainResource(fields);
 }
 
+/**
+ * The AWSUserPoolDomain function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSUserPoolDomain = Effect.fn("AWSUserPoolDomain")(
-  function* (input: { logicalId: string; props: AWSUserPoolDomainProps }) {
+  function* (input: {
+    logicalId: string;
+    retainOnDelete?: boolean;
+    props: AWSUserPoolDomainProps;
+  }) {
     const graph = yield* ResourceGraphBuilder;
-    const key: ResourceKey = { logicalId: input.logicalId };
-    const declaration = yield* graph.resource(key);
     const props = yield* Schema.decodeEffect(AWSUserPoolDomainPropsSchema)(
       input.props,
     );
-    yield* declaration.registerEntity(AWSUserPoolDomainResourceTypeSchema, {
-      propsSchema: AWSUserPoolDomainPropsSchema,
-      requestSchema: AWSUserPoolDomainRequestSchema,
-      outputsSchema: AWSUserPoolDomainOutputsSchema,
-      props,
-    });
+    const declaration = yield* graph.resource({ logicalId: input.logicalId });
+    const entity = yield* declaration.registerEntity(
+      AWSUserPoolDomainResourceTypeSchema,
+      {
+        propsSchema: AWSUserPoolDomainPropsSchema,
+        requestSchema: AWSUserPoolDomainRequestSchema,
+        outputsSchema: AWSUserPoolDomainOutputsSchema,
+        props,
+        retainOnDelete: input.retainOnDelete,
+      },
+    );
     const resource: AWSUserPoolDomainResource =
-      createAWSUserPoolDomainDeclaration(key, props, declaration.outputs);
+      createAWSUserPoolDomainDeclaration(entity, props, declaration.outputs);
     return resource;
   },
 );

@@ -14,7 +14,7 @@ import * as Schema from "effect/Schema";
 import { AwsServiceError } from "./awsClientModel.js";
 
 export class AwsRetryPolicy extends Context.Service<AwsRetryPolicy>()(
-  "@nomoss/aws/sdk/client-core/awsRetryPolicy",
+  "@nomoss/aws-sdk-core/awsRetryPolicy",
   {
     make: Effect.sync(() => {
       /**

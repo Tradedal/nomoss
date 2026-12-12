@@ -1,0 +1,50 @@
+{
+  "serviceName": "SageMakerRuntime",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/sagemaker-runtime/service/2017-05-13/sagemaker-runtime-2017-05-13.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "94870e7fd93fe27b368add156a16305d78f4eede166a7817c059a640c9eac9c6",
+    "serviceId": "com.amazonaws.sagemakerruntime#AmazonSageMakerRuntime",
+    "corrections": [
+      {
+        "id": "inferenceid-unicode-pattern",
+        "reason": "Use the outer anchors for the full string and the printable ASCII range for Java’s POSIX Print class.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.sagemakerruntime#InferenceId",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^\\A\\S[\\p{Print}]*\\z$",
+        "value": "^\\S[ -~]*$"
+      },
+      {
+        "id": "prefixawareidheader-unicode-pattern",
+        "reason": "Use the outer anchors for the full string and the printable ASCII range for Java’s POSIX Print class.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.sagemakerruntime#PrefixAwareIdHeader",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^\\A\\S[\\p{Print}]*\\z$",
+        "value": "^\\S[ -~]*$"
+      },
+      {
+        "id": "targetmodelheader-unicode-pattern",
+        "reason": "Use the outer anchors for the full string and the printable ASCII range for Java’s POSIX Print class.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.sagemakerruntime#TargetModelHeader",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^\\A\\S[\\p{Print}]*\\z$",
+        "value": "^\\S[ -~]*$"
+      }
+    ]
+  }
+}

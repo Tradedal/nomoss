@@ -4,20 +4,15 @@ import {
   Effect,
   Layer,
   Match,
-  Option,
   Path,
   Record,
   String as Str,
   Tuple,
 } from "effect";
 import {
-  type ImportDeclarationStructure,
-  Node,
-  type OptionalKind,
   Project,
   QuoteKind,
   type SourceFile,
-  ts,
   VariableDeclarationKind,
 } from "ts-morph";
 import type {
@@ -31,6 +26,7 @@ import type {
   ResourceOutputCatalog,
 } from "../../../codegen/resourceSchemas.js";
 import type { SchemaModuleEmission } from "../../../codegen/schemaEmitter.js";
+import { addSchemaModuleImports } from "../../../codegen/schemaModuleImports.js";
 import {
   literal,
   namedImport,
@@ -99,81 +95,55 @@ export class StripeModuleEmitter extends Context.Service<StripeModuleEmitter>()(
             yield* Effect.forEach(
               modules,
               (module) =>
-                Effect.sync(() => {
-                  const current = path.relative("/", module.getFilePath());
+                Effect.gen(function* () {
+                  yield* Effect.sync(() => {
+                    addSchemaModuleImports(path, module, owners);
+                  });
 
-                  const importedNames = Arr.flatMap(
-                    module.getImportDeclarations(),
-                    (declaration) =>
-                      Arr.map(declaration.getNamedImports(), (binding) =>
-                        binding.getName(),
-                      ),
-                  );
-
-                  const references = Arr.flatMap(
-                    module.getDescendantsOfKind(ts.SyntaxKind.Identifier),
-                    (node) =>
-                      Record.get(owners, node.getText()).pipe(
-                        Option.filter(
-                          (owner) =>
-                            owner !== current &&
-                            !Arr.contains(importedNames, node.getText()),
+                  // The stack provider imports operation schemas from the
+                  // SDK so both packages use the same definitions.
+                  // See ts-morph SourceFile.getImportDeclarations.
+                  const file = module.getFilePath();
+                  yield* Effect.sync(() => {
+                    const relativeImports = Arr.filter(
+                      module.getImportDeclarations(),
+                      (declaration) =>
+                        Str.startsWith(".")(
+                          declaration.getModuleSpecifierValue(),
                         ),
-                        Option.map((owner) =>
-                          Tuple.make(
-                            owner,
-                            node.getText(),
-                            Arr.some(node.getAncestors(), Node.isTypeNode),
+                    );
+
+                    Arr.forEach(relativeImports, (declaration) => {
+                      const target = path.relative(
+                        "/",
+                        path.resolve(
+                          path.dirname(file),
+                          declaration.getModuleSpecifierValue(),
+                        ),
+                      );
+
+                      Match.value(target).pipe(
+                        Match.when(
+                          (target) =>
+                            Str.startsWith("resource")(target) ||
+                            Str.startsWith("management/")(target),
+                          () => undefined,
+                        ),
+                        Match.when("stripeClient.js", () =>
+                          declaration.setModuleSpecifier("@nomoss/stripe-sdk"),
+                        ),
+                        Match.orElse((target) =>
+                          declaration.setModuleSpecifier(
+                            `@nomoss/stripe-sdk/${Str.replace(/\.js$/, "")(target)}`,
                           ),
                         ),
-                        Option.toArray,
-                      ),
-                  );
-
-                  const imports = Arr.map(
-                    Record.toEntries(
-                      Arr.groupBy(references, ([owner]) => owner),
+                      );
+                    });
+                  }).pipe(
+                    Effect.when(
+                      Effect.succeed(Str.startsWith("/resource")(file)),
                     ),
-                    ([owner, references]) => {
-                      const relative = path.relative(
-                        path.dirname(current),
-                        owner,
-                      );
-                      const prefix = Match.value(
-                        Str.startsWith(".")(relative),
-                      ).pipe(
-                        Match.when(true, () => ""),
-                        Match.orElse(() => "./"),
-                      );
-
-                      const declaration: OptionalKind<ImportDeclarationStructure> =
-                        {
-                          moduleSpecifier: Str.replaceAll(
-                            path.sep,
-                            "/",
-                          )(
-                            Str.replace(/\.ts$/, ".js")(`${prefix}${relative}`),
-                          ),
-                          namedImports: Arr.map(
-                            Arr.dedupe(Arr.map(references, ([, name]) => name)),
-                            (name) => ({
-                              name,
-                              isTypeOnly: Arr.every(
-                                Arr.filter(
-                                  references,
-                                  ([, reference]) => reference === name,
-                                ),
-                                ([, , typeOnly]) => typeOnly,
-                              ),
-                            }),
-                          ),
-                        };
-
-                      return declaration;
-                    },
                   );
-
-                  module.addImportDeclarations(imports);
                 }),
               { discard: true },
             );
@@ -286,28 +256,6 @@ export class StripeModuleEmitter extends Context.Service<StripeModuleEmitter>()(
                 localResources,
               );
 
-              const executableResources = Arr.filter(
-                resources,
-                (resource) =>
-                  resource.operations !== undefined ||
-                  resource.source.format === "JsonSchema",
-              );
-
-              const roots = Arr.flatMap(executableResources, (resource) => {
-                const [provider, , name] = Str.split(resource.typeName, "::");
-                const declaration = Option.fromUndefinedOr(
-                  resource.declaration,
-                ).pipe(
-                  Option.map(() => `${provider}${name}DeclarationPropsSchema`),
-                  Option.toArray,
-                );
-
-                return Arr.prepend(
-                  declaration,
-                  resource.propsSchema ?? `${provider}${name}PropsSchema`,
-                );
-              });
-
               /**
                * The owners map must include schemas for declarations before imports
                * can be resolved. Their references need the same single declaration
@@ -341,18 +289,6 @@ export class StripeModuleEmitter extends Context.Service<StripeModuleEmitter>()(
 
               yield* resolveImports(modules, owners);
 
-              const resourceExports = Arr.map(resources, (resource) => ({
-                moduleSpecifier: `./resourceBindings/${Str.split(resource.typeName, "::")[2]}.js`,
-              }));
-              const inputExports = Arr.map(
-                Arr.flatMap(roots, (name) => [
-                  name,
-                  Str.replace(/Schema$/, "EntitySchema")(name),
-                ]),
-                (name) => ({
-                  moduleSpecifier: `./resourceInputs/${name}.js`,
-                }),
-              );
               const clientNames = Arr.dedupe(
                 Arr.map(operations, (operation) => operation.client),
               );
@@ -363,28 +299,9 @@ export class StripeModuleEmitter extends Context.Service<StripeModuleEmitter>()(
               const catalogExports = [
                 { moduleSpecifier: "./configuration.js" },
                 { moduleSpecifier: "./catalog.js" },
-                { moduleSpecifier: "./resourceCatalog.js" },
-                { moduleSpecifier: "./resourceOutputs.js" },
-                { moduleSpecifier: "./resourceCommands.js" },
-                { moduleSpecifier: "./resourceDeclarations.js" },
               ];
-              const documentExports = Arr.flatMap(localResources, (resource) =>
-                Option.fromUndefinedOr(resource.catalog.documentSchema).pipe(
-                  Option.map((schema) => ({
-                    moduleSpecifier: `./resourceInputs/${schema}.js`,
-                  })),
-                  Option.toArray,
-                ),
-              );
-
               index.addExportDeclarations(
-                Arr.flatten([
-                  catalogExports,
-                  resourceExports,
-                  inputExports,
-                  documentExports,
-                  clientExports,
-                ]),
+                Arr.appendAll(catalogExports, clientExports),
               );
 
               const generated: ReadonlyArray<SourceFile> = Arr.appendAll(

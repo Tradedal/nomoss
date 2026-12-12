@@ -25,7 +25,7 @@ import type {
 export class AwsClient extends Service<
   AwsClient,
   Success<typeof makeAwsClient>
->()("@nomoss/aws/sdk/client-core/awsClientService/AwsClient") {}
+>()("@nomoss/aws-sdk-core/awsClientService/AwsClient") {}
 
 /**
  * The Operation type lets a generated binding infer its argument and return

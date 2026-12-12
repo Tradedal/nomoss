@@ -1,5 +1,5 @@
-import { makeEC2Client } from "@nomoss/aws/ec2";
-import type { Route } from "@nomoss/aws/ec2/schemas";
+import { makeEC2Client } from "@nomoss/aws-sdk/ec2";
+import type { Route } from "@nomoss/aws-sdk/ec2/schemas";
 import {
   Array as Arr,
   Context,
@@ -133,7 +133,7 @@ const prepareDestination = Effect.fn("Route.prepareDestination")(function* (
  * @see ../../../../refs/aws-api-models/models/ec2/service/2016-11-15/ec2-2016-11-15.json (ReplaceRoute)
  */
 export class RoutePolicy extends Context.Service<RoutePolicy>()(
-  "@nomoss/aws/management/ec2/route/RoutePolicy",
+  "@nomoss/aws-provider/management/ec2/route/RoutePolicy",
   {
     make: Effect.gen(function* () {
       const ec2 = yield* makeEC2Client;

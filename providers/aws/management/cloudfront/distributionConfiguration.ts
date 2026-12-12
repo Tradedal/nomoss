@@ -1,4 +1,4 @@
-import * as CloudFront from "@nomoss/aws/cloudfront/schemas";
+import * as CloudFront from "@nomoss/aws-sdk/cloudfront/schemas";
 import {
   Array as Arr,
   Data,

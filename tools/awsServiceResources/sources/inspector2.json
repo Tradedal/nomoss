@@ -1,0 +1,9 @@
+{
+  "serviceName": "Inspector2",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/inspector2/service/2020-06-08/inspector2-2020-06-08.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "d58a38dae2fdb4b90341635e79497001955c806a3c203221a3326aa6c6d689b3",
+    "serviceId": "com.amazonaws.inspector2#Inspector2"
+  }
+}

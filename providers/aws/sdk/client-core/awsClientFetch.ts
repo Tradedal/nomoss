@@ -18,8 +18,8 @@ export const awsClientFetchLayer = awsClientLayer.pipe(
 /**
  * Use this Layer for a workload with an AWS region and credentials in its
  * environment. Each attempt reads the current credential pair and includes
- * AWS_SESSION_TOKEN when present. Use the Node credentials Layer for profile
- * discovery and operations that require the HTTP/2 transport.
+ * AWS_SESSION_TOKEN when present. Applications can add profile discovery
+ * or a native HTTP/2 client through their own Layers.
  *
  * @see ../../../../refs/effect/packages/effect/src/Config.ts (configuration from the current provider)
  * @see ../../../../refs/effect/packages/effect/src/http/FetchHttpClient.ts (layer)

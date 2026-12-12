@@ -1,9 +1,6 @@
+import type { StripeOperation, StripePayload } from "@nomoss/stripe-sdk";
 import type { Schema } from "effect";
 import type { ResourceRequestConfiguration } from "nomoss/core/resource/resourceRequest";
-import type {
-  StripeOperation,
-  StripePayload,
-} from "../client/stripeClientModel.js";
 
 /**
  * The StripeResourceOperation interface retains the generated validators needed

@@ -1,0 +1,37 @@
+{
+  "serviceName": "AutoScalingPlans",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/auto-scaling-plans/service/2018-01-06/auto-scaling-plans-2018-01-06.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "e22bfd08c0b3c533f7f7388e1f973af6678c33df03fea46d003067244d9b7c82",
+    "serviceId": "com.amazonaws.autoscalingplans#AnyScaleScalingPlannerFrontendService",
+    "corrections": [
+      {
+        "id": "policyname-unicode-pattern",
+        "reason": "Express Java POSIX character classes as their ASCII ranges for the generated Unicode regular expression.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.autoscalingplans#PolicyName",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^\\p{Print}+$",
+        "value": "^[ -~]+$"
+      },
+      {
+        "id": "scalingplanname-unicode-pattern",
+        "reason": "Express Java POSIX character classes as their ASCII ranges for the generated Unicode regular expression.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.autoscalingplans#ScalingPlanName",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[\\p{Print}&&[^|:/]]+$",
+        "value": "^[ -\\.0-9;-{}~]+$"
+      }
+    ]
+  }
+}

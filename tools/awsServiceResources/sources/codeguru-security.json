@@ -1,0 +1,9 @@
+{
+  "serviceName": "CodeGuruSecurity",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/codeguru-security/service/2018-05-10/codeguru-security-2018-05-10.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "c74078295011ecc56f64f186972e2824f31854ce2973fdaa120d67b8319cbd64",
+    "serviceId": "com.amazonaws.codegurusecurity#AwsCodeGuruSecurity"
+  }
+}

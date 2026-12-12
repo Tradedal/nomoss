@@ -1,0 +1,24 @@
+{
+  "serviceName": "BedrockAgentRuntime",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/bedrock-agent-runtime/service/2023-07-26/bedrock-agent-runtime-2023-07-26.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "9a1113c477b1513f87350fb9ace378e4ad2a0810ec95cfbe064fc38cc41cb41a",
+    "serviceId": "com.amazonaws.bedrockagentruntime#AmazonBedrockAgentRunTimeService",
+    "corrections": [
+      {
+        "id": "s3objectkey-unicode-pattern",
+        "reason": "Remove redundant escapes from literal punctuation so JavaScript accepts the pattern in Unicode mode.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.bedrockagentruntime#S3ObjectKey",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[\\.\\-\\!\\*\\_\\'\\(\\)a-zA-Z0-9][\\.\\-\\!\\*\\_\\'\\(\\)\\/a-zA-Z0-9]*$",
+        "value": "^[\\.\\-!\\*_'\\(\\)a-zA-Z0-9][\\.\\-!\\*_'\\(\\)\\/a-zA-Z0-9]*$"
+      }
+    ]
+  }
+}

@@ -34,9 +34,14 @@ const AwsCompiledRoute = Schema.Struct({
   headers: Schema.optionalKey(
     Schema.Record(Schema.String, Schema.Array(Schema.String)),
   ),
-  authScheme: Schema.optionalKey(Schema.Literal("sigv4-s3express")),
+  authScheme: Schema.optionalKey(
+    Schema.Literals(["sigv4-s3express", "sigv4a"]),
+  ),
   signingName: Schema.optionalKey(Schema.NonEmptyString),
   signingRegion: Schema.optionalKey(Schema.NonEmptyString),
+  signingRegionSet: Schema.optionalKey(
+    Schema.NonEmptyArray(Schema.NonEmptyString),
+  ),
   disableDoubleEncoding: Schema.optionalKey(Schema.Boolean),
   disableNormalizePath: Schema.optionalKey(Schema.Boolean),
   accountPrefix: Schema.optionalKey(Schema.Literal(true)),
@@ -84,6 +89,11 @@ const AwsAddressRoutes = Schema.Union([
     member: Schema.NonEmptyString,
     routes: AwsRouteTable,
   }),
+  Schema.TaggedStruct("OptionalHost", {
+    member: Schema.NonEmptyString,
+    absent: AwsRouteTable,
+    present: AwsRouteTable,
+  }),
 ]);
 
 const AwsOperationAddress = Schema.Union([AwsAddressRoutes, AwsRouteTable]);
@@ -103,17 +113,12 @@ const AwsOperationRoutes = Schema.NonEmptyArray(
   }),
 );
 
-/**
- * The AwsServiceDefinition schema lets generation record which address
- * settings a service supports. At runtime a request for FIPS or dual stack
- * fails before signing if the service has no compiled route for the region
- * and requested settings.
- */
-export const AwsServiceDefinition = Schema.Struct({
+const serviceFields = {
   service: Schema.NonEmptyString,
   version: Schema.NonEmptyString,
   protocol: Schema.Literals([
     "awsJson1_0",
+    "rpcv2Cbor",
     "awsJson1_1",
     "restJson1",
     "awsQuery",
@@ -121,14 +126,34 @@ export const AwsServiceDefinition = Schema.Struct({
     "restXml",
   ]),
   restXml: Schema.optionalKey(Schema.JsonObject),
-  signingName: Schema.NonEmptyString,
+};
 
+const routeFields = {
   routes: Schema.optionalKey(
     Schema.Union([AwsOperationAddress, AwsOperationRoutes]),
   ),
   awsQueryCompatible: Schema.optionalKey(Schema.Literal(true)),
   xmlNamespace: Schema.optionalKey(Schema.NonEmptyString),
-});
+};
+
+/**
+ * The AwsServiceDefinition schema requires a signing name for services that
+ * use AWS keys. A bearer service takes its token from the calling Effect.
+ *
+ * @see ../../../../refs/smithy/docs/source-2.0/spec/authentication-traits.rst (httpBearerAuth)
+ */
+export const AwsServiceDefinition = Schema.Union([
+  Schema.Struct({
+    ...serviceFields,
+    signingName: Schema.NonEmptyString,
+    ...routeFields,
+  }),
+  Schema.Struct({
+    ...serviceFields,
+    authScheme: Schema.Literal("httpBearerAuth"),
+    ...routeFields,
+  }),
+]);
 
 export type AwsServiceDefinition = typeof AwsServiceDefinition.Type;
 
@@ -167,16 +192,19 @@ export interface AwsHttpRequestFields {
   readonly headers?: Schema.Codec<unknown, unknown>;
   readonly payload?: Schema.Codec<unknown, unknown>;
   /**
-   * A streamPayload declaration applies when the caller passes a stream
-   * to its modeled member. Effect accepts one payload encoding per media
-   * type, so the buffered request uses the ordinary payload declaration.
+   * The streamPayload declaration applies when the caller passes a stream
+   * to its modeled member. The request codec uses one payload encoding per
+   * media type. A separate buffered declaration accepts bytes, and the
+   * optional events schema validates each event as the caller produces it.
    *
-   * @see Effect HttpApiEndpoint (PayloadMap)
+   * @see ../../../../refs/effect/packages/effect/src/http-api/HttpApiEndpoint.ts (PayloadMap)
+   * @see ../../../../refs/smithy/docs/source-2.0/spec/streaming.rst (Event streams)
    */
   readonly streamPayload?: {
     readonly member: string;
     readonly input: Schema.Decoder<unknown>;
     readonly schema: HttpApiSchema.StreamUint8Array;
+    readonly events?: Schema.Encoder<unknown>;
   };
 }
 
@@ -192,6 +220,7 @@ export interface AwsHttpOperation {
   readonly httpVersion?: "h2";
   readonly name: string;
   readonly unsigned?: boolean;
+  readonly unsignedPayload?: true;
   readonly method: HttpMethod.HttpMethod;
   readonly path: `/${string}`;
   readonly headers?: Readonly<Record<string, string>>;
@@ -243,6 +272,8 @@ export interface AwsRestJsonOperation extends AwsHttpOperation {
   readonly rest: {
     readonly status: number | readonly number[];
     readonly responseCode?: string;
+    readonly responseCodeOnly?: true;
+    readonly textResponse?: true;
   };
 }
 
@@ -309,6 +340,7 @@ export const AwsXmlMembers = Schema.Record(
     timestampFormat: Schema.optionalKey(
       Schema.Literals(["date-time", "http-date", "epoch-seconds"]),
     ),
+    cborType: Schema.optionalKey(Schema.Literals(["timestamp", "blob"])),
     eventPayload: Schema.optionalKey(
       Schema.Struct({
         type: Schema.NonEmptyString,
@@ -412,6 +444,16 @@ export interface AwsRestXmlStreamOperation extends AwsHttpOperation {
  * @see ../../../../refs/smithy/docs/source-2.0/aws/protocols/aws-json-1_1-protocol.rst (eventStreamHttp)
  */
 export interface AwsJsonEventStreamOperation extends AwsJsonRpcOperation {
+  readonly output: AwsStreamingOutput;
+}
+
+/**
+ * A REST JSON event response delivers the modeled headers and status before
+ * the caller reads the first event.
+ *
+ * @see ../../../../refs/smithy/docs/source-2.0/aws/amazon-eventstream.rst (Initial Message Events)
+ */
+export interface AwsRestJsonEventStreamOperation extends AwsRestJsonOperation {
   readonly output: AwsStreamingOutput;
 }
 

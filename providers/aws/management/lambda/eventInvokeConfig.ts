@@ -1,6 +1,6 @@
-import { makeLambdaClient } from "@nomoss/aws/lambda";
-import { PutFunctionEventInvokeConfigRequest } from "@nomoss/aws/lambda/schemas";
-import { AwsArn, AwsServiceError } from "@nomoss/aws/model";
+import { makeLambdaClient } from "@nomoss/aws-sdk/lambda";
+import { PutFunctionEventInvokeConfigRequest } from "@nomoss/aws-sdk/lambda/schemas";
+import { AwsArn, AwsServiceError } from "@nomoss/aws-sdk-core/model";
 import {
   Context,
   Data,
@@ -89,7 +89,7 @@ const effectiveSettings = ({
 });
 
 export class LambdaEventInvokeConfigPolicy extends Context.Service<LambdaEventInvokeConfigPolicy>()(
-  "@nomoss/aws/management/lambda/eventInvokeConfig/LambdaEventInvokeConfigPolicy",
+  "@nomoss/aws-provider/management/lambda/eventInvokeConfig/LambdaEventInvokeConfigPolicy",
   {
     make: Effect.gen(function* () {
       const lambda = yield* makeLambdaClient;

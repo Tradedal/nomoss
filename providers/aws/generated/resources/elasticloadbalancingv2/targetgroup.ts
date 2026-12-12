@@ -3,14 +3,14 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
-  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 const Matcher = Schema.Struct({
   GrpcCode: Schema.optionalKey(
@@ -444,145 +444,130 @@ export const AWSTargetGroupRelationshipIssues = [
   },
 ];
 
+/**
+ * The AWSTargetGroupResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSTargetGroupResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("elasticloadbalancingv2"),
-  resource: Schema.Literal("targetgroup"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("elasticloadbalancingv2"),
+  resource: Schema.tag("targetgroup"),
 });
 
 /**
- * The AWSTargetGroupResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSTargetGroupResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class AWSTargetGroupResource<
   Props = AWSTargetGroupProps,
-> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "elasticloadbalancingv2";
-  readonly resource: "targetgroup";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "elasticloadbalancingv2",
-        resource: "targetgroup",
-      },
-    });
-  }
+> extends ResourceDeclaration<
+  typeof AWSTargetGroupResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The LoadBalancerArns getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The LoadBalancerArns getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get LoadBalancerArns(): Required<AWSTargetGroupOutputs>["LoadBalancerArns"] {
-    const value: Required<AWSTargetGroupOutputs>["LoadBalancerArns"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "LoadBalancerArns",
-        Schema.requiredKey(AWSTargetGroupOutputsSchema.fields.LoadBalancerArns),
-      );
-    return value;
+  get LoadBalancerArns() {
+    return this.readOutput(
+      "LoadBalancerArns",
+      Schema.requiredKey(AWSTargetGroupOutputsSchema.fields.LoadBalancerArns),
+    );
   }
   /**
-   * The TargetGroupArn getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The TargetGroupArn getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get TargetGroupArn(): Required<AWSTargetGroupOutputs>["TargetGroupArn"] {
-    const value: Required<AWSTargetGroupOutputs>["TargetGroupArn"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "TargetGroupArn",
-        Schema.requiredKey(AWSTargetGroupOutputsSchema.fields.TargetGroupArn),
-      );
-    return value;
+  get TargetGroupArn() {
+    return this.readOutput(
+      "TargetGroupArn",
+      Schema.requiredKey(AWSTargetGroupOutputsSchema.fields.TargetGroupArn),
+    );
   }
   /**
-   * The TargetGroupName getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The TargetGroupName getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get TargetGroupName(): Required<AWSTargetGroupOutputs>["TargetGroupName"] {
-    const value: Required<AWSTargetGroupOutputs>["TargetGroupName"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "TargetGroupName",
-        Schema.requiredKey(AWSTargetGroupOutputsSchema.fields.TargetGroupName),
-      );
-    return value;
+  get TargetGroupName() {
+    return this.readOutput(
+      "TargetGroupName",
+      Schema.requiredKey(AWSTargetGroupOutputsSchema.fields.TargetGroupName),
+    );
   }
   /**
-   * The TargetGroupFullName getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The TargetGroupFullName getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get TargetGroupFullName(): Required<AWSTargetGroupOutputs>["TargetGroupFullName"] {
-    const value: Required<AWSTargetGroupOutputs>["TargetGroupFullName"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "TargetGroupFullName",
-        Schema.requiredKey(
-          AWSTargetGroupOutputsSchema.fields.TargetGroupFullName,
-        ),
-      );
-    return value;
+  get TargetGroupFullName() {
+    return this.readOutput(
+      "TargetGroupFullName",
+      Schema.requiredKey(
+        AWSTargetGroupOutputsSchema.fields.TargetGroupFullName,
+      ),
+    );
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<Name extends keyof typeof AWSTargetGroupOutputsSchema.fields>(
     name: Name,
   ) {
-    return new ResourceOutput(
-      this.key,
-      name,
-      Schema.toType(AWSTargetGroupOutputsSchema.fields[name]),
-    );
+    return this.outputReference(AWSTargetGroupOutputsSchema.fields, name);
   }
 }
 
 /**
- * The createAWSTargetGroupDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSTargetGroupDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSTargetGroupDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof AWSTargetGroupResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSTargetGroupResource<Props> {
-  const resource: AWSTargetGroupResource<Props> =
-    new AWSTargetGroupResource<Props>(key, props, binding);
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => AWSTargetGroupResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new AWSTargetGroupResource(fields);
 }
 
+/**
+ * The AWSTargetGroup function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSTargetGroup = Effect.fn("AWSTargetGroup")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSTargetGroupProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-  const key: ResourceKey = { logicalId: input.logicalId };
-  const declaration = yield* graph.resource(key);
   const props = yield* Schema.decodeEffect(AWSTargetGroupPropsSchema)(
     input.props,
   );
-  yield* declaration.registerEntity(AWSTargetGroupResourceTypeSchema, {
-    propsSchema: AWSTargetGroupPropsSchema,
-    requestSchema: AWSTargetGroupRequestSchema,
-    outputsSchema: AWSTargetGroupOutputsSchema,
-    props,
-  });
+  const declaration = yield* graph.resource({ logicalId: input.logicalId });
+  const entity = yield* declaration.registerEntity(
+    AWSTargetGroupResourceTypeSchema,
+    {
+      propsSchema: AWSTargetGroupPropsSchema,
+      requestSchema: AWSTargetGroupRequestSchema,
+      outputsSchema: AWSTargetGroupOutputsSchema,
+      props,
+      retainOnDelete: input.retainOnDelete,
+    },
+  );
   const resource: AWSTargetGroupResource = createAWSTargetGroupDeclaration(
-    key,
+    entity,
     props,
     declaration.outputs,
   );

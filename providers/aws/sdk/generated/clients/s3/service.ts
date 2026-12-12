@@ -1,4 +1,4 @@
-import type { AwsServiceDefinition } from "@nomoss/aws/model";
+import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
 
 const s3ServiceMetadata: AwsServiceDefinition = {
   service: "com.amazonaws.s3#AmazonS3",

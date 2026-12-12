@@ -1,4 +1,4 @@
-import { providers, StripeResources } from "@nomoss/stripe";
+import { providers, StripeResources } from "@nomoss/stripe-provider";
 import { Effect } from "effect";
 import { localState } from "nomoss/core";
 

@@ -1,16 +1,16 @@
 import {
   Array as Arr,
   Context,
-  Data,
   Effect,
   FileSystem,
   Path,
   Schema,
+  String as Str,
 } from "effect";
 import { AwsClientGenerator } from "../awsCloudControl/clientGenerator.js";
 import { makeGenerationWorkspace } from "../codegen/generationWorkspace.js";
 import { TypeScriptModulePublisher } from "../codegen/typeScriptModulePublisher.js";
-import { awsClientDirectory, awsServiceClients } from "./awsClientPackages.js";
+import { awsClientDirectory } from "./awsClientPackages.js";
 import type { AwsServiceResourceManifest } from "./model.js";
 
 interface AwsServiceOperationSource {
@@ -23,16 +23,15 @@ interface AwsServiceOperationSource {
   };
 }
 
-/** An UnregisteredAwsClient error identifies a Smithy service that has no SDK publication directory in the package registry. */
-export class UnregisteredAwsClient extends Data.TaggedError(
-  "UnregisteredAwsClient",
-)<{
-  readonly serviceId: string;
-}> {
-  override get message() {
-    return `No registered AWS client directory for ${this.serviceId}`;
-  }
-}
+const SmithyService = Schema.Struct({
+  traits: Schema.Struct({
+    "aws.api#service": Schema.Struct({
+      sdkId: Schema.String.check(
+        Schema.isPattern(/^[A-Za-z][A-Za-z0-9]*(?: [A-Za-z0-9]+)*$/),
+      ),
+    }),
+  }),
+});
 
 /**
  * The AwsServiceOperationGeneration service uses a verified Smithy document
@@ -51,6 +50,34 @@ export class AwsServiceOperationGeneration extends Context.Service<AwsServiceOpe
       const classpath = yield* converter
         .prepareSmithyConverter("tools/awsCloudControl")
         .pipe(Effect.withSpan("codegen.smithy.prepare"));
+
+      /**
+       * Read the ID on the service selected by the pinned manifest. Smithy's
+       * syntax for the ID also constrains the resulting module path.
+       *
+       * @see ../../refs/aws-api-models/README.md (Directory Structure)
+       * @see ../../refs/smithy/docs/source-2.0/aws/aws-core.rst (sdkId)
+       */
+      const readClientIdentity = Effect.fn(
+        "AwsServiceOperationGeneration.readClientIdentity",
+      )(function* (smithy: Schema.JsonObject, serviceId: string) {
+        const shapes = yield* Schema.decodeUnknownEffect(Schema.JsonObject)(
+          smithy.shapes,
+        );
+        const service = yield* Schema.decodeUnknownEffect(SmithyService)(
+          shapes[serviceId],
+        );
+        return { sdkId: service.traits["aws.api#service"].sdkId };
+      });
+
+      /**
+       * The canonical AWS model directory uses the lowercase SDK ID with
+       * spaces replaced by hyphens. Use the same name for the published client.
+       *
+       * @see ../../refs/aws-api-models/README.md (Directory Structure)
+       */
+      const packageName = (sdkId: string) =>
+        Str.replaceAll(" ", "-")(Str.toLowerCase(sdkId));
 
       /**
        * The operationDocuments service method returns the selected operation
@@ -99,8 +126,8 @@ export class AwsServiceOperationGeneration extends Context.Service<AwsServiceOpe
         return source;
       });
 
-      const writeClient = Effect.fn(
-        "AwsServiceOperationGeneration.writeClient",
+      const prepareModules = Effect.fn(
+        "AwsServiceOperationGeneration.prepareModules",
       )(function* (
         prepared: AwsServiceOperationSource,
         serviceName: string,
@@ -125,45 +152,89 @@ export class AwsServiceOperationGeneration extends Context.Service<AwsServiceOpe
           source: client.entry.source,
         });
 
-        yield* publisher.checkModuleTypes(modules);
+        return { directory, entry, modules, stats: client.stats };
+      });
 
-        const files = yield* publisher.publishModules(directory, modules);
+      type Candidate = Effect.Success<ReturnType<typeof prepareModules>>;
 
-        // The typed emitter declares shared patterns in schemas.ts. Remove the
-        // old generated module only after the new files pass validation and
-        // have been written. FileSystem.remove tolerates a missing file with
-        // force enabled. See refs/effect/packages/effect/src/FileSystem.ts.
-        yield* fs.remove(path.join(directory, "schemaPatterns.ts"), {
-          force: true,
+      const removeStalePatterns = Effect.fn(
+        "AwsServiceOperationGeneration.removeStalePatterns",
+      )(function* (
+        clients: ReadonlyArray<Candidate>,
+        files: ReadonlyArray<string>,
+      ) {
+        // The schema emitter can keep patterns in a separate module. Remove
+        // an earlier copy when the published client declares patterns inline.
+        // See tools/codegen/schemaEmitter.ts (emitSchemaModule layout).
+        yield* Effect.forEach(clients, (client) => {
+          const patterns = path.join(client.directory, "schemaPatterns.ts");
+          return fs
+            .remove(patterns, { force: true })
+            .pipe(Effect.when(Effect.succeed(!Arr.contains(files, patterns))));
         });
-
-        return { entry, files, stats: client.stats };
       });
 
       /**
-       * The publishClient service method returns the entry file for a
-       * registered AWS service. A failed type check or lint check on any
-       * generated file leaves the existing client available.
+       * The publishClients method checks all rendered services in one temporary
+       * project. A compiler or Biome error preserves the previous clients.
        *
-       * @see TypeScriptModulePublisher.checkModuleTypes and publishModules.
+       * @see ../../refs/effect/packages/effect/src/Array.ts (flatMap)
+       */
+      const publishClients = Effect.fn(
+        "AwsServiceOperationGeneration.publishClients",
+      )(function* (clients: ReadonlyArray<Candidate>) {
+        const modules = Arr.flatMap(clients, (client) => client.modules);
+        const files = yield* publisher.publishProject(
+          awsClientDirectory,
+          modules,
+        );
+        yield* removeStalePatterns(clients, files);
+        return files;
+      });
+
+      const publishCandidate = Effect.fn(
+        "AwsServiceOperationGeneration.publishCandidate",
+      )(function* (client: Candidate) {
+        yield* publisher.checkModuleTypes(client.modules);
+        const files = yield* publisher.publishModules(
+          client.directory,
+          client.modules,
+        );
+        yield* removeStalePatterns([client], files);
+        return files;
+      });
+
+      /**
+       * The output path lets the caller publish a complete service client
+       * under its public SDK import after checking the generated modules.
+       *
+       * @see ../../refs/smithy/docs/source-2.0/guides/building-codegen/using-the-semantic-model.rst (TopDownIndex.getContainedOperations)
+       */
+      const prepareClient = Effect.fn(
+        "AwsServiceOperationGeneration.prepareClient",
+      )(function* (
+        smithy: Schema.JsonObject,
+        serviceId: string,
+        serviceName: string,
+        packageName: string,
+      ) {
+        return yield* prepareModules(
+          { smithy, source: { smithy: { serviceId } } },
+          serviceName,
+          path.join(awsClientDirectory, packageName),
+        );
+      });
+
+      /**
+       * The publishClient method returns the entry path after the individual
+       * client passes type checking, formatting and lint validation.
        */
       const publishClient = Effect.fn(
         "AwsServiceOperationGeneration.publishClient",
-      )(function* (prepared: AwsServiceOperationSource, serviceName: string) {
-        const { serviceId } = prepared.source.smithy;
-        const registration = yield* Effect.fromOption(
-          Arr.findFirst(
-            awsServiceClients,
-            (entry) => entry.serviceId === serviceId,
-          ),
-          () => new UnregisteredAwsClient({ serviceId }),
-        );
-
-        const directory = path.join(awsClientDirectory, registration.service);
-
-        const published = yield* writeClient(prepared, serviceName, directory);
-
-        return published.entry;
+      )(function* (...args: Parameters<typeof prepareClient>) {
+        const client = yield* prepareClient(...args);
+        yield* publishCandidate(client);
+        return client.entry;
       });
 
       /**
@@ -193,14 +264,25 @@ export class AwsServiceOperationGeneration extends Context.Service<AwsServiceOpe
           },
         };
 
-        return yield* writeClient(
+        const client = yield* prepareModules(
           { smithy, source: selection },
           serviceName,
           directory,
         );
+        const files = yield* publishCandidate(client);
+        return { entry: client.entry, files, stats: client.stats };
       });
 
-      return { operationDocuments, renderClient, publishClient, inspectClient };
+      return {
+        readClientIdentity,
+        packageName,
+        operationDocuments,
+        renderClient,
+        prepareClient,
+        publishClients,
+        publishClient,
+        inspectClient,
+      };
     }),
   },
 ) {}

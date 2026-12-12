@@ -1,5 +1,5 @@
-import { makeEC2Client } from "@nomoss/aws/ec2";
-import { Tag } from "@nomoss/aws/ec2/schemas";
+import { makeEC2Client } from "@nomoss/aws-sdk/ec2";
+import { Tag } from "@nomoss/aws-sdk/ec2/schemas";
 import {
   Array as Arr,
   Context,
@@ -48,7 +48,7 @@ const missingGateway = Schema.is(
  * @see ../../../../refs/aws-api-models/models/ec2/service/2016-11-15/ec2-2016-11-15.json (CreateInternetGateway and DeleteInternetGateway)
  */
 export class InternetGatewayPolicy extends Context.Service<InternetGatewayPolicy>()(
-  "@nomoss/aws/management/ec2/internetGateway/InternetGatewayPolicy",
+  "@nomoss/aws-provider/management/ec2/internetGateway/InternetGatewayPolicy",
   {
     make: Effect.gen(function* () {
       const ec2 = yield* makeEC2Client;

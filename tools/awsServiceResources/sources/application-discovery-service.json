@@ -1,0 +1,9 @@
+{
+  "serviceName": "ApplicationDiscoveryService",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/application-discovery-service/service/2015-11-01/application-discovery-service-2015-11-01.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "edc8522989ebac866fb8d00a24745eaf3dd340f723a4cad10b6b3d00d7aa03c5",
+    "serviceId": "com.amazonaws.applicationdiscoveryservice#AWSPoseidonService_V2015_11_01"
+  }
+}

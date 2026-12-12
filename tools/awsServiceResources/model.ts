@@ -1,4 +1,4 @@
-import { Schema } from "effect";
+import { Record, Schema, Tuple } from "effect";
 import {
   CloudFormationRelationshipsSchema,
   type RegistryResourceSchema,
@@ -7,6 +7,15 @@ import type { AwsResourceMetadata } from "../awsResources/awsResourceMetadata.js
 import { SourceCorrection } from "../codegen/correctionSchemas.js";
 import type { ResourceOutputCatalog } from "../codegen/resourceSchemas.js";
 import { SpecificationFile } from "../codegen/sourceSchemas.js";
+import { sdkResources } from "./sources/sdkResources.js";
+
+/**
+ * A manifest can preserve an established service import when the normalized
+ * SDK ID differs. The name identifies one directory inside the catalog.
+ */
+export const AwsClientPackageName = Schema.String.check(
+  Schema.isPattern(/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/),
+);
 
 /**
  * The AwsServiceResourceManifest schema pins the Registry and Smithy source
@@ -51,42 +60,58 @@ const memberName = Schema.String.check(
 const serviceModulePathPattern = /^[A-Za-z]\w*\/[A-Za-z]\w*$/;
 
 /**
- * The AwsResourceDeclarationsManifest schema selects one region's definitions
- * and the relationship source reviewed with them. A local relationship
- * override supplies the target definitions for a property when generation
- * needs a choice beyond the upstream metadata. A management binding gives
- * the compiler the policy a saved resource can use after its declaration
- * disappears.
+ * The declarationOptions schema fields let a resource author include writable
+ * properties in the outputs that the stack saves. Amplify needs both AppId
+ * and BranchName to delete a branch after its declaration disappears.
+ *
+ * @see ../../refs/aws-api-models/models/amplify/service/2017-07-25/amplify-2017-07-25.json (DeleteBranchRequest)
+ */
+const declarationOptions = {
+  savedProperties: Schema.optionalKey(Schema.NonEmptyArray(memberName)),
+  operations: Schema.optionalKey(
+    Schema.String.check(Schema.isPattern(serviceModulePathPattern)),
+  ),
+  management: Schema.optionalKey(
+    Schema.Struct({
+      module: Schema.String.check(Schema.isPattern(serviceModulePathPattern)),
+      export: memberName,
+    }),
+  ),
+  stateSecretOutputKeys: Schema.optionalKey(Schema.Array(memberName)),
+  stableOutputsOnUpdate: Schema.optionalKey(Schema.NonEmptyArray(memberName)),
+  projectNestedProperties: Schema.optionalKey(Schema.NonEmptyArray(memberName)),
+  relationshipValuePrefixes: Schema.optionalKey(
+    Schema.Record(Schema.String, Schema.NonEmptyString),
+  ),
+};
+
+/**
+ * The AwsSdkResourceType schema rejects a manifest entry when the SDK
+ * catalog lacks the identity and replacement rules for that resource.
+ *
+ * @see ../../refs/effect/packages/effect/src/Schema.ts (Literals)
+ */
+export const AwsSdkResourceType = Schema.Literals(Record.keys(sdkResources));
+export type AwsSdkResourceType = typeof AwsSdkResourceType.Type;
+
+/**
+ * The AwsResourceDeclarationsManifest schema requires a source for each
+ * resource type. The optional management entry names the policy that can
+ * act on a saved resource after its declaration disappears.
+ *
+ * @see ../../refs/effect/packages/effect/src/Schema.ts (fieldsAssign on a union of structs)
  */
 export const AwsResourceDeclarationsManifest = Schema.Struct({
   region: Schema.NonEmptyString,
   resources: Schema.NonEmptyArray(
-    SpecificationFile.pipe(
-      Schema.fieldsAssign({
-        operations: Schema.optionalKey(
-          Schema.String.check(Schema.isPattern(serviceModulePathPattern)),
-        ),
-        management: Schema.optionalKey(
-          Schema.Struct({
-            module: Schema.String.check(
-              Schema.isPattern(serviceModulePathPattern),
-            ),
-            export: memberName,
-          }),
-        ),
-        stateSecretOutputKeys: Schema.optionalKey(Schema.Array(memberName)),
-        stableOutputsOnUpdate: Schema.optionalKey(
-          Schema.NonEmptyArray(memberName),
-        ),
-        projectNestedProperties: Schema.optionalKey(
-          Schema.NonEmptyArray(memberName),
-        ),
-        corrections: Schema.optionalKey(Schema.Array(SourceCorrection)),
-        relationshipValuePrefixes: Schema.optionalKey(
-          Schema.Record(Schema.String, Schema.NonEmptyString),
-        ),
-      }),
-    ),
+    Schema.Union([
+      SpecificationFile.pipe(
+        Schema.fieldsAssign({
+          corrections: Schema.optionalKey(Schema.Array(SourceCorrection)),
+        }),
+      ),
+      Schema.Struct({ sdk: AwsSdkResourceType }),
+    ]).mapMembers(Tuple.map(Schema.fieldsAssign(declarationOptions))),
   ),
   relationships: SpecificationFile,
   operationServices: Schema.optionalKey(

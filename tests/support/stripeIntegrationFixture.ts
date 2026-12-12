@@ -5,10 +5,10 @@ import { SecureRandom } from "effect/crypto";
 import { FetchHttpClient } from "effect/http";
 import { StateSecretServiceDefaultLayer } from "../../src/core/state/stateSecretService.js";
 import { resourceStateFileStorageLayer } from "../../src/core/state/stateStore.js";
-import { stripeCouponResourceClientLayer } from "../../src/providers/stripe/client/generated/resourceBindings/Coupon.js";
-import { stripeShippingRateResourceClientLayer } from "../../src/providers/stripe/client/generated/resourceBindings/ShippingRate.js";
-import { stripeTaxRateResourceClientLayer } from "../../src/providers/stripe/client/generated/resourceBindings/TaxRate.js";
 import { StripeClientConfig } from "../../src/providers/stripe/client/stripeClientConfig.js";
+import { stripeCouponResourceClientLayer } from "../../src/providers/stripe/generated/resourceBindings/Coupon.js";
+import { stripeShippingRateResourceClientLayer } from "../../src/providers/stripe/generated/resourceBindings/ShippingRate.js";
+import { stripeTaxRateResourceClientLayer } from "../../src/providers/stripe/generated/resourceBindings/TaxRate.js";
 import { stripeStackLayer } from "../../src/providers/stripe/runtime.js";
 import { stripeBillingFixtureLayer } from "./stripeBillingFixture.js";
 

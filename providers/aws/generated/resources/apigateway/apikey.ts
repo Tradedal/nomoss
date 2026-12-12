@@ -3,14 +3,14 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
-  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 const StageKey = Schema.Struct({
   RestApiId: Schema.optionalKey(
@@ -162,98 +162,89 @@ export const AWSApiKeyRequestSchema = Schema.Struct({
   Value: Schema.optionalKey(Schema.String.annotate({ description: "" })),
 });
 
+/**
+ * The AWSApiKeyResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSApiKeyResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("apigateway"),
-  resource: Schema.Literal("apikey"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("apigateway"),
+  resource: Schema.tag("apikey"),
 });
 
 /**
- * The AWSApiKeyResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSApiKeyResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
-export class AWSApiKeyResource<Props = AWSApiKeyProps> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "apigateway";
-  readonly resource: "apikey";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "apigateway",
-        resource: "apikey",
-      },
-    });
-  }
+export class AWSApiKeyResource<
+  Props = AWSApiKeyProps,
+> extends ResourceDeclaration<typeof AWSApiKeyResourceTypeSchema.Type, Props> {
   /**
-   * The APIKeyId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The APIKeyId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get APIKeyId(): Required<AWSApiKeyOutputs>["APIKeyId"] {
-    const value: Required<AWSApiKeyOutputs>["APIKeyId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "APIKeyId",
-        Schema.requiredKey(AWSApiKeyOutputsSchema.fields.APIKeyId),
-      );
-    return value;
+  get APIKeyId() {
+    return this.readOutput(
+      "APIKeyId",
+      Schema.requiredKey(AWSApiKeyOutputsSchema.fields.APIKeyId),
+    );
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<Name extends keyof typeof AWSApiKeyOutputsSchema.fields>(name: Name) {
-    return new ResourceOutput(
-      this.key,
-      name,
-      Schema.toType(AWSApiKeyOutputsSchema.fields[name]),
-    );
+    return this.outputReference(AWSApiKeyOutputsSchema.fields, name);
   }
 }
 
 /**
- * The createAWSApiKeyDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSApiKeyDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSApiKeyDeclaration<Props>(
-  key: ResourceKey,
+  source: ResourceKey | ResourceEntity<typeof AWSApiKeyResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSApiKeyResource<Props> {
-  const resource: AWSApiKeyResource<Props> = new AWSApiKeyResource<Props>(
-    key,
+  const fields = ResourceDeclaration.fields(
+    () => AWSApiKeyResourceTypeSchema.make({}),
+    source,
     props,
     binding,
   );
-  return resource;
+  return new AWSApiKeyResource(fields);
 }
 
+/**
+ * The AWSApiKey function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSApiKey = Effect.fn("AWSApiKey")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSApiKeyProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-  const key: ResourceKey = { logicalId: input.logicalId };
-  const declaration = yield* graph.resource(key);
   const props = yield* Schema.decodeEffect(AWSApiKeyPropsSchema)(input.props);
-  yield* declaration.registerEntity(AWSApiKeyResourceTypeSchema, {
-    propsSchema: AWSApiKeyPropsSchema,
-    requestSchema: AWSApiKeyRequestSchema,
-    outputsSchema: AWSApiKeyOutputsSchema,
-    props,
-  });
+  const declaration = yield* graph.resource({ logicalId: input.logicalId });
+  const entity = yield* declaration.registerEntity(
+    AWSApiKeyResourceTypeSchema,
+    {
+      propsSchema: AWSApiKeyPropsSchema,
+      requestSchema: AWSApiKeyRequestSchema,
+      outputsSchema: AWSApiKeyOutputsSchema,
+      props,
+      retainOnDelete: input.retainOnDelete,
+    },
+  );
   const resource: AWSApiKeyResource = createAWSApiKeyDeclaration(
-    key,
+    entity,
     props,
     declaration.outputs,
   );

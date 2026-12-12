@@ -2,8 +2,8 @@ import {
   AwsProviderLive,
   AwsRegion,
   awsClientConfigLayer,
-} from "@nomoss/aws/provider";
-import { AWSQueue } from "@nomoss/aws/resources/sqs/queue";
+} from "@nomoss/aws-provider";
+import { AWSQueue } from "@nomoss/aws-provider/resources/sqs/queue";
 import { Effect, Layer, Option } from "effect";
 import { FetchHttpClient } from "effect/http";
 import { localState } from "nomoss/core";
@@ -34,4 +34,4 @@ export const queueStack = {
   }),
 };
 
-import { AwsRegionName } from "@nomoss/aws/model";
+import { AwsRegionName } from "@nomoss/aws-sdk-core/model";

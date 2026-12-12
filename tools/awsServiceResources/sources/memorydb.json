@@ -1,0 +1,9 @@
+{
+  "serviceName": "MemoryDB",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/memorydb/service/2021-01-01/memorydb-2021-01-01.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "aef83a01ee38a69a9c0e65c5c0d00091eac3446bc8d49fd2031bcda4313f3200",
+    "serviceId": "com.amazonaws.memorydb#AmazonMemoryDB"
+  }
+}

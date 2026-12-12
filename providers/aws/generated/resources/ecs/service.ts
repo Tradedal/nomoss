@@ -4,16 +4,16 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
-  ResourceOutput,
   ResourceOutputSchema,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 const resourcePattern_1 = Schema.isPattern(new globalThis.RegExp(".{1,}", "u"));
 
@@ -1513,128 +1513,111 @@ export const AWSServiceRelationshipIssues = [
   },
 ];
 
+/**
+ * The AWSServiceResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSServiceResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("ecs"),
-  resource: Schema.Literal("service"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("ecs"),
+  resource: Schema.tag("service"),
 });
 
 /**
- * The AWSServiceResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSServiceResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class AWSServiceResource<
   Props = AWSServiceProps,
-> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "ecs";
-  readonly resource: "service";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "ecs",
-        resource: "service",
-      },
-    });
-  }
+> extends ResourceDeclaration<typeof AWSServiceResourceTypeSchema.Type, Props> {
   /**
-   * The ServiceArn getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The ServiceArn getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get ServiceArn(): Required<AWSServiceOutputs>["ServiceArn"] {
-    const value: Required<AWSServiceOutputs>["ServiceArn"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "ServiceArn",
-        Schema.requiredKey(AWSServiceOutputsSchema.fields.ServiceArn),
-      );
-    return value;
+  get ServiceArn() {
+    return this.readOutput(
+      "ServiceArn",
+      Schema.requiredKey(AWSServiceOutputsSchema.fields.ServiceArn),
+    );
   }
   /**
-   * The Name getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The Name getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get Name(): Required<AWSServiceOutputs>["Name"] {
-    const value: Required<AWSServiceOutputs>["Name"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "Name",
-        Schema.requiredKey(AWSServiceOutputsSchema.fields.Name),
-      );
-    return value;
+  get Name() {
+    return this.readOutput(
+      "Name",
+      Schema.requiredKey(AWSServiceOutputsSchema.fields.Name),
+    );
   }
   /**
-   * The Cluster getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The Cluster getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get Cluster(): Required<AWSServiceOutputs>["Cluster"] {
-    const value: Required<AWSServiceOutputs>["Cluster"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "Cluster",
-        Schema.requiredKey(AWSServiceOutputsSchema.fields.Cluster),
-      );
-    return value;
+  get Cluster() {
+    return this.readOutput(
+      "Cluster",
+      Schema.requiredKey(AWSServiceOutputsSchema.fields.Cluster),
+    );
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<Name extends keyof typeof AWSServiceOutputsSchema.fields>(name: Name) {
-    return new ResourceOutput(
-      this.key,
-      name,
-      Schema.toType(AWSServiceOutputsSchema.fields[name]),
-    );
+    return this.outputReference(AWSServiceOutputsSchema.fields, name);
   }
 }
 
 /**
- * The createAWSServiceDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSServiceDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSServiceDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof AWSServiceResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSServiceResource<Props> {
-  const resource: AWSServiceResource<Props> = new AWSServiceResource<Props>(
-    key,
+  const fields = ResourceDeclaration.fields(
+    () => AWSServiceResourceTypeSchema.make({}),
+    source,
     props,
     binding,
   );
-  return resource;
+  return new AWSServiceResource(fields);
 }
 
+/**
+ * The AWSService function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSService = Effect.fn("AWSService")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSServiceProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-  const key: ResourceKey = { logicalId: input.logicalId };
-  const declaration = yield* graph.resource(key);
   const props = yield* Schema.decodeEffect(AWSServicePropsSchema)(input.props);
-  yield* declaration.registerEntity(AWSServiceResourceTypeSchema, {
-    propsSchema: AWSServicePropsSchema,
-    requestSchema: AWSServiceRequestSchema,
-    outputsSchema: AWSServiceOutputsSchema,
-    props,
-  });
+  const declaration = yield* graph.resource({ logicalId: input.logicalId });
+  const entity = yield* declaration.registerEntity(
+    AWSServiceResourceTypeSchema,
+    {
+      propsSchema: AWSServicePropsSchema,
+      requestSchema: AWSServiceRequestSchema,
+      outputsSchema: AWSServiceOutputsSchema,
+      props,
+      retainOnDelete: input.retainOnDelete,
+    },
+  );
   const resource: AWSServiceResource = createAWSServiceDeclaration(
-    key,
+    entity,
     props,
     declaration.outputs,
   );

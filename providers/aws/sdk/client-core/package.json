@@ -1,0 +1,132 @@
+{
+  "name": "@nomoss/aws-sdk-core",
+  "version": "0.0.1-dev",
+  "description": "Shared Effect services for AWS signing, request encoding, and runtime configuration.",
+  "keywords": [
+    "aws",
+    "sdk",
+    "effect",
+    "smithy"
+  ],
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Tradedal/nomoss.git",
+    "directory": "providers/aws/sdk/client-core"
+  },
+  "files": [
+    "*.ts",
+    "generated/**/*.ts",
+    "dist/*.js",
+    "dist/generated/**/*.js"
+  ],
+  "exports": {
+    ".": "./awsClient.ts",
+    "./config": "./awsClientConfig.ts",
+    "./credential-session": "./awsCredentialSession.ts",
+    "./decoder": "./awsResponseDecoder.ts",
+    "./event-stream": "./awsEventStream.ts",
+    "./fetch": "./awsClientFetch.ts",
+    "./http-client": "./awsHttpApiClient.ts",
+    "./http-contract": "./awsHttpContract.ts",
+    "./http-transport": "./awsHttpTransport.ts",
+    "./http-version": "./awsHttpVersion.ts",
+    "./json-codecs": "./awsJsonCodecs.ts",
+    "./cbor-codecs": "./awsCborCodecs.ts",
+    "./model": "./awsClientModel.ts",
+    "./query-codec": "./awsQueryCodec.ts",
+    "./retry": "./awsRetryPolicy.ts",
+    "./signer": "./awsRequestSigner.ts",
+    "./xml-document": "./awsXmlDocument.ts"
+  },
+  "scripts": {
+    "prepack": "tsc --project tsconfig.build.json"
+  },
+  "dependencies": {
+    "cbor-x": "1.6.0"
+  },
+  "devDependencies": {
+    "effect": "4.2.1",
+    "typescript": "7.0.2"
+  },
+  "peerDependencies": {
+    "effect": "4.2.1"
+  },
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": {
+        "types": "./awsClient.ts",
+        "default": "./dist/awsClient.js"
+      },
+      "./config": {
+        "types": "./awsClientConfig.ts",
+        "default": "./dist/awsClientConfig.js"
+      },
+      "./credential-session": {
+        "types": "./awsCredentialSession.ts",
+        "default": "./dist/awsCredentialSession.js"
+      },
+      "./decoder": {
+        "types": "./awsResponseDecoder.ts",
+        "default": "./dist/awsResponseDecoder.js"
+      },
+      "./event-stream": {
+        "types": "./awsEventStream.ts",
+        "default": "./dist/awsEventStream.js"
+      },
+      "./fetch": {
+        "types": "./awsClientFetch.ts",
+        "default": "./dist/awsClientFetch.js"
+      },
+      "./http-client": {
+        "types": "./awsHttpApiClient.ts",
+        "default": "./dist/awsHttpApiClient.js"
+      },
+      "./http-contract": {
+        "types": "./awsHttpContract.ts",
+        "default": "./dist/awsHttpContract.js"
+      },
+      "./http-transport": {
+        "types": "./awsHttpTransport.ts",
+        "default": "./dist/awsHttpTransport.js"
+      },
+      "./http-version": {
+        "types": "./awsHttpVersion.ts",
+        "default": "./dist/awsHttpVersion.js"
+      },
+      "./json-codecs": {
+        "types": "./awsJsonCodecs.ts",
+        "default": "./dist/awsJsonCodecs.js"
+      },
+      "./cbor-codecs": {
+        "types": "./awsCborCodecs.ts",
+        "default": "./dist/awsCborCodecs.js"
+      },
+      "./model": {
+        "types": "./awsClientModel.ts",
+        "default": "./dist/awsClientModel.js"
+      },
+      "./query-codec": {
+        "types": "./awsQueryCodec.ts",
+        "default": "./dist/awsQueryCodec.js"
+      },
+      "./retry": {
+        "types": "./awsRetryPolicy.ts",
+        "default": "./dist/awsRetryPolicy.js"
+      },
+      "./signer": {
+        "types": "./awsRequestSigner.ts",
+        "default": "./dist/awsRequestSigner.js"
+      },
+      "./xml-document": {
+        "types": "./awsXmlDocument.ts",
+        "default": "./dist/awsXmlDocument.js"
+      }
+    }
+  }
+}

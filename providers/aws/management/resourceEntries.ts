@@ -14,7 +14,7 @@ import {
  * @see ../../../refs/effect/packages/effect/src/Context.ts (Service)
  */
 export class AwsResourceEntries extends Context.Service<AwsResourceEntries>()(
-  "@nomoss/aws/management/resourceEntries/AwsResourceEntries",
+  "@nomoss/aws-provider/management/resourceEntries/AwsResourceEntries",
   {
     make: Effect.sync(() => {
       /**
@@ -70,6 +70,15 @@ export class AwsResourceEntries extends Context.Service<AwsResourceEntries>()(
 
           return {
             managed: plan.managed,
+            /**
+             * The matches predicate lets a policy confirm a change from
+             * entries it already read. Entries outside the current and
+             * previous declarations have no bearing on confirmation.
+             *
+             * @see ../../../src/core/resource/resourceEntries.ts (planResourceEntries)
+             */
+            matches: (observed: ReadonlyArray<Entry>) =>
+              Option.isNone(plan.changes(observed)),
             planChanges,
             confirmed,
             withdrawn: plan.withdrawn,

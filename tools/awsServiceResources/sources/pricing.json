@@ -1,0 +1,9 @@
+{
+  "serviceName": "Pricing",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/pricing/service/2017-10-15/pricing-2017-10-15.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "10d539ecd3af293775d3d1bfef7216e2eb3f9a3721e47128167dac8dc3454d58",
+    "serviceId": "com.amazonaws.pricing#AWSPriceListService"
+  }
+}

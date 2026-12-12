@@ -3,14 +3,14 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
-  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 const TagsEntry = Schema.Struct({
   Value: Schema.String,
@@ -124,140 +124,119 @@ export const AWSSchemaRequestSchema = Schema.Struct({
   Tags: Schema.optionalKey(ResourceInputItems),
 });
 
+/**
+ * The AWSSchemaResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSSchemaResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("eventschemas"),
-  resource: Schema.Literal("schema"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("eventschemas"),
+  resource: Schema.tag("schema"),
 });
 
 /**
- * The AWSSchemaResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSSchemaResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
-export class AWSSchemaResource<Props = AWSSchemaProps> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "eventschemas";
-  readonly resource: "schema";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "eventschemas",
-        resource: "schema",
-      },
-    });
-  }
+export class AWSSchemaResource<
+  Props = AWSSchemaProps,
+> extends ResourceDeclaration<typeof AWSSchemaResourceTypeSchema.Type, Props> {
   /**
-   * The SchemaArn getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The SchemaArn getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get SchemaArn(): Required<AWSSchemaOutputs>["SchemaArn"] {
-    const value: Required<AWSSchemaOutputs>["SchemaArn"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "SchemaArn",
-        Schema.requiredKey(AWSSchemaOutputsSchema.fields.SchemaArn),
-      );
-    return value;
+  get SchemaArn() {
+    return this.readOutput(
+      "SchemaArn",
+      Schema.requiredKey(AWSSchemaOutputsSchema.fields.SchemaArn),
+    );
   }
   /**
-   * The LastModified getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The LastModified getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get LastModified(): Required<AWSSchemaOutputs>["LastModified"] {
-    const value: Required<AWSSchemaOutputs>["LastModified"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "LastModified",
-        Schema.requiredKey(AWSSchemaOutputsSchema.fields.LastModified),
-      );
-    return value;
+  get LastModified() {
+    return this.readOutput(
+      "LastModified",
+      Schema.requiredKey(AWSSchemaOutputsSchema.fields.LastModified),
+    );
   }
   /**
-   * The VersionCreatedDate getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The VersionCreatedDate getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get VersionCreatedDate(): Required<AWSSchemaOutputs>["VersionCreatedDate"] {
-    const value: Required<AWSSchemaOutputs>["VersionCreatedDate"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "VersionCreatedDate",
-        Schema.requiredKey(AWSSchemaOutputsSchema.fields.VersionCreatedDate),
-      );
-    return value;
+  get VersionCreatedDate() {
+    return this.readOutput(
+      "VersionCreatedDate",
+      Schema.requiredKey(AWSSchemaOutputsSchema.fields.VersionCreatedDate),
+    );
   }
   /**
-   * The SchemaVersion getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The SchemaVersion getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get SchemaVersion(): Required<AWSSchemaOutputs>["SchemaVersion"] {
-    const value: Required<AWSSchemaOutputs>["SchemaVersion"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "SchemaVersion",
-        Schema.requiredKey(AWSSchemaOutputsSchema.fields.SchemaVersion),
-      );
-    return value;
+  get SchemaVersion() {
+    return this.readOutput(
+      "SchemaVersion",
+      Schema.requiredKey(AWSSchemaOutputsSchema.fields.SchemaVersion),
+    );
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<Name extends keyof typeof AWSSchemaOutputsSchema.fields>(name: Name) {
-    return new ResourceOutput(
-      this.key,
-      name,
-      Schema.toType(AWSSchemaOutputsSchema.fields[name]),
-    );
+    return this.outputReference(AWSSchemaOutputsSchema.fields, name);
   }
 }
 
 /**
- * The createAWSSchemaDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSSchemaDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSSchemaDeclaration<Props>(
-  key: ResourceKey,
+  source: ResourceKey | ResourceEntity<typeof AWSSchemaResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSSchemaResource<Props> {
-  const resource: AWSSchemaResource<Props> = new AWSSchemaResource<Props>(
-    key,
+  const fields = ResourceDeclaration.fields(
+    () => AWSSchemaResourceTypeSchema.make({}),
+    source,
     props,
     binding,
   );
-  return resource;
+  return new AWSSchemaResource(fields);
 }
 
+/**
+ * The AWSSchema function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSSchema = Effect.fn("AWSSchema")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSSchemaProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-  const key: ResourceKey = { logicalId: input.logicalId };
-  const declaration = yield* graph.resource(key);
   const props = yield* Schema.decodeEffect(AWSSchemaPropsSchema)(input.props);
-  yield* declaration.registerEntity(AWSSchemaResourceTypeSchema, {
-    propsSchema: AWSSchemaPropsSchema,
-    requestSchema: AWSSchemaRequestSchema,
-    outputsSchema: AWSSchemaOutputsSchema,
-    props,
-  });
+  const declaration = yield* graph.resource({ logicalId: input.logicalId });
+  const entity = yield* declaration.registerEntity(
+    AWSSchemaResourceTypeSchema,
+    {
+      propsSchema: AWSSchemaPropsSchema,
+      requestSchema: AWSSchemaRequestSchema,
+      outputsSchema: AWSSchemaOutputsSchema,
+      props,
+      retainOnDelete: input.retainOnDelete,
+    },
+  );
   const resource: AWSSchemaResource = createAWSSchemaDeclaration(
-    key,
+    entity,
     props,
     declaration.outputs,
   );

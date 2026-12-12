@@ -3,13 +3,13 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
-  ResourceOutput,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 const TagsEntry = Schema.Struct({
   Key: Schema.String.check(Schema.isMinLength(1), Schema.isMaxCodePoints(128)),
@@ -70,102 +70,96 @@ export type AWSActivityRequest = typeof AWSActivityRequestSchema.Type;
 
 export const AWSActivityRequestSchema = ResourceInputProperties;
 
+/**
+ * The AWSActivityResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSActivityResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("stepfunctions"),
-  resource: Schema.Literal("activity"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("stepfunctions"),
+  resource: Schema.tag("activity"),
 });
 
 /**
- * The AWSActivityResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSActivityResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class AWSActivityResource<
   Props = AWSActivityProps,
-> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "stepfunctions";
-  readonly resource: "activity";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "stepfunctions",
-        resource: "activity",
-      },
-    });
-  }
+> extends ResourceDeclaration<
+  typeof AWSActivityResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The Arn getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The Arn getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get Arn(): Required<AWSActivityOutputs>["Arn"] {
-    const value: Required<AWSActivityOutputs>["Arn"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "Arn",
-        Schema.requiredKey(AWSActivityOutputsSchema.fields.Arn),
-      );
-    return value;
+  get Arn() {
+    return this.readOutput(
+      "Arn",
+      Schema.requiredKey(AWSActivityOutputsSchema.fields.Arn),
+    );
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<Name extends keyof typeof AWSActivityOutputsSchema.fields>(
     name: Name,
   ) {
-    return new ResourceOutput(
-      this.key,
-      name,
-      Schema.toType(AWSActivityOutputsSchema.fields[name]),
-    );
+    return this.outputReference(AWSActivityOutputsSchema.fields, name);
   }
 }
 
 /**
- * The createAWSActivityDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSActivityDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSActivityDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof AWSActivityResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSActivityResource<Props> {
-  const resource: AWSActivityResource<Props> = new AWSActivityResource<Props>(
-    key,
+  const fields = ResourceDeclaration.fields(
+    () => AWSActivityResourceTypeSchema.make({}),
+    source,
     props,
     binding,
   );
-  return resource;
+  return new AWSActivityResource(fields);
 }
 
+/**
+ * The AWSActivity function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSActivity = Effect.fn("AWSActivity")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSActivityProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-  const key: ResourceKey = { logicalId: input.logicalId };
-  const declaration = yield* graph.resource(key);
   const props = yield* Schema.decodeEffect(AWSActivityPropsSchema)(input.props);
-  yield* declaration.registerEntity(AWSActivityResourceTypeSchema, {
-    propsSchema: AWSActivityPropsSchema,
-    requestSchema: AWSActivityRequestSchema,
-    outputsSchema: AWSActivityOutputsSchema,
-    props,
-  });
+  const declaration = yield* graph.resource({ logicalId: input.logicalId });
+  const entity = yield* declaration.registerEntity(
+    AWSActivityResourceTypeSchema,
+    {
+      propsSchema: AWSActivityPropsSchema,
+      requestSchema: AWSActivityRequestSchema,
+      outputsSchema: AWSActivityOutputsSchema,
+      props,
+      retainOnDelete: input.retainOnDelete,
+    },
+  );
   const resource: AWSActivityResource = createAWSActivityDeclaration(
-    key,
+    entity,
     props,
     declaration.outputs,
   );

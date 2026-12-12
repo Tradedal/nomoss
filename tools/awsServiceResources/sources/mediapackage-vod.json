@@ -1,0 +1,9 @@
+{
+  "serviceName": "MediaPackageVod",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/mediapackage-vod/service/2018-11-07/mediapackage-vod-2018-11-07.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "4ee5951cc62b0d975cf5a99069766f94202c4e84e92b9566ba6fa5bd433681b9",
+    "serviceId": "com.amazonaws.mediapackagevod#MediaPackageVod"
+  }
+}

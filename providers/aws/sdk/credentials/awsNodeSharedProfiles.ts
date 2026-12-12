@@ -1,8 +1,8 @@
 import { homedir } from "node:os";
 import * as NodeFileSystem from "@effect/platform-node-shared/NodeFileSystem";
 import * as NodePath from "@effect/platform-node-shared/NodePath";
+import { AwsSharedProfiles } from "@nomoss/aws-sdk-core/config";
 import * as Layer from "effect/Layer";
-import { AwsSharedProfiles } from "../client-core/awsSharedProfiles.js";
 
 /**
  * Provide the awsSharedProfilesLayer Layer so the client and credential

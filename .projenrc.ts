@@ -20,12 +20,15 @@ import {
 } from "projen";
 import packageManifest from "./package.json" with { type: "json" };
 import {
+  awsClientDirectory,
   awsClientEntryModule,
   awsSdkDirectory,
-  awsSdkPackage,
-  awsServiceClients,
 } from "./tools/awsServiceResources/awsClientPackages.js";
 import packageExports from "./tools/package-exports.json" with { type: "json" };
+import {
+  configureWorkspaces,
+  workspacePackages,
+} from "./tools/package-workspaces.js";
 
 const currentPackageVersion: string = packageManifest.version;
 
@@ -35,18 +38,21 @@ const providerVersion = Match.value(process.env.NOMOSS_RELEASE).pipe(
 );
 const effectVersion = "4.2.1";
 const typescriptVersion = "7.0.2";
-const awsDirectory = "providers/aws";
-const stripeDirectory = "src/providers/stripe";
-const tastytradeDirectory = "src/providers/tastytrade";
-const providerDirectories = [
-  awsDirectory,
-  stripeDirectory,
-  tastytradeDirectory,
-];
+const stripeDirectory = workspacePackages["@nomoss/stripe-provider"];
+const tastytradeDirectory = workspacePackages["@nomoss/tastytrade-sdk"];
+const workspaceDirectories = Record.values(workspacePackages);
 
 const project = new javascript.NodeProject({
   defaultReleaseBranch: "main",
-  description: "Effect-native infrastructure automation for TypeScript.",
+  description:
+    "Infrastructure as code for TypeScript and Effect. Nomoss plans and applies changes to infrastructure stacks and tracks resource state.",
+  keywords: [
+    "infrastructure-as-code",
+    "deployment",
+    "stacks",
+    "effect",
+    "typescript",
+  ],
   deps: [
     `@effect/platform-node@${effectVersion}`,
 
@@ -57,9 +63,7 @@ const project = new javascript.NodeProject({
   peerDeps: [`effect@${effectVersion}`],
   copyrightOwner: "Tradedal",
   devDeps: [
-    `${awsSdkPackage}@workspace:*`,
-    "@nomoss/stripe@workspace:*",
-    "@nomoss/tastytrade@workspace:*",
+    ...Arr.map(Record.keys(workspacePackages), (name) => `${name}@workspace:*`),
 
     // The AWS resource generator imports Registry metadata through the CDK service specification.
     "@aws-cdk/service-spec-importers@0.0.145",
@@ -155,246 +159,7 @@ const enginePaths = Record.mapEntries(engineEntries, (path, entry) => [
   path.substring(2),
 ]);
 project.package.addField("exports", nomossPackageExports);
-project.package.addField("workspaces", providerDirectories);
-
-const awsSdkEntries = Record.fromEntries([
-  [".", "client-core/awsClient"],
-  ["./config", "credentials/awsClientConfig"],
-  ["./credentials", "credentials/index"],
-  ["./decoder", "client-core/awsResponseDecoder"],
-  ["./event-stream", "client-core/awsEventStream"],
-  ["./fetch", "client-core/awsClientFetch"],
-  ["./http-client", "client-core/awsHttpApiClient"],
-  ["./json-codecs", "client-core/awsJsonCodecs"],
-  ["./model", "client-core/awsClientModel"],
-  ["./node", "credentials/awsClientNode"],
-  ["./node-http", "credentials/awsClientNodeHttp"],
-  ["./node-http2", "credentials/awsClientNodeHttp2"],
-  ["./rest-xml-codecs", "client-core/awsRestXmlCodecs"],
-  ["./retry", "client-core/awsRetryPolicy"],
-  ["./signer", "client-core/awsRequestSigner"],
-  ...Arr.flatMap(
-    awsServiceClients,
-    ({ service, separateServiceDefinition }) => [
-      [
-        `./${service}`,
-        `generated/clients/${service}/${awsClientEntryModule}`,
-      ] as const,
-      [`./${service}/schemas`, `generated/clients/${service}/schemas`] as const,
-      ...Option.toArray(
-        Option.liftPredicate(
-          [
-            `./${service}/service`,
-            `generated/clients/${service}/service`,
-          ] as const,
-          () => separateServiceDefinition === true,
-        ),
-      ),
-    ],
-  ),
-]);
-
-const awsClientEntries = Record.map(awsSdkEntries, (path) => `sdk/${path}`);
-const awsProviderEntries = {
-  ...awsClientEntries,
-  "./bootstrap": "awsBootstrap",
-  "./events/targets": "resources/events/targets",
-  "./provider": "runtime",
-  "./provider/configuration": "management/resourceConfiguration",
-  "./resources/*.commands": null,
-  "./resources/*/commands": null,
-  "./resources/*": "generated/resources/*",
-};
-
-const manifestExports = (entries: Readonly<Record<string, string | null>>) =>
-  Record.map(entries, (path) =>
-    Match.value(path).pipe(
-      Match.when(Match.string, (path) => `./${path}.ts`),
-      Match.orElse(() => null),
-    ),
-  );
-
-const publishedExports = (
-  entries: Readonly<Record<string, string | null>>,
-  declarationEntries: Readonly<Record<string, string>> = {},
-) =>
-  Record.map(entries, (path, entry) =>
-    Match.value(path).pipe(
-      Match.when(Match.string, (path) => {
-        const types = Option.match(Record.get(declarationEntries, entry), {
-          onSome: () => `./dist/${path}.d.ts`,
-          onNone: () => `./${path}.ts`,
-        });
-
-        return { types, default: `./dist/${path}.js` };
-      }),
-      Match.orElse(() => null),
-    ),
-  );
-
-new JsonFile(project, `${awsDirectory}/package.json`, {
-  marker: false,
-  readonly: false,
-  obj: {
-    name: awsSdkPackage,
-    version: providerVersion,
-    description: "Effect AWS SDK generated from Smithy models.",
-    keywords: ["aws", "aws-sdk", "effect", "smithy", "typescript", "nomoss"],
-    type: "module",
-    license: "MIT",
-    engines: { node: ">=24" },
-    contributors: [{ name: "Roman Naumenko" }],
-    homepage: `https://github.com/Tradedal/nomoss/tree/main/${awsDirectory}#readme`,
-    bugs: { url: "https://github.com/Tradedal/nomoss/issues" },
-    repository: {
-      type: "git",
-      url: "git+https://github.com/Tradedal/nomoss.git",
-      directory: awsDirectory,
-    },
-    files: [
-      "dist",
-      "sdk/README.md",
-      "*.ts",
-      "management/**",
-      "generated/**",
-      "resources/**",
-    ],
-    exports: manifestExports(awsProviderEntries),
-    scripts: {
-      prepack:
-        "tsc --project tsconfig.build.json && tsc --project tsconfig.sdk-types.json",
-    },
-    dependencies: {
-      "@effect/platform-node": effectVersion,
-      "@effect/platform-node-shared": effectVersion,
-      "fast-xml-builder": "1.3.0",
-    },
-    devDependencies: { effect: effectVersion, typescript: typescriptVersion },
-    peerDependencies: { effect: effectVersion, nomoss: "workspace:*" },
-    peerDependenciesMeta: { nomoss: { optional: true } },
-    publishConfig: {
-      access: "public",
-      exports: publishedExports(awsProviderEntries, awsClientEntries),
-    },
-  },
-});
-
-const providerBuild = (directory: string, include: ReadonlyArray<string>) =>
-  new JsonFile(project, `${directory}/tsconfig.build.json`, {
-    obj: {
-      compilerOptions: {
-        module: "NodeNext",
-        noEmitOnError: true,
-        noCheck: true,
-        noResolve: true,
-        outDir: "dist",
-        rootDir: ".",
-        skipLibCheck: true,
-        strict: true,
-        target: "ESNext",
-        types: ["node"],
-        verbatimModuleSyntax: true,
-      },
-      include,
-      exclude: ["dist", "node_modules"],
-    },
-  });
-
-const awsSdkSources = [
-  "sdk/client-core/**/*.ts",
-  "sdk/credentials/*.ts",
-  "sdk/generated/clients/**/*.ts",
-];
-providerBuild(awsDirectory, [
-  ...awsSdkSources,
-  "*.ts",
-  "management/**/*.ts",
-  "resources/**/*.ts",
-  "generated/managementRegistry.ts",
-  "generated/resources/**/*.ts",
-]);
-new JsonFile(project, `${awsDirectory}/tsconfig.sdk-types.json`, {
-  obj: {
-    extends: "./tsconfig.build.json",
-    compilerOptions: {
-      declaration: true,
-      emitDeclarationOnly: true,
-      noCheck: false,
-      noResolve: false,
-    },
-    include: awsSdkSources,
-  },
-});
-
-const addProviderPackage = (
-  directory: string,
-  name: string,
-  description: string,
-  entries: Readonly<Record<string, string | null>>,
-  stackIntegration: boolean,
-) => {
-  const peerDependencies = Match.value(stackIntegration).pipe(
-    Match.when(true, () => ({ effect: effectVersion, nomoss: "workspace:*" })),
-    Match.orElse(() => ({ effect: effectVersion })),
-  );
-  const peerDependenciesMeta = Match.value(stackIntegration).pipe(
-    Match.when(true, () => ({ nomoss: { optional: true } })),
-    Match.orElse(() => undefined),
-  );
-
-  new JsonFile(project, `${directory}/package.json`, {
-    marker: false,
-    readonly: false,
-    obj: {
-      name,
-      version: providerVersion,
-      description,
-      type: "module",
-      license: "MIT",
-      engines: { node: ">=24" },
-      repository: {
-        type: "git",
-        url: "git+https://github.com/Tradedal/nomoss.git",
-        directory,
-      },
-      files: ["dist", "*.ts", "client/**", "generated/**", "management/**"],
-      exports: manifestExports(entries),
-      scripts: { prepack: "tsc --project tsconfig.build.json" },
-      devDependencies: { effect: effectVersion, typescript: typescriptVersion },
-      peerDependencies,
-      peerDependenciesMeta,
-      publishConfig: {
-        access: "public",
-        exports: publishedExports(entries),
-      },
-    },
-  });
-
-  providerBuild(directory, ["**/*.ts"]);
-};
-
-addProviderPackage(
-  stripeDirectory,
-  "@nomoss/stripe",
-  "Stripe API clients and Nomoss resource management.",
-  {
-    ".": "index",
-    "./client": "http",
-    "./client/*": "client/generated/*",
-    "./client/resource*": null,
-  },
-  true,
-);
-addProviderPackage(
-  tastytradeDirectory,
-  "@nomoss/tastytrade",
-  "Effect SDK for the Tastytrade brokerage API.",
-  {
-    ".": "index",
-    "./*": "generated/*",
-  },
-  false,
-);
+project.package.addField("workspaces", workspaceDirectories);
 
 new JsonFile(project, "tsconfig.build.json", {
   obj: {
@@ -417,11 +182,7 @@ new JsonFile(project, "tsconfig.build.json", {
 
 project.package.addField("files", [
   "/README.md",
-  "/ROADMAP.md",
   "/LICENSE",
-  "/docs/**",
-  "/examples/**",
-  "/media/**",
   "/src/*.ts",
   "/src/core/**",
   "/src/providers/*.ts",
@@ -450,10 +211,19 @@ project.package.addField("publishConfig", {
 });
 project.package.addField("packageManager", "yarn@4.17.1");
 
+const compileProject = "effect-tsgo tsc --build . --checkers 1";
+
+// The checkProject script builder pairs local formatting and read-only release
+// validation with the same generator guard, compiler, and unit suite.
+const checkProject = (biome: string) =>
+  `yarn check:aws-client-generator && ${biome} && ${compileProject} && vitest run --pool forks --passWithNoTests --exclude 'tests/**/*.integration.test.ts'`;
+
 project.package.addField("scripts", {
-  check:
-    "yarn check:aws-client-generator && yarn format && yarn lint && yarn typecheck:tsgo && vitest run --pool forks --passWithNoTests --exclude 'tests/**/*.integration.test.ts'",
+  check: checkProject("yarn format"),
   "check:aws-client-generator": "tsx tools/checkAwsClientGenerator.ts",
+  "check:aws-sdk":
+    "tsc --build providers/aws/sdk/tsconfig.sdk-types.json --noEmit --builders 1 --checkers 1",
+  "check:ci": checkProject("biome ci"),
   format: "biome check --write",
   "format:staged": "biome check --write --staged --no-errors-on-unmatched",
   "generate:aws-resources":
@@ -463,12 +233,12 @@ project.package.addField("scripts", {
   "generate:tastytrade-client":
     "node --import tsx tools/compileTastytradeClient.ts",
   lint: "biome lint --reporter=summary",
+  "lint:generated": "node --import tsx tools/lintGenerated.ts",
   "lint:fix": "biome check --write",
   nomoss: "tsx examples/cli.ts",
   prepack: "tsc --project tsconfig.build.json",
   "tsgo:patch": "effect-tsgo patch --typescript",
-  "typecheck:tsgo":
-    "yarn format:staged && yarn tsgo:patch && effect-tsgo tsc --build .",
+  "typecheck:tsgo": `yarn format:staged && ${compileProject}`,
   "test:integration":
     "vitest run --config vitest.integration.config.ts --pool forks",
   "test:integration:stripe":
@@ -482,14 +252,10 @@ project.gitignore.addPatterns("/.vscode/");
 project.gitignore.addPatterns("refs/");
 project.gitignore.removePatterns("logs");
 project.gitignore.addPatterns("/logs/");
-project.gitignore.addPatterns(`/${awsSdkDirectory}/dist/`);
-project.gitignore.addPatterns(
-  ...Arr.map(providerDirectories, (directory) => `/${directory}/dist/`),
-);
 project.gitignore.addPatterns(`/${nomossBuildDirectory}/`);
 project.npmignore?.addPatterns("/refs/");
 project.defaultTask?.reset("tsx .projenrc.ts");
-project.testTask.exec("yarn check");
+project.testTask.exec("yarn check:ci");
 
 Option.fromUndefinedOr(project.github).pipe(
   Option.flatMap((github) =>
@@ -594,7 +360,7 @@ new JsonFile(project, "tsconfig.json", {
             },
             {
               include: [
-                "src/providers/stripe/client/generated/resourceBindings/**/*.ts",
+                "src/providers/stripe/generated/resourceBindings/**/*.ts",
               ],
               options: {
                 diagnosticSeverity: { preferTypedSchemaDecoder: "off" },
@@ -621,8 +387,12 @@ new JsonFile(project, "tsconfig.json", {
       "vitest.integration.config.ts",
     ],
     exclude: [
-      `${awsSdkDirectory}/dist`,
-      ...Arr.map(providerDirectories, (directory) => `${directory}/dist`),
+      // The project compiler follows imports into the AWS SDK. The SDK
+      // declaration project checks every client when the SDK changes and
+      // when Yarn packs the provider. See node_modules/@effect/tsgo/schema.json
+      // (excludeDefinition) and providers/aws/sdk/tsconfig.sdk-types.json.
+      awsClientDirectory,
+      ...Arr.map(workspaceDirectories, (directory) => `${directory}/dist`),
     ],
   },
 });
@@ -633,8 +403,9 @@ const lintEffectPreset = Schema.fromJsonString(
 );
 
 /**
- * The biomeConfig object includes candidate TypeScript under tools/generated
- * so the publisher can reject code that would fail the repository's checks.
+ * The biomeConfig object excludes published provider modules from routine
+ * checks. The publisher formats candidates under tools/generated before
+ * replacing any provider files.
  *
  * @see node_modules/@biomejs/biome/configuration_schema.json (files.includes)
  */
@@ -652,6 +423,8 @@ const biomeConfig = {
       "tools/**/*.ts",
       "vitest.config.ts",
       "vitest.integration.config.ts",
+      "!!providers/**/generated",
+      "!!src/**/generated",
     ],
   },
   formatter: { enabled: true, indentStyle: "space", indentWidth: 2 },
@@ -717,6 +490,13 @@ new JsonFile(project, "release-please-config.dev.json", {
 });
 
 const releaseWorkflowPath = ".github/workflows/release.yml";
+const releaseArchives = Arr.join(
+  Arr.map(
+    ["nomoss", ...Record.keys(workspacePackages)],
+    (name) => `${Str.replace("/", "-")(name)}.tgz`,
+  ),
+  " ",
+);
 const releasePleaseWorkflow = `# ~~ Generated by projen. To modify, edit .projenrc.js and run "npx projen".
 
 name: release
@@ -762,36 +542,58 @@ jobs:
           PROJEN_DISABLE_POST: "1"
         run: yarn projen
       - name: Check
-        run: yarn check
+        run: yarn check:ci
       - name: Pack workspaces
         run: |
           mkdir -p "$RUNNER_TEMP/nomoss-release"
           yarn workspaces foreach --all --no-private pack --out "$RUNNER_TEMP/nomoss-release/%s.tgz"
+      - name: Check release archives for private data
+        shell: bash
+        run: |
+          for archive in "$RUNNER_TEMP/nomoss-release/"*.tgz; do
+            tar -tzf "$archive" | awk '
+              /[.]tsbuildinfo$|[.]npmrc$|[.]env($|[.])|[.]pem$/ { blocked = 1 }
+              END { exit blocked }
+            '
+            tar -xOzf "$archive" | perl -ne '
+              exit 1 if m{/(Users|home)/[A-Za-z0-9._-]+/};
+              exit 1 if /(?:AKIA|ASIA)[A-Z0-9]{16}/ && !/AKIAIOSFODNN7EXAMPLE/;
+              exit 1 if /(?:gh[pousr]_|npm_)[A-Za-z0-9]{30,}/;
+              s/\\b(?:0123456789[0-9]{2}|1234567890[0-9]{2}|111122223333)\\b//g;
+              exit 1 if /(?:arn:[^\\s"]*?:|account[^0-9]{0,12})[0-9]{12}\\b/i;
+            '
+            echo "Verified $(basename "$archive")"
+          done
       - name: Verify standalone SDK archives
         run: |
           mkdir -p "$RUNNER_TEMP/nomoss-sdk-check/providers"
           cd "$RUNNER_TEMP/nomoss-sdk-check/providers"
+          echo '{"private":true,"type":"module"}' > package.json
           npm install --no-save --no-package-lock --ignore-scripts \\
-            "$RUNNER_TEMP/nomoss-release/@nomoss-aws.tgz" \\
-            "$RUNNER_TEMP/nomoss-release/@nomoss-stripe.tgz" \\
-            "$RUNNER_TEMP/nomoss-release/@nomoss-tastytrade.tgz"
+            "$RUNNER_TEMP/nomoss-release/@nomoss-aws-sdk-core.tgz" \\
+            "$RUNNER_TEMP/nomoss-release/@nomoss-aws-sdk.tgz" \\
+            "$RUNNER_TEMP/nomoss-release/@nomoss-stripe-sdk.tgz" \\
+            "$RUNNER_TEMP/nomoss-release/@nomoss-tastytrade-sdk.tgz"
           test ! -d node_modules/nomoss
+          test ! -d node_modules/@effect/platform-node
+          test ! -d node_modules/@effect/platform-node-shared
           cat > smoke.mts <<'EOF'
-          import { awsClientLayerLive } from "@nomoss/aws/credentials";
-          import { makeIAMClient } from "@nomoss/aws/iam";
-          import { makeSQSClient } from "@nomoss/aws/sqs";
-          import { stripeClientLayer } from "@nomoss/stripe/client";
-          import { makeProductsClient } from "@nomoss/stripe/client/products";
-          import { TastytradeClient } from "@nomoss/tastytrade";
+          import { awsClientFetchLayerFromEnvironment } from "@nomoss/aws-sdk";
+          import { makeIAMClient } from "@nomoss/aws-sdk/iam";
+          import { makeMediaConvertClient } from "@nomoss/aws-sdk/mediaconvert";
+          import { makeSQSClient } from "@nomoss/aws-sdk/sqs";
+          import { stripeClientLayer } from "@nomoss/stripe-sdk";
+          import { makeProductsClient } from "@nomoss/stripe-sdk/products";
+          import { TastytradeClient } from "@nomoss/tastytrade-sdk";
           import { Effect } from "effect";
 
-          if (!stripeClientLayer || !makeProductsClient || !TastytradeClient.layer) {
+          if (!makeMediaConvertClient || !stripeClientLayer || !makeProductsClient || !TastytradeClient.layer) {
             throw new Error("Missing standalone provider exports");
           }
           await Effect.runPromise(Effect.gen(function* () {
             yield* makeIAMClient;
             yield* makeSQSClient;
-          }).pipe(Effect.provide(awsClientLayerLive)));
+          }).pipe(Effect.provide(awsClientFetchLayerFromEnvironment)));
           EOF
           node smoke.mts
           "$GITHUB_WORKSPACE/node_modules/.bin/tsc" --ignoreConfig --noEmit --strict --skipLibCheck --module NodeNext --target ESNext smoke.mts
@@ -799,15 +601,21 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/nomoss-sdk-check/stack"
           cd "$RUNNER_TEMP/nomoss-sdk-check/stack"
+          echo '{"private":true,"type":"module"}' > package.json
           npm install --no-save --no-package-lock --ignore-scripts \\
             "$RUNNER_TEMP/nomoss-release/nomoss.tgz" \\
-            "$RUNNER_TEMP/nomoss-release/@nomoss-aws.tgz" \\
-            "$RUNNER_TEMP/nomoss-release/@nomoss-stripe.tgz" \\
+            "$RUNNER_TEMP/nomoss-release/@nomoss-aws-sdk-core.tgz" \\
+            "$RUNNER_TEMP/nomoss-release/@nomoss-aws-sdk.tgz" \\
+            "$RUNNER_TEMP/nomoss-release/@nomoss-aws-credentials.tgz" \\
+            "$RUNNER_TEMP/nomoss-release/@nomoss-aws-http-node.tgz" \\
+            "$RUNNER_TEMP/nomoss-release/@nomoss-aws-provider.tgz" \\
+            "$RUNNER_TEMP/nomoss-release/@nomoss-stripe-sdk.tgz" \\
+            "$RUNNER_TEMP/nomoss-release/@nomoss-stripe-provider.tgz" \\
             @types/node@24
           cat > smoke.mts <<'EOF'
-          import { AwsProviderLive } from "@nomoss/aws/provider";
-          import { AWSQueue } from "@nomoss/aws/resources/sqs/queue";
-          import { StripeResources, providers } from "@nomoss/stripe";
+          import { AwsProviderLive } from "@nomoss/aws-provider";
+          import { AWSQueue } from "@nomoss/aws-provider/resources/sqs/queue";
+          import { StripeResources, providers } from "@nomoss/stripe-provider";
           import { ResourceStackOperations } from "nomoss/core";
 
           if (!AwsProviderLive || !AWSQueue || !StripeResources || !providers() || !ResourceStackOperations) {
@@ -874,7 +682,7 @@ jobs:
           case "$EXPECTED_VERSION" in
             *-*) echo "Expected a stable version: $EXPECTED_VERSION"; exit 1 ;;
           esac
-          for archive in nomoss.tgz @nomoss-aws.tgz @nomoss-stripe.tgz @nomoss-tastytrade.tgz; do
+          for archive in ${releaseArchives}; do
             package_version=$(tar -xOf "$archive" package/package.json | node -p 'JSON.parse(require("fs").readFileSync(0, "utf8")).version')
             test "$package_version" = "$EXPECTED_VERSION"
             npm stage publish "$archive" --access public
@@ -902,7 +710,7 @@ jobs:
         with:
           name: verified-npm-\${{ github.sha }}
           path: \${{ runner.temp }}/nomoss-release
-      - name: Publish verified dev packages
+      - name: Stage verified dev packages
         working-directory: \${{ runner.temp }}/nomoss-release
         run: |
           sha256sum -c SHA256SUMS
@@ -910,11 +718,11 @@ jobs:
             *-dev|*-dev.*) ;;
             *) echo "Expected a dev version: $EXPECTED_VERSION"; exit 1 ;;
           esac
-          for archive in nomoss.tgz @nomoss-aws.tgz @nomoss-stripe.tgz @nomoss-tastytrade.tgz; do
+          for archive in ${releaseArchives}; do
             package_name=$(tar -xOf "$archive" package/package.json | node -p 'JSON.parse(require("fs").readFileSync(0, "utf8")).name')
             package_version=$(tar -xOf "$archive" package/package.json | node -p 'JSON.parse(require("fs").readFileSync(0, "utf8")).version')
             test "$package_version" = "$EXPECTED_VERSION"
-            latest_version=$(npm view "$package_name" dist-tags.latest)
+            latest_version=$(npm view "$package_name" dist-tags.latest 2>/dev/null) || latest_version=""
             if test -n "$latest_version"; then
               semver "$package_version" --range ">$latest_version" --include-prerelease
             fi
@@ -922,12 +730,75 @@ jobs:
               echo "$package_name@$package_version is already published"
               continue
             fi
-            npm publish "$archive" --tag dev --access public --loglevel=verbose
+            npm stage publish "$archive" --tag dev --access public
           done
 `;
 
 Effect.gen(function* () {
   const fs = yield* FileSystem.FileSystem;
+
+  const clients = yield* fs
+    .readDirectory(awsClientDirectory)
+    .pipe(Effect.map(Arr.sort(Str.Order)));
+  const clientModules = yield* Effect.forEach(clients, (service) =>
+    fs
+      .readDirectory(`${awsClientDirectory}/${service}`)
+      .pipe(Effect.map((modules) => ({ service, modules }))),
+  );
+
+  configureWorkspaces(
+    project,
+    providerVersion,
+    effectVersion,
+    typescriptVersion,
+    Record.fromEntries(
+      Arr.flatMap(clientModules, ({ service, modules }) =>
+        Arr.map(
+          Arr.filter([awsClientEntryModule, "schemas", "service"], (module) =>
+            Arr.contains(modules, `${module}.ts`),
+          ),
+          (module) =>
+            [
+              Match.value(module).pipe(
+                Match.when(awsClientEntryModule, () => `./${service}`),
+                Match.orElse(() => `./${service}/${module}`),
+              ),
+              `generated/clients/${service}/${module}`,
+            ] as const,
+        ),
+      ),
+    ),
+  );
+
+  // The generated service directories are the inputs to both the SDK export
+  // patterns and the checks. Separate projects keep the compiler's memory
+  // use bounded while it resolves each service's imported schema modules.
+  // See refs/effect/packages/effect/src/Array.ts (chunksOf).
+  const sdkTypes = "tsconfig.sdk-types";
+  const sdkProjects = Arr.map(Arr.chunksOf(clients, 64), (group, index) => {
+    const path = `${sdkTypes}.${index}.json`;
+    new JsonFile(project, `${awsSdkDirectory}/${path}`, {
+      obj: {
+        extends: "./tsconfig.build.json",
+        compilerOptions: {
+          noCheck: false,
+          noResolve: false,
+          noEmit: true,
+          tsBuildInfoFile: `../../../.nomoss/tmp/aws-sdk-types.${index}.tsbuildinfo`,
+        },
+        include: Arr.map(
+          group,
+          (service) => `generated/clients/${service}/**/*.ts`,
+        ),
+      },
+    });
+    return { path };
+  });
+
+  new JsonFile(project, `${awsSdkDirectory}/${sdkTypes}.json`, {
+    obj: { files: [], references: sdkProjects },
+  });
+  project.gitignore.addPatterns(`!/${awsSdkDirectory}/${sdkTypes}*.json`);
 
   const preset = yield* fs
     .readFileString(requireFromProject.resolve("@tradedal/linteffect"))

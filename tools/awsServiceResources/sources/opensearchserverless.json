@@ -1,0 +1,9 @@
+{
+  "serviceName": "OpenSearchServerless",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/opensearchserverless/service/2021-11-01/opensearchserverless-2021-11-01.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "a5bc0a5a93d07d29b4d8d73a3bc1086dd91bd9eae60d42d745e35b54116bd84c",
+    "serviceId": "com.amazonaws.opensearchserverless#OpenSearchServerless"
+  }
+}

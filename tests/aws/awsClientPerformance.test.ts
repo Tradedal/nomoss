@@ -17,20 +17,20 @@ import { build } from "esbuild";
 const workloads = [
   {
     operation: "S3 HeadObject",
-    nomoss: 'export { makeHeadObject } from "@nomoss/aws/s3";',
+    nomoss: 'export { makeHeadObject } from "@nomoss/aws-sdk/s3";',
     awsSdkV3:
       'export { S3Client, HeadObjectCommand } from "@aws-sdk/client-s3";',
   },
   {
     operation: "Lambda GetFunctionConfiguration",
     nomoss:
-      'export { makeGetFunctionConfiguration } from "@nomoss/aws/lambda";',
+      'export { makeGetFunctionConfiguration } from "@nomoss/aws-sdk/lambda";',
     awsSdkV3:
       'export { LambdaClient, GetFunctionConfigurationCommand } from "@aws-sdk/client-lambda";',
   },
   {
     operation: "STS GetCallerIdentity",
-    nomoss: 'export { makeGetCallerIdentity } from "@nomoss/aws/sts";',
+    nomoss: 'export { makeGetCallerIdentity } from "@nomoss/aws-sdk/sts";',
     awsSdkV3:
       'export { STSClient, GetCallerIdentityCommand } from "@aws-sdk/client-sts";',
   },
@@ -129,7 +129,7 @@ it.live(
             operation: Effect.succeed(operation),
             nomoss: measureBundle(
               nomoss +
-                '\nexport { awsClientLayerLive } from "@nomoss/aws/credentials";',
+                '\nexport { awsClientFetchLayerFromEnvironment } from "@nomoss/aws-sdk";',
             ),
             awsSdkV3: measureBundle(awsSdkV3),
           }),

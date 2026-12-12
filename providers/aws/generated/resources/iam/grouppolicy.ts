@@ -3,15 +3,15 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
-  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 export type AWSGroupPolicyProps = typeof AWSGroupPolicyPropsSchema.Type;
 
@@ -104,115 +104,108 @@ export const AWSGroupPolicyRequestSchema = Schema.Struct({
   }),
 });
 
+/**
+ * The AWSGroupPolicyResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSGroupPolicyResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("iam"),
-  resource: Schema.Literal("grouppolicy"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("iam"),
+  resource: Schema.tag("grouppolicy"),
 });
 
 /**
- * The AWSGroupPolicyResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSGroupPolicyResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class AWSGroupPolicyResource<
   Props = AWSGroupPolicyProps,
-> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "iam";
-  readonly resource: "grouppolicy";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "iam",
-        resource: "grouppolicy",
-      },
-    });
-  }
+> extends ResourceDeclaration<
+  typeof AWSGroupPolicyResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The PolicyName getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The PolicyName getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get PolicyName(): Required<AWSGroupPolicyOutputs>["PolicyName"] {
-    const value: Required<AWSGroupPolicyOutputs>["PolicyName"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "PolicyName",
-        AWSGroupPolicyOutputsSchema.fields.PolicyName,
-      );
-    return value;
+  get PolicyName() {
+    return this.readOutput(
+      "PolicyName",
+      AWSGroupPolicyOutputsSchema.fields.PolicyName,
+    );
   }
   /**
-   * The GroupName getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The GroupName getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get GroupName(): Required<AWSGroupPolicyOutputs>["GroupName"] {
-    const value: Required<AWSGroupPolicyOutputs>["GroupName"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "GroupName",
-        AWSGroupPolicyOutputsSchema.fields.GroupName,
-      );
-    return value;
+  get GroupName() {
+    return this.readOutput(
+      "GroupName",
+      AWSGroupPolicyOutputsSchema.fields.GroupName,
+    );
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<Name extends keyof typeof AWSGroupPolicyOutputsSchema.fields>(
     name: Name,
   ) {
-    return new ResourceOutput(
-      this.key,
-      name,
-      Schema.toType(AWSGroupPolicyOutputsSchema.fields[name]),
-    );
+    return this.outputReference(AWSGroupPolicyOutputsSchema.fields, name);
   }
 }
 
 /**
- * The createAWSGroupPolicyDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSGroupPolicyDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSGroupPolicyDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof AWSGroupPolicyResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSGroupPolicyResource<Props> {
-  const resource: AWSGroupPolicyResource<Props> =
-    new AWSGroupPolicyResource<Props>(key, props, binding);
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => AWSGroupPolicyResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new AWSGroupPolicyResource(fields);
 }
 
+/**
+ * The AWSGroupPolicy function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSGroupPolicy = Effect.fn("AWSGroupPolicy")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSGroupPolicyProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-  const key: ResourceKey = { logicalId: input.logicalId };
-  const declaration = yield* graph.resource(key);
   const props = yield* Schema.decodeEffect(AWSGroupPolicyPropsSchema)(
     input.props,
   );
-  yield* declaration.registerEntity(AWSGroupPolicyResourceTypeSchema, {
-    propsSchema: AWSGroupPolicyPropsSchema,
-    requestSchema: AWSGroupPolicyRequestSchema,
-    outputsSchema: AWSGroupPolicyOutputsSchema,
-    props,
-  });
+  const declaration = yield* graph.resource({ logicalId: input.logicalId });
+  const entity = yield* declaration.registerEntity(
+    AWSGroupPolicyResourceTypeSchema,
+    {
+      propsSchema: AWSGroupPolicyPropsSchema,
+      requestSchema: AWSGroupPolicyRequestSchema,
+      outputsSchema: AWSGroupPolicyOutputsSchema,
+      props,
+      retainOnDelete: input.retainOnDelete,
+    },
+  );
   const resource: AWSGroupPolicyResource = createAWSGroupPolicyDeclaration(
-    key,
+    entity,
     props,
     declaration.outputs,
   );

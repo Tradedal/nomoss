@@ -4,14 +4,14 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
-  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 const resourcePattern_1 = Schema.isPattern(
   new globalThis.RegExp("^$|^[a-zA-Z]{1}(?:-?[a-zA-Z0-9]){0,62}$", "u"),
@@ -1128,194 +1128,160 @@ export const AWSDBClusterRelationshipIssues = [
   },
 ];
 
+/**
+ * The AWSDBClusterResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSDBClusterResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("rds"),
-  resource: Schema.Literal("dbcluster"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("rds"),
+  resource: Schema.tag("dbcluster"),
 });
 
 /**
- * The AWSDBClusterResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSDBClusterResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class AWSDBClusterResource<
   Props = AWSDBClusterProps,
-> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "rds";
-  readonly resource: "dbcluster";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "rds",
-        resource: "dbcluster",
-      },
-    });
-  }
+> extends ResourceDeclaration<
+  typeof AWSDBClusterResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The DBClusterArn getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The DBClusterArn getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get DBClusterArn(): Required<AWSDBClusterOutputs>["DBClusterArn"] {
-    const value: Required<AWSDBClusterOutputs>["DBClusterArn"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "DBClusterArn",
-        Schema.requiredKey(AWSDBClusterOutputsSchema.fields.DBClusterArn),
-      );
-    return value;
+  get DBClusterArn() {
+    return this.readOutput(
+      "DBClusterArn",
+      Schema.requiredKey(AWSDBClusterOutputsSchema.fields.DBClusterArn),
+    );
   }
   /**
-   * The DBClusterResourceId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The DBClusterResourceId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get DBClusterResourceId(): Required<AWSDBClusterOutputs>["DBClusterResourceId"] {
-    const value: Required<AWSDBClusterOutputs>["DBClusterResourceId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "DBClusterResourceId",
-        Schema.requiredKey(
-          AWSDBClusterOutputsSchema.fields.DBClusterResourceId,
-        ),
-      );
-    return value;
+  get DBClusterResourceId() {
+    return this.readOutput(
+      "DBClusterResourceId",
+      Schema.requiredKey(AWSDBClusterOutputsSchema.fields.DBClusterResourceId),
+    );
   }
   /**
-   * The Endpoint getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The Endpoint getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get Endpoint(): Required<AWSDBClusterOutputs>["Endpoint"] {
-    const value: Required<AWSDBClusterOutputs>["Endpoint"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "Endpoint",
-        Schema.requiredKey(AWSDBClusterOutputsSchema.fields.Endpoint),
-      );
-    return value;
+  get Endpoint() {
+    return this.readOutput(
+      "Endpoint",
+      Schema.requiredKey(AWSDBClusterOutputsSchema.fields.Endpoint),
+    );
   }
   /**
-   * The ReadEndpoint getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The ReadEndpoint getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get ReadEndpoint(): Required<AWSDBClusterOutputs>["ReadEndpoint"] {
-    const value: Required<AWSDBClusterOutputs>["ReadEndpoint"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "ReadEndpoint",
-        Schema.requiredKey(AWSDBClusterOutputsSchema.fields.ReadEndpoint),
-      );
-    return value;
+  get ReadEndpoint() {
+    return this.readOutput(
+      "ReadEndpoint",
+      Schema.requiredKey(AWSDBClusterOutputsSchema.fields.ReadEndpoint),
+    );
   }
   /**
-   * The StorageEncryptionType getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The StorageEncryptionType getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get StorageEncryptionType(): Required<AWSDBClusterOutputs>["StorageEncryptionType"] {
-    const value: Required<AWSDBClusterOutputs>["StorageEncryptionType"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "StorageEncryptionType",
-        Schema.requiredKey(
-          AWSDBClusterOutputsSchema.fields.StorageEncryptionType,
-        ),
-      );
-    return value;
+  get StorageEncryptionType() {
+    return this.readOutput(
+      "StorageEncryptionType",
+      Schema.requiredKey(
+        AWSDBClusterOutputsSchema.fields.StorageEncryptionType,
+      ),
+    );
   }
   /**
-   * The StorageThroughput getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The StorageThroughput getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get StorageThroughput(): Required<AWSDBClusterOutputs>["StorageThroughput"] {
-    const value: Required<AWSDBClusterOutputs>["StorageThroughput"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "StorageThroughput",
-        Schema.requiredKey(AWSDBClusterOutputsSchema.fields.StorageThroughput),
-      );
-    return value;
+  get StorageThroughput() {
+    return this.readOutput(
+      "StorageThroughput",
+      Schema.requiredKey(AWSDBClusterOutputsSchema.fields.StorageThroughput),
+    );
   }
   /**
-   * The DBClusterIdentifier getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The DBClusterIdentifier getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get DBClusterIdentifier(): Required<AWSDBClusterOutputs>["DBClusterIdentifier"] {
-    const value: Required<AWSDBClusterOutputs>["DBClusterIdentifier"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "DBClusterIdentifier",
-        Schema.requiredKey(
-          AWSDBClusterOutputsSchema.fields.DBClusterIdentifier,
-        ),
-      );
-    return value;
+  get DBClusterIdentifier() {
+    return this.readOutput(
+      "DBClusterIdentifier",
+      Schema.requiredKey(AWSDBClusterOutputsSchema.fields.DBClusterIdentifier),
+    );
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<Name extends keyof typeof AWSDBClusterOutputsSchema.fields>(
     name: Name,
   ) {
-    return new ResourceOutput(
-      this.key,
-      name,
-      Schema.toType(AWSDBClusterOutputsSchema.fields[name]),
-    );
+    return this.outputReference(AWSDBClusterOutputsSchema.fields, name);
   }
 }
 
 /**
- * The createAWSDBClusterDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSDBClusterDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSDBClusterDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof AWSDBClusterResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSDBClusterResource<Props> {
-  const resource: AWSDBClusterResource<Props> = new AWSDBClusterResource<Props>(
-    key,
+  const fields = ResourceDeclaration.fields(
+    () => AWSDBClusterResourceTypeSchema.make({}),
+    source,
     props,
     binding,
   );
-  return resource;
+  return new AWSDBClusterResource(fields);
 }
 
+/**
+ * The AWSDBCluster function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSDBCluster = Effect.fn("AWSDBCluster")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSDBClusterProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-  const key: ResourceKey = { logicalId: input.logicalId };
-  const declaration = yield* graph.resource(key);
   const props = yield* Schema.decodeEffect(AWSDBClusterPropsSchema)(
     input.props,
   );
-  yield* declaration.registerEntity(AWSDBClusterResourceTypeSchema, {
-    propsSchema: AWSDBClusterPropsSchema,
-    requestSchema: AWSDBClusterRequestSchema,
-    outputsSchema: AWSDBClusterOutputsSchema,
-    props,
-  });
+  const declaration = yield* graph.resource({ logicalId: input.logicalId });
+  const entity = yield* declaration.registerEntity(
+    AWSDBClusterResourceTypeSchema,
+    {
+      propsSchema: AWSDBClusterPropsSchema,
+      requestSchema: AWSDBClusterRequestSchema,
+      outputsSchema: AWSDBClusterOutputsSchema,
+      props,
+      retainOnDelete: input.retainOnDelete,
+    },
+  );
   const resource: AWSDBClusterResource = createAWSDBClusterDeclaration(
-    key,
+    entity,
     props,
     declaration.outputs,
   );

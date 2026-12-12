@@ -1,4 +1,4 @@
-import * as Lambda from "@nomoss/aws/lambda/schemas";
+import * as Lambda from "@nomoss/aws-sdk/lambda/schemas";
 import {
   Array as Arr,
   Boolean as Bool,

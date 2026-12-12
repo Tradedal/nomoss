@@ -1,0 +1,75 @@
+{
+  "smithy": {
+    "specification": "refs/aws-api-models/models/dlm/service/2018-01-12/dlm-2018-01-12.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "804421a2941faa0501cb3057972811bb062c96a77a0dc405dc145a1b2e56dc04",
+    "serviceId": "com.amazonaws.dlm#dlm_20180112",
+    "corrections": [
+      {
+        "id": "descriptionregex-unicode-pattern",
+        "reason": "Match every character, including line breaks, with the union of whitespace and non-whitespace.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.dlm#DescriptionRegex",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[\\p{all}]*$",
+        "value": "^[\\s\\S]*$"
+      },
+      {
+        "id": "statusmessage-unicode-pattern",
+        "reason": "Match every character, including line breaks, with the union of whitespace and non-whitespace.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.dlm#StatusMessage",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[\\p{all}]*$",
+        "value": "^[\\s\\S]*$"
+      },
+      {
+        "id": "string-unicode-pattern",
+        "reason": "Match every character, including line breaks, with the union of whitespace and non-whitespace.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.dlm#String",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[\\p{all}]*$",
+        "value": "^[\\s\\S]*$"
+      },
+      {
+        "id": "tagfilter-unicode-pattern",
+        "reason": "Match every character, including line breaks, with the union of whitespace and non-whitespace.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.dlm#TagFilter",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[\\p{all}]*$",
+        "value": "^[\\s\\S]*$"
+      },
+      {
+        "id": "tagvalue-unicode-pattern",
+        "reason": "Match every character, including line breaks, with the union of whitespace and non-whitespace.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.dlm#TagValue",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[\\p{all}]*$",
+        "value": "^[\\s\\S]*$"
+      }
+    ]
+  }
+}

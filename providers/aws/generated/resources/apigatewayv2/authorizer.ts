@@ -3,14 +3,14 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
-  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 const ResourceInputItems = Schema.Array(Schema.String).annotate({
   description:
@@ -234,115 +234,105 @@ export const AWSAuthorizerRequestSchema = Schema.Struct({
   Name: Schema.String.annotate({ description: "The name of the authorizer." }),
 });
 
+/**
+ * The AWSAuthorizerResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSAuthorizerResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("apigatewayv2"),
-  resource: Schema.Literal("authorizer"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("apigatewayv2"),
+  resource: Schema.tag("authorizer"),
 });
 
 /**
- * The AWSAuthorizerResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSAuthorizerResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class AWSAuthorizerResource<
   Props = AWSAuthorizerProps,
-> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "apigatewayv2";
-  readonly resource: "authorizer";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "apigatewayv2",
-        resource: "authorizer",
-      },
-    });
-  }
+> extends ResourceDeclaration<
+  typeof AWSAuthorizerResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The AuthorizerId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The AuthorizerId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get AuthorizerId(): Required<AWSAuthorizerOutputs>["AuthorizerId"] {
-    const value: Required<AWSAuthorizerOutputs>["AuthorizerId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "AuthorizerId",
-        Schema.requiredKey(AWSAuthorizerOutputsSchema.fields.AuthorizerId),
-      );
-    return value;
+  get AuthorizerId() {
+    return this.readOutput(
+      "AuthorizerId",
+      Schema.requiredKey(AWSAuthorizerOutputsSchema.fields.AuthorizerId),
+    );
   }
   /**
-   * The ApiId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The ApiId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get ApiId(): Required<AWSAuthorizerOutputs>["ApiId"] {
-    const value: Required<AWSAuthorizerOutputs>["ApiId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "ApiId",
-        AWSAuthorizerOutputsSchema.fields.ApiId,
-      );
-    return value;
+  get ApiId() {
+    return this.readOutput("ApiId", AWSAuthorizerOutputsSchema.fields.ApiId);
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<Name extends keyof typeof AWSAuthorizerOutputsSchema.fields>(
     name: Name,
   ) {
-    return new ResourceOutput(
-      this.key,
-      name,
-      Schema.toType(AWSAuthorizerOutputsSchema.fields[name]),
-    );
+    return this.outputReference(AWSAuthorizerOutputsSchema.fields, name);
   }
 }
 
 /**
- * The createAWSAuthorizerDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSAuthorizerDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSAuthorizerDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof AWSAuthorizerResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSAuthorizerResource<Props> {
-  const resource: AWSAuthorizerResource<Props> =
-    new AWSAuthorizerResource<Props>(key, props, binding);
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => AWSAuthorizerResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new AWSAuthorizerResource(fields);
 }
 
+/**
+ * The AWSAuthorizer function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSAuthorizer = Effect.fn("AWSAuthorizer")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSAuthorizerProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-  const key: ResourceKey = { logicalId: input.logicalId };
-  const declaration = yield* graph.resource(key);
   const props = yield* Schema.decodeEffect(AWSAuthorizerPropsSchema)(
     input.props,
   );
-  yield* declaration.registerEntity(AWSAuthorizerResourceTypeSchema, {
-    propsSchema: AWSAuthorizerPropsSchema,
-    requestSchema: AWSAuthorizerRequestSchema,
-    outputsSchema: AWSAuthorizerOutputsSchema,
-    props,
-  });
+  const declaration = yield* graph.resource({ logicalId: input.logicalId });
+  const entity = yield* declaration.registerEntity(
+    AWSAuthorizerResourceTypeSchema,
+    {
+      propsSchema: AWSAuthorizerPropsSchema,
+      requestSchema: AWSAuthorizerRequestSchema,
+      outputsSchema: AWSAuthorizerOutputsSchema,
+      props,
+      retainOnDelete: input.retainOnDelete,
+    },
+  );
   const resource: AWSAuthorizerResource = createAWSAuthorizerDeclaration(
-    key,
+    entity,
     props,
     declaration.outputs,
   );

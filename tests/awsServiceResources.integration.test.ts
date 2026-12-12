@@ -1,15 +1,15 @@
 import { assert, describe, it } from "@effect/vitest";
-import { awsClientLayer } from "@nomoss/aws";
-import { AwsClientConfig } from "@nomoss/aws/config";
-import { makeIAMClient } from "@nomoss/aws/iam";
-import { AwsServiceError } from "@nomoss/aws/model";
-import { makePipesClient } from "@nomoss/aws/pipes";
-import { makeS3Client } from "@nomoss/aws/s3";
-import { BucketLocationConstraint } from "@nomoss/aws/s3/schemas";
-import { makeSQSClient } from "@nomoss/aws/sqs";
-import type { GetQueueAttributesResult } from "@nomoss/aws/sqs/schemas";
-import { makeSSMClient } from "@nomoss/aws/ssm";
-import { makeSTSClient } from "@nomoss/aws/sts";
+import { makeIAMClient } from "@nomoss/aws-sdk/iam";
+import { makePipesClient } from "@nomoss/aws-sdk/pipes";
+import { makeS3Client } from "@nomoss/aws-sdk/s3";
+import { BucketLocationConstraint } from "@nomoss/aws-sdk/s3/schemas";
+import { makeSQSClient } from "@nomoss/aws-sdk/sqs";
+import type { GetQueueAttributesResult } from "@nomoss/aws-sdk/sqs/schemas";
+import { makeSSMClient } from "@nomoss/aws-sdk/ssm";
+import { makeSTSClient } from "@nomoss/aws-sdk/sts";
+import { awsClientLayer } from "@nomoss/aws-sdk-core";
+import { AwsClientConfig } from "@nomoss/aws-sdk-core/config";
+import { AwsServiceError } from "@nomoss/aws-sdk-core/model";
 import {
   Array as Arr,
   Config,

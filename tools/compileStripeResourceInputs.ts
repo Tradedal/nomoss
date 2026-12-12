@@ -16,7 +16,7 @@ import {
   Tuple,
 } from "effect";
 import { Project } from "ts-morph";
-import { stripeResourceCatalog } from "../src/providers/stripe/client/generated/resourceCatalog.js";
+import { stripeResourceCatalog } from "../src/providers/stripe/generated/resourceCatalog.js";
 import { OperationCatalogs } from "./codegen/operationCatalogs.js";
 import { ResourceSourceInvalid } from "./codegen/resourceErrors.js";
 import { OpenApiResourceCatalog } from "./codegen/resourceSchemas.js";

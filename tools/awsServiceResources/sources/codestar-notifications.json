@@ -1,0 +1,9 @@
+{
+  "serviceName": "CodestarNotifications",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/codestar-notifications/service/2019-10-15/codestar-notifications-2019-10-15.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "6e510ac68990a7f7b3a3e82c8dd8a61826789d8b5f74e2d7c047c00355bfc629",
+    "serviceId": "com.amazonaws.codestarnotifications#CodeStarNotifications_20191015"
+  }
+}

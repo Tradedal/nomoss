@@ -1,5 +1,5 @@
-import { makeEC2Client } from "@nomoss/aws/ec2";
-import { RouteTableAssociationStateCode } from "@nomoss/aws/ec2/schemas";
+import { makeEC2Client } from "@nomoss/aws-sdk/ec2";
+import { RouteTableAssociationStateCode } from "@nomoss/aws-sdk/ec2/schemas";
 import {
   Array as Arr,
   Context,
@@ -48,7 +48,7 @@ const missingAssociation = Schema.is(
  * @see ../../../../refs/aws-api-models/models/ec2/service/2016-11-15/ec2-2016-11-15.json (DisassociateRouteTable)
  */
 export class SubnetRouteTableAssociationPolicy extends Context.Service<SubnetRouteTableAssociationPolicy>()(
-  "@nomoss/aws/management/ec2/subnetRouteTableAssociation/SubnetRouteTableAssociationPolicy",
+  "@nomoss/aws-provider/management/ec2/subnetRouteTableAssociation/SubnetRouteTableAssociationPolicy",
   {
     make: Effect.gen(function* () {
       const ec2 = yield* makeEC2Client;

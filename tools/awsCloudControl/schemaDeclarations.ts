@@ -23,7 +23,7 @@ const readKeys = Schema.decodeUnknownOption(
 
 const xml = (name: string): SchemaConstructor => ({
   kind: "call",
-  module: "@nomoss/aws/rest-xml-codecs",
+  module: "@nomoss/aws-sdk/rest-xml-codecs",
   name,
   emit: (factoryName, child, payload, path) =>
     readXml(payload).pipe(
@@ -53,13 +53,18 @@ const xml = (name: string): SchemaConstructor => ({
 export const awsSchemaConstructors = {
   AwsDownloadBody: {
     kind: "value",
-    module: "@nomoss/aws/model",
+    module: "@nomoss/aws-sdk-core/model",
     name: "AwsDownloadBody",
   },
   AwsUploadBody: {
     kind: "value",
-    module: "@nomoss/aws/model",
+    module: "@nomoss/aws-sdk-core/model",
     name: "AwsUploadBody",
+  },
+  awsEventStreamInput: {
+    kind: "call",
+    module: "@nomoss/aws-sdk-core/event-stream",
+    name: "awsEventStreamInput",
   },
   awsXmlEmptyStructure: xml("awsXmlEmptyStructure"),
   awsXmlList: xml("awsXmlList"),
@@ -68,7 +73,7 @@ export const awsSchemaConstructors = {
   awsXmlStruct: xml("awsXmlStruct"),
   optionalRestJsonMember: {
     kind: "call",
-    module: "@nomoss/aws/json-codecs",
+    module: "@nomoss/aws-sdk-core/json-codecs",
     name: "optionalRestJsonMember",
   },
   encodeKeys: {

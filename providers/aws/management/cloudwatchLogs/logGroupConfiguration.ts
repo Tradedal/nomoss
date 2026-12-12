@@ -1,6 +1,6 @@
-import { makeCloudWatchLogsClient } from "@nomoss/aws/cloudwatch-logs";
-import type { LogGroup } from "@nomoss/aws/cloudwatch-logs/schemas";
-import { type AwsArn, AwsServiceError } from "@nomoss/aws/model";
+import { makeCloudWatchLogsClient } from "@nomoss/aws-sdk/cloudwatch-logs";
+import type { LogGroup } from "@nomoss/aws-sdk/cloudwatch-logs/schemas";
+import { type AwsArn, AwsServiceError } from "@nomoss/aws-sdk-core/model";
 import {
   Array as Arr,
   Context,
@@ -67,7 +67,7 @@ const flags = (desired: Props, previous: Props, observed: LogGroup) => ({
  * @see ../../../../refs/aws-api-models/models/cloudwatch-logs/service/2014-03-28/cloudwatch-logs-2014-03-28.json (PutRetentionPolicy, PutDataProtectionPolicy and PutIndexPolicy)
  */
 export class LogGroupConfiguration extends Context.Service<LogGroupConfiguration>()(
-  "@nomoss/aws/management/cloudwatchLogs/logGroupConfiguration",
+  "@nomoss/aws-provider/management/cloudwatchLogs/logGroupConfiguration",
   {
     make: Effect.gen(function* () {
       const logs = yield* makeCloudWatchLogsClient;

@@ -1,0 +1,24 @@
+{
+  "serviceName": "IoTTwinMaker",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/iottwinmaker/service/2021-11-29/iottwinmaker-2021-11-29.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "4ed54955625de2c0e751c58f1c2a6e4ab51c771a71c4788274ac13ec8da0cd1b",
+    "serviceId": "com.amazonaws.iottwinmaker#AWSIoTTwinMaker",
+    "corrections": [
+      {
+        "id": "expression-unicode-pattern",
+        "reason": "Use literal punctuation where Unicode regular expressions reject identity escapes.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.iottwinmaker#Expression",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^(^\\$\\{Parameters\\.[a-zA-z]+([a-zA-z_0-9]*)}$)$",
+        "value": "^(^\\$\\{Parameters\\.[a-zA-z]+([a-zA-z_0-9]*)\\}$)$"
+      }
+    ]
+  }
+}

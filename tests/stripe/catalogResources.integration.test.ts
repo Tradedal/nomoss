@@ -2,20 +2,20 @@ import { assert, describe, it } from "@effect/vitest";
 import { Effect, Ref } from "effect";
 import { SecureRandom } from "effect/crypto";
 import { makeCouponsClient } from "../../src/providers/stripe/client/generated/coupons.js";
+import { makeShippingRatesClient } from "../../src/providers/stripe/client/generated/shippingRates.js";
+import { makeTaxRatesClient } from "../../src/providers/stripe/client/generated/taxRates.js";
 import {
   projectStripeCouponOutputs,
   StripeCouponResourceClient,
-} from "../../src/providers/stripe/client/generated/resourceBindings/Coupon.js";
+} from "../../src/providers/stripe/generated/resourceBindings/Coupon.js";
 import {
   projectStripeShippingRateOutputs,
   StripeShippingRateResourceClient,
-} from "../../src/providers/stripe/client/generated/resourceBindings/ShippingRate.js";
+} from "../../src/providers/stripe/generated/resourceBindings/ShippingRate.js";
 import {
   projectStripeTaxRateOutputs,
   StripeTaxRateResourceClient,
-} from "../../src/providers/stripe/client/generated/resourceBindings/TaxRate.js";
-import { makeShippingRatesClient } from "../../src/providers/stripe/client/generated/shippingRates.js";
-import { makeTaxRatesClient } from "../../src/providers/stripe/client/generated/taxRates.js";
+} from "../../src/providers/stripe/generated/resourceBindings/TaxRate.js";
 import { stripeIntegrationLayer } from "../support/stripeIntegrationFixture.js";
 
 describe("Generated Stripe resource clients", () => {

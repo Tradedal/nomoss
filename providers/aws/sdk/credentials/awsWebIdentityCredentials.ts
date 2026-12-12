@@ -1,11 +1,12 @@
+import { makeAssumeRoleWithWebIdentity } from "@nomoss/aws-sdk/sts";
+import { AssumeRoleWithWebIdentityRequest } from "@nomoss/aws-sdk/sts/schemas";
 import {
   AwsClientConfigurationError,
   type AwsCredentials,
   AwsRegion,
-} from "@nomoss/aws/config";
-import { AwsArn } from "@nomoss/aws/model";
-import { makeAssumeRoleWithWebIdentity } from "@nomoss/aws/sts";
-import { AssumeRoleWithWebIdentityRequest } from "@nomoss/aws/sts/schemas";
+} from "@nomoss/aws-sdk-core/config";
+import { AwsSessionCredentials } from "@nomoss/aws-sdk-core/credential-session";
+import { AwsArn } from "@nomoss/aws-sdk-core/model";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -14,7 +15,6 @@ import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
-import { AwsSessionCredentials } from "../client-core/awsCredentialSession.js";
 import {
   awsCredentialExchangeClientLayer,
   awsCredentialExchangeRegion,
@@ -28,7 +28,7 @@ export type AwsWebIdentitySettings = {
 };
 
 export class AwsWebIdentityCredentials extends Context.Service<AwsWebIdentityCredentials>()(
-  "@nomoss/aws/sdk/credentials/awsWebIdentityCredentials",
+  "@nomoss/aws-credentials/awsWebIdentityCredentials",
   {
     make: Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;

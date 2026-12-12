@@ -1,0 +1,9 @@
+{
+  "serviceName": "ApplicationCostProfiler",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/applicationcostprofiler/service/2020-09-10/applicationcostprofiler-2020-09-10.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "225f8d7b7f6500f0f0ac43d580957dd5f7c1a5d6c5da319c146262a9585b3feb",
+    "serviceId": "com.amazonaws.applicationcostprofiler#AWSApplicationCostProfiler"
+  }
+}

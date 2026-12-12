@@ -87,7 +87,9 @@ const rootModule = "schemas.ts";
 const patternModule = "schemaPatterns.ts";
 
 interface SchemaModuleLayout {
-  readonly referenceModule: (binding: string) => string;
+  readonly referenceModule: (binding: string, projection: string) => string;
+  readonly rootModule?: (binding: string, projection: string) => string;
+  readonly referencesShareModule?: boolean;
   readonly roots?: Readonly<
     Record<string, { readonly module: string; readonly typeName?: string }>
   >;
@@ -146,6 +148,7 @@ export interface SchemaModuleEmission {
 // These representation IDs resolve to public Schema values without a child
 // schema. Provider constructors register separately and require one child.
 const builtinDeclarations: Readonly<Record<string, string>> = {
+  "effect/schema/Date": "Date",
   "effect/schema/Json": "Json",
   "effect/schema/MutableJson": "MutableJson",
   "effect/schema/Uint8Array": "Uint8Array",
@@ -209,14 +212,20 @@ export class SchemaEmitter extends Context.Service<SchemaEmitter>()(
         layout?: SchemaModuleLayout,
       ) {
         const grouped = layout !== undefined;
+        // The schema name registry reserves global names because AWS can
+        // use names such as String and Proxy for modeled shapes.
+        // See docs/development/sdk-schema-emission.md (Verify generated schemas).
         const names = MutableHashSet.fromIterable(
           Arr.appendAll(
             [
               "Schema",
               "Array",
+              "Function",
               "ReadonlyArray",
               "Record",
               "Readonly",
+              "Proxy",
+              "String",
               "apply",
               "initializeSchema",
             ],
@@ -398,7 +407,10 @@ export class SchemaEmitter extends Context.Service<SchemaEmitter>()(
               typeName,
               file,
               deferModel:
-                model && layout !== undefined && MutableHashSet.size(eager) > 0,
+                model &&
+                layout !== undefined &&
+                !layout.referencesShareModule &&
+                MutableHashSet.size(eager) > 0,
               value: expression.value,
               type: expression.type,
             },
@@ -426,8 +438,11 @@ export class SchemaEmitter extends Context.Service<SchemaEmitter>()(
                 ([source, value]) => {
                   const path = [projection, source];
                   const location = layout?.roots?.[source];
+                  const module =
+                    location?.module ??
+                    layout?.rootModule?.(source, projection);
                   const reuse =
-                    location === undefined &&
+                    module === undefined &&
                     value._tag === "Reference" &&
                     value.$ref === source;
 
@@ -456,7 +471,7 @@ export class SchemaEmitter extends Context.Service<SchemaEmitter>()(
                           value,
                           path,
                           references,
-                          location?.module,
+                          module,
                           typeName,
                         );
 
@@ -497,7 +512,7 @@ export class SchemaEmitter extends Context.Service<SchemaEmitter>()(
                           document.references[source],
                           [projection, source],
                           references,
-                          layout?.referenceModule(name),
+                          layout?.referenceModule(name, projection),
                           name,
                           true,
                         );

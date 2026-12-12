@@ -1,13 +1,13 @@
 import { NodeServices } from "@effect/platform-node";
 import { assert, it } from "@effect/vitest";
+import { awsClientConfigLayerFromProvider } from "@nomoss/aws-credentials";
+import { makeEC2Client } from "@nomoss/aws-sdk/ec2";
 import {
   AwsCredentials,
   AwsRegion,
-  awsClientConfigLayerFromProvider,
   awsCredentialProviderLayer,
-} from "@nomoss/aws/config";
-import { makeEC2Client } from "@nomoss/aws/ec2";
-import { AwsRegionName } from "@nomoss/aws/model";
+} from "@nomoss/aws-sdk-core/config";
+import { AwsRegionName } from "@nomoss/aws-sdk-core/model";
 import {
   Array as Arr,
   Effect,

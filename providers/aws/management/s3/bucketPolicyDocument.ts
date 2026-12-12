@@ -1,5 +1,5 @@
-import { AwsServiceError } from "@nomoss/aws/model";
-import { makeS3Client } from "@nomoss/aws/s3";
+import { makeS3Client } from "@nomoss/aws-sdk/s3";
+import { AwsServiceError } from "@nomoss/aws-sdk-core/model";
 import {
   Clock,
   Context,
@@ -57,7 +57,7 @@ class BucketPolicyChangedOutsideStack extends Data.TaggedError(
  * @see ../../../../refs/aws-api-models/models/s3/service/2006-03-01/s3-2006-03-01.json (GetBucketPolicy, PutBucketPolicy and DeleteBucketPolicy)
  */
 export class S3BucketPolicyDocument extends Context.Service<S3BucketPolicyDocument>()(
-  "@nomoss/aws/management/s3/bucketPolicyDocument/S3BucketPolicyDocument",
+  "@nomoss/aws-provider/management/s3/bucketPolicyDocument/S3BucketPolicyDocument",
   {
     make: Effect.gen(function* () {
       const s3 = yield* makeS3Client;

@@ -3,14 +3,14 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
-  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 export type AWSSubnetRouteTableAssociationProps =
   typeof AWSSubnetRouteTableAssociationPropsSchema.Type;
@@ -98,110 +98,107 @@ export const AWSSubnetRouteTableAssociationRequestSchema = Schema.Struct({
   SubnetId: Schema.String.annotate({ description: "The ID of the subnet." }),
 });
 
+/**
+ * The AWSSubnetRouteTableAssociationResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSSubnetRouteTableAssociationResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("ec2"),
-  resource: Schema.Literal("subnetroutetableassociation"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("ec2"),
+  resource: Schema.tag("subnetroutetableassociation"),
 });
 
 /**
- * The AWSSubnetRouteTableAssociationResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSSubnetRouteTableAssociationResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class AWSSubnetRouteTableAssociationResource<
   Props = AWSSubnetRouteTableAssociationProps,
-> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "ec2";
-  readonly resource: "subnetroutetableassociation";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "ec2",
-        resource: "subnetroutetableassociation",
-      },
-    });
-  }
+> extends ResourceDeclaration<
+  typeof AWSSubnetRouteTableAssociationResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The Id getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The Id getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get Id(): Required<AWSSubnetRouteTableAssociationOutputs>["Id"] {
-    const value: Required<AWSSubnetRouteTableAssociationOutputs>["Id"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "Id",
-        Schema.requiredKey(
-          AWSSubnetRouteTableAssociationOutputsSchema.fields.Id,
-        ),
-      );
-    return value;
+  get Id() {
+    return this.readOutput(
+      "Id",
+      Schema.requiredKey(AWSSubnetRouteTableAssociationOutputsSchema.fields.Id),
+    );
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<
     Name extends
       keyof typeof AWSSubnetRouteTableAssociationOutputsSchema.fields,
   >(name: Name) {
-    return new ResourceOutput(
-      this.key,
+    return this.outputReference(
+      AWSSubnetRouteTableAssociationOutputsSchema.fields,
       name,
-      Schema.toType(AWSSubnetRouteTableAssociationOutputsSchema.fields[name]),
     );
   }
 }
 
 /**
- * The createAWSSubnetRouteTableAssociationDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSSubnetRouteTableAssociationDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSSubnetRouteTableAssociationDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<
+        typeof AWSSubnetRouteTableAssociationResourceTypeSchema.Type
+      >,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSSubnetRouteTableAssociationResource<Props> {
-  const resource: AWSSubnetRouteTableAssociationResource<Props> =
-    new AWSSubnetRouteTableAssociationResource<Props>(key, props, binding);
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => AWSSubnetRouteTableAssociationResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new AWSSubnetRouteTableAssociationResource(fields);
 }
 
+/**
+ * The AWSSubnetRouteTableAssociation function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSSubnetRouteTableAssociation = Effect.fn(
   "AWSSubnetRouteTableAssociation",
 )(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSSubnetRouteTableAssociationProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-  const key: ResourceKey = { logicalId: input.logicalId };
-  const declaration = yield* graph.resource(key);
   const props = yield* Schema.decodeEffect(
     AWSSubnetRouteTableAssociationPropsSchema,
   )(input.props);
-  yield* declaration.registerEntity(
+  const declaration = yield* graph.resource({ logicalId: input.logicalId });
+  const entity = yield* declaration.registerEntity(
     AWSSubnetRouteTableAssociationResourceTypeSchema,
     {
       propsSchema: AWSSubnetRouteTableAssociationPropsSchema,
       requestSchema: AWSSubnetRouteTableAssociationRequestSchema,
       outputsSchema: AWSSubnetRouteTableAssociationOutputsSchema,
       props,
+      retainOnDelete: input.retainOnDelete,
     },
   );
   const resource: AWSSubnetRouteTableAssociationResource =
     createAWSSubnetRouteTableAssociationDeclaration(
-      key,
+      entity,
       props,
       declaration.outputs,
     );

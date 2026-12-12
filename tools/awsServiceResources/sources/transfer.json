@@ -1,0 +1,63 @@
+{
+  "serviceName": "Transfer",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/transfer/service/2018-11-05/transfer-2018-11-05.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "743f9c171cbef6006624f524053800c6738a1e6a7832914566c8ca4c76c5afdb",
+    "serviceId": "com.amazonaws.transfer#TransferService",
+    "corrections": [
+      {
+        "id": "transfer-executionid-unicode-pattern",
+        "reason": "Use ECMAScript Unicode syntax for the literal punctuation in the Smithy pattern.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.transfer#ExecutionId",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[0-9a-fA-F]{8}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{12}$",
+        "value": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+      },
+      {
+        "id": "transfer-hostkeydescription-unicode-pattern",
+        "reason": "The Java POSIX Print class uses the printable ASCII range by default.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.transfer#HostKeyDescription",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[\\p{Print}]*$",
+        "value": "^[\\x20-\\x7E]*$"
+      },
+      {
+        "id": "transfer-sourceip-unicode-pattern",
+        "reason": "Use ECMAScript Unicode syntax for the literal punctuation in the Smithy pattern.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.transfer#SourceIp",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[0-9a-fA-F\\.\\:]+$",
+        "value": "^[0-9a-fA-F.:]+$"
+      },
+      {
+        "id": "transfer-workflowdescription-unicode-pattern",
+        "reason": "An explicit escape preserves the literal hyphen that follows the Java word character class.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.transfer#WorkflowDescription",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[\\w- ]*$",
+        "value": "^[\\w\\- ]*$"
+      }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "serviceName": "AgentRegistryControl",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/agent-registry-control/service/2025-12-01/agent-registry-control-2025-12-01.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "403547d53bc5199809caa94324ec478e3d5d6f3abc63b0a23149f6522822d98a",
+    "serviceId": "com.amazonaws.agentregistrycontrol#AgentRegistryControl"
+  }
+}

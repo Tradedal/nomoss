@@ -1,0 +1,9 @@
+{
+  "serviceName": "LambdaCore",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/lambda-core/service/2026-04-30/lambda-core-2026-04-30.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "b8495ad9954564f0cb13676f814e10ec72186e029ef3d2ccc162e3b1fc4f253f",
+    "serviceId": "com.amazonaws.lambdacore#LambdaCoreApiService"
+  }
+}

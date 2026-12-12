@@ -4,14 +4,14 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
-  ResourceOutput,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 const resourcePattern_1 = Schema.isPattern(
   new globalThis.RegExp("[\\.\\-_A-Za-z0-9]+", "u"),
@@ -199,113 +199,109 @@ export const AWSEventBusPolicyRequestSchema = Schema.Struct({
   ),
 });
 
+/**
+ * The AWSEventBusPolicyResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSEventBusPolicyResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("events"),
-  resource: Schema.Literal("eventbuspolicy"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("events"),
+  resource: Schema.tag("eventbuspolicy"),
 });
 
 /**
- * The AWSEventBusPolicyResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSEventBusPolicyResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class AWSEventBusPolicyResource<
   Props = AWSEventBusPolicyProps,
-> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "events";
-  readonly resource: "eventbuspolicy";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "events",
-        resource: "eventbuspolicy",
-      },
-    });
-  }
+> extends ResourceDeclaration<
+  typeof AWSEventBusPolicyResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The EventBusName getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The EventBusName getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get EventBusName(): Required<AWSEventBusPolicyOutputs>["EventBusName"] {
-    const value: Required<AWSEventBusPolicyOutputs>["EventBusName"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "EventBusName",
-        Schema.requiredKey(AWSEventBusPolicyOutputsSchema.fields.EventBusName),
-      );
-    return value;
+  get EventBusName() {
+    return this.readOutput(
+      "EventBusName",
+      Schema.requiredKey(AWSEventBusPolicyOutputsSchema.fields.EventBusName),
+    );
   }
   /**
-   * The StatementId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The StatementId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get StatementId(): Required<AWSEventBusPolicyOutputs>["StatementId"] {
-    const value: Required<AWSEventBusPolicyOutputs>["StatementId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "StatementId",
-        AWSEventBusPolicyOutputsSchema.fields.StatementId,
-      );
-    return value;
+  get StatementId() {
+    return this.readOutput(
+      "StatementId",
+      AWSEventBusPolicyOutputsSchema.fields.StatementId,
+    );
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<Name extends keyof typeof AWSEventBusPolicyOutputsSchema.fields>(
     name: Name,
   ) {
-    return new ResourceOutput(
-      this.key,
-      name,
-      Schema.toType(AWSEventBusPolicyOutputsSchema.fields[name]),
-    );
+    return this.outputReference(AWSEventBusPolicyOutputsSchema.fields, name);
   }
 }
 
 /**
- * The createAWSEventBusPolicyDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSEventBusPolicyDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSEventBusPolicyDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof AWSEventBusPolicyResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSEventBusPolicyResource<Props> {
-  const resource: AWSEventBusPolicyResource<Props> =
-    new AWSEventBusPolicyResource<Props>(key, props, binding);
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => AWSEventBusPolicyResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new AWSEventBusPolicyResource(fields);
 }
 
+/**
+ * The AWSEventBusPolicy function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSEventBusPolicy = Effect.fn("AWSEventBusPolicy")(
-  function* (input: { logicalId: string; props: AWSEventBusPolicyProps }) {
+  function* (input: {
+    logicalId: string;
+    retainOnDelete?: boolean;
+    props: AWSEventBusPolicyProps;
+  }) {
     const graph = yield* ResourceGraphBuilder;
-    const key: ResourceKey = { logicalId: input.logicalId };
-    const declaration = yield* graph.resource(key);
     const props = yield* Schema.decodeEffect(AWSEventBusPolicyPropsSchema)(
       input.props,
     );
-    yield* declaration.registerEntity(AWSEventBusPolicyResourceTypeSchema, {
-      propsSchema: AWSEventBusPolicyPropsSchema,
-      requestSchema: AWSEventBusPolicyRequestSchema,
-      outputsSchema: AWSEventBusPolicyOutputsSchema,
-      props,
-    });
+    const declaration = yield* graph.resource({ logicalId: input.logicalId });
+    const entity = yield* declaration.registerEntity(
+      AWSEventBusPolicyResourceTypeSchema,
+      {
+        propsSchema: AWSEventBusPolicyPropsSchema,
+        requestSchema: AWSEventBusPolicyRequestSchema,
+        outputsSchema: AWSEventBusPolicyOutputsSchema,
+        props,
+        retainOnDelete: input.retainOnDelete,
+      },
+    );
     const resource: AWSEventBusPolicyResource =
-      createAWSEventBusPolicyDeclaration(key, props, declaration.outputs);
+      createAWSEventBusPolicyDeclaration(entity, props, declaration.outputs);
     return resource;
   },
 );

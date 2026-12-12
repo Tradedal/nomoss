@@ -3,14 +3,14 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
-  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 const Tag = Schema.Struct({
   Value: Schema.String.annotate({ description: "The tag value." }),
@@ -259,159 +259,138 @@ export const AWSNatGatewayRequestSchema = Schema.Struct({
   AvailabilityZoneAddresses: Schema.optionalKey(ResourceInputItems_3),
 });
 
+/**
+ * The AWSNatGatewayResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSNatGatewayResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("ec2"),
-  resource: Schema.Literal("natgateway"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("ec2"),
+  resource: Schema.tag("natgateway"),
 });
 
 /**
- * The AWSNatGatewayResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSNatGatewayResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class AWSNatGatewayResource<
   Props = AWSNatGatewayProps,
-> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "ec2";
-  readonly resource: "natgateway";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "ec2",
-        resource: "natgateway",
-      },
-    });
-  }
+> extends ResourceDeclaration<
+  typeof AWSNatGatewayResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The NatGatewayId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The NatGatewayId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get NatGatewayId(): Required<AWSNatGatewayOutputs>["NatGatewayId"] {
-    const value: Required<AWSNatGatewayOutputs>["NatGatewayId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "NatGatewayId",
-        Schema.requiredKey(AWSNatGatewayOutputsSchema.fields.NatGatewayId),
-      );
-    return value;
+  get NatGatewayId() {
+    return this.readOutput(
+      "NatGatewayId",
+      Schema.requiredKey(AWSNatGatewayOutputsSchema.fields.NatGatewayId),
+    );
   }
   /**
-   * The EniId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The EniId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get EniId(): Required<AWSNatGatewayOutputs>["EniId"] {
-    const value: Required<AWSNatGatewayOutputs>["EniId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "EniId",
-        Schema.requiredKey(AWSNatGatewayOutputsSchema.fields.EniId),
-      );
-    return value;
+  get EniId() {
+    return this.readOutput(
+      "EniId",
+      Schema.requiredKey(AWSNatGatewayOutputsSchema.fields.EniId),
+    );
   }
   /**
-   * The AutoProvisionZones getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The AutoProvisionZones getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get AutoProvisionZones(): Required<AWSNatGatewayOutputs>["AutoProvisionZones"] {
-    const value: Required<AWSNatGatewayOutputs>["AutoProvisionZones"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "AutoProvisionZones",
-        Schema.requiredKey(
-          AWSNatGatewayOutputsSchema.fields.AutoProvisionZones,
-        ),
-      );
-    return value;
+  get AutoProvisionZones() {
+    return this.readOutput(
+      "AutoProvisionZones",
+      Schema.requiredKey(AWSNatGatewayOutputsSchema.fields.AutoProvisionZones),
+    );
   }
   /**
-   * The AutoScalingIps getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The AutoScalingIps getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get AutoScalingIps(): Required<AWSNatGatewayOutputs>["AutoScalingIps"] {
-    const value: Required<AWSNatGatewayOutputs>["AutoScalingIps"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "AutoScalingIps",
-        Schema.requiredKey(AWSNatGatewayOutputsSchema.fields.AutoScalingIps),
-      );
-    return value;
+  get AutoScalingIps() {
+    return this.readOutput(
+      "AutoScalingIps",
+      Schema.requiredKey(AWSNatGatewayOutputsSchema.fields.AutoScalingIps),
+    );
   }
   /**
-   * The RouteTableId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The RouteTableId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get RouteTableId(): Required<AWSNatGatewayOutputs>["RouteTableId"] {
-    const value: Required<AWSNatGatewayOutputs>["RouteTableId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "RouteTableId",
-        Schema.requiredKey(AWSNatGatewayOutputsSchema.fields.RouteTableId),
-      );
-    return value;
+  get RouteTableId() {
+    return this.readOutput(
+      "RouteTableId",
+      Schema.requiredKey(AWSNatGatewayOutputsSchema.fields.RouteTableId),
+    );
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<Name extends keyof typeof AWSNatGatewayOutputsSchema.fields>(
     name: Name,
   ) {
-    return new ResourceOutput(
-      this.key,
-      name,
-      Schema.toType(AWSNatGatewayOutputsSchema.fields[name]),
-    );
+    return this.outputReference(AWSNatGatewayOutputsSchema.fields, name);
   }
 }
 
 /**
- * The createAWSNatGatewayDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSNatGatewayDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSNatGatewayDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof AWSNatGatewayResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSNatGatewayResource<Props> {
-  const resource: AWSNatGatewayResource<Props> =
-    new AWSNatGatewayResource<Props>(key, props, binding);
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => AWSNatGatewayResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new AWSNatGatewayResource(fields);
 }
 
+/**
+ * The AWSNatGateway function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSNatGateway = Effect.fn("AWSNatGateway")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSNatGatewayProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-  const key: ResourceKey = { logicalId: input.logicalId };
-  const declaration = yield* graph.resource(key);
   const props = yield* Schema.decodeEffect(AWSNatGatewayPropsSchema)(
     input.props,
   );
-  yield* declaration.registerEntity(AWSNatGatewayResourceTypeSchema, {
-    propsSchema: AWSNatGatewayPropsSchema,
-    requestSchema: AWSNatGatewayRequestSchema,
-    outputsSchema: AWSNatGatewayOutputsSchema,
-    props,
-  });
+  const declaration = yield* graph.resource({ logicalId: input.logicalId });
+  const entity = yield* declaration.registerEntity(
+    AWSNatGatewayResourceTypeSchema,
+    {
+      propsSchema: AWSNatGatewayPropsSchema,
+      requestSchema: AWSNatGatewayRequestSchema,
+      outputsSchema: AWSNatGatewayOutputsSchema,
+      props,
+      retainOnDelete: input.retainOnDelete,
+    },
+  );
   const resource: AWSNatGatewayResource = createAWSNatGatewayDeclaration(
-    key,
+    entity,
     props,
     declaration.outputs,
   );

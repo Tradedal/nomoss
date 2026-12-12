@@ -1,10 +1,10 @@
-import { makeEC2Client } from "@nomoss/aws/ec2";
+import { makeEC2Client } from "@nomoss/aws-sdk/ec2";
 import {
   CreateSubnetRequest,
   HostnameType,
   type ModifySubnetAttributeRequest,
   Subnet,
-} from "@nomoss/aws/ec2/schemas";
+} from "@nomoss/aws-sdk/ec2/schemas";
 import {
   Array as Arr,
   Context,
@@ -121,7 +121,7 @@ const defaultHostname = (subnet: Subnet): HostnameType =>
  * @see ../../../../refs/aws-api-models/models/ec2/service/2016-11-15/ec2-2016-11-15.json (CreateSubnet)
  */
 export class SubnetPolicy extends Context.Service<SubnetPolicy>()(
-  "@nomoss/aws/management/ec2/subnet/SubnetPolicy",
+  "@nomoss/aws-provider/management/ec2/subnet/SubnetPolicy",
   {
     make: Effect.gen(function* () {
       const ec2 = yield* makeEC2Client;

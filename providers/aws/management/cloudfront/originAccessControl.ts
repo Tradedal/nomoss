@@ -1,10 +1,10 @@
-import { makeCloudFrontClient } from "@nomoss/aws/cloudfront";
+import { makeCloudFrontClient } from "@nomoss/aws-sdk/cloudfront";
 import {
   CreateOriginAccessControlRequest,
   GetOriginAccessControlRequest,
   OriginAccessControlConfig,
-} from "@nomoss/aws/cloudfront/schemas";
-import { AwsServiceError } from "@nomoss/aws/model";
+} from "@nomoss/aws-sdk/cloudfront/schemas";
+import { AwsServiceError } from "@nomoss/aws-sdk-core/model";
 import { Context, Effect, Layer, Schema, Stream, Struct } from "effect";
 import {
   ResourceIdentityMismatch,
@@ -53,7 +53,7 @@ const normalize = (config: OriginAccessControlConfig) =>
  * @see ../../../../refs/aws-api-models/models/cloudfront/service/2020-05-31/cloudfront-2020-05-31.json (GetOriginAccessControl and UpdateOriginAccessControl)
  */
 export class CloudFrontOriginAccessControlPolicy extends Context.Service<CloudFrontOriginAccessControlPolicy>()(
-  "@nomoss/aws/management/cloudfront/originAccessControl/CloudFrontOriginAccessControlPolicy",
+  "@nomoss/aws-provider/management/cloudfront/originAccessControl/CloudFrontOriginAccessControlPolicy",
   {
     make: Effect.gen(function* () {
       const cloudFront = yield* makeCloudFrontClient;

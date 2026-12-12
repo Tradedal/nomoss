@@ -3,14 +3,14 @@
 // See refs/effect/packages/effect/src/crypto/Signature.ts (privateKeyFromCryptoKey).
 // @effect-diagnostics-next-line nodeBuiltinImport:off
 import { createPrivateKey, createPublicKey } from "node:crypto";
+import { makeCreateOAuth2Token } from "@nomoss/aws-sdk/signin";
 import {
   AwsClientConfigurationError,
   AwsCredentials,
   AwsRegion,
   AwsSessionToken,
   AwsSharedProfiles,
-} from "@nomoss/aws/config";
-import { makeCreateOAuth2Token } from "@nomoss/aws/signin";
+} from "@nomoss/aws-sdk-core/config";
 import * as Clock from "effect/Clock";
 import * as Config from "effect/Config";
 import * as Context from "effect/Context";
@@ -215,7 +215,7 @@ const signInTransport = Layer.effect(
  * rotated refresh token before reading the CLI cache again.
  */
 export class AwsLoginCredentials extends Context.Service<AwsLoginCredentials>()(
-  "@nomoss/aws/sdk/credentials/awsLoginCredentials",
+  "@nomoss/aws-credentials/awsLoginCredentials",
   {
     make: Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;

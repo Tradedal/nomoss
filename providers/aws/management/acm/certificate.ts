@@ -1,6 +1,6 @@
-import { makeACMClient } from "@nomoss/aws/acm";
-import * as Acm from "@nomoss/aws/acm/schemas";
-import { AwsArn, AwsServiceError } from "@nomoss/aws/model";
+import { makeACMClient } from "@nomoss/aws-sdk/acm";
+import * as Acm from "@nomoss/aws-sdk/acm/schemas";
+import { AwsArn, AwsServiceError } from "@nomoss/aws-sdk-core/model";
 import {
   Array as Arr,
   Clock,
@@ -79,7 +79,7 @@ const managedZone = (
  * @see ../../../../refs/aws-api-models/models/acm/service/2015-12-08/acm-2015-12-08.json (RequestCertificate, DescribeCertificate and DeleteCertificate)
  */
 export class AcmCertificatePolicy extends Context.Service<AcmCertificatePolicy>()(
-  "@nomoss/aws/management/acm/certificate/AcmCertificatePolicy",
+  "@nomoss/aws-provider/management/acm/certificate/AcmCertificatePolicy",
   {
     make: Effect.gen(function* () {
       const acm = yield* makeACMClient;

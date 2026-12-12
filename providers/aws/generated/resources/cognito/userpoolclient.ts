@@ -3,15 +3,15 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
-  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 const ResourceInputItems = Schema.Array(Schema.String);
 
@@ -256,141 +256,129 @@ export const AWSUserPoolClientRequestSchema = Schema.Struct({
   EnablePropagateAdditionalUserContextData: Schema.optionalKey(Schema.Boolean),
 });
 
+/**
+ * The AWSUserPoolClientResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSUserPoolClientResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("cognito"),
-  resource: Schema.Literal("userpoolclient"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("cognito"),
+  resource: Schema.tag("userpoolclient"),
 });
 
 /**
- * The AWSUserPoolClientResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSUserPoolClientResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class AWSUserPoolClientResource<
   Props = AWSUserPoolClientProps,
-> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "cognito";
-  readonly resource: "userpoolclient";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "cognito",
-        resource: "userpoolclient",
-      },
-    });
-  }
+> extends ResourceDeclaration<
+  typeof AWSUserPoolClientResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The ClientSecret getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The ClientSecret getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get ClientSecret(): Required<AWSUserPoolClientOutputs>["ClientSecret"] {
-    const value: Required<AWSUserPoolClientOutputs>["ClientSecret"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "ClientSecret",
-        Schema.requiredKey(AWSUserPoolClientOutputsSchema.fields.ClientSecret),
-      );
-    return value;
+  get ClientSecret() {
+    return this.readOutput(
+      "ClientSecret",
+      Schema.requiredKey(AWSUserPoolClientOutputsSchema.fields.ClientSecret),
+    );
   }
   /**
-   * The Name getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The Name getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get Name(): Required<AWSUserPoolClientOutputs>["Name"] {
-    const value: Required<AWSUserPoolClientOutputs>["Name"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "Name",
-        Schema.requiredKey(AWSUserPoolClientOutputsSchema.fields.Name),
-      );
-    return value;
+  get Name() {
+    return this.readOutput(
+      "Name",
+      Schema.requiredKey(AWSUserPoolClientOutputsSchema.fields.Name),
+    );
   }
   /**
-   * The ClientId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The ClientId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get ClientId(): Required<AWSUserPoolClientOutputs>["ClientId"] {
-    const value: Required<AWSUserPoolClientOutputs>["ClientId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "ClientId",
-        Schema.requiredKey(AWSUserPoolClientOutputsSchema.fields.ClientId),
-      );
-    return value;
+  get ClientId() {
+    return this.readOutput(
+      "ClientId",
+      Schema.requiredKey(AWSUserPoolClientOutputsSchema.fields.ClientId),
+    );
   }
   /**
-   * The UserPoolId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The UserPoolId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get UserPoolId(): Required<AWSUserPoolClientOutputs>["UserPoolId"] {
-    const value: Required<AWSUserPoolClientOutputs>["UserPoolId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "UserPoolId",
-        AWSUserPoolClientOutputsSchema.fields.UserPoolId,
-      );
-    return value;
+  get UserPoolId() {
+    return this.readOutput(
+      "UserPoolId",
+      AWSUserPoolClientOutputsSchema.fields.UserPoolId,
+    );
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<Name extends keyof typeof AWSUserPoolClientOutputsSchema.fields>(
     name: Name,
   ) {
-    return new ResourceOutput(
-      this.key,
-      name,
-      Schema.toType(AWSUserPoolClientOutputsSchema.fields[name]),
-    );
+    return this.outputReference(AWSUserPoolClientOutputsSchema.fields, name);
   }
 }
 
 /**
- * The createAWSUserPoolClientDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSUserPoolClientDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSUserPoolClientDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof AWSUserPoolClientResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSUserPoolClientResource<Props> {
-  const resource: AWSUserPoolClientResource<Props> =
-    new AWSUserPoolClientResource<Props>(key, props, binding);
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => AWSUserPoolClientResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new AWSUserPoolClientResource(fields);
 }
 
+/**
+ * The AWSUserPoolClient function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSUserPoolClient = Effect.fn("AWSUserPoolClient")(
-  function* (input: { logicalId: string; props: AWSUserPoolClientProps }) {
+  function* (input: {
+    logicalId: string;
+    retainOnDelete?: boolean;
+    props: AWSUserPoolClientProps;
+  }) {
     const graph = yield* ResourceGraphBuilder;
-    const key: ResourceKey = { logicalId: input.logicalId };
-    const declaration = yield* graph.resource(key);
     const props = yield* Schema.decodeEffect(AWSUserPoolClientPropsSchema)(
       input.props,
     );
-    yield* declaration.registerEntity(AWSUserPoolClientResourceTypeSchema, {
-      propsSchema: AWSUserPoolClientPropsSchema,
-      requestSchema: AWSUserPoolClientRequestSchema,
-      outputsSchema: AWSUserPoolClientOutputsSchema,
-      props,
-    });
+    const declaration = yield* graph.resource({ logicalId: input.logicalId });
+    const entity = yield* declaration.registerEntity(
+      AWSUserPoolClientResourceTypeSchema,
+      {
+        propsSchema: AWSUserPoolClientPropsSchema,
+        requestSchema: AWSUserPoolClientRequestSchema,
+        outputsSchema: AWSUserPoolClientOutputsSchema,
+        props,
+        retainOnDelete: input.retainOnDelete,
+      },
+    );
     const resource: AWSUserPoolClientResource =
-      createAWSUserPoolClientDeclaration(key, props, declaration.outputs);
+      createAWSUserPoolClientDeclaration(entity, props, declaration.outputs);
     return resource;
   },
 );

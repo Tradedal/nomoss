@@ -1,8 +1,8 @@
 import { NodeRuntime, NodeServices } from "@effect/platform-node";
-import { AwsProfile, AwsRegion } from "@nomoss/aws/config";
-import { awsClientConfigurationLayerLive } from "@nomoss/aws/credentials";
-import { AwsAccountId, AwsRegionName } from "@nomoss/aws/model";
-import { makeRoute53Client } from "@nomoss/aws/route-53";
+import { awsClientConfigurationLayerLive } from "@nomoss/aws-provider/client-configuration";
+import { makeRoute53Client } from "@nomoss/aws-sdk/route-53";
+import { AwsProfile, AwsRegion } from "@nomoss/aws-sdk-core/config";
+import { AwsAccountId, AwsRegionName } from "@nomoss/aws-sdk-core/model";
 import { Config, Console, Data, Effect, Layer, Option, Schema } from "effect";
 import { localState, ResourceStackOperations } from "nomoss/core";
 import { AWSHostedZone } from "../../../providers/aws/generated/resources/route53/hostedzone.js";

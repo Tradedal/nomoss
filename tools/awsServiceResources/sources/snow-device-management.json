@@ -1,0 +1,9 @@
+{
+  "serviceName": "SnowDeviceManagement",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/snow-device-management/service/2021-08-04/snow-device-management-2021-08-04.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "d92d37f0b9c8d4e29c58accf74c2386f94aae963955bf848fe4f4e2112aafe2b",
+    "serviceId": "com.amazonaws.snowdevicemanagement#SnowDeviceManagement"
+  }
+}

@@ -15,7 +15,9 @@
     "verbatimModuleSyntax": true
   },
   "include": [
-    "**/*.ts"
+    "*.ts",
+    "management/**/*.ts",
+    "generated/**/*.ts"
   ],
   "exclude": [
     "dist",

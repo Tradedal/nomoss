@@ -1,11 +1,11 @@
-import { readAwsEventStream } from "@nomoss/aws/event-stream";
+import { readAwsEventStream } from "@nomoss/aws-sdk-core/event-stream";
 import {
   awsHttpApiClient as AwsClient,
   awsHttpOperationClient as AwsOperationClient,
   awsSessionOperationClient as AwsSessionClient,
   awsPrefixHeaders,
-} from "@nomoss/aws/http-client";
-import * as AwsXml from "@nomoss/aws/rest-xml-codecs";
+} from "@nomoss/aws-sdk-core/http-client";
+import * as AwsXml from "@nomoss/aws-sdk/rest-xml-codecs";
 import * as FxEffect from "effect/Effect";
 import * as FxFunction from "effect/Function";
 import * as HttpApiSchema from "effect/http-api/HttpApiSchema";

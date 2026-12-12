@@ -1,5 +1,5 @@
-import { makeEventBridgeClient } from "@nomoss/aws/eventbridge";
-import * as Events from "@nomoss/aws/eventbridge/schemas";
+import { makeEventBridgeClient } from "@nomoss/aws-sdk/eventbridge";
+import * as Events from "@nomoss/aws-sdk/eventbridge/schemas";
 import {
   Array as Arr,
   Context,
@@ -60,7 +60,7 @@ const confirmWrite = (
  * @see ../../../../src/core/resource/resourceEntries.ts (planResourceEntries)
  */
 export class EventBridgeRuleTargets extends Context.Service<EventBridgeRuleTargets>()(
-  "@nomoss/aws/management/events/ruleTargets/EventBridgeRuleTargets",
+  "@nomoss/aws-provider/management/events/ruleTargets/EventBridgeRuleTargets",
   {
     make: Effect.gen(function* () {
       const events = yield* makeEventBridgeClient;

@@ -1,8 +1,8 @@
 import * as NodeRuntime from "@effect/platform-node/NodeRuntime";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import { awsClientLayer } from "@nomoss/aws";
-import { awsClientConfigurationLayerLive } from "@nomoss/aws/credentials";
-import { AwsEnvironment } from "@nomoss/aws/provider";
+import { AwsEnvironment } from "@nomoss/aws-provider";
+import { awsClientConfigurationLayerLive } from "@nomoss/aws-provider/client-configuration";
+import { awsClientLayer } from "@nomoss/aws-sdk-core";
 import { Console, Effect, Layer } from "effect";
 import { Command } from "effect/cli";
 import {

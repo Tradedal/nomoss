@@ -3,13 +3,13 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
-  ResourceOutput,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 const Tag = Schema.Struct({
   Key: Schema.String.annotate({ description: "The tag key." }).check(
@@ -64,101 +64,101 @@ export type AWSInternetGatewayRequest =
 
 export const AWSInternetGatewayRequestSchema = ResourceInputProperties;
 
+/**
+ * The AWSInternetGatewayResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSInternetGatewayResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("ec2"),
-  resource: Schema.Literal("internetgateway"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("ec2"),
+  resource: Schema.tag("internetgateway"),
 });
 
 /**
- * The AWSInternetGatewayResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSInternetGatewayResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class AWSInternetGatewayResource<
   Props = AWSInternetGatewayProps,
-> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "ec2";
-  readonly resource: "internetgateway";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "ec2",
-        resource: "internetgateway",
-      },
-    });
-  }
+> extends ResourceDeclaration<
+  typeof AWSInternetGatewayResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The InternetGatewayId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The InternetGatewayId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get InternetGatewayId(): Required<AWSInternetGatewayOutputs>["InternetGatewayId"] {
-    const value: Required<AWSInternetGatewayOutputs>["InternetGatewayId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "InternetGatewayId",
-        Schema.requiredKey(
-          AWSInternetGatewayOutputsSchema.fields.InternetGatewayId,
-        ),
-      );
-    return value;
+  get InternetGatewayId() {
+    return this.readOutput(
+      "InternetGatewayId",
+      Schema.requiredKey(
+        AWSInternetGatewayOutputsSchema.fields.InternetGatewayId,
+      ),
+    );
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<Name extends keyof typeof AWSInternetGatewayOutputsSchema.fields>(
     name: Name,
   ) {
-    return new ResourceOutput(
-      this.key,
-      name,
-      Schema.toType(AWSInternetGatewayOutputsSchema.fields[name]),
-    );
+    return this.outputReference(AWSInternetGatewayOutputsSchema.fields, name);
   }
 }
 
 /**
- * The createAWSInternetGatewayDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSInternetGatewayDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSInternetGatewayDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof AWSInternetGatewayResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSInternetGatewayResource<Props> {
-  const resource: AWSInternetGatewayResource<Props> =
-    new AWSInternetGatewayResource<Props>(key, props, binding);
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => AWSInternetGatewayResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new AWSInternetGatewayResource(fields);
 }
 
+/**
+ * The AWSInternetGateway function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSInternetGateway = Effect.fn("AWSInternetGateway")(
-  function* (input: { logicalId: string; props: AWSInternetGatewayProps }) {
+  function* (input: {
+    logicalId: string;
+    retainOnDelete?: boolean;
+    props: AWSInternetGatewayProps;
+  }) {
     const graph = yield* ResourceGraphBuilder;
-    const key: ResourceKey = { logicalId: input.logicalId };
-    const declaration = yield* graph.resource(key);
     const props = yield* Schema.decodeEffect(AWSInternetGatewayPropsSchema)(
       input.props,
     );
-    yield* declaration.registerEntity(AWSInternetGatewayResourceTypeSchema, {
-      propsSchema: AWSInternetGatewayPropsSchema,
-      requestSchema: AWSInternetGatewayRequestSchema,
-      outputsSchema: AWSInternetGatewayOutputsSchema,
-      props,
-    });
+    const declaration = yield* graph.resource({ logicalId: input.logicalId });
+    const entity = yield* declaration.registerEntity(
+      AWSInternetGatewayResourceTypeSchema,
+      {
+        propsSchema: AWSInternetGatewayPropsSchema,
+        requestSchema: AWSInternetGatewayRequestSchema,
+        outputsSchema: AWSInternetGatewayOutputsSchema,
+        props,
+        retainOnDelete: input.retainOnDelete,
+      },
+    );
     const resource: AWSInternetGatewayResource =
-      createAWSInternetGatewayDeclaration(key, props, declaration.outputs);
+      createAWSInternetGatewayDeclaration(entity, props, declaration.outputs);
     return resource;
   },
 );

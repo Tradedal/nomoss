@@ -1,5 +1,5 @@
-import { makeS3Client } from "@nomoss/aws/s3";
-import * as S3 from "@nomoss/aws/s3/schemas";
+import { makeS3Client } from "@nomoss/aws-sdk/s3";
+import * as S3 from "@nomoss/aws-sdk/s3/schemas";
 import { Context, Effect, Layer, Match, Option, Schema } from "effect";
 import type { AWSBucketRequest } from "../../generated/resources/s3/bucket.js";
 import {
@@ -28,7 +28,7 @@ export const objectLockEnabled = (props: AWSBucketRequest) =>
  * @see ../../../../refs/effect/packages/effect/src/Context.ts (Service)
  */
 export class S3BucketVersioning extends Context.Service<S3BucketVersioning>()(
-  "@nomoss/aws/management/s3/bucketVersioning/S3BucketVersioning",
+  "@nomoss/aws-provider/management/s3/bucketVersioning/S3BucketVersioning",
   {
     make: Effect.gen(function* () {
       const s3 = yield* makeS3Client;

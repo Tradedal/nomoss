@@ -1,5 +1,5 @@
 import { assert, it } from "@effect/vitest";
-import { makeEC2Client } from "@nomoss/aws/ec2";
+import { makeEC2Client } from "@nomoss/aws-sdk/ec2";
 import { Effect, Layer } from "effect";
 import { AWSRouteTable } from "../../providers/aws/generated/resources/ec2/routetable.js";
 import { AWSSubnet } from "../../providers/aws/generated/resources/ec2/subnet.js";

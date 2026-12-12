@@ -1,0 +1,9 @@
+{
+  "serviceName": "uxc",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/uxc/service/2024-07-01/uxc-2024-07-01.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "51831178853ca765ac60b1f275fb93b97850dd74f5d1f415a66ee27c41dd0d8e",
+    "serviceId": "com.amazonaws.uxc#AWSAccountUXSetting"
+  }
+}

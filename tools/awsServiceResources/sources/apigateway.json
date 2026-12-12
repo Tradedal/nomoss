@@ -1,5 +1,6 @@
 {
   "serviceName": "APIGateway",
+  "packageName": "apigateway",
   "smithy": {
     "specification": "refs/aws-api-models/models/api-gateway/service/2015-07-09/api-gateway-2015-07-09.json",
     "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",

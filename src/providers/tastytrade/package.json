@@ -1,7 +1,15 @@
 {
-  "name": "@nomoss/tastytrade",
+  "name": "@nomoss/tastytrade-sdk",
   "version": "0.0.1-dev",
-  "description": "Effect SDK for the Tastytrade brokerage API.",
+  "description": "TypeScript SDK for tastytrade brokerage and market data APIs. Effect clients share an OAuth session.",
+  "keywords": [
+    "tastytrade",
+    "brokerage",
+    "trading",
+    "market-data",
+    "sdk",
+    "effect"
+  ],
   "type": "module",
   "license": "MIT",
   "engines": {
@@ -13,11 +21,10 @@
     "directory": "src/providers/tastytrade"
   },
   "files": [
-    "dist",
     "*.ts",
-    "client/**",
-    "generated/**",
-    "management/**"
+    "generated/**/*.ts",
+    "dist/*.js",
+    "dist/generated/**/*.js"
   ],
   "exports": {
     ".": "./index.ts",

@@ -3,14 +3,14 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
-  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 export type AWSSecurityGroupEgressProps =
   typeof AWSSecurityGroupEgressPropsSchema.Type;
@@ -197,102 +197,106 @@ export const AWSSecurityGroupEgressRequestSchema = Schema.Struct({
   }),
 });
 
+/**
+ * The AWSSecurityGroupEgressResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSSecurityGroupEgressResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("ec2"),
-  resource: Schema.Literal("securitygroupegress"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("ec2"),
+  resource: Schema.tag("securitygroupegress"),
 });
 
 /**
- * The AWSSecurityGroupEgressResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSSecurityGroupEgressResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class AWSSecurityGroupEgressResource<
   Props = AWSSecurityGroupEgressProps,
-> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "ec2";
-  readonly resource: "securitygroupegress";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "ec2",
-        resource: "securitygroupegress",
-      },
-    });
-  }
+> extends ResourceDeclaration<
+  typeof AWSSecurityGroupEgressResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The Id getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The Id getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get Id(): Required<AWSSecurityGroupEgressOutputs>["Id"] {
-    const value: Required<AWSSecurityGroupEgressOutputs>["Id"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "Id",
-        Schema.requiredKey(AWSSecurityGroupEgressOutputsSchema.fields.Id),
-      );
-    return value;
+  get Id() {
+    return this.readOutput(
+      "Id",
+      Schema.requiredKey(AWSSecurityGroupEgressOutputsSchema.fields.Id),
+    );
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<Name extends keyof typeof AWSSecurityGroupEgressOutputsSchema.fields>(
     name: Name,
   ) {
-    return new ResourceOutput(
-      this.key,
+    return this.outputReference(
+      AWSSecurityGroupEgressOutputsSchema.fields,
       name,
-      Schema.toType(AWSSecurityGroupEgressOutputsSchema.fields[name]),
     );
   }
 }
 
 /**
- * The createAWSSecurityGroupEgressDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSSecurityGroupEgressDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSSecurityGroupEgressDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof AWSSecurityGroupEgressResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSSecurityGroupEgressResource<Props> {
-  const resource: AWSSecurityGroupEgressResource<Props> =
-    new AWSSecurityGroupEgressResource<Props>(key, props, binding);
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => AWSSecurityGroupEgressResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new AWSSecurityGroupEgressResource(fields);
 }
 
+/**
+ * The AWSSecurityGroupEgress function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSSecurityGroupEgress = Effect.fn("AWSSecurityGroupEgress")(
-  function* (input: { logicalId: string; props: AWSSecurityGroupEgressProps }) {
+  function* (input: {
+    logicalId: string;
+    retainOnDelete?: boolean;
+    props: AWSSecurityGroupEgressProps;
+  }) {
     const graph = yield* ResourceGraphBuilder;
-    const key: ResourceKey = { logicalId: input.logicalId };
-    const declaration = yield* graph.resource(key);
     const props = yield* Schema.decodeEffect(AWSSecurityGroupEgressPropsSchema)(
       input.props,
     );
-    yield* declaration.registerEntity(
+    const declaration = yield* graph.resource({ logicalId: input.logicalId });
+    const entity = yield* declaration.registerEntity(
       AWSSecurityGroupEgressResourceTypeSchema,
       {
         propsSchema: AWSSecurityGroupEgressPropsSchema,
         requestSchema: AWSSecurityGroupEgressRequestSchema,
         outputsSchema: AWSSecurityGroupEgressOutputsSchema,
         props,
+        retainOnDelete: input.retainOnDelete,
       },
     );
     const resource: AWSSecurityGroupEgressResource =
-      createAWSSecurityGroupEgressDeclaration(key, props, declaration.outputs);
+      createAWSSecurityGroupEgressDeclaration(
+        entity,
+        props,
+        declaration.outputs,
+      );
     return resource;
   },
 );

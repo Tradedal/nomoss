@@ -1,5 +1,5 @@
+import { StripePayload } from "@nomoss/stripe-sdk";
 import { Array as Arr, Match, Option, Predicate, Record, Schema } from "effect";
-import { StripePayload } from "../client/stripeClientModel.js";
 
 export const stripeObservationField = "$stripeObserved";
 

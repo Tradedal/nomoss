@@ -1,0 +1,24 @@
+{
+  "serviceName": "ChimeSDKMessaging",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/chime-sdk-messaging/service/2021-05-15/chime-sdk-messaging-2021-05-15.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "a4386270b4576f4267818d90215142d3f99f9163e5b6f6a1264cb88d6b499be0",
+    "serviceId": "com.amazonaws.chimesdkmessaging#ChimeMessagingService",
+    "corrections": [
+      {
+        "id": "channelid-unicode-pattern",
+        "reason": "Remove redundant escapes from literal punctuation so JavaScript accepts the pattern in Unicode mode.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.chimesdkmessaging#ChannelId",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[A-Za-z0-9]([A-Za-z0-9\\:\\-\\_\\.\\@]{0,62}[A-Za-z0-9])?$",
+        "value": "^[A-Za-z0-9]([A-Za-z0-9:\\-_\\.@]{0,62}[A-Za-z0-9])?$"
+      }
+    ]
+  }
+}

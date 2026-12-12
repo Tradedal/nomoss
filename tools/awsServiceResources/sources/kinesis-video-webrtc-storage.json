@@ -1,0 +1,9 @@
+{
+  "serviceName": "KinesisVideoWebRTCStorage",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/kinesis-video-webrtc-storage/service/2018-05-10/kinesis-video-webrtc-storage-2018-05-10.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "1f0b9c181b693343b9bc449d7ef35869294dc7c3bf82cfef228af5eb1f7b4f21",
+    "serviceId": "com.amazonaws.kinesisvideowebrtcstorage#AWSAcuityRoutingServiceLambda"
+  }
+}

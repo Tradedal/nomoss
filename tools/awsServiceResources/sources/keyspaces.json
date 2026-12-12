@@ -1,0 +1,9 @@
+{
+  "serviceName": "Keyspaces",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/keyspaces/service/2022-02-10/keyspaces-2022-02-10.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "de2904448cf475e148bcaac06d9f1d6921d61b4acac48e2416c9e357b785f76b",
+    "serviceId": "com.amazonaws.keyspaces#KeyspacesService"
+  }
+}

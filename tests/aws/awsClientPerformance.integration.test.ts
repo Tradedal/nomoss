@@ -6,12 +6,12 @@ import { HeadObjectCommand, S3Client } from "@aws-sdk/client-s3";
 import { GetCallerIdentityCommand, STSClient } from "@aws-sdk/client-sts";
 import { NodeServices } from "@effect/platform-node";
 import { it } from "@effect/vitest";
-import { awsClientLayer } from "@nomoss/aws";
-import { AwsClientConfig } from "@nomoss/aws/config";
-import { makeGetFunctionConfiguration } from "@nomoss/aws/lambda";
-import { awsNodeHttpClientLayer } from "@nomoss/aws/node-http";
-import { makeHeadObject } from "@nomoss/aws/s3";
-import { makeGetCallerIdentity } from "@nomoss/aws/sts";
+import { awsNodeHttpClientLayer } from "@nomoss/aws-http-node";
+import { makeGetFunctionConfiguration } from "@nomoss/aws-sdk/lambda";
+import { makeHeadObject } from "@nomoss/aws-sdk/s3";
+import { makeGetCallerIdentity } from "@nomoss/aws-sdk/sts";
+import { awsClientLayer } from "@nomoss/aws-sdk-core";
+import { AwsClientConfig } from "@nomoss/aws-sdk-core/config";
 import {
   Array as Arr,
   Boolean as Bool,

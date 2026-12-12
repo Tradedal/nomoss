@@ -1,4 +1,4 @@
-import { awsClientLayer } from "@nomoss/aws";
+import { awsClientLayer } from "@nomoss/aws-sdk-core";
 import { Layer } from "effect";
 import { Digest } from "effect/crypto";
 import { resourceModelLayer } from "nomoss/core/resource/model";

@@ -1,0 +1,9 @@
+{
+  "serviceName": "AmplifyBackend",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/amplifybackend/service/2020-08-11/amplifybackend-2020-08-11.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "76e971b6704a0a7016cd60e942672f152c2d613bd6ebc6f3c0aaa0fd7ca0d9d0",
+    "serviceId": "com.amazonaws.amplifybackend#AmplifyBackend"
+  }
+}

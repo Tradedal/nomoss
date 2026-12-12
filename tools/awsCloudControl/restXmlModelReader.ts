@@ -1,4 +1,4 @@
-import { AwsXmlMembers } from "@nomoss/aws/model";
+import { AwsXmlMembers } from "@nomoss/aws-sdk-core/model";
 import {
   Array as Arr,
   Context,

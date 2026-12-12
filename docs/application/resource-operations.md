@@ -6,6 +6,33 @@ The resource lifecycle contract defines how Nomoss turns a declaration into a va
 
 Once the declaration's dependencies resolve, Nomoss validates the creation request, calls the provider, and saves the returned identity and outputs only after they pass validation. A hint selects the intended operation and response model when discovery finds several candidates. Output aliases preserve names already in saved records.
 
+## Adopt an existing AWS resource by ARN
+
+Use [adoptQueue, adoptTopic or adoptRepository](../../providers/aws/management/adoption.ts) inside a stack to take over management of an existing resource. Supply its ARN and a logical ID. The helper returns the same resource entity as a generated declaration. Pass that entity to dependent resources and read its outputs in the stack's output callback.
+
+```ts
+import { adoptQueue } from "@nomoss/aws-provider/adoption";
+import { Effect } from "effect";
+import { ResourceStackOperations } from "nomoss/core";
+
+const jobs = Effect.gen(function* () {
+  const stacks = yield* ResourceStackOperations;
+  return yield* stacks.Stack("workers", Effect.gen(function* () {
+    const queue = yield* adoptQueue({
+      logicalId: "Jobs",
+      arn: "arn:aws:sqs:us-east-1:123456789012:jobs",
+    });
+    return () => ({ queueUrl: queue.QueueUrl });
+  }));
+});
+```
+
+On first apply, Nomoss checks the AWS account, partition, region and service. It reads the resource and checks its identity against the ARN and claims in the state store. SQS supplies the queue URL, SNS confirms the topic ARN and ECR supplies the repository name, ARN and URI. A failed read stops the operation. Keep the same logical ID and ARN for subsequent runs. Reconciliation refreshes outputs from AWS.
+
+After adoption, updates and removal follow the same rules as for a resource the stack created. SQS queues and ECR repositories support updates and deletion. An unsupported operation stops the run and preserves ownership. To keep a resource in AWS when removing its declaration or destroying the stack, set `retainOnDelete: true` alongside `logicalId` and apply the stack before removal.
+
+To support another service, declare its generated resource and call [requireAdoption](../../src/core/stack/resourceStackOperations.ts) with its key, the output fields that identify the object, and an Effect that reads the live outputs. Bind the native read through the stack's existing AWS client. Return only the outputs the declaration needs, using the generated output names. The stack checks the selection on every read and compares the saved primary identifier during reconciliation. This path requires no create, update or delete policy.
+
 ## Adopt a public hosted zone
 
 After declaring an existing Route 53 zone inside `Stack`, call `requireAdoption` with the declaration key and the AWS account and hosted zone IDs. Supply the delegation set ID when the zone uses a reusable set that must stay in place. The plan marks the action as adoption. Apply checks the account, zone name, supplied delegation set, and any declared comment and tags before claiming the zone.
@@ -19,6 +46,16 @@ yield* stacks.requireAdoption(zone.key, {
 ```
 
 Nomoss refuses an existing claim by another stack. A successful claim adds only its ownership tags and saves the existing zone ID and name servers. Keep the adoption selection in the declaration for later applies. Run a new plan after adoption to confirm that the declaration requires no changes. Teardown still follows the resource's normal deletion rules.
+
+## Register a domain and adopt its public hosted zone
+
+Use a separate acquisition program when you have authorized a purchase. `DomainAcquisition.layer` from `@nomoss/aws-provider` uses the same AWS client as `awsServiceResourceCommandLayer` and needs access to the filesystem. Run every purchase for the commercial AWS account from the same working directory and configure the client for `us-east-1`. Pass `authorization: "register-domain"`, the account and domain, and a `RegisterDomainRequest` with the approved term, maximum price and currency, and an explicit auto renewal setting. Supply contact details through the program's private configuration. The stack runtime refuses acquisition.
+
+Nomoss writes an entry under `.nomoss/route53-domains` before it submits the purchase once. Keep the journal when the program stops, including after a network failure. `readReceipt` returns the AWS operation ID when Nomoss saved the reply. If the receipt is missing, check Route 53 Domains operation history in the selected AWS account for the registration and use the operation ID from that history. A recorded submission blocks another request for the same domain in that directory.
+
+Call `DomainRegistrations.readOperation` to check the operation ID, registered name, and status. When the status is `SUBMITTED` or `IN_PROGRESS`, check again after AWS processes the request or follow the action in `statusFlag`. `waitForHostedZone` takes the confirmed operation ID and looks for the public zone whose name servers match the live registrar delegation. It waits for the zone to appear and fails if several public zones match. For an existing domain, supply its account and name without an operation ID. Use `DomainRegistrations.read` to inspect its delegation, expiration time, and auto renewal setting.
+
+Pass the selected account, domain name, and hosted zone ID to `adoptRegisteredDomainHostedZone` from `@nomoss/aws-provider/adoption` inside a stack configured for `us-east-1`. For a new registration, include the operation ID. The stack checks the registrar delegation again before adding ownership tags. The resulting `AWSHostedZone` entity supplies the existing ID to DNS record declarations. Keep the selection in the stack. Teardown releases the saved zone record and preserves the registration, hosted zone, and DNS records that AWS creates with the zone. DNS records declared separately follow their own lifecycle. The ownership tags remain on the retained zone and allow the same stack and logical ID to adopt it again.
 
 ## Adopt an existing record set
 

@@ -4,14 +4,14 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
-  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 const resourcePattern_1 = Schema.isPattern(
   new globalThis.RegExp("^(lambda:[*]|lambda:[a-zA-Z]+|[*])$", "u"),
@@ -502,115 +502,108 @@ export const AWSPermissionRequestSchema = Schema.Struct({
   ),
 });
 
+/**
+ * The AWSPermissionResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSPermissionResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("lambda"),
-  resource: Schema.Literal("permission"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("lambda"),
+  resource: Schema.tag("permission"),
 });
 
 /**
- * The AWSPermissionResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSPermissionResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class AWSPermissionResource<
   Props = AWSPermissionProps,
-> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "lambda";
-  readonly resource: "permission";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "lambda",
-        resource: "permission",
-      },
-    });
-  }
+> extends ResourceDeclaration<
+  typeof AWSPermissionResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The Id getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The Id getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get Id(): Required<AWSPermissionOutputs>["Id"] {
-    const value: Required<AWSPermissionOutputs>["Id"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "Id",
-        Schema.requiredKey(AWSPermissionOutputsSchema.fields.Id),
-      );
-    return value;
+  get Id() {
+    return this.readOutput(
+      "Id",
+      Schema.requiredKey(AWSPermissionOutputsSchema.fields.Id),
+    );
   }
   /**
-   * The FunctionName getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The FunctionName getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get FunctionName(): Required<AWSPermissionOutputs>["FunctionName"] {
-    const value: Required<AWSPermissionOutputs>["FunctionName"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "FunctionName",
-        AWSPermissionOutputsSchema.fields.FunctionName,
-      );
-    return value;
+  get FunctionName() {
+    return this.readOutput(
+      "FunctionName",
+      AWSPermissionOutputsSchema.fields.FunctionName,
+    );
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<Name extends keyof typeof AWSPermissionOutputsSchema.fields>(
     name: Name,
   ) {
-    return new ResourceOutput(
-      this.key,
-      name,
-      Schema.toType(AWSPermissionOutputsSchema.fields[name]),
-    );
+    return this.outputReference(AWSPermissionOutputsSchema.fields, name);
   }
 }
 
 /**
- * The createAWSPermissionDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSPermissionDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSPermissionDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof AWSPermissionResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSPermissionResource<Props> {
-  const resource: AWSPermissionResource<Props> =
-    new AWSPermissionResource<Props>(key, props, binding);
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => AWSPermissionResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new AWSPermissionResource(fields);
 }
 
+/**
+ * The AWSPermission function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSPermission = Effect.fn("AWSPermission")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSPermissionProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-  const key: ResourceKey = { logicalId: input.logicalId };
-  const declaration = yield* graph.resource(key);
   const props = yield* Schema.decodeEffect(AWSPermissionPropsSchema)(
     input.props,
   );
-  yield* declaration.registerEntity(AWSPermissionResourceTypeSchema, {
-    propsSchema: AWSPermissionPropsSchema,
-    requestSchema: AWSPermissionRequestSchema,
-    outputsSchema: AWSPermissionOutputsSchema,
-    props,
-  });
+  const declaration = yield* graph.resource({ logicalId: input.logicalId });
+  const entity = yield* declaration.registerEntity(
+    AWSPermissionResourceTypeSchema,
+    {
+      propsSchema: AWSPermissionPropsSchema,
+      requestSchema: AWSPermissionRequestSchema,
+      outputsSchema: AWSPermissionOutputsSchema,
+      props,
+      retainOnDelete: input.retainOnDelete,
+    },
+  );
   const resource: AWSPermissionResource = createAWSPermissionDeclaration(
-    key,
+    entity,
     props,
     declaration.outputs,
   );

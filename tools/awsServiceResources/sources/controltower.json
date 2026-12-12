@@ -1,0 +1,9 @@
+{
+  "serviceName": "ControlTower",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/controltower/service/2018-05-10/controltower-2018-05-10.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "1c601e77a7693dbd2a250c5e530698655677edcc48cafd00206499c14657d2b8",
+    "serviceId": "com.amazonaws.controltower#AWSControlTowerApis"
+  }
+}

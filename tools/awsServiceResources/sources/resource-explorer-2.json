@@ -1,0 +1,9 @@
+{
+  "serviceName": "ResourceExplorer2",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/resource-explorer-2/service/2022-07-28/resource-explorer-2-2022-07-28.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "b2918cfe1a52a6bbbb5a5bd0ea6496830dd87bd4bfc5e8e79d8bff31086af87f",
+    "serviceId": "com.amazonaws.resourceexplorer2#ResourceExplorer"
+  }
+}

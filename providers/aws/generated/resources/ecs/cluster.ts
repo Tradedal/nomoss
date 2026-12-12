@@ -3,14 +3,14 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
-  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 const ClusterSettings = Schema.Struct({
   Value: Schema.optionalKey(
@@ -387,114 +387,101 @@ export const AWSClusterRequestSchema = Schema.Struct({
   Tags: Schema.optionalKey(ResourceInputItems_2),
 });
 
+/**
+ * The AWSClusterResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSClusterResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("ecs"),
-  resource: Schema.Literal("cluster"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("ecs"),
+  resource: Schema.tag("cluster"),
 });
 
 /**
- * The AWSClusterResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSClusterResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class AWSClusterResource<
   Props = AWSClusterProps,
-> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "ecs";
-  readonly resource: "cluster";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "ecs",
-        resource: "cluster",
-      },
-    });
-  }
+> extends ResourceDeclaration<typeof AWSClusterResourceTypeSchema.Type, Props> {
   /**
-   * The Arn getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The Arn getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get Arn(): Required<AWSClusterOutputs>["Arn"] {
-    const value: Required<AWSClusterOutputs>["Arn"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "Arn",
-        Schema.requiredKey(AWSClusterOutputsSchema.fields.Arn),
-      );
-    return value;
+  get Arn() {
+    return this.readOutput(
+      "Arn",
+      Schema.requiredKey(AWSClusterOutputsSchema.fields.Arn),
+    );
   }
   /**
-   * The ClusterName getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The ClusterName getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get ClusterName(): Required<AWSClusterOutputs>["ClusterName"] {
-    const value: Required<AWSClusterOutputs>["ClusterName"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "ClusterName",
-        Schema.requiredKey(AWSClusterOutputsSchema.fields.ClusterName),
-      );
-    return value;
+  get ClusterName() {
+    return this.readOutput(
+      "ClusterName",
+      Schema.requiredKey(AWSClusterOutputsSchema.fields.ClusterName),
+    );
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<Name extends keyof typeof AWSClusterOutputsSchema.fields>(name: Name) {
-    return new ResourceOutput(
-      this.key,
-      name,
-      Schema.toType(AWSClusterOutputsSchema.fields[name]),
-    );
+    return this.outputReference(AWSClusterOutputsSchema.fields, name);
   }
 }
 
 /**
- * The createAWSClusterDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSClusterDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSClusterDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof AWSClusterResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSClusterResource<Props> {
-  const resource: AWSClusterResource<Props> = new AWSClusterResource<Props>(
-    key,
+  const fields = ResourceDeclaration.fields(
+    () => AWSClusterResourceTypeSchema.make({}),
+    source,
     props,
     binding,
   );
-  return resource;
+  return new AWSClusterResource(fields);
 }
 
+/**
+ * The AWSCluster function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSCluster = Effect.fn("AWSCluster")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSClusterProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-  const key: ResourceKey = { logicalId: input.logicalId };
-  const declaration = yield* graph.resource(key);
   const props = yield* Schema.decodeEffect(AWSClusterPropsSchema)(input.props);
-  yield* declaration.registerEntity(AWSClusterResourceTypeSchema, {
-    propsSchema: AWSClusterPropsSchema,
-    requestSchema: AWSClusterRequestSchema,
-    outputsSchema: AWSClusterOutputsSchema,
-    props,
-  });
+  const declaration = yield* graph.resource({ logicalId: input.logicalId });
+  const entity = yield* declaration.registerEntity(
+    AWSClusterResourceTypeSchema,
+    {
+      propsSchema: AWSClusterPropsSchema,
+      requestSchema: AWSClusterRequestSchema,
+      outputsSchema: AWSClusterOutputsSchema,
+      props,
+      retainOnDelete: input.retainOnDelete,
+    },
+  );
   const resource: AWSClusterResource = createAWSClusterDeclaration(
-    key,
+    entity,
     props,
     declaration.outputs,
   );

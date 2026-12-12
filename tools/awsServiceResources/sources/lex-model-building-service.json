@@ -1,0 +1,9 @@
+{
+  "serviceName": "LexModelBuildingService",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/lex-model-building-service/service/2017-04-19/lex-model-building-service-2017-04-19.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "827feeac8c99c6da059d777a441ea86e9ad6cf6de4c2e98de1af751a168d691c",
+    "serviceId": "com.amazonaws.lexmodelbuildingservice#AWSDeepSenseModelBuildingService"
+  }
+}

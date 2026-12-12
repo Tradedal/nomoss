@@ -3,15 +3,15 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
-  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 export type AWSRegistryPolicyProps = typeof AWSRegistryPolicyPropsSchema.Type;
 
@@ -73,99 +73,99 @@ export const AWSRegistryPolicyRequestSchema = Schema.Struct({
   RevisionId: Schema.optionalKey(Schema.String),
 });
 
+/**
+ * The AWSRegistryPolicyResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSRegistryPolicyResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("eventschemas"),
-  resource: Schema.Literal("registrypolicy"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("eventschemas"),
+  resource: Schema.tag("registrypolicy"),
 });
 
 /**
- * The AWSRegistryPolicyResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSRegistryPolicyResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class AWSRegistryPolicyResource<
   Props = AWSRegistryPolicyProps,
-> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "eventschemas";
-  readonly resource: "registrypolicy";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "eventschemas",
-        resource: "registrypolicy",
-      },
-    });
-  }
+> extends ResourceDeclaration<
+  typeof AWSRegistryPolicyResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The Id getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The Id getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get Id(): Required<AWSRegistryPolicyOutputs>["Id"] {
-    const value: Required<AWSRegistryPolicyOutputs>["Id"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "Id",
-        Schema.requiredKey(AWSRegistryPolicyOutputsSchema.fields.Id),
-      );
-    return value;
+  get Id() {
+    return this.readOutput(
+      "Id",
+      Schema.requiredKey(AWSRegistryPolicyOutputsSchema.fields.Id),
+    );
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<Name extends keyof typeof AWSRegistryPolicyOutputsSchema.fields>(
     name: Name,
   ) {
-    return new ResourceOutput(
-      this.key,
-      name,
-      Schema.toType(AWSRegistryPolicyOutputsSchema.fields[name]),
-    );
+    return this.outputReference(AWSRegistryPolicyOutputsSchema.fields, name);
   }
 }
 
 /**
- * The createAWSRegistryPolicyDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSRegistryPolicyDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSRegistryPolicyDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof AWSRegistryPolicyResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSRegistryPolicyResource<Props> {
-  const resource: AWSRegistryPolicyResource<Props> =
-    new AWSRegistryPolicyResource<Props>(key, props, binding);
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => AWSRegistryPolicyResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new AWSRegistryPolicyResource(fields);
 }
 
+/**
+ * The AWSRegistryPolicy function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSRegistryPolicy = Effect.fn("AWSRegistryPolicy")(
-  function* (input: { logicalId: string; props: AWSRegistryPolicyProps }) {
+  function* (input: {
+    logicalId: string;
+    retainOnDelete?: boolean;
+    props: AWSRegistryPolicyProps;
+  }) {
     const graph = yield* ResourceGraphBuilder;
-    const key: ResourceKey = { logicalId: input.logicalId };
-    const declaration = yield* graph.resource(key);
     const props = yield* Schema.decodeEffect(AWSRegistryPolicyPropsSchema)(
       input.props,
     );
-    yield* declaration.registerEntity(AWSRegistryPolicyResourceTypeSchema, {
-      propsSchema: AWSRegistryPolicyPropsSchema,
-      requestSchema: AWSRegistryPolicyRequestSchema,
-      outputsSchema: AWSRegistryPolicyOutputsSchema,
-      props,
-    });
+    const declaration = yield* graph.resource({ logicalId: input.logicalId });
+    const entity = yield* declaration.registerEntity(
+      AWSRegistryPolicyResourceTypeSchema,
+      {
+        propsSchema: AWSRegistryPolicyPropsSchema,
+        requestSchema: AWSRegistryPolicyRequestSchema,
+        outputsSchema: AWSRegistryPolicyOutputsSchema,
+        props,
+        retainOnDelete: input.retainOnDelete,
+      },
+    );
     const resource: AWSRegistryPolicyResource =
-      createAWSRegistryPolicyDeclaration(key, props, declaration.outputs);
+      createAWSRegistryPolicyDeclaration(entity, props, declaration.outputs);
     return resource;
   },
 );

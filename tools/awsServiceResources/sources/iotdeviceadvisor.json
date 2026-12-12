@@ -1,0 +1,9 @@
+{
+  "serviceName": "IotDeviceAdvisor",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/iotdeviceadvisor/service/2020-09-18/iotdeviceadvisor-2020-09-18.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "00aee2b78a76f36a5ae37dd968a8e22fd5e2854f9aa3a3d19152a2a429f2fd39",
+    "serviceId": "com.amazonaws.iotdeviceadvisor#IotSenateService"
+  }
+}

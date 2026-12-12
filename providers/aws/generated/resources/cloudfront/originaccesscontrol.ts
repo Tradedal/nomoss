@@ -4,13 +4,13 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
-  ResourceOutput,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 const resourcePattern_1 = Schema.isPattern(
   new globalThis.RegExp("^(s3|mediastore|lambda|mediapackagev2)$", "u"),
@@ -85,102 +85,106 @@ export type AWSOriginAccessControlRequest =
 
 export const AWSOriginAccessControlRequestSchema = ResourceInputProperties;
 
+/**
+ * The AWSOriginAccessControlResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSOriginAccessControlResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("cloudfront"),
-  resource: Schema.Literal("originaccesscontrol"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("cloudfront"),
+  resource: Schema.tag("originaccesscontrol"),
 });
 
 /**
- * The AWSOriginAccessControlResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSOriginAccessControlResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class AWSOriginAccessControlResource<
   Props = AWSOriginAccessControlProps,
-> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "cloudfront";
-  readonly resource: "originaccesscontrol";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "cloudfront",
-        resource: "originaccesscontrol",
-      },
-    });
-  }
+> extends ResourceDeclaration<
+  typeof AWSOriginAccessControlResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The Id getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The Id getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get Id(): Required<AWSOriginAccessControlOutputs>["Id"] {
-    const value: Required<AWSOriginAccessControlOutputs>["Id"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "Id",
-        Schema.requiredKey(AWSOriginAccessControlOutputsSchema.fields.Id),
-      );
-    return value;
+  get Id() {
+    return this.readOutput(
+      "Id",
+      Schema.requiredKey(AWSOriginAccessControlOutputsSchema.fields.Id),
+    );
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<Name extends keyof typeof AWSOriginAccessControlOutputsSchema.fields>(
     name: Name,
   ) {
-    return new ResourceOutput(
-      this.key,
+    return this.outputReference(
+      AWSOriginAccessControlOutputsSchema.fields,
       name,
-      Schema.toType(AWSOriginAccessControlOutputsSchema.fields[name]),
     );
   }
 }
 
 /**
- * The createAWSOriginAccessControlDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSOriginAccessControlDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSOriginAccessControlDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof AWSOriginAccessControlResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSOriginAccessControlResource<Props> {
-  const resource: AWSOriginAccessControlResource<Props> =
-    new AWSOriginAccessControlResource<Props>(key, props, binding);
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => AWSOriginAccessControlResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new AWSOriginAccessControlResource(fields);
 }
 
+/**
+ * The AWSOriginAccessControl function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSOriginAccessControl = Effect.fn("AWSOriginAccessControl")(
-  function* (input: { logicalId: string; props: AWSOriginAccessControlProps }) {
+  function* (input: {
+    logicalId: string;
+    retainOnDelete?: boolean;
+    props: AWSOriginAccessControlProps;
+  }) {
     const graph = yield* ResourceGraphBuilder;
-    const key: ResourceKey = { logicalId: input.logicalId };
-    const declaration = yield* graph.resource(key);
     const props = yield* Schema.decodeEffect(AWSOriginAccessControlPropsSchema)(
       input.props,
     );
-    yield* declaration.registerEntity(
+    const declaration = yield* graph.resource({ logicalId: input.logicalId });
+    const entity = yield* declaration.registerEntity(
       AWSOriginAccessControlResourceTypeSchema,
       {
         propsSchema: AWSOriginAccessControlPropsSchema,
         requestSchema: AWSOriginAccessControlRequestSchema,
         outputsSchema: AWSOriginAccessControlOutputsSchema,
         props,
+        retainOnDelete: input.retainOnDelete,
       },
     );
     const resource: AWSOriginAccessControlResource =
-      createAWSOriginAccessControlDeclaration(key, props, declaration.outputs);
+      createAWSOriginAccessControlDeclaration(
+        entity,
+        props,
+        declaration.outputs,
+      );
     return resource;
   },
 );

@@ -1,15 +1,15 @@
-# Provider packages
+# Choose a provider package
 
-`nomoss` supplies the stack engine. Install the packages for the providers your application uses. Use the same preview version of `nomoss` with the AWS or Stripe stack provider so they share the same resource and state contracts.
+`nomoss` is the infrastructure as code engine. It plans and applies changes to stacks and tracks resource state. Each stack provider supplies the declarations and lifecycle policies for one API. For example, a Stripe billing application can call the price API directly, while the Stripe provider compares the price declaration with saved state and decides when the stack needs a replacement.
 
-| Previous import | Import from the preview |
+| What the application needs | Package |
 | --- | --- |
-| `nomoss/providers/aws` | `@nomoss/aws/provider` |
-| `nomoss/providers/aws/sqs/queue` | `@nomoss/aws/resources/sqs/queue` |
-| `nomoss/providers/aws/management/configuration` | `@nomoss/aws/provider/configuration` |
-| `nomoss/providers/stripe` | `@nomoss/stripe` |
-| `nomoss/providers/tastytrade` | `@nomoss/tastytrade` |
+| Call AWS APIs through Effect with supplied or environment credentials. | [`@nomoss/aws-sdk`](../../providers/aws/sdk/README.md). Import a service such as `@nomoss/aws-sdk/sqs`. The same package contains the full service catalog. |
+| Read local AWS profiles or discover and renew credentials for a workload. | [`@nomoss/aws-credentials`](../../providers/aws/sdk/credentials/README.md). Supply an Effect HTTP client for token exchanges and metadata requests. |
+| Use native Node HTTP or stream Kinesis records through HTTP/2. | [`@nomoss/aws-http-node`](../../providers/aws/sdk/http-node/README.md). Supply the credentials separately. |
+| Manage infrastructure in a Nomoss stack. | [`@nomoss/aws-provider`](../../providers/aws/README.md) and `nomoss`. Check [AWS resource coverage](aws-resource-coverage.md) for the available lifecycle policies. |
+| Call Stripe payments and billing APIs. | [`@nomoss/stripe-sdk`](../../src/providers/stripe/client/README.md). Import an API group such as `@nomoss/stripe-sdk/products`. |
+| Manage Stripe billing resources in a Nomoss stack. | [`@nomoss/stripe-provider`](../../src/providers/stripe/README.md) and `nomoss`. |
+| Call the tastytrade brokerage and market data APIs. | [`@nomoss/tastytrade-sdk`](../../src/providers/tastytrade/README.md). |
 
-For other AWS declarations, keep the service and resource names and use the `@nomoss/aws/resources/` prefix. Existing AWS SDK imports such as `@nomoss/aws/sts` stay the same. To call Stripe directly without the stack engine, import the transport configuration from `@nomoss/stripe/client` and an API group from a path such as `@nomoss/stripe/client/products`. Tastytrade has no stack dependency.
-
-If you used `NomossProviders.StripeProvider`, import those exports from `@nomoss/stripe`. Replace the combined `nomoss/providers/runtime` Layer with the provider Layers your application uses. The [Stripe billing example](../../examples/stripe-billing/application.ts) and [AWS queue example](../../examples/queue/application.ts) show how to compose them. The package changes leave saved state and resource identities intact.
+Use the same version when installing multiple Nomoss packages. All packages use the Effect version declared in their peer dependencies.

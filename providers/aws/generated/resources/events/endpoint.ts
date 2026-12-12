@@ -4,13 +4,13 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
-  ResourceOutput,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 const resourcePattern_1 = Schema.isPattern(
   new globalThis.RegExp(
@@ -223,172 +223,146 @@ export type AWSEndpointRequest = typeof AWSEndpointRequestSchema.Type;
 
 export const AWSEndpointRequestSchema = ResourceInputProperties;
 
+/**
+ * The AWSEndpointResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSEndpointResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("events"),
-  resource: Schema.Literal("endpoint"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("events"),
+  resource: Schema.tag("endpoint"),
 });
 
 /**
- * The AWSEndpointResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSEndpointResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class AWSEndpointResource<
   Props = AWSEndpointProps,
-> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "events";
-  readonly resource: "endpoint";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "events",
-        resource: "endpoint",
-      },
-    });
-  }
+> extends ResourceDeclaration<
+  typeof AWSEndpointResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The Arn getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The Arn getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get Arn(): Required<AWSEndpointOutputs>["Arn"] {
-    const value: Required<AWSEndpointOutputs>["Arn"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "Arn",
-        Schema.requiredKey(AWSEndpointOutputsSchema.fields.Arn),
-      );
-    return value;
+  get Arn() {
+    return this.readOutput(
+      "Arn",
+      Schema.requiredKey(AWSEndpointOutputsSchema.fields.Arn),
+    );
   }
   /**
-   * The EndpointId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The EndpointId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get EndpointId(): Required<AWSEndpointOutputs>["EndpointId"] {
-    const value: Required<AWSEndpointOutputs>["EndpointId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "EndpointId",
-        Schema.requiredKey(AWSEndpointOutputsSchema.fields.EndpointId),
-      );
-    return value;
+  get EndpointId() {
+    return this.readOutput(
+      "EndpointId",
+      Schema.requiredKey(AWSEndpointOutputsSchema.fields.EndpointId),
+    );
   }
   /**
-   * The EndpointUrl getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The EndpointUrl getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get EndpointUrl(): Required<AWSEndpointOutputs>["EndpointUrl"] {
-    const value: Required<AWSEndpointOutputs>["EndpointUrl"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "EndpointUrl",
-        Schema.requiredKey(AWSEndpointOutputsSchema.fields.EndpointUrl),
-      );
-    return value;
+  get EndpointUrl() {
+    return this.readOutput(
+      "EndpointUrl",
+      Schema.requiredKey(AWSEndpointOutputsSchema.fields.EndpointUrl),
+    );
   }
   /**
-   * The State getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The State getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get State(): Required<AWSEndpointOutputs>["State"] {
-    const value: Required<AWSEndpointOutputs>["State"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "State",
-        Schema.requiredKey(AWSEndpointOutputsSchema.fields.State),
-      );
-    return value;
+  get State() {
+    return this.readOutput(
+      "State",
+      Schema.requiredKey(AWSEndpointOutputsSchema.fields.State),
+    );
   }
   /**
-   * The StateReason getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The StateReason getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get StateReason(): Required<AWSEndpointOutputs>["StateReason"] {
-    const value: Required<AWSEndpointOutputs>["StateReason"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "StateReason",
-        Schema.requiredKey(AWSEndpointOutputsSchema.fields.StateReason),
-      );
-    return value;
+  get StateReason() {
+    return this.readOutput(
+      "StateReason",
+      Schema.requiredKey(AWSEndpointOutputsSchema.fields.StateReason),
+    );
   }
   /**
-   * The Name getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The Name getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get Name(): Required<AWSEndpointOutputs>["Name"] {
-    const value: Required<AWSEndpointOutputs>["Name"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "Name",
-        Schema.requiredKey(AWSEndpointOutputsSchema.fields.Name),
-      );
-    return value;
+  get Name() {
+    return this.readOutput(
+      "Name",
+      Schema.requiredKey(AWSEndpointOutputsSchema.fields.Name),
+    );
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<Name extends keyof typeof AWSEndpointOutputsSchema.fields>(
     name: Name,
   ) {
-    return new ResourceOutput(
-      this.key,
-      name,
-      Schema.toType(AWSEndpointOutputsSchema.fields[name]),
-    );
+    return this.outputReference(AWSEndpointOutputsSchema.fields, name);
   }
 }
 
 /**
- * The createAWSEndpointDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSEndpointDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSEndpointDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof AWSEndpointResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSEndpointResource<Props> {
-  const resource: AWSEndpointResource<Props> = new AWSEndpointResource<Props>(
-    key,
+  const fields = ResourceDeclaration.fields(
+    () => AWSEndpointResourceTypeSchema.make({}),
+    source,
     props,
     binding,
   );
-  return resource;
+  return new AWSEndpointResource(fields);
 }
 
+/**
+ * The AWSEndpoint function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSEndpoint = Effect.fn("AWSEndpoint")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSEndpointProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-  const key: ResourceKey = { logicalId: input.logicalId };
-  const declaration = yield* graph.resource(key);
   const props = yield* Schema.decodeEffect(AWSEndpointPropsSchema)(input.props);
-  yield* declaration.registerEntity(AWSEndpointResourceTypeSchema, {
-    propsSchema: AWSEndpointPropsSchema,
-    requestSchema: AWSEndpointRequestSchema,
-    outputsSchema: AWSEndpointOutputsSchema,
-    props,
-  });
+  const declaration = yield* graph.resource({ logicalId: input.logicalId });
+  const entity = yield* declaration.registerEntity(
+    AWSEndpointResourceTypeSchema,
+    {
+      propsSchema: AWSEndpointPropsSchema,
+      requestSchema: AWSEndpointRequestSchema,
+      outputsSchema: AWSEndpointOutputsSchema,
+      props,
+      retainOnDelete: input.retainOnDelete,
+    },
+  );
   const resource: AWSEndpointResource = createAWSEndpointDeclaration(
-    key,
+    entity,
     props,
     declaration.outputs,
   );

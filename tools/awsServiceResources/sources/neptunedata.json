@@ -1,0 +1,9 @@
+{
+  "serviceName": "Neptunedata",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/neptunedata/service/2023-08-01/neptunedata-2023-08-01.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "3a0b36eea56ae3919c79dd1c6945ca94c358cd77c2a46ebaa75be7b330191104",
+    "serviceId": "com.amazonaws.neptunedata#AmazonNeptuneDataplane"
+  }
+}

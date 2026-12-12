@@ -3,14 +3,14 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
-  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 const ResourceServerScopeType = Schema.Struct({
   ScopeDescription: Schema.String,
@@ -84,120 +84,113 @@ export const AWSUserPoolResourceServerRequestSchema = Schema.Struct({
   Scopes: Schema.optionalKey(ResourceInputItems),
 });
 
+/**
+ * The AWSUserPoolResourceServerResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSUserPoolResourceServerResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("cognito"),
-  resource: Schema.Literal("userpoolresourceserver"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("cognito"),
+  resource: Schema.tag("userpoolresourceserver"),
 });
 
 /**
- * The AWSUserPoolResourceServerResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSUserPoolResourceServerResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class AWSUserPoolResourceServerResource<
   Props = AWSUserPoolResourceServerProps,
-> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "cognito";
-  readonly resource: "userpoolresourceserver";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "cognito",
-        resource: "userpoolresourceserver",
-      },
-    });
-  }
+> extends ResourceDeclaration<
+  typeof AWSUserPoolResourceServerResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The UserPoolId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The UserPoolId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get UserPoolId(): Required<AWSUserPoolResourceServerOutputs>["UserPoolId"] {
-    const value: Required<AWSUserPoolResourceServerOutputs>["UserPoolId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "UserPoolId",
-        AWSUserPoolResourceServerOutputsSchema.fields.UserPoolId,
-      );
-    return value;
+  get UserPoolId() {
+    return this.readOutput(
+      "UserPoolId",
+      AWSUserPoolResourceServerOutputsSchema.fields.UserPoolId,
+    );
   }
   /**
-   * The Identifier getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The Identifier getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get Identifier(): Required<AWSUserPoolResourceServerOutputs>["Identifier"] {
-    const value: Required<AWSUserPoolResourceServerOutputs>["Identifier"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "Identifier",
-        AWSUserPoolResourceServerOutputsSchema.fields.Identifier,
-      );
-    return value;
+  get Identifier() {
+    return this.readOutput(
+      "Identifier",
+      AWSUserPoolResourceServerOutputsSchema.fields.Identifier,
+    );
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<
     Name extends keyof typeof AWSUserPoolResourceServerOutputsSchema.fields,
   >(name: Name) {
-    return new ResourceOutput(
-      this.key,
+    return this.outputReference(
+      AWSUserPoolResourceServerOutputsSchema.fields,
       name,
-      Schema.toType(AWSUserPoolResourceServerOutputsSchema.fields[name]),
     );
   }
 }
 
 /**
- * The createAWSUserPoolResourceServerDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSUserPoolResourceServerDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSUserPoolResourceServerDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof AWSUserPoolResourceServerResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSUserPoolResourceServerResource<Props> {
-  const resource: AWSUserPoolResourceServerResource<Props> =
-    new AWSUserPoolResourceServerResource<Props>(key, props, binding);
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => AWSUserPoolResourceServerResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new AWSUserPoolResourceServerResource(fields);
 }
 
+/**
+ * The AWSUserPoolResourceServer function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSUserPoolResourceServer = Effect.fn("AWSUserPoolResourceServer")(
   function* (input: {
     logicalId: string;
+    retainOnDelete?: boolean;
     props: AWSUserPoolResourceServerProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
-    const key: ResourceKey = { logicalId: input.logicalId };
-    const declaration = yield* graph.resource(key);
     const props = yield* Schema.decodeEffect(
       AWSUserPoolResourceServerPropsSchema,
     )(input.props);
-    yield* declaration.registerEntity(
+    const declaration = yield* graph.resource({ logicalId: input.logicalId });
+    const entity = yield* declaration.registerEntity(
       AWSUserPoolResourceServerResourceTypeSchema,
       {
         propsSchema: AWSUserPoolResourceServerPropsSchema,
         requestSchema: AWSUserPoolResourceServerRequestSchema,
         outputsSchema: AWSUserPoolResourceServerOutputsSchema,
         props,
+        retainOnDelete: input.retainOnDelete,
       },
     );
     const resource: AWSUserPoolResourceServerResource =
       createAWSUserPoolResourceServerDeclaration(
-        key,
+        entity,
         props,
         declaration.outputs,
       );

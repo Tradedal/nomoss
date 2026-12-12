@@ -1,7 +1,7 @@
 import { assert, it } from "@effect/vitest";
-import { makeLambdaClient } from "@nomoss/aws/lambda";
-import { AwsArn, AwsServiceError } from "@nomoss/aws/model";
-import { makeSQSClient } from "@nomoss/aws/sqs";
+import { makeLambdaClient } from "@nomoss/aws-sdk/lambda";
+import { makeSQSClient } from "@nomoss/aws-sdk/sqs";
+import { AwsArn, AwsServiceError } from "@nomoss/aws-sdk-core/model";
 import { Effect, Match, Schema } from "effect";
 import { AWSRole } from "../../../../providers/aws/generated/resources/iam/role.js";
 import { AWSEventInvokeConfig } from "../../../../providers/aws/generated/resources/lambda/eventinvokeconfig.js";

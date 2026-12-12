@@ -1,0 +1,9 @@
+{
+  "serviceName": "SWF",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/swf/service/2012-01-25/swf-2012-01-25.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "d2ab02e22a0fb018231b50caac96d68a50e089ee3b2afe2327af9f91bc2993a4",
+    "serviceId": "com.amazonaws.swf#SimpleWorkflowService"
+  }
+}

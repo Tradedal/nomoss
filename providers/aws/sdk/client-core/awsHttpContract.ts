@@ -1,5 +1,6 @@
-import { all, gen, try as tryEffect } from "effect/Effect";
+import { all, gen, succeed, try as tryEffect } from "effect/Effect";
 import { asUint8Array } from "effect/http-api/HttpApiSchema";
+import { fromUndefinedOr, match } from "effect/Option";
 import { isReadonlyObject } from "effect/Predicate";
 import { singleton } from "effect/Record";
 import {
@@ -11,7 +12,6 @@ import {
   optionalKey,
   Record as RecordSchema,
   String as StringSchema,
-  Struct as StructSchema,
   toCodecStringTree,
   toType,
   Uint8Array as Uint8ArraySchema,
@@ -73,11 +73,16 @@ const decodeNamedQuery = decodeUnknownEffect(
 export const awsHttpQueryParams = <const Member extends string>(
   map: Encoder<Readonly<Partial<Record<Member, HttpQuery | null>>>>,
   member: Member,
-  named: Encoder<HttpQuery> = StructSchema({}),
+  named?: Encoder<HttpQuery>,
 ) => {
   const query = RecordSchema(StringSchema, UnknownSchema);
   const encodeMap = encodeUnknownEffect(map);
-  const encodeNamed = encodeUnknownEffect(toCodecStringTree(named));
+  const encodeNamed = fromUndefinedOr(named).pipe(
+    match({
+      onNone: () => () => succeed({}),
+      onSome: (schema) => encodeUnknownEffect(toCodecStringTree(schema)),
+    }),
+  );
 
   return query.pipe(
     encodeTo(query, {
@@ -136,6 +141,30 @@ export const awsHttpBlobBody = <const Member extends string>(
         decode: (bytes): Readonly<Partial<Record<Member, Uint8Array>>> =>
           singleton(member, bytes),
         encode: (value) => value[member] ?? new Uint8Array(),
+      }),
+    ),
+    asUint8Array({ contentType }),
+  );
+
+/**
+ * The awsHttpRequiredBlobBody codec keeps an empty byte array as the
+ * response member when the service returns an empty body. A caller can read
+ * the member without checking whether AWS supplied bytes.
+ *
+ * @see ../../../../refs/smithy/docs/source-2.0/spec/http-bindings.rst (httpPayload)
+ * @see ../../../../refs/effect/packages/effect/src/Schema.ts (decodeTo)
+ */
+export const awsHttpRequiredBlobBody = <const Member extends string>(
+  member: Member,
+  contentType: string,
+) =>
+  Uint8ArraySchema.pipe(
+    decodeTo(
+      RecordSchema(Literal(member), Uint8ArraySchema),
+      transformSchema({
+        decode: (bytes): Readonly<Record<Member, Uint8Array>> =>
+          singleton(member, bytes),
+        encode: (value) => value[member],
       }),
     ),
     asUint8Array({ contentType }),

@@ -1,7 +1,7 @@
-import { awsClientConfigurationLayerLive } from "@nomoss/aws/credentials";
-import { AwsArnFromString } from "@nomoss/aws/model";
-import { AwsProviderLive } from "@nomoss/aws/provider";
-import { AWSRole } from "@nomoss/aws/resources/iam/role";
+import { AwsProviderLive } from "@nomoss/aws-provider";
+import { awsClientConfigurationLayerLive } from "@nomoss/aws-provider/client-configuration";
+import { AWSRole } from "@nomoss/aws-provider/resources/iam/role";
+import { AwsArnFromString } from "@nomoss/aws-sdk-core/model";
 import { Config, Console, Effect, Layer, Schema } from "effect";
 import { localState } from "nomoss/core";
 

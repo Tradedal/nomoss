@@ -4,14 +4,14 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
-  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 const resourcePattern_1 = Schema.isPattern(
   new globalThis.RegExp(
@@ -2223,182 +2223,149 @@ export const AWSBucketRelationshipIssues = [
   },
 ];
 
+/**
+ * The AWSBucketResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSBucketResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("s3"),
-  resource: Schema.Literal("bucket"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("s3"),
+  resource: Schema.tag("bucket"),
 });
 
 /**
- * The AWSBucketResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSBucketResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
-export class AWSBucketResource<Props = AWSBucketProps> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "s3";
-  readonly resource: "bucket";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "s3",
-        resource: "bucket",
-      },
-    });
-  }
+export class AWSBucketResource<
+  Props = AWSBucketProps,
+> extends ResourceDeclaration<typeof AWSBucketResourceTypeSchema.Type, Props> {
   /**
-   * The Arn getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The Arn getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get Arn(): Required<AWSBucketOutputs>["Arn"] {
-    const value: Required<AWSBucketOutputs>["Arn"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "Arn",
-        Schema.requiredKey(AWSBucketOutputsSchema.fields.Arn),
-      );
-    return value;
+  get Arn() {
+    return this.readOutput(
+      "Arn",
+      Schema.requiredKey(AWSBucketOutputsSchema.fields.Arn),
+    );
   }
   /**
-   * The DomainName getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The DomainName getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get DomainName(): Required<AWSBucketOutputs>["DomainName"] {
-    const value: Required<AWSBucketOutputs>["DomainName"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "DomainName",
-        Schema.requiredKey(AWSBucketOutputsSchema.fields.DomainName),
-      );
-    return value;
+  get DomainName() {
+    return this.readOutput(
+      "DomainName",
+      Schema.requiredKey(AWSBucketOutputsSchema.fields.DomainName),
+    );
   }
   /**
-   * The DualStackDomainName getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The DualStackDomainName getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get DualStackDomainName(): Required<AWSBucketOutputs>["DualStackDomainName"] {
-    const value: Required<AWSBucketOutputs>["DualStackDomainName"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "DualStackDomainName",
-        Schema.requiredKey(AWSBucketOutputsSchema.fields.DualStackDomainName),
-      );
-    return value;
+  get DualStackDomainName() {
+    return this.readOutput(
+      "DualStackDomainName",
+      Schema.requiredKey(AWSBucketOutputsSchema.fields.DualStackDomainName),
+    );
   }
   /**
-   * The RegionalDomainName getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The RegionalDomainName getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get RegionalDomainName(): Required<AWSBucketOutputs>["RegionalDomainName"] {
-    const value: Required<AWSBucketOutputs>["RegionalDomainName"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "RegionalDomainName",
-        Schema.requiredKey(AWSBucketOutputsSchema.fields.RegionalDomainName),
-      );
-    return value;
+  get RegionalDomainName() {
+    return this.readOutput(
+      "RegionalDomainName",
+      Schema.requiredKey(AWSBucketOutputsSchema.fields.RegionalDomainName),
+    );
   }
   /**
-   * The MetadataConfiguration getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The MetadataConfiguration getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get MetadataConfiguration(): Required<AWSBucketOutputs>["MetadataConfiguration"] {
-    const value: Required<AWSBucketOutputs>["MetadataConfiguration"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "MetadataConfiguration",
-        Schema.requiredKey(AWSBucketOutputsSchema.fields.MetadataConfiguration),
-      );
-    return value;
+  get MetadataConfiguration() {
+    return this.readOutput(
+      "MetadataConfiguration",
+      Schema.requiredKey(AWSBucketOutputsSchema.fields.MetadataConfiguration),
+    );
   }
   /**
-   * The WebsiteURL getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The WebsiteURL getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get WebsiteURL(): Required<AWSBucketOutputs>["WebsiteURL"] {
-    const value: Required<AWSBucketOutputs>["WebsiteURL"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "WebsiteURL",
-        Schema.requiredKey(AWSBucketOutputsSchema.fields.WebsiteURL),
-      );
-    return value;
+  get WebsiteURL() {
+    return this.readOutput(
+      "WebsiteURL",
+      Schema.requiredKey(AWSBucketOutputsSchema.fields.WebsiteURL),
+    );
   }
   /**
-   * The BucketName getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The BucketName getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get BucketName(): Required<AWSBucketOutputs>["BucketName"] {
-    const value: Required<AWSBucketOutputs>["BucketName"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "BucketName",
-        Schema.requiredKey(AWSBucketOutputsSchema.fields.BucketName),
-      );
-    return value;
+  get BucketName() {
+    return this.readOutput(
+      "BucketName",
+      Schema.requiredKey(AWSBucketOutputsSchema.fields.BucketName),
+    );
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<Name extends keyof typeof AWSBucketOutputsSchema.fields>(name: Name) {
-    return new ResourceOutput(
-      this.key,
-      name,
-      Schema.toType(AWSBucketOutputsSchema.fields[name]),
-    );
+    return this.outputReference(AWSBucketOutputsSchema.fields, name);
   }
 }
 
 /**
- * The createAWSBucketDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSBucketDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSBucketDeclaration<Props>(
-  key: ResourceKey,
+  source: ResourceKey | ResourceEntity<typeof AWSBucketResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSBucketResource<Props> {
-  const resource: AWSBucketResource<Props> = new AWSBucketResource<Props>(
-    key,
+  const fields = ResourceDeclaration.fields(
+    () => AWSBucketResourceTypeSchema.make({}),
+    source,
     props,
     binding,
   );
-  return resource;
+  return new AWSBucketResource(fields);
 }
 
+/**
+ * The AWSBucket function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSBucket = Effect.fn("AWSBucket")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSBucketProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-  const key: ResourceKey = { logicalId: input.logicalId };
-  const declaration = yield* graph.resource(key);
   const props = yield* Schema.decodeEffect(AWSBucketPropsSchema)(input.props);
-  yield* declaration.registerEntity(AWSBucketResourceTypeSchema, {
-    propsSchema: AWSBucketPropsSchema,
-    requestSchema: AWSBucketRequestSchema,
-    outputsSchema: AWSBucketOutputsSchema,
-    props,
-  });
+  const declaration = yield* graph.resource({ logicalId: input.logicalId });
+  const entity = yield* declaration.registerEntity(
+    AWSBucketResourceTypeSchema,
+    {
+      propsSchema: AWSBucketPropsSchema,
+      requestSchema: AWSBucketRequestSchema,
+      outputsSchema: AWSBucketOutputsSchema,
+      props,
+      retainOnDelete: input.retainOnDelete,
+    },
+  );
   const resource: AWSBucketResource = createAWSBucketDeclaration(
-    key,
+    entity,
     props,
     declaration.outputs,
   );

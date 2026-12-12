@@ -3,14 +3,14 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
-  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 const LoadBalancerAttribute = Schema.Struct({
   Value: Schema.optionalKey(
@@ -412,163 +412,142 @@ export const AWSLoadBalancerRequestSchema = Schema.Struct({
   ),
 });
 
+/**
+ * The AWSLoadBalancerResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSLoadBalancerResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("elasticloadbalancingv2"),
-  resource: Schema.Literal("loadbalancer"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("elasticloadbalancingv2"),
+  resource: Schema.tag("loadbalancer"),
 });
 
 /**
- * The AWSLoadBalancerResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSLoadBalancerResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class AWSLoadBalancerResource<
   Props = AWSLoadBalancerProps,
-> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "elasticloadbalancingv2";
-  readonly resource: "loadbalancer";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "elasticloadbalancingv2",
-        resource: "loadbalancer",
-      },
-    });
-  }
+> extends ResourceDeclaration<
+  typeof AWSLoadBalancerResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The LoadBalancerName getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The LoadBalancerName getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get LoadBalancerName(): Required<AWSLoadBalancerOutputs>["LoadBalancerName"] {
-    const value: Required<AWSLoadBalancerOutputs>["LoadBalancerName"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "LoadBalancerName",
-        Schema.requiredKey(
-          AWSLoadBalancerOutputsSchema.fields.LoadBalancerName,
-        ),
-      );
-    return value;
+  get LoadBalancerName() {
+    return this.readOutput(
+      "LoadBalancerName",
+      Schema.requiredKey(AWSLoadBalancerOutputsSchema.fields.LoadBalancerName),
+    );
   }
   /**
-   * The LoadBalancerFullName getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The LoadBalancerFullName getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get LoadBalancerFullName(): Required<AWSLoadBalancerOutputs>["LoadBalancerFullName"] {
-    const value: Required<AWSLoadBalancerOutputs>["LoadBalancerFullName"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "LoadBalancerFullName",
-        Schema.requiredKey(
-          AWSLoadBalancerOutputsSchema.fields.LoadBalancerFullName,
-        ),
-      );
-    return value;
+  get LoadBalancerFullName() {
+    return this.readOutput(
+      "LoadBalancerFullName",
+      Schema.requiredKey(
+        AWSLoadBalancerOutputsSchema.fields.LoadBalancerFullName,
+      ),
+    );
   }
   /**
-   * The CanonicalHostedZoneID getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The CanonicalHostedZoneID getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get CanonicalHostedZoneID(): Required<AWSLoadBalancerOutputs>["CanonicalHostedZoneID"] {
-    const value: Required<AWSLoadBalancerOutputs>["CanonicalHostedZoneID"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "CanonicalHostedZoneID",
-        Schema.requiredKey(
-          AWSLoadBalancerOutputsSchema.fields.CanonicalHostedZoneID,
-        ),
-      );
-    return value;
+  get CanonicalHostedZoneID() {
+    return this.readOutput(
+      "CanonicalHostedZoneID",
+      Schema.requiredKey(
+        AWSLoadBalancerOutputsSchema.fields.CanonicalHostedZoneID,
+      ),
+    );
   }
   /**
-   * The LoadBalancerArn getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The LoadBalancerArn getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get LoadBalancerArn(): Required<AWSLoadBalancerOutputs>["LoadBalancerArn"] {
-    const value: Required<AWSLoadBalancerOutputs>["LoadBalancerArn"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "LoadBalancerArn",
-        Schema.requiredKey(AWSLoadBalancerOutputsSchema.fields.LoadBalancerArn),
-      );
-    return value;
+  get LoadBalancerArn() {
+    return this.readOutput(
+      "LoadBalancerArn",
+      Schema.requiredKey(AWSLoadBalancerOutputsSchema.fields.LoadBalancerArn),
+    );
   }
   /**
-   * The DNSName getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The DNSName getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get DNSName(): Required<AWSLoadBalancerOutputs>["DNSName"] {
-    const value: Required<AWSLoadBalancerOutputs>["DNSName"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "DNSName",
-        Schema.requiredKey(AWSLoadBalancerOutputsSchema.fields.DNSName),
-      );
-    return value;
+  get DNSName() {
+    return this.readOutput(
+      "DNSName",
+      Schema.requiredKey(AWSLoadBalancerOutputsSchema.fields.DNSName),
+    );
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<Name extends keyof typeof AWSLoadBalancerOutputsSchema.fields>(
     name: Name,
   ) {
-    return new ResourceOutput(
-      this.key,
-      name,
-      Schema.toType(AWSLoadBalancerOutputsSchema.fields[name]),
-    );
+    return this.outputReference(AWSLoadBalancerOutputsSchema.fields, name);
   }
 }
 
 /**
- * The createAWSLoadBalancerDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSLoadBalancerDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSLoadBalancerDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof AWSLoadBalancerResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSLoadBalancerResource<Props> {
-  const resource: AWSLoadBalancerResource<Props> =
-    new AWSLoadBalancerResource<Props>(key, props, binding);
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => AWSLoadBalancerResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new AWSLoadBalancerResource(fields);
 }
 
+/**
+ * The AWSLoadBalancer function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSLoadBalancer = Effect.fn("AWSLoadBalancer")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSLoadBalancerProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-  const key: ResourceKey = { logicalId: input.logicalId };
-  const declaration = yield* graph.resource(key);
   const props = yield* Schema.decodeEffect(AWSLoadBalancerPropsSchema)(
     input.props,
   );
-  yield* declaration.registerEntity(AWSLoadBalancerResourceTypeSchema, {
-    propsSchema: AWSLoadBalancerPropsSchema,
-    requestSchema: AWSLoadBalancerRequestSchema,
-    outputsSchema: AWSLoadBalancerOutputsSchema,
-    props,
-  });
+  const declaration = yield* graph.resource({ logicalId: input.logicalId });
+  const entity = yield* declaration.registerEntity(
+    AWSLoadBalancerResourceTypeSchema,
+    {
+      propsSchema: AWSLoadBalancerPropsSchema,
+      requestSchema: AWSLoadBalancerRequestSchema,
+      outputsSchema: AWSLoadBalancerOutputsSchema,
+      props,
+      retainOnDelete: input.retainOnDelete,
+    },
+  );
   const resource: AWSLoadBalancerResource = createAWSLoadBalancerDeclaration(
-    key,
+    entity,
     props,
     declaration.outputs,
   );

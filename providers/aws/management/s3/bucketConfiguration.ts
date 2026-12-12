@@ -41,7 +41,7 @@ const rejectedReplication = Schema.is(
  * @see ../../../../refs/effect/packages/effect/src/Layer.ts (provide)
  */
 export class S3BucketConfiguration extends Context.Service<S3BucketConfiguration>()(
-  "@nomoss/aws/management/s3/bucketConfiguration/S3BucketConfiguration",
+  "@nomoss/aws-provider/management/s3/bucketConfiguration/S3BucketConfiguration",
   {
     make: Effect.gen(function* () {
       const access = yield* S3BucketAccess;

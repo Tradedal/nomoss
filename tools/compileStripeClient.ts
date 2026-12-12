@@ -7,6 +7,11 @@ import { typeScriptModulePublisherLayer } from "./codegen/typeScriptModulePublis
 import { stripeClientGeneratorLayer } from "./stripe/generator/generatorLayer.js";
 import { StripeClientGenerator } from "./stripe/generator/stripeClientGenerator.js";
 
+const generatedDirectories = {
+  sdk: "src/providers/stripe/client/generated",
+  provider: "src/providers/stripe/generated",
+};
+
 Command.make(
   "compileStripeClient",
   {
@@ -20,7 +25,7 @@ Command.make(
       Option.match(operation, {
         onNone: () =>
           generator
-            .generate(reference, "src/providers/stripe/client/generated")
+            .generate(reference, generatedDirectories)
             .pipe(Effect.asVoid),
         onSome: (operation) =>
           generator

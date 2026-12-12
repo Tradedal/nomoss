@@ -4,15 +4,15 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
-  ResourceOutput,
   ResourceOutputSchema,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 const resourcePattern_1 = Schema.isPattern(
   new globalThis.RegExp("[a-zA-Z0-9]+", "u"),
@@ -102,10 +102,30 @@ export const AWSIntegrationPropsSchema = annotateResourceSchema(
       Schema.String.annotate({ description: "The API identifier." }),
     ]),
     ConnectionId: Schema.optionalKey(
-      Schema.String.annotate({
-        description:
-          "The ID of the VPC link for a private integration. Supported only for HTTP APIs.",
-      }),
+      Schema.Union([
+        Schema.Union([
+          ResourceReferenceSchema(
+            Schema.Struct({
+              provider: Schema.Literal("aws"),
+              service: Schema.Literal("apigatewayv2"),
+              resource: Schema.Literal("vpclink"),
+            }),
+            {
+              value: null,
+              outputs: [
+                {
+                  source: ["VpcLinkId"],
+                  target: [],
+                },
+              ],
+            },
+          ).annotate({ expected: "ResourceEntity" }),
+        ]),
+        Schema.String.annotate({
+          description:
+            "The ID of the VPC link for a private integration. Supported only for HTTP APIs.",
+        }),
+      ]),
     ),
     ConnectionType: Schema.optionalKey(
       Schema.String.annotate({
@@ -350,115 +370,105 @@ export const AWSIntegrationRequestSchema = Schema.Struct({
   TlsConfig: Schema.optionalKey(TlsConfig),
 });
 
+/**
+ * The AWSIntegrationResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSIntegrationResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("apigatewayv2"),
-  resource: Schema.Literal("integration"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("apigatewayv2"),
+  resource: Schema.tag("integration"),
 });
 
 /**
- * The AWSIntegrationResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSIntegrationResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class AWSIntegrationResource<
   Props = AWSIntegrationProps,
-> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "apigatewayv2";
-  readonly resource: "integration";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "apigatewayv2",
-        resource: "integration",
-      },
-    });
-  }
+> extends ResourceDeclaration<
+  typeof AWSIntegrationResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The IntegrationId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The IntegrationId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get IntegrationId(): Required<AWSIntegrationOutputs>["IntegrationId"] {
-    const value: Required<AWSIntegrationOutputs>["IntegrationId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "IntegrationId",
-        Schema.requiredKey(AWSIntegrationOutputsSchema.fields.IntegrationId),
-      );
-    return value;
+  get IntegrationId() {
+    return this.readOutput(
+      "IntegrationId",
+      Schema.requiredKey(AWSIntegrationOutputsSchema.fields.IntegrationId),
+    );
   }
   /**
-   * The ApiId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The ApiId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get ApiId(): Required<AWSIntegrationOutputs>["ApiId"] {
-    const value: Required<AWSIntegrationOutputs>["ApiId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "ApiId",
-        AWSIntegrationOutputsSchema.fields.ApiId,
-      );
-    return value;
+  get ApiId() {
+    return this.readOutput("ApiId", AWSIntegrationOutputsSchema.fields.ApiId);
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<Name extends keyof typeof AWSIntegrationOutputsSchema.fields>(
     name: Name,
   ) {
-    return new ResourceOutput(
-      this.key,
-      name,
-      Schema.toType(AWSIntegrationOutputsSchema.fields[name]),
-    );
+    return this.outputReference(AWSIntegrationOutputsSchema.fields, name);
   }
 }
 
 /**
- * The createAWSIntegrationDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSIntegrationDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSIntegrationDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof AWSIntegrationResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSIntegrationResource<Props> {
-  const resource: AWSIntegrationResource<Props> =
-    new AWSIntegrationResource<Props>(key, props, binding);
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => AWSIntegrationResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new AWSIntegrationResource(fields);
 }
 
+/**
+ * The AWSIntegration function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSIntegration = Effect.fn("AWSIntegration")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSIntegrationProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-  const key: ResourceKey = { logicalId: input.logicalId };
-  const declaration = yield* graph.resource(key);
   const props = yield* Schema.decodeEffect(AWSIntegrationPropsSchema)(
     input.props,
   );
-  yield* declaration.registerEntity(AWSIntegrationResourceTypeSchema, {
-    propsSchema: AWSIntegrationPropsSchema,
-    requestSchema: AWSIntegrationRequestSchema,
-    outputsSchema: AWSIntegrationOutputsSchema,
-    props,
-  });
+  const declaration = yield* graph.resource({ logicalId: input.logicalId });
+  const entity = yield* declaration.registerEntity(
+    AWSIntegrationResourceTypeSchema,
+    {
+      propsSchema: AWSIntegrationPropsSchema,
+      requestSchema: AWSIntegrationRequestSchema,
+      outputsSchema: AWSIntegrationOutputsSchema,
+      props,
+      retainOnDelete: input.retainOnDelete,
+    },
+  );
   const resource: AWSIntegrationResource = createAWSIntegrationDeclaration(
-    key,
+    entity,
     props,
     declaration.outputs,
   );

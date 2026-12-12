@@ -3,14 +3,14 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
-  ResourceOutput,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 const ResourceInputItems = Schema.Array(Schema.String).annotate({
   description:
@@ -66,101 +66,98 @@ export const AWSTopicPolicyRequestSchema = Schema.Struct({
   }),
 });
 
+/**
+ * The AWSTopicPolicyResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSTopicPolicyResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("sns"),
-  resource: Schema.Literal("topicpolicy"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("sns"),
+  resource: Schema.tag("topicpolicy"),
 });
 
 /**
- * The AWSTopicPolicyResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSTopicPolicyResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class AWSTopicPolicyResource<
   Props = AWSTopicPolicyProps,
-> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "sns";
-  readonly resource: "topicpolicy";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "sns",
-        resource: "topicpolicy",
-      },
-    });
-  }
+> extends ResourceDeclaration<
+  typeof AWSTopicPolicyResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The Id getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The Id getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get Id(): Required<AWSTopicPolicyOutputs>["Id"] {
-    const value: Required<AWSTopicPolicyOutputs>["Id"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "Id",
-        Schema.requiredKey(AWSTopicPolicyOutputsSchema.fields.Id),
-      );
-    return value;
+  get Id() {
+    return this.readOutput(
+      "Id",
+      Schema.requiredKey(AWSTopicPolicyOutputsSchema.fields.Id),
+    );
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<Name extends keyof typeof AWSTopicPolicyOutputsSchema.fields>(
     name: Name,
   ) {
-    return new ResourceOutput(
-      this.key,
-      name,
-      Schema.toType(AWSTopicPolicyOutputsSchema.fields[name]),
-    );
+    return this.outputReference(AWSTopicPolicyOutputsSchema.fields, name);
   }
 }
 
 /**
- * The createAWSTopicPolicyDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSTopicPolicyDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSTopicPolicyDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof AWSTopicPolicyResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSTopicPolicyResource<Props> {
-  const resource: AWSTopicPolicyResource<Props> =
-    new AWSTopicPolicyResource<Props>(key, props, binding);
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => AWSTopicPolicyResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new AWSTopicPolicyResource(fields);
 }
 
+/**
+ * The AWSTopicPolicy function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSTopicPolicy = Effect.fn("AWSTopicPolicy")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSTopicPolicyProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-  const key: ResourceKey = { logicalId: input.logicalId };
-  const declaration = yield* graph.resource(key);
   const props = yield* Schema.decodeEffect(AWSTopicPolicyPropsSchema)(
     input.props,
   );
-  yield* declaration.registerEntity(AWSTopicPolicyResourceTypeSchema, {
-    propsSchema: AWSTopicPolicyPropsSchema,
-    requestSchema: AWSTopicPolicyRequestSchema,
-    outputsSchema: AWSTopicPolicyOutputsSchema,
-    props,
-  });
+  const declaration = yield* graph.resource({ logicalId: input.logicalId });
+  const entity = yield* declaration.registerEntity(
+    AWSTopicPolicyResourceTypeSchema,
+    {
+      propsSchema: AWSTopicPolicyPropsSchema,
+      requestSchema: AWSTopicPolicyRequestSchema,
+      outputsSchema: AWSTopicPolicyOutputsSchema,
+      props,
+      retainOnDelete: input.retainOnDelete,
+    },
+  );
   const resource: AWSTopicPolicyResource = createAWSTopicPolicyDeclaration(
-    key,
+    entity,
     props,
     declaration.outputs,
   );

@@ -1,9 +1,9 @@
-import { AwsServiceError } from "@nomoss/aws/model";
-import { makeRoute53Client } from "@nomoss/aws/route-53";
+import { makeRoute53Client } from "@nomoss/aws-sdk/route-53";
 import type {
   ChangeInfo,
   ChangeResourceRecordSetsRequest,
-} from "@nomoss/aws/route-53/schemas";
+} from "@nomoss/aws-sdk/route-53/schemas";
+import { AwsServiceError } from "@nomoss/aws-sdk-core/model";
 import {
   Context,
   Effect,
@@ -58,7 +58,7 @@ export const absoluteDnsName = (name: string) =>
  * @see ../../../../refs/aws-api-models/models/route-53/service/2013-04-01/route-53-2013-04-01.json (GetChange and ListResourceRecordSets)
  */
 export class Route53Changes extends Context.Service<Route53Changes>()(
-  "@nomoss/aws/management/route53/changes/Route53Changes",
+  "@nomoss/aws-provider/management/route53/changes/Route53Changes",
   {
     make: Effect.gen(function* () {
       const route53 = yield* makeRoute53Client;

@@ -1,7 +1,7 @@
 // Generated from Smithy's official OpenAPI transformation. Do not edit.
 // biome-ignore-all lint/complexity/useRegexLiterals: Smithy patterns can include control characters such as tabs and newlines.
 
-import { awsXmlList, awsXmlStruct } from "@nomoss/aws/rest-xml-codecs";
+import { awsXmlList, awsXmlStruct } from "@nomoss/aws-sdk/rest-xml-codecs";
 import { apply } from "effect/Function";
 import * as Schema from "effect/Schema";
 

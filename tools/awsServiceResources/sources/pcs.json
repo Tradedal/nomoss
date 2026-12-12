@@ -1,0 +1,9 @@
+{
+  "serviceName": "PCS",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/pcs/service/2023-02-10/pcs-2023-02-10.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "9cb1a0b475a878efd883d5a4c1a946d997edca5fb26aa6430fe8a5795eff1852",
+    "serviceId": "com.amazonaws.pcs#AWSParallelComputingService"
+  }
+}

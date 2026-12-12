@@ -1,6 +1,9 @@
 import { expect, layer } from "@effect/vitest";
-import { AwsCredentials, AwsSessionToken } from "@nomoss/aws/config";
-import { AwsRequestSigner, awsRequestSignerLayer } from "@nomoss/aws/signer";
+import { AwsCredentials, AwsSessionToken } from "@nomoss/aws-sdk-core/config";
+import {
+  AwsRequestSigner,
+  awsRequestSignerLayer,
+} from "@nomoss/aws-sdk-core/signer";
 import { Effect, Schema } from "effect";
 import { HttpClientRequest } from "effect/http";
 import { TestClock } from "effect/testing";

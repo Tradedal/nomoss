@@ -4,13 +4,13 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
-  ResourceOutput,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 const resourcePattern_1 = Schema.isPattern(
   new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{3,50}$", "u"),
@@ -291,99 +291,99 @@ export type AWSPatchBaselineRequest = typeof AWSPatchBaselineRequestSchema.Type;
 
 export const AWSPatchBaselineRequestSchema = ResourceInputProperties;
 
+/**
+ * The AWSPatchBaselineResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSPatchBaselineResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("ssm"),
-  resource: Schema.Literal("patchbaseline"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("ssm"),
+  resource: Schema.tag("patchbaseline"),
 });
 
 /**
- * The AWSPatchBaselineResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSPatchBaselineResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class AWSPatchBaselineResource<
   Props = AWSPatchBaselineProps,
-> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "ssm";
-  readonly resource: "patchbaseline";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "ssm",
-        resource: "patchbaseline",
-      },
-    });
-  }
+> extends ResourceDeclaration<
+  typeof AWSPatchBaselineResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The Id getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The Id getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get Id(): Required<AWSPatchBaselineOutputs>["Id"] {
-    const value: Required<AWSPatchBaselineOutputs>["Id"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "Id",
-        Schema.requiredKey(AWSPatchBaselineOutputsSchema.fields.Id),
-      );
-    return value;
+  get Id() {
+    return this.readOutput(
+      "Id",
+      Schema.requiredKey(AWSPatchBaselineOutputsSchema.fields.Id),
+    );
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<Name extends keyof typeof AWSPatchBaselineOutputsSchema.fields>(
     name: Name,
   ) {
-    return new ResourceOutput(
-      this.key,
-      name,
-      Schema.toType(AWSPatchBaselineOutputsSchema.fields[name]),
-    );
+    return this.outputReference(AWSPatchBaselineOutputsSchema.fields, name);
   }
 }
 
 /**
- * The createAWSPatchBaselineDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSPatchBaselineDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSPatchBaselineDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof AWSPatchBaselineResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSPatchBaselineResource<Props> {
-  const resource: AWSPatchBaselineResource<Props> =
-    new AWSPatchBaselineResource<Props>(key, props, binding);
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => AWSPatchBaselineResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new AWSPatchBaselineResource(fields);
 }
 
+/**
+ * The AWSPatchBaseline function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSPatchBaseline = Effect.fn("AWSPatchBaseline")(
-  function* (input: { logicalId: string; props: AWSPatchBaselineProps }) {
+  function* (input: {
+    logicalId: string;
+    retainOnDelete?: boolean;
+    props: AWSPatchBaselineProps;
+  }) {
     const graph = yield* ResourceGraphBuilder;
-    const key: ResourceKey = { logicalId: input.logicalId };
-    const declaration = yield* graph.resource(key);
     const props = yield* Schema.decodeEffect(AWSPatchBaselinePropsSchema)(
       input.props,
     );
-    yield* declaration.registerEntity(AWSPatchBaselineResourceTypeSchema, {
-      propsSchema: AWSPatchBaselinePropsSchema,
-      requestSchema: AWSPatchBaselineRequestSchema,
-      outputsSchema: AWSPatchBaselineOutputsSchema,
-      props,
-    });
+    const declaration = yield* graph.resource({ logicalId: input.logicalId });
+    const entity = yield* declaration.registerEntity(
+      AWSPatchBaselineResourceTypeSchema,
+      {
+        propsSchema: AWSPatchBaselinePropsSchema,
+        requestSchema: AWSPatchBaselineRequestSchema,
+        outputsSchema: AWSPatchBaselineOutputsSchema,
+        props,
+        retainOnDelete: input.retainOnDelete,
+      },
+    );
     const resource: AWSPatchBaselineResource =
-      createAWSPatchBaselineDeclaration(key, props, declaration.outputs);
+      createAWSPatchBaselineDeclaration(entity, props, declaration.outputs);
     return resource;
   },
 );

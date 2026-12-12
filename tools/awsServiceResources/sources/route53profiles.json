@@ -1,0 +1,9 @@
+{
+  "serviceName": "Route53Profiles",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/route53profiles/service/2018-05-10/route53profiles-2018-05-10.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "170cf11ffd8fb2683d76023dce5367b48b07639290d613ae002b05ae90dfaba9",
+    "serviceId": "com.amazonaws.route53profiles#Route53Profiles"
+  }
+}

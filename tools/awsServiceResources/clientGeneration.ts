@@ -4,12 +4,11 @@ import {
   Data,
   Effect,
   FileSystem,
-  Match,
   Schema,
 } from "effect";
 import { SourceCorrections } from "../codegen/sourceCorrections.js";
 import { SpecificationSources } from "../codegen/specificationSources.js";
-import { AwsServiceResourceManifest } from "./model.js";
+import { AwsClientPackageName, AwsServiceResourceManifest } from "./model.js";
 import { AwsServiceOperationGeneration } from "./operationGeneration.js";
 
 /** The AwsClientBatchFailed error identifies the clients already published and the manifest and cause of each failure. */
@@ -40,22 +39,13 @@ const ClientManifest = Schema.fromJsonString(
   Schema.Struct({
     smithy: AwsServiceResourceManifest.fields.smithy,
     serviceName: Schema.optionalKey(Schema.NonEmptyString),
+    packageName: Schema.optionalKey(AwsClientPackageName),
   }),
 );
 
-const SmithyService = Schema.Struct({
-  traits: Schema.Struct({
-    "aws.api#service": Schema.Struct({ sdkId: Schema.NonEmptyString }),
-  }),
-});
-
-class MissingAwsOperationSelection extends Data.TaggedError(
-  "MissingAwsOperationSelection",
-)<{ readonly message: string }> {}
-
 /**
- * The AwsServiceClientGeneration service publishes a TypeScript client from a pinned AWS manifest.
- * The SDK registry determines where applications import the published service.
+ * A manifest pins the AWS model that defines the client's requests and
+ * responses. It may supply the name of the client shown in application code.
  */
 export class AwsServiceClientGeneration extends Context.Service<AwsServiceClientGeneration>()(
   "nomoss/tools/awsServiceResources/clientGeneration/AwsServiceClientGeneration",
@@ -87,17 +77,16 @@ export class AwsServiceClientGeneration extends Context.Service<AwsServiceClient
             "codegen.aws.service": serviceId,
           });
 
-          const shapes = yield* Schema.decodeUnknownEffect(Schema.JsonObject)(
-            smithy.shapes,
+          const { sdkId } = yield* operations.readClientIdentity(
+            smithy,
+            serviceId,
           );
-          const service = yield* Schema.decodeUnknownEffect(SmithyService)(
-            shapes[serviceId],
-          );
-
-          const serviceName =
-            source.serviceName ?? service.traits["aws.api#service"].sdkId;
-
-          return { source, smithy, serviceName };
+          return {
+            source,
+            smithy,
+            serviceName: source.serviceName ?? sdkId,
+            packageName: source.packageName ?? operations.packageName(sdkId),
+          };
         },
       );
 
@@ -107,31 +96,15 @@ export class AwsServiceClientGeneration extends Context.Service<AwsServiceClient
        */
       const generate = Effect.fn("codegen.aws.client")(function* (
         manifest: string,
-        selection: { readonly manifestOperations?: boolean } = {},
       ) {
-        const { source, smithy, serviceName } = yield* readManifest(manifest);
-        const { serviceId } = source.smithy;
-        const selected = yield* Match.value({
-          useManifest: selection.manifestOperations,
-          operations: source.smithy.operations,
-        }).pipe(
-          Match.when(
-            { useManifest: true, operations: Match.defined },
-            ({ operations }) => Effect.succeed({ serviceId, operations }),
-          ),
-          Match.when({ useManifest: true }, () =>
-            Effect.fail(
-              new MissingAwsOperationSelection({
-                message: `No Smithy operations are declared in ${manifest}.`,
-              }),
-            ),
-          ),
-          Match.orElse(() => Effect.succeed({ serviceId })),
-        );
+        const { source, smithy, serviceName, packageName } =
+          yield* readManifest(manifest);
 
         return yield* operations.publishClient(
-          { source: { smithy: selected }, smithy },
+          smithy,
+          source.smithy.serviceId,
           serviceName,
+          packageName,
         );
       });
 
@@ -155,27 +128,63 @@ export class AwsServiceClientGeneration extends Context.Service<AwsServiceClient
         );
       });
 
+      const prepare = Effect.fn("codegen.aws.client.prepare")(function* (
+        manifest: string,
+      ) {
+        const { source, smithy, serviceName, packageName } =
+          yield* readManifest(manifest);
+        const client = yield* operations.prepareClient(
+          smithy,
+          source.smithy.serviceId,
+          serviceName,
+          packageName,
+        );
+        return { manifest, client };
+      });
+
+      const failure = (manifest: string) => (error: Error) => ({
+        manifest,
+        cause: error.name,
+        message: String(error),
+      });
+
       /**
-       * The generateBatch method attempts each distinct manifest and returns
-       * the published entry files. If any manifest fails, callers can inspect
-       * AwsClientBatchFailed for both the published paths and individual errors.
+       * The generateBatch method reports manifest errors separately so other
+       * services can still publish. A shared validation failure keeps every
+       * previous client in place and reports the compiler or Biome error once.
        *
        * @see ../../refs/effect/packages/effect/src/Effect.ts (partition)
+       * @see ../../refs/effect/packages/effect/src/Array.ts (dedupeWith)
        */
       const generateBatch = Effect.fn("codegen.aws.batch")(function* (
         manifests: ReadonlyArray<string>,
       ) {
-        const [published, failures] = yield* Effect.partition(
+        const [ready, rejected] = yield* Effect.partition(
           Arr.dedupe(manifests),
           (manifest) =>
-            generate(manifest).pipe(
-              Effect.mapError((error) => ({
-                manifest,
-                cause: error.name,
-                message: String(error),
-              })),
-            ),
+            prepare(manifest).pipe(Effect.mapError(failure(manifest))),
+          { concurrency: 1 },
         );
+
+        const distinct = Arr.dedupeWith(
+          ready,
+          (left, right) => left.client.entry === right.client.entry,
+        );
+        const clients = Arr.map(distinct, ({ client }) => client);
+        const entries = Arr.map(clients, ({ entry }) => entry);
+
+        const { published, failures } = yield* operations
+          .publishClients(clients)
+          .pipe(
+            Effect.when(Effect.succeed(entries.length > 0)),
+            Effect.match({
+              onSuccess: () => ({ published: entries, failures: rejected }),
+              onFailure: (error) => ({
+                published: [],
+                failures: Arr.append(rejected, failure("batch")(error)),
+              }),
+            }),
+          );
 
         yield* Effect.fail(
           new AwsClientBatchFailed({ published, failures }),

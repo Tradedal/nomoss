@@ -1,0 +1,9 @@
+{
+  "serviceName": "ConnectContactLens",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/connect-contact-lens/service/2020-08-21/connect-contact-lens-2020-08-21.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "52a7e7b7629c9824d086be30258b4db7fe59962d9e2060d745c14c7c467cb408",
+    "serviceId": "com.amazonaws.connectcontactlens#AmazonConnectContactLens"
+  }
+}

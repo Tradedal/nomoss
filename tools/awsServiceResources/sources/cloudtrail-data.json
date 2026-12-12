@@ -1,0 +1,9 @@
+{
+  "serviceName": "CloudTrailData",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/cloudtrail-data/service/2021-08-11/cloudtrail-data-2021-08-11.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "3975f9029ebfae33abce2dee60fe17304c7aad3bcf83ec8c452793f3d6a554aa",
+    "serviceId": "com.amazonaws.cloudtraildata#CloudTrailDataService"
+  }
+}

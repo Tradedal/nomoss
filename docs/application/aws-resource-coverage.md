@@ -2,11 +2,12 @@
 
 ## Resources a stack can manage
 
-The [management registry](../../providers/aws/generated/managementRegistry.ts) lists the resource types with native AWS policies. The table uses the resource names from the generated TypeScript declarations.
+The [management registry](../../providers/aws/generated/managementRegistry.ts) supplies native AWS policies for 60 of the 182 generated resource declarations. The table uses the resource names from the generated TypeScript declarations.
 
 | AWS service | Resources |
 | --- | --- |
-| API Gateway V2 | Api, ApiMapping, Authorizer, DomainName, Integration, Route, Stage |
+| Amplify | App, BackendEnvironment, Branch, Deployment, Domain, Job, Webhook |
+| API Gateway V2 | Api, ApiMapping, Authorizer, Deployment, DomainName, Integration, IntegrationResponse, Model, Portal, PortalProduct, ProductPage, ProductRestEndpointPage, Route, RouteResponse, RoutingRule, Stage, VpcLink |
 | Certificate Manager (ACM) | Certificate |
 | CloudFront | Distribution, OriginAccessControl |
 | CloudWatch | Alarm |
@@ -14,8 +15,9 @@ The [management registry](../../providers/aws/generated/managementRegistry.ts) l
 | Cognito | UserPool, UserPoolClient, UserPoolDomain |
 | DynamoDB | Table |
 | EC2 | Elastic IP (EIP), InternetGateway, NatGateway, Route, RouteTable, Subnet, SubnetRouteTableAssociation, VPC, VPCEndpoint, VPCGatewayAttachment |
+| ECR | Repository |
 | EventBridge | Rule |
-| IAM | Role |
+| IAM | GroupPolicy, Role, RolePolicy, UserPolicy |
 | Lambda | EventInvokeConfig, Function, Permission |
 | Resource Access Manager (RAM) | ResourceShare |
 | Route 53 | HostedZone, RecordSet |
@@ -23,9 +25,13 @@ The [management registry](../../providers/aws/generated/managementRegistry.ts) l
 | SQS | Queue, QueueInlinePolicy |
 | Systems Manager | Parameter |
 
+## Adopt existing resources
+
+A stack can [adopt an SNS topic, SQS queue or ECR repository by ARN](resource-operations.md#adopt-an-existing-aws-resource-by-arn). All three support adoption and reconciliation. SQS queues and ECR repositories also support updates and deletion. Set `retainOnDelete: true` to release ownership on removal and keep the resource in AWS.
+
 ## Core AWS declarations
 
-Import a [generated resource declaration](../../providers/aws/generated/resources/) from `@nomoss/aws/resources/<service>/<resource>`, for example `@nomoss/aws/resources/sqs/queue`. The [declaration manifest](../../tools/awsServiceResources/sources/resources.json) records the pinned AWS Registry source for each type. A stack rejects apply for a type that has a declaration but lacks a management policy.
+Import a [generated resource declaration](../../providers/aws/generated/resources/) from `@nomoss/aws-provider/resources/<service>/<resource>`, for example `@nomoss/aws-provider/resources/sqs/queue`. The [declaration manifest](../../tools/awsServiceResources/sources/resources.json) records the pinned AWS Registry source for each type. A stack rejects apply for a type that has a declaration but lacks a management policy.
 
 | Application need | Services with declarations |
 | --- | --- |
@@ -39,13 +45,27 @@ Import a [generated resource declaration](../../providers/aws/generated/resource
 
 The [Items API example](../../examples/items-api/README.md) declares an HTTP API, a Cognito JWT authorizer, one Lambda integration per route, and a stage that publishes the routes automatically. The custom domain maps to that stage.
 
+For a WebSocket API, declare a [request model](../../providers/aws/management/apigatewayv2/model.ts) with the API identifier, model name and JSON schema. A stack can change the schema at the same model ID. If AWS accepted the create request and the confirmation read failed, the next apply resumes with the saved API and model IDs.
+
+To change a WebSocket reply, pass the integration to `AWSIntegrationResponse` and the route to `AWSRouteResponse`. The [routing policies](../../providers/aws/management/apigatewayv2/routing.ts) update the response template and response model in place. Removing both response declarations keeps the route connected to its integration.
+
+Pass a [VPC link](../../providers/aws/generated/resources/apigatewayv2/vpclink.ts) to an integration as `ConnectionId` and set `ConnectionType` to `VPC_LINK`. The stack waits for the link before sending the integration request. A [routing rule](../../providers/aws/generated/resources/apigatewayv2/routingrule.ts) uses its domain ARN to address the rule and can change the target stage at the same rule ID.
+
+Use an [API deployment](../../providers/aws/generated/resources/apigatewayv2/deployment.ts) to take a snapshot of routes and integrations. Supply `StageName` to point an existing stage at the deployment. Move the stage to a different deployment before withdrawing that association. When a declaration withdraws an API's CORS settings or a stage's log configuration, Nomoss uses the corresponding delete operation and confirms the new settings before apply returns.
+
+Declare a [portal product](../../providers/aws/generated/resources/apigatewayv2/portalproduct.ts) and pass it as `PortalProductId` to a [product page](../../providers/aws/generated/resources/apigatewayv2/productpage.ts) or a [REST operation page](../../providers/aws/generated/resources/apigatewayv2/productrestendpointpage.ts). A [portal](../../providers/aws/generated/resources/apigatewayv2/portal.ts) selects which products to include. Nomoss can revise the draft at the same page ID and remove each page through its saved product ID. Publish the portal separately with the SDK's `publishPortal` operation when its contents are ready for visitors.
+
 ## Lambda
 
 The [Lambda Function policy](../../providers/aws/management/lambda/functionPolicy.ts) lets a stack create, update, reconcile, and remove a function through the native Lambda API. A stack can deploy new code to the same function and clear its environment by removing the declared settings. The stack keeps tags added outside its declaration. See the [Lambda tracker](../../attempts/dev-attempts_aws-lambda.md#lambda-function-rewrite) for the validation results.
 
-Import [eventBridgeRuleWithLambdaTargets](../../providers/aws/resources/events/targets.ts) from `@nomoss/aws/events/targets` to send events from a declared rule to functions in the same stack. Nomoss grants EventBridge invocation permission for that rule's ARN. The [live test](../../tests/aws/native/lambda/eventBridge.integration.test.ts) changed the payload sent to a report writer and removed the connection while keeping the function available.
+Import [eventBridgeRuleWithLambdaTargets](../../providers/aws/resources/events/targets.ts) from `@nomoss/aws-provider/events/targets` to send events from a declared rule to functions in the same stack. Nomoss grants EventBridge invocation permission for that rule's ARN. The [live test](../../tests/aws/native/lambda/eventBridge.integration.test.ts) changed the payload sent to a report writer and removed the connection while keeping the function available.
 
 A stack can manage [Lambda invocation settings](../../providers/aws/management/lambda/eventInvokeConfig.ts) and the [SQS queue](../../providers/aws/management/sqs/queue.ts) used for delivery of invocation records. The [live stack test](../../tests/aws/native/lambda/eventInvokeConfig.integration.test.ts) changed which outcomes were reported, then removed reporting while leaving the function and queue available.
+
+## Container images
+
+The [ECR repository policy](../../providers/aws/management/ecr/repository.ts) manages private repositories, including names such as `team/worker`. Use the repository's `RepositoryUri` output to identify the image location. A stack can change tag mutability, scanning, tags, access rules and lifecycle rules. ECR requires an empty repository for deletion by default. Setting `EmptyOnDelete: true` authorizes ECR to delete the images with the repository.
 
 ## Storage policies and monitoring
 
@@ -65,9 +85,13 @@ EventBridge includes all 14 pinned declarations across Events, EventSchemas, Sch
 
 The [native EventBridge rule policy](../../providers/aws/management/events/rule.ts) manages a rule's schedule or event pattern and its targets. The [native Systems Manager parameter policy](../../providers/aws/management/ssm/parameter.ts) manages parameter values and configuration.
 
+The [EventBridge V2 client](aws-sdk-client-coverage.md) exposes all 25 operations in its [Smithy model](../../tools/awsServiceResources/sources/eventbridgev2.json). The pinned Registry supplies no V2 declarations. V2 applications use the client directly for event buses, event sources, subscribers and resource policies. The existing `AWS::Events::EventBus` declaration describes the original EventBridge API.
+
 ## IAM
 
-Nomoss generates [declarations for 16 IAM types](../../providers/aws/generated/resources/iam/). The [Role policy](../../providers/aws/management/iam/role.ts) manages trust, inline policies, managed policy attachments, and tags. The [Role integration case](../../tests/aws/native/iam/role.integration.test.ts) checks an update at the same role ID and confirms removal from AWS and saved state. The other IAM declarations await policy registration.
+Nomoss generates [declarations for 16 IAM types](../../providers/aws/generated/resources/iam/). The [Role policy](../../providers/aws/management/iam/role.ts) manages trust, inline policies, managed policy attachments, and tags. The [Role integration case](../../tests/aws/native/iam/role.integration.test.ts) checks an update at the same role ID and confirms removal from AWS and saved state.
+
+Use [RolePolicy, GroupPolicy or UserPolicy](../../providers/aws/management/iam/inlinePolicy.ts) to manage one named inline policy independently of its principal. Declare each policy in one place. Creation refuses a name already in use on that principal. If another writer changes the document, the stack preserves it and reports the conflict.
 
 ## EC2 VPCs and subnets
 
@@ -103,68 +127,4 @@ CloudFront Functions, cache policies, origin request policies, and response head
 
 ## Foundational SDK inventory
 
-The [SDK feature table](aws-sdk-feature-support.md) describes protocol, routing, and credential support. This inventory records operation coverage and the results of AWS calls in `us-east-1`. An empty list confirms that the client decoded the response; a separate read verifies how it handles an existing resource.
-
-| Service | Pinned manifest | SDK result | Live verification |
-| --- | --- | --- | --- |
-| AWS Account Management | [account.json](../../tools/awsServiceResources/sources/account.json) | Published all 18 operations. | `GetRegionOptStatus` returned HTTP 403 `ForbiddenException`. [Trace](http://localhost:16686/trace/3c1c87cbca66d52fde124a50ba77a35c) |
-| ACM | [acm.json](../../tools/awsServiceResources/sources/acm.json) | Exports all 40 operations. Signed HTTP fixtures verified custom URLs with FIPS or dual stack. The response schemas preserve the key algorithm spelling AWS returns. | `GetAccountConfiguration` and `ListAcmeEndpoints` passed. The certificate policy used `DescribeCertificate` to confirm that ACM issued a DNS-validated certificate. |
-| API Gateway | [apigateway.json](../../tools/awsServiceResources/sources/apigateway.json) | Exports all 124 operations. `GetExport` accepts the export options map and returns the document bytes and modeled headers. | Pending. A signed request against an HTTP fixture requested integration extensions and decoded YAML bytes. |
-| API Gateway V2 | [apigatewayv2.json](../../tools/awsServiceResources/sources/apigatewayv2.json) | Exports all 103 operations. `ExportApi` returns the document bytes. | Pending. A signed request against an HTTP fixture decoded a YAML export. |
-| Application Auto Scaling | [application-auto-scaling.json](../../tools/awsServiceResources/sources/application-auto-scaling.json) | Published all 14 operations. | `DescribeScalableTargets` found no ECS scaling targets. [Trace](http://localhost:16686/trace/c9e278722857d4ddba7dc2b78012b824) |
-| AppSync | [appsync.json](../../tools/awsServiceResources/sources/appsync.json) | Exports all 74 operations. `GetIntrospectionSchema` returns SDL bytes. Local tests verify that `GetDataSourceIntrospection` [omits null members in nested field types](../../tests/aws/awsClient.test.ts#L1006) and [returns a model's SDL when requested](../../tests/aws/awsClient.test.ts#L1072). | `ListGraphqlApis` and `GetGraphqlApi` returned the same API ID and hyphenated name. `ListTagsForResource` returned the CloudFormation system tags from the API list. |
-| EC2 Auto Scaling | [auto-scaling.json](../../tools/awsServiceResources/sources/auto-scaling.json) | `@nomoss/aws/auto-scaling` exports all 68 operations. A signed `DescribeAutoScalingGroups` request against an HTTP fixture returned the desired capacity for a named group. | `DescribeAutoScalingGroups` decoded an empty group list. |
-| Backup | [backup.json](../../tools/awsServiceResources/sources/backup.json) | Published all 115 operations. | `ListBackupVaults` returned one vault. [Trace](http://localhost:16686/trace/97052ed826adb125b090f802d92b6a9e) |
-| Cloud Control | [cloudcontrol.json](../../tools/awsServiceResources/sources/cloudcontrol.json) | Published all 8 operations. | Pending. |
-| CloudFormation | [cloudformation.json](../../tools/awsServiceResources/sources/cloudformation.json) | Published all 90 operations. | `ListStacks` decoded active stack summaries. [Trace](http://localhost:16686/trace/d19db7a68e4081407eedec423edff59c) |
-| CloudFront | [cloudfront.json](../../tools/awsServiceResources/sources/cloudfront.json) | `@nomoss/aws/cloudfront` exports all 167 operations. A signed `ListTagsForResource` request against an HTTP fixture returned ownership tags for a distribution. | `ListPublicKeys` decoded an empty list. `ListDistributions` decoded a live distribution whose `HttpVersion` was `HTTP2`. |
-| CloudTrail | [cloudtrail.json](../../tools/awsServiceResources/sources/cloudtrail.json) | Published all 60 operations. | `DescribeTrails` found no trails in the selected region. A signed `GetTrail` call for an absent trail returned `TrailNotFoundException` and HTTP 400. [DescribeTrails trace](http://localhost:16686/trace/9efbacc2974ebcd6105622338b1c7c18) |
-| CloudWatch Logs | [cloudwatch-logs.json](../../tools/awsServiceResources/sources/cloudwatch-logs.json) | Published all 118 operations. | `DescribeLogGroups` returned a log group. [Trace](http://localhost:16686/trace/7aac20971bf6f74f9e821fffdf72deb4) |
-| CloudWatch | [cloudwatch.json](../../tools/awsServiceResources/sources/cloudwatch.json) | Published all 55 operations. | Pending. |
-| CodeBuild | [codebuild.json](../../tools/awsServiceResources/sources/codebuild.json) | Published all 59 operations. | `ListProjects` returned a project. [Trace](http://localhost:16686/trace/4523e3c1f84a81c8a049723a37cebedf) |
-| CodeDeploy | [codedeploy.json](../../tools/awsServiceResources/sources/codedeploy.json) | Published all 47 operations. | `ListApplications` found no applications. [Trace](http://localhost:16686/trace/b28549bdb711e5c889211f193dad0607) |
-| CodePipeline | [codepipeline.json](../../tools/awsServiceResources/sources/codepipeline.json) | Published all 44 operations. | `ListPipelines` returned a pipeline. [Trace](http://localhost:16686/trace/a5f93b0a46e167027e2c1d3acde6a7ea) |
-| Cognito User Pools | [cognito-identity-provider.json](../../tools/awsServiceResources/sources/cognito-identity-provider.json) | Published all 132 operations. | `ListUserPools` returned a user pool. [Trace](http://localhost:16686/trace/05cdaa88d97cab103ed7ddc49ee826f2) |
-| Cognito Identity | [cognito-identity.json](../../tools/awsServiceResources/sources/cognito-identity.json) | Published all 23 operations. | Pending. |
-| AWS Config | [config-service.json](../../tools/awsServiceResources/sources/config-service.json) | Published all 102 operations. | `DescribeConfigurationRecorders` found no recorders. [Trace](http://localhost:16686/trace/24f781b6390c588d2f4ccc65a55e1566) |
-| IAM Identity Center SSO | [credentials.json](../../tools/awsServiceResources/sources/credentials.json) | Published the credential selection: 1 of 4 operations. | Pending. |
-| IAM Identity Center OIDC | [credentials.json](../../tools/awsServiceResources/sources/credentials.json) | Published the credential selection: 1 of 4 operations. | Pending. |
-| AWS Sign-In | [credentials.json](../../tools/awsServiceResources/sources/credentials.json) | Exports `CreateOAuth2Token`. The [renewal test](../../tests/aws/awsLoginCredentials.test.ts) verified that an application can keep signing as the selected identity after its CLI session renews. | Pending. |
-| STS | [credentials.json](../../tools/awsServiceResources/sources/credentials.json) | Published the credential selection: 3 of 11 operations. | `GetCallerIdentity` matched the configured principal. [Trace](http://localhost:16686/trace/6f33a79098eb897246d6516244839d35) |
-| DataSync | [datasync.json](../../tools/awsServiceResources/sources/datasync.json) | Published all 53 operations. | `ListTasks` found no tasks. [Trace](http://localhost:16686/trace/d73dde96fe50b807ecf3e18b1c5cb21d) |
-| Direct Connect | [direct-connect.json](../../tools/awsServiceResources/sources/direct-connect.json) | Published all 73 operations. | `DescribeLocations` returned 14 locations. [Trace](http://localhost:16686/trace/18fa611665110c127c295a03ebbe2de5) |
-| DynamoDB | [dynamodb.json](../../tools/awsServiceResources/sources/dynamodb.json) | Published all 58 operations. | Pending. |
-| EC2 | [ec2.json](../../tools/awsServiceResources/sources/ec2.json) | Exports operations for VPCs, subnets, routes, route tables, subnet route table associations, internet gateways, gateway attachments, Elastic IPs, and NAT gateways. Describe operations for VPCs, subnets, route tables, internet gateways, and NAT gateways have page streams. | Live stacks verified subnet updates, route table reassignment, gateway tag ownership, and restoration of an active default route after VPC replacement. The local private routing case verifies Elastic IP recovery, NAT routing, and teardown. |
-| ECR | [ecr.json](../../tools/awsServiceResources/sources/ecr.json) | Published all 62 operations. | `DescribeRepositories` returned a repository. [Trace](http://localhost:16686/trace/2a9b05a299113e0e3847d7170f8b0d5d) |
-| ECS | [ecs.json](../../tools/awsServiceResources/sources/ecs.json) | Published all 88 operations. | Pending. |
-| EFS | [efs.json](../../tools/awsServiceResources/sources/efs.json) | Published all 31 operations. | `DescribeFileSystems` returned a file system. [Trace](http://localhost:16686/trace/75d549855a41c88915f6a274c1f03d1c) |
-| EKS | [eks.json](../../tools/awsServiceResources/sources/eks.json) | Published all 70 operations. | `ListClusters` found no clusters. [Trace](http://localhost:16686/trace/507392fa1b410b1ff80d7766e127fc04) |
-| Elastic Load Balancing V2 | [elastic-load-balancing-v2.json](../../tools/awsServiceResources/sources/elastic-load-balancing-v2.json) | Published all 51 operations. | `DescribeLoadBalancers` returned an empty list. |
-| EventBridge | [eventbridge.json](../../tools/awsServiceResources/sources/eventbridge.json) | Published all 57 operations. | `ListEventBuses` returned an event bus. [Trace](http://localhost:16686/trace/83409987edeb16e64a75e4491185f96c) |
-| FSx | [fsx.json](../../tools/awsServiceResources/sources/fsx.json) | Published all 48 operations. | `DescribeFileSystems` found no file systems. [Trace](http://localhost:16686/trace/a6bc905b34bde27a3b1de15233c98278) |
-| IAM | [iam.json](../../tools/awsServiceResources/sources/iam.json) | Published all 180 operations. | `GetRole` verified the configured role and reported the modeled error for an absent role. [Trace](http://localhost:16686/trace/9961167bea2fa03dcea24b7b095e425b) |
-| Identity Store | [identitystore.json](../../tools/awsServiceResources/sources/identitystore.json) | Published all 22 operations. | The `ListGroups` decoder could not find `Groups[0].ExternalIds[0].Id`. [Trace](http://localhost:16686/trace/6be6db5cc5bab6851fb40763b7c93edb) |
-| Kinesis Data Streams | [kinesis.json](../../tools/awsServiceResources/sources/kinesis.json) | Exports all 45 operations, including `SubscribeToShard` as an HTTP/2 event stream. | [Signed HTTP/2 tests](../../tests/aws/awsKinesis.test.ts) verified record order, a modeled error after records, and response closure when the subscriber stops reading. |
-| KMS | [kms.json](../../tools/awsServiceResources/sources/kms.json) | Published all 56 operations. | Pending. |
-| Lambda | [lambda.json](../../tools/awsServiceResources/sources/lambda.json) | Publishes 24 of 88 operations, including `Invoke` and function management. | The live stack verified the function's response before and after code and configuration changes, then removed the function. |
-| AWS Organizations | [organizations.json](../../tools/awsServiceResources/sources/organizations.json) | Published all 63 operations. | `DescribeOrganization` returned the current organization. [Trace](http://localhost:16686/trace/49925166e593bb4f4582f9d3d53eaeea) |
-| EventBridge Pipes | [pipes.json](../../tools/awsServiceResources/sources/pipes.json) | Published all 10 operations. | `ListPipes` found no pipes. `DescribePipe` returned the modeled `NotFoundException` for a fresh name. [Trace](http://localhost:16686/trace/7e15564c26a9c647e700417f61f08540) |
-| RDS | [rds.json](../../tools/awsServiceResources/sources/rds.json) | Exports all 168 AWS Query operations. A signed local `DescribeDBRecommendations` read followed the continuation token and decoded both pages. | Pending. |
-| Route 53 | [route-53.json](../../tools/awsServiceResources/sources/route-53.json) | Publishes all 71 operations. Hosted-zone and reusable delegation-set listings accept a first page without an echoed `Marker`. | The [SDK integration test](../../tests/aws/route53.integration.test.ts) created and listed an isolated zone, changed a TXT record, and verified cleanup. A separate signed `ListReusableDelegationSets` call decoded the live response. |
-| Route 53 Domains | [route-53-domains.json](../../tools/awsServiceResources/sources/route-53-domains.json) | Reads domain details, updates registrar name servers, and reads the submitted operation's status. | `GetDomainDetail` decoded the modeled `UnsupportedTLD` error. |
-| AWS Resource Access Manager | [ram.json](../../tools/awsServiceResources/sources/ram.json) | Publishes the operations needed to configure resource shares and their associations. | A signed `GetResourceShares` decoded an empty list. |
-| Route 53 Resolver | [route53resolver.json](../../tools/awsServiceResources/sources/route53resolver.json) | Published all 72 operations. | `ListResolverRules` failed decoding an empty `CreatorRequestId`. [Trace](http://localhost:16686/trace/d192ee96f004997895ffeffde97bd56d) |
-| S3 Control | [s3-control.json](../../tools/awsServiceResources/sources/s3-control.json) | Published all 97 operations. | `ListJobs` returned an empty list. |
-| S3 Tables | [s3tables.json](../../tools/awsServiceResources/sources/s3tables.json) | Exports 49 operations and a [TableBucket declaration](../../providers/aws/generated/resources/s3tables/tablebucket.ts). | The client and declaration compile from the pinned models. Live calls and native stack management are pending. |
-| S3 | [s3.json](../../tools/awsServiceResources/sources/s3.json) | Exports all 112 operations. Local tests cover [general purpose bucket creation, lookup, and removal](../../tests/aws/awsClient.test.ts#L519), [`GetObject` through regional access point and Outposts ARNs](../../tests/aws/awsClient.test.ts#L545), and [directory bucket downloads before and after session expiration](../../tests/aws/awsS3Express.test.ts). | Earlier live bucket and object operations passed. See [SDK checks](../../attempts/dev-attempts_aws-client-validation.md#completed-work). |
-| EventBridge Scheduler | [scheduler.json](../../tools/awsServiceResources/sources/scheduler.json) | Published all 12 operations. | Pending. |
-| EventBridge Schemas | [schemas.json](../../tools/awsServiceResources/sources/schemas.json) | Exports all 31 operations. `GetCodeBindingSource` returns the source bytes for the requested version and language. | Pending. A signed request against an HTTP fixture returned TypeScript source bytes. |
-| Secrets Manager | [secrets-manager.json](../../tools/awsServiceResources/sources/secrets-manager.json) | Published all 23 operations. | `ListSecrets` returned secret metadata. [Trace](http://localhost:16686/trace/422e350531c7d0b950bc5e46b167d1a0) |
-| Shield | [shield.json](../../tools/awsServiceResources/sources/shield.json) | Published all 36 operations. | `GetSubscriptionState` returned `INACTIVE`. [Trace](http://localhost:16686/trace/7b965483288a7324c7955729e3be7019) |
-| SNS | [sns.json](../../tools/awsServiceResources/sources/sns.json) | Published all 42 operations. | Pending. |
-| SQS | [sqs.json](../../tools/awsServiceResources/sources/sqs.json) | Published all 23 operations. | The live case created a queue, changed its visibility timeout and confirmed deletion. |
-| Systems Manager | [ssm.json](../../tools/awsServiceResources/sources/ssm.json) | Published all 152 operations. | `DescribeParameters` returned a parameter. `GetParameter` reopened it at the listed version. [Trace](http://localhost:16686/trace/7b2953ece83ff0a0647811eed00e40b8) |
-| IAM Identity Center Admin | [sso-admin.json](../../tools/awsServiceResources/sources/sso-admin.json) | Published all 79 operations. | `ListInstances` returned an IAM Identity Center instance. [Trace](http://localhost:16686/trace/6be6db5cc5bab6851fb40763b7c93edb) |
-| Step Functions | [stepFunctions.json](../../tools/awsServiceResources/sources/stepFunctions.json) | Published all 37 operations. | `ListStateMachines` returned a state machine. [Trace](http://localhost:16686/trace/aed9a46c67089cc31fa469ac812c15f3) |
-| Storage Gateway | [storage-gateway.json](../../tools/awsServiceResources/sources/storage-gateway.json) | Published all 96 operations. | `ListGateways` found no gateways. [Trace](http://localhost:16686/trace/3e04b82088afe0b2abf1383a70a4d6a7) |
-| WAFv2 | [wafv2.json](../../tools/awsServiceResources/sources/wafv2.json) | Published all 59 operations. | `ListWebACLs` failed decoding an empty `Description`. [Trace](http://localhost:16686/trace/a7dcb2f0395bd47fdecdba80062887c3) |
+See [AWS SDK service client coverage](aws-sdk-client-coverage.md) for operation counts and verification.

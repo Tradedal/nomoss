@@ -1,12 +1,12 @@
 import { NodeServices } from "@effect/platform-node";
 import { assert, describe, it } from "@effect/vitest";
-import { makeS3Client } from "@nomoss/aws/s3";
+import { makeS3Client } from "@nomoss/aws-sdk/s3";
 import type {
   GetBucketAbacOutput,
   HeadBucketRequest,
-} from "@nomoss/aws/s3/schemas";
-import { makeS3ControlClient } from "@nomoss/aws/s3-control";
-import type { ListTagsForResourceRequest } from "@nomoss/aws/s3-control/schemas";
+} from "@nomoss/aws-sdk/s3/schemas";
+import { makeS3ControlClient } from "@nomoss/aws-sdk/s3-control";
+import type { ListTagsForResourceRequest } from "@nomoss/aws-sdk/s3-control/schemas";
 import { Context, Effect, Exit, Layer, Match, Schema, Stream } from "effect";
 import { SecureRandom } from "effect/crypto";
 import { HttpClient, HttpClientResponse } from "effect/http";

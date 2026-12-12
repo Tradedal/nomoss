@@ -1,0 +1,9 @@
+{
+  "serviceName": "SSMIncidents",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/ssm-incidents/service/2018-05-10/ssm-incidents-2018-05-10.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "e131fb5df18bdf4f596122b1f7d4dd6995a1607cb682aa2093a20b64ec2efed9",
+    "serviceId": "com.amazonaws.ssmincidents#SSMIncidents"
+  }
+}

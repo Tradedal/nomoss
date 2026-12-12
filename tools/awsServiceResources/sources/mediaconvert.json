@@ -1,0 +1,9 @@
+{
+  "serviceName": "MediaConvert",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/mediaconvert/service/2017-08-29/mediaconvert-2017-08-29.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "e0226f80d241d8ace45ee3269f40e22240086006020fc72ebfa0e7190d16f2d1",
+    "serviceId": "com.amazonaws.mediaconvert#MediaConvert"
+  }
+}

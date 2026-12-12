@@ -7,6 +7,495 @@
   },
   "resources": [
     {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-amplify-app.json",
+      "management": {
+        "module": "amplify/applications",
+        "export": "AmplifyAppPolicy"
+      },
+      "stableOutputsOnUpdate": ["AppId", "Arn"],
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "96c2850e76b0665c3434054753065a11d1e10e36cf2a0128479628df7c7dc341",
+      "corrections": [
+        {
+          "id": "amplify-app-appname-unicode-pattern",
+          "reason": "Match line breaks as well as other characters, as required by the dotAll flag.",
+          "op": "replace",
+          "path": [
+            "properties",
+            "AppName",
+            "pattern"
+          ],
+          "expected": "(?s).+",
+          "value": "[\\s\\S]+"
+        },
+        {
+          "id": "amplify-app-arn-unicode-pattern",
+          "reason": "Match line breaks as well as other characters, as required by the dotAll flag.",
+          "op": "replace",
+          "path": [
+            "properties",
+            "Arn",
+            "pattern"
+          ],
+          "expected": "(?s).*",
+          "value": "[\\s\\S]*"
+        },
+        {
+          "id": "amplify-app-buildspec-unicode-pattern",
+          "reason": "Match line breaks as well as other characters, as required by the dotAll flag.",
+          "op": "replace",
+          "path": [
+            "properties",
+            "BuildSpec",
+            "pattern"
+          ],
+          "expected": "(?s).+",
+          "value": "[\\s\\S]+"
+        },
+        {
+          "id": "amplify-app-computerolearn-unicode-pattern",
+          "reason": "Match line breaks as well as other characters, as required by the dotAll flag.",
+          "op": "replace",
+          "path": [
+            "properties",
+            "ComputeRoleArn",
+            "pattern"
+          ],
+          "expected": "(?s).*",
+          "value": "[\\s\\S]*"
+        },
+        {
+          "id": "amplify-app-customheaders-unicode-pattern",
+          "reason": "Match line breaks as well as other characters, as required by the dotAll flag.",
+          "op": "replace",
+          "path": [
+            "properties",
+            "CustomHeaders",
+            "pattern"
+          ],
+          "expected": "(?s).*",
+          "value": "[\\s\\S]*"
+        },
+        {
+          "id": "amplify-app-description-unicode-pattern",
+          "reason": "Match line breaks as well as other characters, as required by the dotAll flag.",
+          "op": "replace",
+          "path": [
+            "properties",
+            "Description",
+            "pattern"
+          ],
+          "expected": "(?s).*",
+          "value": "[\\s\\S]*"
+        },
+        {
+          "id": "amplify-app-iamservicerole-unicode-pattern",
+          "reason": "Match line breaks as well as other characters, as required by the dotAll flag.",
+          "op": "replace",
+          "path": [
+            "properties",
+            "IAMServiceRole",
+            "pattern"
+          ],
+          "expected": "(?s).*",
+          "value": "[\\s\\S]*"
+        },
+        {
+          "id": "amplify-app-name-unicode-pattern",
+          "reason": "Match line breaks as well as other characters, as required by the dotAll flag.",
+          "op": "replace",
+          "path": [
+            "properties",
+            "Name",
+            "pattern"
+          ],
+          "expected": "(?s).+",
+          "value": "[\\s\\S]+"
+        },
+        {
+          "id": "amplify-app-oauthtoken-unicode-pattern",
+          "reason": "Match line breaks as well as other characters, as required by the dotAll flag.",
+          "op": "replace",
+          "path": [
+            "properties",
+            "OauthToken",
+            "pattern"
+          ],
+          "expected": "(?s).*",
+          "value": "[\\s\\S]*"
+        },
+        {
+          "id": "amplify-app-repository-unicode-pattern",
+          "reason": "Match line breaks as well as other characters, as required by the dotAll flag.",
+          "op": "replace",
+          "path": [
+            "properties",
+            "Repository",
+            "pattern"
+          ],
+          "expected": "(?s).*",
+          "value": "[\\s\\S]*"
+        },
+        {
+          "id": "amplify-app-autobranchcreationconfig-framework-unicode-pattern",
+          "reason": "Match line breaks as well as other characters, as required by the dotAll flag.",
+          "op": "replace",
+          "path": [
+            "definitions",
+            "AutoBranchCreationConfig",
+            "properties",
+            "Framework",
+            "pattern"
+          ],
+          "expected": "(?s).*",
+          "value": "[\\s\\S]*"
+        },
+        {
+          "id": "amplify-app-autobranchcreationconfig-pullrequestenvironmentname-unicode-pattern",
+          "reason": "Match line breaks as well as other characters, as required by the dotAll flag.",
+          "op": "replace",
+          "path": [
+            "definitions",
+            "AutoBranchCreationConfig",
+            "properties",
+            "PullRequestEnvironmentName",
+            "pattern"
+          ],
+          "expected": "(?s).*",
+          "value": "[\\s\\S]*"
+        },
+        {
+          "id": "amplify-app-customrule-condition-unicode-pattern",
+          "reason": "Match line breaks as well as other characters, as required by the dotAll flag.",
+          "op": "replace",
+          "path": [
+            "definitions",
+            "CustomRule",
+            "properties",
+            "Condition",
+            "pattern"
+          ],
+          "expected": "(?s).*",
+          "value": "[\\s\\S]*"
+        },
+        {
+          "id": "amplify-app-customrule-target-unicode-pattern",
+          "reason": "Match line breaks as well as other characters, as required by the dotAll flag.",
+          "op": "replace",
+          "path": [
+            "definitions",
+            "CustomRule",
+            "properties",
+            "Target",
+            "pattern"
+          ],
+          "expected": "(?s).+",
+          "value": "[\\s\\S]+"
+        },
+        {
+          "id": "amplify-app-customrule-source-unicode-pattern",
+          "reason": "Match line breaks as well as other characters, as required by the dotAll flag.",
+          "op": "replace",
+          "path": [
+            "definitions",
+            "CustomRule",
+            "properties",
+            "Source",
+            "pattern"
+          ],
+          "expected": "(?s).+",
+          "value": "[\\s\\S]+"
+        },
+        {
+          "id": "amplify-app-environmentvariable-name-unicode-pattern",
+          "reason": "Match line breaks as well as other characters, as required by the dotAll flag.",
+          "op": "replace",
+          "path": [
+            "definitions",
+            "EnvironmentVariable",
+            "properties",
+            "Name",
+            "pattern"
+          ],
+          "expected": "(?s).*",
+          "value": "[\\s\\S]*"
+        },
+        {
+          "id": "amplify-app-environmentvariable-value-unicode-pattern",
+          "reason": "Match line breaks as well as other characters, as required by the dotAll flag.",
+          "op": "replace",
+          "path": [
+            "definitions",
+            "EnvironmentVariable",
+            "properties",
+            "Value",
+            "pattern"
+          ],
+          "expected": "(?s).*",
+          "value": "[\\s\\S]*"
+        }
+      ]
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-amplify-branch.json",
+      "management": {
+        "module": "amplify/applications",
+        "export": "AmplifyBranchPolicy"
+      },
+      "savedProperties": ["AppId", "BranchName"],
+      "stableOutputsOnUpdate": ["AppId", "BranchName", "Arn"],
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "5e91a7b8e1d4dea25215841fc310ede6eb089473263535cb195a6b8c85fd13c9",
+      "corrections": [
+        {
+          "id": "amplify-branch-arn-unicode-pattern",
+          "reason": "Match line breaks as well as other characters, as required by the dotAll flag.",
+          "op": "replace",
+          "path": [
+            "properties",
+            "Arn",
+            "pattern"
+          ],
+          "expected": "(?s).*",
+          "value": "[\\s\\S]*"
+        },
+        {
+          "id": "amplify-branch-branchname-unicode-pattern",
+          "reason": "Match line breaks as well as other characters, as required by the dotAll flag.",
+          "op": "replace",
+          "path": [
+            "properties",
+            "BranchName",
+            "pattern"
+          ],
+          "expected": "(?s).+",
+          "value": "[\\s\\S]+"
+        },
+        {
+          "id": "amplify-branch-buildspec-unicode-pattern",
+          "reason": "Match line breaks as well as other characters, as required by the dotAll flag.",
+          "op": "replace",
+          "path": [
+            "properties",
+            "BuildSpec",
+            "pattern"
+          ],
+          "expected": "(?s).+",
+          "value": "[\\s\\S]+"
+        },
+        {
+          "id": "amplify-branch-computerolearn-unicode-pattern",
+          "reason": "Match line breaks as well as other characters, as required by the dotAll flag.",
+          "op": "replace",
+          "path": [
+            "properties",
+            "ComputeRoleArn",
+            "pattern"
+          ],
+          "expected": "(?s).*",
+          "value": "[\\s\\S]*"
+        },
+        {
+          "id": "amplify-branch-description-unicode-pattern",
+          "reason": "Match line breaks as well as other characters, as required by the dotAll flag.",
+          "op": "replace",
+          "path": [
+            "properties",
+            "Description",
+            "pattern"
+          ],
+          "expected": "(?s).*",
+          "value": "[\\s\\S]*"
+        },
+        {
+          "id": "amplify-branch-framework-unicode-pattern",
+          "reason": "Match line breaks as well as other characters, as required by the dotAll flag.",
+          "op": "replace",
+          "path": [
+            "properties",
+            "Framework",
+            "pattern"
+          ],
+          "expected": "(?s).*",
+          "value": "[\\s\\S]*"
+        },
+        {
+          "id": "amplify-branch-pullrequestenvironmentname-unicode-pattern",
+          "reason": "Match line breaks as well as other characters, as required by the dotAll flag.",
+          "op": "replace",
+          "path": [
+            "properties",
+            "PullRequestEnvironmentName",
+            "pattern"
+          ],
+          "expected": "(?s).*",
+          "value": "[\\s\\S]*"
+        },
+        {
+          "id": "amplify-branch-environmentvariable-name-unicode-pattern",
+          "reason": "Match line breaks as well as other characters, as required by the dotAll flag.",
+          "op": "replace",
+          "path": [
+            "definitions",
+            "EnvironmentVariable",
+            "properties",
+            "Name",
+            "pattern"
+          ],
+          "expected": "(?s).*",
+          "value": "[\\s\\S]*"
+        },
+        {
+          "id": "amplify-branch-environmentvariable-value-unicode-pattern",
+          "reason": "Match line breaks as well as other characters, as required by the dotAll flag.",
+          "op": "replace",
+          "path": [
+            "definitions",
+            "EnvironmentVariable",
+            "properties",
+            "Value",
+            "pattern"
+          ],
+          "expected": "(?s).*",
+          "value": "[\\s\\S]*"
+        }
+      ]
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-amplify-domain.json",
+      "management": {
+        "module": "amplify/domain",
+        "export": "AmplifyDomainPolicy"
+      },
+      "savedProperties": [
+        "AppId",
+        "DomainName"
+      ],
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "c18f3fa3fe29ff00032467e98d99d2789c74aa9c01fd84dc16b3b5488c23e280",
+      "corrections": [
+        {
+          "id": "amplify-domain-arn-unicode-pattern",
+          "reason": "Match line breaks as well as other characters, as required by the dotAll flag.",
+          "op": "replace",
+          "path": [
+            "properties",
+            "Arn",
+            "pattern"
+          ],
+          "expected": "(?s).*",
+          "value": "[\\s\\S]*"
+        },
+        {
+          "id": "amplify-domain-autosubdomaincreationpatterns-unicode-pattern",
+          "reason": "Match line breaks as well as other characters, as required by the dotAll flag.",
+          "op": "replace",
+          "path": [
+            "properties",
+            "AutoSubDomainCreationPatterns",
+            "items",
+            "pattern"
+          ],
+          "expected": "(?s).+",
+          "value": "[\\s\\S]+"
+        },
+        {
+          "id": "amplify-domain-prefix-unicode-pattern",
+          "reason": "Match line breaks as well as other characters, as required by the dotAll flag.",
+          "op": "replace",
+          "path": [
+            "definitions",
+            "SubDomainSetting",
+            "properties",
+            "Prefix",
+            "pattern"
+          ],
+          "expected": "(?s).*",
+          "value": "[\\s\\S]*"
+        },
+        {
+          "id": "amplify-domain-branchname-unicode-pattern",
+          "reason": "Match line breaks as well as other characters, as required by the dotAll flag.",
+          "op": "replace",
+          "path": [
+            "definitions",
+            "SubDomainSetting",
+            "properties",
+            "BranchName",
+            "pattern"
+          ],
+          "expected": "(?s).+",
+          "value": "[\\s\\S]+"
+        },
+        {
+          "id": "amplify-domain-certificate-arn",
+          "reason": "The output pattern includes literal quotes around the ARN. Apply the same ARN pattern as CertificateSettings.CustomCertificateArn.",
+          "op": "replace",
+          "path": [
+            "definitions",
+            "Certificate",
+            "properties",
+            "CertificateArn",
+            "pattern"
+          ],
+          "expected": "\"^arn:aws:acm:[a-z0-9-]+:\\d{12}:certificate\\/.+$\"",
+          "value": "^arn:aws:acm:[a-z0-9-]+:\\d{12}:certificate\\/.+$"
+        }
+      ]
+    },
+    {
+      "sdk": "AWS::Amplify::BackendEnvironment",
+      "management": {
+        "module": "amplify/backendEnvironment",
+        "export": "AmplifyBackendEnvironmentPolicy"
+      },
+      "savedProperties": [
+        "AppId",
+        "EnvironmentName"
+      ]
+    },
+    {
+      "sdk": "AWS::Amplify::Webhook",
+      "management": {
+        "module": "amplify/webhook",
+        "export": "AmplifyWebhookPolicy"
+      },
+      "savedProperties": [
+        "AppId",
+        "BranchName"
+      ],
+      "stateSecretOutputKeys": [
+        "WebhookUrl"
+      ]
+    },
+    {
+      "sdk": "AWS::Amplify::Job",
+      "management": {
+        "module": "amplify/jobs",
+        "export": "AmplifyJobPolicy"
+      },
+      "savedProperties": [
+        "AppId",
+        "BranchName"
+      ]
+    },
+    {
+      "sdk": "AWS::Amplify::Deployment",
+      "management": {
+        "module": "amplify/jobs",
+        "export": "AmplifyDeploymentPolicy"
+      },
+      "savedProperties": [
+        "AppId",
+        "BranchName"
+      ]
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-internetmonitor-monitor.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "9daacdf6b41b21122de5786babdc8fd399b210e24a1a7196c504b970f03d62dd"
+    },
+    {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-appsync-api.json",
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "075daa285ea3ea2daf187bd47c319610266177c3d548007acb6b42f5c0d8520f",
@@ -151,7 +640,9 @@
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-appsync-apikey.json",
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "5f740d7d981f6e7a979484e22445df25127e2c73ffebdba201f969e00d750fca",
-      "stateSecretOutputKeys": ["ApiKey"]
+      "stateSecretOutputKeys": [
+        "ApiKey"
+      ]
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-appsync-channelnamespace.json",
@@ -259,14 +750,29 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-iam-rolepolicy.json",
-      "corrections": [{
-        "id": "require-inline-policy-document",
-        "reason": "The Registry create handler uses PutRolePolicy, whose Smithy request requires PolicyDocument.",
-        "op": "replace",
-        "path": ["required"],
-        "expected": ["PolicyName", "RoleName"],
-        "value": ["PolicyName", "RoleName", "PolicyDocument"]
-      }],
+      "management": {
+        "module": "iam/inlinePolicy",
+        "export": "IamInlinePolicy"
+      },
+      "corrections": [
+        {
+          "id": "require-inline-policy-document",
+          "reason": "The Registry create handler uses PutRolePolicy, whose Smithy request requires PolicyDocument.",
+          "op": "replace",
+          "path": [
+            "required"
+          ],
+          "expected": [
+            "PolicyName",
+            "RoleName"
+          ],
+          "value": [
+            "PolicyName",
+            "RoleName",
+            "PolicyDocument"
+          ]
+        }
+      ],
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "1d002b01bf0266927d83036737a8a70e860279d46012523b20bb171c603f9222"
     },
@@ -277,14 +783,29 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-iam-userpolicy.json",
-      "corrections": [{
-        "id": "require-inline-policy-document",
-        "reason": "The Registry create handler uses PutUserPolicy, whose Smithy request requires PolicyDocument.",
-        "op": "replace",
-        "path": ["required"],
-        "expected": ["PolicyName", "UserName"],
-        "value": ["PolicyName", "UserName", "PolicyDocument"]
-      }],
+      "management": {
+        "module": "iam/inlinePolicy",
+        "export": "IamInlinePolicy"
+      },
+      "corrections": [
+        {
+          "id": "require-inline-policy-document",
+          "reason": "The Registry create handler uses PutUserPolicy, whose Smithy request requires PolicyDocument.",
+          "op": "replace",
+          "path": [
+            "required"
+          ],
+          "expected": [
+            "PolicyName",
+            "UserName"
+          ],
+          "value": [
+            "PolicyName",
+            "UserName",
+            "PolicyDocument"
+          ]
+        }
+      ],
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "c59a805ff31baf3d75eb3bd751797d9e4931e76acdb731af02520f9466145fb8"
     },
@@ -295,14 +816,29 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-iam-grouppolicy.json",
-      "corrections": [{
-        "id": "require-inline-policy-document",
-        "reason": "The Registry create handler uses PutGroupPolicy, whose Smithy request requires PolicyDocument.",
-        "op": "replace",
-        "path": ["required"],
-        "expected": ["PolicyName", "GroupName"],
-        "value": ["PolicyName", "GroupName", "PolicyDocument"]
-      }],
+      "management": {
+        "module": "iam/inlinePolicy",
+        "export": "IamInlinePolicy"
+      },
+      "corrections": [
+        {
+          "id": "require-inline-policy-document",
+          "reason": "The Registry create handler uses PutGroupPolicy, whose Smithy request requires PolicyDocument.",
+          "op": "replace",
+          "path": [
+            "required"
+          ],
+          "expected": [
+            "PolicyName",
+            "GroupName"
+          ],
+          "value": [
+            "PolicyName",
+            "GroupName",
+            "PolicyDocument"
+          ]
+        }
+      ],
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "962513dc9345dff7fac23ad65d18caaffaa2c42a95d8cb9a7fadbabb93de4487"
     },
@@ -336,7 +872,9 @@
         "module": "s3/bucket",
         "export": "S3BucketPolicy"
       },
-      "projectNestedProperties": ["MetadataConfiguration"],
+      "projectNestedProperties": [
+        "MetadataConfiguration"
+      ],
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "c60060e0af9d6132fc9f9a283e07f0d2a4b99d8e1be841ddd961e4463c22a7f3"
     },
@@ -398,6 +936,10 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-apigatewayv2-model.json",
+      "management": {
+        "module": "apigatewayv2/model",
+        "export": "GatewayModelPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "e21054770692bf206da845d3cff12c719d5650e868f049278e91bbcda760aeae"
     },
@@ -407,7 +949,9 @@
         "module": "apigatewayv2/routing",
         "export": "GatewayRoutePolicy"
       },
-      "relationshipValuePrefixes": { "Target": "integrations/" },
+      "relationshipValuePrefixes": {
+        "Target": "integrations/"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "c6c9119fb6aec601c0f8b675bcf8ce7298f270fb7fe7e237284fd206c3647c05"
     },
@@ -440,6 +984,10 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-apigatewayv2-deployment.json",
+      "management": {
+        "module": "apigatewayv2/deployment",
+        "export": "GatewayDeploymentPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "537c5828705eb96ccbd0fe23126828387953d920a1e9226003c2f3c793810c86"
     },
@@ -454,23 +1002,92 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-apigatewayv2-integrationresponse.json",
+      "management": {
+        "module": "apigatewayv2/routing",
+        "export": "GatewayIntegrationResponsePolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "90faa00ac0cbf0ddc7950dbf06b221baf40348de71df8e961e0ed64beb5024ed"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-apigatewayv2-routeresponse.json",
+      "management": {
+        "module": "apigatewayv2/routing",
+        "export": "GatewayRouteResponsePolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "c4061a1cb0444733218c059c8a38d39b3c90337813fd85682658ba5a07e30627"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-apigatewayv2-routingrule.json",
+      "management": {
+        "module": "apigatewayv2/routingRule",
+        "export": "GatewayRoutingRulePolicy"
+      },
+      "savedProperties": [
+        "DomainNameArn"
+      ],
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "667712bef9103fd4e85a36e0d3506945320db42cf75ba8ebc0af48c4e0885e49"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-apigatewayv2-vpclink.json",
+      "management": {
+        "module": "apigatewayv2/vpcLink",
+        "export": "GatewayVpcLinkPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "f0e0038095b0b7de96a649d4c30012ee04a2f2bd7a8e84f256edbfe248ecb105"
+    },
+    {
+      "sdk": "AWS::ApiGatewayV2::Portal",
+      "management": {
+        "module": "apigatewayv2/portal",
+        "export": "GatewayPortalPolicy"
+      },
+      "stableOutputsOnUpdate": [
+        "PortalId",
+        "PortalArn"
+      ]
+    },
+    {
+      "sdk": "AWS::ApiGatewayV2::PortalProduct",
+      "management": {
+        "module": "apigatewayv2/portal",
+        "export": "GatewayPortalProductPolicy"
+      },
+      "stableOutputsOnUpdate": [
+        "PortalProductId",
+        "PortalProductArn"
+      ]
+    },
+    {
+      "sdk": "AWS::ApiGatewayV2::ProductPage",
+      "management": {
+        "module": "apigatewayv2/portal",
+        "export": "GatewayProductPagePolicy"
+      },
+      "savedProperties": [
+        "PortalProductId"
+      ],
+      "stableOutputsOnUpdate": [
+        "ProductPageId",
+        "ProductPageArn"
+      ]
+    },
+    {
+      "sdk": "AWS::ApiGatewayV2::ProductRestEndpointPage",
+      "management": {
+        "module": "apigatewayv2/productRestEndpointPage",
+        "export": "GatewayProductRestEndpointPagePolicy"
+      },
+      "savedProperties": [
+        "PortalProductId"
+      ],
+      "stableOutputsOnUpdate": [
+        "ProductRestEndpointPageId",
+        "ProductRestEndpointPageArn"
+      ]
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-apigateway-apikey.json",
@@ -746,7 +1363,9 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-events-rule.json",
-      "stableOutputsOnUpdate": ["Arn"],
+      "stableOutputsOnUpdate": [
+        "Arn"
+      ],
       "management": {
         "module": "events/rule",
         "export": "EventBridgeRulePolicy"
@@ -756,9 +1375,16 @@
           "id": "eventbridge-rule-bus-is-part-of-identity",
           "reason": "PutRule identifies a rule by its name and event bus. Changing the bus creates a different rule ARN, so the stack must replace the rule and update its dependent permissions.",
           "op": "replace",
-          "path": ["createOnlyProperties"],
-          "expected": ["/properties/Name"],
-          "value": ["/properties/Name", "/properties/EventBusName"]
+          "path": [
+            "createOnlyProperties"
+          ],
+          "expected": [
+            "/properties/Name"
+          ],
+          "value": [
+            "/properties/Name",
+            "/properties/EventBusName"
+          ]
         }
       ],
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
@@ -1423,7 +2049,9 @@
           "id": "route53-record-set-type-and-routing-identifier-require-replacement",
           "reason": "ListResourceRecordSets identifies a record by name, type, and routing identifier within its hosted zone. The native policy keeps that address fixed during updates, so a change to the type or routing identifier requires replacement.",
           "op": "replace",
-          "path": ["createOnlyProperties"],
+          "path": [
+            "createOnlyProperties"
+          ],
           "expected": [
             "/properties/HostedZoneName",
             "/properties/Name",
@@ -1457,7 +2085,9 @@
           "id": "acm-certificate-export-requires-replacement",
           "reason": "The pinned ACM Smithy model for CertificateOptions.Export says the export setting is fixed at creation.",
           "op": "replace",
-          "path": ["createOnlyProperties"],
+          "path": [
+            "createOnlyProperties"
+          ],
           "expected": [
             "/properties/SubjectAlternativeNames",
             "/properties/DomainValidationOptions",
@@ -1592,7 +2222,9 @@
         "module": "cognito/userPoolClient",
         "export": "UserPoolClientPolicy"
       },
-      "stateSecretOutputKeys": ["ClientSecret"],
+      "stateSecretOutputKeys": [
+        "ClientSecret"
+      ],
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "0ed7c9358804bf2f53e28afc5173d45bdbc76abce35536f88e2f426587c9a3c8"
     },
@@ -1622,6 +2254,10 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ecr-repository.json",
+      "management": {
+        "module": "ecr/repository",
+        "export": "EcrRepositoryPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "3b9147da82c65d16c602a97a223efb210e13abb31aefa6552335f1b3e6b63d21"
     },
@@ -1657,6 +2293,64 @@
     }
   ],
   "relationshipOverrides": {
+    "AWS::Amplify::BackendEnvironment": {
+      "relationships": {
+        "AppId": [
+          {
+            "cloudformationType": "AWS::Amplify::App",
+            "propertyPath": "/properties/AppId"
+          }
+        ]
+      }
+    },
+    "AWS::Amplify::Webhook": {
+      "relationships": {
+        "AppId": [
+          {
+            "cloudformationType": "AWS::Amplify::App",
+            "propertyPath": "/properties/AppId"
+          }
+        ],
+        "BranchName": [
+          {
+            "cloudformationType": "AWS::Amplify::Branch",
+            "propertyPath": "/properties/BranchName"
+          }
+        ]
+      }
+    },
+    "AWS::Amplify::Job": {
+      "relationships": {
+        "AppId": [
+          {
+            "cloudformationType": "AWS::Amplify::App",
+            "propertyPath": "/properties/AppId"
+          }
+        ],
+        "BranchName": [
+          {
+            "cloudformationType": "AWS::Amplify::Branch",
+            "propertyPath": "/properties/BranchName"
+          }
+        ]
+      }
+    },
+    "AWS::Amplify::Deployment": {
+      "relationships": {
+        "AppId": [
+          {
+            "cloudformationType": "AWS::Amplify::App",
+            "propertyPath": "/properties/AppId"
+          }
+        ],
+        "BranchName": [
+          {
+            "cloudformationType": "AWS::Amplify::Branch",
+            "propertyPath": "/properties/BranchName"
+          }
+        ]
+      }
+    },
     "AWS::ApiGatewayV2::ApiMapping": {
       "relationships": {
         "Stage": [
@@ -1890,6 +2584,12 @@
     },
     "AWS::ApiGatewayV2::Integration": {
       "relationships": {
+        "ConnectionId": [
+          {
+            "cloudformationType": "AWS::ApiGatewayV2::VpcLink",
+            "propertyPath": "/properties/VpcLinkId"
+          }
+        ],
         "CredentialsArn": [
           {
             "cloudformationType": "AWS::IAM::Role",
@@ -1946,6 +2646,46 @@
           {
             "cloudformationType": "AWS::Lambda::Version",
             "propertyPath": "/properties/FunctionArn"
+          }
+        ]
+      }
+    },
+    "AWS::ApiGatewayV2::Portal": {
+      "relationships": {
+        "IncludedPortalProductArns": [
+          {
+            "cloudformationType": "AWS::ApiGatewayV2::PortalProduct",
+            "propertyPath": "/properties/PortalProductArn"
+          }
+        ]
+      }
+    },
+    "AWS::ApiGatewayV2::ProductPage": {
+      "relationships": {
+        "PortalProductId": [
+          {
+            "cloudformationType": "AWS::ApiGatewayV2::PortalProduct",
+            "propertyPath": "/properties/PortalProductId"
+          }
+        ]
+      }
+    },
+    "AWS::ApiGatewayV2::ProductRestEndpointPage": {
+      "relationships": {
+        "PortalProductId": [
+          {
+            "cloudformationType": "AWS::ApiGatewayV2::PortalProduct",
+            "propertyPath": "/properties/PortalProductId"
+          }
+        ]
+      }
+    },
+    "AWS::ApiGatewayV2::RoutingRule": {
+      "relationships": {
+        "DomainNameArn": [
+          {
+            "cloudformationType": "AWS::ApiGatewayV2::DomainName",
+            "propertyPath": "/properties/DomainNameArn"
           }
         ]
       }

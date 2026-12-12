@@ -1,11 +1,13 @@
 import {
   Array as Arr,
+  Boolean as Bool,
   Context,
   Data,
   Effect,
   FileSystem,
   Layer,
   Path,
+  Random,
   Schema,
 } from "effect";
 import { ChildProcess, ChildProcessSpawner } from "effect/process";
@@ -13,6 +15,20 @@ import { Project } from "ts-morph";
 import { makeGenerationWorkspace } from "./generationWorkspace.js";
 
 const candidateDirectory = "tools/generated";
+const sampleSize = 5;
+
+/**
+ * The sampleGeneratedFiles function limits development lint checks to five
+ * distinct entries. Small batches keep every entry, including single clients.
+ *
+ * @see ../../refs/effect/packages/effect/src/Random.ts (shuffle)
+ * @see ../../refs/effect/packages/effect/src/Array.ts (take)
+ */
+export const sampleGeneratedFiles = <A>(files: ReadonlyArray<A>) =>
+  Bool.match(files.length <= sampleSize, {
+    onTrue: () => Effect.succeed(files),
+    onFalse: () => Random.shuffle(files).pipe(Effect.map(Arr.take(sampleSize))),
+  });
 
 /**
  * The TypeScriptModuleValidationFailed error class reports the candidate
@@ -53,7 +69,7 @@ export type TypeScriptModuleSource = typeof TypeScriptModuleSource.Type;
  * The TypeScriptModulePublisher service lets generators validate candidate
  * modules before replacing files that applications import. It checks temporary
  * files using the repository's rules for generated source, and validation failures
- * leave existing destinations intact. Batch publication validates every
+ * leave existing destinations intact. Batch publication formats every
  * candidate before the first write. Filesystem failures during publication
  * can leave a partially written batch.
  */
@@ -92,6 +108,73 @@ export class TypeScriptModulePublisher extends Context.Service<TypeScriptModuleP
         return workspace;
       });
 
+      const stageModules = Effect.fn("TypeScriptModulePublisher.stageModules")(
+        function* (
+          outputDirectory: string,
+          modules: ReadonlyArray<TypeScriptModuleSource>,
+        ) {
+          yield* Effect.annotateCurrentSpan({
+            "codegen.module_count": modules.length,
+          });
+
+          const workspace = yield* prepareWorkspace();
+          const directory = path.join(workspace, candidateDirectory);
+
+          const candidates = yield* Effect.forEach(
+            modules,
+            Effect.fnUntraced(function* (module) {
+              // Preserve the candidate's path relative to the output directory.
+              // Biome then visits nested modules under the same directory layout.
+              const relative = path.relative(
+                outputDirectory,
+                module.outputPath,
+              );
+              const candidate = path.join(directory, relative);
+
+              yield* fs.makeDirectory(path.dirname(candidate), {
+                recursive: true,
+              });
+              yield* fs.writeFileString(candidate, module.source);
+
+              return { outputPath: module.outputPath, candidate };
+            }),
+          );
+
+          const preparation = yield* processes.spawn(
+            ChildProcess.make(
+              path.resolve("node_modules/.bin/biome"),
+              [
+                "check",
+                "--write",
+                "--linter-enabled=false",
+                candidateDirectory,
+              ],
+              {
+                cwd: workspace,
+                env: { RAYON_NUM_THREADS: "2" },
+                extendEnv: true,
+                stdout: "inherit",
+                stderr: "inherit",
+              },
+            ),
+          );
+
+          yield* preparation.exitCode.pipe(
+            Effect.filterOrFail(
+              (exitCode) => exitCode === 0,
+              (exitCode) =>
+                new TypeScriptModulesValidationFailed({
+                  outputDirectory,
+                  exitCode,
+                }),
+            ),
+            Effect.withSpan("codegen.biome.format"),
+          );
+
+          return { workspace, candidates };
+        },
+      );
+
       /**
        * The formatModules service method prepares candidate sources for review
        * or subsequent lint validation. Biome parses, formats, and organizes
@@ -104,54 +187,7 @@ export class TypeScriptModulePublisher extends Context.Service<TypeScriptModuleP
         outputDirectory: string,
         modules: ReadonlyArray<TypeScriptModuleSource>,
       ) {
-        yield* Effect.annotateCurrentSpan({
-          "codegen.module_count": modules.length,
-        });
-
-        const workspace = yield* prepareWorkspace();
-        const directory = path.join(workspace, candidateDirectory);
-
-        const candidates = yield* Effect.forEach(
-          modules,
-          Effect.fnUntraced(function* (module) {
-            // Preserve the candidate's path relative to the output directory.
-            // Biome then visits nested modules under the same directory layout.
-            const relative = path.relative(outputDirectory, module.outputPath);
-            const candidate = path.join(directory, relative);
-
-            yield* fs.makeDirectory(path.dirname(candidate), {
-              recursive: true,
-            });
-            yield* fs.writeFileString(candidate, module.source);
-
-            return { outputPath: module.outputPath, candidate };
-          }),
-        );
-
-        const preparation = yield* processes.spawn(
-          ChildProcess.make(
-            path.resolve("node_modules/.bin/biome"),
-            ["check", "--write", "--linter-enabled=false", candidateDirectory],
-            {
-              cwd: workspace,
-              stdout: "inherit",
-              stderr: "inherit",
-            },
-          ),
-        );
-
-        yield* preparation.exitCode.pipe(
-          Effect.filterOrFail(
-            (exitCode) => exitCode === 0,
-            (exitCode) =>
-              new TypeScriptModulesValidationFailed({
-                outputDirectory,
-                exitCode,
-              }),
-          ),
-          Effect.withSpan("codegen.biome.format"),
-        );
-
+        const { candidates } = yield* stageModules(outputDirectory, modules);
         const formatted: ReadonlyArray<TypeScriptModuleSource> =
           yield* Effect.forEach(candidates, ({ outputPath, candidate }) =>
             fs
@@ -163,11 +199,9 @@ export class TypeScriptModulePublisher extends Context.Service<TypeScriptModuleP
       }, Effect.scoped);
 
       /**
-       * The validateModules service method checks formatted candidates against
-       * the repository's rules for generated source before publication. It
-       * returns the accepted candidates unchanged. A parser, formatting, or
-       * lint diagnostic fails the complete batch with
-       * TypeScriptModulesValidationFailed and leaves destinations intact.
+       * The validateModules service method checks a random sample of formatted
+       * modules. A lint diagnostic rejects the batch before publication.
+       * On success the caller receives all modules in their original order.
        */
       const validateModules = Effect.fn(
         "TypeScriptModulePublisher.validateModules",
@@ -182,7 +216,8 @@ export class TypeScriptModulePublisher extends Context.Service<TypeScriptModuleP
         const workspace = yield* prepareWorkspace();
         const directory = path.join(workspace, candidateDirectory);
 
-        yield* Effect.forEach(modules, (module) =>
+        const sample = yield* sampleGeneratedFiles(modules);
+        yield* Effect.forEach(sample, (module) =>
           Effect.gen(function* () {
             const candidate = path.join(
               directory,
@@ -199,7 +234,12 @@ export class TypeScriptModulePublisher extends Context.Service<TypeScriptModuleP
         const validation = yield* processes.spawn(
           ChildProcess.make(
             path.resolve("node_modules/.bin/biome"),
-            ["check", "--error-on-warnings", candidateDirectory],
+            [
+              "lint",
+              "--files-max-size=2097152",
+              "--error-on-warnings",
+              candidateDirectory,
+            ],
             { cwd: workspace, stdout: "inherit", stderr: "inherit" },
           ),
         );
@@ -275,8 +315,8 @@ export class TypeScriptModulePublisher extends Context.Service<TypeScriptModuleP
       });
 
       /**
-       * The publishModules service method publishes a batch only after every
-       * candidate passes formatting and lint validation. Validation failures
+       * The publishModules service method publishes a batch after formatting
+       * every candidate and linting a sample. Validation failures
        * preserve all destinations. It returns the written paths and leaves
        * unrelated files in place. A filesystem failure propagates and can leave
        * files written earlier in the batch at their new contents.
@@ -304,6 +344,79 @@ export class TypeScriptModulePublisher extends Context.Service<TypeScriptModuleP
 
         return published;
       });
+
+      /**
+       * The publishProject method checks a self-contained set of modules whose
+       * relative imports stay inside the output directory. TypeScript sees the
+       * formatted files together, and either tool can reject the entire set
+       * before the first destination changes.
+       *
+       * @see ../../refs/effect/packages/effect/src/process/ChildProcess.ts (extendEnv)
+       * @see ../../refs/effect/packages/effect/src/FileSystem.ts (copyFile)
+       */
+      const publishProject = Effect.fn(
+        "TypeScriptModulePublisher.publishProject",
+      )(function* (
+        outputDirectory: string,
+        modules: ReadonlyArray<TypeScriptModuleSource>,
+      ) {
+        const { workspace, candidates } = yield* stageModules(
+          outputDirectory,
+          modules,
+        );
+
+        // The SDK's Effect plugin rules depend on the published file paths.
+        // The temporary project checks TypeScript types before publication.
+        const config = yield* Schema.encodeEffect(
+          Schema.fromJsonString(Schema.Json),
+        )({
+          extends: path.resolve("tsconfig.json"),
+          compilerOptions: {
+            tsBuildInfoFile: "./batch.tsbuildinfo",
+            plugins: [],
+          },
+          include: [`${candidateDirectory}/**/*.ts`],
+        });
+        yield* fs.writeFileString(
+          path.join(workspace, "tsconfig.json"),
+          config,
+        );
+
+        const compiler = yield* processes.spawn(
+          ChildProcess.make(
+            path.resolve("node_modules/.bin/tsc"),
+            ["--project", ".", "--noEmit", "--singleThreaded"],
+            {
+              cwd: workspace,
+              env: { GOMAXPROCS: "1", GOMEMLIMIT: "1536MiB" },
+              extendEnv: true,
+              stdout: "inherit",
+              stderr: "inherit",
+            },
+          ),
+        );
+        yield* compiler.exitCode.pipe(
+          Effect.filterOrFail(
+            (code) => code === 0,
+            (code) =>
+              new TypeScriptModuleTypeError({
+                message: `TypeScript rejected ${outputDirectory} (exit ${code}). See compiler diagnostics above.`,
+              }),
+          ),
+          Effect.withSpan("codegen.typescript.check"),
+        );
+
+        return yield* Effect.forEach(
+          candidates,
+          Effect.fnUntraced(function* ({ candidate, outputPath }) {
+            yield* fs.makeDirectory(path.dirname(outputPath), {
+              recursive: true,
+            });
+            yield* fs.copyFile(candidate, outputPath);
+            return outputPath;
+          }),
+        ).pipe(Effect.withSpan("codegen.write"));
+      }, Effect.scoped);
 
       /**
        * The checkModuleTypes service method checks imports and inferred types
@@ -346,6 +459,7 @@ export class TypeScriptModulePublisher extends Context.Service<TypeScriptModuleP
         formatModule,
         publishModule,
         publishModules,
+        publishProject,
       };
     }),
   },

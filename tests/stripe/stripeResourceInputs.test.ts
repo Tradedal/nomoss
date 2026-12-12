@@ -11,7 +11,7 @@ import { ResourceOutputResolver } from "../../src/core/resource/resourceOutputRe
 import {
   StripePriceOutputsSchema,
   StripeProductOutputsSchema,
-} from "../../src/providers/stripe/client/generated/resourceOutputs.js";
+} from "../../src/providers/stripe/generated/resourceOutputs.js";
 import { OperationCatalogs } from "../../tools/codegen/operationCatalogs.js";
 import { ResourceCatalogs } from "../../tools/codegen/resourceCatalogs.js";
 import { StripeResourceInputs } from "../../tools/stripe/generator/resources/stripeResourceInputs.js";

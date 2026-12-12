@@ -1,0 +1,9 @@
+{
+  "serviceName": "ControlCatalog",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/controlcatalog/service/2018-05-10/controlcatalog-2018-05-10.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "17946946494e07f560d1efc90e0c913c6a876f925360a54ce6aad0d4eae8da7d",
+    "serviceId": "com.amazonaws.controlcatalog#ControlCatalog"
+  }
+}

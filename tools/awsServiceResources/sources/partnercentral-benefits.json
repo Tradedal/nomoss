@@ -1,0 +1,9 @@
+{
+  "serviceName": "PartnerCentralBenefits",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/partnercentral-benefits/service/2018-05-10/partnercentral-benefits-2018-05-10.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "7a2d9830ef3bb2f934065c6b497fcaa943f26aa3d46fb5ad0f891715921ce016",
+    "serviceId": "com.amazonaws.partnercentralbenefits#PartnerCentralBenefitsService"
+  }
+}

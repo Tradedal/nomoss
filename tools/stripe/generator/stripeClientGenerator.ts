@@ -238,13 +238,10 @@ export class StripeClientGenerator extends Context.Service<StripeClientGenerator
       );
 
       /**
-       * The generate service method makes the selected client available in
-       * outputDirectory and returns its TypeScript paths. The caller must
-       * dedicate that directory to replaceable artifacts and supply the pinned
-       * specification with its upstream LICENSE in referenceDirectory. The
-       * returned paths exclude LICENSE, which publication still includes.
-       * Operation IDs use the same selection as renderModules, including its
-       * full-generation behavior when the selection is empty.
+       * The selected client and resource modules go to the destinations for
+       * their respective packages. The caller supplies directories reserved
+       * for generated files and a reference checkout containing its license.
+       * Pass no operation IDs to generate the complete catalog.
        *
        * The method leaves existing output intact if rendering or Biome
        * validation fails. A filesystem failure after publication begins can leave an
@@ -253,7 +250,7 @@ export class StripeClientGenerator extends Context.Service<StripeClientGenerator
        */
       const generate = Effect.fn("StripeClientGenerator.generate")(function* (
         referenceDirectory: string,
-        outputDirectory: string,
+        destination: { readonly sdk: string; readonly provider: string },
         operationIds: ReadonlyArray<string> = [],
       ) {
         const modules = yield* renderModules(referenceDirectory, operationIds);
@@ -261,7 +258,7 @@ export class StripeClientGenerator extends Context.Service<StripeClientGenerator
         const published: ReadonlyArray<string> =
           yield* publisher.publishModules(
             referenceDirectory,
-            outputDirectory,
+            destination,
             modules,
           );
 
@@ -307,7 +304,7 @@ export class StripeClientGenerator extends Context.Service<StripeClientGenerator
           project,
           "inspection",
           [operation],
-          "@nomoss/stripe/client",
+          "@nomoss/stripe-sdk",
         );
 
         const schemaModules = renderSchemaModules(project, schemas);

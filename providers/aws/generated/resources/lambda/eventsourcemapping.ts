@@ -4,14 +4,14 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
-  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 const resourcePattern_1 = Schema.isPattern(
   new globalThis.RegExp(
@@ -986,115 +986,118 @@ export const AWSEventSourceMappingRelationshipIssues = [
   },
 ];
 
+/**
+ * The AWSEventSourceMappingResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSEventSourceMappingResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("lambda"),
-  resource: Schema.Literal("eventsourcemapping"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("lambda"),
+  resource: Schema.tag("eventsourcemapping"),
 });
 
 /**
- * The AWSEventSourceMappingResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSEventSourceMappingResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class AWSEventSourceMappingResource<
   Props = AWSEventSourceMappingProps,
-> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "lambda";
-  readonly resource: "eventsourcemapping";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "lambda",
-        resource: "eventsourcemapping",
-      },
-    });
-  }
+> extends ResourceDeclaration<
+  typeof AWSEventSourceMappingResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The Id getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The Id getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get Id(): Required<AWSEventSourceMappingOutputs>["Id"] {
-    const value: Required<AWSEventSourceMappingOutputs>["Id"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "Id",
-        Schema.requiredKey(AWSEventSourceMappingOutputsSchema.fields.Id),
-      );
-    return value;
+  get Id() {
+    return this.readOutput(
+      "Id",
+      Schema.requiredKey(AWSEventSourceMappingOutputsSchema.fields.Id),
+    );
   }
   /**
-   * The EventSourceMappingArn getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The EventSourceMappingArn getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get EventSourceMappingArn(): Required<AWSEventSourceMappingOutputs>["EventSourceMappingArn"] {
-    const value: Required<AWSEventSourceMappingOutputs>["EventSourceMappingArn"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "EventSourceMappingArn",
-        Schema.requiredKey(
-          AWSEventSourceMappingOutputsSchema.fields.EventSourceMappingArn,
-        ),
-      );
-    return value;
+  get EventSourceMappingArn() {
+    return this.readOutput(
+      "EventSourceMappingArn",
+      Schema.requiredKey(
+        AWSEventSourceMappingOutputsSchema.fields.EventSourceMappingArn,
+      ),
+    );
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<Name extends keyof typeof AWSEventSourceMappingOutputsSchema.fields>(
     name: Name,
   ) {
-    return new ResourceOutput(
-      this.key,
+    return this.outputReference(
+      AWSEventSourceMappingOutputsSchema.fields,
       name,
-      Schema.toType(AWSEventSourceMappingOutputsSchema.fields[name]),
     );
   }
 }
 
 /**
- * The createAWSEventSourceMappingDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSEventSourceMappingDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSEventSourceMappingDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof AWSEventSourceMappingResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSEventSourceMappingResource<Props> {
-  const resource: AWSEventSourceMappingResource<Props> =
-    new AWSEventSourceMappingResource<Props>(key, props, binding);
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => AWSEventSourceMappingResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new AWSEventSourceMappingResource(fields);
 }
 
+/**
+ * The AWSEventSourceMapping function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSEventSourceMapping = Effect.fn("AWSEventSourceMapping")(
-  function* (input: { logicalId: string; props: AWSEventSourceMappingProps }) {
+  function* (input: {
+    logicalId: string;
+    retainOnDelete?: boolean;
+    props: AWSEventSourceMappingProps;
+  }) {
     const graph = yield* ResourceGraphBuilder;
-    const key: ResourceKey = { logicalId: input.logicalId };
-    const declaration = yield* graph.resource(key);
     const props = yield* Schema.decodeEffect(AWSEventSourceMappingPropsSchema)(
       input.props,
     );
-    yield* declaration.registerEntity(AWSEventSourceMappingResourceTypeSchema, {
-      propsSchema: AWSEventSourceMappingPropsSchema,
-      requestSchema: AWSEventSourceMappingRequestSchema,
-      outputsSchema: AWSEventSourceMappingOutputsSchema,
-      props,
-    });
+    const declaration = yield* graph.resource({ logicalId: input.logicalId });
+    const entity = yield* declaration.registerEntity(
+      AWSEventSourceMappingResourceTypeSchema,
+      {
+        propsSchema: AWSEventSourceMappingPropsSchema,
+        requestSchema: AWSEventSourceMappingRequestSchema,
+        outputsSchema: AWSEventSourceMappingOutputsSchema,
+        props,
+        retainOnDelete: input.retainOnDelete,
+      },
+    );
     const resource: AWSEventSourceMappingResource =
-      createAWSEventSourceMappingDeclaration(key, props, declaration.outputs);
+      createAWSEventSourceMappingDeclaration(
+        entity,
+        props,
+        declaration.outputs,
+      );
     return resource;
   },
 );

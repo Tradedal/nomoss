@@ -1,5 +1,5 @@
-import { awsHttpApiClient as AwsClient } from "@nomoss/aws";
-import * as AwsXml from "@nomoss/aws/rest-xml-codecs";
+import { awsHttpApiClient as AwsClient } from "@nomoss/aws-sdk-core";
+import * as AwsXml from "@nomoss/aws-sdk/rest-xml-codecs";
 import * as FxEffect from "effect/Effect";
 import * as HttpApiSchema from "effect/http-api/HttpApiSchema";
 import * as FxSchema from "effect/Schema";

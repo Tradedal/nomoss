@@ -1,16 +1,16 @@
+import { makeAwsClientLayer } from "@nomoss/aws-sdk-core";
 import {
   AwsClientConfig,
   type AwsClientConfiguration,
   AwsClientConfigurationError,
   AwsCredentialProvider,
   AwsRegion,
-} from "@nomoss/aws/config";
-import { AwsRegionName } from "@nomoss/aws/model";
+} from "@nomoss/aws-sdk-core/config";
+import { AwsRegionName } from "@nomoss/aws-sdk-core/model";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
-import { makeAwsClientLayer } from "../client-core/awsClientLayer.js";
 
 /**
  * The regionLabel pattern accepts "us-east-1" as a single host label.

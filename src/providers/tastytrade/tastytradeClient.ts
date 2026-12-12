@@ -10,7 +10,7 @@ import { TastytradeSession } from "./tastytradeSession.js";
  * @see ../../../refs/effect/packages/effect/src/http-api/HttpApiClient.ts (makeWith)
  */
 export class TastytradeClient extends Context.Service<TastytradeClient>()(
-  "@nomoss/tastytrade/tastytradeClient",
+  "@nomoss/tastytrade-sdk/tastytradeClient",
   { make: makeTastytradeApiClients },
 ) {
   static readonly layer = Layer.effect(

@@ -4,14 +4,14 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
-  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 const resourcePattern_1 = Schema.isPattern(
   new globalThis.RegExp(
@@ -319,101 +319,98 @@ export const AWSHealthCheckRelationshipIssues = [
   },
 ];
 
+/**
+ * The AWSHealthCheckResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSHealthCheckResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("route53"),
-  resource: Schema.Literal("healthcheck"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("route53"),
+  resource: Schema.tag("healthcheck"),
 });
 
 /**
- * The AWSHealthCheckResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSHealthCheckResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class AWSHealthCheckResource<
   Props = AWSHealthCheckProps,
-> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "route53";
-  readonly resource: "healthcheck";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "route53",
-        resource: "healthcheck",
-      },
-    });
-  }
+> extends ResourceDeclaration<
+  typeof AWSHealthCheckResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The HealthCheckId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The HealthCheckId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get HealthCheckId(): Required<AWSHealthCheckOutputs>["HealthCheckId"] {
-    const value: Required<AWSHealthCheckOutputs>["HealthCheckId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "HealthCheckId",
-        Schema.requiredKey(AWSHealthCheckOutputsSchema.fields.HealthCheckId),
-      );
-    return value;
+  get HealthCheckId() {
+    return this.readOutput(
+      "HealthCheckId",
+      Schema.requiredKey(AWSHealthCheckOutputsSchema.fields.HealthCheckId),
+    );
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<Name extends keyof typeof AWSHealthCheckOutputsSchema.fields>(
     name: Name,
   ) {
-    return new ResourceOutput(
-      this.key,
-      name,
-      Schema.toType(AWSHealthCheckOutputsSchema.fields[name]),
-    );
+    return this.outputReference(AWSHealthCheckOutputsSchema.fields, name);
   }
 }
 
 /**
- * The createAWSHealthCheckDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSHealthCheckDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSHealthCheckDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof AWSHealthCheckResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSHealthCheckResource<Props> {
-  const resource: AWSHealthCheckResource<Props> =
-    new AWSHealthCheckResource<Props>(key, props, binding);
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => AWSHealthCheckResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new AWSHealthCheckResource(fields);
 }
 
+/**
+ * The AWSHealthCheck function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSHealthCheck = Effect.fn("AWSHealthCheck")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSHealthCheckProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-  const key: ResourceKey = { logicalId: input.logicalId };
-  const declaration = yield* graph.resource(key);
   const props = yield* Schema.decodeEffect(AWSHealthCheckPropsSchema)(
     input.props,
   );
-  yield* declaration.registerEntity(AWSHealthCheckResourceTypeSchema, {
-    propsSchema: AWSHealthCheckPropsSchema,
-    requestSchema: AWSHealthCheckRequestSchema,
-    outputsSchema: AWSHealthCheckOutputsSchema,
-    props,
-  });
+  const declaration = yield* graph.resource({ logicalId: input.logicalId });
+  const entity = yield* declaration.registerEntity(
+    AWSHealthCheckResourceTypeSchema,
+    {
+      propsSchema: AWSHealthCheckPropsSchema,
+      requestSchema: AWSHealthCheckRequestSchema,
+      outputsSchema: AWSHealthCheckOutputsSchema,
+      props,
+      retainOnDelete: input.retainOnDelete,
+    },
+  );
   const resource: AWSHealthCheckResource = createAWSHealthCheckDeclaration(
-    key,
+    entity,
     props,
     declaration.outputs,
   );

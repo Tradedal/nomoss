@@ -22,7 +22,7 @@ type TagSet<Tag> = Readonly<Record<string, Tag>>;
  * @see ../../../refs/effect/packages/effect/src/Context.ts (Service)
  */
 export class AwsResourceTags extends Context.Service<AwsResourceTags>()(
-  "@nomoss/aws/management/resourceTags/AwsResourceTags",
+  "@nomoss/aws-provider/management/resourceTags/AwsResourceTags",
   {
     make: Effect.gen(function* () {
       const entries = yield* AwsResourceEntries;
@@ -52,6 +52,7 @@ export class AwsResourceTags extends Context.Service<AwsResourceTags>()(
           key,
           equivalent ?? Equal.equals,
         );
+
         const decodeObserved = Schema.decodeUnknownEffect(observed);
 
         /**
@@ -142,7 +143,12 @@ export class AwsResourceTags extends Context.Service<AwsResourceTags>()(
             comparison.confirmed,
           );
 
-          return { managed: comparison.managed, planWrites, confirm };
+          return {
+            managed: comparison.managed,
+            matches: comparison.matches,
+            planWrites,
+            confirm,
+          };
         };
 
         return { prepare, reconcile };

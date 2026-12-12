@@ -1,0 +1,57 @@
+{
+  "name": "@nomoss/stripe-sdk",
+  "version": "0.0.1-dev",
+  "description": "TypeScript clients for Stripe payments and billing APIs, with Effect request validation and typed errors.",
+  "keywords": [
+    "stripe",
+    "payments",
+    "billing",
+    "sdk",
+    "effect",
+    "typescript"
+  ],
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Tradedal/nomoss.git",
+    "directory": "src/providers/stripe/client"
+  },
+  "files": [
+    "*.ts",
+    "generated/**/*.ts",
+    "dist/*.js",
+    "dist/generated/**/*.js",
+    "generated/LICENSE"
+  ],
+  "exports": {
+    ".": "./index.ts",
+    "./*": "./generated/*.ts"
+  },
+  "scripts": {
+    "prepack": "tsc --project tsconfig.build.json"
+  },
+  "devDependencies": {
+    "effect": "4.2.1",
+    "typescript": "7.0.2"
+  },
+  "peerDependencies": {
+    "effect": "4.2.1"
+  },
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": {
+        "types": "./index.ts",
+        "default": "./dist/index.js"
+      },
+      "./*": {
+        "types": "./generated/*.ts",
+        "default": "./dist/generated/*.js"
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "serviceName": "PersonalizeEvents",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/personalize-events/service/2018-03-22/personalize-events-2018-03-22.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "aa846815363fe1a8d3c60fdfdab50ab0f0be5a5780e9229fc809e558a0c2b2bb",
+    "serviceId": "com.amazonaws.personalizeevents#AmazonPersonalizeEvents"
+  }
+}

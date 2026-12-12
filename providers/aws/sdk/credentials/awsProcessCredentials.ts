@@ -2,7 +2,7 @@ import * as NodeChildProcessSpawner from "@effect/platform-node-shared/NodeChild
 import {
   AwsClientConfigurationError,
   AwsCredentials,
-} from "@nomoss/aws/config";
+} from "@nomoss/aws-sdk-core/config";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import {
@@ -116,7 +116,7 @@ const makeAwsProcessCredentials = gen(function* () {
 });
 
 export class AwsProcessCredentials extends Context.Service<AwsProcessCredentials>()(
-  "@nomoss/aws/sdk/credentials/awsProcessCredentials",
+  "@nomoss/aws-credentials/awsProcessCredentials",
   { make: makeAwsProcessCredentials },
 ) {
   static readonly layer = effectLayer(

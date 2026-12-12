@@ -1,0 +1,9 @@
+{
+  "serviceName": "AccountAccess",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/account-access/service/2018-05-10/account-access-2018-05-10.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "d08379c965667e879cec58d3f4f74530540d052627f79a1b214de75919e14ef2",
+    "serviceId": "com.amazonaws.accountaccess#AWSAccountAccess"
+  }
+}

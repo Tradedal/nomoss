@@ -1,9 +1,9 @@
-import { makeLambdaClient } from "@nomoss/aws/lambda";
+import { makeLambdaClient } from "@nomoss/aws-sdk/lambda";
 import {
   Tags as LambdaTagMap,
   UntagResourceRequest,
-} from "@nomoss/aws/lambda/schemas";
-import { AwsServiceError } from "@nomoss/aws/model";
+} from "@nomoss/aws-sdk/lambda/schemas";
+import { AwsServiceError } from "@nomoss/aws-sdk-core/model";
 import {
   Array as Arr,
   Context,
@@ -48,7 +48,7 @@ const missing = AwsServiceError.hasCode("ResourceNotFoundException");
  * @see ../resourceTags.ts (forResource)
  */
 export class LambdaFunctionSettings extends Context.Service<LambdaFunctionSettings>()(
-  "@nomoss/aws/management/lambda/functionSettings/LambdaFunctionSettings",
+  "@nomoss/aws-provider/management/lambda/functionSettings/LambdaFunctionSettings",
   {
     make: Effect.gen(function* () {
       const lambda = yield* makeLambdaClient;

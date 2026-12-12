@@ -1,10 +1,10 @@
-import { makeCognitoIdentityProviderClient } from "@nomoss/aws/cognito-identity-provider";
+import { makeCognitoIdentityProviderClient } from "@nomoss/aws-sdk/cognito-identity-provider";
 import {
   CreateUserPoolClientRequest,
   UpdateUserPoolClientRequest,
   type UserPoolClientType,
-} from "@nomoss/aws/cognito-identity-provider/schemas";
-import { AwsServiceError } from "@nomoss/aws/model";
+} from "@nomoss/aws-sdk/cognito-identity-provider/schemas";
+import { AwsServiceError } from "@nomoss/aws-sdk-core/model";
 import {
   Context,
   Effect,
@@ -34,7 +34,7 @@ const absent = AwsServiceError.hasCode("ResourceNotFoundException");
 
 /** A client ID belongs to one user pool. A replacement must publish its own ID to authorizers. */
 export class UserPoolClientPolicy extends Context.Service<UserPoolClientPolicy>()(
-  "@nomoss/aws/management/cognito/userPoolClient/UserPoolClientPolicy",
+  "@nomoss/aws-provider/management/cognito/userPoolClient/UserPoolClientPolicy",
   {
     make: Effect.gen(function* () {
       const cognito = yield* makeCognitoIdentityProviderClient;

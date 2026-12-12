@@ -1,7 +1,14 @@
 {
-  "name": "@nomoss/stripe",
+  "name": "@nomoss/stripe-provider",
   "version": "0.0.1-dev",
-  "description": "Stripe API clients and Nomoss resource management.",
+  "description": "Declare and manage supported Stripe billing resources in a Nomoss stack.",
+  "keywords": [
+    "stripe",
+    "payments",
+    "billing",
+    "nomoss",
+    "infrastructure-as-code"
+  ],
   "type": "module",
   "license": "MIT",
   "engines": {
@@ -13,20 +20,23 @@
     "directory": "src/providers/stripe"
   },
   "files": [
-    "dist",
     "*.ts",
-    "client/**",
-    "generated/**",
-    "management/**"
+    "management/**/*.ts",
+    "generated/**/*.ts",
+    "dist/*.js",
+    "dist/management/**/*.js",
+    "dist/generated/**/*.js",
+    "generated/LICENSE"
   ],
   "exports": {
     ".": "./index.ts",
-    "./client": "./http.ts",
-    "./client/*": "./client/generated/*.ts",
-    "./client/resource*": null
+    "./resources/*": "./generated/resourceBindings/*.ts"
   },
   "scripts": {
     "prepack": "tsc --project tsconfig.build.json"
+  },
+  "dependencies": {
+    "@nomoss/stripe-sdk": "workspace:*"
   },
   "devDependencies": {
     "effect": "4.2.1",
@@ -36,11 +46,6 @@
     "effect": "4.2.1",
     "nomoss": "workspace:*"
   },
-  "peerDependenciesMeta": {
-    "nomoss": {
-      "optional": true
-    }
-  },
   "publishConfig": {
     "access": "public",
     "exports": {
@@ -48,15 +53,10 @@
         "types": "./index.ts",
         "default": "./dist/index.js"
       },
-      "./client": {
-        "types": "./http.ts",
-        "default": "./dist/http.js"
-      },
-      "./client/*": {
-        "types": "./client/generated/*.ts",
-        "default": "./dist/client/generated/*.js"
-      },
-      "./client/resource*": null
+      "./resources/*": {
+        "types": "./generated/resourceBindings/*.ts",
+        "default": "./dist/generated/resourceBindings/*.js"
+      }
     }
   }
 }

@@ -1,6 +1,6 @@
-import { awsHttpApiClient as AwsClient } from "@nomoss/aws";
-import { awsHttpBlobBody } from "@nomoss/aws/json-codecs";
-import type { AwsServiceDefinition } from "@nomoss/aws/model";
+import { awsHttpApiClient as AwsClient } from "@nomoss/aws-sdk-core";
+import { awsHttpBlobBody } from "@nomoss/aws-sdk-core/json-codecs";
+import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
 import * as FxEffect from "effect/Effect";
 import * as HttpApiSchema from "effect/http-api/HttpApiSchema";
 import * as FxStruct from "effect/Struct";

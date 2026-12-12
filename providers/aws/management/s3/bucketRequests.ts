@@ -1,4 +1,4 @@
-import type * as S3 from "@nomoss/aws/s3/schemas";
+import type * as S3 from "@nomoss/aws-sdk/s3/schemas";
 import {
   Array as Arr,
   Data,

@@ -1,0 +1,9 @@
+{
+  "serviceName": "Drs",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/drs/service/2020-02-26/drs-2020-02-26.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "556c94701dc28ad74950467ce293454eed95341b5be7f7aaaab43097c11e7b05",
+    "serviceId": "com.amazonaws.drs#ElasticDisasterRecoveryService"
+  }
+}

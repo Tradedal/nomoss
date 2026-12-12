@@ -1,0 +1,9 @@
+{
+  "serviceName": "Rekognition",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/rekognition/service/2016-06-27/rekognition-2016-06-27.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "ed01faba21bb0b25b29f986152084e36831fe2b4d63a2a4486e8e699632efaaf",
+    "serviceId": "com.amazonaws.rekognition#RekognitionService"
+  }
+}

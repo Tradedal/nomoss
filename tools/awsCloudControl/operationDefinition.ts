@@ -20,10 +20,7 @@ import {
 } from "../codegen/typeScriptNodes.js";
 import type { AwsClientModel } from "./clientModelReader.js";
 import type { AwsOpenApiInvocation } from "./model.js";
-import type {
-  RestXmlOperation,
-  XmlPrefixHeaders,
-} from "./restXmlModelReader.js";
+import type { RestXmlOperation } from "./restXmlModelReader.js";
 
 /**
  * The AwsOperationDefinition service gives each generated operation the
@@ -65,6 +62,7 @@ export class AwsOperationDefinition extends Context.Service<AwsOperationDefiniti
           greedyLabelIndex: operation.restXml?.greedyLabelIndex,
           httpVersion: operation.eventStream?.httpVersion,
           unsigned: operation.unsigned,
+          unsignedPayload: operation.unsignedPayload,
           method: operation.method,
           path: operationPath(operation),
           headers: Option.liftPredicate(
@@ -123,7 +121,7 @@ export class AwsOperationDefinition extends Context.Service<AwsOperationDefiniti
       const prefixHeaders = (
         schema: ts.Expression,
         names: Readonly<Record<string, string>>,
-        [member, binding]: XmlPrefixHeaders,
+        [member, binding]: readonly [string, { readonly name: string }],
       ) =>
         call(identifier("awsPrefixHeaders"), [
           schema,
@@ -152,11 +150,29 @@ export class AwsOperationDefinition extends Context.Service<AwsOperationDefiniti
       ) => {
         const rest = Option.map(
           Option.fromUndefinedOr(operation.rest),
-          ({ status, binaryResponse }) =>
-            Option.match(Option.fromUndefinedOr(binaryResponse?.status), {
-              onNone: () => jsonExpression({ status }),
+          ({ status, response }) =>
+            Option.match(Option.fromUndefinedOr(response?.status), {
+              onNone: () =>
+                jsonExpression(
+                  Match.value(response?.payload?.text).pipe(
+                    Match.when(true, () => ({ status, textResponse: true })),
+                    Match.orElse(() => ({ status })),
+                  ),
+                ),
               onSome: (responseCode) =>
-                jsonExpression({ status, responseCode }),
+                jsonExpression(
+                  Match.value(
+                    response?.statusOnly &&
+                      Record.isEmptyRecord(response.headers),
+                  ).pipe(
+                    Match.when(true, () => ({
+                      status,
+                      responseCode,
+                      responseCodeOnly: true,
+                    })),
+                    Match.orElse(() => ({ status, responseCode })),
+                  ),
+                ),
             }),
         );
 

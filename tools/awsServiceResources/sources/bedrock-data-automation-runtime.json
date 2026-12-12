@@ -1,0 +1,9 @@
+{
+  "serviceName": "BedrockDataAutomationRuntime",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/bedrock-data-automation-runtime/service/2024-06-13/bedrock-data-automation-runtime-2024-06-13.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "b5a42b81083e2d1a1dae9dd13ed25535fc534b2c7cbcf47111428fe0ee33824e",
+    "serviceId": "com.amazonaws.bedrockdataautomationruntime#AmazonBedrockKeystoneRuntimeService"
+  }
+}

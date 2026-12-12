@@ -1,6 +1,6 @@
 import { assert, it } from "@effect/vitest";
-import { makeACMClient } from "@nomoss/aws/acm";
-import { AwsServiceError } from "@nomoss/aws/model";
+import { makeACMClient } from "@nomoss/aws-sdk/acm";
+import { AwsServiceError } from "@nomoss/aws-sdk-core/model";
 import { Effect } from "effect";
 import { AWSCertificateResourceSchema } from "../../providers/aws/generated/resources/certificatemanager/certificate.js";
 import { ResourceNodeSchema } from "../../src/core/resource/model.js";

@@ -1,10 +1,10 @@
+import { AWSRole } from "@nomoss/aws-provider/resources/iam/role";
+import { AWSParameter } from "@nomoss/aws-provider/resources/ssm/parameter";
 import {
   AwsAccountId,
   AwsArnFromString,
   AwsPartition,
-} from "@nomoss/aws/model";
-import { AWSRole } from "@nomoss/aws/resources/iam/role";
-import { AWSParameter } from "@nomoss/aws/resources/ssm/parameter";
+} from "@nomoss/aws-sdk-core/model";
 import { Data, Effect, Schema } from "effect";
 import { ResourceStackOperations } from "nomoss/core";
 import { AwsTarget, awsBootstrap } from "./awsBootstrap.js";

@@ -1,0 +1,9 @@
+{
+  "serviceName": "RUM",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/rum/service/2018-05-10/rum-2018-05-10.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "316f4c20343bbfc734fd36a820094f5eeb248f3ad361f2d23866d846174f0492",
+    "serviceId": "com.amazonaws.rum#RUM"
+  }
+}

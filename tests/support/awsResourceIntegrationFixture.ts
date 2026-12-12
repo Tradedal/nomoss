@@ -1,7 +1,7 @@
 import { NodeServices } from "@effect/platform-node";
-import { AwsProfile, AwsRegion } from "@nomoss/aws/config";
-import { awsClientConfigurationLayerLive } from "@nomoss/aws/credentials";
-import { AwsAccountId, AwsRegionName } from "@nomoss/aws/model";
+import { awsClientConfigurationLayerLive } from "@nomoss/aws-provider/client-configuration";
+import { AwsProfile, AwsRegion } from "@nomoss/aws-sdk-core/config";
+import { AwsAccountId, AwsRegionName } from "@nomoss/aws-sdk-core/model";
 import { Config, Data, Effect, Layer, Option, Schema } from "effect";
 import { SecureRandom } from "effect/crypto";
 import { KeyValueStore } from "effect/persistence";

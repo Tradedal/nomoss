@@ -4,14 +4,14 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
-  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 const resourcePattern_1 = Schema.isPattern(
   new globalThis.RegExp(
@@ -194,112 +194,97 @@ export const AWSUrlRequestSchema = Schema.Struct({
   Cors: Schema.optionalKey(Cors),
 });
 
+/**
+ * The AWSUrlResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSUrlResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("lambda"),
-  resource: Schema.Literal("url"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("lambda"),
+  resource: Schema.tag("url"),
 });
 
 /**
- * The AWSUrlResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSUrlResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
-export class AWSUrlResource<Props = AWSUrlProps> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "lambda";
-  readonly resource: "url";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "lambda",
-        resource: "url",
-      },
-    });
-  }
+export class AWSUrlResource<Props = AWSUrlProps> extends ResourceDeclaration<
+  typeof AWSUrlResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The FunctionUrl getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The FunctionUrl getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get FunctionUrl(): Required<AWSUrlOutputs>["FunctionUrl"] {
-    const value: Required<AWSUrlOutputs>["FunctionUrl"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "FunctionUrl",
-        Schema.requiredKey(AWSUrlOutputsSchema.fields.FunctionUrl),
-      );
-    return value;
+  get FunctionUrl() {
+    return this.readOutput(
+      "FunctionUrl",
+      Schema.requiredKey(AWSUrlOutputsSchema.fields.FunctionUrl),
+    );
   }
   /**
-   * The FunctionArn getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The FunctionArn getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get FunctionArn(): Required<AWSUrlOutputs>["FunctionArn"] {
-    const value: Required<AWSUrlOutputs>["FunctionArn"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "FunctionArn",
-        Schema.requiredKey(AWSUrlOutputsSchema.fields.FunctionArn),
-      );
-    return value;
+  get FunctionArn() {
+    return this.readOutput(
+      "FunctionArn",
+      Schema.requiredKey(AWSUrlOutputsSchema.fields.FunctionArn),
+    );
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<Name extends keyof typeof AWSUrlOutputsSchema.fields>(name: Name) {
-    return new ResourceOutput(
-      this.key,
-      name,
-      Schema.toType(AWSUrlOutputsSchema.fields[name]),
-    );
+    return this.outputReference(AWSUrlOutputsSchema.fields, name);
   }
 }
 
 /**
- * The createAWSUrlDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSUrlDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSUrlDeclaration<Props>(
-  key: ResourceKey,
+  source: ResourceKey | ResourceEntity<typeof AWSUrlResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSUrlResource<Props> {
-  const resource: AWSUrlResource<Props> = new AWSUrlResource<Props>(
-    key,
+  const fields = ResourceDeclaration.fields(
+    () => AWSUrlResourceTypeSchema.make({}),
+    source,
     props,
     binding,
   );
-  return resource;
+  return new AWSUrlResource(fields);
 }
 
+/**
+ * The AWSUrl function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSUrl = Effect.fn("AWSUrl")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSUrlProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-  const key: ResourceKey = { logicalId: input.logicalId };
-  const declaration = yield* graph.resource(key);
   const props = yield* Schema.decodeEffect(AWSUrlPropsSchema)(input.props);
-  yield* declaration.registerEntity(AWSUrlResourceTypeSchema, {
+  const declaration = yield* graph.resource({ logicalId: input.logicalId });
+  const entity = yield* declaration.registerEntity(AWSUrlResourceTypeSchema, {
     propsSchema: AWSUrlPropsSchema,
     requestSchema: AWSUrlRequestSchema,
     outputsSchema: AWSUrlOutputsSchema,
     props,
+    retainOnDelete: input.retainOnDelete,
   });
   const resource: AWSUrlResource = createAWSUrlDeclaration(
-    key,
+    entity,
     props,
     declaration.outputs,
   );

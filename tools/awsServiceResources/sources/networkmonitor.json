@@ -1,0 +1,9 @@
+{
+  "serviceName": "NetworkMonitor",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/networkmonitor/service/2023-08-01/networkmonitor-2023-08-01.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "890bbeb94b47e9d3a7fb1d966ecdaafb78b65a92d5e03f1dd951ed5e6af5ae43",
+    "serviceId": "com.amazonaws.networkmonitor#NetworkMonitor"
+  }
+}

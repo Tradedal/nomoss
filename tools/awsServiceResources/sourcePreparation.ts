@@ -4,10 +4,13 @@ import {
   Effect,
   FileSystem,
   JsonPointer,
+  JsonSchema,
   Layer,
+  Match,
   Option,
   Record,
   Schema,
+  Struct,
 } from "effect";
 import {
   CloudFormationRelationshipsSchema,
@@ -30,9 +33,11 @@ import {
 } from "../codegen/specificationSources.js";
 import {
   AwsResourceDeclarationsManifest,
+  type AwsSdkResourceType,
   AwsServiceResourceManifest,
   type AwsServiceResourcePreparation,
 } from "./model.js";
+import { sdkResources } from "./sources/sdkResources.js";
 
 /**
  * Callers of the AwsServiceResourceSources service receive verified documents
@@ -143,11 +148,78 @@ export class AwsServiceResourceSources extends Context.Service<AwsServiceResourc
         return prepared;
       });
 
+      const propertyPath = (key: string) =>
+        `/properties/${JsonPointer.escapeToken(key)}`;
+
       /**
-       * The prepareDeclarations service method verifies one region's selected
-       * definitions and relationship source before generation. The shared
-       * metadata result retains connections between the selected resources;
-       * each output catalog still comes from its original Registry definition.
+       * The prepareSdkResource operation gives the AWS metadata importer
+       * a definition for a resource absent from the Registry. Stack inputs
+       * use the modeled member types because only the HTTP response decoder
+       * treats a null member as absent. A schema that Draft 7 cannot express
+       * fails preparation with the resource type in the diagnostic.
+       *
+       * @see ../../refs/effect/packages/effect/src/Schema.ts (fieldsAssign, toCodecIso and toEncoded)
+       * @see ../../refs/effect/packages/effect/src/JsonSchema.ts (toDocumentDraft07)
+       * @see ../../refs/effect/packages/effect/src/Effect.ts (try)
+       */
+      const prepareSdkResource = Effect.fn(
+        "AwsServiceResourceSources.prepareSdkResource",
+      )(function* (typeName: AwsSdkResourceType) {
+        const resource = sdkResources[typeName];
+        const input: Schema.Struct.Fields = resource.input.fields;
+        const outputs: Schema.Struct.Fields = resource.outputs;
+        const { schema, definitions } = yield* Effect.try({
+          try: () =>
+            Schema.Struct(input).pipe(
+              Schema.fieldsAssign(outputs),
+              Schema.toCodecIso,
+              Schema.toEncoded,
+              (properties) =>
+                Schema.toJsonSchemaDocument(properties, {
+                  onExcessProperty: "error",
+                }),
+              JsonSchema.toDocumentDraft07,
+            ),
+          catch: (cause) =>
+            new ResourceSourceInvalid({
+              typeName,
+              message: `Cannot convert the SDK schema for ${typeName}: ${String(cause)}`,
+            }),
+        });
+
+        const createOnly = Match.value(resource.createOnly).pipe(
+          Match.when("all", () => Record.keys(input)),
+          Match.orElse((keys) => keys),
+        );
+
+        const document: Schema.JsonObject = yield* Schema.decodeUnknownEffect(
+          Schema.JsonObject,
+        )(
+          Struct.assign(resource.registry, {
+            typeName,
+            description: `Native SDK declaration for ${typeName}`,
+            definitions,
+            properties: schema.properties,
+            required: schema.required,
+            additionalProperties: schema.additionalProperties,
+            createOnlyProperties: Arr.map(createOnly, propertyPath),
+            readOnlyProperties: Arr.map(
+              Record.keys<string, Schema.Constraint>(outputs),
+              propertyPath,
+            ),
+          }),
+        );
+
+        return document;
+      });
+
+      /**
+       * The prepareDeclarations service method lets a stack refer to a
+       * Registry resource from a declaration derived from the SDK. Both
+       * definitions must participate in the same import for the compiler
+       * to resolve the referenced output.
+       *
+       * @see ../../refs/effect/packages/effect/src/Match.ts (when)
        */
       const prepareDeclarations = Effect.fn(
         "AwsServiceResourceSources.prepareDeclarations",
@@ -165,16 +237,23 @@ export class AwsServiceResourceSources extends Context.Service<AwsServiceResourc
           );
 
         const documents = yield* Effect.forEach(source.resources, (resource) =>
-          sources
-            .readJson(".", resource)
-            .pipe(
-              Effect.flatMap((document) =>
-                corrections.applyCorrections(
-                  document,
-                  resource.corrections ?? [],
-                ),
-              ),
+          Match.value(resource).pipe(
+            Match.when({ sdk: Match.defined }, ({ sdk }) =>
+              prepareSdkResource(sdk),
             ),
+            Match.orElse((file) =>
+              sources
+                .readJson(".", file)
+                .pipe(
+                  Effect.flatMap((document) =>
+                    corrections.applyCorrections(
+                      document,
+                      file.corrections ?? [],
+                    ),
+                  ),
+                ),
+            ),
+          ),
         );
 
         const relationshipsDocument = yield* sources.readJson(
@@ -193,10 +272,10 @@ export class AwsServiceResourceSources extends Context.Service<AwsServiceResourc
           upstreamRelationships,
           source.relationshipOverrides ?? {},
           (upstream, override) => ({
-            relationships: {
-              ...upstream.relationships,
-              ...override.relationships,
-            },
+            relationships: Struct.assign(
+              upstream.relationships,
+              override.relationships,
+            ),
           }),
         );
 
@@ -218,20 +297,37 @@ export class AwsServiceResourceSources extends Context.Service<AwsServiceResourc
             const definition = resource.definition;
             const selected = source.resources[index];
 
-            const catalogSource: ResourceSource = {
-              provider: "AWS",
-              service: "CloudFormation",
-              name: selected.specification,
-              format: "CloudFormation",
-            };
+            const catalogSource = Match.value(selected).pipe(
+              Match.when(
+                { sdk: Match.defined },
+                ({ sdk }): ResourceSource => ({
+                  provider: "AWS",
+                  service: definition.typeName,
+                  name: sdk,
+                  format: "Effect",
+                }),
+              ),
+              Match.orElse(
+                ({ specification }): ResourceSource => ({
+                  provider: "AWS",
+                  service: "CloudFormation",
+                  name: specification,
+                  format: "CloudFormation",
+                }),
+              ),
+            );
 
-            // Saved outputs must retain identifiers used by later reads, even
-            // when the same property is also a writable declaration input.
+            // The outputPaths list retains each property's first position when
+            // an identifier is also a read-only output. Amplify branch reads
+            // also need two writable properties, AppId and BranchName.
+            // See ../../refs/aws-api-models/models/amplify/service/2017-07-25/amplify-2017-07-25.json (GetBranchRequest).
+            // See ../../refs/effect/packages/effect/src/Array.ts (flatten and dedupe).
             const outputPaths = Arr.dedupe(
-              Arr.appendAll(
+              Arr.flatten([
                 definition.readOnlyProperties,
                 definition.primaryIdentifier,
-              ),
+                Arr.map(selected.savedProperties ?? [], propertyPath),
+              ]),
             );
 
             const stableOutputs = selected.stableOutputsOnUpdate ?? [];
@@ -247,10 +343,7 @@ export class AwsServiceResourceSources extends Context.Service<AwsServiceResourc
                 ).pipe(
                   Effect.when(
                     Effect.succeed(
-                      !Arr.contains(
-                        outputPaths,
-                        `/properties/${JsonPointer.escapeToken(key)}`,
-                      ),
+                      !Arr.contains(outputPaths, propertyPath(key)),
                     ),
                   ),
                 ),

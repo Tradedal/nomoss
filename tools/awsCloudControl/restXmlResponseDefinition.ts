@@ -11,11 +11,7 @@ import {
   strings,
 } from "../codegen/typeScriptNodes.js";
 import { AwsOperationDefinition } from "./operationDefinition.js";
-import type {
-  RestXmlOperation,
-  XmlPrefixHeaders,
-  XmlResponse,
-} from "./restXmlModelReader.js";
+import type { RestXmlOperation, XmlResponse } from "./restXmlModelReader.js";
 
 /**
  * The AwsRestXmlResponseDefinition service uses the modeled status to
@@ -51,6 +47,7 @@ export class AwsRestXmlResponseDefinition extends Context.Service<AwsRestXmlResp
         body: {
           readonly schema: ts.Expression;
           readonly members: ReadonlyArray<string>;
+          readonly payload?: string;
         },
       ) => {
         const headers = Record.collect(names, (member, wire) =>
@@ -78,22 +75,41 @@ export class AwsRestXmlResponseDefinition extends Context.Service<AwsRestXmlResp
           access("response", "headers"),
           jsonExpression(members),
         ]);
+        // A document bound to httpPayload occupies the entire body. The
+        // output structure names that value alongside the decoded headers.
+        // See refs/smithy/docs/source-2.0/spec/http-bindings.rst (httpPayload)
+        // and refs/effect/packages/effect/src/http-api/HttpApiSchema.ts (encodeToWithHeaders).
+        const content = Match.value(body.payload).pipe(
+          Match.when(Match.string, (payload) => ({
+            decode: factory.createObjectLiteralExpression([
+              property(payload, access("response", "body")),
+            ]),
+            encode: access("value", payload),
+          })),
+          Match.when(
+            () => body.members.length === 0,
+            () => ({
+              decode: factory.createObjectLiteralExpression(),
+              encode: identifier("undefined"),
+            }),
+          ),
+          Match.orElse(() => ({
+            decode: access("response", "body"),
+            encode: call(access(struct, "pick"), [
+              identifier("value"),
+              strings(body.members),
+            ]),
+          })),
+        );
         const decode = expressionArrow(
           "response",
-          call(access(struct, "assign"), [
-            access("response", "body"),
-            decodedHeaders,
-          ]),
+          call(access(struct, "assign"), [content.decode, decodedHeaders]),
         );
-        const encodedBody = call(access(struct, "pick"), [
-          identifier("value"),
-          strings(body.members),
-        ]);
 
         const encode = expressionArrow(
           "value",
           factory.createObjectLiteralExpression([
-            property("body", encodedBody),
+            property("body", content.encode),
             property(
               "headers",
               call(renameKeys, [identifier("value"), jsonExpression(names)]),
@@ -165,7 +181,7 @@ export class AwsRestXmlResponseDefinition extends Context.Service<AwsRestXmlResp
       const responseHeaders = (
         output: ts.Expression,
         names: Readonly<Record<string, string>>,
-        prefix: Option.Option<XmlPrefixHeaders>,
+        prefix: Option.Option<readonly [string, { readonly name: string }]>,
       ) =>
         Option.match(prefix, {
           onNone: () => {
@@ -451,6 +467,7 @@ export class AwsRestXmlResponseDefinition extends Context.Service<AwsRestXmlResp
 
       return {
         responseWithHeaders,
+        responseHeaders,
         responseExpression,
         eventUnionExpression,
       };

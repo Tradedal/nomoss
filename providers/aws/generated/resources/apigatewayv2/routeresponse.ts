@@ -4,15 +4,15 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
-  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 const resourcePattern_1 = Schema.isPattern(new globalThis.RegExp("^.+$", "u"));
 
@@ -150,129 +150,116 @@ export const AWSRouteResponseRequestSchema = Schema.Struct({
   ),
 });
 
+/**
+ * The AWSRouteResponseResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSRouteResponseResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("apigatewayv2"),
-  resource: Schema.Literal("routeresponse"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("apigatewayv2"),
+  resource: Schema.tag("routeresponse"),
 });
 
 /**
- * The AWSRouteResponseResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSRouteResponseResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class AWSRouteResponseResource<
   Props = AWSRouteResponseProps,
-> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "apigatewayv2";
-  readonly resource: "routeresponse";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "apigatewayv2",
-        resource: "routeresponse",
-      },
-    });
-  }
+> extends ResourceDeclaration<
+  typeof AWSRouteResponseResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The RouteResponseId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The RouteResponseId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get RouteResponseId(): Required<AWSRouteResponseOutputs>["RouteResponseId"] {
-    const value: Required<AWSRouteResponseOutputs>["RouteResponseId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "RouteResponseId",
-        Schema.requiredKey(
-          AWSRouteResponseOutputsSchema.fields.RouteResponseId,
-        ),
-      );
-    return value;
+  get RouteResponseId() {
+    return this.readOutput(
+      "RouteResponseId",
+      Schema.requiredKey(AWSRouteResponseOutputsSchema.fields.RouteResponseId),
+    );
   }
   /**
-   * The ApiId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The ApiId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get ApiId(): Required<AWSRouteResponseOutputs>["ApiId"] {
-    const value: Required<AWSRouteResponseOutputs>["ApiId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "ApiId",
-        AWSRouteResponseOutputsSchema.fields.ApiId,
-      );
-    return value;
+  get ApiId() {
+    return this.readOutput("ApiId", AWSRouteResponseOutputsSchema.fields.ApiId);
   }
   /**
-   * The RouteId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The RouteId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get RouteId(): Required<AWSRouteResponseOutputs>["RouteId"] {
-    const value: Required<AWSRouteResponseOutputs>["RouteId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "RouteId",
-        AWSRouteResponseOutputsSchema.fields.RouteId,
-      );
-    return value;
+  get RouteId() {
+    return this.readOutput(
+      "RouteId",
+      AWSRouteResponseOutputsSchema.fields.RouteId,
+    );
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<Name extends keyof typeof AWSRouteResponseOutputsSchema.fields>(
     name: Name,
   ) {
-    return new ResourceOutput(
-      this.key,
-      name,
-      Schema.toType(AWSRouteResponseOutputsSchema.fields[name]),
-    );
+    return this.outputReference(AWSRouteResponseOutputsSchema.fields, name);
   }
 }
 
 /**
- * The createAWSRouteResponseDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSRouteResponseDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSRouteResponseDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof AWSRouteResponseResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSRouteResponseResource<Props> {
-  const resource: AWSRouteResponseResource<Props> =
-    new AWSRouteResponseResource<Props>(key, props, binding);
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => AWSRouteResponseResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new AWSRouteResponseResource(fields);
 }
 
+/**
+ * The AWSRouteResponse function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSRouteResponse = Effect.fn("AWSRouteResponse")(
-  function* (input: { logicalId: string; props: AWSRouteResponseProps }) {
+  function* (input: {
+    logicalId: string;
+    retainOnDelete?: boolean;
+    props: AWSRouteResponseProps;
+  }) {
     const graph = yield* ResourceGraphBuilder;
-    const key: ResourceKey = { logicalId: input.logicalId };
-    const declaration = yield* graph.resource(key);
     const props = yield* Schema.decodeEffect(AWSRouteResponsePropsSchema)(
       input.props,
     );
-    yield* declaration.registerEntity(AWSRouteResponseResourceTypeSchema, {
-      propsSchema: AWSRouteResponsePropsSchema,
-      requestSchema: AWSRouteResponseRequestSchema,
-      outputsSchema: AWSRouteResponseOutputsSchema,
-      props,
-    });
+    const declaration = yield* graph.resource({ logicalId: input.logicalId });
+    const entity = yield* declaration.registerEntity(
+      AWSRouteResponseResourceTypeSchema,
+      {
+        propsSchema: AWSRouteResponsePropsSchema,
+        requestSchema: AWSRouteResponseRequestSchema,
+        outputsSchema: AWSRouteResponseOutputsSchema,
+        props,
+        retainOnDelete: input.retainOnDelete,
+      },
+    );
     const resource: AWSRouteResponseResource =
-      createAWSRouteResponseDeclaration(key, props, declaration.outputs);
+      createAWSRouteResponseDeclaration(entity, props, declaration.outputs);
     return resource;
   },
 );

@@ -1,40 +1,25 @@
-import {
-  Array as Arr,
-  Context,
-  Data,
-  Effect,
-  FileSystem,
-  Schema,
-} from "effect";
+import { Context, Effect, FileSystem, Schema } from "effect";
+import { SourceCorrection } from "../codegen/correctionSchemas.js";
+import { SourceCorrections } from "../codegen/sourceCorrections.js";
 import { SpecificationFile } from "../codegen/sourceSchemas.js";
 import { SpecificationSources } from "../codegen/specificationSources.js";
-import { awsCredentialClients } from "./awsClientPackages.js";
+import { AwsClientPackageName } from "./model.js";
 import { AwsServiceOperationGeneration } from "./operationGeneration.js";
 import { AwsPartitionGeneration } from "./partitionGeneration.js";
 
-/** The CredentialClient schema requires at least one operation so an omitted selection cannot generate the whole service during credential setup. */
 const CredentialClient = SpecificationFile.pipe(
   Schema.fieldsAssign({
     serviceId: Schema.NonEmptyString,
     serviceName: Schema.NonEmptyString,
-    operations: Schema.NonEmptyArray(Schema.NonEmptyString),
+    packageName: Schema.optionalKey(AwsClientPackageName),
+    corrections: Schema.optionalKey(Schema.Array(SourceCorrection)),
   }),
 );
 
-class UnknownCredentialService extends Data.TaggedError(
-  "UnknownCredentialService",
-)<{
-  readonly serviceId: string;
-}> {
-  override get message() {
-    return `Unregistered AWS credential service: ${this.serviceId}`;
-  }
-}
-
 /**
- * The AwsCredentialClientGeneration service builds the SDK modules used during
- * sign-in and credential renewal. Each manifest entry selects the operations
- * those workflows need from its pinned Smithy model.
+ * The SDK modules used for sign-in and credential renewal are also public
+ * clients. The credential manifest identifies each pinned service so its
+ * public exports and the operations used by the SDK share the same definitions.
  *
  * @see Effect Context (Service)
  */
@@ -44,38 +29,42 @@ export class AwsCredentialClientGeneration extends Context.Service<AwsCredential
     make: Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const sources = yield* SpecificationSources;
+      const corrections = yield* SourceCorrections;
       const operations = yield* AwsServiceOperationGeneration;
       const partitions = yield* AwsPartitionGeneration;
 
       /**
-       * The generateClient method publishes one credential client's selected
-       * operations and returns its entry file. The registered service ID
-       * determines which SDK directory receives the generated modules.
+       * The public client and credential exchange use the same pinned model.
+       * The path identifies the checked client entry within the SDK catalog.
        *
        * @see ./operationGeneration.ts (publishClient)
        */
       const generateClient = Effect.fn(
         "AwsCredentialClientGeneration.generateClient",
       )(function* (client: typeof CredentialClient.Type) {
-        yield* Effect.fromOption(
-          Arr.findFirst(
-            awsCredentialClients,
-            (entry) => entry.serviceId === client.serviceId,
-          ),
-          () => new UnknownCredentialService({ serviceId: client.serviceId }),
+        const smithy = yield* sources
+          .readJson(".", client)
+          .pipe(
+            Effect.flatMap((model) =>
+              corrections.applyCorrections(model, client.corrections ?? []),
+            ),
+          );
+
+        const { sdkId } = yield* operations.readClientIdentity(
+          smithy,
+          client.serviceId,
         );
-
-        const smithy = yield* sources.readJson(".", client);
-
         return yield* operations.publishClient(
-          { smithy, source: { smithy: client } },
+          smithy,
+          client.serviceId,
           client.serviceName,
+          client.packageName ?? operations.packageName(sdkId),
         );
       });
 
       /**
        * The generate method reads the credential manifest and publishes the
-       * partition table followed by each selected client. The returned paths
+       * partition table followed by each listed client. The returned paths
        * identify the table and the client entry files in manifest order.
        * A failure stops publication of the remaining clients.
        *

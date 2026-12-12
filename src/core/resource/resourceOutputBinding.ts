@@ -1,10 +1,18 @@
 import { Data, Effect, Option, Ref, type Schema } from "effect";
 import type { ResourceStateStore } from "../state/stateStore.js";
-import {
-  type ResourceKey,
-  type ResourceModel,
-  ResourceOutputResolutionMissing,
-} from "./model.js";
+import type { ResourceKey, ResourceModel } from "./model.js";
+
+/**
+ * The ResourceOutputResolutionMissing error names the logical resource and
+ * field a caller tried to read. A resource before apply and a resource whose
+ * current record omits that field both produce this error.
+ */
+export class ResourceOutputResolutionMissing extends Data.TaggedError(
+  "ResourceOutputResolutionMissing",
+)<{
+  readonly property: string;
+  readonly sourceLogicalId: string;
+}> {}
 
 type ResourceOutputOwner = {
   readonly stackName: string;

@@ -2,6 +2,7 @@ import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
+import type * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
 import { AwsRegionName } from "./awsArn.js";
 import { AwsClientConfigurationError } from "./awsClientConfigurationError.js";
@@ -24,6 +25,17 @@ export const AwsRegion = Context.Reference<Option.Option<AwsRegionName>>(
   "@nomoss/aws/region",
   { defaultValue: Option.none },
 );
+
+/**
+ * Provide the AwsBearerToken reference around a CodeCatalyst call. The
+ * transport requires a token before it sends the request.
+ *
+ * @see ../../../../refs/effect/packages/effect/src/Context.ts (Reference)
+ * @see ../../../../refs/effect/packages/effect/src/http/HttpClientRequest.ts (bearerToken)
+ */
+export const AwsBearerToken = Context.Reference<
+  Option.Option<Redacted.Redacted<string>>
+>("@nomoss/aws/bearerToken", { defaultValue: Option.none });
 
 /**
  * The AwsSessionToken schema distinguishes a temporary session token from
@@ -83,7 +95,7 @@ export class AwsCredentialProvider extends Context.Service<
       AwsClientConfigurationError
     >;
   }
->()("@nomoss/aws/sdk/client-core/awsClientConfig/AwsCredentialProvider") {}
+>()("@nomoss/aws-sdk-core/awsClientConfig/AwsCredentialProvider") {}
 
 /**
  * The awsCredentialProviderLayer factory accepts an application-owned resolver.
@@ -155,7 +167,7 @@ const makeAwsClientConfig = Effect.fnUntraced(function* (
  * signing with credentials from a role obtained elsewhere.
  */
 export class AwsClientConfig extends Context.Service<AwsClientConfig>()(
-  "@nomoss/aws/sdk/client-core/awsClientConfig",
+  "@nomoss/aws-sdk-core/awsClientConfig",
   {
     make: Effect.gen(function* () {
       const configuredName = yield* AwsProfile;

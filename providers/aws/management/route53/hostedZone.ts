@@ -1,6 +1,6 @@
-import { AwsAccountId, AwsServiceError } from "@nomoss/aws/model";
-import { makeRoute53Client } from "@nomoss/aws/route-53";
-import { CreateHostedZoneRequest } from "@nomoss/aws/route-53/schemas";
+import { makeRoute53Client } from "@nomoss/aws-sdk/route-53";
+import { CreateHostedZoneRequest } from "@nomoss/aws-sdk/route-53/schemas";
+import { AwsAccountId, AwsServiceError } from "@nomoss/aws-sdk-core/model";
 import {
   Array as Arr,
   Clock,
@@ -17,7 +17,10 @@ import {
   Struct,
 } from "effect";
 import { Digest } from "effect/crypto";
-import type { ResourceCommand } from "nomoss/core/resource/lifecycle";
+import type {
+  ResourceCommand,
+  ResourceRemoval,
+} from "nomoss/core/resource/lifecycle";
 import {
   ResourceIdentityMismatch,
   ResourceModel,
@@ -44,6 +47,11 @@ import {
   hostedZoneId,
   Route53Changes,
 } from "./changes.js";
+import {
+  DomainRegistrations,
+  domainSelection,
+  sameDelegation,
+} from "./domains.js";
 
 const identity = Schema.Struct({ Id: hostedZoneId });
 
@@ -68,7 +76,15 @@ const adoptionIdentity = Schema.Struct({
   account: AwsAccountId,
   hostedZoneId: Schema.NonEmptyString,
   delegationSetId: Schema.optionalKey(Schema.NonEmptyString),
+  domainName: Schema.optionalKey(domainSelection.fields.domainName),
+  registrationOperationId: Schema.optionalKey(Schema.NonEmptyString),
 });
+const decodeSelection = Schema.decodeUnknownOption(adoptionIdentity);
+const isRegistrarZone = (node: ResourceNode) =>
+  Option.exists(
+    decodeSelection(node.adoption),
+    ({ domainName }) => domainName !== undefined,
+  );
 const ownerKeys = Schema.is(
   Schema.Literals(["nomoss:stack", "nomoss:logical-id"]),
 );
@@ -88,7 +104,7 @@ class InvalidHostedZoneConfiguration extends Data.TaggedError(
  * @see ../../../../refs/aws-api-models/models/route-53/service/2013-04-01/route-53-2013-04-01.json (CreateHostedZone, UpdateHostedZoneComment, and DeleteHostedZone)
  */
 export class HostedZonePolicy extends Context.Service<HostedZonePolicy>()(
-  "@nomoss/aws/management/route53/hostedZone/HostedZonePolicy",
+  "@nomoss/aws-provider/management/route53/hostedZone/HostedZonePolicy",
   {
     make: Effect.gen(function* () {
       const route53 = yield* makeRoute53Client;
@@ -100,6 +116,7 @@ export class HostedZonePolicy extends Context.Service<HostedZonePolicy>()(
         "2 minutes",
       );
       const environment = yield* AwsEnvironment;
+      const registrations = yield* DomainRegistrations;
       const { waitForSync } = yield* Route53Changes;
       const digest = yield* Digest.Digest;
       const tags = (yield* AwsResourceTags).forResource({
@@ -269,6 +286,9 @@ export class HostedZonePolicy extends Context.Service<HostedZonePolicy>()(
        * A public zone keeps its current delegation when a stack adopts it.
        * Route 53 adds the ownership tags without rewriting records or
        * unrelated tags. The stack saves its request before claiming the zone.
+       * A registrar selection must still identify the same delegated zone
+       * when the stack claims it.
+       *
        * @see ../../../../refs/aws-api-models/models/route-53/service/2013-04-01/route-53-2013-04-01.json (GetHostedZone and ChangeTagsForResource)
        */
       const adopt = Effect.fn("HostedZone.adopt")(function* ({
@@ -289,9 +309,67 @@ export class HostedZonePolicy extends Context.Service<HostedZonePolicy>()(
         yield* refuse(
           "The active AWS account does not match the hosted zone adoption request.",
         ).pipe(Effect.when(Effect.succeed(account !== expected.account)));
+        yield* refuse(
+          "Registrar zone adoption requires a retained zone with the registered domain name.",
+        ).pipe(
+          Effect.when(
+            Effect.succeed(
+              expected.domainName !== undefined &&
+                (node.retainOnDelete !== true ||
+                  desired.name !== absoluteDnsName(expected.domainName)),
+            ),
+          ),
+        );
+
+        const creation = yield* ResourceCommandCreation.pipe(
+          Effect.flatMap((submission) =>
+            Effect.fromOption(
+              submission,
+              () =>
+                new InvalidHostedZoneConfiguration({
+                  message:
+                    "Adopt a hosted zone through a stack so Nomoss can record the claim.",
+                }),
+            ),
+          ),
+        );
+
+        const decodeOutputs = Schema.decodeUnknownOption(identity);
+        const owner = yield* creation.findOwner(
+          (candidate) =>
+            candidate.schema.provider === "aws" &&
+            candidate.schema.service === "route53" &&
+            candidate.schema.resource === "hostedzone" &&
+            (Option.exists(
+              decodeOutputs(candidate.outputs),
+              (saved) => saved.Id === Id,
+            ) ||
+              Option.exists(
+                decodeSelection(candidate.adoption),
+                (saved) =>
+                  saved.account === account &&
+                  bareZone(saved.hostedZoneId) === Id,
+              )),
+        );
+        yield* refuse(
+          `Hosted zone ${Id} already belongs to another stack resource.`,
+        ).pipe(Effect.when(Effect.succeed(Option.isSome(owner))));
 
         const claim = yield* ownershipTags(node);
         const submit = Effect.fnUntraced(function* () {
+          const registration = yield* Option.fromUndefinedOr(
+            expected.domainName,
+          ).pipe(
+            Option.map((domainName) =>
+              registrations.waitForHostedZone({
+                account,
+                domainName,
+                operationId: expected.registrationOperationId,
+              }),
+            ),
+            Effect.transposeOption,
+          );
+
           const { HostedZone, DelegationSet } = yield* route53.getHostedZone({
             Id,
           });
@@ -303,6 +381,16 @@ export class HostedZonePolicy extends Context.Service<HostedZonePolicy>()(
                 bareZone(HostedZone.Id) !== Id ||
                   HostedZone.Config?.PrivateZone === true ||
                   absoluteDnsName(HostedZone.Name) !== desired.name ||
+                  Option.exists(
+                    registration,
+                    (observed) =>
+                      Id !== observed.hostedZoneId ||
+                      HostedZone.Config?.PrivateZone !== false ||
+                      !sameDelegation(
+                        observed.nameServers,
+                        DelegationSet?.NameServers ?? [],
+                      ),
+                  ) ||
                   (expected.delegationSetId !== undefined &&
                     bareDelegationSet(DelegationSet?.Id ?? "") !==
                       bareDelegationSet(expected.delegationSetId)),
@@ -336,19 +424,7 @@ export class HostedZonePolicy extends Context.Service<HostedZonePolicy>()(
             ),
           );
 
-          const { canSubmit, recordAttempt } =
-            yield* ResourceCommandCreation.pipe(
-              Effect.flatMap((submission) =>
-                Effect.fromOption(
-                  submission,
-                  () =>
-                    new InvalidHostedZoneConfiguration({
-                      message:
-                        "Adopt a hosted zone through a stack so Nomoss can record the claim.",
-                    }),
-                ),
-              ),
-            );
+          const { canSubmit, recordAttempt } = creation;
           yield* Clock.currentTimeMillis.pipe(
             Effect.flatMap((startedAt) =>
               recordAttempt({ token: Id, fingerprint: account, startedAt }),
@@ -462,6 +538,13 @@ export class HostedZonePolicy extends Context.Service<HostedZonePolicy>()(
       }: {
         readonly node: ResourceNode;
       }) {
+        yield* Effect.fail(
+          new InvalidHostedZoneConfiguration({
+            message:
+              "A registrar hosted zone must be adopted from its existing delegation.",
+          }),
+        ).pipe(Effect.when(Effect.succeed(isRegistrarZone(node))));
+
         const desired = yield* prepare(node);
 
         const stack = yield* ResourceCommandStackName;
@@ -543,6 +626,21 @@ export class HostedZonePolicy extends Context.Service<HostedZonePolicy>()(
         node,
         current,
       }: ResourceUpdate) {
+        yield* Effect.fail(
+          new ResourceUpdateRejected({
+            cause: new InvalidHostedZoneConfiguration({
+              message:
+                "Keep retainOnDelete enabled for a registrar hosted zone.",
+            }),
+          }),
+        ).pipe(
+          Effect.when(
+            Effect.succeed(
+              isRegistrarZone(current) && node.retainOnDelete !== true,
+            ),
+          ),
+        );
+
         const { desired, previous } = yield* Effect.all({
           desired: prepare(node),
           previous: prepare(current),
@@ -563,13 +661,7 @@ export class HostedZonePolicy extends Context.Service<HostedZonePolicy>()(
         );
       });
 
-      /**
-       * A submitted deletion completes after Route 53 confirms it has
-       * propagated. Route 53 refuses to delete a zone with additional records.
-       *
-       * @see ../../../../refs/aws-api-models/models/route-53/service/2013-04-01/route-53-2013-04-01.json (DeleteHostedZone and GetChange)
-       */
-      const destroy = lifecycle.remove(({ identity }) =>
+      const remove = lifecycle.remove(({ identity }) =>
         route53.deleteHostedZone(identity).pipe(
           Effect.flatMap(({ ChangeInfo }) =>
             Schema.decodeEffect(changeId)(ChangeInfo.Id),
@@ -577,6 +669,29 @@ export class HostedZonePolicy extends Context.Service<HostedZonePolicy>()(
           Effect.flatMap(waitForSync),
           Effect.catchIf(missingZone, () => Effect.void),
         ),
+      );
+
+      /**
+       * A registrar zone uses the stack's retention path, which keeps the
+       * name servers and records in AWS. A direct removal request for that
+       * zone fails before any AWS write. Other zones wait for Route 53 to
+       * confirm propagation of a successful deletion.
+       *
+       * @see ../../../../refs/aws-api-models/models/route-53/service/2013-04-01/route-53-2013-04-01.json (DeleteHostedZone and GetChange)
+       */
+      const destroy = Effect.fn("HostedZone.destroy")(
+        (resource: ResourceRemoval) =>
+          Match.value(isRegistrarZone(resource.node)).pipe(
+            Match.when(true, () =>
+              Effect.fail(
+                new InvalidHostedZoneConfiguration({
+                  message:
+                    "Restore retainOnDelete before removing a registrar hosted zone from the stack.",
+                }),
+              ),
+            ),
+            Match.orElse(() => remove(resource)),
+          ),
       );
 
       const execute = Effect.fn("ResourceLifecycle.execute")(
@@ -608,5 +723,7 @@ export class HostedZonePolicy extends Context.Service<HostedZonePolicy>()(
   static readonly layer = Layer.effect(
     HostedZonePolicy,
     HostedZonePolicy.make,
-  ).pipe(Layer.provide(Route53Changes.layer));
+  ).pipe(
+    Layer.provide(Layer.merge(Route53Changes.layer, DomainRegistrations.layer)),
+  );
 }

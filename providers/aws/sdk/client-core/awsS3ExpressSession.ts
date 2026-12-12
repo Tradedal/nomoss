@@ -21,7 +21,7 @@ export interface S3ExpressSessionProvider {
  */
 export const S3ExpressSessions = Context.Reference<
   Option.Option<S3ExpressSessionProvider>
->("@nomoss/aws/s3-express-sessions", { defaultValue: Option.none });
+>("@nomoss/aws-sdk/s3-express-sessions", { defaultValue: Option.none });
 
 export const resolveS3ExpressSigning = Effect.fnUntraced(function* (
   target: Parameters<S3ExpressSessionProvider["resolve"]>[0],

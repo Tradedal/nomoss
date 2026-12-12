@@ -30,7 +30,7 @@ export const AwsSharedProfile = /* @__PURE__ */ Schema.Struct({
  * so a role chain uses one set of profile values.
  */
 export class AwsSharedProfiles extends Context.Service<AwsSharedProfiles>()(
-  "@nomoss/aws/sdk/client-core/awsSharedProfiles",
+  "@nomoss/aws-sdk-core/awsSharedProfiles",
   {
     make: (homeDirectory: () => string) =>
       // biome-ignore lint/plugin/prevent-dynamic-imports: Only a shared profile lookup needs the profile reader.

@@ -1,7 +1,7 @@
-import { awsClientLayerLive } from "@nomoss/aws/credentials";
-import { makeDynamoDBClient } from "@nomoss/aws/dynamodb";
-import type { AttributeValue } from "@nomoss/aws/dynamodb/schemas";
-import { AwsServiceError } from "@nomoss/aws/model";
+import { awsClientFetchLayerFromEnvironment } from "@nomoss/aws-sdk";
+import { makeDynamoDBClient } from "@nomoss/aws-sdk/dynamodb";
+import type { AttributeValue } from "@nomoss/aws-sdk/dynamodb/schemas";
+import { AwsServiceError } from "@nomoss/aws-sdk-core/model";
 import { Config, Effect, Match, Option, Schema } from "effect";
 import { SecureRandom } from "effect/crypto";
 
@@ -137,6 +137,9 @@ export const handler = (input: unknown) =>
       AwsServiceError.hasCode("ConditionalCheckFailedException"),
       () => Effect.succeed(missing()),
     ),
-    Effect.provide([awsClientLayerLive, SecureRandom.layerWebCrypto]),
+    Effect.provide([
+      awsClientFetchLayerFromEnvironment,
+      SecureRandom.layerWebCrypto,
+    ]),
     Effect.runPromise,
   );

@@ -1,5 +1,5 @@
-import { makeEC2Client } from "@nomoss/aws/ec2";
-import { CreateRouteTableRequest, Tag } from "@nomoss/aws/ec2/schemas";
+import { makeEC2Client } from "@nomoss/aws-sdk/ec2";
+import { CreateRouteTableRequest, Tag } from "@nomoss/aws-sdk/ec2/schemas";
 import {
   Array as Arr,
   Context,
@@ -47,7 +47,7 @@ const missingRouteTable = Schema.is(
  * @see ../../../../refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ec2-routetable.json (VpcId, Tags, and primaryIdentifier)
  */
 export class RouteTablePolicy extends Context.Service<RouteTablePolicy>()(
-  "@nomoss/aws/management/ec2/routeTable/RouteTablePolicy",
+  "@nomoss/aws-provider/management/ec2/routeTable/RouteTablePolicy",
   {
     make: Effect.gen(function* () {
       const ec2 = yield* makeEC2Client;

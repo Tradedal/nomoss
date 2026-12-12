@@ -1,12 +1,13 @@
+import { makeGetRoleCredentials } from "@nomoss/aws-sdk/sso";
+import { makeCreateToken } from "@nomoss/aws-sdk/sso-oidc";
+import { AwsClient } from "@nomoss/aws-sdk-core";
 import {
   AwsClientConfigurationError,
   AwsCredentials,
   AwsRegion,
   AwsSessionToken,
   AwsSharedProfiles,
-} from "@nomoss/aws/config";
-import { makeGetRoleCredentials } from "@nomoss/aws/sso";
-import { makeCreateToken } from "@nomoss/aws/sso-oidc";
+} from "@nomoss/aws-sdk-core/config";
 import * as Context from "effect/Context";
 import * as Digest from "effect/crypto/Digest";
 import * as DateTime from "effect/DateTime";
@@ -19,7 +20,6 @@ import * as Option from "effect/Option";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
-import { AwsClient } from "../client-core/awsClientService.js";
 import { awsCredentialExchangeClientLayer } from "./awsCredentialExchange.js";
 
 /**
@@ -109,7 +109,7 @@ export const IdentityCenterProfile = Schema.Struct({
  * @see ../../../../refs/aws-sdk-js-v3/packages-internal/credential-provider-sso/src/resolveSSOCredentials.ts (resolveSSOCredentials)
  */
 export class AwsIdentityCenter extends Context.Service<AwsIdentityCenter>()(
-  "@nomoss/aws/sdk/credentials/awsIdentityCenter",
+  "@nomoss/aws-credentials/awsIdentityCenter",
   {
     make: Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
@@ -283,4 +283,4 @@ export class AwsIdentityCenter extends Context.Service<AwsIdentityCenter>()(
   ).pipe(Layer.provide(awsCredentialExchangeClientLayer));
 }
 
-import { AwsAccountId, AwsRegionName } from "@nomoss/aws/model";
+import { AwsAccountId, AwsRegionName } from "@nomoss/aws-sdk-core/model";

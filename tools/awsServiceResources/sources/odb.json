@@ -1,0 +1,9 @@
+{
+  "serviceName": "odb",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/odb/service/2024-08-20/odb-2024-08-20.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "1fb45453eb64fc78dc9ee1755d73986ef75b8c4d2de598e75e6a5284ef7dd1dd",
+    "serviceId": "com.amazonaws.odb#Odb"
+  }
+}

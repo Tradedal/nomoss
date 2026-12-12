@@ -4,15 +4,15 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
-  ResourceOutput,
   ResourceOutputSchema,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 const resourcePattern_1 = Schema.isPattern(
   new globalThis.RegExp(
@@ -1906,166 +1906,137 @@ export const AWSPipeRequestSchema = Schema.Struct({
   TargetParameters: Schema.optionalKey(PipeTargetParameters_1),
 });
 
+/**
+ * The AWSPipeResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSPipeResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("pipes"),
-  resource: Schema.Literal("pipe"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("pipes"),
+  resource: Schema.tag("pipe"),
 });
 
 /**
- * The AWSPipeResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSPipeResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
-export class AWSPipeResource<Props = AWSPipeProps> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "pipes";
-  readonly resource: "pipe";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "pipes",
-        resource: "pipe",
-      },
-    });
-  }
+export class AWSPipeResource<Props = AWSPipeProps> extends ResourceDeclaration<
+  typeof AWSPipeResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The Arn getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The Arn getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get Arn(): Required<AWSPipeOutputs>["Arn"] {
-    const value: Required<AWSPipeOutputs>["Arn"] = ResourceOutputBinding.value(
-      this.binding,
-      this.key,
+  get Arn() {
+    return this.readOutput(
       "Arn",
       Schema.requiredKey(AWSPipeOutputsSchema.fields.Arn),
     );
-    return value;
   }
   /**
-   * The CreationTime getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The CreationTime getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get CreationTime(): Required<AWSPipeOutputs>["CreationTime"] {
-    const value: Required<AWSPipeOutputs>["CreationTime"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "CreationTime",
-        Schema.requiredKey(AWSPipeOutputsSchema.fields.CreationTime),
-      );
-    return value;
+  get CreationTime() {
+    return this.readOutput(
+      "CreationTime",
+      Schema.requiredKey(AWSPipeOutputsSchema.fields.CreationTime),
+    );
   }
   /**
-   * The CurrentState getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The CurrentState getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get CurrentState(): Required<AWSPipeOutputs>["CurrentState"] {
-    const value: Required<AWSPipeOutputs>["CurrentState"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "CurrentState",
-        Schema.requiredKey(AWSPipeOutputsSchema.fields.CurrentState),
-      );
-    return value;
+  get CurrentState() {
+    return this.readOutput(
+      "CurrentState",
+      Schema.requiredKey(AWSPipeOutputsSchema.fields.CurrentState),
+    );
   }
   /**
-   * The LastModifiedTime getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The LastModifiedTime getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get LastModifiedTime(): Required<AWSPipeOutputs>["LastModifiedTime"] {
-    const value: Required<AWSPipeOutputs>["LastModifiedTime"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "LastModifiedTime",
-        Schema.requiredKey(AWSPipeOutputsSchema.fields.LastModifiedTime),
-      );
-    return value;
+  get LastModifiedTime() {
+    return this.readOutput(
+      "LastModifiedTime",
+      Schema.requiredKey(AWSPipeOutputsSchema.fields.LastModifiedTime),
+    );
   }
   /**
-   * The StateReason getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The StateReason getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get StateReason(): Required<AWSPipeOutputs>["StateReason"] {
-    const value: Required<AWSPipeOutputs>["StateReason"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "StateReason",
-        Schema.requiredKey(AWSPipeOutputsSchema.fields.StateReason),
-      );
-    return value;
+  get StateReason() {
+    return this.readOutput(
+      "StateReason",
+      Schema.requiredKey(AWSPipeOutputsSchema.fields.StateReason),
+    );
   }
   /**
-   * The Name getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The Name getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get Name(): Required<AWSPipeOutputs>["Name"] {
-    const value: Required<AWSPipeOutputs>["Name"] = ResourceOutputBinding.value(
-      this.binding,
-      this.key,
+  get Name() {
+    return this.readOutput(
       "Name",
       Schema.requiredKey(AWSPipeOutputsSchema.fields.Name),
     );
-    return value;
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<Name extends keyof typeof AWSPipeOutputsSchema.fields>(name: Name) {
-    return new ResourceOutput(
-      this.key,
-      name,
-      Schema.toType(AWSPipeOutputsSchema.fields[name]),
-    );
+    return this.outputReference(AWSPipeOutputsSchema.fields, name);
   }
 }
 
 /**
- * The createAWSPipeDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSPipeDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSPipeDeclaration<Props>(
-  key: ResourceKey,
+  source: ResourceKey | ResourceEntity<typeof AWSPipeResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSPipeResource<Props> {
-  const resource: AWSPipeResource<Props> = new AWSPipeResource<Props>(
-    key,
+  const fields = ResourceDeclaration.fields(
+    () => AWSPipeResourceTypeSchema.make({}),
+    source,
     props,
     binding,
   );
-  return resource;
+  return new AWSPipeResource(fields);
 }
 
+/**
+ * The AWSPipe function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSPipe = Effect.fn("AWSPipe")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSPipeProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-  const key: ResourceKey = { logicalId: input.logicalId };
-  const declaration = yield* graph.resource(key);
   const props = yield* Schema.decodeEffect(AWSPipePropsSchema)(input.props);
-  yield* declaration.registerEntity(AWSPipeResourceTypeSchema, {
+  const declaration = yield* graph.resource({ logicalId: input.logicalId });
+  const entity = yield* declaration.registerEntity(AWSPipeResourceTypeSchema, {
     propsSchema: AWSPipePropsSchema,
     requestSchema: AWSPipeRequestSchema,
     outputsSchema: AWSPipeOutputsSchema,
     props,
+    retainOnDelete: input.retainOnDelete,
   });
   const resource: AWSPipeResource = createAWSPipeDeclaration(
-    key,
+    entity,
     props,
     declaration.outputs,
   );

@@ -1,4 +1,4 @@
-import { ResourceRecordSet } from "@nomoss/aws/route-53/schemas";
+import { ResourceRecordSet } from "@nomoss/aws-sdk/route-53/schemas";
 import {
   Array as Arr,
   Data,

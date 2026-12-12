@@ -1,10 +1,10 @@
-import { AwsArn, awsPartitionDns } from "@nomoss/aws/model";
-import { makeS3Client } from "@nomoss/aws/s3";
+import { makeS3Client } from "@nomoss/aws-sdk/s3";
 import {
   CreateBucketRequest,
   type HeadBucketOutput,
   type HeadBucketRequest,
-} from "@nomoss/aws/s3/schemas";
+} from "@nomoss/aws-sdk/s3/schemas";
+import { AwsArn, awsPartitionDns } from "@nomoss/aws-sdk-core/model";
 import {
   Boolean as Bool,
   Context,
@@ -102,7 +102,7 @@ const legacyWebsiteRegions = [
  * @see ../../../../src/core/resource/resourceLifecycle.ts (readForUpdate and remove)
  */
 export class S3BucketPolicy extends Context.Service<S3BucketPolicy>()(
-  "@nomoss/aws/management/s3/bucket/S3BucketPolicy",
+  "@nomoss/aws-provider/management/s3/bucket/S3BucketPolicy",
   {
     make: Effect.gen(function* () {
       const model = yield* ResourceModel;

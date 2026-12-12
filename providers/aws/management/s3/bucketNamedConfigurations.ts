@@ -1,5 +1,5 @@
-import { makeS3Client } from "@nomoss/aws/s3";
-import * as S3 from "@nomoss/aws/s3/schemas";
+import { makeS3Client } from "@nomoss/aws-sdk/s3";
+import * as S3 from "@nomoss/aws-sdk/s3/schemas";
 import {
   Array as Arr,
   Context,
@@ -50,7 +50,7 @@ const isAnalyticsExportFormat = Schema.is(S3.AnalyticsS3ExportFileFormat);
  * @see ../resourceEntries.ts (forEntries and compare)
  */
 export class S3BucketNamedConfigurations extends Context.Service<S3BucketNamedConfigurations>()(
-  "@nomoss/aws/management/s3/bucketNamedConfigurations/S3BucketNamedConfigurations",
+  "@nomoss/aws-provider/management/s3/bucketNamedConfigurations/S3BucketNamedConfigurations",
   {
     make: Effect.gen(function* () {
       const s3 = yield* makeS3Client;

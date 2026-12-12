@@ -6,11 +6,17 @@ The native AWS generators produce resource declarations from the CloudFormation 
 
 The [AWS provider guide](../../providers/aws/README.md) shows where to find a service's npm package, its stack resource declarations, and the lifecycle code and tests.
 
-Put resource definitions in `providers/aws/management/mappings/<service>/`. Use the standard lifecycle for native create, read, update, and delete operations. Use its association configuration when AWS creates an object before it attaches members, as IAM does for instance profiles. Use the association registration when a declaration manages only memberships and teardown must leave the parent intact, as with IAM group membership.
+## Add a policy to an existing declaration
 
-Use [defineDirectResourceLifecycle](../../providers/aws/management/directResourceLifecycle.ts) when each lifecycle action uses one native request and the read returns the values needed to confirm changes. Supply the generated property fields, AWS operations and their member names, and the fields that identify the resource. Distinguish identifiers supplied by the declaration from identifiers returned by creation, so Nomoss can save both for reconciliation and removal. The [API Gateway Model definition](../../providers/aws/management/mappings/apigatewayv2/model.ts) uses a codec for the schema because applications supply an object and AWS expects JSON text.
+Put the policy in `providers/aws/management/<service>/`. Start with the [API Gateway V2 model policy](../../providers/aws/management/apigatewayv2/model.ts) when updates keep the same resource ID and a read can confirm both creation and changes. The [shared lifecycle](../../src/core/resource/resourceLifecycle.ts) saves the ID after creation, resumes interrupted work and confirms removal.
 
-Put provider code in `providers/aws/management/operations/<service>/` when a shared lifecycle needs provider information that a mapping cannot express. For example, IAM returns an access key's secret only at creation, and a service-linked role deletion returns a task whose status must be checked. The shared lifecycle still manages stack state and confirms the result.
+Call `ResourceLifecycle.forResource` with the identity schema, the provider lookup and the outputs the stack saves. Pass the saved identity schema as the checkpoint to `lifecycle.direct`. A retry can start before the first successful read, so the checkpoint must decode the saved outputs alone.
+
+Use `prepare` to decode the declaration and supply defaults for settings that AWS keeps when an update omits them. The model policy sends an empty description when the declaration drops it. Its `matches` predicate compares the JSON schema as an object because API Gateway can change the formatting. Supply the generated client operations for creation, update and deletion. For workflows that need additional writes or a change of identity, compose the individual lifecycle operations described in the [resource management guide](../../docs/development/effect-native-development.md#develop-resource-management).
+
+For a resource defined by the SDK, select its create request in [the SDK resource catalog](sources/sdkResources.ts). Use [a request codec](../../providers/aws/management/apigatewayv2/portalRequests.ts) to expose the SDK schema under the names the stack uses. The declaration generator reads the encoded form of that codec and the policy decodes the resolved properties through the same codec. Select response properties that callers can reference and use `savedProperties` for any parent ID the provider expects after creation. For example, the product page's read requires the product ID even though the response contains only the page ID. [The response mapping](../../providers/aws/management/resourceRequest.ts) joins the saved parent to the typed response and validates the observation before the shared lifecycle records the page.
+
+Set `management.module` and `management.export` on the existing entry in the [resource manifest](sources/resources.json). Run the registry command below when the binding changes. While editing only the policy body, run the focused offline stack test and a scoped type check. The [model test](../../tests/aws/managementCoverage.test.ts) exercises a failed confirmation read, an update and removal through the stack.
 
 ## Generate the declaration
 
@@ -20,7 +26,13 @@ Add the Registry file for the selected region to the resource manifest with its 
 yarn generate:aws-resources
 ```
 
-When a manifest change only registers management for declarations already on disk, regenerate the management registry without rewriting those declarations. The command verifies the pinned inputs and checks the registry imports against the published declarations and policy modules.
+When the declaration template changes and the management registrations stay the same, generate and check the declarations together in a temporary project.
+
+```sh
+yarn generate:aws-resources tools/awsServiceResources/sources/resources.json providers/aws/generated/resources --declarations-only
+```
+
+When a manifest change only registers management for declarations already on disk, regenerate the management registry without rewriting those declarations. The command verifies the pinned inputs and checks that each published module exports the policy or schemas the registry imports. Run the scoped type check for the changed policies separately.
 
 ```sh
 yarn generate:aws-resources tools/awsServiceResources/sources/resources.json providers/aws/generated/resources --registry-only
@@ -32,16 +44,10 @@ When a property accepts a resource reference, Nomoss uses a selected output from
 
 ## Generate AWS service clients
 
-Pass one service manifest to generate every operation reachable from its pinned Smithy service. Resource-specific operation selections still apply to callers that request those operations explicitly. To regenerate the Cloud Control client from the project root, run:
+Pass a service manifest to publish every operation that its pinned Smithy model includes in the service. To regenerate the Cloud Control client from the project root, run:
 
 ```sh
 yarn exec tsx tools/compileAwsServiceResources.ts tools/awsServiceResources/sources/cloudcontrol.json
-```
-
-Use `--manifest-operations` to publish the operation list declared in a manifest. For example, the Lambda manifest lists the permission and function operations exposed by the current SDK. The command publishes them to the Lambda client's usual directory and fails if the manifest has no operation list.
-
-```sh
-yarn exec tsx tools/compileAwsServiceResources.ts tools/awsServiceResources/sources/lambda.json --manifest-operations
 ```
 
 To inspect one operation, pass its Smithy name with `--operation`. The generator checks the operation's TypeScript in a temporary directory under `.nomoss/codegen`, prints each checked file with its name, and removes the temporary directory when the command exits. The service client that applications import stays at its existing path.
@@ -50,7 +56,7 @@ To inspect one operation, pass its Smithy name with `--operation`. The generator
 yarn exec tsx tools/compileAwsServiceResources.ts tools/awsServiceResources/sources/s3.json --operation GetBucketTagging
 ```
 
-Use `batch` to process several service manifests with one compiled Smithy converter. Each client passes its TypeScript and Biome checks before publication. A service failure leaves its previous client in place during validation. The batch finishes the other services and reports any failures with their manifest paths.
+Use `batch` to process manifests one at a time with one compiled Smithy converter. The generator reports each manifest it cannot render. Biome formats the remaining clients and organizes their imports in one pass. A single TypeScript worker checks those files together with `--noEmit`. Lint and Effect plugin diagnostics run during repository review. If formatting or compilation fails, the generator reports the error once and leaves the previous clients in place.
 
 ```sh
 yarn exec tsx tools/compileAwsServiceResources.ts batch tools/awsServiceResources/sources/{cloudcontrol,iam,sqs}.json
@@ -70,8 +76,8 @@ Use the Registry schema for declared properties and the Smithy operation for req
 
 When adding management, follow the [resource management development guide](../../docs/development/effect-native-development.md#develop-resource-management). Verify a basic application workflow: create the resource, read it using saved identity, apply a representative change or replacement, and remove it after deleting the declaration. Record the properties and operations covered by the first workflow. Add cases for optional settings, integrations, permission changes, and recovery when those behaviors are ready to verify.
 
-## Generate credential exchange operations
+## Generate the clients used for credential exchange
 
-Run `yarn generate:aws-credential-clients` from the repository root after changing the [pinned credential models](sources/credentials.json). The command writes the AWS Sign-In, STS, SSO, and SSO OIDC clients in [sdk/generated/clients](../../providers/aws/sdk/generated/clients/) and the [partition lookup used to resolve AWS addresses](../../providers/aws/sdk/client-core/generated/partitions.ts). The [SDK credentials code](../../providers/aws/sdk/credentials/) calls the generated operations to obtain or renew credentials.
+Run `yarn generate:aws-credential-clients` from the repository root after changing the [pinned credential models](sources/credentials.json). The command publishes every operation in each of the AWS Sign-In, STS, SSO, and SSO OIDC models. It also writes the [partition lookup used to resolve AWS addresses](../../providers/aws/sdk/client-core/generated/partitions.ts). The [credential package](../../providers/aws/sdk/credentials/) imports the operations it needs to obtain or renew credentials.
 
 The Sign-In model comes from the AWS SDK for JavaScript repository. Place `codegen/sdk-codegen/aws-models/signin.json` from the revision in the credential manifest under `refs/aws-sdk-js-v3/`. Generation checks its SHA-256 before reading the model.

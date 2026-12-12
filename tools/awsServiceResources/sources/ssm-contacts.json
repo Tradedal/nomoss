@@ -1,0 +1,9 @@
+{
+  "serviceName": "SSMContacts",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/ssm-contacts/service/2021-05-03/ssm-contacts-2021-05-03.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "a1d987df161a04961cc6c44a5b155d3a06d14ce5eb77137a17878f30f06079ad",
+    "serviceId": "com.amazonaws.ssmcontacts#SSMContacts"
+  }
+}

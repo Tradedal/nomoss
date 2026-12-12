@@ -34,7 +34,7 @@ const printInspection = Effect.fn("compileAwsServiceResources.printInspection")(
 /**
  * The compileAwsServiceResources command generates the AWS client selected by its manifest.
  * Run `yarn exec tsx tools/compileAwsServiceResources.ts <manifest>` from the project root.
- * The package registry assigns the directory used by both single and batch runs.
+ * The pinned model supplies the SDK name used for the import path.
  */
 Command.make(
   "compileAwsServiceResources",
@@ -46,14 +46,8 @@ Command.make(
       ),
       Flag.optional,
     ),
-    manifestOperations: Flag.Boolean("manifest-operations").pipe(
-      Flag.withDescription(
-        "Publish the operation list declared in the manifest.",
-      ),
-      Flag.withDefault(false),
-    ),
   },
-  ({ manifest, operation, manifestOperations }) =>
+  ({ manifest, operation }) =>
     AwsServiceClientGeneration.use((generation) =>
       operation.pipe(
         Option.map((name) =>
@@ -71,7 +65,7 @@ Command.make(
           ),
         ),
         Option.getOrElse(() =>
-          generation.generate(manifest, { manifestOperations }).pipe(
+          generation.generate(manifest).pipe(
             Effect.tap((published) =>
               Effect.logInfo("Generated native AWS operation contracts", {
                 published,
