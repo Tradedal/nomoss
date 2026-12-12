@@ -1,6 +1,10 @@
 import { Context, Effect, Layer, Schema } from "effect";
-import { ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import {
+  ResourceDeclaration,
+  type ResourceEntity,
+  type ResourceKey,
+} from "nomoss/core/resource/model";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import { StripeClient } from "../../stripeClient.js";
 import type {
   GetIdentityVerificationSessionsSessionInput,
@@ -144,67 +148,61 @@ export const stripeIdentityVerificationSessionResourceClientLayer =
     StripeIdentityVerificationSessionResourceClient,
     StripeIdentityVerificationSessionResourceClient.make,
   );
+/**
+ * The StripeIdentityVerificationSessionResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const StripeIdentityVerificationSessionResourceTypeSchema =
   Schema.Struct({
-    provider: Schema.Literal("stripe"),
-    service: Schema.Literal("billing"),
-    resource: Schema.Literal("identity-verification-session"),
+    provider: Schema.tag("stripe"),
+    service: Schema.tag("billing"),
+    resource: Schema.tag("identity-verification-session"),
   });
 
 /**
- * The StripeIdentityVerificationSessionResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The StripeIdentityVerificationSessionResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class StripeIdentityVerificationSessionResource<
   Props = StripeIdentityVerificationSessionPropsEntity,
-> extends ResourceEntity<{
-  readonly provider: "stripe";
-  readonly service: "billing";
-  readonly resource: "identity-verification-session";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "stripe",
-        service: "billing",
-        resource: "identity-verification-session",
-      },
-    });
-  }
-
+> extends ResourceDeclaration<
+  typeof StripeIdentityVerificationSessionResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The IdentityVerificationSessionId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The IdentityVerificationSessionId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get IdentityVerificationSessionId(): Required<StripeIdentityVerificationSessionOutputs>["IdentityVerificationSessionId"] {
-    const value: Required<StripeIdentityVerificationSessionOutputs>["IdentityVerificationSessionId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "IdentityVerificationSessionId",
-        StripeIdentityVerificationSessionOutputsSchema.fields
-          .IdentityVerificationSessionId,
-      );
-    return value;
+  get IdentityVerificationSessionId() {
+    return this.readOutput(
+      "IdentityVerificationSessionId",
+      StripeIdentityVerificationSessionOutputsSchema.fields
+        .IdentityVerificationSessionId,
+    );
   }
 }
 
 /**
- * The createStripeIdentityVerificationSessionDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createStripeIdentityVerificationSessionDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createStripeIdentityVerificationSessionDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<
+        typeof StripeIdentityVerificationSessionResourceTypeSchema.Type
+      >,
   props: Props,
   binding?: ResourceOutputBinding,
 ): StripeIdentityVerificationSessionResource<Props> {
-  const resource: StripeIdentityVerificationSessionResource<Props> =
-    new StripeIdentityVerificationSessionResource<Props>(key, props, binding);
-
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => StripeIdentityVerificationSessionResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new StripeIdentityVerificationSessionResource(fields);
 }

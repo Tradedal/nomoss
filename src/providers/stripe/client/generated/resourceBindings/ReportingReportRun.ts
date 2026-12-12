@@ -1,6 +1,10 @@
 import { Context, Effect, Layer, Schema } from "effect";
-import { ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import {
+  ResourceDeclaration,
+  type ResourceEntity,
+  type ResourceKey,
+} from "nomoss/core/resource/model";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import { StripeClient } from "../../stripeClient.js";
 import type {
   GetReportingReportRunsReportRunInput,
@@ -105,65 +109,57 @@ export const stripeReportingReportRunResourceClientLayer = Layer.effect(
   StripeReportingReportRunResourceClient,
   StripeReportingReportRunResourceClient.make,
 );
+/**
+ * The StripeReportingReportRunResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const StripeReportingReportRunResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("stripe"),
-  service: Schema.Literal("billing"),
-  resource: Schema.Literal("reporting-report-run"),
+  provider: Schema.tag("stripe"),
+  service: Schema.tag("billing"),
+  resource: Schema.tag("reporting-report-run"),
 });
 
 /**
- * The StripeReportingReportRunResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The StripeReportingReportRunResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class StripeReportingReportRunResource<
   Props = StripeReportingReportRunPropsEntity,
-> extends ResourceEntity<{
-  readonly provider: "stripe";
-  readonly service: "billing";
-  readonly resource: "reporting-report-run";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "stripe",
-        service: "billing",
-        resource: "reporting-report-run",
-      },
-    });
-  }
-
+> extends ResourceDeclaration<
+  typeof StripeReportingReportRunResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The ReportingReportRunId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The ReportingReportRunId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get ReportingReportRunId(): Required<StripeReportingReportRunOutputs>["ReportingReportRunId"] {
-    const value: Required<StripeReportingReportRunOutputs>["ReportingReportRunId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "ReportingReportRunId",
-        StripeReportingReportRunOutputsSchema.fields.ReportingReportRunId,
-      );
-    return value;
+  get ReportingReportRunId() {
+    return this.readOutput(
+      "ReportingReportRunId",
+      StripeReportingReportRunOutputsSchema.fields.ReportingReportRunId,
+    );
   }
 }
 
 /**
- * The createStripeReportingReportRunDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createStripeReportingReportRunDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createStripeReportingReportRunDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof StripeReportingReportRunResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): StripeReportingReportRunResource<Props> {
-  const resource: StripeReportingReportRunResource<Props> =
-    new StripeReportingReportRunResource<Props>(key, props, binding);
-
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => StripeReportingReportRunResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new StripeReportingReportRunResource(fields);
 }

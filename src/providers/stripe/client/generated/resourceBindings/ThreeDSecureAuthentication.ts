@@ -1,6 +1,10 @@
 import { Context, Effect, Layer, Schema } from "effect";
-import { ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import {
+  ResourceDeclaration,
+  type ResourceEntity,
+  type ResourceKey,
+} from "nomoss/core/resource/model";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import { StripeClient } from "../../stripeClient.js";
 import type { StripeThreeDSecureAuthenticationPropsEntity } from "../resourceInputs/StripeThreeDSecureAuthenticationPropsEntitySchema.js";
 import type { StripeThreeDSecureAuthenticationProps } from "../resourceInputs/StripeThreeDSecureAuthenticationPropsSchema.js";
@@ -109,68 +113,62 @@ export const stripeThreeDSecureAuthenticationResourceClientLayer = Layer.effect(
   StripeThreeDSecureAuthenticationResourceClient,
   StripeThreeDSecureAuthenticationResourceClient.make,
 );
+/**
+ * The StripeThreeDSecureAuthenticationResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const StripeThreeDSecureAuthenticationResourceTypeSchema = Schema.Struct(
   {
-    provider: Schema.Literal("stripe"),
-    service: Schema.Literal("billing"),
-    resource: Schema.Literal("three-dsecure-authentication"),
+    provider: Schema.tag("stripe"),
+    service: Schema.tag("billing"),
+    resource: Schema.tag("three-dsecure-authentication"),
   },
 );
 
 /**
- * The StripeThreeDSecureAuthenticationResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The StripeThreeDSecureAuthenticationResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class StripeThreeDSecureAuthenticationResource<
   Props = StripeThreeDSecureAuthenticationPropsEntity,
-> extends ResourceEntity<{
-  readonly provider: "stripe";
-  readonly service: "billing";
-  readonly resource: "three-dsecure-authentication";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "stripe",
-        service: "billing",
-        resource: "three-dsecure-authentication",
-      },
-    });
-  }
-
+> extends ResourceDeclaration<
+  typeof StripeThreeDSecureAuthenticationResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The ThreeDSecureAuthenticationId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The ThreeDSecureAuthenticationId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get ThreeDSecureAuthenticationId(): Required<StripeThreeDSecureAuthenticationOutputs>["ThreeDSecureAuthenticationId"] {
-    const value: Required<StripeThreeDSecureAuthenticationOutputs>["ThreeDSecureAuthenticationId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "ThreeDSecureAuthenticationId",
-        StripeThreeDSecureAuthenticationOutputsSchema.fields
-          .ThreeDSecureAuthenticationId,
-      );
-    return value;
+  get ThreeDSecureAuthenticationId() {
+    return this.readOutput(
+      "ThreeDSecureAuthenticationId",
+      StripeThreeDSecureAuthenticationOutputsSchema.fields
+        .ThreeDSecureAuthenticationId,
+    );
   }
 }
 
 /**
- * The createStripeThreeDSecureAuthenticationDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createStripeThreeDSecureAuthenticationDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createStripeThreeDSecureAuthenticationDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<
+        typeof StripeThreeDSecureAuthenticationResourceTypeSchema.Type
+      >,
   props: Props,
   binding?: ResourceOutputBinding,
 ): StripeThreeDSecureAuthenticationResource<Props> {
-  const resource: StripeThreeDSecureAuthenticationResource<Props> =
-    new StripeThreeDSecureAuthenticationResource<Props>(key, props, binding);
-
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => StripeThreeDSecureAuthenticationResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new StripeThreeDSecureAuthenticationResource(fields);
 }

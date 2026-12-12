@@ -1,6 +1,10 @@
 import { Context, Effect, Layer, Schema } from "effect";
-import { ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import {
+  ResourceDeclaration,
+  type ResourceEntity,
+  type ResourceKey,
+} from "nomoss/core/resource/model";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import { StripeClient } from "../../stripeClient.js";
 import type {
   GetIssuingCardholdersCardholderInput,
@@ -130,65 +134,57 @@ export const stripeIssuingCardholderResourceClientLayer = Layer.effect(
   StripeIssuingCardholderResourceClient,
   StripeIssuingCardholderResourceClient.make,
 );
+/**
+ * The StripeIssuingCardholderResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const StripeIssuingCardholderResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("stripe"),
-  service: Schema.Literal("billing"),
-  resource: Schema.Literal("issuing-cardholder"),
+  provider: Schema.tag("stripe"),
+  service: Schema.tag("billing"),
+  resource: Schema.tag("issuing-cardholder"),
 });
 
 /**
- * The StripeIssuingCardholderResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The StripeIssuingCardholderResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class StripeIssuingCardholderResource<
   Props = StripeIssuingCardholderPropsEntity,
-> extends ResourceEntity<{
-  readonly provider: "stripe";
-  readonly service: "billing";
-  readonly resource: "issuing-cardholder";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "stripe",
-        service: "billing",
-        resource: "issuing-cardholder",
-      },
-    });
-  }
-
+> extends ResourceDeclaration<
+  typeof StripeIssuingCardholderResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The IssuingCardholderId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The IssuingCardholderId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get IssuingCardholderId(): Required<StripeIssuingCardholderOutputs>["IssuingCardholderId"] {
-    const value: Required<StripeIssuingCardholderOutputs>["IssuingCardholderId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "IssuingCardholderId",
-        StripeIssuingCardholderOutputsSchema.fields.IssuingCardholderId,
-      );
-    return value;
+  get IssuingCardholderId() {
+    return this.readOutput(
+      "IssuingCardholderId",
+      StripeIssuingCardholderOutputsSchema.fields.IssuingCardholderId,
+    );
   }
 }
 
 /**
- * The createStripeIssuingCardholderDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createStripeIssuingCardholderDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createStripeIssuingCardholderDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof StripeIssuingCardholderResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): StripeIssuingCardholderResource<Props> {
-  const resource: StripeIssuingCardholderResource<Props> =
-    new StripeIssuingCardholderResource<Props>(key, props, binding);
-
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => StripeIssuingCardholderResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new StripeIssuingCardholderResource(fields);
 }

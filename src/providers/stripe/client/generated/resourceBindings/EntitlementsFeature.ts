@@ -1,6 +1,10 @@
 import { Context, Effect, Layer, Schema } from "effect";
-import { ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import {
+  ResourceDeclaration,
+  type ResourceEntity,
+  type ResourceKey,
+} from "nomoss/core/resource/model";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import { StripeClient } from "../../stripeClient.js";
 import type {
   GetEntitlementsFeaturesIdInput,
@@ -133,65 +137,57 @@ export const stripeEntitlementsFeatureResourceClientLayer = Layer.effect(
   StripeEntitlementsFeatureResourceClient,
   StripeEntitlementsFeatureResourceClient.make,
 );
+/**
+ * The StripeEntitlementsFeatureResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const StripeEntitlementsFeatureResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("stripe"),
-  service: Schema.Literal("billing"),
-  resource: Schema.Literal("entitlements-feature"),
+  provider: Schema.tag("stripe"),
+  service: Schema.tag("billing"),
+  resource: Schema.tag("entitlements-feature"),
 });
 
 /**
- * The StripeEntitlementsFeatureResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The StripeEntitlementsFeatureResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class StripeEntitlementsFeatureResource<
   Props = StripeEntitlementsFeaturePropsEntity,
-> extends ResourceEntity<{
-  readonly provider: "stripe";
-  readonly service: "billing";
-  readonly resource: "entitlements-feature";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "stripe",
-        service: "billing",
-        resource: "entitlements-feature",
-      },
-    });
-  }
-
+> extends ResourceDeclaration<
+  typeof StripeEntitlementsFeatureResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The EntitlementsFeatureId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The EntitlementsFeatureId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get EntitlementsFeatureId(): Required<StripeEntitlementsFeatureOutputs>["EntitlementsFeatureId"] {
-    const value: Required<StripeEntitlementsFeatureOutputs>["EntitlementsFeatureId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "EntitlementsFeatureId",
-        StripeEntitlementsFeatureOutputsSchema.fields.EntitlementsFeatureId,
-      );
-    return value;
+  get EntitlementsFeatureId() {
+    return this.readOutput(
+      "EntitlementsFeatureId",
+      StripeEntitlementsFeatureOutputsSchema.fields.EntitlementsFeatureId,
+    );
   }
 }
 
 /**
- * The createStripeEntitlementsFeatureDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createStripeEntitlementsFeatureDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createStripeEntitlementsFeatureDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof StripeEntitlementsFeatureResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): StripeEntitlementsFeatureResource<Props> {
-  const resource: StripeEntitlementsFeatureResource<Props> =
-    new StripeEntitlementsFeatureResource<Props>(key, props, binding);
-
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => StripeEntitlementsFeatureResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new StripeEntitlementsFeatureResource(fields);
 }

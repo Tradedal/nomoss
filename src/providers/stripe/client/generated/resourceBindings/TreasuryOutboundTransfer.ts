@@ -1,6 +1,10 @@
 import { Context, Effect, Layer, Schema } from "effect";
-import { ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import {
+  ResourceDeclaration,
+  type ResourceEntity,
+  type ResourceKey,
+} from "nomoss/core/resource/model";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import { StripeClient } from "../../stripeClient.js";
 import type { StripeTreasuryOutboundTransferPropsEntity } from "../resourceInputs/StripeTreasuryOutboundTransferPropsEntitySchema.js";
 import type { StripeTreasuryOutboundTransferProps } from "../resourceInputs/StripeTreasuryOutboundTransferPropsSchema.js";
@@ -106,66 +110,60 @@ export const stripeTreasuryOutboundTransferResourceClientLayer = Layer.effect(
   StripeTreasuryOutboundTransferResourceClient,
   StripeTreasuryOutboundTransferResourceClient.make,
 );
+/**
+ * The StripeTreasuryOutboundTransferResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const StripeTreasuryOutboundTransferResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("stripe"),
-  service: Schema.Literal("billing"),
-  resource: Schema.Literal("treasury-outbound-transfer"),
+  provider: Schema.tag("stripe"),
+  service: Schema.tag("billing"),
+  resource: Schema.tag("treasury-outbound-transfer"),
 });
 
 /**
- * The StripeTreasuryOutboundTransferResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The StripeTreasuryOutboundTransferResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class StripeTreasuryOutboundTransferResource<
   Props = StripeTreasuryOutboundTransferPropsEntity,
-> extends ResourceEntity<{
-  readonly provider: "stripe";
-  readonly service: "billing";
-  readonly resource: "treasury-outbound-transfer";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "stripe",
-        service: "billing",
-        resource: "treasury-outbound-transfer",
-      },
-    });
-  }
-
+> extends ResourceDeclaration<
+  typeof StripeTreasuryOutboundTransferResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The TreasuryOutboundTransferId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The TreasuryOutboundTransferId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get TreasuryOutboundTransferId(): Required<StripeTreasuryOutboundTransferOutputs>["TreasuryOutboundTransferId"] {
-    const value: Required<StripeTreasuryOutboundTransferOutputs>["TreasuryOutboundTransferId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "TreasuryOutboundTransferId",
-        StripeTreasuryOutboundTransferOutputsSchema.fields
-          .TreasuryOutboundTransferId,
-      );
-    return value;
+  get TreasuryOutboundTransferId() {
+    return this.readOutput(
+      "TreasuryOutboundTransferId",
+      StripeTreasuryOutboundTransferOutputsSchema.fields
+        .TreasuryOutboundTransferId,
+    );
   }
 }
 
 /**
- * The createStripeTreasuryOutboundTransferDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createStripeTreasuryOutboundTransferDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createStripeTreasuryOutboundTransferDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<
+        typeof StripeTreasuryOutboundTransferResourceTypeSchema.Type
+      >,
   props: Props,
   binding?: ResourceOutputBinding,
 ): StripeTreasuryOutboundTransferResource<Props> {
-  const resource: StripeTreasuryOutboundTransferResource<Props> =
-    new StripeTreasuryOutboundTransferResource<Props>(key, props, binding);
-
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => StripeTreasuryOutboundTransferResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new StripeTreasuryOutboundTransferResource(fields);
 }

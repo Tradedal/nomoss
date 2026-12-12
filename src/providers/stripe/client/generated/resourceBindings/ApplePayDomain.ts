@@ -1,6 +1,10 @@
 import { Context, Effect, Layer, Schema } from "effect";
-import { ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import {
+  ResourceDeclaration,
+  type ResourceEntity,
+  type ResourceKey,
+} from "nomoss/core/resource/model";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import { StripeClient } from "../../stripeClient.js";
 import type {
   GetApplePayDomainsDomainInput,
@@ -105,65 +109,57 @@ export const stripeApplePayDomainResourceClientLayer = Layer.effect(
   StripeApplePayDomainResourceClient,
   StripeApplePayDomainResourceClient.make,
 );
+/**
+ * The StripeApplePayDomainResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const StripeApplePayDomainResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("stripe"),
-  service: Schema.Literal("billing"),
-  resource: Schema.Literal("apple-pay-domain"),
+  provider: Schema.tag("stripe"),
+  service: Schema.tag("billing"),
+  resource: Schema.tag("apple-pay-domain"),
 });
 
 /**
- * The StripeApplePayDomainResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The StripeApplePayDomainResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class StripeApplePayDomainResource<
   Props = StripeApplePayDomainPropsEntity,
-> extends ResourceEntity<{
-  readonly provider: "stripe";
-  readonly service: "billing";
-  readonly resource: "apple-pay-domain";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "stripe",
-        service: "billing",
-        resource: "apple-pay-domain",
-      },
-    });
-  }
-
+> extends ResourceDeclaration<
+  typeof StripeApplePayDomainResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The ApplePayDomainId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The ApplePayDomainId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get ApplePayDomainId(): Required<StripeApplePayDomainOutputs>["ApplePayDomainId"] {
-    const value: Required<StripeApplePayDomainOutputs>["ApplePayDomainId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "ApplePayDomainId",
-        StripeApplePayDomainOutputsSchema.fields.ApplePayDomainId,
-      );
-    return value;
+  get ApplePayDomainId() {
+    return this.readOutput(
+      "ApplePayDomainId",
+      StripeApplePayDomainOutputsSchema.fields.ApplePayDomainId,
+    );
   }
 }
 
 /**
- * The createStripeApplePayDomainDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createStripeApplePayDomainDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createStripeApplePayDomainDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof StripeApplePayDomainResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): StripeApplePayDomainResource<Props> {
-  const resource: StripeApplePayDomainResource<Props> =
-    new StripeApplePayDomainResource<Props>(key, props, binding);
-
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => StripeApplePayDomainResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new StripeApplePayDomainResource(fields);
 }

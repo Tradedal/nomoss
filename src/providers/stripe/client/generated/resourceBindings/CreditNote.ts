@@ -1,6 +1,10 @@
 import { Context, Effect, Layer, Schema } from "effect";
-import { ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import {
+  ResourceDeclaration,
+  type ResourceEntity,
+  type ResourceKey,
+} from "nomoss/core/resource/model";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import { StripeClient } from "../../stripeClient.js";
 import type {
   GetCreditNotesIdInput,
@@ -132,65 +136,57 @@ export const stripeCreditNoteResourceClientLayer = Layer.effect(
   StripeCreditNoteResourceClient,
   StripeCreditNoteResourceClient.make,
 );
+/**
+ * The StripeCreditNoteResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const StripeCreditNoteResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("stripe"),
-  service: Schema.Literal("billing"),
-  resource: Schema.Literal("credit-note"),
+  provider: Schema.tag("stripe"),
+  service: Schema.tag("billing"),
+  resource: Schema.tag("credit-note"),
 });
 
 /**
- * The StripeCreditNoteResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The StripeCreditNoteResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class StripeCreditNoteResource<
   Props = StripeCreditNotePropsEntity,
-> extends ResourceEntity<{
-  readonly provider: "stripe";
-  readonly service: "billing";
-  readonly resource: "credit-note";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "stripe",
-        service: "billing",
-        resource: "credit-note",
-      },
-    });
-  }
-
+> extends ResourceDeclaration<
+  typeof StripeCreditNoteResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The CreditNoteId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The CreditNoteId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get CreditNoteId(): Required<StripeCreditNoteOutputs>["CreditNoteId"] {
-    const value: Required<StripeCreditNoteOutputs>["CreditNoteId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "CreditNoteId",
-        StripeCreditNoteOutputsSchema.fields.CreditNoteId,
-      );
-    return value;
+  get CreditNoteId() {
+    return this.readOutput(
+      "CreditNoteId",
+      StripeCreditNoteOutputsSchema.fields.CreditNoteId,
+    );
   }
 }
 
 /**
- * The createStripeCreditNoteDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createStripeCreditNoteDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createStripeCreditNoteDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof StripeCreditNoteResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): StripeCreditNoteResource<Props> {
-  const resource: StripeCreditNoteResource<Props> =
-    new StripeCreditNoteResource<Props>(key, props, binding);
-
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => StripeCreditNoteResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new StripeCreditNoteResource(fields);
 }
