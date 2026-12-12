@@ -463,6 +463,7 @@ export function createAWSIntegrationDeclaration<Props>(
 
 export const AWSIntegration = Effect.fn("AWSIntegration")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSIntegrationProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -473,6 +474,7 @@ export const AWSIntegration = Effect.fn("AWSIntegration")(function* (input: {
   );
   yield* declaration.registerEntity(AWSIntegrationResourceTypeSchema, {
     propsSchema: AWSIntegrationPropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSIntegrationRequestSchema,
     outputsSchema: AWSIntegrationOutputsSchema,
     props,

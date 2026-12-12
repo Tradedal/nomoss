@@ -145,6 +145,7 @@ export function createAWSTopicPolicyDeclaration<Props>(
 
 export const AWSTopicPolicy = Effect.fn("AWSTopicPolicy")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSTopicPolicyProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -155,6 +156,7 @@ export const AWSTopicPolicy = Effect.fn("AWSTopicPolicy")(function* (input: {
   );
   yield* declaration.registerEntity(AWSTopicPolicyResourceTypeSchema, {
     propsSchema: AWSTopicPolicyPropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSTopicPolicyRequestSchema,
     outputsSchema: AWSTopicPolicyOutputsSchema,
     props,

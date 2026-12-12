@@ -200,7 +200,11 @@ export function createAWSUserPoolDomainDeclaration<Props>(
 }
 
 export const AWSUserPoolDomain = Effect.fn("AWSUserPoolDomain")(
-  function* (input: { logicalId: string; props: AWSUserPoolDomainProps }) {
+  function* (input: {
+    logicalId: string;
+    retainOnDelete?: boolean;
+    props: AWSUserPoolDomainProps;
+  }) {
     const graph = yield* ResourceGraphBuilder;
     const key: ResourceKey = { logicalId: input.logicalId };
     const declaration = yield* graph.resource(key);
@@ -209,6 +213,7 @@ export const AWSUserPoolDomain = Effect.fn("AWSUserPoolDomain")(
     );
     yield* declaration.registerEntity(AWSUserPoolDomainResourceTypeSchema, {
       propsSchema: AWSUserPoolDomainPropsSchema,
+      retainOnDelete: input.retainOnDelete,
       requestSchema: AWSUserPoolDomainRequestSchema,
       outputsSchema: AWSUserPoolDomainOutputsSchema,
       props,

@@ -437,6 +437,7 @@ export function createAWSResponseHeadersPolicyDeclaration<Props>(
 export const AWSResponseHeadersPolicy = Effect.fn("AWSResponseHeadersPolicy")(
   function* (input: {
     logicalId: string;
+    retainOnDelete?: boolean;
     props: AWSResponseHeadersPolicyProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -449,6 +450,7 @@ export const AWSResponseHeadersPolicy = Effect.fn("AWSResponseHeadersPolicy")(
       AWSResponseHeadersPolicyResourceTypeSchema,
       {
         propsSchema: AWSResponseHeadersPolicyPropsSchema,
+        retainOnDelete: input.retainOnDelete,
         requestSchema: AWSResponseHeadersPolicyRequestSchema,
         outputsSchema: AWSResponseHeadersPolicyOutputsSchema,
         props,

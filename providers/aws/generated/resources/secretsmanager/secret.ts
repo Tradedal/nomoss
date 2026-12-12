@@ -272,6 +272,7 @@ export function createAWSSecretDeclaration<Props>(
 
 export const AWSSecret = Effect.fn("AWSSecret")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSSecretProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -280,6 +281,7 @@ export const AWSSecret = Effect.fn("AWSSecret")(function* (input: {
   const props = yield* Schema.decodeEffect(AWSSecretPropsSchema)(input.props);
   yield* declaration.registerEntity(AWSSecretResourceTypeSchema, {
     propsSchema: AWSSecretPropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSSecretRequestSchema,
     outputsSchema: AWSSecretOutputsSchema,
     props,

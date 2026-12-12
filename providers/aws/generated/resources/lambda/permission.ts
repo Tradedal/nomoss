@@ -595,6 +595,7 @@ export function createAWSPermissionDeclaration<Props>(
 
 export const AWSPermission = Effect.fn("AWSPermission")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSPermissionProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -605,6 +606,7 @@ export const AWSPermission = Effect.fn("AWSPermission")(function* (input: {
   );
   yield* declaration.registerEntity(AWSPermissionResourceTypeSchema, {
     propsSchema: AWSPermissionPropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSPermissionRequestSchema,
     outputsSchema: AWSPermissionOutputsSchema,
     props,

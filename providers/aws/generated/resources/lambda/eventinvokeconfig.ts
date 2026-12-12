@@ -421,7 +421,11 @@ export function createAWSEventInvokeConfigDeclaration<Props>(
 }
 
 export const AWSEventInvokeConfig = Effect.fn("AWSEventInvokeConfig")(
-  function* (input: { logicalId: string; props: AWSEventInvokeConfigProps }) {
+  function* (input: {
+    logicalId: string;
+    retainOnDelete?: boolean;
+    props: AWSEventInvokeConfigProps;
+  }) {
     const graph = yield* ResourceGraphBuilder;
     const key: ResourceKey = { logicalId: input.logicalId };
     const declaration = yield* graph.resource(key);
@@ -430,6 +434,7 @@ export const AWSEventInvokeConfig = Effect.fn("AWSEventInvokeConfig")(
     );
     yield* declaration.registerEntity(AWSEventInvokeConfigResourceTypeSchema, {
       propsSchema: AWSEventInvokeConfigPropsSchema,
+      retainOnDelete: input.retainOnDelete,
       requestSchema: AWSEventInvokeConfigRequestSchema,
       outputsSchema: AWSEventInvokeConfigOutputsSchema,
       props,

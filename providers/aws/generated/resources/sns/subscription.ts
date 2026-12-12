@@ -407,6 +407,7 @@ export function createAWSSubscriptionDeclaration<Props>(
 
 export const AWSSubscription = Effect.fn("AWSSubscription")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSSubscriptionProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -417,6 +418,7 @@ export const AWSSubscription = Effect.fn("AWSSubscription")(function* (input: {
   );
   yield* declaration.registerEntity(AWSSubscriptionResourceTypeSchema, {
     propsSchema: AWSSubscriptionPropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSSubscriptionRequestSchema,
     outputsSchema: AWSSubscriptionOutputsSchema,
     props,

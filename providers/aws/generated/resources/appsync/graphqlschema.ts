@@ -149,7 +149,11 @@ export function createAWSGraphQLSchemaDeclaration<Props>(
 }
 
 export const AWSGraphQLSchema = Effect.fn("AWSGraphQLSchema")(
-  function* (input: { logicalId: string; props: AWSGraphQLSchemaProps }) {
+  function* (input: {
+    logicalId: string;
+    retainOnDelete?: boolean;
+    props: AWSGraphQLSchemaProps;
+  }) {
     const graph = yield* ResourceGraphBuilder;
     const key: ResourceKey = { logicalId: input.logicalId };
     const declaration = yield* graph.resource(key);
@@ -158,6 +162,7 @@ export const AWSGraphQLSchema = Effect.fn("AWSGraphQLSchema")(
     );
     yield* declaration.registerEntity(AWSGraphQLSchemaResourceTypeSchema, {
       propsSchema: AWSGraphQLSchemaPropsSchema,
+      retainOnDelete: input.retainOnDelete,
       requestSchema: AWSGraphQLSchemaRequestSchema,
       outputsSchema: AWSGraphQLSchemaOutputsSchema,
       props,

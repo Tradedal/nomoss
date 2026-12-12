@@ -234,7 +234,11 @@ export function createAWSApiDestinationDeclaration<Props>(
 }
 
 export const AWSApiDestination = Effect.fn("AWSApiDestination")(
-  function* (input: { logicalId: string; props: AWSApiDestinationProps }) {
+  function* (input: {
+    logicalId: string;
+    retainOnDelete?: boolean;
+    props: AWSApiDestinationProps;
+  }) {
     const graph = yield* ResourceGraphBuilder;
     const key: ResourceKey = { logicalId: input.logicalId };
     const declaration = yield* graph.resource(key);
@@ -243,6 +247,7 @@ export const AWSApiDestination = Effect.fn("AWSApiDestination")(
     );
     yield* declaration.registerEntity(AWSApiDestinationResourceTypeSchema, {
       propsSchema: AWSApiDestinationPropsSchema,
+      retainOnDelete: input.retainOnDelete,
       requestSchema: AWSApiDestinationRequestSchema,
       outputsSchema: AWSApiDestinationOutputsSchema,
       props,

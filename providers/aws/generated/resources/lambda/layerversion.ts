@@ -230,6 +230,7 @@ export function createAWSLayerVersionDeclaration<Props>(
 
 export const AWSLayerVersion = Effect.fn("AWSLayerVersion")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSLayerVersionProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -240,6 +241,7 @@ export const AWSLayerVersion = Effect.fn("AWSLayerVersion")(function* (input: {
   );
   yield* declaration.registerEntity(AWSLayerVersionResourceTypeSchema, {
     propsSchema: AWSLayerVersionPropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSLayerVersionRequestSchema,
     outputsSchema: AWSLayerVersionOutputsSchema,
     props,

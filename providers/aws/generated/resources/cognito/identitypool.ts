@@ -287,6 +287,7 @@ export function createAWSIdentityPoolDeclaration<Props>(
 
 export const AWSIdentityPool = Effect.fn("AWSIdentityPool")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSIdentityPoolProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -297,6 +298,7 @@ export const AWSIdentityPool = Effect.fn("AWSIdentityPool")(function* (input: {
   );
   yield* declaration.registerEntity(AWSIdentityPoolResourceTypeSchema, {
     propsSchema: AWSIdentityPoolPropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSIdentityPoolRequestSchema,
     outputsSchema: AWSIdentityPoolOutputsSchema,
     props,

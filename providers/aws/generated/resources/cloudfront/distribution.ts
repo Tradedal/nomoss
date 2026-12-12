@@ -1923,6 +1923,7 @@ export function createAWSDistributionDeclaration<Props>(
 
 export const AWSDistribution = Effect.fn("AWSDistribution")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSDistributionProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -1933,6 +1934,7 @@ export const AWSDistribution = Effect.fn("AWSDistribution")(function* (input: {
   );
   yield* declaration.registerEntity(AWSDistributionResourceTypeSchema, {
     propsSchema: AWSDistributionPropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSDistributionRequestSchema,
     outputsSchema: AWSDistributionOutputsSchema,
     props,

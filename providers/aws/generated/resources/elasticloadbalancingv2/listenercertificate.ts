@@ -132,7 +132,11 @@ export function createAWSListenerCertificateDeclaration<Props>(
 }
 
 export const AWSListenerCertificate = Effect.fn("AWSListenerCertificate")(
-  function* (input: { logicalId: string; props: AWSListenerCertificateProps }) {
+  function* (input: {
+    logicalId: string;
+    retainOnDelete?: boolean;
+    props: AWSListenerCertificateProps;
+  }) {
     const graph = yield* ResourceGraphBuilder;
     const key: ResourceKey = { logicalId: input.logicalId };
     const declaration = yield* graph.resource(key);
@@ -143,6 +147,7 @@ export const AWSListenerCertificate = Effect.fn("AWSListenerCertificate")(
       AWSListenerCertificateResourceTypeSchema,
       {
         propsSchema: AWSListenerCertificatePropsSchema,
+        retainOnDelete: input.retainOnDelete,
         requestSchema: AWSListenerCertificateRequestSchema,
         outputsSchema: AWSListenerCertificateOutputsSchema,
         props,

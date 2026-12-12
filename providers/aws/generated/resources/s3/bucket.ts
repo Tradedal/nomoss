@@ -2385,6 +2385,7 @@ export function createAWSBucketDeclaration<Props>(
 
 export const AWSBucket = Effect.fn("AWSBucket")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSBucketProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -2393,6 +2394,7 @@ export const AWSBucket = Effect.fn("AWSBucket")(function* (input: {
   const props = yield* Schema.decodeEffect(AWSBucketPropsSchema)(input.props);
   yield* declaration.registerEntity(AWSBucketResourceTypeSchema, {
     propsSchema: AWSBucketPropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSBucketRequestSchema,
     outputsSchema: AWSBucketOutputsSchema,
     props,

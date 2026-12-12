@@ -195,6 +195,7 @@ export function createAWSRolePolicyDeclaration<Props>(
 
 export const AWSRolePolicy = Effect.fn("AWSRolePolicy")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSRolePolicyProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -205,6 +206,7 @@ export const AWSRolePolicy = Effect.fn("AWSRolePolicy")(function* (input: {
   );
   yield* declaration.registerEntity(AWSRolePolicyResourceTypeSchema, {
     propsSchema: AWSRolePolicyPropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSRolePolicyRequestSchema,
     outputsSchema: AWSRolePolicyOutputsSchema,
     props,

@@ -219,7 +219,11 @@ export function createAWSStateMachineAliasDeclaration<Props>(
 }
 
 export const AWSStateMachineAlias = Effect.fn("AWSStateMachineAlias")(
-  function* (input: { logicalId: string; props: AWSStateMachineAliasProps }) {
+  function* (input: {
+    logicalId: string;
+    retainOnDelete?: boolean;
+    props: AWSStateMachineAliasProps;
+  }) {
     const graph = yield* ResourceGraphBuilder;
     const key: ResourceKey = { logicalId: input.logicalId };
     const declaration = yield* graph.resource(key);
@@ -228,6 +232,7 @@ export const AWSStateMachineAlias = Effect.fn("AWSStateMachineAlias")(
     );
     yield* declaration.registerEntity(AWSStateMachineAliasResourceTypeSchema, {
       propsSchema: AWSStateMachineAliasPropsSchema,
+      retainOnDelete: input.retainOnDelete,
       requestSchema: AWSStateMachineAliasRequestSchema,
       outputsSchema: AWSStateMachineAliasOutputsSchema,
       props,

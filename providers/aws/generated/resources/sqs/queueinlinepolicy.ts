@@ -163,7 +163,11 @@ export function createAWSQueueInlinePolicyDeclaration<Props>(
 }
 
 export const AWSQueueInlinePolicy = Effect.fn("AWSQueueInlinePolicy")(
-  function* (input: { logicalId: string; props: AWSQueueInlinePolicyProps }) {
+  function* (input: {
+    logicalId: string;
+    retainOnDelete?: boolean;
+    props: AWSQueueInlinePolicyProps;
+  }) {
     const graph = yield* ResourceGraphBuilder;
     const key: ResourceKey = { logicalId: input.logicalId };
     const declaration = yield* graph.resource(key);
@@ -172,6 +176,7 @@ export const AWSQueueInlinePolicy = Effect.fn("AWSQueueInlinePolicy")(
     );
     yield* declaration.registerEntity(AWSQueueInlinePolicyResourceTypeSchema, {
       propsSchema: AWSQueueInlinePolicyPropsSchema,
+      retainOnDelete: input.retainOnDelete,
       requestSchema: AWSQueueInlinePolicyRequestSchema,
       outputsSchema: AWSQueueInlinePolicyOutputsSchema,
       props,

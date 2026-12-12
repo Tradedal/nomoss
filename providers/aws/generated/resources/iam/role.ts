@@ -361,6 +361,7 @@ export function createAWSRoleDeclaration<Props>(
 
 export const AWSRole = Effect.fn("AWSRole")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSRoleProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -369,6 +370,7 @@ export const AWSRole = Effect.fn("AWSRole")(function* (input: {
   const props = yield* Schema.decodeEffect(AWSRolePropsSchema)(input.props);
   yield* declaration.registerEntity(AWSRoleResourceTypeSchema, {
     propsSchema: AWSRolePropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSRoleRequestSchema,
     outputsSchema: AWSRoleOutputsSchema,
     props,

@@ -165,6 +165,7 @@ export function createAWSOIDCProviderDeclaration<Props>(
 
 export const AWSOIDCProvider = Effect.fn("AWSOIDCProvider")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSOIDCProviderProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -175,6 +176,7 @@ export const AWSOIDCProvider = Effect.fn("AWSOIDCProvider")(function* (input: {
   );
   yield* declaration.registerEntity(AWSOIDCProviderResourceTypeSchema, {
     propsSchema: AWSOIDCProviderPropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSOIDCProviderRequestSchema,
     outputsSchema: AWSOIDCProviderOutputsSchema,
     props,

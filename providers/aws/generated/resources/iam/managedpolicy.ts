@@ -410,7 +410,11 @@ export function createAWSManagedPolicyDeclaration<Props>(
 }
 
 export const AWSManagedPolicy = Effect.fn("AWSManagedPolicy")(
-  function* (input: { logicalId: string; props: AWSManagedPolicyProps }) {
+  function* (input: {
+    logicalId: string;
+    retainOnDelete?: boolean;
+    props: AWSManagedPolicyProps;
+  }) {
     const graph = yield* ResourceGraphBuilder;
     const key: ResourceKey = { logicalId: input.logicalId };
     const declaration = yield* graph.resource(key);
@@ -419,6 +423,7 @@ export const AWSManagedPolicy = Effect.fn("AWSManagedPolicy")(
     );
     yield* declaration.registerEntity(AWSManagedPolicyResourceTypeSchema, {
       propsSchema: AWSManagedPolicyPropsSchema,
+      retainOnDelete: input.retainOnDelete,
       requestSchema: AWSManagedPolicyRequestSchema,
       outputsSchema: AWSManagedPolicyOutputsSchema,
       props,

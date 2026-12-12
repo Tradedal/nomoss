@@ -1751,7 +1751,11 @@ export function createAWSLaunchTemplateDeclaration<Props>(
 }
 
 export const AWSLaunchTemplate = Effect.fn("AWSLaunchTemplate")(
-  function* (input: { logicalId: string; props: AWSLaunchTemplateProps }) {
+  function* (input: {
+    logicalId: string;
+    retainOnDelete?: boolean;
+    props: AWSLaunchTemplateProps;
+  }) {
     const graph = yield* ResourceGraphBuilder;
     const key: ResourceKey = { logicalId: input.logicalId };
     const declaration = yield* graph.resource(key);
@@ -1760,6 +1764,7 @@ export const AWSLaunchTemplate = Effect.fn("AWSLaunchTemplate")(
     );
     yield* declaration.registerEntity(AWSLaunchTemplateResourceTypeSchema, {
       propsSchema: AWSLaunchTemplatePropsSchema,
+      retainOnDelete: input.retainOnDelete,
       requestSchema: AWSLaunchTemplateRequestSchema,
       outputsSchema: AWSLaunchTemplateOutputsSchema,
       props,

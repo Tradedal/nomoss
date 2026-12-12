@@ -433,6 +433,7 @@ export function createAWSAccessPointDeclaration<Props>(
 
 export const AWSAccessPoint = Effect.fn("AWSAccessPoint")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSAccessPointProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -443,6 +444,7 @@ export const AWSAccessPoint = Effect.fn("AWSAccessPoint")(function* (input: {
   );
   yield* declaration.registerEntity(AWSAccessPointResourceTypeSchema, {
     propsSchema: AWSAccessPointPropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSAccessPointRequestSchema,
     outputsSchema: AWSAccessPointOutputsSchema,
     props,

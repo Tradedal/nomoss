@@ -186,6 +186,7 @@ export const AWSUserPoolIdentityProvider = Effect.fn(
   "AWSUserPoolIdentityProvider",
 )(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSUserPoolIdentityProviderProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -198,6 +199,7 @@ export const AWSUserPoolIdentityProvider = Effect.fn(
     AWSUserPoolIdentityProviderResourceTypeSchema,
     {
       propsSchema: AWSUserPoolIdentityProviderPropsSchema,
+      retainOnDelete: input.retainOnDelete,
       requestSchema: AWSUserPoolIdentityProviderRequestSchema,
       outputsSchema: AWSUserPoolIdentityProviderOutputsSchema,
       props,

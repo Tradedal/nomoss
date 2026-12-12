@@ -221,7 +221,11 @@ export function createAWSServerCertificateDeclaration<Props>(
 }
 
 export const AWSServerCertificate = Effect.fn("AWSServerCertificate")(
-  function* (input: { logicalId: string; props: AWSServerCertificateProps }) {
+  function* (input: {
+    logicalId: string;
+    retainOnDelete?: boolean;
+    props: AWSServerCertificateProps;
+  }) {
     const graph = yield* ResourceGraphBuilder;
     const key: ResourceKey = { logicalId: input.logicalId };
     const declaration = yield* graph.resource(key);
@@ -230,6 +234,7 @@ export const AWSServerCertificate = Effect.fn("AWSServerCertificate")(
     );
     yield* declaration.registerEntity(AWSServerCertificateResourceTypeSchema, {
       propsSchema: AWSServerCertificatePropsSchema,
+      retainOnDelete: input.retainOnDelete,
       requestSchema: AWSServerCertificateRequestSchema,
       outputsSchema: AWSServerCertificateOutputsSchema,
       props,

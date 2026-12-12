@@ -218,6 +218,7 @@ export function createAWSDiscovererDeclaration<Props>(
 
 export const AWSDiscoverer = Effect.fn("AWSDiscoverer")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSDiscovererProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -228,6 +229,7 @@ export const AWSDiscoverer = Effect.fn("AWSDiscoverer")(function* (input: {
   );
   yield* declaration.registerEntity(AWSDiscovererResourceTypeSchema, {
     propsSchema: AWSDiscovererPropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSDiscovererRequestSchema,
     outputsSchema: AWSDiscovererOutputsSchema,
     props,

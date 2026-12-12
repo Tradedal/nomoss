@@ -151,7 +151,11 @@ export function createAWSTopicInlinePolicyDeclaration<Props>(
 }
 
 export const AWSTopicInlinePolicy = Effect.fn("AWSTopicInlinePolicy")(
-  function* (input: { logicalId: string; props: AWSTopicInlinePolicyProps }) {
+  function* (input: {
+    logicalId: string;
+    retainOnDelete?: boolean;
+    props: AWSTopicInlinePolicyProps;
+  }) {
     const graph = yield* ResourceGraphBuilder;
     const key: ResourceKey = { logicalId: input.logicalId };
     const declaration = yield* graph.resource(key);
@@ -160,6 +164,7 @@ export const AWSTopicInlinePolicy = Effect.fn("AWSTopicInlinePolicy")(
     );
     yield* declaration.registerEntity(AWSTopicInlinePolicyResourceTypeSchema, {
       propsSchema: AWSTopicInlinePolicyPropsSchema,
+      retainOnDelete: input.retainOnDelete,
       requestSchema: AWSTopicInlinePolicyRequestSchema,
       outputsSchema: AWSTopicInlinePolicyOutputsSchema,
       props,

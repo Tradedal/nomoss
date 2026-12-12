@@ -142,7 +142,11 @@ export function createAWSStateMachineVersionDeclaration<Props>(
 }
 
 export const AWSStateMachineVersion = Effect.fn("AWSStateMachineVersion")(
-  function* (input: { logicalId: string; props: AWSStateMachineVersionProps }) {
+  function* (input: {
+    logicalId: string;
+    retainOnDelete?: boolean;
+    props: AWSStateMachineVersionProps;
+  }) {
     const graph = yield* ResourceGraphBuilder;
     const key: ResourceKey = { logicalId: input.logicalId };
     const declaration = yield* graph.resource(key);
@@ -153,6 +157,7 @@ export const AWSStateMachineVersion = Effect.fn("AWSStateMachineVersion")(
       AWSStateMachineVersionResourceTypeSchema,
       {
         propsSchema: AWSStateMachineVersionPropsSchema,
+        retainOnDelete: input.retainOnDelete,
         requestSchema: AWSStateMachineVersionRequestSchema,
         outputsSchema: AWSStateMachineVersionOutputsSchema,
         props,

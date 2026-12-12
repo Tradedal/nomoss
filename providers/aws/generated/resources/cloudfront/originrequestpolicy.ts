@@ -221,7 +221,11 @@ export function createAWSOriginRequestPolicyDeclaration<Props>(
 }
 
 export const AWSOriginRequestPolicy = Effect.fn("AWSOriginRequestPolicy")(
-  function* (input: { logicalId: string; props: AWSOriginRequestPolicyProps }) {
+  function* (input: {
+    logicalId: string;
+    retainOnDelete?: boolean;
+    props: AWSOriginRequestPolicyProps;
+  }) {
     const graph = yield* ResourceGraphBuilder;
     const key: ResourceKey = { logicalId: input.logicalId };
     const declaration = yield* graph.resource(key);
@@ -232,6 +236,7 @@ export const AWSOriginRequestPolicy = Effect.fn("AWSOriginRequestPolicy")(
       AWSOriginRequestPolicyResourceTypeSchema,
       {
         propsSchema: AWSOriginRequestPolicyPropsSchema,
+        retainOnDelete: input.retainOnDelete,
         requestSchema: AWSOriginRequestPolicyRequestSchema,
         outputsSchema: AWSOriginRequestPolicyOutputsSchema,
         props,

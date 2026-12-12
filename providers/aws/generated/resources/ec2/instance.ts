@@ -1356,6 +1356,7 @@ export function createAWSInstanceDeclaration<Props>(
 
 export const AWSInstance = Effect.fn("AWSInstance")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSInstanceProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -1364,6 +1365,7 @@ export const AWSInstance = Effect.fn("AWSInstance")(function* (input: {
   const props = yield* Schema.decodeEffect(AWSInstancePropsSchema)(input.props);
   yield* declaration.registerEntity(AWSInstanceResourceTypeSchema, {
     propsSchema: AWSInstancePropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSInstanceRequestSchema,
     outputsSchema: AWSInstanceOutputsSchema,
     props,
