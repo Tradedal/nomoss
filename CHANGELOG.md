@@ -1,5 +1,29 @@
 # Changelog
 
+## [0.0.12](https://github.com/Tradedal/nomoss/compare/v0.0.11...v0.0.12) (2026-12-12)
+
+### Choosing a package
+
+Nomoss now publishes API clients separately from stack providers. For example, an application that reads a product catalog can import `@nomoss/stripe-sdk/products` and use its existing Effect HTTP client. A team that manages the catalog in a stack installs `nomoss` and `@nomoss/stripe-provider`. The provider uses the same SDK and tracks which product each declaration manages.
+
+**Package names and imports have changed.** The stack engine keeps the name `nomoss`. For AWS stacks, install `@nomoss/aws-provider` alongside it. Direct AWS calls use `@nomoss/aws-sdk`, and brokerage applications use `@nomoss/tastytrade-sdk`.
+
+### AWS service clients
+
+The AWS SDK now covers 435 services in one package. Applications that supply credentials can use Fetch without installing the Node transport. Local profile discovery is available through `@nomoss/aws-credentials`, independently of the native HTTP support in `@nomoss/aws-http-node`.
+
+### Working with stack resources
+
+A resource declaration can now stand in for its output when another resource needs that value. For example, a billing stack can pass a product directly to a price declaration. Nomoss resolves the product ID when it creates the price.
+
+Existing SQS queues, SNS topics and private ECR repositories can join a stack by ARN. Adoption gives the stack control over removal. To keep a queue or repository after teardown, apply `retainOnDelete: true` before removing it from the stack. Stacks can also manage image tag mutability on private repositories and inline IAM policies on roles, users and groups.
+
+API Gateway V2 management now covers all 17 declared resource types. Amplify stacks can manage an application and its branches through deployment, including custom domains and webhooks.
+
+### Route 53 domains
+
+Domain purchases require explicit authorization outside the stack. After registration, Nomoss can find the public hosted zone by matching its name servers to the registrar's delegation. The stack can adopt that zone and use its ID for DNS records. Removing the stack preserves the registration and the adopted zone. Records declared separately follow their own removal policies.
+
 ## [0.0.11](https://github.com/Tradedal/nomoss/compare/v0.0.10...v0.0.11) (2026-12-11)
 
 
