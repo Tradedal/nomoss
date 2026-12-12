@@ -2,11 +2,11 @@
 
 ## Resources a stack can manage
 
-The [management registry](../../providers/aws/generated/managementRegistry.ts) supplies native AWS policies for 44 of the 170 generated resource declarations. The table uses the resource names from the generated TypeScript declarations.
+The [management registry](../../providers/aws/generated/managementRegistry.ts) supplies native AWS policies for 53 of the 174 generated resource declarations. The table uses the resource names from the generated TypeScript declarations.
 
 | AWS service | Resources |
 | --- | --- |
-| API Gateway V2 | Api, ApiMapping, Authorizer, DomainName, Integration, Model, Route, Stage |
+| API Gateway V2 | Api, ApiMapping, Authorizer, Deployment, DomainName, Integration, IntegrationResponse, Model, Portal, PortalProduct, ProductPage, ProductRestEndpointPage, Route, RouteResponse, RoutingRule, Stage, VpcLink |
 | Certificate Manager (ACM) | Certificate |
 | CloudFront | Distribution, OriginAccessControl |
 | CloudWatch | Alarm |
@@ -44,7 +44,15 @@ Import a [generated resource declaration](../../providers/aws/generated/resource
 
 For a WebSocket API, declare a [request model](../../providers/aws/management/apigatewayv2/model.ts) with its API ID, name and JSON schema. A stack can change the schema and clear the description while keeping the model ID. If the first read fails after creation, the next apply resumes with the saved API and model IDs.
 
+To change a WebSocket reply, pass the integration to `AWSIntegrationResponse` and the route to `AWSRouteResponse`. The [routing policies](../../providers/aws/management/apigatewayv2/routing.ts) can update the response template and response model in place. Removing both response declarations keeps the route connected to its integration. If you omit a previously declared setting on an existing response, apply rejects that update before writing because API Gateway would keep the old value.
+
 The [Items API example](../../examples/items-api/README.md) declares an HTTP API, a Cognito JWT authorizer, one Lambda integration per route, and a stage that publishes the routes automatically. The custom domain maps to that stage.
+
+Declare an [API deployment](../../providers/aws/generated/resources/apigatewayv2/deployment.ts) to take a snapshot of routes and integrations for a stage. The stack waits for API Gateway to report that it deployed the snapshot. Supply `StageName` to point an existing stage at the deployment. Move that stage to a different deployment before removing the association from the declaration.
+
+A [VPC link](../../providers/aws/generated/resources/apigatewayv2/vpclink.ts) connects a private integration to the declared subnets. The stack gives API Gateway up to ten minutes to provision the link. To route a custom domain by priority and conditions, declare a [routing rule](../../providers/aws/generated/resources/apigatewayv2/routingrule.ts). Its saved domain ARN and rule ID let the stack update the rule's conditions and remove it by the original address.
+
+Pass a [portal product](../../providers/aws/generated/resources/apigatewayv2/portalproduct.ts) as `PortalProductId` when declaring a [product page](../../providers/aws/generated/resources/apigatewayv2/productpage.ts) or a [REST operation page](../../providers/aws/generated/resources/apigatewayv2/productrestendpointpage.ts). The stack resolves the product ID after AWS creates it. It can change the guide or the REST page's content in place and remove each page by its saved product and page IDs. A [portal](../../providers/aws/generated/resources/apigatewayv2/portal.ts) selects the products to include. Publish the portal separately with the SDK's `publishPortal` operation when the content is ready for visitors.
 
 ## Lambda
 

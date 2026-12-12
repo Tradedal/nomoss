@@ -456,6 +456,10 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-apigatewayv2-deployment.json",
+      "management": {
+        "module": "apigatewayv2/deployment",
+        "export": "GatewayDeploymentPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "537c5828705eb96ccbd0fe23126828387953d920a1e9226003c2f3c793810c86"
     },
@@ -470,23 +474,90 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-apigatewayv2-integrationresponse.json",
+      "management": {
+        "module": "apigatewayv2/routing",
+        "export": "GatewayIntegrationResponsePolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "90faa00ac0cbf0ddc7950dbf06b221baf40348de71df8e961e0ed64beb5024ed"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-apigatewayv2-routeresponse.json",
+      "management": {
+        "module": "apigatewayv2/routing",
+        "export": "GatewayRouteResponsePolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "c4061a1cb0444733218c059c8a38d39b3c90337813fd85682658ba5a07e30627"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-apigatewayv2-routingrule.json",
+      "management": {
+        "module": "apigatewayv2/routingRule",
+        "export": "GatewayRoutingRulePolicy"
+      },
+      "savedProperties": ["DomainNameArn"],
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "667712bef9103fd4e85a36e0d3506945320db42cf75ba8ebc0af48c4e0885e49"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-apigatewayv2-vpclink.json",
+      "management": {
+        "module": "apigatewayv2/vpcLink",
+        "export": "GatewayVpcLinkPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "f0e0038095b0b7de96a649d4c30012ee04a2f2bd7a8e84f256edbfe248ecb105"
+    },
+    {
+      "sdk": "AWS::ApiGatewayV2::Portal",
+      "management": {
+        "module": "apigatewayv2/portal",
+        "export": "GatewayPortalPolicy"
+      },
+      "stableOutputsOnUpdate": [
+        "PortalId",
+        "PortalArn"
+      ]
+    },
+    {
+      "sdk": "AWS::ApiGatewayV2::PortalProduct",
+      "management": {
+        "module": "apigatewayv2/portal",
+        "export": "GatewayPortalProductPolicy"
+      },
+      "stableOutputsOnUpdate": [
+        "PortalProductId",
+        "PortalProductArn"
+      ]
+    },
+    {
+      "sdk": "AWS::ApiGatewayV2::ProductPage",
+      "management": {
+        "module": "apigatewayv2/portal",
+        "export": "GatewayProductPagePolicy"
+      },
+      "savedProperties": [
+        "PortalProductId"
+      ],
+      "stableOutputsOnUpdate": [
+        "ProductPageId",
+        "ProductPageArn"
+      ]
+    },
+    {
+      "sdk": "AWS::ApiGatewayV2::ProductRestEndpointPage",
+      "management": {
+        "module": "apigatewayv2/productRestEndpointPage",
+        "export": "GatewayProductRestEndpointPagePolicy"
+      },
+      "savedProperties": [
+        "PortalProductId"
+      ],
+      "stableOutputsOnUpdate": [
+        "ProductRestEndpointPageId",
+        "ProductRestEndpointPageArn"
+      ]
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-apigateway-apikey.json",
@@ -1872,6 +1943,36 @@
         ]
       }
     },
+    "AWS::ApiGatewayV2::Portal": {
+      "relationships": {
+        "IncludedPortalProductArns": [
+          {
+            "cloudformationType": "AWS::ApiGatewayV2::PortalProduct",
+            "propertyPath": "/properties/PortalProductArn"
+          }
+        ]
+      }
+    },
+    "AWS::ApiGatewayV2::ProductPage": {
+      "relationships": {
+        "PortalProductId": [
+          {
+            "cloudformationType": "AWS::ApiGatewayV2::PortalProduct",
+            "propertyPath": "/properties/PortalProductId"
+          }
+        ]
+      }
+    },
+    "AWS::ApiGatewayV2::ProductRestEndpointPage": {
+      "relationships": {
+        "PortalProductId": [
+          {
+            "cloudformationType": "AWS::ApiGatewayV2::PortalProduct",
+            "propertyPath": "/properties/PortalProductId"
+          }
+        ]
+      }
+    },
     "AWS::ApiGatewayV2::Api": {
       "relationships": {
         "CredentialsArn": [
@@ -1910,10 +2011,26 @@
     },
     "AWS::ApiGatewayV2::Integration": {
       "relationships": {
+        "ConnectionId": [
+          {
+            "cloudformationType": "AWS::ApiGatewayV2::VpcLink",
+            "propertyPath": "/properties/VpcLinkId"
+          }
+        ],
         "CredentialsArn": [
           {
             "cloudformationType": "AWS::IAM::Role",
             "propertyPath": "/properties/Arn"
+          }
+        ]
+      }
+    },
+    "AWS::ApiGatewayV2::RoutingRule": {
+      "relationships": {
+        "DomainNameArn": [
+          {
+            "cloudformationType": "AWS::ApiGatewayV2::DomainName",
+            "propertyPath": "/properties/DomainNameArn"
           }
         ]
       }

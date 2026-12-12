@@ -2,26 +2,33 @@ import { assert, it } from "@effect/vitest";
 import { makeApiGatewayV2Client } from "@nomoss/aws/apigatewayv2";
 import { makeECRClient } from "@nomoss/aws/ecr";
 import { makeIAMClient } from "@nomoss/aws/iam";
+import { AWSIntegration } from "@nomoss/aws/resources/apigatewayv2/integration";
+import { AWSIntegrationResponse } from "@nomoss/aws/resources/apigatewayv2/integrationresponse";
 import {
   AWSModel,
   type AWSModelProps,
 } from "@nomoss/aws/resources/apigatewayv2/model";
-import { AWSRepository } from "@nomoss/aws/resources/ecr/repository";
+import { AWSRoute } from "@nomoss/aws/resources/apigatewayv2/route";
+import { AWSRouteResponse } from "@nomoss/aws/resources/apigatewayv2/routeresponse";
+import {
+  AWSRepository,
+  type AWSRepositoryProps,
+} from "@nomoss/aws/resources/ecr/repository";
 import { AWSGroupPolicy } from "@nomoss/aws/resources/iam/grouppolicy";
 import { AWSRolePolicy } from "@nomoss/aws/resources/iam/rolepolicy";
 import { AWSUserPolicy } from "@nomoss/aws/resources/iam/userpolicy";
-import { Effect, Schema } from "effect";
+import { Effect, Schema, Struct } from "effect";
 import { ResourceStackOperations } from "../../src/core/stack/resourceStackOperations.js";
 import { ResourceStateStore } from "../../src/core/state/stateStore.js";
 import {
   AwsResponseFixture,
+  advanceAwsFixtureClock,
   awsResourceTestLayer,
 } from "../support/awsResourceTestLayer.js";
 
 /**
- * The WebSocket stack must resume an accepted model creation when the first
- * read fails. The saved ID still addresses the model after a schema update
- * and after the application removes the declaration.
+ * The WebSocket model test checks that a failed confirmation read leaves
+ * the stack able to update and delete the model that AWS already created.
  *
  * @see ../../docs/application/resource-operations.md (Create a resource)
  */
@@ -98,6 +105,207 @@ it.effect(
     }).pipe(Effect.provide(awsResourceTestLayer)),
 );
 
+const chatRoute = Effect.fn("chatRoute")(function* (
+  ApiId: string,
+  TimeoutInMillis: number,
+) {
+  const integration = yield* AWSIntegration({
+    logicalId: "Backend",
+    props: { ApiId, IntegrationType: "MOCK", TimeoutInMillis },
+  });
+
+  const route = yield* AWSRoute({
+    logicalId: "Send",
+    props: {
+      ApiId,
+      RouteKey: "send",
+      Target: integration,
+      RouteResponseSelectionExpression: "$default",
+    },
+  });
+
+  return { integration, route };
+});
+
+/**
+ * The WebSocket route test checks that apply waits for the new timeout.
+ * The integration ID stays the same while AWS reports the old value.
+ *
+ * @see ../../docs/application/resource-operations.md (Update a resource)
+ */
+it.effect(
+  "A timeout change reaches the existing integration before apply returns and preserves the route target",
+  () =>
+    Effect.gen(function* () {
+      const stacks = yield* ResourceStackOperations;
+      const state = yield* ResourceStateStore;
+      const gateway = yield* makeApiGatewayV2Client;
+      const ApiId = "chat";
+      const stack = "chat-routing";
+
+      const declare = (TimeoutInMillis: number) =>
+        stacks.Stack(
+          stack,
+          chatRoute(ApiId, TimeoutInMillis).pipe(
+            Effect.map(({ integration, route }) => () => ({
+              IntegrationId: integration.IntegrationId,
+              RouteId: route.RouteId,
+            })),
+          ),
+        );
+
+      const original = yield* stacks.apply(yield* declare(1000));
+      const { IntegrationId, RouteId } = original.outputs;
+
+      const updated = yield* stacks
+        .apply(yield* declare(2500))
+        .pipe(Effect.raceFirst(advanceAwsFixtureClock));
+      const backend = yield* gateway.getIntegration({ ApiId, IntegrationId });
+      const route = yield* gateway.getRoute({ ApiId, RouteId });
+
+      assert.strictEqual(backend.timeoutInMillis, 2500);
+      assert.deepStrictEqual(updated.outputs, original.outputs);
+      assert.strictEqual(route.target, `integrations/${IntegrationId}`);
+
+      yield* stacks.destroy(yield* declare(2500));
+
+      assert.propertyVal(
+        yield* gateway
+          .getIntegration({ ApiId, IntegrationId })
+          .pipe(Effect.flip),
+        "code",
+        "NotFoundException",
+      );
+      assert.propertyVal(
+        yield* gateway.getRoute({ ApiId, RouteId }).pipe(Effect.flip),
+        "code",
+        "NotFoundException",
+      );
+      assert.isEmpty(yield* state.loadResources(stack));
+    }).pipe(Effect.provide(awsResourceTestLayer)),
+);
+
+/**
+ * The WebSocket response test checks that changing a reply keeps both
+ * response IDs. Removing those replies must leave the send route connected.
+ *
+ * @see ../../docs/application/resource-operations.md (Remove a resource)
+ */
+it.effect(
+  "A stack changes WebSocket replies in place and can remove them without disconnecting the route",
+  () =>
+    Effect.gen(function* () {
+      const stacks = yield* ResourceStackOperations;
+      const gateway = yield* makeApiGatewayV2Client;
+      const ApiId = "chat";
+      const stack = "replies";
+
+      const declare = (
+        template: string,
+        model: string,
+        selection: { ModelSelectionExpression?: string },
+      ) =>
+        stacks.Stack(
+          stack,
+          Effect.gen(function* () {
+            const { integration, route } = yield* chatRoute(ApiId, 1000);
+            const backend = yield* AWSIntegrationResponse({
+              logicalId: "Reply",
+              props: {
+                ApiId,
+                IntegrationId: integration,
+                IntegrationResponseKey: "$default",
+                ResponseTemplates: { "application/json": template },
+              },
+            });
+            const response = yield* AWSRouteResponse({
+              logicalId: "Message",
+              props: Struct.assign(
+                {
+                  ApiId,
+                  RouteId: route,
+                  RouteResponseKey: "$default",
+                  ResponseModels: { "application/json": model },
+                },
+                selection,
+              ),
+            });
+
+            return () => ({
+              backend: {
+                ApiId,
+                IntegrationId: integration.IntegrationId,
+                IntegrationResponseId: backend.IntegrationResponseId,
+              },
+              route: {
+                ApiId,
+                RouteId: route.RouteId,
+                RouteResponseId: response.RouteResponseId,
+              },
+            });
+          }),
+        );
+
+      const selection = { ModelSelectionExpression: "$default" };
+      const original = yield* stacks.apply(
+        yield* declare("{}", "Draft", selection),
+      );
+      const { backend, route } = original.outputs;
+
+      yield* stacks
+        .apply(yield* declare("{}", "Message", {}))
+        .pipe(Effect.flip);
+      assert.deepStrictEqual(
+        (yield* gateway.getRouteResponse(route)).responseModels,
+        { "application/json": "Draft" },
+      );
+
+      const updated = yield* stacks.apply(
+        yield* declare("$input.body", "Message", selection),
+      );
+
+      assert.deepStrictEqual(updated.outputs, original.outputs);
+      assert.deepStrictEqual(
+        (yield* gateway.getIntegrationResponse(backend)).responseTemplates,
+        { "application/json": "$input.body" },
+      );
+      assert.deepStrictEqual(
+        (yield* gateway.getRouteResponse(route)).responseModels,
+        { "application/json": "Message" },
+      );
+
+      const parents = yield* stacks.Stack(
+        stack,
+        chatRoute(ApiId, 1000).pipe(Effect.map(() => () => undefined)),
+      );
+      yield* stacks.apply(parents);
+
+      assert.propertyVal(
+        yield* gateway.getIntegrationResponse(backend).pipe(Effect.flip),
+        "code",
+        "NotFoundException",
+      );
+      assert.propertyVal(
+        yield* gateway.getRouteResponse(route).pipe(Effect.flip),
+        "code",
+        "NotFoundException",
+      );
+
+      const retained = yield* gateway.getRoute({
+        ApiId,
+        RouteId: route.RouteId,
+      });
+      const integration = yield* gateway.getIntegration({
+        ApiId,
+        IntegrationId: backend.IntegrationId,
+      });
+      assert.strictEqual(
+        retained.target,
+        `integrations/${integration.integrationId}`,
+      );
+    }).pipe(Effect.provide(awsResourceTestLayer)),
+);
+
 const policy = (Action: string) => ({
   Version: "2012-10-17",
   Statement: [{ Effect: "Allow", Action, Resource: "arn:aws:s3:::reports/*" }],
@@ -125,7 +333,7 @@ it.effect(
       const read = policy("s3:GetObject");
       const write = policy("s3:PutObject");
 
-      const declare = (updated: boolean) =>
+      const declare = (PolicyDocument: typeof read, includeGroup: boolean) =>
         stacks.Stack(
           "reports",
           Effect.gen(function* () {
@@ -134,7 +342,7 @@ it.effect(
               props: {
                 RoleName: "Worker",
                 PolicyName,
-                PolicyDocument: updated ? write : read,
+                PolicyDocument,
               },
             });
             yield* AWSUserPolicy({
@@ -145,13 +353,13 @@ it.effect(
             yield* AWSGroupPolicy({
               logicalId: "Analysts",
               props: { GroupName: "Worker", PolicyName, PolicyDocument: read },
-            }).pipe(Effect.when(Effect.succeed(!updated)));
+            }).pipe(Effect.when(Effect.succeed(includeGroup)));
 
             return () => undefined;
           }),
         );
 
-      yield* stacks.apply(yield* declare(false));
+      yield* stacks.apply(yield* declare(read, true));
 
       const group = yield* iam.getGroupPolicy({
         GroupName: "Worker",
@@ -159,7 +367,7 @@ it.effect(
       });
       assert.deepStrictEqual(yield* readPolicy(group.PolicyDocument), read);
 
-      const updated = yield* declare(true);
+      const updated = yield* declare(write, false);
       yield* stacks.apply(updated);
 
       const role = yield* iam.getRolePolicy({ RoleName: "Worker", PolicyName });
@@ -194,25 +402,23 @@ it.effect(
 
       const stack = yield* stacks.Stack(
         "ownership",
-        Effect.gen(function* () {
-          yield* AWSRolePolicy({
-            logicalId: "Grant",
-            props: {
-              RoleName,
-              PolicyName,
-              PolicyDocument: policy("s3:GetObject"),
-            },
-          });
-
-          return () => undefined;
-        }),
+        AWSRolePolicy({
+          logicalId: "Grant",
+          props: {
+            RoleName,
+            PolicyName,
+            PolicyDocument: policy("s3:GetObject"),
+          },
+        }).pipe(Effect.map(() => () => undefined)),
       );
 
       yield* stacks.apply(stack);
       yield* iam.putRolePolicy({
         RoleName,
         PolicyName,
-        PolicyDocument: JSON.stringify(external),
+        PolicyDocument: yield* Schema.encodeEffect(
+          Schema.fromJsonString(Schema.JsonObject),
+        )(external),
       });
       yield* stacks.destroy(stack).pipe(Effect.flip);
 
@@ -233,33 +439,28 @@ it.effect(
       const ecr = yield* makeECRClient;
       const RepositoryName = "team/worker";
 
-      const declare = (locked: boolean) =>
+      const declare = (props: AWSRepositoryProps) =>
         stacks.Stack(
           "images",
-          Effect.gen(function* () {
-            const repository = yield* AWSRepository({
-              logicalId: "Worker",
-              props: locked
-                ? { RepositoryName, ImageTagMutability: "IMMUTABLE" }
-                : { RepositoryName },
-            });
-
-            return () => repository.RepositoryUri;
-          }),
+          AWSRepository({ logicalId: "Worker", props }).pipe(
+            Effect.map((repository) => () => repository.RepositoryUri),
+          ),
         );
 
       const read = ecr.describeRepositories({
         repositoryNames: [RepositoryName],
       });
-      const original = yield* stacks.apply(yield* declare(false));
+      const original = yield* stacks.apply(yield* declare({ RepositoryName }));
 
-      yield* stacks.apply(yield* declare(true));
+      yield* stacks.apply(
+        yield* declare({ RepositoryName, ImageTagMutability: "IMMUTABLE" }),
+      );
 
       const locked = (yield* read).repositories?.[0];
       assert.strictEqual(locked?.imageTagMutability, "IMMUTABLE");
       assert.strictEqual(locked?.repositoryUri, original.outputs);
 
-      const stack = yield* declare(false);
+      const stack = yield* declare({ RepositoryName });
       yield* stacks.apply(stack);
 
       const restored = (yield* read).repositories?.[0];

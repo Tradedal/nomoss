@@ -25,9 +25,9 @@ const missing = AwsServiceError.hasCode("NotFoundException");
 const document = Schema.fromJsonString(Schema.JsonObject);
 
 /**
- * The GatewayModelPolicy service manages a WebSocket request model within
- * one API. API Gateway accepts a JSON string and can reformat it on read.
- * Confirmation compares the decoded schema with the declared object.
+ * The GatewayModelPolicy service treats two WebSocket model schemas as
+ * equivalent when they describe the same JSON object. API Gateway returns
+ * the schema as text, so whitespace alone must not delay confirmation.
  *
  * @see ../../../../refs/aws-api-models/models/apigatewayv2/service/2018-11-29/apigatewayv2-2018-11-29.json (CreateModelRequest and GetModelResponse)
  * @see ../../../../refs/effect/packages/effect/src/Schema.ts (fromJsonString)
@@ -75,8 +75,8 @@ export class GatewayModelPolicy extends Context.Service<GatewayModelPolicy>()(
         const props = yield* model.decodeProps(node, AWSModelRequestSchema);
         const schema = yield* Schema.encodeEffect(document)(props.Schema);
 
-        // The model policy sends the same defaults on create and update.
-        // A PATCH that omits a withdrawn description would keep the old text.
+        // UpdateModel preserves an omitted description. An empty string
+        // clears the old text when the application removes Description.
         const request = yield* Schema.decodeUnknownEffect(CreateModelRequest)({
           ApiId: props.ApiId,
           name: props.Name,

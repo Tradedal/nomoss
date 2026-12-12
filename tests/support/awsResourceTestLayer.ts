@@ -7,6 +7,7 @@ import {
 } from "@nomoss/aws/config";
 import { AwsRegionName } from "@nomoss/aws/model";
 import {
+  Boolean as Bool,
   Context,
   Effect,
   HashSet,
@@ -74,6 +75,21 @@ export class AwsResponseFixture extends Context.Service<AwsResponseFixture>()(
       const iam = yield* makeAwsIamResponseFixture;
       const topics = yield* Ref.make(HashSet.empty<string>());
 
+      const getTopicAttributes = Effect.fnUntraced(function* (arn: string) {
+        const current = yield* Ref.get(topics);
+        return Bool.match(HashSet.has(current, arn), {
+          onTrue: () =>
+            new Response(`<GetTopicAttributesResponse><GetTopicAttributesResult>
+            <Attributes><entry><key>TopicArn</key><value>${arn}</value></entry></Attributes>
+          </GetTopicAttributesResult></GetTopicAttributesResponse>`),
+          onFalse: () =>
+            new Response(
+              "<ErrorResponse><Error><Code>NotFound</Code></Error></ErrorResponse>",
+              { status: 404 },
+            ),
+        });
+      });
+
       // The STS and SNS query operations share the signed form format.
       // GetCallerIdentity identifies the fixture account. GetTopicAttributes
       // confirms only topics that the scenario has made available.
@@ -93,18 +109,7 @@ export class AwsResponseFixture extends Context.Service<AwsResponseFixture>()(
             ),
           ),
           Match.when({ origin: snsOrigin, action: "GetTopicAttributes" }, () =>
-            Ref.get(topics).pipe(
-              Effect.map((current) =>
-                HashSet.has(current, arn)
-                  ? new Response(`<GetTopicAttributesResponse><GetTopicAttributesResult>
-                    <Attributes><entry><key>TopicArn</key><value>${arn}</value></entry></Attributes>
-                  </GetTopicAttributesResult></GetTopicAttributesResponse>`)
-                  : new Response(
-                      "<ErrorResponse><Error><Code>NotFound</Code></Error></ErrorResponse>",
-                      { status: 404 },
-                    ),
-              ),
-            ),
+            getTopicAttributes(arn),
           ),
           Match.orElse(({ action }) =>
             Effect.die(new Error(`Unexpected query: ${origin} ${action}`)),
@@ -205,6 +210,7 @@ export class AwsResponseFixture extends Context.Service<AwsResponseFixture>()(
       return {
         http,
         rejectNextModelRead: gateway.rejectNextModelRead,
+        failNextVpcLink: gateway.failNextVpcLink,
         seedQueue: sqs.seed,
         seedRepository: ecr.seed,
         seedTopic: (arn: string) => Ref.update(topics, HashSet.add(arn)),

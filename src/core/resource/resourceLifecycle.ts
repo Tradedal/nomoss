@@ -44,6 +44,16 @@ interface ResourceLifecycleLookup<
     readonly onMismatch: (saved: Identity) => OwnershipFailure;
   };
   readonly projectOutputs?: (outputs: Outputs) => Schema.JsonObject;
+  /**
+   * The confirmationFailure callback stops a pending write when a provider
+   * reports a terminal failure. The stack can still read the failed object
+   * and remove it by its saved identity.
+   *
+   * @see ../../../refs/effect/packages/effect/src/Stream.ts (tap)
+   */
+  readonly confirmationFailure?: (
+    observed: Outputs,
+  ) => Option.Option<ResourceCommandFailure>;
 }
 
 export type ResourceUpdate = Extract<PlanDecision, { _tag: "Update" }> & {
@@ -76,7 +86,10 @@ const makeResourceLifecycle = Effect.gen(function* () {
       >,
       timeout: Duration.Input,
     ) {
-      const { projectOutputs: persisted = Fn.identity } = resource;
+      const {
+        projectOutputs: persisted = Fn.identity,
+        confirmationFailure = Option.none,
+      } = resource;
 
       const lookup = Effect.fnUntraced(function* (
         identity: Identity,
@@ -122,6 +135,12 @@ const makeResourceLifecycle = Effect.gen(function* () {
           stabilization.observationSchedule,
         ).pipe(
           Stream.filterMap(Filter.fromPredicateOption((observed) => observed)),
+          Stream.tap(({ outputs }) =>
+            confirmationFailure(outputs).pipe(
+              Option.map(Effect.fail),
+              Effect.transposeOption,
+            ),
+          ),
         );
 
       const confirm = Fn.flow(
@@ -319,25 +338,34 @@ const makeResourceLifecycle = Effect.gen(function* () {
       });
 
       /**
-       * The direct method supplies a command policy for a resource whose
-       * updates keep the same identity. The provider prepares one desired
-       * configuration and defines how a fresh read confirms it after either
-       * write. The checkpoint schema must accept the saved output fields
-       * alone because a retry can resume before the first successful read.
+       * The direct method lets a policy use the same confirmation rule
+       * after creation and after an update that preserves the resource ID.
+       * The checkpoint schema must accept the saved outputs alone because
+       * a retry can start before the first successful provider read.
+       * Before deletion the stack compares the live primary identifier with
+       * the saved one. A reused name must not authorize deletion of another
+       * resource.
+       *
+       * The prepare callback receives the prior declaration on updates so
+       * a policy can reject a removed property that the provider would retain.
+       * A failure here tells the planner that the provider received no write.
+       * A policy can omit update when every input change requires replacement.
+       * In that case a direct update fails before the provider read.
        *
        * @see ../../../docs/application/resource-operations.md (Create a resource and Update a resource)
        * @see ../../../refs/effect/packages/effect/src/Stream.ts (filter)
-       * @see ../../../refs/effect/packages/effect/src/Match.ts (typeTags)
+       * @see ../../../refs/effect/packages/effect/src/Effect.ts (fromOption)
        */
       const direct = <Desired>(definition: {
         readonly checkpoint: Schema.Schema<Outputs>;
         readonly prepare: (
           node: ResourceNode,
+          update: Option.Option<ResourceUpdate>,
         ) => Effect.Effect<Desired, ResourceCommandFailure>;
         readonly create: (
           desired: Desired,
         ) => Effect.Effect<Outputs, ResourceCommandFailure>;
-        readonly update: (
+        readonly update?: (
           desired: Desired,
           observed: Outputs,
         ) => Effect.Effect<unknown, ResourceCommandFailure>;
@@ -349,7 +377,7 @@ const makeResourceLifecycle = Effect.gen(function* () {
       }) => {
         const createResource = Effect.fn("ResourceLifecycle.direct.create")(
           function* ({ node }: { readonly node: ResourceNode }) {
-            const desired = yield* definition.prepare(node);
+            const desired = yield* definition.prepare(node, Option.none());
 
             const { observed } = yield* create(
               node,
@@ -365,9 +393,15 @@ const makeResourceLifecycle = Effect.gen(function* () {
         );
 
         const updateResource = Effect.fn("ResourceLifecycle.direct.update")(
-          function* ({ node, current }: ResourceUpdate) {
+          function* (update: ResourceUpdate) {
+            const write = yield* Effect.fromOption(
+              Option.fromUndefinedOr(definition.update),
+              () => new ResourceCommandUnsupported({ command: update.command }),
+            );
+
+            const { node, current } = update;
             const desired = yield* definition
-              .prepare(node)
+              .prepare(node, Option.some(update))
               .pipe(
                 Effect.mapError(
                   (cause) => new ResourceUpdateRejected({ cause }),
@@ -376,7 +410,7 @@ const makeResourceLifecycle = Effect.gen(function* () {
 
             const saved = yield* readForUpdate(current);
 
-            yield* definition.update(desired, saved);
+            yield* write(desired, saved);
 
             const changes = yield* observeUpdate(node, current.outputs);
 
@@ -396,8 +430,11 @@ const makeResourceLifecycle = Effect.gen(function* () {
               Create: createResource,
               Read: observe,
               Update: updateResource,
-              Destroy: remove(({ identity, observed }) =>
-                definition.destroy(identity, observed).pipe(Effect.asVoid),
+              Destroy: remove(({ identity, observed, node }) =>
+                model.withObservedOutputs(node, persisted(observed)).pipe(
+                  Effect.andThen(() => definition.destroy(identity, observed)),
+                  Effect.asVoid,
+                ),
               ),
             }),
           ),
