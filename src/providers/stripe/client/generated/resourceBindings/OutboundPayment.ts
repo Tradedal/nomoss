@@ -1,6 +1,10 @@
 import { Context, Effect, Layer, Schema } from "effect";
-import { ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import {
+  ResourceDeclaration,
+  type ResourceEntity,
+  type ResourceKey,
+} from "nomoss/core/resource/model";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import { StripeClient } from "../../stripeClient.js";
 import type {
   GetV2MoneyManagementOutboundPaymentsIdInput,
@@ -109,65 +113,57 @@ export const stripeOutboundPaymentResourceClientLayer = Layer.effect(
   StripeOutboundPaymentResourceClient,
   StripeOutboundPaymentResourceClient.make,
 );
+/**
+ * The StripeOutboundPaymentResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const StripeOutboundPaymentResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("stripe"),
-  service: Schema.Literal("money_management"),
-  resource: Schema.Literal("outbound-payment"),
+  provider: Schema.tag("stripe"),
+  service: Schema.tag("money_management"),
+  resource: Schema.tag("outbound-payment"),
 });
 
 /**
- * The StripeOutboundPaymentResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The StripeOutboundPaymentResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class StripeOutboundPaymentResource<
   Props = StripeOutboundPaymentPropsEntity,
-> extends ResourceEntity<{
-  readonly provider: "stripe";
-  readonly service: "money_management";
-  readonly resource: "outbound-payment";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "stripe",
-        service: "money_management",
-        resource: "outbound-payment",
-      },
-    });
-  }
-
+> extends ResourceDeclaration<
+  typeof StripeOutboundPaymentResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The OutboundPaymentId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The OutboundPaymentId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get OutboundPaymentId(): Required<StripeOutboundPaymentOutputs>["OutboundPaymentId"] {
-    const value: Required<StripeOutboundPaymentOutputs>["OutboundPaymentId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "OutboundPaymentId",
-        StripeOutboundPaymentOutputsSchema.fields.OutboundPaymentId,
-      );
-    return value;
+  get OutboundPaymentId() {
+    return this.readOutput(
+      "OutboundPaymentId",
+      StripeOutboundPaymentOutputsSchema.fields.OutboundPaymentId,
+    );
   }
 }
 
 /**
- * The createStripeOutboundPaymentDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createStripeOutboundPaymentDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createStripeOutboundPaymentDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof StripeOutboundPaymentResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): StripeOutboundPaymentResource<Props> {
-  const resource: StripeOutboundPaymentResource<Props> =
-    new StripeOutboundPaymentResource<Props>(key, props, binding);
-
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => StripeOutboundPaymentResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new StripeOutboundPaymentResource(fields);
 }

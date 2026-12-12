@@ -84,13 +84,13 @@ export class StripeResourceDeclarationCompiler extends Context.Service<StripeRes
           project,
           executable,
         );
-        const modules: ReadonlyArray<TypeScriptModuleSource> = [
-          ...bindings,
+        const modules: ReadonlyArray<TypeScriptModuleSource> = Arr.append(
+          bindings,
           {
             outputPath: path.join(outputDirectory, "resourceDeclarations.ts"),
             source: factory.getFullText(),
           },
-        ];
+        );
 
         return modules;
       });

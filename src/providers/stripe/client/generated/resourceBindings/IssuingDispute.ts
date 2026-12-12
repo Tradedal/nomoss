@@ -1,6 +1,10 @@
 import { Context, Effect, Layer, Schema } from "effect";
-import { ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import {
+  ResourceDeclaration,
+  type ResourceEntity,
+  type ResourceKey,
+} from "nomoss/core/resource/model";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import { StripeClient } from "../../stripeClient.js";
 import type {
   GetIssuingDisputesDisputeInput,
@@ -131,65 +135,57 @@ export const stripeIssuingDisputeResourceClientLayer = Layer.effect(
   StripeIssuingDisputeResourceClient,
   StripeIssuingDisputeResourceClient.make,
 );
+/**
+ * The StripeIssuingDisputeResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const StripeIssuingDisputeResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("stripe"),
-  service: Schema.Literal("billing"),
-  resource: Schema.Literal("issuing-dispute"),
+  provider: Schema.tag("stripe"),
+  service: Schema.tag("billing"),
+  resource: Schema.tag("issuing-dispute"),
 });
 
 /**
- * The StripeIssuingDisputeResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The StripeIssuingDisputeResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class StripeIssuingDisputeResource<
   Props = StripeIssuingDisputePropsEntity,
-> extends ResourceEntity<{
-  readonly provider: "stripe";
-  readonly service: "billing";
-  readonly resource: "issuing-dispute";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "stripe",
-        service: "billing",
-        resource: "issuing-dispute",
-      },
-    });
-  }
-
+> extends ResourceDeclaration<
+  typeof StripeIssuingDisputeResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The IssuingDisputeId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The IssuingDisputeId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get IssuingDisputeId(): Required<StripeIssuingDisputeOutputs>["IssuingDisputeId"] {
-    const value: Required<StripeIssuingDisputeOutputs>["IssuingDisputeId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "IssuingDisputeId",
-        StripeIssuingDisputeOutputsSchema.fields.IssuingDisputeId,
-      );
-    return value;
+  get IssuingDisputeId() {
+    return this.readOutput(
+      "IssuingDisputeId",
+      StripeIssuingDisputeOutputsSchema.fields.IssuingDisputeId,
+    );
   }
 }
 
 /**
- * The createStripeIssuingDisputeDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createStripeIssuingDisputeDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createStripeIssuingDisputeDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof StripeIssuingDisputeResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): StripeIssuingDisputeResource<Props> {
-  const resource: StripeIssuingDisputeResource<Props> =
-    new StripeIssuingDisputeResource<Props>(key, props, binding);
-
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => StripeIssuingDisputeResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new StripeIssuingDisputeResource(fields);
 }

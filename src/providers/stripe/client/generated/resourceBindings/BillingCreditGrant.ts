@@ -1,6 +1,10 @@
 import { Context, Effect, Layer, Schema } from "effect";
-import { ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import {
+  ResourceDeclaration,
+  type ResourceEntity,
+  type ResourceKey,
+} from "nomoss/core/resource/model";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import { StripeClient } from "../../stripeClient.js";
 import type {
   GetBillingCreditGrantsIdInput,
@@ -133,65 +137,57 @@ export const stripeBillingCreditGrantResourceClientLayer = Layer.effect(
   StripeBillingCreditGrantResourceClient,
   StripeBillingCreditGrantResourceClient.make,
 );
+/**
+ * The StripeBillingCreditGrantResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const StripeBillingCreditGrantResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("stripe"),
-  service: Schema.Literal("billing"),
-  resource: Schema.Literal("billing-credit-grant"),
+  provider: Schema.tag("stripe"),
+  service: Schema.tag("billing"),
+  resource: Schema.tag("billing-credit-grant"),
 });
 
 /**
- * The StripeBillingCreditGrantResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The StripeBillingCreditGrantResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class StripeBillingCreditGrantResource<
   Props = StripeBillingCreditGrantPropsEntity,
-> extends ResourceEntity<{
-  readonly provider: "stripe";
-  readonly service: "billing";
-  readonly resource: "billing-credit-grant";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "stripe",
-        service: "billing",
-        resource: "billing-credit-grant",
-      },
-    });
-  }
-
+> extends ResourceDeclaration<
+  typeof StripeBillingCreditGrantResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The BillingCreditGrantId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The BillingCreditGrantId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get BillingCreditGrantId(): Required<StripeBillingCreditGrantOutputs>["BillingCreditGrantId"] {
-    const value: Required<StripeBillingCreditGrantOutputs>["BillingCreditGrantId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "BillingCreditGrantId",
-        StripeBillingCreditGrantOutputsSchema.fields.BillingCreditGrantId,
-      );
-    return value;
+  get BillingCreditGrantId() {
+    return this.readOutput(
+      "BillingCreditGrantId",
+      StripeBillingCreditGrantOutputsSchema.fields.BillingCreditGrantId,
+    );
   }
 }
 
 /**
- * The createStripeBillingCreditGrantDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createStripeBillingCreditGrantDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createStripeBillingCreditGrantDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof StripeBillingCreditGrantResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): StripeBillingCreditGrantResource<Props> {
-  const resource: StripeBillingCreditGrantResource<Props> =
-    new StripeBillingCreditGrantResource<Props>(key, props, binding);
-
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => StripeBillingCreditGrantResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new StripeBillingCreditGrantResource(fields);
 }

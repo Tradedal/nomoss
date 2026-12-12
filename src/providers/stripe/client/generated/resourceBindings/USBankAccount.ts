@@ -1,6 +1,10 @@
 import { Context, Effect, Layer, Schema } from "effect";
-import { ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import {
+  ResourceDeclaration,
+  type ResourceEntity,
+  type ResourceKey,
+} from "nomoss/core/resource/model";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import { StripeClient } from "../../stripeClient.js";
 import type {
   GetV2CoreVaultUsBankAccountsIdInput,
@@ -127,65 +131,57 @@ export const stripeUSBankAccountResourceClientLayer = Layer.effect(
   StripeUSBankAccountResourceClient,
   StripeUSBankAccountResourceClient.make,
 );
+/**
+ * The StripeUSBankAccountResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const StripeUSBankAccountResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("stripe"),
-  service: Schema.Literal("core"),
-  resource: Schema.Literal("usbank-account"),
+  provider: Schema.tag("stripe"),
+  service: Schema.tag("core"),
+  resource: Schema.tag("usbank-account"),
 });
 
 /**
- * The StripeUSBankAccountResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The StripeUSBankAccountResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class StripeUSBankAccountResource<
   Props = StripeUSBankAccountPropsEntity,
-> extends ResourceEntity<{
-  readonly provider: "stripe";
-  readonly service: "core";
-  readonly resource: "usbank-account";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "stripe",
-        service: "core",
-        resource: "usbank-account",
-      },
-    });
-  }
-
+> extends ResourceDeclaration<
+  typeof StripeUSBankAccountResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The USBankAccountId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The USBankAccountId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get USBankAccountId(): Required<StripeUSBankAccountOutputs>["USBankAccountId"] {
-    const value: Required<StripeUSBankAccountOutputs>["USBankAccountId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "USBankAccountId",
-        StripeUSBankAccountOutputsSchema.fields.USBankAccountId,
-      );
-    return value;
+  get USBankAccountId() {
+    return this.readOutput(
+      "USBankAccountId",
+      StripeUSBankAccountOutputsSchema.fields.USBankAccountId,
+    );
   }
 }
 
 /**
- * The createStripeUSBankAccountDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createStripeUSBankAccountDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createStripeUSBankAccountDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof StripeUSBankAccountResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): StripeUSBankAccountResource<Props> {
-  const resource: StripeUSBankAccountResource<Props> =
-    new StripeUSBankAccountResource<Props>(key, props, binding);
-
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => StripeUSBankAccountResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new StripeUSBankAccountResource(fields);
 }

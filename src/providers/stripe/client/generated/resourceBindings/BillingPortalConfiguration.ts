@@ -1,6 +1,10 @@
 import { Context, Effect, Layer, Schema } from "effect";
-import { ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import {
+  ResourceDeclaration,
+  type ResourceEntity,
+  type ResourceKey,
+} from "nomoss/core/resource/model";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import { StripeClient } from "../../stripeClient.js";
 import type {
   GetBillingPortalConfigurationsConfigurationInput,
@@ -143,68 +147,62 @@ export const stripeBillingPortalConfigurationResourceClientLayer = Layer.effect(
   StripeBillingPortalConfigurationResourceClient,
   StripeBillingPortalConfigurationResourceClient.make,
 );
+/**
+ * The StripeBillingPortalConfigurationResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const StripeBillingPortalConfigurationResourceTypeSchema = Schema.Struct(
   {
-    provider: Schema.Literal("stripe"),
-    service: Schema.Literal("billing"),
-    resource: Schema.Literal("billing-portal-configuration"),
+    provider: Schema.tag("stripe"),
+    service: Schema.tag("billing"),
+    resource: Schema.tag("billing-portal-configuration"),
   },
 );
 
 /**
- * The StripeBillingPortalConfigurationResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The StripeBillingPortalConfigurationResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class StripeBillingPortalConfigurationResource<
   Props = StripeBillingPortalConfigurationPropsEntity,
-> extends ResourceEntity<{
-  readonly provider: "stripe";
-  readonly service: "billing";
-  readonly resource: "billing-portal-configuration";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "stripe",
-        service: "billing",
-        resource: "billing-portal-configuration",
-      },
-    });
-  }
-
+> extends ResourceDeclaration<
+  typeof StripeBillingPortalConfigurationResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The BillingPortalConfigurationId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The BillingPortalConfigurationId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get BillingPortalConfigurationId(): Required<StripeBillingPortalConfigurationOutputs>["BillingPortalConfigurationId"] {
-    const value: Required<StripeBillingPortalConfigurationOutputs>["BillingPortalConfigurationId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "BillingPortalConfigurationId",
-        StripeBillingPortalConfigurationOutputsSchema.fields
-          .BillingPortalConfigurationId,
-      );
-    return value;
+  get BillingPortalConfigurationId() {
+    return this.readOutput(
+      "BillingPortalConfigurationId",
+      StripeBillingPortalConfigurationOutputsSchema.fields
+        .BillingPortalConfigurationId,
+    );
   }
 }
 
 /**
- * The createStripeBillingPortalConfigurationDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createStripeBillingPortalConfigurationDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createStripeBillingPortalConfigurationDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<
+        typeof StripeBillingPortalConfigurationResourceTypeSchema.Type
+      >,
   props: Props,
   binding?: ResourceOutputBinding,
 ): StripeBillingPortalConfigurationResource<Props> {
-  const resource: StripeBillingPortalConfigurationResource<Props> =
-    new StripeBillingPortalConfigurationResource<Props>(key, props, binding);
-
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => StripeBillingPortalConfigurationResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new StripeBillingPortalConfigurationResource(fields);
 }

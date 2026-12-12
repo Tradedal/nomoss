@@ -1,6 +1,10 @@
 import { Context, Effect, Layer, Schema } from "effect";
-import { ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import {
+  ResourceDeclaration,
+  type ResourceEntity,
+  type ResourceKey,
+} from "nomoss/core/resource/model";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import { StripeClient } from "../../stripeClient.js";
 import type { StripeShippingRatePropsEntity } from "../resourceInputs/StripeShippingRatePropsEntitySchema.js";
 import type { StripeShippingRateProps } from "../resourceInputs/StripeShippingRatePropsSchema.js";
@@ -137,65 +141,57 @@ export const stripeShippingRateResourceClientLayer = Layer.effect(
   StripeShippingRateResourceClient,
   StripeShippingRateResourceClient.make,
 );
+/**
+ * The StripeShippingRateResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const StripeShippingRateResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("stripe"),
-  service: Schema.Literal("billing"),
-  resource: Schema.Literal("shipping-rate"),
+  provider: Schema.tag("stripe"),
+  service: Schema.tag("billing"),
+  resource: Schema.tag("shipping-rate"),
 });
 
 /**
- * The StripeShippingRateResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The StripeShippingRateResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class StripeShippingRateResource<
   Props = StripeShippingRatePropsEntity,
-> extends ResourceEntity<{
-  readonly provider: "stripe";
-  readonly service: "billing";
-  readonly resource: "shipping-rate";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "stripe",
-        service: "billing",
-        resource: "shipping-rate",
-      },
-    });
-  }
-
+> extends ResourceDeclaration<
+  typeof StripeShippingRateResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The ShippingRateId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The ShippingRateId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get ShippingRateId(): Required<StripeShippingRateOutputs>["ShippingRateId"] {
-    const value: Required<StripeShippingRateOutputs>["ShippingRateId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "ShippingRateId",
-        StripeShippingRateOutputsSchema.fields.ShippingRateId,
-      );
-    return value;
+  get ShippingRateId() {
+    return this.readOutput(
+      "ShippingRateId",
+      StripeShippingRateOutputsSchema.fields.ShippingRateId,
+    );
   }
 }
 
 /**
- * The createStripeShippingRateDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createStripeShippingRateDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createStripeShippingRateDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof StripeShippingRateResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): StripeShippingRateResource<Props> {
-  const resource: StripeShippingRateResource<Props> =
-    new StripeShippingRateResource<Props>(key, props, binding);
-
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => StripeShippingRateResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new StripeShippingRateResource(fields);
 }

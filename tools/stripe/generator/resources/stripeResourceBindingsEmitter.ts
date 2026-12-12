@@ -460,7 +460,8 @@ export class StripeResourceBindingsEmitter extends Context.Service<StripeResourc
         module.addImportDeclaration({
           moduleSpecifier: "nomoss/core/resource/model",
           namedImports: [
-            "ResourceEntity",
+            "ResourceDeclaration",
+            { name: "ResourceEntity", isTypeOnly: true },
             { name: "ResourceKey", isTypeOnly: true },
           ],
         });
@@ -644,10 +645,7 @@ export class StripeResourceBindingsEmitter extends Context.Service<StripeResourc
                 },
                 {
                   moduleSpecifier: "../resourceOutputs.js",
-                  namedImports: [
-                    `${provider}${name}OutputsSchema`,
-                    { name: `${provider}${name}Outputs`, isTypeOnly: true },
-                  ],
+                  namedImports: [`${provider}${name}OutputsSchema`],
                 },
               ]);
 
@@ -860,11 +858,6 @@ export class StripeResourceBindingsEmitter extends Context.Service<StripeResourc
         module.addImportDeclarations([
           { moduleSpecifier: "effect", namedImports: ["Effect", "Schema"] },
           {
-            moduleSpecifier: "nomoss/core/resource/model",
-            isTypeOnly: true,
-            namedImports: ["ResourceKey"],
-          },
-          {
             moduleSpecifier: "nomoss/core/resource/resourceGraphBuilder",
             namedImports: ["ResourceGraphBuilder"],
           },
@@ -903,6 +896,7 @@ export class StripeResourceBindingsEmitter extends Context.Service<StripeResourc
               moduleSpecifier: `./resourceBindings/${name}.js`,
               namedImports: [
                 declarationFactory,
+                `${resourceType}TypeSchema`,
                 { name: resourceType, isTypeOnly: true },
               ],
             },
@@ -976,18 +970,18 @@ export class StripeResourceBindingsEmitter extends Context.Service<StripeResourc
 
                 return call(access(identifier("Record"), "filter"), [
                   factory.createObjectLiteralExpression(
-                    [
-                      property(
-                        print(literal(declaration.property)),
-                        access(identifier("input"), "props"),
-                      ),
-                      ...Arr.map(Record.keys(declaration.properties), (name) =>
+                    Arr.prepend(
+                      Arr.map(Record.keys(declaration.properties), (name) =>
                         property(
                           print(literal(name)),
                           access(identifier("input"), name),
                         ),
                       ),
-                    ],
+                      property(
+                        print(literal(declaration.property)),
+                        access(identifier("input"), "props"),
+                      ),
+                    ),
                     true,
                   ),
                   access(identifier("Predicate"), "isNotUndefined"),
@@ -995,6 +989,20 @@ export class StripeResourceBindingsEmitter extends Context.Service<StripeResourc
               },
             },
           );
+          const decoder = Option.match(
+            Option.fromUndefinedOr(resource.declaration),
+            {
+              onNone: () => "decodeEffect",
+              onSome: () => "decodeUnknownEffect",
+            },
+          );
+          const decodeProps = call(
+            call(access("Schema", decoder), [
+              call(access("Schema", "toType"), [identifier(propsSchema)]),
+            ]),
+            [declarationProps],
+          );
+
           const method = constant(
             name,
             effectFunction(
@@ -1008,78 +1016,15 @@ export class StripeResourceBindingsEmitter extends Context.Service<StripeResourc
                   inputType,
                 ),
               ],
-              [
-                constant(
-                  "key",
-                  factory.createObjectLiteralExpression([
-                    property(
-                      "logicalId",
-                      access(identifier("input"), "logicalId"),
-                    ),
-                  ]),
-                  factory.createTypeReferenceNode("ResourceKey"),
-                ),
-                constant(
-                  "declaration",
-                  yieldAll(
-                    call(access(identifier("graph"), "resource"), [
-                      identifier("key"),
-                    ]),
-                  ),
-                ),
-                constant(
-                  "props",
-                  yieldAll(
-                    call(
-                      call(
-                        access(
-                          identifier("Schema"),
-                          Option.match(
-                            Option.fromUndefinedOr(resource.declaration),
-                            {
-                              onNone: () => "decodeEffect",
-                              onSome: () => "decodeUnknownEffect",
-                            },
-                          ),
-                        ),
-                        [
-                          call(access(identifier("Schema"), "toType"), [
-                            identifier(propsSchema),
-                          ]),
-                        ],
-                      ),
-                      [declarationProps],
-                    ),
-                  ),
-                ),
-                factory.createExpressionStatement(
-                  yieldAll(
-                    call(access(identifier("declaration"), "register"), [
-                      factory.createObjectLiteralExpression(
-                        [
-                          property("propsSchema", identifier(propsSchema)),
-                          property("outputsSchema", identifier(outputsSchema)),
-                          property("requestSchema", identifier(requestSchema)),
-                          factory.createShorthandPropertyAssignment("props"),
-                        ],
-                        true,
-                      ),
-                    ]),
-                  ),
-                ),
-                constant(
-                  "resource",
-                  call(identifier(declarationFactory), [
-                    identifier("key"),
-                    identifier("props"),
-                    access(identifier("declaration"), "outputs"),
-                  ]),
-                  factory.createTypeReferenceNode(resourceType),
-                ),
-                factory.createReturnStatement(identifier("resource")),
-              ],
+              entities.registrationStatements(
+                `${provider}${name}`,
+                propsSchema,
+                requestSchema,
+                decodeProps,
+              ),
             ),
           );
+
           return method;
         });
         module.addVariableStatement({
@@ -1111,12 +1056,14 @@ export class StripeResourceBindingsEmitter extends Context.Service<StripeResourc
                     [],
                     undefined,
                     factory.createBlock(
-                      [
-                        constant(
-                          "graph",
-                          yieldAll(identifier("ResourceGraphBuilder")),
+                      Arr.append(
+                        Arr.prepend(
+                          methods,
+                          constant(
+                            "graph",
+                            yieldAll(identifier("ResourceGraphBuilder")),
+                          ),
                         ),
-                        ...methods,
                         factory.createReturnStatement(
                           factory.createObjectLiteralExpression(
                             Arr.map(selected, (resource) =>
@@ -1127,7 +1074,7 @@ export class StripeResourceBindingsEmitter extends Context.Service<StripeResourc
                             true,
                           ),
                         ),
-                      ],
+                      ),
                       true,
                     ),
                   ),

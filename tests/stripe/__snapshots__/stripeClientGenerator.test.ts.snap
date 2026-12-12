@@ -123,7 +123,7 @@ export type Stripething = {
     } & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>>;
 } & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;",
   "/resourceBindings/Thing.ts": "import { Context, Effect, Layer, Schema } from "effect";
-import { ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
+import { ResourceDeclaration, type ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
 import type { ExampleThingProps } from "../resourceInputs/ExampleThingPropsSchema.js";
 import type { ExampleThingDeclarationPropsEntity } from "../resourceInputs/ExampleThingDeclarationPropsEntitySchema.js";
 import { ExampleThingOutputsSchema, type ExampleThingOutputs } from "../resourceOutputs.js";
@@ -131,7 +131,7 @@ import { CreateThingInput, type CreateThingOutput } from "../things.js";
 import type { ReadThingInput, ReadThingOutput } from "../things.js";
 import { StripeClient } from "../../stripeClient.js";
 import { CreateThingOperation, ReadThingOperation } from "../things.js";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 /**
  * The projectExampleThingOutputs function selects values to save
@@ -204,45 +204,37 @@ export class ExampleThingResourceClient extends (Context.Service)<ExampleThingRe
 
 
 export const exampleThingResourceClientLayer = (Layer.effect)(ExampleThingResourceClient, ExampleThingResourceClient.make);
-export const ExampleThingResourceTypeSchema = (Schema.Struct)({ provider: (Schema.Literal)("stripe"), service: (Schema.Literal)("core"), resource: (Schema.Literal)("thing") });
+/**
+ * The ExampleThingResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
+export const ExampleThingResourceTypeSchema = (Schema.Struct)({ provider: (Schema.tag)("stripe"), service: (Schema.tag)("core"), resource: (Schema.tag)("thing") });
 
 /**
- * The ExampleThingResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The ExampleThingResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
-export class ExampleThingResource<Props = ExampleThingDeclarationPropsEntity> extends ResourceEntity<{
-        readonly provider: "stripe";
-        readonly service: "core";
-        readonly resource: "thing";
-    }> {
-    constructor(key: ResourceKey, readonly props: Props, private readonly binding?: ResourceOutputBinding) {
-        super({ key, resourceType: {
-                "provider": "stripe",
-                "service": "core",
-                "resource": "thing"
-            } });
-    }
-
+export class ExampleThingResource<Props = ExampleThingDeclarationPropsEntity> extends ResourceDeclaration<typeof ExampleThingResourceTypeSchema.Type, Props> {
     /**
-     * The ThingId getter reads the value from the stack's saved outputs.
-     * It throws ResourceOutputResolutionMissing if the value is not available.
+     * The ThingId getter reads the current applied value.
+     * An absent value throws ResourceOutputResolutionMissing.
      */
-    get ThingId(): Required<ExampleThingOutputs>["ThingId"] {
-        const value: Required<ExampleThingOutputs>["ThingId"] = (ResourceOutputBinding.value)(this.binding, this.key, "ThingId", ExampleThingOutputsSchema.fields.ThingId);
-        return value;
+    get ThingId() {
+        return (this.readOutput)("ThingId", ExampleThingOutputsSchema.fields.ThingId);
     }
 }
 
 
 /**
- * The createExampleThingDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createExampleThingDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
-export function createExampleThingDeclaration<Props>(key: ResourceKey, props: Props, binding?: ResourceOutputBinding): ExampleThingResource<Props> {
-    const resource: ExampleThingResource<Props> = new ExampleThingResource<Props>(key, props, binding);
-
-
-    return resource;
+export function createExampleThingDeclaration<Props>(source: ResourceKey | ResourceEntity<typeof ExampleThingResourceTypeSchema.Type>, props: Props, binding?: ResourceOutputBinding): ExampleThingResource<Props> {
+    const fields = (ResourceDeclaration.fields)(() => (ExampleThingResourceTypeSchema.make)({}), source, props, binding);
+    return new ExampleThingResource(fields);
 }
 ",
   "/resourceCatalog.ts": "export const stripeResourceCatalog = {
@@ -429,10 +421,9 @@ export const stripeGeneratedResourceCommandLayer = (Layer.mergeAll)(stripeResour
     ]));
 ",
   "/resourceDeclarations.ts": "import { Effect, Schema, Record, Predicate } from "effect";
-import type { ResourceKey } from "nomoss/core/resource/model";
 import { ResourceGraphBuilder } from "nomoss/core/resource/resourceGraphBuilder";
 import { ExampleThingDeclarationPropsSchema } from "./resourceInputs/ExampleThingDeclarationPropsSchema.js";
-import { createExampleThingDeclaration, type ExampleThingResource } from "./resourceBindings/Thing.js";
+import { createExampleThingDeclaration, ExampleThingResourceTypeSchema, type ExampleThingResource } from "./resourceBindings/Thing.js";
 import { ExampleThingDeclarationPropsEntitySchema, type ExampleThingDeclarationPropsEntity } from "./resourceInputs/ExampleThingDeclarationPropsEntitySchema.js";
 import { ExampleThingOutputsSchema } from "./resourceOutputs.js";
 
@@ -448,23 +439,21 @@ export const makeStripeResourceDeclarations = (Effect.gen)(function* () {
             readonly logicalId: string;
             readonly props: ExampleThingDeclarationPropsEntity["configuration"];
         } & Omit<ExampleThingDeclarationPropsEntity, "configuration">) {
-            const key: ResourceKey = { logicalId: input.logicalId };
-
-            const declaration = yield* (graph.resource)(key);
-
             const props = yield* (Schema.decodeUnknownEffect)((Schema.toType)(ExampleThingDeclarationPropsEntitySchema))((Record.filter)({
                 "configuration": input.props,
                 "rotationKey": input.rotationKey
             }, Predicate.isNotUndefined));
 
-            yield* (declaration.register)({
+            const declaration = yield* (graph.resource)({ logicalId: input.logicalId });
+
+            const entity = yield* (declaration.registerEntity)(ExampleThingResourceTypeSchema, {
                 propsSchema: ExampleThingDeclarationPropsEntitySchema,
-                outputsSchema: ExampleThingOutputsSchema,
                 requestSchema: ExampleThingDeclarationPropsSchema,
+                outputsSchema: ExampleThingOutputsSchema,
                 props
             });
 
-            const resource: ExampleThingResource = createExampleThingDeclaration(key, props, declaration.outputs);
+            const resource: ExampleThingResource = createExampleThingDeclaration(entity, props, declaration.outputs);
 
             return resource;
         });
@@ -806,54 +795,46 @@ export type Stripething = {
     } & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>>;
 } & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;",
   "/resourceBindings/CatalogExport.ts": "import { Schema } from "effect";
-import { ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
+import { ResourceDeclaration, type ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
 import type { ExampleCatalogExportPropsEntity } from "../resourceInputs/ExampleCatalogExportPropsEntitySchema.js";
-import { ExampleCatalogExportOutputsSchema, type ExampleCatalogExportOutputs } from "../resourceOutputs.js";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
-
-export const ExampleCatalogExportResourceTypeSchema = (Schema.Struct)({ provider: (Schema.Literal)("stripe"), service: (Schema.Literal)("core"), resource: (Schema.Literal)("catalog-export") });
+import { ExampleCatalogExportOutputsSchema } from "../resourceOutputs.js";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 /**
- * The ExampleCatalogExportResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The ExampleCatalogExportResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
  */
-export class ExampleCatalogExportResource<Props = ExampleCatalogExportPropsEntity> extends ResourceEntity<{
-        readonly provider: "stripe";
-        readonly service: "core";
-        readonly resource: "catalog-export";
-    }> {
-    constructor(key: ResourceKey, readonly props: Props, private readonly binding?: ResourceOutputBinding) {
-        super({ key, resourceType: {
-                "provider": "stripe",
-                "service": "core",
-                "resource": "catalog-export"
-            } });
-    }
+export const ExampleCatalogExportResourceTypeSchema = (Schema.Struct)({ provider: (Schema.tag)("stripe"), service: (Schema.tag)("core"), resource: (Schema.tag)("catalog-export") });
 
+/**
+ * The ExampleCatalogExportResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
+ */
+export class ExampleCatalogExportResource<Props = ExampleCatalogExportPropsEntity> extends ResourceDeclaration<typeof ExampleCatalogExportResourceTypeSchema.Type, Props> {
     /**
-     * The OutputPath getter reads the value from the stack's saved outputs.
-     * It throws ResourceOutputResolutionMissing if the value is not available.
+     * The OutputPath getter reads the current applied value.
+     * An absent value throws ResourceOutputResolutionMissing.
      */
-    get OutputPath(): Required<ExampleCatalogExportOutputs>["OutputPath"] {
-        const value: Required<ExampleCatalogExportOutputs>["OutputPath"] = (ResourceOutputBinding.value)(this.binding, this.key, "OutputPath", ExampleCatalogExportOutputsSchema.fields.OutputPath);
-        return value;
+    get OutputPath() {
+        return (this.readOutput)("OutputPath", ExampleCatalogExportOutputsSchema.fields.OutputPath);
     }
 }
 
 
 /**
- * The createExampleCatalogExportDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createExampleCatalogExportDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
-export function createExampleCatalogExportDeclaration<Props>(key: ResourceKey, props: Props, binding?: ResourceOutputBinding): ExampleCatalogExportResource<Props> {
-    const resource: ExampleCatalogExportResource<Props> = new ExampleCatalogExportResource<Props>(key, props, binding);
-
-
-    return resource;
+export function createExampleCatalogExportDeclaration<Props>(source: ResourceKey | ResourceEntity<typeof ExampleCatalogExportResourceTypeSchema.Type>, props: Props, binding?: ResourceOutputBinding): ExampleCatalogExportResource<Props> {
+    const fields = (ResourceDeclaration.fields)(() => (ExampleCatalogExportResourceTypeSchema.make)({}), source, props, binding);
+    return new ExampleCatalogExportResource(fields);
 }
 ",
   "/resourceBindings/Thing.ts": "import { Context, Effect, Layer, Schema } from "effect";
-import { ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
+import { ResourceDeclaration, type ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
 import type { ExampleThingProps } from "../resourceInputs/ExampleThingPropsSchema.js";
 import type { ExampleThingPropsEntity } from "../resourceInputs/ExampleThingPropsEntitySchema.js";
 import { ExampleThingOutputsSchema, type ExampleThingOutputs } from "../resourceOutputs.js";
@@ -861,7 +842,7 @@ import { CreateThingInput, type CreateThingOutput } from "../things.js";
 import type { ReadThingInput, ReadThingOutput } from "../things.js";
 import { StripeClient } from "../../stripeClient.js";
 import { CreateThingOperation, ReadThingOperation } from "../things.js";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 /**
  * The projectExampleThingOutputs function selects values to save
@@ -934,45 +915,37 @@ export class ExampleThingResourceClient extends (Context.Service)<ExampleThingRe
 
 
 export const exampleThingResourceClientLayer = (Layer.effect)(ExampleThingResourceClient, ExampleThingResourceClient.make);
-export const ExampleThingResourceTypeSchema = (Schema.Struct)({ provider: (Schema.Literal)("stripe"), service: (Schema.Literal)("core"), resource: (Schema.Literal)("thing") });
+/**
+ * The ExampleThingResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
+export const ExampleThingResourceTypeSchema = (Schema.Struct)({ provider: (Schema.tag)("stripe"), service: (Schema.tag)("core"), resource: (Schema.tag)("thing") });
 
 /**
- * The ExampleThingResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The ExampleThingResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
-export class ExampleThingResource<Props = ExampleThingPropsEntity> extends ResourceEntity<{
-        readonly provider: "stripe";
-        readonly service: "core";
-        readonly resource: "thing";
-    }> {
-    constructor(key: ResourceKey, readonly props: Props, private readonly binding?: ResourceOutputBinding) {
-        super({ key, resourceType: {
-                "provider": "stripe",
-                "service": "core",
-                "resource": "thing"
-            } });
-    }
-
+export class ExampleThingResource<Props = ExampleThingPropsEntity> extends ResourceDeclaration<typeof ExampleThingResourceTypeSchema.Type, Props> {
     /**
-     * The ThingId getter reads the value from the stack's saved outputs.
-     * It throws ResourceOutputResolutionMissing if the value is not available.
+     * The ThingId getter reads the current applied value.
+     * An absent value throws ResourceOutputResolutionMissing.
      */
-    get ThingId(): Required<ExampleThingOutputs>["ThingId"] {
-        const value: Required<ExampleThingOutputs>["ThingId"] = (ResourceOutputBinding.value)(this.binding, this.key, "ThingId", ExampleThingOutputsSchema.fields.ThingId);
-        return value;
+    get ThingId() {
+        return (this.readOutput)("ThingId", ExampleThingOutputsSchema.fields.ThingId);
     }
 }
 
 
 /**
- * The createExampleThingDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createExampleThingDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
-export function createExampleThingDeclaration<Props>(key: ResourceKey, props: Props, binding?: ResourceOutputBinding): ExampleThingResource<Props> {
-    const resource: ExampleThingResource<Props> = new ExampleThingResource<Props>(key, props, binding);
-
-
-    return resource;
+export function createExampleThingDeclaration<Props>(source: ResourceKey | ResourceEntity<typeof ExampleThingResourceTypeSchema.Type>, props: Props, binding?: ResourceOutputBinding): ExampleThingResource<Props> {
+    const fields = (ResourceDeclaration.fields)(() => (ExampleThingResourceTypeSchema.make)({}), source, props, binding);
+    return new ExampleThingResource(fields);
 }
 ",
   "/resourceCatalog.ts": "export const stripeResourceCatalog = {
@@ -1207,14 +1180,13 @@ export const stripeGeneratedResourceCommandLayer = (Layer.mergeAll)(stripeResour
     ]), stripeCatalogExportResourceCommandMetadataLayer);
 ",
   "/resourceDeclarations.ts": "import { Effect, Schema } from "effect";
-import type { ResourceKey } from "nomoss/core/resource/model";
 import { ResourceGraphBuilder } from "nomoss/core/resource/resourceGraphBuilder";
 import { ExampleThingPropsSchema } from "./resourceInputs/ExampleThingPropsSchema.js";
-import { createExampleThingDeclaration, type ExampleThingResource } from "./resourceBindings/Thing.js";
+import { createExampleThingDeclaration, ExampleThingResourceTypeSchema, type ExampleThingResource } from "./resourceBindings/Thing.js";
 import { ExampleThingPropsEntitySchema, type ExampleThingPropsEntity } from "./resourceInputs/ExampleThingPropsEntitySchema.js";
 import { ExampleThingOutputsSchema } from "./resourceOutputs.js";
 import { ExampleCatalogExportPropsSchema } from "./resourceInputs/ExampleCatalogExportPropsSchema.js";
-import { createExampleCatalogExportDeclaration, type ExampleCatalogExportResource } from "./resourceBindings/CatalogExport.js";
+import { createExampleCatalogExportDeclaration, ExampleCatalogExportResourceTypeSchema, type ExampleCatalogExportResource } from "./resourceBindings/CatalogExport.js";
 import { ExampleCatalogExportPropsEntitySchema, type ExampleCatalogExportPropsEntity } from "./resourceInputs/ExampleCatalogExportPropsEntitySchema.js";
 import { ExampleCatalogExportOutputsSchema } from "./resourceOutputs.js";
 
@@ -1230,20 +1202,18 @@ export const makeStripeResourceDeclarations = (Effect.gen)(function* () {
             readonly logicalId: string;
             readonly props: ExampleThingPropsEntity;
         }) {
-            const key: ResourceKey = { logicalId: input.logicalId };
-
-            const declaration = yield* (graph.resource)(key);
-
             const props = yield* (Schema.decodeEffect)((Schema.toType)(ExampleThingPropsEntitySchema))(input.props);
 
-            yield* (declaration.register)({
+            const declaration = yield* (graph.resource)({ logicalId: input.logicalId });
+
+            const entity = yield* (declaration.registerEntity)(ExampleThingResourceTypeSchema, {
                 propsSchema: ExampleThingPropsEntitySchema,
-                outputsSchema: ExampleThingOutputsSchema,
                 requestSchema: ExampleThingPropsSchema,
+                outputsSchema: ExampleThingOutputsSchema,
                 props
             });
 
-            const resource: ExampleThingResource = createExampleThingDeclaration(key, props, declaration.outputs);
+            const resource: ExampleThingResource = createExampleThingDeclaration(entity, props, declaration.outputs);
 
             return resource;
         });
@@ -1252,20 +1222,18 @@ export const makeStripeResourceDeclarations = (Effect.gen)(function* () {
             readonly logicalId: string;
             readonly props: ExampleCatalogExportPropsEntity;
         }) {
-            const key: ResourceKey = { logicalId: input.logicalId };
-
-            const declaration = yield* (graph.resource)(key);
-
             const props = yield* (Schema.decodeEffect)((Schema.toType)(ExampleCatalogExportPropsEntitySchema))(input.props);
 
-            yield* (declaration.register)({
+            const declaration = yield* (graph.resource)({ logicalId: input.logicalId });
+
+            const entity = yield* (declaration.registerEntity)(ExampleCatalogExportResourceTypeSchema, {
                 propsSchema: ExampleCatalogExportPropsEntitySchema,
-                outputsSchema: ExampleCatalogExportOutputsSchema,
                 requestSchema: ExampleCatalogExportPropsSchema,
+                outputsSchema: ExampleCatalogExportOutputsSchema,
                 props
             });
 
-            const resource: ExampleCatalogExportResource = createExampleCatalogExportDeclaration(key, props, declaration.outputs);
+            const resource: ExampleCatalogExportResource = createExampleCatalogExportDeclaration(entity, props, declaration.outputs);
 
             return resource;
         });
@@ -1655,7 +1623,7 @@ export type Stripething = {
     } & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>>;
 } & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;",
   "/resourceBindings/Thing.ts": "import { Context, Effect, Layer, Schema } from "effect";
-import { ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
+import { ResourceDeclaration, type ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
 import type { ExampleThingProps } from "../resourceInputs/ExampleThingPropsSchema.js";
 import type { ExampleThingPropsEntity } from "../resourceInputs/ExampleThingPropsEntitySchema.js";
 import { ExampleThingOutputsSchema, type ExampleThingOutputs } from "../resourceOutputs.js";
@@ -1663,7 +1631,7 @@ import { CreateThingInput, type CreateThingOutput } from "../things.js";
 import type { ReadThingInput, ReadThingOutput } from "../things.js";
 import { StripeClient } from "../../stripeClient.js";
 import { CreateThingOperation, ReadThingOperation } from "../things.js";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 /**
  * The projectExampleThingOutputs function selects values to save
@@ -1736,45 +1704,37 @@ export class ExampleThingResourceClient extends (Context.Service)<ExampleThingRe
 
 
 export const exampleThingResourceClientLayer = (Layer.effect)(ExampleThingResourceClient, ExampleThingResourceClient.make);
-export const ExampleThingResourceTypeSchema = (Schema.Struct)({ provider: (Schema.Literal)("stripe"), service: (Schema.Literal)("core"), resource: (Schema.Literal)("thing") });
+/**
+ * The ExampleThingResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
+export const ExampleThingResourceTypeSchema = (Schema.Struct)({ provider: (Schema.tag)("stripe"), service: (Schema.tag)("core"), resource: (Schema.tag)("thing") });
 
 /**
- * The ExampleThingResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The ExampleThingResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
-export class ExampleThingResource<Props = ExampleThingPropsEntity> extends ResourceEntity<{
-        readonly provider: "stripe";
-        readonly service: "core";
-        readonly resource: "thing";
-    }> {
-    constructor(key: ResourceKey, readonly props: Props, private readonly binding?: ResourceOutputBinding) {
-        super({ key, resourceType: {
-                "provider": "stripe",
-                "service": "core",
-                "resource": "thing"
-            } });
-    }
-
+export class ExampleThingResource<Props = ExampleThingPropsEntity> extends ResourceDeclaration<typeof ExampleThingResourceTypeSchema.Type, Props> {
     /**
-     * The ThingId getter reads the value from the stack's saved outputs.
-     * It throws ResourceOutputResolutionMissing if the value is not available.
+     * The ThingId getter reads the current applied value.
+     * An absent value throws ResourceOutputResolutionMissing.
      */
-    get ThingId(): Required<ExampleThingOutputs>["ThingId"] {
-        const value: Required<ExampleThingOutputs>["ThingId"] = (ResourceOutputBinding.value)(this.binding, this.key, "ThingId", ExampleThingOutputsSchema.fields.ThingId);
-        return value;
+    get ThingId() {
+        return (this.readOutput)("ThingId", ExampleThingOutputsSchema.fields.ThingId);
     }
 }
 
 
 /**
- * The createExampleThingDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createExampleThingDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
-export function createExampleThingDeclaration<Props>(key: ResourceKey, props: Props, binding?: ResourceOutputBinding): ExampleThingResource<Props> {
-    const resource: ExampleThingResource<Props> = new ExampleThingResource<Props>(key, props, binding);
-
-
-    return resource;
+export function createExampleThingDeclaration<Props>(source: ResourceKey | ResourceEntity<typeof ExampleThingResourceTypeSchema.Type>, props: Props, binding?: ResourceOutputBinding): ExampleThingResource<Props> {
+    const fields = (ResourceDeclaration.fields)(() => (ExampleThingResourceTypeSchema.make)({}), source, props, binding);
+    return new ExampleThingResource(fields);
 }
 ",
   "/resourceCatalog.ts": "export const stripeResourceCatalog = {
@@ -1948,10 +1908,9 @@ export const stripeGeneratedResourceCommandLayer = (Layer.mergeAll)(stripeResour
     ]));
 ",
   "/resourceDeclarations.ts": "import { Effect, Schema } from "effect";
-import type { ResourceKey } from "nomoss/core/resource/model";
 import { ResourceGraphBuilder } from "nomoss/core/resource/resourceGraphBuilder";
 import { ExampleThingPropsSchema } from "./resourceInputs/ExampleThingPropsSchema.js";
-import { createExampleThingDeclaration, type ExampleThingResource } from "./resourceBindings/Thing.js";
+import { createExampleThingDeclaration, ExampleThingResourceTypeSchema, type ExampleThingResource } from "./resourceBindings/Thing.js";
 import { ExampleThingPropsEntitySchema, type ExampleThingPropsEntity } from "./resourceInputs/ExampleThingPropsEntitySchema.js";
 import { ExampleThingOutputsSchema } from "./resourceOutputs.js";
 
@@ -1967,20 +1926,18 @@ export const makeStripeResourceDeclarations = (Effect.gen)(function* () {
             readonly logicalId: string;
             readonly props: ExampleThingPropsEntity;
         }) {
-            const key: ResourceKey = { logicalId: input.logicalId };
-
-            const declaration = yield* (graph.resource)(key);
-
             const props = yield* (Schema.decodeEffect)((Schema.toType)(ExampleThingPropsEntitySchema))(input.props);
 
-            yield* (declaration.register)({
+            const declaration = yield* (graph.resource)({ logicalId: input.logicalId });
+
+            const entity = yield* (declaration.registerEntity)(ExampleThingResourceTypeSchema, {
                 propsSchema: ExampleThingPropsEntitySchema,
-                outputsSchema: ExampleThingOutputsSchema,
                 requestSchema: ExampleThingPropsSchema,
+                outputsSchema: ExampleThingOutputsSchema,
                 props
             });
 
-            const resource: ExampleThingResource = createExampleThingDeclaration(key, props, declaration.outputs);
+            const resource: ExampleThingResource = createExampleThingDeclaration(entity, props, declaration.outputs);
 
             return resource;
         });
@@ -3012,7 +2969,7 @@ export const makeOwnersThingsClient = /* @__PURE__ */ (Effect.gen)(function* () 
     });
 ",
   "/resourceBindings/Dependent.ts": "import { Context, Effect, Layer, Schema } from "effect";
-import { ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
+import { ResourceDeclaration, type ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
 import type { ExampleDependentProps } from "../resourceInputs/ExampleDependentPropsSchema.js";
 import type { ExampleDependentPropsEntity } from "../resourceInputs/ExampleDependentPropsEntitySchema.js";
 import { ExampleDependentOutputsSchema, type ExampleDependentOutputs } from "../resourceOutputs.js";
@@ -3020,7 +2977,7 @@ import { CreateDependentInput, type CreateDependentOutput } from "../dependents.
 import type { ReadDependentInput, ReadDependentOutput } from "../dependents.js";
 import { StripeClient } from "../../stripeClient.js";
 import { CreateDependentOperation, ReadDependentOperation } from "../dependents.js";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 /**
  * The projectExampleDependentOutputs function selects values to save
@@ -3093,49 +3050,41 @@ export class ExampleDependentResourceClient extends (Context.Service)<ExampleDep
 
 
 export const exampleDependentResourceClientLayer = (Layer.effect)(ExampleDependentResourceClient, ExampleDependentResourceClient.make);
-export const ExampleDependentResourceTypeSchema = (Schema.Struct)({ provider: (Schema.Literal)("stripe"), service: (Schema.Literal)("core"), resource: (Schema.Literal)("dependent") });
+/**
+ * The ExampleDependentResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
+export const ExampleDependentResourceTypeSchema = (Schema.Struct)({ provider: (Schema.tag)("stripe"), service: (Schema.tag)("core"), resource: (Schema.tag)("dependent") });
 
 /**
- * The ExampleDependentResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The ExampleDependentResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
-export class ExampleDependentResource<Props = ExampleDependentPropsEntity> extends ResourceEntity<{
-        readonly provider: "stripe";
-        readonly service: "core";
-        readonly resource: "dependent";
-    }> {
-    constructor(key: ResourceKey, readonly props: Props, private readonly binding?: ResourceOutputBinding) {
-        super({ key, resourceType: {
-                "provider": "stripe",
-                "service": "core",
-                "resource": "dependent"
-            } });
-    }
-
+export class ExampleDependentResource<Props = ExampleDependentPropsEntity> extends ResourceDeclaration<typeof ExampleDependentResourceTypeSchema.Type, Props> {
     /**
-     * The DependentId getter reads the value from the stack's saved outputs.
-     * It throws ResourceOutputResolutionMissing if the value is not available.
+     * The DependentId getter reads the current applied value.
+     * An absent value throws ResourceOutputResolutionMissing.
      */
-    get DependentId(): Required<ExampleDependentOutputs>["DependentId"] {
-        const value: Required<ExampleDependentOutputs>["DependentId"] = (ResourceOutputBinding.value)(this.binding, this.key, "DependentId", ExampleDependentOutputsSchema.fields.DependentId);
-        return value;
+    get DependentId() {
+        return (this.readOutput)("DependentId", ExampleDependentOutputsSchema.fields.DependentId);
     }
 }
 
 
 /**
- * The createExampleDependentDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createExampleDependentDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
-export function createExampleDependentDeclaration<Props>(key: ResourceKey, props: Props, binding?: ResourceOutputBinding): ExampleDependentResource<Props> {
-    const resource: ExampleDependentResource<Props> = new ExampleDependentResource<Props>(key, props, binding);
-
-
-    return resource;
+export function createExampleDependentDeclaration<Props>(source: ResourceKey | ResourceEntity<typeof ExampleDependentResourceTypeSchema.Type>, props: Props, binding?: ResourceOutputBinding): ExampleDependentResource<Props> {
+    const fields = (ResourceDeclaration.fields)(() => (ExampleDependentResourceTypeSchema.make)({}), source, props, binding);
+    return new ExampleDependentResource(fields);
 }
 ",
   "/resourceBindings/OtherThing.ts": "import { Context, Effect, Layer, Schema } from "effect";
-import { ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
+import { ResourceDeclaration, type ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
 import type { ExampleOtherThingProps } from "../resourceInputs/ExampleOtherThingPropsSchema.js";
 import type { ExampleOtherThingPropsEntity } from "../resourceInputs/ExampleOtherThingPropsEntitySchema.js";
 import { ExampleOtherThingOutputsSchema, type ExampleOtherThingOutputs } from "../resourceOutputs.js";
@@ -3143,7 +3092,7 @@ import { CreateThingInput, type CreateThingOutput } from "../ownersThings.js";
 import type { ReadThingInput, ReadThingOutput } from "../ownersThings.js";
 import { StripeClient } from "../../stripeClient.js";
 import { CreateThingOperation, ReadThingOperation } from "../ownersThings.js";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 /**
  * The projectExampleOtherThingOutputs function selects values to save
@@ -3219,58 +3168,49 @@ export class ExampleOtherThingResourceClient extends (Context.Service)<ExampleOt
 
 
 export const exampleOtherThingResourceClientLayer = (Layer.effect)(ExampleOtherThingResourceClient, ExampleOtherThingResourceClient.make);
-export const ExampleOtherThingResourceTypeSchema = (Schema.Struct)({ provider: (Schema.Literal)("stripe"), service: (Schema.Literal)("core"), resource: (Schema.Literal)("other-thing") });
+/**
+ * The ExampleOtherThingResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
+export const ExampleOtherThingResourceTypeSchema = (Schema.Struct)({ provider: (Schema.tag)("stripe"), service: (Schema.tag)("core"), resource: (Schema.tag)("other-thing") });
 
 /**
- * The ExampleOtherThingResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The ExampleOtherThingResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
-export class ExampleOtherThingResource<Props = ExampleOtherThingPropsEntity> extends ResourceEntity<{
-        readonly provider: "stripe";
-        readonly service: "core";
-        readonly resource: "other-thing";
-    }> {
-    constructor(key: ResourceKey, readonly props: Props, private readonly binding?: ResourceOutputBinding) {
-        super({ key, resourceType: {
-                "provider": "stripe",
-                "service": "core",
-                "resource": "other-thing"
-            } });
+export class ExampleOtherThingResource<Props = ExampleOtherThingPropsEntity> extends ResourceDeclaration<typeof ExampleOtherThingResourceTypeSchema.Type, Props> {
+    /**
+     * The OtherThingId getter reads the current applied value.
+     * An absent value throws ResourceOutputResolutionMissing.
+     */
+    get OtherThingId() {
+        return (this.readOutput)("OtherThingId", ExampleOtherThingOutputsSchema.fields.OtherThingId);
     }
 
     /**
-     * The OtherThingId getter reads the value from the stack's saved outputs.
-     * It throws ResourceOutputResolutionMissing if the value is not available.
+     * The ParentId getter reads the current applied value.
+     * An absent value throws ResourceOutputResolutionMissing.
      */
-    get OtherThingId(): Required<ExampleOtherThingOutputs>["OtherThingId"] {
-        const value: Required<ExampleOtherThingOutputs>["OtherThingId"] = (ResourceOutputBinding.value)(this.binding, this.key, "OtherThingId", ExampleOtherThingOutputsSchema.fields.OtherThingId);
-        return value;
-    }
-
-    /**
-     * The ParentId getter reads the value from the stack's saved outputs.
-     * It throws ResourceOutputResolutionMissing if the value is not available.
-     */
-    get ParentId(): Required<ExampleOtherThingOutputs>["ParentId"] {
-        const value: Required<ExampleOtherThingOutputs>["ParentId"] = (ResourceOutputBinding.value)(this.binding, this.key, "ParentId", ExampleOtherThingOutputsSchema.fields.ParentId);
-        return value;
+    get ParentId() {
+        return (this.readOutput)("ParentId", ExampleOtherThingOutputsSchema.fields.ParentId);
     }
 }
 
 
 /**
- * The createExampleOtherThingDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createExampleOtherThingDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
-export function createExampleOtherThingDeclaration<Props>(key: ResourceKey, props: Props, binding?: ResourceOutputBinding): ExampleOtherThingResource<Props> {
-    const resource: ExampleOtherThingResource<Props> = new ExampleOtherThingResource<Props>(key, props, binding);
-
-
-    return resource;
+export function createExampleOtherThingDeclaration<Props>(source: ResourceKey | ResourceEntity<typeof ExampleOtherThingResourceTypeSchema.Type>, props: Props, binding?: ResourceOutputBinding): ExampleOtherThingResource<Props> {
+    const fields = (ResourceDeclaration.fields)(() => (ExampleOtherThingResourceTypeSchema.make)({}), source, props, binding);
+    return new ExampleOtherThingResource(fields);
 }
 ",
   "/resourceBindings/Owner.ts": "import { Context, Effect, Layer, Schema } from "effect";
-import { ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
+import { ResourceDeclaration, type ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
 import type { ExampleOwnerProps } from "../resourceInputs/ExampleOwnerPropsSchema.js";
 import type { ExampleOwnerPropsEntity } from "../resourceInputs/ExampleOwnerPropsEntitySchema.js";
 import { ExampleOwnerOutputsSchema, type ExampleOwnerOutputs } from "../resourceOutputs.js";
@@ -3278,7 +3218,7 @@ import { CreateOwnerInput, type CreateOwnerOutput } from "../owners.js";
 import type { ReadOwnerInput, ReadOwnerOutput } from "../owners.js";
 import { StripeClient } from "../../stripeClient.js";
 import { CreateOwnerOperation, ReadOwnerOperation } from "../owners.js";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 /**
  * The projectExampleOwnerOutputs function selects values to save
@@ -3351,49 +3291,41 @@ export class ExampleOwnerResourceClient extends (Context.Service)<ExampleOwnerRe
 
 
 export const exampleOwnerResourceClientLayer = (Layer.effect)(ExampleOwnerResourceClient, ExampleOwnerResourceClient.make);
-export const ExampleOwnerResourceTypeSchema = (Schema.Struct)({ provider: (Schema.Literal)("stripe"), service: (Schema.Literal)("core"), resource: (Schema.Literal)("owner") });
+/**
+ * The ExampleOwnerResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
+export const ExampleOwnerResourceTypeSchema = (Schema.Struct)({ provider: (Schema.tag)("stripe"), service: (Schema.tag)("core"), resource: (Schema.tag)("owner") });
 
 /**
- * The ExampleOwnerResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The ExampleOwnerResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
-export class ExampleOwnerResource<Props = ExampleOwnerPropsEntity> extends ResourceEntity<{
-        readonly provider: "stripe";
-        readonly service: "core";
-        readonly resource: "owner";
-    }> {
-    constructor(key: ResourceKey, readonly props: Props, private readonly binding?: ResourceOutputBinding) {
-        super({ key, resourceType: {
-                "provider": "stripe",
-                "service": "core",
-                "resource": "owner"
-            } });
-    }
-
+export class ExampleOwnerResource<Props = ExampleOwnerPropsEntity> extends ResourceDeclaration<typeof ExampleOwnerResourceTypeSchema.Type, Props> {
     /**
-     * The OwnerId getter reads the value from the stack's saved outputs.
-     * It throws ResourceOutputResolutionMissing if the value is not available.
+     * The OwnerId getter reads the current applied value.
+     * An absent value throws ResourceOutputResolutionMissing.
      */
-    get OwnerId(): Required<ExampleOwnerOutputs>["OwnerId"] {
-        const value: Required<ExampleOwnerOutputs>["OwnerId"] = (ResourceOutputBinding.value)(this.binding, this.key, "OwnerId", ExampleOwnerOutputsSchema.fields.OwnerId);
-        return value;
+    get OwnerId() {
+        return (this.readOutput)("OwnerId", ExampleOwnerOutputsSchema.fields.OwnerId);
     }
 }
 
 
 /**
- * The createExampleOwnerDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createExampleOwnerDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
-export function createExampleOwnerDeclaration<Props>(key: ResourceKey, props: Props, binding?: ResourceOutputBinding): ExampleOwnerResource<Props> {
-    const resource: ExampleOwnerResource<Props> = new ExampleOwnerResource<Props>(key, props, binding);
-
-
-    return resource;
+export function createExampleOwnerDeclaration<Props>(source: ResourceKey | ResourceEntity<typeof ExampleOwnerResourceTypeSchema.Type>, props: Props, binding?: ResourceOutputBinding): ExampleOwnerResource<Props> {
+    const fields = (ResourceDeclaration.fields)(() => (ExampleOwnerResourceTypeSchema.make)({}), source, props, binding);
+    return new ExampleOwnerResource(fields);
 }
 ",
   "/resourceBindings/Thing.ts": "import { Context, Effect, Layer, Schema } from "effect";
-import { ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
+import { ResourceDeclaration, type ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
 import type { ExampleThingProps } from "../resourceInputs/ExampleThingPropsSchema.js";
 import type { ExampleThingPropsEntity } from "../resourceInputs/ExampleThingPropsEntitySchema.js";
 import { ExampleThingOutputsSchema, type ExampleThingOutputs } from "../resourceOutputs.js";
@@ -3401,7 +3333,7 @@ import { CreateThingInput, type CreateThingOutput } from "../ownersThings.js";
 import type { ReadThingInput, ReadThingOutput } from "../ownersThings.js";
 import { StripeClient } from "../../stripeClient.js";
 import { CreateThingOperation, ReadThingOperation } from "../ownersThings.js";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 /**
  * The projectExampleThingOutputs function selects values to save
@@ -3477,54 +3409,45 @@ export class ExampleThingResourceClient extends (Context.Service)<ExampleThingRe
 
 
 export const exampleThingResourceClientLayer = (Layer.effect)(ExampleThingResourceClient, ExampleThingResourceClient.make);
-export const ExampleThingResourceTypeSchema = (Schema.Struct)({ provider: (Schema.Literal)("stripe"), service: (Schema.Literal)("core"), resource: (Schema.Literal)("thing") });
+/**
+ * The ExampleThingResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
+export const ExampleThingResourceTypeSchema = (Schema.Struct)({ provider: (Schema.tag)("stripe"), service: (Schema.tag)("core"), resource: (Schema.tag)("thing") });
 
 /**
- * The ExampleThingResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The ExampleThingResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
-export class ExampleThingResource<Props = ExampleThingPropsEntity> extends ResourceEntity<{
-        readonly provider: "stripe";
-        readonly service: "core";
-        readonly resource: "thing";
-    }> {
-    constructor(key: ResourceKey, readonly props: Props, private readonly binding?: ResourceOutputBinding) {
-        super({ key, resourceType: {
-                "provider": "stripe",
-                "service": "core",
-                "resource": "thing"
-            } });
+export class ExampleThingResource<Props = ExampleThingPropsEntity> extends ResourceDeclaration<typeof ExampleThingResourceTypeSchema.Type, Props> {
+    /**
+     * The ThingId getter reads the current applied value.
+     * An absent value throws ResourceOutputResolutionMissing.
+     */
+    get ThingId() {
+        return (this.readOutput)("ThingId", ExampleThingOutputsSchema.fields.ThingId);
     }
 
     /**
-     * The ThingId getter reads the value from the stack's saved outputs.
-     * It throws ResourceOutputResolutionMissing if the value is not available.
+     * The ParentId getter reads the current applied value.
+     * An absent value throws ResourceOutputResolutionMissing.
      */
-    get ThingId(): Required<ExampleThingOutputs>["ThingId"] {
-        const value: Required<ExampleThingOutputs>["ThingId"] = (ResourceOutputBinding.value)(this.binding, this.key, "ThingId", ExampleThingOutputsSchema.fields.ThingId);
-        return value;
-    }
-
-    /**
-     * The ParentId getter reads the value from the stack's saved outputs.
-     * It throws ResourceOutputResolutionMissing if the value is not available.
-     */
-    get ParentId(): Required<ExampleThingOutputs>["ParentId"] {
-        const value: Required<ExampleThingOutputs>["ParentId"] = (ResourceOutputBinding.value)(this.binding, this.key, "ParentId", ExampleThingOutputsSchema.fields.ParentId);
-        return value;
+    get ParentId() {
+        return (this.readOutput)("ParentId", ExampleThingOutputsSchema.fields.ParentId);
     }
 }
 
 
 /**
- * The createExampleThingDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createExampleThingDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
-export function createExampleThingDeclaration<Props>(key: ResourceKey, props: Props, binding?: ResourceOutputBinding): ExampleThingResource<Props> {
-    const resource: ExampleThingResource<Props> = new ExampleThingResource<Props>(key, props, binding);
-
-
-    return resource;
+export function createExampleThingDeclaration<Props>(source: ResourceKey | ResourceEntity<typeof ExampleThingResourceTypeSchema.Type>, props: Props, binding?: ResourceOutputBinding): ExampleThingResource<Props> {
+    const fields = (ResourceDeclaration.fields)(() => (ExampleThingResourceTypeSchema.make)({}), source, props, binding);
+    return new ExampleThingResource(fields);
 }
 ",
   "/resourceCatalog.ts": "export const stripeResourceCatalog = {
@@ -4016,22 +3939,21 @@ export const stripeGeneratedResourceCommandLayer = (Layer.mergeAll)(stripeResour
     ]));
 ",
   "/resourceDeclarations.ts": "import { Effect, Schema } from "effect";
-import type { ResourceKey } from "nomoss/core/resource/model";
 import { ResourceGraphBuilder } from "nomoss/core/resource/resourceGraphBuilder";
 import { ExampleOwnerPropsSchema } from "./resourceInputs/ExampleOwnerPropsSchema.js";
-import { createExampleOwnerDeclaration, type ExampleOwnerResource } from "./resourceBindings/Owner.js";
+import { createExampleOwnerDeclaration, ExampleOwnerResourceTypeSchema, type ExampleOwnerResource } from "./resourceBindings/Owner.js";
 import { ExampleOwnerPropsEntitySchema, type ExampleOwnerPropsEntity } from "./resourceInputs/ExampleOwnerPropsEntitySchema.js";
 import { ExampleOwnerOutputsSchema } from "./resourceOutputs.js";
 import { ExampleThingPropsSchema } from "./resourceInputs/ExampleThingPropsSchema.js";
-import { createExampleThingDeclaration, type ExampleThingResource } from "./resourceBindings/Thing.js";
+import { createExampleThingDeclaration, ExampleThingResourceTypeSchema, type ExampleThingResource } from "./resourceBindings/Thing.js";
 import { ExampleThingPropsEntitySchema, type ExampleThingPropsEntity } from "./resourceInputs/ExampleThingPropsEntitySchema.js";
 import { ExampleThingOutputsSchema } from "./resourceOutputs.js";
 import { ExampleOtherThingPropsSchema } from "./resourceInputs/ExampleOtherThingPropsSchema.js";
-import { createExampleOtherThingDeclaration, type ExampleOtherThingResource } from "./resourceBindings/OtherThing.js";
+import { createExampleOtherThingDeclaration, ExampleOtherThingResourceTypeSchema, type ExampleOtherThingResource } from "./resourceBindings/OtherThing.js";
 import { ExampleOtherThingPropsEntitySchema, type ExampleOtherThingPropsEntity } from "./resourceInputs/ExampleOtherThingPropsEntitySchema.js";
 import { ExampleOtherThingOutputsSchema } from "./resourceOutputs.js";
 import { ExampleDependentPropsSchema } from "./resourceInputs/ExampleDependentPropsSchema.js";
-import { createExampleDependentDeclaration, type ExampleDependentResource } from "./resourceBindings/Dependent.js";
+import { createExampleDependentDeclaration, ExampleDependentResourceTypeSchema, type ExampleDependentResource } from "./resourceBindings/Dependent.js";
 import { ExampleDependentPropsEntitySchema, type ExampleDependentPropsEntity } from "./resourceInputs/ExampleDependentPropsEntitySchema.js";
 import { ExampleDependentOutputsSchema } from "./resourceOutputs.js";
 
@@ -4047,20 +3969,18 @@ export const makeStripeResourceDeclarations = (Effect.gen)(function* () {
             readonly logicalId: string;
             readonly props: ExampleOwnerPropsEntity;
         }) {
-            const key: ResourceKey = { logicalId: input.logicalId };
-
-            const declaration = yield* (graph.resource)(key);
-
             const props = yield* (Schema.decodeEffect)((Schema.toType)(ExampleOwnerPropsEntitySchema))(input.props);
 
-            yield* (declaration.register)({
+            const declaration = yield* (graph.resource)({ logicalId: input.logicalId });
+
+            const entity = yield* (declaration.registerEntity)(ExampleOwnerResourceTypeSchema, {
                 propsSchema: ExampleOwnerPropsEntitySchema,
-                outputsSchema: ExampleOwnerOutputsSchema,
                 requestSchema: ExampleOwnerPropsSchema,
+                outputsSchema: ExampleOwnerOutputsSchema,
                 props
             });
 
-            const resource: ExampleOwnerResource = createExampleOwnerDeclaration(key, props, declaration.outputs);
+            const resource: ExampleOwnerResource = createExampleOwnerDeclaration(entity, props, declaration.outputs);
 
             return resource;
         });
@@ -4069,20 +3989,18 @@ export const makeStripeResourceDeclarations = (Effect.gen)(function* () {
             readonly logicalId: string;
             readonly props: ExampleThingPropsEntity;
         }) {
-            const key: ResourceKey = { logicalId: input.logicalId };
-
-            const declaration = yield* (graph.resource)(key);
-
             const props = yield* (Schema.decodeEffect)((Schema.toType)(ExampleThingPropsEntitySchema))(input.props);
 
-            yield* (declaration.register)({
+            const declaration = yield* (graph.resource)({ logicalId: input.logicalId });
+
+            const entity = yield* (declaration.registerEntity)(ExampleThingResourceTypeSchema, {
                 propsSchema: ExampleThingPropsEntitySchema,
-                outputsSchema: ExampleThingOutputsSchema,
                 requestSchema: ExampleThingPropsSchema,
+                outputsSchema: ExampleThingOutputsSchema,
                 props
             });
 
-            const resource: ExampleThingResource = createExampleThingDeclaration(key, props, declaration.outputs);
+            const resource: ExampleThingResource = createExampleThingDeclaration(entity, props, declaration.outputs);
 
             return resource;
         });
@@ -4091,20 +4009,18 @@ export const makeStripeResourceDeclarations = (Effect.gen)(function* () {
             readonly logicalId: string;
             readonly props: ExampleOtherThingPropsEntity;
         }) {
-            const key: ResourceKey = { logicalId: input.logicalId };
-
-            const declaration = yield* (graph.resource)(key);
-
             const props = yield* (Schema.decodeEffect)((Schema.toType)(ExampleOtherThingPropsEntitySchema))(input.props);
 
-            yield* (declaration.register)({
+            const declaration = yield* (graph.resource)({ logicalId: input.logicalId });
+
+            const entity = yield* (declaration.registerEntity)(ExampleOtherThingResourceTypeSchema, {
                 propsSchema: ExampleOtherThingPropsEntitySchema,
-                outputsSchema: ExampleOtherThingOutputsSchema,
                 requestSchema: ExampleOtherThingPropsSchema,
+                outputsSchema: ExampleOtherThingOutputsSchema,
                 props
             });
 
-            const resource: ExampleOtherThingResource = createExampleOtherThingDeclaration(key, props, declaration.outputs);
+            const resource: ExampleOtherThingResource = createExampleOtherThingDeclaration(entity, props, declaration.outputs);
 
             return resource;
         });
@@ -4113,20 +4029,18 @@ export const makeStripeResourceDeclarations = (Effect.gen)(function* () {
             readonly logicalId: string;
             readonly props: ExampleDependentPropsEntity;
         }) {
-            const key: ResourceKey = { logicalId: input.logicalId };
-
-            const declaration = yield* (graph.resource)(key);
-
             const props = yield* (Schema.decodeEffect)((Schema.toType)(ExampleDependentPropsEntitySchema))(input.props);
 
-            yield* (declaration.register)({
+            const declaration = yield* (graph.resource)({ logicalId: input.logicalId });
+
+            const entity = yield* (declaration.registerEntity)(ExampleDependentResourceTypeSchema, {
                 propsSchema: ExampleDependentPropsEntitySchema,
-                outputsSchema: ExampleDependentOutputsSchema,
                 requestSchema: ExampleDependentPropsSchema,
+                outputsSchema: ExampleDependentOutputsSchema,
                 props
             });
 
-            const resource: ExampleDependentResource = createExampleDependentDeclaration(key, props, declaration.outputs);
+            const resource: ExampleDependentResource = createExampleDependentDeclaration(entity, props, declaration.outputs);
 
             return resource;
         });
@@ -4485,7 +4399,7 @@ export type Stripething = {
     } & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>>;
 } & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;",
   "/resourceBindings/Thing.ts": "import { Context, Effect, Layer, Schema } from "effect";
-import { ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
+import { ResourceDeclaration, type ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
 import type { ExampleThingProps } from "../resourceInputs/ExampleThingPropsSchema.js";
 import type { ExampleThingPropsEntity } from "../resourceInputs/ExampleThingPropsEntitySchema.js";
 import { ExampleThingOutputsSchema, type ExampleThingOutputs } from "../resourceOutputs.js";
@@ -4493,7 +4407,7 @@ import { CreateThingInput, type CreateThingOutput } from "../things.js";
 import type { ReadThingInput, ReadThingOutput } from "../things.js";
 import { StripeClient } from "../../stripeClient.js";
 import { CreateThingOperation, ReadThingOperation } from "../things.js";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 /**
  * The projectExampleThingOutputs function selects values to save
@@ -4566,45 +4480,37 @@ export class ExampleThingResourceClient extends (Context.Service)<ExampleThingRe
 
 
 export const exampleThingResourceClientLayer = (Layer.effect)(ExampleThingResourceClient, ExampleThingResourceClient.make);
-export const ExampleThingResourceTypeSchema = (Schema.Struct)({ provider: (Schema.Literal)("stripe"), service: (Schema.Literal)("core"), resource: (Schema.Literal)("thing") });
+/**
+ * The ExampleThingResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
+export const ExampleThingResourceTypeSchema = (Schema.Struct)({ provider: (Schema.tag)("stripe"), service: (Schema.tag)("core"), resource: (Schema.tag)("thing") });
 
 /**
- * The ExampleThingResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The ExampleThingResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
-export class ExampleThingResource<Props = ExampleThingPropsEntity> extends ResourceEntity<{
-        readonly provider: "stripe";
-        readonly service: "core";
-        readonly resource: "thing";
-    }> {
-    constructor(key: ResourceKey, readonly props: Props, private readonly binding?: ResourceOutputBinding) {
-        super({ key, resourceType: {
-                "provider": "stripe",
-                "service": "core",
-                "resource": "thing"
-            } });
-    }
-
+export class ExampleThingResource<Props = ExampleThingPropsEntity> extends ResourceDeclaration<typeof ExampleThingResourceTypeSchema.Type, Props> {
     /**
-     * The ThingId getter reads the value from the stack's saved outputs.
-     * It throws ResourceOutputResolutionMissing if the value is not available.
+     * The ThingId getter reads the current applied value.
+     * An absent value throws ResourceOutputResolutionMissing.
      */
-    get ThingId(): Required<ExampleThingOutputs>["ThingId"] {
-        const value: Required<ExampleThingOutputs>["ThingId"] = (ResourceOutputBinding.value)(this.binding, this.key, "ThingId", ExampleThingOutputsSchema.fields.ThingId);
-        return value;
+    get ThingId() {
+        return (this.readOutput)("ThingId", ExampleThingOutputsSchema.fields.ThingId);
     }
 }
 
 
 /**
- * The createExampleThingDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createExampleThingDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
-export function createExampleThingDeclaration<Props>(key: ResourceKey, props: Props, binding?: ResourceOutputBinding): ExampleThingResource<Props> {
-    const resource: ExampleThingResource<Props> = new ExampleThingResource<Props>(key, props, binding);
-
-
-    return resource;
+export function createExampleThingDeclaration<Props>(source: ResourceKey | ResourceEntity<typeof ExampleThingResourceTypeSchema.Type>, props: Props, binding?: ResourceOutputBinding): ExampleThingResource<Props> {
+    const fields = (ResourceDeclaration.fields)(() => (ExampleThingResourceTypeSchema.make)({}), source, props, binding);
+    return new ExampleThingResource(fields);
 }
 ",
   "/resourceCatalog.ts": "export const stripeResourceCatalog = {
@@ -4778,10 +4684,9 @@ export const stripeGeneratedResourceCommandLayer = (Layer.mergeAll)(stripeResour
     ]));
 ",
   "/resourceDeclarations.ts": "import { Effect, Schema } from "effect";
-import type { ResourceKey } from "nomoss/core/resource/model";
 import { ResourceGraphBuilder } from "nomoss/core/resource/resourceGraphBuilder";
 import { ExampleThingPropsSchema } from "./resourceInputs/ExampleThingPropsSchema.js";
-import { createExampleThingDeclaration, type ExampleThingResource } from "./resourceBindings/Thing.js";
+import { createExampleThingDeclaration, ExampleThingResourceTypeSchema, type ExampleThingResource } from "./resourceBindings/Thing.js";
 import { ExampleThingPropsEntitySchema, type ExampleThingPropsEntity } from "./resourceInputs/ExampleThingPropsEntitySchema.js";
 import { ExampleThingOutputsSchema } from "./resourceOutputs.js";
 
@@ -4797,20 +4702,18 @@ export const makeStripeResourceDeclarations = (Effect.gen)(function* () {
             readonly logicalId: string;
             readonly props: ExampleThingPropsEntity;
         }) {
-            const key: ResourceKey = { logicalId: input.logicalId };
-
-            const declaration = yield* (graph.resource)(key);
-
             const props = yield* (Schema.decodeEffect)((Schema.toType)(ExampleThingPropsEntitySchema))(input.props);
 
-            yield* (declaration.register)({
+            const declaration = yield* (graph.resource)({ logicalId: input.logicalId });
+
+            const entity = yield* (declaration.registerEntity)(ExampleThingResourceTypeSchema, {
                 propsSchema: ExampleThingPropsEntitySchema,
-                outputsSchema: ExampleThingOutputsSchema,
                 requestSchema: ExampleThingPropsSchema,
+                outputsSchema: ExampleThingOutputsSchema,
                 props
             });
 
-            const resource: ExampleThingResource = createExampleThingDeclaration(key, props, declaration.outputs);
+            const resource: ExampleThingResource = createExampleThingDeclaration(entity, props, declaration.outputs);
 
             return resource;
         });
@@ -5107,7 +5010,7 @@ export type Stripething = {
     } & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>>;
 } & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;",
   "/resourceBindings/Thing.ts": "import { Context, Effect, Layer, Schema } from "effect";
-import { ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
+import { ResourceDeclaration, type ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
 import type { ExampleThingProps } from "../resourceInputs/ExampleThingPropsSchema.js";
 import type { ExampleThingPropsEntity } from "../resourceInputs/ExampleThingPropsEntitySchema.js";
 import { ExampleThingOutputsSchema, type ExampleThingOutputs } from "../resourceOutputs.js";
@@ -5115,7 +5018,7 @@ import { CreateThingInput, type CreateThingOutput } from "../things.js";
 import type { ReadThingInput, ReadThingOutput } from "../things.js";
 import { StripeClient } from "../../stripeClient.js";
 import { CreateThingOperation, ReadThingOperation } from "../things.js";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 /**
  * The projectExampleThingOutputs function selects values to save
@@ -5188,45 +5091,37 @@ export class ExampleThingResourceClient extends (Context.Service)<ExampleThingRe
 
 
 export const exampleThingResourceClientLayer = (Layer.effect)(ExampleThingResourceClient, ExampleThingResourceClient.make);
-export const ExampleThingResourceTypeSchema = (Schema.Struct)({ provider: (Schema.Literal)("stripe"), service: (Schema.Literal)("core"), resource: (Schema.Literal)("thing") });
+/**
+ * The ExampleThingResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
+export const ExampleThingResourceTypeSchema = (Schema.Struct)({ provider: (Schema.tag)("stripe"), service: (Schema.tag)("core"), resource: (Schema.tag)("thing") });
 
 /**
- * The ExampleThingResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The ExampleThingResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
-export class ExampleThingResource<Props = ExampleThingPropsEntity> extends ResourceEntity<{
-        readonly provider: "stripe";
-        readonly service: "core";
-        readonly resource: "thing";
-    }> {
-    constructor(key: ResourceKey, readonly props: Props, private readonly binding?: ResourceOutputBinding) {
-        super({ key, resourceType: {
-                "provider": "stripe",
-                "service": "core",
-                "resource": "thing"
-            } });
-    }
-
+export class ExampleThingResource<Props = ExampleThingPropsEntity> extends ResourceDeclaration<typeof ExampleThingResourceTypeSchema.Type, Props> {
     /**
-     * The ThingId getter reads the value from the stack's saved outputs.
-     * It throws ResourceOutputResolutionMissing if the value is not available.
+     * The ThingId getter reads the current applied value.
+     * An absent value throws ResourceOutputResolutionMissing.
      */
-    get ThingId(): Required<ExampleThingOutputs>["ThingId"] {
-        const value: Required<ExampleThingOutputs>["ThingId"] = (ResourceOutputBinding.value)(this.binding, this.key, "ThingId", ExampleThingOutputsSchema.fields.ThingId);
-        return value;
+    get ThingId() {
+        return (this.readOutput)("ThingId", ExampleThingOutputsSchema.fields.ThingId);
     }
 }
 
 
 /**
- * The createExampleThingDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createExampleThingDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
-export function createExampleThingDeclaration<Props>(key: ResourceKey, props: Props, binding?: ResourceOutputBinding): ExampleThingResource<Props> {
-    const resource: ExampleThingResource<Props> = new ExampleThingResource<Props>(key, props, binding);
-
-
-    return resource;
+export function createExampleThingDeclaration<Props>(source: ResourceKey | ResourceEntity<typeof ExampleThingResourceTypeSchema.Type>, props: Props, binding?: ResourceOutputBinding): ExampleThingResource<Props> {
+    const fields = (ResourceDeclaration.fields)(() => (ExampleThingResourceTypeSchema.make)({}), source, props, binding);
+    return new ExampleThingResource(fields);
 }
 ",
   "/resourceCatalog.ts": "export const stripeResourceCatalog = {
@@ -5400,10 +5295,9 @@ export const stripeGeneratedResourceCommandLayer = (Layer.mergeAll)(stripeResour
     ]));
 ",
   "/resourceDeclarations.ts": "import { Effect, Schema } from "effect";
-import type { ResourceKey } from "nomoss/core/resource/model";
 import { ResourceGraphBuilder } from "nomoss/core/resource/resourceGraphBuilder";
 import { ExampleThingPropsSchema } from "./resourceInputs/ExampleThingPropsSchema.js";
-import { createExampleThingDeclaration, type ExampleThingResource } from "./resourceBindings/Thing.js";
+import { createExampleThingDeclaration, ExampleThingResourceTypeSchema, type ExampleThingResource } from "./resourceBindings/Thing.js";
 import { ExampleThingPropsEntitySchema, type ExampleThingPropsEntity } from "./resourceInputs/ExampleThingPropsEntitySchema.js";
 import { ExampleThingOutputsSchema } from "./resourceOutputs.js";
 
@@ -5419,20 +5313,18 @@ export const makeStripeResourceDeclarations = (Effect.gen)(function* () {
             readonly logicalId: string;
             readonly props: ExampleThingPropsEntity;
         }) {
-            const key: ResourceKey = { logicalId: input.logicalId };
-
-            const declaration = yield* (graph.resource)(key);
-
             const props = yield* (Schema.decodeEffect)((Schema.toType)(ExampleThingPropsEntitySchema))(input.props);
 
-            yield* (declaration.register)({
+            const declaration = yield* (graph.resource)({ logicalId: input.logicalId });
+
+            const entity = yield* (declaration.registerEntity)(ExampleThingResourceTypeSchema, {
                 propsSchema: ExampleThingPropsEntitySchema,
-                outputsSchema: ExampleThingOutputsSchema,
                 requestSchema: ExampleThingPropsSchema,
+                outputsSchema: ExampleThingOutputsSchema,
                 props
             });
 
-            const resource: ExampleThingResource = createExampleThingDeclaration(key, props, declaration.outputs);
+            const resource: ExampleThingResource = createExampleThingDeclaration(entity, props, declaration.outputs);
 
             return resource;
         });
@@ -5763,7 +5655,7 @@ export type Stripething = {
     } & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>>;
 } & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;",
   "/resourceBindings/Thing.ts": "import { Context, Effect, Layer, Schema } from "effect";
-import { ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
+import { ResourceDeclaration, type ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
 import type { ExampleThingProps } from "../resourceInputs/ExampleThingPropsSchema.js";
 import type { ExampleThingPropsEntity } from "../resourceInputs/ExampleThingPropsEntitySchema.js";
 import { ExampleThingOutputsSchema, type ExampleThingOutputs } from "../resourceOutputs.js";
@@ -5772,7 +5664,7 @@ import type { ReadThingInput, ReadThingOutput } from "../things.js";
 import { UpdateThingInput, type UpdateThingOutput } from "../things.js";
 import { StripeClient } from "../../stripeClient.js";
 import { CreateThingOperation, ReadThingOperation, UpdateThingOperation } from "../things.js";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 /**
  * The projectExampleThingOutputs function selects values to save
@@ -5861,45 +5753,37 @@ export class ExampleThingResourceClient extends (Context.Service)<ExampleThingRe
 
 
 export const exampleThingResourceClientLayer = (Layer.effect)(ExampleThingResourceClient, ExampleThingResourceClient.make);
-export const ExampleThingResourceTypeSchema = (Schema.Struct)({ provider: (Schema.Literal)("stripe"), service: (Schema.Literal)("core"), resource: (Schema.Literal)("thing") });
+/**
+ * The ExampleThingResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
+export const ExampleThingResourceTypeSchema = (Schema.Struct)({ provider: (Schema.tag)("stripe"), service: (Schema.tag)("core"), resource: (Schema.tag)("thing") });
 
 /**
- * The ExampleThingResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The ExampleThingResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
-export class ExampleThingResource<Props = ExampleThingPropsEntity> extends ResourceEntity<{
-        readonly provider: "stripe";
-        readonly service: "core";
-        readonly resource: "thing";
-    }> {
-    constructor(key: ResourceKey, readonly props: Props, private readonly binding?: ResourceOutputBinding) {
-        super({ key, resourceType: {
-                "provider": "stripe",
-                "service": "core",
-                "resource": "thing"
-            } });
-    }
-
+export class ExampleThingResource<Props = ExampleThingPropsEntity> extends ResourceDeclaration<typeof ExampleThingResourceTypeSchema.Type, Props> {
     /**
-     * The ThingId getter reads the value from the stack's saved outputs.
-     * It throws ResourceOutputResolutionMissing if the value is not available.
+     * The ThingId getter reads the current applied value.
+     * An absent value throws ResourceOutputResolutionMissing.
      */
-    get ThingId(): Required<ExampleThingOutputs>["ThingId"] {
-        const value: Required<ExampleThingOutputs>["ThingId"] = (ResourceOutputBinding.value)(this.binding, this.key, "ThingId", ExampleThingOutputsSchema.fields.ThingId);
-        return value;
+    get ThingId() {
+        return (this.readOutput)("ThingId", ExampleThingOutputsSchema.fields.ThingId);
     }
 }
 
 
 /**
- * The createExampleThingDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createExampleThingDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
-export function createExampleThingDeclaration<Props>(key: ResourceKey, props: Props, binding?: ResourceOutputBinding): ExampleThingResource<Props> {
-    const resource: ExampleThingResource<Props> = new ExampleThingResource<Props>(key, props, binding);
-
-
-    return resource;
+export function createExampleThingDeclaration<Props>(source: ResourceKey | ResourceEntity<typeof ExampleThingResourceTypeSchema.Type>, props: Props, binding?: ResourceOutputBinding): ExampleThingResource<Props> {
+    const fields = (ResourceDeclaration.fields)(() => (ExampleThingResourceTypeSchema.make)({}), source, props, binding);
+    return new ExampleThingResource(fields);
 }
 ",
   "/resourceCatalog.ts": "export const stripeResourceCatalog = {
@@ -6073,10 +5957,9 @@ export const stripeGeneratedResourceCommandLayer = (Layer.mergeAll)(stripeResour
     ]));
 ",
   "/resourceDeclarations.ts": "import { Effect, Schema } from "effect";
-import type { ResourceKey } from "nomoss/core/resource/model";
 import { ResourceGraphBuilder } from "nomoss/core/resource/resourceGraphBuilder";
 import { ExampleThingPropsSchema } from "./resourceInputs/ExampleThingPropsSchema.js";
-import { createExampleThingDeclaration, type ExampleThingResource } from "./resourceBindings/Thing.js";
+import { createExampleThingDeclaration, ExampleThingResourceTypeSchema, type ExampleThingResource } from "./resourceBindings/Thing.js";
 import { ExampleThingPropsEntitySchema, type ExampleThingPropsEntity } from "./resourceInputs/ExampleThingPropsEntitySchema.js";
 import { ExampleThingOutputsSchema } from "./resourceOutputs.js";
 
@@ -6092,20 +5975,18 @@ export const makeStripeResourceDeclarations = (Effect.gen)(function* () {
             readonly logicalId: string;
             readonly props: ExampleThingPropsEntity;
         }) {
-            const key: ResourceKey = { logicalId: input.logicalId };
-
-            const declaration = yield* (graph.resource)(key);
-
             const props = yield* (Schema.decodeEffect)((Schema.toType)(ExampleThingPropsEntitySchema))(input.props);
 
-            yield* (declaration.register)({
+            const declaration = yield* (graph.resource)({ logicalId: input.logicalId });
+
+            const entity = yield* (declaration.registerEntity)(ExampleThingResourceTypeSchema, {
                 propsSchema: ExampleThingPropsEntitySchema,
-                outputsSchema: ExampleThingOutputsSchema,
                 requestSchema: ExampleThingPropsSchema,
+                outputsSchema: ExampleThingOutputsSchema,
                 props
             });
 
-            const resource: ExampleThingResource = createExampleThingDeclaration(key, props, declaration.outputs);
+            const resource: ExampleThingResource = createExampleThingDeclaration(entity, props, declaration.outputs);
 
             return resource;
         });

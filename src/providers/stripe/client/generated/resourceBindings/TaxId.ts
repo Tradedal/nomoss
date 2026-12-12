@@ -1,6 +1,10 @@
 import { Context, Effect, Layer, Schema } from "effect";
-import { ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import {
+  ResourceDeclaration,
+  type ResourceEntity,
+  type ResourceKey,
+} from "nomoss/core/resource/model";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import { StripeClient } from "../../stripeClient.js";
 import type { StripeTaxIdPropsEntity } from "../resourceInputs/StripeTaxIdPropsEntitySchema.js";
 import type { StripeTaxIdProps } from "../resourceInputs/StripeTaxIdPropsSchema.js";
@@ -101,68 +105,54 @@ export const stripeTaxIdResourceClientLayer = Layer.effect(
   StripeTaxIdResourceClient,
   StripeTaxIdResourceClient.make,
 );
+/**
+ * The StripeTaxIdResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const StripeTaxIdResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("stripe"),
-  service: Schema.Literal("billing"),
-  resource: Schema.Literal("tax-id"),
+  provider: Schema.tag("stripe"),
+  service: Schema.tag("billing"),
+  resource: Schema.tag("tax-id"),
 });
 
 /**
- * The StripeTaxIdResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The StripeTaxIdResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class StripeTaxIdResource<
   Props = StripeTaxIdPropsEntity,
-> extends ResourceEntity<{
-  readonly provider: "stripe";
-  readonly service: "billing";
-  readonly resource: "tax-id";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "stripe",
-        service: "billing",
-        resource: "tax-id",
-      },
-    });
-  }
-
+> extends ResourceDeclaration<
+  typeof StripeTaxIdResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The TaxIdId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The TaxIdId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get TaxIdId(): Required<StripeTaxIdOutputs>["TaxIdId"] {
-    const value: Required<StripeTaxIdOutputs>["TaxIdId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "TaxIdId",
-        StripeTaxIdOutputsSchema.fields.TaxIdId,
-      );
-    return value;
+  get TaxIdId() {
+    return this.readOutput("TaxIdId", StripeTaxIdOutputsSchema.fields.TaxIdId);
   }
 }
 
 /**
- * The createStripeTaxIdDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createStripeTaxIdDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createStripeTaxIdDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof StripeTaxIdResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): StripeTaxIdResource<Props> {
-  const resource: StripeTaxIdResource<Props> = new StripeTaxIdResource<Props>(
-    key,
+  const fields = ResourceDeclaration.fields(
+    () => StripeTaxIdResourceTypeSchema.make({}),
+    source,
     props,
     binding,
   );
-
-  return resource;
+  return new StripeTaxIdResource(fields);
 }

@@ -1,6 +1,10 @@
 import { Context, Effect, Layer, Schema } from "effect";
-import { ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import {
+  ResourceDeclaration,
+  type ResourceEntity,
+  type ResourceKey,
+} from "nomoss/core/resource/model";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import { StripeClient } from "../../stripeClient.js";
 import type { StripeTokenPropsEntity } from "../resourceInputs/StripeTokenPropsEntitySchema.js";
 import type { StripeTokenProps } from "../resourceInputs/StripeTokenPropsSchema.js";
@@ -101,68 +105,54 @@ export const stripeTokenResourceClientLayer = Layer.effect(
   StripeTokenResourceClient,
   StripeTokenResourceClient.make,
 );
+/**
+ * The StripeTokenResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const StripeTokenResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("stripe"),
-  service: Schema.Literal("billing"),
-  resource: Schema.Literal("token"),
+  provider: Schema.tag("stripe"),
+  service: Schema.tag("billing"),
+  resource: Schema.tag("token"),
 });
 
 /**
- * The StripeTokenResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The StripeTokenResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class StripeTokenResource<
   Props = StripeTokenPropsEntity,
-> extends ResourceEntity<{
-  readonly provider: "stripe";
-  readonly service: "billing";
-  readonly resource: "token";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "stripe",
-        service: "billing",
-        resource: "token",
-      },
-    });
-  }
-
+> extends ResourceDeclaration<
+  typeof StripeTokenResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The TokenId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The TokenId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get TokenId(): Required<StripeTokenOutputs>["TokenId"] {
-    const value: Required<StripeTokenOutputs>["TokenId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "TokenId",
-        StripeTokenOutputsSchema.fields.TokenId,
-      );
-    return value;
+  get TokenId() {
+    return this.readOutput("TokenId", StripeTokenOutputsSchema.fields.TokenId);
   }
 }
 
 /**
- * The createStripeTokenDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createStripeTokenDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createStripeTokenDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof StripeTokenResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): StripeTokenResource<Props> {
-  const resource: StripeTokenResource<Props> = new StripeTokenResource<Props>(
-    key,
+  const fields = ResourceDeclaration.fields(
+    () => StripeTokenResourceTypeSchema.make({}),
+    source,
     props,
     binding,
   );
-
-  return resource;
+  return new StripeTokenResource(fields);
 }

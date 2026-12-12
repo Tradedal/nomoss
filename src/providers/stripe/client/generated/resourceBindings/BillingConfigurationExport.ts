@@ -1,73 +1,68 @@
 import { Schema } from "effect";
-import { ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
-import type { StripeBillingConfigurationExportPropsEntity } from "../resourceInputs/StripeBillingConfigurationExportPropsEntitySchema.js";
 import {
-  type StripeBillingConfigurationExportOutputs,
-  StripeBillingConfigurationExportOutputsSchema,
-} from "../resourceOutputs.js";
+  ResourceDeclaration,
+  type ResourceEntity,
+  type ResourceKey,
+} from "nomoss/core/resource/model";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { StripeBillingConfigurationExportPropsEntity } from "../resourceInputs/StripeBillingConfigurationExportPropsEntitySchema.js";
+import { StripeBillingConfigurationExportOutputsSchema } from "../resourceOutputs.js";
 
+/**
+ * The StripeBillingConfigurationExportResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const StripeBillingConfigurationExportResourceTypeSchema = Schema.Struct(
   {
-    provider: Schema.Literal("stripe"),
-    service: Schema.Literal("billing"),
-    resource: Schema.Literal("configuration-export"),
+    provider: Schema.tag("stripe"),
+    service: Schema.tag("billing"),
+    resource: Schema.tag("configuration-export"),
   },
 );
 
 /**
- * The StripeBillingConfigurationExportResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The StripeBillingConfigurationExportResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class StripeBillingConfigurationExportResource<
   Props = StripeBillingConfigurationExportPropsEntity,
-> extends ResourceEntity<{
-  readonly provider: "stripe";
-  readonly service: "billing";
-  readonly resource: "configuration-export";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "stripe",
-        service: "billing",
-        resource: "configuration-export",
-      },
-    });
-  }
-
+> extends ResourceDeclaration<
+  typeof StripeBillingConfigurationExportResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The OutputPath getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The OutputPath getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get OutputPath(): Required<StripeBillingConfigurationExportOutputs>["OutputPath"] {
-    const value: Required<StripeBillingConfigurationExportOutputs>["OutputPath"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "OutputPath",
-        StripeBillingConfigurationExportOutputsSchema.fields.OutputPath,
-      );
-    return value;
+  get OutputPath() {
+    return this.readOutput(
+      "OutputPath",
+      StripeBillingConfigurationExportOutputsSchema.fields.OutputPath,
+    );
   }
 }
 
 /**
- * The createStripeBillingConfigurationExportDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createStripeBillingConfigurationExportDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createStripeBillingConfigurationExportDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<
+        typeof StripeBillingConfigurationExportResourceTypeSchema.Type
+      >,
   props: Props,
   binding?: ResourceOutputBinding,
 ): StripeBillingConfigurationExportResource<Props> {
-  const resource: StripeBillingConfigurationExportResource<Props> =
-    new StripeBillingConfigurationExportResource<Props>(key, props, binding);
-
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => StripeBillingConfigurationExportResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new StripeBillingConfigurationExportResource(fields);
 }

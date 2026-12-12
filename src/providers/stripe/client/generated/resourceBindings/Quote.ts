@@ -1,6 +1,10 @@
 import { Context, Effect, Layer, Schema } from "effect";
-import { ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import {
+  ResourceDeclaration,
+  type ResourceEntity,
+  type ResourceKey,
+} from "nomoss/core/resource/model";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import { StripeClient } from "../../stripeClient.js";
 import type { GetQuotesQuoteInput, GetQuotesQuoteOutput } from "../quotes.js";
 import {
@@ -128,68 +132,54 @@ export const stripeQuoteResourceClientLayer = Layer.effect(
   StripeQuoteResourceClient,
   StripeQuoteResourceClient.make,
 );
+/**
+ * The StripeQuoteResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const StripeQuoteResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("stripe"),
-  service: Schema.Literal("billing"),
-  resource: Schema.Literal("quote"),
+  provider: Schema.tag("stripe"),
+  service: Schema.tag("billing"),
+  resource: Schema.tag("quote"),
 });
 
 /**
- * The StripeQuoteResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The StripeQuoteResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class StripeQuoteResource<
   Props = StripeQuotePropsEntity,
-> extends ResourceEntity<{
-  readonly provider: "stripe";
-  readonly service: "billing";
-  readonly resource: "quote";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "stripe",
-        service: "billing",
-        resource: "quote",
-      },
-    });
-  }
-
+> extends ResourceDeclaration<
+  typeof StripeQuoteResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The QuoteId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The QuoteId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get QuoteId(): Required<StripeQuoteOutputs>["QuoteId"] {
-    const value: Required<StripeQuoteOutputs>["QuoteId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "QuoteId",
-        StripeQuoteOutputsSchema.fields.QuoteId,
-      );
-    return value;
+  get QuoteId() {
+    return this.readOutput("QuoteId", StripeQuoteOutputsSchema.fields.QuoteId);
   }
 }
 
 /**
- * The createStripeQuoteDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createStripeQuoteDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createStripeQuoteDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof StripeQuoteResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): StripeQuoteResource<Props> {
-  const resource: StripeQuoteResource<Props> = new StripeQuoteResource<Props>(
-    key,
+  const fields = ResourceDeclaration.fields(
+    () => StripeQuoteResourceTypeSchema.make({}),
+    source,
     props,
     binding,
   );
-
-  return resource;
+  return new StripeQuoteResource(fields);
 }

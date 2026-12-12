@@ -1,6 +1,10 @@
 import { Context, Effect, Layer, Schema } from "effect";
-import { ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import {
+  ResourceDeclaration,
+  type ResourceEntity,
+  type ResourceKey,
+} from "nomoss/core/resource/model";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import { StripeClient } from "../../stripeClient.js";
 import type {
   GetV2MoneyManagementOutboundSetupIntentsIdInput,
@@ -138,65 +142,57 @@ export const stripeOutboundSetupIntentResourceClientLayer = Layer.effect(
   StripeOutboundSetupIntentResourceClient,
   StripeOutboundSetupIntentResourceClient.make,
 );
+/**
+ * The StripeOutboundSetupIntentResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const StripeOutboundSetupIntentResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("stripe"),
-  service: Schema.Literal("money_management"),
-  resource: Schema.Literal("outbound-setup-intent"),
+  provider: Schema.tag("stripe"),
+  service: Schema.tag("money_management"),
+  resource: Schema.tag("outbound-setup-intent"),
 });
 
 /**
- * The StripeOutboundSetupIntentResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The StripeOutboundSetupIntentResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class StripeOutboundSetupIntentResource<
   Props = StripeOutboundSetupIntentPropsEntity,
-> extends ResourceEntity<{
-  readonly provider: "stripe";
-  readonly service: "money_management";
-  readonly resource: "outbound-setup-intent";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "stripe",
-        service: "money_management",
-        resource: "outbound-setup-intent",
-      },
-    });
-  }
-
+> extends ResourceDeclaration<
+  typeof StripeOutboundSetupIntentResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The OutboundSetupIntentId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The OutboundSetupIntentId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get OutboundSetupIntentId(): Required<StripeOutboundSetupIntentOutputs>["OutboundSetupIntentId"] {
-    const value: Required<StripeOutboundSetupIntentOutputs>["OutboundSetupIntentId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "OutboundSetupIntentId",
-        StripeOutboundSetupIntentOutputsSchema.fields.OutboundSetupIntentId,
-      );
-    return value;
+  get OutboundSetupIntentId() {
+    return this.readOutput(
+      "OutboundSetupIntentId",
+      StripeOutboundSetupIntentOutputsSchema.fields.OutboundSetupIntentId,
+    );
   }
 }
 
 /**
- * The createStripeOutboundSetupIntentDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createStripeOutboundSetupIntentDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createStripeOutboundSetupIntentDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof StripeOutboundSetupIntentResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): StripeOutboundSetupIntentResource<Props> {
-  const resource: StripeOutboundSetupIntentResource<Props> =
-    new StripeOutboundSetupIntentResource<Props>(key, props, binding);
-
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => StripeOutboundSetupIntentResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new StripeOutboundSetupIntentResource(fields);
 }
