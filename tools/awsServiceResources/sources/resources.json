@@ -7,6 +7,11 @@
   },
   "resources": [
     {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-internetmonitor-monitor.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "9daacdf6b41b21122de5786babdc8fd399b210e24a1a7196c504b970f03d62dd"
+    },
+    {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-appsync-api.json",
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "075daa285ea3ea2daf187bd47c319610266177c3d548007acb6b42f5c0d8520f",
