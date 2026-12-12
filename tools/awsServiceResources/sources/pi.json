@@ -1,0 +1,9 @@
+{
+  "serviceName": "PI",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/pi/service/2018-02-27/pi-2018-02-27.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "0f2c3b59ca0e16037d46869a418bba1939ce1c9b8504e70bb56e7ec15fadd16a",
+    "serviceId": "com.amazonaws.pi#PerformanceInsightsv20180227"
+  }
+}

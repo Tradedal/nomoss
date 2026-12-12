@@ -12,6 +12,7 @@ import software.amazon.smithy.aws.traits.protocols.Ec2QueryNameTrait;
 import software.amazon.smithy.aws.traits.protocols.Ec2QueryTrait;
 import software.amazon.smithy.aws.traits.protocols.RestXmlTrait;
 import software.amazon.smithy.aws.traits.protocols.RestJson1Trait;
+import software.amazon.smithy.protocol.traits.Rpcv2CborTrait;
 import software.amazon.smithy.jsonschema.JsonSchemaMapper;
 import software.amazon.smithy.jsonschema.JsonSchemaMapperContext;
 import software.amazon.smithy.jsonschema.Schema;
@@ -577,13 +578,14 @@ public final class AwsRestXmlOpenApiProtocol implements OpenApiProtocol<RestXmlT
       var shape = context.getShape();
       var ec2Query = service.hasTrait(Ec2QueryTrait.ID);
       var restJson = service.hasTrait(RestJson1Trait.ID);
-      if (!(service.hasTrait(RestXmlTrait.ID) || service.hasTrait(AwsQueryTrait.ID) || ec2Query || restJson)
+      var cbor = context.getConfig() instanceof OpenApiConfig config && Rpcv2CborTrait.ID.equals(config.getProtocol());
+      if (!(service.hasTrait(RestXmlTrait.ID) || service.hasTrait(AwsQueryTrait.ID) || ec2Query || restJson || cbor)
           || !isXmlContainer(shape)) {
         return builder;
       }
 
       var metadata = shape.members().stream()
-          .map(member -> Map.entry(member.getMemberName(), memberMetadata(model, member, ec2Query, restJson)))
+          .map(member -> Map.entry(member.getMemberName(), memberMetadata(model, member, ec2Query, restJson, cbor)))
           .filter(entry -> !entry.getValue().getMembers().isEmpty())
           .collect(ObjectNode.collectStringKeys(Map.Entry::getKey, Map.Entry::getValue));
 
@@ -605,8 +607,17 @@ public final class AwsRestXmlOpenApiProtocol implements OpenApiProtocol<RestXmlT
      * @see StringUtils#capitalize
      * @see "refs/smithy/docs/source-2.0/aws/protocols/aws-ec2-query-protocol.rst (Query key resolution)"
      */
-    private static ObjectNode memberMetadata(Model model, MemberShape member, boolean ec2Query, boolean restJson) {
+    private static ObjectNode memberMetadata(Model model, MemberShape member, boolean ec2Query, boolean restJson, boolean cbor) {
       var target = model.expectShape(member.getTarget());
+      // The OpenAPI string and number schemas lose the distinction between
+      // byte strings, tagged dates and ordinary scalars. Keep the target type
+      // for the native values in the RPC v2 CBOR shape serialization table.
+      // See refs/smithy/docs/source-2.0/additional-specs/protocols/smithy-rpc-v2-cbor.rst.
+      if (cbor) {
+        return Node.objectNodeBuilder().withOptionalMember("cborType", Optional.of(target)
+            .filter(shape -> shape.isBlobShape() || shape.isTimestampShape())
+            .map(shape -> Node.from(shape.getType().toString()))).build();
+      }
       // REST JSON also uses eventPayload to assign a frame body to one member.
       // See refs/smithy/docs/source-2.0/spec/streaming.rst (eventPayload trait).
       var eventPayload = member.getTrait(EventPayloadTrait.class).map(trait ->

@@ -1,0 +1,9 @@
+{
+  "serviceName": "WorkDocs",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/workdocs/service/2016-05-01/workdocs-2016-05-01.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "27c384a4572c5c91edb6cb3b0ebaf4cc4d2925c1d13fe7888491d2bcdac48346",
+    "serviceId": "com.amazonaws.workdocs#AWSGorillaBoyService"
+  }
+}

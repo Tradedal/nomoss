@@ -1,0 +1,9 @@
+{
+  "serviceName": "PinpointEmail",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/pinpoint-email/service/2018-07-26/pinpoint-email-2018-07-26.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "92d4feddb202b67c63e1f11d131a6ecaea6b19343483a1ae5b6d886d1e5e3000",
+    "serviceId": "com.amazonaws.pinpointemail#AmazonPinpointEmailService"
+  }
+}

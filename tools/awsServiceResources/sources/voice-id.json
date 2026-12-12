@@ -1,0 +1,9 @@
+{
+  "serviceName": "VoiceID",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/voice-id/service/2021-09-27/voice-id-2021-09-27.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "6773374810e7e0048b2123857b9a8e95b589c36fa530908625ac92333b9a7d86",
+    "serviceId": "com.amazonaws.voiceid#VoiceID"
+  }
+}

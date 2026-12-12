@@ -166,6 +166,7 @@ const awsSdkEntries = Record.fromEntries([
   ["./fetch", "client-core/awsClientFetch"],
   ["./http-client", "client-core/awsHttpApiClient"],
   ["./json-codecs", "client-core/awsJsonCodecs"],
+  ["./cbor-codecs", "client-core/awsCborCodecs"],
   ["./model", "client-core/awsClientModel"],
   ["./node", "credentials/awsClientNode"],
   ["./node-http", "credentials/awsClientNodeHttp"],
@@ -267,6 +268,7 @@ new JsonFile(project, `${awsDirectory}/package.json`, {
     dependencies: {
       "@effect/platform-node": effectVersion,
       "@effect/platform-node-shared": effectVersion,
+      "cbor-x": "1.6.0",
       "fast-xml-builder": "1.3.0",
     },
     devDependencies: { effect: effectVersion, typescript: typescriptVersion },

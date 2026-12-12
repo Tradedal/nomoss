@@ -1,0 +1,9 @@
+{
+  "serviceName": "MarketplaceReporting",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/marketplace-reporting/service/2018-05-10/marketplace-reporting-2018-05-10.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "e8d39fe52ce051ccbf3ab88a35781dd7e1593ebadab9e76f87c891c9760b8e60",
+    "serviceId": "com.amazonaws.marketplacereporting#AWSMarketplaceReporting"
+  }
+}

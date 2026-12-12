@@ -1,0 +1,24 @@
+{
+  "serviceName": "GameLift",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/gamelift/service/2015-10-01/gamelift-2015-10-01.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "7686d458e4edd0b0fb80317c19cc2ec0cdd263c5e478f2d632f235b62e444ef7",
+    "serviceId": "com.amazonaws.gamelift#GameLift",
+    "corrections": [
+      {
+        "id": "ipaddress-unicode-pattern",
+        "reason": "Remove redundant escapes from literal punctuation so JavaScript accepts the pattern in Unicode mode.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.gamelift#IpAddress",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[0-9A-Fa-f\\:\\.]+$",
+        "value": "^[0-9A-Fa-f:\\.]+$"
+      }
+    ]
+  }
+}

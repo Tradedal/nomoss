@@ -1,0 +1,9 @@
+{
+  "serviceName": "CloudWatchOmni",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/cloudwatchomni/service/2025-01-01/cloudwatchomni-2025-01-01.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "f11d1818366a85b66c0de72bfe36dfeb26c1b4da4858f6f45a8121a7b78a912a",
+    "serviceId": "com.amazonaws.cloudwatchomni#CloudWatchOmniFrontend"
+  }
+}

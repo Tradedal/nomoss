@@ -1,0 +1,9 @@
+{
+  "serviceName": "SimpleDBv2",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/simpledbv2/service/2025-09-26/simpledbv2-2025-09-26.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "8281cfecff3c3d30ece3a28b59062f42a52d730fdebe0a66235876cbc85c3099",
+    "serviceId": "com.amazonaws.simpledbv2#SimpleDBv2"
+  }
+}

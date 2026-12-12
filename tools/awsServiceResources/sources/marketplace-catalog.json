@@ -1,0 +1,24 @@
+{
+  "serviceName": "MarketplaceCatalog",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/marketplace-catalog/service/2018-09-17/marketplace-catalog-2018-09-17.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "6f1f3ab9bec52c87a83a254c2095845d631e61f80210a832a28bb7ed835f6c8b",
+    "serviceId": "com.amazonaws.marketplacecatalog#AWSMPSeymour",
+    "corrections": [
+      {
+        "id": "datetimeiso8601-unicode-pattern",
+        "reason": "Use literal punctuation where Unicode regular expressions reject identity escapes.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.marketplacecatalog#DateTimeISO8601",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^([\\d]{4})\\-(1[0-2]|0[1-9])\\-(3[01]|0[1-9]|[12][\\d])T(2[0-3]|[01][\\d]):([0-5][\\d]):([0-5][\\d])Z$",
+        "value": "^([\\d]{4})-(1[0-2]|0[1-9])-(3[01]|0[1-9]|[12][\\d])T(2[0-3]|[01][\\d]):([0-5][\\d]):([0-5][\\d])Z$"
+      }
+    ]
+  }
+}

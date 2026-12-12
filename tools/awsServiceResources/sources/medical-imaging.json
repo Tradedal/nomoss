@@ -1,0 +1,9 @@
+{
+  "serviceName": "MedicalImaging",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/medical-imaging/service/2023-07-19/medical-imaging-2023-07-19.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "3d9dc6daa81b49f6c4aaef88631a9c3d823e15e0f8652bd3af5c4b213dcbdf19",
+    "serviceId": "com.amazonaws.medicalimaging#AHIGatewayService"
+  }
+}

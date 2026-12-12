@@ -1,0 +1,9 @@
+{
+  "serviceName": "MarketplaceCommerceAnalytics",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/marketplace-commerce-analytics/service/2015-07-01/marketplace-commerce-analytics-2015-07-01.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "ee7f7f10396018ffef9f4c162bb6239c08b66e102c5ffbc1866f851289b58a30",
+    "serviceId": "com.amazonaws.marketplacecommerceanalytics#MarketplaceCommerceAnalytics20150701"
+  }
+}

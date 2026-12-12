@@ -1,0 +1,9 @@
+{
+  "serviceName": "WAFRegional",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/waf-regional/service/2016-11-28/waf-regional-2016-11-28.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "ba74c779192d6d2e5d5bcac94d16905bfc97d670dbd27955f1fa5a09eb52b6bd",
+    "serviceId": "com.amazonaws.wafregional#AWSWAF_Regional_20161128"
+  }
+}

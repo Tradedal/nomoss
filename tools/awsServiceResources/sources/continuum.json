@@ -1,0 +1,9 @@
+{
+  "serviceName": "Continuum",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/continuum/service/2022-07-26/continuum-2022-07-26.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "cd1d35df101c203ac738d0b73accadba91876e38689587f8d909de73b86dce25",
+    "serviceId": "com.amazonaws.continuum#ContinuumControlPlane"
+  }
+}

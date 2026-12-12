@@ -1,0 +1,9 @@
+{
+  "serviceName": "SupplyChain",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/supplychain/service/2024-01-01/supplychain-2024-01-01.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "6766b3a85aa3fd3bd2786d7e6aa49d470e48418e30d85ea771b71f7c22188242",
+    "serviceId": "com.amazonaws.supplychain#GalaxyPublicAPIGateway"
+  }
+}

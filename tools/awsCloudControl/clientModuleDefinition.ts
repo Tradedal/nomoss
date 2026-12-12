@@ -288,7 +288,7 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
             Option.map(streaming, ({ member, hasHeaders }) => ({
               member,
               hasHeaders,
-              status: undefined,
+              status: operation.rest?.response?.status,
             })),
         );
         const mapBody = Option.map(
@@ -399,6 +399,22 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
           successStatus,
           protocol,
         }).pipe(
+          // RPC v2 reserves a bodyless success for Smithy Unit. An empty
+          // output structure still carries an encoded map.
+          // See refs/smithy/docs/source-2.0/additional-specs/protocols/smithy-rpc-v2-cbor.rst (Response serialization).
+          Match.when({ protocol: "rpcv2Cbor" }, () => ({
+            expression: Option.match(Option.fromNullOr(output), {
+              onNone: () =>
+                call(access("HttpApiSchema", "Empty"), [
+                  factory.createNumericLiteral(200),
+                ]),
+              onSome: () => call(identifier("awsCborPayload"), [outputSchema]),
+            }),
+            imports: [
+              namedImport("@nomoss/aws/cbor-codecs", ["awsCborPayload"]),
+              httpApiSchemaImport,
+            ],
+          })),
           // REST JSON sends the initial event metadata in HTTP headers.
           // Callers can read it before consuming the first event frame.
           // See ../../refs/smithy/docs/source-2.0/aws/amazon-eventstream.rst (Initial Message Events).
@@ -526,6 +542,56 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
               };
             },
           ),
+          // AgentCore returns the card itself as JSON. Its session ID comes
+          // from a header, which StopRuntimeSession also sends without a body.
+          // See refs/smithy/docs/source-2.0/spec/http-bindings.rst (httpPayload and httpHeader).
+          Match.when(
+            { rest: { response: { payload: { document: true } } } },
+            ({
+              rest: {
+                response: {
+                  headers,
+                  payload: { member },
+                },
+              },
+            }) => ({
+              expression: xmlResponses.responseWithHeaders(
+                outputSchema,
+                headers,
+                {
+                  schema: access(access(outputSchema, "fields"), member),
+                  members: [member],
+                  payload: member,
+                },
+              ),
+              imports: [httpApiSchemaImport],
+            }),
+          ),
+          Match.when(
+            {
+              rest: {
+                response: {
+                  statusOnly: true,
+                  headers: (headers) => !Record.isEmptyRecord(headers),
+                },
+              },
+            },
+            ({
+              rest: {
+                response: { headers },
+              },
+            }) => ({
+              expression: xmlResponses.responseWithHeaders(
+                outputSchema,
+                headers,
+                {
+                  schema: access("FxSchema", "Undefined"),
+                  members: [],
+                },
+              ),
+              imports: [httpApiSchemaImport],
+            }),
+          ),
           // A buffered blob keeps its bytes even when AWS labels the body
           // as JSON. A required member must also represent a zero-byte file.
           // See ../../refs/effect/packages/effect/src/http-api/HttpApiSchema.ts (asUint8Array).
@@ -649,6 +715,16 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
         // own request codecs to the HTTP client.
         // See ../../refs/smithy/docs/source-2.0/aws/protocols/aws-query-protocol.rst (Request serialization).
         const requestFields = Match.value(protocol).pipe(
+          Match.when("rpcv2Cbor", () =>
+            Option.some(
+              factory.createObjectLiteralExpression([
+                factory.createPropertyAssignment(
+                  "payload",
+                  call(identifier("awsCborPayload"), [input]),
+                ),
+              ]),
+            ),
+          ),
           Match.when(Match.is("awsQuery", "ec2Query"), () => Option.none()),
           Match.orElse(() =>
             Option.map(jsonRequest, ({ expression }) => expression).pipe(

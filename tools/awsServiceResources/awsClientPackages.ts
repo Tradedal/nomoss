@@ -1267,4 +1267,499 @@ export const awsServiceClients: ReadonlyArray<AwsServiceClient> = [
     service: "ssm-guiconnect",
     serviceId: "com.amazonaws.ssmguiconnect#SSMGuiConnect",
   },
+  {
+    service: "amplifybackend",
+    serviceId: "com.amazonaws.amplifybackend#AmplifyBackend",
+  },
+  {
+    service: "amplifyuibuilder",
+    serviceId: "com.amazonaws.amplifyuibuilder#AmplifyUIBuilder",
+  },
+  {
+    service: "app-mesh",
+    serviceId: "com.amazonaws.appmesh#AppMesh",
+  },
+  {
+    service: "appfabric",
+    serviceId: "com.amazonaws.appfabric#FabricFrontEndService",
+  },
+  {
+    service: "application-discovery-service",
+    serviceId:
+      "com.amazonaws.applicationdiscoveryservice#AWSPoseidonService_V2015_11_01",
+  },
+  {
+    service: "application-insights",
+    serviceId: "com.amazonaws.applicationinsights#EC2WindowsBarleyService",
+  },
+  {
+    service: "applicationcostprofiler",
+    serviceId:
+      "com.amazonaws.applicationcostprofiler#AWSApplicationCostProfiler",
+  },
+  {
+    service: "appstream",
+    serviceId: "com.amazonaws.appstream#PhotonAdminProxyService",
+  },
+  {
+    service: "auto-scaling-plans",
+    serviceId:
+      "com.amazonaws.autoscalingplans#AnyScaleScalingPlannerFrontendService",
+  },
+  {
+    service: "b2bi",
+    serviceId: "com.amazonaws.b2bi#B2BI",
+  },
+  {
+    service: "bedrock-agentcore",
+    serviceId: "com.amazonaws.bedrockagentcore#AmazonBedrockAgentCore",
+  },
+  {
+    service: "braket",
+    serviceId: "com.amazonaws.braket#Braket",
+  },
+  {
+    service: "chime",
+    serviceId: "com.amazonaws.chime#UCBuzzConsoleService",
+  },
+  {
+    service: "clouddirectory",
+    serviceId: "com.amazonaws.clouddirectory#AmazonCloudDirectory_20170111",
+  },
+  {
+    service: "cloudhsm",
+    serviceId: "com.amazonaws.cloudhsm#CloudHsmFrontendService",
+  },
+  {
+    service: "cloudsearch-domain",
+    serviceId: "com.amazonaws.cloudsearchdomain#AmazonCloudSearch2013",
+  },
+  {
+    service: "cloudwatch-events",
+    serviceId: "com.amazonaws.cloudwatchevents#AWSEvents",
+  },
+  {
+    service: "codeguru-reviewer",
+    serviceId: "com.amazonaws.codegurureviewer#AWSGuruFrontendService",
+  },
+  {
+    service: "codeguru-security",
+    serviceId: "com.amazonaws.codegurusecurity#AwsCodeGuruSecurity",
+  },
+  {
+    service: "codeguruprofiler",
+    serviceId: "com.amazonaws.codeguruprofiler#CodeGuruProfiler",
+  },
+  {
+    service: "codestar-connections",
+    serviceId:
+      "com.amazonaws.codestarconnections#CodeStar_connections_20191201",
+  },
+  {
+    service: "cognito-sync",
+    serviceId: "com.amazonaws.cognitosync#AWSCognitoSyncService",
+  },
+  {
+    service: "comprehendmedical",
+    serviceId: "com.amazonaws.comprehendmedical#ComprehendMedical_20181030",
+  },
+  {
+    service: "connect",
+    serviceId: "com.amazonaws.connect#AmazonConnectService",
+  },
+  {
+    service: "connectcampaigns",
+    serviceId: "com.amazonaws.connectcampaigns#AmazonConnectCampaignService",
+  },
+  {
+    service: "connecthealth",
+    serviceId: "com.amazonaws.connecthealth#ConnectHealth",
+  },
+  {
+    service: "continuum",
+    serviceId: "com.amazonaws.continuum#ContinuumControlPlane",
+  },
+  {
+    service: "data-pipeline",
+    serviceId: "com.amazonaws.datapipeline#DataPipeline",
+  },
+  {
+    service: "deadline",
+    serviceId: "com.amazonaws.deadline#Deadline",
+  },
+  {
+    service: "elasticsearch-service",
+    serviceId:
+      "com.amazonaws.elasticsearchservice#AmazonElasticsearchService2015",
+  },
+  {
+    service: "elementalinference",
+    serviceId: "com.amazonaws.elementalinference#ElementalInference",
+  },
+  {
+    service: "fms",
+    serviceId: "com.amazonaws.fms#AWSFMS_20180101",
+  },
+  {
+    service: "forecast",
+    serviceId: "com.amazonaws.forecast#AmazonForecast",
+  },
+  {
+    service: "forecastquery",
+    serviceId: "com.amazonaws.forecastquery#AmazonForecastRuntime",
+  },
+  {
+    service: "frauddetector",
+    serviceId: "com.amazonaws.frauddetector#AWSHawksNestServiceFacade",
+  },
+  {
+    service: "gamelift",
+    serviceId: "com.amazonaws.gamelift#GameLift",
+  },
+  {
+    service: "glacier",
+    serviceId: "com.amazonaws.glacier#Glacier",
+  },
+  {
+    service: "greengrass",
+    serviceId: "com.amazonaws.greengrass#Greengrass",
+  },
+  {
+    service: "groundstation",
+    serviceId: "com.amazonaws.groundstation#GroundStation",
+  },
+  {
+    service: "health",
+    serviceId: "com.amazonaws.health#AWSHealth_20160804",
+  },
+  {
+    service: "healthlake",
+    serviceId: "com.amazonaws.healthlake#HealthLake",
+  },
+  {
+    service: "inspector",
+    serviceId: "com.amazonaws.inspector#InspectorService",
+  },
+  {
+    service: "interconnect",
+    serviceId: "com.amazonaws.interconnect#Interconnect",
+  },
+  {
+    service: "iot",
+    serviceId: "com.amazonaws.iot#AWSIotService",
+  },
+  {
+    service: "iotfleetwise",
+    serviceId: "com.amazonaws.iotfleetwise#IoTAutobahnControlPlane",
+  },
+  {
+    service: "iotthingsgraph",
+    serviceId: "com.amazonaws.iotthingsgraph#IotThingsGraphFrontEndService",
+  },
+  {
+    service: "iottwinmaker",
+    serviceId: "com.amazonaws.iottwinmaker#AWSIoTTwinMaker",
+  },
+  {
+    service: "kinesis-analytics",
+    serviceId: "com.amazonaws.kinesisanalytics#KinesisAnalytics_20150814",
+  },
+  {
+    service: "lex-model-building-service",
+    serviceId:
+      "com.amazonaws.lexmodelbuildingservice#AWSDeepSenseModelBuildingService",
+  },
+  {
+    service: "lex-runtime-service",
+    serviceId: "com.amazonaws.lexruntimeservice#AWSDeepSenseRunTimeService",
+  },
+  {
+    service: "license-manager-linux-subscriptions",
+    serviceId:
+      "com.amazonaws.licensemanagerlinuxsubscriptions#LicenseManagerLinuxSubscriptions",
+  },
+  {
+    service: "license-manager-user-subscriptions",
+    serviceId:
+      "com.amazonaws.licensemanagerusersubscriptions#LicenseManagerUserSubscriptions",
+  },
+  {
+    service: "lookoutequipment",
+    serviceId:
+      "com.amazonaws.lookoutequipment#AWSLookoutEquipmentFrontendService",
+  },
+  {
+    service: "m2",
+    serviceId: "com.amazonaws.m2#AwsSupernovaControlPlaneService",
+  },
+  {
+    service: "machine-learning",
+    serviceId: "com.amazonaws.machinelearning#AmazonML_20141212",
+  },
+  {
+    service: "managedblockchain-query",
+    serviceId: "com.amazonaws.managedblockchainquery#TietonChainQueryService",
+  },
+  {
+    service: "managedblockchain",
+    serviceId: "com.amazonaws.managedblockchain#TaigaWebService",
+  },
+  {
+    service: "marketplace-agreement",
+    serviceId:
+      "com.amazonaws.marketplaceagreement#AWSMPCommerceService_v20200301",
+  },
+  {
+    service: "marketplace-catalog",
+    serviceId: "com.amazonaws.marketplacecatalog#AWSMPSeymour",
+  },
+  {
+    service: "marketplace-commerce-analytics",
+    serviceId:
+      "com.amazonaws.marketplacecommerceanalytics#MarketplaceCommerceAnalytics20150701",
+  },
+  {
+    service: "marketplace-deployment",
+    serviceId:
+      "com.amazonaws.marketplacedeployment#AWSMPDeploymentParametersService",
+  },
+  {
+    service: "marketplace-discovery",
+    serviceId: "com.amazonaws.marketplacediscovery#AWSMarketplaceDiscovery",
+  },
+  {
+    service: "marketplace-entitlement-service",
+    serviceId:
+      "com.amazonaws.marketplaceentitlementservice#AWSMPEntitlementService",
+  },
+  {
+    service: "marketplace-metering",
+    serviceId: "com.amazonaws.marketplacemetering#AWSMPMeteringService",
+  },
+  {
+    service: "marketplace-reporting",
+    serviceId: "com.amazonaws.marketplacereporting#AWSMarketplaceReporting",
+  },
+  {
+    service: "mediapackage-vod",
+    serviceId: "com.amazonaws.mediapackagevod#MediaPackageVod",
+  },
+  {
+    service: "mediapackage",
+    serviceId: "com.amazonaws.mediapackage#MediaPackage",
+  },
+  {
+    service: "mediastore-data",
+    serviceId: "com.amazonaws.mediastoredata#MediaStoreObject_20170901",
+  },
+  {
+    service: "mediastore",
+    serviceId: "com.amazonaws.mediastore#MediaStore_20170901",
+  },
+  {
+    service: "medical-imaging",
+    serviceId: "com.amazonaws.medicalimaging#AHIGatewayService",
+  },
+  {
+    service: "migration-hub-refactor-spaces",
+    serviceId: "com.amazonaws.migrationhubrefactorspaces#RefactorSpaces",
+  },
+  {
+    service: "migration-hub",
+    serviceId: "com.amazonaws.migrationhub#AWSMigrationHub",
+  },
+  {
+    service: "migrationhub-config",
+    serviceId:
+      "com.amazonaws.migrationhubconfig#AWSMigrationHubMultiAccountService",
+  },
+  {
+    service: "migrationhuborchestrator",
+    serviceId:
+      "com.amazonaws.migrationhuborchestrator#AWSMigrationHubOrchestrator",
+  },
+  {
+    service: "migrationhubstrategy",
+    serviceId:
+      "com.amazonaws.migrationhubstrategy#AWSMigrationHubStrategyRecommendation",
+  },
+  {
+    service: "mturk",
+    serviceId: "com.amazonaws.mturk#MTurkRequesterServiceV20170117",
+  },
+  {
+    service: "neptune-graph",
+    serviceId: "com.amazonaws.neptunegraph#AmazonNeptuneGraph",
+  },
+  {
+    service: "network-security-manager",
+    serviceId: "com.amazonaws.networksecuritymanager#PiccoloCustomerAPIService",
+  },
+  {
+    service: "odb",
+    serviceId: "com.amazonaws.odb#Odb",
+  },
+  {
+    service: "omics",
+    serviceId: "com.amazonaws.omics#Omics",
+  },
+  {
+    service: "partnercentral-account",
+    serviceId: "com.amazonaws.partnercentralaccount#PartnerCentralAccount",
+  },
+  {
+    service: "partnercentral-benefits",
+    serviceId:
+      "com.amazonaws.partnercentralbenefits#PartnerCentralBenefitsService",
+  },
+  {
+    service: "partnercentral-channel",
+    serviceId: "com.amazonaws.partnercentralchannel#PartnerCentralChannel",
+  },
+  {
+    service: "partnercentral-selling",
+    serviceId: "com.amazonaws.partnercentralselling#AWSPartnerCentralSelling",
+  },
+  {
+    service: "pi",
+    serviceId: "com.amazonaws.pi#PerformanceInsightsv20180227",
+  },
+  {
+    service: "pinpoint-email",
+    serviceId: "com.amazonaws.pinpointemail#AmazonPinpointEmailService",
+  },
+  {
+    service: "pinpoint-sms-voice",
+    serviceId: "com.amazonaws.pinpointsmsvoice#PinpointSMSVoice",
+  },
+  {
+    service: "pinpoint",
+    serviceId: "com.amazonaws.pinpoint#Pinpoint",
+  },
+  {
+    service: "polly",
+    serviceId: "com.amazonaws.polly#Parrot_v1",
+  },
+  {
+    service: "pricing-plan-manager",
+    serviceId: "com.amazonaws.pricingplanmanager#AWSPricingPlanManager",
+  },
+  {
+    service: "qbusiness",
+    serviceId: "com.amazonaws.qbusiness#ExpertQ",
+  },
+  {
+    service: "repostspace",
+    serviceId: "com.amazonaws.repostspace#RepostSpace",
+  },
+  {
+    service: "rtbfabric",
+    serviceId: "com.amazonaws.rtbfabric#RTBFabric",
+  },
+  {
+    service: "sagemaker-edge",
+    serviceId: "com.amazonaws.sagemakeredge#AmazonSageMakerEdge",
+  },
+  {
+    service: "sagemaker-geospatial",
+    serviceId: "com.amazonaws.sagemakergeospatial#SageMakerGeospatial",
+  },
+  {
+    service: "sagemaker",
+    serviceId: "com.amazonaws.sagemaker#SageMaker",
+  },
+  {
+    service: "simpledbv2",
+    serviceId: "com.amazonaws.simpledbv2#SimpleDBv2",
+  },
+  {
+    service: "snow-device-management",
+    serviceId: "com.amazonaws.snowdevicemanagement#SnowDeviceManagement",
+  },
+  {
+    service: "snowball",
+    serviceId: "com.amazonaws.snowball#AWSIESnowballJobManagementService",
+  },
+  {
+    service: "ssm-sap",
+    serviceId: "com.amazonaws.ssmsap#SsmSap",
+  },
+  {
+    service: "supplychain",
+    serviceId: "com.amazonaws.supplychain#GalaxyPublicAPIGateway",
+  },
+  {
+    service: "supportauthz",
+    serviceId: "com.amazonaws.supportauthz#SupportAuthZ",
+  },
+  {
+    service: "sustainability",
+    serviceId: "com.amazonaws.sustainability#AwsSustainabilityApiService",
+  },
+  {
+    service: "taxsettings",
+    serviceId: "com.amazonaws.taxsettings#TaxSettings",
+  },
+  {
+    service: "translate",
+    serviceId: "com.amazonaws.translate#AWSShineFrontendService_20170701",
+  },
+  {
+    service: "uxc",
+    serviceId: "com.amazonaws.uxc#AWSAccountUXSetting",
+  },
+  {
+    service: "voice-id",
+    serviceId: "com.amazonaws.voiceid#VoiceID",
+  },
+  {
+    service: "waf-regional",
+    serviceId: "com.amazonaws.wafregional#AWSWAF_Regional_20161128",
+  },
+  {
+    service: "waf",
+    serviceId: "com.amazonaws.waf#AWSWAF_20150824",
+  },
+  {
+    service: "wickr",
+    serviceId: "com.amazonaws.wickr#WickrAdminApi",
+  },
+  {
+    service: "wisdom",
+    serviceId: "com.amazonaws.wisdom#WisdomService",
+  },
+  {
+    service: "workdocs",
+    serviceId: "com.amazonaws.workdocs#AWSGorillaBoyService",
+  },
+  {
+    service: "workmail",
+    serviceId: "com.amazonaws.workmail#WorkMailService",
+  },
+  {
+    service: "workmailmessageflow",
+    serviceId:
+      "com.amazonaws.workmailmessageflow#GiraffeMessageInTransitService",
+  },
+  {
+    service: "cloudwatchomni",
+    serviceId: "com.amazonaws.cloudwatchomni#CloudWatchOmniFrontend",
+  },
+  {
+    service: "eventbridgev2",
+    serviceId: "com.amazonaws.eventbridgev2#AWSEventsV2",
+  },
+  {
+    service: "iot-wireless",
+    serviceId: "com.amazonaws.iotwireless#iotwireless",
+  },
+  {
+    service: "partnercentral-revenue-measurement",
+    serviceId:
+      "com.amazonaws.partnercentralrevenuemeasurement#PartnerCentralRevenueMeasurement",
+  },
+  {
+    service: "workspaces-thin-client",
+    serviceId: "com.amazonaws.workspacesthinclient#ThinClient",
+  },
 ];

@@ -1,0 +1,9 @@
+{
+  "serviceName": "CloudHSM",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/cloudhsm/service/2014-05-30/cloudhsm-2014-05-30.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "78167c119c7065143bb3dae991e90c88f268bcb7080eac4f2c517755d08cac04",
+    "serviceId": "com.amazonaws.cloudhsm#CloudHsmFrontendService"
+  }
+}

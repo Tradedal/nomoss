@@ -1,0 +1,37 @@
+{
+  "serviceName": "Health",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/health/service/2016-08-04/health-2016-08-04.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "f7933fbf8a3e6ac87916b0407785fe68f8de39ec6eec7cbbdc86719e8dd62c8c",
+    "serviceId": "com.amazonaws.health#AWSHealth_20160804",
+    "corrections": [
+      {
+        "id": "availabilityzone-unicode-pattern",
+        "reason": "A hyphen outside a character class matches literally. Remove its escape for Unicode mode.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.health#availabilityZone",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[a-z]{2,4}\\-[0-9a-z\\-]{4,16}$",
+        "value": "^[a-z]{2,4}-[0-9a-z\\-]{4,16}$"
+      },
+      {
+        "id": "eventtypecode-unicode-pattern",
+        "reason": "Remove redundant escapes from literal punctuation so JavaScript accepts the pattern in Unicode mode.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.health#eventTypeCode",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[a-zA-Z0-9\\_\\-]{3,100}$",
+        "value": "^[a-zA-Z0-9_\\-]{3,100}$"
+      }
+    ]
+  }
+}

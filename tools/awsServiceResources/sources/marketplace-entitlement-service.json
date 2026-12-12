@@ -1,0 +1,9 @@
+{
+  "serviceName": "MarketplaceEntitlementService",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/marketplace-entitlement-service/service/2017-01-11/marketplace-entitlement-service-2017-01-11.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "15fcf0681c76118182bed77ffb529934690697752318088f39c5a69a7bde16a8",
+    "serviceId": "com.amazonaws.marketplaceentitlementservice#AWSMPEntitlementService"
+  }
+}

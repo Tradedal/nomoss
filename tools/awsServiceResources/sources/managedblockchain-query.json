@@ -1,0 +1,9 @@
+{
+  "serviceName": "ManagedBlockchainQuery",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/managedblockchain-query/service/2023-05-04/managedblockchain-query-2023-05-04.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "5081986c95b9be8a3591287a1b6600a80c41fc97cf2b6406b0fea402238f6884",
+    "serviceId": "com.amazonaws.managedblockchainquery#TietonChainQueryService"
+  }
+}

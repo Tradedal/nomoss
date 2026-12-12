@@ -1,0 +1,9 @@
+{
+  "serviceName": "ComprehendMedical",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/comprehendmedical/service/2018-10-30/comprehendmedical-2018-10-30.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "a88f64a8d02f7c31217fcef76cb6538c133af9c3543f5b0bf325dff92be48abc",
+    "serviceId": "com.amazonaws.comprehendmedical#ComprehendMedical_20181030"
+  }
+}

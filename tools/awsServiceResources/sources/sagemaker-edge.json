@@ -1,0 +1,24 @@
+{
+  "serviceName": "SagemakerEdge",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/sagemaker-edge/service/2020-09-23/sagemaker-edge-2020-09-23.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "0de256a0ce6de6395d34a2af18fbf6907f83cf460ac21907ed687a4d5a62aea3",
+    "serviceId": "com.amazonaws.sagemakeredge#AmazonSageMakerEdge",
+    "corrections": [
+      {
+        "id": "version-unicode-pattern",
+        "reason": "Use literal punctuation where Unicode regular expressions reject identity escapes.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.sagemakeredge#Version",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[a-zA-Z0-9\\ \\_\\.]+$",
+        "value": "^[a-zA-Z0-9 _\\.]+$"
+      }
+    ]
+  }
+}

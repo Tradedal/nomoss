@@ -674,23 +674,28 @@ export class AwsHttpRequestDefinition extends Context.Service<AwsHttpRequestDefi
         });
         const stream = Option.fromUndefinedOr(requestBlob).pipe(
           Option.filter(({ streaming }) => streaming),
-          Option.map(({ member, contentType, eventStream }) =>
-            streamPayload(
-              member,
-              input,
-              contentType,
-              Option.liftPredicate(
-                access(
-                  access(
-                    access(inputStruct(input, withRest), "fields"),
-                    member,
+          Option.map(({ member, contentType, eventStream, required }) => {
+            // Polly permits callers to omit ActionStream. The frame encoder
+            // needs the inner event schema only when a stream is supplied.
+            // See ../../refs/effect/packages/effect/src/Schema.ts (requiredKey).
+            const events = Option.fromUndefinedOr(eventStream).pipe(
+              Option.map(() => {
+                const field = access(
+                  access(inputStruct(input, withRest), "fields"),
+                  member,
+                );
+                const stream = Match.value(required).pipe(
+                  Match.when(true, () => field),
+                  Match.orElse(() =>
+                    call(access(effectSchema, "requiredKey"), [field]),
                   ),
-                  "event",
-                ),
-                () => eventStream === true,
-              ).pipe(Option.getOrUndefined),
-            ),
-          ),
+                );
+                return access(stream, "event");
+              }),
+              Option.getOrUndefined,
+            );
+            return streamPayload(member, input, contentType, events);
+          }),
         );
 
         return {
