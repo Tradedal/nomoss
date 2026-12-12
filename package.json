@@ -6,8 +6,9 @@
     "url": "https://github.com/Tradedal/nomoss.git"
   },
   "scripts": {
-    "check": "yarn check:aws-client-generator && yarn format && yarn lint && yarn typecheck:tsgo && vitest run --pool forks --passWithNoTests --exclude 'tests/**/*.integration.test.ts'",
+    "check": "yarn check:aws-client-generator && yarn format && yarn tsgo:patch && effect-tsgo tsc --build . && vitest run --pool forks --passWithNoTests --exclude 'tests/**/*.integration.test.ts'",
     "check:aws-client-generator": "tsx tools/checkAwsClientGenerator.ts",
+    "check:ci": "yarn check:aws-client-generator && biome ci && yarn tsgo:patch && effect-tsgo tsc --build . && vitest run --pool forks --passWithNoTests --exclude 'tests/**/*.integration.test.ts'",
     "format": "biome check --write",
     "format:staged": "biome check --write --staged --no-errors-on-unmatched",
     "generate:aws-resources": "tsx tools/compileAwsServiceResourceDeclarations.ts",
