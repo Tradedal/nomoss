@@ -23,6 +23,8 @@ export {
   AwsEnvironment,
   type AwsResolvedEnvironment,
 } from "./awsEnvironment.js";
+export { DomainAcquisition } from "./management/route53/domainAcquisition.js";
+export { DomainRegistrations } from "./management/route53/domains.js";
 
 const awsResourceCommandLayer = awsResourcePoliciesLayer.pipe(
   Layer.provideMerge(awsResourceLifecycleLayer),
