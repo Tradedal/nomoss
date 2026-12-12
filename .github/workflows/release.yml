@@ -54,7 +54,7 @@ jobs:
           PROJEN_DISABLE_POST: "1"
         run: yarn projen
       - name: Check
-        run: yarn check
+        run: yarn check:ci
       - name: Pack workspaces
         run: |
           mkdir -p "$RUNNER_TEMP/nomoss-release"

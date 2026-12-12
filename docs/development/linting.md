@@ -12,7 +12,7 @@ Use Match for tagged decisions, Option for absence, and Result for explicit outc
 
 ## Prepare and check the code
 
-Before validation, run format so Biome formats source, tests, examples, tools, and Projen source, organizes their imports, and applies lint fixes. Before standalone compilation, use format:staged to prepare the configured staged files. The check command formats its configured repository code, then runs lint, project compilation, and the default behavior suite. Projen's test task must run that check during builds.
+Before validation, run `yarn format` so Biome formats the configured files, organizes imports, and applies lint fixes. Use `yarn format:staged` to prepare only the staged files. The `yarn check` command includes the AWS generator guard, one full Biome pass, project compilation, and the default behavior suite. Projen runs that command during builds. The release workflow uses `yarn check:ci`, which runs the same checks and reports Biome violations without modifying the checkout.
 
 Define tooling versions and scripts in Projen and keep the generated dependency records, package manifest, and lockfile consistent with those definitions. After dependencies are installed, postinstall must run tsgo:patch so the workspace TypeScript SDK includes Effect's language service for the editor.
 

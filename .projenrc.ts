@@ -452,10 +452,17 @@ project.package.addField("publishConfig", {
 });
 project.package.addField("packageManager", "yarn@4.17.1");
 
+const compileProject = "yarn tsgo:patch && effect-tsgo tsc --build .";
+
+// The checkProject script builder pairs local formatting and read-only release
+// validation with the same generator guard, compiler, and unit suite.
+const checkProject = (biome: string) =>
+  `yarn check:aws-client-generator && ${biome} && ${compileProject} && vitest run --pool forks --passWithNoTests --exclude 'tests/**/*.integration.test.ts'`;
+
 project.package.addField("scripts", {
-  check:
-    "yarn check:aws-client-generator && yarn format && yarn lint && yarn typecheck:tsgo && vitest run --pool forks --passWithNoTests --exclude 'tests/**/*.integration.test.ts'",
+  check: checkProject("yarn format"),
   "check:aws-client-generator": "tsx tools/checkAwsClientGenerator.ts",
+  "check:ci": checkProject("biome ci"),
   format: "biome check --write",
   "format:staged": "biome check --write --staged --no-errors-on-unmatched",
   "generate:aws-resources":
@@ -469,8 +476,7 @@ project.package.addField("scripts", {
   nomoss: "tsx examples/cli.ts",
   prepack: "tsc --project tsconfig.build.json",
   "tsgo:patch": "effect-tsgo patch --typescript",
-  "typecheck:tsgo":
-    "yarn format:staged && yarn tsgo:patch && effect-tsgo tsc --build .",
+  "typecheck:tsgo": `yarn format:staged && ${compileProject}`,
   "test:integration":
     "vitest run --config vitest.integration.config.ts --pool forks",
   "test:integration:stripe":
@@ -775,7 +781,7 @@ jobs:
           PROJEN_DISABLE_POST: "1"
         run: yarn projen
       - name: Check
-        run: yarn check
+        run: yarn check:ci
       - name: Pack workspaces
         run: |
           mkdir -p "$RUNNER_TEMP/nomoss-release"
