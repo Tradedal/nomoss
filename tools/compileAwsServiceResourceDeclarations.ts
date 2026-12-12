@@ -1,7 +1,11 @@
 import { NodeCrypto, NodeRuntime, NodeServices } from "@effect/platform-node";
 import {
   Array as Arr,
+  Boolean as Bool,
+  Cause,
   Effect,
+  Filter,
+  Iterable,
   Layer,
   Match,
   Option,
@@ -26,6 +30,7 @@ import { resourceDeclarationsLayer } from "./codegen/resourceDeclarations.js";
 import { jsonExpression } from "./codegen/typeScriptJson.js";
 import {
   TypeScriptModulePublisher,
+  TypeScriptModuleTypeError,
   typeScriptModulePublisherLayer,
 } from "./codegen/typeScriptModulePublisher.js";
 import {
@@ -67,8 +72,17 @@ Effect.gen(function* () {
   const publisher = yield* TypeScriptModulePublisher;
   const path = yield* Path.Path;
 
-  // Source preparation verifies every selected document before any module is
-  // rendered. A rejected source therefore leaves the published files unchanged.
+  const registryOnly = process.argv.includes("--registry-only");
+  const declarationsOnly = process.argv.includes("--declarations-only");
+
+  yield* Effect.fail(
+    new Cause.IllegalArgumentError(
+      "Select either --registry-only or --declarations-only.",
+    ),
+  ).pipe(Effect.when(Effect.succeed(registryOnly && declarationsOnly)));
+
+  // The prepareDeclarations service method verifies all selected sources
+  // before publication, so a rejected source leaves existing modules intact.
   const prepared = yield* sources
     .prepareDeclarations(
       process.argv[2] ?? "tools/awsServiceResources/sources/resources.json",
@@ -81,7 +95,6 @@ Effect.gen(function* () {
   const outputDirectory =
     process.argv[3] ?? "providers/aws/generated/resources";
   const outputRoot = path.dirname(outputDirectory);
-  const registryOnly = process.argv.includes("--registry-only");
 
   // The registry-only operation needs the exported values in the published
   // modules. TypeScript can resolve those names from the direct imports
@@ -112,26 +125,36 @@ Effect.gen(function* () {
       Effect.filterOrFail(
         Arr.isReadonlyArrayEmpty,
         (absent) =>
-          new Error(`${module} must export ${Arr.join(absent, ", ")}`),
+          new TypeScriptModuleTypeError({
+            message: `${module} must export ${Arr.join(absent, ", ")}`,
+          }),
       ),
     );
 
-  // The management registry imports the schemas already on disk. A policy
-  // registration needs their exported names, while declaration generation
-  // also needs the TypeScript source for each resource.
-  // See ../refs/effect/packages/effect/src/Effect.ts (when).
-  const rendered = yield* Effect.forEach(prepared.resources, (resource) => {
+  // The registry-only command depends on previously published declarations.
+  // A missing schema export must stop publication before a stack can load
+  // a policy that cannot decode its saved outputs.
+  // See ../refs/effect/packages/effect/src/Iterable.ts (filter).
+  const selected = Iterable.filter(
+    prepared.resources,
+    (resource) => !registryOnly || resource.management !== undefined,
+  );
+
+  const rendered = yield* Effect.forEach(selected, (resource) => {
     const { name, type } = resourceDeclarationType(
       resource.definition.typeName,
     );
     const module = path.join(type.service, type.resource);
+    const management = Option.fromUndefinedOr(resource.management).pipe(
+      Option.filter(() => !declarationsOnly),
+    );
 
     return declarations
       .renderResource(resource, "nomoss/core/resource/resourceOutputBinding")
       .pipe(
         Effect.when(Effect.succeed(!registryOnly)),
         Effect.tap(() =>
-          Option.fromUndefinedOr(resource.management).pipe(
+          management.pipe(
             Option.filter(() => registryOnly),
             Option.map((binding) =>
               Effect.all([
@@ -152,87 +175,81 @@ Effect.gen(function* () {
             outputPath: path.join(outputDirectory, `${module}.ts`),
             source,
           })),
-          registration: Option.map(
-            Option.fromUndefinedOr(resource.management),
-            (binding) => {
-              const key = providerCommandPolicyTag(type).key;
+          registration: Option.map(management, (binding) => {
+            const key = providerCommandPolicyTag(type).key;
 
-              // The catalog entry's load function imports the policy and its
-              // schemas together. A stack can resolve one resource type
-              // without loading every management module in the catalog.
-              // See ../providers/aws/generated/managementRegistry.ts (awsManagementCatalog).
-              const policyModule = constant(
-                "policyModule",
-                importModule(`../management/${binding.module}.js`),
-              );
-              const declaration = constant(
-                "declaration",
-                importModule(`./resources/${module}.js`),
-              );
+            // The catalog entry's load function imports the policy and its
+            // schemas together. A stack can resolve one resource type
+            // without loading every management module in the catalog.
+            // See ../providers/aws/generated/managementRegistry.ts (awsManagementCatalog).
+            const policyModule = constant(
+              "policyModule",
+              importModule(`../management/${binding.module}.js`),
+            );
+            const declaration = constant(
+              "declaration",
+              importModule(`./resources/${module}.js`),
+            );
 
-              const registration = factory.createObjectLiteralExpression(
-                [
-                  property("policy", access("policyModule", binding.export)),
-                  property(
-                    "schema",
-                    access("declaration", `${name}ResourceSchema`),
-                  ),
-                  property(
-                    "outputsSchema",
-                    access("declaration", `${name}OutputsSchema`),
-                  ),
-                ],
-                true,
-              );
-
-              const body = factory.createBlock(
-                [
-                  policyModule,
-                  declaration,
-                  factory.createReturnStatement(registration),
-                ],
-                true,
-              );
-
-              const load = factory.createArrowFunction(
-                [factory.createModifier(ts.SyntaxKind.AsyncKeyword)],
-                undefined,
-                [],
-                undefined,
-                undefined,
-                body,
-              );
-
-              const entry = factory.createPropertyAssignment(
-                literal(key),
-                factory.createObjectLiteralExpression(
-                  [
-                    property("resourceType", jsonExpression(type)),
-                    property("load", load),
-                  ],
-                  true,
+            const registration = factory.createObjectLiteralExpression(
+              [
+                property("policy", access("policyModule", binding.export)),
+                property(
+                  "schema",
+                  access("declaration", `${name}ResourceSchema`),
                 ),
-              );
+                property(
+                  "outputsSchema",
+                  access("declaration", `${name}OutputsSchema`),
+                ),
+              ],
+              true,
+            );
 
-              return { key, entry };
-            },
-          ),
+            const body = factory.createBlock(
+              [
+                policyModule,
+                declaration,
+                factory.createReturnStatement(registration),
+              ],
+              true,
+            );
+
+            const load = factory.createArrowFunction(
+              [factory.createModifier(ts.SyntaxKind.AsyncKeyword)],
+              undefined,
+              [],
+              undefined,
+              undefined,
+              body,
+            );
+
+            const entry = factory.createPropertyAssignment(
+              literal(key),
+              factory.createObjectLiteralExpression(
+                [
+                  property("resourceType", jsonExpression(type)),
+                  property("load", load),
+                ],
+                true,
+              ),
+            );
+
+            return { key, entry };
+          }),
         })),
       );
   }).pipe(Effect.withSpan("codegen.typescript.emitDeclarations"));
-
-  const declarationsOnly = process.argv.includes("--declarations-only");
-
-  yield* Effect.fail(
-    new Error("Select either --registry-only or --declarations-only."),
-  ).pipe(Effect.when(Effect.succeed(registryOnly && declarationsOnly)));
 
   // The awsManagementCatalog registry needs the same keys as the runtime
   // resolver. Sorting by those keys keeps the generated file stable when
   // the manifest changes the order of unrelated resource declarations.
   // See ../src/providers/resourceCommandPolicyLayer.ts (providerCommandPolicyTag).
   const entries = Arr.sort(
-    Arr.getSomes(Arr.map(rendered, ({ registration }) => registration)),
+    Arr.filterMap(
+      rendered,
+      Filter.fromPredicateOption(({ registration }) => registration),
+    ),
     Order.mapInput(Str.Order, ({ key }: { readonly key: string }) => key),
   );
 
@@ -257,16 +274,21 @@ Effect.gen(function* () {
     source: `// Generated by yarn generate:aws-resources. Do not edit.\n${print(exported)}\n`,
   };
 
-  const resources = Arr.getSomes(
-    Arr.map(rendered, ({ declaration }) => declaration),
-  );
+  const resources = Bool.match(registryOnly, {
+    onTrue: () => [],
+    onFalse: () =>
+      Arr.filterMap(
+        rendered,
+        Filter.fromPredicateOption(({ declaration }) => declaration),
+      ),
+  });
 
   // The declaration generator can check the resource modules together in
   // a temporary project. The registry imports policies from ../management,
   // so a run that includes it must resolve imports at the published paths.
   // See ./codegen/typeScriptModulePublisher.ts (publishProject and checkModuleTypes).
   const publishWithRegistry = Effect.fnUntraced(function* () {
-    const modules = registryOnly ? [registry] : Arr.append(resources, registry);
+    const modules = Arr.append(resources, registry);
 
     yield* publisher
       .checkModuleTypes(modules)
