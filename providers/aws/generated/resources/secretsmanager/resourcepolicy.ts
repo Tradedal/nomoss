@@ -183,7 +183,11 @@ export function createAWSResourcePolicyDeclaration<Props>(
 }
 
 export const AWSResourcePolicy = Effect.fn("AWSResourcePolicy")(
-  function* (input: { logicalId: string; props: AWSResourcePolicyProps }) {
+  function* (input: {
+    logicalId: string;
+    retainOnDelete?: boolean;
+    props: AWSResourcePolicyProps;
+  }) {
     const graph = yield* ResourceGraphBuilder;
     const key: ResourceKey = { logicalId: input.logicalId };
     const declaration = yield* graph.resource(key);
@@ -192,6 +196,7 @@ export const AWSResourcePolicy = Effect.fn("AWSResourcePolicy")(
     );
     yield* declaration.registerEntity(AWSResourcePolicyResourceTypeSchema, {
       propsSchema: AWSResourcePolicyPropsSchema,
+      retainOnDelete: input.retainOnDelete,
       requestSchema: AWSResourcePolicyRequestSchema,
       outputsSchema: AWSResourcePolicyOutputsSchema,
       props,

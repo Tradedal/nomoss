@@ -957,6 +957,7 @@ export function createAWSScheduleDeclaration<Props>(
 
 export const AWSSchedule = Effect.fn("AWSSchedule")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSScheduleProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -965,6 +966,7 @@ export const AWSSchedule = Effect.fn("AWSSchedule")(function* (input: {
   const props = yield* Schema.decodeEffect(AWSSchedulePropsSchema)(input.props);
   yield* declaration.registerEntity(AWSScheduleResourceTypeSchema, {
     propsSchema: AWSSchedulePropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSScheduleRequestSchema,
     outputsSchema: AWSScheduleOutputsSchema,
     props,

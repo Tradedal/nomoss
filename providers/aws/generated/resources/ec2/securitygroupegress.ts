@@ -275,7 +275,11 @@ export function createAWSSecurityGroupEgressDeclaration<Props>(
 }
 
 export const AWSSecurityGroupEgress = Effect.fn("AWSSecurityGroupEgress")(
-  function* (input: { logicalId: string; props: AWSSecurityGroupEgressProps }) {
+  function* (input: {
+    logicalId: string;
+    retainOnDelete?: boolean;
+    props: AWSSecurityGroupEgressProps;
+  }) {
     const graph = yield* ResourceGraphBuilder;
     const key: ResourceKey = { logicalId: input.logicalId };
     const declaration = yield* graph.resource(key);
@@ -286,6 +290,7 @@ export const AWSSecurityGroupEgress = Effect.fn("AWSSecurityGroupEgress")(
       AWSSecurityGroupEgressResourceTypeSchema,
       {
         propsSchema: AWSSecurityGroupEgressPropsSchema,
+        retainOnDelete: input.retainOnDelete,
         requestSchema: AWSSecurityGroupEgressRequestSchema,
         outputsSchema: AWSSecurityGroupEgressOutputsSchema,
         props,

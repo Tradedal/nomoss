@@ -367,6 +367,7 @@ export function createAWSMetricFilterDeclaration<Props>(
 
 export const AWSMetricFilter = Effect.fn("AWSMetricFilter")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSMetricFilterProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -377,6 +378,7 @@ export const AWSMetricFilter = Effect.fn("AWSMetricFilter")(function* (input: {
   );
   yield* declaration.registerEntity(AWSMetricFilterResourceTypeSchema, {
     propsSchema: AWSMetricFilterPropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSMetricFilterRequestSchema,
     outputsSchema: AWSMetricFilterOutputsSchema,
     props,

@@ -201,6 +201,7 @@ const awsProviderEntries = {
   "./bootstrap": "awsBootstrap",
   "./events/targets": "resources/events/targets",
   "./provider": "runtime",
+  "./provider/adoption": "management/adoption",
   "./provider/configuration": "management/resourceConfiguration",
   "./resources/*.commands": null,
   "./resources/*/commands": null,

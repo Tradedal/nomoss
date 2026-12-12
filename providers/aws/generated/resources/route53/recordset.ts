@@ -265,6 +265,7 @@ export function createAWSRecordSetDeclaration<Props>(
 
 export const AWSRecordSet = Effect.fn("AWSRecordSet")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSRecordSetProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -275,6 +276,7 @@ export const AWSRecordSet = Effect.fn("AWSRecordSet")(function* (input: {
   );
   yield* declaration.registerEntity(AWSRecordSetResourceTypeSchema, {
     propsSchema: AWSRecordSetPropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSRecordSetRequestSchema,
     outputsSchema: AWSRecordSetOutputsSchema,
     props,

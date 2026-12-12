@@ -178,6 +178,7 @@ export function createAWSUserPoolResourceServerDeclaration<Props>(
 export const AWSUserPoolResourceServer = Effect.fn("AWSUserPoolResourceServer")(
   function* (input: {
     logicalId: string;
+    retainOnDelete?: boolean;
     props: AWSUserPoolResourceServerProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -190,6 +191,7 @@ export const AWSUserPoolResourceServer = Effect.fn("AWSUserPoolResourceServer")(
       AWSUserPoolResourceServerResourceTypeSchema,
       {
         propsSchema: AWSUserPoolResourceServerPropsSchema,
+        retainOnDelete: input.retainOnDelete,
         requestSchema: AWSUserPoolResourceServerRequestSchema,
         outputsSchema: AWSUserPoolResourceServerOutputsSchema,
         props,

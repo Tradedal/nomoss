@@ -405,6 +405,7 @@ export function createAWSMaintenanceWindowTaskDeclaration<Props>(
 export const AWSMaintenanceWindowTask = Effect.fn("AWSMaintenanceWindowTask")(
   function* (input: {
     logicalId: string;
+    retainOnDelete?: boolean;
     props: AWSMaintenanceWindowTaskProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -417,6 +418,7 @@ export const AWSMaintenanceWindowTask = Effect.fn("AWSMaintenanceWindowTask")(
       AWSMaintenanceWindowTaskResourceTypeSchema,
       {
         propsSchema: AWSMaintenanceWindowTaskPropsSchema,
+        retainOnDelete: input.retainOnDelete,
         requestSchema: AWSMaintenanceWindowTaskRequestSchema,
         outputsSchema: AWSMaintenanceWindowTaskOutputsSchema,
         props,

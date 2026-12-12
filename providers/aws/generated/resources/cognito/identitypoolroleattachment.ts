@@ -218,6 +218,7 @@ export const AWSIdentityPoolRoleAttachment = Effect.fn(
   "AWSIdentityPoolRoleAttachment",
 )(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSIdentityPoolRoleAttachmentProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -230,6 +231,7 @@ export const AWSIdentityPoolRoleAttachment = Effect.fn(
     AWSIdentityPoolRoleAttachmentResourceTypeSchema,
     {
       propsSchema: AWSIdentityPoolRoleAttachmentPropsSchema,
+      retainOnDelete: input.retainOnDelete,
       requestSchema: AWSIdentityPoolRoleAttachmentRequestSchema,
       outputsSchema: AWSIdentityPoolRoleAttachmentOutputsSchema,
       props,

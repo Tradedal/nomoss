@@ -249,6 +249,7 @@ export function createAWSVPCPeeringConnectionDeclaration<Props>(
 export const AWSVPCPeeringConnection = Effect.fn("AWSVPCPeeringConnection")(
   function* (input: {
     logicalId: string;
+    retainOnDelete?: boolean;
     props: AWSVPCPeeringConnectionProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -261,6 +262,7 @@ export const AWSVPCPeeringConnection = Effect.fn("AWSVPCPeeringConnection")(
       AWSVPCPeeringConnectionResourceTypeSchema,
       {
         propsSchema: AWSVPCPeeringConnectionPropsSchema,
+        retainOnDelete: input.retainOnDelete,
         requestSchema: AWSVPCPeeringConnectionRequestSchema,
         outputsSchema: AWSVPCPeeringConnectionOutputsSchema,
         props,

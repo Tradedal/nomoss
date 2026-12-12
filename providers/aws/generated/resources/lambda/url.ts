@@ -286,6 +286,7 @@ export function createAWSUrlDeclaration<Props>(
 
 export const AWSUrl = Effect.fn("AWSUrl")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSUrlProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -294,6 +295,7 @@ export const AWSUrl = Effect.fn("AWSUrl")(function* (input: {
   const props = yield* Schema.decodeEffect(AWSUrlPropsSchema)(input.props);
   yield* declaration.registerEntity(AWSUrlResourceTypeSchema, {
     propsSchema: AWSUrlPropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSUrlRequestSchema,
     outputsSchema: AWSUrlOutputsSchema,
     props,

@@ -931,6 +931,7 @@
     "./bootstrap": "./awsBootstrap.ts",
     "./events/targets": "./resources/events/targets.ts",
     "./provider": "./runtime.ts",
+    "./provider/adoption": "./management/adoption.ts",
     "./provider/configuration": "./management/resourceConfiguration.ts",
     "./resources/*.commands": null,
     "./resources/*/commands": null,
@@ -4532,6 +4533,10 @@
       "./provider": {
         "types": "./runtime.ts",
         "default": "./dist/runtime.js"
+      },
+      "./provider/adoption": {
+        "types": "./management/adoption.ts",
+        "default": "./dist/management/adoption.js"
       },
       "./provider/configuration": {
         "types": "./management/resourceConfiguration.ts",

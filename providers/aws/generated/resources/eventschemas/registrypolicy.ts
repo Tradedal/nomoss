@@ -151,7 +151,11 @@ export function createAWSRegistryPolicyDeclaration<Props>(
 }
 
 export const AWSRegistryPolicy = Effect.fn("AWSRegistryPolicy")(
-  function* (input: { logicalId: string; props: AWSRegistryPolicyProps }) {
+  function* (input: {
+    logicalId: string;
+    retainOnDelete?: boolean;
+    props: AWSRegistryPolicyProps;
+  }) {
     const graph = yield* ResourceGraphBuilder;
     const key: ResourceKey = { logicalId: input.logicalId };
     const declaration = yield* graph.resource(key);
@@ -160,6 +164,7 @@ export const AWSRegistryPolicy = Effect.fn("AWSRegistryPolicy")(
     );
     yield* declaration.registerEntity(AWSRegistryPolicyResourceTypeSchema, {
       propsSchema: AWSRegistryPolicyPropsSchema,
+      retainOnDelete: input.retainOnDelete,
       requestSchema: AWSRegistryPolicyRequestSchema,
       outputsSchema: AWSRegistryPolicyOutputsSchema,
       props,

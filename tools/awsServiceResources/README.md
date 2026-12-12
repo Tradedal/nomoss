@@ -20,6 +20,12 @@ Add the Registry file for the selected region to the resource manifest with its 
 yarn generate:aws-resources
 ```
 
+When the declaration template changes and the management registrations stay the same, generate and check the declarations together in a temporary project.
+
+```sh
+yarn generate:aws-resources tools/awsServiceResources/sources/resources.json providers/aws/generated/resources --declarations-only
+```
+
 When a manifest change only registers management for declarations already on disk, regenerate the management registry without rewriting those declarations. The command verifies the pinned inputs and checks the registry imports against the published declarations and policy modules.
 
 ```sh

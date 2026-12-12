@@ -238,6 +238,7 @@ export function createAWSEventBusDeclaration<Props>(
 
 export const AWSEventBus = Effect.fn("AWSEventBus")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSEventBusProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -246,6 +247,7 @@ export const AWSEventBus = Effect.fn("AWSEventBus")(function* (input: {
   const props = yield* Schema.decodeEffect(AWSEventBusPropsSchema)(input.props);
   yield* declaration.registerEntity(AWSEventBusResourceTypeSchema, {
     propsSchema: AWSEventBusPropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSEventBusRequestSchema,
     outputsSchema: AWSEventBusOutputsSchema,
     props,

@@ -359,6 +359,7 @@ export function createAWSFunctionConfigurationDeclaration<Props>(
 export const AWSFunctionConfiguration = Effect.fn("AWSFunctionConfiguration")(
   function* (input: {
     logicalId: string;
+    retainOnDelete?: boolean;
     props: AWSFunctionConfigurationProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -371,6 +372,7 @@ export const AWSFunctionConfiguration = Effect.fn("AWSFunctionConfiguration")(
       AWSFunctionConfigurationResourceTypeSchema,
       {
         propsSchema: AWSFunctionConfigurationPropsSchema,
+        retainOnDelete: input.retainOnDelete,
         requestSchema: AWSFunctionConfigurationRequestSchema,
         outputsSchema: AWSFunctionConfigurationOutputsSchema,
         props,

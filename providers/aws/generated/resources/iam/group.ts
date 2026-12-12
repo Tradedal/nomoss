@@ -247,6 +247,7 @@ export function createAWSGroupDeclaration<Props>(
 
 export const AWSGroup = Effect.fn("AWSGroup")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSGroupProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -255,6 +256,7 @@ export const AWSGroup = Effect.fn("AWSGroup")(function* (input: {
   const props = yield* Schema.decodeEffect(AWSGroupPropsSchema)(input.props);
   yield* declaration.registerEntity(AWSGroupResourceTypeSchema, {
     propsSchema: AWSGroupPropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSGroupRequestSchema,
     outputsSchema: AWSGroupOutputsSchema,
     props,

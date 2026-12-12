@@ -213,6 +213,7 @@ export function createAWSArchiveDeclaration<Props>(
 
 export const AWSArchive = Effect.fn("AWSArchive")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSArchiveProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -221,6 +222,7 @@ export const AWSArchive = Effect.fn("AWSArchive")(function* (input: {
   const props = yield* Schema.decodeEffect(AWSArchivePropsSchema)(input.props);
   yield* declaration.registerEntity(AWSArchiveResourceTypeSchema, {
     propsSchema: AWSArchivePropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSArchiveRequestSchema,
     outputsSchema: AWSArchiveOutputsSchema,
     props,

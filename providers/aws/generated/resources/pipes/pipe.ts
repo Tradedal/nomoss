@@ -2052,6 +2052,7 @@ export function createAWSPipeDeclaration<Props>(
 
 export const AWSPipe = Effect.fn("AWSPipe")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSPipeProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -2060,6 +2061,7 @@ export const AWSPipe = Effect.fn("AWSPipe")(function* (input: {
   const props = yield* Schema.decodeEffect(AWSPipePropsSchema)(input.props);
   yield* declaration.registerEntity(AWSPipeResourceTypeSchema, {
     propsSchema: AWSPipePropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSPipeRequestSchema,
     outputsSchema: AWSPipeOutputsSchema,
     props,

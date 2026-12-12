@@ -237,6 +237,7 @@ export function createAWSVPCDeclaration<Props>(
 
 export const AWSVPC = Effect.fn("AWSVPC")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSVPCProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -245,6 +246,7 @@ export const AWSVPC = Effect.fn("AWSVPC")(function* (input: {
   const props = yield* Schema.decodeEffect(AWSVPCPropsSchema)(input.props);
   yield* declaration.registerEntity(AWSVPCResourceTypeSchema, {
     propsSchema: AWSVPCPropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSVPCRequestSchema,
     outputsSchema: AWSVPCOutputsSchema,
     props,

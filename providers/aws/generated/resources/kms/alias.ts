@@ -168,6 +168,7 @@ export function createAWSAliasDeclaration<Props>(
 
 export const AWSAlias = Effect.fn("AWSAlias")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSAliasProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -176,6 +177,7 @@ export const AWSAlias = Effect.fn("AWSAlias")(function* (input: {
   const props = yield* Schema.decodeEffect(AWSAliasPropsSchema)(input.props);
   yield* declaration.registerEntity(AWSAliasResourceTypeSchema, {
     propsSchema: AWSAliasPropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSAliasRequestSchema,
     outputsSchema: AWSAliasOutputsSchema,
     props,

@@ -34,7 +34,9 @@ The AWS runtime uses generated Nomoss clients and Effect services for request ex
 
 ## Resource policy and recovery
 
-Before a change, the resource policy establishes the provider identity and defines when Nomoss can adopt or replace the object. The plan respects dependencies. Saved state retains what reconciliation and recovery require, subject to the resource's retention rules for values AWS cannot reproduce.
+For [adoption by ARN](resource-operations.md#adopt-an-existing-aws-resource-by-arn), the declaration supplies a native read operation. The prepared stack keeps the reader for apply and reconciliation. State records the verified identity and outputs. Both created and adopted resources use the saved `retainOnDelete` setting. A value of `true` releases ownership on removal. Otherwise the stack requests deletion through the resource policy.
+
+For managed resources, the resource policy establishes the provider identity and defines when Nomoss can take over management or replace the object. The plan respects dependencies. Saved state retains what reconciliation and recovery require, subject to the resource's retention rules for values AWS cannot reproduce.
 
 A resource policy selects the native AWS operations for its lifecycle. The operation contract defines how Nomoss interprets requests and responses. The lifecycle defines how long to wait for confirmation and which failures permit a retry or require recovery. The CLI presents the resulting plan and progress. [CLI contract](cli-workflow.md)
 

@@ -216,6 +216,7 @@ export function createAWSVolumeDeclaration<Props>(
 
 export const AWSVolume = Effect.fn("AWSVolume")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSVolumeProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -224,6 +225,7 @@ export const AWSVolume = Effect.fn("AWSVolume")(function* (input: {
   const props = yield* Schema.decodeEffect(AWSVolumePropsSchema)(input.props);
   yield* declaration.registerEntity(AWSVolumeResourceTypeSchema, {
     propsSchema: AWSVolumePropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSVolumeRequestSchema,
     outputsSchema: AWSVolumeOutputsSchema,
     props,

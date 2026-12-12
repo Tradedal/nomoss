@@ -376,7 +376,11 @@ export function createAWSUserPoolClientDeclaration<Props>(
 }
 
 export const AWSUserPoolClient = Effect.fn("AWSUserPoolClient")(
-  function* (input: { logicalId: string; props: AWSUserPoolClientProps }) {
+  function* (input: {
+    logicalId: string;
+    retainOnDelete?: boolean;
+    props: AWSUserPoolClientProps;
+  }) {
     const graph = yield* ResourceGraphBuilder;
     const key: ResourceKey = { logicalId: input.logicalId };
     const declaration = yield* graph.resource(key);
@@ -385,6 +389,7 @@ export const AWSUserPoolClient = Effect.fn("AWSUserPoolClient")(
     );
     yield* declaration.registerEntity(AWSUserPoolClientResourceTypeSchema, {
       propsSchema: AWSUserPoolClientPropsSchema,
+      retainOnDelete: input.retainOnDelete,
       requestSchema: AWSUserPoolClientRequestSchema,
       outputsSchema: AWSUserPoolClientOutputsSchema,
       props,

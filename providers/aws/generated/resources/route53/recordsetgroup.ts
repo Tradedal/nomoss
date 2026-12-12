@@ -181,7 +181,11 @@ export function createAWSRecordSetGroupDeclaration<Props>(
 }
 
 export const AWSRecordSetGroup = Effect.fn("AWSRecordSetGroup")(
-  function* (input: { logicalId: string; props: AWSRecordSetGroupProps }) {
+  function* (input: {
+    logicalId: string;
+    retainOnDelete?: boolean;
+    props: AWSRecordSetGroupProps;
+  }) {
     const graph = yield* ResourceGraphBuilder;
     const key: ResourceKey = { logicalId: input.logicalId };
     const declaration = yield* graph.resource(key);
@@ -190,6 +194,7 @@ export const AWSRecordSetGroup = Effect.fn("AWSRecordSetGroup")(
     );
     yield* declaration.registerEntity(AWSRecordSetGroupResourceTypeSchema, {
       propsSchema: AWSRecordSetGroupPropsSchema,
+      retainOnDelete: input.retainOnDelete,
       requestSchema: AWSRecordSetGroupRequestSchema,
       outputsSchema: AWSRecordSetGroupOutputsSchema,
       props,

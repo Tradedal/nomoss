@@ -40,6 +40,7 @@ export type ResourceDeclarationInput<
   OutputsSchema extends Schema.Schema<Outputs>,
 > = {
   readonly propsSchema: PropsSchema;
+  readonly retainOnDelete?: boolean | undefined;
   readonly outputsSchema: OutputsSchema;
   readonly requestSchema?: Schema.Schema<Schema.Json> | undefined;
   readonly props: NoInfer<PropsSchema["Type"]>;
@@ -195,6 +196,7 @@ export class ResourceGraphBuilder extends Context.Service<ResourceGraphBuilder>(
           ) {
             const node: ResourceNode = yield* model.nodeFromResource({
               key,
+              retainOnDelete: input.retainOnDelete,
               propsSchema: input.propsSchema,
               outputsSchema: input.outputsSchema,
               requestSchema: input.requestSchema,
@@ -237,6 +239,7 @@ export class ResourceGraphBuilder extends Context.Service<ResourceGraphBuilder>(
         ) {
           const node = yield* model.nodeFromResource({
             key,
+            retainOnDelete: input.retainOnDelete,
             propsSchema: input.propsSchema,
             outputsSchema: input.outputsSchema,
             requestSchema: input.requestSchema,

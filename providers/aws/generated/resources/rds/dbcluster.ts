@@ -1300,6 +1300,7 @@ export function createAWSDBClusterDeclaration<Props>(
 
 export const AWSDBCluster = Effect.fn("AWSDBCluster")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSDBClusterProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -1310,6 +1311,7 @@ export const AWSDBCluster = Effect.fn("AWSDBCluster")(function* (input: {
   );
   yield* declaration.registerEntity(AWSDBClusterResourceTypeSchema, {
     propsSchema: AWSDBClusterPropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSDBClusterRequestSchema,
     outputsSchema: AWSDBClusterOutputsSchema,
     props,

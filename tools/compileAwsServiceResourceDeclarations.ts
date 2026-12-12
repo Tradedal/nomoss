@@ -102,45 +102,53 @@ Effect.gen(function* () {
               const { provider, service, resource, operation } = annotation;
               const type = { provider, service, resource, operation };
               const key = providerCommandPolicyTag(type).key;
+
+              // The catalog entry's load function imports the policy and its
+              // schemas together. A stack can resolve one resource type
+              // without loading every management module in the catalog.
+              // See ../providers/aws/generated/managementRegistry.ts (awsManagementCatalog).
+              const policyModule = constant(
+                "policyModule",
+                importModule(`../management/${binding.module}.js`),
+              );
+              const declaration = constant(
+                "declaration",
+                importModule(`./resources/${module}.js`),
+              );
+
+              const registration = factory.createObjectLiteralExpression(
+                [
+                  property("policy", access("policyModule", binding.export)),
+                  property(
+                    "schema",
+                    access("declaration", `${name}ResourceSchema`),
+                  ),
+                  property(
+                    "outputsSchema",
+                    access("declaration", `${name}OutputsSchema`),
+                  ),
+                ],
+                true,
+              );
+
+              const body = factory.createBlock(
+                [
+                  policyModule,
+                  declaration,
+                  factory.createReturnStatement(registration),
+                ],
+                true,
+              );
+
               const load = factory.createArrowFunction(
                 [factory.createModifier(ts.SyntaxKind.AsyncKeyword)],
                 undefined,
                 [],
                 undefined,
                 undefined,
-                factory.createBlock(
-                  [
-                    constant(
-                      "policyModule",
-                      importModule(`../management/${binding.module}.js`),
-                    ),
-                    constant(
-                      "declaration",
-                      importModule(`./resources/${module}.js`),
-                    ),
-                    factory.createReturnStatement(
-                      factory.createObjectLiteralExpression(
-                        [
-                          property(
-                            "policy",
-                            access("policyModule", binding.export),
-                          ),
-                          property(
-                            "schema",
-                            access("declaration", `${name}ResourceSchema`),
-                          ),
-                          property(
-                            "outputsSchema",
-                            access("declaration", `${name}OutputsSchema`),
-                          ),
-                        ],
-                        true,
-                      ),
-                    ),
-                  ],
-                  true,
-                ),
+                body,
               );
+
               const entry = factory.createPropertyAssignment(
                 literal(key),
                 factory.createObjectLiteralExpression(
@@ -160,43 +168,62 @@ Effect.gen(function* () {
   }).pipe(Effect.withSpan("codegen.typescript.emitDeclarations"));
 
   const outputRoot = path.dirname(outputDirectory);
+  const declarationsOnly = process.argv.includes("--declarations-only");
+  const registryOnly = process.argv.includes("--registry-only");
+
+  yield* Effect.fail(
+    new Error("Select either --registry-only or --declarations-only."),
+  ).pipe(Effect.when(Effect.succeed(registryOnly && declarationsOnly)));
+
+  // The awsManagementCatalog registry needs the same keys as the runtime
+  // resolver. Sorting by those keys keeps the generated file stable when
+  // the manifest changes the order of unrelated resource declarations.
+  // See ../src/providers/resourceCommandPolicyLayer.ts (providerCommandPolicyTag).
   const entries = Arr.sort(
-    Arr.getSomes(rendered.map(({ registration }) => registration)),
+    Arr.getSomes(Arr.map(rendered, ({ registration }) => registration)),
     Order.mapInput(Str.Order, ({ key }: { readonly key: string }) => key),
   );
-  const catalog = factory.createVariableStatement(
-    [factory.createModifier(ts.SyntaxKind.ExportKeyword)],
-    factory.createVariableDeclarationList(
-      [
-        factory.createVariableDeclaration(
-          "awsManagementCatalog",
-          undefined,
-          undefined,
-          factory.createAsExpression(
-            factory.createObjectLiteralExpression(
-              entries.map(({ entry }) => entry),
-              true,
-            ),
-            factory.createTypeReferenceNode("const"),
-          ),
-        ),
-      ],
-      ts.NodeFlags.Const,
-    ),
+
+  const table = factory.createObjectLiteralExpression(
+    Arr.map(entries, ({ entry }) => entry),
+    true,
   );
+
+  const catalog = constant(
+    "awsManagementCatalog",
+    factory.createAsExpression(table, factory.createTypeReferenceNode("const")),
+  );
+
+  const exported = factory.updateVariableStatement(
+    catalog,
+    [factory.createModifier(ts.SyntaxKind.ExportKeyword)],
+    catalog.declarationList,
+  );
+
   const registry = {
     outputPath: path.join(outputRoot, "managementRegistry.ts"),
-    source: `// Generated by yarn generate:aws-resources. Do not edit.\n${print(catalog)}\n`,
+    source: `// Generated by yarn generate:aws-resources. Do not edit.\n${print(exported)}\n`,
   };
-  const modules = Match.value(process.argv.includes("--registry-only")).pipe(
-    Match.when(true, () => [registry]),
-    Match.orElse(() => [
-      ...rendered.map(({ declaration }) => declaration),
-      registry,
-    ]),
+
+  const resources = Arr.map(rendered, ({ declaration }) => declaration);
+
+  // The declaration generator can check the resource modules together in
+  // a temporary project. The registry imports policies from ../management,
+  // so a run that includes it must resolve imports at the published paths.
+  // See ./codegen/typeScriptModulePublisher.ts (publishProject and checkModuleTypes).
+  const publishWithRegistry = Effect.fnUntraced(function* () {
+    const modules = registryOnly ? [registry] : Arr.append(resources, registry);
+
+    yield* publisher.checkModuleTypes(modules);
+    return yield* publisher.publishModules(outputRoot, modules);
+  });
+
+  yield* Match.value(declarationsOnly).pipe(
+    Match.when(true, () =>
+      publisher.publishProject(outputDirectory, resources),
+    ),
+    Match.orElse(publishWithRegistry),
   );
-  yield* publisher.checkModuleTypes(modules);
-  yield* publisher.publishModules(outputRoot, modules);
 
   yield* Effect.logInfo("Generated native AWS resource declarations", {
     resources: prepared.resources.length,

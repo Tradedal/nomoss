@@ -391,6 +391,12 @@ export class AwsServiceResourceDeclarations extends Context.Service<AwsServiceRe
             ),
             factory.createPropertySignature(
               undefined,
+              "retainOnDelete",
+              factory.createToken(ts.SyntaxKind.QuestionToken),
+              factory.createKeywordTypeNode(ts.SyntaxKind.BooleanKeyword),
+            ),
+            factory.createPropertySignature(
+              undefined,
               "props",
               undefined,
               factory.createTypeReferenceNode(`${name}Props`),
@@ -415,6 +421,7 @@ export class AwsServiceResourceDeclarations extends Context.Service<AwsServiceRe
           const registration = factory.createObjectLiteralExpression(
             [
               property("propsSchema", identifier(`${name}PropsSchema`)),
+              property("retainOnDelete", access(identifier("input"), "retainOnDelete")),
               property("requestSchema", identifier(`${name}RequestSchema`)),
               property("outputsSchema", identifier(`${name}OutputsSchema`)),
               factory.createShorthandPropertyAssignment("props"),

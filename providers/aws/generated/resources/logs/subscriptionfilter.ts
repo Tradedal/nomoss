@@ -343,7 +343,11 @@ export function createAWSSubscriptionFilterDeclaration<Props>(
 }
 
 export const AWSSubscriptionFilter = Effect.fn("AWSSubscriptionFilter")(
-  function* (input: { logicalId: string; props: AWSSubscriptionFilterProps }) {
+  function* (input: {
+    logicalId: string;
+    retainOnDelete?: boolean;
+    props: AWSSubscriptionFilterProps;
+  }) {
     const graph = yield* ResourceGraphBuilder;
     const key: ResourceKey = { logicalId: input.logicalId };
     const declaration = yield* graph.resource(key);
@@ -352,6 +356,7 @@ export const AWSSubscriptionFilter = Effect.fn("AWSSubscriptionFilter")(
     );
     yield* declaration.registerEntity(AWSSubscriptionFilterResourceTypeSchema, {
       propsSchema: AWSSubscriptionFilterPropsSchema,
+      retainOnDelete: input.retainOnDelete,
       requestSchema: AWSSubscriptionFilterRequestSchema,
       outputsSchema: AWSSubscriptionFilterOutputsSchema,
       props,

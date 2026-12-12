@@ -267,6 +267,7 @@ export function createAWSUsagePlanDeclaration<Props>(
 
 export const AWSUsagePlan = Effect.fn("AWSUsagePlan")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSUsagePlanProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -277,6 +278,7 @@ export const AWSUsagePlan = Effect.fn("AWSUsagePlan")(function* (input: {
   );
   yield* declaration.registerEntity(AWSUsagePlanResourceTypeSchema, {
     propsSchema: AWSUsagePlanPropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSUsagePlanRequestSchema,
     outputsSchema: AWSUsagePlanOutputsSchema,
     props,

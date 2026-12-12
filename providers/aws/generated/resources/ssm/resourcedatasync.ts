@@ -248,7 +248,11 @@ export function createAWSResourceDataSyncDeclaration<Props>(
 }
 
 export const AWSResourceDataSync = Effect.fn("AWSResourceDataSync")(
-  function* (input: { logicalId: string; props: AWSResourceDataSyncProps }) {
+  function* (input: {
+    logicalId: string;
+    retainOnDelete?: boolean;
+    props: AWSResourceDataSyncProps;
+  }) {
     const graph = yield* ResourceGraphBuilder;
     const key: ResourceKey = { logicalId: input.logicalId };
     const declaration = yield* graph.resource(key);
@@ -257,6 +261,7 @@ export const AWSResourceDataSync = Effect.fn("AWSResourceDataSync")(
     );
     yield* declaration.registerEntity(AWSResourceDataSyncResourceTypeSchema, {
       propsSchema: AWSResourceDataSyncPropsSchema,
+      retainOnDelete: input.retainOnDelete,
       requestSchema: AWSResourceDataSyncRequestSchema,
       outputsSchema: AWSResourceDataSyncOutputsSchema,
       props,

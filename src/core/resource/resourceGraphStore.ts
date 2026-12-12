@@ -4,11 +4,13 @@ import {
   Data,
   Effect,
   Graph,
+  HashMap,
   Layer,
   Option,
   Ref,
   Schema,
   Semaphore,
+  Struct,
 } from "effect";
 import type { ResourceStateStore } from "../state/stateStore.js";
 import {
@@ -19,9 +21,21 @@ import {
   type ResourceNode,
   resourceModelLayer,
 } from "./model.js";
+import type { ResourceCommandFailure } from "./resourceCommandPolicy.js";
 import { ResourceOutputBinding } from "./resourceOutputBinding.js";
 
+/**
+ * The AdoptionReader type describes a provider read that returns the output
+ * fields needed to identify and manage an existing resource. A prepared
+ * stack keeps the read effect in memory. State stores its verified result.
+ */
+export type AdoptionReader = Effect.Effect<
+  Schema.JsonObject,
+  ResourceCommandFailure
+>;
+
 type ResourceGraphState = {
+  readonly readers: HashMap.HashMap<string, AdoptionReader>;
   readonly outputs: ResourceOutputBinding;
   readonly graph: Graph.DirectedGraph<ResourceNode, DependencyEdge>;
   readonly indexByKey: ReadonlyMap<string, Graph.NodeIndex>;
@@ -69,6 +83,7 @@ export class ResourceGraphStore extends Context.Service<ResourceGraphStore>()(
       const model = yield* ResourceModel;
 
       const initialState: ResourceGraphState = {
+        readers: HashMap.empty(),
         outputs: yield* ResourceOutputBinding.make,
         graph: Graph.directed<ResourceNode, DependencyEdge>(),
         indexByKey: new Map(),
@@ -86,7 +101,9 @@ export class ResourceGraphStore extends Context.Service<ResourceGraphStore>()(
        */
       const reset = ResourceOutputBinding.make.pipe(
         Effect.map((outputs) => {
-          const next: ResourceGraphState = { ...initialState, outputs };
+          const next: ResourceGraphState = Struct.assign(initialState, {
+            outputs,
+          });
           return next;
         }),
         Effect.flatMap((next) => Ref.set(state, next)),
@@ -114,7 +131,7 @@ export class ResourceGraphStore extends Context.Service<ResourceGraphStore>()(
         yield* current.outputs.bind(stackName, store, model);
         const desired: Graph.DirectedGraph<ResourceNode, DependencyEdge> =
           current.graph;
-        return desired;
+        return { desired, readers: current.readers };
       }, mutation.withPermits(1));
 
       /**
@@ -180,11 +197,10 @@ export class ResourceGraphStore extends Context.Service<ResourceGraphStore>()(
           Arr.forEach(dependencies, (dependency, position) =>
             Graph.addEdge(mutable, sources[position], index, dependency.edge),
           );
-          const next: ResourceGraphState = {
-            outputs: current.outputs,
+          const next: ResourceGraphState = Struct.assign(current, {
             graph: Graph.endMutation(mutable),
             indexByKey: new Map(current.indexByKey).set(stableKey, index),
-          };
+          });
 
           yield* Ref.set(state, next);
         },
@@ -251,19 +267,23 @@ export class ResourceGraphStore extends Context.Service<ResourceGraphStore>()(
             new ResourceDependencyCycle({ source, target }),
           ).pipe(Effect.when(Effect.succeed(!acyclic)));
 
-          yield* Ref.set(state, { ...current, graph });
+          yield* Ref.set(state, Struct.assign(current, { graph }));
         },
         mutation.withPermits(1),
       );
 
       /**
-       * Require adoption before the declaration is prepared. The existing
-       * graph edges still refer to the same logical resource, and the snapshot
-       * retains the identity the provider must verify during apply.
+       * The requireAdoption service method binds an existing provider identity
+       * to a declaration before preparation. Dependents keep the same logical
+       * resource when the stack claims the existing object.
        * @see ../../../refs/effect/packages/effect/src/Graph.ts (updateNode)
        */
       const requireAdoption = Effect.fn("ResourceGraphStore.requireAdoption")(
-        function* (key: ResourceKey, identity: Schema.JsonObject) {
+        function* (
+          key: ResourceKey,
+          identity: Schema.JsonObject,
+          reader?: AdoptionReader,
+        ) {
           const current = yield* Ref.get(state);
           const index = yield* Effect.fromOption(
             Option.fromUndefinedOr(current.indexByKey.get(key.logicalId)),
@@ -272,15 +292,19 @@ export class ResourceGraphStore extends Context.Service<ResourceGraphStore>()(
             identity,
           );
 
-          yield* Ref.set(state, {
-            ...current,
-            graph: Graph.mutate(current.graph, (mutable) => {
-              Graph.updateNode(mutable, index, (node) => ({
-                ...node,
-                adoption,
-              }));
-            }),
+          // A prepared stack keeps its own readers even when another declaration
+          // reuses a logical ID. Only the selection belongs in saved state.
+          // See ../../../refs/effect/packages/effect/src/HashMap.ts (set and remove).
+          const readers = Option.match(Option.fromUndefinedOr(reader), {
+            onNone: () => HashMap.remove(current.readers, key.logicalId),
+            onSome: (read) => HashMap.set(current.readers, key.logicalId, read),
           });
+
+          const graph = Graph.mutate(current.graph, (mutable) => {
+            Graph.updateNode(mutable, index, Struct.assign({ adoption }));
+          });
+
+          yield* Ref.set(state, Struct.assign(current, { graph, readers }));
         },
         mutation.withPermits(1),
       );

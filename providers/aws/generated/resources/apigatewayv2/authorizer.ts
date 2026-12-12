@@ -327,6 +327,7 @@ export function createAWSAuthorizerDeclaration<Props>(
 
 export const AWSAuthorizer = Effect.fn("AWSAuthorizer")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSAuthorizerProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -337,6 +338,7 @@ export const AWSAuthorizer = Effect.fn("AWSAuthorizer")(function* (input: {
   );
   yield* declaration.registerEntity(AWSAuthorizerResourceTypeSchema, {
     propsSchema: AWSAuthorizerPropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSAuthorizerRequestSchema,
     outputsSchema: AWSAuthorizerOutputsSchema,
     props,

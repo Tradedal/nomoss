@@ -306,7 +306,11 @@ export function createAWSChannelNamespaceDeclaration<Props>(
 }
 
 export const AWSChannelNamespace = Effect.fn("AWSChannelNamespace")(
-  function* (input: { logicalId: string; props: AWSChannelNamespaceProps }) {
+  function* (input: {
+    logicalId: string;
+    retainOnDelete?: boolean;
+    props: AWSChannelNamespaceProps;
+  }) {
     const graph = yield* ResourceGraphBuilder;
     const key: ResourceKey = { logicalId: input.logicalId };
     const declaration = yield* graph.resource(key);
@@ -315,6 +319,7 @@ export const AWSChannelNamespace = Effect.fn("AWSChannelNamespace")(
     );
     yield* declaration.registerEntity(AWSChannelNamespaceResourceTypeSchema, {
       propsSchema: AWSChannelNamespacePropsSchema,
+      retainOnDelete: input.retainOnDelete,
       requestSchema: AWSChannelNamespaceRequestSchema,
       outputsSchema: AWSChannelNamespaceOutputsSchema,
       props,

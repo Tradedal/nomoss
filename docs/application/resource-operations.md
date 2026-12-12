@@ -6,6 +6,33 @@ The resource lifecycle contract defines how Nomoss turns a declaration into a va
 
 Once the declaration's dependencies resolve, Nomoss validates the creation request, calls the provider, and saves the returned identity and outputs only after they pass validation. A hint selects the intended operation and response model when discovery finds several candidates. Output aliases preserve names already in saved records.
 
+## Adopt an existing AWS resource by ARN
+
+Use [adoptQueue, adoptTopic or adoptRepository](../../providers/aws/management/adoption.ts) inside a stack to take over management of an existing resource. Supply its ARN and a logical ID. The helper returns the same resource entity as a generated declaration. Pass that entity to dependent resources and read its outputs in the stack's output callback.
+
+```ts
+import { adoptQueue } from "@nomoss/aws/provider/adoption";
+import { Effect } from "effect";
+import { ResourceStackOperations } from "nomoss/core";
+
+const jobs = Effect.gen(function* () {
+  const stacks = yield* ResourceStackOperations;
+  return yield* stacks.Stack("workers", Effect.gen(function* () {
+    const queue = yield* adoptQueue({
+      logicalId: "Jobs",
+      arn: "arn:aws:sqs:us-east-1:123456789012:jobs",
+    });
+    return () => ({ queueUrl: queue.QueueUrl });
+  }));
+});
+```
+
+On first apply, Nomoss checks the AWS account, partition, region and service. It reads the resource and checks its identity against the ARN and claims in the state store. SQS supplies the queue URL, SNS confirms the topic ARN and ECR supplies the repository name, ARN and URI. A failed read stops the operation. Keep the same logical ID and ARN for subsequent runs. Reconciliation refreshes outputs from AWS.
+
+After adoption, updates and removal follow the same rules as for a resource the stack created. SQS supports updates and deletion. An unsupported operation stops the run and preserves ownership. To keep a resource in AWS when removing its declaration or destroying the stack, set `retainOnDelete: true` alongside `logicalId` and apply the stack before removal.
+
+To support another service, declare its generated resource and call [requireAdoption](../../src/core/stack/resourceStackOperations.ts) with its key, the output fields that identify the object, and an Effect that reads the live outputs. Bind the native read through the stack's existing AWS client. Return only the outputs the declaration needs, using the generated output names. The stack checks the selection on every read and compares the saved primary identifier during reconciliation. This path requires no create, update or delete policy.
+
 ## Adopt a public hosted zone
 
 After declaring an existing Route 53 zone inside `Stack`, call `requireAdoption` with the declaration key and the AWS account and hosted zone IDs. Supply the delegation set ID when the zone uses a reusable set that must stay in place. The plan marks the action as adoption. Apply checks the account, zone name, supplied delegation set, and any declared comment and tags before claiming the zone.

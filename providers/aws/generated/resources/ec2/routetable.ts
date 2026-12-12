@@ -160,6 +160,7 @@ export function createAWSRouteTableDeclaration<Props>(
 
 export const AWSRouteTable = Effect.fn("AWSRouteTable")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSRouteTableProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -170,6 +171,7 @@ export const AWSRouteTable = Effect.fn("AWSRouteTable")(function* (input: {
   );
   yield* declaration.registerEntity(AWSRouteTableResourceTypeSchema, {
     propsSchema: AWSRouteTablePropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSRouteTableRequestSchema,
     outputsSchema: AWSRouteTableOutputsSchema,
     props,

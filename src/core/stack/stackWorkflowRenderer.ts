@@ -66,10 +66,33 @@ export class StackWorkflowRenderer extends Context.Service<StackWorkflowRenderer
         return identifier;
       };
 
+      const adoptsExisting = (node: ResourceNode) =>
+        node.adoption !== undefined && (node.generation ?? 0) === 0;
+
       const adoptionLabel = (node: ResourceNode) =>
-        Option.fromUndefinedOr(node.adoption).pipe(
+        Option.liftPredicate(node, adoptsExisting).pipe(
           Option.map(() => "adopt existing resource"),
         );
+
+      const removalPlan = ({ node }: { readonly node: ResourceNode }) =>
+        `\u001b[31m[-] ${model.resourceLabel(node)}${node.retainOnDelete ? " (retain resource)" : ""}\u001b[0m`;
+
+      // The progressOperation helper distinguishes a change in stack ownership
+      // from a change in the provider's inventory. The summary uses the same
+      // operation as the progress row for each completed resource.
+      const progressOperation = ({ operation, node }: ResourceProgress) =>
+        Match.value(operation).pipe(
+          Match.when("Create", () =>
+            adoptsExisting(node) ? ("Adopt" as const) : ("Create" as const),
+          ),
+          Match.when(Match.is("Delete", "Destroy"), (action) =>
+            node.retainOnDelete ? ("Release" as const) : action,
+          ),
+          Match.orElse((action) => action),
+        );
+
+      const removalLabel = (node: ResourceNode, action: string) =>
+        node.retainOnDelete ? "released from stack" : action;
 
       /**
        * The renderPlan service method includes replacement operation order so
@@ -126,10 +149,8 @@ export class StackWorkflowRenderer extends Context.Service<StackWorkflowRenderer
                       " then ",
                     )})\u001b[0m`;
                   },
-                  Delete: ({ node }) =>
-                    `\u001b[31m[-] ${model.resourceLabel(node)}\u001b[0m`,
-                  Destroy: ({ node }) =>
-                    `\u001b[31m[-] ${model.resourceLabel(node)}\u001b[0m`,
+                  Delete: removalPlan,
+                  Destroy: removalPlan,
                 }),
               );
 
@@ -176,7 +197,9 @@ export class StackWorkflowRenderer extends Context.Service<StackWorkflowRenderer
           const rows = Arr.appendAll(
             Arr.map(removals, (action) => ({
               node: action.node,
-              status: "delete",
+              status: action.node.retainOnDelete
+                ? "release from stack"
+                : "delete",
               desired: Option.none<ResourceNode>(),
             })),
             Arr.map(Arr.fromIterable(Graph.topo(desired)), ([, node]) => ({
@@ -402,7 +425,9 @@ export class StackWorkflowRenderer extends Context.Service<StackWorkflowRenderer
 
             return Match.value(event.status).pipe(
               Match.when("completed", () => {
-                const action = Match.value(event.operation).pipe(
+                const action = Match.value(progressOperation(event)).pipe(
+                  Match.when("Adopt", () => "adopted"),
+                  Match.when("Release", () => "released from stack"),
                   Match.when("Create", () => "created"),
                   Match.when("Update", () => "updated"),
                   Match.when("Replace", () => "replaced"),
@@ -425,7 +450,7 @@ export class StackWorkflowRenderer extends Context.Service<StackWorkflowRenderer
               }),
               Match.orElse(
                 (status) =>
-                  `  ${resource}  ${event.operation.toLowerCase()} ${status}  ${seconds}s${message}`,
+                  `  ${resource}  ${progressOperation(event).toLowerCase()} ${status}  ${seconds}s${message}`,
               ),
             );
           };
@@ -554,7 +579,9 @@ export class StackWorkflowRenderer extends Context.Service<StackWorkflowRenderer
           duration: Duration.Duration,
           completed: ReadonlyArray<ResourceProgress>,
         ) {
-          const counts = Arr.groupBy(completed, (event) => event.operation);
+          const counts = Arr.groupBy(completed, progressOperation);
+          const adopted = counts.Adopt?.length ?? 0;
+          const released = counts.Release?.length ?? 0;
           const created = counts.Create?.length ?? 0;
           const updated = counts.Update?.length ?? 0;
           const replaced = counts.Replace?.length ?? 0;
@@ -563,7 +590,12 @@ export class StackWorkflowRenderer extends Context.Service<StackWorkflowRenderer
           const outcome = Match.value(result).pipe(
             Match.when({ applied: Match.defined }, (result) => ({
               verb: "deployed",
-              unchanged: result.resources.length - created - updated - replaced,
+              unchanged:
+                result.resources.length -
+                created -
+                adopted -
+                updated -
+                replaced,
             })),
             Match.orElse(() => ({ verb: "deleted", unchanged: 0 })),
           );
@@ -572,9 +604,21 @@ export class StackWorkflowRenderer extends Context.Service<StackWorkflowRenderer
           yield* Console.log(
             `Stack "${result.stackName}" ${outcome.verb} in ${seconds}s.`,
           );
-          yield* Console.log(
-            `Resources: ${created} created, ${updated} updated, ${replaced} replaced, ${deleted} deleted, ${outcome.unchanged} unchanged.`,
+
+          const totals = Arr.filter(
+            [
+              `${created} created`,
+              adopted ? `${adopted} adopted` : "",
+              `${updated} updated`,
+              `${replaced} replaced`,
+              `${deleted} deleted`,
+              released ? `${released} released` : "",
+              `${outcome.unchanged} unchanged`,
+            ],
+            Str.isNonEmpty,
           );
+
+          yield* Console.log(`Resources: ${Arr.join(totals, ", ")}.`);
         },
       );
 
@@ -612,7 +656,7 @@ export class StackWorkflowRenderer extends Context.Service<StackWorkflowRenderer
               Match.tag(
                 "Create",
                 ({ node }) =>
-                  `\u001b[32m[+] ${model.resourceLabel(node)} created ${identifier}\u001b[0m`,
+                  `\u001b[32m[+] ${model.resourceLabel(node)} ${adoptsExisting(node) ? "adopted" : "created"} ${identifier}\u001b[0m`,
               ),
               Match.tag(
                 "Update",
@@ -627,7 +671,7 @@ export class StackWorkflowRenderer extends Context.Service<StackWorkflowRenderer
               Match.tag(
                 "Delete",
                 ({ node }) =>
-                  `\u001b[31m[-] ${model.resourceLabel(node)} deleted ${identifier}\u001b[0m`,
+                  `\u001b[31m[-] ${model.resourceLabel(node)} ${removalLabel(node, "deleted")} ${identifier}\u001b[0m`,
               ),
               Match.orElse(
                 ({ node }) =>
@@ -676,7 +720,7 @@ export class StackWorkflowRenderer extends Context.Service<StackWorkflowRenderer
               Match.tag(
                 "Destroy",
                 ({ node }) =>
-                  `\u001b[31m[-] ${model.resourceLabel(node)} destroyed ${identifier}\u001b[0m`,
+                  `\u001b[31m[-] ${model.resourceLabel(node)} ${removalLabel(node, "destroyed")} ${identifier}\u001b[0m`,
               ),
               Match.orElse(
                 ({ node }) =>

@@ -260,6 +260,7 @@ export function createAWSTableBucketDeclaration<Props>(
 
 export const AWSTableBucket = Effect.fn("AWSTableBucket")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSTableBucketProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -270,6 +271,7 @@ export const AWSTableBucket = Effect.fn("AWSTableBucket")(function* (input: {
   );
   yield* declaration.registerEntity(AWSTableBucketResourceTypeSchema, {
     propsSchema: AWSTableBucketPropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSTableBucketRequestSchema,
     outputsSchema: AWSTableBucketOutputsSchema,
     props,

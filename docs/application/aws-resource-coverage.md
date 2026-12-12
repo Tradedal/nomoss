@@ -23,6 +23,10 @@ The [management registry](../../providers/aws/generated/managementRegistry.ts) l
 | SQS | Queue, QueueInlinePolicy |
 | Systems Manager | Parameter |
 
+## Adopt existing resources
+
+A stack can [adopt an SNS topic, SQS queue or ECR repository by ARN](resource-operations.md#adopt-an-existing-aws-resource-by-arn). All three support adoption and reconciliation. SQS also supports updates and deletion. Set `retainOnDelete: true` to release ownership on removal and keep the resource in AWS.
+
 ## Core AWS declarations
 
 Import a [generated resource declaration](../../providers/aws/generated/resources/) from `@nomoss/aws/resources/<service>/<resource>`, for example `@nomoss/aws/resources/sqs/queue`. The [declaration manifest](../../tools/awsServiceResources/sources/resources.json) records the pinned AWS Registry source for each type. A stack rejects apply for a type that has a declaration but lacks a management policy.

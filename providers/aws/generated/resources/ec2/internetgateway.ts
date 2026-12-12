@@ -144,7 +144,11 @@ export function createAWSInternetGatewayDeclaration<Props>(
 }
 
 export const AWSInternetGateway = Effect.fn("AWSInternetGateway")(
-  function* (input: { logicalId: string; props: AWSInternetGatewayProps }) {
+  function* (input: {
+    logicalId: string;
+    retainOnDelete?: boolean;
+    props: AWSInternetGatewayProps;
+  }) {
     const graph = yield* ResourceGraphBuilder;
     const key: ResourceKey = { logicalId: input.logicalId };
     const declaration = yield* graph.resource(key);
@@ -153,6 +157,7 @@ export const AWSInternetGateway = Effect.fn("AWSInternetGateway")(
     );
     yield* declaration.registerEntity(AWSInternetGatewayResourceTypeSchema, {
       propsSchema: AWSInternetGatewayPropsSchema,
+      retainOnDelete: input.retainOnDelete,
       requestSchema: AWSInternetGatewayRequestSchema,
       outputsSchema: AWSInternetGatewayOutputsSchema,
       props,

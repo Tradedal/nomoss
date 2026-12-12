@@ -238,6 +238,7 @@ export function createAWSSAMLProviderDeclaration<Props>(
 
 export const AWSSAMLProvider = Effect.fn("AWSSAMLProvider")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSSAMLProviderProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -248,6 +249,7 @@ export const AWSSAMLProvider = Effect.fn("AWSSAMLProvider")(function* (input: {
   );
   yield* declaration.registerEntity(AWSSAMLProviderResourceTypeSchema, {
     propsSchema: AWSSAMLProviderPropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSSAMLProviderRequestSchema,
     outputsSchema: AWSSAMLProviderOutputsSchema,
     props,

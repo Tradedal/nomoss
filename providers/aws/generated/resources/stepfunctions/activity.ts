@@ -152,6 +152,7 @@ export function createAWSActivityDeclaration<Props>(
 
 export const AWSActivity = Effect.fn("AWSActivity")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSActivityProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -160,6 +161,7 @@ export const AWSActivity = Effect.fn("AWSActivity")(function* (input: {
   const props = yield* Schema.decodeEffect(AWSActivityPropsSchema)(input.props);
   yield* declaration.registerEntity(AWSActivityResourceTypeSchema, {
     propsSchema: AWSActivityPropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSActivityRequestSchema,
     outputsSchema: AWSActivityOutputsSchema,
     props,

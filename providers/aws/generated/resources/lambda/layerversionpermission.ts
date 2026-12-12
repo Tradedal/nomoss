@@ -187,6 +187,7 @@ export function createAWSLayerVersionPermissionDeclaration<Props>(
 export const AWSLayerVersionPermission = Effect.fn("AWSLayerVersionPermission")(
   function* (input: {
     logicalId: string;
+    retainOnDelete?: boolean;
     props: AWSLayerVersionPermissionProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -199,6 +200,7 @@ export const AWSLayerVersionPermission = Effect.fn("AWSLayerVersionPermission")(
       AWSLayerVersionPermissionResourceTypeSchema,
       {
         propsSchema: AWSLayerVersionPermissionPropsSchema,
+        retainOnDelete: input.retainOnDelete,
         requestSchema: AWSLayerVersionPermissionRequestSchema,
         outputsSchema: AWSLayerVersionPermissionOutputsSchema,
         props,

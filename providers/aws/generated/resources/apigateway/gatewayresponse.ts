@@ -191,7 +191,11 @@ export function createAWSGatewayResponseDeclaration<Props>(
 }
 
 export const AWSGatewayResponse = Effect.fn("AWSGatewayResponse")(
-  function* (input: { logicalId: string; props: AWSGatewayResponseProps }) {
+  function* (input: {
+    logicalId: string;
+    retainOnDelete?: boolean;
+    props: AWSGatewayResponseProps;
+  }) {
     const graph = yield* ResourceGraphBuilder;
     const key: ResourceKey = { logicalId: input.logicalId };
     const declaration = yield* graph.resource(key);
@@ -200,6 +204,7 @@ export const AWSGatewayResponse = Effect.fn("AWSGatewayResponse")(
     );
     yield* declaration.registerEntity(AWSGatewayResponseResourceTypeSchema, {
       propsSchema: AWSGatewayResponsePropsSchema,
+      retainOnDelete: input.retainOnDelete,
       requestSchema: AWSGatewayResponseRequestSchema,
       outputsSchema: AWSGatewayResponseOutputsSchema,
       props,

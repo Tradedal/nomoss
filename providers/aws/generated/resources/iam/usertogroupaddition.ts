@@ -168,7 +168,11 @@ export function createAWSUserToGroupAdditionDeclaration<Props>(
 }
 
 export const AWSUserToGroupAddition = Effect.fn("AWSUserToGroupAddition")(
-  function* (input: { logicalId: string; props: AWSUserToGroupAdditionProps }) {
+  function* (input: {
+    logicalId: string;
+    retainOnDelete?: boolean;
+    props: AWSUserToGroupAdditionProps;
+  }) {
     const graph = yield* ResourceGraphBuilder;
     const key: ResourceKey = { logicalId: input.logicalId };
     const declaration = yield* graph.resource(key);
@@ -179,6 +183,7 @@ export const AWSUserToGroupAddition = Effect.fn("AWSUserToGroupAddition")(
       AWSUserToGroupAdditionResourceTypeSchema,
       {
         propsSchema: AWSUserToGroupAdditionPropsSchema,
+        retainOnDelete: input.retainOnDelete,
         requestSchema: AWSUserToGroupAdditionRequestSchema,
         outputsSchema: AWSUserToGroupAdditionOutputsSchema,
         props,

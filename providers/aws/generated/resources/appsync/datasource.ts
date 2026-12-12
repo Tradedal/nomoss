@@ -547,6 +547,7 @@ export function createAWSDataSourceDeclaration<Props>(
 
 export const AWSDataSource = Effect.fn("AWSDataSource")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSDataSourceProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -557,6 +558,7 @@ export const AWSDataSource = Effect.fn("AWSDataSource")(function* (input: {
   );
   yield* declaration.registerEntity(AWSDataSourceResourceTypeSchema, {
     propsSchema: AWSDataSourcePropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSDataSourceRequestSchema,
     outputsSchema: AWSDataSourceOutputsSchema,
     props,

@@ -144,6 +144,7 @@ export function createAWSAccessKeyDeclaration<Props>(
 
 export const AWSAccessKey = Effect.fn("AWSAccessKey")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSAccessKeyProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -154,6 +155,7 @@ export const AWSAccessKey = Effect.fn("AWSAccessKey")(function* (input: {
   );
   yield* declaration.registerEntity(AWSAccessKeyResourceTypeSchema, {
     propsSchema: AWSAccessKeyPropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSAccessKeyRequestSchema,
     outputsSchema: AWSAccessKeyOutputsSchema,
     props,

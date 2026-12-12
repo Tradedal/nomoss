@@ -6,7 +6,16 @@ import {
   awsCredentialProviderLayer,
 } from "@nomoss/aws/config";
 import { AwsRegionName } from "@nomoss/aws/model";
-import { Context, Effect, Layer, Match, Option, Schema } from "effect";
+import {
+  Context,
+  Effect,
+  HashSet,
+  Layer,
+  Match,
+  Option,
+  Ref,
+  Schema,
+} from "effect";
 import { Digest, SecureRandom } from "effect/crypto";
 import { HttpClient, HttpClientResponse } from "effect/http";
 import { KeyValueStore } from "effect/persistence";
@@ -16,12 +25,20 @@ import { resourceStackOperationsLayer } from "../../src/core/stack/resourceStack
 import { StateSecretServiceDefaultLayer } from "../../src/core/state/stateSecretService.js";
 import { makeAwsAcmResponseFixture } from "./awsAcmResponseFixture.js";
 import { makeAwsEc2ResponseFixture } from "./awsEc2ResponseFixture.js";
+import { makeAwsEcrResponseFixture } from "./awsEcrResponseFixture.js";
 import { makeAwsLambdaResponseFixture } from "./awsLambdaResponseFixture.js";
+import { makeAwsSqsResponseFixture } from "./awsSqsResponseFixture.js";
+
+const account = "123456789012";
 
 const region = AwsRegionName.make("us-east-1");
 const acmOrigin = `https://acm.${region}.amazonaws.com`;
 const ec2Origin = `https://ec2.${region}.amazonaws.com`;
 const lambdaOrigin = `https://lambda.${region}.amazonaws.com`;
+const sqsOrigin = `https://sqs.${region}.amazonaws.com`;
+const snsOrigin = `https://sns.${region}.amazonaws.com`;
+const stsOrigin = `https://sts.${region}.amazonaws.com`;
+const ecrOrigin = `https://api.ecr.${region}.amazonaws.com`;
 
 /**
  * Drive retry backoff while the fixture's request signing finishes on the host
@@ -48,6 +65,47 @@ export class AwsResponseFixture extends Context.Service<AwsResponseFixture>()(
       const acm = yield* makeAwsAcmResponseFixture;
       const ec2 = yield* makeAwsEc2ResponseFixture;
       const lambda = yield* makeAwsLambdaResponseFixture(region);
+      const sqs = yield* makeAwsSqsResponseFixture(sqsOrigin, account);
+      const ecr = yield* makeAwsEcrResponseFixture;
+      const topics = yield* Ref.make(HashSet.empty<string>());
+
+      // The STS and SNS query operations share the signed form format.
+      // GetCallerIdentity identifies the fixture account. GetTopicAttributes
+      // confirms only topics that the scenario has made available.
+      // See ../../refs/aws-api-models/models/sns/service/2010-03-31/sns-2010-03-31.json (GetTopicAttributes).
+      const query = (origin: string, body: Uint8Array) => {
+        const form = new URLSearchParams(new TextDecoder().decode(body));
+        const arn = form.get("TopicArn") ?? "";
+
+        return Match.value({ origin, action: form.get("Action") }).pipe(
+          Match.when({ origin: stsOrigin, action: "GetCallerIdentity" }, () =>
+            Effect.succeed(
+              new Response(`
+              <GetCallerIdentityResponse><GetCallerIdentityResult>
+                <Arn>arn:aws:iam::${account}:user/unit</Arn>
+                <Account>${account}</Account><UserId>unit</UserId>
+              </GetCallerIdentityResult></GetCallerIdentityResponse>`),
+            ),
+          ),
+          Match.when({ origin: snsOrigin, action: "GetTopicAttributes" }, () =>
+            Ref.get(topics).pipe(
+              Effect.map((current) =>
+                HashSet.has(current, arn)
+                  ? new Response(`<GetTopicAttributesResponse><GetTopicAttributesResult>
+                    <Attributes><entry><key>TopicArn</key><value>${arn}</value></entry></Attributes>
+                  </GetTopicAttributesResult></GetTopicAttributesResponse>`)
+                  : new Response(
+                      "<ErrorResponse><Error><Code>NotFound</Code></Error></ErrorResponse>",
+                      { status: 404 },
+                    ),
+              ),
+            ),
+          ),
+          Match.orElse(({ action }) =>
+            Effect.die(new Error(`Unexpected query: ${origin} ${action}`)),
+          ),
+        );
+      };
 
       const sendEc2Query = Effect.fnUntraced(function* (
         body: Uint8Array,
@@ -79,6 +137,8 @@ export class AwsResponseFixture extends Context.Service<AwsResponseFixture>()(
 
         return Match.value({
           ec2Query,
+          method: request.method,
+          target: request.headers["x-amz-target"],
           origin: url.origin,
           path: url.pathname,
           body: request.body,
@@ -86,6 +146,29 @@ export class AwsResponseFixture extends Context.Service<AwsResponseFixture>()(
           Match.when(
             { ec2Query: true, body: { _tag: "Uint8Array" } },
             ({ body }) => sendEc2Query(body.body, requestLine),
+          ),
+          Match.when(
+            {
+              origin: Match.is(stsOrigin, snsOrigin),
+              method: "POST",
+              path: "/",
+              body: { _tag: "Uint8Array" },
+            },
+            ({ body }) => query(url.origin, body.body),
+          ),
+          Match.when(
+            {
+              origin: ecrOrigin,
+              method: "POST",
+              path: "/",
+              target:
+                "AmazonEC2ContainerRegistry_V20150921.DescribeRepositories",
+              body: { _tag: "Uint8Array" },
+            },
+            ({ body }) => ecr.describeRepositories(body.body),
+          ),
+          Match.when({ origin: sqsOrigin, method: "POST" }, () =>
+            sqs.respond(request),
           ),
           Match.when({ origin: lambdaOrigin }, () =>
             lambda.respond(request, url),
@@ -106,6 +189,9 @@ export class AwsResponseFixture extends Context.Service<AwsResponseFixture>()(
 
       return {
         http,
+        seedQueue: sqs.seed,
+        seedRepository: ecr.seed,
+        seedTopic: (arn: string) => Ref.update(topics, HashSet.add(arn)),
         associateCertificate: acm.associate,
         setLambdaConfiguration: lambda.setConfiguration,
         setLambdaReadinessReads: lambda.setReadinessReads,

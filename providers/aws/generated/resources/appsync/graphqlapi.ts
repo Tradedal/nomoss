@@ -813,6 +813,7 @@ export function createAWSGraphQLApiDeclaration<Props>(
 
 export const AWSGraphQLApi = Effect.fn("AWSGraphQLApi")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSGraphQLApiProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -823,6 +824,7 @@ export const AWSGraphQLApi = Effect.fn("AWSGraphQLApi")(function* (input: {
   );
   yield* declaration.registerEntity(AWSGraphQLApiResourceTypeSchema, {
     propsSchema: AWSGraphQLApiPropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSGraphQLApiRequestSchema,
     outputsSchema: AWSGraphQLApiOutputsSchema,
     props,

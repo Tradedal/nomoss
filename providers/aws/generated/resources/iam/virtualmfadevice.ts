@@ -177,7 +177,11 @@ export function createAWSVirtualMFADeviceDeclaration<Props>(
 }
 
 export const AWSVirtualMFADevice = Effect.fn("AWSVirtualMFADevice")(
-  function* (input: { logicalId: string; props: AWSVirtualMFADeviceProps }) {
+  function* (input: {
+    logicalId: string;
+    retainOnDelete?: boolean;
+    props: AWSVirtualMFADeviceProps;
+  }) {
     const graph = yield* ResourceGraphBuilder;
     const key: ResourceKey = { logicalId: input.logicalId };
     const declaration = yield* graph.resource(key);
@@ -186,6 +190,7 @@ export const AWSVirtualMFADevice = Effect.fn("AWSVirtualMFADevice")(
     );
     yield* declaration.registerEntity(AWSVirtualMFADeviceResourceTypeSchema, {
       propsSchema: AWSVirtualMFADevicePropsSchema,
+      retainOnDelete: input.retainOnDelete,
       requestSchema: AWSVirtualMFADeviceRequestSchema,
       outputsSchema: AWSVirtualMFADeviceOutputsSchema,
       props,
