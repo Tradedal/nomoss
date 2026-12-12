@@ -37,6 +37,14 @@ A stack must be able to remove tags it previously declared while keeping tags ad
 - [x] A stack can serve a private S3 site at a delegated Route 53 name. Nomoss manages the ACM viewer certificate, CloudFront distribution, and origin access control. The [live test](../tests/aws/native/cloudfront/distribution.integration.test.ts) confirmed that HTTP and HTTPS return the fresh HTML, S3 denies direct access, and later applies keep the distribution ID. The repeat run passed in 4.88 seconds. It kept the shared distribution in place.
 - [x] The CloudFront and ACM change from `feat/acm-cloudfront-policies` is on local `dev`. The type check, scoped Biome, diagram check, and 64 focused tests passed. The SQS case verifies that applying a QueuePolicy reports the missing policy.
 
+### IAM inline policies and ECR repositories
+
+Commit `9510446e` on `feat/aws-remaining-sdk-clients` in `.nomoss/worktrees/aws-remaining-sdk-clients` is ready for integration review on local `dev` after the adoption handoff. Registry generation and scoped type checks passed for the policy modules, adoption helper, IAM and ECR fixtures and generator. All 14 offline tests in the management coverage, adoption, resource policy and IAM role recovery files passed in one worker. The [adoption handoff](dev-attempts_aws-resource-lifecycle-generator.md) records the remaining type validation.
+
+- [x] The [management registry](../providers/aws/generated/managementRegistry.ts) covers 43 of 170 declarations. Standalone IAM inline policies can grant and revoke access independently of the parent role, user or group. ECR repositories support creation, adoption, configuration changes and removal.
+
+The earlier IAM tests covered policy documents embedded in a role. The [standalone policy cases](../tests/aws/managementCoverage.test.ts) verify that a group grant can disappear while a role grant changes and a user keeps the same policy name. An external edit blocks teardown and leaves the policy in state. The ECR case changes image tag mutability, restores the default at the original URI and checks deletion. The [adoption case](../tests/aws/adoption.test.ts) now verifies an update to an existing namespaced repository.
+
 ## Tasks
 
 ### Finish the policy rewrite
@@ -46,6 +54,8 @@ Commit `93e3c7bd` on `feat/route53-dns` contains the generated Lambda and Route 
 - [ ] Finish the [Lambda Function property review](dev-attempts_aws-lambda.md#lambda-function-rewrite) and verify an ECR image update through the existing function ARN.
 
 ### Expand AWS resource coverage
+
+- [ ] Establish a resource declaration source for EventBridge V2 buses, sources, subscribers and resource policies. The [client](../tools/awsServiceResources/sources/eventbridgev2.json) covers 25 operations. The pinned Registry defines the original EventBridge bus. V2 creation takes storage and encryption settings, and V2 updates identify the bus by ARN. Verify the V2 identity through creation, update and removal before listing a managed type in the [coverage guide](../docs/application/aws-resource-coverage.md).
 
 These changes let stacks manage workloads and settings beyond the workflows that passed above.
 
