@@ -2,10 +2,11 @@
 
 ## Resources a stack can manage
 
-The [management registry](../../providers/aws/generated/managementRegistry.ts) lists the resource types with native AWS policies. The table uses the resource names from the generated TypeScript declarations.
+The [management registry](../../providers/aws/generated/managementRegistry.ts) supplies native AWS policies for 60 of the 182 generated resource declarations. The table uses the resource names from the generated TypeScript declarations.
 
 | AWS service | Resources |
 | --- | --- |
+| Amplify | App, BackendEnvironment, Branch, Deployment, Domain, Job, Webhook |
 | API Gateway V2 | Api, ApiMapping, Authorizer, Deployment, DomainName, Integration, IntegrationResponse, Model, Portal, PortalProduct, ProductPage, ProductRestEndpointPage, Route, RouteResponse, RoutingRule, Stage, VpcLink |
 | Certificate Manager (ACM) | Certificate |
 | CloudFront | Distribution, OriginAccessControl |

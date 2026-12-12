@@ -187,6 +187,11 @@ export class AwsServiceResourceSources extends Context.Service<AwsServiceResourc
             }),
         });
 
+        const createOnly = Match.value(resource.createOnly).pipe(
+          Match.when("all", () => Record.keys(input)),
+          Match.orElse((keys) => keys),
+        );
+
         const document: Schema.JsonObject = yield* Schema.decodeUnknownEffect(
           Schema.JsonObject,
         )(
@@ -197,7 +202,7 @@ export class AwsServiceResourceSources extends Context.Service<AwsServiceResourc
             properties: schema.properties,
             required: schema.required,
             additionalProperties: schema.additionalProperties,
-            createOnlyProperties: Arr.map(resource.createOnly, propertyPath),
+            createOnlyProperties: Arr.map(createOnly, propertyPath),
             readOnlyProperties: Arr.map(
               Record.keys<string, Schema.Constraint>(outputs),
               propertyPath,
@@ -312,9 +317,10 @@ export class AwsServiceResourceSources extends Context.Service<AwsServiceResourc
               ),
             );
 
-            // A page's identifier is enough to reference it, but the read
-            // also needs the saved PortalProductId from the create request.
-            // See ../../refs/aws-api-models/models/apigatewayv2/service/2018-11-29/apigatewayv2-2018-11-29.json (GetProductPageRequest).
+            // The outputPaths list retains each property's first position when
+            // an identifier is also a read-only output. Amplify branch reads
+            // also need two writable properties, AppId and BranchName.
+            // See ../../refs/aws-api-models/models/amplify/service/2017-07-25/amplify-2017-07-25.json (GetBranchRequest).
             // See ../../refs/effect/packages/effect/src/Array.ts (flatten and dedupe).
             const outputPaths = Arr.dedupe(
               Arr.flatten([
