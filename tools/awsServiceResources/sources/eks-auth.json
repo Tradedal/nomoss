@@ -1,0 +1,9 @@
+{
+  "serviceName": "EKSAuth",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/eks-auth/service/2023-11-26/eks-auth-2023-11-26.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "d4cc3f49e09dd107fbb06b111d4d0637812d152a96ece253cd70e3de17f253cc",
+    "serviceId": "com.amazonaws.eksauth#EKSAuthFrontend"
+  }
+}

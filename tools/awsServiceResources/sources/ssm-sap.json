@@ -1,0 +1,9 @@
+{
+  "serviceName": "SsmSap",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/ssm-sap/service/2018-05-10/ssm-sap-2018-05-10.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "49c0aaa50a2eb4dac5603a683d7e87332b6742589718201092338bbfc7957b05",
+    "serviceId": "com.amazonaws.ssmsap#SsmSap"
+  }
+}

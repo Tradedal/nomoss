@@ -1,0 +1,9 @@
+{
+  "serviceName": "ConnectCases",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/connectcases/service/2022-10-03/connectcases-2022-10-03.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "254ab28f34918b41695ee9662bc6d4294b2670dd71a0c074a12b3f0d23f54070",
+    "serviceId": "com.amazonaws.connectcases#AmazonConnectCases"
+  }
+}

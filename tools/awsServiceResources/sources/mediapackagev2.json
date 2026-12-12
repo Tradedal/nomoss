@@ -1,0 +1,9 @@
+{
+  "serviceName": "MediaPackageV2",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/mediapackagev2/service/2022-12-25/mediapackagev2-2022-12-25.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "02cc0c5913519222d575111ddb6955c57f382fe1a26144211ea6d1bc7873c307",
+    "serviceId": "com.amazonaws.mediapackagev2#mediapackagev2"
+  }
+}

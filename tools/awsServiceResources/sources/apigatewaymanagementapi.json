@@ -1,0 +1,9 @@
+{
+  "serviceName": "ApiGatewayManagementApi",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/apigatewaymanagementapi/service/2018-11-29/apigatewaymanagementapi-2018-11-29.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "43d92c4c358869b6422c2870f5d7e8cc7ea26c6f0c2f13c2264c6606e37d0c55",
+    "serviceId": "com.amazonaws.apigatewaymanagementapi#ApiGatewayManagementApi"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "serviceName": "MPA",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/mpa/service/2022-07-26/mpa-2022-07-26.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "6cd958b2688a06596c09670822c5017a488f65b88950f0cd6ba67e31e63d99bb",
+    "serviceId": "com.amazonaws.mpa#AWSFluffyCoreService"
+  }
+}

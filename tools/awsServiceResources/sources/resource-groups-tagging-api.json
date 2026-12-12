@@ -1,0 +1,9 @@
+{
+  "serviceName": "ResourceGroupsTaggingAPI",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/resource-groups-tagging-api/service/2017-01-26/resource-groups-tagging-api-2017-01-26.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "8999afd0964222f459f45a8d755b61aa8b8c0a34cfa19b2930c98ecbb7842a32",
+    "serviceId": "com.amazonaws.resourcegroupstaggingapi#ResourceGroupsTaggingAPI_20170126"
+  }
+}

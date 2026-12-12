@@ -1,0 +1,9 @@
+{
+  "serviceName": "CloudSearchDomain",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/cloudsearch-domain/service/2013-01-01/cloudsearch-domain-2013-01-01.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "ed00c407458cf1e6d208535ac7cbc3dc9fa0475fae116642e064df687936a635",
+    "serviceId": "com.amazonaws.cloudsearchdomain#AmazonCloudSearch2013"
+  }
+}

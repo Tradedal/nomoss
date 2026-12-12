@@ -1,0 +1,9 @@
+{
+  "serviceName": "RDSData",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/rds-data/service/2018-08-01/rds-data-2018-08-01.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "4e6e59fc3bb8be5dfe6d4eee5e2fd0242e7f500a5aca5b6bc5aed36862eb6ebb",
+    "serviceId": "com.amazonaws.rdsdata#RdsDataService"
+  }
+}

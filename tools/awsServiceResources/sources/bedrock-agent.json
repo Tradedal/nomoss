@@ -1,0 +1,24 @@
+{
+  "serviceName": "BedrockAgent",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/bedrock-agent/service/2023-06-05/bedrock-agent-2023-06-05.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "dd2e6773264a451b8f1a45f2e25c744b397e39d26b1b801ea848b1aa94862699",
+    "serviceId": "com.amazonaws.bedrockagent#AmazonBedrockAgentBuildTimeLambda",
+    "corrections": [
+      {
+        "id": "s3objectkey-unicode-pattern",
+        "reason": "The pattern treats the escaped punctuation as literal characters. Remove the redundant escapes so Effect can compile the same constraint in Unicode mode.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.bedrockagent#S3ObjectKey",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[\\.\\-\\!\\*\\_\\'\\(\\)a-zA-Z0-9][\\.\\-\\!\\*\\_\\'\\(\\)\\/a-zA-Z0-9]*$",
+        "value": "^[\\.\\-!\\*_'\\(\\)a-zA-Z0-9][\\.\\-!\\*_'\\(\\)\\/a-zA-Z0-9]*$"
+      }
+    ]
+  }
+}

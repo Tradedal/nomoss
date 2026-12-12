@@ -9,6 +9,7 @@ import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import * as Str from "effect/String";
 import * as Struct from "effect/Struct";
+import { awsCborPayload } from "./awsCborCodecs.js";
 import {
   type AwsErrorDocumentReader,
   type AwsHttpOperation,
@@ -23,6 +24,10 @@ const readJsonError = Schema.decodeUnknownOption(
 const readJsonErrorDocument: AwsErrorDocumentReader = (text) => ({
   fields: Option.getOrElse(readJsonError(text), () => ({})),
 });
+
+const readCborError = Schema.decodeUnknownOption(
+  awsCborPayload(Schema.JsonObject),
+);
 
 /**
  * The QueryErrorHeader schema accepts AWS's migration alias only with its
@@ -112,13 +117,52 @@ export class AwsResponseDecoder extends Context.Service<AwsResponseDecoder>()(
           operation: AwsHttpOperation,
           response: HttpClientResponse.HttpClientResponse,
         ) {
-          const text = yield* response.text;
+          // A malformed RPC v2 response supplies only its HTTP status. The
+          // absolute shape ID in __type distinguishes errors sharing a status.
+          // See refs/smithy/docs/source-2.0/additional-specs/protocols/smithy-rpc-v2-cbor.rst (Operation error serialization).
+          const cbor = service.protocol === "rpcv2Cbor";
+          const document = yield* Match.value(cbor).pipe(
+            Match.when(true, () =>
+              Match.value(response.headers["smithy-protocol"]).pipe(
+                Match.when("rpc-v2-cbor", () =>
+                  response.arrayBuffer.pipe(
+                    Effect.map((body) =>
+                      readCborError(new Uint8Array(body)).pipe(
+                        Option.filter(
+                          (fields) =>
+                            typeof fields.__type === "string" &&
+                            fields.__type.includes("#"),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                Match.orElse(() => Effect.succeedNone),
+              ),
+            ),
+            Match.orElse(() => Effect.succeedNone),
+          );
+          if (cbor && Option.isNone(document)) {
+            return new AwsServiceError({
+              service: service.service,
+              operation: operation.name,
+              code: "UnknownError",
+              statusCode: response.status,
+              message: `Malformed RPC v2 response (HTTP ${response.status})`,
+              requestId: undefined,
+              retryAfter: undefined,
+              retryable: response.status >= 500,
+              details: {},
+            });
+          }
           const readErrorDocument =
             operation.readErrorDocument ?? readJsonErrorDocument;
           type ErrorDocument = ReturnType<typeof readErrorDocument>;
-          const { fields, requestId } = yield* Match.value(
-            readErrorDocument(text),
-          ).pipe(
+          const parsed: ErrorDocument = yield* Option.match(document, {
+            onSome: (fields) => Effect.succeed({ fields }),
+            onNone: () => response.text.pipe(Effect.map(readErrorDocument)),
+          });
+          const { fields, requestId } = yield* Match.value(parsed).pipe(
             Match.when(
               (document: ErrorDocument) => "fields" in document,
               (document) => Effect.succeed(document),
@@ -144,6 +188,9 @@ export class AwsResponseDecoder extends Context.Service<AwsResponseDecoder>()(
           // from the Code element. See refs/smithy/docs/source-2.0/aws/protocols/aws-ec2-query-protocol.rst
           // (Operation error serialization).
           const code = Match.value(service.protocol).pipe(
+            Match.when("rpcv2Cbor", () =>
+              field("__type").pipe(Option.map(restJsonErrorCode)),
+            ),
             Match.when(Match.is("restXml", "awsQuery", "ec2Query"), () =>
               field("Code"),
             ),

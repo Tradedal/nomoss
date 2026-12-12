@@ -1,0 +1,9 @@
+{
+  "serviceName": "MigrationHubStrategy",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/migrationhubstrategy/service/2020-02-19/migrationhubstrategy-2020-02-19.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "0b166b1cab53c98a89fe83fda6f848248b8cd7c68328a973f6b2038a5713e412",
+    "serviceId": "com.amazonaws.migrationhubstrategy#AWSMigrationHubStrategyRecommendation"
+  }
+}

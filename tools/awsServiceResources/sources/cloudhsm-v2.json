@@ -1,0 +1,9 @@
+{
+  "serviceName": "CloudHSMV2",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/cloudhsm-v2/service/2017-04-28/cloudhsm-v2-2017-04-28.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "85dfa8b7051a0678fde23cef82c781f8ae997186865b08802a73c55a7802624e",
+    "serviceId": "com.amazonaws.cloudhsmv2#BaldrApiService"
+  }
+}

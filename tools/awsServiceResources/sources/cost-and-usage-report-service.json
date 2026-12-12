@@ -1,0 +1,37 @@
+{
+  "serviceName": "CostAndUsageReportService",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/cost-and-usage-report-service/service/2017-01-06/cost-and-usage-report-service-2017-01-06.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "27a9a1e93a5f480266091bd8cf60df9ed01887acc76fc84c2b50be8d08437b87",
+    "serviceId": "com.amazonaws.costandusagereportservice#AWSOrigamiServiceGatewayService",
+    "corrections": [
+      {
+        "id": "cost-and-usage-report-service-reportname-unicode-pattern",
+        "reason": "Use ECMAScript Unicode syntax for the literal punctuation in the Smithy pattern.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.costandusagereportservice#ReportName",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[0-9A-Za-z!\\-_.*\\'()]+$",
+        "value": "^[0-9A-Za-z!\\-_.*'()]+$"
+      },
+      {
+        "id": "cost-and-usage-report-service-s3prefix-unicode-pattern",
+        "reason": "Use ECMAScript Unicode syntax for the literal punctuation in the Smithy pattern.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.costandusagereportservice#S3Prefix",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[0-9A-Za-z!\\-_.*\\'()/]*$",
+        "value": "^[0-9A-Za-z!\\-_.*'()/]*$"
+      }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "serviceName": "PinpointSMSVoice",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/pinpoint-sms-voice/service/2018-09-05/pinpoint-sms-voice-2018-09-05.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "52290a3d6d383aac92042fd6bb9b03a15ff381593573d3acfde2520f4db7bd4c",
+    "serviceId": "com.amazonaws.pinpointsmsvoice#PinpointSMSVoice"
+  }
+}

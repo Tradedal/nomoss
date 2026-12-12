@@ -1,0 +1,9 @@
+{
+  "serviceName": "DevOpsGuru",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/devops-guru/service/2020-12-01/devops-guru-2020-12-01.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "2e7201d1c7c396ac9e0ef03e9e28c0251cc9f1c4a152bc33ef648c09957a224c",
+    "serviceId": "com.amazonaws.devopsguru#CapstoneControlPlaneService"
+  }
+}

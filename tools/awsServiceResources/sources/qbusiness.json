@@ -1,0 +1,24 @@
+{
+  "serviceName": "QBusiness",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/qbusiness/service/2023-11-27/qbusiness-2023-11-27.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "0144dc238009cbba58506f2a84055722c4d37ae3ed907116323ddabeef46d57d",
+    "serviceId": "com.amazonaws.qbusiness#ExpertQ",
+    "corrections": [
+      {
+        "id": "messagebody-unicode-pattern",
+        "reason": "Keep the Unicode category exclusion and remove the unmatched brace and second end assertion after the complete anchored expression.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.qbusiness#MessageBody",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^\\P{C}*$}$",
+        "value": "^\\P{C}*$"
+      }
+    ]
+  }
+}

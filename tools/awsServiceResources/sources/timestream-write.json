@@ -1,0 +1,9 @@
+{
+  "serviceName": "TimestreamWrite",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/timestream-write/service/2018-11-01/timestream-write-2018-11-01.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "a007f76c4fa7d2c5893cc67d6043726e381ae7399543d2cbd89ec7d7a31ca619",
+    "serviceId": "com.amazonaws.timestreamwrite#Timestream_20181101"
+  }
+}

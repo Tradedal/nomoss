@@ -1,0 +1,9 @@
+{
+  "serviceName": "PricingPlanManager",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/pricing-plan-manager/service/2025-08-05/pricing-plan-manager-2025-08-05.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "3bc4331e1d4cd5b8f01a5c3147440ac8edd2263ce22be3b3227783d6689421db",
+    "serviceId": "com.amazonaws.pricingplanmanager#AWSPricingPlanManager"
+  }
+}

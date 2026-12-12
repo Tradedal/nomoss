@@ -1,0 +1,9 @@
+{
+  "serviceName": "SageMakerMetrics",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/sagemaker-metrics/service/2022-09-30/sagemaker-metrics-2022-09-30.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "1cfa4a168d51ccc8f1dadbddf1b49f979a1a4d185189a5707a46890cc63a8759",
+    "serviceId": "com.amazonaws.sagemakermetrics#SageMakerMetricsService"
+  }
+}

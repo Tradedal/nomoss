@@ -1,0 +1,9 @@
+{
+  "serviceName": "MediaConnect",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/mediaconnect/service/2018-11-14/mediaconnect-2018-11-14.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "ff9df115234168aba1e2c0204a4ac06285603bc0a4a08745199ebc31f2354dc4",
+    "serviceId": "com.amazonaws.mediaconnect#MediaConnect"
+  }
+}

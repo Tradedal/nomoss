@@ -1,0 +1,9 @@
+{
+  "serviceName": "WorkMail",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/workmail/service/2017-10-01/workmail-2017-10-01.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "6fffab8ab53d0d48f70e9e59196903007a0bdfdb5b2d58b4e1ae9a7590cbcac5",
+    "serviceId": "com.amazonaws.workmail#WorkMailService"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "serviceName": "GeoPlaces",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/geo-places/service/2020-11-19/geo-places-2020-11-19.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "72b023f4323e116d42391b61e25ca93b19af113561f30cf6e7d7d42de6dd3b0c",
+    "serviceId": "com.amazonaws.geoplaces#PlacesService"
+  }
+}

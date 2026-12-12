@@ -1,0 +1,8 @@
+{
+  "smithy": {
+    "specification": "refs/aws-api-models/models/codecatalyst/service/2022-09-28/codecatalyst-2022-09-28.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "988b31150ed33f754e7f1fc5e45d519bd7ef3ad763c9db4acd3f5690da8729a0",
+    "serviceId": "com.amazonaws.codecatalyst#CodeCatalyst"
+  }
+}

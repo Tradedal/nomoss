@@ -101,8 +101,8 @@ export const awsServiceClientGenerationLayer = Layer.effect(
 
 /**
  * The awsCredentialClientGenerationLayer shares the verified source reader
- * between partition and client generation. Each credential client uses the
- * same prepared Smithy converter for its selected operations.
+ * between partition and client generation. The same prepared converter
+ * reads each service model after its manifest's corrections apply.
  *
  * @see Effect Layer (effect and provide)
  */
@@ -112,6 +112,7 @@ export const awsCredentialClientGenerationLayer = Layer.effect(
 ).pipe(
   Layer.provide([
     serviceOperationsLayer,
+    sourceCorrectionsLayer,
     Layer.effect(AwsPartitionGeneration, AwsPartitionGeneration.make).pipe(
       Layer.provide(typeScriptModulePublisherLayer),
     ),

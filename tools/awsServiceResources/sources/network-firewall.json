@@ -1,0 +1,9 @@
+{
+  "serviceName": "NetworkFirewall",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/network-firewall/service/2020-11-12/network-firewall-2020-11-12.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "c13d5b78cdd5c673f3a8ca1da166d71e0532496a45b862c773c085d3e503fe1e",
+    "serviceId": "com.amazonaws.networkfirewall#NetworkFirewall_20201112"
+  }
+}

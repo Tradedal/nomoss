@@ -1,0 +1,9 @@
+{
+  "serviceName": "ApplicationSignals",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/application-signals/service/2024-04-15/application-signals-2024-04-15.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "aa49cea76954d4c800793b963229f06bb23970f553341048e930e380ad554da7",
+    "serviceId": "com.amazonaws.applicationsignals#ApplicationSignals"
+  }
+}

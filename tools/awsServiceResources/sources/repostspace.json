@@ -1,0 +1,9 @@
+{
+  "serviceName": "repostspace",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/repostspace/service/2022-05-13/repostspace-2022-05-13.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "f9f8054222b7414a293fec13c9d5e6125a51ab1b6b6d8a2f44c44926d85d2243",
+    "serviceId": "com.amazonaws.repostspace#RepostSpace"
+  }
+}

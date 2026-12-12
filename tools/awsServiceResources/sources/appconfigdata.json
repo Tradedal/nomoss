@@ -1,0 +1,9 @@
+{
+  "serviceName": "AppConfigData",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/appconfigdata/service/2021-11-11/appconfigdata-2021-11-11.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "e7dc8590733a022c0c7ed5a51970528f778148d0483d017c1ed2853af4d5b8e9",
+    "serviceId": "com.amazonaws.appconfigdata#AppConfigData"
+  }
+}

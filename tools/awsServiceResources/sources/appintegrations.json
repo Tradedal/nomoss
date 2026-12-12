@@ -1,0 +1,76 @@
+{
+  "serviceName": "AppIntegrations",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/appintegrations/service/2020-07-29/appintegrations-2020-07-29.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "258819a7d955a31f527435e5e8bea9c84747475cef266683b59f7385bb48b5e3",
+    "serviceId": "com.amazonaws.appintegrations#AmazonAppIntegrationService",
+    "corrections": [
+      {
+        "id": "applicationtrustedsource-unicode-pattern",
+        "reason": "Remove redundant escapes from literal punctuation so JavaScript accepts the pattern in Unicode mode.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.appintegrations#ApplicationTrustedSource",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^\\w+\\:\\/\\/.*$",
+        "value": "^\\w+:\\/\\/.*$"
+      },
+      {
+        "id": "destinationuri-unicode-pattern",
+        "reason": "Remove redundant escapes from literal punctuation so JavaScript accepts the pattern in Unicode mode.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.appintegrations#DestinationURI",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^(\\w+\\:\\/\\/[\\w.-]+[\\w/!@#+=.-]+$)|(\\w+\\:\\/\\/[\\w.-]+[\\w/!@#+=.-]+[\\w/!@#+=.-]+[\\w/!@#+=.,-]+$)$",
+        "value": "^(\\w+:\\/\\/[\\w.-]+[\\w/!@#+=.-]+$)|(\\w+:\\/\\/[\\w.-]+[\\w/!@#+=.-]+[\\w/!@#+=.-]+[\\w/!@#+=.,-]+$)$"
+      },
+      {
+        "id": "source-unicode-pattern",
+        "reason": "Remove redundant escapes from literal punctuation so JavaScript accepts the pattern in Unicode mode.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.appintegrations#Source",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^(aws\\.(partner\\/.*|cases|cases\\-test))|Pipe\\s.[a-zA-Z0-9\\/\\._\\-]+$|app\\-integrations\\.webhooks\\/[a-zA-Z0-9\\-_.\\/]+$",
+        "value": "^(aws\\.(partner\\/.*|cases|cases-test))|Pipe\\s.[a-zA-Z0-9\\/\\._\\-]+$|app-integrations\\.webhooks\\/[a-zA-Z0-9\\-_.\\/]+$"
+      },
+      {
+        "id": "sourceuri-unicode-pattern",
+        "reason": "Remove redundant escapes from literal punctuation so JavaScript accepts the pattern in Unicode mode.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.appintegrations#SourceURI",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^(\\w+\\:\\/\\/[\\w.-]+[\\w/!@#+=.-]+$)|(\\w+\\:\\/\\/[\\w.-]+[\\w/!@#+=.-]+[\\w/!@#+=.-]+[\\w/!@#+=.,-]+$)$",
+        "value": "^(\\w+:\\/\\/[\\w.-]+[\\w/!@#+=.-]+$)|(\\w+:\\/\\/[\\w.-]+[\\w/!@#+=.-]+[\\w/!@#+=.-]+[\\w/!@#+=.,-]+$)$"
+      },
+      {
+        "id": "url-unicode-pattern",
+        "reason": "Remove redundant escapes from literal punctuation so JavaScript accepts the pattern in Unicode mode.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.appintegrations#URL",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^\\w+\\:\\/\\/.*$",
+        "value": "^\\w+:\\/\\/.*$"
+      }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "serviceName": "Route53RecoveryCluster",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/route53-recovery-cluster/service/2019-12-02/route53-recovery-cluster-2019-12-02.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "caf36ffe5c0a4d8f43e45b3b74b99131af56f3c059e5f2a4fc761ed77939d440",
+    "serviceId": "com.amazonaws.route53recoverycluster#ToggleCustomerAPI"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "serviceName": "Pinpoint",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/pinpoint/service/2016-12-01/pinpoint-2016-12-01.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "79595a61c51bb24e1704f481c6faa3526f7f80a90fdeb94964c8384e46a3d39f",
+    "serviceId": "com.amazonaws.pinpoint#Pinpoint"
+  }
+}

@@ -13,6 +13,7 @@ import * as Stream from "effect/Stream";
 import { makeAwsBufferedClient } from "./awsBufferedHttpClient.js";
 import type {
   AwsJsonEventStreamOperation,
+  AwsRestJsonOperation,
   AwsRestXmlStreamOperation,
   AwsServiceDefinition,
   AwsStreamingOutput,
@@ -28,7 +29,8 @@ import {
 
 type AwsStreamOperation =
   | AwsRestXmlStreamOperation
-  | AwsJsonEventStreamOperation;
+  | AwsJsonEventStreamOperation
+  | AwsRestJsonOperation;
 
 type StreamingOperation<
   I,
@@ -41,12 +43,16 @@ type StreamingOperation<
 type ResponseStream = HttpClientResponse.HttpClientResponse["stream"];
 type StreamResult<Output extends AwsStreamingOutput> =
   Output extends WithHeaders<StreamUint8Array, infer Header>
-    ? withHeaders<ResponseStream, Header["Type"]>
+    ? withHeaders<ResponseStream, Header["Type"]> & { readonly status: number }
     : ResponseStream;
 
 type StreamResponseDecoder<Output extends AwsStreamingOutput> = (
   response: HttpClientResponse.HttpClientResponse,
 ) => Effect.Effect<StreamResult<Output>, Schema.SchemaError>;
+
+type EventSchema<Event> = Schema.Decoder<Event> & {
+  readonly cases: Readonly<Record<string, Schema.Decoder<unknown>>>;
+};
 
 /**
  * The compileStreamingResponse helper lets a caller inspect modeled
@@ -75,9 +81,10 @@ function compileStreamingResponse(output: AwsStreamingOutput) {
       Option.match({
         onNone: () => Effect.succeed(response.stream),
         onSome: (decode) =>
-          Effect.map(decode(response.headers), (headers) =>
-            withHeaders({ body: response.stream, headers }),
-          ),
+          Effect.map(decode(response.headers), (headers) => ({
+            ...withHeaders({ body: response.stream, headers }),
+            status: response.status,
+          })),
       }),
     );
 }
@@ -113,26 +120,11 @@ export const makeAwsRestClient = (client: AwsClient["Service"]) => {
         );
     };
 
-  /**
-   * The bindEventStreamOperation method opens the response when the caller
-   * starts reading and closes it when the caller stops. An event absent
-   * from the model arrives as `$unknown` with its original name and bytes.
-   *
-   * Generated event operations supply the reader for their framed
-   * response. Other operation factories share the HTTP client without
-   * loading the reader.
-   *
-   * @see ../../../../refs/smithy/docs/source-2.0/spec/streaming.rst (Client behavior)
-   * @see ../../../../refs/effect/packages/effect/src/http/HttpClientResponse.ts (stream)
-   * @see ../../../../refs/effect/packages/effect/src/Stream.ts (unwrap)
-   */
-  const bindEventStreamOperation =
+  const bindEventResponse =
     (service: AwsServiceDefinition, sessions?: S3ExpressSessionProvider) =>
     <I, Output extends AwsStreamingOutput, Event>(
       operation: StreamingOperation<I, Output>,
-      events: Schema.Decoder<Event> & {
-        readonly cases: Readonly<Record<string, Schema.Decoder<unknown>>>;
-      },
+      events: EventSchema<Event>,
       read: typeof readAwsEventStream,
     ) => {
       const call = bindCall(service, operation);
@@ -148,26 +140,90 @@ export const makeAwsRestClient = (client: AwsClient["Service"]) => {
           Effect.flatMap(({ accepted, response }) =>
             accepted().pipe(
               Effect.flatMap(decode),
-              Effect.map(() => response),
-            ),
-          ),
-          Effect.map((response) =>
-            read(service, operation.name, response).pipe(
-              Stream.mapEffect((message) =>
-                Match.value(Record.has(events.cases, message.eventType)).pipe(
-                  Match.when(true, () => Schema.decodeEffect(events)(message)),
-                  Match.orElse(() =>
-                    Effect.succeed({
-                      eventType: "$unknown" as const,
-                      name: message.eventType,
-                      payload: message.payload,
-                    }),
+              Effect.map((decoded) => {
+                const body = Match.value(response.status).pipe(
+                  Match.when(204, () => Stream.empty),
+                  Match.orElse(() => read(service, operation.name, response)),
+                  Stream.mapEffect((message) =>
+                    Match.value(
+                      Record.has(events.cases, message.eventType),
+                    ).pipe(
+                      Match.when(true, () =>
+                        Schema.decodeEffect(events)(message),
+                      ),
+                      Match.orElse(() =>
+                        Effect.succeed({
+                          eventType: "$unknown" as const,
+                          name: message.eventType,
+                          payload: message.payload,
+                        }),
+                      ),
+                    ),
                   ),
-                ),
-              ),
+                );
+
+                return { decoded, status: response.status, body };
+              }),
             ),
           ),
+        );
+    };
+
+  /**
+   * Start the HTTP request when the caller reads the stream. An event absent
+   * from the model arrives as `$unknown` with its original name and bytes.
+   * The response closes when the stream ends or the caller stops reading.
+   *
+   * @see ../../../../refs/smithy/docs/source-2.0/spec/streaming.rst (Client behavior)
+   * @see ../../../../refs/effect/packages/effect/src/Stream.ts (unwrap)
+   */
+  const bindEventStreamOperation =
+    (service: AwsServiceDefinition, sessions?: S3ExpressSessionProvider) =>
+    <I, Output extends AwsStreamingOutput, Event>(
+      operation: StreamingOperation<I, Output>,
+      events: EventSchema<Event>,
+      read: typeof readAwsEventStream,
+    ) => {
+      const open = bindEventResponse(service, sessions)(
+        operation,
+        events,
+        read,
+      );
+
+      return (input: I) =>
+        open(input).pipe(
+          Effect.map(({ body }) => body),
           Stream.unwrap,
+        );
+    };
+
+  /**
+   * The caller can inspect the headers and status before reading events.
+   * The Effect scope must stay open until the caller finishes with the body.
+   *
+   * @see ../../../../refs/smithy/docs/source-2.0/aws/amazon-eventstream.rst (Initial Message Events)
+   * @see ../../../../refs/effect/packages/effect/src/http/HttpClient.ts (withScope)
+   */
+  const bindEventStreamResponseOperation =
+    (service: AwsServiceDefinition, sessions?: S3ExpressSessionProvider) =>
+    <I, Headers extends Schema.Decoder<unknown>, Event>(
+      operation: StreamingOperation<I, WithHeaders<StreamUint8Array, Headers>>,
+      events: EventSchema<Event>,
+      read: typeof readAwsEventStream,
+    ) => {
+      const open = bindEventResponse(service, sessions)(
+        operation,
+        events,
+        read,
+      );
+
+      return (input: I) =>
+        open(input).pipe(
+          Effect.map(({ decoded, status, body }) => ({
+            headers: decoded.headers,
+            status,
+            body,
+          })),
         );
     };
 
@@ -197,6 +253,7 @@ export const makeAwsRestClient = (client: AwsClient["Service"]) => {
     bindOperation,
     bindStreamingOperation,
     bindEventStreamOperation,
+    bindEventStreamResponseOperation,
     bindOperationPages,
   };
 };

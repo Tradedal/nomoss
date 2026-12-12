@@ -1,0 +1,23 @@
+{
+  "smithy": {
+    "specification": "refs/aws-api-models/models/rbin/service/2021-06-15/rbin-2021-06-15.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "6f373a5f48c095584d94d1e1d908addea83c068651696d4f1312c174ea8cc417",
+    "serviceId": "com.amazonaws.rbin#AmazonRecycleBin",
+    "corrections": [
+      {
+        "id": "rulearn-unicode-pattern",
+        "reason": "The ARN ends with RuleIdentifier, which the model defines as exactly eleven alphanumeric characters. Remove the second quantifier.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.rbin#RuleArn",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^arn:\\S+:rbin:[a-z\\-0-9]{0,63}:[0-9]{12}:rule/[0-9a-zA-Z]{11}{0,1011}$",
+        "value": "^arn:\\S+:rbin:[a-z\\-0-9]{0,63}:[0-9]{12}:rule/[0-9a-zA-Z]{11}$"
+      }
+    ]
+  }
+}

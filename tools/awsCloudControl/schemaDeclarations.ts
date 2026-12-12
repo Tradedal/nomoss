@@ -61,6 +61,11 @@ export const awsSchemaConstructors = {
     module: "@nomoss/aws/model",
     name: "AwsUploadBody",
   },
+  awsEventStreamInput: {
+    kind: "call",
+    module: "@nomoss/aws/event-stream",
+    name: "awsEventStreamInput",
+  },
   awsXmlEmptyStructure: xml("awsXmlEmptyStructure"),
   awsXmlList: xml("awsXmlList"),
   awsXmlMap: xml("awsXmlMap"),

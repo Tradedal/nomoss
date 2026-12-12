@@ -1,0 +1,12418 @@
+import {
+  awsHttpApiClient as AwsClient,
+  awsHttpOperationClient as AwsOperationClient,
+} from "@nomoss/aws/http-client";
+import { awsJsonRpcEmptyOutput } from "@nomoss/aws/json-codecs";
+import type { AwsServiceDefinition } from "@nomoss/aws/model";
+import { map as FxEffect_map } from "effect/Effect";
+import { asJson as HttpApiSchema_asJson } from "effect/http-api/HttpApiSchema";
+import {
+  AccessDeniedException as Schemas_AccessDeniedException,
+  AlreadyExistsException as Schemas_AlreadyExistsException,
+  AssociateGlossaryTermsRequest as Schemas_AssociateGlossaryTermsRequest,
+  AssociateGlossaryTermsResponse as Schemas_AssociateGlossaryTermsResponse,
+  BatchCreatePartitionRequest as Schemas_BatchCreatePartitionRequest,
+  BatchCreatePartitionResponse as Schemas_BatchCreatePartitionResponse,
+  BatchDeleteConnectionRequest as Schemas_BatchDeleteConnectionRequest,
+  BatchDeleteConnectionResponse as Schemas_BatchDeleteConnectionResponse,
+  BatchDeletePartitionRequest as Schemas_BatchDeletePartitionRequest,
+  BatchDeletePartitionResponse as Schemas_BatchDeletePartitionResponse,
+  BatchDeleteTableRequest as Schemas_BatchDeleteTableRequest,
+  BatchDeleteTableResponse as Schemas_BatchDeleteTableResponse,
+  BatchDeleteTableVersionRequest as Schemas_BatchDeleteTableVersionRequest,
+  BatchDeleteTableVersionResponse as Schemas_BatchDeleteTableVersionResponse,
+  BatchGetBlueprintsRequest as Schemas_BatchGetBlueprintsRequest,
+  BatchGetBlueprintsResponse as Schemas_BatchGetBlueprintsResponse,
+  BatchGetCrawlersRequest as Schemas_BatchGetCrawlersRequest,
+  BatchGetCrawlersResponse as Schemas_BatchGetCrawlersResponse,
+  BatchGetCustomEntityTypesRequest as Schemas_BatchGetCustomEntityTypesRequest,
+  BatchGetCustomEntityTypesResponse as Schemas_BatchGetCustomEntityTypesResponse,
+  BatchGetDataQualityResultRequest as Schemas_BatchGetDataQualityResultRequest,
+  BatchGetDataQualityResultResponse as Schemas_BatchGetDataQualityResultResponse,
+  BatchGetDataQualityResultV2Request as Schemas_BatchGetDataQualityResultV2Request,
+  BatchGetDataQualityResultV2Response as Schemas_BatchGetDataQualityResultV2Response,
+  BatchGetDataQualityRulesetEvaluationRunRequest as Schemas_BatchGetDataQualityRulesetEvaluationRunRequest,
+  BatchGetDataQualityRulesetEvaluationRunResponse as Schemas_BatchGetDataQualityRulesetEvaluationRunResponse,
+  BatchGetDevEndpointsRequest as Schemas_BatchGetDevEndpointsRequest,
+  BatchGetDevEndpointsResponse as Schemas_BatchGetDevEndpointsResponse,
+  BatchGetIterableFormsRequest as Schemas_BatchGetIterableFormsRequest,
+  BatchGetIterableFormsResponse as Schemas_BatchGetIterableFormsResponse,
+  BatchGetJobsRequest as Schemas_BatchGetJobsRequest,
+  BatchGetJobsResponse as Schemas_BatchGetJobsResponse,
+  BatchGetPartitionRequest as Schemas_BatchGetPartitionRequest,
+  BatchGetPartitionResponse as Schemas_BatchGetPartitionResponse,
+  BatchGetTableOptimizerRequest as Schemas_BatchGetTableOptimizerRequest,
+  BatchGetTableOptimizerResponse as Schemas_BatchGetTableOptimizerResponse,
+  BatchGetTriggersRequest as Schemas_BatchGetTriggersRequest,
+  BatchGetTriggersResponse as Schemas_BatchGetTriggersResponse,
+  BatchGetWorkflowsRequest as Schemas_BatchGetWorkflowsRequest,
+  BatchGetWorkflowsResponse as Schemas_BatchGetWorkflowsResponse,
+  BatchPutDataQualityStatisticAnnotationRequest as Schemas_BatchPutDataQualityStatisticAnnotationRequest,
+  BatchPutDataQualityStatisticAnnotationResponse as Schemas_BatchPutDataQualityStatisticAnnotationResponse,
+  BatchStopJobRunRequest as Schemas_BatchStopJobRunRequest,
+  BatchStopJobRunResponse as Schemas_BatchStopJobRunResponse,
+  BatchUpdatePartitionRequest as Schemas_BatchUpdatePartitionRequest,
+  BatchUpdatePartitionResponse as Schemas_BatchUpdatePartitionResponse,
+  CancelDataQualityRuleRecommendationRunRequest as Schemas_CancelDataQualityRuleRecommendationRunRequest,
+  CancelDataQualityRulesetEvaluationRunRequest as Schemas_CancelDataQualityRulesetEvaluationRunRequest,
+  CancelMLTaskRunRequest as Schemas_CancelMLTaskRunRequest,
+  CancelMLTaskRunResponse as Schemas_CancelMLTaskRunResponse,
+  CancelStatementRequest as Schemas_CancelStatementRequest,
+  CheckSchemaVersionValidityInput as Schemas_CheckSchemaVersionValidityInput,
+  CheckSchemaVersionValidityResponse as Schemas_CheckSchemaVersionValidityResponse,
+  ColumnStatisticsTaskNotRunningException as Schemas_ColumnStatisticsTaskNotRunningException,
+  ColumnStatisticsTaskRunningException as Schemas_ColumnStatisticsTaskRunningException,
+  ColumnStatisticsTaskStoppingException as Schemas_ColumnStatisticsTaskStoppingException,
+  ConcurrentModificationException as Schemas_ConcurrentModificationException,
+  ConcurrentRunsExceededException as Schemas_ConcurrentRunsExceededException,
+  ConditionCheckFailureException as Schemas_ConditionCheckFailureException,
+  ConflictException as Schemas_ConflictException,
+  CrawlerNotRunningException as Schemas_CrawlerNotRunningException,
+  CrawlerRunningException as Schemas_CrawlerRunningException,
+  CrawlerStoppingException as Schemas_CrawlerStoppingException,
+  CreateBlueprintRequest as Schemas_CreateBlueprintRequest,
+  CreateBlueprintResponse as Schemas_CreateBlueprintResponse,
+  CreateCatalogRequest as Schemas_CreateCatalogRequest,
+  CreateClassifierRequest as Schemas_CreateClassifierRequest,
+  CreateColumnStatisticsTaskSettingsRequest as Schemas_CreateColumnStatisticsTaskSettingsRequest,
+  CreateConnectionRequest as Schemas_CreateConnectionRequest,
+  CreateConnectionResponse as Schemas_CreateConnectionResponse,
+  CreateCrawlerRequest as Schemas_CreateCrawlerRequest,
+  CreateCustomEntityTypeRequest as Schemas_CreateCustomEntityTypeRequest,
+  CreateCustomEntityTypeResponse as Schemas_CreateCustomEntityTypeResponse,
+  CreateDatabaseRequest as Schemas_CreateDatabaseRequest,
+  CreateDataQualityRulesetRequest as Schemas_CreateDataQualityRulesetRequest,
+  CreateDataQualityRulesetResponse as Schemas_CreateDataQualityRulesetResponse,
+  CreateDevEndpointRequest as Schemas_CreateDevEndpointRequest,
+  CreateDevEndpointResponse as Schemas_CreateDevEndpointResponse,
+  CreateGlossaryRequest as Schemas_CreateGlossaryRequest,
+  CreateGlossaryResponse as Schemas_CreateGlossaryResponse,
+  CreateGlossaryTermRequest as Schemas_CreateGlossaryTermRequest,
+  CreateGlossaryTermResponse as Schemas_CreateGlossaryTermResponse,
+  CreateGlueIdentityCenterConfigurationRequest as Schemas_CreateGlueIdentityCenterConfigurationRequest,
+  CreateGlueIdentityCenterConfigurationResponse as Schemas_CreateGlueIdentityCenterConfigurationResponse,
+  CreateIntegrationRequest as Schemas_CreateIntegrationRequest,
+  CreateIntegrationResourcePropertyRequest as Schemas_CreateIntegrationResourcePropertyRequest,
+  CreateIntegrationResourcePropertyResponse as Schemas_CreateIntegrationResourcePropertyResponse,
+  CreateIntegrationResponse as Schemas_CreateIntegrationResponse,
+  CreateIntegrationTablePropertiesRequest as Schemas_CreateIntegrationTablePropertiesRequest,
+  CreateJobRequest as Schemas_CreateJobRequest,
+  CreateJobResponse as Schemas_CreateJobResponse,
+  CreateMLTransformRequest as Schemas_CreateMLTransformRequest,
+  CreateMLTransformResponse as Schemas_CreateMLTransformResponse,
+  CreatePartitionIndexRequest as Schemas_CreatePartitionIndexRequest,
+  CreatePartitionRequest as Schemas_CreatePartitionRequest,
+  CreateRegistryInput as Schemas_CreateRegistryInput,
+  CreateRegistryResponse as Schemas_CreateRegistryResponse,
+  CreateSchemaInput as Schemas_CreateSchemaInput,
+  CreateSchemaResponse as Schemas_CreateSchemaResponse,
+  CreateScriptRequest as Schemas_CreateScriptRequest,
+  CreateScriptResponse as Schemas_CreateScriptResponse,
+  CreateSecurityConfigurationRequest as Schemas_CreateSecurityConfigurationRequest,
+  CreateSecurityConfigurationResponse as Schemas_CreateSecurityConfigurationResponse,
+  CreateSessionRequest as Schemas_CreateSessionRequest,
+  CreateSessionResponse as Schemas_CreateSessionResponse,
+  CreateTableOptimizerRequest as Schemas_CreateTableOptimizerRequest,
+  CreateTableRequest as Schemas_CreateTableRequest,
+  CreateTriggerRequest as Schemas_CreateTriggerRequest,
+  CreateTriggerResponse as Schemas_CreateTriggerResponse,
+  CreateUsageProfileRequest as Schemas_CreateUsageProfileRequest,
+  CreateUsageProfileResponse as Schemas_CreateUsageProfileResponse,
+  CreateUserDefinedFunctionRequest as Schemas_CreateUserDefinedFunctionRequest,
+  CreateWorkflowRequest as Schemas_CreateWorkflowRequest,
+  CreateWorkflowResponse as Schemas_CreateWorkflowResponse,
+  DeleteAssetRequest as Schemas_DeleteAssetRequest,
+  DeleteAssetTypeRequest as Schemas_DeleteAssetTypeRequest,
+  DeleteAttachmentRequest as Schemas_DeleteAttachmentRequest,
+  DeleteAttachmentResponse as Schemas_DeleteAttachmentResponse,
+  DeleteBlueprintRequest as Schemas_DeleteBlueprintRequest,
+  DeleteBlueprintResponse as Schemas_DeleteBlueprintResponse,
+  DeleteCatalogRequest as Schemas_DeleteCatalogRequest,
+  DeleteClassifierRequest as Schemas_DeleteClassifierRequest,
+  DeleteColumnStatisticsForPartitionRequest as Schemas_DeleteColumnStatisticsForPartitionRequest,
+  DeleteColumnStatisticsForTableRequest as Schemas_DeleteColumnStatisticsForTableRequest,
+  DeleteColumnStatisticsTaskSettingsRequest as Schemas_DeleteColumnStatisticsTaskSettingsRequest,
+  DeleteConnectionRequest as Schemas_DeleteConnectionRequest,
+  DeleteConnectionTypeRequest as Schemas_DeleteConnectionTypeRequest,
+  DeleteCrawlerRequest as Schemas_DeleteCrawlerRequest,
+  DeleteCustomEntityTypeRequest as Schemas_DeleteCustomEntityTypeRequest,
+  DeleteCustomEntityTypeResponse as Schemas_DeleteCustomEntityTypeResponse,
+  DeleteDatabaseRequest as Schemas_DeleteDatabaseRequest,
+  DeleteDataQualityRulesetRequest as Schemas_DeleteDataQualityRulesetRequest,
+  DeleteDevEndpointRequest as Schemas_DeleteDevEndpointRequest,
+  DeleteFormTypeRequest as Schemas_DeleteFormTypeRequest,
+  DeleteGlossaryRequest as Schemas_DeleteGlossaryRequest,
+  DeleteGlossaryTermRequest as Schemas_DeleteGlossaryTermRequest,
+  DeleteGlueIdentityCenterConfigurationRequest as Schemas_DeleteGlueIdentityCenterConfigurationRequest,
+  DeleteIntegrationRequest as Schemas_DeleteIntegrationRequest,
+  DeleteIntegrationResourcePropertyRequest as Schemas_DeleteIntegrationResourcePropertyRequest,
+  DeleteIntegrationResponse as Schemas_DeleteIntegrationResponse,
+  DeleteIntegrationTablePropertiesRequest as Schemas_DeleteIntegrationTablePropertiesRequest,
+  DeleteJobRequest as Schemas_DeleteJobRequest,
+  DeleteJobResponse as Schemas_DeleteJobResponse,
+  DeleteMLTransformRequest as Schemas_DeleteMLTransformRequest,
+  DeleteMLTransformResponse as Schemas_DeleteMLTransformResponse,
+  DeletePartitionIndexRequest as Schemas_DeletePartitionIndexRequest,
+  DeletePartitionRequest as Schemas_DeletePartitionRequest,
+  DeleteRegistryInput as Schemas_DeleteRegistryInput,
+  DeleteRegistryResponse as Schemas_DeleteRegistryResponse,
+  DeleteResourcePolicyRequest as Schemas_DeleteResourcePolicyRequest,
+  DeleteSchemaInput as Schemas_DeleteSchemaInput,
+  DeleteSchemaResponse as Schemas_DeleteSchemaResponse,
+  DeleteSchemaVersionsInput as Schemas_DeleteSchemaVersionsInput,
+  DeleteSchemaVersionsResponse as Schemas_DeleteSchemaVersionsResponse,
+  DeleteSecurityConfigurationRequest as Schemas_DeleteSecurityConfigurationRequest,
+  DeleteSessionRequest as Schemas_DeleteSessionRequest,
+  DeleteSessionResponse as Schemas_DeleteSessionResponse,
+  DeleteTableOptimizerRequest as Schemas_DeleteTableOptimizerRequest,
+  DeleteTableRequest as Schemas_DeleteTableRequest,
+  DeleteTableVersionRequest as Schemas_DeleteTableVersionRequest,
+  DeleteTriggerRequest as Schemas_DeleteTriggerRequest,
+  DeleteTriggerResponse as Schemas_DeleteTriggerResponse,
+  DeleteUsageProfileRequest as Schemas_DeleteUsageProfileRequest,
+  DeleteUserDefinedFunctionRequest as Schemas_DeleteUserDefinedFunctionRequest,
+  DeleteWorkflowRequest as Schemas_DeleteWorkflowRequest,
+  DeleteWorkflowResponse as Schemas_DeleteWorkflowResponse,
+  DescribeConnectionTypeRequest as Schemas_DescribeConnectionTypeRequest,
+  DescribeConnectionTypeResponse as Schemas_DescribeConnectionTypeResponse,
+  DescribeEntityRequest as Schemas_DescribeEntityRequest,
+  DescribeEntityResponse as Schemas_DescribeEntityResponse,
+  DescribeInboundIntegrationsRequest as Schemas_DescribeInboundIntegrationsRequest,
+  DescribeInboundIntegrationsResponse as Schemas_DescribeInboundIntegrationsResponse,
+  DescribeIntegrationsRequest as Schemas_DescribeIntegrationsRequest,
+  DescribeIntegrationsResponse as Schemas_DescribeIntegrationsResponse,
+  DisassociateGlossaryTermsRequest as Schemas_DisassociateGlossaryTermsRequest,
+  DisassociateGlossaryTermsResponse as Schemas_DisassociateGlossaryTermsResponse,
+  EntityNotFoundException as Schemas_EntityNotFoundException,
+  FederatedResourceAlreadyExistsException as Schemas_FederatedResourceAlreadyExistsException,
+  FederationSourceException as Schemas_FederationSourceException,
+  FederationSourceRetryableException as Schemas_FederationSourceRetryableException,
+  GetAssetInput as Schemas_GetAssetInput,
+  GetAssetOutput as Schemas_GetAssetOutput,
+  GetAssetTypeRequest as Schemas_GetAssetTypeRequest,
+  GetAssetTypeResponse as Schemas_GetAssetTypeResponse,
+  GetBlueprintRequest as Schemas_GetBlueprintRequest,
+  GetBlueprintResponse as Schemas_GetBlueprintResponse,
+  GetBlueprintRunRequest as Schemas_GetBlueprintRunRequest,
+  GetBlueprintRunResponse as Schemas_GetBlueprintRunResponse,
+  GetBlueprintRunsRequest as Schemas_GetBlueprintRunsRequest,
+  GetBlueprintRunsResponse as Schemas_GetBlueprintRunsResponse,
+  GetCatalogImportStatusRequest as Schemas_GetCatalogImportStatusRequest,
+  GetCatalogImportStatusResponse as Schemas_GetCatalogImportStatusResponse,
+  GetCatalogRequest as Schemas_GetCatalogRequest,
+  GetCatalogResponse as Schemas_GetCatalogResponse,
+  GetCatalogsRequest as Schemas_GetCatalogsRequest,
+  GetCatalogsResponse as Schemas_GetCatalogsResponse,
+  GetClassifierRequest as Schemas_GetClassifierRequest,
+  GetClassifierResponse as Schemas_GetClassifierResponse,
+  GetClassifiersRequest as Schemas_GetClassifiersRequest,
+  GetClassifiersResponse as Schemas_GetClassifiersResponse,
+  GetColumnStatisticsForPartitionRequest as Schemas_GetColumnStatisticsForPartitionRequest,
+  GetColumnStatisticsForPartitionResponse as Schemas_GetColumnStatisticsForPartitionResponse,
+  GetColumnStatisticsForTableRequest as Schemas_GetColumnStatisticsForTableRequest,
+  GetColumnStatisticsForTableResponse as Schemas_GetColumnStatisticsForTableResponse,
+  GetColumnStatisticsTaskRunRequest as Schemas_GetColumnStatisticsTaskRunRequest,
+  GetColumnStatisticsTaskRunResponse as Schemas_GetColumnStatisticsTaskRunResponse,
+  GetColumnStatisticsTaskRunsRequest as Schemas_GetColumnStatisticsTaskRunsRequest,
+  GetColumnStatisticsTaskRunsResponse as Schemas_GetColumnStatisticsTaskRunsResponse,
+  GetColumnStatisticsTaskSettingsRequest as Schemas_GetColumnStatisticsTaskSettingsRequest,
+  GetColumnStatisticsTaskSettingsResponse as Schemas_GetColumnStatisticsTaskSettingsResponse,
+  GetConnectionRequest as Schemas_GetConnectionRequest,
+  GetConnectionResponse as Schemas_GetConnectionResponse,
+  GetConnectionsRequest as Schemas_GetConnectionsRequest,
+  GetConnectionsResponse as Schemas_GetConnectionsResponse,
+  GetCrawlerMetricsRequest as Schemas_GetCrawlerMetricsRequest,
+  GetCrawlerMetricsResponse as Schemas_GetCrawlerMetricsResponse,
+  GetCrawlerRequest as Schemas_GetCrawlerRequest,
+  GetCrawlerResponse as Schemas_GetCrawlerResponse,
+  GetCrawlersRequest as Schemas_GetCrawlersRequest,
+  GetCrawlersResponse as Schemas_GetCrawlersResponse,
+  GetCustomEntityTypeRequest as Schemas_GetCustomEntityTypeRequest,
+  GetCustomEntityTypeResponse as Schemas_GetCustomEntityTypeResponse,
+  GetDashboardUrlRequest as Schemas_GetDashboardUrlRequest,
+  GetDashboardUrlResponse as Schemas_GetDashboardUrlResponse,
+  GetDatabaseRequest as Schemas_GetDatabaseRequest,
+  GetDatabaseResponse as Schemas_GetDatabaseResponse,
+  GetDatabasesRequest as Schemas_GetDatabasesRequest,
+  GetDatabasesResponse as Schemas_GetDatabasesResponse,
+  GetDataCatalogEncryptionSettingsRequest as Schemas_GetDataCatalogEncryptionSettingsRequest,
+  GetDataCatalogEncryptionSettingsResponse as Schemas_GetDataCatalogEncryptionSettingsResponse,
+  GetDataCatalogExportConfigurationInput as Schemas_GetDataCatalogExportConfigurationInput,
+  GetDataCatalogExportConfigurationOutput as Schemas_GetDataCatalogExportConfigurationOutput,
+  GetDataflowGraphRequest as Schemas_GetDataflowGraphRequest,
+  GetDataflowGraphResponse as Schemas_GetDataflowGraphResponse,
+  GetDataQualityModelRequest as Schemas_GetDataQualityModelRequest,
+  GetDataQualityModelResponse as Schemas_GetDataQualityModelResponse,
+  GetDataQualityModelResultRequest as Schemas_GetDataQualityModelResultRequest,
+  GetDataQualityModelResultResponse as Schemas_GetDataQualityModelResultResponse,
+  GetDataQualityResultRequest as Schemas_GetDataQualityResultRequest,
+  GetDataQualityResultResponse as Schemas_GetDataQualityResultResponse,
+  GetDataQualityResultV2Request as Schemas_GetDataQualityResultV2Request,
+  GetDataQualityResultV2Response as Schemas_GetDataQualityResultV2Response,
+  GetDataQualityRuleRecommendationRunRequest as Schemas_GetDataQualityRuleRecommendationRunRequest,
+  GetDataQualityRuleRecommendationRunResponse as Schemas_GetDataQualityRuleRecommendationRunResponse,
+  GetDataQualityRulesetEvaluationRunRequest as Schemas_GetDataQualityRulesetEvaluationRunRequest,
+  GetDataQualityRulesetEvaluationRunResponse as Schemas_GetDataQualityRulesetEvaluationRunResponse,
+  GetDataQualityRulesetRequest as Schemas_GetDataQualityRulesetRequest,
+  GetDataQualityRulesetResponse as Schemas_GetDataQualityRulesetResponse,
+  GetDevEndpointRequest as Schemas_GetDevEndpointRequest,
+  GetDevEndpointResponse as Schemas_GetDevEndpointResponse,
+  GetDevEndpointsRequest as Schemas_GetDevEndpointsRequest,
+  GetDevEndpointsResponse as Schemas_GetDevEndpointsResponse,
+  GetEntityRecordsRequest as Schemas_GetEntityRecordsRequest,
+  GetEntityRecordsResponse as Schemas_GetEntityRecordsResponse,
+  GetFormTypeRequest as Schemas_GetFormTypeRequest,
+  GetFormTypeResponse as Schemas_GetFormTypeResponse,
+  GetGlossaryRequest as Schemas_GetGlossaryRequest,
+  GetGlossaryResponse as Schemas_GetGlossaryResponse,
+  GetGlossaryTermRequest as Schemas_GetGlossaryTermRequest,
+  GetGlossaryTermResponse as Schemas_GetGlossaryTermResponse,
+  GetGlueIdentityCenterConfigurationRequest as Schemas_GetGlueIdentityCenterConfigurationRequest,
+  GetGlueIdentityCenterConfigurationResponse as Schemas_GetGlueIdentityCenterConfigurationResponse,
+  GetIntegrationResourcePropertyRequest as Schemas_GetIntegrationResourcePropertyRequest,
+  GetIntegrationResourcePropertyResponse as Schemas_GetIntegrationResourcePropertyResponse,
+  GetIntegrationTablePropertiesRequest as Schemas_GetIntegrationTablePropertiesRequest,
+  GetIntegrationTablePropertiesResponse as Schemas_GetIntegrationTablePropertiesResponse,
+  GetJobBookmarkRequest as Schemas_GetJobBookmarkRequest,
+  GetJobBookmarkResponse as Schemas_GetJobBookmarkResponse,
+  GetJobRequest as Schemas_GetJobRequest,
+  GetJobResponse as Schemas_GetJobResponse,
+  GetJobRunRequest as Schemas_GetJobRunRequest,
+  GetJobRunResponse as Schemas_GetJobRunResponse,
+  GetJobRunsRequest as Schemas_GetJobRunsRequest,
+  GetJobRunsResponse as Schemas_GetJobRunsResponse,
+  GetJobsRequest as Schemas_GetJobsRequest,
+  GetJobsResponse as Schemas_GetJobsResponse,
+  GetMappingRequest as Schemas_GetMappingRequest,
+  GetMappingResponse as Schemas_GetMappingResponse,
+  GetMaterializedViewRefreshTaskRunRequest as Schemas_GetMaterializedViewRefreshTaskRunRequest,
+  GetMaterializedViewRefreshTaskRunResponse as Schemas_GetMaterializedViewRefreshTaskRunResponse,
+  GetMLTaskRunRequest as Schemas_GetMLTaskRunRequest,
+  GetMLTaskRunResponse as Schemas_GetMLTaskRunResponse,
+  GetMLTaskRunsRequest as Schemas_GetMLTaskRunsRequest,
+  GetMLTaskRunsResponse as Schemas_GetMLTaskRunsResponse,
+  GetMLTransformRequest as Schemas_GetMLTransformRequest,
+  GetMLTransformResponse as Schemas_GetMLTransformResponse,
+  GetMLTransformsRequest as Schemas_GetMLTransformsRequest,
+  GetMLTransformsResponse as Schemas_GetMLTransformsResponse,
+  GetPartitionIndexesRequest as Schemas_GetPartitionIndexesRequest,
+  GetPartitionIndexesResponse as Schemas_GetPartitionIndexesResponse,
+  GetPartitionRequest as Schemas_GetPartitionRequest,
+  GetPartitionResponse as Schemas_GetPartitionResponse,
+  GetPartitionsRequest as Schemas_GetPartitionsRequest,
+  GetPartitionsResponse as Schemas_GetPartitionsResponse,
+  GetPlanRequest as Schemas_GetPlanRequest,
+  GetPlanResponse as Schemas_GetPlanResponse,
+  GetRegistryInput as Schemas_GetRegistryInput,
+  GetRegistryResponse as Schemas_GetRegistryResponse,
+  GetResourcePoliciesRequest as Schemas_GetResourcePoliciesRequest,
+  GetResourcePoliciesResponse as Schemas_GetResourcePoliciesResponse,
+  GetResourcePolicyRequest as Schemas_GetResourcePolicyRequest,
+  GetResourcePolicyResponse as Schemas_GetResourcePolicyResponse,
+  GetSchemaByDefinitionInput as Schemas_GetSchemaByDefinitionInput,
+  GetSchemaByDefinitionResponse as Schemas_GetSchemaByDefinitionResponse,
+  GetSchemaInput as Schemas_GetSchemaInput,
+  GetSchemaResponse as Schemas_GetSchemaResponse,
+  GetSchemaVersionInput as Schemas_GetSchemaVersionInput,
+  GetSchemaVersionResponse as Schemas_GetSchemaVersionResponse,
+  GetSchemaVersionsDiffInput as Schemas_GetSchemaVersionsDiffInput,
+  GetSchemaVersionsDiffResponse as Schemas_GetSchemaVersionsDiffResponse,
+  GetSecurityConfigurationRequest as Schemas_GetSecurityConfigurationRequest,
+  GetSecurityConfigurationResponse as Schemas_GetSecurityConfigurationResponse,
+  GetSecurityConfigurationsRequest as Schemas_GetSecurityConfigurationsRequest,
+  GetSecurityConfigurationsResponse as Schemas_GetSecurityConfigurationsResponse,
+  GetSessionEndpointRequest as Schemas_GetSessionEndpointRequest,
+  GetSessionEndpointResponse as Schemas_GetSessionEndpointResponse,
+  GetSessionRequest as Schemas_GetSessionRequest,
+  GetSessionResponse as Schemas_GetSessionResponse,
+  GetStatementRequest as Schemas_GetStatementRequest,
+  GetStatementResponse as Schemas_GetStatementResponse,
+  GetSystemLogsForJobRunRequest as Schemas_GetSystemLogsForJobRunRequest,
+  GetSystemLogsForJobRunResponse as Schemas_GetSystemLogsForJobRunResponse,
+  GetSystemLogsForSessionRequest as Schemas_GetSystemLogsForSessionRequest,
+  GetSystemLogsForSessionResponse as Schemas_GetSystemLogsForSessionResponse,
+  GetTableOptimizerRequest as Schemas_GetTableOptimizerRequest,
+  GetTableOptimizerResponse as Schemas_GetTableOptimizerResponse,
+  GetTableRequest as Schemas_GetTableRequest,
+  GetTableResponse as Schemas_GetTableResponse,
+  GetTablesRequest as Schemas_GetTablesRequest,
+  GetTablesResponse as Schemas_GetTablesResponse,
+  GetTableVersionRequest as Schemas_GetTableVersionRequest,
+  GetTableVersionResponse as Schemas_GetTableVersionResponse,
+  GetTableVersionsRequest as Schemas_GetTableVersionsRequest,
+  GetTableVersionsResponse as Schemas_GetTableVersionsResponse,
+  GetTagsRequest as Schemas_GetTagsRequest,
+  GetTagsResponse as Schemas_GetTagsResponse,
+  GetTriggerRequest as Schemas_GetTriggerRequest,
+  GetTriggerResponse as Schemas_GetTriggerResponse,
+  GetTriggersRequest as Schemas_GetTriggersRequest,
+  GetTriggersResponse as Schemas_GetTriggersResponse,
+  GetUnfilteredPartitionMetadataRequest as Schemas_GetUnfilteredPartitionMetadataRequest,
+  GetUnfilteredPartitionMetadataResponse as Schemas_GetUnfilteredPartitionMetadataResponse,
+  GetUnfilteredPartitionsMetadataRequest as Schemas_GetUnfilteredPartitionsMetadataRequest,
+  GetUnfilteredPartitionsMetadataResponse as Schemas_GetUnfilteredPartitionsMetadataResponse,
+  GetUnfilteredTableMetadataRequest as Schemas_GetUnfilteredTableMetadataRequest,
+  GetUnfilteredTableMetadataResponse as Schemas_GetUnfilteredTableMetadataResponse,
+  GetUsageProfileRequest as Schemas_GetUsageProfileRequest,
+  GetUsageProfileResponse as Schemas_GetUsageProfileResponse,
+  GetUserDefinedFunctionRequest as Schemas_GetUserDefinedFunctionRequest,
+  GetUserDefinedFunctionResponse as Schemas_GetUserDefinedFunctionResponse,
+  GetUserDefinedFunctionsRequest as Schemas_GetUserDefinedFunctionsRequest,
+  GetUserDefinedFunctionsResponse as Schemas_GetUserDefinedFunctionsResponse,
+  GetWorkflowRequest as Schemas_GetWorkflowRequest,
+  GetWorkflowResponse as Schemas_GetWorkflowResponse,
+  GetWorkflowRunPropertiesRequest as Schemas_GetWorkflowRunPropertiesRequest,
+  GetWorkflowRunPropertiesResponse as Schemas_GetWorkflowRunPropertiesResponse,
+  GetWorkflowRunRequest as Schemas_GetWorkflowRunRequest,
+  GetWorkflowRunResponse as Schemas_GetWorkflowRunResponse,
+  GetWorkflowRunsRequest as Schemas_GetWorkflowRunsRequest,
+  GetWorkflowRunsResponse as Schemas_GetWorkflowRunsResponse,
+  GlueEncryptionException as Schemas_GlueEncryptionException,
+  IdempotentParameterMismatchException as Schemas_IdempotentParameterMismatchException,
+  IllegalBlueprintStateException as Schemas_IllegalBlueprintStateException,
+  IllegalSessionStateException as Schemas_IllegalSessionStateException,
+  IllegalWorkflowStateException as Schemas_IllegalWorkflowStateException,
+  ImportCatalogToGlueRequest as Schemas_ImportCatalogToGlueRequest,
+  IntegrationConflictOperationFault as Schemas_IntegrationConflictOperationFault,
+  IntegrationNotFoundFault as Schemas_IntegrationNotFoundFault,
+  IntegrationQuotaExceededFault as Schemas_IntegrationQuotaExceededFault,
+  InternalServerException as Schemas_InternalServerException,
+  InternalServiceException as Schemas_InternalServiceException,
+  InvalidInputException as Schemas_InvalidInputException,
+  InvalidIntegrationStateFault as Schemas_InvalidIntegrationStateFault,
+  InvalidStateException as Schemas_InvalidStateException,
+  KMSKeyNotAccessibleFault as Schemas_KMSKeyNotAccessibleFault,
+  ListAssetTypesRequest as Schemas_ListAssetTypesRequest,
+  ListAssetTypesResponse as Schemas_ListAssetTypesResponse,
+  ListBlueprintsRequest as Schemas_ListBlueprintsRequest,
+  ListBlueprintsResponse as Schemas_ListBlueprintsResponse,
+  ListColumnStatisticsTaskRunsRequest as Schemas_ListColumnStatisticsTaskRunsRequest,
+  ListColumnStatisticsTaskRunsResponse as Schemas_ListColumnStatisticsTaskRunsResponse,
+  ListConnectionTypesRequest as Schemas_ListConnectionTypesRequest,
+  ListConnectionTypesResponse as Schemas_ListConnectionTypesResponse,
+  ListCrawlersRequest as Schemas_ListCrawlersRequest,
+  ListCrawlersResponse as Schemas_ListCrawlersResponse,
+  ListCrawlsRequest as Schemas_ListCrawlsRequest,
+  ListCrawlsResponse as Schemas_ListCrawlsResponse,
+  ListCustomEntityTypesRequest as Schemas_ListCustomEntityTypesRequest,
+  ListCustomEntityTypesResponse as Schemas_ListCustomEntityTypesResponse,
+  ListDataQualityResultsRequest as Schemas_ListDataQualityResultsRequest,
+  ListDataQualityResultsResponse as Schemas_ListDataQualityResultsResponse,
+  ListDataQualityResultsV2Request as Schemas_ListDataQualityResultsV2Request,
+  ListDataQualityResultsV2Response as Schemas_ListDataQualityResultsV2Response,
+  ListDataQualityRuleRecommendationRunsRequest as Schemas_ListDataQualityRuleRecommendationRunsRequest,
+  ListDataQualityRuleRecommendationRunsResponse as Schemas_ListDataQualityRuleRecommendationRunsResponse,
+  ListDataQualityRulesetEvaluationRunsRequest as Schemas_ListDataQualityRulesetEvaluationRunsRequest,
+  ListDataQualityRulesetEvaluationRunsResponse as Schemas_ListDataQualityRulesetEvaluationRunsResponse,
+  ListDataQualityRulesetsRequest as Schemas_ListDataQualityRulesetsRequest,
+  ListDataQualityRulesetsResponse as Schemas_ListDataQualityRulesetsResponse,
+  ListDataQualityStatisticAnnotationsRequest as Schemas_ListDataQualityStatisticAnnotationsRequest,
+  ListDataQualityStatisticAnnotationsResponse as Schemas_ListDataQualityStatisticAnnotationsResponse,
+  ListDataQualityStatisticsRequest as Schemas_ListDataQualityStatisticsRequest,
+  ListDataQualityStatisticsResponse as Schemas_ListDataQualityStatisticsResponse,
+  ListDevEndpointsRequest as Schemas_ListDevEndpointsRequest,
+  ListDevEndpointsResponse as Schemas_ListDevEndpointsResponse,
+  ListEntitiesRequest as Schemas_ListEntitiesRequest,
+  ListEntitiesResponse as Schemas_ListEntitiesResponse,
+  ListFormTypesRequest as Schemas_ListFormTypesRequest,
+  ListFormTypesResponse as Schemas_ListFormTypesResponse,
+  ListGlossariesRequest as Schemas_ListGlossariesRequest,
+  ListGlossariesResponse as Schemas_ListGlossariesResponse,
+  ListGlossaryTermsRequest as Schemas_ListGlossaryTermsRequest,
+  ListGlossaryTermsResponse as Schemas_ListGlossaryTermsResponse,
+  ListIntegrationResourcePropertiesRequest as Schemas_ListIntegrationResourcePropertiesRequest,
+  ListIntegrationResourcePropertiesResponse as Schemas_ListIntegrationResourcePropertiesResponse,
+  ListIntegrationTablePropertiesRequest as Schemas_ListIntegrationTablePropertiesRequest,
+  ListIntegrationTablePropertiesResponse as Schemas_ListIntegrationTablePropertiesResponse,
+  ListIterableFormsRequest as Schemas_ListIterableFormsRequest,
+  ListIterableFormsResponse as Schemas_ListIterableFormsResponse,
+  ListJobsRequest as Schemas_ListJobsRequest,
+  ListJobsResponse as Schemas_ListJobsResponse,
+  ListMaterializedViewRefreshTaskRunsRequest as Schemas_ListMaterializedViewRefreshTaskRunsRequest,
+  ListMaterializedViewRefreshTaskRunsResponse as Schemas_ListMaterializedViewRefreshTaskRunsResponse,
+  ListMLTransformsRequest as Schemas_ListMLTransformsRequest,
+  ListMLTransformsResponse as Schemas_ListMLTransformsResponse,
+  ListRegistriesInput as Schemas_ListRegistriesInput,
+  ListRegistriesResponse as Schemas_ListRegistriesResponse,
+  ListSchemasInput as Schemas_ListSchemasInput,
+  ListSchemasResponse as Schemas_ListSchemasResponse,
+  ListSchemaVersionsInput as Schemas_ListSchemaVersionsInput,
+  ListSchemaVersionsResponse as Schemas_ListSchemaVersionsResponse,
+  ListSessionsRequest as Schemas_ListSessionsRequest,
+  ListSessionsResponse as Schemas_ListSessionsResponse,
+  ListStatementsRequest as Schemas_ListStatementsRequest,
+  ListStatementsResponse as Schemas_ListStatementsResponse,
+  ListTableOptimizerRunsRequest as Schemas_ListTableOptimizerRunsRequest,
+  ListTableOptimizerRunsResponse as Schemas_ListTableOptimizerRunsResponse,
+  ListTriggersRequest as Schemas_ListTriggersRequest,
+  ListTriggersResponse as Schemas_ListTriggersResponse,
+  ListUsageProfilesRequest as Schemas_ListUsageProfilesRequest,
+  ListUsageProfilesResponse as Schemas_ListUsageProfilesResponse,
+  ListWorkflowsRequest as Schemas_ListWorkflowsRequest,
+  ListWorkflowsResponse as Schemas_ListWorkflowsResponse,
+  MaterializedViewRefreshTaskNotRunningException as Schemas_MaterializedViewRefreshTaskNotRunningException,
+  MaterializedViewRefreshTaskRunningException as Schemas_MaterializedViewRefreshTaskRunningException,
+  MaterializedViewRefreshTaskStoppingException as Schemas_MaterializedViewRefreshTaskStoppingException,
+  MLTransformNotReadyException as Schemas_MLTransformNotReadyException,
+  ModifyIntegrationRequest as Schemas_ModifyIntegrationRequest,
+  ModifyIntegrationResponse as Schemas_ModifyIntegrationResponse,
+  NoScheduleException as Schemas_NoScheduleException,
+  OperationNotSupportedException as Schemas_OperationNotSupportedException,
+  OperationTimeoutException as Schemas_OperationTimeoutException,
+  PermissionTypeMismatchException as Schemas_PermissionTypeMismatchException,
+  PublishDataQualityResultV2Request as Schemas_PublishDataQualityResultV2Request,
+  PublishDataQualityResultV2Response as Schemas_PublishDataQualityResultV2Response,
+  PutAssetRequest as Schemas_PutAssetRequest,
+  PutAssetResponse as Schemas_PutAssetResponse,
+  PutAssetTypeRequest as Schemas_PutAssetTypeRequest,
+  PutAssetTypeResponse as Schemas_PutAssetTypeResponse,
+  PutAttachmentRequest as Schemas_PutAttachmentRequest,
+  PutAttachmentResponse as Schemas_PutAttachmentResponse,
+  PutDataCatalogEncryptionSettingsRequest as Schemas_PutDataCatalogEncryptionSettingsRequest,
+  PutDataCatalogExportConfigurationInput as Schemas_PutDataCatalogExportConfigurationInput,
+  PutDataCatalogExportConfigurationOutput as Schemas_PutDataCatalogExportConfigurationOutput,
+  PutDataQualityProfileAnnotationRequest as Schemas_PutDataQualityProfileAnnotationRequest,
+  PutFormTypeRequest as Schemas_PutFormTypeRequest,
+  PutFormTypeResponse as Schemas_PutFormTypeResponse,
+  PutResourcePolicyRequest as Schemas_PutResourcePolicyRequest,
+  PutResourcePolicyResponse as Schemas_PutResourcePolicyResponse,
+  PutSchemaVersionMetadataInput as Schemas_PutSchemaVersionMetadataInput,
+  PutSchemaVersionMetadataResponse as Schemas_PutSchemaVersionMetadataResponse,
+  PutWorkflowRunPropertiesRequest as Schemas_PutWorkflowRunPropertiesRequest,
+  QuerySchemaVersionMetadataInput as Schemas_QuerySchemaVersionMetadataInput,
+  QuerySchemaVersionMetadataResponse as Schemas_QuerySchemaVersionMetadataResponse,
+  RegisterConnectionTypeRequest as Schemas_RegisterConnectionTypeRequest,
+  RegisterConnectionTypeResponse as Schemas_RegisterConnectionTypeResponse,
+  RegisterSchemaVersionInput as Schemas_RegisterSchemaVersionInput,
+  RegisterSchemaVersionResponse as Schemas_RegisterSchemaVersionResponse,
+  RemoveSchemaVersionMetadataInput as Schemas_RemoveSchemaVersionMetadataInput,
+  RemoveSchemaVersionMetadataResponse as Schemas_RemoveSchemaVersionMetadataResponse,
+  ResetJobBookmarkRequest as Schemas_ResetJobBookmarkRequest,
+  ResetJobBookmarkResponse as Schemas_ResetJobBookmarkResponse,
+  ResourceNotFoundException as Schemas_ResourceNotFoundException,
+  ResourceNotReadyException as Schemas_ResourceNotReadyException,
+  ResourceNumberLimitExceededException as Schemas_ResourceNumberLimitExceededException,
+  ResumeWorkflowRunRequest as Schemas_ResumeWorkflowRunRequest,
+  ResumeWorkflowRunResponse as Schemas_ResumeWorkflowRunResponse,
+  RunStatementRequest as Schemas_RunStatementRequest,
+  RunStatementResponse as Schemas_RunStatementResponse,
+  SchedulerNotRunningException as Schemas_SchedulerNotRunningException,
+  SchedulerRunningException as Schemas_SchedulerRunningException,
+  SchedulerTransitioningException as Schemas_SchedulerTransitioningException,
+  SearchAssetsInput as Schemas_SearchAssetsInput,
+  SearchAssetsOutput as Schemas_SearchAssetsOutput,
+  SearchTablesRequest as Schemas_SearchTablesRequest,
+  SearchTablesResponse as Schemas_SearchTablesResponse,
+  SessionBusyException as Schemas_SessionBusyException,
+  StartBlueprintRunRequest as Schemas_StartBlueprintRunRequest,
+  StartBlueprintRunResponse as Schemas_StartBlueprintRunResponse,
+  StartColumnStatisticsTaskRunRequest as Schemas_StartColumnStatisticsTaskRunRequest,
+  StartColumnStatisticsTaskRunResponse as Schemas_StartColumnStatisticsTaskRunResponse,
+  StartColumnStatisticsTaskRunScheduleRequest as Schemas_StartColumnStatisticsTaskRunScheduleRequest,
+  StartCrawlerRequest as Schemas_StartCrawlerRequest,
+  StartCrawlerScheduleRequest as Schemas_StartCrawlerScheduleRequest,
+  StartDataQualityRuleRecommendationRunRequest as Schemas_StartDataQualityRuleRecommendationRunRequest,
+  StartDataQualityRuleRecommendationRunResponse as Schemas_StartDataQualityRuleRecommendationRunResponse,
+  StartDataQualityRulesetEvaluationRunRequest as Schemas_StartDataQualityRulesetEvaluationRunRequest,
+  StartDataQualityRulesetEvaluationRunResponse as Schemas_StartDataQualityRulesetEvaluationRunResponse,
+  StartExportLabelsTaskRunRequest as Schemas_StartExportLabelsTaskRunRequest,
+  StartExportLabelsTaskRunResponse as Schemas_StartExportLabelsTaskRunResponse,
+  StartImportLabelsTaskRunRequest as Schemas_StartImportLabelsTaskRunRequest,
+  StartImportLabelsTaskRunResponse as Schemas_StartImportLabelsTaskRunResponse,
+  StartJobRunRequest as Schemas_StartJobRunRequest,
+  StartJobRunResponse as Schemas_StartJobRunResponse,
+  StartMaterializedViewRefreshTaskRunRequest as Schemas_StartMaterializedViewRefreshTaskRunRequest,
+  StartMaterializedViewRefreshTaskRunResponse as Schemas_StartMaterializedViewRefreshTaskRunResponse,
+  StartMLEvaluationTaskRunRequest as Schemas_StartMLEvaluationTaskRunRequest,
+  StartMLEvaluationTaskRunResponse as Schemas_StartMLEvaluationTaskRunResponse,
+  StartMLLabelingSetGenerationTaskRunRequest as Schemas_StartMLLabelingSetGenerationTaskRunRequest,
+  StartMLLabelingSetGenerationTaskRunResponse as Schemas_StartMLLabelingSetGenerationTaskRunResponse,
+  StartTriggerRequest as Schemas_StartTriggerRequest,
+  StartTriggerResponse as Schemas_StartTriggerResponse,
+  StartWorkflowRunRequest as Schemas_StartWorkflowRunRequest,
+  StartWorkflowRunResponse as Schemas_StartWorkflowRunResponse,
+  StopColumnStatisticsTaskRunRequest as Schemas_StopColumnStatisticsTaskRunRequest,
+  StopColumnStatisticsTaskRunScheduleRequest as Schemas_StopColumnStatisticsTaskRunScheduleRequest,
+  StopCrawlerRequest as Schemas_StopCrawlerRequest,
+  StopCrawlerScheduleRequest as Schemas_StopCrawlerScheduleRequest,
+  StopMaterializedViewRefreshTaskRunRequest as Schemas_StopMaterializedViewRefreshTaskRunRequest,
+  StopSessionRequest as Schemas_StopSessionRequest,
+  StopSessionResponse as Schemas_StopSessionResponse,
+  StopTriggerRequest as Schemas_StopTriggerRequest,
+  StopTriggerResponse as Schemas_StopTriggerResponse,
+  StopWorkflowRunRequest as Schemas_StopWorkflowRunRequest,
+  TagResourceRequest as Schemas_TagResourceRequest,
+  TargetResourceNotFound as Schemas_TargetResourceNotFound,
+  TestConnectionRequest as Schemas_TestConnectionRequest,
+  ThrottlingException as Schemas_ThrottlingException,
+  UntagResourceRequest as Schemas_UntagResourceRequest,
+  UpdateAssetRequest as Schemas_UpdateAssetRequest,
+  UpdateAssetResponse as Schemas_UpdateAssetResponse,
+  UpdateBlueprintRequest as Schemas_UpdateBlueprintRequest,
+  UpdateBlueprintResponse as Schemas_UpdateBlueprintResponse,
+  UpdateCatalogRequest as Schemas_UpdateCatalogRequest,
+  UpdateClassifierRequest as Schemas_UpdateClassifierRequest,
+  UpdateColumnStatisticsForPartitionRequest as Schemas_UpdateColumnStatisticsForPartitionRequest,
+  UpdateColumnStatisticsForPartitionResponse as Schemas_UpdateColumnStatisticsForPartitionResponse,
+  UpdateColumnStatisticsForTableRequest as Schemas_UpdateColumnStatisticsForTableRequest,
+  UpdateColumnStatisticsForTableResponse as Schemas_UpdateColumnStatisticsForTableResponse,
+  UpdateColumnStatisticsTaskSettingsRequest as Schemas_UpdateColumnStatisticsTaskSettingsRequest,
+  UpdateConnectionRequest as Schemas_UpdateConnectionRequest,
+  UpdateCrawlerRequest as Schemas_UpdateCrawlerRequest,
+  UpdateCrawlerScheduleRequest as Schemas_UpdateCrawlerScheduleRequest,
+  UpdateDatabaseRequest as Schemas_UpdateDatabaseRequest,
+  UpdateDataQualityRulesetRequest as Schemas_UpdateDataQualityRulesetRequest,
+  UpdateDataQualityRulesetResponse as Schemas_UpdateDataQualityRulesetResponse,
+  UpdateDevEndpointRequest as Schemas_UpdateDevEndpointRequest,
+  UpdateGlossaryRequest as Schemas_UpdateGlossaryRequest,
+  UpdateGlossaryResponse as Schemas_UpdateGlossaryResponse,
+  UpdateGlossaryTermRequest as Schemas_UpdateGlossaryTermRequest,
+  UpdateGlossaryTermResponse as Schemas_UpdateGlossaryTermResponse,
+  UpdateGlueIdentityCenterConfigurationRequest as Schemas_UpdateGlueIdentityCenterConfigurationRequest,
+  UpdateIntegrationResourcePropertyRequest as Schemas_UpdateIntegrationResourcePropertyRequest,
+  UpdateIntegrationResourcePropertyResponse as Schemas_UpdateIntegrationResourcePropertyResponse,
+  UpdateIntegrationTablePropertiesRequest as Schemas_UpdateIntegrationTablePropertiesRequest,
+  UpdateJobFromSourceControlRequest as Schemas_UpdateJobFromSourceControlRequest,
+  UpdateJobFromSourceControlResponse as Schemas_UpdateJobFromSourceControlResponse,
+  UpdateJobRequest as Schemas_UpdateJobRequest,
+  UpdateJobResponse as Schemas_UpdateJobResponse,
+  UpdateMLTransformRequest as Schemas_UpdateMLTransformRequest,
+  UpdateMLTransformResponse as Schemas_UpdateMLTransformResponse,
+  UpdatePartitionRequest as Schemas_UpdatePartitionRequest,
+  UpdateRegistryInput as Schemas_UpdateRegistryInput,
+  UpdateRegistryResponse as Schemas_UpdateRegistryResponse,
+  UpdateSchemaInput as Schemas_UpdateSchemaInput,
+  UpdateSchemaResponse as Schemas_UpdateSchemaResponse,
+  UpdateSourceControlFromJobRequest as Schemas_UpdateSourceControlFromJobRequest,
+  UpdateSourceControlFromJobResponse as Schemas_UpdateSourceControlFromJobResponse,
+  UpdateTableOptimizerRequest as Schemas_UpdateTableOptimizerRequest,
+  UpdateTableRequest as Schemas_UpdateTableRequest,
+  UpdateTriggerRequest as Schemas_UpdateTriggerRequest,
+  UpdateTriggerResponse as Schemas_UpdateTriggerResponse,
+  UpdateUsageProfileRequest as Schemas_UpdateUsageProfileRequest,
+  UpdateUsageProfileResponse as Schemas_UpdateUsageProfileResponse,
+  UpdateUserDefinedFunctionRequest as Schemas_UpdateUserDefinedFunctionRequest,
+  UpdateWorkflowRequest as Schemas_UpdateWorkflowRequest,
+  UpdateWorkflowResponse as Schemas_UpdateWorkflowResponse,
+  ValidationException as Schemas_ValidationException,
+  VersionMismatchException as Schemas_VersionMismatchException,
+} from "./schemas.js";
+
+export const glueService: AwsServiceDefinition = {
+  service: "com.amazonaws.glue#AWSGlue",
+  version: "2017-03-31",
+  protocol: "awsJson1_1",
+  signingName: "glue",
+  routes: {
+    standard: [
+      {
+        locations: ["aws", "aws-us-gov"],
+        url: "https://glue.{region}.amazonaws.com",
+      },
+      {
+        locations: ["aws-cn"],
+        url: "https://glue.{region}.amazonaws.com.cn",
+      },
+      {
+        locations: ["aws-iso"],
+        url: "https://glue.{region}.c2s.ic.gov",
+      },
+      {
+        locations: ["aws-iso-b"],
+        url: "https://glue.{region}.sc2s.sgov.gov",
+      },
+      {
+        locations: ["aws-iso-f"],
+        url: "https://glue.{region}.csp.hci.ic.gov",
+      },
+      {
+        locations: ["aws-eusc"],
+        url: "https://glue.{region}.amazonaws.eu",
+      },
+    ],
+    fips: [
+      {
+        locations: ["aws", "aws-us-gov"],
+        url: "https://glue-fips.{region}.amazonaws.com",
+      },
+      {
+        locations: ["aws-cn"],
+        url: "https://glue-fips.{region}.amazonaws.com.cn",
+      },
+      {
+        locations: ["aws-iso"],
+        url: "https://glue-fips.{region}.c2s.ic.gov",
+      },
+      {
+        locations: ["aws-iso-b"],
+        url: "https://glue-fips.{region}.sc2s.sgov.gov",
+      },
+      {
+        locations: ["aws-iso-f"],
+        url: "https://glue-fips.{region}.csp.hci.ic.gov",
+      },
+      {
+        locations: ["aws-eusc"],
+        url: "https://glue-fips.{region}.amazonaws.eu",
+      },
+    ],
+    dualStack: [
+      {
+        locations: ["aws", "aws-us-gov"],
+        url: "https://glue.{region}.api.aws",
+      },
+      {
+        locations: ["aws-cn"],
+        url: "https://glue.{region}.api.amazonwebservices.com.cn",
+      },
+      {
+        locations: ["aws-iso"],
+        url: "https://glue.{region}.api.aws.ic.gov",
+      },
+      {
+        locations: ["aws-iso-b"],
+        url: "https://glue.{region}.api.aws.scloud",
+      },
+      {
+        locations: ["aws-iso-f"],
+        url: "https://glue.{region}.api.aws.hci.ic.gov",
+      },
+      {
+        locations: ["aws-eusc"],
+        url: "https://glue.{region}.api.amazonwebservices.eu",
+      },
+    ],
+    fipsDualStack: [
+      {
+        locations: ["aws", "aws-us-gov"],
+        url: "https://glue-fips.{region}.api.aws",
+      },
+      {
+        locations: ["aws-cn"],
+        url: "https://glue-fips.{region}.api.amazonwebservices.com.cn",
+      },
+      {
+        locations: ["aws-iso"],
+        url: "https://glue-fips.{region}.api.aws.ic.gov",
+      },
+      {
+        locations: ["aws-iso-b"],
+        url: "https://glue-fips.{region}.api.aws.scloud",
+      },
+      {
+        locations: ["aws-iso-f"],
+        url: "https://glue-fips.{region}.api.aws.hci.ic.gov",
+      },
+      {
+        locations: ["aws-eusc"],
+        url: "https://glue-fips.{region}.api.amazonwebservices.eu",
+      },
+    ],
+    custom: [
+      {
+        locations: [
+          "aws",
+          "aws-us-gov",
+          "aws-cn",
+          "aws-iso",
+          "aws-iso-b",
+          "aws-iso-f",
+          "aws-eusc",
+        ],
+        url: "{url}",
+      },
+    ],
+  },
+};
+
+const glueErrorAccessDeniedException = {
+  name: "AccessDeniedException",
+  retryable: null,
+  schema: Schemas_AccessDeniedException,
+};
+
+const glueErrorConcurrentModificationException = {
+  name: "ConcurrentModificationException",
+  retryable: null,
+  schema: Schemas_ConcurrentModificationException,
+};
+
+const glueErrorEntityNotFoundException = {
+  name: "EntityNotFoundException",
+  retryable: null,
+  schema: Schemas_EntityNotFoundException,
+};
+
+const glueErrorInvalidInputException = {
+  name: "InvalidInputException",
+  retryable: null,
+  schema: Schemas_InvalidInputException,
+};
+
+const glueErrorThrottlingException = {
+  name: "ThrottlingException",
+  retryable: null,
+  schema: Schemas_ThrottlingException,
+};
+
+const glueErrorInternalServiceException = {
+  name: "InternalServiceException",
+  retryable: null,
+  schema: Schemas_InternalServiceException,
+};
+
+const glueErrorAlreadyExistsException = {
+  name: "AlreadyExistsException",
+  retryable: null,
+  schema: Schemas_AlreadyExistsException,
+};
+
+const glueErrorGlueEncryptionException = {
+  name: "GlueEncryptionException",
+  retryable: null,
+  schema: Schemas_GlueEncryptionException,
+};
+
+const glueErrorOperationTimeoutException = {
+  name: "OperationTimeoutException",
+  retryable: null,
+  schema: Schemas_OperationTimeoutException,
+};
+
+const glueErrorResourceNumberLimitExceededException = {
+  name: "ResourceNumberLimitExceededException",
+  retryable: null,
+  schema: Schemas_ResourceNumberLimitExceededException,
+};
+
+const glueErrorResourceNotReadyException = {
+  name: "ResourceNotReadyException",
+  retryable: null,
+  schema: Schemas_ResourceNotReadyException,
+};
+
+const glueErrorFederationSourceException = {
+  name: "FederationSourceException",
+  retryable: null,
+  schema: Schemas_FederationSourceException,
+};
+
+const glueErrorFederationSourceRetryableException = {
+  name: "FederationSourceRetryableException",
+  retryable: null,
+  schema: Schemas_FederationSourceRetryableException,
+};
+
+const glueErrorInvalidStateException = {
+  name: "InvalidStateException",
+  retryable: null,
+  schema: Schemas_InvalidStateException,
+};
+
+const glueErrorIllegalSessionStateException = {
+  name: "IllegalSessionStateException",
+  retryable: null,
+  schema: Schemas_IllegalSessionStateException,
+};
+
+const glueErrorFederatedResourceAlreadyExistsException = {
+  name: "FederatedResourceAlreadyExistsException",
+  retryable: null,
+  schema: Schemas_FederatedResourceAlreadyExistsException,
+};
+
+const glueErrorColumnStatisticsTaskRunningException = {
+  name: "ColumnStatisticsTaskRunningException",
+  retryable: null,
+  schema: Schemas_ColumnStatisticsTaskRunningException,
+};
+
+const glueErrorIdempotentParameterMismatchException = {
+  name: "IdempotentParameterMismatchException",
+  retryable: null,
+  schema: Schemas_IdempotentParameterMismatchException,
+};
+
+const glueErrorValidationException = {
+  name: "ValidationException",
+  retryable: null,
+  schema: Schemas_ValidationException,
+};
+
+const glueErrorConflictException = {
+  name: "ConflictException",
+  retryable: null,
+  schema: Schemas_ConflictException,
+};
+
+const glueErrorKMSKeyNotAccessibleFault = {
+  name: "KMSKeyNotAccessibleFault",
+  retryable: null,
+  schema: Schemas_KMSKeyNotAccessibleFault,
+};
+
+const glueErrorIntegrationQuotaExceededFault = {
+  name: "IntegrationQuotaExceededFault",
+  retryable: null,
+  schema: Schemas_IntegrationQuotaExceededFault,
+};
+
+const glueErrorResourceNotFoundException = {
+  name: "ResourceNotFoundException",
+  retryable: null,
+  schema: Schemas_ResourceNotFoundException,
+};
+
+const glueErrorIntegrationConflictOperationFault = {
+  name: "IntegrationConflictOperationFault",
+  retryable: null,
+  schema: Schemas_IntegrationConflictOperationFault,
+};
+
+const glueErrorInternalServerException = {
+  name: "InternalServerException",
+  retryable: null,
+  schema: Schemas_InternalServerException,
+};
+
+const glueErrorOperationNotSupportedException = {
+  name: "OperationNotSupportedException",
+  retryable: null,
+  schema: Schemas_OperationNotSupportedException,
+};
+
+const glueErrorCrawlerRunningException = {
+  name: "CrawlerRunningException",
+  retryable: null,
+  schema: Schemas_CrawlerRunningException,
+};
+
+const glueErrorSchedulerTransitioningException = {
+  name: "SchedulerTransitioningException",
+  retryable: null,
+  schema: Schemas_SchedulerTransitioningException,
+};
+
+const glueErrorInvalidIntegrationStateFault = {
+  name: "InvalidIntegrationStateFault",
+  retryable: null,
+  schema: Schemas_InvalidIntegrationStateFault,
+};
+
+const glueErrorIntegrationNotFoundFault = {
+  name: "IntegrationNotFoundFault",
+  retryable: null,
+  schema: Schemas_IntegrationNotFoundFault,
+};
+
+const glueErrorConditionCheckFailureException = {
+  name: "ConditionCheckFailureException",
+  retryable: null,
+  schema: Schemas_ConditionCheckFailureException,
+};
+
+const glueErrorTargetResourceNotFound = {
+  name: "TargetResourceNotFound",
+  retryable: null,
+  schema: Schemas_TargetResourceNotFound,
+};
+
+const glueErrorPermissionTypeMismatchException = {
+  name: "PermissionTypeMismatchException",
+  retryable: null,
+  schema: Schemas_PermissionTypeMismatchException,
+};
+
+const glueErrorConcurrentRunsExceededException = {
+  name: "ConcurrentRunsExceededException",
+  retryable: null,
+  schema: Schemas_ConcurrentRunsExceededException,
+};
+
+const glueErrorIllegalWorkflowStateException = {
+  name: "IllegalWorkflowStateException",
+  retryable: null,
+  schema: Schemas_IllegalWorkflowStateException,
+};
+
+const glueErrorSessionBusyException = {
+  name: "SessionBusyException",
+  retryable: null,
+  schema: Schemas_SessionBusyException,
+};
+
+const glueErrorIllegalBlueprintStateException = {
+  name: "IllegalBlueprintStateException",
+  retryable: null,
+  schema: Schemas_IllegalBlueprintStateException,
+};
+
+const glueErrorNoScheduleException = {
+  name: "NoScheduleException",
+  retryable: null,
+  schema: Schemas_NoScheduleException,
+};
+
+const glueErrorSchedulerRunningException = {
+  name: "SchedulerRunningException",
+  retryable: null,
+  schema: Schemas_SchedulerRunningException,
+};
+
+const glueErrorMLTransformNotReadyException = {
+  name: "MLTransformNotReadyException",
+  retryable: null,
+  schema: Schemas_MLTransformNotReadyException,
+};
+
+const glueErrorMaterializedViewRefreshTaskRunningException = {
+  name: "MaterializedViewRefreshTaskRunningException",
+  retryable: null,
+  schema: Schemas_MaterializedViewRefreshTaskRunningException,
+};
+
+const glueErrorColumnStatisticsTaskNotRunningException = {
+  name: "ColumnStatisticsTaskNotRunningException",
+  retryable: null,
+  schema: Schemas_ColumnStatisticsTaskNotRunningException,
+};
+
+const glueErrorColumnStatisticsTaskStoppingException = {
+  name: "ColumnStatisticsTaskStoppingException",
+  retryable: null,
+  schema: Schemas_ColumnStatisticsTaskStoppingException,
+};
+
+const glueErrorCrawlerNotRunningException = {
+  name: "CrawlerNotRunningException",
+  retryable: null,
+  schema: Schemas_CrawlerNotRunningException,
+};
+
+const glueErrorCrawlerStoppingException = {
+  name: "CrawlerStoppingException",
+  retryable: null,
+  schema: Schemas_CrawlerStoppingException,
+};
+
+const glueErrorSchedulerNotRunningException = {
+  name: "SchedulerNotRunningException",
+  retryable: null,
+  schema: Schemas_SchedulerNotRunningException,
+};
+
+const glueErrorMaterializedViewRefreshTaskNotRunningException = {
+  name: "MaterializedViewRefreshTaskNotRunningException",
+  retryable: null,
+  schema: Schemas_MaterializedViewRefreshTaskNotRunningException,
+};
+
+const glueErrorMaterializedViewRefreshTaskStoppingException = {
+  name: "MaterializedViewRefreshTaskStoppingException",
+  retryable: null,
+  schema: Schemas_MaterializedViewRefreshTaskStoppingException,
+};
+
+const glueErrorVersionMismatchException = {
+  name: "VersionMismatchException",
+  retryable: null,
+  schema: Schemas_VersionMismatchException,
+};
+
+const associateGlossaryTermsOperation = () =>
+  ({
+    name: "AssociateGlossaryTerms",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.AssociateGlossaryTerms",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    idempotencyTokens: ["ClientToken"],
+    requestFields: {
+      payload: Schemas_AssociateGlossaryTermsRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_AssociateGlossaryTermsRequest,
+    output: Schemas_AssociateGlossaryTermsResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorConcurrentModificationException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorThrottlingException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const batchCreatePartitionOperation = () =>
+  ({
+    name: "BatchCreatePartition",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.BatchCreatePartition",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_BatchCreatePartitionRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_BatchCreatePartitionRequest,
+    output: Schemas_BatchCreatePartitionResponse,
+    errors: [
+      glueErrorAlreadyExistsException,
+      glueErrorConcurrentModificationException,
+      glueErrorEntityNotFoundException,
+      glueErrorGlueEncryptionException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorResourceNumberLimitExceededException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const batchDeleteConnectionOperation = () =>
+  ({
+    name: "BatchDeleteConnection",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.BatchDeleteConnection",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_BatchDeleteConnectionRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_BatchDeleteConnectionRequest,
+    output: Schemas_BatchDeleteConnectionResponse,
+    errors: [
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const batchDeletePartitionOperation = () =>
+  ({
+    name: "BatchDeletePartition",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.BatchDeletePartition",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_BatchDeletePartitionRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_BatchDeletePartitionRequest,
+    output: Schemas_BatchDeletePartitionResponse,
+    errors: [
+      glueErrorConcurrentModificationException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const batchDeleteTableOperation = () =>
+  ({
+    name: "BatchDeleteTable",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.BatchDeleteTable",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_BatchDeleteTableRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_BatchDeleteTableRequest,
+    output: Schemas_BatchDeleteTableResponse,
+    errors: [
+      glueErrorConcurrentModificationException,
+      glueErrorEntityNotFoundException,
+      glueErrorGlueEncryptionException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorResourceNotReadyException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const batchDeleteTableVersionOperation = () =>
+  ({
+    name: "BatchDeleteTableVersion",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.BatchDeleteTableVersion",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_BatchDeleteTableVersionRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_BatchDeleteTableVersionRequest,
+    output: Schemas_BatchDeleteTableVersionResponse,
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const batchGetBlueprintsOperation = () =>
+  ({
+    name: "BatchGetBlueprints",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.BatchGetBlueprints",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_BatchGetBlueprintsRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_BatchGetBlueprintsRequest,
+    output: Schemas_BatchGetBlueprintsResponse,
+    errors: [
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const batchGetCrawlersOperation = () =>
+  ({
+    name: "BatchGetCrawlers",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.BatchGetCrawlers",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_BatchGetCrawlersRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_BatchGetCrawlersRequest,
+    output: Schemas_BatchGetCrawlersResponse,
+    errors: [
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+    ],
+  }) as const;
+
+const batchGetCustomEntityTypesOperation = () =>
+  ({
+    name: "BatchGetCustomEntityTypes",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.BatchGetCustomEntityTypes",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_BatchGetCustomEntityTypesRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_BatchGetCustomEntityTypesRequest,
+    output: Schemas_BatchGetCustomEntityTypesResponse,
+    errors: [
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const batchGetDataQualityResultOperation = () =>
+  ({
+    name: "BatchGetDataQualityResult",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.BatchGetDataQualityResult",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_BatchGetDataQualityResultRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_BatchGetDataQualityResultRequest,
+    output: Schemas_BatchGetDataQualityResultResponse,
+    errors: [
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const batchGetDataQualityResultV2Operation = () =>
+  ({
+    name: "BatchGetDataQualityResultV2",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.BatchGetDataQualityResultV2",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_BatchGetDataQualityResultV2Request.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_BatchGetDataQualityResultV2Request,
+    output: Schemas_BatchGetDataQualityResultV2Response,
+    errors: [
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const batchGetDataQualityRulesetEvaluationRunOperation = () =>
+  ({
+    name: "BatchGetDataQualityRulesetEvaluationRun",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.BatchGetDataQualityRulesetEvaluationRun",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_BatchGetDataQualityRulesetEvaluationRunRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_BatchGetDataQualityRulesetEvaluationRunRequest,
+    output: Schemas_BatchGetDataQualityRulesetEvaluationRunResponse,
+    errors: [
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const batchGetDevEndpointsOperation = () =>
+  ({
+    name: "BatchGetDevEndpoints",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.BatchGetDevEndpoints",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_BatchGetDevEndpointsRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_BatchGetDevEndpointsRequest,
+    output: Schemas_BatchGetDevEndpointsResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const batchGetIterableFormsOperation = () =>
+  ({
+    name: "BatchGetIterableForms",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.BatchGetIterableForms",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_BatchGetIterableFormsRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_BatchGetIterableFormsRequest,
+    output: Schemas_BatchGetIterableFormsResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorThrottlingException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const batchGetJobsOperation = () =>
+  ({
+    name: "BatchGetJobs",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.BatchGetJobs",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_BatchGetJobsRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_BatchGetJobsRequest,
+    output: Schemas_BatchGetJobsResponse,
+    errors: [
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const batchGetPartitionOperation = () =>
+  ({
+    name: "BatchGetPartition",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.BatchGetPartition",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_BatchGetPartitionRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_BatchGetPartitionRequest,
+    output: Schemas_BatchGetPartitionResponse,
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorFederationSourceException,
+      glueErrorFederationSourceRetryableException,
+      glueErrorGlueEncryptionException,
+      glueErrorInvalidInputException,
+      glueErrorInvalidStateException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const batchGetTableOptimizerOperation = () =>
+  ({
+    name: "BatchGetTableOptimizer",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.BatchGetTableOptimizer",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_BatchGetTableOptimizerRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_BatchGetTableOptimizerRequest,
+    output: Schemas_BatchGetTableOptimizerResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorThrottlingException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const batchGetTriggersOperation = () =>
+  ({
+    name: "BatchGetTriggers",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.BatchGetTriggers",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_BatchGetTriggersRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_BatchGetTriggersRequest,
+    output: Schemas_BatchGetTriggersResponse,
+    errors: [
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const batchGetWorkflowsOperation = () =>
+  ({
+    name: "BatchGetWorkflows",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.BatchGetWorkflows",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_BatchGetWorkflowsRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_BatchGetWorkflowsRequest,
+    output: Schemas_BatchGetWorkflowsResponse,
+    errors: [
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const batchPutDataQualityStatisticAnnotationOperation = () =>
+  ({
+    name: "BatchPutDataQualityStatisticAnnotation",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.BatchPutDataQualityStatisticAnnotation",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_BatchPutDataQualityStatisticAnnotationRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_BatchPutDataQualityStatisticAnnotationRequest,
+    output: Schemas_BatchPutDataQualityStatisticAnnotationResponse,
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorResourceNumberLimitExceededException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const batchStopJobRunOperation = () =>
+  ({
+    name: "BatchStopJobRun",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.BatchStopJobRun",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_BatchStopJobRunRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_BatchStopJobRunRequest,
+    output: Schemas_BatchStopJobRunResponse,
+    errors: [
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const batchUpdatePartitionOperation = () =>
+  ({
+    name: "BatchUpdatePartition",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.BatchUpdatePartition",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_BatchUpdatePartitionRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_BatchUpdatePartitionRequest,
+    output: Schemas_BatchUpdatePartitionResponse,
+    errors: [
+      glueErrorConcurrentModificationException,
+      glueErrorEntityNotFoundException,
+      glueErrorGlueEncryptionException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const cancelDataQualityRuleRecommendationRunOperation = () =>
+  ({
+    name: "CancelDataQualityRuleRecommendationRun",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.CancelDataQualityRuleRecommendationRun",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_CancelDataQualityRuleRecommendationRunRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_CancelDataQualityRuleRecommendationRunRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const cancelDataQualityRulesetEvaluationRunOperation = () =>
+  ({
+    name: "CancelDataQualityRulesetEvaluationRun",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.CancelDataQualityRulesetEvaluationRun",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_CancelDataQualityRulesetEvaluationRunRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_CancelDataQualityRulesetEvaluationRunRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const cancelMLTaskRunOperation = () =>
+  ({
+    name: "CancelMLTaskRun",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.CancelMLTaskRun",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_CancelMLTaskRunRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_CancelMLTaskRunRequest,
+    output: Schemas_CancelMLTaskRunResponse,
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const cancelStatementOperation = () =>
+  ({
+    name: "CancelStatement",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.CancelStatement",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_CancelStatementRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_CancelStatementRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorEntityNotFoundException,
+      glueErrorIllegalSessionStateException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const checkSchemaVersionValidityOperation = () =>
+  ({
+    name: "CheckSchemaVersionValidity",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.CheckSchemaVersionValidity",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_CheckSchemaVersionValidityInput.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_CheckSchemaVersionValidityInput,
+    output: Schemas_CheckSchemaVersionValidityResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorInvalidInputException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const createBlueprintOperation = () =>
+  ({
+    name: "CreateBlueprint",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.CreateBlueprint",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_CreateBlueprintRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_CreateBlueprintRequest,
+    output: Schemas_CreateBlueprintResponse,
+    errors: [
+      glueErrorAlreadyExistsException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorResourceNumberLimitExceededException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const createCatalogOperation = () =>
+  ({
+    name: "CreateCatalog",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.CreateCatalog",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_CreateCatalogRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_CreateCatalogRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorAlreadyExistsException,
+      glueErrorConcurrentModificationException,
+      glueErrorEntityNotFoundException,
+      glueErrorFederatedResourceAlreadyExistsException,
+      glueErrorFederationSourceException,
+      glueErrorGlueEncryptionException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorResourceNumberLimitExceededException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const createClassifierOperation = () =>
+  ({
+    name: "CreateClassifier",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.CreateClassifier",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_CreateClassifierRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_CreateClassifierRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      glueErrorAlreadyExistsException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+    ],
+  }) as const;
+
+const createColumnStatisticsTaskSettingsOperation = () =>
+  ({
+    name: "CreateColumnStatisticsTaskSettings",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.CreateColumnStatisticsTaskSettings",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_CreateColumnStatisticsTaskSettingsRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_CreateColumnStatisticsTaskSettingsRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorAlreadyExistsException,
+      glueErrorColumnStatisticsTaskRunningException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorResourceNumberLimitExceededException,
+    ],
+  }) as const;
+
+const createConnectionOperation = () =>
+  ({
+    name: "CreateConnection",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.CreateConnection",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_CreateConnectionRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_CreateConnectionRequest,
+    output: Schemas_CreateConnectionResponse,
+    errors: [
+      glueErrorAlreadyExistsException,
+      glueErrorGlueEncryptionException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorResourceNumberLimitExceededException,
+    ],
+  }) as const;
+
+const createCrawlerOperation = () =>
+  ({
+    name: "CreateCrawler",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.CreateCrawler",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_CreateCrawlerRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_CreateCrawlerRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      glueErrorAlreadyExistsException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorResourceNumberLimitExceededException,
+    ],
+  }) as const;
+
+const createCustomEntityTypeOperation = () =>
+  ({
+    name: "CreateCustomEntityType",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.CreateCustomEntityType",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_CreateCustomEntityTypeRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_CreateCustomEntityTypeRequest,
+    output: Schemas_CreateCustomEntityTypeResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorAlreadyExistsException,
+      glueErrorIdempotentParameterMismatchException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorResourceNumberLimitExceededException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const createDataQualityRulesetOperation = () =>
+  ({
+    name: "CreateDataQualityRuleset",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.CreateDataQualityRuleset",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_CreateDataQualityRulesetRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_CreateDataQualityRulesetRequest,
+    output: Schemas_CreateDataQualityRulesetResponse,
+    errors: [
+      glueErrorAlreadyExistsException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorResourceNumberLimitExceededException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const createDatabaseOperation = () =>
+  ({
+    name: "CreateDatabase",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.CreateDatabase",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_CreateDatabaseRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_CreateDatabaseRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      glueErrorAlreadyExistsException,
+      glueErrorConcurrentModificationException,
+      glueErrorFederatedResourceAlreadyExistsException,
+      glueErrorFederationSourceException,
+      glueErrorFederationSourceRetryableException,
+      glueErrorGlueEncryptionException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorResourceNumberLimitExceededException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const createDevEndpointOperation = () =>
+  ({
+    name: "CreateDevEndpoint",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.CreateDevEndpoint",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_CreateDevEndpointRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_CreateDevEndpointRequest,
+    output: Schemas_CreateDevEndpointResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorAlreadyExistsException,
+      glueErrorIdempotentParameterMismatchException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorResourceNumberLimitExceededException,
+      glueErrorValidationException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const createGlossaryOperation = () =>
+  ({
+    name: "CreateGlossary",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.CreateGlossary",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    idempotencyTokens: ["ClientToken"],
+    requestFields: {
+      payload: Schemas_CreateGlossaryRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_CreateGlossaryRequest,
+    output: Schemas_CreateGlossaryResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorAlreadyExistsException,
+      glueErrorConcurrentModificationException,
+      glueErrorInvalidInputException,
+      glueErrorThrottlingException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const createGlossaryTermOperation = () =>
+  ({
+    name: "CreateGlossaryTerm",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.CreateGlossaryTerm",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    idempotencyTokens: ["ClientToken"],
+    requestFields: {
+      payload: Schemas_CreateGlossaryTermRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_CreateGlossaryTermRequest,
+    output: Schemas_CreateGlossaryTermResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorAlreadyExistsException,
+      glueErrorConcurrentModificationException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorThrottlingException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const createGlueIdentityCenterConfigurationOperation = () =>
+  ({
+    name: "CreateGlueIdentityCenterConfiguration",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.CreateGlueIdentityCenterConfiguration",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_CreateGlueIdentityCenterConfigurationRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_CreateGlueIdentityCenterConfigurationRequest,
+    output: Schemas_CreateGlueIdentityCenterConfigurationResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorAlreadyExistsException,
+      glueErrorConcurrentModificationException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const createIntegrationOperation = () =>
+  ({
+    name: "CreateIntegration",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.CreateIntegration",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_CreateIntegrationRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_CreateIntegrationRequest,
+    output: Schemas_CreateIntegrationResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorConflictException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorKMSKeyNotAccessibleFault,
+      glueErrorResourceNumberLimitExceededException,
+      glueErrorValidationException,
+      glueErrorIntegrationQuotaExceededFault,
+      glueErrorResourceNotFoundException,
+      glueErrorIntegrationConflictOperationFault,
+      glueErrorInternalServerException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const createIntegrationResourcePropertyOperation = () =>
+  ({
+    name: "CreateIntegrationResourceProperty",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.CreateIntegrationResourceProperty",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_CreateIntegrationResourcePropertyRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_CreateIntegrationResourcePropertyRequest,
+    output: Schemas_CreateIntegrationResourcePropertyResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorConflictException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorValidationException,
+      glueErrorResourceNotFoundException,
+      glueErrorInternalServerException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const createIntegrationTablePropertiesOperation = () =>
+  ({
+    name: "CreateIntegrationTableProperties",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.CreateIntegrationTableProperties",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_CreateIntegrationTablePropertiesRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_CreateIntegrationTablePropertiesRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorValidationException,
+      glueErrorResourceNotFoundException,
+      glueErrorInternalServerException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const createJobOperation = () =>
+  ({
+    name: "CreateJob",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.CreateJob",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_CreateJobRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_CreateJobRequest,
+    output: Schemas_CreateJobResponse,
+    errors: [
+      glueErrorAlreadyExistsException,
+      glueErrorConcurrentModificationException,
+      glueErrorIdempotentParameterMismatchException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorResourceNumberLimitExceededException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const createMLTransformOperation = () =>
+  ({
+    name: "CreateMLTransform",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.CreateMLTransform",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_CreateMLTransformRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_CreateMLTransformRequest,
+    output: Schemas_CreateMLTransformResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorAlreadyExistsException,
+      glueErrorIdempotentParameterMismatchException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorResourceNumberLimitExceededException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const createPartitionOperation = () =>
+  ({
+    name: "CreatePartition",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.CreatePartition",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_CreatePartitionRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_CreatePartitionRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      glueErrorAlreadyExistsException,
+      glueErrorEntityNotFoundException,
+      glueErrorGlueEncryptionException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorResourceNumberLimitExceededException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const createPartitionIndexOperation = () =>
+  ({
+    name: "CreatePartitionIndex",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.CreatePartitionIndex",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_CreatePartitionIndexRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_CreatePartitionIndexRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      glueErrorAlreadyExistsException,
+      glueErrorEntityNotFoundException,
+      glueErrorGlueEncryptionException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorResourceNumberLimitExceededException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const createRegistryOperation = () =>
+  ({
+    name: "CreateRegistry",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.CreateRegistry",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_CreateRegistryInput.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_CreateRegistryInput,
+    output: Schemas_CreateRegistryResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorAlreadyExistsException,
+      glueErrorConcurrentModificationException,
+      glueErrorInvalidInputException,
+      glueErrorResourceNumberLimitExceededException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const createSchemaOperation = () =>
+  ({
+    name: "CreateSchema",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.CreateSchema",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_CreateSchemaInput.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_CreateSchemaInput,
+    output: Schemas_CreateSchemaResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorAlreadyExistsException,
+      glueErrorConcurrentModificationException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorResourceNumberLimitExceededException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const createScriptOperation = () =>
+  ({
+    name: "CreateScript",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.CreateScript",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_CreateScriptRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_CreateScriptRequest,
+    output: Schemas_CreateScriptResponse,
+    errors: [
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const createSecurityConfigurationOperation = () =>
+  ({
+    name: "CreateSecurityConfiguration",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.CreateSecurityConfiguration",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_CreateSecurityConfigurationRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_CreateSecurityConfigurationRequest,
+    output: Schemas_CreateSecurityConfigurationResponse,
+    errors: [
+      glueErrorAlreadyExistsException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorResourceNumberLimitExceededException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const createSessionOperation = () =>
+  ({
+    name: "CreateSession",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.CreateSession",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_CreateSessionRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_CreateSessionRequest,
+    output: Schemas_CreateSessionResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorAlreadyExistsException,
+      glueErrorIdempotentParameterMismatchException,
+      glueErrorInvalidInputException,
+      glueErrorOperationNotSupportedException,
+      glueErrorOperationTimeoutException,
+      glueErrorResourceNumberLimitExceededException,
+      glueErrorValidationException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const createTableOperation = () =>
+  ({
+    name: "CreateTable",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.CreateTable",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_CreateTableRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_CreateTableRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      glueErrorAlreadyExistsException,
+      glueErrorConcurrentModificationException,
+      glueErrorEntityNotFoundException,
+      glueErrorFederationSourceException,
+      glueErrorFederationSourceRetryableException,
+      glueErrorGlueEncryptionException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorResourceNotReadyException,
+      glueErrorResourceNumberLimitExceededException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const createTableOptimizerOperation = () =>
+  ({
+    name: "CreateTableOptimizer",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.CreateTableOptimizer",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_CreateTableOptimizerRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_CreateTableOptimizerRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorAlreadyExistsException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorThrottlingException,
+      glueErrorValidationException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const createTriggerOperation = () =>
+  ({
+    name: "CreateTrigger",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.CreateTrigger",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_CreateTriggerRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_CreateTriggerRequest,
+    output: Schemas_CreateTriggerResponse,
+    errors: [
+      glueErrorAlreadyExistsException,
+      glueErrorConcurrentModificationException,
+      glueErrorEntityNotFoundException,
+      glueErrorIdempotentParameterMismatchException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorResourceNumberLimitExceededException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const createUsageProfileOperation = () =>
+  ({
+    name: "CreateUsageProfile",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.CreateUsageProfile",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_CreateUsageProfileRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_CreateUsageProfileRequest,
+    output: Schemas_CreateUsageProfileResponse,
+    errors: [
+      glueErrorAlreadyExistsException,
+      glueErrorInvalidInputException,
+      glueErrorOperationNotSupportedException,
+      glueErrorOperationTimeoutException,
+      glueErrorResourceNumberLimitExceededException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const createUserDefinedFunctionOperation = () =>
+  ({
+    name: "CreateUserDefinedFunction",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.CreateUserDefinedFunction",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_CreateUserDefinedFunctionRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_CreateUserDefinedFunctionRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      glueErrorAlreadyExistsException,
+      glueErrorEntityNotFoundException,
+      glueErrorGlueEncryptionException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorResourceNumberLimitExceededException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const createWorkflowOperation = () =>
+  ({
+    name: "CreateWorkflow",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.CreateWorkflow",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_CreateWorkflowRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_CreateWorkflowRequest,
+    output: Schemas_CreateWorkflowResponse,
+    errors: [
+      glueErrorAlreadyExistsException,
+      glueErrorConcurrentModificationException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorResourceNumberLimitExceededException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const deleteAssetOperation = () =>
+  ({
+    name: "DeleteAsset",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.DeleteAsset",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_DeleteAssetRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_DeleteAssetRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorConcurrentModificationException,
+      glueErrorInvalidInputException,
+      glueErrorThrottlingException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const deleteAssetTypeOperation = () =>
+  ({
+    name: "DeleteAssetType",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.DeleteAssetType",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_DeleteAssetTypeRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_DeleteAssetTypeRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorConcurrentModificationException,
+      glueErrorInvalidInputException,
+      glueErrorThrottlingException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const deleteAttachmentOperation = () =>
+  ({
+    name: "DeleteAttachment",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.DeleteAttachment",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_DeleteAttachmentRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_DeleteAttachmentRequest,
+    output: Schemas_DeleteAttachmentResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorConcurrentModificationException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorThrottlingException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const deleteBlueprintOperation = () =>
+  ({
+    name: "DeleteBlueprint",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.DeleteBlueprint",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_DeleteBlueprintRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_DeleteBlueprintRequest,
+    output: Schemas_DeleteBlueprintResponse,
+    errors: [
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const deleteCatalogOperation = () =>
+  ({
+    name: "DeleteCatalog",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.DeleteCatalog",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_DeleteCatalogRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_DeleteCatalogRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorConcurrentModificationException,
+      glueErrorEntityNotFoundException,
+      glueErrorFederationSourceException,
+      glueErrorGlueEncryptionException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const deleteClassifierOperation = () =>
+  ({
+    name: "DeleteClassifier",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.DeleteClassifier",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_DeleteClassifierRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_DeleteClassifierRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorOperationTimeoutException,
+    ],
+  }) as const;
+
+const deleteColumnStatisticsForPartitionOperation = () =>
+  ({
+    name: "DeleteColumnStatisticsForPartition",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.DeleteColumnStatisticsForPartition",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_DeleteColumnStatisticsForPartitionRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_DeleteColumnStatisticsForPartitionRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorGlueEncryptionException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const deleteColumnStatisticsForTableOperation = () =>
+  ({
+    name: "DeleteColumnStatisticsForTable",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.DeleteColumnStatisticsForTable",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_DeleteColumnStatisticsForTableRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_DeleteColumnStatisticsForTableRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorGlueEncryptionException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const deleteColumnStatisticsTaskSettingsOperation = () =>
+  ({
+    name: "DeleteColumnStatisticsTaskSettings",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.DeleteColumnStatisticsTaskSettings",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_DeleteColumnStatisticsTaskSettingsRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_DeleteColumnStatisticsTaskSettingsRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+    ],
+  }) as const;
+
+const deleteConnectionOperation = () =>
+  ({
+    name: "DeleteConnection",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.DeleteConnection",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_DeleteConnectionRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_DeleteConnectionRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorOperationTimeoutException,
+    ],
+  }) as const;
+
+const deleteConnectionTypeOperation = () =>
+  ({
+    name: "DeleteConnectionType",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.DeleteConnectionType",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_DeleteConnectionTypeRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_DeleteConnectionTypeRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorValidationException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const deleteCrawlerOperation = () =>
+  ({
+    name: "DeleteCrawler",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.DeleteCrawler",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_DeleteCrawlerRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_DeleteCrawlerRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      glueErrorCrawlerRunningException,
+      glueErrorEntityNotFoundException,
+      glueErrorOperationTimeoutException,
+      glueErrorSchedulerTransitioningException,
+    ],
+  }) as const;
+
+const deleteCustomEntityTypeOperation = () =>
+  ({
+    name: "DeleteCustomEntityType",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.DeleteCustomEntityType",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_DeleteCustomEntityTypeRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_DeleteCustomEntityTypeRequest,
+    output: Schemas_DeleteCustomEntityTypeResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const deleteDataQualityRulesetOperation = () =>
+  ({
+    name: "DeleteDataQualityRuleset",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.DeleteDataQualityRuleset",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_DeleteDataQualityRulesetRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_DeleteDataQualityRulesetRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const deleteDatabaseOperation = () =>
+  ({
+    name: "DeleteDatabase",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.DeleteDatabase",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_DeleteDatabaseRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_DeleteDatabaseRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      glueErrorConcurrentModificationException,
+      glueErrorEntityNotFoundException,
+      glueErrorFederationSourceException,
+      glueErrorFederationSourceRetryableException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const deleteDevEndpointOperation = () =>
+  ({
+    name: "DeleteDevEndpoint",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.DeleteDevEndpoint",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_DeleteDevEndpointRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_DeleteDevEndpointRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const deleteFormTypeOperation = () =>
+  ({
+    name: "DeleteFormType",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.DeleteFormType",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_DeleteFormTypeRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_DeleteFormTypeRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorConcurrentModificationException,
+      glueErrorConflictException,
+      glueErrorInvalidInputException,
+      glueErrorThrottlingException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const deleteGlossaryOperation = () =>
+  ({
+    name: "DeleteGlossary",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.DeleteGlossary",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_DeleteGlossaryRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_DeleteGlossaryRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorConcurrentModificationException,
+      glueErrorConflictException,
+      glueErrorInvalidInputException,
+      glueErrorThrottlingException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const deleteGlossaryTermOperation = () =>
+  ({
+    name: "DeleteGlossaryTerm",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.DeleteGlossaryTerm",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_DeleteGlossaryTermRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_DeleteGlossaryTermRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorConcurrentModificationException,
+      glueErrorInvalidInputException,
+      glueErrorThrottlingException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const deleteGlueIdentityCenterConfigurationOperation = () =>
+  ({
+    name: "DeleteGlueIdentityCenterConfiguration",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.DeleteGlueIdentityCenterConfiguration",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_DeleteGlueIdentityCenterConfigurationRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_DeleteGlueIdentityCenterConfigurationRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorConcurrentModificationException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const deleteIntegrationOperation = () =>
+  ({
+    name: "DeleteIntegration",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.DeleteIntegration",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_DeleteIntegrationRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_DeleteIntegrationRequest,
+    output: Schemas_DeleteIntegrationResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorConflictException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorInvalidIntegrationStateFault,
+      glueErrorInvalidStateException,
+      glueErrorValidationException,
+      glueErrorIntegrationNotFoundFault,
+      glueErrorIntegrationConflictOperationFault,
+      glueErrorInternalServerException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const deleteIntegrationResourcePropertyOperation = () =>
+  ({
+    name: "DeleteIntegrationResourceProperty",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.DeleteIntegrationResourceProperty",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_DeleteIntegrationResourcePropertyRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_DeleteIntegrationResourcePropertyRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorValidationException,
+      glueErrorResourceNotFoundException,
+      glueErrorInternalServerException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const deleteIntegrationTablePropertiesOperation = () =>
+  ({
+    name: "DeleteIntegrationTableProperties",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.DeleteIntegrationTableProperties",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_DeleteIntegrationTablePropertiesRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_DeleteIntegrationTablePropertiesRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorValidationException,
+      glueErrorResourceNotFoundException,
+      glueErrorInternalServerException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const deleteJobOperation = () =>
+  ({
+    name: "DeleteJob",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.DeleteJob",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_DeleteJobRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_DeleteJobRequest,
+    output: Schemas_DeleteJobResponse,
+    errors: [
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const deleteMLTransformOperation = () =>
+  ({
+    name: "DeleteMLTransform",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.DeleteMLTransform",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_DeleteMLTransformRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_DeleteMLTransformRequest,
+    output: Schemas_DeleteMLTransformResponse,
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const deletePartitionOperation = () =>
+  ({
+    name: "DeletePartition",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.DeletePartition",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_DeletePartitionRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_DeletePartitionRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const deletePartitionIndexOperation = () =>
+  ({
+    name: "DeletePartitionIndex",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.DeletePartitionIndex",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_DeletePartitionIndexRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_DeletePartitionIndexRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      glueErrorConflictException,
+      glueErrorEntityNotFoundException,
+      glueErrorGlueEncryptionException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const deleteRegistryOperation = () =>
+  ({
+    name: "DeleteRegistry",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.DeleteRegistry",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_DeleteRegistryInput.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_DeleteRegistryInput,
+    output: Schemas_DeleteRegistryResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorConcurrentModificationException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+    ],
+  }) as const;
+
+const deleteResourcePolicyOperation = () =>
+  ({
+    name: "DeleteResourcePolicy",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.DeleteResourcePolicy",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_DeleteResourcePolicyRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_DeleteResourcePolicyRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      glueErrorConditionCheckFailureException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const deleteSchemaOperation = () =>
+  ({
+    name: "DeleteSchema",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.DeleteSchema",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_DeleteSchemaInput.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_DeleteSchemaInput,
+    output: Schemas_DeleteSchemaResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorConcurrentModificationException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+    ],
+  }) as const;
+
+const deleteSchemaVersionsOperation = () =>
+  ({
+    name: "DeleteSchemaVersions",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.DeleteSchemaVersions",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_DeleteSchemaVersionsInput.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_DeleteSchemaVersionsInput,
+    output: Schemas_DeleteSchemaVersionsResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorConcurrentModificationException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+    ],
+  }) as const;
+
+const deleteSecurityConfigurationOperation = () =>
+  ({
+    name: "DeleteSecurityConfiguration",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.DeleteSecurityConfiguration",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_DeleteSecurityConfigurationRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_DeleteSecurityConfigurationRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const deleteSessionOperation = () =>
+  ({
+    name: "DeleteSession",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.DeleteSession",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_DeleteSessionRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_DeleteSessionRequest,
+    output: Schemas_DeleteSessionResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorConcurrentModificationException,
+      glueErrorIllegalSessionStateException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const deleteTableOperation = () =>
+  ({
+    name: "DeleteTable",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.DeleteTable",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_DeleteTableRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_DeleteTableRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      glueErrorConcurrentModificationException,
+      glueErrorEntityNotFoundException,
+      glueErrorFederationSourceException,
+      glueErrorFederationSourceRetryableException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorResourceNotReadyException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const deleteTableOptimizerOperation = () =>
+  ({
+    name: "DeleteTableOptimizer",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.DeleteTableOptimizer",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_DeleteTableOptimizerRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_DeleteTableOptimizerRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorThrottlingException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const deleteTableVersionOperation = () =>
+  ({
+    name: "DeleteTableVersion",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.DeleteTableVersion",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_DeleteTableVersionRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_DeleteTableVersionRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const deleteTriggerOperation = () =>
+  ({
+    name: "DeleteTrigger",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.DeleteTrigger",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_DeleteTriggerRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_DeleteTriggerRequest,
+    output: Schemas_DeleteTriggerResponse,
+    errors: [
+      glueErrorConcurrentModificationException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const deleteUsageProfileOperation = () =>
+  ({
+    name: "DeleteUsageProfile",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.DeleteUsageProfile",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_DeleteUsageProfileRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_DeleteUsageProfileRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      glueErrorInvalidInputException,
+      glueErrorOperationNotSupportedException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const deleteUserDefinedFunctionOperation = () =>
+  ({
+    name: "DeleteUserDefinedFunction",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.DeleteUserDefinedFunction",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_DeleteUserDefinedFunctionRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_DeleteUserDefinedFunctionRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const deleteWorkflowOperation = () =>
+  ({
+    name: "DeleteWorkflow",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.DeleteWorkflow",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_DeleteWorkflowRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_DeleteWorkflowRequest,
+    output: Schemas_DeleteWorkflowResponse,
+    errors: [
+      glueErrorConcurrentModificationException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const describeConnectionTypeOperation = () =>
+  ({
+    name: "DescribeConnectionType",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.DescribeConnectionType",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_DescribeConnectionTypeRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_DescribeConnectionTypeRequest,
+    output: Schemas_DescribeConnectionTypeResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorInvalidInputException,
+      glueErrorValidationException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const describeEntityOperation = () =>
+  ({
+    name: "DescribeEntity",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.DescribeEntity",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: Schemas_DescribeEntityRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_DescribeEntityRequest,
+    output: Schemas_DescribeEntityResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorEntityNotFoundException,
+      glueErrorFederationSourceException,
+      glueErrorGlueEncryptionException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorValidationException,
+    ],
+  }) as const;
+
+const describeInboundIntegrationsOperation = () =>
+  ({
+    name: "DescribeInboundIntegrations",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.DescribeInboundIntegrations",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_DescribeInboundIntegrationsRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_DescribeInboundIntegrationsRequest,
+    output: Schemas_DescribeInboundIntegrationsResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationNotSupportedException,
+      glueErrorValidationException,
+      glueErrorIntegrationNotFoundFault,
+      glueErrorTargetResourceNotFound,
+      glueErrorInternalServerException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const describeIntegrationsOperation = () =>
+  ({
+    name: "DescribeIntegrations",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.DescribeIntegrations",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_DescribeIntegrationsRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_DescribeIntegrationsRequest,
+    output: Schemas_DescribeIntegrationsResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorValidationException,
+      glueErrorIntegrationNotFoundFault,
+      glueErrorInternalServerException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const disassociateGlossaryTermsOperation = () =>
+  ({
+    name: "DisassociateGlossaryTerms",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.DisassociateGlossaryTerms",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    idempotencyTokens: ["ClientToken"],
+    requestFields: {
+      payload: Schemas_DisassociateGlossaryTermsRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_DisassociateGlossaryTermsRequest,
+    output: Schemas_DisassociateGlossaryTermsResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorConcurrentModificationException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorThrottlingException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getAssetOperation = () =>
+  ({
+    name: "GetAsset",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetAsset",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_GetAssetInput.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetAssetInput,
+    output: Schemas_GetAssetOutput,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorThrottlingException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getAssetTypeOperation = () =>
+  ({
+    name: "GetAssetType",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetAssetType",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_GetAssetTypeRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetAssetTypeRequest,
+    output: Schemas_GetAssetTypeResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorThrottlingException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getBlueprintOperation = () =>
+  ({
+    name: "GetBlueprint",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetBlueprint",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_GetBlueprintRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetBlueprintRequest,
+    output: Schemas_GetBlueprintResponse,
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getBlueprintRunOperation = () =>
+  ({
+    name: "GetBlueprintRun",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetBlueprintRun",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_GetBlueprintRunRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetBlueprintRunRequest,
+    output: Schemas_GetBlueprintRunResponse,
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getBlueprintRunsOperation = () =>
+  ({
+    name: "GetBlueprintRuns",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetBlueprintRuns",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: Schemas_GetBlueprintRunsRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetBlueprintRunsRequest,
+    output: Schemas_GetBlueprintRunsResponse,
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getCatalogOperation = () =>
+  ({
+    name: "GetCatalog",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetCatalog",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_GetCatalogRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetCatalogRequest,
+    output: Schemas_GetCatalogResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorEntityNotFoundException,
+      glueErrorFederationSourceException,
+      glueErrorFederationSourceRetryableException,
+      glueErrorGlueEncryptionException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getCatalogImportStatusOperation = () =>
+  ({
+    name: "GetCatalogImportStatus",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetCatalogImportStatus",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_GetCatalogImportStatusRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetCatalogImportStatusRequest,
+    output: Schemas_GetCatalogImportStatusResponse,
+    errors: [
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getCatalogsOperation = () =>
+  ({
+    name: "GetCatalogs",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetCatalogs",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_GetCatalogsRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetCatalogsRequest,
+    output: Schemas_GetCatalogsResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorEntityNotFoundException,
+      glueErrorFederationSourceException,
+      glueErrorFederationSourceRetryableException,
+      glueErrorGlueEncryptionException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getClassifierOperation = () =>
+  ({
+    name: "GetClassifier",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetClassifier",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_GetClassifierRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetClassifierRequest,
+    output: Schemas_GetClassifierResponse,
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorOperationTimeoutException,
+    ],
+  }) as const;
+
+const getClassifiersOperation = () =>
+  ({
+    name: "GetClassifiers",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetClassifiers",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: Schemas_GetClassifiersRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetClassifiersRequest,
+    output: Schemas_GetClassifiersResponse,
+    errors: [glueErrorOperationTimeoutException],
+  }) as const;
+
+const getColumnStatisticsForPartitionOperation = () =>
+  ({
+    name: "GetColumnStatisticsForPartition",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetColumnStatisticsForPartition",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_GetColumnStatisticsForPartitionRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetColumnStatisticsForPartitionRequest,
+    output: Schemas_GetColumnStatisticsForPartitionResponse,
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorGlueEncryptionException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getColumnStatisticsForTableOperation = () =>
+  ({
+    name: "GetColumnStatisticsForTable",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetColumnStatisticsForTable",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_GetColumnStatisticsForTableRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetColumnStatisticsForTableRequest,
+    output: Schemas_GetColumnStatisticsForTableResponse,
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorGlueEncryptionException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getColumnStatisticsTaskRunOperation = () =>
+  ({
+    name: "GetColumnStatisticsTaskRun",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetColumnStatisticsTaskRun",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_GetColumnStatisticsTaskRunRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetColumnStatisticsTaskRunRequest,
+    output: Schemas_GetColumnStatisticsTaskRunResponse,
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+    ],
+  }) as const;
+
+const getColumnStatisticsTaskRunsOperation = () =>
+  ({
+    name: "GetColumnStatisticsTaskRuns",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetColumnStatisticsTaskRuns",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: Schemas_GetColumnStatisticsTaskRunsRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetColumnStatisticsTaskRunsRequest,
+    output: Schemas_GetColumnStatisticsTaskRunsResponse,
+    errors: [glueErrorOperationTimeoutException],
+  }) as const;
+
+const getColumnStatisticsTaskSettingsOperation = () =>
+  ({
+    name: "GetColumnStatisticsTaskSettings",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetColumnStatisticsTaskSettings",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_GetColumnStatisticsTaskSettingsRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetColumnStatisticsTaskSettingsRequest,
+    output: Schemas_GetColumnStatisticsTaskSettingsResponse,
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+    ],
+  }) as const;
+
+const getConnectionOperation = () =>
+  ({
+    name: "GetConnection",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetConnection",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_GetConnectionRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetConnectionRequest,
+    output: Schemas_GetConnectionResponse,
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorGlueEncryptionException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+    ],
+  }) as const;
+
+const getConnectionsOperation = () =>
+  ({
+    name: "GetConnections",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetConnections",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: Schemas_GetConnectionsRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetConnectionsRequest,
+    output: Schemas_GetConnectionsResponse,
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorGlueEncryptionException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+    ],
+  }) as const;
+
+const getCrawlerOperation = () =>
+  ({
+    name: "GetCrawler",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetCrawler",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_GetCrawlerRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetCrawlerRequest,
+    output: Schemas_GetCrawlerResponse,
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorOperationTimeoutException,
+    ],
+  }) as const;
+
+const getCrawlerMetricsOperation = () =>
+  ({
+    name: "GetCrawlerMetrics",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetCrawlerMetrics",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: Schemas_GetCrawlerMetricsRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetCrawlerMetricsRequest,
+    output: Schemas_GetCrawlerMetricsResponse,
+    errors: [glueErrorOperationTimeoutException],
+  }) as const;
+
+const getCrawlersOperation = () =>
+  ({
+    name: "GetCrawlers",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetCrawlers",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: Schemas_GetCrawlersRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetCrawlersRequest,
+    output: Schemas_GetCrawlersResponse,
+    errors: [glueErrorOperationTimeoutException],
+  }) as const;
+
+const getCustomEntityTypeOperation = () =>
+  ({
+    name: "GetCustomEntityType",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetCustomEntityType",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_GetCustomEntityTypeRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetCustomEntityTypeRequest,
+    output: Schemas_GetCustomEntityTypeResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getDashboardUrlOperation = () =>
+  ({
+    name: "GetDashboardUrl",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetDashboardUrl",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_GetDashboardUrlRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetDashboardUrlRequest,
+    output: Schemas_GetDashboardUrlResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationNotSupportedException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getDataCatalogEncryptionSettingsOperation = () =>
+  ({
+    name: "GetDataCatalogEncryptionSettings",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetDataCatalogEncryptionSettings",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_GetDataCatalogEncryptionSettingsRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetDataCatalogEncryptionSettingsRequest,
+    output: Schemas_GetDataCatalogEncryptionSettingsResponse,
+    errors: [
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getDataCatalogExportConfigurationOperation = () =>
+  ({
+    name: "GetDataCatalogExportConfiguration",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetDataCatalogExportConfiguration",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_GetDataCatalogExportConfigurationInput.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetDataCatalogExportConfigurationInput,
+    output: Schemas_GetDataCatalogExportConfigurationOutput,
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorThrottlingException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getDataQualityModelOperation = () =>
+  ({
+    name: "GetDataQualityModel",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetDataQualityModel",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_GetDataQualityModelRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetDataQualityModelRequest,
+    output: Schemas_GetDataQualityModelResponse,
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getDataQualityModelResultOperation = () =>
+  ({
+    name: "GetDataQualityModelResult",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetDataQualityModelResult",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_GetDataQualityModelResultRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetDataQualityModelResultRequest,
+    output: Schemas_GetDataQualityModelResultResponse,
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getDataQualityResultOperation = () =>
+  ({
+    name: "GetDataQualityResult",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetDataQualityResult",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_GetDataQualityResultRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetDataQualityResultRequest,
+    output: Schemas_GetDataQualityResultResponse,
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getDataQualityResultV2Operation = () =>
+  ({
+    name: "GetDataQualityResultV2",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetDataQualityResultV2",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_GetDataQualityResultV2Request.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetDataQualityResultV2Request,
+    output: Schemas_GetDataQualityResultV2Response,
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getDataQualityRuleRecommendationRunOperation = () =>
+  ({
+    name: "GetDataQualityRuleRecommendationRun",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetDataQualityRuleRecommendationRun",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_GetDataQualityRuleRecommendationRunRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetDataQualityRuleRecommendationRunRequest,
+    output: Schemas_GetDataQualityRuleRecommendationRunResponse,
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getDataQualityRulesetOperation = () =>
+  ({
+    name: "GetDataQualityRuleset",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetDataQualityRuleset",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_GetDataQualityRulesetRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetDataQualityRulesetRequest,
+    output: Schemas_GetDataQualityRulesetResponse,
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getDataQualityRulesetEvaluationRunOperation = () =>
+  ({
+    name: "GetDataQualityRulesetEvaluationRun",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetDataQualityRulesetEvaluationRun",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_GetDataQualityRulesetEvaluationRunRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetDataQualityRulesetEvaluationRunRequest,
+    output: Schemas_GetDataQualityRulesetEvaluationRunResponse,
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getDatabaseOperation = () =>
+  ({
+    name: "GetDatabase",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetDatabase",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_GetDatabaseRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetDatabaseRequest,
+    output: Schemas_GetDatabaseResponse,
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorFederationSourceException,
+      glueErrorFederationSourceRetryableException,
+      glueErrorGlueEncryptionException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getDatabasesOperation = () =>
+  ({
+    name: "GetDatabases",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetDatabases",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: Schemas_GetDatabasesRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetDatabasesRequest,
+    output: Schemas_GetDatabasesResponse,
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorFederationSourceException,
+      glueErrorFederationSourceRetryableException,
+      glueErrorGlueEncryptionException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getDataflowGraphOperation = () =>
+  ({
+    name: "GetDataflowGraph",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetDataflowGraph",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_GetDataflowGraphRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetDataflowGraphRequest,
+    output: Schemas_GetDataflowGraphResponse,
+    errors: [
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getDevEndpointOperation = () =>
+  ({
+    name: "GetDevEndpoint",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetDevEndpoint",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_GetDevEndpointRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetDevEndpointRequest,
+    output: Schemas_GetDevEndpointResponse,
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getDevEndpointsOperation = () =>
+  ({
+    name: "GetDevEndpoints",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetDevEndpoints",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: Schemas_GetDevEndpointsRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetDevEndpointsRequest,
+    output: Schemas_GetDevEndpointsResponse,
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getEntityRecordsOperation = () =>
+  ({
+    name: "GetEntityRecords",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetEntityRecords",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_GetEntityRecordsRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetEntityRecordsRequest,
+    output: Schemas_GetEntityRecordsResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorEntityNotFoundException,
+      glueErrorFederationSourceException,
+      glueErrorGlueEncryptionException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorValidationException,
+    ],
+  }) as const;
+
+const getFormTypeOperation = () =>
+  ({
+    name: "GetFormType",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetFormType",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_GetFormTypeRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetFormTypeRequest,
+    output: Schemas_GetFormTypeResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorThrottlingException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getGlossaryOperation = () =>
+  ({
+    name: "GetGlossary",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetGlossary",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_GetGlossaryRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetGlossaryRequest,
+    output: Schemas_GetGlossaryResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorEntityNotFoundException,
+      glueErrorThrottlingException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getGlossaryTermOperation = () =>
+  ({
+    name: "GetGlossaryTerm",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetGlossaryTerm",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_GetGlossaryTermRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetGlossaryTermRequest,
+    output: Schemas_GetGlossaryTermResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorEntityNotFoundException,
+      glueErrorThrottlingException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getGlueIdentityCenterConfigurationOperation = () =>
+  ({
+    name: "GetGlueIdentityCenterConfiguration",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetGlueIdentityCenterConfiguration",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_GetGlueIdentityCenterConfigurationRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetGlueIdentityCenterConfigurationRequest,
+    output: Schemas_GetGlueIdentityCenterConfigurationResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorConcurrentModificationException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getIntegrationResourcePropertyOperation = () =>
+  ({
+    name: "GetIntegrationResourceProperty",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetIntegrationResourceProperty",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_GetIntegrationResourcePropertyRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetIntegrationResourcePropertyRequest,
+    output: Schemas_GetIntegrationResourcePropertyResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorValidationException,
+      glueErrorResourceNotFoundException,
+      glueErrorInternalServerException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getIntegrationTablePropertiesOperation = () =>
+  ({
+    name: "GetIntegrationTableProperties",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetIntegrationTableProperties",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_GetIntegrationTablePropertiesRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetIntegrationTablePropertiesRequest,
+    output: Schemas_GetIntegrationTablePropertiesResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorValidationException,
+      glueErrorResourceNotFoundException,
+      glueErrorInternalServerException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getJobOperation = () =>
+  ({
+    name: "GetJob",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetJob",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_GetJobRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetJobRequest,
+    output: Schemas_GetJobResponse,
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getJobBookmarkOperation = () =>
+  ({
+    name: "GetJobBookmark",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetJobBookmark",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_GetJobBookmarkRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetJobBookmarkRequest,
+    output: Schemas_GetJobBookmarkResponse,
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorValidationException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getJobRunOperation = () =>
+  ({
+    name: "GetJobRun",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetJobRun",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_GetJobRunRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetJobRunRequest,
+    output: Schemas_GetJobRunResponse,
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getJobRunsOperation = () =>
+  ({
+    name: "GetJobRuns",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetJobRuns",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: Schemas_GetJobRunsRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetJobRunsRequest,
+    output: Schemas_GetJobRunsResponse,
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getJobsOperation = () =>
+  ({
+    name: "GetJobs",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetJobs",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: Schemas_GetJobsRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetJobsRequest,
+    output: Schemas_GetJobsResponse,
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getMLTaskRunOperation = () =>
+  ({
+    name: "GetMLTaskRun",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetMLTaskRun",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_GetMLTaskRunRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetMLTaskRunRequest,
+    output: Schemas_GetMLTaskRunResponse,
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getMLTaskRunsOperation = () =>
+  ({
+    name: "GetMLTaskRuns",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetMLTaskRuns",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: Schemas_GetMLTaskRunsRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetMLTaskRunsRequest,
+    output: Schemas_GetMLTaskRunsResponse,
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getMLTransformOperation = () =>
+  ({
+    name: "GetMLTransform",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetMLTransform",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_GetMLTransformRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetMLTransformRequest,
+    output: Schemas_GetMLTransformResponse,
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getMLTransformsOperation = () =>
+  ({
+    name: "GetMLTransforms",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetMLTransforms",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: Schemas_GetMLTransformsRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetMLTransformsRequest,
+    output: Schemas_GetMLTransformsResponse,
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getMappingOperation = () =>
+  ({
+    name: "GetMapping",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetMapping",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_GetMappingRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetMappingRequest,
+    output: Schemas_GetMappingResponse,
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getMaterializedViewRefreshTaskRunOperation = () =>
+  ({
+    name: "GetMaterializedViewRefreshTaskRun",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetMaterializedViewRefreshTaskRun",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_GetMaterializedViewRefreshTaskRunRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetMaterializedViewRefreshTaskRunRequest,
+    output: Schemas_GetMaterializedViewRefreshTaskRunResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+    ],
+  }) as const;
+
+const getPartitionOperation = () =>
+  ({
+    name: "GetPartition",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetPartition",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_GetPartitionRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetPartitionRequest,
+    output: Schemas_GetPartitionResponse,
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorFederationSourceException,
+      glueErrorFederationSourceRetryableException,
+      glueErrorGlueEncryptionException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getPartitionIndexesOperation = () =>
+  ({
+    name: "GetPartitionIndexes",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetPartitionIndexes",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: Schemas_GetPartitionIndexesRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetPartitionIndexesRequest,
+    output: Schemas_GetPartitionIndexesResponse,
+    errors: [
+      glueErrorConflictException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getPartitionsOperation = () =>
+  ({
+    name: "GetPartitions",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetPartitions",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: Schemas_GetPartitionsRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetPartitionsRequest,
+    output: Schemas_GetPartitionsResponse,
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorFederationSourceException,
+      glueErrorFederationSourceRetryableException,
+      glueErrorGlueEncryptionException,
+      glueErrorInvalidInputException,
+      glueErrorInvalidStateException,
+      glueErrorOperationTimeoutException,
+      glueErrorResourceNotReadyException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getPlanOperation = () =>
+  ({
+    name: "GetPlan",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetPlan",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_GetPlanRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetPlanRequest,
+    output: Schemas_GetPlanResponse,
+    errors: [
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getRegistryOperation = () =>
+  ({
+    name: "GetRegistry",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetRegistry",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_GetRegistryInput.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetRegistryInput,
+    output: Schemas_GetRegistryResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getResourcePoliciesOperation = () =>
+  ({
+    name: "GetResourcePolicies",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetResourcePolicies",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: Schemas_GetResourcePoliciesRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetResourcePoliciesRequest,
+    output: Schemas_GetResourcePoliciesResponse,
+    errors: [
+      glueErrorGlueEncryptionException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getResourcePolicyOperation = () =>
+  ({
+    name: "GetResourcePolicy",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetResourcePolicy",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_GetResourcePolicyRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetResourcePolicyRequest,
+    output: Schemas_GetResourcePolicyResponse,
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getSchemaOperation = () =>
+  ({
+    name: "GetSchema",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetSchema",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_GetSchemaInput.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetSchemaInput,
+    output: Schemas_GetSchemaResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getSchemaByDefinitionOperation = () =>
+  ({
+    name: "GetSchemaByDefinition",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetSchemaByDefinition",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_GetSchemaByDefinitionInput.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetSchemaByDefinitionInput,
+    output: Schemas_GetSchemaByDefinitionResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getSchemaVersionOperation = () =>
+  ({
+    name: "GetSchemaVersion",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetSchemaVersion",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_GetSchemaVersionInput.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetSchemaVersionInput,
+    output: Schemas_GetSchemaVersionResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getSchemaVersionsDiffOperation = () =>
+  ({
+    name: "GetSchemaVersionsDiff",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetSchemaVersionsDiff",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_GetSchemaVersionsDiffInput.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetSchemaVersionsDiffInput,
+    output: Schemas_GetSchemaVersionsDiffResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getSecurityConfigurationOperation = () =>
+  ({
+    name: "GetSecurityConfiguration",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetSecurityConfiguration",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_GetSecurityConfigurationRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetSecurityConfigurationRequest,
+    output: Schemas_GetSecurityConfigurationResponse,
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getSecurityConfigurationsOperation = () =>
+  ({
+    name: "GetSecurityConfigurations",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetSecurityConfigurations",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: Schemas_GetSecurityConfigurationsRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetSecurityConfigurationsRequest,
+    output: Schemas_GetSecurityConfigurationsResponse,
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getSessionOperation = () =>
+  ({
+    name: "GetSession",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetSession",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_GetSessionRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetSessionRequest,
+    output: Schemas_GetSessionResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getSessionEndpointOperation = () =>
+  ({
+    name: "GetSessionEndpoint",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetSessionEndpoint",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_GetSessionEndpointRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetSessionEndpointRequest,
+    output: Schemas_GetSessionEndpointResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorEntityNotFoundException,
+      glueErrorIllegalSessionStateException,
+      glueErrorInvalidInputException,
+      glueErrorOperationNotSupportedException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getStatementOperation = () =>
+  ({
+    name: "GetStatement",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetStatement",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_GetStatementRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetStatementRequest,
+    output: Schemas_GetStatementResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorEntityNotFoundException,
+      glueErrorIllegalSessionStateException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getSystemLogsForJobRunOperation = () =>
+  ({
+    name: "GetSystemLogsForJobRun",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetSystemLogsForJobRun",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_GetSystemLogsForJobRunRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetSystemLogsForJobRunRequest,
+    output: Schemas_GetSystemLogsForJobRunResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getSystemLogsForSessionOperation = () =>
+  ({
+    name: "GetSystemLogsForSession",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetSystemLogsForSession",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_GetSystemLogsForSessionRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetSystemLogsForSessionRequest,
+    output: Schemas_GetSystemLogsForSessionResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getTableOperation = () =>
+  ({
+    name: "GetTable",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetTable",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_GetTableRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetTableRequest,
+    output: Schemas_GetTableResponse,
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorFederationSourceException,
+      glueErrorFederationSourceRetryableException,
+      glueErrorGlueEncryptionException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorResourceNotReadyException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getTableOptimizerOperation = () =>
+  ({
+    name: "GetTableOptimizer",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetTableOptimizer",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_GetTableOptimizerRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetTableOptimizerRequest,
+    output: Schemas_GetTableOptimizerResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorThrottlingException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getTableVersionOperation = () =>
+  ({
+    name: "GetTableVersion",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetTableVersion",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_GetTableVersionRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetTableVersionRequest,
+    output: Schemas_GetTableVersionResponse,
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorGlueEncryptionException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getTableVersionsOperation = () =>
+  ({
+    name: "GetTableVersions",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetTableVersions",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: Schemas_GetTableVersionsRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetTableVersionsRequest,
+    output: Schemas_GetTableVersionsResponse,
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorGlueEncryptionException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getTablesOperation = () =>
+  ({
+    name: "GetTables",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetTables",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: Schemas_GetTablesRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetTablesRequest,
+    output: Schemas_GetTablesResponse,
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorFederationSourceException,
+      glueErrorFederationSourceRetryableException,
+      glueErrorGlueEncryptionException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getTagsOperation = () =>
+  ({
+    name: "GetTags",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetTags",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_GetTagsRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetTagsRequest,
+    output: Schemas_GetTagsResponse,
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getTriggerOperation = () =>
+  ({
+    name: "GetTrigger",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetTrigger",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_GetTriggerRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetTriggerRequest,
+    output: Schemas_GetTriggerResponse,
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getTriggersOperation = () =>
+  ({
+    name: "GetTriggers",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetTriggers",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: Schemas_GetTriggersRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetTriggersRequest,
+    output: Schemas_GetTriggersResponse,
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getUnfilteredPartitionMetadataOperation = () =>
+  ({
+    name: "GetUnfilteredPartitionMetadata",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetUnfilteredPartitionMetadata",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_GetUnfilteredPartitionMetadataRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetUnfilteredPartitionMetadataRequest,
+    output: Schemas_GetUnfilteredPartitionMetadataResponse,
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorFederationSourceException,
+      glueErrorFederationSourceRetryableException,
+      glueErrorGlueEncryptionException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorPermissionTypeMismatchException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getUnfilteredPartitionsMetadataOperation = () =>
+  ({
+    name: "GetUnfilteredPartitionsMetadata",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetUnfilteredPartitionsMetadata",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: Schemas_GetUnfilteredPartitionsMetadataRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetUnfilteredPartitionsMetadataRequest,
+    output: Schemas_GetUnfilteredPartitionsMetadataResponse,
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorFederationSourceException,
+      glueErrorFederationSourceRetryableException,
+      glueErrorGlueEncryptionException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorPermissionTypeMismatchException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getUnfilteredTableMetadataOperation = () =>
+  ({
+    name: "GetUnfilteredTableMetadata",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetUnfilteredTableMetadata",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_GetUnfilteredTableMetadataRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetUnfilteredTableMetadataRequest,
+    output: Schemas_GetUnfilteredTableMetadataResponse,
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorFederationSourceException,
+      glueErrorFederationSourceRetryableException,
+      glueErrorGlueEncryptionException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorPermissionTypeMismatchException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getUsageProfileOperation = () =>
+  ({
+    name: "GetUsageProfile",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetUsageProfile",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_GetUsageProfileRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetUsageProfileRequest,
+    output: Schemas_GetUsageProfileResponse,
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationNotSupportedException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getUserDefinedFunctionOperation = () =>
+  ({
+    name: "GetUserDefinedFunction",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetUserDefinedFunction",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_GetUserDefinedFunctionRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetUserDefinedFunctionRequest,
+    output: Schemas_GetUserDefinedFunctionResponse,
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorGlueEncryptionException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getUserDefinedFunctionsOperation = () =>
+  ({
+    name: "GetUserDefinedFunctions",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetUserDefinedFunctions",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: Schemas_GetUserDefinedFunctionsRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetUserDefinedFunctionsRequest,
+    output: Schemas_GetUserDefinedFunctionsResponse,
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorGlueEncryptionException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getWorkflowOperation = () =>
+  ({
+    name: "GetWorkflow",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetWorkflow",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_GetWorkflowRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetWorkflowRequest,
+    output: Schemas_GetWorkflowResponse,
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getWorkflowRunOperation = () =>
+  ({
+    name: "GetWorkflowRun",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetWorkflowRun",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_GetWorkflowRunRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetWorkflowRunRequest,
+    output: Schemas_GetWorkflowRunResponse,
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getWorkflowRunPropertiesOperation = () =>
+  ({
+    name: "GetWorkflowRunProperties",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetWorkflowRunProperties",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_GetWorkflowRunPropertiesRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetWorkflowRunPropertiesRequest,
+    output: Schemas_GetWorkflowRunPropertiesResponse,
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getWorkflowRunsOperation = () =>
+  ({
+    name: "GetWorkflowRuns",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.GetWorkflowRuns",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: Schemas_GetWorkflowRunsRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_GetWorkflowRunsRequest,
+    output: Schemas_GetWorkflowRunsResponse,
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const importCatalogToGlueOperation = () =>
+  ({
+    name: "ImportCatalogToGlue",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.ImportCatalogToGlue",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_ImportCatalogToGlueRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_ImportCatalogToGlueRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const listAssetTypesOperation = () =>
+  ({
+    name: "ListAssetTypes",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.ListAssetTypes",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: Schemas_ListAssetTypesRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_ListAssetTypesRequest,
+    output: Schemas_ListAssetTypesResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorInvalidInputException,
+      glueErrorThrottlingException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const listBlueprintsOperation = () =>
+  ({
+    name: "ListBlueprints",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.ListBlueprints",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: Schemas_ListBlueprintsRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_ListBlueprintsRequest,
+    output: Schemas_ListBlueprintsResponse,
+    errors: [
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const listColumnStatisticsTaskRunsOperation = () =>
+  ({
+    name: "ListColumnStatisticsTaskRuns",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.ListColumnStatisticsTaskRuns",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: Schemas_ListColumnStatisticsTaskRunsRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_ListColumnStatisticsTaskRunsRequest,
+    output: Schemas_ListColumnStatisticsTaskRunsResponse,
+    errors: [glueErrorOperationTimeoutException],
+  }) as const;
+
+const listConnectionTypesOperation = () =>
+  ({
+    name: "ListConnectionTypes",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.ListConnectionTypes",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: Schemas_ListConnectionTypesRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_ListConnectionTypesRequest,
+    output: Schemas_ListConnectionTypesResponse,
+    errors: [glueErrorAccessDeniedException, glueErrorInternalServiceException],
+  }) as const;
+
+const listCrawlersOperation = () =>
+  ({
+    name: "ListCrawlers",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.ListCrawlers",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: Schemas_ListCrawlersRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_ListCrawlersRequest,
+    output: Schemas_ListCrawlersResponse,
+    errors: [glueErrorOperationTimeoutException],
+  }) as const;
+
+const listCrawlsOperation = () =>
+  ({
+    name: "ListCrawls",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.ListCrawls",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_ListCrawlsRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_ListCrawlsRequest,
+    output: Schemas_ListCrawlsResponse,
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+    ],
+  }) as const;
+
+const listCustomEntityTypesOperation = () =>
+  ({
+    name: "ListCustomEntityTypes",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.ListCustomEntityTypes",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: Schemas_ListCustomEntityTypesRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_ListCustomEntityTypesRequest,
+    output: Schemas_ListCustomEntityTypesResponse,
+    errors: [
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const listDataQualityResultsOperation = () =>
+  ({
+    name: "ListDataQualityResults",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.ListDataQualityResults",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: Schemas_ListDataQualityResultsRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_ListDataQualityResultsRequest,
+    output: Schemas_ListDataQualityResultsResponse,
+    errors: [
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const listDataQualityResultsV2Operation = () =>
+  ({
+    name: "ListDataQualityResultsV2",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.ListDataQualityResultsV2",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: Schemas_ListDataQualityResultsV2Request.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_ListDataQualityResultsV2Request,
+    output: Schemas_ListDataQualityResultsV2Response,
+    errors: [
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const listDataQualityRuleRecommendationRunsOperation = () =>
+  ({
+    name: "ListDataQualityRuleRecommendationRuns",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.ListDataQualityRuleRecommendationRuns",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: Schemas_ListDataQualityRuleRecommendationRunsRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_ListDataQualityRuleRecommendationRunsRequest,
+    output: Schemas_ListDataQualityRuleRecommendationRunsResponse,
+    errors: [
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const listDataQualityRulesetEvaluationRunsOperation = () =>
+  ({
+    name: "ListDataQualityRulesetEvaluationRuns",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.ListDataQualityRulesetEvaluationRuns",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: Schemas_ListDataQualityRulesetEvaluationRunsRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_ListDataQualityRulesetEvaluationRunsRequest,
+    output: Schemas_ListDataQualityRulesetEvaluationRunsResponse,
+    errors: [
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const listDataQualityRulesetsOperation = () =>
+  ({
+    name: "ListDataQualityRulesets",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.ListDataQualityRulesets",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: Schemas_ListDataQualityRulesetsRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_ListDataQualityRulesetsRequest,
+    output: Schemas_ListDataQualityRulesetsResponse,
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const listDataQualityStatisticAnnotationsOperation = () =>
+  ({
+    name: "ListDataQualityStatisticAnnotations",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.ListDataQualityStatisticAnnotations",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_ListDataQualityStatisticAnnotationsRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_ListDataQualityStatisticAnnotationsRequest,
+    output: Schemas_ListDataQualityStatisticAnnotationsResponse,
+    errors: [glueErrorInvalidInputException, glueErrorInternalServiceException],
+  }) as const;
+
+const listDataQualityStatisticsOperation = () =>
+  ({
+    name: "ListDataQualityStatistics",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.ListDataQualityStatistics",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_ListDataQualityStatisticsRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_ListDataQualityStatisticsRequest,
+    output: Schemas_ListDataQualityStatisticsResponse,
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const listDevEndpointsOperation = () =>
+  ({
+    name: "ListDevEndpoints",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.ListDevEndpoints",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: Schemas_ListDevEndpointsRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_ListDevEndpointsRequest,
+    output: Schemas_ListDevEndpointsResponse,
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const listEntitiesOperation = () =>
+  ({
+    name: "ListEntities",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.ListEntities",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: Schemas_ListEntitiesRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_ListEntitiesRequest,
+    output: Schemas_ListEntitiesResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorEntityNotFoundException,
+      glueErrorFederationSourceException,
+      glueErrorGlueEncryptionException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorValidationException,
+    ],
+  }) as const;
+
+const listFormTypesOperation = () =>
+  ({
+    name: "ListFormTypes",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.ListFormTypes",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: Schemas_ListFormTypesRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_ListFormTypesRequest,
+    output: Schemas_ListFormTypesResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorInvalidInputException,
+      glueErrorThrottlingException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const listGlossariesOperation = () =>
+  ({
+    name: "ListGlossaries",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.ListGlossaries",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: Schemas_ListGlossariesRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_ListGlossariesRequest,
+    output: Schemas_ListGlossariesResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorInvalidInputException,
+      glueErrorThrottlingException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const listGlossaryTermsOperation = () =>
+  ({
+    name: "ListGlossaryTerms",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.ListGlossaryTerms",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: Schemas_ListGlossaryTermsRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_ListGlossaryTermsRequest,
+    output: Schemas_ListGlossaryTermsResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorInvalidInputException,
+      glueErrorThrottlingException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const listIntegrationResourcePropertiesOperation = () =>
+  ({
+    name: "ListIntegrationResourceProperties",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.ListIntegrationResourceProperties",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_ListIntegrationResourcePropertiesRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_ListIntegrationResourcePropertiesRequest,
+    output: Schemas_ListIntegrationResourcePropertiesResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorValidationException,
+      glueErrorResourceNotFoundException,
+      glueErrorInternalServerException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const listIntegrationTablePropertiesOperation = () =>
+  ({
+    name: "ListIntegrationTableProperties",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.ListIntegrationTableProperties",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_ListIntegrationTablePropertiesRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_ListIntegrationTablePropertiesRequest,
+    output: Schemas_ListIntegrationTablePropertiesResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorValidationException,
+      glueErrorResourceNotFoundException,
+      glueErrorInternalServerException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const listIterableFormsOperation = () =>
+  ({
+    name: "ListIterableForms",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.ListIterableForms",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: Schemas_ListIterableFormsRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_ListIterableFormsRequest,
+    output: Schemas_ListIterableFormsResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorThrottlingException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const listJobsOperation = () =>
+  ({
+    name: "ListJobs",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.ListJobs",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: Schemas_ListJobsRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_ListJobsRequest,
+    output: Schemas_ListJobsResponse,
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const listMLTransformsOperation = () =>
+  ({
+    name: "ListMLTransforms",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.ListMLTransforms",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: Schemas_ListMLTransformsRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_ListMLTransformsRequest,
+    output: Schemas_ListMLTransformsResponse,
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const listMaterializedViewRefreshTaskRunsOperation = () =>
+  ({
+    name: "ListMaterializedViewRefreshTaskRuns",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.ListMaterializedViewRefreshTaskRuns",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: Schemas_ListMaterializedViewRefreshTaskRunsRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_ListMaterializedViewRefreshTaskRunsRequest,
+    output: Schemas_ListMaterializedViewRefreshTaskRunsResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+    ],
+  }) as const;
+
+const listRegistriesOperation = () =>
+  ({
+    name: "ListRegistries",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.ListRegistries",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: Schemas_ListRegistriesInput.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_ListRegistriesInput,
+    output: Schemas_ListRegistriesResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorInvalidInputException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const listSchemaVersionsOperation = () =>
+  ({
+    name: "ListSchemaVersions",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.ListSchemaVersions",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: Schemas_ListSchemaVersionsInput.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_ListSchemaVersionsInput,
+    output: Schemas_ListSchemaVersionsResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const listSchemasOperation = () =>
+  ({
+    name: "ListSchemas",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.ListSchemas",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: Schemas_ListSchemasInput.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_ListSchemasInput,
+    output: Schemas_ListSchemasResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const listSessionsOperation = () =>
+  ({
+    name: "ListSessions",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.ListSessions",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: Schemas_ListSessionsRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_ListSessionsRequest,
+    output: Schemas_ListSessionsResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const listStatementsOperation = () =>
+  ({
+    name: "ListStatements",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.ListStatements",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_ListStatementsRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_ListStatementsRequest,
+    output: Schemas_ListStatementsResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorEntityNotFoundException,
+      glueErrorIllegalSessionStateException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const listTableOptimizerRunsOperation = () =>
+  ({
+    name: "ListTableOptimizerRuns",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.ListTableOptimizerRuns",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: Schemas_ListTableOptimizerRunsRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_ListTableOptimizerRunsRequest,
+    output: Schemas_ListTableOptimizerRunsResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorThrottlingException,
+      glueErrorValidationException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const listTriggersOperation = () =>
+  ({
+    name: "ListTriggers",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.ListTriggers",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: Schemas_ListTriggersRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_ListTriggersRequest,
+    output: Schemas_ListTriggersResponse,
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const listUsageProfilesOperation = () =>
+  ({
+    name: "ListUsageProfiles",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.ListUsageProfiles",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: Schemas_ListUsageProfilesRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_ListUsageProfilesRequest,
+    output: Schemas_ListUsageProfilesResponse,
+    errors: [
+      glueErrorInvalidInputException,
+      glueErrorOperationNotSupportedException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const listWorkflowsOperation = () =>
+  ({
+    name: "ListWorkflows",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.ListWorkflows",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: Schemas_ListWorkflowsRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_ListWorkflowsRequest,
+    output: Schemas_ListWorkflowsResponse,
+    errors: [
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const modifyIntegrationOperation = () =>
+  ({
+    name: "ModifyIntegration",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.ModifyIntegration",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_ModifyIntegrationRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_ModifyIntegrationRequest,
+    output: Schemas_ModifyIntegrationResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorConflictException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorInvalidIntegrationStateFault,
+      glueErrorInvalidStateException,
+      glueErrorValidationException,
+      glueErrorIntegrationNotFoundFault,
+      glueErrorIntegrationConflictOperationFault,
+      glueErrorInternalServerException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const publishDataQualityResultV2Operation = () =>
+  ({
+    name: "PublishDataQualityResultV2",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.PublishDataQualityResultV2",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    idempotencyTokens: ["ClientToken"],
+    requestFields: {
+      payload: Schemas_PublishDataQualityResultV2Request.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_PublishDataQualityResultV2Request,
+    output: Schemas_PublishDataQualityResultV2Response,
+    errors: [
+      glueErrorIdempotentParameterMismatchException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorResourceNumberLimitExceededException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const putAssetOperation = () =>
+  ({
+    name: "PutAsset",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.PutAsset",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    idempotencyTokens: ["ClientToken"],
+    requestFields: {
+      payload: Schemas_PutAssetRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_PutAssetRequest,
+    output: Schemas_PutAssetResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorConcurrentModificationException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorThrottlingException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const putAssetTypeOperation = () =>
+  ({
+    name: "PutAssetType",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.PutAssetType",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    idempotencyTokens: ["ClientToken"],
+    requestFields: {
+      payload: Schemas_PutAssetTypeRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_PutAssetTypeRequest,
+    output: Schemas_PutAssetTypeResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorConcurrentModificationException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorThrottlingException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const putAttachmentOperation = () =>
+  ({
+    name: "PutAttachment",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.PutAttachment",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    idempotencyTokens: ["ClientToken"],
+    requestFields: {
+      payload: Schemas_PutAttachmentRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_PutAttachmentRequest,
+    output: Schemas_PutAttachmentResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorConcurrentModificationException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorThrottlingException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const putDataCatalogEncryptionSettingsOperation = () =>
+  ({
+    name: "PutDataCatalogEncryptionSettings",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.PutDataCatalogEncryptionSettings",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_PutDataCatalogEncryptionSettingsRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_PutDataCatalogEncryptionSettingsRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const putDataCatalogExportConfigurationOperation = () =>
+  ({
+    name: "PutDataCatalogExportConfiguration",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.PutDataCatalogExportConfiguration",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    idempotencyTokens: ["ClientToken"],
+    requestFields: {
+      payload: Schemas_PutDataCatalogExportConfigurationInput.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_PutDataCatalogExportConfigurationInput,
+    output: Schemas_PutDataCatalogExportConfigurationOutput,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorConflictException,
+      glueErrorInvalidInputException,
+      glueErrorThrottlingException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const putDataQualityProfileAnnotationOperation = () =>
+  ({
+    name: "PutDataQualityProfileAnnotation",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.PutDataQualityProfileAnnotation",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_PutDataQualityProfileAnnotationRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_PutDataQualityProfileAnnotationRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const putFormTypeOperation = () =>
+  ({
+    name: "PutFormType",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.PutFormType",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    idempotencyTokens: ["ClientToken"],
+    requestFields: {
+      payload: Schemas_PutFormTypeRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_PutFormTypeRequest,
+    output: Schemas_PutFormTypeResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorConcurrentModificationException,
+      glueErrorInvalidInputException,
+      glueErrorThrottlingException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const putResourcePolicyOperation = () =>
+  ({
+    name: "PutResourcePolicy",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.PutResourcePolicy",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_PutResourcePolicyRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_PutResourcePolicyRequest,
+    output: Schemas_PutResourcePolicyResponse,
+    errors: [
+      glueErrorConditionCheckFailureException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const putSchemaVersionMetadataOperation = () =>
+  ({
+    name: "PutSchemaVersionMetadata",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.PutSchemaVersionMetadata",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_PutSchemaVersionMetadataInput.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_PutSchemaVersionMetadataInput,
+    output: Schemas_PutSchemaVersionMetadataResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorAlreadyExistsException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorResourceNumberLimitExceededException,
+    ],
+  }) as const;
+
+const putWorkflowRunPropertiesOperation = () =>
+  ({
+    name: "PutWorkflowRunProperties",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.PutWorkflowRunProperties",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_PutWorkflowRunPropertiesRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_PutWorkflowRunPropertiesRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      glueErrorAlreadyExistsException,
+      glueErrorConcurrentModificationException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorResourceNumberLimitExceededException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const querySchemaVersionMetadataOperation = () =>
+  ({
+    name: "QuerySchemaVersionMetadata",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.QuerySchemaVersionMetadata",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_QuerySchemaVersionMetadataInput.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_QuerySchemaVersionMetadataInput,
+    output: Schemas_QuerySchemaVersionMetadataResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+    ],
+  }) as const;
+
+const registerConnectionTypeOperation = () =>
+  ({
+    name: "RegisterConnectionType",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.RegisterConnectionType",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_RegisterConnectionTypeRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_RegisterConnectionTypeRequest,
+    output: Schemas_RegisterConnectionTypeResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorResourceNumberLimitExceededException,
+      glueErrorValidationException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const registerSchemaVersionOperation = () =>
+  ({
+    name: "RegisterSchemaVersion",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.RegisterSchemaVersion",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_RegisterSchemaVersionInput.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_RegisterSchemaVersionInput,
+    output: Schemas_RegisterSchemaVersionResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorConcurrentModificationException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorResourceNumberLimitExceededException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const removeSchemaVersionMetadataOperation = () =>
+  ({
+    name: "RemoveSchemaVersionMetadata",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.RemoveSchemaVersionMetadata",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_RemoveSchemaVersionMetadataInput.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_RemoveSchemaVersionMetadataInput,
+    output: Schemas_RemoveSchemaVersionMetadataResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+    ],
+  }) as const;
+
+const resetJobBookmarkOperation = () =>
+  ({
+    name: "ResetJobBookmark",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.ResetJobBookmark",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_ResetJobBookmarkRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_ResetJobBookmarkRequest,
+    output: Schemas_ResetJobBookmarkResponse,
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const resumeWorkflowRunOperation = () =>
+  ({
+    name: "ResumeWorkflowRun",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.ResumeWorkflowRun",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_ResumeWorkflowRunRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_ResumeWorkflowRunRequest,
+    output: Schemas_ResumeWorkflowRunResponse,
+    errors: [
+      glueErrorConcurrentRunsExceededException,
+      glueErrorEntityNotFoundException,
+      glueErrorIllegalWorkflowStateException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const runStatementOperation = () =>
+  ({
+    name: "RunStatement",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.RunStatement",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_RunStatementRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_RunStatementRequest,
+    output: Schemas_RunStatementResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorEntityNotFoundException,
+      glueErrorIllegalSessionStateException,
+      glueErrorInvalidInputException,
+      glueErrorOperationNotSupportedException,
+      glueErrorOperationTimeoutException,
+      glueErrorResourceNumberLimitExceededException,
+      glueErrorSessionBusyException,
+      glueErrorValidationException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const searchAssetsOperation = () =>
+  ({
+    name: "SearchAssets",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.SearchAssets",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: Schemas_SearchAssetsInput.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_SearchAssetsInput,
+    output: Schemas_SearchAssetsOutput,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorInvalidInputException,
+      glueErrorThrottlingException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const searchTablesOperation = () =>
+  ({
+    name: "SearchTables",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.SearchTables",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: Schemas_SearchTablesRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_SearchTablesRequest,
+    output: Schemas_SearchTablesResponse,
+    errors: [
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const startBlueprintRunOperation = () =>
+  ({
+    name: "StartBlueprintRun",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.StartBlueprintRun",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_StartBlueprintRunRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_StartBlueprintRunRequest,
+    output: Schemas_StartBlueprintRunResponse,
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorIllegalBlueprintStateException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorResourceNumberLimitExceededException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const startColumnStatisticsTaskRunOperation = () =>
+  ({
+    name: "StartColumnStatisticsTaskRun",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.StartColumnStatisticsTaskRun",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_StartColumnStatisticsTaskRunRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_StartColumnStatisticsTaskRunRequest,
+    output: Schemas_StartColumnStatisticsTaskRunResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorColumnStatisticsTaskRunningException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorResourceNumberLimitExceededException,
+    ],
+  }) as const;
+
+const startColumnStatisticsTaskRunScheduleOperation = () =>
+  ({
+    name: "StartColumnStatisticsTaskRunSchedule",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.StartColumnStatisticsTaskRunSchedule",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_StartColumnStatisticsTaskRunScheduleRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_StartColumnStatisticsTaskRunScheduleRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+    ],
+  }) as const;
+
+const startCrawlerOperation = () =>
+  ({
+    name: "StartCrawler",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.StartCrawler",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_StartCrawlerRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_StartCrawlerRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      glueErrorCrawlerRunningException,
+      glueErrorEntityNotFoundException,
+      glueErrorOperationTimeoutException,
+    ],
+  }) as const;
+
+const startCrawlerScheduleOperation = () =>
+  ({
+    name: "StartCrawlerSchedule",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.StartCrawlerSchedule",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_StartCrawlerScheduleRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_StartCrawlerScheduleRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorNoScheduleException,
+      glueErrorOperationTimeoutException,
+      glueErrorSchedulerRunningException,
+      glueErrorSchedulerTransitioningException,
+    ],
+  }) as const;
+
+const startDataQualityRuleRecommendationRunOperation = () =>
+  ({
+    name: "StartDataQualityRuleRecommendationRun",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.StartDataQualityRuleRecommendationRun",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_StartDataQualityRuleRecommendationRunRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_StartDataQualityRuleRecommendationRunRequest,
+    output: Schemas_StartDataQualityRuleRecommendationRunResponse,
+    errors: [
+      glueErrorConflictException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const startDataQualityRulesetEvaluationRunOperation = () =>
+  ({
+    name: "StartDataQualityRulesetEvaluationRun",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.StartDataQualityRulesetEvaluationRun",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_StartDataQualityRulesetEvaluationRunRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_StartDataQualityRulesetEvaluationRunRequest,
+    output: Schemas_StartDataQualityRulesetEvaluationRunResponse,
+    errors: [
+      glueErrorConflictException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const startExportLabelsTaskRunOperation = () =>
+  ({
+    name: "StartExportLabelsTaskRun",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.StartExportLabelsTaskRun",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_StartExportLabelsTaskRunRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_StartExportLabelsTaskRunRequest,
+    output: Schemas_StartExportLabelsTaskRunResponse,
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const startImportLabelsTaskRunOperation = () =>
+  ({
+    name: "StartImportLabelsTaskRun",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.StartImportLabelsTaskRun",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_StartImportLabelsTaskRunRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_StartImportLabelsTaskRunRequest,
+    output: Schemas_StartImportLabelsTaskRunResponse,
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorResourceNumberLimitExceededException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const startJobRunOperation = () =>
+  ({
+    name: "StartJobRun",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.StartJobRun",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_StartJobRunRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_StartJobRunRequest,
+    output: Schemas_StartJobRunResponse,
+    errors: [
+      glueErrorConcurrentRunsExceededException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorResourceNumberLimitExceededException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const startMLEvaluationTaskRunOperation = () =>
+  ({
+    name: "StartMLEvaluationTaskRun",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.StartMLEvaluationTaskRun",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_StartMLEvaluationTaskRunRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_StartMLEvaluationTaskRunRequest,
+    output: Schemas_StartMLEvaluationTaskRunResponse,
+    errors: [
+      glueErrorConcurrentRunsExceededException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorMLTransformNotReadyException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const startMLLabelingSetGenerationTaskRunOperation = () =>
+  ({
+    name: "StartMLLabelingSetGenerationTaskRun",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.StartMLLabelingSetGenerationTaskRun",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_StartMLLabelingSetGenerationTaskRunRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_StartMLLabelingSetGenerationTaskRunRequest,
+    output: Schemas_StartMLLabelingSetGenerationTaskRunResponse,
+    errors: [
+      glueErrorConcurrentRunsExceededException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const startMaterializedViewRefreshTaskRunOperation = () =>
+  ({
+    name: "StartMaterializedViewRefreshTaskRun",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.StartMaterializedViewRefreshTaskRun",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_StartMaterializedViewRefreshTaskRunRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_StartMaterializedViewRefreshTaskRunRequest,
+    output: Schemas_StartMaterializedViewRefreshTaskRunResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorMaterializedViewRefreshTaskRunningException,
+      glueErrorOperationTimeoutException,
+      glueErrorResourceNumberLimitExceededException,
+    ],
+  }) as const;
+
+const startTriggerOperation = () =>
+  ({
+    name: "StartTrigger",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.StartTrigger",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_StartTriggerRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_StartTriggerRequest,
+    output: Schemas_StartTriggerResponse,
+    errors: [
+      glueErrorConcurrentRunsExceededException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorResourceNumberLimitExceededException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const startWorkflowRunOperation = () =>
+  ({
+    name: "StartWorkflowRun",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.StartWorkflowRun",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_StartWorkflowRunRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_StartWorkflowRunRequest,
+    output: Schemas_StartWorkflowRunResponse,
+    errors: [
+      glueErrorConcurrentRunsExceededException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorResourceNumberLimitExceededException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const stopColumnStatisticsTaskRunOperation = () =>
+  ({
+    name: "StopColumnStatisticsTaskRun",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.StopColumnStatisticsTaskRun",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_StopColumnStatisticsTaskRunRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_StopColumnStatisticsTaskRunRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      glueErrorColumnStatisticsTaskNotRunningException,
+      glueErrorColumnStatisticsTaskStoppingException,
+      glueErrorEntityNotFoundException,
+      glueErrorOperationTimeoutException,
+    ],
+  }) as const;
+
+const stopColumnStatisticsTaskRunScheduleOperation = () =>
+  ({
+    name: "StopColumnStatisticsTaskRunSchedule",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.StopColumnStatisticsTaskRunSchedule",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_StopColumnStatisticsTaskRunScheduleRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_StopColumnStatisticsTaskRunScheduleRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+    ],
+  }) as const;
+
+const stopCrawlerOperation = () =>
+  ({
+    name: "StopCrawler",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.StopCrawler",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_StopCrawlerRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_StopCrawlerRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      glueErrorCrawlerNotRunningException,
+      glueErrorCrawlerStoppingException,
+      glueErrorEntityNotFoundException,
+      glueErrorOperationTimeoutException,
+    ],
+  }) as const;
+
+const stopCrawlerScheduleOperation = () =>
+  ({
+    name: "StopCrawlerSchedule",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.StopCrawlerSchedule",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_StopCrawlerScheduleRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_StopCrawlerScheduleRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorOperationTimeoutException,
+      glueErrorSchedulerNotRunningException,
+      glueErrorSchedulerTransitioningException,
+    ],
+  }) as const;
+
+const stopMaterializedViewRefreshTaskRunOperation = () =>
+  ({
+    name: "StopMaterializedViewRefreshTaskRun",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.StopMaterializedViewRefreshTaskRun",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_StopMaterializedViewRefreshTaskRunRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_StopMaterializedViewRefreshTaskRunRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorInvalidInputException,
+      glueErrorMaterializedViewRefreshTaskNotRunningException,
+      glueErrorMaterializedViewRefreshTaskStoppingException,
+      glueErrorOperationTimeoutException,
+    ],
+  }) as const;
+
+const stopSessionOperation = () =>
+  ({
+    name: "StopSession",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.StopSession",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_StopSessionRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_StopSessionRequest,
+    output: Schemas_StopSessionResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorConcurrentModificationException,
+      glueErrorIllegalSessionStateException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const stopTriggerOperation = () =>
+  ({
+    name: "StopTrigger",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.StopTrigger",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_StopTriggerRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_StopTriggerRequest,
+    output: Schemas_StopTriggerResponse,
+    errors: [
+      glueErrorConcurrentModificationException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const stopWorkflowRunOperation = () =>
+  ({
+    name: "StopWorkflowRun",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.StopWorkflowRun",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_StopWorkflowRunRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_StopWorkflowRunRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorIllegalWorkflowStateException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const tagResourceOperation = () =>
+  ({
+    name: "TagResource",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.TagResource",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_TagResourceRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_TagResourceRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const testConnectionOperation = () =>
+  ({
+    name: "TestConnection",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.TestConnection",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_TestConnectionRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_TestConnectionRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorConflictException,
+      glueErrorEntityNotFoundException,
+      glueErrorFederationSourceException,
+      glueErrorGlueEncryptionException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorResourceNumberLimitExceededException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const untagResourceOperation = () =>
+  ({
+    name: "UntagResource",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.UntagResource",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_UntagResourceRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_UntagResourceRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const updateAssetOperation = () =>
+  ({
+    name: "UpdateAsset",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.UpdateAsset",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    idempotencyTokens: ["ClientToken"],
+    requestFields: {
+      payload: Schemas_UpdateAssetRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_UpdateAssetRequest,
+    output: Schemas_UpdateAssetResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorConcurrentModificationException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorThrottlingException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const updateBlueprintOperation = () =>
+  ({
+    name: "UpdateBlueprint",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.UpdateBlueprint",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_UpdateBlueprintRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_UpdateBlueprintRequest,
+    output: Schemas_UpdateBlueprintResponse,
+    errors: [
+      glueErrorConcurrentModificationException,
+      glueErrorEntityNotFoundException,
+      glueErrorIllegalBlueprintStateException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const updateCatalogOperation = () =>
+  ({
+    name: "UpdateCatalog",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.UpdateCatalog",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_UpdateCatalogRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_UpdateCatalogRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorConcurrentModificationException,
+      glueErrorEntityNotFoundException,
+      glueErrorFederationSourceException,
+      glueErrorGlueEncryptionException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const updateClassifierOperation = () =>
+  ({
+    name: "UpdateClassifier",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.UpdateClassifier",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_UpdateClassifierRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_UpdateClassifierRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorVersionMismatchException,
+    ],
+  }) as const;
+
+const updateColumnStatisticsForPartitionOperation = () =>
+  ({
+    name: "UpdateColumnStatisticsForPartition",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.UpdateColumnStatisticsForPartition",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_UpdateColumnStatisticsForPartitionRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_UpdateColumnStatisticsForPartitionRequest,
+    output: Schemas_UpdateColumnStatisticsForPartitionResponse,
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorGlueEncryptionException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const updateColumnStatisticsForTableOperation = () =>
+  ({
+    name: "UpdateColumnStatisticsForTable",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.UpdateColumnStatisticsForTable",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_UpdateColumnStatisticsForTableRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_UpdateColumnStatisticsForTableRequest,
+    output: Schemas_UpdateColumnStatisticsForTableResponse,
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorGlueEncryptionException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const updateColumnStatisticsTaskSettingsOperation = () =>
+  ({
+    name: "UpdateColumnStatisticsTaskSettings",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.UpdateColumnStatisticsTaskSettings",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_UpdateColumnStatisticsTaskSettingsRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_UpdateColumnStatisticsTaskSettingsRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorVersionMismatchException,
+    ],
+  }) as const;
+
+const updateConnectionOperation = () =>
+  ({
+    name: "UpdateConnection",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.UpdateConnection",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_UpdateConnectionRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_UpdateConnectionRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorGlueEncryptionException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+    ],
+  }) as const;
+
+const updateCrawlerOperation = () =>
+  ({
+    name: "UpdateCrawler",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.UpdateCrawler",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_UpdateCrawlerRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_UpdateCrawlerRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      glueErrorCrawlerRunningException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorVersionMismatchException,
+    ],
+  }) as const;
+
+const updateCrawlerScheduleOperation = () =>
+  ({
+    name: "UpdateCrawlerSchedule",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.UpdateCrawlerSchedule",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_UpdateCrawlerScheduleRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_UpdateCrawlerScheduleRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorSchedulerTransitioningException,
+      glueErrorVersionMismatchException,
+    ],
+  }) as const;
+
+const updateDataQualityRulesetOperation = () =>
+  ({
+    name: "UpdateDataQualityRuleset",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.UpdateDataQualityRuleset",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_UpdateDataQualityRulesetRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_UpdateDataQualityRulesetRequest,
+    output: Schemas_UpdateDataQualityRulesetResponse,
+    errors: [
+      glueErrorAlreadyExistsException,
+      glueErrorEntityNotFoundException,
+      glueErrorIdempotentParameterMismatchException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorResourceNumberLimitExceededException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const updateDatabaseOperation = () =>
+  ({
+    name: "UpdateDatabase",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.UpdateDatabase",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_UpdateDatabaseRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_UpdateDatabaseRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      glueErrorAlreadyExistsException,
+      glueErrorConcurrentModificationException,
+      glueErrorEntityNotFoundException,
+      glueErrorFederationSourceException,
+      glueErrorFederationSourceRetryableException,
+      glueErrorGlueEncryptionException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const updateDevEndpointOperation = () =>
+  ({
+    name: "UpdateDevEndpoint",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.UpdateDevEndpoint",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_UpdateDevEndpointRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_UpdateDevEndpointRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorValidationException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const updateGlossaryOperation = () =>
+  ({
+    name: "UpdateGlossary",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.UpdateGlossary",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    idempotencyTokens: ["ClientToken"],
+    requestFields: {
+      payload: Schemas_UpdateGlossaryRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_UpdateGlossaryRequest,
+    output: Schemas_UpdateGlossaryResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorAlreadyExistsException,
+      glueErrorConcurrentModificationException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorThrottlingException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const updateGlossaryTermOperation = () =>
+  ({
+    name: "UpdateGlossaryTerm",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.UpdateGlossaryTerm",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    idempotencyTokens: ["ClientToken"],
+    requestFields: {
+      payload: Schemas_UpdateGlossaryTermRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_UpdateGlossaryTermRequest,
+    output: Schemas_UpdateGlossaryTermResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorAlreadyExistsException,
+      glueErrorConcurrentModificationException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorThrottlingException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const updateGlueIdentityCenterConfigurationOperation = () =>
+  ({
+    name: "UpdateGlueIdentityCenterConfiguration",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.UpdateGlueIdentityCenterConfiguration",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_UpdateGlueIdentityCenterConfigurationRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_UpdateGlueIdentityCenterConfigurationRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorConcurrentModificationException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const updateIntegrationResourcePropertyOperation = () =>
+  ({
+    name: "UpdateIntegrationResourceProperty",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.UpdateIntegrationResourceProperty",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_UpdateIntegrationResourcePropertyRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_UpdateIntegrationResourcePropertyRequest,
+    output: Schemas_UpdateIntegrationResourcePropertyResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorValidationException,
+      glueErrorResourceNotFoundException,
+      glueErrorInternalServerException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const updateIntegrationTablePropertiesOperation = () =>
+  ({
+    name: "UpdateIntegrationTableProperties",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.UpdateIntegrationTableProperties",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_UpdateIntegrationTablePropertiesRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_UpdateIntegrationTablePropertiesRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorValidationException,
+      glueErrorResourceNotFoundException,
+      glueErrorInternalServerException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const updateJobOperation = () =>
+  ({
+    name: "UpdateJob",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.UpdateJob",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_UpdateJobRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_UpdateJobRequest,
+    output: Schemas_UpdateJobResponse,
+    errors: [
+      glueErrorConcurrentModificationException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const updateJobFromSourceControlOperation = () =>
+  ({
+    name: "UpdateJobFromSourceControl",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.UpdateJobFromSourceControl",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_UpdateJobFromSourceControlRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_UpdateJobFromSourceControlRequest,
+    output: Schemas_UpdateJobFromSourceControlResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorAlreadyExistsException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorValidationException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const updateMLTransformOperation = () =>
+  ({
+    name: "UpdateMLTransform",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.UpdateMLTransform",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_UpdateMLTransformRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_UpdateMLTransformRequest,
+    output: Schemas_UpdateMLTransformResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const updatePartitionOperation = () =>
+  ({
+    name: "UpdatePartition",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.UpdatePartition",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_UpdatePartitionRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_UpdatePartitionRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorGlueEncryptionException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const updateRegistryOperation = () =>
+  ({
+    name: "UpdateRegistry",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.UpdateRegistry",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_UpdateRegistryInput.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_UpdateRegistryInput,
+    output: Schemas_UpdateRegistryResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorConcurrentModificationException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const updateSchemaOperation = () =>
+  ({
+    name: "UpdateSchema",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.UpdateSchema",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_UpdateSchemaInput.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_UpdateSchemaInput,
+    output: Schemas_UpdateSchemaResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorConcurrentModificationException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const updateSourceControlFromJobOperation = () =>
+  ({
+    name: "UpdateSourceControlFromJob",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.UpdateSourceControlFromJob",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_UpdateSourceControlFromJobRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_UpdateSourceControlFromJobRequest,
+    output: Schemas_UpdateSourceControlFromJobResponse,
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorAlreadyExistsException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorValidationException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const updateTableOperation = () =>
+  ({
+    name: "UpdateTable",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.UpdateTable",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_UpdateTableRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_UpdateTableRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      glueErrorAlreadyExistsException,
+      glueErrorConcurrentModificationException,
+      glueErrorEntityNotFoundException,
+      glueErrorFederationSourceException,
+      glueErrorFederationSourceRetryableException,
+      glueErrorGlueEncryptionException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorResourceNotReadyException,
+      glueErrorResourceNumberLimitExceededException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const updateTableOptimizerOperation = () =>
+  ({
+    name: "UpdateTableOptimizer",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.UpdateTableOptimizer",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_UpdateTableOptimizerRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_UpdateTableOptimizerRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      glueErrorAccessDeniedException,
+      glueErrorConcurrentModificationException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorThrottlingException,
+      glueErrorValidationException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const updateTriggerOperation = () =>
+  ({
+    name: "UpdateTrigger",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.UpdateTrigger",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_UpdateTriggerRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_UpdateTriggerRequest,
+    output: Schemas_UpdateTriggerResponse,
+    errors: [
+      glueErrorConcurrentModificationException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const updateUsageProfileOperation = () =>
+  ({
+    name: "UpdateUsageProfile",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.UpdateUsageProfile",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_UpdateUsageProfileRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_UpdateUsageProfileRequest,
+    output: Schemas_UpdateUsageProfileResponse,
+    errors: [
+      glueErrorConcurrentModificationException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationNotSupportedException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const updateUserDefinedFunctionOperation = () =>
+  ({
+    name: "UpdateUserDefinedFunction",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.UpdateUserDefinedFunction",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_UpdateUserDefinedFunctionRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_UpdateUserDefinedFunctionRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      glueErrorEntityNotFoundException,
+      glueErrorGlueEncryptionException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+const updateWorkflowOperation = () =>
+  ({
+    name: "UpdateWorkflow",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSGlue.UpdateWorkflow",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas_UpdateWorkflowRequest.pipe(
+        HttpApiSchema_asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas_UpdateWorkflowRequest,
+    output: Schemas_UpdateWorkflowResponse,
+    errors: [
+      glueErrorConcurrentModificationException,
+      glueErrorEntityNotFoundException,
+      glueErrorInvalidInputException,
+      glueErrorOperationTimeoutException,
+      glueErrorInternalServiceException,
+    ],
+  }) as const;
+
+/** Associates one or more glossary terms with an asset in Glue Data Catalog. */
+export const makeAssociateGlossaryTerms = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(associateGlossaryTermsOperation()),
+  );
+
+/** Creates one or more partitions in a batch operation. */
+export const makeBatchCreatePartition = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(batchCreatePartitionOperation()),
+  );
+
+/** Deletes a list of connection definitions from the Data Catalog. */
+export const makeBatchDeleteConnection = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(batchDeleteConnectionOperation()),
+  );
+
+/** Deletes one or more partitions in a batch operation. */
+export const makeBatchDeletePartition = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(batchDeletePartitionOperation()),
+  );
+
+/** Deletes multiple tables at once. */
+export const makeBatchDeleteTable = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(batchDeleteTableOperation()),
+  );
+
+/** Deletes a specified batch of versions of a table. */
+export const makeBatchDeleteTableVersion = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(batchDeleteTableVersionOperation()),
+  );
+
+/** Retrieves information about a list of blueprints. */
+export const makeBatchGetBlueprints = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(batchGetBlueprintsOperation()),
+  );
+
+/** Returns a list of resource metadata for a given list of crawler names. After calling the ListCrawlers operation, you can call this operation to access the data to which you have been granted permissions. This operation supports all IAM permissions, including permission conditions that uses tags. */
+export const makeBatchGetCrawlers = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(batchGetCrawlersOperation()),
+  );
+
+/** Retrieves the details for the custom patterns specified by a list of names. */
+export const makeBatchGetCustomEntityTypes = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(batchGetCustomEntityTypesOperation()),
+  );
+
+/** Retrieves a list of data quality results for the specified result IDs. */
+export const makeBatchGetDataQualityResult = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(batchGetDataQualityResultOperation()),
+  );
+
+/** Retrieves a list of data quality results for the specified result IDs. You can specify up to 100 result IDs in a single request. */
+export const makeBatchGetDataQualityResultV2 = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(batchGetDataQualityResultV2Operation()),
+  );
+
+/** Retrieves the details of multiple evaluation runs in a single request. */
+export const makeBatchGetDataQualityRulesetEvaluationRun = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(
+      batchGetDataQualityRulesetEvaluationRunOperation(),
+    ),
+  );
+
+/** Returns a list of resource metadata for a given list of development endpoint names. After calling the ListDevEndpoints operation, you can call this operation to access the data to which you have been granted permissions. This operation supports all IAM permissions, including permission conditions that uses tags. */
+export const makeBatchGetDevEndpoints = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(batchGetDevEndpointsOperation()),
+  );
+
+/** Retrieves multiple items from an iterable form on an asset in Glue Data Catalog in a single request. */
+export const makeBatchGetIterableForms = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(batchGetIterableFormsOperation()),
+  );
+
+/** Returns a list of resource metadata for a given list of job names. After calling the ListJobs operation, you can call this operation to access the data to which you have been granted permissions. This operation supports all IAM permissions, including permission conditions that uses tags. */
+export const makeBatchGetJobs = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(batchGetJobsOperation()),
+  );
+
+/** Retrieves partitions in a batch request. */
+export const makeBatchGetPartition = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(batchGetPartitionOperation()),
+  );
+
+/** Returns the configuration for the specified table optimizers. */
+export const makeBatchGetTableOptimizer = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(batchGetTableOptimizerOperation()),
+  );
+
+/** Returns a list of resource metadata for a given list of trigger names. After calling the ListTriggers operation, you can call this operation to access the data to which you have been granted permissions. This operation supports all IAM permissions, including permission conditions that uses tags. */
+export const makeBatchGetTriggers = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(batchGetTriggersOperation()),
+  );
+
+/** Returns a list of resource metadata for a given list of workflow names. After calling the ListWorkflows operation, you can call this operation to access the data to which you have been granted permissions. This operation supports all IAM permissions, including permission conditions that uses tags. */
+export const makeBatchGetWorkflows = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(batchGetWorkflowsOperation()),
+  );
+
+/** Annotate datapoints over time for a specific data quality statistic. The API requires both profileID and statisticID as part of the InclusionAnnotation input. The API only works for a single statisticId across multiple profiles. */
+export const makeBatchPutDataQualityStatisticAnnotation = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(
+      batchPutDataQualityStatisticAnnotationOperation(),
+    ),
+  );
+
+/** Stops one or more job runs for a specified job definition. */
+export const makeBatchStopJobRun = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(batchStopJobRunOperation()),
+  );
+
+/** Updates one or more partitions in a batch operation. */
+export const makeBatchUpdatePartition = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(batchUpdatePartitionOperation()),
+  );
+
+/** Cancels the specified recommendation run that was being used to generate rules. Success means AWS accepted the request. */
+export const makeCancelDataQualityRuleRecommendationRun = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(
+      cancelDataQualityRuleRecommendationRunOperation(),
+    ),
+  );
+
+/** Cancels a run where a ruleset is being evaluated against a data source. Success means AWS accepted the request. */
+export const makeCancelDataQualityRulesetEvaluationRun = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(
+      cancelDataQualityRulesetEvaluationRunOperation(),
+    ),
+  );
+
+/** Cancels (stops) a task run. Machine learning task runs are asynchronous tasks that Glue runs on your behalf as part of various machine learning workflows. You can cancel a machine learning task run at any time by calling CancelMLTaskRun with a task run's parent transform's TransformID and the task run's TaskRunId. */
+export const makeCancelMLTaskRun = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(cancelMLTaskRunOperation()),
+  );
+
+/** Cancels the statement. Success means AWS accepted the request. */
+export const makeCancelStatement = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(cancelStatementOperation()),
+  );
+
+/** Validates the supplied schema. This call has no side effects, it simply validates using the supplied schema using DataFormat as the format. Since it does not take a schema set name, no compatibility checks are performed. */
+export const makeCheckSchemaVersionValidity = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(checkSchemaVersionValidityOperation()),
+  );
+
+/** Registers a blueprint with Glue. */
+export const makeCreateBlueprint = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(createBlueprintOperation()),
+  );
+
+/** Creates a new catalog in the Glue Data Catalog. Success means AWS accepted the request. */
+export const makeCreateCatalog = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(createCatalogOperation()),
+  );
+
+/** Creates a classifier in the user's account. This can be a GrokClassifier, an XMLClassifier, a JsonClassifier, or a CsvClassifier, depending on which field of the request is present. Success means AWS accepted the request. */
+export const makeCreateClassifier = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(createClassifierOperation()),
+  );
+
+/** Creates settings for a column statistics task. Success means AWS accepted the request. */
+export const makeCreateColumnStatisticsTaskSettings = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(
+      createColumnStatisticsTaskSettingsOperation(),
+    ),
+  );
+
+/** Creates a connection definition in the Data Catalog. */
+export const makeCreateConnection = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(createConnectionOperation()),
+  );
+
+/** Creates a new crawler with specified targets, role, configuration, and optional schedule. At least one crawl target must be specified, in the s3Targets field, the jdbcTargets field, or the DynamoDBTargets field. Success means AWS accepted the request. */
+export const makeCreateCrawler = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(createCrawlerOperation()),
+  );
+
+/** Creates a custom pattern that is used to detect sensitive data across the columns and rows of your structured data. */
+export const makeCreateCustomEntityType = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(createCustomEntityTypeOperation()),
+  );
+
+/** Creates a data quality ruleset with DQDL rules applied to a specified Glue table. */
+export const makeCreateDataQualityRuleset = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(createDataQualityRulesetOperation()),
+  );
+
+/** Creates a new database in a Data Catalog. Success means AWS accepted the request. */
+export const makeCreateDatabase = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(createDatabaseOperation()),
+  );
+
+/** Creates a new development endpoint. */
+export const makeCreateDevEndpoint = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(createDevEndpointOperation()),
+  );
+
+/** Creates a business glossary in Glue Data Catalog. A glossary is a container for glossary terms that define business concepts. */
+export const makeCreateGlossary = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(createGlossaryOperation()),
+  );
+
+/** Creates a glossary term within a business glossary in Glue Data Catalog. */
+export const makeCreateGlossaryTerm = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(createGlossaryTermOperation()),
+  );
+
+/** Creates a new Glue Identity Center configuration to enable integration between Glue and Amazon Web Services IAM Identity Center for authentication and authorization. */
+export const makeCreateGlueIdentityCenterConfiguration = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(
+      createGlueIdentityCenterConfigurationOperation(),
+    ),
+  );
+
+/** Creates a Zero-ETL integration in the caller's account between two resources with Amazon Resource Names (ARNs): the SourceArn and TargetArn. */
+export const makeCreateIntegration = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(createIntegrationOperation()),
+  );
+
+/** This API can be used for setting up the ResourceProperty of the Glue connection (for the source) or Glue database ARN (for the target). These properties can include the role to access the connection or database. To set both source and target properties the same API needs to be invoked with the Glue connection ARN as ResourceArn with SourceProcessingProperties and the Glue database ARN as ResourceArn with TargetProcessingProperties respectively. */
+export const makeCreateIntegrationResourceProperty = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(
+      createIntegrationResourcePropertyOperation(),
+    ),
+  );
+
+/** This API is used to provide optional override properties for the the tables that need to be replicated. These properties can include properties for filtering and partitioning for the source and target tables. To set both source and target properties the same API need to be invoked with the Glue connection ARN as ResourceArn with SourceTableConfig, and the Glue database ARN as ResourceArn with TargetTableConfig respectively. Success means AWS accepted the request. */
+export const makeCreateIntegrationTableProperties = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(createIntegrationTablePropertiesOperation()),
+  );
+
+/** Creates a new job definition. */
+export const makeCreateJob = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(createJobOperation()),
+  );
+
+/** Creates an Glue machine learning transform. This operation creates the transform and all the necessary parameters to train it. */
+export const makeCreateMLTransform = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(createMLTransformOperation()),
+  );
+
+/** Creates a new partition. Success means AWS accepted the request. */
+export const makeCreatePartition = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(createPartitionOperation()),
+  );
+
+/** Creates a specified partition index in an existing table. Success means AWS accepted the request. */
+export const makeCreatePartitionIndex = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(createPartitionIndexOperation()),
+  );
+
+/** Creates a new registry which may be used to hold a collection of schemas. */
+export const makeCreateRegistry = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(createRegistryOperation()),
+  );
+
+/** Creates a new schema set and registers the schema definition. Returns an error if the schema set already exists without actually registering the version. */
+export const makeCreateSchema = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(createSchemaOperation()),
+  );
+
+/** Transforms a directed acyclic graph (DAG) into code. */
+export const makeCreateScript = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(createScriptOperation()),
+  );
+
+/** Creates a new security configuration. A security configuration is a set of security properties that can be used by Glue. You can use a security configuration to encrypt data at rest. For information about using security configurations in Glue, see Encrypting Data Written by Crawlers, Jobs, and Development Endpoints. */
+export const makeCreateSecurityConfiguration = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(createSecurityConfigurationOperation()),
+  );
+
+/** Creates a new session. */
+export const makeCreateSession = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(createSessionOperation()),
+  );
+
+/** Creates a new table definition in the Data Catalog. Success means AWS accepted the request. */
+export const makeCreateTable = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(createTableOperation()),
+  );
+
+/** Creates a new table optimizer for a specific function. Success means AWS accepted the request. */
+export const makeCreateTableOptimizer = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(createTableOptimizerOperation()),
+  );
+
+/** Creates a new trigger. */
+export const makeCreateTrigger = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(createTriggerOperation()),
+  );
+
+/** Creates an Glue usage profile. */
+export const makeCreateUsageProfile = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(createUsageProfileOperation()),
+  );
+
+/** Creates a new function definition in the Data Catalog. Success means AWS accepted the request. */
+export const makeCreateUserDefinedFunction = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(createUserDefinedFunctionOperation()),
+  );
+
+/** Creates a new workflow. */
+export const makeCreateWorkflow = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(createWorkflowOperation()),
+  );
+
+/** Deletes an asset from Glue Data Catalog. Success means AWS accepted the request. */
+export const makeDeleteAsset = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(deleteAssetOperation()),
+  );
+
+/** Deletes an asset type from Glue Data Catalog. Success means AWS accepted the request. */
+export const makeDeleteAssetType = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(deleteAssetTypeOperation()),
+  );
+
+/** Deletes a form attachment from an asset in Glue Data Catalog. */
+export const makeDeleteAttachment = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(deleteAttachmentOperation()),
+  );
+
+/** Deletes an existing blueprint. */
+export const makeDeleteBlueprint = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(deleteBlueprintOperation()),
+  );
+
+/** Removes the specified catalog from the Glue Data Catalog. Success means AWS accepted the request. */
+export const makeDeleteCatalog = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(deleteCatalogOperation()),
+  );
+
+/** Removes a classifier from the Data Catalog. Success means AWS accepted the request. */
+export const makeDeleteClassifier = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(deleteClassifierOperation()),
+  );
+
+/** Delete the partition column statistics of a column. Success means AWS accepted the request. */
+export const makeDeleteColumnStatisticsForPartition = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(
+      deleteColumnStatisticsForPartitionOperation(),
+    ),
+  );
+
+/** Retrieves table statistics of columns. Success means AWS accepted the request. */
+export const makeDeleteColumnStatisticsForTable = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(deleteColumnStatisticsForTableOperation()),
+  );
+
+/** Deletes settings for a column statistics task. Success means AWS accepted the request. */
+export const makeDeleteColumnStatisticsTaskSettings = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(
+      deleteColumnStatisticsTaskSettingsOperation(),
+    ),
+  );
+
+/** Deletes a connection from the Data Catalog. Success means AWS accepted the request. */
+export const makeDeleteConnection = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(deleteConnectionOperation()),
+  );
+
+/** Deletes a custom connection type in Glue. Success means AWS accepted the request. */
+export const makeDeleteConnectionType = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(deleteConnectionTypeOperation()),
+  );
+
+/** Removes a specified crawler from the Glue Data Catalog, unless the crawler state is RUNNING. Success means AWS accepted the request. */
+export const makeDeleteCrawler = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(deleteCrawlerOperation()),
+  );
+
+/** Deletes a custom pattern by specifying its name. */
+export const makeDeleteCustomEntityType = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(deleteCustomEntityTypeOperation()),
+  );
+
+/** Deletes a data quality ruleset. Success means AWS accepted the request. */
+export const makeDeleteDataQualityRuleset = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(deleteDataQualityRulesetOperation()),
+  );
+
+/** Removes a specified database from a Data Catalog. Success means AWS accepted the request. */
+export const makeDeleteDatabase = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(deleteDatabaseOperation()),
+  );
+
+/** Deletes a specified development endpoint. Success means AWS accepted the request. */
+export const makeDeleteDevEndpoint = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(deleteDevEndpointOperation()),
+  );
+
+/** Deletes a form type from Glue Data Catalog. A form type cannot be deleted if it is still referenced by an asset type. Success means AWS accepted the request. */
+export const makeDeleteFormType = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(deleteFormTypeOperation()),
+  );
+
+/** Deletes a business glossary from Glue Data Catalog. A glossary cannot be deleted if it still contains glossary terms. Success means AWS accepted the request. */
+export const makeDeleteGlossary = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(deleteGlossaryOperation()),
+  );
+
+/** Deletes a glossary term from Glue Data Catalog. Success means AWS accepted the request. */
+export const makeDeleteGlossaryTerm = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(deleteGlossaryTermOperation()),
+  );
+
+/** Deletes the existing Glue Identity Center configuration, removing the integration between Glue and Amazon Web Services IAM Identity Center. Success means AWS accepted the request. */
+export const makeDeleteGlueIdentityCenterConfiguration = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(
+      deleteGlueIdentityCenterConfigurationOperation(),
+    ),
+  );
+
+/** Deletes the specified Zero-ETL integration. */
+export const makeDeleteIntegration = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(deleteIntegrationOperation()),
+  );
+
+/** This API is used for deleting the ResourceProperty of the Glue connection (for the source) or Glue database ARN (for the target). Success means AWS accepted the request. */
+export const makeDeleteIntegrationResourceProperty = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(
+      deleteIntegrationResourcePropertyOperation(),
+    ),
+  );
+
+/** Deletes the table properties that have been created for the tables that need to be replicated. Success means AWS accepted the request. */
+export const makeDeleteIntegrationTableProperties = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(deleteIntegrationTablePropertiesOperation()),
+  );
+
+/** Deletes a specified job definition. If the job definition is not found, no exception is thrown. */
+export const makeDeleteJob = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(deleteJobOperation()),
+  );
+
+/** Deletes an Glue machine learning transform. Machine learning transforms are a special type of transform that use machine learning to learn the details of the transformation to be performed by learning from examples provided by humans. These transformations are then saved by Glue. If you no longer need a transform, you can delete it by calling DeleteMLTransforms. However, any Glue jobs that still reference the deleted transform will no longer succeed. */
+export const makeDeleteMLTransform = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(deleteMLTransformOperation()),
+  );
+
+/** Deletes a specified partition. Success means AWS accepted the request. */
+export const makeDeletePartition = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(deletePartitionOperation()),
+  );
+
+/** Deletes a specified partition index from an existing table. Success means AWS accepted the request. */
+export const makeDeletePartitionIndex = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(deletePartitionIndexOperation()),
+  );
+
+/** Delete the entire registry including schema and all of its versions. To get the status of the delete operation, you can call the GetRegistry API after the asynchronous call. Deleting a registry will deactivate all online operations for the registry such as the UpdateRegistry, CreateSchema, UpdateSchema, and RegisterSchemaVersion APIs. */
+export const makeDeleteRegistry = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(deleteRegistryOperation()),
+  );
+
+/** Deletes a specified policy. Success means AWS accepted the request. */
+export const makeDeleteResourcePolicy = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(deleteResourcePolicyOperation()),
+  );
+
+/** Deletes the entire schema set, including the schema set and all of its versions. To get the status of the delete operation, you can call GetSchema API after the asynchronous call. Deleting a registry will deactivate all online operations for the schema, such as the GetSchemaByDefinition, and RegisterSchemaVersion APIs. */
+export const makeDeleteSchema = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(deleteSchemaOperation()),
+  );
+
+/** Remove versions from the specified schema. A version number or range may be supplied. If the compatibility mode forbids deleting of a version that is necessary, such as BACKWARDS_FULL, an error is returned. Calling the GetSchemaVersions API after this call will list the status of the deleted versions. */
+export const makeDeleteSchemaVersions = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(deleteSchemaVersionsOperation()),
+  );
+
+/** Deletes a specified security configuration. Success means AWS accepted the request. */
+export const makeDeleteSecurityConfiguration = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(deleteSecurityConfigurationOperation()),
+  );
+
+/** Deletes the session. */
+export const makeDeleteSession = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(deleteSessionOperation()),
+  );
+
+/** Removes a table definition from the Data Catalog. Success means AWS accepted the request. */
+export const makeDeleteTable = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(deleteTableOperation()),
+  );
+
+/** Deletes an optimizer and all associated metadata for a table. The optimization will no longer be performed on the table. Success means AWS accepted the request. */
+export const makeDeleteTableOptimizer = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(deleteTableOptimizerOperation()),
+  );
+
+/** Deletes a specified version of a table. Success means AWS accepted the request. */
+export const makeDeleteTableVersion = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(deleteTableVersionOperation()),
+  );
+
+/** Deletes a specified trigger. If the trigger is not found, no exception is thrown. */
+export const makeDeleteTrigger = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(deleteTriggerOperation()),
+  );
+
+/** Deletes the Glue specified usage profile. Success means AWS accepted the request. */
+export const makeDeleteUsageProfile = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(deleteUsageProfileOperation()),
+  );
+
+/** Deletes an existing function definition from the Data Catalog. Success means AWS accepted the request. */
+export const makeDeleteUserDefinedFunction = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(deleteUserDefinedFunctionOperation()),
+  );
+
+/** Deletes a workflow. */
+export const makeDeleteWorkflow = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(deleteWorkflowOperation()),
+  );
+
+/** The DescribeConnectionType API provides full details of the supported options for a given connection type in Glue. The response includes authentication configuration details that show supported authentication types and properties, and RestConfiguration for custom REST-based connection types registered via RegisterConnectionType. */
+export const makeDescribeConnectionType = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(describeConnectionTypeOperation()),
+  );
+
+/** Provides details regarding the entity used with the connection type, with a description of the data model for each field in the selected entity. This call returns one page. Use describeEntityPages to read subsequent pages. */
+export const makeDescribeEntity = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(describeEntityOperation()),
+  );
+
+/** Returns a list of inbound integrations for the specified integration. */
+export const makeDescribeInboundIntegrations = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(describeInboundIntegrationsOperation()),
+  );
+
+/** The API is used to retrieve a list of integrations. */
+export const makeDescribeIntegrations = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(describeIntegrationsOperation()),
+  );
+
+/** Removes the association of one or more glossary terms from an asset in Glue Data Catalog. */
+export const makeDisassociateGlossaryTerms = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(disassociateGlossaryTermsOperation()),
+  );
+
+/** Retrieves the metadata for an asset in Glue Data Catalog, including its forms, additional attachments, and associated glossary terms. */
+export const makeGetAsset = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getAssetOperation()),
+  );
+
+/** Retrieves an asset type in Glue Data Catalog by its identifier. */
+export const makeGetAssetType = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getAssetTypeOperation()),
+  );
+
+/** Retrieves the details of a blueprint. */
+export const makeGetBlueprint = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getBlueprintOperation()),
+  );
+
+/** Retrieves the details of a blueprint run. */
+export const makeGetBlueprintRun = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getBlueprintRunOperation()),
+  );
+
+/** Retrieves the details of blueprint runs for a specified blueprint. This call returns one page. Use getBlueprintRunsPages to read subsequent pages. */
+export const makeGetBlueprintRuns = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getBlueprintRunsOperation()),
+  );
+
+/** The name of the Catalog to retrieve. This should be all lowercase. */
+export const makeGetCatalog = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getCatalogOperation()),
+  );
+
+/** Retrieves the status of a migration operation. */
+export const makeGetCatalogImportStatus = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getCatalogImportStatusOperation()),
+  );
+
+/** Retrieves all catalogs defined in a catalog in the Glue Data Catalog. For a Redshift-federated catalog use case, this operation returns the list of catalogs mapped to Redshift databases in the Redshift namespace catalog. */
+export const makeGetCatalogs = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getCatalogsOperation()),
+  );
+
+/** Retrieve a classifier by name. */
+export const makeGetClassifier = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getClassifierOperation()),
+  );
+
+/** Lists all classifier objects in the Data Catalog. This call returns one page. Use getClassifiersPages to read subsequent pages. */
+export const makeGetClassifiers = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getClassifiersOperation()),
+  );
+
+/** Retrieves partition statistics of columns. */
+export const makeGetColumnStatisticsForPartition = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getColumnStatisticsForPartitionOperation()),
+  );
+
+/** Retrieves table statistics of columns. */
+export const makeGetColumnStatisticsForTable = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getColumnStatisticsForTableOperation()),
+  );
+
+/** Get the associated metadata/information for a task run, given a task run ID. */
+export const makeGetColumnStatisticsTaskRun = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getColumnStatisticsTaskRunOperation()),
+  );
+
+/** Retrieves information about all runs associated with the specified table. This call returns one page. Use getColumnStatisticsTaskRunsPages to read subsequent pages. */
+export const makeGetColumnStatisticsTaskRuns = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getColumnStatisticsTaskRunsOperation()),
+  );
+
+/** Gets settings for a column statistics task. */
+export const makeGetColumnStatisticsTaskSettings = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getColumnStatisticsTaskSettingsOperation()),
+  );
+
+/** Retrieves a connection definition from the Data Catalog. */
+export const makeGetConnection = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getConnectionOperation()),
+  );
+
+/** Retrieves a list of connection definitions from the Data Catalog. This call returns one page. Use getConnectionsPages to read subsequent pages. */
+export const makeGetConnections = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getConnectionsOperation()),
+  );
+
+/** Retrieves metadata for a specified crawler. */
+export const makeGetCrawler = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getCrawlerOperation()),
+  );
+
+/** Retrieves metrics about specified crawlers. This call returns one page. Use getCrawlerMetricsPages to read subsequent pages. */
+export const makeGetCrawlerMetrics = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getCrawlerMetricsOperation()),
+  );
+
+/** Retrieves metadata for all crawlers defined in the customer account. This call returns one page. Use getCrawlersPages to read subsequent pages. */
+export const makeGetCrawlers = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getCrawlersOperation()),
+  );
+
+/** Retrieves the details of a custom pattern by specifying its name. */
+export const makeGetCustomEntityType = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getCustomEntityTypeOperation()),
+  );
+
+/** Retrieves the URL for the Spark monitoring dashboard for a Glue resource. */
+export const makeGetDashboardUrl = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getDashboardUrlOperation()),
+  );
+
+/** Retrieves the security configuration for a specified catalog. */
+export const makeGetDataCatalogEncryptionSettings = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getDataCatalogEncryptionSettingsOperation()),
+  );
+
+/** Retrieves the current export configuration for the Glue Data Catalog. The export configuration controls whether catalog metadata is exported to S3 Tables. */
+export const makeGetDataCatalogExportConfiguration = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(
+      getDataCatalogExportConfigurationOperation(),
+    ),
+  );
+
+/** Retrieve the training status of the model along with more information (CompletedOn, StartedOn, FailureReason). */
+export const makeGetDataQualityModel = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getDataQualityModelOperation()),
+  );
+
+/** Retrieve a statistic's predictions for a given Profile ID. */
+export const makeGetDataQualityModelResult = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getDataQualityModelResultOperation()),
+  );
+
+/** Retrieves the result of a data quality rule evaluation. */
+export const makeGetDataQualityResult = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getDataQualityResultOperation()),
+  );
+
+/** Retrieves the result of a data quality rule evaluation published from any supported data platform. */
+export const makeGetDataQualityResultV2 = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getDataQualityResultV2Operation()),
+  );
+
+/** Gets the specified recommendation run that was used to generate rules. */
+export const makeGetDataQualityRuleRecommendationRun = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(
+      getDataQualityRuleRecommendationRunOperation(),
+    ),
+  );
+
+/** Returns an existing ruleset by identifier or name. */
+export const makeGetDataQualityRuleset = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getDataQualityRulesetOperation()),
+  );
+
+/** Retrieves a specific run where a ruleset is evaluated against a data source. */
+export const makeGetDataQualityRulesetEvaluationRun = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(
+      getDataQualityRulesetEvaluationRunOperation(),
+    ),
+  );
+
+/** Retrieves the definition of a specified database. */
+export const makeGetDatabase = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getDatabaseOperation()),
+  );
+
+/** Retrieves all databases defined in a given Data Catalog. This call returns one page. Use getDatabasesPages to read subsequent pages. */
+export const makeGetDatabases = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getDatabasesOperation()),
+  );
+
+/** Transforms a Python script into a directed acyclic graph (DAG). */
+export const makeGetDataflowGraph = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getDataflowGraphOperation()),
+  );
+
+/** Retrieves information about a specified development endpoint. */
+export const makeGetDevEndpoint = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getDevEndpointOperation()),
+  );
+
+/** Retrieves all the development endpoints in this Amazon Web Services account. This call returns one page. Use getDevEndpointsPages to read subsequent pages. */
+export const makeGetDevEndpoints = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getDevEndpointsOperation()),
+  );
+
+/** This API is used to query preview data from a given connection type or from a native Amazon S3 based Glue Data Catalog. */
+export const makeGetEntityRecords = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getEntityRecordsOperation()),
+  );
+
+/** Retrieves a form type in Glue Data Catalog by its identifier. */
+export const makeGetFormType = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getFormTypeOperation()),
+  );
+
+/** Retrieves a business glossary in Glue Data Catalog by its identifier. */
+export const makeGetGlossary = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getGlossaryOperation()),
+  );
+
+/** Retrieves a glossary term in Glue Data Catalog by its identifier. */
+export const makeGetGlossaryTerm = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getGlossaryTermOperation()),
+  );
+
+/** Retrieves the current Glue Identity Center configuration details, including the associated Identity Center instance and application information. */
+export const makeGetGlueIdentityCenterConfiguration = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(
+      getGlueIdentityCenterConfigurationOperation(),
+    ),
+  );
+
+/** This API is used for fetching the ResourceProperty of the Glue connection (for the source) or Glue database ARN (for the target) */
+export const makeGetIntegrationResourceProperty = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getIntegrationResourcePropertyOperation()),
+  );
+
+/** This API is used to retrieve optional override properties for the tables that need to be replicated. These properties can include properties for filtering and partition for source and target tables. */
+export const makeGetIntegrationTableProperties = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getIntegrationTablePropertiesOperation()),
+  );
+
+/** Retrieves an existing job definition. */
+export const makeGetJob = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getJobOperation()),
+  );
+
+/** Returns information on a job bookmark entry. */
+export const makeGetJobBookmark = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getJobBookmarkOperation()),
+  );
+
+/** Retrieves the metadata for a given job run. Job run history is accessible for 365 days for your workflow and job run. */
+export const makeGetJobRun = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getJobRunOperation()),
+  );
+
+/** Retrieves metadata for all runs of a given job definition. This call returns one page. Use getJobRunsPages to read subsequent pages. */
+export const makeGetJobRuns = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getJobRunsOperation()),
+  );
+
+/** Retrieves all current job definitions. This call returns one page. Use getJobsPages to read subsequent pages. */
+export const makeGetJobs = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getJobsOperation()),
+  );
+
+/** Gets details for a specific task run on a machine learning transform. Machine learning task runs are asynchronous tasks that Glue runs on your behalf as part of various machine learning workflows. You can check the stats of any task run by calling GetMLTaskRun with the TaskRunID and its parent transform's TransformID. */
+export const makeGetMLTaskRun = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getMLTaskRunOperation()),
+  );
+
+/** Gets a list of runs for a machine learning transform. Machine learning task runs are asynchronous tasks that Glue runs on your behalf as part of various machine learning workflows. You can get a sortable, filterable list of machine learning task runs by calling GetMLTaskRuns with their parent transform's TransformID and other optional parameters as documented in this section. This call returns one page. Use getMLTaskRunsPages to read subsequent pages. */
+export const makeGetMLTaskRuns = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getMLTaskRunsOperation()),
+  );
+
+/** Gets an Glue machine learning transform artifact and all its corresponding metadata. Machine learning transforms are a special type of transform that use machine learning to learn the details of the transformation to be performed by learning from examples provided by humans. These transformations are then saved by Glue. You can retrieve their metadata by calling GetMLTransform. */
+export const makeGetMLTransform = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getMLTransformOperation()),
+  );
+
+/** Gets a sortable, filterable list of existing Glue machine learning transforms. Machine learning transforms are a special type of transform that use machine learning to learn the details of the transformation to be performed by learning from examples provided by humans. These transformations are then saved by Glue, and you can retrieve their metadata by calling GetMLTransforms. This call returns one page. Use getMLTransformsPages to read subsequent pages. */
+export const makeGetMLTransforms = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getMLTransformsOperation()),
+  );
+
+/** Creates mappings. */
+export const makeGetMapping = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getMappingOperation()),
+  );
+
+/** Get the associated metadata/information for a task run, given a task run ID. */
+export const makeGetMaterializedViewRefreshTaskRun = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(
+      getMaterializedViewRefreshTaskRunOperation(),
+    ),
+  );
+
+/** Retrieves information about a specified partition. */
+export const makeGetPartition = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getPartitionOperation()),
+  );
+
+/** Retrieves the partition indexes associated with a table. This call returns one page. Use getPartitionIndexesPages to read subsequent pages. */
+export const makeGetPartitionIndexes = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getPartitionIndexesOperation()),
+  );
+
+/** Retrieves information about the partitions in a table. This call returns one page. Use getPartitionsPages to read subsequent pages. */
+export const makeGetPartitions = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getPartitionsOperation()),
+  );
+
+/** Gets code to perform a specified mapping. */
+export const makeGetPlan = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getPlanOperation()),
+  );
+
+/** Describes the specified registry in detail. */
+export const makeGetRegistry = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getRegistryOperation()),
+  );
+
+/** Retrieves the resource policies set on individual resources by Resource Access Manager during cross-account permission grants. Also retrieves the Data Catalog resource policy. This call returns one page. Use getResourcePoliciesPages to read subsequent pages. */
+export const makeGetResourcePolicies = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getResourcePoliciesOperation()),
+  );
+
+/** Retrieves a specified resource policy. */
+export const makeGetResourcePolicy = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getResourcePolicyOperation()),
+  );
+
+/** Describes the specified schema in detail. */
+export const makeGetSchema = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getSchemaOperation()),
+  );
+
+/** Retrieves a schema by the SchemaDefinition. The schema definition is sent to the Schema Registry, canonicalized, and hashed. If the hash is matched within the scope of the SchemaName or ARN (or the default registry, if none is supplied), that schema’s metadata is returned. Otherwise, a 404 or NotFound error is returned. Schema versions in Deleted statuses will not be included in the results. */
+export const makeGetSchemaByDefinition = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getSchemaByDefinitionOperation()),
+  );
+
+/** Get the specified schema by its unique ID assigned when a version of the schema is created or registered. Schema versions in Deleted status will not be included in the results. */
+export const makeGetSchemaVersion = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getSchemaVersionOperation()),
+  );
+
+/** Fetches the schema version difference in the specified difference type between two stored schema versions in the Schema Registry. */
+export const makeGetSchemaVersionsDiff = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getSchemaVersionsDiffOperation()),
+  );
+
+/** Retrieves a specified security configuration. */
+export const makeGetSecurityConfiguration = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getSecurityConfigurationOperation()),
+  );
+
+/** Retrieves a list of all security configurations. This call returns one page. Use getSecurityConfigurationsPages to read subsequent pages. */
+export const makeGetSecurityConfigurations = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getSecurityConfigurationsOperation()),
+  );
+
+/** Retrieves the session. */
+export const makeGetSession = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getSessionOperation()),
+  );
+
+/** Returns the Spark Connect endpoint URL and authentication token for an interactive session. */
+export const makeGetSessionEndpoint = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getSessionEndpointOperation()),
+  );
+
+/** Retrieves the statement. */
+export const makeGetStatement = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getStatementOperation()),
+  );
+
+/** Retrieves the system logs for a job run. */
+export const makeGetSystemLogsForJobRun = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getSystemLogsForJobRunOperation()),
+  );
+
+/** Retrieves the system logs for an interactive session. */
+export const makeGetSystemLogsForSession = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getSystemLogsForSessionOperation()),
+  );
+
+/** Retrieves the Table definition in a Data Catalog for a specified table. */
+export const makeGetTable = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getTableOperation()),
+  );
+
+/** Returns the configuration of all optimizers associated with a specified table. */
+export const makeGetTableOptimizer = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getTableOptimizerOperation()),
+  );
+
+/** Retrieves a specified version of a table. */
+export const makeGetTableVersion = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getTableVersionOperation()),
+  );
+
+/** Retrieves a list of strings that identify available versions of a specified table. This call returns one page. Use getTableVersionsPages to read subsequent pages. */
+export const makeGetTableVersions = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getTableVersionsOperation()),
+  );
+
+/** Retrieves the definitions of some or all of the tables in a given Database. This call returns one page. Use getTablesPages to read subsequent pages. */
+export const makeGetTables = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getTablesOperation()),
+  );
+
+/** Retrieves a list of tags associated with a resource. */
+export const makeGetTags = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getTagsOperation()),
+  );
+
+/** Retrieves the definition of a trigger. */
+export const makeGetTrigger = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getTriggerOperation()),
+  );
+
+/** Gets all the triggers associated with a job. This call returns one page. Use getTriggersPages to read subsequent pages. */
+export const makeGetTriggers = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getTriggersOperation()),
+  );
+
+/** Retrieves partition metadata from the Data Catalog that contains unfiltered metadata. */
+export const makeGetUnfilteredPartitionMetadata = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getUnfilteredPartitionMetadataOperation()),
+  );
+
+/** Retrieves partition metadata from the Data Catalog that contains unfiltered metadata. This call returns one page. Use getUnfilteredPartitionsMetadataPages to read subsequent pages. */
+export const makeGetUnfilteredPartitionsMetadata = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getUnfilteredPartitionsMetadataOperation()),
+  );
+
+/** Allows a third-party analytical engine to retrieve unfiltered table metadata from the Data Catalog. */
+export const makeGetUnfilteredTableMetadata = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getUnfilteredTableMetadataOperation()),
+  );
+
+/** Retrieves information about the specified Glue usage profile. */
+export const makeGetUsageProfile = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getUsageProfileOperation()),
+  );
+
+/** Retrieves a specified function definition from the Data Catalog. */
+export const makeGetUserDefinedFunction = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getUserDefinedFunctionOperation()),
+  );
+
+/** Retrieves multiple function definitions from the Data Catalog. This call returns one page. Use getUserDefinedFunctionsPages to read subsequent pages. */
+export const makeGetUserDefinedFunctions = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getUserDefinedFunctionsOperation()),
+  );
+
+/** Retrieves resource metadata for a workflow. */
+export const makeGetWorkflow = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getWorkflowOperation()),
+  );
+
+/** Retrieves the metadata for a given workflow run. Job run history is accessible for 90 days for your workflow and job run. */
+export const makeGetWorkflowRun = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getWorkflowRunOperation()),
+  );
+
+/** Retrieves the workflow run properties which were set during the run. */
+export const makeGetWorkflowRunProperties = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getWorkflowRunPropertiesOperation()),
+  );
+
+/** Retrieves metadata for all runs of a given workflow. This call returns one page. Use getWorkflowRunsPages to read subsequent pages. */
+export const makeGetWorkflowRuns = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(getWorkflowRunsOperation()),
+  );
+
+/** Imports an existing Amazon Athena Data Catalog to Glue. Success means AWS accepted the request. */
+export const makeImportCatalogToGlue = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(importCatalogToGlueOperation()),
+  );
+
+/** Lists the asset types defined in Glue Data Catalog. This call returns one page. Use listAssetTypesPages to read subsequent pages. */
+export const makeListAssetTypes = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(listAssetTypesOperation()),
+  );
+
+/** Lists all the blueprint names in an account. This call returns one page. Use listBlueprintsPages to read subsequent pages. */
+export const makeListBlueprints = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(listBlueprintsOperation()),
+  );
+
+/** List all task runs for a particular account. This call returns one page. Use listColumnStatisticsTaskRunsPages to read subsequent pages. */
+export const makeListColumnStatisticsTaskRuns = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(listColumnStatisticsTaskRunsOperation()),
+  );
+
+/** The ListConnectionTypes API provides a discovery mechanism to learn available connection types in Glue. The response contains a list of connection types with high-level details of what is supported for each connection type, including both built-in connection types and custom connection types registered via RegisterConnectionType. The connection types listed are the set of supported options for the ConnectionType value in the CreateConnection API. This call returns one page. Use listConnectionTypesPages to read subsequent pages. */
+export const makeListConnectionTypes = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(listConnectionTypesOperation()),
+  );
+
+/** Retrieves the names of all crawler resources in this Amazon Web Services account, or the resources with the specified tag. This operation allows you to see which resources are available in your account, and their names. This call returns one page. Use listCrawlersPages to read subsequent pages. */
+export const makeListCrawlers = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(listCrawlersOperation()),
+  );
+
+/** Returns all the crawls of a specified crawler. Returns only the crawls that have occurred since the launch date of the crawler history feature, and only retains up to 12 months of crawls. Older crawls will not be returned. */
+export const makeListCrawls = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(listCrawlsOperation()),
+  );
+
+/** Lists all the custom patterns that have been created. This call returns one page. Use listCustomEntityTypesPages to read subsequent pages. */
+export const makeListCustomEntityTypes = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(listCustomEntityTypesOperation()),
+  );
+
+/** Returns all data quality execution results for your account. This call returns one page. Use listDataQualityResultsPages to read subsequent pages. */
+export const makeListDataQualityResults = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(listDataQualityResultsOperation()),
+  );
+
+/** Returns a paginated list of data quality execution results for your account, filtered by the specified criteria. Use the NextToken parameter to retrieve additional results. This call returns one page. Use listDataQualityResultsV2Pages to read subsequent pages. */
+export const makeListDataQualityResultsV2 = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(listDataQualityResultsV2Operation()),
+  );
+
+/** Lists the recommendation runs meeting the filter criteria. This call returns one page. Use listDataQualityRuleRecommendationRunsPages to read subsequent pages. */
+export const makeListDataQualityRuleRecommendationRuns = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(
+      listDataQualityRuleRecommendationRunsOperation(),
+    ),
+  );
+
+/** Lists all the runs meeting the filter criteria, where a ruleset is evaluated against a data source. This call returns one page. Use listDataQualityRulesetEvaluationRunsPages to read subsequent pages. */
+export const makeListDataQualityRulesetEvaluationRuns = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(
+      listDataQualityRulesetEvaluationRunsOperation(),
+    ),
+  );
+
+/** Returns a paginated list of rulesets for the specified list of Glue tables. This call returns one page. Use listDataQualityRulesetsPages to read subsequent pages. */
+export const makeListDataQualityRulesets = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(listDataQualityRulesetsOperation()),
+  );
+
+/** Retrieve annotations for a data quality statistic. */
+export const makeListDataQualityStatisticAnnotations = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(
+      listDataQualityStatisticAnnotationsOperation(),
+    ),
+  );
+
+/** Retrieves a list of data quality statistics. */
+export const makeListDataQualityStatistics = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(listDataQualityStatisticsOperation()),
+  );
+
+/** Retrieves the names of all DevEndpoint resources in this Amazon Web Services account, or the resources with the specified tag. This operation allows you to see which resources are available in your account, and their names. This call returns one page. Use listDevEndpointsPages to read subsequent pages. */
+export const makeListDevEndpoints = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(listDevEndpointsOperation()),
+  );
+
+/** Returns the available entities supported by the connection type. This call returns one page. Use listEntitiesPages to read subsequent pages. */
+export const makeListEntities = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(listEntitiesOperation()),
+  );
+
+/** Lists the form types defined in Glue Data Catalog. This call returns one page. Use listFormTypesPages to read subsequent pages. */
+export const makeListFormTypes = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(listFormTypesOperation()),
+  );
+
+/** Lists business glossaries in Glue Data Catalog. This call returns one page. Use listGlossariesPages to read subsequent pages. */
+export const makeListGlossaries = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(listGlossariesOperation()),
+  );
+
+/** Lists glossary terms within a business glossary in Glue Data Catalog. This call returns one page. Use listGlossaryTermsPages to read subsequent pages. */
+export const makeListGlossaryTerms = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(listGlossaryTermsOperation()),
+  );
+
+/** List integration resource properties for a single customer. It supports the filters, maxRecords and markers. */
+export const makeListIntegrationResourceProperties = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(
+      listIntegrationResourcePropertiesOperation(),
+    ),
+  );
+
+/** Lists the integration table properties in your account. This operation supports filtering and pagination. */
+export const makeListIntegrationTableProperties = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(listIntegrationTablePropertiesOperation()),
+  );
+
+/** Lists the items in an iterable form on an asset in Glue Data Catalog. For example, lists the columns of a table asset. This call returns one page. Use listIterableFormsPages to read subsequent pages. */
+export const makeListIterableForms = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(listIterableFormsOperation()),
+  );
+
+/** Retrieves the names of all job resources in this Amazon Web Services account, or the resources with the specified tag. This operation allows you to see which resources are available in your account, and their names. This call returns one page. Use listJobsPages to read subsequent pages. */
+export const makeListJobs = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(listJobsOperation()),
+  );
+
+/** Retrieves a sortable, filterable list of existing Glue machine learning transforms in this Amazon Web Services account, or the resources with the specified tag. This operation takes the optional Tags field, which you can use as a filter of the responses so that tagged resources can be retrieved as a group. If you choose to use tag filtering, only resources with the tags are retrieved. This call returns one page. Use listMLTransformsPages to read subsequent pages. */
+export const makeListMLTransforms = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(listMLTransformsOperation()),
+  );
+
+/** List all task runs for a particular account. This call returns one page. Use listMaterializedViewRefreshTaskRunsPages to read subsequent pages. */
+export const makeListMaterializedViewRefreshTaskRuns = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(
+      listMaterializedViewRefreshTaskRunsOperation(),
+    ),
+  );
+
+/** Returns a list of registries that you have created, with minimal registry information. Registries in the Deleting status will not be included in the results. Empty results will be returned if there are no registries available. This call returns one page. Use listRegistriesPages to read subsequent pages. */
+export const makeListRegistries = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(listRegistriesOperation()),
+  );
+
+/** Returns a list of schema versions that you have created, with minimal information. Schema versions in Deleted status will not be included in the results. Empty results will be returned if there are no schema versions available. This call returns one page. Use listSchemaVersionsPages to read subsequent pages. */
+export const makeListSchemaVersions = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(listSchemaVersionsOperation()),
+  );
+
+/** Returns a list of schemas with minimal details. Schemas in Deleting status will not be included in the results. Empty results will be returned if there are no schemas available. This call returns one page. Use listSchemasPages to read subsequent pages. */
+export const makeListSchemas = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(listSchemasOperation()),
+  );
+
+/** Retrieve a list of sessions. This call returns one page. Use listSessionsPages to read subsequent pages. */
+export const makeListSessions = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(listSessionsOperation()),
+  );
+
+/** Lists statements for the session. */
+export const makeListStatements = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(listStatementsOperation()),
+  );
+
+/** Lists the history of previous optimizer runs for a specific table. This call returns one page. Use listTableOptimizerRunsPages to read subsequent pages. */
+export const makeListTableOptimizerRuns = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(listTableOptimizerRunsOperation()),
+  );
+
+/** Retrieves the names of all trigger resources in this Amazon Web Services account, or the resources with the specified tag. This operation allows you to see which resources are available in your account, and their names. This call returns one page. Use listTriggersPages to read subsequent pages. */
+export const makeListTriggers = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(listTriggersOperation()),
+  );
+
+/** List all the Glue usage profiles. This call returns one page. Use listUsageProfilesPages to read subsequent pages. */
+export const makeListUsageProfiles = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(listUsageProfilesOperation()),
+  );
+
+/** Lists names of workflows created in the account. This call returns one page. Use listWorkflowsPages to read subsequent pages. */
+export const makeListWorkflows = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(listWorkflowsOperation()),
+  );
+
+/** Modifies a Zero-ETL integration in the caller's account. */
+export const makeModifyIntegration = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(modifyIntegrationOperation()),
+  );
+
+/** This operation is intended for internal use. Do not call it directly. */
+export const makePublishDataQualityResultV2 = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(publishDataQualityResultV2Operation()),
+  );
+
+/** Creates or updates an asset in Glue Data Catalog. If the asset already exists, this operation updates it; otherwise, a new asset is created. */
+export const makePutAsset = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(putAssetOperation()),
+  );
+
+/** Creates or updates an asset type in Glue Data Catalog. An asset type defines the structure of assets by specifying which forms they include. If an asset type with the given name already exists, it is updated. */
+export const makePutAssetType = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(putAssetTypeOperation()),
+  );
+
+/** Attaches a form to an asset or an iterable form item in Glue Data Catalog. If an attachment with the same name already exists, it is overwritten. */
+export const makePutAttachment = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(putAttachmentOperation()),
+  );
+
+/** Sets the security configuration for a specified catalog. After the configuration has been set, the specified encryption is applied to every catalog write thereafter. Success means AWS accepted the request. */
+export const makePutDataCatalogEncryptionSettings = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(putDataCatalogEncryptionSettingsOperation()),
+  );
+
+/** Creates or updates the export configuration for the Glue Data Catalog. Use this operation to enable or disable the export of catalog metadata to S3 Tables. */
+export const makePutDataCatalogExportConfiguration = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(
+      putDataCatalogExportConfigurationOperation(),
+    ),
+  );
+
+/** Annotate all datapoints for a Profile. Success means AWS accepted the request. */
+export const makePutDataQualityProfileAnnotation = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(putDataQualityProfileAnnotationOperation()),
+  );
+
+/** Creates or updates a form type in Glue Data Catalog. A form type defines the schema for structured metadata that can be attached to assets. */
+export const makePutFormType = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(putFormTypeOperation()),
+  );
+
+/** Sets the Data Catalog resource policy for access control. */
+export const makePutResourcePolicy = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(putResourcePolicyOperation()),
+  );
+
+/** Puts the metadata key value pair for a specified schema version ID. A maximum of 10 key value pairs will be allowed per schema version. They can be added over one or more calls. */
+export const makePutSchemaVersionMetadata = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(putSchemaVersionMetadataOperation()),
+  );
+
+/** Puts the specified workflow run properties for the given workflow run. If a property already exists for the specified run, then it overrides the value otherwise adds the property to existing properties. Success means AWS accepted the request. */
+export const makePutWorkflowRunProperties = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(putWorkflowRunPropertiesOperation()),
+  );
+
+/** Queries for the schema version metadata information. */
+export const makeQuerySchemaVersionMetadata = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(querySchemaVersionMetadataOperation()),
+  );
+
+/** Registers a custom connection type in Glue based on the configuration provided. This operation enables customers to configure custom connectors for any data source with REST-based APIs, eliminating the need for building custom Lambda connectors. */
+export const makeRegisterConnectionType = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(registerConnectionTypeOperation()),
+  );
+
+/** Adds a new version to the existing schema. Returns an error if new version of schema does not meet the compatibility requirements of the schema set. This API will not create a new schema set and will return a 404 error if the schema set is not already present in the Schema Registry. */
+export const makeRegisterSchemaVersion = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(registerSchemaVersionOperation()),
+  );
+
+/** Removes a key value pair from the schema version metadata for the specified schema version ID. */
+export const makeRemoveSchemaVersionMetadata = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(removeSchemaVersionMetadataOperation()),
+  );
+
+/** Resets a bookmark entry. */
+export const makeResetJobBookmark = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(resetJobBookmarkOperation()),
+  );
+
+/** Restarts selected nodes of a previous partially completed workflow run and resumes the workflow run. The selected nodes and all nodes that are downstream from the selected nodes are run. */
+export const makeResumeWorkflowRun = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(resumeWorkflowRunOperation()),
+  );
+
+/** Executes the statement. */
+export const makeRunStatement = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(runStatementOperation()),
+  );
+
+/** Searches for assets in Glue Data Catalog using full-text search, filters, sorting, and aggregations. Returns matching assets with relevance-ranked results. This call returns one page. Use searchAssetsPages to read subsequent pages. */
+export const makeSearchAssets = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(searchAssetsOperation()),
+  );
+
+/** Searches a set of tables based on properties in the table metadata as well as on the parent database. You can search against text or filter conditions. This call returns one page. Use searchTablesPages to read subsequent pages. */
+export const makeSearchTables = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(searchTablesOperation()),
+  );
+
+/** Starts a new run of the specified blueprint. */
+export const makeStartBlueprintRun = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(startBlueprintRunOperation()),
+  );
+
+/** Starts a column statistics task run, for a specified table and columns. */
+export const makeStartColumnStatisticsTaskRun = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(startColumnStatisticsTaskRunOperation()),
+  );
+
+/** Starts a column statistics task run schedule. Success means AWS accepted the request. */
+export const makeStartColumnStatisticsTaskRunSchedule = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(
+      startColumnStatisticsTaskRunScheduleOperation(),
+    ),
+  );
+
+/** Starts a crawl using the specified crawler, regardless of what is scheduled. If the crawler is already running, returns a CrawlerRunningException. Success means AWS accepted the request. */
+export const makeStartCrawler = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(startCrawlerOperation()),
+  );
+
+/** Changes the schedule state of the specified crawler to SCHEDULED, unless the crawler is already running or the schedule state is already SCHEDULED. Success means AWS accepted the request. */
+export const makeStartCrawlerSchedule = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(startCrawlerScheduleOperation()),
+  );
+
+/** Starts a recommendation run that is used to generate rules when you don't know what rules to write. Glue Data Quality analyzes the data and comes up with recommendations for a potential ruleset. You can then triage the ruleset and modify the generated ruleset to your liking. */
+export const makeStartDataQualityRuleRecommendationRun = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(
+      startDataQualityRuleRecommendationRunOperation(),
+    ),
+  );
+
+/** Once you have a ruleset definition (either recommended or your own), you call this operation to evaluate the ruleset against a data source (Glue table). The evaluation computes results which you can retrieve with the GetDataQualityResult API. */
+export const makeStartDataQualityRulesetEvaluationRun = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(
+      startDataQualityRulesetEvaluationRunOperation(),
+    ),
+  );
+
+/** Begins an asynchronous task to export all labeled data for a particular transform. This task is the only label-related API call that is not part of the typical active learning workflow. You typically use StartExportLabelsTaskRun when you want to work with all of your existing labels at the same time, such as when you want to remove or change labels that were previously submitted as truth. This API operation accepts the TransformId whose labels you want to export and an Amazon Simple Storage Service (Amazon S3) path to export the labels to. The operation returns a TaskRunId. You can check on the status of your task run by calling the GetMLTaskRun API. */
+export const makeStartExportLabelsTaskRun = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(startExportLabelsTaskRunOperation()),
+  );
+
+/** Enables you to provide additional labels (examples of truth) to be used to teach the machine learning transform and improve its quality. This API operation is generally used as part of the active learning workflow that starts with the StartMLLabelingSetGenerationTaskRun call and that ultimately results in improving the quality of your machine learning transform. */
+export const makeStartImportLabelsTaskRun = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(startImportLabelsTaskRunOperation()),
+  );
+
+/** Starts a job run using a job definition. */
+export const makeStartJobRun = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(startJobRunOperation()),
+  );
+
+/** Starts a task to estimate the quality of the transform. */
+export const makeStartMLEvaluationTaskRun = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(startMLEvaluationTaskRunOperation()),
+  );
+
+/** Starts the active learning workflow for your machine learning transform to improve the transform's quality by generating label sets and adding labels. */
+export const makeStartMLLabelingSetGenerationTaskRun = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(
+      startMLLabelingSetGenerationTaskRunOperation(),
+    ),
+  );
+
+/** Starts a materialized view refresh task run for a specified materialized view. */
+export const makeStartMaterializedViewRefreshTaskRun = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(
+      startMaterializedViewRefreshTaskRunOperation(),
+    ),
+  );
+
+/** Starts an existing trigger. See Triggering Jobs for information about how different types of trigger are started. */
+export const makeStartTrigger = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(startTriggerOperation()),
+  );
+
+/** Starts a new run of the specified workflow. */
+export const makeStartWorkflowRun = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(startWorkflowRunOperation()),
+  );
+
+/** Stops a task run for the specified table. Success means AWS accepted the request. */
+export const makeStopColumnStatisticsTaskRun = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(stopColumnStatisticsTaskRunOperation()),
+  );
+
+/** Stops a column statistics task run schedule. Success means AWS accepted the request. */
+export const makeStopColumnStatisticsTaskRunSchedule = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(
+      stopColumnStatisticsTaskRunScheduleOperation(),
+    ),
+  );
+
+/** If the specified crawler is running, stops the crawl. Success means AWS accepted the request. */
+export const makeStopCrawler = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(stopCrawlerOperation()),
+  );
+
+/** Sets the schedule state of the specified crawler to NOT_SCHEDULED, but does not stop the crawler if it is already running. Success means AWS accepted the request. */
+export const makeStopCrawlerSchedule = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(stopCrawlerScheduleOperation()),
+  );
+
+/** Stops a materialized view refresh task run for a specified materialized view. Success means AWS accepted the request. */
+export const makeStopMaterializedViewRefreshTaskRun = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(
+      stopMaterializedViewRefreshTaskRunOperation(),
+    ),
+  );
+
+/** Stops the session. */
+export const makeStopSession = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(stopSessionOperation()),
+  );
+
+/** Stops a specified trigger. */
+export const makeStopTrigger = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(stopTriggerOperation()),
+  );
+
+/** Stops the execution of the specified workflow run. Success means AWS accepted the request. */
+export const makeStopWorkflowRun = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(stopWorkflowRunOperation()),
+  );
+
+/** Adds tags to a resource. A tag is a label you can assign to an Amazon Web Services resource. In Glue, you can tag only certain resources. For information about what resources you can tag, see Amazon Web Services Tags in Glue. Success means AWS accepted the request. */
+export const makeTagResource = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(tagResourceOperation()),
+  );
+
+/** Tests a connection to a service to validate the service credentials that you provide. Success means AWS accepted the request. */
+export const makeTestConnection = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(testConnectionOperation()),
+  );
+
+/** Removes tags from a resource. Success means AWS accepted the request. */
+export const makeUntagResource = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(untagResourceOperation()),
+  );
+
+/** Updates the name and description of an existing asset in Glue Data Catalog. Only the fields that you provide are updated. */
+export const makeUpdateAsset = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(updateAssetOperation()),
+  );
+
+/** Updates a registered blueprint. */
+export const makeUpdateBlueprint = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(updateBlueprintOperation()),
+  );
+
+/** Updates an existing catalog's properties in the Glue Data Catalog. Success means AWS accepted the request. */
+export const makeUpdateCatalog = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(updateCatalogOperation()),
+  );
+
+/** Modifies an existing classifier (a GrokClassifier, an XMLClassifier, a JsonClassifier, or a CsvClassifier, depending on which field is present). Success means AWS accepted the request. */
+export const makeUpdateClassifier = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(updateClassifierOperation()),
+  );
+
+/** Creates or updates partition statistics of columns. */
+export const makeUpdateColumnStatisticsForPartition = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(
+      updateColumnStatisticsForPartitionOperation(),
+    ),
+  );
+
+/** Creates or updates table statistics of columns. */
+export const makeUpdateColumnStatisticsForTable = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(updateColumnStatisticsForTableOperation()),
+  );
+
+/** Updates settings for a column statistics task. Success means AWS accepted the request. */
+export const makeUpdateColumnStatisticsTaskSettings = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(
+      updateColumnStatisticsTaskSettingsOperation(),
+    ),
+  );
+
+/** Updates a connection definition in the Data Catalog. Success means AWS accepted the request. */
+export const makeUpdateConnection = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(updateConnectionOperation()),
+  );
+
+/** Updates a crawler. If a crawler is running, you must stop it using StopCrawler before updating it. Success means AWS accepted the request. */
+export const makeUpdateCrawler = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(updateCrawlerOperation()),
+  );
+
+/** Updates the schedule of a crawler using a cron expression. Success means AWS accepted the request. */
+export const makeUpdateCrawlerSchedule = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(updateCrawlerScheduleOperation()),
+  );
+
+/** Updates the specified data quality ruleset. */
+export const makeUpdateDataQualityRuleset = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(updateDataQualityRulesetOperation()),
+  );
+
+/** Updates an existing database definition in a Data Catalog. Success means AWS accepted the request. */
+export const makeUpdateDatabase = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(updateDatabaseOperation()),
+  );
+
+/** Updates a specified development endpoint. Success means AWS accepted the request. */
+export const makeUpdateDevEndpoint = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(updateDevEndpointOperation()),
+  );
+
+/** Updates a business glossary in Glue Data Catalog. */
+export const makeUpdateGlossary = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(updateGlossaryOperation()),
+  );
+
+/** Updates a glossary term in Glue Data Catalog. */
+export const makeUpdateGlossaryTerm = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(updateGlossaryTermOperation()),
+  );
+
+/** Updates the existing Glue Identity Center configuration, allowing modification of scopes and permissions for the integration. Success means AWS accepted the request. */
+export const makeUpdateGlueIdentityCenterConfiguration = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(
+      updateGlueIdentityCenterConfigurationOperation(),
+    ),
+  );
+
+/** This API can be used for updating the ResourceProperty of the Glue connection (for the source) or Glue database ARN (for the target). These properties can include the role to access the connection or database. Since the same resource can be used across multiple integrations, updating resource properties will impact all the integrations using it. */
+export const makeUpdateIntegrationResourceProperty = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(
+      updateIntegrationResourcePropertyOperation(),
+    ),
+  );
+
+/** This API is used to provide optional override properties for the tables that need to be replicated. These properties can include properties for filtering and partitioning for the source and target tables. To set both source and target properties the same API need to be invoked with the Glue connection ARN as ResourceArn with SourceTableConfig, and the Glue database ARN as ResourceArn with TargetTableConfig respectively. Success means AWS accepted the request. */
+export const makeUpdateIntegrationTableProperties = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(updateIntegrationTablePropertiesOperation()),
+  );
+
+/** Updates an existing job definition. The previous job definition is completely overwritten by this information. */
+export const makeUpdateJob = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(updateJobOperation()),
+  );
+
+/** Synchronizes a job from the source control repository. This operation takes the job artifacts that are located in the remote repository and updates the Glue internal stores with these artifacts. */
+export const makeUpdateJobFromSourceControl = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(updateJobFromSourceControlOperation()),
+  );
+
+/** Updates an existing machine learning transform. Call this operation to tune the algorithm parameters to achieve better results. */
+export const makeUpdateMLTransform = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(updateMLTransformOperation()),
+  );
+
+/** Updates a partition. Success means AWS accepted the request. */
+export const makeUpdatePartition = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(updatePartitionOperation()),
+  );
+
+/** Updates an existing registry which is used to hold a collection of schemas. The updated properties relate to the registry, and do not modify any of the schemas within the registry. */
+export const makeUpdateRegistry = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(updateRegistryOperation()),
+  );
+
+/** Updates the description, compatibility setting, or version checkpoint for a schema set. */
+export const makeUpdateSchema = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(updateSchemaOperation()),
+  );
+
+/** Synchronizes a job to the source control repository. This operation takes the job artifacts from the Glue internal stores and makes a commit to the remote repository that is configured on the job. */
+export const makeUpdateSourceControlFromJob = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(updateSourceControlFromJobOperation()),
+  );
+
+/** Updates a metadata table in the Data Catalog. Success means AWS accepted the request. */
+export const makeUpdateTable = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(updateTableOperation()),
+  );
+
+/** Updates the configuration for an existing table optimizer. Success means AWS accepted the request. */
+export const makeUpdateTableOptimizer = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(updateTableOptimizerOperation()),
+  );
+
+/** Updates a trigger definition. */
+export const makeUpdateTrigger = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(updateTriggerOperation()),
+  );
+
+/** Update an Glue usage profile. */
+export const makeUpdateUsageProfile = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(updateUsageProfileOperation()),
+  );
+
+/** Updates an existing function definition in the Data Catalog. Success means AWS accepted the request. */
+export const makeUpdateUserDefinedFunction = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(updateUserDefinedFunctionOperation()),
+  );
+
+/** Updates an existing workflow. */
+export const makeUpdateWorkflow = () =>
+  FxEffect_map(AwsOperationClient, (aws) =>
+    aws.bindOperation(glueService)(updateWorkflowOperation()),
+  );
+
+/** The makeGlueClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
+export const makeGlueClient = /* @__PURE__ */ FxEffect_map(AwsClient, (aws) => {
+  const bindOperation = aws.bindOperation(glueService);
+  const bindOperationPages = aws.bindOperationPages(glueService);
+  const describeEntityOperationDefinition = describeEntityOperation();
+  const getBlueprintRunsOperationDefinition = getBlueprintRunsOperation();
+  const getClassifiersOperationDefinition = getClassifiersOperation();
+  const getColumnStatisticsTaskRunsOperationDefinition =
+    getColumnStatisticsTaskRunsOperation();
+  const getConnectionsOperationDefinition = getConnectionsOperation();
+  const getCrawlerMetricsOperationDefinition = getCrawlerMetricsOperation();
+  const getCrawlersOperationDefinition = getCrawlersOperation();
+  const getDatabasesOperationDefinition = getDatabasesOperation();
+  const getDevEndpointsOperationDefinition = getDevEndpointsOperation();
+  const getJobRunsOperationDefinition = getJobRunsOperation();
+  const getJobsOperationDefinition = getJobsOperation();
+  const getMLTaskRunsOperationDefinition = getMLTaskRunsOperation();
+  const getMLTransformsOperationDefinition = getMLTransformsOperation();
+  const getPartitionIndexesOperationDefinition = getPartitionIndexesOperation();
+  const getPartitionsOperationDefinition = getPartitionsOperation();
+  const getResourcePoliciesOperationDefinition = getResourcePoliciesOperation();
+  const getSecurityConfigurationsOperationDefinition =
+    getSecurityConfigurationsOperation();
+  const getTableVersionsOperationDefinition = getTableVersionsOperation();
+  const getTablesOperationDefinition = getTablesOperation();
+  const getTriggersOperationDefinition = getTriggersOperation();
+  const getUnfilteredPartitionsMetadataOperationDefinition =
+    getUnfilteredPartitionsMetadataOperation();
+  const getUserDefinedFunctionsOperationDefinition =
+    getUserDefinedFunctionsOperation();
+  const getWorkflowRunsOperationDefinition = getWorkflowRunsOperation();
+  const listAssetTypesOperationDefinition = listAssetTypesOperation();
+  const listBlueprintsOperationDefinition = listBlueprintsOperation();
+  const listColumnStatisticsTaskRunsOperationDefinition =
+    listColumnStatisticsTaskRunsOperation();
+  const listConnectionTypesOperationDefinition = listConnectionTypesOperation();
+  const listCrawlersOperationDefinition = listCrawlersOperation();
+  const listCustomEntityTypesOperationDefinition =
+    listCustomEntityTypesOperation();
+  const listDataQualityResultsOperationDefinition =
+    listDataQualityResultsOperation();
+  const listDataQualityResultsV2OperationDefinition =
+    listDataQualityResultsV2Operation();
+  const listDataQualityRuleRecommendationRunsOperationDefinition =
+    listDataQualityRuleRecommendationRunsOperation();
+  const listDataQualityRulesetEvaluationRunsOperationDefinition =
+    listDataQualityRulesetEvaluationRunsOperation();
+  const listDataQualityRulesetsOperationDefinition =
+    listDataQualityRulesetsOperation();
+  const listDevEndpointsOperationDefinition = listDevEndpointsOperation();
+  const listEntitiesOperationDefinition = listEntitiesOperation();
+  const listFormTypesOperationDefinition = listFormTypesOperation();
+  const listGlossariesOperationDefinition = listGlossariesOperation();
+  const listGlossaryTermsOperationDefinition = listGlossaryTermsOperation();
+  const listIterableFormsOperationDefinition = listIterableFormsOperation();
+  const listJobsOperationDefinition = listJobsOperation();
+  const listMLTransformsOperationDefinition = listMLTransformsOperation();
+  const listMaterializedViewRefreshTaskRunsOperationDefinition =
+    listMaterializedViewRefreshTaskRunsOperation();
+  const listRegistriesOperationDefinition = listRegistriesOperation();
+  const listSchemaVersionsOperationDefinition = listSchemaVersionsOperation();
+  const listSchemasOperationDefinition = listSchemasOperation();
+  const listSessionsOperationDefinition = listSessionsOperation();
+  const listTableOptimizerRunsOperationDefinition =
+    listTableOptimizerRunsOperation();
+  const listTriggersOperationDefinition = listTriggersOperation();
+  const listUsageProfilesOperationDefinition = listUsageProfilesOperation();
+  const listWorkflowsOperationDefinition = listWorkflowsOperation();
+  const searchAssetsOperationDefinition = searchAssetsOperation();
+  const searchTablesOperationDefinition = searchTablesOperation();
+  return {
+    /** Associates one or more glossary terms with an asset in Glue Data Catalog. */
+    associateGlossaryTerms: bindOperation(associateGlossaryTermsOperation()),
+    /** Creates one or more partitions in a batch operation. */
+    batchCreatePartition: bindOperation(batchCreatePartitionOperation()),
+    /** Deletes a list of connection definitions from the Data Catalog. */
+    batchDeleteConnection: bindOperation(batchDeleteConnectionOperation()),
+    /** Deletes one or more partitions in a batch operation. */
+    batchDeletePartition: bindOperation(batchDeletePartitionOperation()),
+    /** Deletes multiple tables at once. */
+    batchDeleteTable: bindOperation(batchDeleteTableOperation()),
+    /** Deletes a specified batch of versions of a table. */
+    batchDeleteTableVersion: bindOperation(batchDeleteTableVersionOperation()),
+    /** Retrieves information about a list of blueprints. */
+    batchGetBlueprints: bindOperation(batchGetBlueprintsOperation()),
+    /** Returns a list of resource metadata for a given list of crawler names. After calling the ListCrawlers operation, you can call this operation to access the data to which you have been granted permissions. This operation supports all IAM permissions, including permission conditions that uses tags. */
+    batchGetCrawlers: bindOperation(batchGetCrawlersOperation()),
+    /** Retrieves the details for the custom patterns specified by a list of names. */
+    batchGetCustomEntityTypes: bindOperation(
+      batchGetCustomEntityTypesOperation(),
+    ),
+    /** Retrieves a list of data quality results for the specified result IDs. */
+    batchGetDataQualityResult: bindOperation(
+      batchGetDataQualityResultOperation(),
+    ),
+    /** Retrieves a list of data quality results for the specified result IDs. You can specify up to 100 result IDs in a single request. */
+    batchGetDataQualityResultV2: bindOperation(
+      batchGetDataQualityResultV2Operation(),
+    ),
+    /** Retrieves the details of multiple evaluation runs in a single request. */
+    batchGetDataQualityRulesetEvaluationRun: bindOperation(
+      batchGetDataQualityRulesetEvaluationRunOperation(),
+    ),
+    /** Returns a list of resource metadata for a given list of development endpoint names. After calling the ListDevEndpoints operation, you can call this operation to access the data to which you have been granted permissions. This operation supports all IAM permissions, including permission conditions that uses tags. */
+    batchGetDevEndpoints: bindOperation(batchGetDevEndpointsOperation()),
+    /** Retrieves multiple items from an iterable form on an asset in Glue Data Catalog in a single request. */
+    batchGetIterableForms: bindOperation(batchGetIterableFormsOperation()),
+    /** Returns a list of resource metadata for a given list of job names. After calling the ListJobs operation, you can call this operation to access the data to which you have been granted permissions. This operation supports all IAM permissions, including permission conditions that uses tags. */
+    batchGetJobs: bindOperation(batchGetJobsOperation()),
+    /** Retrieves partitions in a batch request. */
+    batchGetPartition: bindOperation(batchGetPartitionOperation()),
+    /** Returns the configuration for the specified table optimizers. */
+    batchGetTableOptimizer: bindOperation(batchGetTableOptimizerOperation()),
+    /** Returns a list of resource metadata for a given list of trigger names. After calling the ListTriggers operation, you can call this operation to access the data to which you have been granted permissions. This operation supports all IAM permissions, including permission conditions that uses tags. */
+    batchGetTriggers: bindOperation(batchGetTriggersOperation()),
+    /** Returns a list of resource metadata for a given list of workflow names. After calling the ListWorkflows operation, you can call this operation to access the data to which you have been granted permissions. This operation supports all IAM permissions, including permission conditions that uses tags. */
+    batchGetWorkflows: bindOperation(batchGetWorkflowsOperation()),
+    /** Annotate datapoints over time for a specific data quality statistic. The API requires both profileID and statisticID as part of the InclusionAnnotation input. The API only works for a single statisticId across multiple profiles. */
+    batchPutDataQualityStatisticAnnotation: bindOperation(
+      batchPutDataQualityStatisticAnnotationOperation(),
+    ),
+    /** Stops one or more job runs for a specified job definition. */
+    batchStopJobRun: bindOperation(batchStopJobRunOperation()),
+    /** Updates one or more partitions in a batch operation. */
+    batchUpdatePartition: bindOperation(batchUpdatePartitionOperation()),
+    /** Cancels the specified recommendation run that was being used to generate rules. Success means AWS accepted the request. */
+    cancelDataQualityRuleRecommendationRun: bindOperation(
+      cancelDataQualityRuleRecommendationRunOperation(),
+    ),
+    /** Cancels a run where a ruleset is being evaluated against a data source. Success means AWS accepted the request. */
+    cancelDataQualityRulesetEvaluationRun: bindOperation(
+      cancelDataQualityRulesetEvaluationRunOperation(),
+    ),
+    /** Cancels (stops) a task run. Machine learning task runs are asynchronous tasks that Glue runs on your behalf as part of various machine learning workflows. You can cancel a machine learning task run at any time by calling CancelMLTaskRun with a task run's parent transform's TransformID and the task run's TaskRunId. */
+    cancelMLTaskRun: bindOperation(cancelMLTaskRunOperation()),
+    /** Cancels the statement. Success means AWS accepted the request. */
+    cancelStatement: bindOperation(cancelStatementOperation()),
+    /** Validates the supplied schema. This call has no side effects, it simply validates using the supplied schema using DataFormat as the format. Since it does not take a schema set name, no compatibility checks are performed. */
+    checkSchemaVersionValidity: bindOperation(
+      checkSchemaVersionValidityOperation(),
+    ),
+    /** Registers a blueprint with Glue. */
+    createBlueprint: bindOperation(createBlueprintOperation()),
+    /** Creates a new catalog in the Glue Data Catalog. Success means AWS accepted the request. */
+    createCatalog: bindOperation(createCatalogOperation()),
+    /** Creates a classifier in the user's account. This can be a GrokClassifier, an XMLClassifier, a JsonClassifier, or a CsvClassifier, depending on which field of the request is present. Success means AWS accepted the request. */
+    createClassifier: bindOperation(createClassifierOperation()),
+    /** Creates settings for a column statistics task. Success means AWS accepted the request. */
+    createColumnStatisticsTaskSettings: bindOperation(
+      createColumnStatisticsTaskSettingsOperation(),
+    ),
+    /** Creates a connection definition in the Data Catalog. */
+    createConnection: bindOperation(createConnectionOperation()),
+    /** Creates a new crawler with specified targets, role, configuration, and optional schedule. At least one crawl target must be specified, in the s3Targets field, the jdbcTargets field, or the DynamoDBTargets field. Success means AWS accepted the request. */
+    createCrawler: bindOperation(createCrawlerOperation()),
+    /** Creates a custom pattern that is used to detect sensitive data across the columns and rows of your structured data. */
+    createCustomEntityType: bindOperation(createCustomEntityTypeOperation()),
+    /** Creates a data quality ruleset with DQDL rules applied to a specified Glue table. */
+    createDataQualityRuleset: bindOperation(
+      createDataQualityRulesetOperation(),
+    ),
+    /** Creates a new database in a Data Catalog. Success means AWS accepted the request. */
+    createDatabase: bindOperation(createDatabaseOperation()),
+    /** Creates a new development endpoint. */
+    createDevEndpoint: bindOperation(createDevEndpointOperation()),
+    /** Creates a business glossary in Glue Data Catalog. A glossary is a container for glossary terms that define business concepts. */
+    createGlossary: bindOperation(createGlossaryOperation()),
+    /** Creates a glossary term within a business glossary in Glue Data Catalog. */
+    createGlossaryTerm: bindOperation(createGlossaryTermOperation()),
+    /** Creates a new Glue Identity Center configuration to enable integration between Glue and Amazon Web Services IAM Identity Center for authentication and authorization. */
+    createGlueIdentityCenterConfiguration: bindOperation(
+      createGlueIdentityCenterConfigurationOperation(),
+    ),
+    /** Creates a Zero-ETL integration in the caller's account between two resources with Amazon Resource Names (ARNs): the SourceArn and TargetArn. */
+    createIntegration: bindOperation(createIntegrationOperation()),
+    /** This API can be used for setting up the ResourceProperty of the Glue connection (for the source) or Glue database ARN (for the target). These properties can include the role to access the connection or database. To set both source and target properties the same API needs to be invoked with the Glue connection ARN as ResourceArn with SourceProcessingProperties and the Glue database ARN as ResourceArn with TargetProcessingProperties respectively. */
+    createIntegrationResourceProperty: bindOperation(
+      createIntegrationResourcePropertyOperation(),
+    ),
+    /** This API is used to provide optional override properties for the the tables that need to be replicated. These properties can include properties for filtering and partitioning for the source and target tables. To set both source and target properties the same API need to be invoked with the Glue connection ARN as ResourceArn with SourceTableConfig, and the Glue database ARN as ResourceArn with TargetTableConfig respectively. Success means AWS accepted the request. */
+    createIntegrationTableProperties: bindOperation(
+      createIntegrationTablePropertiesOperation(),
+    ),
+    /** Creates a new job definition. */
+    createJob: bindOperation(createJobOperation()),
+    /** Creates an Glue machine learning transform. This operation creates the transform and all the necessary parameters to train it. */
+    createMLTransform: bindOperation(createMLTransformOperation()),
+    /** Creates a new partition. Success means AWS accepted the request. */
+    createPartition: bindOperation(createPartitionOperation()),
+    /** Creates a specified partition index in an existing table. Success means AWS accepted the request. */
+    createPartitionIndex: bindOperation(createPartitionIndexOperation()),
+    /** Creates a new registry which may be used to hold a collection of schemas. */
+    createRegistry: bindOperation(createRegistryOperation()),
+    /** Creates a new schema set and registers the schema definition. Returns an error if the schema set already exists without actually registering the version. */
+    createSchema: bindOperation(createSchemaOperation()),
+    /** Transforms a directed acyclic graph (DAG) into code. */
+    createScript: bindOperation(createScriptOperation()),
+    /** Creates a new security configuration. A security configuration is a set of security properties that can be used by Glue. You can use a security configuration to encrypt data at rest. For information about using security configurations in Glue, see Encrypting Data Written by Crawlers, Jobs, and Development Endpoints. */
+    createSecurityConfiguration: bindOperation(
+      createSecurityConfigurationOperation(),
+    ),
+    /** Creates a new session. */
+    createSession: bindOperation(createSessionOperation()),
+    /** Creates a new table definition in the Data Catalog. Success means AWS accepted the request. */
+    createTable: bindOperation(createTableOperation()),
+    /** Creates a new table optimizer for a specific function. Success means AWS accepted the request. */
+    createTableOptimizer: bindOperation(createTableOptimizerOperation()),
+    /** Creates a new trigger. */
+    createTrigger: bindOperation(createTriggerOperation()),
+    /** Creates an Glue usage profile. */
+    createUsageProfile: bindOperation(createUsageProfileOperation()),
+    /** Creates a new function definition in the Data Catalog. Success means AWS accepted the request. */
+    createUserDefinedFunction: bindOperation(
+      createUserDefinedFunctionOperation(),
+    ),
+    /** Creates a new workflow. */
+    createWorkflow: bindOperation(createWorkflowOperation()),
+    /** Deletes an asset from Glue Data Catalog. Success means AWS accepted the request. */
+    deleteAsset: bindOperation(deleteAssetOperation()),
+    /** Deletes an asset type from Glue Data Catalog. Success means AWS accepted the request. */
+    deleteAssetType: bindOperation(deleteAssetTypeOperation()),
+    /** Deletes a form attachment from an asset in Glue Data Catalog. */
+    deleteAttachment: bindOperation(deleteAttachmentOperation()),
+    /** Deletes an existing blueprint. */
+    deleteBlueprint: bindOperation(deleteBlueprintOperation()),
+    /** Removes the specified catalog from the Glue Data Catalog. Success means AWS accepted the request. */
+    deleteCatalog: bindOperation(deleteCatalogOperation()),
+    /** Removes a classifier from the Data Catalog. Success means AWS accepted the request. */
+    deleteClassifier: bindOperation(deleteClassifierOperation()),
+    /** Delete the partition column statistics of a column. Success means AWS accepted the request. */
+    deleteColumnStatisticsForPartition: bindOperation(
+      deleteColumnStatisticsForPartitionOperation(),
+    ),
+    /** Retrieves table statistics of columns. Success means AWS accepted the request. */
+    deleteColumnStatisticsForTable: bindOperation(
+      deleteColumnStatisticsForTableOperation(),
+    ),
+    /** Deletes settings for a column statistics task. Success means AWS accepted the request. */
+    deleteColumnStatisticsTaskSettings: bindOperation(
+      deleteColumnStatisticsTaskSettingsOperation(),
+    ),
+    /** Deletes a connection from the Data Catalog. Success means AWS accepted the request. */
+    deleteConnection: bindOperation(deleteConnectionOperation()),
+    /** Deletes a custom connection type in Glue. Success means AWS accepted the request. */
+    deleteConnectionType: bindOperation(deleteConnectionTypeOperation()),
+    /** Removes a specified crawler from the Glue Data Catalog, unless the crawler state is RUNNING. Success means AWS accepted the request. */
+    deleteCrawler: bindOperation(deleteCrawlerOperation()),
+    /** Deletes a custom pattern by specifying its name. */
+    deleteCustomEntityType: bindOperation(deleteCustomEntityTypeOperation()),
+    /** Deletes a data quality ruleset. Success means AWS accepted the request. */
+    deleteDataQualityRuleset: bindOperation(
+      deleteDataQualityRulesetOperation(),
+    ),
+    /** Removes a specified database from a Data Catalog. Success means AWS accepted the request. */
+    deleteDatabase: bindOperation(deleteDatabaseOperation()),
+    /** Deletes a specified development endpoint. Success means AWS accepted the request. */
+    deleteDevEndpoint: bindOperation(deleteDevEndpointOperation()),
+    /** Deletes a form type from Glue Data Catalog. A form type cannot be deleted if it is still referenced by an asset type. Success means AWS accepted the request. */
+    deleteFormType: bindOperation(deleteFormTypeOperation()),
+    /** Deletes a business glossary from Glue Data Catalog. A glossary cannot be deleted if it still contains glossary terms. Success means AWS accepted the request. */
+    deleteGlossary: bindOperation(deleteGlossaryOperation()),
+    /** Deletes a glossary term from Glue Data Catalog. Success means AWS accepted the request. */
+    deleteGlossaryTerm: bindOperation(deleteGlossaryTermOperation()),
+    /** Deletes the existing Glue Identity Center configuration, removing the integration between Glue and Amazon Web Services IAM Identity Center. Success means AWS accepted the request. */
+    deleteGlueIdentityCenterConfiguration: bindOperation(
+      deleteGlueIdentityCenterConfigurationOperation(),
+    ),
+    /** Deletes the specified Zero-ETL integration. */
+    deleteIntegration: bindOperation(deleteIntegrationOperation()),
+    /** This API is used for deleting the ResourceProperty of the Glue connection (for the source) or Glue database ARN (for the target). Success means AWS accepted the request. */
+    deleteIntegrationResourceProperty: bindOperation(
+      deleteIntegrationResourcePropertyOperation(),
+    ),
+    /** Deletes the table properties that have been created for the tables that need to be replicated. Success means AWS accepted the request. */
+    deleteIntegrationTableProperties: bindOperation(
+      deleteIntegrationTablePropertiesOperation(),
+    ),
+    /** Deletes a specified job definition. If the job definition is not found, no exception is thrown. */
+    deleteJob: bindOperation(deleteJobOperation()),
+    /** Deletes an Glue machine learning transform. Machine learning transforms are a special type of transform that use machine learning to learn the details of the transformation to be performed by learning from examples provided by humans. These transformations are then saved by Glue. If you no longer need a transform, you can delete it by calling DeleteMLTransforms. However, any Glue jobs that still reference the deleted transform will no longer succeed. */
+    deleteMLTransform: bindOperation(deleteMLTransformOperation()),
+    /** Deletes a specified partition. Success means AWS accepted the request. */
+    deletePartition: bindOperation(deletePartitionOperation()),
+    /** Deletes a specified partition index from an existing table. Success means AWS accepted the request. */
+    deletePartitionIndex: bindOperation(deletePartitionIndexOperation()),
+    /** Delete the entire registry including schema and all of its versions. To get the status of the delete operation, you can call the GetRegistry API after the asynchronous call. Deleting a registry will deactivate all online operations for the registry such as the UpdateRegistry, CreateSchema, UpdateSchema, and RegisterSchemaVersion APIs. */
+    deleteRegistry: bindOperation(deleteRegistryOperation()),
+    /** Deletes a specified policy. Success means AWS accepted the request. */
+    deleteResourcePolicy: bindOperation(deleteResourcePolicyOperation()),
+    /** Deletes the entire schema set, including the schema set and all of its versions. To get the status of the delete operation, you can call GetSchema API after the asynchronous call. Deleting a registry will deactivate all online operations for the schema, such as the GetSchemaByDefinition, and RegisterSchemaVersion APIs. */
+    deleteSchema: bindOperation(deleteSchemaOperation()),
+    /** Remove versions from the specified schema. A version number or range may be supplied. If the compatibility mode forbids deleting of a version that is necessary, such as BACKWARDS_FULL, an error is returned. Calling the GetSchemaVersions API after this call will list the status of the deleted versions. */
+    deleteSchemaVersions: bindOperation(deleteSchemaVersionsOperation()),
+    /** Deletes a specified security configuration. Success means AWS accepted the request. */
+    deleteSecurityConfiguration: bindOperation(
+      deleteSecurityConfigurationOperation(),
+    ),
+    /** Deletes the session. */
+    deleteSession: bindOperation(deleteSessionOperation()),
+    /** Removes a table definition from the Data Catalog. Success means AWS accepted the request. */
+    deleteTable: bindOperation(deleteTableOperation()),
+    /** Deletes an optimizer and all associated metadata for a table. The optimization will no longer be performed on the table. Success means AWS accepted the request. */
+    deleteTableOptimizer: bindOperation(deleteTableOptimizerOperation()),
+    /** Deletes a specified version of a table. Success means AWS accepted the request. */
+    deleteTableVersion: bindOperation(deleteTableVersionOperation()),
+    /** Deletes a specified trigger. If the trigger is not found, no exception is thrown. */
+    deleteTrigger: bindOperation(deleteTriggerOperation()),
+    /** Deletes the Glue specified usage profile. Success means AWS accepted the request. */
+    deleteUsageProfile: bindOperation(deleteUsageProfileOperation()),
+    /** Deletes an existing function definition from the Data Catalog. Success means AWS accepted the request. */
+    deleteUserDefinedFunction: bindOperation(
+      deleteUserDefinedFunctionOperation(),
+    ),
+    /** Deletes a workflow. */
+    deleteWorkflow: bindOperation(deleteWorkflowOperation()),
+    /** The DescribeConnectionType API provides full details of the supported options for a given connection type in Glue. The response includes authentication configuration details that show supported authentication types and properties, and RestConfiguration for custom REST-based connection types registered via RegisterConnectionType. */
+    describeConnectionType: bindOperation(describeConnectionTypeOperation()),
+    /** Provides details regarding the entity used with the connection type, with a description of the data model for each field in the selected entity. This call returns one page. Use describeEntityPages to read subsequent pages. */
+    describeEntity: bindOperation(describeEntityOperationDefinition),
+    /** Returns a list of inbound integrations for the specified integration. */
+    describeInboundIntegrations: bindOperation(
+      describeInboundIntegrationsOperation(),
+    ),
+    /** The API is used to retrieve a list of integrations. */
+    describeIntegrations: bindOperation(describeIntegrationsOperation()),
+    /** Removes the association of one or more glossary terms from an asset in Glue Data Catalog. */
+    disassociateGlossaryTerms: bindOperation(
+      disassociateGlossaryTermsOperation(),
+    ),
+    /** Retrieves the metadata for an asset in Glue Data Catalog, including its forms, additional attachments, and associated glossary terms. */
+    getAsset: bindOperation(getAssetOperation()),
+    /** Retrieves an asset type in Glue Data Catalog by its identifier. */
+    getAssetType: bindOperation(getAssetTypeOperation()),
+    /** Retrieves the details of a blueprint. */
+    getBlueprint: bindOperation(getBlueprintOperation()),
+    /** Retrieves the details of a blueprint run. */
+    getBlueprintRun: bindOperation(getBlueprintRunOperation()),
+    /** Retrieves the details of blueprint runs for a specified blueprint. This call returns one page. Use getBlueprintRunsPages to read subsequent pages. */
+    getBlueprintRuns: bindOperation(getBlueprintRunsOperationDefinition),
+    /** The name of the Catalog to retrieve. This should be all lowercase. */
+    getCatalog: bindOperation(getCatalogOperation()),
+    /** Retrieves the status of a migration operation. */
+    getCatalogImportStatus: bindOperation(getCatalogImportStatusOperation()),
+    /** Retrieves all catalogs defined in a catalog in the Glue Data Catalog. For a Redshift-federated catalog use case, this operation returns the list of catalogs mapped to Redshift databases in the Redshift namespace catalog. */
+    getCatalogs: bindOperation(getCatalogsOperation()),
+    /** Retrieve a classifier by name. */
+    getClassifier: bindOperation(getClassifierOperation()),
+    /** Lists all classifier objects in the Data Catalog. This call returns one page. Use getClassifiersPages to read subsequent pages. */
+    getClassifiers: bindOperation(getClassifiersOperationDefinition),
+    /** Retrieves partition statistics of columns. */
+    getColumnStatisticsForPartition: bindOperation(
+      getColumnStatisticsForPartitionOperation(),
+    ),
+    /** Retrieves table statistics of columns. */
+    getColumnStatisticsForTable: bindOperation(
+      getColumnStatisticsForTableOperation(),
+    ),
+    /** Get the associated metadata/information for a task run, given a task run ID. */
+    getColumnStatisticsTaskRun: bindOperation(
+      getColumnStatisticsTaskRunOperation(),
+    ),
+    /** Retrieves information about all runs associated with the specified table. This call returns one page. Use getColumnStatisticsTaskRunsPages to read subsequent pages. */
+    getColumnStatisticsTaskRuns: bindOperation(
+      getColumnStatisticsTaskRunsOperationDefinition,
+    ),
+    /** Gets settings for a column statistics task. */
+    getColumnStatisticsTaskSettings: bindOperation(
+      getColumnStatisticsTaskSettingsOperation(),
+    ),
+    /** Retrieves a connection definition from the Data Catalog. */
+    getConnection: bindOperation(getConnectionOperation()),
+    /** Retrieves a list of connection definitions from the Data Catalog. This call returns one page. Use getConnectionsPages to read subsequent pages. */
+    getConnections: bindOperation(getConnectionsOperationDefinition),
+    /** Retrieves metadata for a specified crawler. */
+    getCrawler: bindOperation(getCrawlerOperation()),
+    /** Retrieves metrics about specified crawlers. This call returns one page. Use getCrawlerMetricsPages to read subsequent pages. */
+    getCrawlerMetrics: bindOperation(getCrawlerMetricsOperationDefinition),
+    /** Retrieves metadata for all crawlers defined in the customer account. This call returns one page. Use getCrawlersPages to read subsequent pages. */
+    getCrawlers: bindOperation(getCrawlersOperationDefinition),
+    /** Retrieves the details of a custom pattern by specifying its name. */
+    getCustomEntityType: bindOperation(getCustomEntityTypeOperation()),
+    /** Retrieves the URL for the Spark monitoring dashboard for a Glue resource. */
+    getDashboardUrl: bindOperation(getDashboardUrlOperation()),
+    /** Retrieves the security configuration for a specified catalog. */
+    getDataCatalogEncryptionSettings: bindOperation(
+      getDataCatalogEncryptionSettingsOperation(),
+    ),
+    /** Retrieves the current export configuration for the Glue Data Catalog. The export configuration controls whether catalog metadata is exported to S3 Tables. */
+    getDataCatalogExportConfiguration: bindOperation(
+      getDataCatalogExportConfigurationOperation(),
+    ),
+    /** Retrieve the training status of the model along with more information (CompletedOn, StartedOn, FailureReason). */
+    getDataQualityModel: bindOperation(getDataQualityModelOperation()),
+    /** Retrieve a statistic's predictions for a given Profile ID. */
+    getDataQualityModelResult: bindOperation(
+      getDataQualityModelResultOperation(),
+    ),
+    /** Retrieves the result of a data quality rule evaluation. */
+    getDataQualityResult: bindOperation(getDataQualityResultOperation()),
+    /** Retrieves the result of a data quality rule evaluation published from any supported data platform. */
+    getDataQualityResultV2: bindOperation(getDataQualityResultV2Operation()),
+    /** Gets the specified recommendation run that was used to generate rules. */
+    getDataQualityRuleRecommendationRun: bindOperation(
+      getDataQualityRuleRecommendationRunOperation(),
+    ),
+    /** Returns an existing ruleset by identifier or name. */
+    getDataQualityRuleset: bindOperation(getDataQualityRulesetOperation()),
+    /** Retrieves a specific run where a ruleset is evaluated against a data source. */
+    getDataQualityRulesetEvaluationRun: bindOperation(
+      getDataQualityRulesetEvaluationRunOperation(),
+    ),
+    /** Retrieves the definition of a specified database. */
+    getDatabase: bindOperation(getDatabaseOperation()),
+    /** Retrieves all databases defined in a given Data Catalog. This call returns one page. Use getDatabasesPages to read subsequent pages. */
+    getDatabases: bindOperation(getDatabasesOperationDefinition),
+    /** Transforms a Python script into a directed acyclic graph (DAG). */
+    getDataflowGraph: bindOperation(getDataflowGraphOperation()),
+    /** Retrieves information about a specified development endpoint. */
+    getDevEndpoint: bindOperation(getDevEndpointOperation()),
+    /** Retrieves all the development endpoints in this Amazon Web Services account. This call returns one page. Use getDevEndpointsPages to read subsequent pages. */
+    getDevEndpoints: bindOperation(getDevEndpointsOperationDefinition),
+    /** This API is used to query preview data from a given connection type or from a native Amazon S3 based Glue Data Catalog. */
+    getEntityRecords: bindOperation(getEntityRecordsOperation()),
+    /** Retrieves a form type in Glue Data Catalog by its identifier. */
+    getFormType: bindOperation(getFormTypeOperation()),
+    /** Retrieves a business glossary in Glue Data Catalog by its identifier. */
+    getGlossary: bindOperation(getGlossaryOperation()),
+    /** Retrieves a glossary term in Glue Data Catalog by its identifier. */
+    getGlossaryTerm: bindOperation(getGlossaryTermOperation()),
+    /** Retrieves the current Glue Identity Center configuration details, including the associated Identity Center instance and application information. */
+    getGlueIdentityCenterConfiguration: bindOperation(
+      getGlueIdentityCenterConfigurationOperation(),
+    ),
+    /** This API is used for fetching the ResourceProperty of the Glue connection (for the source) or Glue database ARN (for the target) */
+    getIntegrationResourceProperty: bindOperation(
+      getIntegrationResourcePropertyOperation(),
+    ),
+    /** This API is used to retrieve optional override properties for the tables that need to be replicated. These properties can include properties for filtering and partition for source and target tables. */
+    getIntegrationTableProperties: bindOperation(
+      getIntegrationTablePropertiesOperation(),
+    ),
+    /** Retrieves an existing job definition. */
+    getJob: bindOperation(getJobOperation()),
+    /** Returns information on a job bookmark entry. */
+    getJobBookmark: bindOperation(getJobBookmarkOperation()),
+    /** Retrieves the metadata for a given job run. Job run history is accessible for 365 days for your workflow and job run. */
+    getJobRun: bindOperation(getJobRunOperation()),
+    /** Retrieves metadata for all runs of a given job definition. This call returns one page. Use getJobRunsPages to read subsequent pages. */
+    getJobRuns: bindOperation(getJobRunsOperationDefinition),
+    /** Retrieves all current job definitions. This call returns one page. Use getJobsPages to read subsequent pages. */
+    getJobs: bindOperation(getJobsOperationDefinition),
+    /** Gets details for a specific task run on a machine learning transform. Machine learning task runs are asynchronous tasks that Glue runs on your behalf as part of various machine learning workflows. You can check the stats of any task run by calling GetMLTaskRun with the TaskRunID and its parent transform's TransformID. */
+    getMLTaskRun: bindOperation(getMLTaskRunOperation()),
+    /** Gets a list of runs for a machine learning transform. Machine learning task runs are asynchronous tasks that Glue runs on your behalf as part of various machine learning workflows. You can get a sortable, filterable list of machine learning task runs by calling GetMLTaskRuns with their parent transform's TransformID and other optional parameters as documented in this section. This call returns one page. Use getMLTaskRunsPages to read subsequent pages. */
+    getMLTaskRuns: bindOperation(getMLTaskRunsOperationDefinition),
+    /** Gets an Glue machine learning transform artifact and all its corresponding metadata. Machine learning transforms are a special type of transform that use machine learning to learn the details of the transformation to be performed by learning from examples provided by humans. These transformations are then saved by Glue. You can retrieve their metadata by calling GetMLTransform. */
+    getMLTransform: bindOperation(getMLTransformOperation()),
+    /** Gets a sortable, filterable list of existing Glue machine learning transforms. Machine learning transforms are a special type of transform that use machine learning to learn the details of the transformation to be performed by learning from examples provided by humans. These transformations are then saved by Glue, and you can retrieve their metadata by calling GetMLTransforms. This call returns one page. Use getMLTransformsPages to read subsequent pages. */
+    getMLTransforms: bindOperation(getMLTransformsOperationDefinition),
+    /** Creates mappings. */
+    getMapping: bindOperation(getMappingOperation()),
+    /** Get the associated metadata/information for a task run, given a task run ID. */
+    getMaterializedViewRefreshTaskRun: bindOperation(
+      getMaterializedViewRefreshTaskRunOperation(),
+    ),
+    /** Retrieves information about a specified partition. */
+    getPartition: bindOperation(getPartitionOperation()),
+    /** Retrieves the partition indexes associated with a table. This call returns one page. Use getPartitionIndexesPages to read subsequent pages. */
+    getPartitionIndexes: bindOperation(getPartitionIndexesOperationDefinition),
+    /** Retrieves information about the partitions in a table. This call returns one page. Use getPartitionsPages to read subsequent pages. */
+    getPartitions: bindOperation(getPartitionsOperationDefinition),
+    /** Gets code to perform a specified mapping. */
+    getPlan: bindOperation(getPlanOperation()),
+    /** Describes the specified registry in detail. */
+    getRegistry: bindOperation(getRegistryOperation()),
+    /** Retrieves the resource policies set on individual resources by Resource Access Manager during cross-account permission grants. Also retrieves the Data Catalog resource policy. This call returns one page. Use getResourcePoliciesPages to read subsequent pages. */
+    getResourcePolicies: bindOperation(getResourcePoliciesOperationDefinition),
+    /** Retrieves a specified resource policy. */
+    getResourcePolicy: bindOperation(getResourcePolicyOperation()),
+    /** Describes the specified schema in detail. */
+    getSchema: bindOperation(getSchemaOperation()),
+    /** Retrieves a schema by the SchemaDefinition. The schema definition is sent to the Schema Registry, canonicalized, and hashed. If the hash is matched within the scope of the SchemaName or ARN (or the default registry, if none is supplied), that schema’s metadata is returned. Otherwise, a 404 or NotFound error is returned. Schema versions in Deleted statuses will not be included in the results. */
+    getSchemaByDefinition: bindOperation(getSchemaByDefinitionOperation()),
+    /** Get the specified schema by its unique ID assigned when a version of the schema is created or registered. Schema versions in Deleted status will not be included in the results. */
+    getSchemaVersion: bindOperation(getSchemaVersionOperation()),
+    /** Fetches the schema version difference in the specified difference type between two stored schema versions in the Schema Registry. */
+    getSchemaVersionsDiff: bindOperation(getSchemaVersionsDiffOperation()),
+    /** Retrieves a specified security configuration. */
+    getSecurityConfiguration: bindOperation(
+      getSecurityConfigurationOperation(),
+    ),
+    /** Retrieves a list of all security configurations. This call returns one page. Use getSecurityConfigurationsPages to read subsequent pages. */
+    getSecurityConfigurations: bindOperation(
+      getSecurityConfigurationsOperationDefinition,
+    ),
+    /** Retrieves the session. */
+    getSession: bindOperation(getSessionOperation()),
+    /** Returns the Spark Connect endpoint URL and authentication token for an interactive session. */
+    getSessionEndpoint: bindOperation(getSessionEndpointOperation()),
+    /** Retrieves the statement. */
+    getStatement: bindOperation(getStatementOperation()),
+    /** Retrieves the system logs for a job run. */
+    getSystemLogsForJobRun: bindOperation(getSystemLogsForJobRunOperation()),
+    /** Retrieves the system logs for an interactive session. */
+    getSystemLogsForSession: bindOperation(getSystemLogsForSessionOperation()),
+    /** Retrieves the Table definition in a Data Catalog for a specified table. */
+    getTable: bindOperation(getTableOperation()),
+    /** Returns the configuration of all optimizers associated with a specified table. */
+    getTableOptimizer: bindOperation(getTableOptimizerOperation()),
+    /** Retrieves a specified version of a table. */
+    getTableVersion: bindOperation(getTableVersionOperation()),
+    /** Retrieves a list of strings that identify available versions of a specified table. This call returns one page. Use getTableVersionsPages to read subsequent pages. */
+    getTableVersions: bindOperation(getTableVersionsOperationDefinition),
+    /** Retrieves the definitions of some or all of the tables in a given Database. This call returns one page. Use getTablesPages to read subsequent pages. */
+    getTables: bindOperation(getTablesOperationDefinition),
+    /** Retrieves a list of tags associated with a resource. */
+    getTags: bindOperation(getTagsOperation()),
+    /** Retrieves the definition of a trigger. */
+    getTrigger: bindOperation(getTriggerOperation()),
+    /** Gets all the triggers associated with a job. This call returns one page. Use getTriggersPages to read subsequent pages. */
+    getTriggers: bindOperation(getTriggersOperationDefinition),
+    /** Retrieves partition metadata from the Data Catalog that contains unfiltered metadata. */
+    getUnfilteredPartitionMetadata: bindOperation(
+      getUnfilteredPartitionMetadataOperation(),
+    ),
+    /** Retrieves partition metadata from the Data Catalog that contains unfiltered metadata. This call returns one page. Use getUnfilteredPartitionsMetadataPages to read subsequent pages. */
+    getUnfilteredPartitionsMetadata: bindOperation(
+      getUnfilteredPartitionsMetadataOperationDefinition,
+    ),
+    /** Allows a third-party analytical engine to retrieve unfiltered table metadata from the Data Catalog. */
+    getUnfilteredTableMetadata: bindOperation(
+      getUnfilteredTableMetadataOperation(),
+    ),
+    /** Retrieves information about the specified Glue usage profile. */
+    getUsageProfile: bindOperation(getUsageProfileOperation()),
+    /** Retrieves a specified function definition from the Data Catalog. */
+    getUserDefinedFunction: bindOperation(getUserDefinedFunctionOperation()),
+    /** Retrieves multiple function definitions from the Data Catalog. This call returns one page. Use getUserDefinedFunctionsPages to read subsequent pages. */
+    getUserDefinedFunctions: bindOperation(
+      getUserDefinedFunctionsOperationDefinition,
+    ),
+    /** Retrieves resource metadata for a workflow. */
+    getWorkflow: bindOperation(getWorkflowOperation()),
+    /** Retrieves the metadata for a given workflow run. Job run history is accessible for 90 days for your workflow and job run. */
+    getWorkflowRun: bindOperation(getWorkflowRunOperation()),
+    /** Retrieves the workflow run properties which were set during the run. */
+    getWorkflowRunProperties: bindOperation(
+      getWorkflowRunPropertiesOperation(),
+    ),
+    /** Retrieves metadata for all runs of a given workflow. This call returns one page. Use getWorkflowRunsPages to read subsequent pages. */
+    getWorkflowRuns: bindOperation(getWorkflowRunsOperationDefinition),
+    /** Imports an existing Amazon Athena Data Catalog to Glue. Success means AWS accepted the request. */
+    importCatalogToGlue: bindOperation(importCatalogToGlueOperation()),
+    /** Lists the asset types defined in Glue Data Catalog. This call returns one page. Use listAssetTypesPages to read subsequent pages. */
+    listAssetTypes: bindOperation(listAssetTypesOperationDefinition),
+    /** Lists all the blueprint names in an account. This call returns one page. Use listBlueprintsPages to read subsequent pages. */
+    listBlueprints: bindOperation(listBlueprintsOperationDefinition),
+    /** List all task runs for a particular account. This call returns one page. Use listColumnStatisticsTaskRunsPages to read subsequent pages. */
+    listColumnStatisticsTaskRuns: bindOperation(
+      listColumnStatisticsTaskRunsOperationDefinition,
+    ),
+    /** The ListConnectionTypes API provides a discovery mechanism to learn available connection types in Glue. The response contains a list of connection types with high-level details of what is supported for each connection type, including both built-in connection types and custom connection types registered via RegisterConnectionType. The connection types listed are the set of supported options for the ConnectionType value in the CreateConnection API. This call returns one page. Use listConnectionTypesPages to read subsequent pages. */
+    listConnectionTypes: bindOperation(listConnectionTypesOperationDefinition),
+    /** Retrieves the names of all crawler resources in this Amazon Web Services account, or the resources with the specified tag. This operation allows you to see which resources are available in your account, and their names. This call returns one page. Use listCrawlersPages to read subsequent pages. */
+    listCrawlers: bindOperation(listCrawlersOperationDefinition),
+    /** Returns all the crawls of a specified crawler. Returns only the crawls that have occurred since the launch date of the crawler history feature, and only retains up to 12 months of crawls. Older crawls will not be returned. */
+    listCrawls: bindOperation(listCrawlsOperation()),
+    /** Lists all the custom patterns that have been created. This call returns one page. Use listCustomEntityTypesPages to read subsequent pages. */
+    listCustomEntityTypes: bindOperation(
+      listCustomEntityTypesOperationDefinition,
+    ),
+    /** Returns all data quality execution results for your account. This call returns one page. Use listDataQualityResultsPages to read subsequent pages. */
+    listDataQualityResults: bindOperation(
+      listDataQualityResultsOperationDefinition,
+    ),
+    /** Returns a paginated list of data quality execution results for your account, filtered by the specified criteria. Use the NextToken parameter to retrieve additional results. This call returns one page. Use listDataQualityResultsV2Pages to read subsequent pages. */
+    listDataQualityResultsV2: bindOperation(
+      listDataQualityResultsV2OperationDefinition,
+    ),
+    /** Lists the recommendation runs meeting the filter criteria. This call returns one page. Use listDataQualityRuleRecommendationRunsPages to read subsequent pages. */
+    listDataQualityRuleRecommendationRuns: bindOperation(
+      listDataQualityRuleRecommendationRunsOperationDefinition,
+    ),
+    /** Lists all the runs meeting the filter criteria, where a ruleset is evaluated against a data source. This call returns one page. Use listDataQualityRulesetEvaluationRunsPages to read subsequent pages. */
+    listDataQualityRulesetEvaluationRuns: bindOperation(
+      listDataQualityRulesetEvaluationRunsOperationDefinition,
+    ),
+    /** Returns a paginated list of rulesets for the specified list of Glue tables. This call returns one page. Use listDataQualityRulesetsPages to read subsequent pages. */
+    listDataQualityRulesets: bindOperation(
+      listDataQualityRulesetsOperationDefinition,
+    ),
+    /** Retrieve annotations for a data quality statistic. */
+    listDataQualityStatisticAnnotations: bindOperation(
+      listDataQualityStatisticAnnotationsOperation(),
+    ),
+    /** Retrieves a list of data quality statistics. */
+    listDataQualityStatistics: bindOperation(
+      listDataQualityStatisticsOperation(),
+    ),
+    /** Retrieves the names of all DevEndpoint resources in this Amazon Web Services account, or the resources with the specified tag. This operation allows you to see which resources are available in your account, and their names. This call returns one page. Use listDevEndpointsPages to read subsequent pages. */
+    listDevEndpoints: bindOperation(listDevEndpointsOperationDefinition),
+    /** Returns the available entities supported by the connection type. This call returns one page. Use listEntitiesPages to read subsequent pages. */
+    listEntities: bindOperation(listEntitiesOperationDefinition),
+    /** Lists the form types defined in Glue Data Catalog. This call returns one page. Use listFormTypesPages to read subsequent pages. */
+    listFormTypes: bindOperation(listFormTypesOperationDefinition),
+    /** Lists business glossaries in Glue Data Catalog. This call returns one page. Use listGlossariesPages to read subsequent pages. */
+    listGlossaries: bindOperation(listGlossariesOperationDefinition),
+    /** Lists glossary terms within a business glossary in Glue Data Catalog. This call returns one page. Use listGlossaryTermsPages to read subsequent pages. */
+    listGlossaryTerms: bindOperation(listGlossaryTermsOperationDefinition),
+    /** List integration resource properties for a single customer. It supports the filters, maxRecords and markers. */
+    listIntegrationResourceProperties: bindOperation(
+      listIntegrationResourcePropertiesOperation(),
+    ),
+    /** Lists the integration table properties in your account. This operation supports filtering and pagination. */
+    listIntegrationTableProperties: bindOperation(
+      listIntegrationTablePropertiesOperation(),
+    ),
+    /** Lists the items in an iterable form on an asset in Glue Data Catalog. For example, lists the columns of a table asset. This call returns one page. Use listIterableFormsPages to read subsequent pages. */
+    listIterableForms: bindOperation(listIterableFormsOperationDefinition),
+    /** Retrieves the names of all job resources in this Amazon Web Services account, or the resources with the specified tag. This operation allows you to see which resources are available in your account, and their names. This call returns one page. Use listJobsPages to read subsequent pages. */
+    listJobs: bindOperation(listJobsOperationDefinition),
+    /** Retrieves a sortable, filterable list of existing Glue machine learning transforms in this Amazon Web Services account, or the resources with the specified tag. This operation takes the optional Tags field, which you can use as a filter of the responses so that tagged resources can be retrieved as a group. If you choose to use tag filtering, only resources with the tags are retrieved. This call returns one page. Use listMLTransformsPages to read subsequent pages. */
+    listMLTransforms: bindOperation(listMLTransformsOperationDefinition),
+    /** List all task runs for a particular account. This call returns one page. Use listMaterializedViewRefreshTaskRunsPages to read subsequent pages. */
+    listMaterializedViewRefreshTaskRuns: bindOperation(
+      listMaterializedViewRefreshTaskRunsOperationDefinition,
+    ),
+    /** Returns a list of registries that you have created, with minimal registry information. Registries in the Deleting status will not be included in the results. Empty results will be returned if there are no registries available. This call returns one page. Use listRegistriesPages to read subsequent pages. */
+    listRegistries: bindOperation(listRegistriesOperationDefinition),
+    /** Returns a list of schema versions that you have created, with minimal information. Schema versions in Deleted status will not be included in the results. Empty results will be returned if there are no schema versions available. This call returns one page. Use listSchemaVersionsPages to read subsequent pages. */
+    listSchemaVersions: bindOperation(listSchemaVersionsOperationDefinition),
+    /** Returns a list of schemas with minimal details. Schemas in Deleting status will not be included in the results. Empty results will be returned if there are no schemas available. This call returns one page. Use listSchemasPages to read subsequent pages. */
+    listSchemas: bindOperation(listSchemasOperationDefinition),
+    /** Retrieve a list of sessions. This call returns one page. Use listSessionsPages to read subsequent pages. */
+    listSessions: bindOperation(listSessionsOperationDefinition),
+    /** Lists statements for the session. */
+    listStatements: bindOperation(listStatementsOperation()),
+    /** Lists the history of previous optimizer runs for a specific table. This call returns one page. Use listTableOptimizerRunsPages to read subsequent pages. */
+    listTableOptimizerRuns: bindOperation(
+      listTableOptimizerRunsOperationDefinition,
+    ),
+    /** Retrieves the names of all trigger resources in this Amazon Web Services account, or the resources with the specified tag. This operation allows you to see which resources are available in your account, and their names. This call returns one page. Use listTriggersPages to read subsequent pages. */
+    listTriggers: bindOperation(listTriggersOperationDefinition),
+    /** List all the Glue usage profiles. This call returns one page. Use listUsageProfilesPages to read subsequent pages. */
+    listUsageProfiles: bindOperation(listUsageProfilesOperationDefinition),
+    /** Lists names of workflows created in the account. This call returns one page. Use listWorkflowsPages to read subsequent pages. */
+    listWorkflows: bindOperation(listWorkflowsOperationDefinition),
+    /** Modifies a Zero-ETL integration in the caller's account. */
+    modifyIntegration: bindOperation(modifyIntegrationOperation()),
+    /** This operation is intended for internal use. Do not call it directly. */
+    publishDataQualityResultV2: bindOperation(
+      publishDataQualityResultV2Operation(),
+    ),
+    /** Creates or updates an asset in Glue Data Catalog. If the asset already exists, this operation updates it; otherwise, a new asset is created. */
+    putAsset: bindOperation(putAssetOperation()),
+    /** Creates or updates an asset type in Glue Data Catalog. An asset type defines the structure of assets by specifying which forms they include. If an asset type with the given name already exists, it is updated. */
+    putAssetType: bindOperation(putAssetTypeOperation()),
+    /** Attaches a form to an asset or an iterable form item in Glue Data Catalog. If an attachment with the same name already exists, it is overwritten. */
+    putAttachment: bindOperation(putAttachmentOperation()),
+    /** Sets the security configuration for a specified catalog. After the configuration has been set, the specified encryption is applied to every catalog write thereafter. Success means AWS accepted the request. */
+    putDataCatalogEncryptionSettings: bindOperation(
+      putDataCatalogEncryptionSettingsOperation(),
+    ),
+    /** Creates or updates the export configuration for the Glue Data Catalog. Use this operation to enable or disable the export of catalog metadata to S3 Tables. */
+    putDataCatalogExportConfiguration: bindOperation(
+      putDataCatalogExportConfigurationOperation(),
+    ),
+    /** Annotate all datapoints for a Profile. Success means AWS accepted the request. */
+    putDataQualityProfileAnnotation: bindOperation(
+      putDataQualityProfileAnnotationOperation(),
+    ),
+    /** Creates or updates a form type in Glue Data Catalog. A form type defines the schema for structured metadata that can be attached to assets. */
+    putFormType: bindOperation(putFormTypeOperation()),
+    /** Sets the Data Catalog resource policy for access control. */
+    putResourcePolicy: bindOperation(putResourcePolicyOperation()),
+    /** Puts the metadata key value pair for a specified schema version ID. A maximum of 10 key value pairs will be allowed per schema version. They can be added over one or more calls. */
+    putSchemaVersionMetadata: bindOperation(
+      putSchemaVersionMetadataOperation(),
+    ),
+    /** Puts the specified workflow run properties for the given workflow run. If a property already exists for the specified run, then it overrides the value otherwise adds the property to existing properties. Success means AWS accepted the request. */
+    putWorkflowRunProperties: bindOperation(
+      putWorkflowRunPropertiesOperation(),
+    ),
+    /** Queries for the schema version metadata information. */
+    querySchemaVersionMetadata: bindOperation(
+      querySchemaVersionMetadataOperation(),
+    ),
+    /** Registers a custom connection type in Glue based on the configuration provided. This operation enables customers to configure custom connectors for any data source with REST-based APIs, eliminating the need for building custom Lambda connectors. */
+    registerConnectionType: bindOperation(registerConnectionTypeOperation()),
+    /** Adds a new version to the existing schema. Returns an error if new version of schema does not meet the compatibility requirements of the schema set. This API will not create a new schema set and will return a 404 error if the schema set is not already present in the Schema Registry. */
+    registerSchemaVersion: bindOperation(registerSchemaVersionOperation()),
+    /** Removes a key value pair from the schema version metadata for the specified schema version ID. */
+    removeSchemaVersionMetadata: bindOperation(
+      removeSchemaVersionMetadataOperation(),
+    ),
+    /** Resets a bookmark entry. */
+    resetJobBookmark: bindOperation(resetJobBookmarkOperation()),
+    /** Restarts selected nodes of a previous partially completed workflow run and resumes the workflow run. The selected nodes and all nodes that are downstream from the selected nodes are run. */
+    resumeWorkflowRun: bindOperation(resumeWorkflowRunOperation()),
+    /** Executes the statement. */
+    runStatement: bindOperation(runStatementOperation()),
+    /** Searches for assets in Glue Data Catalog using full-text search, filters, sorting, and aggregations. Returns matching assets with relevance-ranked results. This call returns one page. Use searchAssetsPages to read subsequent pages. */
+    searchAssets: bindOperation(searchAssetsOperationDefinition),
+    /** Searches a set of tables based on properties in the table metadata as well as on the parent database. You can search against text or filter conditions. This call returns one page. Use searchTablesPages to read subsequent pages. */
+    searchTables: bindOperation(searchTablesOperationDefinition),
+    /** Starts a new run of the specified blueprint. */
+    startBlueprintRun: bindOperation(startBlueprintRunOperation()),
+    /** Starts a column statistics task run, for a specified table and columns. */
+    startColumnStatisticsTaskRun: bindOperation(
+      startColumnStatisticsTaskRunOperation(),
+    ),
+    /** Starts a column statistics task run schedule. Success means AWS accepted the request. */
+    startColumnStatisticsTaskRunSchedule: bindOperation(
+      startColumnStatisticsTaskRunScheduleOperation(),
+    ),
+    /** Starts a crawl using the specified crawler, regardless of what is scheduled. If the crawler is already running, returns a CrawlerRunningException. Success means AWS accepted the request. */
+    startCrawler: bindOperation(startCrawlerOperation()),
+    /** Changes the schedule state of the specified crawler to SCHEDULED, unless the crawler is already running or the schedule state is already SCHEDULED. Success means AWS accepted the request. */
+    startCrawlerSchedule: bindOperation(startCrawlerScheduleOperation()),
+    /** Starts a recommendation run that is used to generate rules when you don't know what rules to write. Glue Data Quality analyzes the data and comes up with recommendations for a potential ruleset. You can then triage the ruleset and modify the generated ruleset to your liking. */
+    startDataQualityRuleRecommendationRun: bindOperation(
+      startDataQualityRuleRecommendationRunOperation(),
+    ),
+    /** Once you have a ruleset definition (either recommended or your own), you call this operation to evaluate the ruleset against a data source (Glue table). The evaluation computes results which you can retrieve with the GetDataQualityResult API. */
+    startDataQualityRulesetEvaluationRun: bindOperation(
+      startDataQualityRulesetEvaluationRunOperation(),
+    ),
+    /** Begins an asynchronous task to export all labeled data for a particular transform. This task is the only label-related API call that is not part of the typical active learning workflow. You typically use StartExportLabelsTaskRun when you want to work with all of your existing labels at the same time, such as when you want to remove or change labels that were previously submitted as truth. This API operation accepts the TransformId whose labels you want to export and an Amazon Simple Storage Service (Amazon S3) path to export the labels to. The operation returns a TaskRunId. You can check on the status of your task run by calling the GetMLTaskRun API. */
+    startExportLabelsTaskRun: bindOperation(
+      startExportLabelsTaskRunOperation(),
+    ),
+    /** Enables you to provide additional labels (examples of truth) to be used to teach the machine learning transform and improve its quality. This API operation is generally used as part of the active learning workflow that starts with the StartMLLabelingSetGenerationTaskRun call and that ultimately results in improving the quality of your machine learning transform. */
+    startImportLabelsTaskRun: bindOperation(
+      startImportLabelsTaskRunOperation(),
+    ),
+    /** Starts a job run using a job definition. */
+    startJobRun: bindOperation(startJobRunOperation()),
+    /** Starts a task to estimate the quality of the transform. */
+    startMLEvaluationTaskRun: bindOperation(
+      startMLEvaluationTaskRunOperation(),
+    ),
+    /** Starts the active learning workflow for your machine learning transform to improve the transform's quality by generating label sets and adding labels. */
+    startMLLabelingSetGenerationTaskRun: bindOperation(
+      startMLLabelingSetGenerationTaskRunOperation(),
+    ),
+    /** Starts a materialized view refresh task run for a specified materialized view. */
+    startMaterializedViewRefreshTaskRun: bindOperation(
+      startMaterializedViewRefreshTaskRunOperation(),
+    ),
+    /** Starts an existing trigger. See Triggering Jobs for information about how different types of trigger are started. */
+    startTrigger: bindOperation(startTriggerOperation()),
+    /** Starts a new run of the specified workflow. */
+    startWorkflowRun: bindOperation(startWorkflowRunOperation()),
+    /** Stops a task run for the specified table. Success means AWS accepted the request. */
+    stopColumnStatisticsTaskRun: bindOperation(
+      stopColumnStatisticsTaskRunOperation(),
+    ),
+    /** Stops a column statistics task run schedule. Success means AWS accepted the request. */
+    stopColumnStatisticsTaskRunSchedule: bindOperation(
+      stopColumnStatisticsTaskRunScheduleOperation(),
+    ),
+    /** If the specified crawler is running, stops the crawl. Success means AWS accepted the request. */
+    stopCrawler: bindOperation(stopCrawlerOperation()),
+    /** Sets the schedule state of the specified crawler to NOT_SCHEDULED, but does not stop the crawler if it is already running. Success means AWS accepted the request. */
+    stopCrawlerSchedule: bindOperation(stopCrawlerScheduleOperation()),
+    /** Stops a materialized view refresh task run for a specified materialized view. Success means AWS accepted the request. */
+    stopMaterializedViewRefreshTaskRun: bindOperation(
+      stopMaterializedViewRefreshTaskRunOperation(),
+    ),
+    /** Stops the session. */
+    stopSession: bindOperation(stopSessionOperation()),
+    /** Stops a specified trigger. */
+    stopTrigger: bindOperation(stopTriggerOperation()),
+    /** Stops the execution of the specified workflow run. Success means AWS accepted the request. */
+    stopWorkflowRun: bindOperation(stopWorkflowRunOperation()),
+    /** Adds tags to a resource. A tag is a label you can assign to an Amazon Web Services resource. In Glue, you can tag only certain resources. For information about what resources you can tag, see Amazon Web Services Tags in Glue. Success means AWS accepted the request. */
+    tagResource: bindOperation(tagResourceOperation()),
+    /** Tests a connection to a service to validate the service credentials that you provide. Success means AWS accepted the request. */
+    testConnection: bindOperation(testConnectionOperation()),
+    /** Removes tags from a resource. Success means AWS accepted the request. */
+    untagResource: bindOperation(untagResourceOperation()),
+    /** Updates the name and description of an existing asset in Glue Data Catalog. Only the fields that you provide are updated. */
+    updateAsset: bindOperation(updateAssetOperation()),
+    /** Updates a registered blueprint. */
+    updateBlueprint: bindOperation(updateBlueprintOperation()),
+    /** Updates an existing catalog's properties in the Glue Data Catalog. Success means AWS accepted the request. */
+    updateCatalog: bindOperation(updateCatalogOperation()),
+    /** Modifies an existing classifier (a GrokClassifier, an XMLClassifier, a JsonClassifier, or a CsvClassifier, depending on which field is present). Success means AWS accepted the request. */
+    updateClassifier: bindOperation(updateClassifierOperation()),
+    /** Creates or updates partition statistics of columns. */
+    updateColumnStatisticsForPartition: bindOperation(
+      updateColumnStatisticsForPartitionOperation(),
+    ),
+    /** Creates or updates table statistics of columns. */
+    updateColumnStatisticsForTable: bindOperation(
+      updateColumnStatisticsForTableOperation(),
+    ),
+    /** Updates settings for a column statistics task. Success means AWS accepted the request. */
+    updateColumnStatisticsTaskSettings: bindOperation(
+      updateColumnStatisticsTaskSettingsOperation(),
+    ),
+    /** Updates a connection definition in the Data Catalog. Success means AWS accepted the request. */
+    updateConnection: bindOperation(updateConnectionOperation()),
+    /** Updates a crawler. If a crawler is running, you must stop it using StopCrawler before updating it. Success means AWS accepted the request. */
+    updateCrawler: bindOperation(updateCrawlerOperation()),
+    /** Updates the schedule of a crawler using a cron expression. Success means AWS accepted the request. */
+    updateCrawlerSchedule: bindOperation(updateCrawlerScheduleOperation()),
+    /** Updates the specified data quality ruleset. */
+    updateDataQualityRuleset: bindOperation(
+      updateDataQualityRulesetOperation(),
+    ),
+    /** Updates an existing database definition in a Data Catalog. Success means AWS accepted the request. */
+    updateDatabase: bindOperation(updateDatabaseOperation()),
+    /** Updates a specified development endpoint. Success means AWS accepted the request. */
+    updateDevEndpoint: bindOperation(updateDevEndpointOperation()),
+    /** Updates a business glossary in Glue Data Catalog. */
+    updateGlossary: bindOperation(updateGlossaryOperation()),
+    /** Updates a glossary term in Glue Data Catalog. */
+    updateGlossaryTerm: bindOperation(updateGlossaryTermOperation()),
+    /** Updates the existing Glue Identity Center configuration, allowing modification of scopes and permissions for the integration. Success means AWS accepted the request. */
+    updateGlueIdentityCenterConfiguration: bindOperation(
+      updateGlueIdentityCenterConfigurationOperation(),
+    ),
+    /** This API can be used for updating the ResourceProperty of the Glue connection (for the source) or Glue database ARN (for the target). These properties can include the role to access the connection or database. Since the same resource can be used across multiple integrations, updating resource properties will impact all the integrations using it. */
+    updateIntegrationResourceProperty: bindOperation(
+      updateIntegrationResourcePropertyOperation(),
+    ),
+    /** This API is used to provide optional override properties for the tables that need to be replicated. These properties can include properties for filtering and partitioning for the source and target tables. To set both source and target properties the same API need to be invoked with the Glue connection ARN as ResourceArn with SourceTableConfig, and the Glue database ARN as ResourceArn with TargetTableConfig respectively. Success means AWS accepted the request. */
+    updateIntegrationTableProperties: bindOperation(
+      updateIntegrationTablePropertiesOperation(),
+    ),
+    /** Updates an existing job definition. The previous job definition is completely overwritten by this information. */
+    updateJob: bindOperation(updateJobOperation()),
+    /** Synchronizes a job from the source control repository. This operation takes the job artifacts that are located in the remote repository and updates the Glue internal stores with these artifacts. */
+    updateJobFromSourceControl: bindOperation(
+      updateJobFromSourceControlOperation(),
+    ),
+    /** Updates an existing machine learning transform. Call this operation to tune the algorithm parameters to achieve better results. */
+    updateMLTransform: bindOperation(updateMLTransformOperation()),
+    /** Updates a partition. Success means AWS accepted the request. */
+    updatePartition: bindOperation(updatePartitionOperation()),
+    /** Updates an existing registry which is used to hold a collection of schemas. The updated properties relate to the registry, and do not modify any of the schemas within the registry. */
+    updateRegistry: bindOperation(updateRegistryOperation()),
+    /** Updates the description, compatibility setting, or version checkpoint for a schema set. */
+    updateSchema: bindOperation(updateSchemaOperation()),
+    /** Synchronizes a job to the source control repository. This operation takes the job artifacts from the Glue internal stores and makes a commit to the remote repository that is configured on the job. */
+    updateSourceControlFromJob: bindOperation(
+      updateSourceControlFromJobOperation(),
+    ),
+    /** Updates a metadata table in the Data Catalog. Success means AWS accepted the request. */
+    updateTable: bindOperation(updateTableOperation()),
+    /** Updates the configuration for an existing table optimizer. Success means AWS accepted the request. */
+    updateTableOptimizer: bindOperation(updateTableOptimizerOperation()),
+    /** Updates a trigger definition. */
+    updateTrigger: bindOperation(updateTriggerOperation()),
+    /** Update an Glue usage profile. */
+    updateUsageProfile: bindOperation(updateUsageProfileOperation()),
+    /** Updates an existing function definition in the Data Catalog. Success means AWS accepted the request. */
+    updateUserDefinedFunction: bindOperation(
+      updateUserDefinedFunctionOperation(),
+    ),
+    /** Updates an existing workflow. */
+    updateWorkflow: bindOperation(updateWorkflowOperation()),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeEntityPages: bindOperationPages(describeEntityOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    getBlueprintRunsPages: bindOperationPages(
+      getBlueprintRunsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    getClassifiersPages: bindOperationPages(getClassifiersOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    getColumnStatisticsTaskRunsPages: bindOperationPages(
+      getColumnStatisticsTaskRunsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    getConnectionsPages: bindOperationPages(getConnectionsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    getCrawlerMetricsPages: bindOperationPages(
+      getCrawlerMetricsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    getCrawlersPages: bindOperationPages(getCrawlersOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    getDatabasesPages: bindOperationPages(getDatabasesOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    getDevEndpointsPages: bindOperationPages(
+      getDevEndpointsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    getJobRunsPages: bindOperationPages(getJobRunsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    getJobsPages: bindOperationPages(getJobsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    getMLTaskRunsPages: bindOperationPages(getMLTaskRunsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    getMLTransformsPages: bindOperationPages(
+      getMLTransformsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    getPartitionIndexesPages: bindOperationPages(
+      getPartitionIndexesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    getPartitionsPages: bindOperationPages(getPartitionsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    getResourcePoliciesPages: bindOperationPages(
+      getResourcePoliciesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    getSecurityConfigurationsPages: bindOperationPages(
+      getSecurityConfigurationsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    getTableVersionsPages: bindOperationPages(
+      getTableVersionsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    getTablesPages: bindOperationPages(getTablesOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    getTriggersPages: bindOperationPages(getTriggersOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    getUnfilteredPartitionsMetadataPages: bindOperationPages(
+      getUnfilteredPartitionsMetadataOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    getUserDefinedFunctionsPages: bindOperationPages(
+      getUserDefinedFunctionsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    getWorkflowRunsPages: bindOperationPages(
+      getWorkflowRunsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listAssetTypesPages: bindOperationPages(listAssetTypesOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listBlueprintsPages: bindOperationPages(listBlueprintsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listColumnStatisticsTaskRunsPages: bindOperationPages(
+      listColumnStatisticsTaskRunsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listConnectionTypesPages: bindOperationPages(
+      listConnectionTypesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listCrawlersPages: bindOperationPages(listCrawlersOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listCustomEntityTypesPages: bindOperationPages(
+      listCustomEntityTypesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listDataQualityResultsPages: bindOperationPages(
+      listDataQualityResultsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listDataQualityResultsV2Pages: bindOperationPages(
+      listDataQualityResultsV2OperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listDataQualityRuleRecommendationRunsPages: bindOperationPages(
+      listDataQualityRuleRecommendationRunsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listDataQualityRulesetEvaluationRunsPages: bindOperationPages(
+      listDataQualityRulesetEvaluationRunsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listDataQualityRulesetsPages: bindOperationPages(
+      listDataQualityRulesetsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listDevEndpointsPages: bindOperationPages(
+      listDevEndpointsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listEntitiesPages: bindOperationPages(listEntitiesOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listFormTypesPages: bindOperationPages(listFormTypesOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listGlossariesPages: bindOperationPages(listGlossariesOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listGlossaryTermsPages: bindOperationPages(
+      listGlossaryTermsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listIterableFormsPages: bindOperationPages(
+      listIterableFormsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listJobsPages: bindOperationPages(listJobsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listMLTransformsPages: bindOperationPages(
+      listMLTransformsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listMaterializedViewRefreshTaskRunsPages: bindOperationPages(
+      listMaterializedViewRefreshTaskRunsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listRegistriesPages: bindOperationPages(listRegistriesOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listSchemaVersionsPages: bindOperationPages(
+      listSchemaVersionsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listSchemasPages: bindOperationPages(listSchemasOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listSessionsPages: bindOperationPages(listSessionsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listTableOptimizerRunsPages: bindOperationPages(
+      listTableOptimizerRunsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listTriggersPages: bindOperationPages(listTriggersOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listUsageProfilesPages: bindOperationPages(
+      listUsageProfilesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listWorkflowsPages: bindOperationPages(listWorkflowsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    searchAssetsPages: bindOperationPages(searchAssetsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    searchTablesPages: bindOperationPages(searchTablesOperationDefinition),
+  };
+});

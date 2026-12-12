@@ -1,0 +1,9 @@
+{
+  "serviceName": "Mgn",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/mgn/service/2020-02-26/mgn-2020-02-26.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "8e742eeb56b96ff78d8332fc2bd89af2891e5ed21f99a7fb43d8b2a95d22db98",
+    "serviceId": "com.amazonaws.mgn#ApplicationMigrationService"
+  }
+}

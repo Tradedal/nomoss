@@ -1,0 +1,9 @@
+{
+  "serviceName": "SageMakerTrainingSessionRuntime",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/sagemakertrainingsessionruntime/service/2025-02-10/sagemakertrainingsessionruntime-2025-02-10.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "e62d5d96eef12c31222bdb2640b6b45762eec19e61d9a1a05ca9a018816e2da9",
+    "serviceId": "com.amazonaws.sagemakertrainingsessionruntime#LegoRouterService"
+  }
+}

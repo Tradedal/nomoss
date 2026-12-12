@@ -1,0 +1,24 @@
+{
+  "serviceName": "CodeArtifact",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/codeartifact/service/2018-09-22/codeartifact-2018-09-22.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "b64da7480f3e3e9c91892517efdc5a9a14c6f9931d73dcc6a91ec0ede2da3a3a",
+    "serviceId": "com.amazonaws.codeartifact#CodeArtifactControlPlaneService",
+    "corrections": [
+      {
+        "id": "codeartifact-packagegrouppattern-unicode-pattern",
+        "reason": "An explicit Unicode White_Space set lets the Smithy model and the generated ECMAScript validator reject the same spaces.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.codeartifact#PackageGroupPattern",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[^\\p{C}\\p{IsWhitespace}]+$",
+        "value": "^[^\\p{C}\\u0009-\\u000D\\u0020\\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]+$"
+      }
+    ]
+  }
+}

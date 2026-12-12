@@ -1,0 +1,9 @@
+{
+  "serviceName": "KinesisVideoMedia",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/kinesis-video-media/service/2017-09-30/kinesis-video-media-2017-09-30.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "37b8c64ca0114965c908970565e4cede49fa27dbdc52657c8104f6c2e7d3df4a",
+    "serviceId": "com.amazonaws.kinesisvideomedia#AWSAcuityInletService"
+  }
+}

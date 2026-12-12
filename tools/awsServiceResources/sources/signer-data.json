@@ -1,0 +1,9 @@
+{
+  "serviceName": "SignerData",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/signer-data/service/2017-08-25/signer-data-2017-08-25.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "12e4b5d828932d92c7bc47f5c5876cc583112e1fb3d08eb2eefbf9342395f185",
+    "serviceId": "com.amazonaws.signerdata#SignerDataPlane"
+  }
+}

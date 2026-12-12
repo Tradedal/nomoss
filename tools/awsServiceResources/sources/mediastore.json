@@ -1,0 +1,24 @@
+{
+  "serviceName": "MediaStore",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/mediastore/service/2017-09-01/mediastore-2017-09-01.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "1c666a44287d4890281a08330c07c7c4a1521530b4c529d0daf046efc70db392",
+    "serviceId": "com.amazonaws.mediastore#MediaStore_20170901",
+    "corrections": [
+      {
+        "id": "objectgroup-unicode-pattern",
+        "reason": "Use literal punctuation where Unicode regular expressions reject identity escapes.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.mediastore#ObjectGroup",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^/?(?:[A-Za-z0-9_=:\\.\\-\\~\\*]+/){0,10}(?:[A-Za-z0-9_=:\\.\\-\\~\\*]+)?/?$",
+        "value": "^/?(?:[A-Za-z0-9_=:\\.\\-~\\*]+/){0,10}(?:[A-Za-z0-9_=:\\.\\-~\\*]+)?/?$"
+      }
+    ]
+  }
+}

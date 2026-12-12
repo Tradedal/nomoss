@@ -1,0 +1,9 @@
+{
+  "serviceName": "IoTFleetWise",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/iotfleetwise/service/2021-06-17/iotfleetwise-2021-06-17.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "9f2e33b6a840fd3721cc5bc03a3e4ff30ddb289e78c607e51622686a1e86934f",
+    "serviceId": "com.amazonaws.iotfleetwise#IoTAutobahnControlPlane"
+  }
+}

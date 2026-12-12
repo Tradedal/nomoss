@@ -1,0 +1,154 @@
+{
+  "serviceName": "IoT",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/iot/service/2015-05-28/iot-2015-05-28.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "3f2ccf37ec937f30f8cc1def1f7c5bcb27497a85cf9ef1c0399ba418861fee38",
+    "serviceId": "com.amazonaws.iot#AWSIotService",
+    "corrections": [
+      {
+        "id": "auditdescription-unicode-pattern",
+        "reason": "Express the Java POSIX character sets as their ASCII ranges for JavaScript Unicode mode.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.iot#AuditDescription",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[\\p{Graph}\\x20]*$",
+        "value": "^[ -~]*$"
+      },
+      {
+        "id": "billinggroupdescription-unicode-pattern",
+        "reason": "Express the Java POSIX character sets as their ASCII ranges for JavaScript Unicode mode.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.iot#BillingGroupDescription",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[\\p{Graph}\\x20]*$",
+        "value": "^[ -~]*$"
+      },
+      {
+        "id": "custommetricdisplayname-unicode-pattern",
+        "reason": "Express the Java POSIX character sets as their ASCII ranges for JavaScript Unicode mode.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.iot#CustomMetricDisplayName",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[\\p{Graph}\\x20]*$",
+        "value": "^[ -~]*$"
+      },
+      {
+        "id": "fleetmetricdescription-unicode-pattern",
+        "reason": "Express the Java POSIX character sets as their ASCII ranges for JavaScript Unicode mode.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.iot#FleetMetricDescription",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[\\p{Graph}\\x20]*$",
+        "value": "^[ -~]*$"
+      },
+      {
+        "id": "influxdbdatabasename-unicode-pattern",
+        "reason": "Remove redundant escapes from literal punctuation so JavaScript accepts the pattern in Unicode mode.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.iot#InfluxDBDatabaseName",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[^_\\\"][^\\\"]+$",
+        "value": "^[^_\"][^\"]+$"
+      },
+      {
+        "id": "issuercertificatesubject-unicode-pattern",
+        "reason": "Express the Java POSIX character sets as their ASCII ranges for JavaScript Unicode mode.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.iot#IssuerCertificateSubject",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[\\p{Graph}\\x20]*$",
+        "value": "^[ -~]*$"
+      },
+      {
+        "id": "reasoncode-unicode-pattern",
+        "reason": "Express the Java POSIX character sets as their ASCII ranges for JavaScript Unicode mode.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.iot#ReasonCode",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[\\p{Upper}\\p{Digit}_]+$",
+        "value": "^[A-Z0-9_]+$"
+      },
+      {
+        "id": "securityprofiledescription-unicode-pattern",
+        "reason": "Express the Java POSIX character sets as their ASCII ranges for JavaScript Unicode mode.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.iot#SecurityProfileDescription",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[\\p{Graph}\\x20]*$",
+        "value": "^[ -~]*$"
+      },
+      {
+        "id": "thinggroupdescription-unicode-pattern",
+        "reason": "Express the Java POSIX character sets as their ASCII ranges for JavaScript Unicode mode.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.iot#ThingGroupDescription",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[\\p{Graph}\\x20]*$",
+        "value": "^[ -~]*$"
+      },
+      {
+        "id": "thingtypedescription-unicode-pattern",
+        "reason": "Express the Java POSIX character sets as their ASCII ranges for JavaScript Unicode mode.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.iot#ThingTypeDescription",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[\\p{Graph}\\x20]*$",
+        "value": "^[ -~]*$"
+      },
+      {
+        "id": "verificationstatedescription-unicode-pattern",
+        "reason": "Express the Java POSIX character sets as their ASCII ranges for JavaScript Unicode mode.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.iot#VerificationStateDescription",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[^\\p{Cntrl}]*$",
+        "value": "^[^\\x00-\\x1F\\x7F]*$"
+      }
+    ]
+  }
+}

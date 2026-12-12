@@ -1,0 +1,9 @@
+{
+  "serviceName": "GeoRoutes",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/geo-routes/service/2020-11-19/geo-routes-2020-11-19.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "03a3dc02bd683d3350cb69a921036222167d1bd8712512938da1f48edc6e28a4",
+    "serviceId": "com.amazonaws.georoutes#RoutesService"
+  }
+}

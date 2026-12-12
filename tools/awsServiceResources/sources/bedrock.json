@@ -1,0 +1,9 @@
+{
+  "serviceName": "Bedrock",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/bedrock/service/2023-04-20/bedrock-2023-04-20.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "2170934c2783250300229278d655afa38d6049ffd33f978a52ec324484045db9",
+    "serviceId": "com.amazonaws.bedrock#AmazonBedrockControlPlaneService"
+  }
+}

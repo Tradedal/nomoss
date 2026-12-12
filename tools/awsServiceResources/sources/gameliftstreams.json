@@ -1,0 +1,9 @@
+{
+  "serviceName": "GameLiftStreams",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/gameliftstreams/service/2018-05-10/gameliftstreams-2018-05-10.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "dd4a55510cc6ecafc7654d99de2063ce6fa1c72ea9cc5778de406dde48bc3b36",
+    "serviceId": "com.amazonaws.gameliftstreams#GameLiftStreams"
+  }
+}

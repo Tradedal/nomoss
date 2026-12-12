@@ -1,0 +1,9 @@
+{
+  "serviceName": "SageMakerRuntimeHTTP2",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/sagemaker-runtime-http2/service/2025-10-01/sagemaker-runtime-http2-2025-10-01.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "838497b5ac81a8d1c0e52ea29addf06a6129142bb196331c21ea4a03d1007fea",
+    "serviceId": "com.amazonaws.sagemakerruntimehttp2#AmazonSageMakerRuntimeHttp2"
+  }
+}

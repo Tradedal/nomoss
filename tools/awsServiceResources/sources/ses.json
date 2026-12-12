@@ -1,0 +1,9 @@
+{
+  "serviceName": "SES",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/ses/service/2010-12-01/ses-2010-12-01.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "eb061a201fd24d227bc701e9a188146c1ccf39faae04fef37df2110bfbd152d3",
+    "serviceId": "com.amazonaws.ses#SimpleEmailService"
+  }
+}

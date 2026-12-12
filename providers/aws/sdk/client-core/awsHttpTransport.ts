@@ -7,7 +7,11 @@ import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as Layer from "effect/Layer";
 import * as Match from "effect/Match";
 import * as Option from "effect/Option";
-import { AwsClientConfig } from "./awsClientConfig.js";
+import {
+  AwsBearerToken,
+  AwsClientConfig,
+  AwsClientConfigurationError,
+} from "./awsClientConfig.js";
 import type {
   AwsHttpOperation,
   AwsOperation,
@@ -125,9 +129,10 @@ const makeAwsHttpTransport = /* @__PURE__ */ Effect.gen(function* () {
       );
 
   const sign = Effect.fnUntraced(function* (
-    service: AwsServiceDefinition,
+    signingName: string,
     address: AwsAddress,
     request: HttpClientRequest.HttpClientRequest,
+    unsignedPayload: AwsHttpOperation["unsignedPayload"],
   ) {
     const override = yield* AwsSigningCredentials;
     const credentials = yield* Option.match(override, {
@@ -147,11 +152,13 @@ const makeAwsHttpTransport = /* @__PURE__ */ Effect.gen(function* () {
 
     return yield* signer.signRequest(request, {
       ...signing,
+      unsignedPayload,
       region: address.signingRegion,
+      regionSet: address.signingRegionSet,
       disableDoubleEncoding: address.disableDoubleEncoding,
       disableNormalizePath:
         address.disableNormalizePath ?? address.disableDoubleEncoding,
-      signingName: address.signingName ?? service.signingName,
+      signingName: address.signingName ?? signingName,
     });
   });
 
@@ -176,6 +183,27 @@ const makeAwsHttpTransport = /* @__PURE__ */ Effect.gen(function* () {
       operation,
       input,
     );
+    const authorizeBearer = Effect.fnUntraced(function* (
+      request: HttpClientRequest.HttpClientRequest,
+    ) {
+      const token = yield* AwsBearerToken;
+      const required = yield* Effect.fromOption(
+        token,
+        () =>
+          new AwsClientConfigurationError({
+            message: `${service.service} requires AwsBearerToken`,
+          }),
+      );
+      return HttpClientRequest.bearerToken(request, required);
+    });
+    const authorize = Match.value(service).pipe(
+      Match.when({ authScheme: "httpBearerAuth" }, () => authorizeBearer),
+      Match.orElse(
+        ({ signingName }) =>
+          (request: HttpClientRequest.HttpClientRequest) =>
+            sign(signingName, address, request, operation.unsignedPayload),
+      ),
+    );
     const client = HttpClient.makeWith(
       Effect.flatMap((request: HttpClientRequest.HttpClientRequest) => {
         const attempts = Match.value(
@@ -187,10 +215,17 @@ const makeAwsHttpTransport = /* @__PURE__ */ Effect.gen(function* () {
 
         return Match.value(operation.unsigned).pipe(
           Match.when(true, () => Effect.succeed(request)),
-          Match.orElse(() => sign(service, address, request)),
+          Match.orElse(() => authorize(request)),
           Effect.flatMap((signed) => http.postprocess(Effect.succeed(signed))),
           Effect.filterOrElse(
-            (response) => response.status < 300,
+            // RPC v2 requires both the protocol identifier and HTTP 200
+            // before the output schema can interpret the response body.
+            // See refs/smithy/docs/source-2.0/additional-specs/protocols/smithy-rpc-v2-cbor.rst (Operation response deserialization).
+            (response) =>
+              service.protocol === "rpcv2Cbor"
+                ? response.status === 200 &&
+                  response.headers["smithy-protocol"] === "rpc-v2-cbor"
+                : response.status < 300,
             (response) =>
               errors
                 .decodeError(service, operation, response)

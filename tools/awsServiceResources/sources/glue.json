@@ -1,0 +1,50 @@
+{
+  "serviceName": "Glue",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/glue/service/2017-03-31/glue-2017-03-31.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "2c73bc1562aa4c07fb20f36edd8c4098f3b793ff88c7ba240c188415e44dea39",
+    "serviceId": "com.amazonaws.glue#AWSGlue",
+    "corrections": [
+      {
+        "id": "glue-assetid-unicode-pattern",
+        "reason": "Use ECMAScript Unicode syntax for the literal punctuation in the Smithy pattern.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.glue#AssetId",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[a-zA-Z0-9\\-\\:\\/\\.\\_\\*]+$",
+        "value": "^[a-zA-Z0-9\\-:/._*]+$"
+      },
+      {
+        "id": "glue-databrewcondition-unicode-pattern",
+        "reason": "Use ECMAScript Unicode syntax for the literal punctuation in the Smithy pattern.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.glue#DatabrewCondition",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[A-Z\\_]+$",
+        "value": "^[A-Z_]+$"
+      },
+      {
+        "id": "glue-operation-unicode-pattern",
+        "reason": "Use ECMAScript Unicode syntax for the literal punctuation in the Smithy pattern.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.glue#Operation",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[A-Z\\_]+$",
+        "value": "^[A-Z_]+$"
+      }
+    ]
+  }
+}

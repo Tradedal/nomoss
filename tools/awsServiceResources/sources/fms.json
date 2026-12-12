@@ -1,0 +1,9 @@
+{
+  "serviceName": "FMS",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/fms/service/2018-01-01/fms-2018-01-01.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "4f3b3919baed5651fa7f4051adc509910c77b228ed52c9305575d80f11e025c3",
+    "serviceId": "com.amazonaws.fms#AWSFMS_20180101"
+  }
+}

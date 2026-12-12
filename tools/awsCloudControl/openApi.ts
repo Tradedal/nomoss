@@ -263,13 +263,13 @@ export class AwsOpenApi extends Context.Service<AwsOpenApi>()(
               Effect.succeed(Option.fromUndefinedOr(xml["x-aws-output"])),
             ),
             Match.when(
-              () => eventStream !== undefined,
-              () => Effect.succeedNone,
+              { _tag: "Rest", "x-aws-rest-response": Match.defined },
+              (reply) =>
+                Effect.succeedSome(reply["x-aws-rest-response"].output),
             ),
             Match.when(
-              { _tag: "Rest", "x-aws-binary-response": Match.defined },
-              (reply) =>
-                Effect.succeedSome(reply["x-aws-binary-response"].output),
+              () => eventStream !== undefined,
+              () => Effect.succeedNone,
             ),
             Match.orElse(() =>
               Option.fromUndefinedOr(success.content).pipe(
@@ -338,7 +338,7 @@ export class AwsOpenApi extends Context.Service<AwsOpenApi>()(
               status: Number(status),
               body: declaration.requestBody !== undefined,
               requestBlob: request["x-aws-binary-request"],
-              binaryResponse: request["x-aws-binary-response"],
+              response: request["x-aws-rest-response"],
             })),
             Match.orElse(() => undefined),
           );
@@ -364,6 +364,7 @@ export class AwsOpenApi extends Context.Service<AwsOpenApi>()(
             description: declaration.description,
             name: operationContract.operationId,
             unsigned,
+            unsignedPayload: operationContract["x-aws-unsigned-payload"],
 
             method,
             path,

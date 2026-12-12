@@ -1,0 +1,9 @@
+{
+  "serviceName": "CleanRooms",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/cleanrooms/service/2022-02-17/cleanrooms-2022-02-17.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "407b16f7000432ba5eadcfa9f680eef73099c5bac26c433197a9c693a5264ed4",
+    "serviceId": "com.amazonaws.cleanrooms#AWSBastionControlPlaneServiceLambda"
+  }
+}

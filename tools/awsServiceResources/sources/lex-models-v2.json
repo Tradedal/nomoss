@@ -1,0 +1,37 @@
+{
+  "serviceName": "LexModelsV2",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/lex-models-v2/service/2020-08-07/lex-models-v2-2020-08-07.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "8b134d3313b8e642d52afba585d9a9f9d57b912532c18cca8fbcf315bbbf2a09",
+    "serviceId": "com.amazonaws.lexmodelsv2#LexModelBuildingServiceV2",
+    "corrections": [
+      {
+        "id": "objectprefix-unicode-pattern",
+        "reason": "The segment after the optional slash cannot consume a slash, so making the quantifier possessive has no effect.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.lexmodelsv2#ObjectPrefix",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[\\/]?+[a-zA-Z0-9!_.*'()-]+(\\/[a-zA-Z0-9!_.*'()-]+)*$",
+        "value": "^[\\/]?[a-zA-Z0-9!_.*'()-]+(\\/[a-zA-Z0-9!_.*'()-]+)*$"
+      },
+      {
+        "id": "s3objectpath-unicode-pattern",
+        "reason": "Remove redundant escapes from literal punctuation so JavaScript accepts the pattern in Unicode mode.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.lexmodelsv2#S3ObjectPath",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[\\.\\-\\!\\*\\_\\'\\(\\)a-zA-Z0-9][\\.\\-\\!\\*\\_\\'\\(\\)\\/a-zA-Z0-9]*$",
+        "value": "^[\\.\\-!\\*_'\\(\\)a-zA-Z0-9][\\.\\-!\\*_'\\(\\)\\/a-zA-Z0-9]*$"
+      }
+    ]
+  }
+}

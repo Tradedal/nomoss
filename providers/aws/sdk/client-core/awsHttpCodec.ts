@@ -13,6 +13,7 @@ import {
   try as tryEffect,
 } from "effect/Effect";
 import {
+  empty as emptyBody,
   urlParams as formBody,
   json,
   stream as streamBody,
@@ -141,9 +142,19 @@ const readBody = (
     }),
   );
 
-export const compileAwsResponse = <Output>(output: Decoder<Output>) => {
+export const compileAwsResponse = <Output>(
+  output: Decoder<Output>,
+  textResponse = false,
+) => {
   const encoding = getResponseEncodingSchema(output);
-  const paired = getEncodeToWithHeadersParts(output) !== undefined;
+  const paired =
+    textResponse || getEncodeToWithHeadersParts(output) !== undefined;
+  const read = value(textResponse).pipe(
+    when(true, () => (response: HttpClientResponse) => response.text),
+    orElse(
+      () => (response: HttpClientResponse) => readBody(encoding, response),
+    ),
+  );
   const codec: Decoder<Output> = value(
     encoding._tag === "Json" && !paired,
   ).pipe(
@@ -154,7 +165,7 @@ export const compileAwsResponse = <Output>(output: Decoder<Output>) => {
   const encodesNull = encoding._tag === "Json" && isNull(toEncoded(codec.ast));
 
   return (response: HttpClientResponse) =>
-    readBody(encoding, response).pipe(
+    read(response).pipe(
       map((body) =>
         value({ paired, body, encodesNull }).pipe(
           when({ paired: true }, () => ({ body, headers: response.headers })),
@@ -177,17 +188,27 @@ const compileBody = (payload: NonNullable<AwsHttpRequestFields["payload"]>) => {
     new AwsRequestError({ message: "Invalid encoded AWS request body" });
   const encodeJson = (body: unknown, contentType: string) =>
     json(body, contentType).pipe(mapError(invalid));
+  // A JSON document always produces at least one character. Empty JSON text
+  // denotes an omitted payload here, so the request has no body.
+  // See refs/smithy/docs/source-2.0/spec/http-bindings.rst (httpPayload)
+  // and refs/effect/packages/effect/src/http/HttpBody.ts (empty).
+  const encodeText = (body: unknown, contentType: string) =>
+    decodeUnknownEffect(StringSchema)(body).pipe(
+      map((body) =>
+        value({ body, contentType }).pipe(
+          when({ body: "", contentType: "application/json" }, () => emptyBody),
+          orElse(() => text(body, contentType)),
+        ),
+      ),
+      mapError(invalid),
+    );
 
   return (request: HttpClientRequest, input: unknown) =>
     encode(input).pipe(
       flatMap((body) => {
-        const encoded: ReturnType<typeof encodeJson> = value(encoding).pipe(
+        const encoded: ReturnType<typeof encodeText> = value(encoding).pipe(
           tagsExhaustive({
-            Text: ({ contentType }) =>
-              decodeUnknownEffect(StringSchema)(body).pipe(
-                map((body) => text(body, contentType)),
-                mapError(invalid),
-              ),
+            Text: ({ contentType }) => encodeText(body, contentType),
             Uint8Array: ({ contentType }) =>
               decodeUnknownEffect(BytesSchema)(body).pipe(
                 map((body) => uint8Array(body, contentType)),

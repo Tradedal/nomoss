@@ -1,0 +1,37 @@
+{
+  "serviceName": "CostExplorer",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/cost-explorer/service/2017-10-25/cost-explorer-2017-10-25.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "71c8863117f84fdc5e82971d0e92cf67c46cbba39a4f3520c1ceb5b3a1eeb42f",
+    "serviceId": "com.amazonaws.costexplorer#AWSInsightsIndexService",
+    "corrections": [
+      {
+        "id": "cost-explorer-costcategoryname-unicode-pattern",
+        "reason": "An explicit escape preserves the literal hyphen that follows a Java Unicode character class.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.costexplorer#CostCategoryName",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^(?! )[\\p{L}\\p{N}\\p{Z}-_]*(?<! )$",
+        "value": "^(?! )[\\p{L}\\p{N}\\p{Z}\\-_]*(?<! )$"
+      },
+      {
+        "id": "cost-explorer-costcategoryvalue-unicode-pattern",
+        "reason": "An explicit escape preserves the literal hyphen that follows a Java Unicode character class.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.costexplorer#CostCategoryValue",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^(?! )[\\p{L}\\p{N}\\p{Z}-_]*(?<! )$",
+        "value": "^(?! )[\\p{L}\\p{N}\\p{Z}\\-_]*(?<! )$"
+      }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "serviceName": "CognitoSync",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/cognito-sync/service/2014-06-30/cognito-sync-2014-06-30.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "529104ed18464382b37a32aa0137cc4fb9986b238933d6db790dfd3ab2b6f8d4",
+    "serviceId": "com.amazonaws.cognitosync#AWSCognitoSyncService"
+  }
+}

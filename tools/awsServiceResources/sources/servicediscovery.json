@@ -1,0 +1,9 @@
+{
+  "serviceName": "ServiceDiscovery",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/servicediscovery/service/2017-03-14/servicediscovery-2017-03-14.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "8156815ba7a3e4cb6b369234bb7e75698c3ba9962eac3b76f407cd55274fc7d7",
+    "serviceId": "com.amazonaws.servicediscovery#Route53AutoNaming_v20170314"
+  }
+}

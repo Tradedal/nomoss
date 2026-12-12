@@ -1,0 +1,9 @@
+{
+  "serviceName": "SageMakerJobRuntime",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/sagemakerjobruntime/service/2026-02-01/sagemakerjobruntime-2026-02-01.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "a2a10b7524d6cb6957b62fb97526a9db74d3ca2f106c251eae558ed988e069a6",
+    "serviceId": "com.amazonaws.sagemakerjobruntime#AgenticRFTRuntimeService"
+  }
+}

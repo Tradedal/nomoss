@@ -11,24 +11,30 @@ import { makeAppSyncClient } from "@nomoss/aws/appsync";
 import { makeAutoScalingClient } from "@nomoss/aws/auto-scaling";
 import { makeCloudControlClient } from "@nomoss/aws/cloudcontrol";
 import { makeCloudFrontClient } from "@nomoss/aws/cloudfront";
+import { makeGetPackageVersionAsset } from "@nomoss/aws/codeartifact";
+import { makeVerifySession } from "@nomoss/aws/codecatalyst";
 import {
+  AwsBearerToken,
   AwsCredentials,
   AwsRegion,
   awsClientConfigLayerFromProvider,
   awsCredentialProviderLayer,
 } from "@nomoss/aws/config";
 import { awsAssumeRoleCredentialsLayer } from "@nomoss/aws/credentials";
+import { makeSendApiAsset } from "@nomoss/aws/dataexchange";
 import { makeIAMClient } from "@nomoss/aws/iam";
 import { AwsRegionName } from "@nomoss/aws/model";
 import { makeS3Client } from "@nomoss/aws/s3";
 import {
   ConfigProvider,
   DateTime,
+  Deferred,
   Effect,
   Layer,
   Match,
   Option,
   Record,
+  Redacted,
   Ref,
   Schema,
   String as Str,
@@ -232,6 +238,140 @@ const previewConfiguration = Layer.provide(awsClientConfigLayerFromProvider, [
   ),
   Layer.succeed(AwsRegion, Option.some(AwsRegionName.make("us-west-2"))),
 ]);
+
+it.effect("CodeCatalyst requires the token supplied for the call", () =>
+  Effect.gen(function* () {
+    const http = HttpClient.make((request) =>
+      Effect.sync(() => {
+        expect(request.headers.authorization).toBe("Bearer session-token");
+        return HttpClientResponse.fromWeb(
+          request,
+          Response.json({ identity: "member" }),
+        );
+      }),
+    );
+    const verify = yield* makeVerifySession().pipe(
+      Effect.provide(
+        Layer.provide(awsClientLayer, [
+          previewConfiguration,
+          Layer.succeed(HttpClient.HttpClient, http),
+        ]),
+      ),
+    );
+
+    const missing = yield* verify({}).pipe(Effect.flip);
+    expect(missing._tag).toBe("AwsClientConfigurationError");
+
+    const result = yield* verify({}).pipe(
+      Effect.provideService(
+        AwsBearerToken,
+        Option.some(Redacted.make("session-token")),
+      ),
+    );
+    expect(result.identity).toBe("member");
+  }),
+);
+
+it.effect(
+  "Data Exchange forwards the API asset headers, query and raw text",
+  () =>
+    Effect.gen(function* () {
+      const http = HttpClient.make((request, url) =>
+        Effect.sync(() => {
+          expect(url.hostname).toBe(
+            "api-fulfill.dataexchange.us-west-2.amazonaws.com",
+          );
+          expect(url.searchParams.get("filter")).toBe("a+b");
+          expect(request.headers["x-amzn-dataexchange-asset-id"]).toBe("asset");
+          expect(request.headers["x-amzn-dataexchange-header-x-report"]).toBe(
+            "sales",
+          );
+          expect(request.headers.authorization).toContain(
+            "x-amzn-dataexchange-header-x-report",
+          );
+          expect(
+            request.body._tag === "Uint8Array" &&
+              new TextDecoder().decode(request.body.body),
+          ).toBe("raw request");
+          return HttpClientResponse.fromWeb(
+            request,
+            new Response("raw response", {
+              headers: { "x-page": "2" },
+            }),
+          );
+        }),
+      );
+      const send = yield* makeSendApiAsset().pipe(
+        Effect.provide(
+          Layer.provide(awsClientLayer, [
+            previewConfiguration,
+            Layer.succeed(HttpClient.HttpClient, http),
+          ]),
+        ),
+      );
+      const result = yield* send({
+        AssetId: "asset",
+        DataSetId: "dataset",
+        RevisionId: "revision",
+        QueryStringParameters: { filter: "a+b" },
+        RequestHeaders: { "X-Report": "sales" },
+        Body: "raw request",
+      });
+
+      expect(result.Body).toBe("raw response");
+      expect(result.ResponseHeaders?.["x-page"]).toBe("2");
+    }),
+);
+
+it.effect(
+  "A CodeArtifact download exposes the package revision before reading the file",
+  () =>
+    Effect.gen(function* () {
+      const readFile = yield* Deferred.make<void>();
+      const bytes = Uint8Array.of(0, 255, 10);
+      const http = HttpClient.make((request) =>
+        Stream.fromEffect(
+          Deferred.await(readFile).pipe(Effect.map(() => bytes)),
+        ).pipe(
+          Stream.toReadableStreamEffect<Uint8Array>(),
+          Effect.map((body) =>
+            HttpClientResponse.fromWeb(
+              request,
+              new Response(body, {
+                headers: {
+                  "content-type": "application/octet-stream",
+                  "x-assetname": "bundle.tgz",
+                  "x-packageversionrevision": "rev-1",
+                },
+              }),
+            ),
+          ),
+        ),
+      );
+
+      const getAsset = yield* makeGetPackageVersionAsset().pipe(
+        Effect.provide(
+          Layer.provide(awsClientLayer, [
+            previewConfiguration,
+            Layer.succeed(HttpClient.HttpClient, http),
+          ]),
+        ),
+      );
+      const result = yield* getAsset({
+        domain: "packages",
+        repository: "internal",
+        format: "npm",
+        package: "bundle",
+        packageVersion: "1.0.0",
+        asset: "bundle.tgz",
+      });
+
+      expect(result.assetName).toBe("bundle.tgz");
+      expect(result.packageVersionRevision).toBe("rev-1");
+      yield* Deferred.succeed(readFile, undefined);
+      expect(yield* result.asset.pipe(Stream.runCollect)).toEqual([bytes]);
+    }).pipe(Effect.scoped),
+);
 
 it.effect(
   "An Account email update distinguishes denied access and conflicts and preserves validation details",

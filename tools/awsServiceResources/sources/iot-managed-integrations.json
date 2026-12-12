@@ -1,0 +1,24 @@
+{
+  "serviceName": "IoTManagedIntegrations",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/iot-managed-integrations/service/2025-03-03/iot-managed-integrations-2025-03-03.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "cb04e17e3cefa1e1330b49e45c707aaf926944f038a48ff2509db3fa339160b6",
+    "serviceId": "com.amazonaws.iotmanagedintegrations#IotManagedIntegrations",
+    "corrections": [
+      {
+        "id": "capabilities-unicode-pattern",
+        "reason": "Use a four-digit Unicode escape for the same code point.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.iotmanagedintegrations#Capabilities",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[a-zA-Z0-9\\s'\\x{0022},.:\\\\\\/{$}\\[\\]=_\\-\\+]+$",
+        "value": "^[a-zA-Z0-9\\s'\\u0022,.:\\\\\\/{$}\\[\\]=_\\-\\+]+$"
+      }
+    ]
+  }
+}

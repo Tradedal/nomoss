@@ -1,0 +1,9 @@
+{
+  "serviceName": "ServiceCatalog",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/service-catalog/service/2015-12-10/service-catalog-2015-12-10.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "6abf3b40b5a9ff390b36a247a3c1e5d38c8e5ad04e377dd04290e9a1bb85f12e",
+    "serviceId": "com.amazonaws.servicecatalog#AWS242ServiceCatalogService"
+  }
+}

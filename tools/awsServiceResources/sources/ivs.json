@@ -1,0 +1,9 @@
+{
+  "serviceName": "IVS",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/ivs/service/2020-07-14/ivs-2020-07-14.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "67ac9b537d1b72e5c0eca8c6c0976b62aefd570759f07f740ed63ad0ec46fbf2",
+    "serviceId": "com.amazonaws.ivs#AmazonInteractiveVideoService"
+  }
+}

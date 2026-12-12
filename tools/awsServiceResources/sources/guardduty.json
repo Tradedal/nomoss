@@ -1,0 +1,9 @@
+{
+  "serviceName": "GuardDuty",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/guardduty/service/2017-11-28/guardduty-2017-11-28.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "b258ccc1bccd18a8bb6001fe7cbd9fa4cf1637246b2a298c94d9c4c33b68ad07",
+    "serviceId": "com.amazonaws.guardduty#GuardDutyAPIService"
+  }
+}

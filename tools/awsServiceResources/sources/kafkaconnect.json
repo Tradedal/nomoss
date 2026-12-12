@@ -1,0 +1,9 @@
+{
+  "serviceName": "KafkaConnect",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/kafkaconnect/service/2021-09-14/kafkaconnect-2021-09-14.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "1d33ab0d705ea084a95b5f504ae7d36b7359873b5581f6c51e8e3d5626f3b935",
+    "serviceId": "com.amazonaws.kafkaconnect#KafkaConnect"
+  }
+}

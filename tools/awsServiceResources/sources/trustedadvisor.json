@@ -1,0 +1,9 @@
+{
+  "serviceName": "TrustedAdvisor",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/trustedadvisor/service/2022-09-15/trustedadvisor-2022-09-15.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "a94dbfbad3330fea0f33cdb59817ecae90133a4005e5a87fff2d7e4191653322",
+    "serviceId": "com.amazonaws.trustedadvisor#TrustedAdvisor"
+  }
+}

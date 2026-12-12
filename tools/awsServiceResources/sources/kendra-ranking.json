@@ -1,0 +1,9 @@
+{
+  "serviceName": "KendraRanking",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/kendra-ranking/service/2022-10-19/kendra-ranking-2022-10-19.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "86122553038a316b022eef1fc0d826544bea593351dade1b9bfa2abd82d69c04",
+    "serviceId": "com.amazonaws.kendraranking#AWSKendraRerankingFrontendService"
+  }
+}

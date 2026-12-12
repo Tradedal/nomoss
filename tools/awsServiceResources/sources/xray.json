@@ -1,0 +1,9 @@
+{
+  "serviceName": "XRay",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/xray/service/2016-04-12/xray-2016-04-12.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "f87a6270537693d7b8ac6268c7eb7bf33de23474c5c3a0f6fd47fc8efde0431a",
+    "serviceId": "com.amazonaws.xray#AWSXRay"
+  }
+}

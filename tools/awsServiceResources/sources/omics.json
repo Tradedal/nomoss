@@ -1,0 +1,9 @@
+{
+  "serviceName": "Omics",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/omics/service/2022-11-28/omics-2022-11-28.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "271d00ed36dbb33f2f039f206b053586161646cf9c725471622cc556d5dc09fd",
+    "serviceId": "com.amazonaws.omics#Omics"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "serviceName": "SecurityLake",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/securitylake/service/2018-05-10/securitylake-2018-05-10.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "44e237a05363ff239c3582f78d2d91ae7d5a3a7e79a2501992b199692261b317",
+    "serviceId": "com.amazonaws.securitylake#SecurityLake",
+    "corrections": [
+      {
+        "id": "customlogsourcename-unicode-pattern",
+        "reason": "The pattern treats the escaped punctuation as literal characters. Remove the redundant escapes so Effect can compile the same constraint in Unicode mode.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.securitylake#CustomLogSourceName",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[\\w\\-\\_\\:\\.]*$",
+        "value": "^[\\w\\-_:\\.]*$"
+      },
+      {
+        "id": "customlogsourceversion-unicode-pattern",
+        "reason": "The pattern treats the escaped punctuation as literal characters. Remove the redundant escapes so Effect can compile the same constraint in Unicode mode.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.securitylake#CustomLogSourceVersion",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[A-Za-z0-9\\-\\.\\_]*$",
+        "value": "^[A-Za-z0-9\\-\\._]*$"
+      },
+      {
+        "id": "ocsfeventclass-unicode-pattern",
+        "reason": "The pattern treats the escaped punctuation as literal characters. Remove the redundant escapes so Effect can compile the same constraint in Unicode mode.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.securitylake#OcsfEventClass",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[A-Z\\_0-9]*$",
+        "value": "^[A-Z_0-9]*$"
+      }
+    ]
+  }
+}

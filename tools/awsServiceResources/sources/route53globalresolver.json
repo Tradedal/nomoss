@@ -1,0 +1,9 @@
+{
+  "serviceName": "Route53GlobalResolver",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/route53globalresolver/service/2022-09-27/route53globalresolver-2022-09-27.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "d069a76c93db5889bd297cdd43f3d345b730cfa1238f2ef74f9b63a77fc2927c",
+    "serviceId": "com.amazonaws.route53globalresolver#EC2DNSGlobalResolverCustomerAPI"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "serviceName": "deadline",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/deadline/service/2023-10-12/deadline-2023-10-12.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "e09248f9f270dc8e5314df8f94725be3da22682c0f48931963aabea10e558f8e",
+    "serviceId": "com.amazonaws.deadline#Deadline"
+  }
+}

@@ -127,7 +127,10 @@ export const makeAwsBufferedClient = ({
     operation: Operation<I, O>,
   ) => {
     const call = bindCall(service, operation);
-    const decode = compileAwsResponse(operation.output);
+    const decode = compileAwsResponse(
+      operation.output,
+      operation.rest?.textResponse,
+    );
     const bodyless = Match.value(operation.restXml).pipe(
       Match.when({ successBody: Match.is("empty", "headers") }, (rest) =>
         Option.some(rest),
@@ -154,7 +157,12 @@ export const makeAwsBufferedClient = ({
       call(input).pipe(
         Effect.flatMap(({ accepted, response }) =>
           accepted().pipe(
-            Effect.flatMap(decode),
+            Effect.flatMap((response) =>
+              Match.value(operation.rest?.responseCodeOnly).pipe(
+                Match.when(true, () => Effect.undefined),
+                Match.orElse(() => decode(response)),
+              ),
+            ),
             Effect.flatMap((output) =>
               Schema.decodeUnknownEffect(Schema.toType(operation.output))({
                 ...output,

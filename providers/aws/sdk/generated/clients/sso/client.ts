@@ -1,6 +1,10 @@
-import { awsHttpOperationClient as AwsClient } from "@nomoss/aws/http-client";
+import {
+  awsHttpApiClient as AwsClient,
+  awsHttpOperationClient as AwsOperationClient,
+} from "@nomoss/aws/http-client";
 import type { AwsServiceDefinition } from "@nomoss/aws/model";
 import * as FxEffect from "effect/Effect";
+import * as HttpApiSchema from "effect/http-api/HttpApiSchema";
 import * as FxSchema from "effect/Schema";
 import * as FxStruct from "effect/Struct";
 import * as Schemas from "./schemas.js";
@@ -196,17 +200,158 @@ const getRoleCredentialsOperation = () =>
     ],
   }) as const;
 
+const listAccountRolesOperation = () =>
+  ({
+    name: "ListAccountRoles",
+    unsigned: true,
+    method: "GET",
+    path: "/assignment/roles",
+    pagination: {
+      inputToken: "nextToken",
+      outputToken: "nextToken",
+    },
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      query: Schemas.ListAccountRolesRequest.mapFields(
+        FxStruct.pick(["accountId", "nextToken", "maxResults"]),
+      ).pipe(
+        FxSchema.encodeKeys({
+          accountId: "account_id",
+          nextToken: "next_token",
+          maxResults: "max_result",
+        }),
+      ),
+      headers: Schemas.ListAccountRolesRequest.mapFields(
+        FxStruct.pick(["accessToken"]),
+      ).pipe(
+        FxSchema.encodeKeys({
+          accessToken: "x-amz-sso_bearer_token",
+        }),
+      ),
+    },
+    input: Schemas.ListAccountRolesRequest,
+    output: Schemas.ListAccountRolesResponseContent,
+    errors: [
+      ssoErrorInvalidRequestException,
+      ssoErrorResourceNotFoundException,
+      ssoErrorTooManyRequestsException,
+      ssoErrorUnauthorizedException,
+    ],
+  }) as const;
+
+const listAccountsOperation = () =>
+  ({
+    name: "ListAccounts",
+    unsigned: true,
+    method: "GET",
+    path: "/assignment/accounts",
+    pagination: {
+      inputToken: "nextToken",
+      outputToken: "nextToken",
+    },
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      query: Schemas.ListAccountsRequest.mapFields(
+        FxStruct.pick(["nextToken", "maxResults"]),
+      ).pipe(
+        FxSchema.encodeKeys({
+          nextToken: "next_token",
+          maxResults: "max_result",
+        }),
+      ),
+      headers: Schemas.ListAccountsRequest.mapFields(
+        FxStruct.pick(["accessToken"]),
+      ).pipe(
+        FxSchema.encodeKeys({
+          accessToken: "x-amz-sso_bearer_token",
+        }),
+      ),
+    },
+    input: Schemas.ListAccountsRequest,
+    output: Schemas.ListAccountsResponseContent,
+    errors: [
+      ssoErrorInvalidRequestException,
+      ssoErrorResourceNotFoundException,
+      ssoErrorTooManyRequestsException,
+      ssoErrorUnauthorizedException,
+    ],
+  }) as const;
+
+const logoutOperation = () =>
+  ({
+    name: "Logout",
+    unsigned: true,
+    method: "POST",
+    path: "/logout",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      headers: Schemas.LogoutRequest.mapFields(
+        FxStruct.pick(["accessToken"]),
+      ).pipe(
+        FxSchema.encodeKeys({
+          accessToken: "x-amz-sso_bearer_token",
+        }),
+      ),
+    },
+    input: Schemas.LogoutRequest,
+    output: HttpApiSchema.Empty(200),
+    errors: [
+      ssoErrorInvalidRequestException,
+      ssoErrorTooManyRequestsException,
+      ssoErrorUnauthorizedException,
+    ],
+  }) as const;
+
 /** Returns the STS short-term credentials for a given role name that is assigned to the user. */
 export const makeGetRoleCredentials = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  FxEffect.map(AwsOperationClient, (aws) =>
     aws.bindOperation(ssoService)(getRoleCredentialsOperation()),
+  );
+
+/** Lists all roles that are assigned to the user for a given AWS account. This call returns one page. Use listAccountRolesPages to read subsequent pages. */
+export const makeListAccountRoles = () =>
+  FxEffect.map(AwsOperationClient, (aws) =>
+    aws.bindOperation(ssoService)(listAccountRolesOperation()),
+  );
+
+/** Lists all AWS accounts assigned to the user. These AWS accounts are assigned by the administrator of the account. For more information, see Assign User Access in the IAM Identity Center User Guide. This operation returns a paginated response. This call returns one page. Use listAccountsPages to read subsequent pages. */
+export const makeListAccounts = () =>
+  FxEffect.map(AwsOperationClient, (aws) =>
+    aws.bindOperation(ssoService)(listAccountsOperation()),
+  );
+
+/** Removes the locally stored SSO tokens from the client-side cache and sends an API call to the IAM Identity Center service to invalidate the corresponding server-side IAM Identity Center sign in session. Success means AWS accepted the request. */
+export const makeLogout = () =>
+  FxEffect.map(AwsOperationClient, (aws) =>
+    aws.bindOperation(ssoService)(logoutOperation()),
   );
 
 /** The makeSSOClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
 export const makeSSOClient = /* @__PURE__ */ FxEffect.map(AwsClient, (aws) => {
   const bindOperation = aws.bindOperation(ssoService);
+  const bindOperationPages = aws.bindOperationPages(ssoService);
+  const listAccountRolesOperationDefinition = listAccountRolesOperation();
+  const listAccountsOperationDefinition = listAccountsOperation();
   return {
     /** Returns the STS short-term credentials for a given role name that is assigned to the user. */
     getRoleCredentials: bindOperation(getRoleCredentialsOperation()),
+    /** Lists all roles that are assigned to the user for a given AWS account. This call returns one page. Use listAccountRolesPages to read subsequent pages. */
+    listAccountRoles: bindOperation(listAccountRolesOperationDefinition),
+    /** Lists all AWS accounts assigned to the user. These AWS accounts are assigned by the administrator of the account. For more information, see Assign User Access in the IAM Identity Center User Guide. This operation returns a paginated response. This call returns one page. Use listAccountsPages to read subsequent pages. */
+    listAccounts: bindOperation(listAccountsOperationDefinition),
+    /** Removes the locally stored SSO tokens from the client-side cache and sends an API call to the IAM Identity Center service to invalidate the corresponding server-side IAM Identity Center sign in session. Success means AWS accepted the request. */
+    logout: bindOperation(logoutOperation()),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listAccountRolesPages: bindOperationPages(
+      listAccountRolesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listAccountsPages: bindOperationPages(listAccountsOperationDefinition),
   };
 });

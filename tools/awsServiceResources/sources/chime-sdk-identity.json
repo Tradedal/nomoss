@@ -1,0 +1,24 @@
+{
+  "serviceName": "ChimeSDKIdentity",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/chime-sdk-identity/service/2021-04-20/chime-sdk-identity-2021-04-20.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "0c77cd74ac7c47306bb99893260361eb043856424b12b481d0d62ebe1159a0a4",
+    "serviceId": "com.amazonaws.chimesdkidentity#ChimeIdentityService",
+    "corrections": [
+      {
+        "id": "userid-unicode-pattern",
+        "reason": "Remove redundant escapes from literal punctuation so JavaScript accepts the pattern in Unicode mode.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.chimesdkidentity#UserId",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[A-Za-z0-9]([A-Za-z0-9\\:\\-\\_\\.\\@]{0,62}[A-Za-z0-9])?$",
+        "value": "^[A-Za-z0-9]([A-Za-z0-9:\\-_\\.@]{0,62}[A-Za-z0-9])?$"
+      }
+    ]
+  }
+}

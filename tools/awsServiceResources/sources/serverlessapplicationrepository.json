@@ -1,0 +1,9 @@
+{
+  "serviceName": "ServerlessApplicationRepository",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/serverlessapplicationrepository/service/2017-09-08/serverlessapplicationrepository-2017-09-08.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "25d74570261704fb96d31565e51899fa7e758c3cf608592489854e2a6372527d",
+    "serviceId": "com.amazonaws.serverlessapplicationrepository#ServerlessApplicationRepository"
+  }
+}

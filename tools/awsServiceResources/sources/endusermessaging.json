@@ -1,0 +1,9 @@
+{
+  "serviceName": "EndUserMessaging",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/endusermessaging/service/2026-09-21/endusermessaging-2026-09-21.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "8f6b5aed3480de12d8fa439e9ab936a4ea440e1df84af1892555fccba45042be",
+    "serviceId": "com.amazonaws.endusermessaging#EndUserMessaging"
+  }
+}

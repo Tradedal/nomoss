@@ -1,0 +1,9 @@
+{
+  "serviceName": "BedrockAgentCore",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/bedrock-agentcore/service/2024-02-28/bedrock-agentcore-2024-02-28.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "14028d4b5e6aff2db23edb0dea8c57a0eac9ed2fa1bf1afd801061d221780a18",
+    "serviceId": "com.amazonaws.bedrockagentcore#AmazonBedrockAgentCore"
+  }
+}

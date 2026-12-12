@@ -1,0 +1,9 @@
+{
+  "serviceName": "SupportAuthZ",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/supportauthz/service/2026-06-30/supportauthz-2026-06-30.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "e440e86a2831243076a83ef18814cafc9f6b930113c2c9d9c98f02130a8091f3",
+    "serviceId": "com.amazonaws.supportauthz#SupportAuthZ"
+  }
+}

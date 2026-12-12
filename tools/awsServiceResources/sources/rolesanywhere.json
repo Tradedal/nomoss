@@ -1,0 +1,9 @@
+{
+  "serviceName": "RolesAnywhere",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/rolesanywhere/service/2018-05-10/rolesanywhere-2018-05-10.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "ec05a45aa6b4e4008780aa019e1f0df11df55c63b34d8ef59c20844498dadaef",
+    "serviceId": "com.amazonaws.rolesanywhere#RolesAnywhere"
+  }
+}

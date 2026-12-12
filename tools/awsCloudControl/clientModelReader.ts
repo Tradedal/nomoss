@@ -87,6 +87,9 @@ const streamingBody = {
 const binaryBytes = SchemaRepresentation.toRepresentation(
   Schema.Uint8Array.ast,
 ).representation;
+const cborDate = SchemaRepresentation.toRepresentation(
+  Schema.Date.ast,
+).representation;
 type XmlMembers = typeof AwsXmlMembers.Type;
 
 /**
@@ -150,15 +153,32 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
        */
       const projectRestJsonMember = (
         member: SchemaRepresentation.PropertySignature,
-        blob: Option.Option<string>,
+        blob: Option.Option<{
+          readonly member: string;
+          readonly streaming: boolean;
+          readonly eventStream?: true;
+        }>,
       ) =>
         Match.value({
-          rawBlob: Option.contains(blob, member.name),
+          rawBlob: Option.filter(blob, (blob) => blob.member === member.name),
           optional: member.isOptional,
         }).pipe(
-          Match.when({ rawBlob: true }, () =>
-            Struct.assign(member, { type: binaryBytes }),
-          ),
+          Match.when({ rawBlob: Option.isSome }, ({ rawBlob }) => {
+            const type = Match.value(rawBlob.value).pipe(
+              Match.when({ eventStream: true }, () =>
+                awsSchemaDeclaration(
+                  "awsEventStreamInput",
+                  Option.some(member.type),
+                ),
+              ),
+              Match.when({ streaming: true }, () =>
+                awsSchemaDeclaration(streamingBody.upload, Option.none()),
+              ),
+              Match.orElse(() => binaryBytes),
+            );
+
+            return Struct.assign(member, { type });
+          }),
           Match.when({ optional: true }, () =>
             Struct.assign(member, {
               type: awsSchemaDeclaration(
@@ -379,16 +399,26 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
           memberTraits: ReturnType<typeof xml.memberTraitsReader>,
         ) {
           const restJsonBlobs = Record.fromEntries(
-            Arr.flatMap(operations, ({ input, output, rest }) =>
+            Arr.flatMap(operations, ({ input, output, rest, eventStream }) =>
               Arr.getSomes([
                 Option.fromUndefinedOr(rest?.requestBlob).pipe(
-                  Option.map(({ member }) => [input, member] as const),
+                  Option.map((binding) => [input, binding] as const),
                 ),
                 Option.all({
                   name: Option.fromNullOr(output),
-                  blob: Option.fromUndefinedOr(rest?.binaryResponse),
+                  blob: Option.liftPredicate(
+                    rest?.response?.payload,
+                    (blob): blob is NonNullable<typeof blob> =>
+                      blob !== undefined &&
+                      blob.text === undefined &&
+                      blob.document === undefined &&
+                      eventStream === undefined,
+                  ),
                 }).pipe(
-                  Option.map(({ name, blob }) => [name, blob.member] as const),
+                  Option.map(
+                    ({ name, blob: { member } }) =>
+                      [name, { member, streaming: false }] as const,
+                  ),
                 ),
               ]),
             ),
@@ -509,7 +539,22 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
                 Match.orElse(() => Struct.omit(input, ["description"])),
               );
 
-              return importNode(model);
+              // Smithy's JsonSchemaShapeVisitor preserves Java's Unicode property
+              // spelling. Effect's FromJsonSchemaOptions.onEnter lets the ECMAScript
+              // validator use the same Alphabetic set for Thin Client names.
+              // See ../../refs/effect/packages/effect/src/SchemaRepresentation.ts (onEnter).
+              return Match.value(input.pattern).pipe(
+                Match.when(Match.string, (pattern) =>
+                  Struct.assign(model, {
+                    pattern: pattern.replaceAll(
+                      "\\p{IsAlphabetic}",
+                      "\\p{Alphabetic}",
+                    ),
+                  }),
+                ),
+                Match.orElse(() => model),
+                importNode,
+              );
             },
           });
 
@@ -549,6 +594,22 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
               const traits = memberTraits(name) ?? {};
 
               return Match.value(protocol).pipe(
+                // CBOR tag 1 decodes to Date and byte strings decode to Uint8Array.
+                // See refs/smithy/docs/source-2.0/additional-specs/protocols/smithy-rpc-v2-cbor.rst
+                // (Shape serialization) and refs/effect/packages/effect/src/Schema.ts (Date, Uint8Array).
+                Match.when("rpcv2Cbor", () =>
+                  projectJsonSchema(schema, (member) =>
+                    Match.value(traits[String(member.name)]?.cborType).pipe(
+                      Match.when("timestamp", () =>
+                        Struct.assign(member, { type: cborDate }),
+                      ),
+                      Match.when("blob", () =>
+                        Struct.assign(member, { type: binaryBytes }),
+                      ),
+                      Match.orElse(() => member),
+                    ),
+                  ),
+                ),
                 Match.when("restJson1", () => {
                   const blob = Record.get(restJsonBlobs, name);
 
@@ -769,19 +830,59 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
               ),
             ).pipe(
               Effect.flatMap(Effect.fromResult),
-              Effect.map((restXml) => {
-                Arr.forEach(operation.errors, (error) =>
-                  MutableHashMap.modifyAt(
-                    errors,
-                    error.name,
-                    Option.orElse(() => Option.some(error)),
-                  ),
-                );
+              Effect.flatMap((restXml) =>
+                Effect.gen(function* () {
+                  Arr.forEach(operation.errors, (error) =>
+                    MutableHashMap.modifyAt(
+                      errors,
+                      error.name,
+                      Option.orElse(() => Option.some(error)),
+                    ),
+                  );
 
-                return Struct.assign(operation, {
-                  xml: Option.getOrUndefined(restXml),
-                });
-              }),
+                  // REST JSON uses a JSON document for an ordinary event. An
+                  // eventPayload binding can assign the original bytes to one
+                  // member instead. Both use the existing member metadata.
+                  // See refs/smithy/docs/source-2.0/spec/streaming.rst (eventPayload).
+                  const eventPayloads = yield* Effect.forEach(
+                    Record.toEntries(
+                      Option.fromUndefinedOr(operation.rest).pipe(
+                        Option.flatMap(() =>
+                          Option.fromUndefinedOr(operation.eventStream?.events),
+                        ),
+                        Option.getOrElse(() => ({})),
+                      ),
+                    ),
+                    ([event, component]) => {
+                      const member = Arr.findFirst(
+                        Record.toEntries(memberTraits(component) ?? {}),
+                        ([, traits]) => traits.eventPayload !== undefined,
+                      ).pipe(Option.getOrUndefined);
+                      const blobMember = member?.[0];
+
+                      return Effect.succeed([
+                        event,
+                        { component, blobMember },
+                      ] as const).pipe(
+                        Effect.filterOrFail(
+                          () =>
+                            member === undefined ||
+                            member[1].eventPayload?.type === "blob",
+                          () =>
+                            new AwsClientModelReaderError({
+                              message: `${component} uses an unsupported REST JSON event payload type`,
+                            }),
+                        ),
+                      );
+                    },
+                  );
+
+                  return Struct.assign(operation, {
+                    xml: Option.getOrUndefined(restXml),
+                    restJsonEvents: Record.fromEntries(eventPayloads),
+                  });
+                }),
+              ),
             ),
           );
 

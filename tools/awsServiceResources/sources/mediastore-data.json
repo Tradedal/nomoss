@@ -1,0 +1,76 @@
+{
+  "serviceName": "MediaStoreData",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/mediastore-data/service/2017-09-01/mediastore-data-2017-09-01.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "c6d653ed4bde74ce230955a76637b578e82f37985b281609b8494181287a3ab8",
+    "serviceId": "com.amazonaws.mediastoredata#MediaStoreObject_20170901",
+    "corrections": [
+      {
+        "id": "contentrangepattern-unicode-pattern",
+        "reason": "Use literal punctuation where Unicode regular expressions reject identity escapes.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.mediastoredata#ContentRangePattern",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^bytes=\\d+\\-\\d+/\\d+$",
+        "value": "^bytes=\\d+-\\d+/\\d+$"
+      },
+      {
+        "id": "itemname-unicode-pattern",
+        "reason": "Use literal punctuation where Unicode regular expressions reject identity escapes.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.mediastoredata#ItemName",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[A-Za-z0-9_\\.\\-\\~]+$",
+        "value": "^[A-Za-z0-9_\\.\\-~]+$"
+      },
+      {
+        "id": "listpathnaming-unicode-pattern",
+        "reason": "Use literal punctuation where Unicode regular expressions reject identity escapes.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.mediastoredata#ListPathNaming",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^/?(?:[A-Za-z0-9_\\.\\-\\~]+/){0,10}(?:[A-Za-z0-9_\\.\\-\\~]+)?/?$",
+        "value": "^/?(?:[A-Za-z0-9_\\.\\-~]+/){0,10}(?:[A-Za-z0-9_\\.\\-~]+)?/?$"
+      },
+      {
+        "id": "pathnaming-unicode-pattern",
+        "reason": "Use literal punctuation where Unicode regular expressions reject identity escapes.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.mediastoredata#PathNaming",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^(?:[A-Za-z0-9_\\.\\-\\~]+/){0,10}[A-Za-z0-9_\\.\\-\\~]+$",
+        "value": "^(?:[A-Za-z0-9_\\.\\-~]+/){0,10}[A-Za-z0-9_\\.\\-~]+$"
+      },
+      {
+        "id": "rangepattern-unicode-pattern",
+        "reason": "Use literal punctuation where Unicode regular expressions reject identity escapes.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.mediastoredata#RangePattern",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^bytes=(?:\\d+\\-\\d*|\\d*\\-\\d+)$",
+        "value": "^bytes=(?:\\d+-\\d*|\\d*-\\d+)$"
+      }
+    ]
+  }
+}
