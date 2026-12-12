@@ -12,11 +12,13 @@ When handing off work from an agent worktree, record the branch, reviewed commit
 
 ## Scope statement
 
-Nomoss needs to manage an existing public hosted zone while preserving its zone ID, name servers, records, and consumer access. Test adoption with disposable resources in an isolated AWS account.
+Nomoss needs to manage an existing public hosted zone while preserving its zone ID, name servers, records, and consumer access. The registrar workflow covers explicit domain acquisition, registration status, and adoption of the public zone that serves the registration. The registrar workflow uses offline fixtures only and permits no live purchases or AWS requests.
 
 ## Direction
 
 A Route 53 policy addresses changes by saved ID and waits for AWS to confirm propagation. Adoption must verify the account and look for an existing ownership claim before writing a tag or saving ownership. A registrar name-server change is a separate operation from writing an NS record in a parent zone.
+
+The registrar request can incur a charge and the Smithy model supplies no request token. Keep acquisition outside stack apply and preserve the submission record if the response is uncertain. Use the registrar's name servers and the AWS account to identify the public zone before the stack claims its separate hosted zone ID.
 
 ## Completed work
 
@@ -26,6 +28,11 @@ A Route 53 policy addresses changes by saved ID and waits for AWS to confirm pro
 - [x] A stack can [adopt an existing public hosted zone](../docs/application/resource-operations.md#adopt-a-public-hosted-zone) by account and zone ID. The live test confirmed that adoption preserves the hosted zone ID, reusable delegation set, name servers, records, and external tags. The next plan was empty, and a second stack could not claim the same zone.
 - [x] A stack can [adopt retained record sets](../docs/application/resource-operations.md#adopt-an-existing-record-set) for all 17 Route 53 record types. The isolated integration case preserved every stored record and an alias DNS answer, rejected a mismatch and a competing claim in the same state store, and updated one weighted variant without changing its neighbors.
 - [x] Plans show a replacement when a record's type or routing identifier changes. A TTL change updates the existing record. Apply creates a new record when replacing one that Nomoss adopted. Commit `8be12f64` from `feat/route53-record-adoption` in `.nomoss/worktrees/protocols-and-resources` was merged into local `dev` as `3b95686c`. All 22 tests in the [planner](../tests/resourcePlanner.test.ts) and [stack lifecycle](../tests/resourceStackLifecycle.test.ts) suites passed on the merge, as did the project type check.
+- [x] [Explicit domain acquisition](../docs/application/resource-operations.md#register-a-domain-and-adopt-its-public-hosted-zone) records the submission before sending one native request. A missing reply leaves the attempt available for recovery through AWS operation history. Existing registration details can identify a hosted zone without a purchase. The stack retains the zone and registration on teardown.
+
+The earlier Route 53 tests adopted a known zone ID without checking the registrar. The [offline registrar cases](../tests/aws/domainRegistrations.test.ts) establish that a new zone can become visible after an initial scan and that the stack adopts its existing ID despite same-name zones on other pages. They verify that the stack refuses to claim a zone when two public zones serve the same delegation. They also verify that ownership remains exclusive after retained teardown and that submitting the same purchase after an uncertain reply results in one registration request.
+
+The implementation is in commit `632441f7` on `feat/aws-remaining-sdk-clients` in `.nomoss/worktrees/aws-remaining-sdk-clients`. Scoped Biome and Effect type checks passed. `vitest run --pool forks tests/aws/domainRegistrations.test.ts tests/aws/adoption.test.ts` passed all nine cases using offline fixtures. The receiving agent owns review and validation before any integration into local `dev`.
 
 ## Tasks
 
