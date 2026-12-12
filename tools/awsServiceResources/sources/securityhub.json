@@ -1,0 +1,9 @@
+{
+  "serviceName": "SecurityHub",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/securityhub/service/2018-10-26/securityhub-2018-10-26.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "e075764e3cb7e2581cc1267bc0c694c1bfa40ea96bd2e9955b76e671c9740769",
+    "serviceId": "com.amazonaws.securityhub#SecurityHubAPIService"
+  }
+}

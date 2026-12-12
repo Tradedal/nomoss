@@ -1,0 +1,50 @@
+{
+  "serviceName": "ChimeSDKVoice",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/chime-sdk-voice/service/2022-08-03/chime-sdk-voice-2022-08-03.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "360e0333677be40befb511f78ba5d1558b6fa6d5f3fcd9705fe701793063d12d",
+    "serviceId": "com.amazonaws.chimesdkvoice#ChimeSDKTelephonyService",
+    "corrections": [
+      {
+        "id": "arn-unicode-pattern",
+        "reason": "Remove redundant escapes from literal punctuation so JavaScript accepts the pattern in Unicode mode.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.chimesdkvoice#Arn",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^arn[\\/\\:\\-\\_\\.a-zA-Z0-9]+$",
+        "value": "^arn[\\/:\\-_\\.a-zA-Z0-9]+$"
+      },
+      {
+        "id": "clientrequestid-unicode-pattern",
+        "reason": "The quantifier repeats a zero-width end assertion. One end assertion accepts the same strings.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.chimesdkvoice#ClientRequestId",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[-_a-zA-Z0-9]*${2,64}$",
+        "value": "^[-_a-zA-Z0-9]*$"
+      },
+      {
+        "id": "phonenumbername-unicode-pattern",
+        "reason": "Remove redundant escapes from literal punctuation so JavaScript accepts the pattern in Unicode mode.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.chimesdkvoice#PhoneNumberName",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^$|^[a-zA-Z0-9\\,\\.\\_\\-]+(\\s+[a-zA-Z0-9\\,\\.\\_\\-]+)*$",
+        "value": "^$|^[a-zA-Z0-9,\\._\\-]+(\\s+[a-zA-Z0-9,\\._\\-]+)*$"
+      }
+    ]
+  }
+}

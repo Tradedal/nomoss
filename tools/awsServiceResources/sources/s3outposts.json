@@ -1,0 +1,24 @@
+{
+  "serviceName": "S3Outposts",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/s3outposts/service/2017-07-25/s3outposts-2017-07-25.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "9c33e601b82011a098c244694b6794d41cace53241b62c9b0e67d0a0f21af916",
+    "serviceId": "com.amazonaws.s3outposts#S3Outposts",
+    "corrections": [
+      {
+        "id": "nexttoken-unicode-pattern",
+        "reason": "The pattern treats the escaped punctuation as literal characters. Remove the redundant escapes so Effect can compile the same constraint in Unicode mode.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.s3outposts#NextToken",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[A-Za-z0-9\\+\\:\\/\\=\\?\\#-_]+$",
+        "value": "^[A-Za-z0-9\\+:\\/=\\?#-_]+$"
+      }
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "serviceName": "DirectoryService",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/directory-service/service/2015-04-16/directory-service-2015-04-16.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "21d22eb0a14525a243757df93ba254846082ebfdbe601e11f9a71bc17f4d8cfa",
+    "serviceId": "com.amazonaws.directoryservice#DirectoryService_20150416",
+    "corrections": [
+      {
+        "id": "radiussharedsecret-unicode-pattern",
+        "reason": "Use Unicode letters and decimal digits for Java LD and the ASCII punctuation ranges for POSIX Punct.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.directoryservice#RadiusSharedSecret",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^(\\p{LD}|\\p{Punct}| )+$",
+        "value": "^([\\p{L}\\p{Nd}]|[!-/:-@\\[-`{-~]| )+$"
+      },
+      {
+        "id": "trustpassword-unicode-pattern",
+        "reason": "Use Unicode letters and decimal digits for Java LD and the ASCII punctuation ranges for POSIX Punct.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.directoryservice#TrustPassword",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^(\\p{LD}|\\p{Punct}| )+$",
+        "value": "^([\\p{L}\\p{Nd}]|[!-/:-@\\[-`{-~]| )+$"
+      }
+    ]
+  }
+}

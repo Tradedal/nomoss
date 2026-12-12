@@ -1,0 +1,9 @@
+{
+  "serviceName": "DatabaseMigrationService",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/database-migration-service/service/2016-01-01/database-migration-service-2016-01-01.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "22b9dfa440ad265ee0d08c36569b24fa3883687278de697698f14c1303080ca0",
+    "serviceId": "com.amazonaws.databasemigrationservice#AmazonDMSv20160101"
+  }
+}

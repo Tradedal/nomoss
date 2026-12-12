@@ -1,0 +1,50 @@
+{
+  "serviceName": "IoTThingsGraph",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/iotthingsgraph/service/2018-09-06/iotthingsgraph-2018-09-06.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "d14687211900646bb522f267a3d659644fa388bc637158f68fff7cbebe3eb791",
+    "serviceId": "com.amazonaws.iotthingsgraph#IotThingsGraphFrontEndService",
+    "corrections": [
+      {
+        "id": "flowtemplatefiltervalue-unicode-pattern",
+        "reason": "Express Java POSIX character classes as their ASCII ranges for the generated Unicode regular expression.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.iotthingsgraph#FlowTemplateFilterValue",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^urn:tdm:(([a-z]{2}-(gov-)?[a-z]{4,9}-[0-9]{1,3}/[0-9]+/)*[\\p{Alnum}_]+(/[\\p{Alnum}_]+)*):([\\p{Alpha}]*):([\\p{Alnum}_]+(/[\\p{Alnum}_]+)*)$",
+        "value": "^urn:tdm:(([a-z]{2}-(gov-)?[a-z]{4,9}-[0-9]{1,3}/[0-9]+/)*[A-Za-z0-9_]+(/[A-Za-z0-9_]+)*):([A-Za-z]*):([A-Za-z0-9_]+(/[A-Za-z0-9_]+)*)$"
+      },
+      {
+        "id": "systemtemplatefiltervalue-unicode-pattern",
+        "reason": "Express Java POSIX character classes as their ASCII ranges for the generated Unicode regular expression.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.iotthingsgraph#SystemTemplateFilterValue",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^urn:tdm:(([a-z]{2}-(gov-)?[a-z]{4,9}-[0-9]{1,3}/[0-9]+/)*[\\p{Alnum}_]+(/[\\p{Alnum}_]+)*):([\\p{Alpha}]*):([\\p{Alnum}_]+(/[\\p{Alnum}_]+)*)$",
+        "value": "^urn:tdm:(([a-z]{2}-(gov-)?[a-z]{4,9}-[0-9]{1,3}/[0-9]+/)*[A-Za-z0-9_]+(/[A-Za-z0-9_]+)*):([A-Za-z]*):([A-Za-z0-9_]+(/[A-Za-z0-9_]+)*)$"
+      },
+      {
+        "id": "urn-unicode-pattern",
+        "reason": "Express Java POSIX character classes as their ASCII ranges for the generated Unicode regular expression.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.iotthingsgraph#Urn",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^urn:tdm:(([a-z]{2}-(gov-)?[a-z]{4,9}-[0-9]{1,3}/[0-9]+/)*[\\p{Alnum}_]+(/[\\p{Alnum}_]+)*):([\\p{Alpha}]*):([\\p{Alnum}_]+(/[\\p{Alnum}_]+)*)$",
+        "value": "^urn:tdm:(([a-z]{2}-(gov-)?[a-z]{4,9}-[0-9]{1,3}/[0-9]+/)*[A-Za-z0-9_]+(/[A-Za-z0-9_]+)*):([A-Za-z]*):([A-Za-z0-9_]+(/[A-Za-z0-9_]+)*)$"
+      }
+    ]
+  }
+}

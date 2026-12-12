@@ -1,0 +1,9 @@
+{
+  "serviceName": "Route53RecoveryControlConfig",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/route53-recovery-control-config/service/2020-11-02/route53-recovery-control-config-2020-11-02.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "d63ef56d94031b9ffddcdb31a99e49f13cf371f269fd7fd79fdde031e3c26508",
+    "serviceId": "com.amazonaws.route53recoverycontrolconfig#Route53RecoveryControlConfig"
+  }
+}

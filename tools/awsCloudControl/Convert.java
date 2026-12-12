@@ -1,31 +1,46 @@
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.Optional;
+import java.util.Set;
+import java.util.function.Predicate;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 import software.amazon.smithy.aws.traits.protocols.AwsJson1_0Trait;
+import software.amazon.smithy.aws.traits.protocols.AwsJson1_1Trait;
+import software.amazon.smithy.protocol.traits.Rpcv2CborTrait;
+import software.amazon.smithy.aws.traits.protocols.RestJson1Trait;
 import software.amazon.smithy.build.FileManifest;
 import software.amazon.smithy.model.Model;
 import software.amazon.smithy.model.knowledge.TopDownIndex;
 import software.amazon.smithy.model.loader.ModelAssembler;
 import software.amazon.smithy.model.node.Node;
-import software.amazon.smithy.model.shapes.ServiceShape;
 import software.amazon.smithy.model.shapes.OperationShape;
-import software.amazon.smithy.model.traits.EndpointTrait;
+import software.amazon.smithy.model.shapes.ServiceShape;
 import software.amazon.smithy.model.shapes.Shape;
 import software.amazon.smithy.model.shapes.ShapeId;
+import software.amazon.smithy.model.traits.EndpointTrait;
+import software.amazon.smithy.model.traits.HostLabelTrait;
 import software.amazon.smithy.model.transform.ModelTransformer;
 import software.amazon.smithy.openapi.OpenApiConfig;
 import software.amazon.smithy.openapi.OpenApiVersion;
 import software.amazon.smithy.openapi.fromsmithy.OpenApiConverter;
 
 /**
- * The Convert command publishes one OpenAPI document per selected AWS
- * operation. Separate documents let operations such as AWS JSON 1.0 calls
- * share POST / while retaining their distinct target headers.
+ * The Convert command gives each AWS operation its own OpenAPI document.
+ * AWS JSON operations share POST / and require distinct target headers,
+ * so a single OpenAPI path cannot represent all their request contracts.
  *
- * See refs/smithy/docs/source-2.0/guides/model-translations/converting-to-openapi.rst.
+ * @see refs/smithy/docs/source-2.0/aws/protocols/aws-json.rst.template (X-Amz-Target)
  */
 public final class Convert {
+  /**
+   * The main method accepts a model path, a service ID, an output directory
+   * and optional operation names. Omitting the names selects the entire
+   * service. Unknown names fail the request before the first file is written.
+   *
+   * @see refs/smithy/smithy-build/src/main/java/software/amazon/smithy/build/FileManifest.java (writeFile)
+   */
   public static void main(String[] args) throws Exception {
     Model model =
         Model.assembler()
@@ -35,107 +50,130 @@ public final class Convert {
             .assemble()
             .unwrap();
 
-    ServiceShape service = model.expectShape(ShapeId.from(args[1]), ServiceShape.class);
+    var service = model.expectShape(ShapeId.from(args[1]), ServiceShape.class);
+    var directory = Files.createDirectories(Path.of(args[2]));
+    var operations = resolveOperations(model, service, List.of(args).subList(3, args.length));
 
-    Path directory = Path.of(args[2]);
-    Files.createDirectories(directory);
+    // The route table depends on the original service rules and the static
+    // context of every selected operation. Each document carries the same
+    // table so the client can resolve addresses across the whole selection.
+    // See refs/smithy/docs/source-2.0/additional-specs/rules-engine/parameters.rst (staticContextParams).
+    var routes = AwsJsonOpenApiExtension.compileAddresses(model, service, operations);
+    var projection = operationService(model, service);
+    var output = FileManifest.create(directory);
 
-    var names = List.of(args).subList(3, args.length);
-    var selectedOperations = resolveOperations(model, service, names);
-
-    var routes = AwsJsonOpenApiExtension.compileAddresses(model, service, selectedOperations);
-
-    FileManifest output = FileManifest.create(directory);
-    for (var operation : selectedOperations) {
-      String document = renderOperation(model, service, operation, routes);
-      output.writeFile(operation.getName() + ".json", document);
-    }
+    operations.forEach(operation -> output.writeFile(
+        operation.getName() + ".json", renderOperation(model, projection, operation, routes)));
   }
 
   /**
-   * The renderOperation method returns one OpenAPI document with its final newline.
-   * The command writes that text with Smithy's FileManifest.writeFile.
+   * The resolveOperations method includes operations attached to resources.
+   * Smithy's index orders them by shape ID, so repeated names and the order
+   * of the arguments have no effect on the order of the documents.
    *
-   * See refs/smithy/docs/source-2.0/guides/model-translations/converting-to-openapi.rst
-   * and refs/smithy/smithy-build FileManifest#writeFile.
+   * @see refs/smithy/docs/source-2.0/guides/building-codegen/using-the-semantic-model.rst (TopDownIndex)
+   */
+  private static List<ShapeId> resolveOperations(
+      Model model, ServiceShape service, List<String> names) {
+    var operations = TopDownIndex.of(model).getContainedOperations(service);
+    var available = operations.stream().map(operation -> operation.getId().getName())
+        .collect(Collectors.toSet());
+    var requested = Optional.of(Set.copyOf(names))
+        .filter(available::containsAll)
+        .orElseThrow(() -> new IllegalArgumentException(
+            "Unknown operations in " + service.getId() + ": "
+                + names.stream().filter(Predicate.not(available::contains)).toList()));
+
+    return operations.stream()
+        .map(Shape::getId)
+        .filter(id -> requested.isEmpty() || requested.contains(id.getName()))
+        .toList();
+  }
+
+  /**
+   * The operationService method detaches resources so their other operations
+   * stay out of each document. The compiled routes replace the service rules.
+   *
+   * @see refs/smithy/docs/source-2.0/spec/service-types.rst (Service closure)
+   */
+  private static ServiceShape operationService(Model model, ServiceShape service) {
+    var builder = service.toBuilder()
+        .clearResources()
+        .removeTrait("smithy.rules#endpointRuleSet")
+        .removeTrait("smithy.rules#endpointBdd")
+        .removeTrait("smithy.rules#endpointTests");
+
+    // The generated schema names share a module with JavaScript globals.
+    // Smithy's service renames take precedence over the fallback names.
+    // See refs/smithy/docs/source-2.0/spec/service-types.rst (Disambiguating shapes with rename).
+    Stream.of("Date", "Error", "Object")
+        .map(name -> ShapeId.fromParts(service.getId().getNamespace(), name))
+        .filter(model.getShapeIds()::contains)
+        .filter(Predicate.not(service.getRename()::containsKey))
+        .forEach(id -> builder.putRename(id, id.getName() + "Shape"));
+
+    return builder.build();
+  }
+
+  /**
+   * The renderOperation method preserves the host prefix that the client
+   * needs when signing a request. For example, SendApiAsset uses the
+   * {@code api-fulfill.} prefix even though the OpenAPI path contains only {@code /v1}.
+   *
+   * @see refs/smithy/docs/source-2.0/spec/endpoint-traits.rst (hostPrefix)
    */
   private static String renderOperation(
       Model model, ServiceShape service, ShapeId operation, Node routes) {
-    var selectedBuilder = service.toBuilder().clearResources().operations(List.of(operation))
-        .removeTrait("smithy.rules#endpointRuleSet").removeTrait("smithy.rules#endpointBdd")
-        .removeTrait("smithy.rules#endpointTests");
-    // These modeled names would shadow JavaScript globals in the generated SDK module.
-    for (String name : List.of("Error", "Object")) {
-      ShapeId id = ShapeId.fromParts(service.getId().getNamespace(), name);
-      if (model.getShape(id).isPresent() && !service.getRename().containsKey(id)) {
-        selectedBuilder.putRename(id, name + "Shape");
-      }
-    }
-    ServiceShape selected = selectedBuilder.build();
-
+    var selected = service.toBuilder().operations(List.of(operation)).build();
     var builder = model.toBuilder().addShape(selected);
-    var operationShape = model.expectShape(operation, OperationShape.class);
-    var prefix = operationShape.getTrait(EndpointTrait.class).map(EndpointTrait::getHostPrefix);
-    // OpenAPI paths omit the host. Keep a literal operation prefix in the
-    // document extension so the client signs the prefixed host.
-    // See refs/smithy/docs/source-2.0/spec/endpoint-traits.rst (Client Behavior).
-    prefix.ifPresent(pattern -> {
-      builder.addShape(operationShape.toBuilder().removeTrait(EndpointTrait.ID).build());
-    });
-    Model projection = builder.build();
-    projection = ModelTransformer.create().removeUnreferencedShapes(projection);
-
-    OpenApiConfig config = new OpenApiConfig();
-    config.setService(service.getId());
-
-    // OpenApiConverter selects the service's protocol. Keep the existing
-    // AWS JSON selection for services whose models expose multiple
-    // protocols. See refs/smithy/smithy-openapi OpenApiConfig#getProtocol.
-    service
-        .getTrait(AwsJson1_0Trait.class)
-        .map(AwsJson1_0Trait::toShapeId)
-        .ifPresent(config::setProtocol);
-
-    config.setVersion(OpenApiVersion.VERSION_3_1_0);
-    config.setKeepUnusedComponents(true);
-
-    var converted = OpenApiConverter.create().config(config).convertToNode(projection).expectObjectNode();
+    var shape = model.expectShape(operation, OperationShape.class);
+    var prefix = shape.getTrait(EndpointTrait.class).map(EndpointTrait::getHostPrefix);
+    // OpenAPI rejects host labels. The prefix retains each substitution
+    // for resolveAwsAddress, while Neptune's graphIdentifier also keeps its
+    // HTTP header binding. See refs/smithy/smithy-model ModelTransformer#removeTraitsIf
+    // and refs/smithy/docs/source-2.0/spec/endpoint-traits.rst (hostLabel).
+    var transformer = ModelTransformer.create();
+    var closure = transformer.removeUnreferencedShapes(builder.build());
+    var projection = prefix.map(pattern -> transformer.removeTraitsIf(closure,
+        (owner, trait) -> trait instanceof EndpointTrait || trait instanceof HostLabelTrait))
+        .orElse(closure);
+    var converted = OpenApiConverter.create()
+        .config(openApiConfig(service))
+        .convertToNode(projection)
+        .expectObjectNode();
     var document = converted.withMember("x-aws-service",
         converted.expectObjectMember("x-aws-service").withMember("routes", routes));
 
-    var result = prefix.map(pattern -> document.expectObjectNode()
-        .withMember("x-aws-host-prefix", pattern.toString())).orElse(document.expectObjectNode());
+    var result = prefix.map(pattern -> document.withMember("x-aws-host-prefix", pattern.toString()))
+        .orElse(document);
     return Node.prettyPrintJson(result) + "\n";
   }
 
   /**
-   * The resolveOperations method checks every requested name before conversion.
-   * A caller can select operations declared on resources within the service.
-   * If any name is unknown, the command reports the whole list before writing files.
+   * The openApiConfig method selects the modeled AWS JSON version when
+   * a service also offers RPC v2 CBOR. The client needs schemas referenced
+   * only by AWS extensions, which OpenAPI would otherwise discard.
    *
-   * See refs/smithy/docs/source-2.0/guides/building-codegen/using-the-semantic-model.rst
-   * (TopDownIndex#getContainedOperations).
+   * @see refs/smithy/docs/source-2.0/guides/model-translations/converting-to-openapi.rst (protocol and keepUnusedComponents)
    */
-  private static List<ShapeId> resolveOperations(
-      Model model, ServiceShape service, List<String> names) {
-    var contained = TopDownIndex.of(model).getContainedOperations(service);
-    if (names.isEmpty()) {
-      return contained.stream().map(Shape::getId).sorted().toList();
-    }
+  private static OpenApiConfig openApiConfig(ServiceShape service) {
+    var config = new OpenApiConfig();
+    config.setService(service.getId());
+    config.setVersion(OpenApiVersion.VERSION_3_1_0);
+    config.setKeepUnusedComponents(true);
 
-    var available =
-        contained.stream().map(Shape::getId).collect(Collectors.groupingBy(ShapeId::getName));
+    service.getTrait(AwsJson1_0Trait.class)
+        .map(AwsJson1_0Trait::toShapeId)
+        .or(() -> service.getTrait(AwsJson1_1Trait.class).map(AwsJson1_1Trait::toShapeId))
+        .or(() -> service.getTrait(Rpcv2CborTrait.class).map(Rpcv2CborTrait::toShapeId))
+        .ifPresent(config::setProtocol);
 
-    var missing = names.stream().filter(name -> !available.containsKey(name)).toList();
-    if (!missing.isEmpty()) {
-      throw new IllegalArgumentException(
-          "Unknown operations in " + service.getId() + ": " + missing);
-    }
+    // The REST JSON mapper preserves header maps in AWS extensions because
+    // OpenAPI can describe only individually named headers.
+    // See refs/smithy/docs/source-2.0/guides/model-translations/converting-to-openapi.rst (HTTP prefix headers).
+    service.getTrait(RestJson1Trait.class)
+        .ifPresent(trait -> config.setOnHttpPrefixHeaders(OpenApiConfig.HttpPrefixHeadersStrategy.WARN));
 
-    return names.stream()
-        .distinct()
-        .flatMap(name -> available.get(name).stream())
-        .sorted()
-        .toList();
+    return config;
   }
 }

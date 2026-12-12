@@ -1,0 +1,9 @@
+{
+  "serviceName": "LakeFormation",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/lakeformation/service/2017-03-31/lakeformation-2017-03-31.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "f0573f3ba76c761948c1943f80c48127ae8d2ee38ba9e4b1f32f1422d7f8fac0",
+    "serviceId": "com.amazonaws.lakeformation#AWSLakeFormation"
+  }
+}

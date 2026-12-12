@@ -147,26 +147,46 @@ export const AwsRestRequest = Schema.TaggedStruct("Rest", {
         "LABEL",
         "QUERY",
         "QUERY_PARAMS",
+        "PREFIX_HEADERS",
         "HEADER",
         "DOCUMENT",
         "PAYLOAD",
       ]),
       name: Schema.NonEmptyString,
+      text: Schema.optionalKey(Schema.Literal(true)),
     }),
   ),
   "x-aws-binary-request": Schema.optionalKey(
     Schema.Struct({
       member: Schema.NonEmptyString,
       contentType: Schema.NonEmptyString,
+      streaming: Schema.Boolean,
+      required: Schema.Boolean,
+      eventStream: Schema.optionalKey(Schema.Literal(true)),
     }),
   ),
-  "x-aws-binary-response": Schema.optionalKey(
+  "x-aws-rest-response": Schema.optionalKey(
     Schema.Struct({
       output: OpenApiComponentReference,
-      member: Schema.NonEmptyString,
-      contentType: Schema.NonEmptyString,
+      prefixHeaders: Schema.optionalKey(
+        Schema.Struct({
+          member: Schema.NonEmptyString,
+          name: Schema.String,
+        }),
+      ),
+      payload: Schema.optionalKey(
+        Schema.Struct({
+          document: Schema.optionalKey(Schema.Literal(true)),
+          text: Schema.optionalKey(Schema.Literal(true)),
+          member: Schema.NonEmptyString,
+          contentType: Schema.NonEmptyString,
+          streaming: Schema.optionalKey(Schema.Literal(true)),
+          required: Schema.optionalKey(Schema.Literal(true)),
+        }),
+      ),
       headers: Schema.Record(Schema.String, Schema.String),
       status: Schema.optionalKey(Schema.NonEmptyString),
+      statusOnly: Schema.optionalKey(Schema.Literal(true)),
     }),
   ),
 });
@@ -192,6 +212,7 @@ export const AwsOpenApiOperation = Schema.Struct({
   operationId: Identifier,
   responses: ClientOperation.fields.responses,
   "x-aws-idempotency-tokens": Schema.Array(Identifier),
+  "x-aws-unsigned-payload": Schema.optionalKey(Schema.Literal(true)),
   "x-aws-pagination": Schema.optionalKey(AwsPagination),
   "x-aws-event-stream": Schema.optionalKey(
     Schema.Struct({
@@ -239,6 +260,7 @@ export interface AwsOpenApiInvocation {
   readonly description: string | undefined;
   readonly name: string;
   readonly unsigned: true | undefined;
+  readonly unsignedPayload: true | undefined;
 
   readonly method: typeof AwsOpenApiMethod.Type;
   readonly path: `/${string}`;
@@ -259,7 +281,7 @@ export interface AwsOpenApiInvocation {
         readonly status: number;
         readonly body: boolean;
         readonly requestBlob?: (typeof AwsRestRequest.Type)["x-aws-binary-request"];
-        readonly binaryResponse?: (typeof AwsRestRequest.Type)["x-aws-binary-response"];
+        readonly response?: (typeof AwsRestRequest.Type)["x-aws-rest-response"];
       }
     | undefined;
   readonly idempotencyTokens: ReadonlyArray<string>;

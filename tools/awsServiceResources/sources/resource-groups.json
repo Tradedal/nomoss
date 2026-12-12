@@ -1,0 +1,9 @@
+{
+  "serviceName": "ResourceGroups",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/resource-groups/service/2017-11-27/resource-groups-2017-11-27.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "c126f36322cdb02d20657f0cee898ac94ecdf0ef2fe161db6f3982cb6e400f1b",
+    "serviceId": "com.amazonaws.resourcegroups#Ardi"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "serviceName": "NetworkFlowMonitor",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/networkflowmonitor/service/2023-04-19/networkflowmonitor-2023-04-19.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "59a286209db50100804883712d47568076ced14ea0bc09a16017ecf988a92c81",
+    "serviceId": "com.amazonaws.networkflowmonitor#NetworkFlowMonitor"
+  }
+}

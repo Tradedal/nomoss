@@ -1,0 +1,9 @@
+{
+  "serviceName": "DAX",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/dax/service/2017-04-19/dax-2017-04-19.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "1d51e87a2c322e5d54b7f496472355269cabc3c92f0da41b51f0345633f064f9",
+    "serviceId": "com.amazonaws.dax#AmazonDAXV3"
+  }
+}

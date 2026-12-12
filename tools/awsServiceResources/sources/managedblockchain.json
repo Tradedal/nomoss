@@ -1,0 +1,9 @@
+{
+  "serviceName": "ManagedBlockchain",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/managedblockchain/service/2018-09-24/managedblockchain-2018-09-24.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "caae8219d1ce58ed4f7353351a0347374a4687b58e28ea68cbb2eca6d5baf653",
+    "serviceId": "com.amazonaws.managedblockchain#TaigaWebService"
+  }
+}

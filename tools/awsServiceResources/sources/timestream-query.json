@@ -1,0 +1,9 @@
+{
+  "serviceName": "TimestreamQuery",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/timestream-query/service/2018-11-01/timestream-query-2018-11-01.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "6364baaf1f24014461c2ce202656e3531e0ea445e56524068d2b7afb8eeb9054",
+    "serviceId": "com.amazonaws.timestreamquery#Timestream_20181101"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "serviceName": "OSIS",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/osis/service/2022-01-01/osis-2022-01-01.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "51ba0f20cbbc4f2ba10769e4ebdcc468366552daff97ca295229d1ca79f84c98",
+    "serviceId": "com.amazonaws.osis#AmazonOpenSearchIngestionService",
+    "corrections": [
+      {
+        "id": "pipelinearn-unicode-pattern",
+        "reason": "The pattern treats the escaped punctuation as literal characters. Remove the redundant escapes so Effect can compile the same constraint in Unicode mode.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.osis#PipelineArn",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^arn:(aws|aws\\-cn|aws\\-us\\-gov|aws\\-iso|aws\\-iso\\-b):osis:.+:pipeline\\/.+$",
+        "value": "^arn:(aws|aws-cn|aws-us-gov|aws-iso|aws-iso-b):osis:.+:pipeline\\/.+$"
+      },
+      {
+        "id": "pipelinerolearn-unicode-pattern",
+        "reason": "The pattern treats the escaped punctuation as literal characters. Remove the redundant escapes so Effect can compile the same constraint in Unicode mode.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.osis#PipelineRoleArn",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^arn:(aws|aws\\-cn|aws\\-us\\-gov|aws\\-iso|aws\\-iso\\-b|aws\\-iso\\-e|aws\\-iso\\-f):iam::[0-9]+:role\\/.*$",
+        "value": "^arn:(aws|aws-cn|aws-us-gov|aws-iso|aws-iso-b|aws-iso-e|aws-iso-f):iam::[0-9]+:role\\/.*$"
+      }
+    ]
+  }
+}

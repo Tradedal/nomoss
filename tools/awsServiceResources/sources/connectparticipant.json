@@ -1,0 +1,24 @@
+{
+  "serviceName": "ConnectParticipant",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/connectparticipant/service/2018-09-07/connectparticipant-2018-09-07.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "b7c672986d99730fac0ef864552e93dc6907c97dec6134b5b8944458c6129a92",
+    "serviceId": "com.amazonaws.connectparticipant#AmazonConnectParticipantServiceLambda",
+    "corrections": [
+      {
+        "id": "viewid-unicode-pattern",
+        "reason": "Remove redundant escapes from literal punctuation so JavaScript accepts the pattern in Unicode mode.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.connectparticipant#ViewId",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[a-zA-Z0-9\\_\\-:\\/$]+$",
+        "value": "^[a-zA-Z0-9_\\-:\\/$]+$"
+      }
+    ]
+  }
+}

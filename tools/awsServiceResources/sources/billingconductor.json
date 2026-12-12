@@ -1,0 +1,9 @@
+{
+  "serviceName": "Billingconductor",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/billingconductor/service/2021-07-30/billingconductor-2021-07-30.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "a434e9a4ba75e5804c7f88a15f328e0065c4fbfde65eabe773cfe75d629ad8d8",
+    "serviceId": "com.amazonaws.billingconductor#AWSBillingConductor"
+  }
+}

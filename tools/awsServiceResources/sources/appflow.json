@@ -1,0 +1,9 @@
+{
+  "serviceName": "Appflow",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/appflow/service/2020-08-23/appflow-2020-08-23.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "d97001fa887d6c81d6aa8aaa699b7b1162781abef81d2552994db6eaa8a618ac",
+    "serviceId": "com.amazonaws.appflow#SandstoneConfigurationServiceLambda"
+  }
+}

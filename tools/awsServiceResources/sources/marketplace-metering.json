@@ -1,0 +1,9 @@
+{
+  "serviceName": "MarketplaceMetering",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/marketplace-metering/service/2016-01-14/marketplace-metering-2016-01-14.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "5e61d0c91915cc846aa611110037ffed70d3afa14853d66fd3071ed9a7d99bf3",
+    "serviceId": "com.amazonaws.marketplacemetering#AWSMPMeteringService"
+  }
+}

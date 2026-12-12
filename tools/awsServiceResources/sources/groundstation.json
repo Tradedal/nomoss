@@ -1,0 +1,24 @@
+{
+  "serviceName": "GroundStation",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/groundstation/service/2019-05-23/groundstation-2019-05-23.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "157922b9d0c85759c2417a7ca720f17d1a0319b67ad27c03e00b0e842318d7de",
+    "serviceId": "com.amazonaws.groundstation#GroundStation",
+    "corrections": [
+      {
+        "id": "s3keyprefix-unicode-pattern",
+        "reason": "Use literal punctuation where Unicode regular expressions reject identity escapes.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.groundstation#S3KeyPrefix",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^([a-zA-Z0-9_\\-=/]|\\{satellite_id\\}|\\{config\\-name}|\\{s3\\-config-id}|\\{year\\}|\\{month\\}|\\{day\\}){1,900}$",
+        "value": "^([a-zA-Z0-9_\\-=/]|\\{satellite_id\\}|\\{config-name\\}|\\{s3-config-id\\}|\\{year\\}|\\{month\\}|\\{day\\}){1,900}$"
+      }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "serviceName": "MWAAServerless",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/mwaa-serverless/service/2024-07-26/mwaa-serverless-2024-07-26.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "a3a5d7dd24cd0741dcad9a593c1a013efa415649a98c86fb879e1c3f04dd6e62",
+    "serviceId": "com.amazonaws.mwaaserverless#AmazonMWAAServerless"
+  }
+}

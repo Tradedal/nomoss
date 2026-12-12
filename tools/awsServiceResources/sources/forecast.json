@@ -1,0 +1,89 @@
+{
+  "serviceName": "forecast",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/forecast/service/2018-06-26/forecast-2018-06-26.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "0e4f7f80f98dac93ccce5dbde32282ec47f8b8c20f9a8436268b1607badee025",
+    "serviceId": "com.amazonaws.forecast#AmazonForecast",
+    "corrections": [
+      {
+        "id": "parameterkey-unicode-pattern",
+        "reason": "Use literal punctuation where Unicode regular expressions reject identity escapes.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.forecast#ParameterKey",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[a-zA-Z0-9\\-\\_\\.\\/\\[\\]\\,\\\\]+$",
+        "value": "^[a-zA-Z0-9\\-_\\.\\/\\[\\],\\\\]+$"
+      },
+      {
+        "id": "parametervalue-unicode-pattern",
+        "reason": "Use literal punctuation where Unicode regular expressions reject identity escapes.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.forecast#ParameterValue",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[a-zA-Z0-9\\-\\_\\.\\/\\[\\]\\,\\\"\\\\\\s]+$",
+        "value": "^[a-zA-Z0-9\\-_\\.\\/\\[\\],\"\\\\\\s]+$"
+      },
+      {
+        "id": "string-unicode-pattern",
+        "reason": "Use literal punctuation where Unicode regular expressions reject identity escapes.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.forecast#String",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[a-zA-Z0-9\\_]+$",
+        "value": "^[a-zA-Z0-9_]+$"
+      },
+      {
+        "id": "timezone-unicode-pattern",
+        "reason": "Use literal punctuation where Unicode regular expressions reject identity escapes.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.forecast#TimeZone",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[a-zA-Z0-9\\/\\+\\-\\_]+$",
+        "value": "^[a-zA-Z0-9\\/\\+\\-_]+$"
+      },
+      {
+        "id": "timestampformat-unicode-pattern",
+        "reason": "Use literal punctuation where Unicode regular expressions reject identity escapes.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.forecast#TimestampFormat",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[a-zA-Z0-9\\-\\:\\.\\,\\'\\s]+$",
+        "value": "^[a-zA-Z0-9\\-:\\.,'\\s]+$"
+      },
+      {
+        "id": "value-unicode-pattern",
+        "reason": "Use literal punctuation where Unicode regular expressions reject identity escapes.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.forecast#Value",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[a-zA-Z0-9\\_\\-]+$",
+        "value": "^[a-zA-Z0-9_\\-]+$"
+      }
+    ]
+  }
+}

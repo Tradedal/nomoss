@@ -1,0 +1,9 @@
+{
+  "serviceName": "DataPipeline",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/data-pipeline/service/2012-10-29/data-pipeline-2012-10-29.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "406b299c4ae1e2b2e9237ac3ae8c68e12a0b66241331c312556d4b2e2d9a65a2",
+    "serviceId": "com.amazonaws.datapipeline#DataPipeline"
+  }
+}

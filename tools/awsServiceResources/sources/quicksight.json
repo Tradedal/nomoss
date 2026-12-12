@@ -1,0 +1,62 @@
+{
+  "smithy": {
+    "specification": "refs/aws-api-models/models/quicksight/service/2018-04-01/quicksight-2018-04-01.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "ce1452668716318c77651c5bbb4a26e06d85a31aa17e03410f0c97161359f534",
+    "serviceId": "com.amazonaws.quicksight#QuickSight_20180401",
+    "corrections": [
+      {
+        "id": "actionconnectorname-unicode-pattern",
+        "reason": "Use Unicode mode escapes for literal punctuation and keep hyphens separate from character classes.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.quicksight#ActionConnectorName",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[A-Za-z0-9](?:[\\w- ]*[A-Za-z0-9])?$",
+        "value": "^[A-Za-z0-9](?:[\\w\\- ]*[A-Za-z0-9])?$"
+      },
+      {
+        "id": "dlpsettingname-unicode-pattern",
+        "reason": "Use Unicode mode escapes for literal punctuation and keep hyphens separate from character classes.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.quicksight#DlpSettingName",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[A-Za-z0-9](?:[\\w- &]*[A-Za-z0-9])?$",
+        "value": "^[A-Za-z0-9](?:[\\w\\- &]*[A-Za-z0-9])?$"
+      },
+      {
+        "id": "visualmessagelinkurl-unicode-pattern",
+        "reason": "Keep the outer anchors for a full string match and express any case alternatives with character classes.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.quicksight#VisualMessageLinkUrl",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^(?i)\\A(?:(?:https?://|mailto:)\\S*<<\\$.+?>>\\S*|https?://[a-z\\d.-]+\\.[a-z]{2,63}(?::\\d+)?(?:[/?#][^\\s]*)?|mailto:[^\\s@]+@[a-z\\d.-]+\\.[a-z]{2,63})\\z$",
+        "value": "^(?:(?:[Hh][Tt][Tt][Pp][Ss]?://|[Mm][Aa][Ii][Ll][Tt][Oo]:)\\S*<<\\$.+?>>\\S*|[Hh][Tt][Tt][Pp][Ss]?://[a-zA-Z\\d.-]+\\.[a-zA-Z]{2,63}(?::\\d+)?(?:[/?#][^\\s]*)?|[Mm][Aa][Ii][Ll][Tt][Oo]:[^\\s@]+@[a-zA-Z\\d.-]+\\.[a-zA-Z]{2,63})$"
+      },
+      {
+        "id": "visualmessagetext-unicode-pattern",
+        "reason": "Keep the outer anchors for a full string match and express any case alternatives with character classes.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.quicksight#VisualMessageText",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^\\A[\\p{L}\\p{M}\\p{N}\\s.,/\\\\:_()\\[\\]<>$!?'\"#@%+&|^\\-]*\\z$",
+        "value": "^[\\p{L}\\p{M}\\p{N}\\s.,/\\\\:_()\\[\\]<>$!?'\"#@%+&|^\\-]*$"
+      }
+    ]
+  }
+}

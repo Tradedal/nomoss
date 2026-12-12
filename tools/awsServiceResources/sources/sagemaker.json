@@ -1,0 +1,89 @@
+{
+  "serviceName": "SageMaker",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/sagemaker/service/2017-07-24/sagemaker-2017-07-24.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "0ff004d7a169119c362008a52d66f97129782fc4032d2130872481effcd7c96c",
+    "serviceId": "com.amazonaws.sagemaker#SageMaker",
+    "corrections": [
+      {
+        "id": "availabilityzone-unicode-pattern",
+        "reason": "A hyphen outside a character class matches literally. Remove its escape for Unicode mode.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.sagemaker#AvailabilityZone",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[a-z]+\\-[0-9a-z\\-]+$",
+        "value": "^[a-z]+-[0-9a-z\\-]+$"
+      },
+      {
+        "id": "customermetadatakey-unicode-pattern",
+        "reason": "The quantifier repeats a zero-width end assertion. One end assertion accepts the same strings.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.sagemaker#CustomerMetadataKey",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^([\\p{L}\\p{Z}\\p{N}_.:\\/=+\\-@]*)${1,128}$",
+        "value": "^([\\p{L}\\p{Z}\\p{N}_.:\\/=+\\-@]*)$"
+      },
+      {
+        "id": "customermetadatavalue-unicode-pattern",
+        "reason": "The quantifier repeats a zero-width end assertion. One end assertion accepts the same strings.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.sagemaker#CustomerMetadataValue",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^([\\p{L}\\p{Z}\\p{N}_.:\\/=+\\-@]*)${1,256}$",
+        "value": "^([\\p{L}\\p{Z}\\p{N}_.:\\/=+\\-@]*)$"
+      },
+      {
+        "id": "edgeversion-unicode-pattern",
+        "reason": "Remove redundant escapes from literal punctuation so JavaScript accepts the pattern in Unicode mode.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.sagemaker#EdgeVersion",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[a-zA-Z0-9\\ \\_\\.]+$",
+        "value": "^[a-zA-Z0-9 _\\.]+$"
+      },
+      {
+        "id": "fillingtransformationvalue-unicode-pattern",
+        "reason": "Remove redundant escapes from literal punctuation so JavaScript accepts the pattern in Unicode mode.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.sagemaker#FillingTransformationValue",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[a-zA-Z0-9\\_\\-]+$",
+        "value": "^[a-zA-Z0-9_\\-]+$"
+      },
+      {
+        "id": "trainingrepositorycredentialsproviderarn-unicode-pattern",
+        "reason": "Express the Java POSIX character sets as their ASCII ranges for JavaScript Unicode mode.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.sagemaker#TrainingRepositoryCredentialsProviderArn",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^arn:[\\p{Alnum}\\-]+:lambda:[\\p{Alnum}\\-]+:[0-9]{12}:function:",
+        "value": "^arn:[A-Za-z0-9\\-]+:lambda:[A-Za-z0-9\\-]+:[0-9]{12}:function:"
+      }
+    ]
+  }
+}

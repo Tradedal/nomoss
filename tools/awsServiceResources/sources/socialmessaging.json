@@ -1,0 +1,9 @@
+{
+  "serviceName": "SocialMessaging",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/socialmessaging/service/2024-01-01/socialmessaging-2024-01-01.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "e71ab89a032b27500f242d15ab00148fb8b8d8f67518b056e55cd00247d838c3",
+    "serviceId": "com.amazonaws.socialmessaging#SocialMessaging"
+  }
+}

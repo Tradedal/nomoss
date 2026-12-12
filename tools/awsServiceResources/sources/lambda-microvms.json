@@ -1,0 +1,9 @@
+{
+  "serviceName": "LambdaMicroVMs",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/lambda-microvms/service/2025-09-09/lambda-microvms-2025-09-09.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "1553849887e0154eae91b3960b5770e08798c404e2909bca65f06be5a9458dad",
+    "serviceId": "com.amazonaws.lambdamicrovms#LambdaMicrovms"
+  }
+}

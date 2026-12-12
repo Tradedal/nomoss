@@ -19,11 +19,11 @@ The report counts exported roots, reachable references, emitted validators, and 
 
 ```sh
 yarn exec tsx tools/compileAwsServiceResources.ts batch tools/awsServiceResources/sources/{codepipeline,dynamodb}.json
-yarn exec tsx tools/compileAwsServiceResources.ts tools/awsServiceResources/sources/ec2.json --manifest-operations
+yarn exec tsx tools/compileAwsServiceResources.ts tools/awsServiceResources/sources/ec2.json
 yarn generate:aws-credential-clients
 ```
 
-All three commands use the shared emitter and replace the checked SDK files in `providers/aws/sdk/generated/clients`. The EC2 command uses the operations selected in its manifest. `batch` generates all operations in each pinned service model. The credential command uses the operation lists in the [credential manifest](../../tools/awsServiceResources/sources/credentials.json).
+All three commands generate every operation in each pinned service model. They replace the files in `providers/aws/sdk/generated/clients` after the generated client passes validation.
 
 ## Verify generated clients
 

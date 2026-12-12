@@ -1,0 +1,9 @@
+{
+  "serviceName": "Braket",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/braket/service/2019-09-01/braket-2019-09-01.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "f4c76939dc9d254239b3b67989a103e39daeabf93a70c2864d515a9c326ae198",
+    "serviceId": "com.amazonaws.braket#Braket"
+  }
+}

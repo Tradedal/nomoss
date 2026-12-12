@@ -1,0 +1,26 @@
+{
+  "serviceName": "DataZone",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/datazone/service/2018-05-10/datazone-2018-05-10.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "777acfa1a58036b83fc4025523aa8ca57909cf64496014809d87b2e3a5bca613",
+    "serviceId": "com.amazonaws.datazone#DataZone",
+    "corrections": [
+      {
+        "id": "configuration-members-classification-unicode-pattern",
+        "reason": "The pattern treats the escaped punctuation as literal characters. Remove the redundant escapes so Effect can compile the same constraint in Unicode mode.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.datazone#Configuration",
+          "members",
+          "classification",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[\\w][\\w\\.\\-\\_]*$",
+        "value": "^[\\w][\\w\\.\\-_]*$"
+      }
+    ]
+  }
+}

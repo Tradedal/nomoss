@@ -32,16 +32,10 @@ When a property accepts a resource reference, Nomoss uses a selected output from
 
 ## Generate AWS service clients
 
-Pass one service manifest to generate every operation reachable from its pinned Smithy service. Resource-specific operation selections still apply to callers that request those operations explicitly. To regenerate the Cloud Control client from the project root, run:
+Pass a service manifest to publish every operation that its pinned Smithy model includes in the service. To regenerate the Cloud Control client from the project root, run:
 
 ```sh
 yarn exec tsx tools/compileAwsServiceResources.ts tools/awsServiceResources/sources/cloudcontrol.json
-```
-
-Use `--manifest-operations` to publish the operation list declared in a manifest. For example, the Lambda manifest lists the permission and function operations exposed by the current SDK. The command publishes them to the Lambda client's usual directory and fails if the manifest has no operation list.
-
-```sh
-yarn exec tsx tools/compileAwsServiceResources.ts tools/awsServiceResources/sources/lambda.json --manifest-operations
 ```
 
 To inspect one operation, pass its Smithy name with `--operation`. The generator checks the operation's TypeScript in a temporary directory under `.nomoss/codegen`, prints each checked file with its name, and removes the temporary directory when the command exits. The service client that applications import stays at its existing path.
@@ -50,7 +44,7 @@ To inspect one operation, pass its Smithy name with `--operation`. The generator
 yarn exec tsx tools/compileAwsServiceResources.ts tools/awsServiceResources/sources/s3.json --operation GetBucketTagging
 ```
 
-Use `batch` to process several service manifests with one compiled Smithy converter. Each client passes its TypeScript and Biome checks before publication. A service failure leaves its previous client in place during validation. The batch finishes the other services and reports any failures with their manifest paths.
+Use `batch` to process manifests one at a time with one compiled Smithy converter. The generator reports each manifest it cannot render. Biome formats the remaining clients and organizes their imports in one pass. A single TypeScript worker checks those files together with `--noEmit`. Lint and Effect plugin diagnostics run during repository review. If formatting or compilation fails, the generator reports the error once and leaves the previous clients in place.
 
 ```sh
 yarn exec tsx tools/compileAwsServiceResources.ts batch tools/awsServiceResources/sources/{cloudcontrol,iam,sqs}.json
@@ -70,8 +64,8 @@ Use the Registry schema for declared properties and the Smithy operation for req
 
 When adding management, follow the [resource management development guide](../../docs/development/effect-native-development.md#develop-resource-management). Verify a basic application workflow: create the resource, read it using saved identity, apply a representative change or replacement, and remove it after deleting the declaration. Record the properties and operations covered by the first workflow. Add cases for optional settings, integrations, permission changes, and recovery when those behaviors are ready to verify.
 
-## Generate credential exchange operations
+## Generate the clients used for credential exchange
 
-Run `yarn generate:aws-credential-clients` from the repository root after changing the [pinned credential models](sources/credentials.json). The command writes the AWS Sign-In, STS, SSO, and SSO OIDC clients in [sdk/generated/clients](../../providers/aws/sdk/generated/clients/) and the [partition lookup used to resolve AWS addresses](../../providers/aws/sdk/client-core/generated/partitions.ts). The [SDK credentials code](../../providers/aws/sdk/credentials/) calls the generated operations to obtain or renew credentials.
+Run `yarn generate:aws-credential-clients` from the repository root after changing the [pinned credential models](sources/credentials.json). The command publishes every operation in each of the AWS Sign-In, STS, SSO, and SSO OIDC models. It also writes the [partition lookup used to resolve AWS addresses](../../providers/aws/sdk/client-core/generated/partitions.ts). The [SDK credentials code](../../providers/aws/sdk/credentials/) imports the operations it needs to obtain or renew credentials.
 
 The Sign-In model comes from the AWS SDK for JavaScript repository. Place `codegen/sdk-codegen/aws-models/signin.json` from the revision in the credential manifest under `refs/aws-sdk-js-v3/`. Generation checks its SHA-256 before reading the model.

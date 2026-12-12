@@ -1,0 +1,9 @@
+{
+  "serviceName": "SageMakerGeospatial",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/sagemaker-geospatial/service/2020-05-27/sagemaker-geospatial-2020-05-27.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "b17a264041ab6cd16d723c42e529f91f46096b81b3a10a7b5be9b587902629ac",
+    "serviceId": "com.amazonaws.sagemakergeospatial#SageMakerGeospatial"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "serviceName": "LicenseManager",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/license-manager/service/2018-08-01/license-manager-2018-08-01.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "5cb09851012783b2f50613c1d289ac94136596eecaeb41d1a69cc70d0893abab",
+    "serviceId": "com.amazonaws.licensemanager#AWSLicenseManager"
+  }
+}

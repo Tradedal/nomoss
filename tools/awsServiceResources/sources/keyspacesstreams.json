@@ -1,0 +1,9 @@
+{
+  "serviceName": "KeyspacesStreams",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/keyspacesstreams/service/2024-09-09/keyspacesstreams-2024-09-09.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "2914d7086498f90d5a15d687a5e0d4a0611c1d66045e92515b7859a78249fe98",
+    "serviceId": "com.amazonaws.keyspacesstreams#KeyspacesStreams"
+  }
+}

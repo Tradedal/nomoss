@@ -1,0 +1,9 @@
+{
+  "serviceName": "PcaConnectorScep",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/pca-connector-scep/service/2018-05-10/pca-connector-scep-2018-05-10.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "03642cc2911e2ffb35fa699d2d460432234e1ec0dba3797904faffe77a36fc20",
+    "serviceId": "com.amazonaws.pcaconnectorscep#PcaConnectorScep"
+  }
+}

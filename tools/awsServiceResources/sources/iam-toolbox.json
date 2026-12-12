@@ -1,0 +1,9 @@
+{
+  "serviceName": "IAMToolbox",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/iam-toolbox/service/2018-05-10/iam-toolbox-2018-05-10.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "1b2a2f468a12bbfd135c574b86e7863990e99c68d571b6456307f085cf65e5e9",
+    "serviceId": "com.amazonaws.iamtoolbox#AuthRequestService"
+  }
+}

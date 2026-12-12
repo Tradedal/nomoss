@@ -1,0 +1,9 @@
+{
+  "serviceName": "ServiceCatalogAppRegistry",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/service-catalog-appregistry/service/2020-06-24/service-catalog-appregistry-2020-06-24.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "42e9c05b7de70a59b6f1218958683b47785222584b8bb9384826c11b4b8f0eff",
+    "serviceId": "com.amazonaws.servicecatalogappregistry#AWS242AppRegistry"
+  }
+}

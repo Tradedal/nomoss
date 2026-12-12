@@ -1,0 +1,9 @@
+{
+  "serviceName": "MigrationHubOrchestrator",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/migrationhuborchestrator/service/2021-08-28/migrationhuborchestrator-2021-08-28.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "4d40bf18c6183709bfdaae9ac1417309ed117da612282e8d065e86ed7965d3a8",
+    "serviceId": "com.amazonaws.migrationhuborchestrator#AWSMigrationHubOrchestrator"
+  }
+}

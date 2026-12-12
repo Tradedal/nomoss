@@ -1,0 +1,37 @@
+{
+  "serviceName": "PaymentCryptography",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/payment-cryptography/service/2021-09-14/payment-cryptography-2021-09-14.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "4aa023efb919d68df4c06aeed23a26c0fe05ec864b3e08a16e9be2908db8575d",
+    "serviceId": "com.amazonaws.paymentcryptography#PaymentCryptographyControlPlane",
+    "corrections": [
+      {
+        "id": "keyversion-unicode-pattern",
+        "reason": "The field requires exactly two characters. A fixed count leaves no alternative length for backtracking.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.paymentcryptography#KeyVersion",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[0-9A-Z]{2}+$",
+        "value": "^[0-9A-Z]{2}$"
+      },
+      {
+        "id": "optionalblockid-unicode-pattern",
+        "reason": "The field requires exactly two characters. A fixed count leaves no alternative length for backtracking.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.paymentcryptography#OptionalBlockId",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[0-9A-Z]{2}+$",
+        "value": "^[0-9A-Z]{2}$"
+      }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "serviceName": "Detective",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/detective/service/2018-10-26/detective-2018-10-26.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "8a7a814603e56f20a20dd5067f50243b90ff149723fd8f3b1b4d65bceeb06dab",
+    "serviceId": "com.amazonaws.detective#AmazonDetective"
+  }
+}

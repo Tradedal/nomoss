@@ -1,0 +1,9 @@
+{
+  "serviceName": "Personalize",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/personalize/service/2018-05-22/personalize-2018-05-22.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "1cd24395bc9e495437ab25660de92bc293bedaaf4ef513b33087866217457912",
+    "serviceId": "com.amazonaws.personalize#AmazonPersonalize"
+  }
+}

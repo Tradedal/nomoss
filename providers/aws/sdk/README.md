@@ -6,11 +6,7 @@
 
 ## Support
 
-The SDK signs requests with AWS Signature Version 4. Paginators follow continuation tokens to fetch the next page.
-
-The S3 client uploads and downloads objects. Applications that need parallel multipart uploads coordinate the parts themselves. A read error after the download stream starts ends the download. The Kinesis client reads subscriptions over HTTP/2.
-
-See [SDK feature support](https://github.com/Tradedal/nomoss/blob/dev/docs/application/aws-sdk-feature-support.md) for credentials, protocols, and transfer limits. [AWS operation coverage](https://github.com/Tradedal/nomoss/blob/dev/docs/application/aws-resource-coverage.md#foundational-sdk-inventory) describes what each client supports and which calls passed in AWS.
+See [shared SDK features and wire protocols](https://github.com/Tradedal/nomoss/blob/dev/docs/application/aws-sdk-feature-support.md) and [service client coverage](https://github.com/Tradedal/nomoss/blob/dev/docs/application/aws-sdk-client-coverage.md).
 
 ## Operation tracing
 

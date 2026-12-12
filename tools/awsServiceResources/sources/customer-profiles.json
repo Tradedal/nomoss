@@ -1,0 +1,9 @@
+{
+  "serviceName": "CustomerProfiles",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/customer-profiles/service/2020-08-15/customer-profiles-2020-08-15.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "3d84338686dad4f37fc84a696bd5679a88401724465b087094f893f441051a67",
+    "serviceId": "com.amazonaws.customerprofiles#CustomerProfiles_20200815"
+  }
+}

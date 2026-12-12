@@ -1,0 +1,9 @@
+{
+  "serviceName": "EMR",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/emr/service/2009-03-31/emr-2009-03-31.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "cff4f77057767f2010954968e34881199e6d306510ca2d8c4175a6deb2c02add",
+    "serviceId": "com.amazonaws.emr#ElasticMapReduce"
+  }
+}

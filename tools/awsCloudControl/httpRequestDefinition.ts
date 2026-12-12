@@ -52,6 +52,62 @@ export class AwsHttpRequestDefinition extends Context.Service<AwsHttpRequestDefi
         );
 
       /**
+       * A streaming blob has a separate HTTP encoding for each input form.
+       * The buffered encoder checks the same fields, with the body restricted
+       * to bytes. The stream encoder keeps the original input schema.
+       *
+       * @see ../../refs/smithy/docs/source-2.0/spec/streaming.rst (Streaming blobs)
+       * @see ../../refs/effect/packages/effect/src/http-api/HttpApiSchema.ts (StreamUint8Array)
+       */
+      const bufferedBlobInput = (
+        input: ts.Expression,
+        member: string,
+        required: boolean,
+      ) => {
+        const bytes = access(effectSchema, "Uint8Array");
+        const field = Match.value(required).pipe(
+          Match.when(true, () => bytes),
+          Match.orElse(() =>
+            call(access(effectSchema, "optionalKey"), [bytes]),
+          ),
+        );
+
+        return call(access(input, "mapFields"), [
+          call(access(struct, "assign"), [
+            factory.createObjectLiteralExpression([property(member, field)]),
+          ]),
+        ]);
+      };
+      /**
+       * The streamPayload helper gives event uploads their modeled union.
+       * The client uses it to frame individual events while the request is open.
+       *
+       * @see ../../refs/smithy/docs/source-2.0/spec/streaming.rst (Event streams)
+       * @see ../../refs/effect/packages/effect/src/http-api/HttpApiSchema.ts (StreamUint8Array)
+       */
+      const streamPayload = (
+        member: string,
+        input: ts.Expression,
+        contentType: string,
+        events?: ts.Expression,
+      ) =>
+        factory.createObjectLiteralExpression([
+          property("member", literal(member)),
+          property("input", input),
+          ...Option.toArray(
+            Option.map(Option.fromUndefinedOr(events), (events) =>
+              property("events", events),
+            ),
+          ),
+          property(
+            "schema",
+            call(access("HttpApiSchema", "StreamUint8Array"), [
+              jsonExpression({ contentType }),
+            ]),
+          ),
+        ]);
+
+      /**
        * The payloadEncoding helper applies the media type declared by Smithy.
        * AWS JSON RPC uses the version in that media type to interpret the request.
        *
@@ -168,7 +224,30 @@ export class AwsHttpRequestDefinition extends Context.Service<AwsHttpRequestDefi
           })),
         );
 
-        return { fields: Record.fromEntries(Arr.getSomes(fields)), queryMap };
+        const ordinary = Record.fromEntries(Arr.getSomes(fields));
+        const prefix = Arr.head(grouped.PREFIX_HEADERS ?? []);
+        const headers = Option.map(prefix, (binding) =>
+          operations.prefixHeaders(
+            schema,
+            Record.fromEntries(
+              Arr.map(grouped.HEADER ?? [], ([member, header]) =>
+                Tuple.make(member, header.name),
+              ),
+            ),
+            binding,
+          ),
+        );
+
+        const boundFields = Option.match(headers, {
+          onNone: () => ordinary,
+          onSome: (codec) => Record.set(ordinary, "headers", codec),
+        });
+
+        return {
+          fields: boundFields,
+          queryMap,
+          usesPrefixHeaders: Option.isSome(prefix),
+        };
       };
 
       const requestFieldsExpression = (
@@ -181,7 +260,7 @@ export class AwsHttpRequestDefinition extends Context.Service<AwsHttpRequestDefi
 
       const restXmlFieldSchemas = (
         input: ts.Expression,
-        { bindings, requestPrefixHeaders }: RestXmlOperation,
+        { bindings }: RestXmlOperation,
         withRest: boolean,
       ) => {
         const { fields } = requestFieldSchemas(
@@ -191,25 +270,7 @@ export class AwsHttpRequestDefinition extends Context.Service<AwsHttpRequestDefi
           withRest,
         );
 
-        return Option.match(requestPrefixHeaders, {
-          onNone: () => fields,
-          onSome: (prefixHeaders) => {
-            const names = Record.map(
-              Record.filter(
-                bindings.request,
-                ({ location }) => location === "HEADER",
-              ),
-              ({ name }) => name,
-            );
-            const headers = operations.prefixHeaders(
-              inputStruct(input, withRest),
-              names,
-              prefixHeaders,
-            );
-
-            return Record.set(fields, "headers", headers);
-          },
-        });
+        return fields;
       };
 
       /**
@@ -345,22 +406,8 @@ export class AwsHttpRequestDefinition extends Context.Service<AwsHttpRequestDefi
         // See Effect HttpApiEndpoint (PayloadMap) and Smithy IDL, Streaming.
         const buffered = Option.match(stream, {
           onNone: () => selected,
-          onSome: ({ member, required }) => {
-            const bytes = access(effectSchema, "Uint8Array");
-            const field = Match.value(required).pipe(
-              Match.when(true, () => bytes),
-              Match.orElse(() =>
-                call(access(effectSchema, "optionalKey"), [bytes]),
-              ),
-            );
-            return call(access(selected, "mapFields"), [
-              call(access(struct, "assign"), [
-                factory.createObjectLiteralExpression([
-                  property(member, field),
-                ]),
-              ]),
-            ]);
-          },
+          onSome: ({ member, required }) =>
+            bufferedBlobInput(selected, member, required),
         });
 
         const value = identifier("value");
@@ -437,16 +484,7 @@ export class AwsHttpRequestDefinition extends Context.Service<AwsHttpRequestDefi
               Record.set(
                 fields,
                 "streamPayload",
-                factory.createObjectLiteralExpression([
-                  property("member", literal(member)),
-                  property("input", selected),
-                  property(
-                    "schema",
-                    call(access("HttpApiSchema", "StreamUint8Array"), [
-                      jsonExpression({ contentType: request.contentType }),
-                    ]),
-                  ),
-                ]),
+                streamPayload(member, selected, request.contentType),
               ),
           }),
         );
@@ -536,7 +574,6 @@ export class AwsHttpRequestDefinition extends Context.Service<AwsHttpRequestDefi
         const payload = pipe(
           Record.toEntries(bindings),
           Arr.findFirst(([, binding]) => binding.location === "PAYLOAD"),
-          Option.map(([member]) => member),
         );
 
         const usesDocumentBody = Predicate.Struct({
@@ -544,7 +581,7 @@ export class AwsHttpRequestDefinition extends Context.Service<AwsHttpRequestDefi
           requestBlob: Predicate.isUndefined,
           payload: Option.isNone,
         });
-        const { fields, queryMap } = requestFieldSchemas(
+        const { fields, queryMap, usesPrefixHeaders } = requestFieldSchemas(
           input,
           bindings,
           usesDocumentBody({ body, requestBlob, payload }),
@@ -559,17 +596,32 @@ export class AwsHttpRequestDefinition extends Context.Service<AwsHttpRequestDefi
             return queryParams("query", args);
           }),
           Option.map(
-            Option.fromUndefinedOr(requestBlob),
-            ({ member, contentType }) =>
+            Option.fromUndefinedOr(requestBlob).pipe(
+              Option.filter(({ eventStream }) => eventStream === undefined),
+            ),
+            ({ member, contentType, streaming, required }) =>
               blobRequest("payload", [
-                input,
+                Match.value(streaming).pipe(
+                  Match.when(true, () =>
+                    bufferedBlobInput(
+                      inputStruct(input, withRest),
+                      member,
+                      required,
+                    ),
+                  ),
+                  Match.orElse(() => input),
+                ),
                 expressionArrow("value", access("value", member)),
                 literal(contentType),
               ]),
           ),
         ]);
 
-        const structuredPayload = Option.map(payload, (member) => {
+        const structuredPayload = Option.filter(
+          payload,
+          ([, binding]) => !binding.text,
+        );
+        const bodySchema = Option.map(payload, ([member, binding]) => {
           const contentType = Option.fromUndefinedOr(requestMediaType).pipe(
             Option.getOrThrowWith(
               () =>
@@ -582,13 +634,30 @@ export class AwsHttpRequestDefinition extends Context.Service<AwsHttpRequestDefi
             access(inputStruct(input, withRest), "fields"),
             member,
           );
-
-          return encodeOnly(
-            input,
-            payloadSchema,
-            access("value", member),
-            "asJson",
-            contentType,
+          const field = access("value", member);
+          return Match.value(binding.text).pipe(
+            Match.when(true, () =>
+              encodeOnly(
+                input,
+                access(effectSchema, "String"),
+                factory.createBinaryExpression(
+                  field,
+                  ts.SyntaxKind.QuestionQuestionToken,
+                  literal(""),
+                ),
+                "asText",
+                contentType,
+              ),
+            ),
+            Match.orElse(() =>
+              encodeOnly(
+                input,
+                call(identifier("awsJsonPayloadText"), [payloadSchema]),
+                field,
+                "asText",
+                contentType,
+              ),
+            ),
           );
         });
 
@@ -599,18 +668,54 @@ export class AwsHttpRequestDefinition extends Context.Service<AwsHttpRequestDefi
             Record.set(fields, field, expression),
         );
 
-        const requestFields = Option.match(structuredPayload, {
+        const requestFields = Option.match(bodySchema, {
           onNone: () => encodedFields,
           onSome: (schema) => Record.set(encodedFields, "payload", schema),
         });
+        const stream = Option.fromUndefinedOr(requestBlob).pipe(
+          Option.filter(({ streaming }) => streaming),
+          Option.map(({ member, contentType, eventStream, required }) => {
+            // Polly permits callers to omit ActionStream. The frame encoder
+            // needs the inner event schema only when a stream is supplied.
+            // See ../../refs/effect/packages/effect/src/Schema.ts (requiredKey).
+            const events = Option.fromUndefinedOr(eventStream).pipe(
+              Option.map(() => {
+                const field = access(
+                  access(inputStruct(input, withRest), "fields"),
+                  member,
+                );
+                const stream = Match.value(required).pipe(
+                  Match.when(true, () => field),
+                  Match.orElse(() =>
+                    call(access(effectSchema, "requiredKey"), [field]),
+                  ),
+                );
+                return access(stream, "event");
+              }),
+              Option.getOrUndefined,
+            );
+            return streamPayload(member, input, contentType, events);
+          }),
+        );
 
         return {
-          expression: requestFieldsExpression(requestFields),
-          imports: Arr.map(
-            codecs,
-            ({ importDeclaration }) => importDeclaration,
+          expression: requestFieldsExpression(
+            Option.match(stream, {
+              onNone: () => requestFields,
+              onSome: (payload) =>
+                Record.set(requestFields, "streamPayload", payload),
+            }),
           ),
-          payload: Option.isSome(structuredPayload),
+          imports: Arr.appendAll(
+            Arr.map(codecs, ({ importDeclaration }) => importDeclaration),
+            Option.toArray(
+              Option.map(structuredPayload, () =>
+                namedImport("@nomoss/aws/json-codecs", ["awsJsonPayloadText"]),
+              ),
+            ),
+          ),
+          usesPrefixHeaders,
+          payload: Option.isSome(bodySchema) || Option.isSome(stream),
         };
       };
 

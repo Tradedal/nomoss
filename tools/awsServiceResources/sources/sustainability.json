@@ -1,0 +1,9 @@
+{
+  "serviceName": "Sustainability",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/sustainability/service/2018-05-10/sustainability-2018-05-10.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "042d12dd500b26fe70f01bf0c858c809b437ff121905d32b5d577deb8d7739d7",
+    "serviceId": "com.amazonaws.sustainability#AwsSustainabilityApiService"
+  }
+}

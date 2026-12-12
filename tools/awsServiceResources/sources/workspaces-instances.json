@@ -1,0 +1,9 @@
+{
+  "serviceName": "WorkspacesInstances",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/workspaces-instances/service/2022-07-26/workspaces-instances-2022-07-26.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "4bc7339bd6888ac8e0bfc748f868f87980eb6bbb6e76f334051c2b66141a6b81",
+    "serviceId": "com.amazonaws.workspacesinstances#EUCMIFrontendAPIService"
+  }
+}

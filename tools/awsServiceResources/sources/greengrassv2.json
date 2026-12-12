@@ -1,0 +1,9 @@
+{
+  "serviceName": "GreengrassV2",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/greengrassv2/service/2020-11-30/greengrassv2-2020-11-30.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "e0c324d26e877ff05a37ef087a68def9d29b0736941f9a263e2182fd0d4ad608",
+    "serviceId": "com.amazonaws.greengrassv2#GreengrassV2"
+  }
+}

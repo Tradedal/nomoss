@@ -1,0 +1,9 @@
+{
+  "serviceName": "Evs",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/evs/service/2023-07-27/evs-2023-07-27.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "d6b3b0d5205234ff968d1d8e5a97832b7e80b1a1613fbe83b52ce5dbe2429e7c",
+    "serviceId": "com.amazonaws.evs#AmazonElasticVMwareService"
+  }
+}

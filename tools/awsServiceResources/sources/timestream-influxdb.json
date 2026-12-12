@@ -1,0 +1,24 @@
+{
+  "serviceName": "TimestreamInfluxDB",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/timestream-influxdb/service/2023-01-27/timestream-influxdb-2023-01-27.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "1db752436ec3326705c2f9f31bca40f299b73c5669536e9626645f970743055c",
+    "serviceId": "com.amazonaws.timestreaminfluxdb#AmazonTimestreamInfluxDB",
+    "corrections": [
+      {
+        "id": "arn-unicode-pattern",
+        "reason": "Use Unicode mode escapes for literal punctuation and keep hyphens separate from character classes.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.timestreaminfluxdb#Arn",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^arn:aws[a-z\\-]*:timestream\\-influxdb:[a-z0-9\\-]+:[0-9]{12}:(db\\-instance|db\\-cluster|db\\-parameter\\-group|db\\-backup)/[a-zA-Z0-9]{3,64}$",
+        "value": "^arn:aws[a-z\\-]*:timestream-influxdb:[a-z0-9\\-]+:[0-9]{12}:(db-instance|db-cluster|db-parameter-group|db-backup)/[a-zA-Z0-9]{3,64}$"
+      }
+    ]
+  }
+}

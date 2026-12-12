@@ -14,6 +14,7 @@ import java.util.function.Predicate;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import software.amazon.smithy.aws.traits.auth.SigV4Trait;
+import software.amazon.smithy.aws.traits.auth.UnsignedPayloadTrait;
 import software.amazon.smithy.aws.traits.protocols.AwsJson1_0Trait;
 import software.amazon.smithy.aws.traits.protocols.AwsJson1_1Trait;
 import software.amazon.smithy.aws.traits.protocols.AwsProtocolTrait;
@@ -46,15 +47,18 @@ import software.amazon.smithy.model.shapes.Shape;
 import software.amazon.smithy.model.shapes.ShapeId;
 import software.amazon.smithy.model.shapes.StructureShape;
 import software.amazon.smithy.model.traits.ErrorTrait;
+import software.amazon.smithy.model.traits.HttpBearerAuthTrait;
 import software.amazon.smithy.model.traits.IdempotencyTokenTrait;
 import software.amazon.smithy.model.traits.InputTrait;
 import software.amazon.smithy.model.traits.LengthTrait;
 import software.amazon.smithy.model.traits.PaginatedTrait;
 import software.amazon.smithy.model.traits.PatternTrait;
 import software.amazon.smithy.model.traits.RetryableTrait;
+import software.amazon.smithy.model.traits.RequiredTrait;
 import software.amazon.smithy.model.traits.StreamingTrait;
 import software.amazon.smithy.model.traits.TimestampFormatTrait;
 import software.amazon.smithy.model.traits.Trait;
+import software.amazon.smithy.protocol.traits.Rpcv2CborTrait;
 import software.amazon.smithy.model.traits.UnitTypeTrait;
 import software.amazon.smithy.model.traits.XmlNamespaceTrait;
 import software.amazon.smithy.openapi.OpenApiConfig;
@@ -112,7 +116,7 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
    */
   static Node compileAddresses(Model model, ServiceShape service, List<ShapeId> operations) {
     var ruleSet = service.expectTrait(EndpointRuleSetTrait.class).getEndpointRuleSet();
-    var signingName = service.expectTrait(SigV4Trait.class).getName();
+    var signingName = service.getTrait(SigV4Trait.class).map(SigV4Trait::getName).orElse("");
     var partitions = readPartitions().getPartitions();
     var contextIndex = ContextIndex.of(model);
 
@@ -131,6 +135,7 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
       var parameter = switch (namespace) {
         case "com.amazonaws.s3" -> "Bucket";
         case "com.amazonaws.s3control" -> "AccountId";
+        case "com.amazonaws.sesv2" -> "EndpointId";
         default -> "";
       };
       var member = members.entrySet().stream()
@@ -163,6 +168,17 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
             .withMember("member", binding.member())
             .withMember("routes", compileModes(ruleSet, signingName, partitions,
                 new RouteContext(arguments, false, "AccountId", ACCOUNT_PROBE, false)))
+            .build();
+        // The OptionalHost route lets SES use the regional rules for an
+        // ordinary send and select SigV4a when the caller supplies a global ID.
+        // See refs/smithy/docs/source-2.0/additional-specs/rules-engine/parameters.rst (contextParam).
+        case "EndpointId" -> Node.objectNodeBuilder()
+            .withMember("_tag", "OptionalHost")
+            .withMember("member", binding.member())
+            .withMember("absent", compileModes(ruleSet, signingName, partitions,
+                new RouteContext(arguments, false, binding.parameter(), "", false)))
+            .withMember("present", compileModes(ruleSet, signingName, partitions,
+                new RouteContext(arguments, false, binding.parameter(), "nomoss-probe.global", false)))
             .build();
         default -> compileModes(ruleSet, signingName, partitions,
             new RouteContext(arguments, binding.usesInput(), "", "", false));
@@ -588,7 +604,7 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
 
     return auth.toNode().expectArrayNode().getElements().stream()
         .map(Node::expectObjectNode)
-        .filter(scheme -> List.of("sigv4", "sigv4-s3express")
+        .filter(scheme -> List.of("sigv4", "sigv4a", "sigv4-s3express")
             .contains(scheme.expectStringMember("name").getValue()))
         .findFirst()
         .map(scheme -> signingOverrides(scheme, signingName, region));
@@ -603,7 +619,8 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
       ObjectNode scheme, String serviceSigningName, String region) {
     return Node.objectNodeBuilder()
         .withOptionalMember("authScheme", scheme.getStringMember("name")
-            .filter(name -> name.getValue().equals("sigv4-s3express")))
+            .filter(name -> !name.getValue().equals("sigv4")))
+        .withOptionalMember("signingRegionSet", scheme.getArrayMember("signingRegionSet"))
         .withOptionalMember("signingName", scheme.getStringMember("signingName")
             .filter(name -> !name.getValue().equals(serviceSigningName)))
         .withOptionalMember("signingRegion", scheme.getStringMember("signingRegion")
@@ -645,8 +662,9 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
   @Override
   public List<OpenApiProtocol<? extends Trait>> getProtocols() {
     return List.of(
-        new AwsJsonProtocol<>(AwsJson1_0Trait.class, "application/x-amz-json-1.0"),
-        new AwsJsonProtocol<>(AwsJson1_1Trait.class, "application/x-amz-json-1.1"),
+        new RpcProtocol<>(AwsJson1_0Trait.class, "application/x-amz-json-1.0"),
+        new RpcProtocol<>(AwsJson1_1Trait.class, "application/x-amz-json-1.1"),
+        new RpcProtocol<>(Rpcv2CborTrait.class, "application/cbor"),
         new AwsQueryOpenApiProtocol<>(AwsQueryTrait.class, true),
         new AwsQueryOpenApiProtocol<>(Ec2QueryTrait.class, false),
         new AwsRestXmlOpenApiProtocol());
@@ -767,18 +785,18 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
   }
 
   /**
-   * The AwsJsonProtocol class gives each projected operation a separate
-   * OpenAPI document. The HTTP path is shared, so the X-Amz-Target header
-   * identifies the operation on the wire. The selected protocol version
-   * determines the media type for requests and responses.
+   * AWS JSON identifies a call by X-Amz-Target. Smithy RPC v2 places both
+   * shape names in the path and identifies the encoding in Smithy-Protocol.
+   * Both protocols send a single structure as the buffered request body.
    *
    * @see "AWS JSON 1.0 and 1.1, Identification for claiming"
+   * @see "refs/smithy/docs/source-2.0/additional-specs/protocols/smithy-rpc-v2-cbor.rst (Request serialization)"
    */
-  public static final class AwsJsonProtocol<P extends AwsProtocolTrait> implements OpenApiProtocol<P> {
+  public static final class RpcProtocol<P extends Trait> implements OpenApiProtocol<P> {
     private final Class<P> protocolType;
     private final String contentType;
 
-    private AwsJsonProtocol(Class<P> protocolType, String contentType) {
+    private RpcProtocol(Class<P> protocolType, String contentType) {
       this.protocolType = protocolType;
       this.contentType = contentType;
     }
@@ -804,7 +822,9 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
     /** {@inheritDoc} */
     @Override
     public String getOperationUri(Context<P> context, OperationShape operation) {
-      return "/";
+      return context.getProtocolTrait() instanceof Rpcv2CborTrait
+          ? "/service/" + context.getService().getId().getName() + "/operation/" + operation.getId().getName()
+          : "/";
     }
 
     /** {@inheritDoc} */
@@ -824,9 +844,13 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
       var events = EventStreamIndex.of(context.getModel()).getOutputInfo(operation);
       var description = OperationObject.builder()
           .operationId(operation.getId().getName())
-          .addParameter(targetHeader(context.getService(), operation))
           .requestBody(requestBody(context, operation))
           .putResponse("200", successResponse(context, operation, events));
+
+      var parameters = context.getProtocolTrait() instanceof Rpcv2CborTrait
+          ? List.of(header("Smithy-Protocol", "rpc-v2-cbor"), header("Accept", contentType))
+          : List.of(header("X-Amz-Target", context.getService().getId().getName() + "." + operation.getId().getName()));
+      parameters.forEach(description::addParameter);
 
       events.ifPresent(info -> {
         if (info.hasInitialMessage()) {
@@ -842,16 +866,11 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
       return Optional.of(Operation.create(method, uri, description));
     }
 
-    /**
-     * The targetHeader method constrains X-Amz-Target to the Smithy
-     * service name and operation name that AWS expects.
-     */
-    private static ParameterObject targetHeader(ServiceShape service, OperationShape operation) {
-      var target = service.getId().getName() + "." + operation.getId().getName();
-      var schema = Schema.builder().type("string").enumValues(List.of(target)).build();
+    private static ParameterObject header(String name, String value) {
+      var schema = Schema.builder().type("string").enumValues(List.of(value)).build();
 
       return ParameterObject.builder()
-          .name("X-Amz-Target")
+          .name(name)
           .in("header")
           .required(true)
           .schema(schema)
@@ -892,7 +911,7 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
       var content = Optional.of(operation.getOutputShape())
           .filter(id -> !id.equals(UnitTypeTrait.UNIT))
           .map(id -> context.getModel().expectShape(id, StructureShape.class))
-          .filter(output -> !output.members().isEmpty())
+          .filter(output -> context.getProtocolTrait() instanceof Rpcv2CborTrait || !output.members().isEmpty())
           .map(context::createRef)
           .map(schema -> MediaTypeObject.builder().schema(schema).build())
           .map(media -> Map.of(contentType, media))
@@ -950,13 +969,15 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
    * @see EventStreamInfo#getEvents
    * @see AwsProtocolTrait#getEventStreamHttp
    */
-  static ObjectNode eventStreamMetadata(Context<? extends AwsProtocolTrait> context, EventStreamInfo info) {
+  static ObjectNode eventStreamMetadata(Context<? extends Trait> context, EventStreamInfo info) {
+    if (!(context.getProtocolTrait() instanceof AwsProtocolTrait protocol)) {
+      throw new IllegalArgumentException("AWS event streams require an AWS protocol");
+    }
     var events = info.getEvents().entrySet().stream()
         .sorted(Map.Entry.comparingByKey())
         .collect(ObjectNode.collectStringKeys(
             Map.Entry::getKey, event -> context.createRef(event.getValue()).toNode()));
 
-    var protocol = context.getProtocolTrait();
     var http2 = Stream.of(protocol.getEventStreamHttp(), protocol.getHttp())
         .filter(versions -> !versions.isEmpty())
         .findFirst()
@@ -987,7 +1008,10 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
     public void before(Context<? extends Trait> context, OpenApi.Builder builder) {
       var service = context.getService();
       var protocol = context.getProtocolTrait();
-      var signingName = service.expectTrait(SigV4Trait.class).getName();
+      var signingName = service.getTrait(SigV4Trait.class).map(SigV4Trait::getName);
+      var bearer = signingName.isEmpty()
+          ? Optional.of(service.expectTrait(HttpBearerAuthTrait.class)).map(auth -> Node.from("httpBearerAuth"))
+          : Optional.<Node>empty();
       var queryCompatible = service.getTrait(AwsQueryCompatibleTrait.class)
           .map(trait -> Node.from(true));
       var restXml = Optional.of(protocol).filter(RestXmlTrait.class::isInstance);
@@ -996,7 +1020,8 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
           .withMember("service", service.getId().toString())
           .withMember("version", service.getVersion())
           .withMember("protocol", protocol.toShapeId().getName())
-          .withMember("signingName", signingName)
+          .withOptionalMember("signingName", signingName.map(Node::from))
+          .withOptionalMember("authScheme", bearer)
           .withOptionalMember("awsQueryCompatible", queryCompatible)
           .withOptionalMember("xmlNamespace", xmlNamespace(service, protocol))
           .withOptionalMember("restXml", restXml)
@@ -1046,6 +1071,13 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
 
       var result = operation.toBuilder()
           .putExtension("x-aws-idempotency-tokens", tokenNames(converter, input));
+
+      // Lex RecognizeUtterance still requires SigV4 credentials when the caller
+      // supplies buffered audio. Shape#getTrait carries the payload exemption
+      // independently of OpenAPI security (refs/smithy/docs/source-2.0/aws/aws-auth.rst,
+      // aws.auth#unsignedPayload).
+      shape.getTrait(UnsignedPayloadTrait.class)
+          .ifPresent(trait -> result.putExtension("x-aws-unsigned-payload", Node.from(true)));
 
       if (shape.hasTrait(PaginatedTrait.ID)) {
         var pagination = PaginatedIndex.of(context.getModel())
@@ -1100,17 +1132,25 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
       var converter = context.getJsonSchemaConverter();
 
       Predicate<HttpBinding> isPayload = binding -> binding.getLocation() == HttpBinding.Location.PAYLOAD;
-      Predicate<HttpBinding> isStructured = binding ->
-          model.expectShape(binding.getMember().getTarget()).isStructureShape();
-      var isNonStructuredPayload = isPayload.and(isStructured.negate());
+      // Medical Imaging sends the selected MetadataUpdates variant as a
+      // JSON object. Only streaming unions require event framing.
+      // See refs/smithy/docs/source-2.0/aws/protocols/aws-restjson1-protocol.rst (union).
+      Predicate<HttpBinding> isStructured = binding -> {
+        var target = model.expectShape(binding.getMember().getTarget());
+        return target.isStructureShape() || target.isDocumentShape()
+            || (target.isUnionShape() && !target.hasTrait(StreamingTrait.ID));
+      };
+      Predicate<HttpBinding> isText = binding ->
+          model.expectShape(binding.getMember().getTarget()).isStringShape();
+      var isBinaryPayload = isPayload.and(isStructured.or(isText).negate());
 
       var bindings = index.getRequestBindings(shape).values().stream()
-          .collect(Collectors.partitioningBy(isNonStructuredPayload));
+          .collect(Collectors.partitioningBy(isBinaryPayload));
 
       var fields = bindings.get(false).stream()
           .collect(ObjectNode.collectStringKeys(
               binding -> converter.toPropertyName(binding.getMember()),
-              binding -> restJsonBinding(shape, binding)));
+              binding -> restJsonBinding(shape, binding, isPayload.and(isText).test(binding))));
 
       var payload = bindings.get(true).stream()
           .findFirst()
@@ -1126,85 +1166,120 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
           .putExtension("x-aws-errors", errors)
           .putExtension("x-aws-http-bindings", fields);
 
+      // REST JSON sends the initial response fields in HTTP headers and status.
+      // See refs/smithy/docs/source-2.0/aws/amazon-eventstream.rst (Initial Message Events).
+      var events = EventStreamIndex.of(model).getOutputInfo(shape);
+      events.ifPresent(info -> result.putExtension("x-aws-event-stream",
+          eventStreamMetadata(context, info)));
+
       payload.ifPresent(metadata -> result.putExtension("x-aws-binary-request", metadata));
-      restJsonBinaryResponse(context, index, shape)
-          .ifPresent(metadata -> result.putExtension("x-aws-binary-response", metadata));
+      restJsonResponse(context, index, shape, events.isPresent())
+          .ifPresent(metadata -> result.putExtension("x-aws-rest-response", metadata));
     }
 
     /**
-     * The restJsonBinaryRequest method lets the emitter send a buffered blob
-     * using the media type Smithy derives from its payload shape. An operation
-     * that binds a stream or a non-blob shape to the entire body fails
-     * generation because this client has no request codec for it.
+     * The restJsonBinaryRequest method retains the media type the service
+     * expects for a payload. An event stream requires message framing.
+     * A streaming blob can send bytes without that framing.
      *
      * @see "refs/smithy/docs/source-2.0/aws/protocols/aws-restjson1-protocol.rst (Content-Type)"
      * @see HttpBindingIndex#determineRequestContentType
+     * @see EventStreamIndex#getInputInfo
      */
     private static ObjectNode restJsonBinaryRequest(
         Model model, HttpBindingIndex index, OperationShape operation, MemberShape member, String name) {
       var target = model.expectShape(member.getTarget());
-      if (!isBufferedBlob(target)) {
+      var events = EventStreamIndex.of(model).getInputInfo(operation);
+      if (!target.isBlobShape() && events.isEmpty()) {
         throw new IllegalArgumentException(
             operation.getId() + " requires a REST JSON payload codec for " + target.getType());
       }
 
-      var contentType = index.determineRequestContentType(operation, "application/json")
+      var contentType = index.determineRequestContentType(
+          operation, "application/json", events.isPresent() ? "application/vnd.amazon.eventstream" : null)
           .orElseThrow();
 
       return Node.objectNode()
           .withMember("member", name)
-          .withMember("contentType", contentType);
+          .withMember("contentType", contentType)
+          .withMember("streaming", target.hasTrait(StreamingTrait.ID))
+          .withOptionalMember("eventStream", events.map(info -> Node.from(true)))
+          .withMember("required", member.hasTrait(RequiredTrait.ID));
     }
 
     /**
-     * The restJsonBinaryResponse method lets the emitter use the full output
-     * shape for replies such as Lambda Invoke. The body carries the raw bytes
-     * and a function error can arrive in the FunctionError header. The client
-     * fills an {@code httpResponseCode} member from the received HTTP status,
-     * which can vary by invocation type. Replies without a buffered blob use
-     * the OpenAPI response schema.
+     * The restJsonResponse method gives the caller access to the headers
+     * before it reads a streamed payload such as a CodeArtifact package file.
+     * The output binding identifies the body member for both byte and event
+     * streams, while Smithy gives event frames their own media type.
      *
      * @see "refs/smithy/docs/source-2.0/spec/http-bindings.rst (httpPayload, httpHeader, and httpResponseCode)"
+     * @see "refs/smithy/docs/source-2.0/spec/streaming.rst (Data streams)"
      * @see HttpBindingIndex#determineResponseContentType
      */
-    private static Optional<ObjectNode> restJsonBinaryResponse(
-        Context<? extends Trait> context, HttpBindingIndex index, OperationShape operation) {
-      var payload = index.getResponseBindings(operation, HttpBinding.Location.PAYLOAD);
-      if (payload.isEmpty()) {
-        return Optional.empty();
-      }
-
-      var member = payload.get(0).getMember();
-      var target = context.getModel().expectShape(member.getTarget());
-      if (!isBufferedBlob(target)) {
-        return Optional.empty();
-      }
-
+    private static Optional<ObjectNode> restJsonResponse(
+        Context<? extends Trait> context, HttpBindingIndex index, OperationShape operation, boolean eventStream) {
       var converter = context.getJsonSchemaConverter();
-      var headers = index.getResponseBindings(operation, HttpBinding.Location.HEADER).stream()
-          .collect(ObjectNode.collectStringKeys(
-              header -> converter.toPropertyName(header.getMember()),
-              header -> Node.from(header.getLocationName().toLowerCase(Locale.ROOT))));
+      var payload = index.getResponseBindings(operation, HttpBinding.Location.PAYLOAD).stream()
+          .findFirst()
+          .map(HttpBinding::getMember)
+          .flatMap(member -> {
+            var target = context.getModel().expectShape(member.getTarget());
+            if (!eventStream && !target.isBlobShape() && !target.isStringShape() && !target.isDocumentShape()) {
+              return Optional.empty();
+            }
+            var streamingBlob = target.isBlobShape() && target.hasTrait(StreamingTrait.ID);
+            return Optional.of(Node.objectNodeBuilder()
+                .withMember("member", converter.toPropertyName(member))
+                .withOptionalMember("document", Optional.of(true).filter(value -> target.isDocumentShape()).map(Node::from))
+                .withOptionalMember("text", Optional.of(true).filter(value -> target.isStringShape()).map(Node::from))
+                .withMember("contentType", index.determineResponseContentType(operation, "application/json",
+                    eventStream ? "application/vnd.amazon.eventstream" : null).orElseThrow())
+                .withOptionalMember("streaming", Optional.of(true).filter(value -> streamingBlob).map(Node::from))
+                .withOptionalMember("required", Optional.of(true)
+                    .filter(value -> member.hasTrait(RequiredTrait.ID)).map(Node::from))
+                .build());
+          });
+
+      var prefix = index.getResponseBindings(operation, HttpBinding.Location.PREFIX_HEADERS).stream()
+          .findFirst().map(binding -> Node.objectNode()
+              .withMember("member", converter.toPropertyName(binding.getMember()))
+              .withMember("name", binding.getLocationName()));
+      if (prefix.isPresent() && payload.flatMap(body -> body.getBooleanMember("text")).isEmpty()) {
+        throw new IllegalArgumentException(operation.getId() + " requires a prefix header response codec");
+      }
       var status = index.getResponseBindings(operation, HttpBinding.Location.RESPONSE_CODE)
           .stream()
           .findFirst()
           .map(binding -> Node.from(converter.toPropertyName(binding.getMember())));
+      if (payload.isEmpty() && status.isEmpty()) {
+        return Optional.empty();
+      }
 
-      var contentType = index.determineResponseContentType(operation, "application/json")
-          .orElseThrow();
+      // Customer Profiles sends JSON beside the HTTP status. Only a response
+      // with neither a payload nor document fields can skip body decoding.
+      // See HttpBindingIndex#getResponseBindings and refs/smithy/docs/source-2.0/spec/http-bindings.rst (httpResponseCode).
+      var statusOnly = status.filter(ignored -> payload.isEmpty()
+          && index.getResponseBindings(operation, HttpBinding.Location.DOCUMENT).isEmpty());
+
+      var headers = index.getResponseBindings(operation, HttpBinding.Location.HEADER).stream()
+          .collect(ObjectNode.collectStringKeys(
+              header -> converter.toPropertyName(header.getMember()),
+              header -> Node.from(header.getLocationName().toLowerCase(Locale.ROOT))));
+      if (payload.isEmpty() && statusOnly.isEmpty() && !headers.getMembers().isEmpty()) {
+        throw new IllegalArgumentException(
+            operation.getId() + " requires a REST JSON codec for a status response with headers");
+      }
       var output = context.createRef(operation.getOutputShape()).toNode();
 
       return Optional.of(Node.objectNodeBuilder()
           .withMember("output", output)
-          .withMember("member", converter.toPropertyName(member))
-          .withMember("contentType", contentType)
+          .withOptionalMember("payload", payload)
+          .withOptionalMember("prefixHeaders", prefix)
           .withMember("headers", headers)
           .withOptionalMember("status", status)
+          .withOptionalMember("statusOnly", statusOnly.map(ignored -> Node.from(true)))
           .build());
-    }
-
-    private static boolean isBufferedBlob(Shape target) {
-      return target.isBlobShape() && !target.hasTrait(StreamingTrait.ID);
     }
 
     /**
@@ -1215,10 +1290,11 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
      * @see "refs/smithy/docs/source-2.0/spec/http-bindings.rst (httpQueryParams)"
      * @see HttpBindingIndex#getRequestBindings
      */
-    private static ObjectNode restJsonBinding(OperationShape shape, HttpBinding binding) {
+    private static ObjectNode restJsonBinding(OperationShape shape, HttpBinding binding, boolean text) {
       return switch (binding.getLocation()) {
-        case LABEL, QUERY, QUERY_PARAMS, HEADER, DOCUMENT, PAYLOAD -> Node.objectNode()
+        case LABEL, QUERY, QUERY_PARAMS, HEADER, PREFIX_HEADERS, DOCUMENT, PAYLOAD -> Node.objectNode()
             .withMember("location", binding.getLocation().toString())
+            .withOptionalMember("text", Optional.of(true).filter(value -> text).map(Node::from))
             .withMember("name", binding.getLocationName());
         default -> throw new IllegalArgumentException(
             shape.getId() + " uses an unsupported REST JSON binding: " + binding.getLocation());

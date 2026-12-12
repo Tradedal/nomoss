@@ -1,0 +1,9 @@
+{
+  "serviceName": "MediaTailor",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/mediatailor/service/2018-04-23/mediatailor-2018-04-23.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "ed388972f230e0d8cde53ed77f020aab1d1ebd8a1b628766686eba1661ebd3ca",
+    "serviceId": "com.amazonaws.mediatailor#MediaTailor"
+  }
+}

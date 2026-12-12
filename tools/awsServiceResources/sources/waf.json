@@ -1,0 +1,9 @@
+{
+  "serviceName": "WAF",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/waf/service/2015-08-24/waf-2015-08-24.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "93e579678e9b6412f471bbf4127488ab300c2fe7b7cfc65d471d0e8d8309b40c",
+    "serviceId": "com.amazonaws.waf#AWSWAF_20150824"
+  }
+}

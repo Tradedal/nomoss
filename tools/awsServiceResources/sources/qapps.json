@@ -1,0 +1,9 @@
+{
+  "serviceName": "QApps",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/qapps/service/2023-11-27/qapps-2023-11-27.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "fd88baa93c08232b520a38c032ea30a1e9df49af5b9cab81ac443f5147d6651a",
+    "serviceId": "com.amazonaws.qapps#QAppsService"
+  }
+}

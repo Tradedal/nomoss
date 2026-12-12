@@ -1,0 +1,9 @@
+{
+  "serviceName": "DocDBElastic",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/docdb-elastic/service/2022-11-28/docdb-elastic-2022-11-28.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "a096d665ac8fdd8fe7d2bbe636cc9b5e12e41f2df97f2bf30bf7018ec8fd94f5",
+    "serviceId": "com.amazonaws.docdbelastic#ChimeraDbLionfishServiceLambda"
+  }
+}

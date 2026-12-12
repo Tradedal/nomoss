@@ -1,0 +1,9 @@
+{
+  "serviceName": "BCMRecommendedActions",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/bcm-recommended-actions/service/2024-11-14/bcm-recommended-actions-2024-11-14.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "6939d145b1454769680b9d36bd5d5465ded5e6115c1cbcca8e59e69d2ba9f27f",
+    "serviceId": "com.amazonaws.bcmrecommendedactions#AWSBillingAndCostManagementRecommendedActions"
+  }
+}

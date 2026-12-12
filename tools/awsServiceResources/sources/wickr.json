@@ -1,0 +1,9 @@
+{
+  "serviceName": "Wickr",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/wickr/service/2024-02-01/wickr-2024-02-01.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "84742f14a1f34f6a66a5efb93ef5a91f537fad019cb0fddabd6763293a3d22e6",
+    "serviceId": "com.amazonaws.wickr#WickrAdminApi"
+  }
+}

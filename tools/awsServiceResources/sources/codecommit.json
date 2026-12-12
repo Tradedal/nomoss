@@ -1,0 +1,9 @@
+{
+  "serviceName": "CodeCommit",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/codecommit/service/2015-04-13/codecommit-2015-04-13.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "ebd59e3b934ab7d055888b65a49b844655bde12b20c43586b512a7532a08089e",
+    "serviceId": "com.amazonaws.codecommit#CodeCommit_20150413"
+  }
+}

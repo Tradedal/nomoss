@@ -1,0 +1,9 @@
+{
+  "serviceName": "DirectoryServiceData",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/directory-service-data/service/2023-05-31/directory-service-data-2023-05-31.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "2f3f76b2573fbdf7227ed46ec87d259436dcc2d8c80eaf94ee5f7ebd69ec74dd",
+    "serviceId": "com.amazonaws.directoryservicedata#DirectoryServiceData"
+  }
+}

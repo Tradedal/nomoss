@@ -1,0 +1,9 @@
+{
+  "serviceName": "LicenseManagerLinuxSubscriptions",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/license-manager-linux-subscriptions/service/2018-05-10/license-manager-linux-subscriptions-2018-05-10.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "38047a054a1295f3687412cbe5c1471fb1a70ea95c5213ea74b4e46088c9a85b",
+    "serviceId": "com.amazonaws.licensemanagerlinuxsubscriptions#LicenseManagerLinuxSubscriptions"
+  }
+}
