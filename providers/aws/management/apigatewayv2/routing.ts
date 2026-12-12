@@ -11,21 +11,9 @@ import {
   UpdateRouteRequest,
 } from "@nomoss/aws/apigatewayv2/schemas";
 import { AwsServiceError } from "@nomoss/aws/model";
-import {
-  Context,
-  Effect,
-  Equal,
-  Layer,
-  Option,
-  Schema,
-  Stream,
-  Struct,
-} from "effect";
+import { Context, Effect, Equal, Layer, Option, Schema, Struct } from "effect";
 import { ResourceModel, type ResourceNode } from "nomoss/core/resource/model";
-import {
-  ResourceLifecycle,
-  type ResourceUpdate,
-} from "nomoss/core/resource/resourceLifecycle";
+import { ResourceLifecycle } from "nomoss/core/resource/resourceLifecycle";
 import { AWSAuthorizerRequestSchema } from "../../generated/resources/apigatewayv2/authorizer.js";
 import { AWSIntegrationRequestSchema } from "../../generated/resources/apigatewayv2/integration.js";
 import {
@@ -42,7 +30,9 @@ const authorizerIdentity = Schema.Struct({
   ),
 });
 const authorizerObservation = authorizerIdentity.mapFields(
-  Struct.assign({ Authorizer: GetAuthorizerResponseContent }),
+  Struct.assign({
+    Authorizer: Schema.optionalKey(GetAuthorizerResponseContent),
+  }),
 );
 const integrationIdentity = Schema.Struct({
   ApiId: apiId,
@@ -51,16 +41,24 @@ const integrationIdentity = Schema.Struct({
   ),
 });
 const integrationObservation = integrationIdentity.mapFields(
-  Struct.assign({ Integration: GetIntegrationResponseContent }),
+  Struct.assign({
+    Integration: Schema.optionalKey(GetIntegrationResponseContent),
+  }),
 );
 const routeIdentity = Schema.Struct({
   ApiId: apiId,
   RouteId: Schema.NonEmptyString.pipe(Schema.brand("AwsApiGatewayV2RouteId")),
 });
 const routeObservation = routeIdentity.mapFields(
-  Struct.assign({ Route: GetRouteResponseContent }),
+  Struct.assign({ Route: Schema.optionalKey(GetRouteResponseContent) }),
 );
 
+/**
+ * The GatewayAuthorizerPolicy service keeps the authorizer ID with its API ID.
+ * A retry reads the saved authorizer before confirming the JWT settings.
+ *
+ * @see ../../../../refs/aws-api-models/models/apigatewayv2/service/2018-11-29/apigatewayv2-2018-11-29.json (GetAuthorizer and UpdateAuthorizer)
+ */
 export class GatewayAuthorizerPolicy extends Context.Service<GatewayAuthorizerPolicy>()(
   "@nomoss/aws/management/apigatewayv2/routing/GatewayAuthorizerPolicy",
   {
@@ -72,7 +70,9 @@ export class GatewayAuthorizerPolicy extends Context.Service<GatewayAuthorizerPo
 
       const lookup = (key: typeof authorizerIdentity.Type) =>
         gateway.getAuthorizer(key).pipe(
-          Effect.flatMap((Authorizer) => decode({ ...key, Authorizer })),
+          Effect.flatMap((Authorizer) =>
+            decode(Struct.assign(key, { Authorizer })),
+          ),
           Effect.asSome,
           Effect.catchIf(absent, () => Effect.succeedNone),
         );
@@ -81,7 +81,8 @@ export class GatewayAuthorizerPolicy extends Context.Service<GatewayAuthorizerPo
         {
           identity: authorizerIdentity,
           lookup,
-          projectOutputs: Struct.pick(["ApiId", "AuthorizerId"]),
+          projectOutputs: (seen) =>
+            Struct.pick(seen, ["ApiId", "AuthorizerId"]),
         },
         "3 minutes",
       );
@@ -118,6 +119,7 @@ export class GatewayAuthorizerPolicy extends Context.Service<GatewayAuthorizerPo
         expected: typeof CreateAuthorizerRequest.Type,
         actual: typeof authorizerObservation.Type,
       ) =>
+        actual.Authorizer !== undefined &&
         actual.Authorizer.name === expected.name &&
         actual.Authorizer.authorizerType === expected.authorizerType &&
         actual.Authorizer.jwtConfiguration?.issuer ===
@@ -128,69 +130,28 @@ export class GatewayAuthorizerPolicy extends Context.Service<GatewayAuthorizerPo
         ) &&
         Equal.equals(actual.Authorizer.identitySource, expected.identitySource);
 
-      const create = Effect.fn("GatewayAuthorizer.create")(function* ({
-        node,
-      }: {
-        readonly node: ResourceNode;
-      }) {
-        const desired = yield* prepare(node);
-        const { observed } = yield* lifecycle.create(
-          node,
+      return lifecycle.direct({
+        checkpoint: authorizerIdentity,
+        prepare,
+        matches,
+        create: (desired) =>
           gateway.createAuthorizer(desired).pipe(
-            Effect.flatMap((Authorizer) =>
-              decode({
+            Effect.flatMap((reply) =>
+              Schema.decodeUnknownEffect(authorizerIdentity)({
                 ApiId: desired.ApiId,
-                AuthorizerId: Authorizer.authorizerId,
-                Authorizer,
+                AuthorizerId: reply.authorizerId,
               }),
             ),
           ),
-          {
-            checkpoint: authorizerObservation,
-            matches: (_, actual) => matches(desired, actual),
-          },
-        );
-
-        return lifecycle.created(observed);
+        update: (desired, saved) =>
+          Schema.decodeUnknownEffect(UpdateAuthorizerRequest)(
+            Struct.assign(desired, { AuthorizerId: saved.AuthorizerId }),
+          ).pipe(Effect.flatMap(gateway.updateAuthorizer)),
+        destroy: (key) =>
+          gateway
+            .deleteAuthorizer(key)
+            .pipe(Effect.catchIf(absent, () => Effect.void)),
       });
-
-      const update = Effect.fn("GatewayAuthorizer.update")(function* ({
-        node,
-        current,
-      }: ResourceUpdate) {
-        const desired = yield* prepare(node);
-        const key = yield* lifecycle.readForUpdate(current);
-        const input = yield* Schema.decodeUnknownEffect(
-          UpdateAuthorizerRequest,
-        )({ ...desired, ...key });
-
-        yield* gateway.updateAuthorizer(input);
-
-        const observations = yield* lifecycle.observeUpdate(node, key);
-
-        return yield* observations.pipe(
-          Stream.filter(({ outputs }) => matches(desired, outputs)),
-          lifecycle.confirmUpdate,
-        );
-      });
-
-      const execute = Effect.fn("ResourceLifecycle.execute")(
-        ResourceLifecycle.commandAction,
-        Effect.flatMap(
-          ResourceLifecycle.commands({
-            Create: create,
-            Read: lifecycle.observe,
-            Update: update,
-            Destroy: lifecycle.remove(({ identity }) =>
-              gateway
-                .deleteAuthorizer(identity)
-                .pipe(Effect.catchIf(absent, () => Effect.void)),
-            ),
-          }),
-        ),
-      );
-
-      return { execute };
     }),
   },
 ) {
@@ -200,6 +161,12 @@ export class GatewayAuthorizerPolicy extends Context.Service<GatewayAuthorizerPo
   );
 }
 
+/**
+ * The GatewayIntegrationPolicy service keeps the integration ID with its API ID.
+ * A route can keep its target when the integration URI changes.
+ *
+ * @see ../../../../refs/aws-api-models/models/apigatewayv2/service/2018-11-29/apigatewayv2-2018-11-29.json (GetIntegration and UpdateIntegration)
+ */
 export class GatewayIntegrationPolicy extends Context.Service<GatewayIntegrationPolicy>()(
   "@nomoss/aws/management/apigatewayv2/routing/GatewayIntegrationPolicy",
   {
@@ -211,7 +178,9 @@ export class GatewayIntegrationPolicy extends Context.Service<GatewayIntegration
 
       const lookup = (key: typeof integrationIdentity.Type) =>
         gateway.getIntegration(key).pipe(
-          Effect.flatMap((Integration) => decode({ ...key, Integration })),
+          Effect.flatMap((Integration) =>
+            decode(Struct.assign(key, { Integration })),
+          ),
           Effect.asSome,
           Effect.catchIf(absent, () => Effect.succeedNone),
         );
@@ -220,7 +189,8 @@ export class GatewayIntegrationPolicy extends Context.Service<GatewayIntegration
         {
           identity: integrationIdentity,
           lookup,
-          projectOutputs: Struct.pick(["ApiId", "IntegrationId"]),
+          projectOutputs: (seen) =>
+            Struct.pick(seen, ["ApiId", "IntegrationId"]),
         },
         "3 minutes",
       );
@@ -263,75 +233,35 @@ export class GatewayIntegrationPolicy extends Context.Service<GatewayIntegration
         expected: typeof CreateIntegrationRequest.Type,
         actual: typeof integrationObservation.Type,
       ) =>
+        actual.Integration !== undefined &&
         actual.Integration.integrationType === expected.integrationType &&
         actual.Integration.integrationUri === expected.integrationUri &&
         actual.Integration.credentialsArn === expected.credentialsArn &&
         actual.Integration.payloadFormatVersion ===
           expected.payloadFormatVersion;
 
-      const create = Effect.fn("GatewayIntegration.create")(function* ({
-        node,
-      }: {
-        readonly node: ResourceNode;
-      }) {
-        const desired = yield* prepare(node);
-        const { observed } = yield* lifecycle.create(
-          node,
+      return lifecycle.direct({
+        checkpoint: integrationIdentity,
+        prepare,
+        matches,
+        create: (desired) =>
           gateway.createIntegration(desired).pipe(
-            Effect.flatMap((Integration) =>
-              decode({
+            Effect.flatMap((reply) =>
+              Schema.decodeUnknownEffect(integrationIdentity)({
                 ApiId: desired.ApiId,
-                IntegrationId: Integration.integrationId,
-                Integration,
+                IntegrationId: reply.integrationId,
               }),
             ),
           ),
-          {
-            checkpoint: integrationObservation,
-            matches: (_, actual) => matches(desired, actual),
-          },
-        );
-
-        return lifecycle.created(observed);
+        update: (desired, saved) =>
+          Schema.decodeUnknownEffect(UpdateIntegrationRequest)(
+            Struct.assign(desired, { IntegrationId: saved.IntegrationId }),
+          ).pipe(Effect.flatMap(gateway.updateIntegration)),
+        destroy: (key) =>
+          gateway
+            .deleteIntegration(key)
+            .pipe(Effect.catchIf(absent, () => Effect.void)),
       });
-
-      const update = Effect.fn("GatewayIntegration.update")(function* ({
-        node,
-        current,
-      }: ResourceUpdate) {
-        const desired = yield* prepare(node);
-        const key = yield* lifecycle.readForUpdate(current);
-        const input = yield* Schema.decodeUnknownEffect(
-          UpdateIntegrationRequest,
-        )({ ...desired, ...key });
-
-        yield* gateway.updateIntegration(input);
-
-        const observations = yield* lifecycle.observeUpdate(node, key);
-
-        return yield* observations.pipe(
-          Stream.filter(({ outputs }) => matches(desired, outputs)),
-          lifecycle.confirmUpdate,
-        );
-      });
-
-      const execute = Effect.fn("ResourceLifecycle.execute")(
-        ResourceLifecycle.commandAction,
-        Effect.flatMap(
-          ResourceLifecycle.commands({
-            Create: create,
-            Read: lifecycle.observe,
-            Update: update,
-            Destroy: lifecycle.remove(({ identity }) =>
-              gateway
-                .deleteIntegration(identity)
-                .pipe(Effect.catchIf(absent, () => Effect.void)),
-            ),
-          }),
-        ),
-      );
-
-      return { execute };
     }),
   },
 ) {
@@ -341,6 +271,12 @@ export class GatewayIntegrationPolicy extends Context.Service<GatewayIntegration
   );
 }
 
+/**
+ * The GatewayRoutePolicy service keeps the route ID with its API ID.
+ * The route keeps its identity when an update selects a different integration.
+ *
+ * @see ../../../../refs/aws-api-models/models/apigatewayv2/service/2018-11-29/apigatewayv2-2018-11-29.json (GetRoute and UpdateRoute)
+ */
 export class GatewayRoutePolicy extends Context.Service<GatewayRoutePolicy>()(
   "@nomoss/aws/management/apigatewayv2/routing/GatewayRoutePolicy",
   {
@@ -352,7 +288,7 @@ export class GatewayRoutePolicy extends Context.Service<GatewayRoutePolicy>()(
 
       const lookup = (key: typeof routeIdentity.Type) =>
         gateway.getRoute(key).pipe(
-          Effect.flatMap((Route) => decode({ ...key, Route })),
+          Effect.flatMap((Route) => decode(Struct.assign(key, { Route }))),
           Effect.asSome,
           Effect.catchIf(absent, () => Effect.succeedNone),
         );
@@ -361,7 +297,7 @@ export class GatewayRoutePolicy extends Context.Service<GatewayRoutePolicy>()(
         {
           identity: routeIdentity,
           lookup,
-          projectOutputs: Struct.pick(["ApiId", "RouteId"]),
+          projectOutputs: (seen) => Struct.pick(seen, ["ApiId", "RouteId"]),
         },
         "3 minutes",
       );
@@ -407,75 +343,34 @@ export class GatewayRoutePolicy extends Context.Service<GatewayRoutePolicy>()(
         expected: typeof CreateRouteRequest.Type,
         actual: typeof routeObservation.Type,
       ) =>
+        actual.Route !== undefined &&
         actual.Route.routeKey === expected.routeKey &&
         actual.Route.target === expected.target &&
         actual.Route.authorizerId === expected.authorizerId &&
         actual.Route.authorizationType === expected.authorizationType;
 
-      const create = Effect.fn("GatewayRoute.create")(function* ({
-        node,
-      }: {
-        readonly node: ResourceNode;
-      }) {
-        const desired = yield* prepare(node);
-        const { observed } = yield* lifecycle.create(
-          node,
+      return lifecycle.direct({
+        checkpoint: routeIdentity,
+        prepare,
+        matches,
+        create: (desired) =>
           gateway.createRoute(desired).pipe(
-            Effect.flatMap((Route) =>
-              decode({
+            Effect.flatMap((reply) =>
+              Schema.decodeUnknownEffect(routeIdentity)({
                 ApiId: desired.ApiId,
-                RouteId: Route.routeId,
-                Route,
+                RouteId: reply.routeId,
               }),
             ),
           ),
-          {
-            checkpoint: routeObservation,
-            matches: (_, actual) => matches(desired, actual),
-          },
-        );
-
-        return lifecycle.created(observed);
+        update: (desired, saved) =>
+          Schema.decodeUnknownEffect(UpdateRouteRequest)(
+            Struct.assign(desired, { RouteId: saved.RouteId }),
+          ).pipe(Effect.flatMap(gateway.updateRoute)),
+        destroy: (key) =>
+          gateway
+            .deleteRoute(key)
+            .pipe(Effect.catchIf(absent, () => Effect.void)),
       });
-
-      const update = Effect.fn("GatewayRoute.update")(function* ({
-        node,
-        current,
-      }: ResourceUpdate) {
-        const desired = yield* prepare(node);
-        const key = yield* lifecycle.readForUpdate(current);
-        const input = yield* Schema.decodeUnknownEffect(UpdateRouteRequest)({
-          ...desired,
-          ...key,
-        });
-
-        yield* gateway.updateRoute(input);
-
-        const observations = yield* lifecycle.observeUpdate(node, key);
-
-        return yield* observations.pipe(
-          Stream.filter(({ outputs }) => matches(desired, outputs)),
-          lifecycle.confirmUpdate,
-        );
-      });
-
-      const execute = Effect.fn("ResourceLifecycle.execute")(
-        ResourceLifecycle.commandAction,
-        Effect.flatMap(
-          ResourceLifecycle.commands({
-            Create: create,
-            Read: lifecycle.observe,
-            Update: update,
-            Destroy: lifecycle.remove(({ identity }) =>
-              gateway
-                .deleteRoute(identity)
-                .pipe(Effect.catchIf(absent, () => Effect.void)),
-            ),
-          }),
-        ),
-      );
-
-      return { execute };
     }),
   },
 ) {
