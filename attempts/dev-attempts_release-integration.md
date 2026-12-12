@@ -6,7 +6,7 @@ Record each reviewed source commit, its merge into local `dev`, and the checks t
 
 ## Scope statement
 
-Separate the changes in `.nomoss/worktrees/protocols-and-resources` on `feat/acm-cloudfront-policies` into commits with release note subjects that describe a user-visible change. That checkout is the recovery copy. Integration targets `dev` in the primary checkout.
+Separate the changes in `.nomoss/worktrees/protocols-and-resources` on `feat/acm-cloudfront-policies` into commits with release note subjects that describe a user-visible change. That checkout is the recovery copy. Integration targets `dev` in the primary checkout. This tracker also records changes to the release procedure for those commits.
 
 ## Direction
 
@@ -27,7 +27,9 @@ Use one branch per deliverable and validate the files in each proposed commit be
 - [x] Add the Items API example for Nomoss and CDK. The Lambda environment and IAM policy declarations use the DynamoDB resource's selected outputs. Source `feat/acm-cloudfront-policies`, commit `1295b08e`; merged into `dev` at `a2852cfd`. The earlier live runs are recorded in [the resource lifecycle tracker](dev-attempts_resource-output-references-and-aws-lifecycle.md).
 - [x] Add the paired SDK benchmarks and update the SDK transport diagram. Source `feat/acm-cloudfront-policies`, commits `dccbe95a` and `8ab17444`; merged into `dev` at `7ae7f449` and `f59f4af3`. Both local bundle checks passed. The compiler fix for the split XML reader is commit `cae31bc4`, merged at `233360d3`.
 - [x] Use a static import for the XML reader. Source `feat/acm-cloudfront-policies`, commit `e3dadcc4`; merged into `dev` at `b801d5d6`. Scoped lint and all 140 non-integration tests passed on the merge.
+- [x] Stage all four preview packages for approval under npm's `dev` tag. The previous [preview run](https://github.com/Tradedal/nomoss/actions/runs/48800591148) failed when the Stripe trusted publisher rejected direct publication. Source `fix/npm-staged-preview`, commit `bccc173b`, in `.nomoss/worktrees/npm-staged-preview` targets `dev`. Projen regenerated the workflow; the workflow parsed as YAML, both staging scripts passed shell syntax checks, and a comparison against the prior workflow confirmed that stable staging and the preview version checks were unchanged.
 
 ## Tasks
 
 - [ ] Continue bundle and live latency measurements in the [AWS SDK tracker](dev-attempts_aws-client-packages.md). Record the remaining gap before claiming parity with AWS SDK v3.
+- [ ] Integrate the staged preview workflow on `dev` and stage a preview newer than the current stable release. Confirm that npm lists all four archives with the same version and the `dev` tag before a maintainer approves the packages. Follow the [dev release procedure](../docs/operations/releasing.md#dev-releases).
