@@ -70,6 +70,15 @@ export class AwsResourceEntries extends Context.Service<AwsResourceEntries>()(
 
           return {
             managed: plan.managed,
+            /**
+             * The matches predicate lets a policy confirm a change from
+             * entries it already read. Entries outside the current and
+             * previous declarations have no bearing on confirmation.
+             *
+             * @see ../../../src/core/resource/resourceEntries.ts (planResourceEntries)
+             */
+            matches: (observed: ReadonlyArray<Entry>) =>
+              Option.isNone(plan.changes(observed)),
             planChanges,
             confirmed,
             withdrawn: plan.withdrawn,

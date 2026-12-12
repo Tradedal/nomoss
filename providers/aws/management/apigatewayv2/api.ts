@@ -1,10 +1,11 @@
 import { makeApiGatewayV2Client } from "@nomoss/aws/apigatewayv2";
 import {
+  Cors,
   CreateApiRequest,
   GetApiResponseContent,
   UpdateApiRequest,
 } from "@nomoss/aws/apigatewayv2/schemas";
-import { AwsArn, AwsServiceError } from "@nomoss/aws/model";
+import { AwsServiceError } from "@nomoss/aws/model";
 import { makeS3Client } from "@nomoss/aws/s3";
 import {
   Context,
@@ -21,12 +22,13 @@ import {
   Struct,
 } from "effect";
 import { ResourceModel, type ResourceNode } from "nomoss/core/resource/model";
+import { ResourceUpdateRejected } from "nomoss/core/resource/resourceCommandPolicy";
 import {
   ResourceLifecycle,
   type ResourceUpdate,
 } from "nomoss/core/resource/resourceLifecycle";
-import { AwsEnvironment } from "../../awsEnvironment.js";
 import { AWSApiRequestSchema } from "../../generated/resources/apigatewayv2/api.js";
+import { resourceRequest } from "../resourceRequest.js";
 import { GatewayTags } from "./tags.js";
 
 const identity = Schema.Struct({
@@ -43,6 +45,43 @@ const decode = Schema.decodeUnknownEffect(observation);
 const encodeDocument = Schema.encodeEffect(Schema.fromJsonString(Schema.Json));
 const missing = AwsServiceError.hasCode("NotFoundException");
 const defined = Record.filter(Predicate.isNotUndefined);
+const apiProperties = resourceRequest(
+  CreateApiRequest.pipe(
+    Schema.fieldsAssign({
+      name: Schema.optionalKey(CreateApiRequest.fields.name),
+      protocolType: Schema.optionalKey(CreateApiRequest.fields.protocolType),
+      corsConfiguration: Schema.optionalKey(resourceRequest(Cors)),
+    }),
+  ),
+);
+const optionsFromProps = Schema.decodeUnknownEffect(apiProperties);
+const readProperties = Struct.keys(
+  GetApiResponseContent.mapFields(
+    Struct.omit([
+      "apiEndpoint",
+      "apiGatewayManaged",
+      "apiId",
+      "createdDate",
+      "disableSchemaValidation",
+      "importInfo",
+      "tags",
+      "warnings",
+      "corsConfiguration",
+    ]),
+  ).fields,
+);
+
+const retainOrReset = <A>(
+  desired: A | undefined,
+  previous: A | undefined,
+  reset: A,
+) =>
+  Option.fromUndefinedOr(desired).pipe(
+    Option.orElse(() =>
+      Option.map(Option.fromUndefinedOr(previous), () => reset),
+    ),
+    Option.getOrUndefined,
+  );
 
 const s3Source = Schema.Struct({
   Bucket: Schema.NonEmptyString,
@@ -72,7 +111,6 @@ export class GatewayApiPolicy extends Context.Service<GatewayApiPolicy>()(
       const gateway = yield* makeApiGatewayV2Client;
       const s3 = yield* makeS3Client;
       const tags = yield* GatewayTags;
-      const environment = yield* AwsEnvironment;
       const model = yield* ResourceModel;
       const resourceLifecycle = yield* ResourceLifecycle;
 
@@ -101,7 +139,6 @@ export class GatewayApiPolicy extends Context.Service<GatewayApiPolicy>()(
           BodyS3Location,
           BasePath,
           FailOnWarnings,
-          CorsConfiguration,
           ...configuration
         } = yield* model.decodeProps(node, AWSApiRequestSchema);
 
@@ -112,36 +149,7 @@ export class GatewayApiPolicy extends Context.Service<GatewayApiPolicy>()(
             "Choose either an inline OpenAPI document or an S3 document.",
         }).pipe(Effect.when(Effect.succeed(hasTwoSources)));
 
-        const props = Struct.renameKeys(configuration, {
-          ApiKeySelectionExpression: "apiKeySelectionExpression",
-          CredentialsArn: "credentialsArn",
-          Description: "description",
-          DisableExecuteApiEndpoint: "disableExecuteApiEndpoint",
-          DisableSchemaValidation: "disableSchemaValidation",
-          IpAddressType: "ipAddressType",
-          Name: "name",
-          ProtocolType: "protocolType",
-          RouteKey: "routeKey",
-          RouteSelectionExpression: "routeSelectionExpression",
-          Tags: "tags",
-          Target: "target",
-          Version: "version",
-        });
-        const corsConfiguration = Option.fromUndefinedOr(
-          CorsConfiguration,
-        ).pipe(
-          Option.map(
-            Struct.renameKeys({
-              AllowCredentials: "allowCredentials",
-              AllowHeaders: "allowHeaders",
-              AllowMethods: "allowMethods",
-              AllowOrigins: "allowOrigins",
-              ExposeHeaders: "exposeHeaders",
-              MaxAge: "maxAge",
-            }),
-          ),
-          Option.getOrUndefined,
-        );
+        const options = yield* optionsFromProps(configuration);
 
         const source = Option.fromUndefinedOr(Body).pipe(
           Option.match({
@@ -157,7 +165,7 @@ export class GatewayApiPolicy extends Context.Service<GatewayApiPolicy>()(
         );
 
         return {
-          options: Struct.assign(props, { corsConfiguration }),
+          options,
           source,
           importOptions: { Basepath: BasePath, FailOnWarnings },
         };
@@ -193,26 +201,51 @@ export class GatewayApiPolicy extends Context.Service<GatewayApiPolicy>()(
         ApiId: typeof identity.Type.ApiId,
         routeKey: string,
       ) =>
-        gateway
-          .getRoutes({ ApiId, MaxResults: "100" })
-          .pipe(
-            Effect.map(({ items }) =>
-              (items ?? []).some((route) => route.routeKey === routeKey),
+        Stream.paginate(Option.none<string>(), (next) =>
+          gateway
+            .getRoutes(
+              Option.match(next, {
+                onNone: () => ({ ApiId }),
+                onSome: (NextToken) => ({ ApiId, NextToken }),
+              }),
+            )
+            .pipe(
+              Effect.map(
+                ({ items, nextToken }) =>
+                  [
+                    items ?? [],
+                    Option.map(Option.fromUndefinedOr(nextToken), Option.some),
+                  ] as const,
+              ),
             ),
-          );
+        ).pipe(
+          Stream.filter((route) => route.routeKey === routeKey),
+          Stream.runHead,
+          Effect.map(Option.isSome),
+        );
 
       const matches = (desired: Prepared, current: typeof observation.Type) => {
-        const { name, disableExecuteApiEndpoint, protocolType } =
-          desired.options;
-        const config = current.Api;
+        const settings = Struct.pick(desired.options, readProperties);
+        const ready = Option.fromUndefinedOr(current.Api).pipe(
+          Option.exists((api) => {
+            const observed = Struct.assign(api, {
+              description: api.description ?? "",
+              version: api.version ?? "",
+              disableExecuteApiEndpoint: api.disableExecuteApiEndpoint ?? false,
+              ipAddressType: api.ipAddressType ?? "ipv4",
+            });
+            const declaredCors = desired.options.corsConfiguration ?? {};
 
-        const ready =
-          config !== undefined &&
-          (name === undefined || config.name === name) &&
-          (protocolType === undefined ||
-            config.protocolType === protocolType) &&
-          (disableExecuteApiEndpoint === undefined ||
-            config.disableExecuteApiEndpoint === disableExecuteApiEndpoint);
+            return (
+              Struct.keys(settings).every((key) =>
+                Equal.equals(settings[key], observed[key]),
+              ) &&
+              Struct.keys(declaredCors).every((key) =>
+                Equal.equals(declaredCors[key], api.corsConfiguration?.[key]),
+              )
+            );
+          }),
+        );
 
         return Match.value({
           ready,
@@ -250,12 +283,10 @@ export class GatewayApiPolicy extends Context.Service<GatewayApiPolicy>()(
 
       const configure = Effect.fn("GatewayApi.configure")(
         (ApiId: typeof identity.Type.ApiId, desired: Prepared) =>
-          Schema.decodeUnknownEffect(UpdateApiRequest)(
-            defined(
-              Struct.assign(
-                Struct.omit(desired.options, ["tags", "protocolType"]),
-                { ApiId },
-              ),
+          Schema.decodeEffect(UpdateApiRequest)(
+            Struct.assign(
+              Struct.omit(desired.options, ["tags", "protocolType"]),
+              { ApiId },
             ),
           ).pipe(Effect.flatMap(gateway.updateApi)),
       );
@@ -303,9 +334,14 @@ export class GatewayApiPolicy extends Context.Service<GatewayApiPolicy>()(
         yield* configure(observed.outputs.ApiId, desired).pipe(
           Effect.when(Effect.succeed(needsImportSettings)),
         );
+        const { confirm } = yield* tags.reconcileRegional(
+          `/apis/${observed.outputs.ApiId}`,
+          desired.options.tags,
+        );
 
         return yield* afterConfiguration.pipe(
           Stream.filterEffect(({ outputs }) => matches(desired, outputs)),
+          Stream.filterEffect(confirm),
           lifecycle.confirmCreated,
         );
       });
@@ -314,13 +350,65 @@ export class GatewayApiPolicy extends Context.Service<GatewayApiPolicy>()(
         node,
         current,
       }: ResourceUpdate) {
-        const { desired, previous, live } = yield* Effect.all({
+        const { desired: declaration, previous } = yield* Effect.all({
           desired: prepare(node),
           previous: prepare(current),
-          live: lifecycle.readForUpdate(current),
-        });
+        }).pipe(
+          Effect.mapError((cause) => new ResourceUpdateRejected({ cause })),
+        );
+        const live = yield* lifecycle.readForUpdate(current);
         const { ApiId } = live;
 
+        const keptOnOmission = [
+          "apiKeySelectionExpression",
+          "credentialsArn",
+          "routeKey",
+          "routeSelectionExpression",
+          "target",
+        ] as const;
+        const withdrawn = keptOnOmission.filter(
+          (field) =>
+            previous.options[field] !== undefined &&
+            declaration.options[field] === undefined,
+        );
+        yield* new ResourceUpdateRejected({
+          cause: new ApiConfigurationRejected({
+            message: `Supply updated values for API settings AWS keeps on omission: ${withdrawn.join(", ")}.`,
+          }),
+        }).pipe(Effect.when(Effect.succeed(withdrawn.length > 0)));
+
+        const desired: Prepared = Struct.assign(declaration, {
+          options: Struct.assign(
+            declaration.options,
+            defined({
+              description: retainOrReset(
+                declaration.options.description,
+                previous.options.description,
+                "",
+              ),
+              version: retainOrReset(
+                declaration.options.version,
+                previous.options.version,
+                "",
+              ),
+              disableExecuteApiEndpoint: retainOrReset(
+                declaration.options.disableExecuteApiEndpoint,
+                previous.options.disableExecuteApiEndpoint,
+                false,
+              ),
+              disableSchemaValidation: retainOrReset(
+                declaration.options.disableSchemaValidation,
+                previous.options.disableSchemaValidation,
+                false,
+              ),
+              ipAddressType: retainOrReset(
+                declaration.options.ipAddressType,
+                previous.options.ipAddressType,
+                "ipv4",
+              ),
+            }),
+          ),
+        });
         const documentChanged =
           !Equal.equals(desired.source, previous.source) ||
           !Equal.equals(desired.importOptions, previous.importOptions);
@@ -331,24 +419,17 @@ export class GatewayApiPolicy extends Context.Service<GatewayApiPolicy>()(
 
         yield* configure(ApiId, desired);
 
-        const confirmTags = yield* Effect.gen(function* () {
-          const { partition, region } = yield* environment.resolve();
-          const arn = yield* Schema.decodeUnknownEffect(AwsArn)(
-            `arn:${partition}:apigateway:${region}::/apis/${ApiId}`,
-          );
-
-          return yield* tags.reconcile(
-            arn,
-            desired.options.tags,
-            previous.options.tags,
-          );
-        }).pipe(
-          Effect.when(
-            Effect.succeed(
-              desired.options.tags !== undefined ||
-                previous.options.tags !== undefined,
-            ),
-          ),
+        const corsRemoved =
+          previous.options.corsConfiguration !== undefined &&
+          desired.options.corsConfiguration === undefined;
+        yield* gateway.deleteCorsConfiguration({ ApiId }).pipe(
+          Effect.catchIf(missing, () => Effect.void),
+          Effect.when(Effect.succeed(corsRemoved)),
+        );
+        const { confirm } = yield* tags.reconcileRegional(
+          `/apis/${ApiId}`,
+          desired.options.tags,
+          previous.options.tags,
         );
 
         const observations = yield* lifecycle.observeUpdate(
@@ -358,12 +439,11 @@ export class GatewayApiPolicy extends Context.Service<GatewayApiPolicy>()(
 
         return yield* observations.pipe(
           Stream.filterEffect(({ outputs }) => matches(desired, outputs)),
-          Stream.filterEffect(() =>
-            Option.match(confirmTags, {
-              onNone: () => Effect.succeed(true),
-              onSome: ({ confirm }) => confirm(),
-            }),
+          Stream.filter(
+            ({ outputs }) =>
+              !corsRemoved || outputs.Api?.corsConfiguration === undefined,
           ),
+          Stream.filterEffect(confirm),
           lifecycle.confirmUpdate,
         );
       });

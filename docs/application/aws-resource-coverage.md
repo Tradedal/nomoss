@@ -6,7 +6,7 @@ The [management registry](../../providers/aws/generated/managementRegistry.ts) l
 
 | AWS service | Resources |
 | --- | --- |
-| API Gateway V2 | Api, ApiMapping, Authorizer, DomainName, Integration, Route, Stage |
+| API Gateway V2 | Api, ApiMapping, Authorizer, Deployment, DomainName, Integration, IntegrationResponse, Model, Portal, PortalProduct, ProductPage, ProductRestEndpointPage, Route, RouteResponse, RoutingRule, Stage, VpcLink |
 | Certificate Manager (ACM) | Certificate |
 | CloudFront | Distribution, OriginAccessControl |
 | CloudWatch | Alarm |
@@ -38,6 +38,16 @@ Import a [generated resource declaration](../../providers/aws/generated/resource
 ## API Gateway V2
 
 The [Items API example](../../examples/items-api/README.md) declares an HTTP API, a Cognito JWT authorizer, one Lambda integration per route, and a stage that publishes the routes automatically. The custom domain maps to that stage.
+
+For a WebSocket API, declare a [request model](../../providers/aws/management/apigatewayv2/model.ts) with the API identifier, model name and JSON schema. A stack can change the schema at the same model ID. If AWS accepted the create request and the confirmation read failed, the next apply resumes with the saved API and model IDs.
+
+To change a WebSocket reply, pass the integration to `AWSIntegrationResponse` and the route to `AWSRouteResponse`. The [routing policies](../../providers/aws/management/apigatewayv2/routing.ts) update the response template and response model in place. Removing both response declarations keeps the route connected to its integration.
+
+Pass a [VPC link](../../providers/aws/generated/resources/apigatewayv2/vpclink.ts) to an integration as `ConnectionId` and set `ConnectionType` to `VPC_LINK`. The stack waits for the link before sending the integration request. A [routing rule](../../providers/aws/generated/resources/apigatewayv2/routingrule.ts) uses its domain ARN to address the rule and can change the target stage at the same rule ID.
+
+Use an [API deployment](../../providers/aws/generated/resources/apigatewayv2/deployment.ts) to take a snapshot of routes and integrations. Supply `StageName` to point an existing stage at the deployment. Move the stage to a different deployment before withdrawing that association. When a declaration withdraws an API's CORS settings or a stage's log configuration, Nomoss uses the corresponding delete operation and confirms the new settings before apply returns.
+
+Declare a [portal product](../../providers/aws/generated/resources/apigatewayv2/portalproduct.ts) and pass it as `PortalProductId` to a [product page](../../providers/aws/generated/resources/apigatewayv2/productpage.ts) or a [REST operation page](../../providers/aws/generated/resources/apigatewayv2/productrestendpointpage.ts). A [portal](../../providers/aws/generated/resources/apigatewayv2/portal.ts) selects which products to include. Nomoss can revise the draft at the same page ID and remove each page through its saved product ID. Publish the portal separately with the SDK's `publishPortal` operation when its contents are ready for visitors.
 
 ## Lambda
 

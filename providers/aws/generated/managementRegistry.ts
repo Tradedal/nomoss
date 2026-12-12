@@ -61,6 +61,28 @@ export const awsManagementCatalog = {
         };
       },
     },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:apigatewayv2:deployment:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "apigatewayv2",
+        resource: "deployment",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/apigatewayv2/deployment.js"
+        );
+        const declaration = await import(
+          "./resources/apigatewayv2/deployment.js"
+        );
+        return {
+          policy: policyModule.GatewayDeploymentPolicy,
+          schema: declaration.AWSDeploymentResourceSchema,
+          outputsSchema: declaration.AWSDeploymentOutputsSchema,
+        };
+      },
+    },
   "nomoss/providers/resourceCommandPolicyLayer/aws:apigatewayv2:domainname:create":
     {
       resourceType: {
@@ -105,6 +127,131 @@ export const awsManagementCatalog = {
         };
       },
     },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:apigatewayv2:integrationresponse:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "apigatewayv2",
+        resource: "integrationresponse",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/apigatewayv2/routing.js"
+        );
+        const declaration = await import(
+          "./resources/apigatewayv2/integrationresponse.js"
+        );
+        return {
+          policy: policyModule.GatewayIntegrationResponsePolicy,
+          schema: declaration.AWSIntegrationResponseResourceSchema,
+          outputsSchema: declaration.AWSIntegrationResponseOutputsSchema,
+        };
+      },
+    },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:apigatewayv2:model:create": {
+    resourceType: {
+      provider: "aws",
+      service: "apigatewayv2",
+      resource: "model",
+      operation: "create",
+    },
+    load: async () => {
+      const policyModule = await import("../management/apigatewayv2/model.js");
+      const declaration = await import("./resources/apigatewayv2/model.js");
+      return {
+        policy: policyModule.GatewayModelPolicy,
+        schema: declaration.AWSModelResourceSchema,
+        outputsSchema: declaration.AWSModelOutputsSchema,
+      };
+    },
+  },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:apigatewayv2:portal:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "apigatewayv2",
+        resource: "portal",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/apigatewayv2/portal.js"
+        );
+        const declaration = await import("./resources/apigatewayv2/portal.js");
+        return {
+          policy: policyModule.GatewayPortalPolicy,
+          schema: declaration.AWSPortalResourceSchema,
+          outputsSchema: declaration.AWSPortalOutputsSchema,
+        };
+      },
+    },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:apigatewayv2:portalproduct:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "apigatewayv2",
+        resource: "portalproduct",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/apigatewayv2/portal.js"
+        );
+        const declaration = await import(
+          "./resources/apigatewayv2/portalproduct.js"
+        );
+        return {
+          policy: policyModule.GatewayPortalProductPolicy,
+          schema: declaration.AWSPortalProductResourceSchema,
+          outputsSchema: declaration.AWSPortalProductOutputsSchema,
+        };
+      },
+    },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:apigatewayv2:productpage:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "apigatewayv2",
+        resource: "productpage",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/apigatewayv2/portal.js"
+        );
+        const declaration = await import(
+          "./resources/apigatewayv2/productpage.js"
+        );
+        return {
+          policy: policyModule.GatewayProductPagePolicy,
+          schema: declaration.AWSProductPageResourceSchema,
+          outputsSchema: declaration.AWSProductPageOutputsSchema,
+        };
+      },
+    },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:apigatewayv2:productrestendpointpage:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "apigatewayv2",
+        resource: "productrestendpointpage",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/apigatewayv2/productRestEndpointPage.js"
+        );
+        const declaration = await import(
+          "./resources/apigatewayv2/productrestendpointpage.js"
+        );
+        return {
+          policy: policyModule.GatewayProductRestEndpointPagePolicy,
+          schema: declaration.AWSProductRestEndpointPageResourceSchema,
+          outputsSchema: declaration.AWSProductRestEndpointPageOutputsSchema,
+        };
+      },
+    },
   "nomoss/providers/resourceCommandPolicyLayer/aws:apigatewayv2:route:create": {
     resourceType: {
       provider: "aws",
@@ -124,6 +271,50 @@ export const awsManagementCatalog = {
       };
     },
   },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:apigatewayv2:routeresponse:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "apigatewayv2",
+        resource: "routeresponse",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/apigatewayv2/routing.js"
+        );
+        const declaration = await import(
+          "./resources/apigatewayv2/routeresponse.js"
+        );
+        return {
+          policy: policyModule.GatewayRouteResponsePolicy,
+          schema: declaration.AWSRouteResponseResourceSchema,
+          outputsSchema: declaration.AWSRouteResponseOutputsSchema,
+        };
+      },
+    },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:apigatewayv2:routingrule:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "apigatewayv2",
+        resource: "routingrule",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/apigatewayv2/routingRule.js"
+        );
+        const declaration = await import(
+          "./resources/apigatewayv2/routingrule.js"
+        );
+        return {
+          policy: policyModule.GatewayRoutingRulePolicy,
+          schema: declaration.AWSRoutingRuleResourceSchema,
+          outputsSchema: declaration.AWSRoutingRuleOutputsSchema,
+        };
+      },
+    },
   "nomoss/providers/resourceCommandPolicyLayer/aws:apigatewayv2:stage:create": {
     resourceType: {
       provider: "aws",
@@ -141,6 +332,26 @@ export const awsManagementCatalog = {
       };
     },
   },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:apigatewayv2:vpclink:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "apigatewayv2",
+        resource: "vpclink",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/apigatewayv2/vpcLink.js"
+        );
+        const declaration = await import("./resources/apigatewayv2/vpclink.js");
+        return {
+          policy: policyModule.GatewayVpcLinkPolicy,
+          schema: declaration.AWSVpcLinkResourceSchema,
+          outputsSchema: declaration.AWSVpcLinkOutputsSchema,
+        };
+      },
+    },
   "nomoss/providers/resourceCommandPolicyLayer/aws:certificatemanager:certificate:create":
     {
       resourceType: {
