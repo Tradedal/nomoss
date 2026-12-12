@@ -12,7 +12,7 @@ Approve the staged packages in npm's **Staged Packages** tab. Publish `nomoss` b
 
 Integrate and validate feature branches on local `dev` using [Worktree handoffs](../development/worktree-handoffs.md). When the user explicitly requests a dev release, push `dev`. Release Please opens a prerelease PR against that branch. Before merging it, check that the proposed version ends in `-dev` or `-dev.N` and is newer than npm's current `latest`.
 
-The same `release.yml` workflow builds and publishes all four packages under npm's `dev` tag. Grant that workflow `npm publish` permission in each package's trusted publisher settings. Install a preview with `npm install nomoss@dev`, or add a provider such as `npm install @nomoss/aws@dev`.
+`release.yml` builds all four packages and stages them with the `dev` tag. In npm's **Staged Packages** tab, verify the preview version and tag before approving each package. Approve `nomoss` before AWS and Stripe so stack users can install the matching version required by the providers. After approval, install a preview with `npm install nomoss@dev`, or add a provider such as `npm install @nomoss/aws@dev`.
 
 ## First release of a package
 

@@ -836,7 +836,7 @@ jobs:
             archive_name=$(printf "%s" "$npm_package_name" | tr "/" "-")
             npm stage publish "$RUNNER_TEMP/nomoss-release/$archive_name.tgz" --access public
           '
-      - name: Publish dev packages
+      - name: Stage dev packages
         if: github.ref_name == 'dev'
         env:
           NPM_CONFIG_PROVENANCE: "true"
@@ -857,7 +857,7 @@ jobs:
             fi
 
             archive_name=$(printf "%s" "$npm_package_name" | tr "/" "-")
-            npm publish "$RUNNER_TEMP/nomoss-release/$archive_name.tgz" --tag dev --access public --loglevel=verbose
+            npm stage publish "$RUNNER_TEMP/nomoss-release/$archive_name.tgz" --tag dev --access public --loglevel=verbose
           '
 `;
 
