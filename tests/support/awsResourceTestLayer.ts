@@ -7,6 +7,7 @@ import {
 } from "@nomoss/aws/config";
 import { AwsRegionName } from "@nomoss/aws/model";
 import {
+  Boolean as Bool,
   Context,
   Effect,
   HashSet,
@@ -69,8 +70,23 @@ export class AwsResponseFixture extends Context.Service<AwsResponseFixture>()(
       const ec2 = yield* makeAwsEc2ResponseFixture;
       const lambda = yield* makeAwsLambdaResponseFixture(region);
       const sqs = yield* makeAwsSqsResponseFixture(sqsOrigin, account);
-      const ecr = yield* makeAwsEcrResponseFixture;
+      const ecr = yield* makeAwsEcrResponseFixture(account, region);
       const topics = yield* Ref.make(HashSet.empty<string>());
+
+      const getTopicAttributes = Effect.fnUntraced(function* (arn: string) {
+        const current = yield* Ref.get(topics);
+        return Bool.match(HashSet.has(current, arn), {
+          onTrue: () =>
+            new Response(`<GetTopicAttributesResponse><GetTopicAttributesResult>
+            <Attributes><entry><key>TopicArn</key><value>${arn}</value></entry></Attributes>
+          </GetTopicAttributesResult></GetTopicAttributesResponse>`),
+          onFalse: () =>
+            new Response(
+              "<ErrorResponse><Error><Code>NotFound</Code></Error></ErrorResponse>",
+              { status: 404 },
+            ),
+        });
+      });
 
       // The STS and SNS query operations share the signed form format.
       // GetCallerIdentity identifies the fixture account. GetTopicAttributes
@@ -91,18 +107,7 @@ export class AwsResponseFixture extends Context.Service<AwsResponseFixture>()(
             ),
           ),
           Match.when({ origin: snsOrigin, action: "GetTopicAttributes" }, () =>
-            Ref.get(topics).pipe(
-              Effect.map((current) =>
-                HashSet.has(current, arn)
-                  ? new Response(`<GetTopicAttributesResponse><GetTopicAttributesResult>
-                    <Attributes><entry><key>TopicArn</key><value>${arn}</value></entry></Attributes>
-                  </GetTopicAttributesResult></GetTopicAttributesResponse>`)
-                  : new Response(
-                      "<ErrorResponse><Error><Code>NotFound</Code></Error></ErrorResponse>",
-                      { status: 404 },
-                    ),
-              ),
-            ),
+            getTopicAttributes(arn),
           ),
           Match.orElse(({ action }) =>
             Effect.die(new Error(`Unexpected query: ${origin} ${action}`)),
@@ -164,11 +169,9 @@ export class AwsResponseFixture extends Context.Service<AwsResponseFixture>()(
               origin: ecrOrigin,
               method: "POST",
               path: "/",
-              target:
-                "AmazonEC2ContainerRegistry_V20150921.DescribeRepositories",
               body: { _tag: "Uint8Array" },
             },
-            ({ body }) => ecr.describeRepositories(body.body),
+            ({ body, target }) => ecr.respond(target, body.body),
           ),
           Match.when({ origin: sqsOrigin, method: "POST" }, () =>
             sqs.respond(request),

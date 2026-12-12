@@ -29,7 +29,7 @@ const jobs = Effect.gen(function* () {
 
 On first apply, Nomoss checks the AWS account, partition, region and service. It reads the resource and checks its identity against the ARN and claims in the state store. SQS supplies the queue URL, SNS confirms the topic ARN and ECR supplies the repository name, ARN and URI. A failed read stops the operation. Keep the same logical ID and ARN for subsequent runs. Reconciliation refreshes outputs from AWS.
 
-After adoption, updates and removal follow the same rules as for a resource the stack created. SQS supports updates and deletion. An unsupported operation stops the run and preserves ownership. To keep a resource in AWS when removing its declaration or destroying the stack, set `retainOnDelete: true` alongside `logicalId` and apply the stack before removal.
+After adoption, updates and removal follow the same rules as for a resource the stack created. SQS queues and ECR repositories support updates and deletion. An unsupported operation stops the run and preserves ownership. To keep a resource in AWS when removing its declaration or destroying the stack, set `retainOnDelete: true` alongside `logicalId` and apply the stack before removal.
 
 To support another service, declare its generated resource and call [requireAdoption](../../src/core/stack/resourceStackOperations.ts) with its key, the output fields that identify the object, and an Effect that reads the live outputs. Bind the native read through the stack's existing AWS client. Return only the outputs the declaration needs, using the generated output names. The stack checks the selection on every read and compares the saved primary identifier during reconciliation. This path requires no create, update or delete policy.
 

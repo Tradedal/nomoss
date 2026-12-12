@@ -14,6 +14,7 @@ The [management registry](../../providers/aws/generated/managementRegistry.ts) l
 | Cognito | UserPool, UserPoolClient, UserPoolDomain |
 | DynamoDB | Table |
 | EC2 | Elastic IP (EIP), InternetGateway, NatGateway, Route, RouteTable, Subnet, SubnetRouteTableAssociation, VPC, VPCEndpoint, VPCGatewayAttachment |
+| ECR | Repository |
 | EventBridge | Rule |
 | IAM | Role |
 | Lambda | EventInvokeConfig, Function, Permission |
@@ -25,7 +26,7 @@ The [management registry](../../providers/aws/generated/managementRegistry.ts) l
 
 ## Adopt existing resources
 
-A stack can [adopt an SNS topic, SQS queue or ECR repository by ARN](resource-operations.md#adopt-an-existing-aws-resource-by-arn). All three support adoption and reconciliation. SQS also supports updates and deletion. Set `retainOnDelete: true` to release ownership on removal and keep the resource in AWS.
+A stack can [adopt an SNS topic, SQS queue or ECR repository by ARN](resource-operations.md#adopt-an-existing-aws-resource-by-arn). All three support adoption and reconciliation. SQS queues and ECR repositories also support updates and deletion. Set `retainOnDelete: true` to release ownership on removal and keep the resource in AWS.
 
 ## Core AWS declarations
 
@@ -60,6 +61,10 @@ The [Lambda Function policy](../../providers/aws/management/lambda/functionPolic
 Import [eventBridgeRuleWithLambdaTargets](../../providers/aws/resources/events/targets.ts) from `@nomoss/aws/events/targets` to send events from a declared rule to functions in the same stack. Nomoss grants EventBridge invocation permission for that rule's ARN. The [live test](../../tests/aws/native/lambda/eventBridge.integration.test.ts) changed the payload sent to a report writer and removed the connection while keeping the function available.
 
 A stack can manage [Lambda invocation settings](../../providers/aws/management/lambda/eventInvokeConfig.ts) and the [SQS queue](../../providers/aws/management/sqs/queue.ts) used for delivery of invocation records. The [live stack test](../../tests/aws/native/lambda/eventInvokeConfig.integration.test.ts) changed which outcomes were reported, then removed reporting while leaving the function and queue available.
+
+## Container images
+
+The [ECR repository policy](../../providers/aws/management/ecr/repository.ts) manages private repositories, including names such as `team/worker`. Use the repository's `RepositoryUri` output to identify the image location. A stack can change tag mutability, scanning, tags, access rules and lifecycle rules. ECR requires an empty repository for deletion by default. Setting `EmptyOnDelete: true` authorizes ECR to delete the images with the repository.
 
 ## Storage policies and monitoring
 
