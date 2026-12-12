@@ -3,15 +3,15 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
-  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 export type AWSModelProps = typeof AWSModelPropsSchema.Type;
 
@@ -108,114 +108,93 @@ export const AWSModelRequestSchema = Schema.Struct({
   ),
 });
 
+/**
+ * The AWSModelResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSModelResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("apigateway"),
-  resource: Schema.Literal("model"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("apigateway"),
+  resource: Schema.tag("model"),
 });
 
 /**
- * The AWSModelResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSModelResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
-export class AWSModelResource<Props = AWSModelProps> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "apigateway";
-  readonly resource: "model";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "apigateway",
-        resource: "model",
-      },
-    });
-  }
+export class AWSModelResource<
+  Props = AWSModelProps,
+> extends ResourceDeclaration<typeof AWSModelResourceTypeSchema.Type, Props> {
   /**
-   * The RestApiId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The RestApiId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get RestApiId(): Required<AWSModelOutputs>["RestApiId"] {
-    const value: Required<AWSModelOutputs>["RestApiId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "RestApiId",
-        AWSModelOutputsSchema.fields.RestApiId,
-      );
-    return value;
+  get RestApiId() {
+    return this.readOutput("RestApiId", AWSModelOutputsSchema.fields.RestApiId);
   }
   /**
-   * The Name getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The Name getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get Name(): Required<AWSModelOutputs>["Name"] {
-    const value: Required<AWSModelOutputs>["Name"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "Name",
-        Schema.requiredKey(AWSModelOutputsSchema.fields.Name),
-      );
-    return value;
+  get Name() {
+    return this.readOutput(
+      "Name",
+      Schema.requiredKey(AWSModelOutputsSchema.fields.Name),
+    );
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<Name extends keyof typeof AWSModelOutputsSchema.fields>(name: Name) {
-    return new ResourceOutput(
-      this.key,
-      name,
-      Schema.toType(AWSModelOutputsSchema.fields[name]),
-    );
+    return this.outputReference(AWSModelOutputsSchema.fields, name);
   }
 }
 
 /**
- * The createAWSModelDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSModelDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSModelDeclaration<Props>(
-  key: ResourceKey,
+  source: ResourceKey | ResourceEntity<typeof AWSModelResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSModelResource<Props> {
-  const resource: AWSModelResource<Props> = new AWSModelResource<Props>(
-    key,
+  const fields = ResourceDeclaration.fields(
+    () => AWSModelResourceTypeSchema.make({}),
+    source,
     props,
     binding,
   );
-  return resource;
+  return new AWSModelResource(fields);
 }
 
+/**
+ * The AWSModel function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSModel = Effect.fn("AWSModel")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
   props: AWSModelProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-  const key: ResourceKey = { logicalId: input.logicalId };
-  const declaration = yield* graph.resource(key);
   const props = yield* Schema.decodeEffect(AWSModelPropsSchema)(input.props);
-  yield* declaration.registerEntity(AWSModelResourceTypeSchema, {
+  const declaration = yield* graph.resource({ logicalId: input.logicalId });
+  const entity = yield* declaration.registerEntity(AWSModelResourceTypeSchema, {
     propsSchema: AWSModelPropsSchema,
-    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSModelRequestSchema,
     outputsSchema: AWSModelOutputsSchema,
     props,
+    retainOnDelete: input.retainOnDelete,
   });
   const resource: AWSModelResource = createAWSModelDeclaration(
-    key,
+    entity,
     props,
     declaration.outputs,
   );

@@ -3,14 +3,14 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
-  ResourceOutput,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 const Tag = Schema.Struct({
   Value: Schema.String.annotate({
@@ -136,117 +136,108 @@ export const AWSReplicaKeyRequestSchema = Schema.Struct({
   Tags: Schema.optionalKey(ResourceInputItems),
 });
 
+/**
+ * The AWSReplicaKeyResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSReplicaKeyResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("kms"),
-  resource: Schema.Literal("replicakey"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("kms"),
+  resource: Schema.tag("replicakey"),
 });
 
 /**
- * The AWSReplicaKeyResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSReplicaKeyResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class AWSReplicaKeyResource<
   Props = AWSReplicaKeyProps,
-> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "kms";
-  readonly resource: "replicakey";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "kms",
-        resource: "replicakey",
-      },
-    });
-  }
+> extends ResourceDeclaration<
+  typeof AWSReplicaKeyResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The Arn getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The Arn getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get Arn(): Required<AWSReplicaKeyOutputs>["Arn"] {
-    const value: Required<AWSReplicaKeyOutputs>["Arn"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "Arn",
-        Schema.requiredKey(AWSReplicaKeyOutputsSchema.fields.Arn),
-      );
-    return value;
+  get Arn() {
+    return this.readOutput(
+      "Arn",
+      Schema.requiredKey(AWSReplicaKeyOutputsSchema.fields.Arn),
+    );
   }
   /**
-   * The KeyId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The KeyId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get KeyId(): Required<AWSReplicaKeyOutputs>["KeyId"] {
-    const value: Required<AWSReplicaKeyOutputs>["KeyId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "KeyId",
-        Schema.requiredKey(AWSReplicaKeyOutputsSchema.fields.KeyId),
-      );
-    return value;
+  get KeyId() {
+    return this.readOutput(
+      "KeyId",
+      Schema.requiredKey(AWSReplicaKeyOutputsSchema.fields.KeyId),
+    );
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<Name extends keyof typeof AWSReplicaKeyOutputsSchema.fields>(
     name: Name,
   ) {
-    return new ResourceOutput(
-      this.key,
-      name,
-      Schema.toType(AWSReplicaKeyOutputsSchema.fields[name]),
-    );
+    return this.outputReference(AWSReplicaKeyOutputsSchema.fields, name);
   }
 }
 
 /**
- * The createAWSReplicaKeyDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSReplicaKeyDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSReplicaKeyDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof AWSReplicaKeyResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSReplicaKeyResource<Props> {
-  const resource: AWSReplicaKeyResource<Props> =
-    new AWSReplicaKeyResource<Props>(key, props, binding);
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => AWSReplicaKeyResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new AWSReplicaKeyResource(fields);
 }
 
+/**
+ * The AWSReplicaKey function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSReplicaKey = Effect.fn("AWSReplicaKey")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
   props: AWSReplicaKeyProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-  const key: ResourceKey = { logicalId: input.logicalId };
-  const declaration = yield* graph.resource(key);
   const props = yield* Schema.decodeEffect(AWSReplicaKeyPropsSchema)(
     input.props,
   );
-  yield* declaration.registerEntity(AWSReplicaKeyResourceTypeSchema, {
-    propsSchema: AWSReplicaKeyPropsSchema,
-    retainOnDelete: input.retainOnDelete,
-    requestSchema: AWSReplicaKeyRequestSchema,
-    outputsSchema: AWSReplicaKeyOutputsSchema,
-    props,
-  });
+  const declaration = yield* graph.resource({ logicalId: input.logicalId });
+  const entity = yield* declaration.registerEntity(
+    AWSReplicaKeyResourceTypeSchema,
+    {
+      propsSchema: AWSReplicaKeyPropsSchema,
+      requestSchema: AWSReplicaKeyRequestSchema,
+      outputsSchema: AWSReplicaKeyOutputsSchema,
+      props,
+      retainOnDelete: input.retainOnDelete,
+    },
+  );
   const resource: AWSReplicaKeyResource = createAWSReplicaKeyDeclaration(
-    key,
+    entity,
     props,
     declaration.outputs,
   );

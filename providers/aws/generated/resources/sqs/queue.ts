@@ -3,15 +3,15 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
-  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 const Tag = Schema.Struct({
   Key: Schema.String.annotate({ description: "" }),
@@ -291,113 +291,96 @@ export const AWSQueueRelationshipIssues = [
   },
 ];
 
+/**
+ * The AWSQueueResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSQueueResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("sqs"),
-  resource: Schema.Literal("queue"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("sqs"),
+  resource: Schema.tag("queue"),
 });
 
 /**
- * The AWSQueueResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSQueueResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
-export class AWSQueueResource<Props = AWSQueueProps> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "sqs";
-  readonly resource: "queue";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "sqs",
-        resource: "queue",
-      },
-    });
+export class AWSQueueResource<
+  Props = AWSQueueProps,
+> extends ResourceDeclaration<typeof AWSQueueResourceTypeSchema.Type, Props> {
+  /**
+   * The QueueUrl getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
+   */
+  get QueueUrl() {
+    return this.readOutput(
+      "QueueUrl",
+      Schema.requiredKey(AWSQueueOutputsSchema.fields.QueueUrl),
+    );
   }
   /**
-   * The QueueUrl getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The Arn getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get QueueUrl(): Required<AWSQueueOutputs>["QueueUrl"] {
-    const value: Required<AWSQueueOutputs>["QueueUrl"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "QueueUrl",
-        Schema.requiredKey(AWSQueueOutputsSchema.fields.QueueUrl),
-      );
-    return value;
-  }
-  /**
-   * The Arn getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
-   */
-  get Arn(): Required<AWSQueueOutputs>["Arn"] {
-    const value: Required<AWSQueueOutputs>["Arn"] = ResourceOutputBinding.value(
-      this.binding,
-      this.key,
+  get Arn() {
+    return this.readOutput(
       "Arn",
       Schema.requiredKey(AWSQueueOutputsSchema.fields.Arn),
     );
-    return value;
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<Name extends keyof typeof AWSQueueOutputsSchema.fields>(name: Name) {
-    return new ResourceOutput(
-      this.key,
-      name,
-      Schema.toType(AWSQueueOutputsSchema.fields[name]),
-    );
+    return this.outputReference(AWSQueueOutputsSchema.fields, name);
   }
 }
 
 /**
- * The createAWSQueueDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSQueueDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSQueueDeclaration<Props>(
-  key: ResourceKey,
+  source: ResourceKey | ResourceEntity<typeof AWSQueueResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSQueueResource<Props> {
-  const resource: AWSQueueResource<Props> = new AWSQueueResource<Props>(
-    key,
+  const fields = ResourceDeclaration.fields(
+    () => AWSQueueResourceTypeSchema.make({}),
+    source,
     props,
     binding,
   );
-  return resource;
+  return new AWSQueueResource(fields);
 }
 
+/**
+ * The AWSQueue function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSQueue = Effect.fn("AWSQueue")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
   props: AWSQueueProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-  const key: ResourceKey = { logicalId: input.logicalId };
-  const declaration = yield* graph.resource(key);
   const props = yield* Schema.decodeEffect(AWSQueuePropsSchema)(input.props);
-  yield* declaration.registerEntity(AWSQueueResourceTypeSchema, {
+  const declaration = yield* graph.resource({ logicalId: input.logicalId });
+  const entity = yield* declaration.registerEntity(AWSQueueResourceTypeSchema, {
     propsSchema: AWSQueuePropsSchema,
-    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSQueueRequestSchema,
     outputsSchema: AWSQueueOutputsSchema,
     props,
+    retainOnDelete: input.retainOnDelete,
   });
   const resource: AWSQueueResource = createAWSQueueDeclaration(
-    key,
+    entity,
     props,
     declaration.outputs,
   );

@@ -3,13 +3,13 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
-  ResourceOutput,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 const Tag = Schema.Struct({
   Value: Schema.String.annotate({ description: "The tag value." }),
@@ -104,155 +104,127 @@ export type AWSVPCRequest = typeof AWSVPCRequestSchema.Type;
 
 export const AWSVPCRequestSchema = ResourceInputProperties;
 
+/**
+ * The AWSVPCResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSVPCResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("ec2"),
-  resource: Schema.Literal("vpc"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("ec2"),
+  resource: Schema.tag("vpc"),
 });
 
 /**
- * The AWSVPCResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSVPCResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
-export class AWSVPCResource<Props = AWSVPCProps> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "ec2";
-  readonly resource: "vpc";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "ec2",
-        resource: "vpc",
-      },
-    });
+export class AWSVPCResource<Props = AWSVPCProps> extends ResourceDeclaration<
+  typeof AWSVPCResourceTypeSchema.Type,
+  Props
+> {
+  /**
+   * The CidrBlockAssociations getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
+   */
+  get CidrBlockAssociations() {
+    return this.readOutput(
+      "CidrBlockAssociations",
+      Schema.requiredKey(AWSVPCOutputsSchema.fields.CidrBlockAssociations),
+    );
   }
   /**
-   * The CidrBlockAssociations getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The DefaultNetworkAcl getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get CidrBlockAssociations(): Required<AWSVPCOutputs>["CidrBlockAssociations"] {
-    const value: Required<AWSVPCOutputs>["CidrBlockAssociations"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "CidrBlockAssociations",
-        Schema.requiredKey(AWSVPCOutputsSchema.fields.CidrBlockAssociations),
-      );
-    return value;
+  get DefaultNetworkAcl() {
+    return this.readOutput(
+      "DefaultNetworkAcl",
+      Schema.requiredKey(AWSVPCOutputsSchema.fields.DefaultNetworkAcl),
+    );
   }
   /**
-   * The DefaultNetworkAcl getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The DefaultSecurityGroup getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get DefaultNetworkAcl(): Required<AWSVPCOutputs>["DefaultNetworkAcl"] {
-    const value: Required<AWSVPCOutputs>["DefaultNetworkAcl"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "DefaultNetworkAcl",
-        Schema.requiredKey(AWSVPCOutputsSchema.fields.DefaultNetworkAcl),
-      );
-    return value;
+  get DefaultSecurityGroup() {
+    return this.readOutput(
+      "DefaultSecurityGroup",
+      Schema.requiredKey(AWSVPCOutputsSchema.fields.DefaultSecurityGroup),
+    );
   }
   /**
-   * The DefaultSecurityGroup getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The Ipv6CidrBlocks getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get DefaultSecurityGroup(): Required<AWSVPCOutputs>["DefaultSecurityGroup"] {
-    const value: Required<AWSVPCOutputs>["DefaultSecurityGroup"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "DefaultSecurityGroup",
-        Schema.requiredKey(AWSVPCOutputsSchema.fields.DefaultSecurityGroup),
-      );
-    return value;
+  get Ipv6CidrBlocks() {
+    return this.readOutput(
+      "Ipv6CidrBlocks",
+      Schema.requiredKey(AWSVPCOutputsSchema.fields.Ipv6CidrBlocks),
+    );
   }
   /**
-   * The Ipv6CidrBlocks getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The VpcId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get Ipv6CidrBlocks(): Required<AWSVPCOutputs>["Ipv6CidrBlocks"] {
-    const value: Required<AWSVPCOutputs>["Ipv6CidrBlocks"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "Ipv6CidrBlocks",
-        Schema.requiredKey(AWSVPCOutputsSchema.fields.Ipv6CidrBlocks),
-      );
-    return value;
-  }
-  /**
-   * The VpcId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
-   */
-  get VpcId(): Required<AWSVPCOutputs>["VpcId"] {
-    const value: Required<AWSVPCOutputs>["VpcId"] = ResourceOutputBinding.value(
-      this.binding,
-      this.key,
+  get VpcId() {
+    return this.readOutput(
       "VpcId",
       Schema.requiredKey(AWSVPCOutputsSchema.fields.VpcId),
     );
-    return value;
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<Name extends keyof typeof AWSVPCOutputsSchema.fields>(name: Name) {
-    return new ResourceOutput(
-      this.key,
-      name,
-      Schema.toType(AWSVPCOutputsSchema.fields[name]),
-    );
+    return this.outputReference(AWSVPCOutputsSchema.fields, name);
   }
 }
 
 /**
- * The createAWSVPCDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSVPCDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSVPCDeclaration<Props>(
-  key: ResourceKey,
+  source: ResourceKey | ResourceEntity<typeof AWSVPCResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSVPCResource<Props> {
-  const resource: AWSVPCResource<Props> = new AWSVPCResource<Props>(
-    key,
+  const fields = ResourceDeclaration.fields(
+    () => AWSVPCResourceTypeSchema.make({}),
+    source,
     props,
     binding,
   );
-  return resource;
+  return new AWSVPCResource(fields);
 }
 
+/**
+ * The AWSVPC function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSVPC = Effect.fn("AWSVPC")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
   props: AWSVPCProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-  const key: ResourceKey = { logicalId: input.logicalId };
-  const declaration = yield* graph.resource(key);
   const props = yield* Schema.decodeEffect(AWSVPCPropsSchema)(input.props);
-  yield* declaration.registerEntity(AWSVPCResourceTypeSchema, {
+  const declaration = yield* graph.resource({ logicalId: input.logicalId });
+  const entity = yield* declaration.registerEntity(AWSVPCResourceTypeSchema, {
     propsSchema: AWSVPCPropsSchema,
-    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSVPCRequestSchema,
     outputsSchema: AWSVPCOutputsSchema,
     props,
+    retainOnDelete: input.retainOnDelete,
   });
   const resource: AWSVPCResource = createAWSVPCDeclaration(
-    key,
+    entity,
     props,
     declaration.outputs,
   );

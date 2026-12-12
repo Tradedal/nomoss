@@ -4,14 +4,14 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
-  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 const resourcePattern_1 = Schema.isPattern(
   new globalThis.RegExp(
@@ -329,97 +329,86 @@ export const AWSEventInvokeConfigRequestSchema = Schema.Struct({
   }).check(resourcePattern_3),
 });
 
+/**
+ * The AWSEventInvokeConfigResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSEventInvokeConfigResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("lambda"),
-  resource: Schema.Literal("eventinvokeconfig"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("lambda"),
+  resource: Schema.tag("eventinvokeconfig"),
 });
 
 /**
- * The AWSEventInvokeConfigResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSEventInvokeConfigResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class AWSEventInvokeConfigResource<
   Props = AWSEventInvokeConfigProps,
-> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "lambda";
-  readonly resource: "eventinvokeconfig";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "lambda",
-        resource: "eventinvokeconfig",
-      },
-    });
-  }
+> extends ResourceDeclaration<
+  typeof AWSEventInvokeConfigResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The FunctionName getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The FunctionName getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get FunctionName(): Required<AWSEventInvokeConfigOutputs>["FunctionName"] {
-    const value: Required<AWSEventInvokeConfigOutputs>["FunctionName"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "FunctionName",
-        AWSEventInvokeConfigOutputsSchema.fields.FunctionName,
-      );
-    return value;
+  get FunctionName() {
+    return this.readOutput(
+      "FunctionName",
+      AWSEventInvokeConfigOutputsSchema.fields.FunctionName,
+    );
   }
   /**
-   * The Qualifier getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The Qualifier getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get Qualifier(): Required<AWSEventInvokeConfigOutputs>["Qualifier"] {
-    const value: Required<AWSEventInvokeConfigOutputs>["Qualifier"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "Qualifier",
-        AWSEventInvokeConfigOutputsSchema.fields.Qualifier,
-      );
-    return value;
+  get Qualifier() {
+    return this.readOutput(
+      "Qualifier",
+      AWSEventInvokeConfigOutputsSchema.fields.Qualifier,
+    );
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<Name extends keyof typeof AWSEventInvokeConfigOutputsSchema.fields>(
     name: Name,
   ) {
-    return new ResourceOutput(
-      this.key,
-      name,
-      Schema.toType(AWSEventInvokeConfigOutputsSchema.fields[name]),
-    );
+    return this.outputReference(AWSEventInvokeConfigOutputsSchema.fields, name);
   }
 }
 
 /**
- * The createAWSEventInvokeConfigDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSEventInvokeConfigDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSEventInvokeConfigDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof AWSEventInvokeConfigResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSEventInvokeConfigResource<Props> {
-  const resource: AWSEventInvokeConfigResource<Props> =
-    new AWSEventInvokeConfigResource<Props>(key, props, binding);
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => AWSEventInvokeConfigResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new AWSEventInvokeConfigResource(fields);
 }
 
+/**
+ * The AWSEventInvokeConfig function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSEventInvokeConfig = Effect.fn("AWSEventInvokeConfig")(
   function* (input: {
     logicalId: string;
@@ -427,20 +416,22 @@ export const AWSEventInvokeConfig = Effect.fn("AWSEventInvokeConfig")(
     props: AWSEventInvokeConfigProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
-    const key: ResourceKey = { logicalId: input.logicalId };
-    const declaration = yield* graph.resource(key);
     const props = yield* Schema.decodeEffect(AWSEventInvokeConfigPropsSchema)(
       input.props,
     );
-    yield* declaration.registerEntity(AWSEventInvokeConfigResourceTypeSchema, {
-      propsSchema: AWSEventInvokeConfigPropsSchema,
-      retainOnDelete: input.retainOnDelete,
-      requestSchema: AWSEventInvokeConfigRequestSchema,
-      outputsSchema: AWSEventInvokeConfigOutputsSchema,
-      props,
-    });
+    const declaration = yield* graph.resource({ logicalId: input.logicalId });
+    const entity = yield* declaration.registerEntity(
+      AWSEventInvokeConfigResourceTypeSchema,
+      {
+        propsSchema: AWSEventInvokeConfigPropsSchema,
+        requestSchema: AWSEventInvokeConfigRequestSchema,
+        outputsSchema: AWSEventInvokeConfigOutputsSchema,
+        props,
+        retainOnDelete: input.retainOnDelete,
+      },
+    );
     const resource: AWSEventInvokeConfigResource =
-      createAWSEventInvokeConfigDeclaration(key, props, declaration.outputs);
+      createAWSEventInvokeConfigDeclaration(entity, props, declaration.outputs);
     return resource;
   },
 );

@@ -4,15 +4,15 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
-  ResourceOutput,
   ResourceOutputSchema,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 const resourcePattern_1 = Schema.isPattern(
   new globalThis.RegExp("^[A-Za-z]+\\w*$", "u"),
@@ -648,189 +648,158 @@ export const AWSGraphQLApiRequestSchema = Schema.Struct({
   ),
 });
 
+/**
+ * The AWSGraphQLApiResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSGraphQLApiResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("appsync"),
-  resource: Schema.Literal("graphqlapi"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("appsync"),
+  resource: Schema.tag("graphqlapi"),
 });
 
 /**
- * The AWSGraphQLApiResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSGraphQLApiResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class AWSGraphQLApiResource<
   Props = AWSGraphQLApiProps,
-> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "appsync";
-  readonly resource: "graphqlapi";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "appsync",
-        resource: "graphqlapi",
-      },
-    });
-  }
+> extends ResourceDeclaration<
+  typeof AWSGraphQLApiResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The ApiId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The ApiId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get ApiId(): Required<AWSGraphQLApiOutputs>["ApiId"] {
-    const value: Required<AWSGraphQLApiOutputs>["ApiId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "ApiId",
-        Schema.requiredKey(AWSGraphQLApiOutputsSchema.fields.ApiId),
-      );
-    return value;
+  get ApiId() {
+    return this.readOutput(
+      "ApiId",
+      Schema.requiredKey(AWSGraphQLApiOutputsSchema.fields.ApiId),
+    );
   }
   /**
-   * The Arn getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The Arn getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get Arn(): Required<AWSGraphQLApiOutputs>["Arn"] {
-    const value: Required<AWSGraphQLApiOutputs>["Arn"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "Arn",
-        Schema.requiredKey(AWSGraphQLApiOutputsSchema.fields.Arn),
-      );
-    return value;
+  get Arn() {
+    return this.readOutput(
+      "Arn",
+      Schema.requiredKey(AWSGraphQLApiOutputsSchema.fields.Arn),
+    );
   }
   /**
-   * The GraphQLEndpointArn getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The GraphQLEndpointArn getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get GraphQLEndpointArn(): Required<AWSGraphQLApiOutputs>["GraphQLEndpointArn"] {
-    const value: Required<AWSGraphQLApiOutputs>["GraphQLEndpointArn"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "GraphQLEndpointArn",
-        Schema.requiredKey(
-          AWSGraphQLApiOutputsSchema.fields.GraphQLEndpointArn,
-        ),
-      );
-    return value;
+  get GraphQLEndpointArn() {
+    return this.readOutput(
+      "GraphQLEndpointArn",
+      Schema.requiredKey(AWSGraphQLApiOutputsSchema.fields.GraphQLEndpointArn),
+    );
   }
   /**
-   * The GraphQLDns getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The GraphQLDns getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get GraphQLDns(): Required<AWSGraphQLApiOutputs>["GraphQLDns"] {
-    const value: Required<AWSGraphQLApiOutputs>["GraphQLDns"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "GraphQLDns",
-        Schema.requiredKey(AWSGraphQLApiOutputsSchema.fields.GraphQLDns),
-      );
-    return value;
+  get GraphQLDns() {
+    return this.readOutput(
+      "GraphQLDns",
+      Schema.requiredKey(AWSGraphQLApiOutputsSchema.fields.GraphQLDns),
+    );
   }
   /**
-   * The GraphQLUrl getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The GraphQLUrl getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get GraphQLUrl(): Required<AWSGraphQLApiOutputs>["GraphQLUrl"] {
-    const value: Required<AWSGraphQLApiOutputs>["GraphQLUrl"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "GraphQLUrl",
-        Schema.requiredKey(AWSGraphQLApiOutputsSchema.fields.GraphQLUrl),
-      );
-    return value;
+  get GraphQLUrl() {
+    return this.readOutput(
+      "GraphQLUrl",
+      Schema.requiredKey(AWSGraphQLApiOutputsSchema.fields.GraphQLUrl),
+    );
   }
   /**
-   * The RealtimeDns getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The RealtimeDns getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get RealtimeDns(): Required<AWSGraphQLApiOutputs>["RealtimeDns"] {
-    const value: Required<AWSGraphQLApiOutputs>["RealtimeDns"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "RealtimeDns",
-        Schema.requiredKey(AWSGraphQLApiOutputsSchema.fields.RealtimeDns),
-      );
-    return value;
+  get RealtimeDns() {
+    return this.readOutput(
+      "RealtimeDns",
+      Schema.requiredKey(AWSGraphQLApiOutputsSchema.fields.RealtimeDns),
+    );
   }
   /**
-   * The RealtimeUrl getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The RealtimeUrl getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get RealtimeUrl(): Required<AWSGraphQLApiOutputs>["RealtimeUrl"] {
-    const value: Required<AWSGraphQLApiOutputs>["RealtimeUrl"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "RealtimeUrl",
-        Schema.requiredKey(AWSGraphQLApiOutputsSchema.fields.RealtimeUrl),
-      );
-    return value;
+  get RealtimeUrl() {
+    return this.readOutput(
+      "RealtimeUrl",
+      Schema.requiredKey(AWSGraphQLApiOutputsSchema.fields.RealtimeUrl),
+    );
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<Name extends keyof typeof AWSGraphQLApiOutputsSchema.fields>(
     name: Name,
   ) {
-    return new ResourceOutput(
-      this.key,
-      name,
-      Schema.toType(AWSGraphQLApiOutputsSchema.fields[name]),
-    );
+    return this.outputReference(AWSGraphQLApiOutputsSchema.fields, name);
   }
 }
 
 /**
- * The createAWSGraphQLApiDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSGraphQLApiDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSGraphQLApiDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof AWSGraphQLApiResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSGraphQLApiResource<Props> {
-  const resource: AWSGraphQLApiResource<Props> =
-    new AWSGraphQLApiResource<Props>(key, props, binding);
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => AWSGraphQLApiResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new AWSGraphQLApiResource(fields);
 }
 
+/**
+ * The AWSGraphQLApi function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSGraphQLApi = Effect.fn("AWSGraphQLApi")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
   props: AWSGraphQLApiProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-  const key: ResourceKey = { logicalId: input.logicalId };
-  const declaration = yield* graph.resource(key);
   const props = yield* Schema.decodeEffect(AWSGraphQLApiPropsSchema)(
     input.props,
   );
-  yield* declaration.registerEntity(AWSGraphQLApiResourceTypeSchema, {
-    propsSchema: AWSGraphQLApiPropsSchema,
-    retainOnDelete: input.retainOnDelete,
-    requestSchema: AWSGraphQLApiRequestSchema,
-    outputsSchema: AWSGraphQLApiOutputsSchema,
-    props,
-  });
+  const declaration = yield* graph.resource({ logicalId: input.logicalId });
+  const entity = yield* declaration.registerEntity(
+    AWSGraphQLApiResourceTypeSchema,
+    {
+      propsSchema: AWSGraphQLApiPropsSchema,
+      requestSchema: AWSGraphQLApiRequestSchema,
+      outputsSchema: AWSGraphQLApiOutputsSchema,
+      props,
+      retainOnDelete: input.retainOnDelete,
+    },
+  );
   const resource: AWSGraphQLApiResource = createAWSGraphQLApiDeclaration(
-    key,
+    entity,
     props,
     declaration.outputs,
   );

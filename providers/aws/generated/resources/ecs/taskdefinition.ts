@@ -4,15 +4,15 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
-  ResourceOutput,
   ResourceOutputSchema,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 const resourcePattern_1 = Schema.isPattern(new globalThis.RegExp(".{1,}", "u"));
 
@@ -1613,85 +1613,78 @@ export const AWSTaskDefinitionRelationshipIssues = [
   },
 ];
 
+/**
+ * The AWSTaskDefinitionResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSTaskDefinitionResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("ecs"),
-  resource: Schema.Literal("taskdefinition"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("ecs"),
+  resource: Schema.tag("taskdefinition"),
 });
 
 /**
- * The AWSTaskDefinitionResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSTaskDefinitionResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class AWSTaskDefinitionResource<
   Props = AWSTaskDefinitionProps,
-> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "ecs";
-  readonly resource: "taskdefinition";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "ecs",
-        resource: "taskdefinition",
-      },
-    });
-  }
+> extends ResourceDeclaration<
+  typeof AWSTaskDefinitionResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The TaskDefinitionArn getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The TaskDefinitionArn getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get TaskDefinitionArn(): Required<AWSTaskDefinitionOutputs>["TaskDefinitionArn"] {
-    const value: Required<AWSTaskDefinitionOutputs>["TaskDefinitionArn"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "TaskDefinitionArn",
-        Schema.requiredKey(
-          AWSTaskDefinitionOutputsSchema.fields.TaskDefinitionArn,
-        ),
-      );
-    return value;
+  get TaskDefinitionArn() {
+    return this.readOutput(
+      "TaskDefinitionArn",
+      Schema.requiredKey(
+        AWSTaskDefinitionOutputsSchema.fields.TaskDefinitionArn,
+      ),
+    );
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<Name extends keyof typeof AWSTaskDefinitionOutputsSchema.fields>(
     name: Name,
   ) {
-    return new ResourceOutput(
-      this.key,
-      name,
-      Schema.toType(AWSTaskDefinitionOutputsSchema.fields[name]),
-    );
+    return this.outputReference(AWSTaskDefinitionOutputsSchema.fields, name);
   }
 }
 
 /**
- * The createAWSTaskDefinitionDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSTaskDefinitionDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSTaskDefinitionDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof AWSTaskDefinitionResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSTaskDefinitionResource<Props> {
-  const resource: AWSTaskDefinitionResource<Props> =
-    new AWSTaskDefinitionResource<Props>(key, props, binding);
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => AWSTaskDefinitionResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new AWSTaskDefinitionResource(fields);
 }
 
+/**
+ * The AWSTaskDefinition function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSTaskDefinition = Effect.fn("AWSTaskDefinition")(
   function* (input: {
     logicalId: string;
@@ -1699,20 +1692,22 @@ export const AWSTaskDefinition = Effect.fn("AWSTaskDefinition")(
     props: AWSTaskDefinitionProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
-    const key: ResourceKey = { logicalId: input.logicalId };
-    const declaration = yield* graph.resource(key);
     const props = yield* Schema.decodeEffect(AWSTaskDefinitionPropsSchema)(
       input.props,
     );
-    yield* declaration.registerEntity(AWSTaskDefinitionResourceTypeSchema, {
-      propsSchema: AWSTaskDefinitionPropsSchema,
-      retainOnDelete: input.retainOnDelete,
-      requestSchema: AWSTaskDefinitionRequestSchema,
-      outputsSchema: AWSTaskDefinitionOutputsSchema,
-      props,
-    });
+    const declaration = yield* graph.resource({ logicalId: input.logicalId });
+    const entity = yield* declaration.registerEntity(
+      AWSTaskDefinitionResourceTypeSchema,
+      {
+        propsSchema: AWSTaskDefinitionPropsSchema,
+        requestSchema: AWSTaskDefinitionRequestSchema,
+        outputsSchema: AWSTaskDefinitionOutputsSchema,
+        props,
+        retainOnDelete: input.retainOnDelete,
+      },
+    );
     const resource: AWSTaskDefinitionResource =
-      createAWSTaskDefinitionDeclaration(key, props, declaration.outputs);
+      createAWSTaskDefinitionDeclaration(entity, props, declaration.outputs);
     return resource;
   },
 );

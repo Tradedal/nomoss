@@ -3,13 +3,13 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
-  ResourceOutput,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 const DomainValidationOption = Schema.Struct({
   DomainName: Schema.String,
@@ -78,103 +78,98 @@ export type AWSCertificateRequest = typeof AWSCertificateRequestSchema.Type;
 
 export const AWSCertificateRequestSchema = ResourceInputProperties;
 
+/**
+ * The AWSCertificateResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSCertificateResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("certificatemanager"),
-  resource: Schema.Literal("certificate"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("certificatemanager"),
+  resource: Schema.tag("certificate"),
 });
 
 /**
- * The AWSCertificateResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSCertificateResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class AWSCertificateResource<
   Props = AWSCertificateProps,
-> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "certificatemanager";
-  readonly resource: "certificate";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "certificatemanager",
-        resource: "certificate",
-      },
-    });
-  }
+> extends ResourceDeclaration<
+  typeof AWSCertificateResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The Id getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The Id getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get Id(): Required<AWSCertificateOutputs>["Id"] {
-    const value: Required<AWSCertificateOutputs>["Id"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "Id",
-        Schema.requiredKey(AWSCertificateOutputsSchema.fields.Id),
-      );
-    return value;
+  get Id() {
+    return this.readOutput(
+      "Id",
+      Schema.requiredKey(AWSCertificateOutputsSchema.fields.Id),
+    );
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<Name extends keyof typeof AWSCertificateOutputsSchema.fields>(
     name: Name,
   ) {
-    return new ResourceOutput(
-      this.key,
-      name,
-      Schema.toType(AWSCertificateOutputsSchema.fields[name]),
-    );
+    return this.outputReference(AWSCertificateOutputsSchema.fields, name);
   }
 }
 
 /**
- * The createAWSCertificateDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSCertificateDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSCertificateDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof AWSCertificateResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSCertificateResource<Props> {
-  const resource: AWSCertificateResource<Props> =
-    new AWSCertificateResource<Props>(key, props, binding);
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => AWSCertificateResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new AWSCertificateResource(fields);
 }
 
+/**
+ * The AWSCertificate function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSCertificate = Effect.fn("AWSCertificate")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
   props: AWSCertificateProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-  const key: ResourceKey = { logicalId: input.logicalId };
-  const declaration = yield* graph.resource(key);
   const props = yield* Schema.decodeEffect(AWSCertificatePropsSchema)(
     input.props,
   );
-  yield* declaration.registerEntity(AWSCertificateResourceTypeSchema, {
-    propsSchema: AWSCertificatePropsSchema,
-    retainOnDelete: input.retainOnDelete,
-    requestSchema: AWSCertificateRequestSchema,
-    outputsSchema: AWSCertificateOutputsSchema,
-    props,
-  });
+  const declaration = yield* graph.resource({ logicalId: input.logicalId });
+  const entity = yield* declaration.registerEntity(
+    AWSCertificateResourceTypeSchema,
+    {
+      propsSchema: AWSCertificatePropsSchema,
+      requestSchema: AWSCertificateRequestSchema,
+      outputsSchema: AWSCertificateOutputsSchema,
+      props,
+      retainOnDelete: input.retainOnDelete,
+    },
+  );
   const resource: AWSCertificateResource = createAWSCertificateDeclaration(
-    key,
+    entity,
     props,
     declaration.outputs,
   );

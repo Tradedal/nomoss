@@ -4,15 +4,15 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
-  ResourceOutput,
   ResourceOutputSchema,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 const resourcePattern_1 = Schema.isPattern(
   new globalThis.RegExp("[a-zA-Z0-9]+", "u"),
@@ -550,128 +550,109 @@ export const AWSMethodRequestSchema = Schema.Struct({
   HttpMethod: Schema.String.annotate({ description: "" }),
 });
 
+/**
+ * The AWSMethodResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSMethodResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("apigateway"),
-  resource: Schema.Literal("method"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("apigateway"),
+  resource: Schema.tag("method"),
 });
 
 /**
- * The AWSMethodResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSMethodResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
-export class AWSMethodResource<Props = AWSMethodProps> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "apigateway";
-  readonly resource: "method";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "apigateway",
-        resource: "method",
-      },
-    });
-  }
+export class AWSMethodResource<
+  Props = AWSMethodProps,
+> extends ResourceDeclaration<typeof AWSMethodResourceTypeSchema.Type, Props> {
   /**
-   * The RestApiId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The RestApiId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get RestApiId(): Required<AWSMethodOutputs>["RestApiId"] {
-    const value: Required<AWSMethodOutputs>["RestApiId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "RestApiId",
-        AWSMethodOutputsSchema.fields.RestApiId,
-      );
-    return value;
+  get RestApiId() {
+    return this.readOutput(
+      "RestApiId",
+      AWSMethodOutputsSchema.fields.RestApiId,
+    );
   }
   /**
-   * The ResourceId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The ResourceId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get ResourceId(): Required<AWSMethodOutputs>["ResourceId"] {
-    const value: Required<AWSMethodOutputs>["ResourceId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "ResourceId",
-        AWSMethodOutputsSchema.fields.ResourceId,
-      );
-    return value;
+  get ResourceId() {
+    return this.readOutput(
+      "ResourceId",
+      AWSMethodOutputsSchema.fields.ResourceId,
+    );
   }
   /**
-   * The HttpMethod getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The HttpMethod getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get HttpMethod(): Required<AWSMethodOutputs>["HttpMethod"] {
-    const value: Required<AWSMethodOutputs>["HttpMethod"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "HttpMethod",
-        AWSMethodOutputsSchema.fields.HttpMethod,
-      );
-    return value;
+  get HttpMethod() {
+    return this.readOutput(
+      "HttpMethod",
+      AWSMethodOutputsSchema.fields.HttpMethod,
+    );
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<Name extends keyof typeof AWSMethodOutputsSchema.fields>(name: Name) {
-    return new ResourceOutput(
-      this.key,
-      name,
-      Schema.toType(AWSMethodOutputsSchema.fields[name]),
-    );
+    return this.outputReference(AWSMethodOutputsSchema.fields, name);
   }
 }
 
 /**
- * The createAWSMethodDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSMethodDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSMethodDeclaration<Props>(
-  key: ResourceKey,
+  source: ResourceKey | ResourceEntity<typeof AWSMethodResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSMethodResource<Props> {
-  const resource: AWSMethodResource<Props> = new AWSMethodResource<Props>(
-    key,
+  const fields = ResourceDeclaration.fields(
+    () => AWSMethodResourceTypeSchema.make({}),
+    source,
     props,
     binding,
   );
-  return resource;
+  return new AWSMethodResource(fields);
 }
 
+/**
+ * The AWSMethod function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSMethod = Effect.fn("AWSMethod")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
   props: AWSMethodProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-  const key: ResourceKey = { logicalId: input.logicalId };
-  const declaration = yield* graph.resource(key);
   const props = yield* Schema.decodeEffect(AWSMethodPropsSchema)(input.props);
-  yield* declaration.registerEntity(AWSMethodResourceTypeSchema, {
-    propsSchema: AWSMethodPropsSchema,
-    retainOnDelete: input.retainOnDelete,
-    requestSchema: AWSMethodRequestSchema,
-    outputsSchema: AWSMethodOutputsSchema,
-    props,
-  });
+  const declaration = yield* graph.resource({ logicalId: input.logicalId });
+  const entity = yield* declaration.registerEntity(
+    AWSMethodResourceTypeSchema,
+    {
+      propsSchema: AWSMethodPropsSchema,
+      requestSchema: AWSMethodRequestSchema,
+      outputsSchema: AWSMethodOutputsSchema,
+      props,
+      retainOnDelete: input.retainOnDelete,
+    },
+  );
   const resource: AWSMethodResource = createAWSMethodDeclaration(
-    key,
+    entity,
     props,
     declaration.outputs,
   );

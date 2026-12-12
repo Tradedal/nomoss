@@ -4,15 +4,15 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
-  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 const resourcePattern_1 = Schema.isPattern(
   new globalThis.RegExp("^[.\\-_/#A-Za-z0-9]{1,512}$", "u"),
@@ -261,118 +261,106 @@ export const AWSLogGroupRequestSchema = Schema.Struct({
   ),
 });
 
+/**
+ * The AWSLogGroupResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSLogGroupResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("logs"),
-  resource: Schema.Literal("loggroup"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("logs"),
+  resource: Schema.tag("loggroup"),
 });
 
 /**
- * The AWSLogGroupResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSLogGroupResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class AWSLogGroupResource<
   Props = AWSLogGroupProps,
-> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "logs";
-  readonly resource: "loggroup";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "logs",
-        resource: "loggroup",
-      },
-    });
-  }
+> extends ResourceDeclaration<
+  typeof AWSLogGroupResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The Arn getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The Arn getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get Arn(): Required<AWSLogGroupOutputs>["Arn"] {
-    const value: Required<AWSLogGroupOutputs>["Arn"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "Arn",
-        Schema.requiredKey(AWSLogGroupOutputsSchema.fields.Arn),
-      );
-    return value;
+  get Arn() {
+    return this.readOutput(
+      "Arn",
+      Schema.requiredKey(AWSLogGroupOutputsSchema.fields.Arn),
+    );
   }
   /**
-   * The LogGroupName getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The LogGroupName getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get LogGroupName(): Required<AWSLogGroupOutputs>["LogGroupName"] {
-    const value: Required<AWSLogGroupOutputs>["LogGroupName"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "LogGroupName",
-        Schema.requiredKey(AWSLogGroupOutputsSchema.fields.LogGroupName),
-      );
-    return value;
+  get LogGroupName() {
+    return this.readOutput(
+      "LogGroupName",
+      Schema.requiredKey(AWSLogGroupOutputsSchema.fields.LogGroupName),
+    );
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<Name extends keyof typeof AWSLogGroupOutputsSchema.fields>(
     name: Name,
   ) {
-    return new ResourceOutput(
-      this.key,
-      name,
-      Schema.toType(AWSLogGroupOutputsSchema.fields[name]),
-    );
+    return this.outputReference(AWSLogGroupOutputsSchema.fields, name);
   }
 }
 
 /**
- * The createAWSLogGroupDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSLogGroupDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSLogGroupDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof AWSLogGroupResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSLogGroupResource<Props> {
-  const resource: AWSLogGroupResource<Props> = new AWSLogGroupResource<Props>(
-    key,
+  const fields = ResourceDeclaration.fields(
+    () => AWSLogGroupResourceTypeSchema.make({}),
+    source,
     props,
     binding,
   );
-  return resource;
+  return new AWSLogGroupResource(fields);
 }
 
+/**
+ * The AWSLogGroup function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSLogGroup = Effect.fn("AWSLogGroup")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
   props: AWSLogGroupProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-  const key: ResourceKey = { logicalId: input.logicalId };
-  const declaration = yield* graph.resource(key);
   const props = yield* Schema.decodeEffect(AWSLogGroupPropsSchema)(input.props);
-  yield* declaration.registerEntity(AWSLogGroupResourceTypeSchema, {
-    propsSchema: AWSLogGroupPropsSchema,
-    retainOnDelete: input.retainOnDelete,
-    requestSchema: AWSLogGroupRequestSchema,
-    outputsSchema: AWSLogGroupOutputsSchema,
-    props,
-  });
+  const declaration = yield* graph.resource({ logicalId: input.logicalId });
+  const entity = yield* declaration.registerEntity(
+    AWSLogGroupResourceTypeSchema,
+    {
+      propsSchema: AWSLogGroupPropsSchema,
+      requestSchema: AWSLogGroupRequestSchema,
+      outputsSchema: AWSLogGroupOutputsSchema,
+      props,
+      retainOnDelete: input.retainOnDelete,
+    },
+  );
   const resource: AWSLogGroupResource = createAWSLogGroupDeclaration(
-    key,
+    entity,
     props,
     declaration.outputs,
   );

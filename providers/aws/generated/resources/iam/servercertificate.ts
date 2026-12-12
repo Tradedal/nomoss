@@ -4,13 +4,13 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
-  ResourceOutput,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 const resourcePattern_1 = Schema.isPattern(
   new globalThis.RegExp("[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+", "u"),
@@ -127,99 +127,88 @@ export type AWSServerCertificateRequest =
 
 export const AWSServerCertificateRequestSchema = ResourceInputProperties;
 
+/**
+ * The AWSServerCertificateResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSServerCertificateResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("iam"),
-  resource: Schema.Literal("servercertificate"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("iam"),
+  resource: Schema.tag("servercertificate"),
 });
 
 /**
- * The AWSServerCertificateResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSServerCertificateResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class AWSServerCertificateResource<
   Props = AWSServerCertificateProps,
-> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "iam";
-  readonly resource: "servercertificate";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "iam",
-        resource: "servercertificate",
-      },
-    });
-  }
+> extends ResourceDeclaration<
+  typeof AWSServerCertificateResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The Arn getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The Arn getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get Arn(): Required<AWSServerCertificateOutputs>["Arn"] {
-    const value: Required<AWSServerCertificateOutputs>["Arn"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "Arn",
-        Schema.requiredKey(AWSServerCertificateOutputsSchema.fields.Arn),
-      );
-    return value;
+  get Arn() {
+    return this.readOutput(
+      "Arn",
+      Schema.requiredKey(AWSServerCertificateOutputsSchema.fields.Arn),
+    );
   }
   /**
-   * The ServerCertificateName getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The ServerCertificateName getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get ServerCertificateName(): Required<AWSServerCertificateOutputs>["ServerCertificateName"] {
-    const value: Required<AWSServerCertificateOutputs>["ServerCertificateName"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "ServerCertificateName",
-        Schema.requiredKey(
-          AWSServerCertificateOutputsSchema.fields.ServerCertificateName,
-        ),
-      );
-    return value;
+  get ServerCertificateName() {
+    return this.readOutput(
+      "ServerCertificateName",
+      Schema.requiredKey(
+        AWSServerCertificateOutputsSchema.fields.ServerCertificateName,
+      ),
+    );
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<Name extends keyof typeof AWSServerCertificateOutputsSchema.fields>(
     name: Name,
   ) {
-    return new ResourceOutput(
-      this.key,
-      name,
-      Schema.toType(AWSServerCertificateOutputsSchema.fields[name]),
-    );
+    return this.outputReference(AWSServerCertificateOutputsSchema.fields, name);
   }
 }
 
 /**
- * The createAWSServerCertificateDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSServerCertificateDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSServerCertificateDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof AWSServerCertificateResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSServerCertificateResource<Props> {
-  const resource: AWSServerCertificateResource<Props> =
-    new AWSServerCertificateResource<Props>(key, props, binding);
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => AWSServerCertificateResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new AWSServerCertificateResource(fields);
 }
 
+/**
+ * The AWSServerCertificate function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSServerCertificate = Effect.fn("AWSServerCertificate")(
   function* (input: {
     logicalId: string;
@@ -227,20 +216,22 @@ export const AWSServerCertificate = Effect.fn("AWSServerCertificate")(
     props: AWSServerCertificateProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
-    const key: ResourceKey = { logicalId: input.logicalId };
-    const declaration = yield* graph.resource(key);
     const props = yield* Schema.decodeEffect(AWSServerCertificatePropsSchema)(
       input.props,
     );
-    yield* declaration.registerEntity(AWSServerCertificateResourceTypeSchema, {
-      propsSchema: AWSServerCertificatePropsSchema,
-      retainOnDelete: input.retainOnDelete,
-      requestSchema: AWSServerCertificateRequestSchema,
-      outputsSchema: AWSServerCertificateOutputsSchema,
-      props,
-    });
+    const declaration = yield* graph.resource({ logicalId: input.logicalId });
+    const entity = yield* declaration.registerEntity(
+      AWSServerCertificateResourceTypeSchema,
+      {
+        propsSchema: AWSServerCertificatePropsSchema,
+        requestSchema: AWSServerCertificateRequestSchema,
+        outputsSchema: AWSServerCertificateOutputsSchema,
+        props,
+        retainOnDelete: input.retainOnDelete,
+      },
+    );
     const resource: AWSServerCertificateResource =
-      createAWSServerCertificateDeclaration(key, props, declaration.outputs);
+      createAWSServerCertificateDeclaration(entity, props, declaration.outputs);
     return resource;
   },
 );

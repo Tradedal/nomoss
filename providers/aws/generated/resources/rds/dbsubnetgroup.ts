@@ -3,14 +3,14 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
-  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 const Tag = Schema.Struct({
   Key: Schema.String.annotate({
@@ -117,85 +117,78 @@ export const AWSDBSubnetGroupRequestSchema = Schema.Struct({
   Tags: Schema.optionalKey(ResourceInputItems),
 });
 
+/**
+ * The AWSDBSubnetGroupResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSDBSubnetGroupResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("rds"),
-  resource: Schema.Literal("dbsubnetgroup"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("rds"),
+  resource: Schema.tag("dbsubnetgroup"),
 });
 
 /**
- * The AWSDBSubnetGroupResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSDBSubnetGroupResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class AWSDBSubnetGroupResource<
   Props = AWSDBSubnetGroupProps,
-> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "rds";
-  readonly resource: "dbsubnetgroup";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "rds",
-        resource: "dbsubnetgroup",
-      },
-    });
-  }
+> extends ResourceDeclaration<
+  typeof AWSDBSubnetGroupResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The DBSubnetGroupName getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The DBSubnetGroupName getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get DBSubnetGroupName(): Required<AWSDBSubnetGroupOutputs>["DBSubnetGroupName"] {
-    const value: Required<AWSDBSubnetGroupOutputs>["DBSubnetGroupName"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "DBSubnetGroupName",
-        Schema.requiredKey(
-          AWSDBSubnetGroupOutputsSchema.fields.DBSubnetGroupName,
-        ),
-      );
-    return value;
+  get DBSubnetGroupName() {
+    return this.readOutput(
+      "DBSubnetGroupName",
+      Schema.requiredKey(
+        AWSDBSubnetGroupOutputsSchema.fields.DBSubnetGroupName,
+      ),
+    );
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<Name extends keyof typeof AWSDBSubnetGroupOutputsSchema.fields>(
     name: Name,
   ) {
-    return new ResourceOutput(
-      this.key,
-      name,
-      Schema.toType(AWSDBSubnetGroupOutputsSchema.fields[name]),
-    );
+    return this.outputReference(AWSDBSubnetGroupOutputsSchema.fields, name);
   }
 }
 
 /**
- * The createAWSDBSubnetGroupDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSDBSubnetGroupDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSDBSubnetGroupDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof AWSDBSubnetGroupResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSDBSubnetGroupResource<Props> {
-  const resource: AWSDBSubnetGroupResource<Props> =
-    new AWSDBSubnetGroupResource<Props>(key, props, binding);
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => AWSDBSubnetGroupResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new AWSDBSubnetGroupResource(fields);
 }
 
+/**
+ * The AWSDBSubnetGroup function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSDBSubnetGroup = Effect.fn("AWSDBSubnetGroup")(
   function* (input: {
     logicalId: string;
@@ -203,20 +196,22 @@ export const AWSDBSubnetGroup = Effect.fn("AWSDBSubnetGroup")(
     props: AWSDBSubnetGroupProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
-    const key: ResourceKey = { logicalId: input.logicalId };
-    const declaration = yield* graph.resource(key);
     const props = yield* Schema.decodeEffect(AWSDBSubnetGroupPropsSchema)(
       input.props,
     );
-    yield* declaration.registerEntity(AWSDBSubnetGroupResourceTypeSchema, {
-      propsSchema: AWSDBSubnetGroupPropsSchema,
-      retainOnDelete: input.retainOnDelete,
-      requestSchema: AWSDBSubnetGroupRequestSchema,
-      outputsSchema: AWSDBSubnetGroupOutputsSchema,
-      props,
-    });
+    const declaration = yield* graph.resource({ logicalId: input.logicalId });
+    const entity = yield* declaration.registerEntity(
+      AWSDBSubnetGroupResourceTypeSchema,
+      {
+        propsSchema: AWSDBSubnetGroupPropsSchema,
+        requestSchema: AWSDBSubnetGroupRequestSchema,
+        outputsSchema: AWSDBSubnetGroupOutputsSchema,
+        props,
+        retainOnDelete: input.retainOnDelete,
+      },
+    );
     const resource: AWSDBSubnetGroupResource =
-      createAWSDBSubnetGroupDeclaration(key, props, declaration.outputs);
+      createAWSDBSubnetGroupDeclaration(entity, props, declaration.outputs);
     return resource;
   },
 );

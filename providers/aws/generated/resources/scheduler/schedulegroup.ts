@@ -4,13 +4,13 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
-  ResourceOutput,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 const resourcePattern_1 = Schema.isPattern(
   new globalThis.RegExp("^[0-9a-zA-Z-_.]+$", "u"),
@@ -118,141 +118,118 @@ export type AWSScheduleGroupRequest = typeof AWSScheduleGroupRequestSchema.Type;
 
 export const AWSScheduleGroupRequestSchema = ResourceInputProperties;
 
+/**
+ * The AWSScheduleGroupResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSScheduleGroupResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("scheduler"),
-  resource: Schema.Literal("schedulegroup"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("scheduler"),
+  resource: Schema.tag("schedulegroup"),
 });
 
 /**
- * The AWSScheduleGroupResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSScheduleGroupResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class AWSScheduleGroupResource<
   Props = AWSScheduleGroupProps,
-> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "scheduler";
-  readonly resource: "schedulegroup";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "scheduler",
-        resource: "schedulegroup",
-      },
-    });
-  }
+> extends ResourceDeclaration<
+  typeof AWSScheduleGroupResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The Arn getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The Arn getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get Arn(): Required<AWSScheduleGroupOutputs>["Arn"] {
-    const value: Required<AWSScheduleGroupOutputs>["Arn"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "Arn",
-        Schema.requiredKey(AWSScheduleGroupOutputsSchema.fields.Arn),
-      );
-    return value;
+  get Arn() {
+    return this.readOutput(
+      "Arn",
+      Schema.requiredKey(AWSScheduleGroupOutputsSchema.fields.Arn),
+    );
   }
   /**
-   * The CreationDate getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The CreationDate getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get CreationDate(): Required<AWSScheduleGroupOutputs>["CreationDate"] {
-    const value: Required<AWSScheduleGroupOutputs>["CreationDate"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "CreationDate",
-        Schema.requiredKey(AWSScheduleGroupOutputsSchema.fields.CreationDate),
-      );
-    return value;
+  get CreationDate() {
+    return this.readOutput(
+      "CreationDate",
+      Schema.requiredKey(AWSScheduleGroupOutputsSchema.fields.CreationDate),
+    );
   }
   /**
-   * The LastModificationDate getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The LastModificationDate getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get LastModificationDate(): Required<AWSScheduleGroupOutputs>["LastModificationDate"] {
-    const value: Required<AWSScheduleGroupOutputs>["LastModificationDate"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "LastModificationDate",
-        Schema.requiredKey(
-          AWSScheduleGroupOutputsSchema.fields.LastModificationDate,
-        ),
-      );
-    return value;
+  get LastModificationDate() {
+    return this.readOutput(
+      "LastModificationDate",
+      Schema.requiredKey(
+        AWSScheduleGroupOutputsSchema.fields.LastModificationDate,
+      ),
+    );
   }
   /**
-   * The State getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The State getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get State(): Required<AWSScheduleGroupOutputs>["State"] {
-    const value: Required<AWSScheduleGroupOutputs>["State"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "State",
-        Schema.requiredKey(AWSScheduleGroupOutputsSchema.fields.State),
-      );
-    return value;
+  get State() {
+    return this.readOutput(
+      "State",
+      Schema.requiredKey(AWSScheduleGroupOutputsSchema.fields.State),
+    );
   }
   /**
-   * The Name getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The Name getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get Name(): Required<AWSScheduleGroupOutputs>["Name"] {
-    const value: Required<AWSScheduleGroupOutputs>["Name"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "Name",
-        Schema.requiredKey(AWSScheduleGroupOutputsSchema.fields.Name),
-      );
-    return value;
+  get Name() {
+    return this.readOutput(
+      "Name",
+      Schema.requiredKey(AWSScheduleGroupOutputsSchema.fields.Name),
+    );
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<Name extends keyof typeof AWSScheduleGroupOutputsSchema.fields>(
     name: Name,
   ) {
-    return new ResourceOutput(
-      this.key,
-      name,
-      Schema.toType(AWSScheduleGroupOutputsSchema.fields[name]),
-    );
+    return this.outputReference(AWSScheduleGroupOutputsSchema.fields, name);
   }
 }
 
 /**
- * The createAWSScheduleGroupDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSScheduleGroupDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSScheduleGroupDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof AWSScheduleGroupResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSScheduleGroupResource<Props> {
-  const resource: AWSScheduleGroupResource<Props> =
-    new AWSScheduleGroupResource<Props>(key, props, binding);
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => AWSScheduleGroupResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new AWSScheduleGroupResource(fields);
 }
 
+/**
+ * The AWSScheduleGroup function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSScheduleGroup = Effect.fn("AWSScheduleGroup")(
   function* (input: {
     logicalId: string;
@@ -260,20 +237,22 @@ export const AWSScheduleGroup = Effect.fn("AWSScheduleGroup")(
     props: AWSScheduleGroupProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
-    const key: ResourceKey = { logicalId: input.logicalId };
-    const declaration = yield* graph.resource(key);
     const props = yield* Schema.decodeEffect(AWSScheduleGroupPropsSchema)(
       input.props,
     );
-    yield* declaration.registerEntity(AWSScheduleGroupResourceTypeSchema, {
-      propsSchema: AWSScheduleGroupPropsSchema,
-      retainOnDelete: input.retainOnDelete,
-      requestSchema: AWSScheduleGroupRequestSchema,
-      outputsSchema: AWSScheduleGroupOutputsSchema,
-      props,
-    });
+    const declaration = yield* graph.resource({ logicalId: input.logicalId });
+    const entity = yield* declaration.registerEntity(
+      AWSScheduleGroupResourceTypeSchema,
+      {
+        propsSchema: AWSScheduleGroupPropsSchema,
+        requestSchema: AWSScheduleGroupRequestSchema,
+        outputsSchema: AWSScheduleGroupOutputsSchema,
+        props,
+        retainOnDelete: input.retainOnDelete,
+      },
+    );
     const resource: AWSScheduleGroupResource =
-      createAWSScheduleGroupDeclaration(key, props, declaration.outputs);
+      createAWSScheduleGroupDeclaration(entity, props, declaration.outputs);
     return resource;
   },
 );

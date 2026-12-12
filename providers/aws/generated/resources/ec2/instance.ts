@@ -3,14 +3,14 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
-  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 const Volume = Schema.Struct({
   VolumeId: Schema.Union([
@@ -1190,188 +1190,156 @@ export const AWSInstanceRelationshipIssues = [
   },
 ];
 
+/**
+ * The AWSInstanceResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSInstanceResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("ec2"),
-  resource: Schema.Literal("instance"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("ec2"),
+  resource: Schema.tag("instance"),
 });
 
 /**
- * The AWSInstanceResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSInstanceResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class AWSInstanceResource<
   Props = AWSInstanceProps,
-> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "ec2";
-  readonly resource: "instance";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "ec2",
-        resource: "instance",
-      },
-    });
-  }
+> extends ResourceDeclaration<
+  typeof AWSInstanceResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The InstanceId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The InstanceId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get InstanceId(): Required<AWSInstanceOutputs>["InstanceId"] {
-    const value: Required<AWSInstanceOutputs>["InstanceId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "InstanceId",
-        Schema.requiredKey(AWSInstanceOutputsSchema.fields.InstanceId),
-      );
-    return value;
+  get InstanceId() {
+    return this.readOutput(
+      "InstanceId",
+      Schema.requiredKey(AWSInstanceOutputsSchema.fields.InstanceId),
+    );
   }
   /**
-   * The PrivateIp getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The PrivateIp getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get PrivateIp(): Required<AWSInstanceOutputs>["PrivateIp"] {
-    const value: Required<AWSInstanceOutputs>["PrivateIp"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "PrivateIp",
-        Schema.requiredKey(AWSInstanceOutputsSchema.fields.PrivateIp),
-      );
-    return value;
+  get PrivateIp() {
+    return this.readOutput(
+      "PrivateIp",
+      Schema.requiredKey(AWSInstanceOutputsSchema.fields.PrivateIp),
+    );
   }
   /**
-   * The PublicDnsName getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The PublicDnsName getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get PublicDnsName(): Required<AWSInstanceOutputs>["PublicDnsName"] {
-    const value: Required<AWSInstanceOutputs>["PublicDnsName"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "PublicDnsName",
-        Schema.requiredKey(AWSInstanceOutputsSchema.fields.PublicDnsName),
-      );
-    return value;
+  get PublicDnsName() {
+    return this.readOutput(
+      "PublicDnsName",
+      Schema.requiredKey(AWSInstanceOutputsSchema.fields.PublicDnsName),
+    );
   }
   /**
-   * The PublicIp getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The PublicIp getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get PublicIp(): Required<AWSInstanceOutputs>["PublicIp"] {
-    const value: Required<AWSInstanceOutputs>["PublicIp"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "PublicIp",
-        Schema.requiredKey(AWSInstanceOutputsSchema.fields.PublicIp),
-      );
-    return value;
+  get PublicIp() {
+    return this.readOutput(
+      "PublicIp",
+      Schema.requiredKey(AWSInstanceOutputsSchema.fields.PublicIp),
+    );
   }
   /**
-   * The PrivateDnsName getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The PrivateDnsName getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get PrivateDnsName(): Required<AWSInstanceOutputs>["PrivateDnsName"] {
-    const value: Required<AWSInstanceOutputs>["PrivateDnsName"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "PrivateDnsName",
-        Schema.requiredKey(AWSInstanceOutputsSchema.fields.PrivateDnsName),
-      );
-    return value;
+  get PrivateDnsName() {
+    return this.readOutput(
+      "PrivateDnsName",
+      Schema.requiredKey(AWSInstanceOutputsSchema.fields.PrivateDnsName),
+    );
   }
   /**
-   * The VpcId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The VpcId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get VpcId(): Required<AWSInstanceOutputs>["VpcId"] {
-    const value: Required<AWSInstanceOutputs>["VpcId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "VpcId",
-        Schema.requiredKey(AWSInstanceOutputsSchema.fields.VpcId),
-      );
-    return value;
+  get VpcId() {
+    return this.readOutput(
+      "VpcId",
+      Schema.requiredKey(AWSInstanceOutputsSchema.fields.VpcId),
+    );
   }
   /**
-   * The State getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The State getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get State(): Required<AWSInstanceOutputs>["State"] {
-    const value: Required<AWSInstanceOutputs>["State"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "State",
-        Schema.requiredKey(AWSInstanceOutputsSchema.fields.State),
-      );
-    return value;
+  get State() {
+    return this.readOutput(
+      "State",
+      Schema.requiredKey(AWSInstanceOutputsSchema.fields.State),
+    );
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<Name extends keyof typeof AWSInstanceOutputsSchema.fields>(
     name: Name,
   ) {
-    return new ResourceOutput(
-      this.key,
-      name,
-      Schema.toType(AWSInstanceOutputsSchema.fields[name]),
-    );
+    return this.outputReference(AWSInstanceOutputsSchema.fields, name);
   }
 }
 
 /**
- * The createAWSInstanceDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSInstanceDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSInstanceDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof AWSInstanceResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSInstanceResource<Props> {
-  const resource: AWSInstanceResource<Props> = new AWSInstanceResource<Props>(
-    key,
+  const fields = ResourceDeclaration.fields(
+    () => AWSInstanceResourceTypeSchema.make({}),
+    source,
     props,
     binding,
   );
-  return resource;
+  return new AWSInstanceResource(fields);
 }
 
+/**
+ * The AWSInstance function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSInstance = Effect.fn("AWSInstance")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
   props: AWSInstanceProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-  const key: ResourceKey = { logicalId: input.logicalId };
-  const declaration = yield* graph.resource(key);
   const props = yield* Schema.decodeEffect(AWSInstancePropsSchema)(input.props);
-  yield* declaration.registerEntity(AWSInstanceResourceTypeSchema, {
-    propsSchema: AWSInstancePropsSchema,
-    retainOnDelete: input.retainOnDelete,
-    requestSchema: AWSInstanceRequestSchema,
-    outputsSchema: AWSInstanceOutputsSchema,
-    props,
-  });
+  const declaration = yield* graph.resource({ logicalId: input.logicalId });
+  const entity = yield* declaration.registerEntity(
+    AWSInstanceResourceTypeSchema,
+    {
+      propsSchema: AWSInstancePropsSchema,
+      requestSchema: AWSInstanceRequestSchema,
+      outputsSchema: AWSInstanceOutputsSchema,
+      props,
+      retainOnDelete: input.retainOnDelete,
+    },
+  );
   const resource: AWSInstanceResource = createAWSInstanceDeclaration(
-    key,
+    entity,
     props,
     declaration.outputs,
   );

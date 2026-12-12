@@ -56,9 +56,9 @@ import type { AwsServiceResourcePreparation } from "./model.js";
 const factory = ts.factory;
 
 /**
- * The resourceDeclarationType helper gives the management registry the same
- * module and export names as the declaration. A policy registration needs
- * only the verified Registry type name to locate the published schemas.
+ * The resourceDeclarationType helper expects a validated Registry type
+ * such as AWS::ApiGatewayV2::Model. The registry uses its result to locate
+ * the published schemas without rendering the declaration again.
  *
  * @see ../awsResources/awsResourceDefinition.ts (RegistryResourceSchema)
  * @see ../../refs/effect/packages/effect/src/String.ts (split)
@@ -248,7 +248,10 @@ const hasDefaultExpected = (annotation: ts.CallExpression) => {
  *
  * @see ../../refs/effect/packages/effect/src/SchemaAST.ts (Filter.annotate)
  */
-const printResourceModule = (module: SourceFile): string => {
+const printResourceModule = (
+  module: SourceFile,
+  source: ResourceOutputCatalog["source"],
+): string => {
   const patterns = MutableHashMap.empty<
     ResourcePattern,
     { readonly name: ts.Identifier; readonly check: ts.CallExpression }
@@ -327,7 +330,8 @@ const printResourceModule = (module: SourceFile): string => {
           source.statements,
           ts.isImportDeclaration,
         );
-        const shared = Arr.fromIterable(MutableHashMap.values(patterns)).map(
+        const shared = Arr.map(
+          Arr.fromIterable(MutableHashMap.values(patterns)),
           ({ name, check }) =>
             traversal.factory.createVariableStatement(
               undefined,
@@ -345,11 +349,10 @@ const printResourceModule = (module: SourceFile): string => {
             ),
         );
 
-        return traversal.factory.updateSourceFile(source, [
-          ...imports,
-          ...shared,
-          ...declarations,
-        ]);
+        return traversal.factory.updateSourceFile(
+          source,
+          Arr.flatten([imports, shared, declarations]),
+        );
       }),
       Match.orElse(() => node),
     );
@@ -362,23 +365,35 @@ const printResourceModule = (module: SourceFile): string => {
     module.getStatements(),
     Node.isImportDeclaration,
   );
-  const statementText = (statement: Node) => statement.getFullText().trim();
+  const statementText = (statement: Node) => Str.trim(statement.getFullText());
 
-  const header = [
-    "// Generated from the CloudFormation Registry resource schema. Do not edit.",
-    ...Option.toArray(
-      Option.some(
-        "// biome-ignore-all lint/complexity/useRegexLiterals: Registry patterns can contain control characters that Biome rejects in regex literals.",
-      ).pipe(Option.filter(() => MutableHashMap.size(patterns) > 0)),
+  const origin = Match.value(source.format).pipe(
+    Match.when(
+      "Effect",
+      () => "// Generated from the native AWS SDK schemas. Do not edit.",
     ),
-  ].join("\n");
+    Match.orElse(
+      () =>
+        "// Generated from the CloudFormation Registry resource schema. Do not edit.",
+    ),
+  );
+  const header = Option.some(
+    "// biome-ignore-all lint/complexity/useRegexLiterals: Registry patterns can contain control characters that Biome rejects in regex literals.",
+  ).pipe(
+    Option.filter(() => MutableHashMap.size(patterns) > 0),
+    Option.toArray,
+    Arr.prepend(origin),
+    Arr.join("\n"),
+  );
 
-  return [
-    header,
-    Arr.map(imports, statementText).join("\n"),
-    ...Arr.map(declarations, statementText),
-    "",
-  ].join("\n\n");
+  return Arr.join(
+    Arr.flatten([
+      [header, Arr.join(Arr.map(imports, statementText), "\n")],
+      Arr.map(declarations, statementText),
+      [""],
+    ]),
+    "\n\n",
+  );
 };
 
 /**
@@ -433,73 +448,46 @@ export class AwsServiceResourceDeclarations extends Context.Service<AwsServiceRe
             inputType,
           );
 
-          const key = factory.createObjectLiteralExpression([
-            property("logicalId", access(identifier("input"), "logicalId")),
-          ]);
-
-          // Resource registration keeps declaration, request, and output schemas
-          // together. Core can then validate references before execution and
-          // resolved provider values before saving an applied resource.
-          const registration = factory.createObjectLiteralExpression(
-            [
-              property("propsSchema", identifier(`${name}PropsSchema`)),
-              property(
-                "retainOnDelete",
-                access(identifier("input"), "retainOnDelete"),
-              ),
-              property("requestSchema", identifier(`${name}RequestSchema`)),
-              property("outputsSchema", identifier(`${name}OutputsSchema`)),
-              factory.createShorthandPropertyAssignment("props"),
-            ],
-            true,
+          const propsSchema = `${name}PropsSchema`;
+          const decodeProps = call(
+            call(access("Schema", "decodeEffect"), [identifier(propsSchema)]),
+            [access("input", "props")],
           );
-
-          const resourceHandle = call(access(identifier("graph"), "resource"), [
-            identifier("key"),
-          ]);
-
-          const propsDecoder = call(
-            access(identifier("Schema"), "decodeEffect"),
-            [identifier(`${name}PropsSchema`)],
-          );
-          const decodeProps = call(propsDecoder, [
-            access(identifier("input"), "props"),
-          ]);
-
-          const registerEntity = call(
-            access(identifier("declaration"), "registerEntity"),
-            [identifier(`${name}ResourceTypeSchema`), registration],
-          );
-
-          const createEntity = call(identifier(`create${name}Declaration`), [
-            identifier("key"),
-            identifier("props"),
-            access(identifier("declaration"), "outputs"),
-          ]);
-
-          const statements = [
+          const statements = Arr.prepend(
+            entities.registrationStatements(
+              name,
+              propsSchema,
+              `${name}RequestSchema`,
+              decodeProps,
+              { retainOnDelete: access("input", "retainOnDelete") },
+            ),
             constant("graph", yieldAll(identifier("ResourceGraphBuilder"))),
-            constant(
-              "key",
-              key,
-              factory.createTypeReferenceNode("ResourceKey"),
-            ),
-            constant("declaration", yieldAll(resourceHandle)),
-            constant("props", yieldAll(decodeProps)),
-            factory.createExpressionStatement(yieldAll(registerEntity)),
-            constant(
-              "resource",
-              createEntity,
-              factory.createTypeReferenceNode(`${name}Resource`),
-            ),
-            factory.createReturnStatement(identifier("resource")),
-          ];
+          );
 
           const method = effectFunction(name, [input], statements);
 
           const declaration: VariableStatement = module.addVariableStatement({
             isExported: true,
             declarationKind: VariableDeclarationKind.Const,
+            docs: [
+              {
+                description: (writer) =>
+                  writer
+                    .newLine()
+                    .writeLine(
+                      `The ${name} function returns an entity that other resources`,
+                    )
+                    .writeLine(
+                      "in this stack can reference. Invalid props fail before registration.",
+                    ),
+                tags: [
+                  {
+                    tagName: "see",
+                    text: "refs/effect/packages/effect/src/Schema.ts (decodeEffect)",
+                  },
+                ],
+              },
+            ],
             declarations: [{ name, initializer: print(method) }],
           });
 
@@ -549,12 +537,14 @@ export class AwsServiceResourceDeclarations extends Context.Service<AwsServiceRe
         // Native resource identities use the service and resource names in the
         // Registry type. Output classifications retain the selected Registry
         // paths so core reads the provider's saved model consistently.
-        const catalog: ResourceOutputCatalog = {
-          ...prepared.outputCatalog,
-          resource: type.resource,
-          createOnlyProperties: registry.createOnlyProperties,
-          writeOnlyProperties: registry.writeOnlyProperties,
-        };
+        const catalog: ResourceOutputCatalog = Struct.assign(
+          prepared.outputCatalog,
+          {
+            resource: type.resource,
+            createOnlyProperties: registry.createOnlyProperties,
+            writeOnlyProperties: registry.writeOnlyProperties,
+          },
+        );
 
         const definition: CloudFormationResourceDefinition = {
           registry,
@@ -653,7 +643,8 @@ export class AwsServiceResourceDeclarations extends Context.Service<AwsServiceRe
         const coreImport = module.getImportDeclarationOrThrow("nomoss/core");
 
         coreImport.addNamedImports([
-          "ResourceEntity",
+          "ResourceDeclaration",
+          { name: "ResourceEntity", isTypeOnly: true },
           "ResourceReferenceSchema",
         ]);
 
@@ -986,7 +977,11 @@ export class AwsServiceResourceDeclarations extends Context.Service<AwsServiceRe
 
         yield* emitRegistration(module, name);
 
-        return { source: printResourceModule(module), annotation, name };
+        return {
+          source: printResourceModule(module, catalog.source),
+          annotation,
+          name,
+        };
       });
 
       return { renderResource };
