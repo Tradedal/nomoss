@@ -16,7 +16,7 @@ The [management registry](../../providers/aws/generated/managementRegistry.ts) l
 | EC2 | Elastic IP (EIP), InternetGateway, NatGateway, Route, RouteTable, Subnet, SubnetRouteTableAssociation, VPC, VPCEndpoint, VPCGatewayAttachment |
 | ECR | Repository |
 | EventBridge | Rule |
-| IAM | Role |
+| IAM | GroupPolicy, Role, RolePolicy, UserPolicy |
 | Lambda | EventInvokeConfig, Function, Permission |
 | Resource Access Manager (RAM) | ResourceShare |
 | Route 53 | HostedZone, RecordSet |
@@ -84,9 +84,13 @@ EventBridge includes all 14 pinned declarations across Events, EventSchemas, Sch
 
 The [native EventBridge rule policy](../../providers/aws/management/events/rule.ts) manages a rule's schedule or event pattern and its targets. The [native Systems Manager parameter policy](../../providers/aws/management/ssm/parameter.ts) manages parameter values and configuration.
 
+The [EventBridge V2 client](aws-sdk-client-coverage.md) exposes all 25 operations in its [Smithy model](../../tools/awsServiceResources/sources/eventbridgev2.json). The pinned Registry supplies no V2 declarations. V2 applications use the client directly for event buses, event sources, subscribers and resource policies. The existing `AWS::Events::EventBus` declaration describes the original EventBridge API.
+
 ## IAM
 
-Nomoss generates [declarations for 16 IAM types](../../providers/aws/generated/resources/iam/). The [Role policy](../../providers/aws/management/iam/role.ts) manages trust, inline policies, managed policy attachments, and tags. The [Role integration case](../../tests/aws/native/iam/role.integration.test.ts) checks an update at the same role ID and confirms removal from AWS and saved state. The other IAM declarations await policy registration.
+Nomoss generates [declarations for 16 IAM types](../../providers/aws/generated/resources/iam/). The [Role policy](../../providers/aws/management/iam/role.ts) manages trust, inline policies, managed policy attachments, and tags. The [Role integration case](../../tests/aws/native/iam/role.integration.test.ts) checks an update at the same role ID and confirms removal from AWS and saved state.
+
+Use [RolePolicy, GroupPolicy or UserPolicy](../../providers/aws/management/iam/inlinePolicy.ts) to manage one named inline policy independently of its principal. Declare each policy in one place. Creation refuses a name already in use on that principal. If another writer changes the document, the stack preserves it and reports the conflict.
 
 ## EC2 VPCs and subnets
 
