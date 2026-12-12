@@ -10,6 +10,7 @@ import * as Option from "effect/Option";
 import * as Record from "effect/Record";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
+import * as Struct from "effect/Struct";
 import { makeAwsBufferedClient } from "./awsBufferedHttpClient.js";
 import type {
   AwsJsonEventStreamOperation,
@@ -81,10 +82,11 @@ function compileStreamingResponse(output: AwsStreamingOutput) {
       Option.match({
         onNone: () => Effect.succeed(response.stream),
         onSome: (decode) =>
-          Effect.map(decode(response.headers), (headers) => ({
-            ...withHeaders({ body: response.stream, headers }),
-            status: response.status,
-          })),
+          Effect.map(decode(response.headers), (headers) =>
+            Struct.assign(withHeaders({ body: response.stream, headers }), {
+              status: response.status,
+            }),
+          ),
       }),
     );
 }

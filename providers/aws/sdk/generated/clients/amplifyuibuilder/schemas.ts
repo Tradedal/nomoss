@@ -650,6 +650,7 @@ export const ComponentConditionProperty = /* @__PURE__ */ initializeSchema(() =>
     field: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
     operator: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
     operand: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    // biome-ignore lint/suspicious/noThenProperty: The modeled field holds a schema, which is not callable.
     then: Schema_optionalKey(
       optionalRestJsonMember(
         Schema_suspend(

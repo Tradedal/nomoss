@@ -222,10 +222,15 @@ const makeAwsHttpTransport = /* @__PURE__ */ Effect.gen(function* () {
             // before the output schema can interpret the response body.
             // See refs/smithy/docs/source-2.0/additional-specs/protocols/smithy-rpc-v2-cbor.rst (Operation response deserialization).
             (response) =>
-              service.protocol === "rpcv2Cbor"
-                ? response.status === 200 &&
-                  response.headers["smithy-protocol"] === "rpc-v2-cbor"
-                : response.status < 300,
+              Match.value(service.protocol).pipe(
+                Match.when(
+                  "rpcv2Cbor",
+                  () =>
+                    response.status === 200 &&
+                    response.headers["smithy-protocol"] === "rpc-v2-cbor",
+                ),
+                Match.orElse(() => response.status < 300),
+              ),
             (response) =>
               errors
                 .decodeError(service, operation, response)

@@ -117,33 +117,31 @@ export class AwsResponseDecoder extends Context.Service<AwsResponseDecoder>()(
           operation: AwsHttpOperation,
           response: HttpClientResponse.HttpClientResponse,
         ) {
-          // A malformed RPC v2 response supplies only its HTTP status. The
-          // absolute shape ID in __type distinguishes errors sharing a status.
-          // See refs/smithy/docs/source-2.0/additional-specs/protocols/smithy-rpc-v2-cbor.rst (Operation error serialization).
+          // The RPC v2 error decoder reads a body only when the response
+          // confirms the requested protocol. The absolute shape ID in __type
+          // distinguishes modeled errors that share an HTTP status.
+          // See refs/smithy/docs/source-2.0/additional-specs/protocols/smithy-rpc-v2-cbor.rst (Operation response deserialization and Operation error serialization).
           const cbor = service.protocol === "rpcv2Cbor";
-          const document = yield* Match.value(cbor).pipe(
-            Match.when(true, () =>
-              Match.value(response.headers["smithy-protocol"]).pipe(
-                Match.when("rpc-v2-cbor", () =>
-                  response.arrayBuffer.pipe(
-                    Effect.map((body) =>
-                      readCborError(new Uint8Array(body)).pipe(
-                        Option.filter(
-                          (fields) =>
-                            typeof fields.__type === "string" &&
-                            fields.__type.includes("#"),
-                        ),
-                      ),
-                    ),
-                  ),
+          const document = yield* response.arrayBuffer.pipe(
+            Effect.map((body) =>
+              readCborError(new Uint8Array(body)).pipe(
+                Option.filter(
+                  (fields) =>
+                    typeof fields.__type === "string" &&
+                    fields.__type.includes("#"),
                 ),
-                Match.orElse(() => Effect.succeedNone),
               ),
             ),
-            Match.orElse(() => Effect.succeedNone),
+            Effect.when(
+              Effect.succeed(
+                cbor && response.headers["smithy-protocol"] === "rpc-v2-cbor",
+              ),
+            ),
+            Effect.map(Option.flatten),
           );
-          if (cbor && Option.isNone(document)) {
-            return new AwsServiceError({
+
+          yield* Effect.fail(
+            new AwsServiceError({
               service: service.service,
               operation: operation.name,
               code: "UnknownError",
@@ -153,8 +151,9 @@ export class AwsResponseDecoder extends Context.Service<AwsResponseDecoder>()(
               retryAfter: undefined,
               retryable: response.status >= 500,
               details: {},
-            });
-          }
+            }),
+          ).pipe(Effect.when(Effect.succeed(cbor && Option.isNone(document))));
+
           const readErrorDocument =
             operation.readErrorDocument ?? readJsonErrorDocument;
           type ErrorDocument = ReturnType<typeof readErrorDocument>;
@@ -269,6 +268,7 @@ export class AwsResponseDecoder extends Context.Service<AwsResponseDecoder>()(
 
           return rejection;
         },
+        Effect.catchTag("AwsServiceError", Effect.succeed),
       );
 
       return {

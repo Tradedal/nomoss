@@ -220,15 +220,35 @@ export const makeSchemaExpressionEmitter = (resolve: Resolvers) => {
                         Match.orElse(literal),
                       );
 
-                      return {
-                        value: factory.createPropertyAssignment(
-                          key,
-                          annotateSchema(
-                            withOptionalKey(value, property.isOptional),
-                            property.annotations,
-                            "annotateKey",
+                      const assignment = factory.createPropertyAssignment(
+                        key,
+                        annotateSchema(
+                          withOptionalKey(value, property.isOptional),
+                          property.annotations,
+                          "annotateKey",
+                        ),
+                      );
+
+                      // The schema property emitter keeps names such as Amplify's
+                      // `then` member in the generated struct. Its value is a
+                      // schema descriptor, so the field cannot make the struct
+                      // behave like a promise.
+                      // See ../../refs/effect/packages/effect/src/SchemaAST.ts (PropertySignature)
+                      // and ../../refs/aws-api-models/models/amplifyuibuilder/service/2021-08-11/amplifyuibuilder-2021-08-11.json (ComponentConditionProperty).
+                      const propertyAssignment = Match.value(name).pipe(
+                        Match.when("then", () =>
+                          ts.addSyntheticLeadingComment(
+                            assignment,
+                            ts.SyntaxKind.SingleLineCommentTrivia,
+                            " biome-ignore lint/suspicious/noThenProperty: The modeled field holds a schema, which is not callable.",
+                            true,
                           ),
                         ),
+                        Match.orElse(() => assignment),
+                      );
+
+                      return {
+                        value: propertyAssignment,
                         type: factory.createPropertySignature(
                           Bool.match(property.isMutable, {
                             onTrue: () => undefined,
