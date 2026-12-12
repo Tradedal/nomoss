@@ -20,6 +20,13 @@ import {
 } from "effect";
 
 import { ProviderIdSchema } from "../../providers/provider.js";
+import {
+  ResourceOutputBinding,
+  ResourceOutputResolutionMissing,
+} from "./resourceOutputBinding.js";
+
+export { ResourceOutputResolutionMissing };
+
 export const ResourceKeySchema = Schema.Struct({
   logicalId: Schema.NonEmptyString,
 });
@@ -45,9 +52,11 @@ export const ResourceTypeSchema = Schema.Struct({
 export type ResourceType = typeof ResourceTypeSchema.Type;
 
 /**
- * A ResourceEntity instance identifies a declaration before a provider creates
- * it. Relationship schemas constrain its resource type, and graph registration
- * verifies that its key identifies a source of that type.
+ * The ResourceEntity class lets a dependent request identify its source before
+ * the provider assigns an ID. Saved references retain this identity across
+ * stack reloads and resource replacements.
+ *
+ * @see refs/effect/packages/effect/src/Data.ts (Class)
  */
 export class ResourceEntity<
   Type extends ResourceType = ResourceType,
@@ -55,6 +64,86 @@ export class ResourceEntity<
   readonly key: ResourceKey;
   readonly resourceType: Type;
 }> {}
+
+const outputBinding = Symbol("nomoss/ResourceDeclaration/outputBinding");
+
+/**
+ * The ResourceDeclaration class keeps the validated props available to the
+ * application while the provider works with resolved requests. A relationship
+ * saves only the entity's identity and the mapping required by the request.
+ *
+ * @see refs/effect/packages/effect/src/Data.ts (Class)
+ */
+export class ResourceDeclaration<
+  Type extends ResourceType,
+  Props,
+> extends Data.Class<{
+  readonly entity: ResourceEntity<Type>;
+  readonly props: Props;
+  readonly [outputBinding]: ResourceOutputBinding | undefined;
+}> {
+  /**
+   * The fields method keeps the graph's validated entity with the stack that
+   * owns its outputs. A standalone declaration takes its type from the same
+   * schema that checks a registered entity.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (tag and Struct.make)
+   */
+  static fields<Type extends ResourceType, Props>(
+    defaultType: () => Type,
+    source: ResourceKey | ResourceEntity<Type>,
+    props: Props,
+    binding?: ResourceOutputBinding,
+  ) {
+    const entity = Match.value(source).pipe(
+      Match.when(
+        Schema.is(ResourceKeySchema),
+        (key) => new ResourceEntity({ key, resourceType: defaultType() }),
+      ),
+      Match.orElse((entity) => entity),
+    );
+
+    return { entity, props, [outputBinding]: binding };
+  }
+
+  /**
+   * The key getter identifies the logical resource across replacements.
+   */
+  get key() {
+    return this.entity.key;
+  }
+
+  /**
+   * The resourceType getter constrains the relationships that can accept
+   * this declaration before the provider assigns an ID.
+   */
+  get resourceType() {
+    return this.entity.resourceType;
+  }
+
+  protected readOutput<Value>(property: string, schema: Schema.Schema<Value>) {
+    return ResourceOutputBinding.value(
+      this[outputBinding],
+      this.key,
+      property,
+      schema,
+    );
+  }
+
+  /**
+   * The outputReference method selects a field before the provider has supplied
+   * its value. Apply reads decoded state, so the field's transport conversion
+   * must run only when the provider responds.
+   *
+   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   */
+  protected outputReference<
+    Fields extends Schema.Struct.Fields,
+    Name extends keyof Fields & string,
+  >(fields: Fields, name: Name) {
+    return new ResourceOutput(this.key, name, Schema.toType(fields[name]));
+  }
+}
 
 /**
  * The ResourceRequestMappingSchema schema preserves the shape required by a
@@ -100,7 +189,13 @@ export const ResourceReferenceSchema = <Type extends ResourceType>(
     [Schema.toType(resourceType)],
     ([resourceType]) =>
       (input, ast, options) =>
-        Effect.succeed(input).pipe(
+        Match.value(input).pipe(
+          Match.when(
+            Schema.is(Schema.instanceOf(ResourceDeclaration)),
+            (resource) => resource.entity,
+          ),
+          Match.orElse((identity) => identity),
+          Effect.succeed,
           Effect.filterOrFail(
             Schema.is(Schema.instanceOf(ResourceEntity)),
             () => new SchemaIssue.InvalidType(ast, input, options),
@@ -531,18 +626,6 @@ export class ResourceReferenceSourceMismatch extends Data.TaggedError(
   readonly actual: ResourceKey;
 }> {}
 
-/**
- * ResourceOutputResolutionMissing identifies a value required by an output
- * read when either its source resource or requested field is absent. The
- * source logical id and output name let callers identify the missing value.
- */
-export class ResourceOutputResolutionMissing extends Data.TaggedError(
-  "ResourceOutputResolutionMissing",
-)<{
-  readonly property: string;
-  readonly sourceLogicalId: string;
-}> {}
-
 export const annotateResourceSchema = <
   Resource,
   ResourceSchema extends Schema.Schema<Resource>,
@@ -911,9 +994,10 @@ export class ResourceModel extends Context.Service<ResourceModel>()(
           const resourceNode: ResourceNode = yield* Schema.decodeEffect(
             ResourceNodeSchema,
           )(
-            Arr.isReadonlyArrayNonEmpty(relationships)
-              ? Struct.assign(removal, { relationships })
-              : removal,
+            Match.value(Arr.isReadonlyArrayNonEmpty(relationships)).pipe(
+              Match.when(true, () => Struct.assign(removal, { relationships })),
+              Match.orElse(() => removal),
+            ),
           );
 
           return resourceNode;
