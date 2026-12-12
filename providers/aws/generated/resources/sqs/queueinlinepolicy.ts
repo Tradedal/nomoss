@@ -3,15 +3,15 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
-  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 export type AWSQueueInlinePolicyProps =
   typeof AWSQueueInlinePolicyPropsSchema.Type;
@@ -85,83 +85,76 @@ export const AWSQueueInlinePolicyRequestSchema = Schema.Struct({
   Queue: Schema.String.annotate({ description: "The URL of the SQS queue." }),
 });
 
+/**
+ * The AWSQueueInlinePolicyResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSQueueInlinePolicyResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("sqs"),
-  resource: Schema.Literal("queueinlinepolicy"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("sqs"),
+  resource: Schema.tag("queueinlinepolicy"),
 });
 
 /**
- * The AWSQueueInlinePolicyResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSQueueInlinePolicyResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class AWSQueueInlinePolicyResource<
   Props = AWSQueueInlinePolicyProps,
-> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "sqs";
-  readonly resource: "queueinlinepolicy";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "sqs",
-        resource: "queueinlinepolicy",
-      },
-    });
-  }
+> extends ResourceDeclaration<
+  typeof AWSQueueInlinePolicyResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The Queue getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The Queue getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get Queue(): Required<AWSQueueInlinePolicyOutputs>["Queue"] {
-    const value: Required<AWSQueueInlinePolicyOutputs>["Queue"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "Queue",
-        AWSQueueInlinePolicyOutputsSchema.fields.Queue,
-      );
-    return value;
+  get Queue() {
+    return this.readOutput(
+      "Queue",
+      AWSQueueInlinePolicyOutputsSchema.fields.Queue,
+    );
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<Name extends keyof typeof AWSQueueInlinePolicyOutputsSchema.fields>(
     name: Name,
   ) {
-    return new ResourceOutput(
-      this.key,
-      name,
-      Schema.toType(AWSQueueInlinePolicyOutputsSchema.fields[name]),
-    );
+    return this.outputReference(AWSQueueInlinePolicyOutputsSchema.fields, name);
   }
 }
 
 /**
- * The createAWSQueueInlinePolicyDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSQueueInlinePolicyDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSQueueInlinePolicyDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof AWSQueueInlinePolicyResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSQueueInlinePolicyResource<Props> {
-  const resource: AWSQueueInlinePolicyResource<Props> =
-    new AWSQueueInlinePolicyResource<Props>(key, props, binding);
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => AWSQueueInlinePolicyResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new AWSQueueInlinePolicyResource(fields);
 }
 
+/**
+ * The AWSQueueInlinePolicy function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSQueueInlinePolicy = Effect.fn("AWSQueueInlinePolicy")(
   function* (input: {
     logicalId: string;
@@ -169,20 +162,22 @@ export const AWSQueueInlinePolicy = Effect.fn("AWSQueueInlinePolicy")(
     props: AWSQueueInlinePolicyProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
-    const key: ResourceKey = { logicalId: input.logicalId };
-    const declaration = yield* graph.resource(key);
     const props = yield* Schema.decodeEffect(AWSQueueInlinePolicyPropsSchema)(
       input.props,
     );
-    yield* declaration.registerEntity(AWSQueueInlinePolicyResourceTypeSchema, {
-      propsSchema: AWSQueueInlinePolicyPropsSchema,
-      retainOnDelete: input.retainOnDelete,
-      requestSchema: AWSQueueInlinePolicyRequestSchema,
-      outputsSchema: AWSQueueInlinePolicyOutputsSchema,
-      props,
-    });
+    const declaration = yield* graph.resource({ logicalId: input.logicalId });
+    const entity = yield* declaration.registerEntity(
+      AWSQueueInlinePolicyResourceTypeSchema,
+      {
+        propsSchema: AWSQueueInlinePolicyPropsSchema,
+        requestSchema: AWSQueueInlinePolicyRequestSchema,
+        outputsSchema: AWSQueueInlinePolicyOutputsSchema,
+        props,
+        retainOnDelete: input.retainOnDelete,
+      },
+    );
     const resource: AWSQueueInlinePolicyResource =
-      createAWSQueueInlinePolicyDeclaration(key, props, declaration.outputs);
+      createAWSQueueInlinePolicyDeclaration(entity, props, declaration.outputs);
     return resource;
   },
 );

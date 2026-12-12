@@ -4,15 +4,15 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
-  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 const resourcePattern_1 = Schema.isPattern(
   new globalThis.RegExp("[\\.\\-_A-Za-z0-9]+", "u"),
@@ -119,116 +119,101 @@ export const AWSArchiveRequestSchema = Schema.Struct({
   ),
 });
 
+/**
+ * The AWSArchiveResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSArchiveResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("events"),
-  resource: Schema.Literal("archive"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("events"),
+  resource: Schema.tag("archive"),
 });
 
 /**
- * The AWSArchiveResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSArchiveResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class AWSArchiveResource<
   Props = AWSArchiveProps,
-> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "events";
-  readonly resource: "archive";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "events",
-        resource: "archive",
-      },
-    });
-  }
+> extends ResourceDeclaration<typeof AWSArchiveResourceTypeSchema.Type, Props> {
   /**
-   * The Arn getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The Arn getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get Arn(): Required<AWSArchiveOutputs>["Arn"] {
-    const value: Required<AWSArchiveOutputs>["Arn"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "Arn",
-        Schema.requiredKey(AWSArchiveOutputsSchema.fields.Arn),
-      );
-    return value;
+  get Arn() {
+    return this.readOutput(
+      "Arn",
+      Schema.requiredKey(AWSArchiveOutputsSchema.fields.Arn),
+    );
   }
   /**
-   * The ArchiveName getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The ArchiveName getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get ArchiveName(): Required<AWSArchiveOutputs>["ArchiveName"] {
-    const value: Required<AWSArchiveOutputs>["ArchiveName"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "ArchiveName",
-        Schema.requiredKey(AWSArchiveOutputsSchema.fields.ArchiveName),
-      );
-    return value;
+  get ArchiveName() {
+    return this.readOutput(
+      "ArchiveName",
+      Schema.requiredKey(AWSArchiveOutputsSchema.fields.ArchiveName),
+    );
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<Name extends keyof typeof AWSArchiveOutputsSchema.fields>(name: Name) {
-    return new ResourceOutput(
-      this.key,
-      name,
-      Schema.toType(AWSArchiveOutputsSchema.fields[name]),
-    );
+    return this.outputReference(AWSArchiveOutputsSchema.fields, name);
   }
 }
 
 /**
- * The createAWSArchiveDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSArchiveDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSArchiveDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof AWSArchiveResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSArchiveResource<Props> {
-  const resource: AWSArchiveResource<Props> = new AWSArchiveResource<Props>(
-    key,
+  const fields = ResourceDeclaration.fields(
+    () => AWSArchiveResourceTypeSchema.make({}),
+    source,
     props,
     binding,
   );
-  return resource;
+  return new AWSArchiveResource(fields);
 }
 
+/**
+ * The AWSArchive function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSArchive = Effect.fn("AWSArchive")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
   props: AWSArchiveProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-  const key: ResourceKey = { logicalId: input.logicalId };
-  const declaration = yield* graph.resource(key);
   const props = yield* Schema.decodeEffect(AWSArchivePropsSchema)(input.props);
-  yield* declaration.registerEntity(AWSArchiveResourceTypeSchema, {
-    propsSchema: AWSArchivePropsSchema,
-    retainOnDelete: input.retainOnDelete,
-    requestSchema: AWSArchiveRequestSchema,
-    outputsSchema: AWSArchiveOutputsSchema,
-    props,
-  });
+  const declaration = yield* graph.resource({ logicalId: input.logicalId });
+  const entity = yield* declaration.registerEntity(
+    AWSArchiveResourceTypeSchema,
+    {
+      propsSchema: AWSArchivePropsSchema,
+      requestSchema: AWSArchiveRequestSchema,
+      outputsSchema: AWSArchiveOutputsSchema,
+      props,
+      retainOnDelete: input.retainOnDelete,
+    },
+  );
   const resource: AWSArchiveResource = createAWSArchiveDeclaration(
-    key,
+    entity,
     props,
     declaration.outputs,
   );

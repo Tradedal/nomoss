@@ -3,13 +3,13 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
-  ResourceOutput,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 const ResourceInputProperties = Schema.Struct({
   SecretId: Schema.String,
@@ -51,83 +51,79 @@ export type AWSSecretTargetAttachmentRequest =
 
 export const AWSSecretTargetAttachmentRequestSchema = ResourceInputProperties;
 
+/**
+ * The AWSSecretTargetAttachmentResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSSecretTargetAttachmentResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("secretsmanager"),
-  resource: Schema.Literal("secrettargetattachment"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("secretsmanager"),
+  resource: Schema.tag("secrettargetattachment"),
 });
 
 /**
- * The AWSSecretTargetAttachmentResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSSecretTargetAttachmentResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class AWSSecretTargetAttachmentResource<
   Props = AWSSecretTargetAttachmentProps,
-> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "secretsmanager";
-  readonly resource: "secrettargetattachment";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "secretsmanager",
-        resource: "secrettargetattachment",
-      },
-    });
-  }
+> extends ResourceDeclaration<
+  typeof AWSSecretTargetAttachmentResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The Id getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The Id getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get Id(): Required<AWSSecretTargetAttachmentOutputs>["Id"] {
-    const value: Required<AWSSecretTargetAttachmentOutputs>["Id"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "Id",
-        Schema.requiredKey(AWSSecretTargetAttachmentOutputsSchema.fields.Id),
-      );
-    return value;
+  get Id() {
+    return this.readOutput(
+      "Id",
+      Schema.requiredKey(AWSSecretTargetAttachmentOutputsSchema.fields.Id),
+    );
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<
     Name extends keyof typeof AWSSecretTargetAttachmentOutputsSchema.fields,
   >(name: Name) {
-    return new ResourceOutput(
-      this.key,
+    return this.outputReference(
+      AWSSecretTargetAttachmentOutputsSchema.fields,
       name,
-      Schema.toType(AWSSecretTargetAttachmentOutputsSchema.fields[name]),
     );
   }
 }
 
 /**
- * The createAWSSecretTargetAttachmentDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSSecretTargetAttachmentDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSSecretTargetAttachmentDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof AWSSecretTargetAttachmentResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSSecretTargetAttachmentResource<Props> {
-  const resource: AWSSecretTargetAttachmentResource<Props> =
-    new AWSSecretTargetAttachmentResource<Props>(key, props, binding);
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => AWSSecretTargetAttachmentResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new AWSSecretTargetAttachmentResource(fields);
 }
 
+/**
+ * The AWSSecretTargetAttachment function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSSecretTargetAttachment = Effect.fn("AWSSecretTargetAttachment")(
   function* (input: {
     logicalId: string;
@@ -135,24 +131,23 @@ export const AWSSecretTargetAttachment = Effect.fn("AWSSecretTargetAttachment")(
     props: AWSSecretTargetAttachmentProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
-    const key: ResourceKey = { logicalId: input.logicalId };
-    const declaration = yield* graph.resource(key);
     const props = yield* Schema.decodeEffect(
       AWSSecretTargetAttachmentPropsSchema,
     )(input.props);
-    yield* declaration.registerEntity(
+    const declaration = yield* graph.resource({ logicalId: input.logicalId });
+    const entity = yield* declaration.registerEntity(
       AWSSecretTargetAttachmentResourceTypeSchema,
       {
         propsSchema: AWSSecretTargetAttachmentPropsSchema,
-        retainOnDelete: input.retainOnDelete,
         requestSchema: AWSSecretTargetAttachmentRequestSchema,
         outputsSchema: AWSSecretTargetAttachmentOutputsSchema,
         props,
+        retainOnDelete: input.retainOnDelete,
       },
     );
     const resource: AWSSecretTargetAttachmentResource =
       createAWSSecretTargetAttachmentDeclaration(
-        key,
+        entity,
         props,
         declaration.outputs,
       );

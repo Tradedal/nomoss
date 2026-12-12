@@ -3,15 +3,15 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
-  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 const MatchHeaderValue = Schema.StructWithRest(
   Schema.Struct({
@@ -295,131 +295,118 @@ export const AWSRoutingRuleRequestSchema = Schema.Struct({
   }),
 });
 
+/**
+ * The AWSRoutingRuleResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSRoutingRuleResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("apigatewayv2"),
-  resource: Schema.Literal("routingrule"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("apigatewayv2"),
+  resource: Schema.tag("routingrule"),
 });
 
 /**
- * The AWSRoutingRuleResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSRoutingRuleResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class AWSRoutingRuleResource<
   Props = AWSRoutingRuleProps,
-> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "apigatewayv2";
-  readonly resource: "routingrule";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "apigatewayv2",
-        resource: "routingrule",
-      },
-    });
-  }
+> extends ResourceDeclaration<
+  typeof AWSRoutingRuleResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The RoutingRuleArn getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The RoutingRuleArn getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get RoutingRuleArn(): Required<AWSRoutingRuleOutputs>["RoutingRuleArn"] {
-    const value: Required<AWSRoutingRuleOutputs>["RoutingRuleArn"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "RoutingRuleArn",
-        Schema.requiredKey(AWSRoutingRuleOutputsSchema.fields.RoutingRuleArn),
-      );
-    return value;
+  get RoutingRuleArn() {
+    return this.readOutput(
+      "RoutingRuleArn",
+      Schema.requiredKey(AWSRoutingRuleOutputsSchema.fields.RoutingRuleArn),
+    );
   }
   /**
-   * The RoutingRuleId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The RoutingRuleId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get RoutingRuleId(): Required<AWSRoutingRuleOutputs>["RoutingRuleId"] {
-    const value: Required<AWSRoutingRuleOutputs>["RoutingRuleId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "RoutingRuleId",
-        Schema.requiredKey(AWSRoutingRuleOutputsSchema.fields.RoutingRuleId),
-      );
-    return value;
+  get RoutingRuleId() {
+    return this.readOutput(
+      "RoutingRuleId",
+      Schema.requiredKey(AWSRoutingRuleOutputsSchema.fields.RoutingRuleId),
+    );
   }
   /**
-   * The DomainNameArn getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The DomainNameArn getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get DomainNameArn(): Required<AWSRoutingRuleOutputs>["DomainNameArn"] {
-    const value: Required<AWSRoutingRuleOutputs>["DomainNameArn"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "DomainNameArn",
-        AWSRoutingRuleOutputsSchema.fields.DomainNameArn,
-      );
-    return value;
+  get DomainNameArn() {
+    return this.readOutput(
+      "DomainNameArn",
+      AWSRoutingRuleOutputsSchema.fields.DomainNameArn,
+    );
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<Name extends keyof typeof AWSRoutingRuleOutputsSchema.fields>(
     name: Name,
   ) {
-    return new ResourceOutput(
-      this.key,
-      name,
-      Schema.toType(AWSRoutingRuleOutputsSchema.fields[name]),
-    );
+    return this.outputReference(AWSRoutingRuleOutputsSchema.fields, name);
   }
 }
 
 /**
- * The createAWSRoutingRuleDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSRoutingRuleDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSRoutingRuleDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof AWSRoutingRuleResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSRoutingRuleResource<Props> {
-  const resource: AWSRoutingRuleResource<Props> =
-    new AWSRoutingRuleResource<Props>(key, props, binding);
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => AWSRoutingRuleResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new AWSRoutingRuleResource(fields);
 }
 
+/**
+ * The AWSRoutingRule function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSRoutingRule = Effect.fn("AWSRoutingRule")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
   props: AWSRoutingRuleProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-  const key: ResourceKey = { logicalId: input.logicalId };
-  const declaration = yield* graph.resource(key);
   const props = yield* Schema.decodeEffect(AWSRoutingRulePropsSchema)(
     input.props,
   );
-  yield* declaration.registerEntity(AWSRoutingRuleResourceTypeSchema, {
-    propsSchema: AWSRoutingRulePropsSchema,
-    retainOnDelete: input.retainOnDelete,
-    requestSchema: AWSRoutingRuleRequestSchema,
-    outputsSchema: AWSRoutingRuleOutputsSchema,
-    props,
-  });
+  const declaration = yield* graph.resource({ logicalId: input.logicalId });
+  const entity = yield* declaration.registerEntity(
+    AWSRoutingRuleResourceTypeSchema,
+    {
+      propsSchema: AWSRoutingRulePropsSchema,
+      requestSchema: AWSRoutingRuleRequestSchema,
+      outputsSchema: AWSRoutingRuleOutputsSchema,
+      props,
+      retainOnDelete: input.retainOnDelete,
+    },
+  );
   const resource: AWSRoutingRuleResource = createAWSRoutingRuleDeclaration(
-    key,
+    entity,
     props,
     declaration.outputs,
   );

@@ -3,14 +3,14 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
-  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 export type AWSLayerVersionPermissionProps =
   typeof AWSLayerVersionPermissionPropsSchema.Type;
@@ -107,83 +107,79 @@ export const AWSLayerVersionPermissionRequestSchema = Schema.Struct({
   }),
 });
 
+/**
+ * The AWSLayerVersionPermissionResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSLayerVersionPermissionResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("lambda"),
-  resource: Schema.Literal("layerversionpermission"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("lambda"),
+  resource: Schema.tag("layerversionpermission"),
 });
 
 /**
- * The AWSLayerVersionPermissionResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSLayerVersionPermissionResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class AWSLayerVersionPermissionResource<
   Props = AWSLayerVersionPermissionProps,
-> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "lambda";
-  readonly resource: "layerversionpermission";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "lambda",
-        resource: "layerversionpermission",
-      },
-    });
-  }
+> extends ResourceDeclaration<
+  typeof AWSLayerVersionPermissionResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The Id getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The Id getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get Id(): Required<AWSLayerVersionPermissionOutputs>["Id"] {
-    const value: Required<AWSLayerVersionPermissionOutputs>["Id"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "Id",
-        Schema.requiredKey(AWSLayerVersionPermissionOutputsSchema.fields.Id),
-      );
-    return value;
+  get Id() {
+    return this.readOutput(
+      "Id",
+      Schema.requiredKey(AWSLayerVersionPermissionOutputsSchema.fields.Id),
+    );
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<
     Name extends keyof typeof AWSLayerVersionPermissionOutputsSchema.fields,
   >(name: Name) {
-    return new ResourceOutput(
-      this.key,
+    return this.outputReference(
+      AWSLayerVersionPermissionOutputsSchema.fields,
       name,
-      Schema.toType(AWSLayerVersionPermissionOutputsSchema.fields[name]),
     );
   }
 }
 
 /**
- * The createAWSLayerVersionPermissionDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSLayerVersionPermissionDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSLayerVersionPermissionDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof AWSLayerVersionPermissionResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSLayerVersionPermissionResource<Props> {
-  const resource: AWSLayerVersionPermissionResource<Props> =
-    new AWSLayerVersionPermissionResource<Props>(key, props, binding);
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => AWSLayerVersionPermissionResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new AWSLayerVersionPermissionResource(fields);
 }
 
+/**
+ * The AWSLayerVersionPermission function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSLayerVersionPermission = Effect.fn("AWSLayerVersionPermission")(
   function* (input: {
     logicalId: string;
@@ -191,24 +187,23 @@ export const AWSLayerVersionPermission = Effect.fn("AWSLayerVersionPermission")(
     props: AWSLayerVersionPermissionProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
-    const key: ResourceKey = { logicalId: input.logicalId };
-    const declaration = yield* graph.resource(key);
     const props = yield* Schema.decodeEffect(
       AWSLayerVersionPermissionPropsSchema,
     )(input.props);
-    yield* declaration.registerEntity(
+    const declaration = yield* graph.resource({ logicalId: input.logicalId });
+    const entity = yield* declaration.registerEntity(
       AWSLayerVersionPermissionResourceTypeSchema,
       {
         propsSchema: AWSLayerVersionPermissionPropsSchema,
-        retainOnDelete: input.retainOnDelete,
         requestSchema: AWSLayerVersionPermissionRequestSchema,
         outputsSchema: AWSLayerVersionPermissionOutputsSchema,
         props,
+        retainOnDelete: input.retainOnDelete,
       },
     );
     const resource: AWSLayerVersionPermissionResource =
       createAWSLayerVersionPermissionDeclaration(
-        key,
+        entity,
         props,
         declaration.outputs,
       );
