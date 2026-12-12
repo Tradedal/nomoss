@@ -4,15 +4,15 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
-  ResourceOutput,
   ResourceOutputSchema,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 const resourcePattern_1 = Schema.isPattern(
   new globalThis.RegExp("[a-zA-Z0-9]+", "u"),
@@ -392,114 +392,93 @@ export const AWSStageRequestSchema = Schema.Struct({
   ),
 });
 
+/**
+ * The AWSStageResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSStageResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("apigateway"),
-  resource: Schema.Literal("stage"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("apigateway"),
+  resource: Schema.tag("stage"),
 });
 
 /**
- * The AWSStageResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSStageResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
-export class AWSStageResource<Props = AWSStageProps> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "apigateway";
-  readonly resource: "stage";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "apigateway",
-        resource: "stage",
-      },
-    });
-  }
+export class AWSStageResource<
+  Props = AWSStageProps,
+> extends ResourceDeclaration<typeof AWSStageResourceTypeSchema.Type, Props> {
   /**
-   * The RestApiId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The RestApiId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get RestApiId(): Required<AWSStageOutputs>["RestApiId"] {
-    const value: Required<AWSStageOutputs>["RestApiId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "RestApiId",
-        AWSStageOutputsSchema.fields.RestApiId,
-      );
-    return value;
+  get RestApiId() {
+    return this.readOutput("RestApiId", AWSStageOutputsSchema.fields.RestApiId);
   }
   /**
-   * The StageName getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The StageName getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get StageName(): Required<AWSStageOutputs>["StageName"] {
-    const value: Required<AWSStageOutputs>["StageName"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "StageName",
-        Schema.requiredKey(AWSStageOutputsSchema.fields.StageName),
-      );
-    return value;
+  get StageName() {
+    return this.readOutput(
+      "StageName",
+      Schema.requiredKey(AWSStageOutputsSchema.fields.StageName),
+    );
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<Name extends keyof typeof AWSStageOutputsSchema.fields>(name: Name) {
-    return new ResourceOutput(
-      this.key,
-      name,
-      Schema.toType(AWSStageOutputsSchema.fields[name]),
-    );
+    return this.outputReference(AWSStageOutputsSchema.fields, name);
   }
 }
 
 /**
- * The createAWSStageDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSStageDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSStageDeclaration<Props>(
-  key: ResourceKey,
+  source: ResourceKey | ResourceEntity<typeof AWSStageResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSStageResource<Props> {
-  const resource: AWSStageResource<Props> = new AWSStageResource<Props>(
-    key,
+  const fields = ResourceDeclaration.fields(
+    () => AWSStageResourceTypeSchema.make({}),
+    source,
     props,
     binding,
   );
-  return resource;
+  return new AWSStageResource(fields);
 }
 
+/**
+ * The AWSStage function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSStage = Effect.fn("AWSStage")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
   props: AWSStageProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-  const key: ResourceKey = { logicalId: input.logicalId };
-  const declaration = yield* graph.resource(key);
   const props = yield* Schema.decodeEffect(AWSStagePropsSchema)(input.props);
-  yield* declaration.registerEntity(AWSStageResourceTypeSchema, {
+  const declaration = yield* graph.resource({ logicalId: input.logicalId });
+  const entity = yield* declaration.registerEntity(AWSStageResourceTypeSchema, {
     propsSchema: AWSStagePropsSchema,
-    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSStageRequestSchema,
     outputsSchema: AWSStageOutputsSchema,
     props,
+    retainOnDelete: input.retainOnDelete,
   });
   const resource: AWSStageResource = createAWSStageDeclaration(
-    key,
+    entity,
     props,
     declaration.outputs,
   );

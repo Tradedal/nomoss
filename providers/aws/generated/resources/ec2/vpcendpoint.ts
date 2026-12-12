@@ -3,15 +3,15 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
-  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 const ResourceInputAlternatives = Schema.Literals([
   "ipv4",
@@ -379,149 +379,130 @@ export const AWSVPCEndpointRelationshipIssues = [
   },
 ];
 
+/**
+ * The AWSVPCEndpointResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSVPCEndpointResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("ec2"),
-  resource: Schema.Literal("vpcendpoint"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("ec2"),
+  resource: Schema.tag("vpcendpoint"),
 });
 
 /**
- * The AWSVPCEndpointResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSVPCEndpointResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class AWSVPCEndpointResource<
   Props = AWSVPCEndpointProps,
-> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "ec2";
-  readonly resource: "vpcendpoint";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "ec2",
-        resource: "vpcendpoint",
-      },
-    });
-  }
+> extends ResourceDeclaration<
+  typeof AWSVPCEndpointResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The NetworkInterfaceIds getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The NetworkInterfaceIds getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get NetworkInterfaceIds(): Required<AWSVPCEndpointOutputs>["NetworkInterfaceIds"] {
-    const value: Required<AWSVPCEndpointOutputs>["NetworkInterfaceIds"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "NetworkInterfaceIds",
-        Schema.requiredKey(
-          AWSVPCEndpointOutputsSchema.fields.NetworkInterfaceIds,
-        ),
-      );
-    return value;
+  get NetworkInterfaceIds() {
+    return this.readOutput(
+      "NetworkInterfaceIds",
+      Schema.requiredKey(
+        AWSVPCEndpointOutputsSchema.fields.NetworkInterfaceIds,
+      ),
+    );
   }
   /**
-   * The CreationTimestamp getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The CreationTimestamp getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get CreationTimestamp(): Required<AWSVPCEndpointOutputs>["CreationTimestamp"] {
-    const value: Required<AWSVPCEndpointOutputs>["CreationTimestamp"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "CreationTimestamp",
-        Schema.requiredKey(
-          AWSVPCEndpointOutputsSchema.fields.CreationTimestamp,
-        ),
-      );
-    return value;
+  get CreationTimestamp() {
+    return this.readOutput(
+      "CreationTimestamp",
+      Schema.requiredKey(AWSVPCEndpointOutputsSchema.fields.CreationTimestamp),
+    );
   }
   /**
-   * The DnsEntries getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The DnsEntries getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get DnsEntries(): Required<AWSVPCEndpointOutputs>["DnsEntries"] {
-    const value: Required<AWSVPCEndpointOutputs>["DnsEntries"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "DnsEntries",
-        Schema.requiredKey(AWSVPCEndpointOutputsSchema.fields.DnsEntries),
-      );
-    return value;
+  get DnsEntries() {
+    return this.readOutput(
+      "DnsEntries",
+      Schema.requiredKey(AWSVPCEndpointOutputsSchema.fields.DnsEntries),
+    );
   }
   /**
-   * The Id getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The Id getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get Id(): Required<AWSVPCEndpointOutputs>["Id"] {
-    const value: Required<AWSVPCEndpointOutputs>["Id"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "Id",
-        Schema.requiredKey(AWSVPCEndpointOutputsSchema.fields.Id),
-      );
-    return value;
+  get Id() {
+    return this.readOutput(
+      "Id",
+      Schema.requiredKey(AWSVPCEndpointOutputsSchema.fields.Id),
+    );
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<Name extends keyof typeof AWSVPCEndpointOutputsSchema.fields>(
     name: Name,
   ) {
-    return new ResourceOutput(
-      this.key,
-      name,
-      Schema.toType(AWSVPCEndpointOutputsSchema.fields[name]),
-    );
+    return this.outputReference(AWSVPCEndpointOutputsSchema.fields, name);
   }
 }
 
 /**
- * The createAWSVPCEndpointDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSVPCEndpointDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSVPCEndpointDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof AWSVPCEndpointResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSVPCEndpointResource<Props> {
-  const resource: AWSVPCEndpointResource<Props> =
-    new AWSVPCEndpointResource<Props>(key, props, binding);
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => AWSVPCEndpointResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new AWSVPCEndpointResource(fields);
 }
 
+/**
+ * The AWSVPCEndpoint function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSVPCEndpoint = Effect.fn("AWSVPCEndpoint")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
   props: AWSVPCEndpointProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-  const key: ResourceKey = { logicalId: input.logicalId };
-  const declaration = yield* graph.resource(key);
   const props = yield* Schema.decodeEffect(AWSVPCEndpointPropsSchema)(
     input.props,
   );
-  yield* declaration.registerEntity(AWSVPCEndpointResourceTypeSchema, {
-    propsSchema: AWSVPCEndpointPropsSchema,
-    retainOnDelete: input.retainOnDelete,
-    requestSchema: AWSVPCEndpointRequestSchema,
-    outputsSchema: AWSVPCEndpointOutputsSchema,
-    props,
-  });
+  const declaration = yield* graph.resource({ logicalId: input.logicalId });
+  const entity = yield* declaration.registerEntity(
+    AWSVPCEndpointResourceTypeSchema,
+    {
+      propsSchema: AWSVPCEndpointPropsSchema,
+      requestSchema: AWSVPCEndpointRequestSchema,
+      outputsSchema: AWSVPCEndpointOutputsSchema,
+      props,
+      retainOnDelete: input.retainOnDelete,
+    },
+  );
   const resource: AWSVPCEndpointResource = createAWSVPCEndpointDeclaration(
-    key,
+    entity,
     props,
     declaration.outputs,
   );

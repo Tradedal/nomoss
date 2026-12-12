@@ -4,16 +4,16 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
-  ResourceOutput,
   ResourceOutputSchema,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 const resourcePattern_1 = Schema.isPattern(
   new globalThis.RegExp("^[a-z0-9]+$", "u"),
@@ -242,112 +242,99 @@ export const AWSPortalRequestSchema = Schema.Struct({
   Tags: Schema.optionalKey(Tags_1),
 });
 
+/**
+ * The AWSPortalResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSPortalResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("apigatewayv2"),
-  resource: Schema.Literal("portal"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("apigatewayv2"),
+  resource: Schema.tag("portal"),
 });
 
 /**
- * The AWSPortalResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSPortalResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
-export class AWSPortalResource<Props = AWSPortalProps> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "apigatewayv2";
-  readonly resource: "portal";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "apigatewayv2",
-        resource: "portal",
-      },
-    });
-  }
+export class AWSPortalResource<
+  Props = AWSPortalProps,
+> extends ResourceDeclaration<typeof AWSPortalResourceTypeSchema.Type, Props> {
   /**
-   * The PortalArn getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The PortalArn getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get PortalArn(): Required<AWSPortalOutputs>["PortalArn"] {
-    const value: Required<AWSPortalOutputs>["PortalArn"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "PortalArn",
-        Schema.requiredKey(AWSPortalOutputsSchema.fields.PortalArn),
-      );
-    return value;
+  get PortalArn() {
+    return this.readOutput(
+      "PortalArn",
+      Schema.requiredKey(AWSPortalOutputsSchema.fields.PortalArn),
+    );
   }
   /**
-   * The PortalId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The PortalId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get PortalId(): Required<AWSPortalOutputs>["PortalId"] {
-    const value: Required<AWSPortalOutputs>["PortalId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "PortalId",
-        Schema.requiredKey(AWSPortalOutputsSchema.fields.PortalId),
-      );
-    return value;
+  get PortalId() {
+    return this.readOutput(
+      "PortalId",
+      Schema.requiredKey(AWSPortalOutputsSchema.fields.PortalId),
+    );
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<Name extends keyof typeof AWSPortalOutputsSchema.fields>(name: Name) {
-    return new ResourceOutput(
-      this.key,
-      name,
-      Schema.toType(AWSPortalOutputsSchema.fields[name]),
-    );
+    return this.outputReference(AWSPortalOutputsSchema.fields, name);
   }
 }
 
 /**
- * The createAWSPortalDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSPortalDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSPortalDeclaration<Props>(
-  key: ResourceKey,
+  source: ResourceKey | ResourceEntity<typeof AWSPortalResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSPortalResource<Props> {
-  const resource: AWSPortalResource<Props> = new AWSPortalResource<Props>(
-    key,
+  const fields = ResourceDeclaration.fields(
+    () => AWSPortalResourceTypeSchema.make({}),
+    source,
     props,
     binding,
   );
-  return resource;
+  return new AWSPortalResource(fields);
 }
 
+/**
+ * The AWSPortal function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSPortal = Effect.fn("AWSPortal")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSPortalProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-  const key: ResourceKey = { logicalId: input.logicalId };
-  const declaration = yield* graph.resource(key);
   const props = yield* Schema.decodeEffect(AWSPortalPropsSchema)(input.props);
-  yield* declaration.registerEntity(AWSPortalResourceTypeSchema, {
-    propsSchema: AWSPortalPropsSchema,
-    requestSchema: AWSPortalRequestSchema,
-    outputsSchema: AWSPortalOutputsSchema,
-    props,
-  });
+  const declaration = yield* graph.resource({ logicalId: input.logicalId });
+  const entity = yield* declaration.registerEntity(
+    AWSPortalResourceTypeSchema,
+    {
+      propsSchema: AWSPortalPropsSchema,
+      requestSchema: AWSPortalRequestSchema,
+      outputsSchema: AWSPortalOutputsSchema,
+      props,
+      retainOnDelete: input.retainOnDelete,
+    },
+  );
   const resource: AWSPortalResource = createAWSPortalDeclaration(
-    key,
+    entity,
     props,
     declaration.outputs,
   );

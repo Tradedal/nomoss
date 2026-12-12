@@ -4,14 +4,14 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
-  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 const resourcePattern_1 = Schema.isPattern(
   new globalThis.RegExp("^[0-9]*$", "u"),
@@ -1455,347 +1455,274 @@ export const AWSDBInstanceRelationshipIssues = [
   },
 ];
 
+/**
+ * The AWSDBInstanceResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSDBInstanceResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("rds"),
-  resource: Schema.Literal("dbinstance"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("rds"),
+  resource: Schema.tag("dbinstance"),
 });
 
 /**
- * The AWSDBInstanceResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSDBInstanceResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class AWSDBInstanceResource<
   Props = AWSDBInstanceProps,
-> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "rds";
-  readonly resource: "dbinstance";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "rds",
-        resource: "dbinstance",
-      },
-    });
-  }
+> extends ResourceDeclaration<
+  typeof AWSDBInstanceResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The AutomaticRestartTime getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The AutomaticRestartTime getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get AutomaticRestartTime(): Required<AWSDBInstanceOutputs>["AutomaticRestartTime"] {
-    const value: Required<AWSDBInstanceOutputs>["AutomaticRestartTime"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "AutomaticRestartTime",
-        Schema.requiredKey(
-          AWSDBInstanceOutputsSchema.fields.AutomaticRestartTime,
-        ),
-      );
-    return value;
+  get AutomaticRestartTime() {
+    return this.readOutput(
+      "AutomaticRestartTime",
+      Schema.requiredKey(
+        AWSDBInstanceOutputsSchema.fields.AutomaticRestartTime,
+      ),
+    );
   }
   /**
-   * The CertificateDetails getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The CertificateDetails getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get CertificateDetails(): Required<AWSDBInstanceOutputs>["CertificateDetails"] {
-    const value: Required<AWSDBInstanceOutputs>["CertificateDetails"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "CertificateDetails",
-        Schema.requiredKey(
-          AWSDBInstanceOutputsSchema.fields.CertificateDetails,
-        ),
-      );
-    return value;
+  get CertificateDetails() {
+    return this.readOutput(
+      "CertificateDetails",
+      Schema.requiredKey(AWSDBInstanceOutputsSchema.fields.CertificateDetails),
+    );
   }
   /**
-   * The Endpoint getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The Endpoint getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get Endpoint(): Required<AWSDBInstanceOutputs>["Endpoint"] {
-    const value: Required<AWSDBInstanceOutputs>["Endpoint"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "Endpoint",
-        Schema.requiredKey(AWSDBInstanceOutputsSchema.fields.Endpoint),
-      );
-    return value;
+  get Endpoint() {
+    return this.readOutput(
+      "Endpoint",
+      Schema.requiredKey(AWSDBInstanceOutputsSchema.fields.Endpoint),
+    );
   }
   /**
-   * The DbiResourceId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The DbiResourceId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get DbiResourceId(): Required<AWSDBInstanceOutputs>["DbiResourceId"] {
-    const value: Required<AWSDBInstanceOutputs>["DbiResourceId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "DbiResourceId",
-        Schema.requiredKey(AWSDBInstanceOutputsSchema.fields.DbiResourceId),
-      );
-    return value;
+  get DbiResourceId() {
+    return this.readOutput(
+      "DbiResourceId",
+      Schema.requiredKey(AWSDBInstanceOutputsSchema.fields.DbiResourceId),
+    );
   }
   /**
-   * The DBInstanceArn getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The DBInstanceArn getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get DBInstanceArn(): Required<AWSDBInstanceOutputs>["DBInstanceArn"] {
-    const value: Required<AWSDBInstanceOutputs>["DBInstanceArn"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "DBInstanceArn",
-        Schema.requiredKey(AWSDBInstanceOutputsSchema.fields.DBInstanceArn),
-      );
-    return value;
+  get DBInstanceArn() {
+    return this.readOutput(
+      "DBInstanceArn",
+      Schema.requiredKey(AWSDBInstanceOutputsSchema.fields.DBInstanceArn),
+    );
   }
   /**
-   * The DBInstanceStatus getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The DBInstanceStatus getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get DBInstanceStatus(): Required<AWSDBInstanceOutputs>["DBInstanceStatus"] {
-    const value: Required<AWSDBInstanceOutputs>["DBInstanceStatus"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "DBInstanceStatus",
-        Schema.requiredKey(AWSDBInstanceOutputsSchema.fields.DBInstanceStatus),
-      );
-    return value;
+  get DBInstanceStatus() {
+    return this.readOutput(
+      "DBInstanceStatus",
+      Schema.requiredKey(AWSDBInstanceOutputsSchema.fields.DBInstanceStatus),
+    );
   }
   /**
-   * The InstanceCreateTime getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The InstanceCreateTime getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get InstanceCreateTime(): Required<AWSDBInstanceOutputs>["InstanceCreateTime"] {
-    const value: Required<AWSDBInstanceOutputs>["InstanceCreateTime"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "InstanceCreateTime",
-        Schema.requiredKey(
-          AWSDBInstanceOutputsSchema.fields.InstanceCreateTime,
-        ),
-      );
-    return value;
+  get InstanceCreateTime() {
+    return this.readOutput(
+      "InstanceCreateTime",
+      Schema.requiredKey(AWSDBInstanceOutputsSchema.fields.InstanceCreateTime),
+    );
   }
   /**
-   * The IsStorageConfigUpgradeAvailable getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The IsStorageConfigUpgradeAvailable getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get IsStorageConfigUpgradeAvailable(): Required<AWSDBInstanceOutputs>["IsStorageConfigUpgradeAvailable"] {
-    const value: Required<AWSDBInstanceOutputs>["IsStorageConfigUpgradeAvailable"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "IsStorageConfigUpgradeAvailable",
-        Schema.requiredKey(
-          AWSDBInstanceOutputsSchema.fields.IsStorageConfigUpgradeAvailable,
-        ),
-      );
-    return value;
+  get IsStorageConfigUpgradeAvailable() {
+    return this.readOutput(
+      "IsStorageConfigUpgradeAvailable",
+      Schema.requiredKey(
+        AWSDBInstanceOutputsSchema.fields.IsStorageConfigUpgradeAvailable,
+      ),
+    );
   }
   /**
-   * The LatestRestorableTime getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The LatestRestorableTime getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get LatestRestorableTime(): Required<AWSDBInstanceOutputs>["LatestRestorableTime"] {
-    const value: Required<AWSDBInstanceOutputs>["LatestRestorableTime"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "LatestRestorableTime",
-        Schema.requiredKey(
-          AWSDBInstanceOutputsSchema.fields.LatestRestorableTime,
-        ),
-      );
-    return value;
+  get LatestRestorableTime() {
+    return this.readOutput(
+      "LatestRestorableTime",
+      Schema.requiredKey(
+        AWSDBInstanceOutputsSchema.fields.LatestRestorableTime,
+      ),
+    );
   }
   /**
-   * The ListenerEndpoint getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The ListenerEndpoint getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get ListenerEndpoint(): Required<AWSDBInstanceOutputs>["ListenerEndpoint"] {
-    const value: Required<AWSDBInstanceOutputs>["ListenerEndpoint"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "ListenerEndpoint",
-        Schema.requiredKey(AWSDBInstanceOutputsSchema.fields.ListenerEndpoint),
-      );
-    return value;
+  get ListenerEndpoint() {
+    return this.readOutput(
+      "ListenerEndpoint",
+      Schema.requiredKey(AWSDBInstanceOutputsSchema.fields.ListenerEndpoint),
+    );
   }
   /**
-   * The PercentProgress getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The PercentProgress getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get PercentProgress(): Required<AWSDBInstanceOutputs>["PercentProgress"] {
-    const value: Required<AWSDBInstanceOutputs>["PercentProgress"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "PercentProgress",
-        Schema.requiredKey(AWSDBInstanceOutputsSchema.fields.PercentProgress),
-      );
-    return value;
+  get PercentProgress() {
+    return this.readOutput(
+      "PercentProgress",
+      Schema.requiredKey(AWSDBInstanceOutputsSchema.fields.PercentProgress),
+    );
   }
   /**
-   * The ReadReplicaDBClusterIdentifiers getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The ReadReplicaDBClusterIdentifiers getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get ReadReplicaDBClusterIdentifiers(): Required<AWSDBInstanceOutputs>["ReadReplicaDBClusterIdentifiers"] {
-    const value: Required<AWSDBInstanceOutputs>["ReadReplicaDBClusterIdentifiers"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "ReadReplicaDBClusterIdentifiers",
-        Schema.requiredKey(
-          AWSDBInstanceOutputsSchema.fields.ReadReplicaDBClusterIdentifiers,
-        ),
-      );
-    return value;
+  get ReadReplicaDBClusterIdentifiers() {
+    return this.readOutput(
+      "ReadReplicaDBClusterIdentifiers",
+      Schema.requiredKey(
+        AWSDBInstanceOutputsSchema.fields.ReadReplicaDBClusterIdentifiers,
+      ),
+    );
   }
   /**
-   * The ReadReplicaDBInstanceIdentifiers getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The ReadReplicaDBInstanceIdentifiers getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get ReadReplicaDBInstanceIdentifiers(): Required<AWSDBInstanceOutputs>["ReadReplicaDBInstanceIdentifiers"] {
-    const value: Required<AWSDBInstanceOutputs>["ReadReplicaDBInstanceIdentifiers"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "ReadReplicaDBInstanceIdentifiers",
-        Schema.requiredKey(
-          AWSDBInstanceOutputsSchema.fields.ReadReplicaDBInstanceIdentifiers,
-        ),
-      );
-    return value;
+  get ReadReplicaDBInstanceIdentifiers() {
+    return this.readOutput(
+      "ReadReplicaDBInstanceIdentifiers",
+      Schema.requiredKey(
+        AWSDBInstanceOutputsSchema.fields.ReadReplicaDBInstanceIdentifiers,
+      ),
+    );
   }
   /**
-   * The ResumeFullAutomationModeTime getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The ResumeFullAutomationModeTime getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get ResumeFullAutomationModeTime(): Required<AWSDBInstanceOutputs>["ResumeFullAutomationModeTime"] {
-    const value: Required<AWSDBInstanceOutputs>["ResumeFullAutomationModeTime"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "ResumeFullAutomationModeTime",
-        Schema.requiredKey(
-          AWSDBInstanceOutputsSchema.fields.ResumeFullAutomationModeTime,
-        ),
-      );
-    return value;
+  get ResumeFullAutomationModeTime() {
+    return this.readOutput(
+      "ResumeFullAutomationModeTime",
+      Schema.requiredKey(
+        AWSDBInstanceOutputsSchema.fields.ResumeFullAutomationModeTime,
+      ),
+    );
   }
   /**
-   * The SecondaryAvailabilityZone getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The SecondaryAvailabilityZone getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get SecondaryAvailabilityZone(): Required<AWSDBInstanceOutputs>["SecondaryAvailabilityZone"] {
-    const value: Required<AWSDBInstanceOutputs>["SecondaryAvailabilityZone"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "SecondaryAvailabilityZone",
-        Schema.requiredKey(
-          AWSDBInstanceOutputsSchema.fields.SecondaryAvailabilityZone,
-        ),
-      );
-    return value;
+  get SecondaryAvailabilityZone() {
+    return this.readOutput(
+      "SecondaryAvailabilityZone",
+      Schema.requiredKey(
+        AWSDBInstanceOutputsSchema.fields.SecondaryAvailabilityZone,
+      ),
+    );
   }
   /**
-   * The StatusInfos getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The StatusInfos getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get StatusInfos(): Required<AWSDBInstanceOutputs>["StatusInfos"] {
-    const value: Required<AWSDBInstanceOutputs>["StatusInfos"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "StatusInfos",
-        Schema.requiredKey(AWSDBInstanceOutputsSchema.fields.StatusInfos),
-      );
-    return value;
+  get StatusInfos() {
+    return this.readOutput(
+      "StatusInfos",
+      Schema.requiredKey(AWSDBInstanceOutputsSchema.fields.StatusInfos),
+    );
   }
   /**
-   * The DBInstanceIdentifier getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The DBInstanceIdentifier getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get DBInstanceIdentifier(): Required<AWSDBInstanceOutputs>["DBInstanceIdentifier"] {
-    const value: Required<AWSDBInstanceOutputs>["DBInstanceIdentifier"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "DBInstanceIdentifier",
-        Schema.requiredKey(
-          AWSDBInstanceOutputsSchema.fields.DBInstanceIdentifier,
-        ),
-      );
-    return value;
+  get DBInstanceIdentifier() {
+    return this.readOutput(
+      "DBInstanceIdentifier",
+      Schema.requiredKey(
+        AWSDBInstanceOutputsSchema.fields.DBInstanceIdentifier,
+      ),
+    );
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<Name extends keyof typeof AWSDBInstanceOutputsSchema.fields>(
     name: Name,
   ) {
-    return new ResourceOutput(
-      this.key,
-      name,
-      Schema.toType(AWSDBInstanceOutputsSchema.fields[name]),
-    );
+    return this.outputReference(AWSDBInstanceOutputsSchema.fields, name);
   }
 }
 
 /**
- * The createAWSDBInstanceDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSDBInstanceDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSDBInstanceDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof AWSDBInstanceResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSDBInstanceResource<Props> {
-  const resource: AWSDBInstanceResource<Props> =
-    new AWSDBInstanceResource<Props>(key, props, binding);
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => AWSDBInstanceResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new AWSDBInstanceResource(fields);
 }
 
+/**
+ * The AWSDBInstance function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSDBInstance = Effect.fn("AWSDBInstance")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
   props: AWSDBInstanceProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-  const key: ResourceKey = { logicalId: input.logicalId };
-  const declaration = yield* graph.resource(key);
   const props = yield* Schema.decodeEffect(AWSDBInstancePropsSchema)(
     input.props,
   );
-  yield* declaration.registerEntity(AWSDBInstanceResourceTypeSchema, {
-    propsSchema: AWSDBInstancePropsSchema,
-    retainOnDelete: input.retainOnDelete,
-    requestSchema: AWSDBInstanceRequestSchema,
-    outputsSchema: AWSDBInstanceOutputsSchema,
-    props,
-  });
+  const declaration = yield* graph.resource({ logicalId: input.logicalId });
+  const entity = yield* declaration.registerEntity(
+    AWSDBInstanceResourceTypeSchema,
+    {
+      propsSchema: AWSDBInstancePropsSchema,
+      requestSchema: AWSDBInstanceRequestSchema,
+      outputsSchema: AWSDBInstanceOutputsSchema,
+      props,
+      retainOnDelete: input.retainOnDelete,
+    },
+  );
   const resource: AWSDBInstanceResource = createAWSDBInstanceDeclaration(
-    key,
+    entity,
     props,
     declaration.outputs,
   );

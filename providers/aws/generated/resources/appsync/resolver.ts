@@ -3,14 +3,14 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
-  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 const CachingConfig = Schema.Struct({
   CachingKeys: Schema.optionalKey(
@@ -321,104 +321,96 @@ export const AWSResolverRequestSchema = Schema.Struct({
   MetricsConfig: Schema.optionalKey(ResourceInputAlternatives),
 });
 
+/**
+ * The AWSResolverResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSResolverResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("appsync"),
-  resource: Schema.Literal("resolver"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("appsync"),
+  resource: Schema.tag("resolver"),
 });
 
 /**
- * The AWSResolverResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSResolverResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class AWSResolverResource<
   Props = AWSResolverProps,
-> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "appsync";
-  readonly resource: "resolver";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "appsync",
-        resource: "resolver",
-      },
-    });
-  }
+> extends ResourceDeclaration<
+  typeof AWSResolverResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The ResolverArn getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The ResolverArn getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get ResolverArn(): Required<AWSResolverOutputs>["ResolverArn"] {
-    const value: Required<AWSResolverOutputs>["ResolverArn"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "ResolverArn",
-        Schema.requiredKey(AWSResolverOutputsSchema.fields.ResolverArn),
-      );
-    return value;
+  get ResolverArn() {
+    return this.readOutput(
+      "ResolverArn",
+      Schema.requiredKey(AWSResolverOutputsSchema.fields.ResolverArn),
+    );
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<Name extends keyof typeof AWSResolverOutputsSchema.fields>(
     name: Name,
   ) {
-    return new ResourceOutput(
-      this.key,
-      name,
-      Schema.toType(AWSResolverOutputsSchema.fields[name]),
-    );
+    return this.outputReference(AWSResolverOutputsSchema.fields, name);
   }
 }
 
 /**
- * The createAWSResolverDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSResolverDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSResolverDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof AWSResolverResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSResolverResource<Props> {
-  const resource: AWSResolverResource<Props> = new AWSResolverResource<Props>(
-    key,
+  const fields = ResourceDeclaration.fields(
+    () => AWSResolverResourceTypeSchema.make({}),
+    source,
     props,
     binding,
   );
-  return resource;
+  return new AWSResolverResource(fields);
 }
 
+/**
+ * The AWSResolver function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSResolver = Effect.fn("AWSResolver")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
   props: AWSResolverProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-  const key: ResourceKey = { logicalId: input.logicalId };
-  const declaration = yield* graph.resource(key);
   const props = yield* Schema.decodeEffect(AWSResolverPropsSchema)(input.props);
-  yield* declaration.registerEntity(AWSResolverResourceTypeSchema, {
-    propsSchema: AWSResolverPropsSchema,
-    retainOnDelete: input.retainOnDelete,
-    requestSchema: AWSResolverRequestSchema,
-    outputsSchema: AWSResolverOutputsSchema,
-    props,
-  });
+  const declaration = yield* graph.resource({ logicalId: input.logicalId });
+  const entity = yield* declaration.registerEntity(
+    AWSResolverResourceTypeSchema,
+    {
+      propsSchema: AWSResolverPropsSchema,
+      requestSchema: AWSResolverRequestSchema,
+      outputsSchema: AWSResolverOutputsSchema,
+      props,
+      retainOnDelete: input.retainOnDelete,
+    },
+  );
   const resource: AWSResolverResource = createAWSResolverDeclaration(
-    key,
+    entity,
     props,
     declaration.outputs,
   );

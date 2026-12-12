@@ -3,13 +3,13 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
-  ResourceOutput,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 const TableBucketName = Schema.String.annotate({
   description: "A name for the table bucket.",
@@ -181,103 +181,98 @@ export type AWSTableBucketRequest = typeof AWSTableBucketRequestSchema.Type;
 
 export const AWSTableBucketRequestSchema = ResourceInputProperties;
 
+/**
+ * The AWSTableBucketResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSTableBucketResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("s3tables"),
-  resource: Schema.Literal("tablebucket"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("s3tables"),
+  resource: Schema.tag("tablebucket"),
 });
 
 /**
- * The AWSTableBucketResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSTableBucketResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class AWSTableBucketResource<
   Props = AWSTableBucketProps,
-> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "s3tables";
-  readonly resource: "tablebucket";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "s3tables",
-        resource: "tablebucket",
-      },
-    });
-  }
+> extends ResourceDeclaration<
+  typeof AWSTableBucketResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The TableBucketARN getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The TableBucketARN getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get TableBucketARN(): Required<AWSTableBucketOutputs>["TableBucketARN"] {
-    const value: Required<AWSTableBucketOutputs>["TableBucketARN"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "TableBucketARN",
-        Schema.requiredKey(AWSTableBucketOutputsSchema.fields.TableBucketARN),
-      );
-    return value;
+  get TableBucketARN() {
+    return this.readOutput(
+      "TableBucketARN",
+      Schema.requiredKey(AWSTableBucketOutputsSchema.fields.TableBucketARN),
+    );
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<Name extends keyof typeof AWSTableBucketOutputsSchema.fields>(
     name: Name,
   ) {
-    return new ResourceOutput(
-      this.key,
-      name,
-      Schema.toType(AWSTableBucketOutputsSchema.fields[name]),
-    );
+    return this.outputReference(AWSTableBucketOutputsSchema.fields, name);
   }
 }
 
 /**
- * The createAWSTableBucketDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSTableBucketDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSTableBucketDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof AWSTableBucketResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSTableBucketResource<Props> {
-  const resource: AWSTableBucketResource<Props> =
-    new AWSTableBucketResource<Props>(key, props, binding);
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => AWSTableBucketResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new AWSTableBucketResource(fields);
 }
 
+/**
+ * The AWSTableBucket function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSTableBucket = Effect.fn("AWSTableBucket")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
   props: AWSTableBucketProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-  const key: ResourceKey = { logicalId: input.logicalId };
-  const declaration = yield* graph.resource(key);
   const props = yield* Schema.decodeEffect(AWSTableBucketPropsSchema)(
     input.props,
   );
-  yield* declaration.registerEntity(AWSTableBucketResourceTypeSchema, {
-    propsSchema: AWSTableBucketPropsSchema,
-    retainOnDelete: input.retainOnDelete,
-    requestSchema: AWSTableBucketRequestSchema,
-    outputsSchema: AWSTableBucketOutputsSchema,
-    props,
-  });
+  const declaration = yield* graph.resource({ logicalId: input.logicalId });
+  const entity = yield* declaration.registerEntity(
+    AWSTableBucketResourceTypeSchema,
+    {
+      propsSchema: AWSTableBucketPropsSchema,
+      requestSchema: AWSTableBucketRequestSchema,
+      outputsSchema: AWSTableBucketOutputsSchema,
+      props,
+      retainOnDelete: input.retainOnDelete,
+    },
+  );
   const resource: AWSTableBucketResource = createAWSTableBucketDeclaration(
-    key,
+    entity,
     props,
     declaration.outputs,
   );

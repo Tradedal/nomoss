@@ -3,14 +3,14 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
-  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 const Tag = Schema.Struct({
   Key: Schema.String.annotate({ description: "The tag key." }),
@@ -150,114 +150,97 @@ export const AWSEIPRequestSchema = Schema.Struct({
   Tags: Schema.optionalKey(ResourceInputItems),
 });
 
+/**
+ * The AWSEIPResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSEIPResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("ec2"),
-  resource: Schema.Literal("eip"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("ec2"),
+  resource: Schema.tag("eip"),
 });
 
 /**
- * The AWSEIPResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSEIPResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
-export class AWSEIPResource<Props = AWSEIPProps> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "ec2";
-  readonly resource: "eip";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "ec2",
-        resource: "eip",
-      },
-    });
-  }
+export class AWSEIPResource<Props = AWSEIPProps> extends ResourceDeclaration<
+  typeof AWSEIPResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The PublicIp getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The PublicIp getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get PublicIp(): Required<AWSEIPOutputs>["PublicIp"] {
-    const value: Required<AWSEIPOutputs>["PublicIp"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "PublicIp",
-        Schema.requiredKey(AWSEIPOutputsSchema.fields.PublicIp),
-      );
-    return value;
+  get PublicIp() {
+    return this.readOutput(
+      "PublicIp",
+      Schema.requiredKey(AWSEIPOutputsSchema.fields.PublicIp),
+    );
   }
   /**
-   * The AllocationId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The AllocationId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get AllocationId(): Required<AWSEIPOutputs>["AllocationId"] {
-    const value: Required<AWSEIPOutputs>["AllocationId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "AllocationId",
-        Schema.requiredKey(AWSEIPOutputsSchema.fields.AllocationId),
-      );
-    return value;
+  get AllocationId() {
+    return this.readOutput(
+      "AllocationId",
+      Schema.requiredKey(AWSEIPOutputsSchema.fields.AllocationId),
+    );
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<Name extends keyof typeof AWSEIPOutputsSchema.fields>(name: Name) {
-    return new ResourceOutput(
-      this.key,
-      name,
-      Schema.toType(AWSEIPOutputsSchema.fields[name]),
-    );
+    return this.outputReference(AWSEIPOutputsSchema.fields, name);
   }
 }
 
 /**
- * The createAWSEIPDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSEIPDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSEIPDeclaration<Props>(
-  key: ResourceKey,
+  source: ResourceKey | ResourceEntity<typeof AWSEIPResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSEIPResource<Props> {
-  const resource: AWSEIPResource<Props> = new AWSEIPResource<Props>(
-    key,
+  const fields = ResourceDeclaration.fields(
+    () => AWSEIPResourceTypeSchema.make({}),
+    source,
     props,
     binding,
   );
-  return resource;
+  return new AWSEIPResource(fields);
 }
 
+/**
+ * The AWSEIP function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSEIP = Effect.fn("AWSEIP")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
   props: AWSEIPProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-  const key: ResourceKey = { logicalId: input.logicalId };
-  const declaration = yield* graph.resource(key);
   const props = yield* Schema.decodeEffect(AWSEIPPropsSchema)(input.props);
-  yield* declaration.registerEntity(AWSEIPResourceTypeSchema, {
+  const declaration = yield* graph.resource({ logicalId: input.logicalId });
+  const entity = yield* declaration.registerEntity(AWSEIPResourceTypeSchema, {
     propsSchema: AWSEIPPropsSchema,
-    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSEIPRequestSchema,
     outputsSchema: AWSEIPOutputsSchema,
     props,
+    retainOnDelete: input.retainOnDelete,
   });
   const resource: AWSEIPResource = createAWSEIPDeclaration(
-    key,
+    entity,
     props,
     declaration.outputs,
   );

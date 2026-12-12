@@ -4,13 +4,13 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
-  ResourceOutput,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 const resourcePattern_1 = Schema.isPattern(
   new globalThis.RegExp("^(DENY|SAMEORIGIN)$", "u"),
@@ -341,99 +341,91 @@ export type AWSResponseHeadersPolicyRequest =
 
 export const AWSResponseHeadersPolicyRequestSchema = ResourceInputProperties;
 
+/**
+ * The AWSResponseHeadersPolicyResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSResponseHeadersPolicyResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("cloudfront"),
-  resource: Schema.Literal("responseheaderspolicy"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("cloudfront"),
+  resource: Schema.tag("responseheaderspolicy"),
 });
 
 /**
- * The AWSResponseHeadersPolicyResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSResponseHeadersPolicyResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class AWSResponseHeadersPolicyResource<
   Props = AWSResponseHeadersPolicyProps,
-> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "cloudfront";
-  readonly resource: "responseheaderspolicy";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "cloudfront",
-        resource: "responseheaderspolicy",
-      },
-    });
-  }
+> extends ResourceDeclaration<
+  typeof AWSResponseHeadersPolicyResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The Id getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The Id getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get Id(): Required<AWSResponseHeadersPolicyOutputs>["Id"] {
-    const value: Required<AWSResponseHeadersPolicyOutputs>["Id"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "Id",
-        Schema.requiredKey(AWSResponseHeadersPolicyOutputsSchema.fields.Id),
-      );
-    return value;
+  get Id() {
+    return this.readOutput(
+      "Id",
+      Schema.requiredKey(AWSResponseHeadersPolicyOutputsSchema.fields.Id),
+    );
   }
   /**
-   * The LastModifiedTime getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The LastModifiedTime getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get LastModifiedTime(): Required<AWSResponseHeadersPolicyOutputs>["LastModifiedTime"] {
-    const value: Required<AWSResponseHeadersPolicyOutputs>["LastModifiedTime"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "LastModifiedTime",
-        Schema.requiredKey(
-          AWSResponseHeadersPolicyOutputsSchema.fields.LastModifiedTime,
-        ),
-      );
-    return value;
+  get LastModifiedTime() {
+    return this.readOutput(
+      "LastModifiedTime",
+      Schema.requiredKey(
+        AWSResponseHeadersPolicyOutputsSchema.fields.LastModifiedTime,
+      ),
+    );
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<
     Name extends keyof typeof AWSResponseHeadersPolicyOutputsSchema.fields,
   >(name: Name) {
-    return new ResourceOutput(
-      this.key,
+    return this.outputReference(
+      AWSResponseHeadersPolicyOutputsSchema.fields,
       name,
-      Schema.toType(AWSResponseHeadersPolicyOutputsSchema.fields[name]),
     );
   }
 }
 
 /**
- * The createAWSResponseHeadersPolicyDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSResponseHeadersPolicyDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSResponseHeadersPolicyDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof AWSResponseHeadersPolicyResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSResponseHeadersPolicyResource<Props> {
-  const resource: AWSResponseHeadersPolicyResource<Props> =
-    new AWSResponseHeadersPolicyResource<Props>(key, props, binding);
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => AWSResponseHeadersPolicyResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new AWSResponseHeadersPolicyResource(fields);
 }
 
+/**
+ * The AWSResponseHeadersPolicy function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSResponseHeadersPolicy = Effect.fn("AWSResponseHeadersPolicy")(
   function* (input: {
     logicalId: string;
@@ -441,24 +433,23 @@ export const AWSResponseHeadersPolicy = Effect.fn("AWSResponseHeadersPolicy")(
     props: AWSResponseHeadersPolicyProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
-    const key: ResourceKey = { logicalId: input.logicalId };
-    const declaration = yield* graph.resource(key);
     const props = yield* Schema.decodeEffect(
       AWSResponseHeadersPolicyPropsSchema,
     )(input.props);
-    yield* declaration.registerEntity(
+    const declaration = yield* graph.resource({ logicalId: input.logicalId });
+    const entity = yield* declaration.registerEntity(
       AWSResponseHeadersPolicyResourceTypeSchema,
       {
         propsSchema: AWSResponseHeadersPolicyPropsSchema,
-        retainOnDelete: input.retainOnDelete,
         requestSchema: AWSResponseHeadersPolicyRequestSchema,
         outputsSchema: AWSResponseHeadersPolicyOutputsSchema,
         props,
+        retainOnDelete: input.retainOnDelete,
       },
     );
     const resource: AWSResponseHeadersPolicyResource =
       createAWSResponseHeadersPolicyDeclaration(
-        key,
+        entity,
         props,
         declaration.outputs,
       );

@@ -4,13 +4,13 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
-  ResourceOutput,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 const resourcePattern_1 = Schema.isPattern(
   new globalThis.RegExp("[\\w+=,.@-]+", "u"),
@@ -97,85 +97,76 @@ export type AWSVirtualMFADeviceRequest =
 
 export const AWSVirtualMFADeviceRequestSchema = ResourceInputProperties;
 
+/**
+ * The AWSVirtualMFADeviceResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSVirtualMFADeviceResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("iam"),
-  resource: Schema.Literal("virtualmfadevice"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("iam"),
+  resource: Schema.tag("virtualmfadevice"),
 });
 
 /**
- * The AWSVirtualMFADeviceResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSVirtualMFADeviceResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class AWSVirtualMFADeviceResource<
   Props = AWSVirtualMFADeviceProps,
-> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "iam";
-  readonly resource: "virtualmfadevice";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "iam",
-        resource: "virtualmfadevice",
-      },
-    });
-  }
+> extends ResourceDeclaration<
+  typeof AWSVirtualMFADeviceResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The SerialNumber getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The SerialNumber getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get SerialNumber(): Required<AWSVirtualMFADeviceOutputs>["SerialNumber"] {
-    const value: Required<AWSVirtualMFADeviceOutputs>["SerialNumber"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "SerialNumber",
-        Schema.requiredKey(
-          AWSVirtualMFADeviceOutputsSchema.fields.SerialNumber,
-        ),
-      );
-    return value;
+  get SerialNumber() {
+    return this.readOutput(
+      "SerialNumber",
+      Schema.requiredKey(AWSVirtualMFADeviceOutputsSchema.fields.SerialNumber),
+    );
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<Name extends keyof typeof AWSVirtualMFADeviceOutputsSchema.fields>(
     name: Name,
   ) {
-    return new ResourceOutput(
-      this.key,
-      name,
-      Schema.toType(AWSVirtualMFADeviceOutputsSchema.fields[name]),
-    );
+    return this.outputReference(AWSVirtualMFADeviceOutputsSchema.fields, name);
   }
 }
 
 /**
- * The createAWSVirtualMFADeviceDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSVirtualMFADeviceDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSVirtualMFADeviceDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof AWSVirtualMFADeviceResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSVirtualMFADeviceResource<Props> {
-  const resource: AWSVirtualMFADeviceResource<Props> =
-    new AWSVirtualMFADeviceResource<Props>(key, props, binding);
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => AWSVirtualMFADeviceResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new AWSVirtualMFADeviceResource(fields);
 }
 
+/**
+ * The AWSVirtualMFADevice function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSVirtualMFADevice = Effect.fn("AWSVirtualMFADevice")(
   function* (input: {
     logicalId: string;
@@ -183,20 +174,22 @@ export const AWSVirtualMFADevice = Effect.fn("AWSVirtualMFADevice")(
     props: AWSVirtualMFADeviceProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
-    const key: ResourceKey = { logicalId: input.logicalId };
-    const declaration = yield* graph.resource(key);
     const props = yield* Schema.decodeEffect(AWSVirtualMFADevicePropsSchema)(
       input.props,
     );
-    yield* declaration.registerEntity(AWSVirtualMFADeviceResourceTypeSchema, {
-      propsSchema: AWSVirtualMFADevicePropsSchema,
-      retainOnDelete: input.retainOnDelete,
-      requestSchema: AWSVirtualMFADeviceRequestSchema,
-      outputsSchema: AWSVirtualMFADeviceOutputsSchema,
-      props,
-    });
+    const declaration = yield* graph.resource({ logicalId: input.logicalId });
+    const entity = yield* declaration.registerEntity(
+      AWSVirtualMFADeviceResourceTypeSchema,
+      {
+        propsSchema: AWSVirtualMFADevicePropsSchema,
+        requestSchema: AWSVirtualMFADeviceRequestSchema,
+        outputsSchema: AWSVirtualMFADeviceOutputsSchema,
+        props,
+        retainOnDelete: input.retainOnDelete,
+      },
+    );
     const resource: AWSVirtualMFADeviceResource =
-      createAWSVirtualMFADeviceDeclaration(key, props, declaration.outputs);
+      createAWSVirtualMFADeviceDeclaration(entity, props, declaration.outputs);
     return resource;
   },
 );

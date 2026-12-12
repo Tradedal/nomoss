@@ -3,15 +3,15 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
-  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 const ResourceInputAlternatives = Schema.Literals(["EVENTUAL", "STRONG"]);
 
@@ -478,145 +478,128 @@ export const AWSGlobalTableRelationshipIssues = [
   },
 ];
 
+/**
+ * The AWSGlobalTableResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSGlobalTableResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("dynamodb"),
-  resource: Schema.Literal("globaltable"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("dynamodb"),
+  resource: Schema.tag("globaltable"),
 });
 
 /**
- * The AWSGlobalTableResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSGlobalTableResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class AWSGlobalTableResource<
   Props = AWSGlobalTableProps,
-> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "dynamodb";
-  readonly resource: "globaltable";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "dynamodb",
-        resource: "globaltable",
-      },
-    });
-  }
+> extends ResourceDeclaration<
+  typeof AWSGlobalTableResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The Arn getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The Arn getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get Arn(): Required<AWSGlobalTableOutputs>["Arn"] {
-    const value: Required<AWSGlobalTableOutputs>["Arn"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "Arn",
-        Schema.requiredKey(AWSGlobalTableOutputsSchema.fields.Arn),
-      );
-    return value;
+  get Arn() {
+    return this.readOutput(
+      "Arn",
+      Schema.requiredKey(AWSGlobalTableOutputsSchema.fields.Arn),
+    );
   }
   /**
-   * The StreamArn getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The StreamArn getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get StreamArn(): Required<AWSGlobalTableOutputs>["StreamArn"] {
-    const value: Required<AWSGlobalTableOutputs>["StreamArn"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "StreamArn",
-        Schema.requiredKey(AWSGlobalTableOutputsSchema.fields.StreamArn),
-      );
-    return value;
+  get StreamArn() {
+    return this.readOutput(
+      "StreamArn",
+      Schema.requiredKey(AWSGlobalTableOutputsSchema.fields.StreamArn),
+    );
   }
   /**
-   * The TableId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The TableId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get TableId(): Required<AWSGlobalTableOutputs>["TableId"] {
-    const value: Required<AWSGlobalTableOutputs>["TableId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "TableId",
-        Schema.requiredKey(AWSGlobalTableOutputsSchema.fields.TableId),
-      );
-    return value;
+  get TableId() {
+    return this.readOutput(
+      "TableId",
+      Schema.requiredKey(AWSGlobalTableOutputsSchema.fields.TableId),
+    );
   }
   /**
-   * The TableName getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The TableName getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get TableName(): Required<AWSGlobalTableOutputs>["TableName"] {
-    const value: Required<AWSGlobalTableOutputs>["TableName"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "TableName",
-        Schema.requiredKey(AWSGlobalTableOutputsSchema.fields.TableName),
-      );
-    return value;
+  get TableName() {
+    return this.readOutput(
+      "TableName",
+      Schema.requiredKey(AWSGlobalTableOutputsSchema.fields.TableName),
+    );
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<Name extends keyof typeof AWSGlobalTableOutputsSchema.fields>(
     name: Name,
   ) {
-    return new ResourceOutput(
-      this.key,
-      name,
-      Schema.toType(AWSGlobalTableOutputsSchema.fields[name]),
-    );
+    return this.outputReference(AWSGlobalTableOutputsSchema.fields, name);
   }
 }
 
 /**
- * The createAWSGlobalTableDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSGlobalTableDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSGlobalTableDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof AWSGlobalTableResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSGlobalTableResource<Props> {
-  const resource: AWSGlobalTableResource<Props> =
-    new AWSGlobalTableResource<Props>(key, props, binding);
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => AWSGlobalTableResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new AWSGlobalTableResource(fields);
 }
 
+/**
+ * The AWSGlobalTable function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSGlobalTable = Effect.fn("AWSGlobalTable")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
   props: AWSGlobalTableProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-  const key: ResourceKey = { logicalId: input.logicalId };
-  const declaration = yield* graph.resource(key);
   const props = yield* Schema.decodeEffect(AWSGlobalTablePropsSchema)(
     input.props,
   );
-  yield* declaration.registerEntity(AWSGlobalTableResourceTypeSchema, {
-    propsSchema: AWSGlobalTablePropsSchema,
-    retainOnDelete: input.retainOnDelete,
-    requestSchema: AWSGlobalTableRequestSchema,
-    outputsSchema: AWSGlobalTableOutputsSchema,
-    props,
-  });
+  const declaration = yield* graph.resource({ logicalId: input.logicalId });
+  const entity = yield* declaration.registerEntity(
+    AWSGlobalTableResourceTypeSchema,
+    {
+      propsSchema: AWSGlobalTablePropsSchema,
+      requestSchema: AWSGlobalTableRequestSchema,
+      outputsSchema: AWSGlobalTableOutputsSchema,
+      props,
+      retainOnDelete: input.retainOnDelete,
+    },
+  );
   const resource: AWSGlobalTableResource = createAWSGlobalTableDeclaration(
-    key,
+    entity,
     props,
     declaration.outputs,
   );

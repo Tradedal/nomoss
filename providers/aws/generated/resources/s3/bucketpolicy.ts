@@ -3,15 +3,15 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
-  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 export type AWSBucketPolicyProps = typeof AWSBucketPolicyPropsSchema.Type;
 
@@ -94,103 +94,98 @@ export const AWSBucketPolicyRequestSchema = Schema.Struct({
   }),
 });
 
+/**
+ * The AWSBucketPolicyResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSBucketPolicyResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("s3"),
-  resource: Schema.Literal("bucketpolicy"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("s3"),
+  resource: Schema.tag("bucketpolicy"),
 });
 
 /**
- * The AWSBucketPolicyResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSBucketPolicyResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class AWSBucketPolicyResource<
   Props = AWSBucketPolicyProps,
-> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "s3";
-  readonly resource: "bucketpolicy";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "s3",
-        resource: "bucketpolicy",
-      },
-    });
-  }
+> extends ResourceDeclaration<
+  typeof AWSBucketPolicyResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The Bucket getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The Bucket getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get Bucket(): Required<AWSBucketPolicyOutputs>["Bucket"] {
-    const value: Required<AWSBucketPolicyOutputs>["Bucket"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "Bucket",
-        AWSBucketPolicyOutputsSchema.fields.Bucket,
-      );
-    return value;
+  get Bucket() {
+    return this.readOutput(
+      "Bucket",
+      AWSBucketPolicyOutputsSchema.fields.Bucket,
+    );
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<Name extends keyof typeof AWSBucketPolicyOutputsSchema.fields>(
     name: Name,
   ) {
-    return new ResourceOutput(
-      this.key,
-      name,
-      Schema.toType(AWSBucketPolicyOutputsSchema.fields[name]),
-    );
+    return this.outputReference(AWSBucketPolicyOutputsSchema.fields, name);
   }
 }
 
 /**
- * The createAWSBucketPolicyDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSBucketPolicyDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSBucketPolicyDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof AWSBucketPolicyResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSBucketPolicyResource<Props> {
-  const resource: AWSBucketPolicyResource<Props> =
-    new AWSBucketPolicyResource<Props>(key, props, binding);
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => AWSBucketPolicyResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new AWSBucketPolicyResource(fields);
 }
 
+/**
+ * The AWSBucketPolicy function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSBucketPolicy = Effect.fn("AWSBucketPolicy")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
   props: AWSBucketPolicyProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-  const key: ResourceKey = { logicalId: input.logicalId };
-  const declaration = yield* graph.resource(key);
   const props = yield* Schema.decodeEffect(AWSBucketPolicyPropsSchema)(
     input.props,
   );
-  yield* declaration.registerEntity(AWSBucketPolicyResourceTypeSchema, {
-    propsSchema: AWSBucketPolicyPropsSchema,
-    retainOnDelete: input.retainOnDelete,
-    requestSchema: AWSBucketPolicyRequestSchema,
-    outputsSchema: AWSBucketPolicyOutputsSchema,
-    props,
-  });
+  const declaration = yield* graph.resource({ logicalId: input.logicalId });
+  const entity = yield* declaration.registerEntity(
+    AWSBucketPolicyResourceTypeSchema,
+    {
+      propsSchema: AWSBucketPolicyPropsSchema,
+      requestSchema: AWSBucketPolicyRequestSchema,
+      outputsSchema: AWSBucketPolicyOutputsSchema,
+      props,
+      retainOnDelete: input.retainOnDelete,
+    },
+  );
   const resource: AWSBucketPolicyResource = createAWSBucketPolicyDeclaration(
-    key,
+    entity,
     props,
     declaration.outputs,
   );

@@ -3,14 +3,14 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
-  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 const S3Destination = Schema.Struct({
   KMSKeyArn: Schema.optionalKey(
@@ -170,83 +170,76 @@ export const AWSResourceDataSyncRequestSchema = Schema.Struct({
   ),
 });
 
+/**
+ * The AWSResourceDataSyncResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSResourceDataSyncResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("ssm"),
-  resource: Schema.Literal("resourcedatasync"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("ssm"),
+  resource: Schema.tag("resourcedatasync"),
 });
 
 /**
- * The AWSResourceDataSyncResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSResourceDataSyncResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class AWSResourceDataSyncResource<
   Props = AWSResourceDataSyncProps,
-> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "ssm";
-  readonly resource: "resourcedatasync";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "ssm",
-        resource: "resourcedatasync",
-      },
-    });
-  }
+> extends ResourceDeclaration<
+  typeof AWSResourceDataSyncResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The SyncName getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The SyncName getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get SyncName(): Required<AWSResourceDataSyncOutputs>["SyncName"] {
-    const value: Required<AWSResourceDataSyncOutputs>["SyncName"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "SyncName",
-        AWSResourceDataSyncOutputsSchema.fields.SyncName,
-      );
-    return value;
+  get SyncName() {
+    return this.readOutput(
+      "SyncName",
+      AWSResourceDataSyncOutputsSchema.fields.SyncName,
+    );
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<Name extends keyof typeof AWSResourceDataSyncOutputsSchema.fields>(
     name: Name,
   ) {
-    return new ResourceOutput(
-      this.key,
-      name,
-      Schema.toType(AWSResourceDataSyncOutputsSchema.fields[name]),
-    );
+    return this.outputReference(AWSResourceDataSyncOutputsSchema.fields, name);
   }
 }
 
 /**
- * The createAWSResourceDataSyncDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSResourceDataSyncDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSResourceDataSyncDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof AWSResourceDataSyncResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSResourceDataSyncResource<Props> {
-  const resource: AWSResourceDataSyncResource<Props> =
-    new AWSResourceDataSyncResource<Props>(key, props, binding);
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => AWSResourceDataSyncResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new AWSResourceDataSyncResource(fields);
 }
 
+/**
+ * The AWSResourceDataSync function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSResourceDataSync = Effect.fn("AWSResourceDataSync")(
   function* (input: {
     logicalId: string;
@@ -254,20 +247,22 @@ export const AWSResourceDataSync = Effect.fn("AWSResourceDataSync")(
     props: AWSResourceDataSyncProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
-    const key: ResourceKey = { logicalId: input.logicalId };
-    const declaration = yield* graph.resource(key);
     const props = yield* Schema.decodeEffect(AWSResourceDataSyncPropsSchema)(
       input.props,
     );
-    yield* declaration.registerEntity(AWSResourceDataSyncResourceTypeSchema, {
-      propsSchema: AWSResourceDataSyncPropsSchema,
-      retainOnDelete: input.retainOnDelete,
-      requestSchema: AWSResourceDataSyncRequestSchema,
-      outputsSchema: AWSResourceDataSyncOutputsSchema,
-      props,
-    });
+    const declaration = yield* graph.resource({ logicalId: input.logicalId });
+    const entity = yield* declaration.registerEntity(
+      AWSResourceDataSyncResourceTypeSchema,
+      {
+        propsSchema: AWSResourceDataSyncPropsSchema,
+        requestSchema: AWSResourceDataSyncRequestSchema,
+        outputsSchema: AWSResourceDataSyncOutputsSchema,
+        props,
+        retainOnDelete: input.retainOnDelete,
+      },
+    );
     const resource: AWSResourceDataSyncResource =
-      createAWSResourceDataSyncDeclaration(key, props, declaration.outputs);
+      createAWSResourceDataSyncDeclaration(entity, props, declaration.outputs);
     return resource;
   },
 );

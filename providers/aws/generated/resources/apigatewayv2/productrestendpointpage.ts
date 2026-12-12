@@ -4,15 +4,15 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
-  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 const resourcePattern_1 = Schema.isPattern(
   new globalThis.RegExp("^[a-z0-9]+$", "u"),
@@ -155,141 +155,130 @@ export const AWSProductRestEndpointPageRequestSchema = Schema.Struct({
   TryItState: Schema.optionalKey(TryItState),
 });
 
+/**
+ * The AWSProductRestEndpointPageResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSProductRestEndpointPageResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("apigatewayv2"),
-  resource: Schema.Literal("productrestendpointpage"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("apigatewayv2"),
+  resource: Schema.tag("productrestendpointpage"),
 });
 
 /**
- * The AWSProductRestEndpointPageResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSProductRestEndpointPageResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class AWSProductRestEndpointPageResource<
   Props = AWSProductRestEndpointPageProps,
-> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "apigatewayv2";
-  readonly resource: "productrestendpointpage";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "apigatewayv2",
-        resource: "productrestendpointpage",
-      },
-    });
-  }
+> extends ResourceDeclaration<
+  typeof AWSProductRestEndpointPageResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The ProductRestEndpointPageArn getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The ProductRestEndpointPageArn getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get ProductRestEndpointPageArn(): Required<AWSProductRestEndpointPageOutputs>["ProductRestEndpointPageArn"] {
-    const value: Required<AWSProductRestEndpointPageOutputs>["ProductRestEndpointPageArn"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "ProductRestEndpointPageArn",
-        Schema.requiredKey(
-          AWSProductRestEndpointPageOutputsSchema.fields
-            .ProductRestEndpointPageArn,
-        ),
-      );
-    return value;
+  get ProductRestEndpointPageArn() {
+    return this.readOutput(
+      "ProductRestEndpointPageArn",
+      Schema.requiredKey(
+        AWSProductRestEndpointPageOutputsSchema.fields
+          .ProductRestEndpointPageArn,
+      ),
+    );
   }
   /**
-   * The ProductRestEndpointPageId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The ProductRestEndpointPageId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get ProductRestEndpointPageId(): Required<AWSProductRestEndpointPageOutputs>["ProductRestEndpointPageId"] {
-    const value: Required<AWSProductRestEndpointPageOutputs>["ProductRestEndpointPageId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "ProductRestEndpointPageId",
-        Schema.requiredKey(
-          AWSProductRestEndpointPageOutputsSchema.fields
-            .ProductRestEndpointPageId,
-        ),
-      );
-    return value;
+  get ProductRestEndpointPageId() {
+    return this.readOutput(
+      "ProductRestEndpointPageId",
+      Schema.requiredKey(
+        AWSProductRestEndpointPageOutputsSchema.fields
+          .ProductRestEndpointPageId,
+      ),
+    );
   }
   /**
-   * The PortalProductId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The PortalProductId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get PortalProductId(): Required<AWSProductRestEndpointPageOutputs>["PortalProductId"] {
-    const value: Required<AWSProductRestEndpointPageOutputs>["PortalProductId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "PortalProductId",
-        AWSProductRestEndpointPageOutputsSchema.fields.PortalProductId,
-      );
-    return value;
+  get PortalProductId() {
+    return this.readOutput(
+      "PortalProductId",
+      AWSProductRestEndpointPageOutputsSchema.fields.PortalProductId,
+    );
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<
     Name extends keyof typeof AWSProductRestEndpointPageOutputsSchema.fields,
   >(name: Name) {
-    return new ResourceOutput(
-      this.key,
+    return this.outputReference(
+      AWSProductRestEndpointPageOutputsSchema.fields,
       name,
-      Schema.toType(AWSProductRestEndpointPageOutputsSchema.fields[name]),
     );
   }
 }
 
 /**
- * The createAWSProductRestEndpointPageDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSProductRestEndpointPageDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSProductRestEndpointPageDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof AWSProductRestEndpointPageResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSProductRestEndpointPageResource<Props> {
-  const resource: AWSProductRestEndpointPageResource<Props> =
-    new AWSProductRestEndpointPageResource<Props>(key, props, binding);
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => AWSProductRestEndpointPageResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new AWSProductRestEndpointPageResource(fields);
 }
 
+/**
+ * The AWSProductRestEndpointPage function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSProductRestEndpointPage = Effect.fn(
   "AWSProductRestEndpointPage",
 )(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSProductRestEndpointPageProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-  const key: ResourceKey = { logicalId: input.logicalId };
-  const declaration = yield* graph.resource(key);
   const props = yield* Schema.decodeEffect(
     AWSProductRestEndpointPagePropsSchema,
   )(input.props);
-  yield* declaration.registerEntity(
+  const declaration = yield* graph.resource({ logicalId: input.logicalId });
+  const entity = yield* declaration.registerEntity(
     AWSProductRestEndpointPageResourceTypeSchema,
     {
       propsSchema: AWSProductRestEndpointPagePropsSchema,
       requestSchema: AWSProductRestEndpointPageRequestSchema,
       outputsSchema: AWSProductRestEndpointPageOutputsSchema,
       props,
+      retainOnDelete: input.retainOnDelete,
     },
   );
   const resource: AWSProductRestEndpointPageResource =
     createAWSProductRestEndpointPageDeclaration(
-      key,
+      entity,
       props,
       declaration.outputs,
     );

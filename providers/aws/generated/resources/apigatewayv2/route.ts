@@ -3,15 +3,15 @@
 import { Effect, Match, Schema, SchemaGetter } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
-  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 const ResourceInputItems = Schema.Array(Schema.String).annotate({
   description: "The authorization scopes supported by this route.",
@@ -252,114 +252,93 @@ export const AWSRouteRelationshipValueCodecs = {
   ),
 };
 
+/**
+ * The AWSRouteResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSRouteResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("apigatewayv2"),
-  resource: Schema.Literal("route"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("apigatewayv2"),
+  resource: Schema.tag("route"),
 });
 
 /**
- * The AWSRouteResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSRouteResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
-export class AWSRouteResource<Props = AWSRouteProps> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "apigatewayv2";
-  readonly resource: "route";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "apigatewayv2",
-        resource: "route",
-      },
-    });
-  }
+export class AWSRouteResource<
+  Props = AWSRouteProps,
+> extends ResourceDeclaration<typeof AWSRouteResourceTypeSchema.Type, Props> {
   /**
-   * The RouteId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The RouteId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get RouteId(): Required<AWSRouteOutputs>["RouteId"] {
-    const value: Required<AWSRouteOutputs>["RouteId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "RouteId",
-        Schema.requiredKey(AWSRouteOutputsSchema.fields.RouteId),
-      );
-    return value;
+  get RouteId() {
+    return this.readOutput(
+      "RouteId",
+      Schema.requiredKey(AWSRouteOutputsSchema.fields.RouteId),
+    );
   }
   /**
-   * The ApiId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The ApiId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get ApiId(): Required<AWSRouteOutputs>["ApiId"] {
-    const value: Required<AWSRouteOutputs>["ApiId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "ApiId",
-        AWSRouteOutputsSchema.fields.ApiId,
-      );
-    return value;
+  get ApiId() {
+    return this.readOutput("ApiId", AWSRouteOutputsSchema.fields.ApiId);
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<Name extends keyof typeof AWSRouteOutputsSchema.fields>(name: Name) {
-    return new ResourceOutput(
-      this.key,
-      name,
-      Schema.toType(AWSRouteOutputsSchema.fields[name]),
-    );
+    return this.outputReference(AWSRouteOutputsSchema.fields, name);
   }
 }
 
 /**
- * The createAWSRouteDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSRouteDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSRouteDeclaration<Props>(
-  key: ResourceKey,
+  source: ResourceKey | ResourceEntity<typeof AWSRouteResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSRouteResource<Props> {
-  const resource: AWSRouteResource<Props> = new AWSRouteResource<Props>(
-    key,
+  const fields = ResourceDeclaration.fields(
+    () => AWSRouteResourceTypeSchema.make({}),
+    source,
     props,
     binding,
   );
-  return resource;
+  return new AWSRouteResource(fields);
 }
 
+/**
+ * The AWSRoute function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSRoute = Effect.fn("AWSRoute")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
   props: AWSRouteProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-  const key: ResourceKey = { logicalId: input.logicalId };
-  const declaration = yield* graph.resource(key);
   const props = yield* Schema.decodeEffect(AWSRoutePropsSchema)(input.props);
-  yield* declaration.registerEntity(AWSRouteResourceTypeSchema, {
+  const declaration = yield* graph.resource({ logicalId: input.logicalId });
+  const entity = yield* declaration.registerEntity(AWSRouteResourceTypeSchema, {
     propsSchema: AWSRoutePropsSchema,
-    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSRouteRequestSchema,
     outputsSchema: AWSRouteOutputsSchema,
     props,
+    retainOnDelete: input.retainOnDelete,
   });
   const resource: AWSRouteResource = createAWSRouteDeclaration(
-    key,
+    entity,
     props,
     declaration.outputs,
   );

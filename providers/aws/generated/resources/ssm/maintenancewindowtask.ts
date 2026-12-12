@@ -3,15 +3,15 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
-  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 const Target = Schema.Struct({
   Values: Schema.Array(Schema.String),
@@ -309,99 +309,91 @@ export const AWSMaintenanceWindowTaskRequestSchema = Schema.Struct({
   LoggingInfo: Schema.optionalKey(LoggingInfo),
 });
 
+/**
+ * The AWSMaintenanceWindowTaskResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSMaintenanceWindowTaskResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("ssm"),
-  resource: Schema.Literal("maintenancewindowtask"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("ssm"),
+  resource: Schema.tag("maintenancewindowtask"),
 });
 
 /**
- * The AWSMaintenanceWindowTaskResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSMaintenanceWindowTaskResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class AWSMaintenanceWindowTaskResource<
   Props = AWSMaintenanceWindowTaskProps,
-> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "ssm";
-  readonly resource: "maintenancewindowtask";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "ssm",
-        resource: "maintenancewindowtask",
-      },
-    });
-  }
+> extends ResourceDeclaration<
+  typeof AWSMaintenanceWindowTaskResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The WindowTaskId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The WindowTaskId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get WindowTaskId(): Required<AWSMaintenanceWindowTaskOutputs>["WindowTaskId"] {
-    const value: Required<AWSMaintenanceWindowTaskOutputs>["WindowTaskId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "WindowTaskId",
-        Schema.requiredKey(
-          AWSMaintenanceWindowTaskOutputsSchema.fields.WindowTaskId,
-        ),
-      );
-    return value;
+  get WindowTaskId() {
+    return this.readOutput(
+      "WindowTaskId",
+      Schema.requiredKey(
+        AWSMaintenanceWindowTaskOutputsSchema.fields.WindowTaskId,
+      ),
+    );
   }
   /**
-   * The WindowId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The WindowId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get WindowId(): Required<AWSMaintenanceWindowTaskOutputs>["WindowId"] {
-    const value: Required<AWSMaintenanceWindowTaskOutputs>["WindowId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "WindowId",
-        AWSMaintenanceWindowTaskOutputsSchema.fields.WindowId,
-      );
-    return value;
+  get WindowId() {
+    return this.readOutput(
+      "WindowId",
+      AWSMaintenanceWindowTaskOutputsSchema.fields.WindowId,
+    );
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<
     Name extends keyof typeof AWSMaintenanceWindowTaskOutputsSchema.fields,
   >(name: Name) {
-    return new ResourceOutput(
-      this.key,
+    return this.outputReference(
+      AWSMaintenanceWindowTaskOutputsSchema.fields,
       name,
-      Schema.toType(AWSMaintenanceWindowTaskOutputsSchema.fields[name]),
     );
   }
 }
 
 /**
- * The createAWSMaintenanceWindowTaskDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSMaintenanceWindowTaskDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSMaintenanceWindowTaskDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof AWSMaintenanceWindowTaskResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSMaintenanceWindowTaskResource<Props> {
-  const resource: AWSMaintenanceWindowTaskResource<Props> =
-    new AWSMaintenanceWindowTaskResource<Props>(key, props, binding);
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => AWSMaintenanceWindowTaskResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new AWSMaintenanceWindowTaskResource(fields);
 }
 
+/**
+ * The AWSMaintenanceWindowTask function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSMaintenanceWindowTask = Effect.fn("AWSMaintenanceWindowTask")(
   function* (input: {
     logicalId: string;
@@ -409,24 +401,23 @@ export const AWSMaintenanceWindowTask = Effect.fn("AWSMaintenanceWindowTask")(
     props: AWSMaintenanceWindowTaskProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
-    const key: ResourceKey = { logicalId: input.logicalId };
-    const declaration = yield* graph.resource(key);
     const props = yield* Schema.decodeEffect(
       AWSMaintenanceWindowTaskPropsSchema,
     )(input.props);
-    yield* declaration.registerEntity(
+    const declaration = yield* graph.resource({ logicalId: input.logicalId });
+    const entity = yield* declaration.registerEntity(
       AWSMaintenanceWindowTaskResourceTypeSchema,
       {
         propsSchema: AWSMaintenanceWindowTaskPropsSchema,
-        retainOnDelete: input.retainOnDelete,
         requestSchema: AWSMaintenanceWindowTaskRequestSchema,
         outputsSchema: AWSMaintenanceWindowTaskOutputsSchema,
         props,
+        retainOnDelete: input.retainOnDelete,
       },
     );
     const resource: AWSMaintenanceWindowTaskResource =
       createAWSMaintenanceWindowTaskDeclaration(
-        key,
+        entity,
         props,
         declaration.outputs,
       );
