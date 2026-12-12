@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.0.12-dev.7](https://github.com/Tradedal/nomoss/compare/v0.0.12-dev.6...v0.0.12-dev.7) (2026-12-12)
+
+
+### Features
+
+* **aws:** acquire Route 53 domains and adopt delegated zones ([31812f9](https://github.com/Tradedal/nomoss/commit/31812f90cebf1920a5c21688143eba38a16edd45))
+
 ## [0.0.12-dev.6](https://github.com/Tradedal/nomoss/compare/v0.0.12-dev.5...v0.0.12-dev.6) (2026-12-12)
 
 
