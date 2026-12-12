@@ -259,6 +259,10 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-iam-rolepolicy.json",
+      "management": {
+        "module": "iam/inlinePolicy",
+        "export": "IamInlinePolicy"
+      },
       "corrections": [{
         "id": "require-inline-policy-document",
         "reason": "The Registry create handler uses PutRolePolicy, whose Smithy request requires PolicyDocument.",
@@ -277,6 +281,10 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-iam-userpolicy.json",
+      "management": {
+        "module": "iam/inlinePolicy",
+        "export": "IamInlinePolicy"
+      },
       "corrections": [{
         "id": "require-inline-policy-document",
         "reason": "The Registry create handler uses PutUserPolicy, whose Smithy request requires PolicyDocument.",
@@ -295,6 +303,10 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-iam-grouppolicy.json",
+      "management": {
+        "module": "iam/inlinePolicy",
+        "export": "IamInlinePolicy"
+      },
       "corrections": [{
         "id": "require-inline-policy-document",
         "reason": "The Registry create handler uses PutGroupPolicy, whose Smithy request requires PolicyDocument.",
@@ -1622,6 +1634,10 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ecr-repository.json",
+      "management": {
+        "module": "ecr/repository",
+        "export": "EcrRepositoryPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "3b9147da82c65d16c602a97a223efb210e13abb31aefa6552335f1b3e6b63d21"
     },

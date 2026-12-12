@@ -484,6 +484,23 @@ export const awsManagementCatalog = {
         };
       },
     },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:ecr:repository:create": {
+    resourceType: {
+      provider: "aws",
+      service: "ecr",
+      resource: "repository",
+      operation: "create",
+    },
+    load: async () => {
+      const policyModule = await import("../management/ecr/repository.js");
+      const declaration = await import("./resources/ecr/repository.js");
+      return {
+        policy: policyModule.EcrRepositoryPolicy,
+        schema: declaration.AWSRepositoryResourceSchema,
+        outputsSchema: declaration.AWSRepositoryOutputsSchema,
+      };
+    },
+  },
   "nomoss/providers/resourceCommandPolicyLayer/aws:events:rule:create": {
     resourceType: {
       provider: "aws",
@@ -501,6 +518,23 @@ export const awsManagementCatalog = {
       };
     },
   },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:iam:grouppolicy:create": {
+    resourceType: {
+      provider: "aws",
+      service: "iam",
+      resource: "grouppolicy",
+      operation: "create",
+    },
+    load: async () => {
+      const policyModule = await import("../management/iam/inlinePolicy.js");
+      const declaration = await import("./resources/iam/grouppolicy.js");
+      return {
+        policy: policyModule.IamInlinePolicy,
+        schema: declaration.AWSGroupPolicyResourceSchema,
+        outputsSchema: declaration.AWSGroupPolicyOutputsSchema,
+      };
+    },
+  },
   "nomoss/providers/resourceCommandPolicyLayer/aws:iam:role:create": {
     resourceType: {
       provider: "aws",
@@ -515,6 +549,40 @@ export const awsManagementCatalog = {
         policy: policyModule.IamRolePolicy,
         schema: declaration.AWSRoleResourceSchema,
         outputsSchema: declaration.AWSRoleOutputsSchema,
+      };
+    },
+  },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:iam:rolepolicy:create": {
+    resourceType: {
+      provider: "aws",
+      service: "iam",
+      resource: "rolepolicy",
+      operation: "create",
+    },
+    load: async () => {
+      const policyModule = await import("../management/iam/inlinePolicy.js");
+      const declaration = await import("./resources/iam/rolepolicy.js");
+      return {
+        policy: policyModule.IamInlinePolicy,
+        schema: declaration.AWSRolePolicyResourceSchema,
+        outputsSchema: declaration.AWSRolePolicyOutputsSchema,
+      };
+    },
+  },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:iam:userpolicy:create": {
+    resourceType: {
+      provider: "aws",
+      service: "iam",
+      resource: "userpolicy",
+      operation: "create",
+    },
+    load: async () => {
+      const policyModule = await import("../management/iam/inlinePolicy.js");
+      const declaration = await import("./resources/iam/userpolicy.js");
+      return {
+        policy: policyModule.IamInlinePolicy,
+        schema: declaration.AWSUserPolicyResourceSchema,
+        outputsSchema: declaration.AWSUserPolicyOutputsSchema,
       };
     },
   },

@@ -10,7 +10,7 @@ import {
   String as Str,
 } from "effect";
 import { FetchHttpClient } from "effect/http";
-import { ts } from "ts-morph";
+import { Project, ts } from "ts-morph";
 import { NomossTracingLive } from "../src/core/runtime/tracing.js";
 import { providerCommandPolicyTag } from "../src/providers/resourceCommandPolicyLayer.js";
 import { AwsResourceTypeScript } from "./awsResources/awsResourceTypeScript.js";
@@ -79,6 +79,41 @@ Effect.gen(function* () {
 
   const outputDirectory =
     process.argv[3] ?? "providers/aws/generated/resources";
+  const outputRoot = path.dirname(outputDirectory);
+  const registryOnly = process.argv.includes("--registry-only");
+
+  // The registry-only operation needs the exported values in the published
+  // modules. TypeScript can resolve those names from the direct imports
+  // without loading the SDK dependency graph of every registered policy.
+  // See node_modules/ts-morph/lib/ts-morph.d.ts (SourceFile.getExportSymbols).
+  const published = new Project({
+    compilerOptions: { noResolve: true, noLib: true, types: [] },
+  });
+
+  const requireExports = (module: string, names: readonly string[]) =>
+    Effect.try(() => {
+      const file = published.addSourceFileAtPath(
+        path.resolve(outputRoot, module),
+      );
+      const symbols = file.getExportSymbols();
+
+      return Arr.filter(
+        names,
+        (name) =>
+          !Arr.some(
+            symbols,
+            (symbol) =>
+              symbol.getName() === name &&
+              symbol.getValueDeclaration() !== undefined,
+          ),
+      );
+    }).pipe(
+      Effect.filterOrFail(
+        Arr.isReadonlyArrayEmpty,
+        (absent) =>
+          new Error(`${module} must export ${Arr.join(absent, ", ")}`),
+      ),
+    );
 
   // The Registry type determines the public module name within its AWS service.
   const resourceModule = (typeName: string) => {
@@ -91,6 +126,23 @@ Effect.gen(function* () {
     return declarations
       .renderResource(resource, "nomoss/core/resource/resourceOutputBinding")
       .pipe(
+        Effect.tap(({ name }) =>
+          Option.fromUndefinedOr(resource.management).pipe(
+            Option.filter(() => registryOnly),
+            Option.map((binding) =>
+              Effect.all([
+                requireExports(`../management/${binding.module}.ts`, [
+                  binding.export,
+                ]),
+                requireExports(`./resources/${module}.ts`, [
+                  `${name}ResourceSchema`,
+                  `${name}OutputsSchema`,
+                ]),
+              ]),
+            ),
+            Effect.transposeOption,
+          ),
+        ),
         Effect.map(({ source, annotation, name }) => ({
           declaration: {
             outputPath: path.join(outputDirectory, `${module}.ts`),
@@ -167,9 +219,7 @@ Effect.gen(function* () {
       );
   }).pipe(Effect.withSpan("codegen.typescript.emitDeclarations"));
 
-  const outputRoot = path.dirname(outputDirectory);
   const declarationsOnly = process.argv.includes("--declarations-only");
-  const registryOnly = process.argv.includes("--registry-only");
 
   yield* Effect.fail(
     new Error("Select either --registry-only or --declarations-only."),
@@ -214,7 +264,9 @@ Effect.gen(function* () {
   const publishWithRegistry = Effect.fnUntraced(function* () {
     const modules = registryOnly ? [registry] : Arr.append(resources, registry);
 
-    yield* publisher.checkModuleTypes(modules);
+    yield* publisher
+      .checkModuleTypes(modules)
+      .pipe(Effect.when(Effect.succeed(!registryOnly)));
     return yield* publisher.publishModules(outputRoot, modules);
   });
 

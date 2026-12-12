@@ -2,7 +2,7 @@
 
 ## Resources a stack can manage
 
-The [management registry](../../providers/aws/generated/managementRegistry.ts) lists the resource types with native AWS policies. The table uses the resource names from the generated TypeScript declarations.
+The [management registry](../../providers/aws/generated/managementRegistry.ts) supplies native AWS policies for 43 of the 170 generated resource declarations. The table uses the resource names from the generated TypeScript declarations.
 
 | AWS service | Resources |
 | --- | --- |
@@ -14,8 +14,9 @@ The [management registry](../../providers/aws/generated/managementRegistry.ts) l
 | Cognito | UserPool, UserPoolClient, UserPoolDomain |
 | DynamoDB | Table |
 | EC2 | Elastic IP (EIP), InternetGateway, NatGateway, Route, RouteTable, Subnet, SubnetRouteTableAssociation, VPC, VPCEndpoint, VPCGatewayAttachment |
+| ECR | Repository |
 | EventBridge | Rule |
-| IAM | Role |
+| IAM | GroupPolicy, Role, RolePolicy, UserPolicy |
 | Lambda | EventInvokeConfig, Function, Permission |
 | Resource Access Manager (RAM) | ResourceShare |
 | Route 53 | HostedZone, RecordSet |
@@ -25,11 +26,11 @@ The [management registry](../../providers/aws/generated/managementRegistry.ts) l
 
 ## Adopt existing resources
 
-A stack can [adopt an SNS topic, SQS queue or ECR repository by ARN](resource-operations.md#adopt-an-existing-aws-resource-by-arn). All three support adoption and reconciliation. SQS also supports updates and deletion. Set `retainOnDelete: true` to release ownership on removal and keep the resource in AWS.
+A stack can [adopt an SNS topic, SQS queue or ECR repository by ARN](resource-operations.md#adopt-an-existing-aws-resource-by-arn). All three support adoption and reconciliation. SQS queues and ECR repositories also support updates and deletion. Set `retainOnDelete: true` to release ownership on removal and keep the resource in AWS.
 
 ## Core AWS declarations
 
-Import a [generated resource declaration](../../providers/aws/generated/resources/) from `@nomoss/aws/resources/<service>/<resource>`, for example `@nomoss/aws/resources/sqs/queue`. The [declaration manifest](../../tools/awsServiceResources/sources/resources.json) records the pinned AWS Registry source for each type. A stack rejects apply for a type that has a declaration but lacks a management policy.
+Import a [generated resource declaration](../../providers/aws/generated/resources/) from `@nomoss/aws/resources/<service>/<resource>`, for example `@nomoss/aws/resources/sqs/queue`. The [declaration manifest](../../tools/awsServiceResources/sources/resources.json) records the pinned AWS Registry source for each type. A stack requires a management policy to create, update or delete a resource in AWS.
 
 | Application need | Services with declarations |
 | --- | --- |
@@ -51,6 +52,10 @@ Import [eventBridgeRuleWithLambdaTargets](../../providers/aws/resources/events/t
 
 A stack can manage [Lambda invocation settings](../../providers/aws/management/lambda/eventInvokeConfig.ts) and the [SQS queue](../../providers/aws/management/sqs/queue.ts) used for delivery of invocation records. The [live stack test](../../tests/aws/native/lambda/eventInvokeConfig.integration.test.ts) changed which outcomes were reported, then removed reporting while leaving the function and queue available.
 
+## Container images
+
+The [ECR repository policy](../../providers/aws/management/ecr/repository.ts) manages private repositories, including names such as `team/worker`. Use the repository's `RepositoryUri` output to identify the image location. A stack can change tag mutability, scanning, tags, access rules and lifecycle rules. ECR requires an empty repository for deletion by default. Setting `EmptyOnDelete: true` authorizes ECR to delete the images with the repository.
+
 ## Storage policies and monitoring
 
 Declare an [S3 bucket policy](../../providers/aws/management/s3/bucketPolicyDocument.ts) or an [SQS queue inline policy](../../providers/aws/management/sqs/queueInlinePolicy.ts) to manage the complete policy document for one resource. A stack can refer directly to the bucket or queue declaration. Declare a [CloudWatch Logs log group](../../providers/aws/management/cloudwatchLogs/logGroup.ts) to set retention for application logs and a [CloudWatch metric alarm](../../providers/aws/management/cloudwatch/alarm.ts) to monitor a metric such as Lambda errors.
@@ -69,9 +74,13 @@ EventBridge includes all 14 pinned declarations across Events, EventSchemas, Sch
 
 The [native EventBridge rule policy](../../providers/aws/management/events/rule.ts) manages a rule's schedule or event pattern and its targets. The [native Systems Manager parameter policy](../../providers/aws/management/ssm/parameter.ts) manages parameter values and configuration.
 
+The [EventBridge V2 client](aws-sdk-client-coverage.md) exposes all 25 operations in its [Smithy model](../../tools/awsServiceResources/sources/eventbridgev2.json). The pinned Registry supplies no V2 declarations. V2 applications use the client directly for event buses, event sources, subscribers and resource policies. The existing `AWS::Events::EventBus` declaration describes the original EventBridge API.
+
 ## IAM
 
-Nomoss generates [declarations for 16 IAM types](../../providers/aws/generated/resources/iam/). The [Role policy](../../providers/aws/management/iam/role.ts) manages trust, inline policies, managed policy attachments, and tags. The [Role integration case](../../tests/aws/native/iam/role.integration.test.ts) checks an update at the same role ID and confirms removal from AWS and saved state. The other IAM declarations await policy registration.
+Nomoss generates [declarations for 16 IAM types](../../providers/aws/generated/resources/iam/). The [Role policy](../../providers/aws/management/iam/role.ts) manages trust, inline policies, managed policy attachments, and tags. The [Role integration case](../../tests/aws/native/iam/role.integration.test.ts) checks an update at the same role ID and confirms removal from AWS and saved state.
+
+Use [RolePolicy, GroupPolicy or UserPolicy](../../providers/aws/management/iam/inlinePolicy.ts) to manage one named inline policy independently of its principal. Declare each policy in one place. Creation refuses a name already in use on that principal. If another writer changes the document, the stack preserves it and reports the conflict.
 
 ## EC2 VPCs and subnets
 

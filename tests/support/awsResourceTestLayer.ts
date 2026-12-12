@@ -26,6 +26,7 @@ import { StateSecretServiceDefaultLayer } from "../../src/core/state/stateSecret
 import { makeAwsAcmResponseFixture } from "./awsAcmResponseFixture.js";
 import { makeAwsEc2ResponseFixture } from "./awsEc2ResponseFixture.js";
 import { makeAwsEcrResponseFixture } from "./awsEcrResponseFixture.js";
+import { makeAwsIamResponseFixture } from "./awsIamResponseFixture.js";
 import { makeAwsLambdaResponseFixture } from "./awsLambdaResponseFixture.js";
 import { makeAwsSqsResponseFixture } from "./awsSqsResponseFixture.js";
 
@@ -66,7 +67,8 @@ export class AwsResponseFixture extends Context.Service<AwsResponseFixture>()(
       const ec2 = yield* makeAwsEc2ResponseFixture;
       const lambda = yield* makeAwsLambdaResponseFixture(region);
       const sqs = yield* makeAwsSqsResponseFixture(sqsOrigin, account);
-      const ecr = yield* makeAwsEcrResponseFixture;
+      const ecr = yield* makeAwsEcrResponseFixture(account, region);
+      const iam = yield* makeAwsIamResponseFixture;
       const topics = yield* Ref.make(HashSet.empty<string>());
 
       // The STS and SNS query operations share the signed form format.
@@ -158,14 +160,21 @@ export class AwsResponseFixture extends Context.Service<AwsResponseFixture>()(
           ),
           Match.when(
             {
+              origin: "https://iam.amazonaws.com",
+              method: "POST",
+              path: "/",
+              body: { _tag: "Uint8Array" },
+            },
+            ({ body }) => iam.respond(body.body),
+          ),
+          Match.when(
+            {
               origin: ecrOrigin,
               method: "POST",
               path: "/",
-              target:
-                "AmazonEC2ContainerRegistry_V20150921.DescribeRepositories",
               body: { _tag: "Uint8Array" },
             },
-            ({ body }) => ecr.describeRepositories(body.body),
+            ({ body, target }) => ecr.respond(target, body.body),
           ),
           Match.when({ origin: sqsOrigin, method: "POST" }, () =>
             sqs.respond(request),

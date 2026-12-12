@@ -1,5 +1,6 @@
 import { assert, it } from "@effect/vitest";
 import { makeEC2Client } from "@nomoss/aws/ec2";
+import { makeECRClient } from "@nomoss/aws/ecr";
 import {
   adoptQueue,
   adoptRepository,
@@ -24,12 +25,12 @@ const repositoryUri = "123456789012.dkr.ecr.us-east-1.amazonaws.com/team/jobs";
 
 /**
  * The images stack needs both outputs before it can publish its configuration.
- * A policy lookup during adoption or reconciliation would reject these types.
+ * The SNS topic supplies its own read while ECR supports later policy updates.
  *
  * @see ../../docs/application/resource-operations.md (Adopt an existing AWS resource by ARN)
  */
 it.effect(
-  "A stack adopts an SNS topic and a namespaced ECR repository without management policies",
+  "A stack adopts a topic and repository, then locks image tags at the adopted URI",
   () =>
     Effect.gen(function* () {
       const stacks = yield* ResourceStackOperations;
@@ -43,25 +44,28 @@ it.effect(
       );
       yield* aws.seedTopic(topicArn);
 
-      const stack = yield* stacks.Stack(
-        "images",
-        Effect.gen(function* () {
-          const repository = yield* adoptRepository({
-            logicalId: "Images",
-            arn: repositoryArn,
-          });
-          const topic = yield* adoptTopic({
-            logicalId: "Alerts",
-            arn: topicArn,
-          });
+      const images = (locked: boolean) =>
+        stacks.Stack(
+          "images",
+          Effect.gen(function* () {
+            const repository = yield* adoptRepository({
+              logicalId: "Images",
+              arn: repositoryArn,
+              props: locked ? { ImageTagMutability: "IMMUTABLE" } : {},
+            });
+            const topic = yield* adoptTopic({
+              logicalId: "Alerts",
+              arn: topicArn,
+            });
 
-          return () => ({
-            uri: repository.RepositoryUri,
-            topic: topic.TopicArn,
-          });
-        }),
-      );
+            return () => ({
+              uri: repository.RepositoryUri,
+              topic: topic.TopicArn,
+            });
+          }),
+        );
 
+      const stack = yield* images(false);
       const result = yield* stacks.apply(stack);
       assert.deepStrictEqual(result.outputs, {
         uri: repositoryUri,
@@ -71,6 +75,18 @@ it.effect(
       const refreshed = yield* stacks.reconcile(stack);
       assert.lengthOf(refreshed.resources, 2);
       assert.isFalse((yield* stacks.apply(stack)).applied);
+
+      const updated = yield* stacks.apply(yield* images(true));
+      const ecr = yield* makeECRClient;
+      const live = yield* ecr.describeRepositories({
+        repositoryNames: ["team/jobs"],
+      });
+
+      assert.strictEqual(updated.outputs.uri, repositoryUri);
+      assert.strictEqual(
+        live.repositories?.[0]?.imageTagMutability,
+        "IMMUTABLE",
+      );
     }).pipe(Effect.provide(awsResourceTestLayer)),
 );
 
