@@ -105,6 +105,23 @@ export const awsManagementCatalog = {
         };
       },
     },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:apigatewayv2:model:create": {
+    resourceType: {
+      provider: "aws",
+      service: "apigatewayv2",
+      resource: "model",
+      operation: "create",
+    },
+    load: async () => {
+      const policyModule = await import("../management/apigatewayv2/model.js");
+      const declaration = await import("./resources/apigatewayv2/model.js");
+      return {
+        policy: policyModule.GatewayModelPolicy,
+        schema: declaration.AWSModelResourceSchema,
+        outputsSchema: declaration.AWSModelOutputsSchema,
+      };
+    },
+  },
   "nomoss/providers/resourceCommandPolicyLayer/aws:apigatewayv2:route:create": {
     resourceType: {
       provider: "aws",

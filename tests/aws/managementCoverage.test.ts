@@ -1,6 +1,11 @@
 import { assert, it } from "@effect/vitest";
+import { makeApiGatewayV2Client } from "@nomoss/aws/apigatewayv2";
 import { makeECRClient } from "@nomoss/aws/ecr";
 import { makeIAMClient } from "@nomoss/aws/iam";
+import {
+  AWSModel,
+  type AWSModelProps,
+} from "@nomoss/aws/resources/apigatewayv2/model";
 import { AWSRepository } from "@nomoss/aws/resources/ecr/repository";
 import { AWSGroupPolicy } from "@nomoss/aws/resources/iam/grouppolicy";
 import { AWSRolePolicy } from "@nomoss/aws/resources/iam/rolepolicy";
@@ -8,7 +13,90 @@ import { AWSUserPolicy } from "@nomoss/aws/resources/iam/userpolicy";
 import { Effect, Schema } from "effect";
 import { ResourceStackOperations } from "../../src/core/stack/resourceStackOperations.js";
 import { ResourceStateStore } from "../../src/core/state/stateStore.js";
-import { awsResourceTestLayer } from "../support/awsResourceTestLayer.js";
+import {
+  AwsResponseFixture,
+  awsResourceTestLayer,
+} from "../support/awsResourceTestLayer.js";
+
+/**
+ * The WebSocket stack must resume an accepted model creation when the first
+ * read fails. The saved ID still addresses the model after a schema update
+ * and after the application removes the declaration.
+ *
+ * @see ../../docs/application/resource-operations.md (Create a resource)
+ */
+it.effect(
+  "A retry recovers the WebSocket model, changes its schema in place and removes it by saved ID",
+  () =>
+    Effect.gen(function* () {
+      const stacks = yield* ResourceStackOperations;
+      const aws = yield* AwsResponseFixture;
+      const gateway = yield* makeApiGatewayV2Client;
+      const state = yield* ResourceStateStore;
+      const ApiId = "chat";
+      const stack = "messages";
+
+      const declare = (props: AWSModelProps) =>
+        stacks.Stack(
+          stack,
+          Effect.gen(function* () {
+            const model = yield* AWSModel({ logicalId: "Message", props });
+
+            return () => model.ModelId;
+          }),
+        );
+
+      const draft = {
+        ApiId,
+        Name: "Message",
+        Schema: { type: "object" },
+        Description: "Draft",
+      };
+
+      yield* aws.rejectNextModelRead;
+      yield* stacks.apply(yield* declare(draft)).pipe(Effect.flip);
+
+      const [pending] = state.ownedResources(
+        yield* state.readSavedStates(stack),
+      );
+      const { outputs: ModelId } = yield* stacks.apply(yield* declare(draft));
+
+      assert.deepStrictEqual(pending.outputs, { ApiId, ModelId });
+
+      const original = yield* gateway.getModel({ ApiId, ModelId });
+      assert.strictEqual(original.description, "Draft");
+
+      const revised = yield* declare({
+        ApiId,
+        Name: "Message",
+        Schema: { type: "object", required: ["text"] },
+      });
+      const applied = yield* stacks.apply(revised);
+
+      assert.strictEqual(applied.outputs, ModelId);
+
+      const updated = yield* gateway.getModel({ ApiId, ModelId });
+      assert.deepStrictEqual(
+        yield* Schema.decodeUnknownEffect(
+          Schema.fromJsonString(Schema.JsonObject),
+        )(updated.schema),
+        { type: "object", required: ["text"] },
+      );
+      assert.strictEqual(updated.description, "");
+
+      yield* stacks.apply(
+        yield* stacks.Stack(
+          stack,
+          Effect.succeed(() => undefined),
+        ),
+      );
+
+      const absent = yield* gateway
+        .getModel({ ApiId, ModelId })
+        .pipe(Effect.flip);
+      assert.propertyVal(absent, "code", "NotFoundException");
+    }).pipe(Effect.provide(awsResourceTestLayer)),
+);
 
 const policy = (Action: string) => ({
   Version: "2012-10-17",

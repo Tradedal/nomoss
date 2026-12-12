@@ -24,6 +24,7 @@ import { awsNativeStackLayer } from "../../providers/aws/runtime.js";
 import { resourceStackOperationsLayer } from "../../src/core/stack/resourceStackOperations.js";
 import { StateSecretServiceDefaultLayer } from "../../src/core/state/stateSecretService.js";
 import { makeAwsAcmResponseFixture } from "./awsAcmResponseFixture.js";
+import { makeAwsApiGatewayResponseFixture } from "./awsApiGatewayResponseFixture.js";
 import { makeAwsEc2ResponseFixture } from "./awsEc2ResponseFixture.js";
 import { makeAwsEcrResponseFixture } from "./awsEcrResponseFixture.js";
 import { makeAwsIamResponseFixture } from "./awsIamResponseFixture.js";
@@ -34,6 +35,7 @@ const account = "123456789012";
 
 const region = AwsRegionName.make("us-east-1");
 const acmOrigin = `https://acm.${region}.amazonaws.com`;
+const gatewayOrigin = `https://apigateway.${region}.amazonaws.com`;
 const ec2Origin = `https://ec2.${region}.amazonaws.com`;
 const lambdaOrigin = `https://lambda.${region}.amazonaws.com`;
 const sqsOrigin = `https://sqs.${region}.amazonaws.com`;
@@ -64,6 +66,7 @@ export class AwsResponseFixture extends Context.Service<AwsResponseFixture>()(
   {
     make: Effect.gen(function* () {
       const acm = yield* makeAwsAcmResponseFixture;
+      const gateway = yield* makeAwsApiGatewayResponseFixture;
       const ec2 = yield* makeAwsEc2ResponseFixture;
       const lambda = yield* makeAwsLambdaResponseFixture(region);
       const sqs = yield* makeAwsSqsResponseFixture(sqsOrigin, account);
@@ -182,6 +185,9 @@ export class AwsResponseFixture extends Context.Service<AwsResponseFixture>()(
           Match.when({ origin: lambdaOrigin }, () =>
             lambda.respond(request, url),
           ),
+          Match.when({ origin: gatewayOrigin }, () =>
+            gateway.respond(request, url),
+          ),
           Match.when({ origin: acmOrigin, path: "/" }, () =>
             acm.respond(request),
           ),
@@ -198,6 +204,7 @@ export class AwsResponseFixture extends Context.Service<AwsResponseFixture>()(
 
       return {
         http,
+        rejectNextModelRead: gateway.rejectNextModelRead,
         seedQueue: sqs.seed,
         seedRepository: ecr.seed,
         seedTopic: (arn: string) => Ref.update(topics, HashSet.add(arn)),

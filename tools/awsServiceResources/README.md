@@ -6,11 +6,15 @@ The native AWS generators produce resource declarations from the CloudFormation 
 
 The [AWS provider guide](../../providers/aws/README.md) shows where to find a service's npm package, its stack resource declarations, and the lifecycle code and tests.
 
-Put resource definitions in `providers/aws/management/mappings/<service>/`. Use the standard lifecycle for native create, read, update, and delete operations. Use its association configuration when AWS creates an object before it attaches members, as IAM does for instance profiles. Use the association registration when a declaration manages only memberships and teardown must leave the parent intact, as with IAM group membership.
+## Add a policy to an existing declaration
 
-Use [defineDirectResourceLifecycle](../../providers/aws/management/directResourceLifecycle.ts) when each lifecycle action uses one native request and the read returns the values needed to confirm changes. Supply the generated property fields, AWS operations and their member names, and the fields that identify the resource. Distinguish identifiers supplied by the declaration from identifiers returned by creation, so Nomoss can save both for reconciliation and removal. The [API Gateway Model definition](../../providers/aws/management/mappings/apigatewayv2/model.ts) uses a codec for the schema because applications supply an object and AWS expects JSON text.
+Put the policy in `providers/aws/management/<service>/`. Start with the [API Gateway V2 model policy](../../providers/aws/management/apigatewayv2/model.ts) when updates keep the same resource ID and a read can confirm both creation and changes. The [shared lifecycle](../../src/core/resource/resourceLifecycle.ts) saves the ID after creation, resumes interrupted work and confirms removal.
 
-Put provider code in `providers/aws/management/operations/<service>/` when a shared lifecycle needs provider information that a mapping cannot express. For example, IAM returns an access key's secret only at creation, and a service-linked role deletion returns a task whose status must be checked. The shared lifecycle still manages stack state and confirms the result.
+Call `ResourceLifecycle.forResource` with the identity schema, the provider lookup and the outputs the stack saves. Pass the saved identity schema as the checkpoint to `lifecycle.direct`. A retry can start before the first successful read, so the checkpoint must decode the saved outputs alone.
+
+Use `prepare` to decode the declaration and supply defaults for settings that AWS keeps when an update omits them. The model policy sends an empty description when the declaration drops it. Its `matches` predicate compares the JSON schema as an object because API Gateway can change the formatting. Supply the generated client operations for creation, update and deletion. For workflows that need additional writes or a change of identity, compose the individual lifecycle operations described in the [resource management guide](../../docs/development/effect-native-development.md#develop-resource-management).
+
+Set `management.module` and `management.export` on the existing entry in the [resource manifest](sources/resources.json). Run the registry command below when the binding changes. While editing only the policy body, run the focused offline stack test and a scoped type check. The [model test](../../tests/aws/managementCoverage.test.ts) exercises a failed confirmation read, an update and removal through the stack.
 
 ## Generate the declaration
 

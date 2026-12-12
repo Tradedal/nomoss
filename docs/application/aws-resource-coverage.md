@@ -2,11 +2,11 @@
 
 ## Resources a stack can manage
 
-The [management registry](../../providers/aws/generated/managementRegistry.ts) supplies native AWS policies for 43 of the 170 generated resource declarations. The table uses the resource names from the generated TypeScript declarations.
+The [management registry](../../providers/aws/generated/managementRegistry.ts) supplies native AWS policies for 44 of the 170 generated resource declarations. The table uses the resource names from the generated TypeScript declarations.
 
 | AWS service | Resources |
 | --- | --- |
-| API Gateway V2 | Api, ApiMapping, Authorizer, DomainName, Integration, Route, Stage |
+| API Gateway V2 | Api, ApiMapping, Authorizer, DomainName, Integration, Model, Route, Stage |
 | Certificate Manager (ACM) | Certificate |
 | CloudFront | Distribution, OriginAccessControl |
 | CloudWatch | Alarm |
@@ -41,6 +41,8 @@ Import a [generated resource declaration](../../providers/aws/generated/resource
 | Manage access, configuration, and telemetry | IAM, Cognito, KMS, Secrets Manager, Systems Manager, CloudWatch, and CloudWatch Logs |
 
 ## API Gateway V2
+
+For a WebSocket API, declare a [request model](../../providers/aws/management/apigatewayv2/model.ts) with its API ID, name and JSON schema. A stack can change the schema and clear the description while keeping the model ID. If the first read fails after creation, the next apply resumes with the saved API and model IDs.
 
 The [Items API example](../../examples/items-api/README.md) declares an HTTP API, a Cognito JWT authorizer, one Lambda integration per route, and a stage that publishes the routes automatically. The custom domain maps to that stage.
 

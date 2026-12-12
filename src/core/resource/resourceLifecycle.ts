@@ -19,7 +19,11 @@ import {
   type ResourceRemoval,
 } from "./lifecycle.js";
 import { ResourceModel, type ResourceNode } from "./model.js";
-import { ResourceCommandCreation } from "./resourceCommandPolicy.js";
+import {
+  ResourceCommandCreation,
+  type ResourceCommandFailure,
+  ResourceUpdateRejected,
+} from "./resourceCommandPolicy.js";
 import { ResourceStabilization } from "./resourceStabilization.js";
 
 // CLEANUP_Q [manual-effect-channels] Keep the identity and ownership contract here and infer channels from the composed provider read.
@@ -314,7 +318,96 @@ const makeResourceLifecycle = Effect.gen(function* () {
         return result;
       });
 
+      /**
+       * The direct method supplies a command policy for a resource whose
+       * updates keep the same identity. The provider prepares one desired
+       * configuration and defines how a fresh read confirms it after either
+       * write. The checkpoint schema must accept the saved output fields
+       * alone because a retry can resume before the first successful read.
+       *
+       * @see ../../../docs/application/resource-operations.md (Create a resource and Update a resource)
+       * @see ../../../refs/effect/packages/effect/src/Stream.ts (filter)
+       * @see ../../../refs/effect/packages/effect/src/Match.ts (typeTags)
+       */
+      const direct = <Desired>(definition: {
+        readonly checkpoint: Schema.Schema<Outputs>;
+        readonly prepare: (
+          node: ResourceNode,
+        ) => Effect.Effect<Desired, ResourceCommandFailure>;
+        readonly create: (
+          desired: Desired,
+        ) => Effect.Effect<Outputs, ResourceCommandFailure>;
+        readonly update: (
+          desired: Desired,
+          observed: Outputs,
+        ) => Effect.Effect<unknown, ResourceCommandFailure>;
+        readonly matches: (desired: Desired, observed: Outputs) => boolean;
+        readonly destroy: (
+          identity: Identity,
+          observed: Outputs,
+        ) => Effect.Effect<unknown, ResourceCommandFailure>;
+      }) => {
+        const createResource = Effect.fn("ResourceLifecycle.direct.create")(
+          function* ({ node }: { readonly node: ResourceNode }) {
+            const desired = yield* definition.prepare(node);
+
+            const { observed } = yield* create(
+              node,
+              definition.create(desired),
+              {
+                checkpoint: definition.checkpoint,
+                matches: (_, outputs) => definition.matches(desired, outputs),
+              },
+            );
+
+            return created(observed);
+          },
+        );
+
+        const updateResource = Effect.fn("ResourceLifecycle.direct.update")(
+          function* ({ node, current }: ResourceUpdate) {
+            const desired = yield* definition
+              .prepare(node)
+              .pipe(
+                Effect.mapError(
+                  (cause) => new ResourceUpdateRejected({ cause }),
+                ),
+              );
+
+            const saved = yield* readForUpdate(current);
+
+            yield* definition.update(desired, saved);
+
+            const changes = yield* observeUpdate(node, current.outputs);
+
+            return yield* changes.pipe(
+              Stream.filter(({ outputs }) =>
+                definition.matches(desired, outputs),
+              ),
+              confirmUpdate,
+            );
+          },
+        );
+
+        const execute = Effect.fn("ResourceLifecycle.execute")(
+          ResourceLifecycle.commandAction,
+          Effect.flatMap(
+            ResourceLifecycle.commands({
+              Create: createResource,
+              Read: observe,
+              Update: updateResource,
+              Destroy: remove(({ identity, observed }) =>
+                definition.destroy(identity, observed).pipe(Effect.asVoid),
+              ),
+            }),
+          ),
+        );
+
+        return { execute };
+      };
+
       return {
+        direct,
         observe,
         create,
         created,
