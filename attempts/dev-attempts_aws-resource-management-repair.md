@@ -45,7 +45,17 @@ Commit `9510446e` on `feat/aws-remaining-sdk-clients` in `.nomoss/worktrees/aws-
 
 The earlier IAM tests covered policy documents embedded in a role. The [standalone policy cases](../tests/aws/managementCoverage.test.ts) verify that a group grant can disappear while a role grant changes and a user keeps the same policy name. An external edit blocks teardown and leaves the policy in state. The ECR case changes image tag mutability, restores the default at the original URI and checks deletion. The [adoption case](../tests/aws/adoption.test.ts) now verifies an update to an existing namespaced repository.
 
+### API Gateway V2 policies and registry generation
+
+- [x] The [management registry](../providers/aws/generated/managementRegistry.ts) covers 44 of 170 declarations. The [WebSocket model policy](../providers/aws/management/apigatewayv2/model.ts) uses the [shared lifecycle](../src/core/resource/resourceLifecycle.ts) to recover after creation and confirm updates. The [offline stack test](../tests/aws/managementCoverage.test.ts) verifies that retry returns the ID saved before a failed read, a schema change preserves it, removing a description clears it and removing the declaration deletes the model.
+- [x] The [authorizer, integration and route policies](../providers/aws/management/apigatewayv2/routing.ts) use the same lifecycle. Their checkpoints now accept the API ID and resource ID that the stack saves. The route policy still uses the generated relationship codec for integration targets.
+- [x] The [registry command](../tools/awsServiceResources/README.md#generate-the-declaration) skips rendering all 170 declarations when registering a policy. The same registry took 4.90 seconds to generate instead of about 100 seconds. The output matched byte for byte. A manifest naming a missing policy export failed before publication.
+
+The commits on `feat/aws-remaining-sdk-clients` in `.nomoss/worktrees/aws-remaining-sdk-clients` are ready for local `dev` review: `a98f07dd` changes registry generation, `35a33359` adds the shared lifecycle and model policy, and `18c97fe9` migrates routing. Scoped type checks and Biome formatting passed. One worker ran 22 core lifecycle tests and four management tests successfully. The interrupted creation case exercises the model policy.
+
 ## Tasks
+
+- [ ] Verify interrupted creation for the API Gateway authorizer, integration and route in an offline stack. Confirm that retry reuses each saved ID and that the route still points to the original integration.
 
 ### Finish the policy rewrite
 
