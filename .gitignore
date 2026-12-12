@@ -46,6 +46,14 @@ jspm_packages/
 !/.github/pull_request_template.md
 !/providers/aws/package.json
 !/providers/aws/tsconfig.build.json
+!/providers/aws/tsconfig.sdk-types.0.json
+!/providers/aws/tsconfig.sdk-types.1.json
+!/providers/aws/tsconfig.sdk-types.2.json
+!/providers/aws/tsconfig.sdk-types.3.json
+!/providers/aws/tsconfig.sdk-types.4.json
+!/providers/aws/tsconfig.sdk-types.5.json
+!/providers/aws/tsconfig.sdk-types.6.json
+!/providers/aws/tsconfig.sdk-types.source.json
 !/providers/aws/tsconfig.sdk-types.json
 !/src/providers/stripe/package.json
 !/src/providers/stripe/tsconfig.build.json

@@ -25,7 +25,15 @@
 /package.json linguist-generated
 /providers/aws/package.json linguist-generated
 /providers/aws/tsconfig.build.json linguist-generated
+/providers/aws/tsconfig.sdk-types.0.json linguist-generated
+/providers/aws/tsconfig.sdk-types.1.json linguist-generated
+/providers/aws/tsconfig.sdk-types.2.json linguist-generated
+/providers/aws/tsconfig.sdk-types.3.json linguist-generated
+/providers/aws/tsconfig.sdk-types.4.json linguist-generated
+/providers/aws/tsconfig.sdk-types.5.json linguist-generated
+/providers/aws/tsconfig.sdk-types.6.json linguist-generated
 /providers/aws/tsconfig.sdk-types.json linguist-generated
+/providers/aws/tsconfig.sdk-types.source.json linguist-generated
 /release-please-config.dev.json linguist-generated
 /release-please-config.json linguist-generated
 /src/providers/stripe/package.json linguist-generated

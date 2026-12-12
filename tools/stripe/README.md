@@ -140,7 +140,7 @@ After you change emission, run the compiler, lint check, and tests below. The it
 
 ```sh
 yarn exec effect-tsgo tsc --project tools/stripe/tsconfig.iteration.json --pretty false
-yarn exec biome check src/providers/stripe/client/generated --error-on-warnings --reporter=summary
+yarn lint:generated
 yarn exec vitest run tests/stripe/stripeClientGenerator.test.ts --pool forks
 ```
 

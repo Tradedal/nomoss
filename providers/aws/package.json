@@ -32,6 +32,7 @@
   "files": [
     "dist",
     "sdk/README.md",
+    "sdk/generated/clients/mediaconvert/**/*.ts",
     "*.ts",
     "management/**",
     "generated/**",
@@ -937,7 +938,7 @@
     "./resources/*": "./generated/resources/*.ts"
   },
   "scripts": {
-    "prepack": "tsc --project tsconfig.build.json && tsc --project tsconfig.sdk-types.json"
+    "prepack": "tsc --project tsconfig.build.json && tsc --build tsconfig.sdk-types.json --builders 1 --checkers 1"
   },
   "dependencies": {
     "@effect/platform-node": "4.2.1",
@@ -3090,11 +3091,11 @@
         "default": "./dist/sdk/generated/clients/mediaconnect/schemas.js"
       },
       "./mediaconvert": {
-        "types": "./dist/sdk/generated/clients/mediaconvert/client.d.ts",
+        "types": "./sdk/generated/clients/mediaconvert/client.ts",
         "default": "./dist/sdk/generated/clients/mediaconvert/client.js"
       },
       "./mediaconvert/schemas": {
-        "types": "./dist/sdk/generated/clients/mediaconvert/schemas.d.ts",
+        "types": "./sdk/generated/clients/mediaconvert/schemas.ts",
         "default": "./dist/sdk/generated/clients/mediaconvert/schemas.js"
       },
       "./medialive": {

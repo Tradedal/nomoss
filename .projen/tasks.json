@@ -171,7 +171,7 @@
       "description": "Run tests",
       "steps": [
         {
-          "exec": "yarn check"
+          "exec": "yarn check:ci"
         }
       ]
     },
