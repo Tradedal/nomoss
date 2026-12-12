@@ -15,11 +15,14 @@ import { awsNativeStackLayer } from "../../providers/aws/runtime.js";
 import { resourceStackOperationsLayer } from "../../src/core/stack/resourceStackOperations.js";
 import { StateSecretServiceDefaultLayer } from "../../src/core/state/stateSecretService.js";
 import { makeAwsAcmResponseFixture } from "./awsAcmResponseFixture.js";
+import { makeAwsApiGatewayResponseFixture } from "./awsApiGatewayResponseFixture.js";
 import { makeAwsEc2ResponseFixture } from "./awsEc2ResponseFixture.js";
 import { makeAwsLambdaResponseFixture } from "./awsLambdaResponseFixture.js";
 
 const region = AwsRegionName.make("us-east-1");
 const acmOrigin = `https://acm.${region}.amazonaws.com`;
+const gatewayOrigin = `https://apigateway.${region}.amazonaws.com`;
+const stsOrigin = `https://sts.${region}.amazonaws.com`;
 const ec2Origin = `https://ec2.${region}.amazonaws.com`;
 const lambdaOrigin = `https://lambda.${region}.amazonaws.com`;
 
@@ -46,6 +49,7 @@ export class AwsResponseFixture extends Context.Service<AwsResponseFixture>()(
   {
     make: Effect.gen(function* () {
       const acm = yield* makeAwsAcmResponseFixture;
+      const gateway = yield* makeAwsApiGatewayResponseFixture;
       const ec2 = yield* makeAwsEc2ResponseFixture;
       const lambda = yield* makeAwsLambdaResponseFixture(region);
 
@@ -90,6 +94,30 @@ export class AwsResponseFixture extends Context.Service<AwsResponseFixture>()(
           Match.when({ origin: lambdaOrigin }, () =>
             lambda.respond(request, url),
           ),
+          Match.when({ origin: gatewayOrigin }, () =>
+            gateway.respond(request, url),
+          ),
+          Match.when(
+            { origin: stsOrigin, body: { _tag: "Uint8Array" } },
+            ({ body }) =>
+              Match.value(
+                new URLSearchParams(new TextDecoder().decode(body.body)).get(
+                  "Action",
+                ),
+              ).pipe(
+                Match.when("GetCallerIdentity", () =>
+                  Effect.succeed(
+                    new Response(`<GetCallerIdentityResponse><GetCallerIdentityResult>
+                  <Arn>arn:aws:iam::123456789012:user/unit</Arn>
+                  <Account>123456789012</Account><UserId>unit</UserId>
+                  </GetCallerIdentityResult></GetCallerIdentityResponse>`),
+                  ),
+                ),
+                Match.orElse(() =>
+                  Effect.die(new Error("Unexpected STS fixture action")),
+                ),
+              ),
+          ),
           Match.when({ origin: acmOrigin, path: "/" }, () =>
             acm.respond(request),
           ),
@@ -106,6 +134,8 @@ export class AwsResponseFixture extends Context.Service<AwsResponseFixture>()(
 
       return {
         http,
+        failNextVpcLink: gateway.failNextVpcLink,
+        rejectNextModelRead: gateway.rejectNextModelRead,
         associateCertificate: acm.associate,
         setLambdaConfiguration: lambda.setConfiguration,
         setLambdaReadinessReads: lambda.setReadinessReads,

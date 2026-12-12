@@ -8,6 +8,7 @@ import {
   ResourceInputJsonSchema,
   type ResourceKey,
   ResourceOutput,
+  ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -225,9 +226,27 @@ export const AWSRoutingRuleResourceSchema = ResourceSchemaAnnotationSchema.make(
 
 export const AWSRoutingRulePropsSchema = annotateResourceSchema(
   Schema.Struct({
-    DomainNameArn: Schema.String.annotate({
-      description: "The ARN of the domain name.",
-    }),
+    DomainNameArn: Schema.Union([
+      Schema.Union([
+        ResourceReferenceSchema(
+          Schema.Struct({
+            provider: Schema.Literal("aws"),
+            service: Schema.Literal("apigatewayv2"),
+            resource: Schema.Literal("domainname"),
+          }),
+          {
+            value: null,
+            outputs: [
+              {
+                source: ["DomainNameArn"],
+                target: [],
+              },
+            ],
+          },
+        ).annotate({ expected: "ResourceEntity" }),
+      ]),
+      Schema.String.annotate({ description: "The ARN of the domain name." }),
+    ]),
     Priority: Schema.Number.annotate({
       description:
         "The order in which API Gateway evaluates a rule. Priority is evaluated from the lowest value to the highest value. Rules can't have the same priority. Priority values 1-1,000,000 are supported.",
@@ -252,6 +271,9 @@ export const AWSRoutingRuleOutputsSchema = Schema.Struct({
   RoutingRuleId: Schema.optionalKey(
     Schema.String.annotate({ description: "" }),
   ),
+  DomainNameArn: Schema.String.annotate({
+    description: "The ARN of the domain name.",
+  }),
 });
 
 export type AWSRoutingRuleRequest = typeof AWSRoutingRuleRequestSchema.Type;
@@ -329,6 +351,20 @@ export class AWSRoutingRuleResource<
         this.key,
         "RoutingRuleId",
         Schema.requiredKey(AWSRoutingRuleOutputsSchema.fields.RoutingRuleId),
+      );
+    return value;
+  }
+  /**
+   * The DomainNameArn getter reads the value from the stack's saved outputs.
+   * It throws ResourceOutputResolutionMissing if the value is not available.
+   */
+  get DomainNameArn(): Required<AWSRoutingRuleOutputs>["DomainNameArn"] {
+    const value: Required<AWSRoutingRuleOutputs>["DomainNameArn"] =
+      ResourceOutputBinding.value(
+        this.binding,
+        this.key,
+        "DomainNameArn",
+        AWSRoutingRuleOutputsSchema.fields.DomainNameArn,
       );
     return value;
   }

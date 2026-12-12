@@ -151,7 +151,9 @@
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-appsync-apikey.json",
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "5f740d7d981f6e7a979484e22445df25127e2c73ffebdba201f969e00d750fca",
-      "stateSecretOutputKeys": ["ApiKey"]
+      "stateSecretOutputKeys": [
+        "ApiKey"
+      ]
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-appsync-channelnamespace.json",
@@ -259,14 +261,25 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-iam-rolepolicy.json",
-      "corrections": [{
-        "id": "require-inline-policy-document",
-        "reason": "The Registry create handler uses PutRolePolicy, whose Smithy request requires PolicyDocument.",
-        "op": "replace",
-        "path": ["required"],
-        "expected": ["PolicyName", "RoleName"],
-        "value": ["PolicyName", "RoleName", "PolicyDocument"]
-      }],
+      "corrections": [
+        {
+          "id": "require-inline-policy-document",
+          "reason": "The Registry create handler uses PutRolePolicy, whose Smithy request requires PolicyDocument.",
+          "op": "replace",
+          "path": [
+            "required"
+          ],
+          "expected": [
+            "PolicyName",
+            "RoleName"
+          ],
+          "value": [
+            "PolicyName",
+            "RoleName",
+            "PolicyDocument"
+          ]
+        }
+      ],
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "1d002b01bf0266927d83036737a8a70e860279d46012523b20bb171c603f9222"
     },
@@ -277,14 +290,25 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-iam-userpolicy.json",
-      "corrections": [{
-        "id": "require-inline-policy-document",
-        "reason": "The Registry create handler uses PutUserPolicy, whose Smithy request requires PolicyDocument.",
-        "op": "replace",
-        "path": ["required"],
-        "expected": ["PolicyName", "UserName"],
-        "value": ["PolicyName", "UserName", "PolicyDocument"]
-      }],
+      "corrections": [
+        {
+          "id": "require-inline-policy-document",
+          "reason": "The Registry create handler uses PutUserPolicy, whose Smithy request requires PolicyDocument.",
+          "op": "replace",
+          "path": [
+            "required"
+          ],
+          "expected": [
+            "PolicyName",
+            "UserName"
+          ],
+          "value": [
+            "PolicyName",
+            "UserName",
+            "PolicyDocument"
+          ]
+        }
+      ],
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "c59a805ff31baf3d75eb3bd751797d9e4931e76acdb731af02520f9466145fb8"
     },
@@ -295,14 +319,25 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-iam-grouppolicy.json",
-      "corrections": [{
-        "id": "require-inline-policy-document",
-        "reason": "The Registry create handler uses PutGroupPolicy, whose Smithy request requires PolicyDocument.",
-        "op": "replace",
-        "path": ["required"],
-        "expected": ["PolicyName", "GroupName"],
-        "value": ["PolicyName", "GroupName", "PolicyDocument"]
-      }],
+      "corrections": [
+        {
+          "id": "require-inline-policy-document",
+          "reason": "The Registry create handler uses PutGroupPolicy, whose Smithy request requires PolicyDocument.",
+          "op": "replace",
+          "path": [
+            "required"
+          ],
+          "expected": [
+            "PolicyName",
+            "GroupName"
+          ],
+          "value": [
+            "PolicyName",
+            "GroupName",
+            "PolicyDocument"
+          ]
+        }
+      ],
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "962513dc9345dff7fac23ad65d18caaffaa2c42a95d8cb9a7fadbabb93de4487"
     },
@@ -336,7 +371,9 @@
         "module": "s3/bucket",
         "export": "S3BucketPolicy"
       },
-      "projectNestedProperties": ["MetadataConfiguration"],
+      "projectNestedProperties": [
+        "MetadataConfiguration"
+      ],
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "c60060e0af9d6132fc9f9a283e07f0d2a4b99d8e1be841ddd961e4463c22a7f3"
     },
@@ -398,6 +435,10 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-apigatewayv2-model.json",
+      "management": {
+        "module": "apigatewayv2/model",
+        "export": "GatewayModelPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "e21054770692bf206da845d3cff12c719d5650e868f049278e91bbcda760aeae"
     },
@@ -407,7 +448,9 @@
         "module": "apigatewayv2/routing",
         "export": "GatewayRoutePolicy"
       },
-      "relationshipValuePrefixes": { "Target": "integrations/" },
+      "relationshipValuePrefixes": {
+        "Target": "integrations/"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "c6c9119fb6aec601c0f8b675bcf8ce7298f270fb7fe7e237284fd206c3647c05"
     },
@@ -440,6 +483,10 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-apigatewayv2-deployment.json",
+      "management": {
+        "module": "apigatewayv2/deployment",
+        "export": "GatewayDeploymentPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "537c5828705eb96ccbd0fe23126828387953d920a1e9226003c2f3c793810c86"
     },
@@ -454,23 +501,92 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-apigatewayv2-integrationresponse.json",
+      "management": {
+        "module": "apigatewayv2/routing",
+        "export": "GatewayIntegrationResponsePolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "90faa00ac0cbf0ddc7950dbf06b221baf40348de71df8e961e0ed64beb5024ed"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-apigatewayv2-routeresponse.json",
+      "management": {
+        "module": "apigatewayv2/routing",
+        "export": "GatewayRouteResponsePolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "c4061a1cb0444733218c059c8a38d39b3c90337813fd85682658ba5a07e30627"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-apigatewayv2-routingrule.json",
+      "management": {
+        "module": "apigatewayv2/routingRule",
+        "export": "GatewayRoutingRulePolicy"
+      },
+      "savedProperties": [
+        "DomainNameArn"
+      ],
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "667712bef9103fd4e85a36e0d3506945320db42cf75ba8ebc0af48c4e0885e49"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-apigatewayv2-vpclink.json",
+      "management": {
+        "module": "apigatewayv2/vpcLink",
+        "export": "GatewayVpcLinkPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "f0e0038095b0b7de96a649d4c30012ee04a2f2bd7a8e84f256edbfe248ecb105"
+    },
+    {
+      "sdk": "AWS::ApiGatewayV2::Portal",
+      "management": {
+        "module": "apigatewayv2/portal",
+        "export": "GatewayPortalPolicy"
+      },
+      "stableOutputsOnUpdate": [
+        "PortalId",
+        "PortalArn"
+      ]
+    },
+    {
+      "sdk": "AWS::ApiGatewayV2::PortalProduct",
+      "management": {
+        "module": "apigatewayv2/portal",
+        "export": "GatewayPortalProductPolicy"
+      },
+      "stableOutputsOnUpdate": [
+        "PortalProductId",
+        "PortalProductArn"
+      ]
+    },
+    {
+      "sdk": "AWS::ApiGatewayV2::ProductPage",
+      "management": {
+        "module": "apigatewayv2/portal",
+        "export": "GatewayProductPagePolicy"
+      },
+      "savedProperties": [
+        "PortalProductId"
+      ],
+      "stableOutputsOnUpdate": [
+        "ProductPageId",
+        "ProductPageArn"
+      ]
+    },
+    {
+      "sdk": "AWS::ApiGatewayV2::ProductRestEndpointPage",
+      "management": {
+        "module": "apigatewayv2/productRestEndpointPage",
+        "export": "GatewayProductRestEndpointPagePolicy"
+      },
+      "savedProperties": [
+        "PortalProductId"
+      ],
+      "stableOutputsOnUpdate": [
+        "ProductRestEndpointPageId",
+        "ProductRestEndpointPageArn"
+      ]
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-apigateway-apikey.json",
@@ -746,7 +862,9 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-events-rule.json",
-      "stableOutputsOnUpdate": ["Arn"],
+      "stableOutputsOnUpdate": [
+        "Arn"
+      ],
       "management": {
         "module": "events/rule",
         "export": "EventBridgeRulePolicy"
@@ -756,9 +874,16 @@
           "id": "eventbridge-rule-bus-is-part-of-identity",
           "reason": "PutRule identifies a rule by its name and event bus. Changing the bus creates a different rule ARN, so the stack must replace the rule and update its dependent permissions.",
           "op": "replace",
-          "path": ["createOnlyProperties"],
-          "expected": ["/properties/Name"],
-          "value": ["/properties/Name", "/properties/EventBusName"]
+          "path": [
+            "createOnlyProperties"
+          ],
+          "expected": [
+            "/properties/Name"
+          ],
+          "value": [
+            "/properties/Name",
+            "/properties/EventBusName"
+          ]
         }
       ],
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
@@ -1423,7 +1548,9 @@
           "id": "route53-record-set-type-and-routing-identifier-require-replacement",
           "reason": "ListResourceRecordSets identifies a record by name, type, and routing identifier within its hosted zone. The native policy keeps that address fixed during updates, so a change to the type or routing identifier requires replacement.",
           "op": "replace",
-          "path": ["createOnlyProperties"],
+          "path": [
+            "createOnlyProperties"
+          ],
           "expected": [
             "/properties/HostedZoneName",
             "/properties/Name",
@@ -1457,7 +1584,9 @@
           "id": "acm-certificate-export-requires-replacement",
           "reason": "The pinned ACM Smithy model for CertificateOptions.Export says the export setting is fixed at creation.",
           "op": "replace",
-          "path": ["createOnlyProperties"],
+          "path": [
+            "createOnlyProperties"
+          ],
           "expected": [
             "/properties/SubjectAlternativeNames",
             "/properties/DomainValidationOptions",
@@ -1592,7 +1721,9 @@
         "module": "cognito/userPoolClient",
         "export": "UserPoolClientPolicy"
       },
-      "stateSecretOutputKeys": ["ClientSecret"],
+      "stateSecretOutputKeys": [
+        "ClientSecret"
+      ],
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "0ed7c9358804bf2f53e28afc5173d45bdbc76abce35536f88e2f426587c9a3c8"
     },
@@ -1890,6 +2021,12 @@
     },
     "AWS::ApiGatewayV2::Integration": {
       "relationships": {
+        "ConnectionId": [
+          {
+            "cloudformationType": "AWS::ApiGatewayV2::VpcLink",
+            "propertyPath": "/properties/VpcLinkId"
+          }
+        ],
         "CredentialsArn": [
           {
             "cloudformationType": "AWS::IAM::Role",
@@ -1946,6 +2083,46 @@
           {
             "cloudformationType": "AWS::Lambda::Version",
             "propertyPath": "/properties/FunctionArn"
+          }
+        ]
+      }
+    },
+    "AWS::ApiGatewayV2::Portal": {
+      "relationships": {
+        "IncludedPortalProductArns": [
+          {
+            "cloudformationType": "AWS::ApiGatewayV2::PortalProduct",
+            "propertyPath": "/properties/PortalProductArn"
+          }
+        ]
+      }
+    },
+    "AWS::ApiGatewayV2::ProductPage": {
+      "relationships": {
+        "PortalProductId": [
+          {
+            "cloudformationType": "AWS::ApiGatewayV2::PortalProduct",
+            "propertyPath": "/properties/PortalProductId"
+          }
+        ]
+      }
+    },
+    "AWS::ApiGatewayV2::ProductRestEndpointPage": {
+      "relationships": {
+        "PortalProductId": [
+          {
+            "cloudformationType": "AWS::ApiGatewayV2::PortalProduct",
+            "propertyPath": "/properties/PortalProductId"
+          }
+        ]
+      }
+    },
+    "AWS::ApiGatewayV2::RoutingRule": {
+      "relationships": {
+        "DomainNameArn": [
+          {
+            "cloudformationType": "AWS::ApiGatewayV2::DomainName",
+            "propertyPath": "/properties/DomainNameArn"
           }
         ]
       }
