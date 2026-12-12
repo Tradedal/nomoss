@@ -52,11 +52,11 @@ const memberName = Schema.String.check(
 const serviceModulePathPattern = /^[A-Za-z]\w*\/[A-Za-z]\w*$/;
 
 /**
- * A saved parent property lets a stack read and remove a child after
- * its declaration disappears. The provider can omit the parent ID
- * from the child's response because it supplied the request address.
+ * The declarationOptions schema fields let a resource author include writable
+ * properties in the outputs that the stack saves. Amplify needs both AppId
+ * and BranchName to delete a branch after its declaration disappears.
  *
- * @see ../../refs/aws-api-models/models/apigatewayv2/service/2018-11-29/apigatewayv2-2018-11-29.json (DeleteProductPageRequest)
+ * @see ../../refs/aws-api-models/models/amplify/service/2017-07-25/amplify-2017-07-25.json (DeleteBranchRequest)
  */
 const declarationOptions = {
   savedProperties: Schema.optionalKey(Schema.NonEmptyArray(memberName)),
