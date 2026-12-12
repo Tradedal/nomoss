@@ -20,6 +20,7 @@ import {
 } from "projen";
 import packageManifest from "./package.json" with { type: "json" };
 import {
+  awsClientDirectory,
   awsClientEntryModule,
   awsSdkDirectory,
   awsSdkPackage,
@@ -196,6 +197,15 @@ const awsSdkEntries = Record.fromEntries([
 ]);
 
 const awsClientEntries = Record.map(awsSdkEntries, (path) => `sdk/${path}`);
+
+/**
+ * The awsSourceTypes list selects clients whose inferred schemas exceed
+ * TypeScript's declaration size limit (TS7056). The package exposes their
+ * source to type consumers and the same compiled JavaScript to Node.
+ *
+ * @see providers/aws/package.json (publishConfig.exports)
+ */
+const awsSourceTypes = ["sdk/generated/clients/mediaconvert"];
 const awsProviderEntries = {
   ...awsClientEntries,
   "./bootstrap": "awsBootstrap",
@@ -255,6 +265,7 @@ new JsonFile(project, `${awsDirectory}/package.json`, {
     files: [
       "dist",
       "sdk/README.md",
+      ...Arr.map(awsSourceTypes, (directory) => `${directory}/**/*.ts`),
       "*.ts",
       "management/**",
       "generated/**",
@@ -263,7 +274,7 @@ new JsonFile(project, `${awsDirectory}/package.json`, {
     exports: manifestExports(awsProviderEntries),
     scripts: {
       prepack:
-        "tsc --project tsconfig.build.json && tsc --project tsconfig.sdk-types.json",
+        "tsc --project tsconfig.build.json && tsc --build tsconfig.sdk-types.json --builders 1 --checkers 1",
     },
     dependencies: {
       "@effect/platform-node": effectVersion,
@@ -276,7 +287,12 @@ new JsonFile(project, `${awsDirectory}/package.json`, {
     peerDependenciesMeta: { nomoss: { optional: true } },
     publishConfig: {
       access: "public",
-      exports: publishedExports(awsProviderEntries, awsClientEntries),
+      exports: publishedExports(
+        awsProviderEntries,
+        Record.filter(awsClientEntries, (path) =>
+          Arr.every(awsSourceTypes, (dir) => !Str.startsWith(path, `${dir}/`)),
+        ),
+      ),
     },
   },
 });
@@ -302,29 +318,78 @@ const providerBuild = (directory: string, include: ReadonlyArray<string>) =>
     },
   });
 
-const awsSdkSources = [
-  "sdk/client-core/**/*.ts",
-  "sdk/credentials/*.ts",
-  "sdk/generated/clients/**/*.ts",
-];
+const awsSdkSources = ["sdk/client-core/**/*.ts", "sdk/credentials/*.ts"];
 providerBuild(awsDirectory, [
   ...awsSdkSources,
+  "sdk/generated/clients/**/*.ts",
   "*.ts",
   "management/**/*.ts",
   "resources/**/*.ts",
   "generated/managementRegistry.ts",
   "generated/resources/**/*.ts",
 ]);
-new JsonFile(project, `${awsDirectory}/tsconfig.sdk-types.json`, {
+
+/**
+ * The awsSdkProjects array groups each client's modules in the same TypeScript
+ * project. A single project for the full catalog exceeded 20 GB of memory.
+ * TypeScript builds one group at a time and follows imports into shared code.
+ *
+ * @see refs/effect/packages/effect/src/Array.ts (chunksOf)
+ * @see node_modules/@effect/tsgo/schema.json (referencesDefinition)
+ */
+const awsSdkProjects = Arr.map(
+  Arr.chunksOf(
+    Arr.filter(
+      awsServiceClients,
+      ({ service }) =>
+        !Arr.contains(awsSourceTypes, `sdk/generated/clients/${service}`),
+    ),
+    64,
+  ),
+  (clients, index) => {
+    const path = `tsconfig.sdk-types.${index}.json`;
+
+    new JsonFile(project, `${awsDirectory}/${path}`, {
+      obj: {
+        extends: "./tsconfig.build.json",
+        compilerOptions: {
+          declaration: true,
+          emitDeclarationOnly: true,
+          noCheck: false,
+          noResolve: false,
+          tsBuildInfoFile: `./sdk-types.${index}.tsbuildinfo`,
+        },
+        include: [
+          ...awsSdkSources,
+          ...Arr.map(
+            clients,
+            ({ service }) => `sdk/generated/clients/${service}/**/*.ts`,
+          ),
+        ],
+      },
+    });
+
+    return { path };
+  },
+);
+
+new JsonFile(project, `${awsDirectory}/tsconfig.sdk-types.source.json`, {
   obj: {
     extends: "./tsconfig.build.json",
     compilerOptions: {
-      declaration: true,
-      emitDeclarationOnly: true,
       noCheck: false,
       noResolve: false,
+      noEmit: true,
+      tsBuildInfoFile: "./sdk-types.source.tsbuildinfo",
     },
-    include: awsSdkSources,
+    include: Arr.map(awsSourceTypes, (directory) => `${directory}/**/*.ts`),
+  },
+});
+
+new JsonFile(project, `${awsDirectory}/tsconfig.sdk-types.json`, {
+  obj: {
+    files: [],
+    references: [...awsSdkProjects, { path: "tsconfig.sdk-types.source.json" }],
   },
 });
 
@@ -452,7 +517,7 @@ project.package.addField("publishConfig", {
 });
 project.package.addField("packageManager", "yarn@4.17.1");
 
-const compileProject = "yarn tsgo:patch && effect-tsgo tsc --build .";
+const compileProject = "effect-tsgo tsc --build . --checkers 1";
 
 // The checkProject script builder pairs local formatting and read-only release
 // validation with the same generator guard, compiler, and unit suite.
@@ -462,6 +527,8 @@ const checkProject = (biome: string) =>
 project.package.addField("scripts", {
   check: checkProject("yarn format"),
   "check:aws-client-generator": "tsx tools/checkAwsClientGenerator.ts",
+  "check:aws-sdk":
+    "tsc --build providers/aws/tsconfig.sdk-types.json --noEmit --builders 1 --checkers 1",
   "check:ci": checkProject("biome ci"),
   format: "biome check --write",
   "format:staged": "biome check --write --staged --no-errors-on-unmatched",
@@ -472,6 +539,7 @@ project.package.addField("scripts", {
   "generate:tastytrade-client":
     "node --import tsx tools/compileTastytradeClient.ts",
   lint: "biome lint --reporter=summary",
+  "lint:generated": "node --import tsx tools/lintGenerated.ts",
   "lint:fix": "biome check --write",
   nomoss: "tsx examples/cli.ts",
   prepack: "tsc --project tsconfig.build.json",
@@ -497,7 +565,7 @@ project.gitignore.addPatterns(
 project.gitignore.addPatterns(`/${nomossBuildDirectory}/`);
 project.npmignore?.addPatterns("/refs/");
 project.defaultTask?.reset("tsx .projenrc.ts");
-project.testTask.exec("yarn check");
+project.testTask.exec("yarn check:ci");
 
 Option.fromUndefinedOr(project.github).pipe(
   Option.flatMap((github) =>
@@ -629,6 +697,11 @@ new JsonFile(project, "tsconfig.json", {
       "vitest.integration.config.ts",
     ],
     exclude: [
+      // The project compiler follows imports into the AWS SDK. The SDK
+      // declaration project checks every client when the SDK changes and
+      // when Yarn packs the provider. See node_modules/@effect/tsgo/schema.json
+      // (excludeDefinition) and providers/aws/tsconfig.sdk-types.json.
+      awsClientDirectory,
       `${awsSdkDirectory}/dist`,
       ...Arr.map(providerDirectories, (directory) => `${directory}/dist`),
     ],
@@ -641,8 +714,9 @@ const lintEffectPreset = Schema.fromJsonString(
 );
 
 /**
- * The biomeConfig object includes candidate TypeScript under tools/generated
- * so the publisher can reject code that would fail the repository's checks.
+ * The biomeConfig object excludes published provider modules from routine
+ * checks. The publisher formats candidates under tools/generated before
+ * replacing any provider files.
  *
  * @see node_modules/@biomejs/biome/configuration_schema.json (files.includes)
  */
@@ -660,6 +734,8 @@ const biomeConfig = {
       "tools/**/*.ts",
       "vitest.config.ts",
       "vitest.integration.config.ts",
+      "!!providers/**/generated",
+      "!!src/**/generated",
     ],
   },
   formatter: { enabled: true, indentStyle: "space", indentWidth: 2 },
@@ -786,6 +862,23 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/nomoss-release"
           yarn workspaces foreach --all --no-private pack --out "$RUNNER_TEMP/nomoss-release/%s.tgz"
+      - name: Check release archives for private data
+        shell: bash
+        run: |
+          for archive in "$RUNNER_TEMP/nomoss-release/"*.tgz; do
+            tar -tzf "$archive" | awk '
+              /[.]tsbuildinfo$|[.]npmrc$|[.]env($|[.])|[.]pem$/ { blocked = 1 }
+              END { exit blocked }
+            '
+            tar -xOzf "$archive" | perl -ne '
+              exit 1 if m{/(Users|home)/[A-Za-z0-9._-]+/};
+              exit 1 if /(?:AKIA|ASIA)[A-Z0-9]{16}/ && !/AKIAIOSFODNN7EXAMPLE/;
+              exit 1 if /(?:gh[pousr]_|npm_)[A-Za-z0-9]{30,}/;
+              s/\\b(?:0123456789[0-9]{2}|1234567890[0-9]{2}|111122223333)\\b//g;
+              exit 1 if /(?:arn:[^\\s"]*?:|account[^0-9]{0,12})[0-9]{12}\\b/i;
+            '
+            echo "Verified $(basename "$archive")"
+          done
       - name: Verify standalone SDK archives
         run: |
           mkdir -p "$RUNNER_TEMP/nomoss-sdk-check/providers"
@@ -798,13 +891,14 @@ jobs:
           cat > smoke.mts <<'EOF'
           import { awsClientLayerLive } from "@nomoss/aws/credentials";
           import { makeIAMClient } from "@nomoss/aws/iam";
+          import { makeMediaConvertClient } from "@nomoss/aws/mediaconvert";
           import { makeSQSClient } from "@nomoss/aws/sqs";
           import { stripeClientLayer } from "@nomoss/stripe/client";
           import { makeProductsClient } from "@nomoss/stripe/client/products";
           import { TastytradeClient } from "@nomoss/tastytrade";
           import { Effect } from "effect";
 
-          if (!stripeClientLayer || !makeProductsClient || !TastytradeClient.layer) {
+          if (!makeMediaConvertClient || !stripeClientLayer || !makeProductsClient || !TastytradeClient.layer) {
             throw new Error("Missing standalone provider exports");
           }
           await Effect.runPromise(Effect.gen(function* () {
@@ -865,7 +959,7 @@ jobs:
             fi
 
             archive_name=$(printf "%s" "$npm_package_name" | tr "/" "-")
-            npm stage publish "$RUNNER_TEMP/nomoss-release/$archive_name.tgz" --tag dev --access public --loglevel=verbose
+            npm stage publish "$RUNNER_TEMP/nomoss-release/$archive_name.tgz" --tag dev --access public
           '
 `;
 

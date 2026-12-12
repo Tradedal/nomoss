@@ -59,6 +59,23 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/nomoss-release"
           yarn workspaces foreach --all --no-private pack --out "$RUNNER_TEMP/nomoss-release/%s.tgz"
+      - name: Check release archives for private data
+        shell: bash
+        run: |
+          for archive in "$RUNNER_TEMP/nomoss-release/"*.tgz; do
+            tar -tzf "$archive" | awk '
+              /[.]tsbuildinfo$|[.]npmrc$|[.]env($|[.])|[.]pem$/ { blocked = 1 }
+              END { exit blocked }
+            '
+            tar -xOzf "$archive" | perl -ne '
+              exit 1 if m{/(Users|home)/[A-Za-z0-9._-]+/};
+              exit 1 if /(?:AKIA|ASIA)[A-Z0-9]{16}/ && !/AKIAIOSFODNN7EXAMPLE/;
+              exit 1 if /(?:gh[pousr]_|npm_)[A-Za-z0-9]{30,}/;
+              s/\b(?:0123456789[0-9]{2}|1234567890[0-9]{2}|111122223333)\b//g;
+              exit 1 if /(?:arn:[^\s"]*?:|account[^0-9]{0,12})[0-9]{12}\b/i;
+            '
+            echo "Verified $(basename "$archive")"
+          done
       - name: Verify standalone SDK archives
         run: |
           mkdir -p "$RUNNER_TEMP/nomoss-sdk-check/providers"
@@ -71,13 +88,14 @@ jobs:
           cat > smoke.mts <<'EOF'
           import { awsClientLayerLive } from "@nomoss/aws/credentials";
           import { makeIAMClient } from "@nomoss/aws/iam";
+          import { makeMediaConvertClient } from "@nomoss/aws/mediaconvert";
           import { makeSQSClient } from "@nomoss/aws/sqs";
           import { stripeClientLayer } from "@nomoss/stripe/client";
           import { makeProductsClient } from "@nomoss/stripe/client/products";
           import { TastytradeClient } from "@nomoss/tastytrade";
           import { Effect } from "effect";
 
-          if (!stripeClientLayer || !makeProductsClient || !TastytradeClient.layer) {
+          if (!makeMediaConvertClient || !stripeClientLayer || !makeProductsClient || !TastytradeClient.layer) {
             throw new Error("Missing standalone provider exports");
           }
           await Effect.runPromise(Effect.gen(function* () {
@@ -138,5 +156,5 @@ jobs:
             fi
 
             archive_name=$(printf "%s" "$npm_package_name" | tr "/" "-")
-            npm stage publish "$RUNNER_TEMP/nomoss-release/$archive_name.tgz" --tag dev --access public --loglevel=verbose
+            npm stage publish "$RUNNER_TEMP/nomoss-release/$archive_name.tgz" --tag dev --access public
           '

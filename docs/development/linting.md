@@ -12,7 +12,11 @@ Use Match for tagged decisions, Option for absence, and Result for explicit outc
 
 ## Prepare and check the code
 
-Before validation, run `yarn format` so Biome formats the configured files, organizes imports, and applies lint fixes. Use `yarn format:staged` to prepare only the staged files. The `yarn check` command includes the AWS generator guard, one full Biome pass, project compilation, and the default behavior suite. Projen runs that command during builds. The release workflow uses `yarn check:ci`, which runs the same checks and reports Biome violations without modifying the checkout.
+Run `yarn format` to organize imports and apply formatting and lint fixes to handwritten code. Use `yarn format:staged` for staged files. The `yarn check` command runs the AWS generator guard, formats handwritten code once, compiles the project, and runs the default behavior suite. Pull request builds and releases use `yarn check:ci` to report Biome violations without changing the checkout.
+
+After changing a generator, run `yarn lint:generated` to print and lint up to five randomly selected TypeScript files from the generated provider directories. Each run draws a fresh sample. Fix violations in the generator and regenerate the affected files.
+
+The project compiler follows imports into generated AWS clients. Run `yarn check:aws-sdk` to type-check the entire SDK. GitHub runs that command for pull requests that change the SDK or its build configuration. When Yarn packs the AWS provider, TypeScript checks groups of up to 64 clients in sequence. The package provides declarations for clients whose types fit the TypeScript declaration format. MediaConvert exceeds the compiler's size limit, so the package provides its checked TypeScript source for type information. All clients run compiled JavaScript.
 
 Define tooling versions and scripts in Projen and keep the generated dependency records, package manifest, and lockfile consistent with those definitions. After dependencies are installed, postinstall must run tsgo:patch so the workspace TypeScript SDK includes Effect's language service for the editor.
 
@@ -26,7 +30,7 @@ Effect tsgo recognizes annotated integer and finite checks, so `schemaNumber` ap
 
 Use yarn exec biome lint with the touched file paths during implementation. Run the project typecheck and the smallest relevant Vitest file once the affected operation is clean. Run yarn lint for a repository summary, or the full check command, only during an authorized repository review or release check.
 
-The yarn typecheck:tsgo command runs effect-tsgo tsc --build . with the project configuration. It must check Effect service requirements and public types together with TypeScript errors. Run the project check to establish whether the application's service graph is valid; a check of one file lacks the dependencies and configuration needed to answer that question.
+The `yarn typecheck:tsgo` command runs `effect-tsgo tsc --build . --checkers 1` with the project configuration. It checks Effect service requirements and public types together with TypeScript errors. Run the project check to establish whether the application's service graph is valid. A check of one file lacks the dependencies and configuration needed to answer that question.
 
 The integration configuration runs tests that need operating-system services. Report existing failures outside the batch and do not treat them as authorization for more implementation.
 
