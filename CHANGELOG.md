@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.12-dev.4](https://github.com/Tradedal/nomoss/compare/v0.0.12-dev.3...v0.0.12-dev.4) (2026-12-12)
+
+
+### Bug Fixes
+
+* **aws:** build the full SDK preview in smaller TypeScript projects ([9631f28](https://github.com/Tradedal/nomoss/commit/9631f2862d8688d80381adb42ec8e18567a3dc18))
+* **aws:** package the full SDK in smaller TypeScript projects ([375c5e1](https://github.com/Tradedal/nomoss/commit/375c5e1f67051b2f5016b5c5d39db4084a7f023c))
+
 ## [0.0.12-dev.3](https://github.com/Tradedal/nomoss/compare/v0.0.12-dev.2...v0.0.12-dev.3) (2026-12-12)
 
 
