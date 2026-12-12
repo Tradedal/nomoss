@@ -375,6 +375,7 @@ export function createAWSEndpointDeclaration<Props>(
 
 export const AWSEndpoint = Effect.fn("AWSEndpoint")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSEndpointProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -383,6 +384,7 @@ export const AWSEndpoint = Effect.fn("AWSEndpoint")(function* (input: {
   const props = yield* Schema.decodeEffect(AWSEndpointPropsSchema)(input.props);
   yield* declaration.registerEntity(AWSEndpointResourceTypeSchema, {
     propsSchema: AWSEndpointPropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSEndpointRequestSchema,
     outputsSchema: AWSEndpointOutputsSchema,
     props,

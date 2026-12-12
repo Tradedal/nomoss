@@ -338,6 +338,7 @@ export function createAWSDocumentDeclaration<Props>(
 
 export const AWSDocument = Effect.fn("AWSDocument")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSDocumentProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -346,6 +347,7 @@ export const AWSDocument = Effect.fn("AWSDocument")(function* (input: {
   const props = yield* Schema.decodeEffect(AWSDocumentPropsSchema)(input.props);
   yield* declaration.registerEntity(AWSDocumentResourceTypeSchema, {
     propsSchema: AWSDocumentPropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSDocumentRequestSchema,
     outputsSchema: AWSDocumentOutputsSchema,
     props,

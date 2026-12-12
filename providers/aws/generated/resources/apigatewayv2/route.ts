@@ -344,6 +344,7 @@ export function createAWSRouteDeclaration<Props>(
 
 export const AWSRoute = Effect.fn("AWSRoute")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSRouteProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -352,6 +353,7 @@ export const AWSRoute = Effect.fn("AWSRoute")(function* (input: {
   const props = yield* Schema.decodeEffect(AWSRoutePropsSchema)(input.props);
   yield* declaration.registerEntity(AWSRouteResourceTypeSchema, {
     propsSchema: AWSRoutePropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSRouteRequestSchema,
     outputsSchema: AWSRouteOutputsSchema,
     props,

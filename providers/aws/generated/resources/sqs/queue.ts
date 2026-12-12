@@ -382,6 +382,7 @@ export function createAWSQueueDeclaration<Props>(
 
 export const AWSQueue = Effect.fn("AWSQueue")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSQueueProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -390,6 +391,7 @@ export const AWSQueue = Effect.fn("AWSQueue")(function* (input: {
   const props = yield* Schema.decodeEffect(AWSQueuePropsSchema)(input.props);
   yield* declaration.registerEntity(AWSQueueResourceTypeSchema, {
     propsSchema: AWSQueuePropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSQueueRequestSchema,
     outputsSchema: AWSQueueOutputsSchema,
     props,

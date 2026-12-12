@@ -131,6 +131,7 @@ export function createAWSSecretTargetAttachmentDeclaration<Props>(
 export const AWSSecretTargetAttachment = Effect.fn("AWSSecretTargetAttachment")(
   function* (input: {
     logicalId: string;
+    retainOnDelete?: boolean;
     props: AWSSecretTargetAttachmentProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -143,6 +144,7 @@ export const AWSSecretTargetAttachment = Effect.fn("AWSSecretTargetAttachment")(
       AWSSecretTargetAttachmentResourceTypeSchema,
       {
         propsSchema: AWSSecretTargetAttachmentPropsSchema,
+        retainOnDelete: input.retainOnDelete,
         requestSchema: AWSSecretTargetAttachmentRequestSchema,
         outputsSchema: AWSSecretTargetAttachmentOutputsSchema,
         props,

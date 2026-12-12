@@ -163,6 +163,7 @@ export function createAWSDashboardDeclaration<Props>(
 
 export const AWSDashboard = Effect.fn("AWSDashboard")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSDashboardProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -173,6 +174,7 @@ export const AWSDashboard = Effect.fn("AWSDashboard")(function* (input: {
   );
   yield* declaration.registerEntity(AWSDashboardResourceTypeSchema, {
     propsSchema: AWSDashboardPropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSDashboardRequestSchema,
     outputsSchema: AWSDashboardOutputsSchema,
     props,

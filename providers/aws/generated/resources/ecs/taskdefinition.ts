@@ -1693,7 +1693,11 @@ export function createAWSTaskDefinitionDeclaration<Props>(
 }
 
 export const AWSTaskDefinition = Effect.fn("AWSTaskDefinition")(
-  function* (input: { logicalId: string; props: AWSTaskDefinitionProps }) {
+  function* (input: {
+    logicalId: string;
+    retainOnDelete?: boolean;
+    props: AWSTaskDefinitionProps;
+  }) {
     const graph = yield* ResourceGraphBuilder;
     const key: ResourceKey = { logicalId: input.logicalId };
     const declaration = yield* graph.resource(key);
@@ -1702,6 +1706,7 @@ export const AWSTaskDefinition = Effect.fn("AWSTaskDefinition")(
     );
     yield* declaration.registerEntity(AWSTaskDefinitionResourceTypeSchema, {
       propsSchema: AWSTaskDefinitionPropsSchema,
+      retainOnDelete: input.retainOnDelete,
       requestSchema: AWSTaskDefinitionRequestSchema,
       outputsSchema: AWSTaskDefinitionOutputsSchema,
       props,

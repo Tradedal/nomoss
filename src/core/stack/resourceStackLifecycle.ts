@@ -14,6 +14,7 @@ import {
   Match,
   Option,
   Predicate,
+  Record,
   Result,
   Schema,
   Semaphore,
@@ -24,7 +25,8 @@ import {
   PlanDecision,
   type ResourceActionResult,
   ResourceCommand,
-  type ResourceCommandResult,
+  ResourceCommandResult,
+  ResourceObservation,
 } from "../resource/lifecycle.js";
 import {
   PlanAction,
@@ -39,6 +41,7 @@ import {
 } from "../resource/model.js";
 import {
   ResourceCommandCreation,
+  ResourceCommandExecutionFailed,
   ResourceCommandPolicy,
   ResourceCommandProgress,
   ResourceCommandRemoval,
@@ -46,6 +49,7 @@ import {
   ResourceUpdateRejected,
 } from "../resource/resourceCommandPolicy.js";
 import {
+  type AdoptionReaders,
   ResourceGraphStore,
   resourceGraphStoreLayer,
 } from "../resource/resourceGraphStore.js";
@@ -73,7 +77,21 @@ import {
 export type ResourcePreparedStack = {
   readonly stackName: string;
   readonly desired: ResourceDependencyGraph;
+  readonly readers?: AdoptionReaders;
 };
+
+const adoptionReaders = Context.Reference<AdoptionReaders>(
+  "nomoss/core/stack/adoptionReaders",
+  { defaultValue: HashMap.empty },
+);
+
+const matchesIdentity = Record.isSubrecordBy(Schema.toEquivalence(Schema.Json));
+
+class ResourceAdoptionRejected extends Data.TaggedError(
+  "ResourceAdoptionRejected",
+)<{
+  readonly message: string;
+}> {}
 
 class ResourceAdoptionChanged extends Data.TaggedError(
   "ResourceAdoptionChanged",
@@ -89,6 +107,30 @@ const sameAdoption = Schema.toEquivalence(
   Schema.UndefinedOr(Schema.JsonObject),
 );
 
+// Planning and reconciliation use the reader for the saved selection.
+// A changed declaration must fail before it can read a different object.
+// See ../../../refs/effect/packages/effect/src/HashMap.ts (get).
+const checkSelections = Effect.fnUntraced(function* (
+  saved: ReadonlyArray<ResourceNode>,
+  declared: HashMap.HashMap<string, ResourceNode>,
+) {
+  yield* Effect.forEach(
+    saved,
+    ({ key: { logicalId }, adoption }) =>
+      Effect.fail(new ResourceAdoptionChanged({ logicalId })).pipe(
+        Effect.when(
+          Effect.succeed(
+            Option.exists(
+              HashMap.get(declared, logicalId),
+              (desired) => !sameAdoption(desired.adoption, adoption),
+            ),
+          ),
+        ),
+      ),
+    { discard: true },
+  );
+});
+
 export type ResourceApplyResult = {
   readonly stackName: string;
   readonly plan: ResourcePlan;
@@ -103,9 +145,7 @@ export type ResourceDestroyResult = {
   readonly resources: ReadonlyArray<ResourceNode>;
 };
 
-export interface ResourceStackPlan {
-  readonly stackName: string;
-  readonly desired: ResourceDependencyGraph;
+export interface ResourceStackPlan extends ResourcePreparedStack {
   readonly state: ResourceStateSnapshot;
   readonly plan: ResourcePlan;
 }
@@ -236,6 +276,126 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
           resource: Equal.equals(saved.resource),
           operation: Equal.equals(saved.operation),
         });
+
+      /**
+       * The readSelection operation verifies the identity returned by a
+       * declaration's reader. The original instance can use that reader for
+       * reconciliation. A replacement has its own provider identity.
+       *
+       * @see ../state/stateStore.ts (findResourceOwner)
+       * @see ../../../refs/effect/packages/effect/src/Record.ts (isSubrecordBy)
+       */
+      const readSelection = Effect.fn("ResourceStackLifecycle.readSelection")(
+        function* (
+          command: Extract<ResourceCommand, { _tag: "Adopt" | "Read" }>,
+        ) {
+          const { node } = command;
+          const { logicalId } = node.key;
+          const readers = yield* adoptionReaders;
+          const selection = Option.all({
+            reader: HashMap.get(readers, logicalId),
+            identity: Option.fromUndefinedOr(node.adoption),
+          }).pipe(Option.filter(() => resourceGeneration(node) === 0));
+
+          const reject = (message: string) =>
+            new ResourceAdoptionRejected({
+              message: logicalId + ": " + message,
+            });
+
+          return yield* Option.match(selection, {
+            onNone: () => policy.execute(command),
+            onSome: ({ reader, identity }) =>
+              Effect.gen(function* () {
+                const outputs = yield* reader;
+                yield* Effect.fail(
+                  reject("The provider returned a different identity."),
+                ).pipe(
+                  Effect.when(
+                    Effect.succeed(
+                      Record.isEmptyRecord(identity) ||
+                        !matchesIdentity(identity, outputs),
+                    ),
+                  ),
+                );
+
+                const observe = Effect.fnUntraced(function* () {
+                  const observed = yield* model.withObservedOutputs(
+                    node,
+                    outputs,
+                  );
+                  return ResourceCommandResult.Observed({
+                    observation: ResourceObservation.Present({
+                      node: observed,
+                      observed: outputs,
+                    }),
+                  });
+                });
+
+                const claim = Effect.fnUntraced(function* () {
+                  const adopted = yield* model.withOutputs(node, outputs);
+                  const creation = yield* ResourceCommandCreation.pipe(
+                    Effect.flatMap(Effect.fromOption),
+                  );
+
+                  // The adoption claim must also exclude a pending claim whose
+                  // provider outputs have yet to reach the state store.
+                  const owner = yield* creation.findOwner(
+                    (other) =>
+                      matchesSchema(node.schema)(other.schema) &&
+                      ((Schema.is(Schema.JsonObject)(other.outputs) &&
+                        matchesIdentity(identity, other.outputs)) ||
+                        (other.adoption !== undefined &&
+                          resourceGeneration(other) === 0 &&
+                          matchesIdentity(other.adoption, outputs))),
+                  );
+
+                  yield* Effect.fail(
+                    reject("Another resource already claims this identity."),
+                  ).pipe(Effect.when(Effect.succeed(Option.isSome(owner))));
+
+                  return ResourceCommandResult.Created({ node: adopted });
+                });
+
+                return yield* Match.value(command).pipe(
+                  Match.tag("Read", () => observe()),
+                  Match.tag("Adopt", () => claim()),
+                  Match.exhaustive,
+                );
+              }).pipe(
+                Effect.mapError(
+                  (cause) =>
+                    new ResourceCommandExecutionFailed({ command, cause }),
+                ),
+              ),
+          });
+        },
+      );
+
+      /**
+       * The execute operation uses the saved retention setting even after the
+       * declaration disappears. Completing removal locally releases ownership
+       * of a retained object without asking the provider to delete it.
+       *
+       * @see ../../../refs/effect/packages/effect/src/Match.ts (when and tag)
+       */
+      const execute = (command: ResourceCommand) =>
+        Match.value(command).pipe(
+          Match.when(
+            {
+              _tag: "Apply",
+              decision: {
+                _tag: Match.is("Delete", "Destroy"),
+                node: { retainOnDelete: true },
+              },
+            },
+            ({ decision }) =>
+              Effect.succeed(
+                ResourceCommandResult.Destroyed({ node: decision.node }),
+              ),
+          ),
+          Match.tag("Adopt", "Read", readSelection),
+          Match.orElse((request) => policy.execute(request)),
+        );
 
       /**
        * A create request can reach the provider before Nomoss saves the
@@ -535,7 +695,7 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
             Match.orElse(() => ResourceCommand.Apply({ decision })),
           );
 
-          const result = yield* policy.execute(command).pipe(
+          const result = yield* execute(command).pipe(
             Effect.provideService(
               ResourceCommandStackName,
               Option.some(stackName),
@@ -1063,11 +1223,15 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
       const prepare = Effect.fn("ResourceStackLifecycle.prepare")(function* (
         stackName: string,
       ) {
-        const desired = yield* graphStore.bindStack(stackName, stateStore);
+        const { desired, readers } = yield* graphStore.bindStack(
+          stackName,
+          stateStore,
+        );
 
         const prepared: ResourcePreparedStack = {
           stackName,
           desired,
+          readers,
         };
 
         return prepared;
@@ -1148,23 +1312,7 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
           ),
         );
 
-        yield* Effect.forEach(
-          state.resources,
-          (node) =>
-            Effect.fail(
-              new ResourceAdoptionChanged({ logicalId: node.key.logicalId }),
-            ).pipe(
-              Effect.when(
-                Effect.succeed(
-                  Option.exists(
-                    HashMap.get(declared, node.key.logicalId),
-                    (desired) => !sameAdoption(desired.adoption, node.adoption),
-                  ),
-                ),
-              ),
-            ),
-          { discard: true },
-        );
+        yield* checkSelections(state.resources, declared);
 
         const successors = Arr.filter(state.states, (instance) =>
           Option.exists(
@@ -1261,6 +1409,7 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
 
         const planned: ResourceApplyPlan = {
           _tag: "Apply",
+          readers: prepared.readers ?? HashMap.empty(),
           stackName: prepared.stackName,
           desired,
           state,
@@ -1302,13 +1451,15 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
           const declared = HashMap.fromIterable(
             Arr.map(
               Arr.fromIterable(Graph.nodes(prepared.desired)),
-              ([, node]) => [node.key.logicalId, node.schema] as const,
+              ([, node]) => [node.key.logicalId, node] as const,
             ),
           );
 
           const [managed, undeclared] = Arr.partition(state.resources, (node) =>
             HashMap.get(declared, node.key.logicalId).pipe(
-              Option.filter(matchesSchema(node.schema)),
+              Option.filter((desired) =>
+                matchesSchema(node.schema)(desired.schema),
+              ),
               Option.match({
                 onNone: () => Result.fail(node),
                 onSome: () => Result.succeed(node),
@@ -1316,8 +1467,14 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
             ),
           );
 
+          yield* checkSelections(managed, declared);
+
           const observations = yield* Effect.forEach(managed, (node) =>
-            policy.execute(ResourceCommand.Read({ node })).pipe(
+            execute(ResourceCommand.Read({ node })).pipe(
+              Effect.provideService(
+                adoptionReaders,
+                prepared.readers ?? HashMap.empty(),
+              ),
               Effect.provideService(
                 ResourceCommandStackName,
                 Option.some(prepared.stackName),
@@ -1480,6 +1637,11 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
             stackName,
             actions,
             concurrency,
+          ).pipe(
+            Effect.provideService(
+              adoptionReaders,
+              planned.readers ?? HashMap.empty(),
+            ),
           );
 
           const currentResources = new Map(
@@ -1530,10 +1692,12 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
               Option.getOrElse(() => node),
             );
 
-            return {
-              ...applied,
+            const managed = Struct.omit(applied, ["retainOnDelete"]);
+            const retention = Struct.pick(node, ["retainOnDelete"]);
+
+            return Struct.assign(Struct.assign(managed, retention), {
               dependencyLogicalIds: node.dependencyLogicalIds ?? [],
-            };
+            });
           });
 
           yield* stateStore.saveResources(stackName, resources);

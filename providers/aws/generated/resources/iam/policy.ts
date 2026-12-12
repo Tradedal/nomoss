@@ -166,6 +166,7 @@ export function createAWSPolicyDeclaration<Props>(
 
 export const AWSPolicy = Effect.fn("AWSPolicy")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSPolicyProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -174,6 +175,7 @@ export const AWSPolicy = Effect.fn("AWSPolicy")(function* (input: {
   const props = yield* Schema.decodeEffect(AWSPolicyPropsSchema)(input.props);
   yield* declaration.registerEntity(AWSPolicyResourceTypeSchema, {
     propsSchema: AWSPolicyPropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSPolicyRequestSchema,
     outputsSchema: AWSPolicyOutputsSchema,
     props,

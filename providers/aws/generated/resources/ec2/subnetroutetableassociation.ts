@@ -182,6 +182,7 @@ export const AWSSubnetRouteTableAssociation = Effect.fn(
   "AWSSubnetRouteTableAssociation",
 )(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSSubnetRouteTableAssociationProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -194,6 +195,7 @@ export const AWSSubnetRouteTableAssociation = Effect.fn(
     AWSSubnetRouteTableAssociationResourceTypeSchema,
     {
       propsSchema: AWSSubnetRouteTableAssociationPropsSchema,
+      retainOnDelete: input.retainOnDelete,
       requestSchema: AWSSubnetRouteTableAssociationRequestSchema,
       outputsSchema: AWSSubnetRouteTableAssociationOutputsSchema,
       props,

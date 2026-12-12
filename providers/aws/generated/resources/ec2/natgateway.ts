@@ -396,6 +396,7 @@ export function createAWSNatGatewayDeclaration<Props>(
 
 export const AWSNatGateway = Effect.fn("AWSNatGateway")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSNatGatewayProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -406,6 +407,7 @@ export const AWSNatGateway = Effect.fn("AWSNatGateway")(function* (input: {
   );
   yield* declaration.registerEntity(AWSNatGatewayResourceTypeSchema, {
     propsSchema: AWSNatGatewayPropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSNatGatewayRequestSchema,
     outputsSchema: AWSNatGatewayOutputsSchema,
     props,

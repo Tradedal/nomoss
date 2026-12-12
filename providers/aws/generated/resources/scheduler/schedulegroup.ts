@@ -254,7 +254,11 @@ export function createAWSScheduleGroupDeclaration<Props>(
 }
 
 export const AWSScheduleGroup = Effect.fn("AWSScheduleGroup")(
-  function* (input: { logicalId: string; props: AWSScheduleGroupProps }) {
+  function* (input: {
+    logicalId: string;
+    retainOnDelete?: boolean;
+    props: AWSScheduleGroupProps;
+  }) {
     const graph = yield* ResourceGraphBuilder;
     const key: ResourceKey = { logicalId: input.logicalId };
     const declaration = yield* graph.resource(key);
@@ -263,6 +267,7 @@ export const AWSScheduleGroup = Effect.fn("AWSScheduleGroup")(
     );
     yield* declaration.registerEntity(AWSScheduleGroupResourceTypeSchema, {
       propsSchema: AWSScheduleGroupPropsSchema,
+      retainOnDelete: input.retainOnDelete,
       requestSchema: AWSScheduleGroupRequestSchema,
       outputsSchema: AWSScheduleGroupOutputsSchema,
       props,

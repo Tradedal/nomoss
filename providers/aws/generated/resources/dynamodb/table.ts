@@ -816,6 +816,7 @@ export function createAWSTableDeclaration<Props>(
 
 export const AWSTable = Effect.fn("AWSTable")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSTableProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -824,6 +825,7 @@ export const AWSTable = Effect.fn("AWSTable")(function* (input: {
   const props = yield* Schema.decodeEffect(AWSTablePropsSchema)(input.props);
   yield* declaration.registerEntity(AWSTableResourceTypeSchema, {
     propsSchema: AWSTablePropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSTableRequestSchema,
     outputsSchema: AWSTableOutputsSchema,
     props,

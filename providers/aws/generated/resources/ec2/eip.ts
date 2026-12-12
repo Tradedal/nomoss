@@ -242,6 +242,7 @@ export function createAWSEIPDeclaration<Props>(
 
 export const AWSEIP = Effect.fn("AWSEIP")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSEIPProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -250,6 +251,7 @@ export const AWSEIP = Effect.fn("AWSEIP")(function* (input: {
   const props = yield* Schema.decodeEffect(AWSEIPPropsSchema)(input.props);
   yield* declaration.registerEntity(AWSEIPResourceTypeSchema, {
     propsSchema: AWSEIPPropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSEIPRequestSchema,
     outputsSchema: AWSEIPOutputsSchema,
     props,

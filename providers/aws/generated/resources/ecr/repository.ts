@@ -415,6 +415,7 @@ export function createAWSRepositoryDeclaration<Props>(
 
 export const AWSRepository = Effect.fn("AWSRepository")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSRepositoryProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -425,6 +426,7 @@ export const AWSRepository = Effect.fn("AWSRepository")(function* (input: {
   );
   yield* declaration.registerEntity(AWSRepositoryResourceTypeSchema, {
     propsSchema: AWSRepositoryPropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSRepositoryRequestSchema,
     outputsSchema: AWSRepositoryOutputsSchema,
     props,

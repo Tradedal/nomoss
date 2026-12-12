@@ -275,6 +275,7 @@ export function createAWSStageDeclaration<Props>(
 
 export const AWSStage = Effect.fn("AWSStage")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSStageProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -283,6 +284,7 @@ export const AWSStage = Effect.fn("AWSStage")(function* (input: {
   const props = yield* Schema.decodeEffect(AWSStagePropsSchema)(input.props);
   yield* declaration.registerEntity(AWSStageResourceTypeSchema, {
     propsSchema: AWSStagePropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSStageRequestSchema,
     outputsSchema: AWSStageOutputsSchema,
     props,

@@ -133,6 +133,7 @@ export function createAWSApiCacheDeclaration<Props>(
 
 export const AWSApiCache = Effect.fn("AWSApiCache")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSApiCacheProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -141,6 +142,7 @@ export const AWSApiCache = Effect.fn("AWSApiCache")(function* (input: {
   const props = yield* Schema.decodeEffect(AWSApiCachePropsSchema)(input.props);
   yield* declaration.registerEntity(AWSApiCacheResourceTypeSchema, {
     propsSchema: AWSApiCachePropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSApiCacheRequestSchema,
     outputsSchema: AWSApiCacheOutputsSchema,
     props,

@@ -504,6 +504,7 @@ export function createAWSVPCEndpointDeclaration<Props>(
 
 export const AWSVPCEndpoint = Effect.fn("AWSVPCEndpoint")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSVPCEndpointProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -514,6 +515,7 @@ export const AWSVPCEndpoint = Effect.fn("AWSVPCEndpoint")(function* (input: {
   );
   yield* declaration.registerEntity(AWSVPCEndpointResourceTypeSchema, {
     propsSchema: AWSVPCEndpointPropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSVPCEndpointRequestSchema,
     outputsSchema: AWSVPCEndpointOutputsSchema,
     props,

@@ -340,7 +340,11 @@ export function createAWSSecurityGroupDeclaration<Props>(
 }
 
 export const AWSSecurityGroup = Effect.fn("AWSSecurityGroup")(
-  function* (input: { logicalId: string; props: AWSSecurityGroupProps }) {
+  function* (input: {
+    logicalId: string;
+    retainOnDelete?: boolean;
+    props: AWSSecurityGroupProps;
+  }) {
     const graph = yield* ResourceGraphBuilder;
     const key: ResourceKey = { logicalId: input.logicalId };
     const declaration = yield* graph.resource(key);
@@ -349,6 +353,7 @@ export const AWSSecurityGroup = Effect.fn("AWSSecurityGroup")(
     );
     yield* declaration.registerEntity(AWSSecurityGroupResourceTypeSchema, {
       propsSchema: AWSSecurityGroupPropsSchema,
+      retainOnDelete: input.retainOnDelete,
       requestSchema: AWSSecurityGroupRequestSchema,
       outputsSchema: AWSSecurityGroupOutputsSchema,
       props,

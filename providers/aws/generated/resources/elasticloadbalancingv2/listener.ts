@@ -1053,6 +1053,7 @@ export function createAWSListenerDeclaration<Props>(
 
 export const AWSListener = Effect.fn("AWSListener")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSListenerProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -1061,6 +1062,7 @@ export const AWSListener = Effect.fn("AWSListener")(function* (input: {
   const props = yield* Schema.decodeEffect(AWSListenerPropsSchema)(input.props);
   yield* declaration.registerEntity(AWSListenerResourceTypeSchema, {
     propsSchema: AWSListenerPropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSListenerRequestSchema,
     outputsSchema: AWSListenerOutputsSchema,
     props,

@@ -567,6 +567,7 @@ export function createAWSTargetGroupDeclaration<Props>(
 
 export const AWSTargetGroup = Effect.fn("AWSTargetGroup")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSTargetGroupProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -577,6 +578,7 @@ export const AWSTargetGroup = Effect.fn("AWSTargetGroup")(function* (input: {
   );
   yield* declaration.registerEntity(AWSTargetGroupResourceTypeSchema, {
     propsSchema: AWSTargetGroupPropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSTargetGroupRequestSchema,
     outputsSchema: AWSTargetGroupOutputsSchema,
     props,

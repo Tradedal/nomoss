@@ -313,6 +313,7 @@ export function createAWSHostedZoneDeclaration<Props>(
 
 export const AWSHostedZone = Effect.fn("AWSHostedZone")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSHostedZoneProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -323,6 +324,7 @@ export const AWSHostedZone = Effect.fn("AWSHostedZone")(function* (input: {
   );
   yield* declaration.registerEntity(AWSHostedZoneResourceTypeSchema, {
     propsSchema: AWSHostedZonePropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSHostedZoneRequestSchema,
     outputsSchema: AWSHostedZoneOutputsSchema,
     props,

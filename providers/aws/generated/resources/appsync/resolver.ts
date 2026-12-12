@@ -403,6 +403,7 @@ export function createAWSResolverDeclaration<Props>(
 
 export const AWSResolver = Effect.fn("AWSResolver")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSResolverProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -411,6 +412,7 @@ export const AWSResolver = Effect.fn("AWSResolver")(function* (input: {
   const props = yield* Schema.decodeEffect(AWSResolverPropsSchema)(input.props);
   yield* declaration.registerEntity(AWSResolverResourceTypeSchema, {
     propsSchema: AWSResolverPropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSResolverRequestSchema,
     outputsSchema: AWSResolverOutputsSchema,
     props,

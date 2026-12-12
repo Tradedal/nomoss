@@ -240,6 +240,7 @@ export function createAWSApiKeyDeclaration<Props>(
 
 export const AWSApiKey = Effect.fn("AWSApiKey")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSApiKeyProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -248,6 +249,7 @@ export const AWSApiKey = Effect.fn("AWSApiKey")(function* (input: {
   const props = yield* Schema.decodeEffect(AWSApiKeyPropsSchema)(input.props);
   yield* declaration.registerEntity(AWSApiKeyResourceTypeSchema, {
     propsSchema: AWSApiKeyPropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSApiKeyRequestSchema,
     outputsSchema: AWSApiKeyOutputsSchema,
     props,

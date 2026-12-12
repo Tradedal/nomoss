@@ -419,6 +419,8 @@ export const ResourceNodeSchema = Schema.Struct({
   props: Schema.Json,
   outputs: Schema.Json,
   adoption: Schema.optionalKey(Schema.JsonObject),
+  /** A saved true value releases ownership on removal without deleting the provider object. */
+  retainOnDelete: Schema.optionalKey(Schema.Boolean),
   cloudControlIdentifier: Schema.optionalKey(Schema.NonEmptyString),
   relationships: Schema.optionalKey(Schema.Array(ResourceRelationshipSchema)),
   dependencyLogicalIds: Schema.optionalKey(Schema.Array(Schema.NonEmptyString)),
@@ -852,6 +854,7 @@ export class ResourceModel extends Context.Service<ResourceModel>()(
           OutputsSchema extends Schema.Schema<Outputs>,
         >(input: {
           readonly key: ResourceKey;
+          readonly retainOnDelete?: boolean | undefined;
           readonly propsSchema: PropsSchema;
           readonly outputsSchema: OutputsSchema;
           readonly requestSchema?: Schema.Schema<Schema.Json> | undefined;
@@ -891,25 +894,26 @@ export class ResourceModel extends Context.Service<ResourceModel>()(
           );
 
           const relationships = relationshipsFromProps(resourceProps);
-
+          const declaration = {
+            key: input.key,
+            schema,
+            props: resourceProps,
+            outputs: resourceOutputs,
+          };
+          const removal = Option.match(
+            Option.fromUndefinedOr(input.retainOnDelete),
+            {
+              onNone: () => declaration,
+              onSome: (retainOnDelete) =>
+                Struct.assign(declaration, { retainOnDelete }),
+            },
+          );
           const resourceNode: ResourceNode = yield* Schema.decodeEffect(
             ResourceNodeSchema,
           )(
-            Match.value(relationships.length).pipe(
-              Match.when(0, () => ({
-                key: input.key,
-                schema,
-                props: resourceProps,
-                outputs: resourceOutputs,
-              })),
-              Match.orElse(() => ({
-                key: input.key,
-                schema,
-                props: resourceProps,
-                outputs: resourceOutputs,
-                relationships,
-              })),
-            ),
+            Arr.isReadonlyArrayNonEmpty(relationships)
+              ? Struct.assign(removal, { relationships })
+              : removal,
           );
 
           return resourceNode;

@@ -146,6 +146,7 @@ export function createAWSRegistryDeclaration<Props>(
 
 export const AWSRegistry = Effect.fn("AWSRegistry")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSRegistryProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -154,6 +155,7 @@ export const AWSRegistry = Effect.fn("AWSRegistry")(function* (input: {
   const props = yield* Schema.decodeEffect(AWSRegistryPropsSchema)(input.props);
   yield* declaration.registerEntity(AWSRegistryResourceTypeSchema, {
     propsSchema: AWSRegistryPropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSRegistryRequestSchema,
     outputsSchema: AWSRegistryOutputsSchema,
     props,

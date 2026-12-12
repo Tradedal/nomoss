@@ -257,7 +257,11 @@ export function createAWSRotationScheduleDeclaration<Props>(
 }
 
 export const AWSRotationSchedule = Effect.fn("AWSRotationSchedule")(
-  function* (input: { logicalId: string; props: AWSRotationScheduleProps }) {
+  function* (input: {
+    logicalId: string;
+    retainOnDelete?: boolean;
+    props: AWSRotationScheduleProps;
+  }) {
     const graph = yield* ResourceGraphBuilder;
     const key: ResourceKey = { logicalId: input.logicalId };
     const declaration = yield* graph.resource(key);
@@ -266,6 +270,7 @@ export const AWSRotationSchedule = Effect.fn("AWSRotationSchedule")(
     );
     yield* declaration.registerEntity(AWSRotationScheduleResourceTypeSchema, {
       propsSchema: AWSRotationSchedulePropsSchema,
+      retainOnDelete: input.retainOnDelete,
       requestSchema: AWSRotationScheduleRequestSchema,
       outputsSchema: AWSRotationScheduleOutputsSchema,
       props,

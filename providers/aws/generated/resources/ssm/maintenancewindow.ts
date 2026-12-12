@@ -184,7 +184,11 @@ export function createAWSMaintenanceWindowDeclaration<Props>(
 }
 
 export const AWSMaintenanceWindow = Effect.fn("AWSMaintenanceWindow")(
-  function* (input: { logicalId: string; props: AWSMaintenanceWindowProps }) {
+  function* (input: {
+    logicalId: string;
+    retainOnDelete?: boolean;
+    props: AWSMaintenanceWindowProps;
+  }) {
     const graph = yield* ResourceGraphBuilder;
     const key: ResourceKey = { logicalId: input.logicalId };
     const declaration = yield* graph.resource(key);
@@ -193,6 +197,7 @@ export const AWSMaintenanceWindow = Effect.fn("AWSMaintenanceWindow")(
     );
     yield* declaration.registerEntity(AWSMaintenanceWindowResourceTypeSchema, {
       propsSchema: AWSMaintenanceWindowPropsSchema,
+      retainOnDelete: input.retainOnDelete,
       requestSchema: AWSMaintenanceWindowRequestSchema,
       outputsSchema: AWSMaintenanceWindowOutputsSchema,
       props,

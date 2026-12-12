@@ -460,6 +460,7 @@ export function createAWSRestApiDeclaration<Props>(
 
 export const AWSRestApi = Effect.fn("AWSRestApi")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSRestApiProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -468,6 +469,7 @@ export const AWSRestApi = Effect.fn("AWSRestApi")(function* (input: {
   const props = yield* Schema.decodeEffect(AWSRestApiPropsSchema)(input.props);
   yield* declaration.registerEntity(AWSRestApiResourceTypeSchema, {
     propsSchema: AWSRestApiPropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSRestApiRequestSchema,
     outputsSchema: AWSRestApiOutputsSchema,
     props,

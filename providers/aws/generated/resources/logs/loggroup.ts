@@ -357,6 +357,7 @@ export function createAWSLogGroupDeclaration<Props>(
 
 export const AWSLogGroup = Effect.fn("AWSLogGroup")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSLogGroupProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -365,6 +366,7 @@ export const AWSLogGroup = Effect.fn("AWSLogGroup")(function* (input: {
   const props = yield* Schema.decodeEffect(AWSLogGroupPropsSchema)(input.props);
   yield* declaration.registerEntity(AWSLogGroupResourceTypeSchema, {
     propsSchema: AWSLogGroupPropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSLogGroupRequestSchema,
     outputsSchema: AWSLogGroupOutputsSchema,
     props,

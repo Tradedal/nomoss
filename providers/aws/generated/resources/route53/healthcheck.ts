@@ -398,6 +398,7 @@ export function createAWSHealthCheckDeclaration<Props>(
 
 export const AWSHealthCheck = Effect.fn("AWSHealthCheck")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSHealthCheckProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -408,6 +409,7 @@ export const AWSHealthCheck = Effect.fn("AWSHealthCheck")(function* (input: {
   );
   yield* declaration.registerEntity(AWSHealthCheckResourceTypeSchema, {
     propsSchema: AWSHealthCheckPropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSHealthCheckRequestSchema,
     outputsSchema: AWSHealthCheckOutputsSchema,
     props,

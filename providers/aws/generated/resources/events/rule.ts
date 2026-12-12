@@ -882,6 +882,7 @@ export function createAWSRuleDeclaration<Props>(
 
 export const AWSRule = Effect.fn("AWSRule")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSRuleProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -890,6 +891,7 @@ export const AWSRule = Effect.fn("AWSRule")(function* (input: {
   const props = yield* Schema.decodeEffect(AWSRulePropsSchema)(input.props);
   yield* declaration.registerEntity(AWSRuleResourceTypeSchema, {
     propsSchema: AWSRulePropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSRuleRequestSchema,
     outputsSchema: AWSRuleOutputsSchema,
     props,

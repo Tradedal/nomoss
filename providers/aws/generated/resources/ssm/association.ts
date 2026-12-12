@@ -530,6 +530,7 @@ export function createAWSAssociationDeclaration<Props>(
 
 export const AWSAssociation = Effect.fn("AWSAssociation")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSAssociationProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -540,6 +541,7 @@ export const AWSAssociation = Effect.fn("AWSAssociation")(function* (input: {
   );
   yield* declaration.registerEntity(AWSAssociationResourceTypeSchema, {
     propsSchema: AWSAssociationPropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSAssociationRequestSchema,
     outputsSchema: AWSAssociationOutputsSchema,
     props,

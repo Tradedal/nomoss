@@ -163,7 +163,11 @@ export function createAWSOriginAccessControlDeclaration<Props>(
 }
 
 export const AWSOriginAccessControl = Effect.fn("AWSOriginAccessControl")(
-  function* (input: { logicalId: string; props: AWSOriginAccessControlProps }) {
+  function* (input: {
+    logicalId: string;
+    retainOnDelete?: boolean;
+    props: AWSOriginAccessControlProps;
+  }) {
     const graph = yield* ResourceGraphBuilder;
     const key: ResourceKey = { logicalId: input.logicalId };
     const declaration = yield* graph.resource(key);
@@ -174,6 +178,7 @@ export const AWSOriginAccessControl = Effect.fn("AWSOriginAccessControl")(
       AWSOriginAccessControlResourceTypeSchema,
       {
         propsSchema: AWSOriginAccessControlPropsSchema,
+        retainOnDelete: input.retainOnDelete,
         requestSchema: AWSOriginAccessControlRequestSchema,
         outputsSchema: AWSOriginAccessControlOutputsSchema,
         props,

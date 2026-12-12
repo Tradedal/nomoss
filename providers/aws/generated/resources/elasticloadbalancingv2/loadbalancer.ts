@@ -553,6 +553,7 @@ export function createAWSLoadBalancerDeclaration<Props>(
 
 export const AWSLoadBalancer = Effect.fn("AWSLoadBalancer")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSLoadBalancerProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -563,6 +564,7 @@ export const AWSLoadBalancer = Effect.fn("AWSLoadBalancer")(function* (input: {
   );
   yield* declaration.registerEntity(AWSLoadBalancerResourceTypeSchema, {
     propsSchema: AWSLoadBalancerPropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSLoadBalancerRequestSchema,
     outputsSchema: AWSLoadBalancerOutputsSchema,
     props,

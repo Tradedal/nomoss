@@ -157,6 +157,7 @@ export function createAWSCertificateDeclaration<Props>(
 
 export const AWSCertificate = Effect.fn("AWSCertificate")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSCertificateProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -167,6 +168,7 @@ export const AWSCertificate = Effect.fn("AWSCertificate")(function* (input: {
   );
   yield* declaration.registerEntity(AWSCertificateResourceTypeSchema, {
     propsSchema: AWSCertificatePropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSCertificateRequestSchema,
     outputsSchema: AWSCertificateOutputsSchema,
     props,

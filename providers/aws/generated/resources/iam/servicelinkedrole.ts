@@ -143,7 +143,11 @@ export function createAWSServiceLinkedRoleDeclaration<Props>(
 }
 
 export const AWSServiceLinkedRole = Effect.fn("AWSServiceLinkedRole")(
-  function* (input: { logicalId: string; props: AWSServiceLinkedRoleProps }) {
+  function* (input: {
+    logicalId: string;
+    retainOnDelete?: boolean;
+    props: AWSServiceLinkedRoleProps;
+  }) {
     const graph = yield* ResourceGraphBuilder;
     const key: ResourceKey = { logicalId: input.logicalId };
     const declaration = yield* graph.resource(key);
@@ -152,6 +156,7 @@ export const AWSServiceLinkedRole = Effect.fn("AWSServiceLinkedRole")(
     );
     yield* declaration.registerEntity(AWSServiceLinkedRoleResourceTypeSchema, {
       propsSchema: AWSServiceLinkedRolePropsSchema,
+      retainOnDelete: input.retainOnDelete,
       requestSchema: AWSServiceLinkedRoleRequestSchema,
       outputsSchema: AWSServiceLinkedRoleOutputsSchema,
       props,

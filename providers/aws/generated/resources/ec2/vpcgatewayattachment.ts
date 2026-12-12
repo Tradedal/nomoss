@@ -236,6 +236,7 @@ export function createAWSVPCGatewayAttachmentDeclaration<Props>(
 export const AWSVPCGatewayAttachment = Effect.fn("AWSVPCGatewayAttachment")(
   function* (input: {
     logicalId: string;
+    retainOnDelete?: boolean;
     props: AWSVPCGatewayAttachmentProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -248,6 +249,7 @@ export const AWSVPCGatewayAttachment = Effect.fn("AWSVPCGatewayAttachment")(
       AWSVPCGatewayAttachmentResourceTypeSchema,
       {
         propsSchema: AWSVPCGatewayAttachmentPropsSchema,
+        retainOnDelete: input.retainOnDelete,
         requestSchema: AWSVPCGatewayAttachmentRequestSchema,
         outputsSchema: AWSVPCGatewayAttachmentOutputsSchema,
         props,

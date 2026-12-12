@@ -1080,7 +1080,11 @@ export function createAWSEventSourceMappingDeclaration<Props>(
 }
 
 export const AWSEventSourceMapping = Effect.fn("AWSEventSourceMapping")(
-  function* (input: { logicalId: string; props: AWSEventSourceMappingProps }) {
+  function* (input: {
+    logicalId: string;
+    retainOnDelete?: boolean;
+    props: AWSEventSourceMappingProps;
+  }) {
     const graph = yield* ResourceGraphBuilder;
     const key: ResourceKey = { logicalId: input.logicalId };
     const declaration = yield* graph.resource(key);
@@ -1089,6 +1093,7 @@ export const AWSEventSourceMapping = Effect.fn("AWSEventSourceMapping")(
     );
     yield* declaration.registerEntity(AWSEventSourceMappingResourceTypeSchema, {
       propsSchema: AWSEventSourceMappingPropsSchema,
+      retainOnDelete: input.retainOnDelete,
       requestSchema: AWSEventSourceMappingRequestSchema,
       outputsSchema: AWSEventSourceMappingOutputsSchema,
       props,
