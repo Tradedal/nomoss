@@ -55,6 +55,28 @@ import type { AwsServiceResourcePreparation } from "./model.js";
 
 const factory = ts.factory;
 
+/**
+ * The resourceDeclarationType helper gives the management registry the same
+ * module and export names as the declaration. A policy registration needs
+ * only the verified Registry type name to locate the published schemas.
+ *
+ * @see ../awsResources/awsResourceDefinition.ts (RegistryResourceSchema)
+ * @see ../../refs/effect/packages/effect/src/String.ts (split)
+ */
+export const resourceDeclarationType = (typeName: string) => {
+  const [provider, service, resource] = Str.split(typeName, "::");
+
+  return {
+    name: `${provider}${resource}`,
+    type: {
+      provider: "aws",
+      service: Str.toLowerCase(service),
+      resource: Str.toLowerCase(resource),
+      operation: "create",
+    },
+  } as const;
+};
+
 class ResourcePattern extends Data.Class<{
   readonly source: string;
   readonly flags: string;
@@ -421,7 +443,10 @@ export class AwsServiceResourceDeclarations extends Context.Service<AwsServiceRe
           const registration = factory.createObjectLiteralExpression(
             [
               property("propsSchema", identifier(`${name}PropsSchema`)),
-              property("retainOnDelete", access(identifier("input"), "retainOnDelete")),
+              property(
+                "retainOnDelete",
+                access(identifier("input"), "retainOnDelete"),
+              ),
               property("requestSchema", identifier(`${name}RequestSchema`)),
               property("outputsSchema", identifier(`${name}OutputsSchema`)),
               factory.createShorthandPropertyAssignment("props"),
@@ -519,18 +544,14 @@ export class AwsServiceResourceDeclarations extends Context.Service<AwsServiceRe
           (resource) => resource.definition.typeName === typeName,
         ).pipe(Effect.fromOption);
 
-        const [provider, service, resource] = Str.split(typeName, "::");
-
-        const name = `${provider}${resource}`;
-        const serviceId = Str.toLowerCase(service);
-        const resourceId = Str.toLowerCase(resource);
+        const { name, type } = resourceDeclarationType(typeName);
 
         // Native resource identities use the service and resource names in the
         // Registry type. Output classifications retain the selected Registry
         // paths so core reads the provider's saved model consistently.
         const catalog: ResourceOutputCatalog = {
           ...prepared.outputCatalog,
-          resource: resourceId,
+          resource: type.resource,
           createOnlyProperties: registry.createOnlyProperties,
           writeOnlyProperties: registry.writeOnlyProperties,
         };
@@ -598,14 +619,10 @@ export class AwsServiceResourceDeclarations extends Context.Service<AwsServiceRe
           Match.exhaustive,
         );
 
-        const metadata: ResourceSchemaAnnotation = {
-          provider: "aws",
-          service: serviceId,
-          resource: resourceId,
-          operation: "create",
+        const metadata: ResourceSchemaAnnotation = Struct.assign(type, {
           stateSecretOutputKeys: prepared.stateSecretOutputKeys ?? [],
           primaryIdentifier: registry.primaryIdentifier,
-        };
+        });
 
         const outputMetadata = Option.match(
           Option.fromUndefinedOr(prepared.stableOutputsOnUpdate),
