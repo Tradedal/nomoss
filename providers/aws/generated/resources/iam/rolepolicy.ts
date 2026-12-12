@@ -3,15 +3,15 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
-  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 export type AWSRolePolicyProps = typeof AWSRolePolicyPropsSchema.Type;
 
@@ -102,117 +102,108 @@ export const AWSRolePolicyRequestSchema = Schema.Struct({
   }),
 });
 
+/**
+ * The AWSRolePolicyResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSRolePolicyResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("iam"),
-  resource: Schema.Literal("rolepolicy"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("iam"),
+  resource: Schema.tag("rolepolicy"),
 });
 
 /**
- * The AWSRolePolicyResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSRolePolicyResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class AWSRolePolicyResource<
   Props = AWSRolePolicyProps,
-> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "iam";
-  readonly resource: "rolepolicy";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "iam",
-        resource: "rolepolicy",
-      },
-    });
-  }
+> extends ResourceDeclaration<
+  typeof AWSRolePolicyResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The PolicyName getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The PolicyName getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get PolicyName(): Required<AWSRolePolicyOutputs>["PolicyName"] {
-    const value: Required<AWSRolePolicyOutputs>["PolicyName"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "PolicyName",
-        AWSRolePolicyOutputsSchema.fields.PolicyName,
-      );
-    return value;
+  get PolicyName() {
+    return this.readOutput(
+      "PolicyName",
+      AWSRolePolicyOutputsSchema.fields.PolicyName,
+    );
   }
   /**
-   * The RoleName getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The RoleName getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get RoleName(): Required<AWSRolePolicyOutputs>["RoleName"] {
-    const value: Required<AWSRolePolicyOutputs>["RoleName"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "RoleName",
-        AWSRolePolicyOutputsSchema.fields.RoleName,
-      );
-    return value;
+  get RoleName() {
+    return this.readOutput(
+      "RoleName",
+      AWSRolePolicyOutputsSchema.fields.RoleName,
+    );
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<Name extends keyof typeof AWSRolePolicyOutputsSchema.fields>(
     name: Name,
   ) {
-    return new ResourceOutput(
-      this.key,
-      name,
-      Schema.toType(AWSRolePolicyOutputsSchema.fields[name]),
-    );
+    return this.outputReference(AWSRolePolicyOutputsSchema.fields, name);
   }
 }
 
 /**
- * The createAWSRolePolicyDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSRolePolicyDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSRolePolicyDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof AWSRolePolicyResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSRolePolicyResource<Props> {
-  const resource: AWSRolePolicyResource<Props> =
-    new AWSRolePolicyResource<Props>(key, props, binding);
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => AWSRolePolicyResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new AWSRolePolicyResource(fields);
 }
 
+/**
+ * The AWSRolePolicy function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSRolePolicy = Effect.fn("AWSRolePolicy")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
   props: AWSRolePolicyProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-  const key: ResourceKey = { logicalId: input.logicalId };
-  const declaration = yield* graph.resource(key);
   const props = yield* Schema.decodeEffect(AWSRolePolicyPropsSchema)(
     input.props,
   );
-  yield* declaration.registerEntity(AWSRolePolicyResourceTypeSchema, {
-    propsSchema: AWSRolePolicyPropsSchema,
-    retainOnDelete: input.retainOnDelete,
-    requestSchema: AWSRolePolicyRequestSchema,
-    outputsSchema: AWSRolePolicyOutputsSchema,
-    props,
-  });
+  const declaration = yield* graph.resource({ logicalId: input.logicalId });
+  const entity = yield* declaration.registerEntity(
+    AWSRolePolicyResourceTypeSchema,
+    {
+      propsSchema: AWSRolePolicyPropsSchema,
+      requestSchema: AWSRolePolicyRequestSchema,
+      outputsSchema: AWSRolePolicyOutputsSchema,
+      props,
+      retainOnDelete: input.retainOnDelete,
+    },
+  );
   const resource: AWSRolePolicyResource = createAWSRolePolicyDeclaration(
-    key,
+    entity,
     props,
     declaration.outputs,
   );

@@ -3,14 +3,14 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
-  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 const VolumeId = Schema.String.annotate({
   description: "The ID of the Amazon EBS volume",
@@ -122,97 +122,86 @@ export const AWSVolumeAttachmentRequestSchema = Schema.Struct({
   EbsCardIndex: Schema.optionalKey(EbsCardIndex),
 });
 
+/**
+ * The AWSVolumeAttachmentResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSVolumeAttachmentResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("ec2"),
-  resource: Schema.Literal("volumeattachment"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("ec2"),
+  resource: Schema.tag("volumeattachment"),
 });
 
 /**
- * The AWSVolumeAttachmentResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSVolumeAttachmentResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class AWSVolumeAttachmentResource<
   Props = AWSVolumeAttachmentProps,
-> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "ec2";
-  readonly resource: "volumeattachment";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "ec2",
-        resource: "volumeattachment",
-      },
-    });
-  }
+> extends ResourceDeclaration<
+  typeof AWSVolumeAttachmentResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The VolumeId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The VolumeId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get VolumeId(): Required<AWSVolumeAttachmentOutputs>["VolumeId"] {
-    const value: Required<AWSVolumeAttachmentOutputs>["VolumeId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "VolumeId",
-        AWSVolumeAttachmentOutputsSchema.fields.VolumeId,
-      );
-    return value;
+  get VolumeId() {
+    return this.readOutput(
+      "VolumeId",
+      AWSVolumeAttachmentOutputsSchema.fields.VolumeId,
+    );
   }
   /**
-   * The InstanceId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The InstanceId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get InstanceId(): Required<AWSVolumeAttachmentOutputs>["InstanceId"] {
-    const value: Required<AWSVolumeAttachmentOutputs>["InstanceId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "InstanceId",
-        AWSVolumeAttachmentOutputsSchema.fields.InstanceId,
-      );
-    return value;
+  get InstanceId() {
+    return this.readOutput(
+      "InstanceId",
+      AWSVolumeAttachmentOutputsSchema.fields.InstanceId,
+    );
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<Name extends keyof typeof AWSVolumeAttachmentOutputsSchema.fields>(
     name: Name,
   ) {
-    return new ResourceOutput(
-      this.key,
-      name,
-      Schema.toType(AWSVolumeAttachmentOutputsSchema.fields[name]),
-    );
+    return this.outputReference(AWSVolumeAttachmentOutputsSchema.fields, name);
   }
 }
 
 /**
- * The createAWSVolumeAttachmentDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSVolumeAttachmentDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSVolumeAttachmentDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof AWSVolumeAttachmentResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSVolumeAttachmentResource<Props> {
-  const resource: AWSVolumeAttachmentResource<Props> =
-    new AWSVolumeAttachmentResource<Props>(key, props, binding);
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => AWSVolumeAttachmentResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new AWSVolumeAttachmentResource(fields);
 }
 
+/**
+ * The AWSVolumeAttachment function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSVolumeAttachment = Effect.fn("AWSVolumeAttachment")(
   function* (input: {
     logicalId: string;
@@ -220,20 +209,22 @@ export const AWSVolumeAttachment = Effect.fn("AWSVolumeAttachment")(
     props: AWSVolumeAttachmentProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
-    const key: ResourceKey = { logicalId: input.logicalId };
-    const declaration = yield* graph.resource(key);
     const props = yield* Schema.decodeEffect(AWSVolumeAttachmentPropsSchema)(
       input.props,
     );
-    yield* declaration.registerEntity(AWSVolumeAttachmentResourceTypeSchema, {
-      propsSchema: AWSVolumeAttachmentPropsSchema,
-      retainOnDelete: input.retainOnDelete,
-      requestSchema: AWSVolumeAttachmentRequestSchema,
-      outputsSchema: AWSVolumeAttachmentOutputsSchema,
-      props,
-    });
+    const declaration = yield* graph.resource({ logicalId: input.logicalId });
+    const entity = yield* declaration.registerEntity(
+      AWSVolumeAttachmentResourceTypeSchema,
+      {
+        propsSchema: AWSVolumeAttachmentPropsSchema,
+        requestSchema: AWSVolumeAttachmentRequestSchema,
+        outputsSchema: AWSVolumeAttachmentOutputsSchema,
+        props,
+        retainOnDelete: input.retainOnDelete,
+      },
+    );
     const resource: AWSVolumeAttachmentResource =
-      createAWSVolumeAttachmentDeclaration(key, props, declaration.outputs);
+      createAWSVolumeAttachmentDeclaration(entity, props, declaration.outputs);
     return resource;
   },
 );

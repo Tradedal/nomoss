@@ -3,15 +3,15 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
-  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 export type AWSManagedPolicyProps = typeof AWSManagedPolicyPropsSchema.Type;
 
@@ -228,187 +228,148 @@ export const AWSManagedPolicyRequestSchema = Schema.Struct({
   ),
 });
 
+/**
+ * The AWSManagedPolicyResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSManagedPolicyResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("iam"),
-  resource: Schema.Literal("managedpolicy"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("iam"),
+  resource: Schema.tag("managedpolicy"),
 });
 
 /**
- * The AWSManagedPolicyResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSManagedPolicyResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class AWSManagedPolicyResource<
   Props = AWSManagedPolicyProps,
-> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "iam";
-  readonly resource: "managedpolicy";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "iam",
-        resource: "managedpolicy",
-      },
-    });
-  }
+> extends ResourceDeclaration<
+  typeof AWSManagedPolicyResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The PolicyArn getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The PolicyArn getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get PolicyArn(): Required<AWSManagedPolicyOutputs>["PolicyArn"] {
-    const value: Required<AWSManagedPolicyOutputs>["PolicyArn"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "PolicyArn",
-        Schema.requiredKey(AWSManagedPolicyOutputsSchema.fields.PolicyArn),
-      );
-    return value;
+  get PolicyArn() {
+    return this.readOutput(
+      "PolicyArn",
+      Schema.requiredKey(AWSManagedPolicyOutputsSchema.fields.PolicyArn),
+    );
   }
   /**
-   * The AttachmentCount getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The AttachmentCount getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get AttachmentCount(): Required<AWSManagedPolicyOutputs>["AttachmentCount"] {
-    const value: Required<AWSManagedPolicyOutputs>["AttachmentCount"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "AttachmentCount",
-        Schema.requiredKey(
-          AWSManagedPolicyOutputsSchema.fields.AttachmentCount,
-        ),
-      );
-    return value;
+  get AttachmentCount() {
+    return this.readOutput(
+      "AttachmentCount",
+      Schema.requiredKey(AWSManagedPolicyOutputsSchema.fields.AttachmentCount),
+    );
   }
   /**
-   * The CreateDate getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The CreateDate getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get CreateDate(): Required<AWSManagedPolicyOutputs>["CreateDate"] {
-    const value: Required<AWSManagedPolicyOutputs>["CreateDate"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "CreateDate",
-        Schema.requiredKey(AWSManagedPolicyOutputsSchema.fields.CreateDate),
-      );
-    return value;
+  get CreateDate() {
+    return this.readOutput(
+      "CreateDate",
+      Schema.requiredKey(AWSManagedPolicyOutputsSchema.fields.CreateDate),
+    );
   }
   /**
-   * The DefaultVersionId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The DefaultVersionId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get DefaultVersionId(): Required<AWSManagedPolicyOutputs>["DefaultVersionId"] {
-    const value: Required<AWSManagedPolicyOutputs>["DefaultVersionId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "DefaultVersionId",
-        Schema.requiredKey(
-          AWSManagedPolicyOutputsSchema.fields.DefaultVersionId,
-        ),
-      );
-    return value;
+  get DefaultVersionId() {
+    return this.readOutput(
+      "DefaultVersionId",
+      Schema.requiredKey(AWSManagedPolicyOutputsSchema.fields.DefaultVersionId),
+    );
   }
   /**
-   * The IsAttachable getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The IsAttachable getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get IsAttachable(): Required<AWSManagedPolicyOutputs>["IsAttachable"] {
-    const value: Required<AWSManagedPolicyOutputs>["IsAttachable"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "IsAttachable",
-        Schema.requiredKey(AWSManagedPolicyOutputsSchema.fields.IsAttachable),
-      );
-    return value;
+  get IsAttachable() {
+    return this.readOutput(
+      "IsAttachable",
+      Schema.requiredKey(AWSManagedPolicyOutputsSchema.fields.IsAttachable),
+    );
   }
   /**
-   * The PermissionsBoundaryUsageCount getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The PermissionsBoundaryUsageCount getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get PermissionsBoundaryUsageCount(): Required<AWSManagedPolicyOutputs>["PermissionsBoundaryUsageCount"] {
-    const value: Required<AWSManagedPolicyOutputs>["PermissionsBoundaryUsageCount"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "PermissionsBoundaryUsageCount",
-        Schema.requiredKey(
-          AWSManagedPolicyOutputsSchema.fields.PermissionsBoundaryUsageCount,
-        ),
-      );
-    return value;
+  get PermissionsBoundaryUsageCount() {
+    return this.readOutput(
+      "PermissionsBoundaryUsageCount",
+      Schema.requiredKey(
+        AWSManagedPolicyOutputsSchema.fields.PermissionsBoundaryUsageCount,
+      ),
+    );
   }
   /**
-   * The PolicyId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The PolicyId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get PolicyId(): Required<AWSManagedPolicyOutputs>["PolicyId"] {
-    const value: Required<AWSManagedPolicyOutputs>["PolicyId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "PolicyId",
-        Schema.requiredKey(AWSManagedPolicyOutputsSchema.fields.PolicyId),
-      );
-    return value;
+  get PolicyId() {
+    return this.readOutput(
+      "PolicyId",
+      Schema.requiredKey(AWSManagedPolicyOutputsSchema.fields.PolicyId),
+    );
   }
   /**
-   * The UpdateDate getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The UpdateDate getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get UpdateDate(): Required<AWSManagedPolicyOutputs>["UpdateDate"] {
-    const value: Required<AWSManagedPolicyOutputs>["UpdateDate"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "UpdateDate",
-        Schema.requiredKey(AWSManagedPolicyOutputsSchema.fields.UpdateDate),
-      );
-    return value;
+  get UpdateDate() {
+    return this.readOutput(
+      "UpdateDate",
+      Schema.requiredKey(AWSManagedPolicyOutputsSchema.fields.UpdateDate),
+    );
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<Name extends keyof typeof AWSManagedPolicyOutputsSchema.fields>(
     name: Name,
   ) {
-    return new ResourceOutput(
-      this.key,
-      name,
-      Schema.toType(AWSManagedPolicyOutputsSchema.fields[name]),
-    );
+    return this.outputReference(AWSManagedPolicyOutputsSchema.fields, name);
   }
 }
 
 /**
- * The createAWSManagedPolicyDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSManagedPolicyDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSManagedPolicyDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof AWSManagedPolicyResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSManagedPolicyResource<Props> {
-  const resource: AWSManagedPolicyResource<Props> =
-    new AWSManagedPolicyResource<Props>(key, props, binding);
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => AWSManagedPolicyResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new AWSManagedPolicyResource(fields);
 }
 
+/**
+ * The AWSManagedPolicy function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSManagedPolicy = Effect.fn("AWSManagedPolicy")(
   function* (input: {
     logicalId: string;
@@ -416,20 +377,22 @@ export const AWSManagedPolicy = Effect.fn("AWSManagedPolicy")(
     props: AWSManagedPolicyProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
-    const key: ResourceKey = { logicalId: input.logicalId };
-    const declaration = yield* graph.resource(key);
     const props = yield* Schema.decodeEffect(AWSManagedPolicyPropsSchema)(
       input.props,
     );
-    yield* declaration.registerEntity(AWSManagedPolicyResourceTypeSchema, {
-      propsSchema: AWSManagedPolicyPropsSchema,
-      retainOnDelete: input.retainOnDelete,
-      requestSchema: AWSManagedPolicyRequestSchema,
-      outputsSchema: AWSManagedPolicyOutputsSchema,
-      props,
-    });
+    const declaration = yield* graph.resource({ logicalId: input.logicalId });
+    const entity = yield* declaration.registerEntity(
+      AWSManagedPolicyResourceTypeSchema,
+      {
+        propsSchema: AWSManagedPolicyPropsSchema,
+        requestSchema: AWSManagedPolicyRequestSchema,
+        outputsSchema: AWSManagedPolicyOutputsSchema,
+        props,
+        retainOnDelete: input.retainOnDelete,
+      },
+    );
     const resource: AWSManagedPolicyResource =
-      createAWSManagedPolicyDeclaration(key, props, declaration.outputs);
+      createAWSManagedPolicyDeclaration(entity, props, declaration.outputs);
     return resource;
   },
 );

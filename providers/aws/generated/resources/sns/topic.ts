@@ -3,15 +3,15 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
-  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 const Subscription = Schema.Struct({
   Endpoint: Schema.Union([
@@ -339,100 +339,86 @@ export const AWSTopicRelationshipIssues = [
   },
 ];
 
+/**
+ * The AWSTopicResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSTopicResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("sns"),
-  resource: Schema.Literal("topic"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("sns"),
+  resource: Schema.tag("topic"),
 });
 
 /**
- * The AWSTopicResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSTopicResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
-export class AWSTopicResource<Props = AWSTopicProps> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "sns";
-  readonly resource: "topic";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "sns",
-        resource: "topic",
-      },
-    });
-  }
+export class AWSTopicResource<
+  Props = AWSTopicProps,
+> extends ResourceDeclaration<typeof AWSTopicResourceTypeSchema.Type, Props> {
   /**
-   * The TopicArn getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The TopicArn getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get TopicArn(): Required<AWSTopicOutputs>["TopicArn"] {
-    const value: Required<AWSTopicOutputs>["TopicArn"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "TopicArn",
-        Schema.requiredKey(AWSTopicOutputsSchema.fields.TopicArn),
-      );
-    return value;
+  get TopicArn() {
+    return this.readOutput(
+      "TopicArn",
+      Schema.requiredKey(AWSTopicOutputsSchema.fields.TopicArn),
+    );
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<Name extends keyof typeof AWSTopicOutputsSchema.fields>(name: Name) {
-    return new ResourceOutput(
-      this.key,
-      name,
-      Schema.toType(AWSTopicOutputsSchema.fields[name]),
-    );
+    return this.outputReference(AWSTopicOutputsSchema.fields, name);
   }
 }
 
 /**
- * The createAWSTopicDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSTopicDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSTopicDeclaration<Props>(
-  key: ResourceKey,
+  source: ResourceKey | ResourceEntity<typeof AWSTopicResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSTopicResource<Props> {
-  const resource: AWSTopicResource<Props> = new AWSTopicResource<Props>(
-    key,
+  const fields = ResourceDeclaration.fields(
+    () => AWSTopicResourceTypeSchema.make({}),
+    source,
     props,
     binding,
   );
-  return resource;
+  return new AWSTopicResource(fields);
 }
 
+/**
+ * The AWSTopic function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSTopic = Effect.fn("AWSTopic")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
   props: AWSTopicProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-  const key: ResourceKey = { logicalId: input.logicalId };
-  const declaration = yield* graph.resource(key);
   const props = yield* Schema.decodeEffect(AWSTopicPropsSchema)(input.props);
-  yield* declaration.registerEntity(AWSTopicResourceTypeSchema, {
+  const declaration = yield* graph.resource({ logicalId: input.logicalId });
+  const entity = yield* declaration.registerEntity(AWSTopicResourceTypeSchema, {
     propsSchema: AWSTopicPropsSchema,
-    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSTopicRequestSchema,
     outputsSchema: AWSTopicOutputsSchema,
     props,
+    retainOnDelete: input.retainOnDelete,
   });
   const resource: AWSTopicResource = createAWSTopicDeclaration(
-    key,
+    entity,
     props,
     declaration.outputs,
   );

@@ -3,14 +3,14 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
-  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 export type AWSVPCGatewayAttachmentProps =
   typeof AWSVPCGatewayAttachmentPropsSchema.Type;
@@ -140,99 +140,91 @@ export const AWSVPCGatewayAttachmentRequestSchema = Schema.Struct({
   ),
 });
 
+/**
+ * The AWSVPCGatewayAttachmentResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSVPCGatewayAttachmentResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("ec2"),
-  resource: Schema.Literal("vpcgatewayattachment"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("ec2"),
+  resource: Schema.tag("vpcgatewayattachment"),
 });
 
 /**
- * The AWSVPCGatewayAttachmentResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSVPCGatewayAttachmentResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class AWSVPCGatewayAttachmentResource<
   Props = AWSVPCGatewayAttachmentProps,
-> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "ec2";
-  readonly resource: "vpcgatewayattachment";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "ec2",
-        resource: "vpcgatewayattachment",
-      },
-    });
-  }
+> extends ResourceDeclaration<
+  typeof AWSVPCGatewayAttachmentResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The AttachmentType getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The AttachmentType getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get AttachmentType(): Required<AWSVPCGatewayAttachmentOutputs>["AttachmentType"] {
-    const value: Required<AWSVPCGatewayAttachmentOutputs>["AttachmentType"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "AttachmentType",
-        Schema.requiredKey(
-          AWSVPCGatewayAttachmentOutputsSchema.fields.AttachmentType,
-        ),
-      );
-    return value;
+  get AttachmentType() {
+    return this.readOutput(
+      "AttachmentType",
+      Schema.requiredKey(
+        AWSVPCGatewayAttachmentOutputsSchema.fields.AttachmentType,
+      ),
+    );
   }
   /**
-   * The VpcId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The VpcId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get VpcId(): Required<AWSVPCGatewayAttachmentOutputs>["VpcId"] {
-    const value: Required<AWSVPCGatewayAttachmentOutputs>["VpcId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "VpcId",
-        AWSVPCGatewayAttachmentOutputsSchema.fields.VpcId,
-      );
-    return value;
+  get VpcId() {
+    return this.readOutput(
+      "VpcId",
+      AWSVPCGatewayAttachmentOutputsSchema.fields.VpcId,
+    );
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<Name extends keyof typeof AWSVPCGatewayAttachmentOutputsSchema.fields>(
     name: Name,
   ) {
-    return new ResourceOutput(
-      this.key,
+    return this.outputReference(
+      AWSVPCGatewayAttachmentOutputsSchema.fields,
       name,
-      Schema.toType(AWSVPCGatewayAttachmentOutputsSchema.fields[name]),
     );
   }
 }
 
 /**
- * The createAWSVPCGatewayAttachmentDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSVPCGatewayAttachmentDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSVPCGatewayAttachmentDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof AWSVPCGatewayAttachmentResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSVPCGatewayAttachmentResource<Props> {
-  const resource: AWSVPCGatewayAttachmentResource<Props> =
-    new AWSVPCGatewayAttachmentResource<Props>(key, props, binding);
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => AWSVPCGatewayAttachmentResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new AWSVPCGatewayAttachmentResource(fields);
 }
 
+/**
+ * The AWSVPCGatewayAttachment function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSVPCGatewayAttachment = Effect.fn("AWSVPCGatewayAttachment")(
   function* (input: {
     logicalId: string;
@@ -240,23 +232,26 @@ export const AWSVPCGatewayAttachment = Effect.fn("AWSVPCGatewayAttachment")(
     props: AWSVPCGatewayAttachmentProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
-    const key: ResourceKey = { logicalId: input.logicalId };
-    const declaration = yield* graph.resource(key);
     const props = yield* Schema.decodeEffect(
       AWSVPCGatewayAttachmentPropsSchema,
     )(input.props);
-    yield* declaration.registerEntity(
+    const declaration = yield* graph.resource({ logicalId: input.logicalId });
+    const entity = yield* declaration.registerEntity(
       AWSVPCGatewayAttachmentResourceTypeSchema,
       {
         propsSchema: AWSVPCGatewayAttachmentPropsSchema,
-        retainOnDelete: input.retainOnDelete,
         requestSchema: AWSVPCGatewayAttachmentRequestSchema,
         outputsSchema: AWSVPCGatewayAttachmentOutputsSchema,
         props,
+        retainOnDelete: input.retainOnDelete,
       },
     );
     const resource: AWSVPCGatewayAttachmentResource =
-      createAWSVPCGatewayAttachmentDeclaration(key, props, declaration.outputs);
+      createAWSVPCGatewayAttachmentDeclaration(
+        entity,
+        props,
+        declaration.outputs,
+      );
     return resource;
   },
 );

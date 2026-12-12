@@ -4,13 +4,13 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
-  ResourceOutput,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 const resourcePattern_1 = Schema.isPattern(
   new globalThis.RegExp("[A-Z0-9]+", "u"),
@@ -143,119 +143,108 @@ export type AWSSAMLProviderRequest = typeof AWSSAMLProviderRequestSchema.Type;
 
 export const AWSSAMLProviderRequestSchema = ResourceInputProperties;
 
+/**
+ * The AWSSAMLProviderResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSSAMLProviderResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("iam"),
-  resource: Schema.Literal("samlprovider"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("iam"),
+  resource: Schema.tag("samlprovider"),
 });
 
 /**
- * The AWSSAMLProviderResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSSAMLProviderResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class AWSSAMLProviderResource<
   Props = AWSSAMLProviderProps,
-> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "iam";
-  readonly resource: "samlprovider";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "iam",
-        resource: "samlprovider",
-      },
-    });
-  }
+> extends ResourceDeclaration<
+  typeof AWSSAMLProviderResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The Arn getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The Arn getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get Arn(): Required<AWSSAMLProviderOutputs>["Arn"] {
-    const value: Required<AWSSAMLProviderOutputs>["Arn"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "Arn",
-        Schema.requiredKey(AWSSAMLProviderOutputsSchema.fields.Arn),
-      );
-    return value;
+  get Arn() {
+    return this.readOutput(
+      "Arn",
+      Schema.requiredKey(AWSSAMLProviderOutputsSchema.fields.Arn),
+    );
   }
   /**
-   * The SamlProviderUUID getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The SamlProviderUUID getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get SamlProviderUUID(): Required<AWSSAMLProviderOutputs>["SamlProviderUUID"] {
-    const value: Required<AWSSAMLProviderOutputs>["SamlProviderUUID"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "SamlProviderUUID",
-        Schema.requiredKey(
-          AWSSAMLProviderOutputsSchema.fields.SamlProviderUUID,
-        ),
-      );
-    return value;
+  get SamlProviderUUID() {
+    return this.readOutput(
+      "SamlProviderUUID",
+      Schema.requiredKey(AWSSAMLProviderOutputsSchema.fields.SamlProviderUUID),
+    );
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<Name extends keyof typeof AWSSAMLProviderOutputsSchema.fields>(
     name: Name,
   ) {
-    return new ResourceOutput(
-      this.key,
-      name,
-      Schema.toType(AWSSAMLProviderOutputsSchema.fields[name]),
-    );
+    return this.outputReference(AWSSAMLProviderOutputsSchema.fields, name);
   }
 }
 
 /**
- * The createAWSSAMLProviderDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSSAMLProviderDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSSAMLProviderDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof AWSSAMLProviderResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSSAMLProviderResource<Props> {
-  const resource: AWSSAMLProviderResource<Props> =
-    new AWSSAMLProviderResource<Props>(key, props, binding);
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => AWSSAMLProviderResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new AWSSAMLProviderResource(fields);
 }
 
+/**
+ * The AWSSAMLProvider function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSSAMLProvider = Effect.fn("AWSSAMLProvider")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
   props: AWSSAMLProviderProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-  const key: ResourceKey = { logicalId: input.logicalId };
-  const declaration = yield* graph.resource(key);
   const props = yield* Schema.decodeEffect(AWSSAMLProviderPropsSchema)(
     input.props,
   );
-  yield* declaration.registerEntity(AWSSAMLProviderResourceTypeSchema, {
-    propsSchema: AWSSAMLProviderPropsSchema,
-    retainOnDelete: input.retainOnDelete,
-    requestSchema: AWSSAMLProviderRequestSchema,
-    outputsSchema: AWSSAMLProviderOutputsSchema,
-    props,
-  });
+  const declaration = yield* graph.resource({ logicalId: input.logicalId });
+  const entity = yield* declaration.registerEntity(
+    AWSSAMLProviderResourceTypeSchema,
+    {
+      propsSchema: AWSSAMLProviderPropsSchema,
+      requestSchema: AWSSAMLProviderRequestSchema,
+      outputsSchema: AWSSAMLProviderOutputsSchema,
+      props,
+      retainOnDelete: input.retainOnDelete,
+    },
+  );
   const resource: AWSSAMLProviderResource = createAWSSAMLProviderDeclaration(
-    key,
+    entity,
     props,
     declaration.outputs,
   );

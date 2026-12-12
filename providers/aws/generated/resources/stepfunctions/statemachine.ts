@@ -4,15 +4,15 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
-  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 const resourcePattern_1 = Schema.isPattern(new globalThis.RegExp(".*", "u"));
 
@@ -360,133 +360,120 @@ export const AWSStateMachineRelationshipIssues = [
   },
 ];
 
+/**
+ * The AWSStateMachineResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSStateMachineResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("stepfunctions"),
-  resource: Schema.Literal("statemachine"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("stepfunctions"),
+  resource: Schema.tag("statemachine"),
 });
 
 /**
- * The AWSStateMachineResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSStateMachineResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class AWSStateMachineResource<
   Props = AWSStateMachineProps,
-> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "stepfunctions";
-  readonly resource: "statemachine";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "stepfunctions",
-        resource: "statemachine",
-      },
-    });
-  }
+> extends ResourceDeclaration<
+  typeof AWSStateMachineResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The Arn getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The Arn getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get Arn(): Required<AWSStateMachineOutputs>["Arn"] {
-    const value: Required<AWSStateMachineOutputs>["Arn"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "Arn",
-        Schema.requiredKey(AWSStateMachineOutputsSchema.fields.Arn),
-      );
-    return value;
+  get Arn() {
+    return this.readOutput(
+      "Arn",
+      Schema.requiredKey(AWSStateMachineOutputsSchema.fields.Arn),
+    );
   }
   /**
-   * The Name getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The Name getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get Name(): Required<AWSStateMachineOutputs>["Name"] {
-    const value: Required<AWSStateMachineOutputs>["Name"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "Name",
-        Schema.requiredKey(AWSStateMachineOutputsSchema.fields.Name),
-      );
-    return value;
+  get Name() {
+    return this.readOutput(
+      "Name",
+      Schema.requiredKey(AWSStateMachineOutputsSchema.fields.Name),
+    );
   }
   /**
-   * The StateMachineRevisionId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The StateMachineRevisionId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get StateMachineRevisionId(): Required<AWSStateMachineOutputs>["StateMachineRevisionId"] {
-    const value: Required<AWSStateMachineOutputs>["StateMachineRevisionId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "StateMachineRevisionId",
-        Schema.requiredKey(
-          AWSStateMachineOutputsSchema.fields.StateMachineRevisionId,
-        ),
-      );
-    return value;
+  get StateMachineRevisionId() {
+    return this.readOutput(
+      "StateMachineRevisionId",
+      Schema.requiredKey(
+        AWSStateMachineOutputsSchema.fields.StateMachineRevisionId,
+      ),
+    );
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<Name extends keyof typeof AWSStateMachineOutputsSchema.fields>(
     name: Name,
   ) {
-    return new ResourceOutput(
-      this.key,
-      name,
-      Schema.toType(AWSStateMachineOutputsSchema.fields[name]),
-    );
+    return this.outputReference(AWSStateMachineOutputsSchema.fields, name);
   }
 }
 
 /**
- * The createAWSStateMachineDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSStateMachineDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSStateMachineDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof AWSStateMachineResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSStateMachineResource<Props> {
-  const resource: AWSStateMachineResource<Props> =
-    new AWSStateMachineResource<Props>(key, props, binding);
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => AWSStateMachineResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new AWSStateMachineResource(fields);
 }
 
+/**
+ * The AWSStateMachine function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSStateMachine = Effect.fn("AWSStateMachine")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
   props: AWSStateMachineProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-  const key: ResourceKey = { logicalId: input.logicalId };
-  const declaration = yield* graph.resource(key);
   const props = yield* Schema.decodeEffect(AWSStateMachinePropsSchema)(
     input.props,
   );
-  yield* declaration.registerEntity(AWSStateMachineResourceTypeSchema, {
-    propsSchema: AWSStateMachinePropsSchema,
-    retainOnDelete: input.retainOnDelete,
-    requestSchema: AWSStateMachineRequestSchema,
-    outputsSchema: AWSStateMachineOutputsSchema,
-    props,
-  });
+  const declaration = yield* graph.resource({ logicalId: input.logicalId });
+  const entity = yield* declaration.registerEntity(
+    AWSStateMachineResourceTypeSchema,
+    {
+      propsSchema: AWSStateMachinePropsSchema,
+      requestSchema: AWSStateMachineRequestSchema,
+      outputsSchema: AWSStateMachineOutputsSchema,
+      props,
+      retainOnDelete: input.retainOnDelete,
+    },
+  );
   const resource: AWSStateMachineResource = createAWSStateMachineDeclaration(
-    key,
+    entity,
     props,
     declaration.outputs,
   );

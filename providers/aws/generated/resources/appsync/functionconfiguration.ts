@@ -3,14 +3,14 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
-  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 const AppSyncRuntime = Schema.Struct({
   Name: Schema.String.annotate({
@@ -261,101 +261,93 @@ export const AWSFunctionConfigurationRequestSchema = Schema.Struct({
   SyncConfig: Schema.optionalKey(SyncConfig),
 });
 
+/**
+ * The AWSFunctionConfigurationResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSFunctionConfigurationResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("appsync"),
-  resource: Schema.Literal("functionconfiguration"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("appsync"),
+  resource: Schema.tag("functionconfiguration"),
 });
 
 /**
- * The AWSFunctionConfigurationResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSFunctionConfigurationResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class AWSFunctionConfigurationResource<
   Props = AWSFunctionConfigurationProps,
-> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "appsync";
-  readonly resource: "functionconfiguration";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "appsync",
-        resource: "functionconfiguration",
-      },
-    });
-  }
+> extends ResourceDeclaration<
+  typeof AWSFunctionConfigurationResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The FunctionArn getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The FunctionArn getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get FunctionArn(): Required<AWSFunctionConfigurationOutputs>["FunctionArn"] {
-    const value: Required<AWSFunctionConfigurationOutputs>["FunctionArn"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "FunctionArn",
-        Schema.requiredKey(
-          AWSFunctionConfigurationOutputsSchema.fields.FunctionArn,
-        ),
-      );
-    return value;
+  get FunctionArn() {
+    return this.readOutput(
+      "FunctionArn",
+      Schema.requiredKey(
+        AWSFunctionConfigurationOutputsSchema.fields.FunctionArn,
+      ),
+    );
   }
   /**
-   * The FunctionId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The FunctionId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get FunctionId(): Required<AWSFunctionConfigurationOutputs>["FunctionId"] {
-    const value: Required<AWSFunctionConfigurationOutputs>["FunctionId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "FunctionId",
-        Schema.requiredKey(
-          AWSFunctionConfigurationOutputsSchema.fields.FunctionId,
-        ),
-      );
-    return value;
+  get FunctionId() {
+    return this.readOutput(
+      "FunctionId",
+      Schema.requiredKey(
+        AWSFunctionConfigurationOutputsSchema.fields.FunctionId,
+      ),
+    );
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<
     Name extends keyof typeof AWSFunctionConfigurationOutputsSchema.fields,
   >(name: Name) {
-    return new ResourceOutput(
-      this.key,
+    return this.outputReference(
+      AWSFunctionConfigurationOutputsSchema.fields,
       name,
-      Schema.toType(AWSFunctionConfigurationOutputsSchema.fields[name]),
     );
   }
 }
 
 /**
- * The createAWSFunctionConfigurationDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSFunctionConfigurationDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSFunctionConfigurationDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof AWSFunctionConfigurationResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSFunctionConfigurationResource<Props> {
-  const resource: AWSFunctionConfigurationResource<Props> =
-    new AWSFunctionConfigurationResource<Props>(key, props, binding);
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => AWSFunctionConfigurationResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new AWSFunctionConfigurationResource(fields);
 }
 
+/**
+ * The AWSFunctionConfiguration function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSFunctionConfiguration = Effect.fn("AWSFunctionConfiguration")(
   function* (input: {
     logicalId: string;
@@ -363,24 +355,23 @@ export const AWSFunctionConfiguration = Effect.fn("AWSFunctionConfiguration")(
     props: AWSFunctionConfigurationProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
-    const key: ResourceKey = { logicalId: input.logicalId };
-    const declaration = yield* graph.resource(key);
     const props = yield* Schema.decodeEffect(
       AWSFunctionConfigurationPropsSchema,
     )(input.props);
-    yield* declaration.registerEntity(
+    const declaration = yield* graph.resource({ logicalId: input.logicalId });
+    const entity = yield* declaration.registerEntity(
       AWSFunctionConfigurationResourceTypeSchema,
       {
         propsSchema: AWSFunctionConfigurationPropsSchema,
-        retainOnDelete: input.retainOnDelete,
         requestSchema: AWSFunctionConfigurationRequestSchema,
         outputsSchema: AWSFunctionConfigurationOutputsSchema,
         props,
+        retainOnDelete: input.retainOnDelete,
       },
     );
     const resource: AWSFunctionConfigurationResource =
       createAWSFunctionConfigurationDeclaration(
-        key,
+        entity,
         props,
         declaration.outputs,
       );

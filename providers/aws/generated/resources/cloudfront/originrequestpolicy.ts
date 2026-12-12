@@ -4,13 +4,13 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
-  ResourceOutput,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 const resourcePattern_1 = Schema.isPattern(
   new globalThis.RegExp("^(none|whitelist|all|allExcept)$", "u"),
@@ -127,99 +127,91 @@ export type AWSOriginRequestPolicyRequest =
 
 export const AWSOriginRequestPolicyRequestSchema = ResourceInputProperties;
 
+/**
+ * The AWSOriginRequestPolicyResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSOriginRequestPolicyResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("cloudfront"),
-  resource: Schema.Literal("originrequestpolicy"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("cloudfront"),
+  resource: Schema.tag("originrequestpolicy"),
 });
 
 /**
- * The AWSOriginRequestPolicyResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSOriginRequestPolicyResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class AWSOriginRequestPolicyResource<
   Props = AWSOriginRequestPolicyProps,
-> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "cloudfront";
-  readonly resource: "originrequestpolicy";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "cloudfront",
-        resource: "originrequestpolicy",
-      },
-    });
-  }
+> extends ResourceDeclaration<
+  typeof AWSOriginRequestPolicyResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The Id getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The Id getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get Id(): Required<AWSOriginRequestPolicyOutputs>["Id"] {
-    const value: Required<AWSOriginRequestPolicyOutputs>["Id"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "Id",
-        Schema.requiredKey(AWSOriginRequestPolicyOutputsSchema.fields.Id),
-      );
-    return value;
+  get Id() {
+    return this.readOutput(
+      "Id",
+      Schema.requiredKey(AWSOriginRequestPolicyOutputsSchema.fields.Id),
+    );
   }
   /**
-   * The LastModifiedTime getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The LastModifiedTime getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get LastModifiedTime(): Required<AWSOriginRequestPolicyOutputs>["LastModifiedTime"] {
-    const value: Required<AWSOriginRequestPolicyOutputs>["LastModifiedTime"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "LastModifiedTime",
-        Schema.requiredKey(
-          AWSOriginRequestPolicyOutputsSchema.fields.LastModifiedTime,
-        ),
-      );
-    return value;
+  get LastModifiedTime() {
+    return this.readOutput(
+      "LastModifiedTime",
+      Schema.requiredKey(
+        AWSOriginRequestPolicyOutputsSchema.fields.LastModifiedTime,
+      ),
+    );
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<Name extends keyof typeof AWSOriginRequestPolicyOutputsSchema.fields>(
     name: Name,
   ) {
-    return new ResourceOutput(
-      this.key,
+    return this.outputReference(
+      AWSOriginRequestPolicyOutputsSchema.fields,
       name,
-      Schema.toType(AWSOriginRequestPolicyOutputsSchema.fields[name]),
     );
   }
 }
 
 /**
- * The createAWSOriginRequestPolicyDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSOriginRequestPolicyDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSOriginRequestPolicyDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof AWSOriginRequestPolicyResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSOriginRequestPolicyResource<Props> {
-  const resource: AWSOriginRequestPolicyResource<Props> =
-    new AWSOriginRequestPolicyResource<Props>(key, props, binding);
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => AWSOriginRequestPolicyResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new AWSOriginRequestPolicyResource(fields);
 }
 
+/**
+ * The AWSOriginRequestPolicy function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSOriginRequestPolicy = Effect.fn("AWSOriginRequestPolicy")(
   function* (input: {
     logicalId: string;
@@ -227,23 +219,26 @@ export const AWSOriginRequestPolicy = Effect.fn("AWSOriginRequestPolicy")(
     props: AWSOriginRequestPolicyProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
-    const key: ResourceKey = { logicalId: input.logicalId };
-    const declaration = yield* graph.resource(key);
     const props = yield* Schema.decodeEffect(AWSOriginRequestPolicyPropsSchema)(
       input.props,
     );
-    yield* declaration.registerEntity(
+    const declaration = yield* graph.resource({ logicalId: input.logicalId });
+    const entity = yield* declaration.registerEntity(
       AWSOriginRequestPolicyResourceTypeSchema,
       {
         propsSchema: AWSOriginRequestPolicyPropsSchema,
-        retainOnDelete: input.retainOnDelete,
         requestSchema: AWSOriginRequestPolicyRequestSchema,
         outputsSchema: AWSOriginRequestPolicyOutputsSchema,
         props,
+        retainOnDelete: input.retainOnDelete,
       },
     );
     const resource: AWSOriginRequestPolicyResource =
-      createAWSOriginRequestPolicyDeclaration(key, props, declaration.outputs);
+      createAWSOriginRequestPolicyDeclaration(
+        entity,
+        props,
+        declaration.outputs,
+      );
     return resource;
   },
 );

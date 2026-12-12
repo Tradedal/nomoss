@@ -3,14 +3,14 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
-  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 const ProvisionedConcurrencyConfiguration = Schema.Struct({
   ProvisionedConcurrentExecutions: Schema.Number.annotate({
@@ -154,100 +154,86 @@ export const AWSAliasRequestSchema = Schema.Struct({
   Name: Schema.String.annotate({ description: "The name of the alias." }),
 });
 
+/**
+ * The AWSAliasResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSAliasResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("lambda"),
-  resource: Schema.Literal("alias"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("lambda"),
+  resource: Schema.tag("alias"),
 });
 
 /**
- * The AWSAliasResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSAliasResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
-export class AWSAliasResource<Props = AWSAliasProps> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "lambda";
-  readonly resource: "alias";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "lambda",
-        resource: "alias",
-      },
-    });
-  }
+export class AWSAliasResource<
+  Props = AWSAliasProps,
+> extends ResourceDeclaration<typeof AWSAliasResourceTypeSchema.Type, Props> {
   /**
-   * The AliasArn getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The AliasArn getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get AliasArn(): Required<AWSAliasOutputs>["AliasArn"] {
-    const value: Required<AWSAliasOutputs>["AliasArn"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "AliasArn",
-        Schema.requiredKey(AWSAliasOutputsSchema.fields.AliasArn),
-      );
-    return value;
+  get AliasArn() {
+    return this.readOutput(
+      "AliasArn",
+      Schema.requiredKey(AWSAliasOutputsSchema.fields.AliasArn),
+    );
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<Name extends keyof typeof AWSAliasOutputsSchema.fields>(name: Name) {
-    return new ResourceOutput(
-      this.key,
-      name,
-      Schema.toType(AWSAliasOutputsSchema.fields[name]),
-    );
+    return this.outputReference(AWSAliasOutputsSchema.fields, name);
   }
 }
 
 /**
- * The createAWSAliasDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSAliasDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSAliasDeclaration<Props>(
-  key: ResourceKey,
+  source: ResourceKey | ResourceEntity<typeof AWSAliasResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSAliasResource<Props> {
-  const resource: AWSAliasResource<Props> = new AWSAliasResource<Props>(
-    key,
+  const fields = ResourceDeclaration.fields(
+    () => AWSAliasResourceTypeSchema.make({}),
+    source,
     props,
     binding,
   );
-  return resource;
+  return new AWSAliasResource(fields);
 }
 
+/**
+ * The AWSAlias function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSAlias = Effect.fn("AWSAlias")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
   props: AWSAliasProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-  const key: ResourceKey = { logicalId: input.logicalId };
-  const declaration = yield* graph.resource(key);
   const props = yield* Schema.decodeEffect(AWSAliasPropsSchema)(input.props);
-  yield* declaration.registerEntity(AWSAliasResourceTypeSchema, {
+  const declaration = yield* graph.resource({ logicalId: input.logicalId });
+  const entity = yield* declaration.registerEntity(AWSAliasResourceTypeSchema, {
     propsSchema: AWSAliasPropsSchema,
-    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSAliasRequestSchema,
     outputsSchema: AWSAliasOutputsSchema,
     props,
+    retainOnDelete: input.retainOnDelete,
   });
   const resource: AWSAliasResource = createAWSAliasDeclaration(
-    key,
+    entity,
     props,
     declaration.outputs,
   );

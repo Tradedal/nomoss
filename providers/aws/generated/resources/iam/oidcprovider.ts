@@ -4,13 +4,13 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
-  ResourceOutput,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 const resourcePattern_1 = Schema.isPattern(
   new globalThis.RegExp("[0-9A-Fa-f]{40}", "u"),
@@ -86,103 +86,98 @@ export type AWSOIDCProviderRequest = typeof AWSOIDCProviderRequestSchema.Type;
 
 export const AWSOIDCProviderRequestSchema = ResourceInputProperties;
 
+/**
+ * The AWSOIDCProviderResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSOIDCProviderResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("iam"),
-  resource: Schema.Literal("oidcprovider"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("iam"),
+  resource: Schema.tag("oidcprovider"),
 });
 
 /**
- * The AWSOIDCProviderResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSOIDCProviderResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class AWSOIDCProviderResource<
   Props = AWSOIDCProviderProps,
-> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "iam";
-  readonly resource: "oidcprovider";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "iam",
-        resource: "oidcprovider",
-      },
-    });
-  }
+> extends ResourceDeclaration<
+  typeof AWSOIDCProviderResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The Arn getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The Arn getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get Arn(): Required<AWSOIDCProviderOutputs>["Arn"] {
-    const value: Required<AWSOIDCProviderOutputs>["Arn"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "Arn",
-        Schema.requiredKey(AWSOIDCProviderOutputsSchema.fields.Arn),
-      );
-    return value;
+  get Arn() {
+    return this.readOutput(
+      "Arn",
+      Schema.requiredKey(AWSOIDCProviderOutputsSchema.fields.Arn),
+    );
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<Name extends keyof typeof AWSOIDCProviderOutputsSchema.fields>(
     name: Name,
   ) {
-    return new ResourceOutput(
-      this.key,
-      name,
-      Schema.toType(AWSOIDCProviderOutputsSchema.fields[name]),
-    );
+    return this.outputReference(AWSOIDCProviderOutputsSchema.fields, name);
   }
 }
 
 /**
- * The createAWSOIDCProviderDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSOIDCProviderDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSOIDCProviderDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof AWSOIDCProviderResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSOIDCProviderResource<Props> {
-  const resource: AWSOIDCProviderResource<Props> =
-    new AWSOIDCProviderResource<Props>(key, props, binding);
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => AWSOIDCProviderResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new AWSOIDCProviderResource(fields);
 }
 
+/**
+ * The AWSOIDCProvider function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSOIDCProvider = Effect.fn("AWSOIDCProvider")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
   props: AWSOIDCProviderProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-  const key: ResourceKey = { logicalId: input.logicalId };
-  const declaration = yield* graph.resource(key);
   const props = yield* Schema.decodeEffect(AWSOIDCProviderPropsSchema)(
     input.props,
   );
-  yield* declaration.registerEntity(AWSOIDCProviderResourceTypeSchema, {
-    propsSchema: AWSOIDCProviderPropsSchema,
-    retainOnDelete: input.retainOnDelete,
-    requestSchema: AWSOIDCProviderRequestSchema,
-    outputsSchema: AWSOIDCProviderOutputsSchema,
-    props,
-  });
+  const declaration = yield* graph.resource({ logicalId: input.logicalId });
+  const entity = yield* declaration.registerEntity(
+    AWSOIDCProviderResourceTypeSchema,
+    {
+      propsSchema: AWSOIDCProviderPropsSchema,
+      requestSchema: AWSOIDCProviderRequestSchema,
+      outputsSchema: AWSOIDCProviderOutputsSchema,
+      props,
+      retainOnDelete: input.retainOnDelete,
+    },
+  );
   const resource: AWSOIDCProviderResource = createAWSOIDCProviderDeclaration(
-    key,
+    entity,
     props,
     declaration.outputs,
   );

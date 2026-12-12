@@ -3,14 +3,14 @@
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
-  ResourceEntity,
+  ResourceDeclaration,
+  type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
-  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 export type AWSBasePathMappingProps = typeof AWSBasePathMappingPropsSchema.Type;
 
@@ -120,97 +120,86 @@ export const AWSBasePathMappingRequestSchema = Schema.Struct({
   Stage: Schema.optionalKey(Schema.String.annotate({ description: "" })),
 });
 
+/**
+ * The AWSBasePathMappingResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const AWSBasePathMappingResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("aws"),
-  service: Schema.Literal("apigateway"),
-  resource: Schema.Literal("basepathmapping"),
+  provider: Schema.tag("aws"),
+  service: Schema.tag("apigateway"),
+  resource: Schema.tag("basepathmapping"),
 });
 
 /**
- * The AWSBasePathMappingResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The AWSBasePathMappingResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class AWSBasePathMappingResource<
   Props = AWSBasePathMappingProps,
-> extends ResourceEntity<{
-  readonly provider: "aws";
-  readonly service: "apigateway";
-  readonly resource: "basepathmapping";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "aws",
-        service: "apigateway",
-        resource: "basepathmapping",
-      },
-    });
-  }
+> extends ResourceDeclaration<
+  typeof AWSBasePathMappingResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The DomainName getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The DomainName getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get DomainName(): Required<AWSBasePathMappingOutputs>["DomainName"] {
-    const value: Required<AWSBasePathMappingOutputs>["DomainName"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "DomainName",
-        AWSBasePathMappingOutputsSchema.fields.DomainName,
-      );
-    return value;
+  get DomainName() {
+    return this.readOutput(
+      "DomainName",
+      AWSBasePathMappingOutputsSchema.fields.DomainName,
+    );
   }
   /**
-   * The BasePath getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The BasePath getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get BasePath(): Required<AWSBasePathMappingOutputs>["BasePath"] {
-    const value: Required<AWSBasePathMappingOutputs>["BasePath"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "BasePath",
-        Schema.requiredKey(AWSBasePathMappingOutputsSchema.fields.BasePath),
-      );
-    return value;
+  get BasePath() {
+    return this.readOutput(
+      "BasePath",
+      Schema.requiredKey(AWSBasePathMappingOutputsSchema.fields.BasePath),
+    );
   }
   /**
-   * The output method lets a dependent declaration select one field before
-   * its value exists. Apply reads that field from the current resource
-   * instance and validates it as a decoded value.
-   *
-   * @see refs/effect/packages/effect/src/Schema.ts (toType)
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
    */
   output<Name extends keyof typeof AWSBasePathMappingOutputsSchema.fields>(
     name: Name,
   ) {
-    return new ResourceOutput(
-      this.key,
-      name,
-      Schema.toType(AWSBasePathMappingOutputsSchema.fields[name]),
-    );
+    return this.outputReference(AWSBasePathMappingOutputsSchema.fields, name);
   }
 }
 
 /**
- * The createAWSBasePathMappingDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createAWSBasePathMappingDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createAWSBasePathMappingDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof AWSBasePathMappingResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): AWSBasePathMappingResource<Props> {
-  const resource: AWSBasePathMappingResource<Props> =
-    new AWSBasePathMappingResource<Props>(key, props, binding);
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => AWSBasePathMappingResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new AWSBasePathMappingResource(fields);
 }
 
+/**
+ * The AWSBasePathMapping function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
 export const AWSBasePathMapping = Effect.fn("AWSBasePathMapping")(
   function* (input: {
     logicalId: string;
@@ -218,20 +207,22 @@ export const AWSBasePathMapping = Effect.fn("AWSBasePathMapping")(
     props: AWSBasePathMappingProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
-    const key: ResourceKey = { logicalId: input.logicalId };
-    const declaration = yield* graph.resource(key);
     const props = yield* Schema.decodeEffect(AWSBasePathMappingPropsSchema)(
       input.props,
     );
-    yield* declaration.registerEntity(AWSBasePathMappingResourceTypeSchema, {
-      propsSchema: AWSBasePathMappingPropsSchema,
-      retainOnDelete: input.retainOnDelete,
-      requestSchema: AWSBasePathMappingRequestSchema,
-      outputsSchema: AWSBasePathMappingOutputsSchema,
-      props,
-    });
+    const declaration = yield* graph.resource({ logicalId: input.logicalId });
+    const entity = yield* declaration.registerEntity(
+      AWSBasePathMappingResourceTypeSchema,
+      {
+        propsSchema: AWSBasePathMappingPropsSchema,
+        requestSchema: AWSBasePathMappingRequestSchema,
+        outputsSchema: AWSBasePathMappingOutputsSchema,
+        props,
+        retainOnDelete: input.retainOnDelete,
+      },
+    );
     const resource: AWSBasePathMappingResource =
-      createAWSBasePathMappingDeclaration(key, props, declaration.outputs);
+      createAWSBasePathMappingDeclaration(entity, props, declaration.outputs);
     return resource;
   },
 );
