@@ -1,6 +1,10 @@
 import { Context, Effect, Layer, Schema } from "effect";
-import { ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import {
+  ResourceDeclaration,
+  type ResourceEntity,
+  type ResourceKey,
+} from "nomoss/core/resource/model";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import { StripeClient } from "../../stripeClient.js";
 import type {
   GetInvoiceitemsInvoiceitemInput,
@@ -132,65 +136,57 @@ export const stripeInvoiceitemResourceClientLayer = Layer.effect(
   StripeInvoiceitemResourceClient,
   StripeInvoiceitemResourceClient.make,
 );
+/**
+ * The StripeInvoiceitemResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const StripeInvoiceitemResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("stripe"),
-  service: Schema.Literal("billing"),
-  resource: Schema.Literal("invoiceitem"),
+  provider: Schema.tag("stripe"),
+  service: Schema.tag("billing"),
+  resource: Schema.tag("invoiceitem"),
 });
 
 /**
- * The StripeInvoiceitemResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The StripeInvoiceitemResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class StripeInvoiceitemResource<
   Props = StripeInvoiceitemPropsEntity,
-> extends ResourceEntity<{
-  readonly provider: "stripe";
-  readonly service: "billing";
-  readonly resource: "invoiceitem";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "stripe",
-        service: "billing",
-        resource: "invoiceitem",
-      },
-    });
-  }
-
+> extends ResourceDeclaration<
+  typeof StripeInvoiceitemResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The InvoiceitemId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The InvoiceitemId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get InvoiceitemId(): Required<StripeInvoiceitemOutputs>["InvoiceitemId"] {
-    const value: Required<StripeInvoiceitemOutputs>["InvoiceitemId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "InvoiceitemId",
-        StripeInvoiceitemOutputsSchema.fields.InvoiceitemId,
-      );
-    return value;
+  get InvoiceitemId() {
+    return this.readOutput(
+      "InvoiceitemId",
+      StripeInvoiceitemOutputsSchema.fields.InvoiceitemId,
+    );
   }
 }
 
 /**
- * The createStripeInvoiceitemDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createStripeInvoiceitemDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createStripeInvoiceitemDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof StripeInvoiceitemResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): StripeInvoiceitemResource<Props> {
-  const resource: StripeInvoiceitemResource<Props> =
-    new StripeInvoiceitemResource<Props>(key, props, binding);
-
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => StripeInvoiceitemResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new StripeInvoiceitemResource(fields);
 }

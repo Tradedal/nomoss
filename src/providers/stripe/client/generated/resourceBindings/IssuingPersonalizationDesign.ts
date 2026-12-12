@@ -1,6 +1,10 @@
 import { Context, Effect, Layer, Schema } from "effect";
-import { ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import {
+  ResourceDeclaration,
+  type ResourceEntity,
+  type ResourceKey,
+} from "nomoss/core/resource/model";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import { StripeClient } from "../../stripeClient.js";
 import type {
   GetIssuingPersonalizationDesignsPersonalizationDesignInput,
@@ -144,67 +148,61 @@ export const stripeIssuingPersonalizationDesignResourceClientLayer =
     StripeIssuingPersonalizationDesignResourceClient,
     StripeIssuingPersonalizationDesignResourceClient.make,
   );
+/**
+ * The StripeIssuingPersonalizationDesignResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const StripeIssuingPersonalizationDesignResourceTypeSchema =
   Schema.Struct({
-    provider: Schema.Literal("stripe"),
-    service: Schema.Literal("billing"),
-    resource: Schema.Literal("issuing-personalization-design"),
+    provider: Schema.tag("stripe"),
+    service: Schema.tag("billing"),
+    resource: Schema.tag("issuing-personalization-design"),
   });
 
 /**
- * The StripeIssuingPersonalizationDesignResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The StripeIssuingPersonalizationDesignResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class StripeIssuingPersonalizationDesignResource<
   Props = StripeIssuingPersonalizationDesignPropsEntity,
-> extends ResourceEntity<{
-  readonly provider: "stripe";
-  readonly service: "billing";
-  readonly resource: "issuing-personalization-design";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "stripe",
-        service: "billing",
-        resource: "issuing-personalization-design",
-      },
-    });
-  }
-
+> extends ResourceDeclaration<
+  typeof StripeIssuingPersonalizationDesignResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The IssuingPersonalizationDesignId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The IssuingPersonalizationDesignId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get IssuingPersonalizationDesignId(): Required<StripeIssuingPersonalizationDesignOutputs>["IssuingPersonalizationDesignId"] {
-    const value: Required<StripeIssuingPersonalizationDesignOutputs>["IssuingPersonalizationDesignId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "IssuingPersonalizationDesignId",
-        StripeIssuingPersonalizationDesignOutputsSchema.fields
-          .IssuingPersonalizationDesignId,
-      );
-    return value;
+  get IssuingPersonalizationDesignId() {
+    return this.readOutput(
+      "IssuingPersonalizationDesignId",
+      StripeIssuingPersonalizationDesignOutputsSchema.fields
+        .IssuingPersonalizationDesignId,
+    );
   }
 }
 
 /**
- * The createStripeIssuingPersonalizationDesignDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createStripeIssuingPersonalizationDesignDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createStripeIssuingPersonalizationDesignDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<
+        typeof StripeIssuingPersonalizationDesignResourceTypeSchema.Type
+      >,
   props: Props,
   binding?: ResourceOutputBinding,
 ): StripeIssuingPersonalizationDesignResource<Props> {
-  const resource: StripeIssuingPersonalizationDesignResource<Props> =
-    new StripeIssuingPersonalizationDesignResource<Props>(key, props, binding);
-
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => StripeIssuingPersonalizationDesignResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new StripeIssuingPersonalizationDesignResource(fields);
 }

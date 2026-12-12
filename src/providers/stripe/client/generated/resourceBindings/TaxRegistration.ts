@@ -1,6 +1,10 @@
 import { Context, Effect, Layer, Schema } from "effect";
-import { ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import {
+  ResourceDeclaration,
+  type ResourceEntity,
+  type ResourceKey,
+} from "nomoss/core/resource/model";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import { StripeClient } from "../../stripeClient.js";
 import type { StripeTaxRegistrationPropsEntity } from "../resourceInputs/StripeTaxRegistrationPropsEntitySchema.js";
 import type { StripeTaxRegistrationProps } from "../resourceInputs/StripeTaxRegistrationPropsSchema.js";
@@ -132,65 +136,57 @@ export const stripeTaxRegistrationResourceClientLayer = Layer.effect(
   StripeTaxRegistrationResourceClient,
   StripeTaxRegistrationResourceClient.make,
 );
+/**
+ * The StripeTaxRegistrationResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const StripeTaxRegistrationResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("stripe"),
-  service: Schema.Literal("billing"),
-  resource: Schema.Literal("tax-registration"),
+  provider: Schema.tag("stripe"),
+  service: Schema.tag("billing"),
+  resource: Schema.tag("tax-registration"),
 });
 
 /**
- * The StripeTaxRegistrationResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The StripeTaxRegistrationResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class StripeTaxRegistrationResource<
   Props = StripeTaxRegistrationPropsEntity,
-> extends ResourceEntity<{
-  readonly provider: "stripe";
-  readonly service: "billing";
-  readonly resource: "tax-registration";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "stripe",
-        service: "billing",
-        resource: "tax-registration",
-      },
-    });
-  }
-
+> extends ResourceDeclaration<
+  typeof StripeTaxRegistrationResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The TaxRegistrationId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The TaxRegistrationId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get TaxRegistrationId(): Required<StripeTaxRegistrationOutputs>["TaxRegistrationId"] {
-    const value: Required<StripeTaxRegistrationOutputs>["TaxRegistrationId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "TaxRegistrationId",
-        StripeTaxRegistrationOutputsSchema.fields.TaxRegistrationId,
-      );
-    return value;
+  get TaxRegistrationId() {
+    return this.readOutput(
+      "TaxRegistrationId",
+      StripeTaxRegistrationOutputsSchema.fields.TaxRegistrationId,
+    );
   }
 }
 
 /**
- * The createStripeTaxRegistrationDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createStripeTaxRegistrationDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createStripeTaxRegistrationDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof StripeTaxRegistrationResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): StripeTaxRegistrationResource<Props> {
-  const resource: StripeTaxRegistrationResource<Props> =
-    new StripeTaxRegistrationResource<Props>(key, props, binding);
-
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => StripeTaxRegistrationResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new StripeTaxRegistrationResource(fields);
 }

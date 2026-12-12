@@ -1,6 +1,10 @@
 import { Context, Effect, Layer, Option, Schema } from "effect";
-import { ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import {
+  ResourceDeclaration,
+  type ResourceEntity,
+  type ResourceKey,
+} from "nomoss/core/resource/model";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import { StripeClient } from "../../stripeClient.js";
 import type { StripeWebhookEndpointDeclarationPropsEntity } from "../resourceInputs/StripeWebhookEndpointDeclarationPropsEntitySchema.js";
 import type { StripeWebhookEndpointRequestProps } from "../resourceInputs/StripeWebhookEndpointRequestPropsSchema.js";
@@ -148,82 +152,70 @@ export const stripeWebhookEndpointResourceClientLayer = Layer.effect(
   StripeWebhookEndpointResourceClient,
   StripeWebhookEndpointResourceClient.make,
 );
+/**
+ * The StripeWebhookEndpointResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const StripeWebhookEndpointResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("stripe"),
-  service: Schema.Literal("billing"),
-  resource: Schema.Literal("webhook-endpoint"),
+  provider: Schema.tag("stripe"),
+  service: Schema.tag("billing"),
+  resource: Schema.tag("webhook-endpoint"),
 });
 
 /**
- * The StripeWebhookEndpointResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The StripeWebhookEndpointResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class StripeWebhookEndpointResource<
   Props = StripeWebhookEndpointDeclarationPropsEntity,
-> extends ResourceEntity<{
-  readonly provider: "stripe";
-  readonly service: "billing";
-  readonly resource: "webhook-endpoint";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "stripe",
-        service: "billing",
-        resource: "webhook-endpoint",
-      },
-    });
+> extends ResourceDeclaration<
+  typeof StripeWebhookEndpointResourceTypeSchema.Type,
+  Props
+> {
+  /**
+   * The WebhookEndpointId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
+   */
+  get WebhookEndpointId() {
+    return this.readOutput(
+      "WebhookEndpointId",
+      StripeWebhookEndpointOutputsSchema.fields.WebhookEndpointId,
+    );
   }
 
   /**
-   * The WebhookEndpointId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The WebhookSigningSecret getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get WebhookEndpointId(): Required<StripeWebhookEndpointOutputs>["WebhookEndpointId"] {
-    const value: Required<StripeWebhookEndpointOutputs>["WebhookEndpointId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "WebhookEndpointId",
-        StripeWebhookEndpointOutputsSchema.fields.WebhookEndpointId,
-      );
-    return value;
-  }
-
-  /**
-   * The WebhookSigningSecret getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
-   */
-  get WebhookSigningSecret(): Required<StripeWebhookEndpointOutputs>["WebhookSigningSecret"] {
-    const value: Required<StripeWebhookEndpointOutputs>["WebhookSigningSecret"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "WebhookSigningSecret",
-        Schema.requiredKey(
-          StripeWebhookEndpointOutputsSchema.fields.WebhookSigningSecret,
-        ),
-      );
-    return value;
+  get WebhookSigningSecret() {
+    return this.readOutput(
+      "WebhookSigningSecret",
+      Schema.requiredKey(
+        StripeWebhookEndpointOutputsSchema.fields.WebhookSigningSecret,
+      ),
+    );
   }
 }
 
 /**
- * The createStripeWebhookEndpointDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createStripeWebhookEndpointDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createStripeWebhookEndpointDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof StripeWebhookEndpointResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): StripeWebhookEndpointResource<Props> {
-  const resource: StripeWebhookEndpointResource<Props> =
-    new StripeWebhookEndpointResource<Props>(key, props, binding);
-
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => StripeWebhookEndpointResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new StripeWebhookEndpointResource(fields);
 }

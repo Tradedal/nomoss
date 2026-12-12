@@ -1,6 +1,10 @@
 import { Context, Effect, Layer, Schema } from "effect";
-import { ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import {
+  ResourceDeclaration,
+  type ResourceEntity,
+  type ResourceKey,
+} from "nomoss/core/resource/model";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import { StripeClient } from "../../stripeClient.js";
 import type {
   GetChargesChargeInput,
@@ -131,68 +135,57 @@ export const stripeChargeResourceClientLayer = Layer.effect(
   StripeChargeResourceClient,
   StripeChargeResourceClient.make,
 );
+/**
+ * The StripeChargeResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const StripeChargeResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("stripe"),
-  service: Schema.Literal("billing"),
-  resource: Schema.Literal("charge"),
+  provider: Schema.tag("stripe"),
+  service: Schema.tag("billing"),
+  resource: Schema.tag("charge"),
 });
 
 /**
- * The StripeChargeResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The StripeChargeResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class StripeChargeResource<
   Props = StripeChargePropsEntity,
-> extends ResourceEntity<{
-  readonly provider: "stripe";
-  readonly service: "billing";
-  readonly resource: "charge";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "stripe",
-        service: "billing",
-        resource: "charge",
-      },
-    });
-  }
-
+> extends ResourceDeclaration<
+  typeof StripeChargeResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The ChargeId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The ChargeId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get ChargeId(): Required<StripeChargeOutputs>["ChargeId"] {
-    const value: Required<StripeChargeOutputs>["ChargeId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "ChargeId",
-        StripeChargeOutputsSchema.fields.ChargeId,
-      );
-    return value;
+  get ChargeId() {
+    return this.readOutput(
+      "ChargeId",
+      StripeChargeOutputsSchema.fields.ChargeId,
+    );
   }
 }
 
 /**
- * The createStripeChargeDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createStripeChargeDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createStripeChargeDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof StripeChargeResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): StripeChargeResource<Props> {
-  const resource: StripeChargeResource<Props> = new StripeChargeResource<Props>(
-    key,
+  const fields = ResourceDeclaration.fields(
+    () => StripeChargeResourceTypeSchema.make({}),
+    source,
     props,
     binding,
   );
-
-  return resource;
+  return new StripeChargeResource(fields);
 }

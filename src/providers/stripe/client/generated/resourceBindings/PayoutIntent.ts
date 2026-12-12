@@ -1,6 +1,10 @@
 import { Context, Effect, Layer, Schema } from "effect";
-import { ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import {
+  ResourceDeclaration,
+  type ResourceEntity,
+  type ResourceKey,
+} from "nomoss/core/resource/model";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import { StripeClient } from "../../stripeClient.js";
 import type {
   GetV2MoneyManagementPayoutIntentsIdInput,
@@ -138,65 +142,57 @@ export const stripePayoutIntentResourceClientLayer = Layer.effect(
   StripePayoutIntentResourceClient,
   StripePayoutIntentResourceClient.make,
 );
+/**
+ * The StripePayoutIntentResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const StripePayoutIntentResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("stripe"),
-  service: Schema.Literal("money_management"),
-  resource: Schema.Literal("payout-intent"),
+  provider: Schema.tag("stripe"),
+  service: Schema.tag("money_management"),
+  resource: Schema.tag("payout-intent"),
 });
 
 /**
- * The StripePayoutIntentResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The StripePayoutIntentResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class StripePayoutIntentResource<
   Props = StripePayoutIntentPropsEntity,
-> extends ResourceEntity<{
-  readonly provider: "stripe";
-  readonly service: "money_management";
-  readonly resource: "payout-intent";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "stripe",
-        service: "money_management",
-        resource: "payout-intent",
-      },
-    });
-  }
-
+> extends ResourceDeclaration<
+  typeof StripePayoutIntentResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The PayoutIntentId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The PayoutIntentId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get PayoutIntentId(): Required<StripePayoutIntentOutputs>["PayoutIntentId"] {
-    const value: Required<StripePayoutIntentOutputs>["PayoutIntentId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "PayoutIntentId",
-        StripePayoutIntentOutputsSchema.fields.PayoutIntentId,
-      );
-    return value;
+  get PayoutIntentId() {
+    return this.readOutput(
+      "PayoutIntentId",
+      StripePayoutIntentOutputsSchema.fields.PayoutIntentId,
+    );
   }
 }
 
 /**
- * The createStripePayoutIntentDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createStripePayoutIntentDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createStripePayoutIntentDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof StripePayoutIntentResourceTypeSchema.Type>,
   props: Props,
   binding?: ResourceOutputBinding,
 ): StripePayoutIntentResource<Props> {
-  const resource: StripePayoutIntentResource<Props> =
-    new StripePayoutIntentResource<Props>(key, props, binding);
-
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => StripePayoutIntentResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new StripePayoutIntentResource(fields);
 }

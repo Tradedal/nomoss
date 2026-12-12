@@ -1,6 +1,10 @@
 import { Context, Effect, Layer, Schema } from "effect";
-import { ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
-import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import {
+  ResourceDeclaration,
+  type ResourceEntity,
+  type ResourceKey,
+} from "nomoss/core/resource/model";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import { StripeClient } from "../../stripeClient.js";
 import type {
   GetProductCatalogTrialOffersIdInput,
@@ -132,66 +136,60 @@ export const stripeProductCatalogTrialOfferResourceClientLayer = Layer.effect(
   StripeProductCatalogTrialOfferResourceClient,
   StripeProductCatalogTrialOfferResourceClient.make,
 );
+/**
+ * The StripeProductCatalogTrialOfferResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
 export const StripeProductCatalogTrialOfferResourceTypeSchema = Schema.Struct({
-  provider: Schema.Literal("stripe"),
-  service: Schema.Literal("billing"),
-  resource: Schema.Literal("product-catalog-trial-offer"),
+  provider: Schema.tag("stripe"),
+  service: Schema.tag("billing"),
+  resource: Schema.tag("product-catalog-trial-offer"),
 });
 
 /**
- * The StripeProductCatalogTrialOfferResource class identifies a declaration by its stack key.
- * Use the entity in fields that accept this resource type before it has a provider ID.
+ * The StripeProductCatalogTrialOfferResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
  */
 export class StripeProductCatalogTrialOfferResource<
   Props = StripeProductCatalogTrialOfferPropsEntity,
-> extends ResourceEntity<{
-  readonly provider: "stripe";
-  readonly service: "billing";
-  readonly resource: "product-catalog-trial-offer";
-}> {
-  constructor(
-    key: ResourceKey,
-    readonly props: Props,
-    private readonly binding?: ResourceOutputBinding,
-  ) {
-    super({
-      key,
-      resourceType: {
-        provider: "stripe",
-        service: "billing",
-        resource: "product-catalog-trial-offer",
-      },
-    });
-  }
-
+> extends ResourceDeclaration<
+  typeof StripeProductCatalogTrialOfferResourceTypeSchema.Type,
+  Props
+> {
   /**
-   * The ProductCatalogTrialOfferId getter reads the value from the stack's saved outputs.
-   * It throws ResourceOutputResolutionMissing if the value is not available.
+   * The ProductCatalogTrialOfferId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
    */
-  get ProductCatalogTrialOfferId(): Required<StripeProductCatalogTrialOfferOutputs>["ProductCatalogTrialOfferId"] {
-    const value: Required<StripeProductCatalogTrialOfferOutputs>["ProductCatalogTrialOfferId"] =
-      ResourceOutputBinding.value(
-        this.binding,
-        this.key,
-        "ProductCatalogTrialOfferId",
-        StripeProductCatalogTrialOfferOutputsSchema.fields
-          .ProductCatalogTrialOfferId,
-      );
-    return value;
+  get ProductCatalogTrialOfferId() {
+    return this.readOutput(
+      "ProductCatalogTrialOfferId",
+      StripeProductCatalogTrialOfferOutputsSchema.fields
+        .ProductCatalogTrialOfferId,
+    );
   }
 }
 
 /**
- * The createStripeProductCatalogTrialOfferDeclaration function requires already validated properties.
- * Supply the owning stack's binding if the entity needs to read saved outputs.
+ * The createStripeProductCatalogTrialOfferDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
  */
 export function createStripeProductCatalogTrialOfferDeclaration<Props>(
-  key: ResourceKey,
+  source:
+    | ResourceKey
+    | ResourceEntity<
+        typeof StripeProductCatalogTrialOfferResourceTypeSchema.Type
+      >,
   props: Props,
   binding?: ResourceOutputBinding,
 ): StripeProductCatalogTrialOfferResource<Props> {
-  const resource: StripeProductCatalogTrialOfferResource<Props> =
-    new StripeProductCatalogTrialOfferResource<Props>(key, props, binding);
-
-  return resource;
+  const fields = ResourceDeclaration.fields(
+    () => StripeProductCatalogTrialOfferResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new StripeProductCatalogTrialOfferResource(fields);
 }
