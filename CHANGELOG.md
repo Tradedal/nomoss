@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.0.12-dev](https://github.com/Tradedal/nomoss/compare/v0.0.11-dev.1...v0.0.12-dev) (2026-12-12)
+
+
+### Bug Fixes
+
+* **release:** stage npm previews for approval ([bccc173](https://github.com/Tradedal/nomoss/commit/bccc173b7b9ec289b85887cc5b1cf804cbe97226))
+
+
+### Miscellaneous Chores
+
+* **release:** prepare the 0.0.12-dev preview ([fcf9da1](https://github.com/Tradedal/nomoss/commit/fcf9da1fa83cb763960723d1fdf3ac0dd273101e))
+
 ## [0.0.11-dev.1](https://github.com/Tradedal/nomoss/compare/v0.0.11-dev...v0.0.11-dev.1) (2026-12-11)
 
 
