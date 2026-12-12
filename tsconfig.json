@@ -164,6 +164,7 @@
     "vitest.integration.config.ts"
   ],
   "exclude": [
+    "providers/aws/sdk/generated/clients",
     "providers/aws/sdk/dist",
     "providers/aws/dist",
     "src/providers/stripe/dist",

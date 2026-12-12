@@ -2,6 +2,10 @@ name: Check
 
 on:
   pull_request:
+    paths:
+      - "providers/aws/sdk/**"
+      - "providers/aws/tsconfig.sdk-types*.json"
+      - "providers/aws/tsconfig.build.json"
   push:
     branches:
       - main
@@ -19,4 +23,7 @@ jobs:
           node-version: 24
       - run: corepack enable
       - run: yarn install --immutable
-      - run: yarn check
+      - if: github.event_name == 'pull_request'
+        run: yarn check:aws-sdk
+      - if: github.event_name == 'push'
+        run: yarn check:ci

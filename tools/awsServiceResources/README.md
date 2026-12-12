@@ -44,7 +44,7 @@ To inspect one operation, pass its Smithy name with `--operation`. The generator
 yarn exec tsx tools/compileAwsServiceResources.ts tools/awsServiceResources/sources/s3.json --operation GetBucketTagging
 ```
 
-Use `batch` to process manifests one at a time with one compiled Smithy converter. The generator reports each manifest it cannot render. Biome formats the remaining clients and organizes their imports in one pass. A single TypeScript worker checks those files together with `--noEmit`. Lint and Effect plugin diagnostics run during repository review. If formatting or compilation fails, the generator reports the error once and leaves the previous clients in place.
+Use `batch` to process manifests one at a time with one compiled Smithy converter. The generator reports each manifest it cannot render. Biome formats the remaining clients and organizes their imports in one pass. A single TypeScript worker checks those files together with `--noEmit`. If formatting or compilation fails, the generator reports the error once and leaves the previous clients in place. Run [`yarn lint:generated`](../../docs/development/linting.md#prepare-and-check-the-code) during development to lint a random sample of generated provider files.
 
 ```sh
 yarn exec tsx tools/compileAwsServiceResources.ts batch tools/awsServiceResources/sources/{cloudcontrol,iam,sqs}.json

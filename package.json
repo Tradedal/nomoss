@@ -6,9 +6,10 @@
     "url": "https://github.com/Tradedal/nomoss.git"
   },
   "scripts": {
-    "check": "yarn check:aws-client-generator && yarn format && yarn tsgo:patch && effect-tsgo tsc --build . && vitest run --pool forks --passWithNoTests --exclude 'tests/**/*.integration.test.ts'",
+    "check": "yarn check:aws-client-generator && yarn format && effect-tsgo tsc --build . --checkers 1 && vitest run --pool forks --passWithNoTests --exclude 'tests/**/*.integration.test.ts'",
     "check:aws-client-generator": "tsx tools/checkAwsClientGenerator.ts",
-    "check:ci": "yarn check:aws-client-generator && biome ci && yarn tsgo:patch && effect-tsgo tsc --build . && vitest run --pool forks --passWithNoTests --exclude 'tests/**/*.integration.test.ts'",
+    "check:aws-sdk": "tsc --build providers/aws/tsconfig.sdk-types.json --noEmit --builders 1 --checkers 1",
+    "check:ci": "yarn check:aws-client-generator && biome ci && effect-tsgo tsc --build . --checkers 1 && vitest run --pool forks --passWithNoTests --exclude 'tests/**/*.integration.test.ts'",
     "format": "biome check --write",
     "format:staged": "biome check --write --staged --no-errors-on-unmatched",
     "generate:aws-resources": "tsx tools/compileAwsServiceResourceDeclarations.ts",
@@ -16,11 +17,12 @@
     "generate:stripe-client": "tsx tools/compileStripeClient.ts",
     "generate:tastytrade-client": "node --import tsx tools/compileTastytradeClient.ts",
     "lint": "biome lint --reporter=summary",
+    "lint:generated": "node --import tsx tools/lintGenerated.ts",
     "lint:fix": "biome check --write",
     "nomoss": "tsx examples/cli.ts",
     "prepack": "tsc --project tsconfig.build.json",
     "tsgo:patch": "effect-tsgo patch --typescript",
-    "typecheck:tsgo": "yarn format:staged && yarn tsgo:patch && effect-tsgo tsc --build .",
+    "typecheck:tsgo": "yarn format:staged && effect-tsgo tsc --build . --checkers 1",
     "test:integration": "vitest run --config vitest.integration.config.ts --pool forks",
     "test:integration:stripe": "vitest run --config vitest.integration.config.ts tests/stripe --pool forks",
     "projen": "tsx .projenrc.ts"
