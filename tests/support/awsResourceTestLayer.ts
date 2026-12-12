@@ -28,6 +28,7 @@ import { makeAwsAcmResponseFixture } from "./awsAcmResponseFixture.js";
 import { makeAwsApiGatewayResponseFixture } from "./awsApiGatewayResponseFixture.js";
 import { makeAwsEc2ResponseFixture } from "./awsEc2ResponseFixture.js";
 import { makeAwsEcrResponseFixture } from "./awsEcrResponseFixture.js";
+import { makeAwsIamResponseFixture } from "./awsIamResponseFixture.js";
 import { makeAwsLambdaResponseFixture } from "./awsLambdaResponseFixture.js";
 import { makeAwsSqsResponseFixture } from "./awsSqsResponseFixture.js";
 
@@ -71,6 +72,7 @@ export class AwsResponseFixture extends Context.Service<AwsResponseFixture>()(
       const lambda = yield* makeAwsLambdaResponseFixture(region);
       const sqs = yield* makeAwsSqsResponseFixture(sqsOrigin, account);
       const ecr = yield* makeAwsEcrResponseFixture(account, region);
+      const iam = yield* makeAwsIamResponseFixture;
       const topics = yield* Ref.make(HashSet.empty<string>());
 
       const getTopicAttributes = Effect.fnUntraced(function* (arn: string) {
@@ -163,6 +165,15 @@ export class AwsResponseFixture extends Context.Service<AwsResponseFixture>()(
               body: { _tag: "Uint8Array" },
             },
             ({ body }) => query(url.origin, body.body),
+          ),
+          Match.when(
+            {
+              origin: "https://iam.amazonaws.com",
+              method: "POST",
+              path: "/",
+              body: { _tag: "Uint8Array" },
+            },
+            ({ body }) => iam.respond(body.body),
           ),
           Match.when(
             {

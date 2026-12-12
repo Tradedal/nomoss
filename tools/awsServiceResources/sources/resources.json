@@ -261,6 +261,10 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-iam-rolepolicy.json",
+      "management": {
+        "module": "iam/inlinePolicy",
+        "export": "IamInlinePolicy"
+      },
       "corrections": [
         {
           "id": "require-inline-policy-document",
@@ -290,6 +294,10 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-iam-userpolicy.json",
+      "management": {
+        "module": "iam/inlinePolicy",
+        "export": "IamInlinePolicy"
+      },
       "corrections": [
         {
           "id": "require-inline-policy-document",
@@ -319,6 +327,10 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-iam-grouppolicy.json",
+      "management": {
+        "module": "iam/inlinePolicy",
+        "export": "IamInlinePolicy"
+      },
       "corrections": [
         {
           "id": "require-inline-policy-document",
