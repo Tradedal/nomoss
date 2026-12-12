@@ -21,7 +21,10 @@ import { Digest, SecureRandom } from "effect/crypto";
 import { HttpClient, HttpClientResponse } from "effect/http";
 import { KeyValueStore } from "effect/persistence";
 import { TestClock } from "effect/testing";
-import { awsNativeStackLayer } from "../../providers/aws/runtime.js";
+import {
+  awsNativeStackLayer,
+  awsServiceResourceCommandLayer,
+} from "../../providers/aws/runtime.js";
 import { resourceStackOperationsLayer } from "../../src/core/stack/resourceStackOperations.js";
 import { StateSecretServiceDefaultLayer } from "../../src/core/state/stateSecretService.js";
 import { makeAwsAcmResponseFixture } from "./awsAcmResponseFixture.js";
@@ -31,6 +34,7 @@ import { makeAwsEc2ResponseFixture } from "./awsEc2ResponseFixture.js";
 import { makeAwsEcrResponseFixture } from "./awsEcrResponseFixture.js";
 import { makeAwsIamResponseFixture } from "./awsIamResponseFixture.js";
 import { makeAwsLambdaResponseFixture } from "./awsLambdaResponseFixture.js";
+import { makeAwsRoute53DomainResponseFixture } from "./awsRoute53DomainResponseFixture.js";
 import { makeAwsSqsResponseFixture } from "./awsSqsResponseFixture.js";
 
 const account = "123456789012";
@@ -76,6 +80,7 @@ export class AwsResponseFixture extends Context.Service<AwsResponseFixture>()(
       const sqs = yield* makeAwsSqsResponseFixture(sqsOrigin, account);
       const ecr = yield* makeAwsEcrResponseFixture(account, region);
       const iam = yield* makeAwsIamResponseFixture;
+      const route53Domains = yield* makeAwsRoute53DomainResponseFixture;
       const topics = yield* Ref.make(HashSet.empty<string>());
 
       const getTopicAttributes = Effect.fnUntraced(function* (arn: string) {
@@ -202,6 +207,15 @@ export class AwsResponseFixture extends Context.Service<AwsResponseFixture>()(
           Match.when({ origin: acmOrigin, path: "/" }, () =>
             acm.respond(request),
           ),
+          Match.when(
+            {
+              origin: Match.is(
+                "https://route53.amazonaws.com",
+                `https://route53domains.${region}.amazonaws.com`,
+              ),
+            },
+            () => route53Domains.respond(request, url),
+          ),
           Match.orElse(() =>
             Effect.die(
               new Error(`Unexpected AWS fixture request: ${requestLine}`),
@@ -215,6 +229,7 @@ export class AwsResponseFixture extends Context.Service<AwsResponseFixture>()(
 
       return {
         http,
+        route53Domains,
         rejectNextModelRead: gateway.rejectNextModelRead,
         failNextVpcLink: gateway.failNextVpcLink,
         rejectNextJobRead: amplify.rejectNextJobRead,
@@ -269,6 +284,16 @@ const awsResourceTestDependencies = Layer.mergeAll(
  */
 export const awsResourceTestLayer = resourceStackOperationsLayer.pipe(
   Layer.provideMerge(awsNativeStackLayer),
+  Layer.provideMerge(awsResourceTestDependencies),
+);
+
+/**
+ * Run standalone AWS service operations with fixture transport. Unlike a
+ * stack runtime, this Layer permits testing an explicitly acquired domain.
+ *
+ * @see ../../providers/aws/management/route53/domainAcquisition.ts (DomainAcquisition.acquire)
+ */
+export const awsServiceTestLayer = awsServiceResourceCommandLayer.pipe(
   Layer.provideMerge(awsResourceTestDependencies),
 );
 
