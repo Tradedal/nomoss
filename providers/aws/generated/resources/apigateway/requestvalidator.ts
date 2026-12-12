@@ -184,7 +184,11 @@ export function createAWSRequestValidatorDeclaration<Props>(
 }
 
 export const AWSRequestValidator = Effect.fn("AWSRequestValidator")(
-  function* (input: { logicalId: string; props: AWSRequestValidatorProps }) {
+  function* (input: {
+    logicalId: string;
+    retainOnDelete?: boolean;
+    props: AWSRequestValidatorProps;
+  }) {
     const graph = yield* ResourceGraphBuilder;
     const key: ResourceKey = { logicalId: input.logicalId };
     const declaration = yield* graph.resource(key);
@@ -193,6 +197,7 @@ export const AWSRequestValidator = Effect.fn("AWSRequestValidator")(
     );
     yield* declaration.registerEntity(AWSRequestValidatorResourceTypeSchema, {
       propsSchema: AWSRequestValidatorPropsSchema,
+      retainOnDelete: input.retainOnDelete,
       requestSchema: AWSRequestValidatorRequestSchema,
       outputsSchema: AWSRequestValidatorOutputsSchema,
       props,

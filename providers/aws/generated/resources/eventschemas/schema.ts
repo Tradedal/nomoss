@@ -244,6 +244,7 @@ export function createAWSSchemaDeclaration<Props>(
 
 export const AWSSchema = Effect.fn("AWSSchema")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSSchemaProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -252,6 +253,7 @@ export const AWSSchema = Effect.fn("AWSSchema")(function* (input: {
   const props = yield* Schema.decodeEffect(AWSSchemaPropsSchema)(input.props);
   yield* declaration.registerEntity(AWSSchemaResourceTypeSchema, {
     propsSchema: AWSSchemaPropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSSchemaRequestSchema,
     outputsSchema: AWSSchemaOutputsSchema,
     props,

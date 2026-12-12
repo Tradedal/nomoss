@@ -265,7 +265,11 @@ export function createAWSCodeSigningConfigDeclaration<Props>(
 }
 
 export const AWSCodeSigningConfig = Effect.fn("AWSCodeSigningConfig")(
-  function* (input: { logicalId: string; props: AWSCodeSigningConfigProps }) {
+  function* (input: {
+    logicalId: string;
+    retainOnDelete?: boolean;
+    props: AWSCodeSigningConfigProps;
+  }) {
     const graph = yield* ResourceGraphBuilder;
     const key: ResourceKey = { logicalId: input.logicalId };
     const declaration = yield* graph.resource(key);
@@ -274,6 +278,7 @@ export const AWSCodeSigningConfig = Effect.fn("AWSCodeSigningConfig")(
     );
     yield* declaration.registerEntity(AWSCodeSigningConfigResourceTypeSchema, {
       propsSchema: AWSCodeSigningConfigPropsSchema,
+      retainOnDelete: input.retainOnDelete,
       requestSchema: AWSCodeSigningConfigRequestSchema,
       outputsSchema: AWSCodeSigningConfigOutputsSchema,
       props,

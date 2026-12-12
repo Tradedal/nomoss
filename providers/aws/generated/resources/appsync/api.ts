@@ -337,6 +337,7 @@ export function createAWSApiDeclaration<Props>(
 
 export const AWSApi = Effect.fn("AWSApi")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSApiProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -345,6 +346,7 @@ export const AWSApi = Effect.fn("AWSApi")(function* (input: {
   const props = yield* Schema.decodeEffect(AWSApiPropsSchema)(input.props);
   yield* declaration.registerEntity(AWSApiResourceTypeSchema, {
     propsSchema: AWSApiPropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSApiRequestSchema,
     outputsSchema: AWSApiOutputsSchema,
     props,

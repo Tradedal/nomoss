@@ -291,7 +291,11 @@ export function createAWSEventBusPolicyDeclaration<Props>(
 }
 
 export const AWSEventBusPolicy = Effect.fn("AWSEventBusPolicy")(
-  function* (input: { logicalId: string; props: AWSEventBusPolicyProps }) {
+  function* (input: {
+    logicalId: string;
+    retainOnDelete?: boolean;
+    props: AWSEventBusPolicyProps;
+  }) {
     const graph = yield* ResourceGraphBuilder;
     const key: ResourceKey = { logicalId: input.logicalId };
     const declaration = yield* graph.resource(key);
@@ -300,6 +304,7 @@ export const AWSEventBusPolicy = Effect.fn("AWSEventBusPolicy")(
     );
     yield* declaration.registerEntity(AWSEventBusPolicyResourceTypeSchema, {
       propsSchema: AWSEventBusPolicyPropsSchema,
+      retainOnDelete: input.retainOnDelete,
       requestSchema: AWSEventBusPolicyRequestSchema,
       outputsSchema: AWSEventBusPolicyOutputsSchema,
       props,

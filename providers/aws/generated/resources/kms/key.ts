@@ -323,6 +323,7 @@ export function createAWSKeyDeclaration<Props>(
 
 export const AWSKey = Effect.fn("AWSKey")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSKeyProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -331,6 +332,7 @@ export const AWSKey = Effect.fn("AWSKey")(function* (input: {
   const props = yield* Schema.decodeEffect(AWSKeyPropsSchema)(input.props);
   yield* declaration.registerEntity(AWSKeyResourceTypeSchema, {
     propsSchema: AWSKeyPropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSKeyRequestSchema,
     outputsSchema: AWSKeyOutputsSchema,
     props,

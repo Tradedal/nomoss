@@ -353,6 +353,7 @@ export function createAWSConnectionDeclaration<Props>(
 
 export const AWSConnection = Effect.fn("AWSConnection")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSConnectionProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -363,6 +364,7 @@ export const AWSConnection = Effect.fn("AWSConnection")(function* (input: {
   );
   yield* declaration.registerEntity(AWSConnectionResourceTypeSchema, {
     propsSchema: AWSConnectionPropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSConnectionRequestSchema,
     outputsSchema: AWSConnectionOutputsSchema,
     props,

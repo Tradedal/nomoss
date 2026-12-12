@@ -187,6 +187,7 @@ export function createAWSLogStreamDeclaration<Props>(
 
 export const AWSLogStream = Effect.fn("AWSLogStream")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSLogStreamProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -197,6 +198,7 @@ export const AWSLogStream = Effect.fn("AWSLogStream")(function* (input: {
   );
   yield* declaration.registerEntity(AWSLogStreamResourceTypeSchema, {
     propsSchema: AWSLogStreamPropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSLogStreamRequestSchema,
     outputsSchema: AWSLogStreamOutputsSchema,
     props,

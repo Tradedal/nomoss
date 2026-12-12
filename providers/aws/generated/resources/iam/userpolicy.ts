@@ -195,6 +195,7 @@ export function createAWSUserPolicyDeclaration<Props>(
 
 export const AWSUserPolicy = Effect.fn("AWSUserPolicy")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSUserPolicyProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -205,6 +206,7 @@ export const AWSUserPolicy = Effect.fn("AWSUserPolicy")(function* (input: {
   );
   yield* declaration.registerEntity(AWSUserPolicyResourceTypeSchema, {
     propsSchema: AWSUserPolicyPropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSUserPolicyRequestSchema,
     outputsSchema: AWSUserPolicyOutputsSchema,
     props,

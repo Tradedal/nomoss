@@ -1621,6 +1621,7 @@ export function createAWSServiceDeclaration<Props>(
 
 export const AWSService = Effect.fn("AWSService")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSServiceProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -1629,6 +1630,7 @@ export const AWSService = Effect.fn("AWSService")(function* (input: {
   const props = yield* Schema.decodeEffect(AWSServicePropsSchema)(input.props);
   yield* declaration.registerEntity(AWSServiceResourceTypeSchema, {
     propsSchema: AWSServicePropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSServiceRequestSchema,
     outputsSchema: AWSServiceOutputsSchema,
     props,

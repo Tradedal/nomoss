@@ -402,6 +402,7 @@ export function createAWSRoutingRuleDeclaration<Props>(
 
 export const AWSRoutingRule = Effect.fn("AWSRoutingRule")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSRoutingRuleProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -412,6 +413,7 @@ export const AWSRoutingRule = Effect.fn("AWSRoutingRule")(function* (input: {
   );
   yield* declaration.registerEntity(AWSRoutingRuleResourceTypeSchema, {
     propsSchema: AWSRoutingRulePropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSRoutingRuleRequestSchema,
     outputsSchema: AWSRoutingRuleOutputsSchema,
     props,

@@ -205,7 +205,11 @@ export function createAWSInstanceProfileDeclaration<Props>(
 }
 
 export const AWSInstanceProfile = Effect.fn("AWSInstanceProfile")(
-  function* (input: { logicalId: string; props: AWSInstanceProfileProps }) {
+  function* (input: {
+    logicalId: string;
+    retainOnDelete?: boolean;
+    props: AWSInstanceProfileProps;
+  }) {
     const graph = yield* ResourceGraphBuilder;
     const key: ResourceKey = { logicalId: input.logicalId };
     const declaration = yield* graph.resource(key);
@@ -214,6 +218,7 @@ export const AWSInstanceProfile = Effect.fn("AWSInstanceProfile")(
     );
     yield* declaration.registerEntity(AWSInstanceProfileResourceTypeSchema, {
       propsSchema: AWSInstanceProfilePropsSchema,
+      retainOnDelete: input.retainOnDelete,
       requestSchema: AWSInstanceProfileRequestSchema,
       outputsSchema: AWSInstanceProfileOutputsSchema,
       props,

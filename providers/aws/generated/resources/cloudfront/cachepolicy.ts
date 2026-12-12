@@ -258,6 +258,7 @@ export function createAWSCachePolicyDeclaration<Props>(
 
 export const AWSCachePolicy = Effect.fn("AWSCachePolicy")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSCachePolicyProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -268,6 +269,7 @@ export const AWSCachePolicy = Effect.fn("AWSCachePolicy")(function* (input: {
   );
   yield* declaration.registerEntity(AWSCachePolicyResourceTypeSchema, {
     propsSchema: AWSCachePolicyPropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSCachePolicyRequestSchema,
     outputsSchema: AWSCachePolicyOutputsSchema,
     props,

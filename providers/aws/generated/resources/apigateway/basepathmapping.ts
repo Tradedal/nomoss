@@ -212,7 +212,11 @@ export function createAWSBasePathMappingDeclaration<Props>(
 }
 
 export const AWSBasePathMapping = Effect.fn("AWSBasePathMapping")(
-  function* (input: { logicalId: string; props: AWSBasePathMappingProps }) {
+  function* (input: {
+    logicalId: string;
+    retainOnDelete?: boolean;
+    props: AWSBasePathMappingProps;
+  }) {
     const graph = yield* ResourceGraphBuilder;
     const key: ResourceKey = { logicalId: input.logicalId };
     const declaration = yield* graph.resource(key);
@@ -221,6 +225,7 @@ export const AWSBasePathMapping = Effect.fn("AWSBasePathMapping")(
     );
     yield* declaration.registerEntity(AWSBasePathMappingResourceTypeSchema, {
       propsSchema: AWSBasePathMappingPropsSchema,
+      retainOnDelete: input.retainOnDelete,
       requestSchema: AWSBasePathMappingRequestSchema,
       outputsSchema: AWSBasePathMappingOutputsSchema,
       props,

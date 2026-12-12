@@ -214,7 +214,11 @@ export function createAWSVolumeAttachmentDeclaration<Props>(
 }
 
 export const AWSVolumeAttachment = Effect.fn("AWSVolumeAttachment")(
-  function* (input: { logicalId: string; props: AWSVolumeAttachmentProps }) {
+  function* (input: {
+    logicalId: string;
+    retainOnDelete?: boolean;
+    props: AWSVolumeAttachmentProps;
+  }) {
     const graph = yield* ResourceGraphBuilder;
     const key: ResourceKey = { logicalId: input.logicalId };
     const declaration = yield* graph.resource(key);
@@ -223,6 +227,7 @@ export const AWSVolumeAttachment = Effect.fn("AWSVolumeAttachment")(
     );
     yield* declaration.registerEntity(AWSVolumeAttachmentResourceTypeSchema, {
       propsSchema: AWSVolumeAttachmentPropsSchema,
+      retainOnDelete: input.retainOnDelete,
       requestSchema: AWSVolumeAttachmentRequestSchema,
       outputsSchema: AWSVolumeAttachmentOutputsSchema,
       props,

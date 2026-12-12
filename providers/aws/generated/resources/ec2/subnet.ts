@@ -401,6 +401,7 @@ export function createAWSSubnetDeclaration<Props>(
 
 export const AWSSubnet = Effect.fn("AWSSubnet")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSSubnetProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -409,6 +410,7 @@ export const AWSSubnet = Effect.fn("AWSSubnet")(function* (input: {
   const props = yield* Schema.decodeEffect(AWSSubnetPropsSchema)(input.props);
   yield* declaration.registerEntity(AWSSubnetResourceTypeSchema, {
     propsSchema: AWSSubnetPropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSSubnetRequestSchema,
     outputsSchema: AWSSubnetOutputsSchema,
     props,

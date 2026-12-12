@@ -369,7 +369,11 @@ export function createAWSPatchBaselineDeclaration<Props>(
 }
 
 export const AWSPatchBaseline = Effect.fn("AWSPatchBaseline")(
-  function* (input: { logicalId: string; props: AWSPatchBaselineProps }) {
+  function* (input: {
+    logicalId: string;
+    retainOnDelete?: boolean;
+    props: AWSPatchBaselineProps;
+  }) {
     const graph = yield* ResourceGraphBuilder;
     const key: ResourceKey = { logicalId: input.logicalId };
     const declaration = yield* graph.resource(key);
@@ -378,6 +382,7 @@ export const AWSPatchBaseline = Effect.fn("AWSPatchBaseline")(
     );
     yield* declaration.registerEntity(AWSPatchBaselineResourceTypeSchema, {
       propsSchema: AWSPatchBaselinePropsSchema,
+      retainOnDelete: input.retainOnDelete,
       requestSchema: AWSPatchBaselineRequestSchema,
       outputsSchema: AWSPatchBaselineOutputsSchema,
       props,

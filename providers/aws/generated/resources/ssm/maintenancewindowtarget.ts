@@ -231,6 +231,7 @@ export const AWSMaintenanceWindowTarget = Effect.fn(
   "AWSMaintenanceWindowTarget",
 )(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSMaintenanceWindowTargetProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -243,6 +244,7 @@ export const AWSMaintenanceWindowTarget = Effect.fn(
     AWSMaintenanceWindowTargetResourceTypeSchema,
     {
       propsSchema: AWSMaintenanceWindowTargetPropsSchema,
+      retainOnDelete: input.retainOnDelete,
       requestSchema: AWSMaintenanceWindowTargetRequestSchema,
       outputsSchema: AWSMaintenanceWindowTargetOutputsSchema,
       props,

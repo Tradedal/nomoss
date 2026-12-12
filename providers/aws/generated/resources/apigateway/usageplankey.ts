@@ -180,6 +180,7 @@ export function createAWSUsagePlanKeyDeclaration<Props>(
 
 export const AWSUsagePlanKey = Effect.fn("AWSUsagePlanKey")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSUsagePlanKeyProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -190,6 +191,7 @@ export const AWSUsagePlanKey = Effect.fn("AWSUsagePlanKey")(function* (input: {
   );
   yield* declaration.registerEntity(AWSUsagePlanKeyResourceTypeSchema, {
     propsSchema: AWSUsagePlanKeyPropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSUsagePlanKeyRequestSchema,
     outputsSchema: AWSUsagePlanKeyOutputsSchema,
     props,

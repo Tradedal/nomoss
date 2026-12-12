@@ -263,6 +263,7 @@ export function createAWSParameterDeclaration<Props>(
 
 export const AWSParameter = Effect.fn("AWSParameter")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSParameterProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -273,6 +274,7 @@ export const AWSParameter = Effect.fn("AWSParameter")(function* (input: {
   );
   yield* declaration.registerEntity(AWSParameterResourceTypeSchema, {
     propsSchema: AWSParameterPropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSParameterRequestSchema,
     outputsSchema: AWSParameterOutputsSchema,
     props,

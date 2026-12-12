@@ -396,6 +396,7 @@ export function createAWSSecurityGroupIngressDeclaration<Props>(
 export const AWSSecurityGroupIngress = Effect.fn("AWSSecurityGroupIngress")(
   function* (input: {
     logicalId: string;
+    retainOnDelete?: boolean;
     props: AWSSecurityGroupIngressProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -408,6 +409,7 @@ export const AWSSecurityGroupIngress = Effect.fn("AWSSecurityGroupIngress")(
       AWSSecurityGroupIngressResourceTypeSchema,
       {
         propsSchema: AWSSecurityGroupIngressPropsSchema,
+        retainOnDelete: input.retainOnDelete,
         requestSchema: AWSSecurityGroupIngressRequestSchema,
         outputsSchema: AWSSecurityGroupIngressOutputsSchema,
         props,

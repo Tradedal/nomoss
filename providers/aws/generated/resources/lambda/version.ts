@@ -254,6 +254,7 @@ export function createAWSVersionDeclaration<Props>(
 
 export const AWSVersion = Effect.fn("AWSVersion")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSVersionProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -262,6 +263,7 @@ export const AWSVersion = Effect.fn("AWSVersion")(function* (input: {
   const props = yield* Schema.decodeEffect(AWSVersionPropsSchema)(input.props);
   yield* declaration.registerEntity(AWSVersionResourceTypeSchema, {
     propsSchema: AWSVersionPropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSVersionRequestSchema,
     outputsSchema: AWSVersionOutputsSchema,
     props,

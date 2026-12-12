@@ -285,6 +285,7 @@ export function createAWSDomainNameDeclaration<Props>(
 
 export const AWSDomainName = Effect.fn("AWSDomainName")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSDomainNameProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -295,6 +296,7 @@ export const AWSDomainName = Effect.fn("AWSDomainName")(function* (input: {
   );
   yield* declaration.registerEntity(AWSDomainNameResourceTypeSchema, {
     propsSchema: AWSDomainNamePropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSDomainNameRequestSchema,
     outputsSchema: AWSDomainNameOutputsSchema,
     props,

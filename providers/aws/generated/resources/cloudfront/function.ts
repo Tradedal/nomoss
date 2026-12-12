@@ -228,6 +228,7 @@ export function createAWSFunctionDeclaration<Props>(
 
 export const AWSFunction = Effect.fn("AWSFunction")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSFunctionProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -236,6 +237,7 @@ export const AWSFunction = Effect.fn("AWSFunction")(function* (input: {
   const props = yield* Schema.decodeEffect(AWSFunctionPropsSchema)(input.props);
   yield* declaration.registerEntity(AWSFunctionResourceTypeSchema, {
     propsSchema: AWSFunctionPropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSFunctionRequestSchema,
     outputsSchema: AWSFunctionOutputsSchema,
     props,

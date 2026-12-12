@@ -191,6 +191,7 @@ export function createAWSModelDeclaration<Props>(
 
 export const AWSModel = Effect.fn("AWSModel")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSModelProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -199,6 +200,7 @@ export const AWSModel = Effect.fn("AWSModel")(function* (input: {
   const props = yield* Schema.decodeEffect(AWSModelPropsSchema)(input.props);
   yield* declaration.registerEntity(AWSModelResourceTypeSchema, {
     propsSchema: AWSModelPropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSModelRequestSchema,
     outputsSchema: AWSModelOutputsSchema,
     props,

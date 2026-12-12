@@ -350,6 +350,7 @@ export function createAWSSourceApiAssociationDeclaration<Props>(
 export const AWSSourceApiAssociation = Effect.fn("AWSSourceApiAssociation")(
   function* (input: {
     logicalId: string;
+    retainOnDelete?: boolean;
     props: AWSSourceApiAssociationProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -362,6 +363,7 @@ export const AWSSourceApiAssociation = Effect.fn("AWSSourceApiAssociation")(
       AWSSourceApiAssociationResourceTypeSchema,
       {
         propsSchema: AWSSourceApiAssociationPropsSchema,
+        retainOnDelete: input.retainOnDelete,
         requestSchema: AWSSourceApiAssociationRequestSchema,
         outputsSchema: AWSSourceApiAssociationOutputsSchema,
         props,

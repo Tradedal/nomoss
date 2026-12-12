@@ -355,6 +355,7 @@ export function createAWSUserDeclaration<Props>(
 
 export const AWSUser = Effect.fn("AWSUser")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSUserProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -363,6 +364,7 @@ export const AWSUser = Effect.fn("AWSUser")(function* (input: {
   const props = yield* Schema.decodeEffect(AWSUserPropsSchema)(input.props);
   yield* declaration.registerEntity(AWSUserResourceTypeSchema, {
     propsSchema: AWSUserPropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSUserRequestSchema,
     outputsSchema: AWSUserOutputsSchema,
     props,

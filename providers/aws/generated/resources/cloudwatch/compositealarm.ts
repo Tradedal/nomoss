@@ -384,7 +384,11 @@ export function createAWSCompositeAlarmDeclaration<Props>(
 }
 
 export const AWSCompositeAlarm = Effect.fn("AWSCompositeAlarm")(
-  function* (input: { logicalId: string; props: AWSCompositeAlarmProps }) {
+  function* (input: {
+    logicalId: string;
+    retainOnDelete?: boolean;
+    props: AWSCompositeAlarmProps;
+  }) {
     const graph = yield* ResourceGraphBuilder;
     const key: ResourceKey = { logicalId: input.logicalId };
     const declaration = yield* graph.resource(key);
@@ -393,6 +397,7 @@ export const AWSCompositeAlarm = Effect.fn("AWSCompositeAlarm")(
     );
     yield* declaration.registerEntity(AWSCompositeAlarmResourceTypeSchema, {
       propsSchema: AWSCompositeAlarmPropsSchema,
+      retainOnDelete: input.retainOnDelete,
       requestSchema: AWSCompositeAlarmRequestSchema,
       outputsSchema: AWSCompositeAlarmOutputsSchema,
       props,

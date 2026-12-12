@@ -417,6 +417,7 @@ export function createAWSTopicDeclaration<Props>(
 
 export const AWSTopic = Effect.fn("AWSTopic")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSTopicProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -425,6 +426,7 @@ export const AWSTopic = Effect.fn("AWSTopic")(function* (input: {
   const props = yield* Schema.decodeEffect(AWSTopicPropsSchema)(input.props);
   yield* declaration.registerEntity(AWSTopicResourceTypeSchema, {
     propsSchema: AWSTopicPropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSTopicRequestSchema,
     outputsSchema: AWSTopicOutputsSchema,
     props,

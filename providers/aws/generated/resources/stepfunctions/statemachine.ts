@@ -469,6 +469,7 @@ export function createAWSStateMachineDeclaration<Props>(
 
 export const AWSStateMachine = Effect.fn("AWSStateMachine")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSStateMachineProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -479,6 +480,7 @@ export const AWSStateMachine = Effect.fn("AWSStateMachine")(function* (input: {
   );
   yield* declaration.registerEntity(AWSStateMachineResourceTypeSchema, {
     propsSchema: AWSStateMachinePropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSStateMachineRequestSchema,
     outputsSchema: AWSStateMachineOutputsSchema,
     props,

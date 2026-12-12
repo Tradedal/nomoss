@@ -859,6 +859,7 @@ export function createAWSUserPoolDeclaration<Props>(
 
 export const AWSUserPool = Effect.fn("AWSUserPool")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSUserPoolProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -867,6 +868,7 @@ export const AWSUserPool = Effect.fn("AWSUserPool")(function* (input: {
   const props = yield* Schema.decodeEffect(AWSUserPoolPropsSchema)(input.props);
   yield* declaration.registerEntity(AWSUserPoolResourceTypeSchema, {
     propsSchema: AWSUserPoolPropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSUserPoolRequestSchema,
     outputsSchema: AWSUserPoolOutputsSchema,
     props,

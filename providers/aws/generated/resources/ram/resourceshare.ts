@@ -309,7 +309,11 @@ export function createAWSResourceShareDeclaration<Props>(
 }
 
 export const AWSResourceShare = Effect.fn("AWSResourceShare")(
-  function* (input: { logicalId: string; props: AWSResourceShareProps }) {
+  function* (input: {
+    logicalId: string;
+    retainOnDelete?: boolean;
+    props: AWSResourceShareProps;
+  }) {
     const graph = yield* ResourceGraphBuilder;
     const key: ResourceKey = { logicalId: input.logicalId };
     const declaration = yield* graph.resource(key);
@@ -318,6 +322,7 @@ export const AWSResourceShare = Effect.fn("AWSResourceShare")(
     );
     yield* declaration.registerEntity(AWSResourceShareResourceTypeSchema, {
       propsSchema: AWSResourceSharePropsSchema,
+      retainOnDelete: input.retainOnDelete,
       requestSchema: AWSResourceShareRequestSchema,
       outputsSchema: AWSResourceShareOutputsSchema,
       props,

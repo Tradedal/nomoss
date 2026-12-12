@@ -656,6 +656,7 @@ export function createAWSMethodDeclaration<Props>(
 
 export const AWSMethod = Effect.fn("AWSMethod")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSMethodProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -664,6 +665,7 @@ export const AWSMethod = Effect.fn("AWSMethod")(function* (input: {
   const props = yield* Schema.decodeEffect(AWSMethodPropsSchema)(input.props);
   yield* declaration.registerEntity(AWSMethodResourceTypeSchema, {
     propsSchema: AWSMethodPropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSMethodRequestSchema,
     outputsSchema: AWSMethodOutputsSchema,
     props,

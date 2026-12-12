@@ -229,6 +229,7 @@ export function createAWSReplicaKeyDeclaration<Props>(
 
 export const AWSReplicaKey = Effect.fn("AWSReplicaKey")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSReplicaKeyProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -239,6 +240,7 @@ export const AWSReplicaKey = Effect.fn("AWSReplicaKey")(function* (input: {
   );
   yield* declaration.registerEntity(AWSReplicaKeyResourceTypeSchema, {
     propsSchema: AWSReplicaKeyPropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSReplicaKeyRequestSchema,
     outputsSchema: AWSReplicaKeyOutputsSchema,
     props,

@@ -3518,6 +3518,7 @@ export function createAWSAlarmDeclaration<Props>(
 
 export const AWSAlarm = Effect.fn("AWSAlarm")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSAlarmProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -3526,6 +3527,7 @@ export const AWSAlarm = Effect.fn("AWSAlarm")(function* (input: {
   const props = yield* Schema.decodeEffect(AWSAlarmPropsSchema)(input.props);
   yield* declaration.registerEntity(AWSAlarmResourceTypeSchema, {
     propsSchema: AWSAlarmPropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSAlarmRequestSchema,
     outputsSchema: AWSAlarmOutputsSchema,
     props,

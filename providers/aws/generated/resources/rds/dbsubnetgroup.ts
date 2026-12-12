@@ -197,7 +197,11 @@ export function createAWSDBSubnetGroupDeclaration<Props>(
 }
 
 export const AWSDBSubnetGroup = Effect.fn("AWSDBSubnetGroup")(
-  function* (input: { logicalId: string; props: AWSDBSubnetGroupProps }) {
+  function* (input: {
+    logicalId: string;
+    retainOnDelete?: boolean;
+    props: AWSDBSubnetGroupProps;
+  }) {
     const graph = yield* ResourceGraphBuilder;
     const key: ResourceKey = { logicalId: input.logicalId };
     const declaration = yield* graph.resource(key);
@@ -206,6 +210,7 @@ export const AWSDBSubnetGroup = Effect.fn("AWSDBSubnetGroup")(
     );
     yield* declaration.registerEntity(AWSDBSubnetGroupResourceTypeSchema, {
       propsSchema: AWSDBSubnetGroupPropsSchema,
+      retainOnDelete: input.retainOnDelete,
       requestSchema: AWSDBSubnetGroupRequestSchema,
       outputsSchema: AWSDBSubnetGroupOutputsSchema,
       props,

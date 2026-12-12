@@ -537,6 +537,7 @@ export function createAWSDeploymentDeclaration<Props>(
 
 export const AWSDeployment = Effect.fn("AWSDeployment")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSDeploymentProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -547,6 +548,7 @@ export const AWSDeployment = Effect.fn("AWSDeployment")(function* (input: {
   );
   yield* declaration.registerEntity(AWSDeploymentResourceTypeSchema, {
     propsSchema: AWSDeploymentPropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSDeploymentRequestSchema,
     outputsSchema: AWSDeploymentOutputsSchema,
     props,

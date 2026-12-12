@@ -205,6 +205,7 @@ export const AWSDomainNameApiAssociation = Effect.fn(
   "AWSDomainNameApiAssociation",
 )(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSDomainNameApiAssociationProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -217,6 +218,7 @@ export const AWSDomainNameApiAssociation = Effect.fn(
     AWSDomainNameApiAssociationResourceTypeSchema,
     {
       propsSchema: AWSDomainNameApiAssociationPropsSchema,
+      retainOnDelete: input.retainOnDelete,
       requestSchema: AWSDomainNameApiAssociationRequestSchema,
       outputsSchema: AWSDomainNameApiAssociationOutputsSchema,
       props,

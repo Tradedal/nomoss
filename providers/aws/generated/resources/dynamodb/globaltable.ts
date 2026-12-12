@@ -599,6 +599,7 @@ export function createAWSGlobalTableDeclaration<Props>(
 
 export const AWSGlobalTable = Effect.fn("AWSGlobalTable")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSGlobalTableProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -609,6 +610,7 @@ export const AWSGlobalTable = Effect.fn("AWSGlobalTable")(function* (input: {
   );
   yield* declaration.registerEntity(AWSGlobalTableResourceTypeSchema, {
     propsSchema: AWSGlobalTablePropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSGlobalTableRequestSchema,
     outputsSchema: AWSGlobalTableOutputsSchema,
     props,

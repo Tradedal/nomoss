@@ -173,6 +173,7 @@ export function createAWSBucketPolicyDeclaration<Props>(
 
 export const AWSBucketPolicy = Effect.fn("AWSBucketPolicy")(function* (input: {
   logicalId: string;
+  retainOnDelete?: boolean;
   props: AWSBucketPolicyProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -183,6 +184,7 @@ export const AWSBucketPolicy = Effect.fn("AWSBucketPolicy")(function* (input: {
   );
   yield* declaration.registerEntity(AWSBucketPolicyResourceTypeSchema, {
     propsSchema: AWSBucketPolicyPropsSchema,
+    retainOnDelete: input.retainOnDelete,
     requestSchema: AWSBucketPolicyRequestSchema,
     outputsSchema: AWSBucketPolicyOutputsSchema,
     props,
