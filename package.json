@@ -141,7 +141,7 @@
       "./package.json": "./package.json"
     }
   },
-  "version": "0.0.12-dev.3",
+  "version": "0.0.12-dev.4",
   "packageManager": "yarn@4.17.1",
   "type": "module",
   "exports": {
