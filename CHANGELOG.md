@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.0.12-dev.3](https://github.com/Tradedal/nomoss/compare/v0.0.12-dev.2...v0.0.12-dev.3) (2026-12-12)
+
+
+### Miscellaneous Chores
+
+* **release:** prepare the 0.0.12-dev.3 preview ([3405769](https://github.com/Tradedal/nomoss/commit/340576948d2f30d34af1bb7f5a9718868811930b))
+
 ## [0.0.12-dev.2](https://github.com/Tradedal/nomoss/compare/v0.0.12-dev.1...v0.0.12-dev.2) (2026-12-12)
 
 
