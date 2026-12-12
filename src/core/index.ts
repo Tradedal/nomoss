@@ -8,6 +8,7 @@ export {
   type DependencyEdge,
   DependencyEdgeSchema,
   PlanAction,
+  ResourceDeclaration,
   ResourceEntity,
   ResourceEntityTypeMismatch,
   ResourceIdentityMismatch,

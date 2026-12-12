@@ -13,7 +13,6 @@ import {
   type FunctionDeclaration,
   type GetAccessorDeclarationStructure,
   type OptionalKind,
-  Scope,
   type SourceFile,
   ts,
   VariableDeclarationKind,
@@ -22,14 +21,16 @@ import { ResourceTypeSchema } from "../../src/core/resource/model.js";
 import type { ProviderId } from "../../src/providers/provider.js";
 import { ResourceSourceInvalid } from "./resourceErrors.js";
 import type { ResourceOutputCatalog } from "./resourceSchemas.js";
-import { jsonExpression } from "./typeScriptJson.js";
 import {
   access,
   call,
   constant,
+  expressionArrow,
   identifier,
   literal,
   print,
+  property,
+  yieldAll,
 } from "./typeScriptNodes.js";
 
 const factory = ts.factory;
@@ -43,6 +44,68 @@ export class ResourceDeclarations extends Context.Service<ResourceDeclarations>(
   "nomoss/tools/codegen/resourceDeclarations",
   {
     make: Effect.sync(() => {
+      /**
+       * The registrationStatements method requires the provider's decoder for
+       * stack inputs. Apply uses the request schema after it has resolved any
+       * references. A mismatch between the declared type and the schema on
+       * the graph fails registration before callers can use the entity.
+       *
+       * @see refs/effect/packages/effect/src/Effect.ts (fn)
+       */
+      const registrationStatements = (
+        name: string,
+        propsSchema: string,
+        requestSchema: string,
+        decodeProps: ts.Expression,
+        options: { readonly retainOnDelete?: ts.Expression } = {},
+      ) => {
+        const key = factory.createObjectLiteralExpression([
+          property("logicalId", access("input", "logicalId")),
+        ]);
+        const registration = factory.createObjectLiteralExpression(
+          Arr.appendAll(
+            [
+              property("propsSchema", identifier(propsSchema)),
+              property("requestSchema", identifier(requestSchema)),
+              property("outputsSchema", identifier(`${name}OutputsSchema`)),
+              factory.createShorthandPropertyAssignment("props"),
+            ],
+            Option.fromUndefinedOr(options.retainOnDelete).pipe(
+              Option.map((value) => property("retainOnDelete", value)),
+              Option.toArray,
+            ),
+          ),
+          true,
+        );
+
+        const entity = call(access("declaration", "registerEntity"), [
+          identifier(`${name}ResourceTypeSchema`),
+          registration,
+        ]);
+        const resource = call(identifier(`create${name}Declaration`), [
+          identifier("entity"),
+          identifier("props"),
+          access("declaration", "outputs"),
+        ]);
+
+        const statements: ReadonlyArray<ts.Statement> = [
+          constant("props", yieldAll(decodeProps)),
+          constant(
+            "declaration",
+            yieldAll(call(access("graph", "resource"), [key])),
+          ),
+          constant("entity", yieldAll(entity)),
+          constant(
+            "resource",
+            resource,
+            factory.createTypeReferenceNode(`${name}Resource`),
+          ),
+          factory.createReturnStatement(identifier("resource")),
+        ];
+
+        return statements;
+      };
+
       /**
        * The emitResourceDeclaration service method adds an entity and returns
        * its factory. The catalog must identify the resource used for dispatch,
@@ -68,9 +131,10 @@ export class ResourceDeclarations extends Context.Service<ResourceDeclarations>(
           () =>
             module.addImportDeclaration({
               moduleSpecifier: outputBindingModule,
+              isTypeOnly: true,
               namedImports: ["ResourceOutputBinding"],
             }),
-        );
+        ).setIsTypeOnly(true);
 
         const effectImport = Option.getOrElse(
           Option.fromUndefinedOr(module.getImportDeclaration("effect")),
@@ -83,40 +147,44 @@ export class ResourceDeclarations extends Context.Service<ResourceDeclarations>(
           ),
           () => effectImport.addNamedImport("Schema"),
         );
-        const resourceName = yield* Option.fromUndefinedOr(
-          resource.resource,
-        ).pipe(
-          Effect.fromOption,
-          Effect.mapError(
-            () =>
-              new ResourceSourceInvalid({
-                typeName: resource.typeName,
-                message:
-                  "A resource declaration requires its dispatch identity",
-              }),
-          ),
+        const resourceName = yield* Effect.fromOption(
+          Option.fromUndefinedOr(resource.resource),
+          () =>
+            new ResourceSourceInvalid({
+              typeName: resource.typeName,
+              message: "A resource declaration requires its dispatch identity",
+            }),
         );
         const resourceIdentity = ResourceTypeSchema.make({
           provider: providerId,
           service: Str.toLowerCase(service),
           resource: resourceName,
         });
-        const identityType: ts.TypeLiteralNode = factory.createTypeLiteralNode(
-          Arr.map(Record.toEntries(resourceIdentity), ([field, value]) =>
-            factory.createPropertySignature(
-              [factory.createModifier(ts.SyntaxKind.ReadonlyKeyword)],
-              field,
-              undefined,
-              factory.createLiteralTypeNode(literal(value)),
-            ),
-          ),
-        );
-        const entityType: ts.TypeReferenceNode =
-          factory.createTypeReferenceNode("ResourceEntity", [identityType]);
+        const resourceClass = `${provider}${name}Resource`;
         const identitySchemaName = `${provider}${name}ResourceTypeSchema`;
         module.addVariableStatement({
           isExported: true,
           declarationKind: VariableDeclarationKind.Const,
+          docs: [
+            {
+              description: (writer) =>
+                writer
+                  .newLine()
+                  .writeLine(
+                    `The ${identitySchemaName} schema rejects a graph entry`,
+                  )
+                  .writeLine(
+                    "for a different resource type. Its defaults supply the same type",
+                  )
+                  .writeLine("when a caller creates a declaration from a key."),
+              tags: [
+                {
+                  tagName: "see",
+                  text: "refs/effect/packages/effect/src/Schema.ts (tag)",
+                },
+              ],
+            },
+          ],
           declarations: [
             {
               name: identitySchemaName,
@@ -128,7 +196,7 @@ export class ResourceDeclarations extends Context.Service<ResourceDeclarations>(
                       ([field, value]) =>
                         factory.createPropertyAssignment(
                           field,
-                          call(access(identifier("Schema"), "Literal"), [
+                          call(access(identifier("Schema"), "tag"), [
                             literal(value),
                           ]),
                         ),
@@ -140,124 +208,62 @@ export class ResourceDeclarations extends Context.Service<ResourceDeclarations>(
           ],
         });
 
-        const resultType = factory.createTypeReferenceNode(
-          `${provider}${name}Resource`,
-          [factory.createTypeReferenceNode("Props")],
-        );
-
+        const type = `typeof ${identitySchemaName}.Type`;
+        const outputs = `${provider}${name}OutputsSchema`;
         const fields = Arr.map(
           Record.toEntries(resource.outputs),
           ([outputName, output]) => {
-            const field = factory.createPropertyAccessExpression(
-              factory.createPropertyAccessExpression(
-                identifier(`${provider}${name}OutputsSchema`),
-                "fields",
-              ),
-              outputName,
-            );
-
+            const field = access(access(outputs, "fields"), outputName);
             const schema = Match.value(output.required).pipe(
               Match.when(true, () => field),
               Match.orElse(() =>
-                factory.createCallExpression(
-                  factory.createPropertyAccessExpression(
-                    identifier("Schema"),
-                    "requiredKey",
-                  ),
-                  undefined,
-                  [field],
-                ),
+                call(access("Schema", "requiredKey"), [field]),
               ),
             );
 
-            const outputType = factory.createIndexedAccessTypeNode(
-              factory.createTypeReferenceNode("Required", [
-                factory.createTypeReferenceNode(`${provider}${name}Outputs`),
-              ]),
-              factory.createLiteralTypeNode(literal(outputName)),
-            );
+            const value = call(access(factory.createThis(), "readOutput"), [
+              literal(outputName),
+              schema,
+            ]);
+
             const property: OptionalKind<GetAccessorDeclarationStructure> = {
               name: outputName,
-              returnType: print(outputType),
               docs: [
                 {
                   description: (writer) =>
                     writer
                       .newLine()
                       .writeLine(
-                        `The ${outputName} getter reads the value from the stack's saved outputs.`,
+                        `The ${outputName} getter reads the current applied value.`,
                       )
                       .write(
-                        "It throws ResourceOutputResolutionMissing if the value is not available.",
+                        "An absent value throws ResourceOutputResolutionMissing.",
                       ),
                 },
               ],
-              statements: [
-                print(
-                  constant(
-                    "value",
-                    call(access(identifier("ResourceOutputBinding"), "value"), [
-                      access(factory.createThis(), "binding"),
-                      access(factory.createThis(), "key"),
-                      literal(outputName),
-                      schema,
-                    ]),
-                    outputType,
-                  ),
-                ),
-                print(factory.createReturnStatement(identifier("value"))),
-              ],
+              statements: [print(factory.createReturnStatement(value))],
             };
+
             return property;
           },
         );
 
         const declarationClass = module.addClass({
           isExported: true,
-          name: `${provider}${name}Resource`,
+          name: resourceClass,
           typeParameters: [{ name: "Props", default: print(propsType) }],
-          extends: print(entityType),
+          extends: `ResourceDeclaration<${type}, Props>`,
           docs: [
             {
               description: (writer) =>
                 writer
                   .newLine()
                   .writeLine(
-                    `The ${provider}${name}Resource class identifies a declaration by its stack key.`,
+                    `The ${resourceClass} class lets dependent declarations`,
                   )
                   .write(
-                    "Use the entity in fields that accept this resource type before it has a provider ID.",
+                    "refer to this resource before the provider assigns an ID.",
                   ),
-            },
-          ],
-          ctors: [
-            {
-              parameters: [
-                { name: "key", type: "ResourceKey" },
-                { name: "props", type: "Props", isReadonly: true },
-                {
-                  name: "binding",
-                  type: "ResourceOutputBinding",
-                  hasQuestionToken: true,
-                  scope: Scope.Private,
-                  isReadonly: true,
-                },
-              ],
-              statements: [
-                print(
-                  factory.createExpressionStatement(
-                    call(factory.createSuper(), [
-                      factory.createObjectLiteralExpression([
-                        factory.createShorthandPropertyAssignment("key"),
-                        factory.createPropertyAssignment(
-                          "resourceType",
-                          jsonExpression(resourceIdentity),
-                        ),
-                      ]),
-                    ]),
-                  ),
-                ),
-              ],
             },
           ],
           getAccessors: fields,
@@ -266,45 +272,15 @@ export class ResourceDeclarations extends Context.Service<ResourceDeclarations>(
         Bool.match(fields.length > 0 && options.outputReferences === true, {
           onFalse: () => undefined,
           onTrue: () => {
-            Bool.match(
-              module
-                .getImportDeclarations()
-                .some((declaration) =>
-                  declaration
-                    .getNamedImports()
-                    .some((item) => item.getName() === "ResourceOutput"),
-                ),
-              {
-                onTrue: () => undefined,
-                onFalse: () =>
-                  module.addImportDeclaration({
-                    moduleSpecifier: "nomoss/core/resource/model",
-                    namedImports: ["ResourceOutput"],
-                  }),
-              },
+            const reference = call(
+              access(factory.createThis(), "outputReference"),
+              [access(outputs, "fields"), identifier("name")],
             );
 
-            const outputsSchema = `${provider}${name}OutputsSchema`;
-            const selectedSchema = factory.createElementAccessExpression(
-              access(outputsSchema, "fields"),
-              identifier("name"),
-            );
-            const reference = factory.createNewExpression(
-              identifier("ResourceOutput"),
-              undefined,
-              [
-                access(factory.createThis(), "key"),
-                identifier("name"),
-                call(access("Schema", "toType"), [selectedSchema]),
-              ],
-            );
             declarationClass.addMethod({
               name: "output",
               typeParameters: [
-                {
-                  name: "Name",
-                  constraint: `keyof typeof ${outputsSchema}.fields`,
-                },
+                { name: "Name", constraint: `keyof typeof ${outputs}.fields` },
               ],
               parameters: [{ name: "name", type: "Name" }],
               docs: [
@@ -313,20 +289,11 @@ export class ResourceDeclarations extends Context.Service<ResourceDeclarations>(
                     writer
                       .newLine()
                       .writeLine(
-                        "The output method lets a dependent declaration select one field before",
+                        "The output method lets a dependent request select a field",
                       )
-                      .writeLine(
-                        "its value exists. Apply reads that field from the current resource",
-                      )
-                      .writeLine(
-                        "instance and validates it as a decoded value.",
+                      .write(
+                        "before apply can read its value from the current resource.",
                       ),
-                  tags: [
-                    {
-                      tagName: "see",
-                      text: "refs/effect/packages/effect/src/Schema.ts (toType)",
-                    },
-                  ],
                 },
               ],
               statements: [print(factory.createReturnStatement(reference))],
@@ -340,7 +307,7 @@ export class ResourceDeclarations extends Context.Service<ResourceDeclarations>(
           leadingTrivia: (writer) => writer.blankLine(),
           typeParameters: [{ name: "Props" }],
           parameters: [
-            { name: "key", type: "ResourceKey" },
+            { name: "source", type: `ResourceKey | ResourceEntity<${type}>` },
             { name: "props", type: "Props" },
             {
               name: "binding",
@@ -348,49 +315,46 @@ export class ResourceDeclarations extends Context.Service<ResourceDeclarations>(
               hasQuestionToken: true,
             },
           ],
-          returnType: print(resultType),
+          returnType: `${resourceClass}<Props>`,
           docs: [
             {
               description: (writer) =>
                 writer
                   .newLine()
                   .writeLine(
-                    `The create${provider}${name}Declaration function requires already validated properties.`,
+                    `The create${provider}${name}Declaration function takes validated props.`,
                   )
                   .write(
-                    "Supply the owning stack's binding if the entity needs to read saved outputs.",
+                    "Reading saved outputs requires the owning stack's binding.",
                   ),
             },
           ],
         });
 
-        declaration.addVariableStatement({
-          declarationKind: VariableDeclarationKind.Const,
-          declarations: [
-            {
-              name: "resource",
-              type: print(resultType),
-              initializer: print(
-                factory.createNewExpression(
-                  identifier(`${provider}${name}Resource`),
-                  [factory.createTypeReferenceNode("Props")],
-                  [
-                    identifier("key"),
-                    identifier("props"),
-                    identifier("binding"),
-                  ],
-                ),
-              ),
-            },
-          ],
-        });
-        declaration.addStatements((writer) =>
-          writer
-            .blankLine()
-            .write(
-              print(factory.createReturnStatement(identifier("resource"))),
+        const fieldsForResource = call(
+          access("ResourceDeclaration", "fields"),
+          [
+            expressionArrow(
+              undefined,
+              call(access(identitySchemaName, "make"), [
+                factory.createObjectLiteralExpression(),
+              ]),
             ),
+            identifier("source"),
+            identifier("props"),
+            identifier("binding"),
+          ],
         );
+
+        const resourceValue = factory.createNewExpression(
+          identifier(resourceClass),
+          undefined,
+          [identifier("fields")],
+        );
+        declaration.addStatements([
+          print(constant("fields", fieldsForResource)),
+          print(factory.createReturnStatement(resourceValue)),
+        ]);
 
         const generated: FunctionDeclaration = declaration;
 
@@ -422,6 +386,23 @@ export class ResourceDeclarations extends Context.Service<ResourceDeclarations>(
           .getDefaultOrThrow().compilerNode;
 
         declaration.remove();
+
+        module.getImportDeclarationOrThrow("nomoss/core/resource/model").set({
+          namedImports: [
+            "ResourceDeclaration",
+            { name: "ResourceEntity", isTypeOnly: true },
+            { name: "ResourceKey", isTypeOnly: true },
+          ],
+        });
+
+        Bool.match(resource.source.format === "JsonSchema", {
+          onFalse: () => undefined,
+          onTrue: () =>
+            module.getImportDeclarationOrThrow("../resourceOutputs.js").set({
+              namedImports: [`${provider}${name}OutputsSchema`],
+            }),
+        });
+
         module
           .getVariableDeclarationOrThrow(`${provider}${name}ResourceTypeSchema`)
           .getVariableStatementOrThrow()
@@ -442,7 +423,11 @@ export class ResourceDeclarations extends Context.Service<ResourceDeclarations>(
 
         return refreshed;
       });
-      return { emitResourceDeclaration, refreshResourceDeclaration };
+      return {
+        emitResourceDeclaration,
+        refreshResourceDeclaration,
+        registrationStatements,
+      };
     }),
   },
 ) {}
