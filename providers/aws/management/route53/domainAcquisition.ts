@@ -3,9 +3,9 @@ import {
   OperationId,
   RegisterDomainRequest,
 } from "@nomoss/aws-sdk/route-53-domains/schemas";
+import { AwsSingleAttempt } from "@nomoss/aws-sdk-core/http-transport";
 import { Context, Effect, FileSystem, Layer, Option, Schema } from "effect";
 import { ResourceGraphBuilder } from "nomoss/core/resource/resourceGraphBuilder";
-import { AwsSingleAttempt } from "../../sdk/client-core/awsHttpTransport.js";
 import {
   DomainRegistrationRejected,
   DomainRegistrations,
