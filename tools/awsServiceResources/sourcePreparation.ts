@@ -166,12 +166,10 @@ export class AwsServiceResourceSources extends Context.Service<AwsServiceResourc
         "AwsServiceResourceSources.prepareSdkResource",
       )(function* (typeName: AwsSdkResourceType) {
         const resource = sdkResources[typeName];
-        const input: Schema.Struct.Fields = resource.input.fields;
-        const outputs: Schema.Struct.Fields = resource.outputs;
         const { schema, definitions } = yield* Effect.try({
           try: () =>
-            Schema.Struct(input).pipe(
-              Schema.fieldsAssign(outputs),
+            resource.input.pipe(
+              Schema.fieldsAssign(resource.outputs),
               Schema.toCodecIso,
               Schema.toEncoded,
               (properties) =>
@@ -187,6 +185,11 @@ export class AwsServiceResourceSources extends Context.Service<AwsServiceResourc
             }),
         });
 
+        const createOnly = Match.value(resource.createOnly).pipe(
+          Match.when("all", () => Record.keys(resource.input.fields)),
+          Match.orElse((keys) => keys),
+        );
+
         const document: Schema.JsonObject = yield* Schema.decodeUnknownEffect(
           Schema.JsonObject,
         )(
@@ -197,9 +200,9 @@ export class AwsServiceResourceSources extends Context.Service<AwsServiceResourc
             properties: schema.properties,
             required: schema.required,
             additionalProperties: schema.additionalProperties,
-            createOnlyProperties: Arr.map(resource.createOnly, propertyPath),
+            createOnlyProperties: Arr.map(createOnly, propertyPath),
             readOnlyProperties: Arr.map(
-              Record.keys<string, Schema.Constraint>(outputs),
+              Record.keys<string, Schema.Constraint>(resource.outputs),
               propertyPath,
             ),
           }),
@@ -312,9 +315,10 @@ export class AwsServiceResourceSources extends Context.Service<AwsServiceResourc
               ),
             );
 
-            // A page's identifier is enough to reference it, but the read
-            // also needs the saved PortalProductId from the create request.
-            // See ../../refs/aws-api-models/models/apigatewayv2/service/2018-11-29/apigatewayv2-2018-11-29.json (GetProductPageRequest).
+            // The outputPaths list retains each property's first position when
+            // an identifier is also a read-only output. Amplify branch reads
+            // also need two writable properties, AppId and BranchName.
+            // See ../../refs/aws-api-models/models/amplify/service/2017-07-25/amplify-2017-07-25.json (GetBranchRequest).
             // See ../../refs/effect/packages/effect/src/Array.ts (flatten and dedupe).
             const outputPaths = Arr.dedupe(
               Arr.flatten([
