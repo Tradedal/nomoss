@@ -695,6 +695,23 @@ export const awsManagementCatalog = {
         };
       },
     },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:ecr:repository:create": {
+    resourceType: {
+      provider: "aws",
+      service: "ecr",
+      resource: "repository",
+      operation: "create",
+    },
+    load: async () => {
+      const policyModule = await import("../management/ecr/repository.js");
+      const declaration = await import("./resources/ecr/repository.js");
+      return {
+        policy: policyModule.EcrRepositoryPolicy,
+        schema: declaration.AWSRepositoryResourceSchema,
+        outputsSchema: declaration.AWSRepositoryOutputsSchema,
+      };
+    },
+  },
   "nomoss/providers/resourceCommandPolicyLayer/aws:events:rule:create": {
     resourceType: {
       provider: "aws",

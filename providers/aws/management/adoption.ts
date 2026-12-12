@@ -1,6 +1,9 @@
 import { makeDescribeRepositories } from "@nomoss/aws/ecr";
 import { AwsArn, AwsArnFromString } from "@nomoss/aws/model";
-import { AWSRepository } from "@nomoss/aws/resources/ecr/repository";
+import {
+  AWSRepository,
+  type AWSRepositoryProps,
+} from "@nomoss/aws/resources/ecr/repository";
 import { AWSTopic } from "@nomoss/aws/resources/sns/topic";
 import { AWSQueue, type AWSQueueProps } from "@nomoss/aws/resources/sqs/queue";
 import { makeGetTopicAttributes } from "@nomoss/aws/sns";
@@ -8,6 +11,7 @@ import { makeGetQueueAttributes, makeGetQueueUrl } from "@nomoss/aws/sqs";
 import { Array as Arr, Data, Effect, Schema, Struct } from "effect";
 import { ResourceStackOperations } from "nomoss/core";
 import { AwsEnvironment } from "../awsEnvironment.js";
+import { repositoryOutputs } from "./ecr/repositoryIdentity.js";
 
 class AdoptionTargetMismatch extends Data.TaggedError(
   "AdoptionTargetMismatch",
@@ -92,7 +96,7 @@ export const adoptTopic = Effect.fn("adoptTopic")(function* (input: Selection) {
  * @see ../../../refs/aws-api-models/models/ecr/service/2015-09-21/ecr-2015-09-21.json (DescribeRepositories)
  */
 export const adoptRepository = Effect.fn("adoptRepository")(function* (
-  input: Selection,
+  input: Selection & { readonly props?: AWSRepositoryProps },
 ) {
   const { arn } = input;
   const stacks = yield* ResourceStackOperations;
@@ -104,7 +108,7 @@ export const adoptRepository = Effect.fn("adoptRepository")(function* (
 
   const repository = yield* AWSRepository(
     Struct.assign(Struct.pick(input, ["logicalId", "retainOnDelete"]), {
-      props: {},
+      props: input.props ?? {},
     }),
   );
 
@@ -118,19 +122,7 @@ export const adoptRepository = Effect.fn("adoptRepository")(function* (
       Effect.flatMap(({ repositories }) =>
         Effect.fromOption(Arr.head(repositories ?? [])),
       ),
-      Effect.flatMap((found) =>
-        Schema.decodeUnknownEffect(
-          Schema.Struct({
-            Arn: AwsArn,
-            RepositoryName: Schema.NonEmptyString,
-            RepositoryUri: Schema.NonEmptyString,
-          }),
-        )({
-          Arn: found.repositoryArn,
-          RepositoryName: found.repositoryName,
-          RepositoryUri: found.repositoryUri,
-        }),
-      ),
+      Effect.flatMap(repositoryOutputs),
     ),
   );
 
