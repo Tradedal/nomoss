@@ -173,7 +173,7 @@ export class AwsResponseFixture extends Context.Service<AwsResponseFixture>()(
             {
               origin: "https://cloudfront.amazonaws.com",
               path: (path: string) =>
-                /^\/2020-05-31\/(function|distributions?|public-key|key-group|key-value-store|continuous-deployment-policy|origin-access-identity|(?:get-|delete-)?realtime-log-config)(\/|$)/.test(
+                /^\/2020-05-31\/(function|distributions?|public-key|key-group|key-value-store|continuous-deployment-policy|origin-access-identity|(?:get-|delete-)?realtime-log-config|anycast-ip-list|vpc-origin|trust-store)(\/|$)/.test(
                   path,
                 ),
             },

@@ -500,6 +500,28 @@ export const awsManagementCatalog = {
         };
       },
     },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:cloudfront:anycastiplist:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "cloudfront",
+        resource: "anycastiplist",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/cloudfront/anycastIpList.js"
+        );
+        const declaration = await import(
+          "./resources/cloudfront/anycastiplist.js"
+        );
+        return {
+          policy: policyModule.CloudFrontAnycastIpListPolicy,
+          schema: declaration.AWSAnycastIpListResourceSchema,
+          outputsSchema: declaration.AWSAnycastIpListOutputsSchema,
+        };
+      },
+    },
   "nomoss/providers/resourceCommandPolicyLayer/aws:cloudfront:cachepolicy:create":
     {
       resourceType: {
@@ -778,6 +800,48 @@ export const awsManagementCatalog = {
           policy: policyModule.CloudFrontCachePolicies,
           schema: declaration.AWSResponseHeadersPolicyResourceSchema,
           outputsSchema: declaration.AWSResponseHeadersPolicyOutputsSchema,
+        };
+      },
+    },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:cloudfront:truststore:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "cloudfront",
+        resource: "truststore",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/cloudfront/trustStore.js"
+        );
+        const declaration = await import(
+          "./resources/cloudfront/truststore.js"
+        );
+        return {
+          policy: policyModule.CloudFrontTrustStorePolicy,
+          schema: declaration.AWSTrustStoreResourceSchema,
+          outputsSchema: declaration.AWSTrustStoreOutputsSchema,
+        };
+      },
+    },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:cloudfront:vpcorigin:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "cloudfront",
+        resource: "vpcorigin",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/cloudfront/vpcOrigin.js"
+        );
+        const declaration = await import("./resources/cloudfront/vpcorigin.js");
+        return {
+          policy: policyModule.CloudFrontVpcOriginPolicy,
+          schema: declaration.AWSVpcOriginResourceSchema,
+          outputsSchema: declaration.AWSVpcOriginOutputsSchema,
         };
       },
     },

@@ -2000,6 +2000,15 @@
       "sha256": "68726afc51c01d17cc6e6bf43b6746408025b086b661699b61de062a4fe3339f"
     },
     {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cloudfront-anycastiplist.json",
+      "management": {
+        "module": "cloudfront/anycastIpList",
+        "export": "CloudFrontAnycastIpListPolicy"
+      },
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "ae43803f827fd5d76949b82ca2f4a4b7d26d4c3ab802923ad7dde4f782c41a8b"
+    },
+    {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cloudfront-cachepolicy.json",
       "management": {
         "module": "cloudfront/cachePolicies",
@@ -2115,6 +2124,24 @@
       },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "cce3cd7decb4be11ca5b9fb8f66d8f8ad3152298f7b6f489928501acb3a3c923"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cloudfront-truststore.json",
+      "management": {
+        "module": "cloudfront/trustStore",
+        "export": "CloudFrontTrustStorePolicy"
+      },
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "141805309cecd9fa7fbb87afdf65e7baf96a2becc8423d888a2a55e94d3ee3ac"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cloudfront-vpcorigin.json",
+      "management": {
+        "module": "cloudfront/vpcOrigin",
+        "export": "CloudFrontVpcOriginPolicy"
+      },
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "41baab245d4ae1412f5dad2bafec29c3b600f4a3a1d3c001c1dea665fd4d6106"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-route53-healthcheck.json",

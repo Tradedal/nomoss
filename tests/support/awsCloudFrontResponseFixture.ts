@@ -11,6 +11,14 @@ type ConfigurationType =
   | "PublicKey"
   | "CloudFrontOriginAccessIdentity"
   | "ContinuousDeploymentPolicy";
+type DeploymentType = "AnycastIpList" | "TrustStore" | "VpcOrigin";
+type Deployment = {
+  readonly id: string;
+  readonly arn: string;
+  readonly settings: string;
+  readonly etag: string;
+  readonly ready: boolean;
+};
 
 const element = (xml: string, name: string) =>
   new RegExp(`<${name}(?: [^>]*)?>([\\s\\S]*?)</${name}>`).exec(xml)?.[1];
@@ -94,6 +102,7 @@ export const makeAwsCloudFrontResponseFixture = Effect.fnUntraced(function* (
   );
   const storeArn = (id: string) =>
     `arn:aws:cloudfront::${account}:key-value-store/${id}`;
+  const deployments = yield* Ref.make(HashMap.empty<string, Deployment>());
 
   const requestFunction = Effect.fnUntraced(function* (
     method: string,
@@ -718,6 +727,146 @@ export const makeAwsCloudFrontResponseFixture = Effect.fnUntraced(function* (
     });
   });
 
+  // The first read after a mutation can still report an intermediate state.
+  // See refs/aws-api-models/models/cloudfront/service/2020-05-31/cloudfront-2020-05-31.json (CreateVpcOrigin and GetVpcOrigin).
+  const requestDeployment = (
+    type: DeploymentType,
+    method: string,
+    selected: string | undefined,
+    match: string | undefined,
+    xml: string,
+  ) =>
+    Ref.modify(deployments, (entries) => {
+      const id = selected ?? `${type}_01`;
+      const current = Option.getOrUndefined(HashMap.get(entries, id));
+      const qualifier = Match.value(type).pipe(
+        Match.when("TrustStore", () => "trust-store"),
+        Match.when("AnycastIpList", () => "anycast-ip-list"),
+        Match.when("VpcOrigin", () => "vpcorigin"),
+        Match.exhaustive,
+      );
+      const arn = `arn:aws:cloudfront::${account}:${qualifier}/${id}`;
+      const etag = updatedETag(current?.etag ?? "deployment");
+      const previous = current?.settings ?? "";
+      const settings = Match.value(type).pipe(
+        Match.when(
+          "VpcOrigin",
+          () =>
+            `<VpcOriginEndpointConfig>${element(xml, "VpcOriginEndpointConfig")}</VpcOriginEndpointConfig><CreatedTime>${timestamp}</CreatedTime>`,
+        ),
+        Match.when("TrustStore", () => {
+          const count = Option.fromUndefinedOr(element(xml, "Version")).pipe(
+            Option.match({
+              onNone: () => 1,
+              onSome: (version) => Number(version),
+            }),
+          );
+          const name = element(xml, "Name") ?? element(previous, "Name");
+          const ocsp =
+            element(xml, "UseClientCertificateOCSPEndpoint") ?? "false";
+
+          return `<Name>${name}</Name><NumberOfCaCertificates>${count}</NumberOfCaCertificates><UseClientCertificateOCSPEndpoint>${ocsp}</UseClientCertificateOCSPEndpoint>`;
+        }),
+        Match.when("AnycastIpList", () => {
+          const name = element(xml, "Name") ?? element(previous, "Name");
+          const count = element(xml, "IpCount") ?? element(previous, "IpCount");
+          const addressType = element(xml, "IpAddressType") ?? "ipv4";
+          const ips = Match.value(addressType).pipe(
+            Match.when(
+              "dualstack",
+              () =>
+                "<AnycastIp>192.0.2.20</AnycastIp><AnycastIp>2001:db8::20</AnycastIp>",
+            ),
+            Match.orElse(() => "<AnycastIp>192.0.2.20</AnycastIp>"),
+          );
+
+          return `<Name>${name}</Name><IpCount>${count}</IpCount><IpAddressType>${addressType}</IpAddressType><AnycastIps>${ips}</AnycastIps>`;
+        }),
+        Match.exhaustive,
+      );
+      const describe = (resource: Deployment, status: number) => {
+        const state = Match.value({ type, ready: resource.ready }).pipe(
+          Match.when({ type: "TrustStore", ready: true }, () => "active"),
+          Match.when({ type: "TrustStore", ready: false }, () => "pending"),
+          Match.when({ ready: true }, () => "Deployed"),
+          Match.orElse(() => "Deploying"),
+        );
+
+        return new Response(
+          `<${type}><Id>${resource.id}</Id><Arn>${resource.arn}</Arn><Status>${state}</Status><LastModifiedTime>${timestamp}</LastModifiedTime>${resource.settings}</${type}>`,
+          {
+            status,
+            headers: { etag: resource.etag, "content-type": "application/xml" },
+          },
+        );
+      };
+      const next = { id, arn, settings, etag, ready: false };
+
+      return Match.value({ method, current }).pipe(
+        Match.when(
+          { method: "POST", current: undefined },
+          () =>
+            [
+              describe(
+                next,
+                Match.value(type).pipe(
+                  Match.when("TrustStore", () => 201),
+                  Match.orElse(() => 202),
+                ),
+              ),
+              HashMap.set(entries, id, next),
+            ] as const,
+        ),
+        Match.when(
+          { current: undefined },
+          () => [response("EntityNotFound", 404), entries] as const,
+        ),
+        Match.when({ current: Match.defined }, ({ current }) =>
+          Match.value({ method, stale: current.etag !== match }).pipe(
+            Match.when(
+              { method: "GET" },
+              () =>
+                [
+                  describe(current, 200),
+                  HashMap.set(entries, id, { ...current, ready: true }),
+                ] as const,
+            ),
+            Match.when(
+              { stale: true },
+              () => [response("PreconditionFailed", 412), entries] as const,
+            ),
+            Match.when(
+              { method: "PUT" },
+              () =>
+                [
+                  describe(
+                    next,
+                    Match.value(type).pipe(
+                      Match.when("VpcOrigin", () => 202),
+                      Match.orElse(() => 200),
+                    ),
+                  ),
+                  HashMap.set(entries, id, next),
+                ] as const,
+            ),
+            Match.when(
+              { method: "DELETE" },
+              () =>
+                [
+                  Match.value(type).pipe(
+                    Match.when("VpcOrigin", () => describe(current, 202)),
+                    Match.orElse(() => new Response(null, { status: 204 })),
+                  ),
+                  HashMap.remove(entries, id),
+                ] as const,
+            ),
+            Match.orElseAbsurd,
+          ),
+        ),
+        Match.orElseAbsurd,
+      );
+    });
+
   return (method: string, url: URL, match: string | undefined, xml: string) => {
     const [, , collection, id, action] = url.pathname.split("/");
     return Match.value(collection).pipe(
@@ -777,6 +926,15 @@ export const makeAwsCloudFrontResponseFixture = Effect.fnUntraced(function* (
       Match.when("get-realtime-log-config", () => requestLogging("Get", xml)),
       Match.when("delete-realtime-log-config", () =>
         requestLogging("Delete", xml),
+      ),
+      Match.when("anycast-ip-list", () =>
+        requestDeployment("AnycastIpList", method, id, match, xml),
+      ),
+      Match.when("vpc-origin", () =>
+        requestDeployment("VpcOrigin", method, id, match, xml),
+      ),
+      Match.when("trust-store", () =>
+        requestDeployment("TrustStore", method, id, match, xml),
       ),
       Match.orElseAbsurd,
     );
