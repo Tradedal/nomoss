@@ -10,26 +10,23 @@ When handing off work from an agent worktree, record the branch, reviewed commit
 
 ## Scope statement
 
-The AWS SDK exposes every modeled Lambda operation. The [URL policy](../providers/aws/management/lambda/url.ts) connects the generated URL declaration to the shared lifecycle. A stack must be able to deploy a packaged function, restrict invocation to a CloudFront distribution and publish the confirmed URL.
+A stack must be able to deploy a Lambda ZIP, restrict access to its Function URL and publish the confirmed address. A failed output write must leave enough saved state for the operator to retry.
 
 ## Direction
 
-Use the pinned Lambda model and the existing resource lifecycle. Keep the URL and each invocation grant independently owned. Stack outputs must remain available after an interrupted deployment.
+The generated Lambda client supplies the provider requests. The shared lifecycle owns resource state, so an operator can retry with the same URL and grants. An output writer runs after the stack saves that state.
 
 ## Completed work
 
-- [x] The [Lambda client](../providers/aws/sdk/generated/clients/lambda/client.ts) exports all 88 operations in the pinned model. The complete client includes streaming invocation and all Function URL operations.
 - [x] The [alias lifecycle test](../tests/aws/managementCoverage.test.ts) covers a stack that changes an existing URL from anonymous access to IAM. The provider read confirms the same URL, cleared CORS, and buffered responses. After the declaration is withdrawn, Lambda reports the URL absent and the stack has no saved ownership.
-- [x] The [generated declaration](../providers/aws/generated/resources/lambda/url.ts) exposes the FunctionUrl and FunctionArn properties.
-- [x] A signed CloudFront request reached the deployed function. An anonymous request to the same Function URL returned 403. A code update kept the original URL and both invocation permissions.
-- [x] The [ownership test](../tests/aws/managementCoverage.test.ts) covers an independently recreated URL on the same function. Destroy reports an identity mismatch, leaves the replacement accessible and retains the original state for recovery.
-- [x] A simulated failure after AddPermission left the accepted grant in the checkpoint. A retry rejected a statement with the original ID and a missing invocation condition. Restoring the accepted condition completed recovery without a second submission.
-- [x] Asset preparation rejected a relative link outside the archive and a broken link. Publication of a package with internal dependencies succeeded.
-- [x] A failed output writer left a confirmed URL in stack state. An unchanged CLI update supplied the same URL to the writer.
+- [x] The [ownership test](../tests/aws/managementCoverage.test.ts) covers a URL recreated outside the stack. Destroy reports a mismatch, preserves the replacement and retains the original ownership record.
+- [x] In a live check, CloudFront reached the deployed function with a signed request. Lambda returned 403 for an anonymous request. A code update kept the same URL and both grants.
+- [x] A manual recovery check interrupted creation after Lambda accepted a grant. A retry refused a statement with the same ID and a missing invocation condition. With the original condition restored, the stack completed recovery.
+- [x] A manual package check uploaded a ZIP with relative links inside the archive. Asset preparation rejected broken links and links to targets outside the package. A separate CLI check confirmed that an unchanged update recovered the saved URL after an output write failed.
 
 ## Tasks
 
-- [ ] Integrate the generated client dependency before the Lambda branch and run the full workspace checks on the integrated tree.
+- [ ] Publish the Lambda changes in a preview. The preview uses the current AWS SDK and provider packages. The archive and fixture checks must pass before npm receives the packages.
 
 ## References
 

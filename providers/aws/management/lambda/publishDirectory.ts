@@ -1,12 +1,13 @@
-import { makeS3Client } from "@nomoss/aws/s3";
+import type { FunctionCode } from "@nomoss/aws-sdk/lambda/schemas";
+import { makeS3Client } from "@nomoss/aws-sdk/s3";
 import { Effect } from "effect";
 import { Asset, Assets } from "nomoss/core";
 
 /**
- * The publishLambdaDirectory operation supplies the S3 code location for
- * AWSFunction. Provide Assets and the deployment target's S3 client. A
- * checksum mismatch or a different bucket owner fails the upload before
- * the caller can select the package. Directory links require explicit opt-in.
+ * The publishLambdaDirectory operation returns an S3 location for
+ * AWSFunction.Code after S3 accepts the archive. The archive's SHA-256 digest
+ * determines its key, so a change to the ZIP gives Lambda a new code location.
+ * S3 rejects the upload if the owner or checksum differs from the request.
  *
  * @see ../../../../refs/aws-api-models/models/s3/service/2006-03-01/s3-2006-03-01.json (PutObject)
  */
@@ -38,6 +39,11 @@ export const publishLambdaDirectory = Effect.fn("publishLambdaDirectory")(
       ChecksumSHA256: digest,
     });
 
-    return { S3Bucket: bucket, S3Key: key };
+    const code = {
+      S3Bucket: bucket,
+      S3Key: key,
+    } satisfies Required<Pick<FunctionCode, "S3Bucket" | "S3Key">>;
+
+    return code;
   },
 );

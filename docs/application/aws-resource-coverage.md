@@ -57,7 +57,9 @@ Declare a [portal product](../../providers/aws/generated/resources/apigatewayv2/
 
 ## Lambda
 
-The [Function URL policy](../../providers/aws/management/lambda/url.ts) manages a URL for a function or alias. Declare `AWSUrl` with `TargetFunctionArn` and `AuthType`. Read `FunctionUrl` after apply. An IAM URL requires separate Lambda permissions for the caller. The [offline stack scenario](../../tests/aws/managementCoverage.test.ts) changes authentication and clears CORS while preserving the address, then removes the URL using its saved identity.
+Declare [`AWSUrl`](../../providers/aws/generated/resources/lambda/url.ts) for a function or an alias. Apply returns the address through the resource's `FunctionUrl` output. A change to authentication or CORS keeps the address. For IAM access, declare the invocation permissions separately. If someone recreates the URL outside the stack, Nomoss detects the changed address and leaves it in place.
+
+Use [`publishLambdaDirectory`](../../providers/aws/management/lambda/publishDirectory.ts) from `@nomoss/aws-provider` to upload a Lambda ZIP to S3. Pass the returned location to `AWSFunction.Code`. If dependencies use relative symbolic links within the package, pass `{ preserveInternalLinks: true }` as the final argument.
 
 The [Lambda Function policy](../../providers/aws/management/lambda/functionPolicy.ts) lets a stack create, update, reconcile, and remove a function through the native Lambda API. A stack can deploy new code to the same function and clear its environment by removing the declared settings. The stack keeps tags added outside its declaration. See the [Lambda tracker](../../attempts/dev-attempts_aws-lambda.md#lambda-function-rewrite) for the validation results.
 

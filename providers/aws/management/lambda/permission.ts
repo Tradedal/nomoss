@@ -33,10 +33,14 @@ const observation = identity.mapFields(
     RevisionId: Schema.optionalKey(Schema.NonEmptyString),
   }),
 );
-// A retry must verify the grant Lambda accepted, including invocation
-// conditions. The statement ID alone also matches a grant recreated with
-// broader permissions. See refs/aws-api-models/models/lambda/service/2015-03-31/lambda-2015-03-31.json
-// (AddPermission and GetPolicy).
+
+/**
+ * The acceptedGrant schema preserves the conditions Lambda returned on
+ * creation. A retry compares the full statement because a grant with the
+ * same ID can have broader permissions.
+ *
+ * @see ../../../../refs/aws-api-models/models/lambda/service/2015-03-31/lambda-2015-03-31.json (AddPermission and GetPolicy)
+ */
 const acceptedGrant = identity.mapFields(
   Struct.assign({ Statement: Schema.JsonObject }),
 );

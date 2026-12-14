@@ -193,7 +193,12 @@ export class Assets extends Context.Service<Assets>()(
         },
       );
 
-      /** The packageDirectory function preserves Unix file modes so Lambda can distinguish dependency links from ordinary files. */
+      /**
+       * The packageDirectory function preserves Unix file modes because the ZIP
+       * extractor uses them to distinguish executable files and symbolic links.
+       *
+       * @see ../../node_modules/fflate/README.md (Zipping)
+       */
       const packageDirectory = Effect.fn("Assets.packageDirectory")(function* (
         directory: string,
         preserveInternalLinks = false,
@@ -210,7 +215,7 @@ export class Assets extends Context.Service<Assets>()(
         const entries = yield* Effect.forEach(
           Arr.sort(names, Order.String),
           (name) =>
-            fs.lstat(path.join(directory, name)).pipe(
+            fs.lstat(path.join(root, name)).pipe(
               Effect.filterOrFail(
                 (info) =>
                   info.type === "File" ||
@@ -232,7 +237,7 @@ export class Assets extends Context.Service<Assets>()(
             ({ info }) => preserveInternalLinks || info.type !== "Directory",
           ),
           Effect.fnUntraced(function* ({ name, info }) {
-            const source = path.join(directory, name);
+            const source = path.join(root, name);
 
             const bytes = yield* Match.value(info.type).pipe(
               Match.when("Directory", () => Effect.succeed(new Uint8Array())),

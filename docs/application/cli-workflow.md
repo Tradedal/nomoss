@@ -55,9 +55,9 @@ Both commands display the plan before execution. An update lists deletions first
 
 Use `Asset.fromPath` for a file or directory and `Asset.fromBuild` for a source entry point and its build settings. For source builds, install esbuild as a development dependency and launch Nomoss from a package script so it can find the executable. Diff, create, and update prepare each asset and record its SHA-256 digest in the plan. Detailed output shows the source and digest. Apply uses the exact bytes from that plan. To deploy a later edit, prepare a new plan. Dependency inspection, state inspection, reconcile, and delete require no source build or package. [Asset API](../../src/core/asset.ts)
 
-Directory assets reject symbolic links by default. Use `Asset.fromPath(directory, { preserveInternalLinks: true })` when dependencies rely on relative links inside the package. Nomoss checks the link and its resolved destination. A missing target or a path outside the directory fails packaging. The AWS [publishLambdaDirectory operation](../../providers/aws/management/lambda/publishDirectory.ts) accepts the same option after the expected bucket owner and returns the S3 location for the function’s Code property.
+Use `Asset.fromPath(directory, { preserveInternalLinks: true })` if a package depends on relative symbolic links. Nomoss rejects broken links and links that point outside the directory.
 
-A stack can supply `renderOutputs` to publish confirmed values after create and update. The CLI invokes `renderCreateOutputs` first on creation when both are present. If writing outputs fails after the stack saves its state, run update again. An unchanged update supplies the same applied outputs.
+A stack can supply `renderOutputs` to publish confirmed values after `create` and `update`. If the output write fails, rerun `update`. The CLI uses the saved values when the resources need no changes. If the application also supplies `renderCreateOutputs`, `create` runs that callback before `renderOutputs`.
 
 When a change requires replacement, the plan identifies the resource to replace and shows the order of its creation and removal operations. A resumed plan lists the operations that still need to run. Dependency values are resolved again during execution, and an unchanged request preserves the current resource.
 

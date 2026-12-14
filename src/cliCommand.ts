@@ -179,13 +179,16 @@ export const stackCommands = <
 >(stack: {
   readonly name: string;
   readonly resources: Effect.Effect<() => Output, Error, Requirements>;
-  /** A successful create invokes this callback before the common output writer. */
+  /**
+   * The renderCreateOutputs callback handles outputs specific to first deploy.
+   * If it fails, create returns that failure before renderOutputs runs.
+   */
   readonly renderCreateOutputs?: (outputs: Output) => Effect.Effect<void>;
 
   /**
-   * The renderOutputs callback runs after the stack saves its state.
-   * Retry a failed write with update. An unchanged deployment supplies
-   * the confirmed values again.
+   * The renderOutputs callback receives confirmed outputs after create or update
+   * saves state. An update with no resource changes supplies the outputs again
+   * so the operator can retry a failed write.
    */
   readonly renderOutputs?: OutputWriter<Output, OutputError, OutputServices>;
 }) => {

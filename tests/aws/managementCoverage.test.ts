@@ -8,7 +8,10 @@ import {
 import { AWSGroupPolicy } from "@nomoss/aws-provider/resources/iam/grouppolicy";
 import { AWSRolePolicy } from "@nomoss/aws-provider/resources/iam/rolepolicy";
 import { AWSUserPolicy } from "@nomoss/aws-provider/resources/iam/userpolicy";
-import { AWSUrl, type AWSUrlProps } from "@nomoss/aws-provider/resources/lambda/url";
+import {
+  AWSUrl,
+  type AWSUrlProps,
+} from "@nomoss/aws-provider/resources/lambda/url";
 import { makeAmplifyClient } from "@nomoss/aws-sdk/amplify";
 import { makeECRClient } from "@nomoss/aws-sdk/ecr";
 import { makeIAMClient } from "@nomoss/aws-sdk/iam";

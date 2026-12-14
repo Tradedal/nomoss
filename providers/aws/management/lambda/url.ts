@@ -15,8 +15,8 @@ import { ResourceLifecycle } from "nomoss/core/resource/resourceLifecycle";
 import { resourceRequest } from "../resourceRequest.js";
 
 /**
- * A replacement URL can reuse the function ARN. The saved address lets
- * Nomoss detect that replacement before updating or deleting it.
+ * The identity schema includes the URL because a replacement can reuse the
+ * function ARN. The stack can edit or remove the URL only while both match.
  */
 const identity = Schema.Struct({
   FunctionArn: AwsArn,
@@ -37,8 +37,9 @@ const decodeIdentity = Schema.decodeUnknownEffect(identity);
 const missing = AwsServiceError.hasCode("ResourceNotFoundException");
 
 /**
- * UpdateFunctionUrlConfig retains omitted settings. An empty CORS object
- * clears withdrawn origins, and BUFFERED restores the default delivery mode.
+ * The request schema supplies reset values for settings that Lambda retains
+ * when omitted. An empty CORS object clears withdrawn origins, and BUFFERED
+ * restores the default delivery mode.
  *
  * @see ../../../../refs/aws-api-models/models/lambda/service/2015-03-31/lambda-2015-03-31.json (UpdateFunctionUrlConfig)
  * @see ../../../../refs/effect/packages/effect/src/Schema.ts (withDecodingDefaultKey)
@@ -59,10 +60,9 @@ const decodeRequest = Schema.decodeUnknownEffect(request, {
 });
 
 /**
- * A function and each alias can own a distinct URL. Lambda returns the
- * qualified ARN on creation, so later operations address that same target
- * even when the original declaration supplied a name and a separate alias.
- * Access grants belong to the stack's Lambda permission resources.
+ * The LambdaUrlPolicy service uses the ARN Lambda returns to address the same
+ * function or alias during a later read or teardown. A stack can manage each
+ * URL and its invocation grants independently.
  *
  * @see ../../../../refs/aws-api-models/models/lambda/service/2015-03-31/lambda-2015-03-31.json (CreateFunctionUrlConfig and GetFunctionUrlConfig)
  */
@@ -76,10 +76,9 @@ export class LambdaUrlPolicy extends Context.Service<LambdaUrlPolicy>()(
       const lookup = ({ FunctionArn }: typeof identity.Type) =>
         lambda.getFunctionUrlConfig({ FunctionName: FunctionArn }).pipe(
           Effect.flatMap((configuration) =>
-            Schema.decodeUnknownEffect(observation)({
-              ...configuration,
-              configuration,
-            }),
+            Schema.decodeUnknownEffect(observation)(
+              Struct.assign(configuration, { configuration }),
+            ),
           ),
           Effect.asSome,
           Effect.catchIf(missing, () => Effect.succeedNone),
