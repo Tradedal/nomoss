@@ -33,6 +33,14 @@ const observation = identity.mapFields(
     RevisionId: Schema.optionalKey(Schema.NonEmptyString),
   }),
 );
+// A retry must verify the grant Lambda accepted, including invocation
+// conditions. The statement ID alone also matches a grant recreated with
+// broader permissions. See refs/aws-api-models/models/lambda/service/2015-03-31/lambda-2015-03-31.json
+// (AddPermission and GetPolicy).
+const acceptedGrant = identity.mapFields(
+  Struct.assign({ Statement: Schema.JsonObject }),
+);
+
 const statementIdentity = Schema.Struct({ Sid: statementId, Resource: AwsArn });
 const statement = Schema.fromJsonString(Schema.JsonObject);
 const policy = Schema.fromJsonString(
@@ -94,7 +102,7 @@ export class LambdaPermissionPolicy extends Context.Service<LambdaPermissionPoli
         {
           identity,
           lookup,
-          projectOutputs: Struct.pick(["FunctionName", "Id"]),
+          projectOutputs: Struct.pick(["FunctionName", "Id", "Statement"]),
           ownership: {
             matches: (saved, read) => saved.FunctionName === read.FunctionName,
             onMismatch: ({ FunctionName }) =>
@@ -143,46 +151,30 @@ export class LambdaPermissionPolicy extends Context.Service<LambdaPermissionPoli
           Struct.assign(props, { StatementId: Id }),
         );
 
-        // Lambda returns the policy statement as JSON. Confirm the statement by its ID
-        // in GetPolicy so unrelated statements cannot satisfy this create.
-        // See refs/aws-api-models/models/lambda/service/2015-03-31/lambda-2015-03-31.json (AddPermission and GetPolicy).
-        const { observed } = yield* lifecycle.create(
-          node,
-          lambda.addPermission(request).pipe(
-            Effect.flatMap(({ Statement }) => decodeStatement(Statement)),
-            Effect.flatMap((Statement) =>
-              decodeStatementIdentity(Statement).pipe(
-                Effect.flatMap(({ Sid, Resource }) =>
-                  Effect.fail(
-                    new ResourceIdentityMismatch({
-                      property: "Id",
-                      expected: Id,
-                      actual: Sid,
-                    }),
-                  ).pipe(
-                    Effect.when(Effect.succeed(Sid !== Id)),
-                    Effect.map(() => ({
-                      FunctionName: Resource,
-                      Id,
-                      Statement,
-                    })),
-                  ),
-                ),
-              ),
-            ),
-          ),
-          {
-            checkpoint: observation,
-            matches: (created, current) =>
-              Option.fromUndefinedOr(created.Statement).pipe(
-                Option.match({
-                  onNone: () => true,
-                  onSome: (statement) =>
-                    Equal.equals(statement, current.Statement),
-                }),
-              ),
+        const submit = Effect.fn("LambdaPermissionPolicy.addPermission")(
+          function* () {
+            const reply = yield* lambda.addPermission(request);
+
+            const Statement = yield* decodeStatement(reply.Statement);
+            const { Sid, Resource } = yield* decodeStatementIdentity(Statement);
+
+            yield* Effect.fail(
+              new ResourceIdentityMismatch({
+                property: "Id",
+                expected: Id,
+                actual: Sid,
+              }),
+            ).pipe(Effect.when(Effect.succeed(Sid !== Id)));
+
+            return { FunctionName: Resource, Id, Statement };
           },
         );
+
+        const { observed } = yield* lifecycle.create(node, submit(), {
+          checkpoint: acceptedGrant,
+          matches: (created, current) =>
+            Equal.equals(created.Statement, current.Statement),
+        });
 
         return lifecycle.created(observed);
       });

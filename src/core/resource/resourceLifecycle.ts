@@ -110,7 +110,7 @@ const makeResourceLifecycle = Effect.gen(function* () {
         return observed;
       });
 
-      const read = Effect.fnUntraced(function* (node: ResourceNode) {
+      const observeResource = Effect.fnUntraced(function* (node: ResourceNode) {
         const identity = yield* model.decodeOutputs(node, resource.identity);
 
         const observed = yield* lookup(identity, node);
@@ -131,7 +131,7 @@ const makeResourceLifecycle = Effect.gen(function* () {
 
       const observations = (node: ResourceNode) =>
         Stream.fromEffectSchedule(
-          read(node),
+          observeResource(node),
           stabilization.observationSchedule,
         ).pipe(
           Stream.filterMap(Filter.fromPredicateOption((observed) => observed)),
@@ -249,40 +249,55 @@ const makeResourceLifecycle = Effect.gen(function* () {
           return { identified, observed, afterConfiguration };
         });
 
-        const submit = Effect.fnUntraced(function* () {
-          return yield* Match.value(creation).pipe(
-            Match.tag("Some", ({ value: { submitted, record, reject } }) =>
-              Option.match(submitted, {
-                onSome: (pending) => model.decodeOutputs(pending, checkpoint),
-                onNone: () =>
-                  Effect.uninterruptibleMask((restore) =>
-                    restore(request).pipe(
-                      Effect.tapError((failure) =>
-                        reject().pipe(
-                          Effect.when(
-                            Effect.succeed(definitiveRejection(failure)),
-                          ),
-                        ),
-                      ),
-                      Effect.tap((outputs) =>
-                        model
-                          .withOutputs(node, persisted(outputs))
-                          .pipe(Effect.flatMap(record)),
-                      ),
-                    ),
+        const submit = Option.match(creation, {
+          onNone: () => request,
+          onSome: ({ submitted, record, reject }) => {
+            const recordSubmission = Effect.fnUntraced(function* (
+              outputs: Outputs,
+            ) {
+              const accepted = yield* model.withOutputs(
+                node,
+                persisted(outputs),
+              );
+
+              yield* record(accepted);
+
+              return outputs;
+            });
+
+            const rejectSubmission = (failure: E) =>
+              reject().pipe(
+                Effect.when(Effect.succeed(definitiveRejection(failure))),
+                Effect.flatMap(() => Effect.fail(failure)),
+              );
+
+            return Option.match(submitted, {
+              onSome: (pending) => model.decodeOutputs(pending, checkpoint),
+
+              // Effect.uninterruptibleMask in refs/effect/packages/effect/src/Effect.ts
+              // lets the provider request be cancelled. Once the provider accepts
+              // it, save the identity before a retry can submit the request again.
+              onNone: () =>
+                Effect.uninterruptibleMask((restore) =>
+                  restore(request).pipe(
+                    Effect.matchEffect({
+                      onFailure: rejectSubmission,
+                      onSuccess: recordSubmission,
+                    }),
                   ),
-              }),
-            ),
-            Match.orElse(() => request),
-          );
+                ),
+            });
+          },
         });
 
-        return yield* Effect.flatMap(submit(), finish);
+        const accepted = yield* submit;
+
+        return yield* finish(accepted);
       });
 
       const readForUpdate = Effect.fn("ResourceLifecycle.readForUpdate")(
         (current: ResourceNode) =>
-          read(current).pipe(
+          observeResource(current).pipe(
             Effect.flatMap(Effect.fromOption),
             Effect.map(({ outputs }) => outputs),
           ),
@@ -323,7 +338,7 @@ const makeResourceLifecycle = Effect.gen(function* () {
       }: {
         readonly node: ResourceNode;
       }) {
-        const observed = yield* read(node);
+        const observed = yield* observeResource(node);
 
         const observation = Option.match(observed, {
           onNone: () => ResourceObservation.Missing({ node }),
