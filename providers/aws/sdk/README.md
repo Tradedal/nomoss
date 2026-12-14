@@ -16,11 +16,29 @@ For a streaming read such as `GetObject`, keep the call and body consumption in 
 
 ## Bundle size and startup
 
-The [SDK performance comparison](https://github.com/Tradedal/nomoss/tree/v0.0.12/tests/aws/performance) shows minified Node.js bundle sizes and live AWS request timings for Nomoss and AWS SDK v3. The report reads the measurements from the latest benchmark runs.
+The December 13, 2026 benchmark bundled one operation at a time from the published Nomoss SDK `0.0.12` and AWS SDK v3 `3.1187.0` with esbuild `0.27.7`. It used Fetch and environment credentials for Nomoss and the default service client configuration for AWS SDK v3. Startup counts the minified JavaScript reached by static imports. Deployment also counts modules that can load on demand.
+
+| Operation | Nomoss startup / deployment (KiB) | AWS SDK v3 startup / deployment (KiB) |
+| --- | ---: | ---: |
+| S3 `HeadObject` | 351 / 372 | 312 / 401 |
+| Lambda `GetFunctionConfiguration` | 306 / 326 | 254 / 346 |
+| STS `GetCallerIdentity` | 303 / 318 | 193 / 295 |
+
+Nomoss has more startup code in all three builds. Its deployment bundles are smaller for S3 and Lambda and larger for STS.
 
 Use Effect's public module imports, such as `effect/Effect` and `effect/Schema`, when building a standalone client. With esbuild, selecting a namespace from the `effect` package root can keep its unused exports in the bundle. The SDK and the benchmark applications use the module imports so the bundler can keep only the functions they call.
 
 For deployments that use environment credentials, import the Fetch Layer from the SDK. A Node application that reads shared profiles or discovers workload credentials can add [AWS credentials](https://github.com/Tradedal/nomoss/tree/v0.0.12/providers/aws/sdk/credentials#readme).
+
+## Live request latency
+
+On December 13, 2026, Nomoss `0.0.12` and AWS SDK v3 `3.1187.0` read the same AWS resources in `us-east-1` with one shared credential session. The benchmark alternated SDK order after warmup. The timings include client work and the network round trip.
+
+| Operation | Timed pairs | Nomoss median / p95 (ms) | AWS SDK v3 median / p95 (ms) |
+| --- | ---: | ---: | ---: |
+| S3 `HeadObject` | 90 | 42 / 51 | 39 / 47 |
+| Lambda `GetFunctionConfiguration` | 30 | 117 / 170 | 107 / 156 |
+| STS `GetCallerIdentity` | 30 | 29 / 35 | 28 / 33 |
 
 ## Browser support
 

@@ -10,6 +10,7 @@ import { HttpRouter, HttpServerResponse } from "effect/http";
 const report = "/tests/aws/performance/index.html";
 const files = [
   report,
+  "/tests/aws/performance/results.json",
   "/.nomoss/aws-client-bundle-sizes.json",
   "/.nomoss/aws-client-live-performance.json",
 ] as const;

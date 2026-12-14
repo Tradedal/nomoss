@@ -10,6 +10,8 @@
 
 Install the stack providers your application uses. [AWS Provider](providers/aws/README.md) manages resources such as SQS queues and S3 buckets. [Stripe Provider](src/providers/stripe/README.md) manages billing resources such as products, prices, and billing portals. Use the [package guide](https://github.com/Tradedal/nomoss/blob/v0.0.12/docs/application/provider-packages.md) to choose an SDK for direct API calls.
 
+See the [AWS SDK performance results](providers/aws/sdk/README.md#bundle-size-and-startup) for Node.js bundle sizes and live request timings compared with AWS SDK for JavaScript v3.
+
 ## Install
 
 Use Node.js 24 or later. The example below uses the Stripe provider. If your project runs the TypeScript compiler, include the Node.js types.
