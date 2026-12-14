@@ -544,6 +544,26 @@ export const awsManagementCatalog = {
         };
       },
     },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:cloudfront:function:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "cloudfront",
+        resource: "function",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/cloudfront/function.js"
+        );
+        const declaration = await import("./resources/cloudfront/function.js");
+        return {
+          policy: policyModule.CloudFrontFunctionPolicy,
+          schema: declaration.AWSFunctionResourceSchema,
+          outputsSchema: declaration.AWSFunctionOutputsSchema,
+        };
+      },
+    },
   "nomoss/providers/resourceCommandPolicyLayer/aws:cloudfront:originaccesscontrol:create":
     {
       resourceType: {
