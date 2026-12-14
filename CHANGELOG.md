@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.0.13-dev](https://github.com/Tradedal/nomoss/compare/v0.0.12...v0.0.13-dev) (2026-12-14)
+
+### Features
+
+- Stacks can create, change, and remove Lambda Function URLs. Teardown preserves URLs recreated outside the stack.
+- The AWS provider can publish Lambda ZIPs to S3. The archive can preserve relative symbolic links within the package.
+- The CLI supplies confirmed stack outputs after create and update. An update with no resource changes can retry a failed output write.
+
+### Fixes
+
+- A resumed Lambda deployment verifies the full invocation grant before it accepts the grant as applied.
+
+### Documentation
+
+- The AWS SDK README and benchmark report include updated bundle sizes and request latency.
+
 ## [0.0.12](https://github.com/Tradedal/nomoss/compare/v0.0.11...v0.0.12) (2026-12-12)
 
 ### Choosing a package
