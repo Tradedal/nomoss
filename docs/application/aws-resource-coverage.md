@@ -9,7 +9,7 @@ The [management registry](../../providers/aws/generated/managementRegistry.ts) s
 | Amplify | App, BackendEnvironment, Branch, Deployment, Domain, Job, Webhook |
 | API Gateway V2 | Api, ApiMapping, Authorizer, Deployment, DomainName, Integration, IntegrationResponse, Model, Portal, PortalProduct, ProductPage, ProductRestEndpointPage, Route, RouteResponse, RoutingRule, Stage, VpcLink |
 | Certificate Manager (ACM) | Certificate |
-| CloudFront | Distribution, OriginAccessControl |
+| CloudFront | CachePolicy, Distribution, OriginAccessControl, OriginRequestPolicy, ResponseHeadersPolicy |
 | CloudWatch | Alarm |
 | CloudWatch Logs | LogGroup |
 | Cognito | UserPool, UserPoolClient, UserPoolDomain |
@@ -129,7 +129,9 @@ Nomoss manages [Route 53 public hosted zones](../../providers/aws/management/rou
 | [CloudFront distribution](../../providers/aws/management/cloudfront/distribution.ts) | Manages the configuration, including viewer certificates, aliases, origins, and cache behaviors. Nomoss uses the current distribution version for updates and disables the distribution before removal. A stack can adopt a distribution by account and ID. |
 | [CloudFront origin access control](../../providers/aws/management/cloudfront/originAccessControl.ts) | Manages the settings that tell CloudFront how to sign requests to an origin. The distribution references the control by ID, and the origin's own policy grants CloudFront access. |
 
-CloudFront Functions, cache policies, origin request policies, and response headers policies have declarations. Use existing resources for these settings: pass a function ARN or a policy ID to the distribution. The [live distribution test](../../tests/aws/native/cloudfront/distribution.integration.test.ts) serves HTML from a private S3 bucket over HTTP and HTTPS at a delegated Route 53 name. It also checks that the direct S3 URL returns HTTP 403.
+A stack can manage [cache, origin request, and response headers policies](../../providers/aws/management/cloudfront/cachePolicies.ts). These policies keep their IDs when the stack changes their configuration. To associate a CloudFront Function with a distribution, supply the ARN of a function that already exists.
+
+The [live distribution test](../../tests/aws/native/cloudfront/distribution.integration.test.ts) serves HTML from a private S3 bucket over HTTP and HTTPS at a delegated Route 53 name. It also checks that the direct S3 URL returns HTTP 403.
 
 ## Foundational SDK inventory
 

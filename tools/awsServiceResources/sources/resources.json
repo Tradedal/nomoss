@@ -2001,6 +2001,10 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cloudfront-cachepolicy.json",
+      "management": {
+        "module": "cloudfront/cachePolicies",
+        "export": "CloudFrontCachePolicies"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "d1b79501c0af8aabfad345bcee54b6b14db2b2f9c995c133af62c2e3798a9ae1"
     },
@@ -2029,11 +2033,19 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cloudfront-originrequestpolicy.json",
+      "management": {
+        "module": "cloudfront/cachePolicies",
+        "export": "CloudFrontCachePolicies"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "b1ad67ab8887ccd7847abd441f96c22bacd2540147b20a88c4cd08fc643a313d"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cloudfront-responseheaderspolicy.json",
+      "management": {
+        "module": "cloudfront/cachePolicies",
+        "export": "CloudFrontCachePolicies"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "cce3cd7decb4be11ca5b9fb8f66d8f8ad3152298f7b6f489928501acb3a3c923"
     },

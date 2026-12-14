@@ -500,6 +500,28 @@ export const awsManagementCatalog = {
         };
       },
     },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:cloudfront:cachepolicy:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "cloudfront",
+        resource: "cachepolicy",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/cloudfront/cachePolicies.js"
+        );
+        const declaration = await import(
+          "./resources/cloudfront/cachepolicy.js"
+        );
+        return {
+          policy: policyModule.CloudFrontCachePolicies,
+          schema: declaration.AWSCachePolicyResourceSchema,
+          outputsSchema: declaration.AWSCachePolicyOutputsSchema,
+        };
+      },
+    },
   "nomoss/providers/resourceCommandPolicyLayer/aws:cloudfront:distribution:create":
     {
       resourceType: {
@@ -541,6 +563,50 @@ export const awsManagementCatalog = {
           policy: policyModule.CloudFrontOriginAccessControlPolicy,
           schema: declaration.AWSOriginAccessControlResourceSchema,
           outputsSchema: declaration.AWSOriginAccessControlOutputsSchema,
+        };
+      },
+    },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:cloudfront:originrequestpolicy:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "cloudfront",
+        resource: "originrequestpolicy",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/cloudfront/cachePolicies.js"
+        );
+        const declaration = await import(
+          "./resources/cloudfront/originrequestpolicy.js"
+        );
+        return {
+          policy: policyModule.CloudFrontCachePolicies,
+          schema: declaration.AWSOriginRequestPolicyResourceSchema,
+          outputsSchema: declaration.AWSOriginRequestPolicyOutputsSchema,
+        };
+      },
+    },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:cloudfront:responseheaderspolicy:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "cloudfront",
+        resource: "responseheaderspolicy",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/cloudfront/cachePolicies.js"
+        );
+        const declaration = await import(
+          "./resources/cloudfront/responseheaderspolicy.js"
+        );
+        return {
+          policy: policyModule.CloudFrontCachePolicies,
+          schema: declaration.AWSResponseHeadersPolicyResourceSchema,
+          outputsSchema: declaration.AWSResponseHeadersPolicyOutputsSchema,
         };
       },
     },
