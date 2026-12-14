@@ -584,6 +584,28 @@ export const awsManagementCatalog = {
         };
       },
     },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:cloudfront:monitoringsubscription:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "cloudfront",
+        resource: "monitoringsubscription",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/cloudfront/monitoringSubscription.js"
+        );
+        const declaration = await import(
+          "./resources/cloudfront/monitoringsubscription.js"
+        );
+        return {
+          policy: policyModule.CloudFrontMonitoringSubscriptionPolicy,
+          schema: declaration.AWSMonitoringSubscriptionResourceSchema,
+          outputsSchema: declaration.AWSMonitoringSubscriptionOutputsSchema,
+        };
+      },
+    },
   "nomoss/providers/resourceCommandPolicyLayer/aws:cloudfront:originaccesscontrol:create":
     {
       resourceType: {
@@ -645,6 +667,28 @@ export const awsManagementCatalog = {
           policy: policyModule.CloudFrontKeyGroups,
           schema: declaration.AWSPublicKeyResourceSchema,
           outputsSchema: declaration.AWSPublicKeyOutputsSchema,
+        };
+      },
+    },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:cloudfront:realtimelogconfig:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "cloudfront",
+        resource: "realtimelogconfig",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/cloudfront/realtimeLogConfig.js"
+        );
+        const declaration = await import(
+          "./resources/cloudfront/realtimelogconfig.js"
+        );
+        return {
+          policy: policyModule.CloudFrontRealtimeLogConfigPolicy,
+          schema: declaration.AWSRealtimeLogConfigResourceSchema,
+          outputsSchema: declaration.AWSRealtimeLogConfigOutputsSchema,
         };
       },
     },

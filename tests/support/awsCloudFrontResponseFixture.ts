@@ -77,6 +77,8 @@ export const makeAwsCloudFrontResponseFixture = Effect.fnUntraced(function* (
       }
     >(),
   );
+  const logging = yield* Ref.make(HashMap.empty<string, string>());
+  const monitoring = yield* Ref.make(HashMap.empty<string, string>());
 
   const requestFunction = Effect.fnUntraced(function* (
     method: string,
@@ -223,12 +225,17 @@ export const makeAwsCloudFrontResponseFixture = Effect.fnUntraced(function* (
     configuration: string,
   ) {
     const declaredArn = element(configuration, "FunctionARN");
+    const logArn = element(configuration, "RealtimeLogConfigArn");
     const cloudFrontFunctions = yield* Ref.get(functions);
+    const logConfigs = yield* Ref.get(logging);
     const available = HashMap.some(
       cloudFrontFunctions,
       (resource, name) =>
         resource.live !== undefined && functionArn(name) === declaredArn,
     );
+    const validFunction = declaredArn === undefined || available;
+    const validLogging =
+      logArn === undefined || HashMap.has(logConfigs, logArn);
 
     return yield* Ref.modify(distributions, (items) => {
       const previous = Option.getOrUndefined(HashMap.get(items, id));
@@ -245,13 +252,22 @@ export const makeAwsCloudFrontResponseFixture = Effect.fnUntraced(function* (
           },
         );
 
-      return Match.value({ method, previous, available }).pipe(
+      return Match.value({
+        method,
+        previous,
+        validFunction,
+        validLogging,
+      }).pipe(
         Match.when(
-          { method: "POST", available: false },
+          { method: "POST", validFunction: false },
           () => [response("InvalidFunctionAssociation", 400), items] as const,
         ),
         Match.when(
-          { method: "POST", available: true },
+          { method: "POST", validLogging: false },
+          () => [response("NoSuchRealtimeLogConfig", 404), items] as const,
+        ),
+        Match.when(
+          { method: "POST" },
           () =>
             [
               describe(configuration, etag, 201),
@@ -424,6 +440,141 @@ export const makeAwsCloudFrontResponseFixture = Effect.fnUntraced(function* (
       );
     });
 
+  const requestMonitoring = Effect.fnUntraced(function* (
+    method: string,
+    id: string,
+    xml: string,
+  ) {
+    const deployed = yield* Ref.get(distributions);
+
+    return yield* Ref.modify(monitoring, (items) => {
+      const desired = element(xml, "MonitoringSubscription") ?? "";
+      const current = Option.getOrUndefined(HashMap.get(items, id));
+      const exists = HashMap.has(deployed, id);
+      const describe = (config: string) =>
+        new Response(
+          `<MonitoringSubscription>${config}</MonitoringSubscription>`,
+          { headers: { "content-type": "application/xml" } },
+        );
+
+      return Match.value({ method, exists, current }).pipe(
+        Match.when(
+          { exists: false },
+          () => [response("NoSuchDistribution", 404), items] as const,
+        ),
+        Match.when(
+          { method: "POST", current: undefined },
+          () => [describe(desired), HashMap.set(items, id, desired)] as const,
+        ),
+        Match.when(
+          { method: "POST" },
+          () =>
+            [
+              response("MonitoringSubscriptionAlreadyExists", 409),
+              items,
+            ] as const,
+        ),
+        Match.when(
+          { current: undefined },
+          () => [response("NoSuchMonitoringSubscription", 404), items] as const,
+        ),
+        Match.when(
+          { method: "GET", current: Match.defined },
+          ({ current }) => [describe(current), items] as const,
+        ),
+        Match.when(
+          { method: "DELETE" },
+          () =>
+            [
+              new Response(null, { status: 200 }),
+              HashMap.remove(items, id),
+            ] as const,
+        ),
+        Match.orElseAbsurd,
+      );
+    });
+  });
+
+  const requestLogging = Effect.fnUntraced(function* (
+    operation: string,
+    xml: string,
+  ) {
+    const deployed = yield* Ref.get(distributions);
+
+    return yield* Ref.modify(logging, (items) => {
+      const name = element(xml, "Name") ?? "";
+      const arn =
+        element(xml, "ARN") ??
+        `arn:aws:cloudfront::${account}:realtime-log-config/${name}`;
+      const exists = HashMap.has(items, arn);
+      const current = Option.getOrUndefined(HashMap.get(items, arn));
+      const used = HashMap.some(
+        deployed,
+        (entry) => element(entry.configuration, "RealtimeLogConfigArn") === arn,
+      );
+      const describe = (root: string, config: string, status: number) =>
+        new Response(
+          `<${root}><RealtimeLogConfig><ARN>${arn}</ARN>${config}</RealtimeLogConfig></${root}>`,
+          { status, headers: { "content-type": "application/xml" } },
+        );
+      const configuration = (name: string) =>
+        `<Name>${name}</Name><SamplingRate>${element(xml, "SamplingRate")}</SamplingRate>` +
+        `<Fields>${element(xml, "Fields")}</Fields><EndPoints>${element(xml, "EndPoints")}</EndPoints>`;
+
+      return Match.value({ operation, exists, current, used }).pipe(
+        Match.when({ operation: "Create", exists: false }, () => {
+          const config = configuration(name);
+
+          return [
+            describe("CreateRealtimeLogConfigResult", config, 201),
+            HashMap.set(items, arn, config),
+          ] as const;
+        }),
+        Match.when(
+          { operation: "Create" },
+          () =>
+            [response("RealtimeLogConfigAlreadyExists", 409), items] as const,
+        ),
+        Match.when(
+          { exists: false },
+          () => [response("NoSuchRealtimeLogConfig", 404), items] as const,
+        ),
+        Match.when(
+          { operation: "Get", current: Match.defined },
+          ({ current }) =>
+            [
+              describe("GetRealtimeLogConfigResult", current, 200),
+              items,
+            ] as const,
+        ),
+        Match.when(
+          { operation: "Update", current: Match.defined },
+          ({ current }) => {
+            const config = configuration(element(current, "Name") ?? "");
+
+            return [
+              describe("UpdateRealtimeLogConfigResult", config, 200),
+              HashMap.set(items, arn, config),
+            ] as const;
+          },
+        ),
+        Match.when(
+          { operation: "Delete", used: true },
+          () => [response("RealtimeLogConfigInUse", 409), items] as const,
+        ),
+        Match.when(
+          { operation: "Delete" },
+          () =>
+            [
+              new Response(null, { status: 204 }),
+              HashMap.remove(items, arn),
+            ] as const,
+        ),
+        Match.orElseAbsurd,
+      );
+    });
+  });
+
   return (method: string, url: URL, match: string | undefined, xml: string) => {
     const [, , collection, id, action] = url.pathname.split("/");
     return Match.value(collection).pipe(
@@ -450,6 +601,20 @@ export const makeAwsCloudFrontResponseFixture = Effect.fnUntraced(function* (
       ),
       Match.when("key-group", () =>
         requestKey("KeyGroup", method, id, match, xml),
+      ),
+      Match.when("distributions", () =>
+        requestMonitoring(method, id ?? "", xml),
+      ),
+      Match.when("realtime-log-config", () =>
+        Match.value(method).pipe(
+          Match.when("POST", () => requestLogging("Create", xml)),
+          Match.when("PUT", () => requestLogging("Update", xml)),
+          Match.orElseAbsurd,
+        ),
+      ),
+      Match.when("get-realtime-log-config", () => requestLogging("Get", xml)),
+      Match.when("delete-realtime-log-config", () =>
+        requestLogging("Delete", xml),
       ),
       Match.orElseAbsurd,
     );

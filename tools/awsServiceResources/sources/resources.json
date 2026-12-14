@@ -2036,6 +2036,15 @@
       "sha256": "339dd1e03f0608a74f50367f78a74ce4f7547e2e7e4a1e643680f1dccdd3baa4"
     },
     {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cloudfront-monitoringsubscription.json",
+      "management": {
+        "module": "cloudfront/monitoringSubscription",
+        "export": "CloudFrontMonitoringSubscriptionPolicy"
+      },
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "00f276b6e365256ba35062867be2351043de8076807152ccec8a196fd82673ce"
+    },
+    {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cloudfront-originaccesscontrol.json",
       "management": {
         "module": "cloudfront/originAccessControl",
@@ -2061,6 +2070,15 @@
       },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "dd9e311a67f64c1f71069f4ad90da822eda66fd32ca6ac757bb90e9d08be8397"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cloudfront-realtimelogconfig.json",
+      "management": {
+        "module": "cloudfront/realtimeLogConfig",
+        "export": "CloudFrontRealtimeLogConfigPolicy"
+      },
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "5788962bf8c3133d529fa22fbc8465f924446c91eb0617448023c1f54fb57449"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cloudfront-responseheaderspolicy.json",
