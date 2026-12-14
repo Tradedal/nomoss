@@ -214,10 +214,30 @@ const CacheBehavior = Schema.Struct({
     }).check(Schema.isFinite()),
   ),
   FieldLevelEncryptionId: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "The value of ``ID`` for the field-level encryption configuration that you want CloudFront to use for encrypting specific fields of data for this cache behavior.",
-    }),
+    Schema.Union([
+      Schema.Union([
+        ResourceReferenceSchema(
+          Schema.Struct({
+            provider: Schema.Literal("aws"),
+            service: Schema.Literal("cloudfront"),
+            resource: Schema.Literal("fieldlevelencryptionconfig"),
+          }),
+          {
+            value: null,
+            outputs: [
+              {
+                source: ["Id"],
+                target: [],
+              },
+            ],
+          },
+        ).annotate({ expected: "ResourceEntity" }),
+      ]),
+      Schema.String.annotate({
+        description:
+          "The value of ``ID`` for the field-level encryption configuration that you want CloudFront to use for encrypting specific fields of data for this cache behavior.",
+      }),
+    ]),
   ),
   ForwardedValues: Schema.optionalKey(ForwardedValues),
   FunctionAssociations: Schema.optionalKey(
@@ -590,10 +610,30 @@ const DefaultCacheBehavior = Schema.Struct({
     }).check(Schema.isFinite()),
   ),
   FieldLevelEncryptionId: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "The value of ``ID`` for the field-level encryption configuration that you want CloudFront to use for encrypting specific fields of data for the default cache behavior.",
-    }),
+    Schema.Union([
+      Schema.Union([
+        ResourceReferenceSchema(
+          Schema.Struct({
+            provider: Schema.Literal("aws"),
+            service: Schema.Literal("cloudfront"),
+            resource: Schema.Literal("fieldlevelencryptionconfig"),
+          }),
+          {
+            value: null,
+            outputs: [
+              {
+                source: ["Id"],
+                target: [],
+              },
+            ],
+          },
+        ).annotate({ expected: "ResourceEntity" }),
+      ]),
+      Schema.String.annotate({
+        description:
+          "The value of ``ID`` for the field-level encryption configuration that you want CloudFront to use for encrypting specific fields of data for the default cache behavior.",
+      }),
+    ]),
   ),
   ForwardedValues: Schema.optionalKey(ForwardedValues),
   FunctionAssociations: Schema.optionalKey(

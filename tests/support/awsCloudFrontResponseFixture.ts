@@ -10,7 +10,9 @@ type ConfigurationType =
   | "KeyGroup"
   | "PublicKey"
   | "CloudFrontOriginAccessIdentity"
-  | "ContinuousDeploymentPolicy";
+  | "ContinuousDeploymentPolicy"
+  | "FieldLevelEncryption"
+  | "FieldLevelEncryptionProfile";
 type DeploymentType =
   | "AnycastIpList"
   | "TrustStore"
@@ -316,8 +318,10 @@ export const makeAwsCloudFrontResponseFixture = Effect.fnUntraced(function* (
       "Id",
     );
     const logArn = element(configuration, "RealtimeLogConfigArn");
+    const encryptionId = element(configuration, "FieldLevelEncryptionId") ?? "";
     const cloudFrontFunctions = yield* Ref.get(functions);
     const logConfigs = yield* Ref.get(logging);
+    const encryptions = yield* Ref.get(keyResources);
     const available = HashMap.some(
       cloudFrontFunctions,
       (resource, name) =>
@@ -332,6 +336,8 @@ export const makeAwsCloudFrontResponseFixture = Effect.fnUntraced(function* (
       );
     const validLogging =
       logArn === undefined || HashMap.has(logConfigs, logArn);
+    const validEncryption =
+      encryptionId === "" || HashMap.has(encryptions, encryptionId);
 
     return yield* Ref.modify(distributions, (items) => {
       const previous = Option.getOrUndefined(HashMap.get(items, id));
@@ -353,6 +359,7 @@ export const makeAwsCloudFrontResponseFixture = Effect.fnUntraced(function* (
         previous,
         validFunction: validFunction && validConnection,
         validLogging,
+        validEncryption,
       }).pipe(
         Match.when(
           { method: "POST", validFunction: false },
@@ -361,6 +368,11 @@ export const makeAwsCloudFrontResponseFixture = Effect.fnUntraced(function* (
         Match.when(
           { method: "POST", validLogging: false },
           () => [response("NoSuchRealtimeLogConfig", 404), items] as const,
+        ),
+        Match.when(
+          { method: "POST", validEncryption: false },
+          () =>
+            [response("NoSuchFieldLevelEncryptionConfig", 404), items] as const,
         ),
         Match.when(
           { method: "POST" },
@@ -438,7 +450,12 @@ export const makeAwsCloudFrontResponseFixture = Effect.fnUntraced(function* (
       const etag = updatedETag(previous?.etag ?? "key");
       const time = Match.value(type).pipe(
         Match.when(
-          Match.is("KeyGroup", "ContinuousDeploymentPolicy"),
+          Match.is(
+            "KeyGroup",
+            "ContinuousDeploymentPolicy",
+            "FieldLevelEncryption",
+            "FieldLevelEncryptionProfile",
+          ),
           () => `<LastModifiedTime>${timestamp}</LastModifiedTime>`,
         ),
         Match.when(
@@ -462,6 +479,14 @@ export const makeAwsCloudFrontResponseFixture = Effect.fnUntraced(function* (
           "ContinuousDeploymentPolicy",
           () => "NoSuchContinuousDeploymentPolicy",
         ),
+        Match.when(
+          "FieldLevelEncryption",
+          () => "NoSuchFieldLevelEncryptionConfig",
+        ),
+        Match.when(
+          "FieldLevelEncryptionProfile",
+          () => "NoSuchFieldLevelEncryptionProfile",
+        ),
         Match.exhaustive,
       );
       const describe = (config: string, revision: string, status: number) =>
@@ -473,19 +498,21 @@ export const makeAwsCloudFrontResponseFixture = Effect.fnUntraced(function* (
           },
         );
       const members = Array.from(
-        configuration.matchAll(/<PublicKey>([^<]+)<\/PublicKey>/g),
+        configuration.matchAll(
+          /<(?:PublicKey|PublicKeyId|ProfileId)>([^<]+)<\/(?:PublicKey|PublicKeyId|ProfileId)>/g,
+        ),
         (item) => item[1] ?? "",
       );
-      const unknownMember =
-        type === "KeyGroup" &&
-        members.some((member) => !HashMap.has(items, member));
+      const unknownMember = members.some(
+        (member) => !HashMap.has(items, member),
+      );
       const used =
         type === "PublicKey" &&
         HashMap.some(
           items,
-          (entry) =>
-            entry.type === "KeyGroup" &&
-            entry.configuration.includes(`<PublicKey>${id}</PublicKey>`),
+          ({ configuration }) =>
+            configuration.includes(`<PublicKey>${id}</PublicKey>`) ||
+            configuration.includes(`<PublicKeyId>${id}</PublicKeyId>`),
         );
 
       return Match.value({ method, previous, unknownMember, used }).pipe(
@@ -1024,6 +1051,18 @@ export const makeAwsCloudFrontResponseFixture = Effect.fnUntraced(function* (
       ),
       Match.when("key-group", () =>
         requestConfiguration("KeyGroup", method, id, match, xml),
+      ),
+      Match.when("field-level-encryption", () =>
+        requestConfiguration("FieldLevelEncryption", method, id, match, xml),
+      ),
+      Match.when("field-level-encryption-profile", () =>
+        requestConfiguration(
+          "FieldLevelEncryptionProfile",
+          method,
+          id,
+          match,
+          xml,
+        ),
       ),
       Match.when("key-value-store", () => requestStore(method, id, match, xml)),
       Match.when("continuous-deployment-policy", () =>

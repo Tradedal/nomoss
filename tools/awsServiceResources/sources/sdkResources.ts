@@ -4,6 +4,10 @@ import {
   CreateProductPageResponseContent,
   CreateProductRestEndpointPageResponseContent,
 } from "@nomoss/aws-sdk/apigatewayv2/schemas";
+import {
+  FieldLevelEncryption,
+  FieldLevelEncryptionProfile,
+} from "@nomoss/aws-sdk/cloudfront/schemas";
 import { Struct } from "effect";
 import {
   amplifyRequests,
@@ -12,6 +16,7 @@ import {
   webhookOutputs,
 } from "../../../providers/aws/management/amplify/requests.js";
 import { portalRequests } from "../../../providers/aws/management/apigatewayv2/portalRequests.js";
+import { encryptionRequests } from "../../../providers/aws/management/cloudfront/encryptionRequests.js";
 import { resourceRequest } from "../../../providers/aws/management/resourceRequest.js";
 
 const amplify = {
@@ -35,6 +40,24 @@ const amplify = {
  * @see ../../../refs/effect/packages/effect/src/Struct.ts (assign)
  */
 export const sdkResources = {
+  "AWS::CloudFront::FieldLevelEncryptionConfig": {
+    input: encryptionRequests.config.from,
+    outputs: Struct.pick(resourceRequest(FieldLevelEncryption).from.fields, [
+      "Id",
+      "LastModifiedTime",
+    ]),
+    createOnly: [],
+    registry: { primaryIdentifier: ["/properties/Id"], taggable: false },
+  },
+  "AWS::CloudFront::FieldLevelEncryptionProfile": {
+    input: encryptionRequests.profile.from,
+    outputs: Struct.pick(
+      resourceRequest(FieldLevelEncryptionProfile).from.fields,
+      ["Id", "LastModifiedTime"],
+    ),
+    createOnly: [],
+    registry: { primaryIdentifier: ["/properties/Id"], taggable: false },
+  },
   "AWS::ApiGatewayV2::Portal": {
     input: portalRequests.portal.from,
     outputs: Struct.pick(

@@ -2072,6 +2072,20 @@
       "sha256": "bed6ac776df0ffb77dae63c9fa4982af6cac49a3a2b6e170729f02d1ce5879c1"
     },
     {
+      "sdk": "AWS::CloudFront::FieldLevelEncryptionConfig",
+      "management": {
+        "module": "cloudfront/fieldLevelEncryption",
+        "export": "CloudFrontFieldLevelEncryption"
+      }
+    },
+    {
+      "sdk": "AWS::CloudFront::FieldLevelEncryptionProfile",
+      "management": {
+        "module": "cloudfront/fieldLevelEncryption",
+        "export": "CloudFrontFieldLevelEncryption"
+      }
+    },
+    {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cloudfront-function.json",
       "management": {
         "module": "cloudfront/function",
@@ -2479,6 +2493,18 @@
             "propertyPath": "/properties/Id"
           }
         ],
+        "DistributionConfig/CacheBehaviors/FieldLevelEncryptionId": [
+          {
+            "cloudformationType": "AWS::CloudFront::FieldLevelEncryptionConfig",
+            "propertyPath": "/properties/Id"
+          }
+        ],
+        "DistributionConfig/DefaultCacheBehavior/FieldLevelEncryptionId": [
+          {
+            "cloudformationType": "AWS::CloudFront::FieldLevelEncryptionConfig",
+            "propertyPath": "/properties/Id"
+          }
+        ],
         "DistributionConfig/Origins/VpcOriginConfig/VpcOriginId": [
           {
             "cloudformationType": "AWS::CloudFront::VpcOrigin",
@@ -2504,6 +2530,32 @@
         "DistributionId": [
           {
             "cloudformationType": "AWS::CloudFront::Distribution",
+            "propertyPath": "/properties/Id"
+          }
+        ]
+      }
+    },
+    "AWS::CloudFront::FieldLevelEncryptionConfig": {
+      "relationships": {
+        "FieldLevelEncryptionConfig/ContentTypeProfileConfig/ContentTypeProfiles/Items/ProfileId": [
+          {
+            "cloudformationType": "AWS::CloudFront::FieldLevelEncryptionProfile",
+            "propertyPath": "/properties/Id"
+          }
+        ],
+        "FieldLevelEncryptionConfig/QueryArgProfileConfig/QueryArgProfiles/Items/ProfileId": [
+          {
+            "cloudformationType": "AWS::CloudFront::FieldLevelEncryptionProfile",
+            "propertyPath": "/properties/Id"
+          }
+        ]
+      }
+    },
+    "AWS::CloudFront::FieldLevelEncryptionProfile": {
+      "relationships": {
+        "FieldLevelEncryptionProfileConfig/EncryptionEntities/Items/PublicKeyId": [
+          {
+            "cloudformationType": "AWS::CloudFront::PublicKey",
             "propertyPath": "/properties/Id"
           }
         ]

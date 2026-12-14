@@ -677,6 +677,51 @@ export const awsManagementCatalog = {
         };
       },
     },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:cloudfront:fieldlevelencryptionconfig:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "cloudfront",
+        resource: "fieldlevelencryptionconfig",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/cloudfront/fieldLevelEncryption.js"
+        );
+        const declaration = await import(
+          "./resources/cloudfront/fieldlevelencryptionconfig.js"
+        );
+        return {
+          policy: policyModule.CloudFrontFieldLevelEncryption,
+          schema: declaration.AWSFieldLevelEncryptionConfigResourceSchema,
+          outputsSchema: declaration.AWSFieldLevelEncryptionConfigOutputsSchema,
+        };
+      },
+    },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:cloudfront:fieldlevelencryptionprofile:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "cloudfront",
+        resource: "fieldlevelencryptionprofile",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/cloudfront/fieldLevelEncryption.js"
+        );
+        const declaration = await import(
+          "./resources/cloudfront/fieldlevelencryptionprofile.js"
+        );
+        return {
+          policy: policyModule.CloudFrontFieldLevelEncryption,
+          schema: declaration.AWSFieldLevelEncryptionProfileResourceSchema,
+          outputsSchema:
+            declaration.AWSFieldLevelEncryptionProfileOutputsSchema,
+        };
+      },
+    },
   "nomoss/providers/resourceCommandPolicyLayer/aws:cloudfront:function:create":
     {
       resourceType: {
