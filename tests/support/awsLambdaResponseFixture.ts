@@ -49,6 +49,12 @@ export const makeAwsLambdaResponseFixture = Effect.fn(
   const configurations = yield* Ref.make(
     HashMap.empty<string, Lambda.GetFunctionConfigurationResponseContent>(),
   );
+  const published = yield* Ref.make(
+    HashMap.empty<string, Lambda.PublishVersionResponseContent>(),
+  );
+  const aliases = yield* Ref.make(
+    HashMap.empty<string, Lambda.GetAliasResponseContent>(),
+  );
   const tags = yield* Ref.make(
     HashMap.empty<string, Readonly<Record<string, string>>>(),
   );
@@ -112,6 +118,198 @@ export const makeAwsLambdaResponseFixture = Effect.fn(
     Schema.decodeUnknownEffect(Schema.fromJsonString(Schema.toType(schema)))(
       new TextDecoder().decode(body),
     ).pipe(Effect.orDie);
+
+  const publishVersion = Effect.fnUntraced(
+    function* (arn: string, body: Uint8Array) {
+      const request = yield* decodeBody(
+        Lambda.PublishVersionRequest.mapFields(Struct.omit(["FunctionName"])),
+        body,
+      );
+      const current = yield* Ref.get(configurations).pipe(
+        Effect.map(HashMap.get(arn)),
+      );
+      const configuration = yield* Effect.fromOption(current);
+      const stored = yield* Ref.modify(published, (versions) => {
+        const functionVersions = Array.from(HashMap.entries(versions)).filter(
+          ([key]) => key.startsWith(`${arn}:`),
+        );
+        const Version = String(
+          1 +
+            Math.max(
+              0,
+              ...functionVersions.map(([, seen]) => Number(seen.Version)),
+            ),
+        );
+        const FunctionArn = `${arn}:${Version}`;
+        const snapshot = {
+          ...configuration,
+          ...Struct.pick(request, ["Description"]),
+          FunctionArn,
+          Version,
+        };
+
+        return [snapshot, HashMap.set(versions, FunctionArn, snapshot)];
+      });
+
+      return Response.json(stored, { status: 201 });
+    },
+    Effect.catchTag("NoSuchElementError", () => Effect.sync(notFound)),
+  );
+
+  const versionResponse = (arn: string, qualifier: string) =>
+    Ref.get(published).pipe(
+      Effect.map((versions) =>
+        Option.match(HashMap.get(versions, `${arn}:${qualifier}`), {
+          onNone: notFound,
+          onSome: (version) => Response.json(version),
+        }),
+      ),
+    );
+
+  const deleteVersion = Effect.fnUntraced(function* (
+    arn: string,
+    qualifier: string,
+  ) {
+    const current = yield* Ref.get(aliases);
+    const aliased = Array.from(HashMap.entries(current)).some(
+      ([key, alias]) =>
+        key.startsWith(`${arn}:`) && alias.FunctionVersion === qualifier,
+    );
+
+    return yield* Bool.match(aliased, {
+      onTrue: () =>
+        Effect.succeed(
+          lambdaFailure(
+            "ResourceConflictException",
+            409,
+            "An alias still refers to this version",
+          ),
+        ),
+      onFalse: () =>
+        Ref.update(published, HashMap.remove(`${arn}:${qualifier}`)).pipe(
+          Effect.map(() => new Response(null, { status: 204 })),
+        ),
+    });
+  });
+
+  const requirePublished = (arn: string, version: string | undefined) =>
+    Ref.get(published).pipe(
+      Effect.map(HashMap.get(`${arn}:${version}`)),
+      Effect.flatMap(Effect.fromOption),
+    );
+
+  const putAlias = Effect.fnUntraced(
+    function* (arn: string, name: string, body: Uint8Array) {
+      const request = yield* decodeBody(
+        Lambda.UpdateAliasRequest.mapFields(
+          Struct.omit(["FunctionName", "Name"]),
+        ),
+        body,
+      );
+      const AliasArn = `${arn}:${name}`;
+      yield* requirePublished(arn, request.FunctionVersion);
+
+      return yield* Ref.modify(aliases, (current) =>
+        Option.match(HashMap.get(current, AliasArn), {
+          onNone: () => [notFound(), current],
+          onSome: (saved) =>
+            Bool.match(request.RevisionId === saved.RevisionId, {
+              onFalse: () => [
+                lambdaFailure(
+                  "PreconditionFailedException",
+                  412,
+                  "Alias has changed",
+                ),
+                current,
+              ],
+              onTrue: () => {
+                const alias = {
+                  ...saved,
+                  ...request,
+                  RevisionId: `${saved.RevisionId}-next`,
+                };
+
+                return [
+                  Response.json(alias),
+                  HashMap.set(current, AliasArn, alias),
+                ];
+              },
+            }),
+        }),
+      );
+    },
+    Effect.catchTag("NoSuchElementError", () => Effect.sync(notFound)),
+  );
+
+  const createAlias = Effect.fnUntraced(
+    function* (arn: string, body: Uint8Array) {
+      const request = yield* decodeBody(
+        Lambda.CreateAliasRequest.mapFields(Struct.omit(["FunctionName"])),
+        body,
+      );
+      yield* requirePublished(arn, request.FunctionVersion);
+
+      const AliasArn = `${arn}:${request.Name}`;
+      const alias = { ...request, AliasArn, RevisionId: "initial" };
+      return yield* Ref.modify(aliases, (current) =>
+        Bool.match(HashMap.has(current, AliasArn), {
+          onTrue: () => [
+            lambdaFailure(
+              "ResourceConflictException",
+              409,
+              "Alias already exists",
+            ),
+            current,
+          ],
+          onFalse: () => [
+            Response.json(alias, { status: 201 }),
+            HashMap.set(current, AliasArn, alias),
+          ],
+        }),
+      );
+    },
+    Effect.catchTag("NoSuchElementError", () => Effect.sync(notFound)),
+  );
+
+  const readAlias = (arn: string) =>
+    Ref.get(aliases).pipe(
+      Effect.map((current) =>
+        Option.match(HashMap.get(current, arn), {
+          onNone: notFound,
+          onSome: (alias) => Response.json(alias),
+        }),
+      ),
+    );
+
+  const deleteAlias = (arn: string) =>
+    Ref.update(aliases, HashMap.remove(arn)).pipe(
+      Effect.map(() => new Response(null, { status: 204 })),
+    );
+
+  const invokeAlias = (arn: string) =>
+    Ref.get(aliases).pipe(
+      Effect.map((current) =>
+        Option.match(HashMap.get(current, arn), {
+          onNone: notFound,
+          onSome: (alias) =>
+            Response.json(
+              {},
+              {
+                headers: {
+                  "x-amz-executed-version": alias.FunctionVersion ?? "",
+                },
+              },
+            ),
+        }),
+      ),
+    );
+
+  const functionArn = (identifier: string) =>
+    Bool.match(identifier.startsWith("arn:"), {
+      onTrue: () => identifier,
+      onFalse: () =>
+        `arn:aws:lambda:${region}:${account}:function:${identifier}`,
+    });
 
   const createConfiguration = Effect.fn(
     "AwsLambdaResponseFixture.createConfiguration",
@@ -604,12 +802,50 @@ export const makeAwsLambdaResponseFixture = Effect.fn(
     );
   });
 
+  const releaseRequest = (
+    arn: string,
+    name: string,
+    operation: string,
+    request: HttpClientRequest.HttpClientRequest,
+  ) =>
+    Match.value({ operation, method: request.method, body: request.body }).pipe(
+      Match.when(
+        { operation: "versions", method: "POST", body: { _tag: "Uint8Array" } },
+        ({ body }) => publishVersion(functionArn(arn), body.body),
+      ),
+      Match.when(
+        { operation: "aliases", method: "POST", body: { _tag: "Uint8Array" } },
+        ({ body }) => createAlias(functionArn(arn), body.body),
+      ),
+      Match.when(
+        { operation: "aliases", method: "PUT", body: { _tag: "Uint8Array" } },
+        ({ body }) => putAlias(functionArn(arn), name, body.body),
+      ),
+      Match.when({ operation: "aliases", method: "GET" }, () =>
+        readAlias(`${functionArn(arn)}:${name}`),
+      ),
+      Match.when({ operation: "aliases", method: "DELETE" }, () =>
+        deleteAlias(`${functionArn(arn)}:${name}`),
+      ),
+      Match.when({ operation: "invocations", method: "POST" }, () =>
+        invokeAlias(arn),
+      ),
+      Match.orElse(() =>
+        Effect.die(
+          new Error(
+            `Unexpected Lambda release request: ${request.method} ${request.url}`,
+          ),
+        ),
+      ),
+    );
+
   /** The respond fixture method handles Lambda requests against the fixture's provider state. */
   const respond = Effect.fn("AwsLambdaResponseFixture.respond")(
     (request: HttpClientRequest.HttpClientRequest, url: URL) => {
       const [, date, collection, identity = "", operation, version, policy] =
         url.pathname.split("/");
       const arn = decodeURIComponent(identity);
+      const qualifier = url.searchParams.get("Qualifier");
 
       return Match.value({
         date,
@@ -649,6 +885,13 @@ export const makeAwsLambdaResponseFixture = Effect.fn(
         ),
         Match.when(
           {
+            collection: "functions",
+            operation: Match.is("versions", "aliases", "invocations"),
+          },
+          ({ operation }) => releaseRequest(arn, version, operation, request),
+        ),
+        Match.when(
+          {
             date: "2015-03-31",
             collection: "functions",
             identity: "",
@@ -672,7 +915,11 @@ export const makeAwsLambdaResponseFixture = Effect.fn(
             operation: "configuration",
             method: "GET",
           },
-          () => read(arn),
+          () =>
+            Option.match(Option.fromNullishOr(qualifier), {
+              onNone: () => read(arn),
+              onSome: (version) => versionResponse(arn, version),
+            }),
         ),
         Match.when(
           {
@@ -701,7 +948,11 @@ export const makeAwsLambdaResponseFixture = Effect.fn(
             operation: undefined,
             method: "DELETE",
           },
-          () => deleteFunction(arn),
+          () =>
+            Option.match(Option.fromNullishOr(qualifier), {
+              onNone: () => deleteFunction(arn),
+              onSome: (version) => deleteVersion(arn, version),
+            }),
         ),
         Match.when({ date: "2017-03-31", collection: "tags" }, () =>
           respondToTags(arn, request, url),

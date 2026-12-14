@@ -1162,6 +1162,11 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-lambda-alias.json",
+      "management": {
+        "module": "lambda/alias",
+        "export": "LambdaAliasPolicy"
+      },
+      "stableOutputsOnUpdate": ["AliasArn"],
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "ca698d63d3c733628333d0547082017378964c3c47913411b8e0474e7b29f1a8"
     },
@@ -1213,6 +1218,11 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-lambda-version.json",
+      "management": {
+        "module": "lambda/version",
+        "export": "LambdaVersionPolicy"
+      },
+      "stableOutputsOnUpdate": ["FunctionArn", "Version"],
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "0ebbb8ddf880d60709dd9ed42ed1f4411b3a0a8dd4c3c6064f1573d90e7005a0"
     },
@@ -2653,6 +2663,16 @@
           {
             "cloudformationType": "AWS::EC2::VPC",
             "propertyPath": "/properties/DefaultSecurityGroup"
+          }
+        ]
+      }
+    },
+    "AWS::Lambda::Version": {
+      "relationships": {
+        "FunctionName": [
+          {
+            "cloudformationType": "AWS::Lambda::Function",
+            "propertyPath": "/properties/Arn"
           }
         ]
       }

@@ -991,6 +991,23 @@ export const awsManagementCatalog = {
       };
     },
   },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:lambda:alias:create": {
+    resourceType: {
+      provider: "aws",
+      service: "lambda",
+      resource: "alias",
+      operation: "create",
+    },
+    load: async () => {
+      const policyModule = await import("../management/lambda/alias.js");
+      const declaration = await import("./resources/lambda/alias.js");
+      return {
+        policy: policyModule.LambdaAliasPolicy,
+        schema: declaration.AWSAliasResourceSchema,
+        outputsSchema: declaration.AWSAliasOutputsSchema,
+      };
+    },
+  },
   "nomoss/providers/resourceCommandPolicyLayer/aws:lambda:eventinvokeconfig:create":
     {
       resourceType: {
@@ -1103,6 +1120,23 @@ export const awsManagementCatalog = {
         policy: policyModule.LambdaUrlPolicy,
         schema: declaration.AWSUrlResourceSchema,
         outputsSchema: declaration.AWSUrlOutputsSchema,
+      };
+    },
+  },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:lambda:version:create": {
+    resourceType: {
+      provider: "aws",
+      service: "lambda",
+      resource: "version",
+      operation: "create",
+    },
+    load: async () => {
+      const policyModule = await import("../management/lambda/version.js");
+      const declaration = await import("./resources/lambda/version.js");
+      return {
+        policy: policyModule.LambdaVersionPolicy,
+        schema: declaration.AWSVersionResourceSchema,
+        outputsSchema: declaration.AWSVersionOutputsSchema,
       };
     },
   },
