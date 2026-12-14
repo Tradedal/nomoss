@@ -1262,17 +1262,11 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
             const resolvedNode = yield* Arr.match(dependencies, {
               onEmpty: () => Effect.succeed(preparedNode),
               onNonEmpty: (dependencies) =>
-                outputResolver
-                  .resolveNode(
-                    preparedNode,
-                    stateStore.dependencyResources(state.states),
-                    dependencies,
-                  )
-                  .pipe(
-                    Effect.catchTag("ResourceOutputResolutionMissing", () =>
-                      Effect.succeed(preparedNode),
-                    ),
-                  ),
+                outputResolver.resolvePlanNode(
+                  preparedNode,
+                  stateStore.dependencyResources(state.states),
+                  dependencies,
+                ),
             });
 
             const dependencyLogicalIds = Arr.dedupe(
