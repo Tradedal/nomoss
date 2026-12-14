@@ -91,6 +91,16 @@ For native AWS resources, supply the configuration Layer and an HTTP client Laye
 
 Help and version commands work even if provider configuration is invalid. An operator can inspect usage before deployment.
 
+### Bootstrap an AWS target
+
+Use `awsBootstrapResources` with `awsBootstrapStackRuntimeLayer` to prepare an AWS account and region for `withAwsStackCommands`. Create the bootstrap stack with credentials for that account. Keep its name and state store for upgrades. Run `update` on the same stack to add the version 2 assets bucket and permissions. Nomoss publishes version 2 after the bucket and roles are ready. If an upgrade stops, run `update` again with the same configuration.
+
+Version 2 provides a private bucket that applications in the target share. Nomoss retains it when the bootstrap stack is removed. To use an existing general purpose bucket, supply `assetBucketName` when you first install version 2. S3 must confirm the bucket belongs to the target account and region. The bootstrap stack leaves the supplied bucket's settings under your control and grants its deploy role access to the Nomoss ZIP prefix. Keep the selected bucket so deployments can still refer to earlier archives.
+
+Set `bootstrap: "assets"` in `withAwsStackCommands` for applications that declare local Lambda ZIPs. Create and update verify version 2 and the bucket parameter before they evaluate the declaration. The error identifies the target and the required version when an upgrade is due. Applications that use inline source, existing ZIPs, or container images can continue to use version 1.
+
+The managed bucket aborts incomplete multipart uploads after one day. It retains complete ZIPs because a deployment or rollback may still refer to an earlier object or version.
+
 ## Live progress and failure reporting
 
 During create, update, and delete, Nomoss shows the current resource action and its elapsed time. When the native AWS client waits to retry a request, the row shows the operation and retry delay. An interactive terminal updates resource rows in place and checks off each completed action. Redirected output appends plain progress records as events arrive.

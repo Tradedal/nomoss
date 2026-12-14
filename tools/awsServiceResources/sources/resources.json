@@ -900,6 +900,7 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-lambda-function.json",
+      "assetProperties": ["Code"],
       "management": {
         "module": "lambda/functionPolicy",
         "export": "LambdaFunctionPolicy"

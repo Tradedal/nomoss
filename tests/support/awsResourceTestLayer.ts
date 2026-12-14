@@ -30,6 +30,7 @@ import { StateSecretServiceDefaultLayer } from "../../src/core/state/stateSecret
 import { makeAwsAcmResponseFixture } from "./awsAcmResponseFixture.js";
 import { makeAwsAmplifyResponseFixture } from "./awsAmplifyResponseFixture.js";
 import { makeAwsApiGatewayResponseFixture } from "./awsApiGatewayResponseFixture.js";
+import { makeAwsBootstrapAssetFixture } from "./awsBootstrapAssetFixture.js";
 import { makeAwsEc2ResponseFixture } from "./awsEc2ResponseFixture.js";
 import { makeAwsEcrResponseFixture } from "./awsEcrResponseFixture.js";
 import { makeAwsIamResponseFixture } from "./awsIamResponseFixture.js";
@@ -76,7 +77,8 @@ export class AwsResponseFixture extends Context.Service<AwsResponseFixture>()(
       const amplify = yield* makeAwsAmplifyResponseFixture;
       const gateway = yield* makeAwsApiGatewayResponseFixture;
       const ec2 = yield* makeAwsEc2ResponseFixture;
-      const lambda = yield* makeAwsLambdaResponseFixture(region);
+      const assets = yield* makeAwsBootstrapAssetFixture(account, region);
+      const lambda = yield* makeAwsLambdaResponseFixture(region, assets);
       const sqs = yield* makeAwsSqsResponseFixture(sqsOrigin, account);
       const ecr = yield* makeAwsEcrResponseFixture(account, region);
       const iam = yield* makeAwsIamResponseFixture;
@@ -195,6 +197,18 @@ export class AwsResponseFixture extends Context.Service<AwsResponseFixture>()(
           Match.when({ origin: sqsOrigin, method: "POST" }, () =>
             sqs.respond(request),
           ),
+          Match.when(
+            {
+              origin: `https://ssm.${region}.amazonaws.com`,
+              target: "AmazonSSM.GetParameter",
+              body: { _tag: "Uint8Array" },
+            },
+            ({ body }) => assets.parameter(body.body),
+          ),
+          Match.when(
+            { origin: `https://${assets.bucket}.s3.${region}.amazonaws.com` },
+            () => assets.respond(request, url),
+          ),
           Match.when({ origin: lambdaOrigin }, () =>
             lambda.respond(request, url),
           ),
@@ -229,6 +243,7 @@ export class AwsResponseFixture extends Context.Service<AwsResponseFixture>()(
 
       return {
         http,
+        bootstrapAssets: assets,
         route53Domains,
         rejectNextModelRead: gateway.rejectNextModelRead,
         failNextVpcLink: gateway.failNextVpcLink,

@@ -59,7 +59,9 @@ Declare a [portal product](../../providers/aws/generated/resources/apigatewayv2/
 
 Declare [`AWSUrl`](../../providers/aws/generated/resources/lambda/url.ts) for a function or an alias. Apply returns the address through the resource's `FunctionUrl` output. A change to authentication or CORS keeps the address. For IAM access, declare the invocation permissions separately. If someone recreates the URL outside the stack, Nomoss detects the changed address and leaves it in place.
 
-Use [`publishLambdaDirectory`](../../providers/aws/management/lambda/publishDirectory.ts) from `@nomoss/aws-provider` to upload a Lambda ZIP to S3. Pass the returned location to `AWSFunction.Code`. If dependencies use relative symbolic links within the package, pass `{ preserveInternalLinks: true }` as the final argument.
+Set `AWSFunction.Code` to `Asset.fromPath(directory)` or `Asset.fromBuild(entry, options)` to deploy local code through the [AWS bootstrap bucket](cli-workflow.md#bootstrap-an-aws-target). Diff reads the local archive and shows its digest. Apply uploads the ZIP from the plan, then passes its S3 location to Lambda. Two functions that use the same archive can share the uploaded object. Use `{ preserveInternalLinks: true }` with `Asset.fromPath` when dependencies need relative symbolic links within the package.
+
+To upload a ZIP explicitly, call [`publishLambdaDirectory`](../../providers/aws/management/lambda/publishDirectory.ts) with your bucket and pass its result to `AWSFunction.Code`. You can also supply a ZIP location that already exists in S3.
 
 The [Lambda Function policy](../../providers/aws/management/lambda/functionPolicy.ts) lets a stack create, update, reconcile, and remove a function through the native Lambda API. A stack can deploy new code to the same function and clear its environment by removing the declared settings. The stack keeps tags added outside its declaration. See the [Lambda tracker](../../attempts/dev-attempts_aws-lambda.md#lambda-function-rewrite) for the validation results.
 

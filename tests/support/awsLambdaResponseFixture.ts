@@ -15,6 +15,7 @@ import {
 import { Digest } from "effect/crypto";
 import { Base64 } from "effect/encoding";
 import type { HttpClientRequest } from "effect/http";
+import type { makeAwsBootstrapAssetFixture } from "./awsBootstrapAssetFixture.js";
 
 const account = "123456789012";
 
@@ -41,7 +42,10 @@ type LambdaReadiness = Pick<
  */
 export const makeAwsLambdaResponseFixture = Effect.fn(
   "makeAwsLambdaResponseFixture",
-)(function* (region: string) {
+)(function* (
+  region: string,
+  assets: Effect.Success<ReturnType<typeof makeAwsBootstrapAssetFixture>>,
+) {
   const configurations = yield* Ref.make(
     HashMap.empty<string, Lambda.GetFunctionConfigurationResponseContent>(),
   );
@@ -113,7 +117,10 @@ export const makeAwsLambdaResponseFixture = Effect.fn(
     "AwsLambdaResponseFixture.createConfiguration",
   )(function* (request: Lambda.CreateFunctionRequest) {
     const Arn = `arn:aws:lambda:${region}:${account}:function:${request.FunctionName}`;
-    const CodeSha256 = yield* archiveHash(request.Code.ZipFile);
+    const CodeSha256 = yield* Match.value(request.Code).pipe(
+      Match.when({ S3Key: Match.defined }, assets.lookup),
+      Match.orElse(({ ZipFile }) => archiveHash(ZipFile)),
+    );
 
     const configuration = {
       FunctionName: request.FunctionName,

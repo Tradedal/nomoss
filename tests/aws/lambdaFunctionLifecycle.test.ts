@@ -7,11 +7,15 @@ import {
   Deferred,
   Effect,
   Fiber,
+  FileSystem,
+  HashMap,
+  Ref,
   Schedule,
   Schema,
   Tracer,
 } from "effect";
 import { TestClock } from "effect/testing";
+import { unzipSync } from "fflate";
 import { AWSSubnet } from "../../providers/aws/generated/resources/ec2/subnet.js";
 import { AWSVPC } from "../../providers/aws/generated/resources/ec2/vpc.js";
 import {
@@ -19,6 +23,7 @@ import {
   type AWSFunctionProps,
   AWSFunctionPropsSchema,
 } from "../../providers/aws/generated/resources/lambda/function.js";
+import { Asset } from "../../src/core/asset.js";
 import { ResourceStackOperations } from "../../src/core/stack/resourceStackOperations.js";
 import { ResourceStateStore } from "../../src/core/state/stateStore.js";
 import {
@@ -45,6 +50,72 @@ const declareVpcReporter = (name: string) =>
       },
     },
   }).pipe(Effect.map((fn) => () => fn.Arn));
+
+const declareArchiveReporters = (directory: string) =>
+  Effect.forEach(["Daily", "Weekly"], (report) =>
+    AWSFunction({
+      logicalId: report,
+      props: {
+        FunctionName: `archive-report-${report.toLowerCase()}`,
+        Role: "arn:aws:iam::123456789012:role/report-editions",
+        Runtime: "nodejs24.x",
+        Handler: "index.handler",
+        Code: Asset.fromPath(directory),
+      },
+    }),
+  ).pipe(Effect.map((functions) => () => Arr.map(functions, (fn) => fn.Arn)));
+
+it.effect(
+  "Two functions deploy the reviewed ZIP after a local edit and share the published archive",
+  () =>
+    Effect.gen(function* () {
+      const stacks = yield* ResourceStackOperations;
+      const fs = yield* FileSystem.FileSystem;
+      const aws = yield* AwsResponseFixture;
+      const lambda = yield* makeLambdaClient;
+
+      yield* fs.makeDirectory(".cache", { recursive: true });
+      const directory = yield* fs.makeTempDirectoryScoped({
+        directory: ".cache",
+      });
+      const source = `${directory}/index.js`;
+      const reviewed = 'exports.handler = async () => "reviewed report";';
+      yield* fs.writeFileString(source, reviewed);
+      const stack = yield* stacks.Stack(
+        "local-archive-report",
+        declareArchiveReporters(directory),
+      );
+      const plan = yield* stacks.planPrepared(stack);
+
+      const before = yield* Ref.get(aws.bootstrapAssets.stored);
+      assert.isTrue(HashMap.isEmpty(before));
+
+      yield* fs.writeFileString(
+        source,
+        'exports.handler = async () => "later edit";',
+      );
+      const { outputs: deployed } = yield* stacks
+        .applyPrepared(plan)
+        .pipe(Effect.raceFirst(advanceAwsFixtureClock));
+      const running = yield* Effect.forEach(deployed, (FunctionName) =>
+        lambda.getFunctionConfiguration({ FunctionName }),
+      );
+
+      const archives = yield* Ref.get(aws.bootstrapAssets.stored);
+      const upload = yield* Effect.fromOption(
+        Arr.head(Arr.fromIterable(HashMap.values(archives))),
+      );
+      assert.strictEqual(HashMap.size(archives), 1);
+      assert.strictEqual(
+        new TextDecoder().decode(unzipSync(upload.bytes)["index.js"]),
+        reviewed,
+      );
+      assert.deepEqual(
+        Arr.map(running, ({ CodeSha256 }) => CodeSha256),
+        [upload.checksum, upload.checksum],
+      );
+    }).pipe(Effect.provide(awsLambdaResourceTestLayer)),
+);
 
 it.effect(
   "A successful VPC reporter deploy shows the pending AWS reason once in its trace",
