@@ -2,17 +2,19 @@
 
 ## [0.0.13-dev](https://github.com/Tradedal/nomoss/compare/v0.0.12...v0.0.13-dev) (2026-12-14)
 
-
 ### Features
 
-* **aws:** manage Lambda Function URLs through the shared lifecycle ([0ad1446](https://github.com/Tradedal/nomoss/commit/0ad1446bc9e5ec8960e77e56c91730e05582a4fd))
-* **aws:** publish Lambda archives and refresh applied stack outputs ([ba4778e](https://github.com/Tradedal/nomoss/commit/ba4778e03401d463d55aae6abab50cdce717d634))
+- Stacks can create, change, and remove Lambda Function URLs. Teardown preserves URLs recreated outside the stack.
+- The AWS provider can publish Lambda ZIPs to S3. The archive can preserve relative symbolic links within the package.
+- The CLI supplies confirmed stack outputs after create and update. An update with no resource changes can retry a failed output write.
 
+### Fixes
 
-### Bug Fixes
+- A resumed Lambda deployment verifies the full invocation grant before it accepts the grant as applied.
 
-* **aws:** align the Lambda handoff with the published packages ([b72475b](https://github.com/Tradedal/nomoss/commit/b72475b7764de3c0e62108aa440ce23c46574cee))
-* **aws:** retain the accepted Lambda grant across interrupted creation ([cf6dd1b](https://github.com/Tradedal/nomoss/commit/cf6dd1bf95595e3eb2a87cbe6b6ec9c3582dabc1))
+### Documentation
+
+- The AWS SDK README and benchmark report include updated bundle sizes and request latency.
 
 ## [0.0.12](https://github.com/Tradedal/nomoss/compare/v0.0.11...v0.0.12) (2026-12-12)
 
