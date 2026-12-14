@@ -10,6 +10,7 @@ import {
   Boolean as Bool,
   Context,
   Effect,
+  HashMap,
   HashSet,
   Layer,
   Match,
@@ -30,6 +31,7 @@ import { StateSecretServiceDefaultLayer } from "../../src/core/state/stateSecret
 import { makeAwsAcmResponseFixture } from "./awsAcmResponseFixture.js";
 import { makeAwsAmplifyResponseFixture } from "./awsAmplifyResponseFixture.js";
 import { makeAwsApiGatewayResponseFixture } from "./awsApiGatewayResponseFixture.js";
+import { makeAwsBootstrapAssetFixture } from "./awsBootstrapAssetFixture.js";
 import { makeAwsEc2ResponseFixture } from "./awsEc2ResponseFixture.js";
 import { makeAwsEcrResponseFixture } from "./awsEcrResponseFixture.js";
 import { makeAwsIamResponseFixture } from "./awsIamResponseFixture.js";
@@ -76,12 +78,16 @@ export class AwsResponseFixture extends Context.Service<AwsResponseFixture>()(
       const amplify = yield* makeAwsAmplifyResponseFixture;
       const gateway = yield* makeAwsApiGatewayResponseFixture;
       const ec2 = yield* makeAwsEc2ResponseFixture;
-      const lambda = yield* makeAwsLambdaResponseFixture(region);
+      const assets = yield* makeAwsBootstrapAssetFixture(account, region);
+      const lambda = yield* makeAwsLambdaResponseFixture(region, assets);
       const sqs = yield* makeAwsSqsResponseFixture(sqsOrigin, account);
       const ecr = yield* makeAwsEcrResponseFixture(account, region);
       const iam = yield* makeAwsIamResponseFixture;
       const route53Domains = yield* makeAwsRoute53DomainResponseFixture;
       const topics = yield* Ref.make(HashSet.empty<string>());
+      const policies = yield* Ref.make(
+        HashMap.empty<string, { xml: string; revision: string }>(),
+      );
 
       const getTopicAttributes = Effect.fnUntraced(function* (arn: string) {
         const current = yield* Ref.get(topics);
@@ -162,6 +168,97 @@ export class AwsResponseFixture extends Context.Service<AwsResponseFixture>()(
           body: request.body,
         }).pipe(
           Match.when(
+            { origin: "https://cloudfront.amazonaws.com" },
+            ({ method, path, body }) => {
+              const [, , collection, id] = path.split("/");
+              const kind = Match.value(collection).pipe(
+                Match.when("cache-policy", () => "CachePolicy"),
+                Match.when(
+                  "origin-request-policy",
+                  () => "OriginRequestPolicy",
+                ),
+                Match.when(
+                  "response-headers-policy",
+                  () => "ResponseHeadersPolicy",
+                ),
+                Match.orElseAbsurd,
+              );
+              const key = id ?? `new-${collection}`;
+              const reply = (xml: string, revision: string, status: number) =>
+                new Response(
+                  `<${kind}><Id>${key}</Id><LastModifiedTime>2026-01-01T00:00:00Z</LastModifiedTime>${xml}</${kind}>`,
+                  {
+                    status,
+                    headers: {
+                      etag: revision,
+                      "content-type": "application/xml",
+                    },
+                  },
+                );
+
+              return Ref.modify(policies, (entries) => {
+                const current = HashMap.get(entries, key);
+                const stale = Option.exists(
+                  current,
+                  (entry) => entry.revision !== request.headers["if-match"],
+                );
+
+                return Match.value({ method, body, current, stale }).pipe(
+                  Match.when(
+                    { method: "POST", body: { _tag: "Uint8Array" } },
+                    ({ body }) => {
+                      const xml = new TextDecoder().decode(body.body);
+                      return [
+                        reply(xml, "first", 201),
+                        HashMap.set(entries, key, { xml, revision: "first" }),
+                      ] as const;
+                    },
+                  ),
+                  Match.when(
+                    { current: { _tag: "None" } },
+                    () =>
+                      [
+                        new Response(
+                          `<ErrorResponse><Error><Code>NoSuch${kind}</Code></Error></ErrorResponse>`,
+                          { status: 404 },
+                        ),
+                        entries,
+                      ] as const,
+                  ),
+                  Match.when(
+                    { method: "GET", current: { _tag: "Some" } },
+                    ({ current: { value } }) =>
+                      [reply(value.xml, value.revision, 200), entries] as const,
+                  ),
+                  Match.when(
+                    { stale: true },
+                    () =>
+                      [new Response(null, { status: 412 }), entries] as const,
+                  ),
+                  Match.when(
+                    { method: "PUT", body: { _tag: "Uint8Array" } },
+                    ({ body }) => {
+                      const xml = new TextDecoder().decode(body.body);
+                      return [
+                        reply(xml, "second", 200),
+                        HashMap.set(entries, key, { xml, revision: "second" }),
+                      ] as const;
+                    },
+                  ),
+                  Match.when(
+                    { method: "DELETE" },
+                    () =>
+                      [
+                        new Response(null, { status: 204 }),
+                        HashMap.remove(entries, key),
+                      ] as const,
+                  ),
+                  Match.orElseAbsurd,
+                );
+              });
+            },
+          ),
+          Match.when(
             { ec2Query: true, body: { _tag: "Uint8Array" } },
             ({ body }) => sendEc2Query(body.body, requestLine),
           ),
@@ -194,6 +291,18 @@ export class AwsResponseFixture extends Context.Service<AwsResponseFixture>()(
           ),
           Match.when({ origin: sqsOrigin, method: "POST" }, () =>
             sqs.respond(request),
+          ),
+          Match.when(
+            {
+              origin: `https://ssm.${region}.amazonaws.com`,
+              target: "AmazonSSM.GetParameter",
+              body: { _tag: "Uint8Array" },
+            },
+            ({ body }) => assets.parameter(body.body),
+          ),
+          Match.when(
+            { origin: `https://${assets.bucket}.s3.${region}.amazonaws.com` },
+            () => assets.respond(request, url),
           ),
           Match.when({ origin: lambdaOrigin }, () =>
             lambda.respond(request, url),
@@ -229,6 +338,7 @@ export class AwsResponseFixture extends Context.Service<AwsResponseFixture>()(
 
       return {
         http,
+        bootstrapAssets: assets,
         route53Domains,
         rejectNextModelRead: gateway.rejectNextModelRead,
         failNextVpcLink: gateway.failNextVpcLink,

@@ -10,6 +10,7 @@ import {
   Option,
   Record,
   Schema,
+  SchemaGetter,
   String as Str,
   Struct,
 } from "effect";
@@ -20,6 +21,7 @@ import {
   VariableDeclarationKind,
   type VariableStatement,
 } from "ts-morph";
+import { type Asset, AssetSchema } from "../../src/core/asset.js";
 import {
   type ResourceSchemaAnnotation,
   ResourceSchemaAnnotationSchema,
@@ -54,6 +56,24 @@ import {
 import type { AwsServiceResourcePreparation } from "./model.js";
 
 const factory = ts.factory;
+
+/**
+ * The assetInput schema keeps the declaration tied to the core asset codec.
+ * A provider policy can accept a prepared ZIP descriptor at a property whose
+ * AWS schema accepts the resulting S3 location. The emitted module uses the
+ * same codec that core uses to prepare the plan.
+ *
+ * @see ../../refs/effect/packages/effect/src/Schema.ts (declare and link)
+ */
+const assetInput = Schema.declare<Asset>(Schema.is(AssetSchema), {
+  // @effect-diagnostics-next-line experimentalApiUsage:off
+  toCode: () => ({ runtime: "AssetSchema", Type: "typeof AssetSchema.Type" }),
+  toCodec: () =>
+    Schema.link<Asset>()(AssetSchema, {
+      decode: SchemaGetter.passthrough(),
+      encode: SchemaGetter.passthrough(),
+    }),
+});
 
 /**
  * The resourceDeclarationType helper expects a validated Registry type
@@ -519,6 +539,7 @@ export class AwsServiceResourceDeclarations extends Context.Service<AwsServiceRe
           "definition" | "outputCatalog" | "metadata"
         > & {
           readonly relationshipValuePrefixes: Readonly<Record<string, string>>;
+          readonly assetProperties: ReadonlyArray<string>;
           readonly stateSecretOutputKeys?: ReadonlyArray<string>;
           readonly stableOutputsOnUpdate?: ResourceSchemaAnnotation["stableOutputsOnUpdate"];
         },
@@ -734,8 +755,44 @@ export class AwsServiceResourceDeclarations extends Context.Service<AwsServiceRe
           { acceptValues: true, deferDictionaryValues: true },
         );
 
+        const assetFields = yield* Effect.forEach(
+          prepared.assetProperties,
+          (key) =>
+            Effect.succeed({
+              propertyPath: [key],
+              reference: assetInput.ast,
+            }).pipe(
+              Effect.filterOrFail(
+                () => Record.has(registry.properties, key),
+                () =>
+                  new ResourceSourceInvalid({
+                    typeName,
+                    message: `Asset property ${key} must name a resource input.`,
+                  }),
+              ),
+            ),
+        );
+
+        yield* Effect.sync(() => {
+          coreImport.addNamedImport("AssetSchema");
+        }).pipe(
+          Effect.when(Effect.succeed(Arr.isReadonlyArrayNonEmpty(assetFields))),
+        );
+
         const code = yield* compilation.compileSchemas(
-          [Schema.make(propsAst), imported[1], imported[0]],
+          [
+            Schema.make(
+              applyResourceRelationships(propsAst, assetFields, {
+                acceptValues: true,
+              }),
+            ),
+            imported[1],
+            Schema.make(
+              applyResourceRelationships(imported[0].ast, assetFields, {
+                acceptValues: true,
+              }),
+            ),
+          ],
           { referencePolicy: resourceInputReference },
         );
 

@@ -9,7 +9,7 @@ The [management registry](../../providers/aws/generated/managementRegistry.ts) s
 | Amplify | App, BackendEnvironment, Branch, Deployment, Domain, Job, Webhook |
 | API Gateway V2 | Api, ApiMapping, Authorizer, Deployment, DomainName, Integration, IntegrationResponse, Model, Portal, PortalProduct, ProductPage, ProductRestEndpointPage, Route, RouteResponse, RoutingRule, Stage, VpcLink |
 | Certificate Manager (ACM) | Certificate |
-| CloudFront | Distribution, OriginAccessControl |
+| CloudFront | CachePolicy, Distribution, OriginAccessControl, OriginRequestPolicy, ResponseHeadersPolicy |
 | CloudWatch | Alarm |
 | CloudWatch Logs | LogGroup |
 | Cognito | UserPool, UserPoolClient, UserPoolDomain |
@@ -18,7 +18,7 @@ The [management registry](../../providers/aws/generated/managementRegistry.ts) s
 | ECR | Repository |
 | EventBridge | Rule |
 | IAM | GroupPolicy, Role, RolePolicy, UserPolicy |
-| Lambda | EventInvokeConfig, Function, Permission, Url |
+| Lambda | EventInvokeConfig, Function, LayerVersion, LayerVersionPermission, Permission, Url |
 | Resource Access Manager (RAM) | ResourceShare |
 | Route 53 | HostedZone, RecordSet |
 | S3 | Bucket, BucketPolicy |
@@ -59,7 +59,9 @@ Declare a [portal product](../../providers/aws/generated/resources/apigatewayv2/
 
 Declare [`AWSUrl`](../../providers/aws/generated/resources/lambda/url.ts) for a function or an alias. Apply returns the address through the resource's `FunctionUrl` output. A change to authentication or CORS keeps the address. For IAM access, declare the invocation permissions separately. If someone recreates the URL outside the stack, Nomoss detects the changed address and leaves it in place.
 
-Use [`publishLambdaDirectory`](../../providers/aws/management/lambda/publishDirectory.ts) from `@nomoss/aws-provider` to upload a Lambda ZIP to S3. Pass the returned location to `AWSFunction.Code`. If dependencies use relative symbolic links within the package, pass `{ preserveInternalLinks: true }` as the final argument.
+Set `AWSFunction.Code` to `Asset.fromPath(directory)` or `Asset.fromBuild(entry, options)` to deploy local code through the [AWS bootstrap bucket](cli-workflow.md#bootstrap-an-aws-target). Diff reads the local archive and shows its digest. Apply uploads the ZIP from the plan, then passes its S3 location to Lambda. Two functions that use the same archive can share the uploaded object. Use `{ preserveInternalLinks: true }` with `Asset.fromPath` when dependencies need relative symbolic links within the package.
+
+To upload a ZIP explicitly, call [`publishLambdaDirectory`](../../providers/aws/management/lambda/publishDirectory.ts) with your bucket and pass its result to `AWSFunction.Code`. You can also supply a ZIP location that already exists in S3.
 
 The [Lambda Function policy](../../providers/aws/management/lambda/functionPolicy.ts) lets a stack create, update, reconcile, and remove a function through the native Lambda API. A stack can deploy new code to the same function and clear its environment by removing the declared settings. The stack keeps tags added outside its declaration. See the [Lambda tracker](../../attempts/dev-attempts_aws-lambda.md#lambda-function-rewrite) for the validation results.
 
@@ -127,7 +129,9 @@ Nomoss manages [Route 53 public hosted zones](../../providers/aws/management/rou
 | [CloudFront distribution](../../providers/aws/management/cloudfront/distribution.ts) | Manages the configuration, including viewer certificates, aliases, origins, and cache behaviors. Nomoss uses the current distribution version for updates and disables the distribution before removal. A stack can adopt a distribution by account and ID. |
 | [CloudFront origin access control](../../providers/aws/management/cloudfront/originAccessControl.ts) | Manages the settings that tell CloudFront how to sign requests to an origin. The distribution references the control by ID, and the origin's own policy grants CloudFront access. |
 
-CloudFront Functions, cache policies, origin request policies, and response headers policies have declarations. Use existing resources for these settings: pass a function ARN or a policy ID to the distribution. The [live distribution test](../../tests/aws/native/cloudfront/distribution.integration.test.ts) serves HTML from a private S3 bucket over HTTP and HTTPS at a delegated Route 53 name. It also checks that the direct S3 URL returns HTTP 403.
+A stack can manage [cache, origin request, and response headers policies](../../providers/aws/management/cloudfront/cachePolicies.ts). These policies keep their IDs when the stack changes their configuration. To associate a CloudFront Function with a distribution, supply the ARN of a function that already exists.
+
+The [live distribution test](../../tests/aws/native/cloudfront/distribution.integration.test.ts) serves HTML from a private S3 bucket over HTTP and HTTPS at a delegated Route 53 name. It also checks that the direct S3 URL returns HTTP 403.
 
 ## Foundational SDK inventory
 

@@ -500,6 +500,28 @@ export const awsManagementCatalog = {
         };
       },
     },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:cloudfront:cachepolicy:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "cloudfront",
+        resource: "cachepolicy",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/cloudfront/cachePolicies.js"
+        );
+        const declaration = await import(
+          "./resources/cloudfront/cachepolicy.js"
+        );
+        return {
+          policy: policyModule.CloudFrontCachePolicies,
+          schema: declaration.AWSCachePolicyResourceSchema,
+          outputsSchema: declaration.AWSCachePolicyOutputsSchema,
+        };
+      },
+    },
   "nomoss/providers/resourceCommandPolicyLayer/aws:cloudfront:distribution:create":
     {
       resourceType: {
@@ -541,6 +563,50 @@ export const awsManagementCatalog = {
           policy: policyModule.CloudFrontOriginAccessControlPolicy,
           schema: declaration.AWSOriginAccessControlResourceSchema,
           outputsSchema: declaration.AWSOriginAccessControlOutputsSchema,
+        };
+      },
+    },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:cloudfront:originrequestpolicy:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "cloudfront",
+        resource: "originrequestpolicy",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/cloudfront/cachePolicies.js"
+        );
+        const declaration = await import(
+          "./resources/cloudfront/originrequestpolicy.js"
+        );
+        return {
+          policy: policyModule.CloudFrontCachePolicies,
+          schema: declaration.AWSOriginRequestPolicyResourceSchema,
+          outputsSchema: declaration.AWSOriginRequestPolicyOutputsSchema,
+        };
+      },
+    },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:cloudfront:responseheaderspolicy:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "cloudfront",
+        resource: "responseheaderspolicy",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/cloudfront/cachePolicies.js"
+        );
+        const declaration = await import(
+          "./resources/cloudfront/responseheaderspolicy.js"
+        );
+        return {
+          policy: policyModule.CloudFrontCachePolicies,
+          schema: declaration.AWSResponseHeadersPolicyResourceSchema,
+          outputsSchema: declaration.AWSResponseHeadersPolicyOutputsSchema,
         };
       },
     },
@@ -966,6 +1032,46 @@ export const awsManagementCatalog = {
       };
     },
   },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:lambda:layerversion:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "lambda",
+        resource: "layerversion",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/lambda/layerVersion.js"
+        );
+        const declaration = await import("./resources/lambda/layerversion.js");
+        return {
+          policy: policyModule.LambdaLayerVersionPolicy,
+          schema: declaration.AWSLayerVersionResourceSchema,
+          outputsSchema: declaration.AWSLayerVersionOutputsSchema,
+        };
+      },
+    },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:lambda:layerversionpermission:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "lambda",
+        resource: "layerversionpermission",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import("../management/lambda/permission.js");
+        const declaration = await import(
+          "./resources/lambda/layerversionpermission.js"
+        );
+        return {
+          policy: policyModule.LambdaPermissionPolicy,
+          schema: declaration.AWSLayerVersionPermissionResourceSchema,
+          outputsSchema: declaration.AWSLayerVersionPermissionOutputsSchema,
+        };
+      },
+    },
   "nomoss/providers/resourceCommandPolicyLayer/aws:lambda:permission:create": {
     resourceType: {
       provider: "aws",

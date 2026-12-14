@@ -3,6 +3,7 @@
 
 import { Effect, Schema } from "effect";
 import {
+  AssetSchema,
   annotateResourceSchema,
   ResourceDeclaration,
   type ResourceEntity,
@@ -940,7 +941,7 @@ export const AWSFunctionPropsSchema = annotateResourceSchema(
           "The name of the method within your code that Lambda calls to run your function. Handler is required if the deployment package is a .zip file archive. The format includes the file name. It can also include namespaces and other qualifiers, depending on the runtime. For more information, see [Lambda programming model](https://docs.aws.amazon.com/lambda/latest/dg/foundation-progmodel.html).",
       }).check(Schema.isMaxCodePoints(128), resourcePattern_9),
     ),
-    Code: Code,
+    Code: Schema.Union([AssetSchema, Code]),
     Role: Schema.Union([
       Schema.Union([
         ResourceReferenceSchema(
@@ -1072,7 +1073,7 @@ export const AWSFunctionRequestSchema = Schema.Struct({
         "The name of the method within your code that Lambda calls to run your function. Handler is required if the deployment package is a .zip file archive. The format includes the file name. It can also include namespaces and other qualifiers, depending on the runtime. For more information, see [Lambda programming model](https://docs.aws.amazon.com/lambda/latest/dg/foundation-progmodel.html).",
     }).check(Schema.isMaxCodePoints(128), resourcePattern_9),
   ),
-  Code: Code_1,
+  Code: Schema.Union([AssetSchema, Code_1]),
   Role: Schema.String.annotate({
     description:
       "The Amazon Resource Name (ARN) of the function's execution role.",
