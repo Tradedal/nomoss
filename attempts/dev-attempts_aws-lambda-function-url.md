@@ -35,4 +35,4 @@ Use the pinned Lambda model and the existing resource lifecycle. Keep the URL an
 
 ## Handoff
 
-Development is in .nomoss/worktrees/lambda-archive on feature/lambda-archive, based on feat/aws-remaining-sdk-clients at e968587e. The target is local dev after that dependency integrates. The management, stack lifecycle, CLI and Lambda function suites passed 40 tests. The AWS event stream tests also passed. Biome and the TypeScript module publisher checked all nine changed source and test files. The first full project typecheck was stopped under memory pressure.
+Development is in .nomoss/worktrees/lambda-archive on feature/lambda-archive, based on feat/aws-remaining-sdk-clients at e968587e. The URL policy is in ce5a8d88. The target is local dev after that dependency integrates. The management, stack lifecycle, CLI and Lambda function suites passed 40 tests. The AWS event stream tests also passed. Biome and the TypeScript module publisher checked all nine changed source and test files. The first full project typecheck was stopped under memory pressure.

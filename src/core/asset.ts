@@ -11,6 +11,7 @@ import {
   Option,
   Order,
   Path,
+  PathFilter,
   Record,
   Ref,
   Schema,
@@ -25,7 +26,10 @@ import { type Zippable, type ZippableFile, zipSync } from "fflate";
 
 /** The sourceSchema schema selects file packaging or a source build before Nomoss computes the deployment digest. */
 const sourceSchema = Schema.Union([
-  Schema.TaggedStruct("File", { path: Schema.NonEmptyString }),
+  Schema.TaggedStruct("File", {
+    path: Schema.NonEmptyString,
+    preserveInternalLinks: Schema.optionalKey(Schema.Boolean),
+  }),
   Schema.TaggedStruct("Build", {
     path: Schema.NonEmptyString,
     platform: Schema.Literals(["node", "browser", "neutral"]),
@@ -65,11 +69,15 @@ export const Asset = {
   /**
    * The fromPath function describes a file to upload unchanged or a directory
    * to package as a ZIP. A directory includes all regular files recursively.
-   * Planning rejects symbolic links and special files. Relative paths use the
+   * Set preserveInternalLinks to package relative links whose targets stay
+   * inside the directory. Planning rejects other links. Relative paths use the
    * process's working directory. Use a file URL resolved against import.meta.url
    * to select a source beside the calling module.
    */
-  fromPath: (path: string | URL): Asset => {
+  fromPath: (
+    path: string | URL,
+    options: { preserveInternalLinks?: boolean } = {},
+  ): Asset => {
     const sourcePath = Match.value(path).pipe(
       Match.when(Match.string, (path) => path),
       Match.orElse(fileURLToPath),
@@ -77,7 +85,7 @@ export const Asset = {
 
     return AssetSchema.make({
       _tag: "Asset",
-      source: { _tag: "File", path: sourcePath },
+      source: { _tag: "File", path: sourcePath, ...options },
     });
   },
 
@@ -153,17 +161,61 @@ export class Assets extends Context.Service<Assets>()(
           }),
       );
 
-      /** The packageDirectory function archives regular files in sorted order and preserves their permissions. */
+      /**
+       * The archiveLinkTarget function checks both the stored link and its final
+       * destination. A relative link can escape through an intermediate link.
+       * Path.resolveWithin in refs/effect/packages/effect/src/Path.ts checks the paths
+       * against the same directory that will become the archive root.
+       */
+      const archiveLinkTarget = Effect.fn("Assets.archiveLinkTarget")(
+        function* (root: string, name: string) {
+          const source = path.join(root, name);
+
+          const link = yield* fs.readLink(source);
+          const destination = yield* fs.realPath(source);
+
+          const linkPath = path.join(path.dirname(name), link);
+          const destinationPath = path.relative(root, destination);
+
+          const staysInsideArchive =
+            !path.isAbsolute(link) &&
+            Option.isSome(path.resolveWithin(root, linkPath)) &&
+            Option.isSome(path.resolveWithin(root, destinationPath));
+
+          yield* Effect.fail(
+            new AssetError({
+              path: source,
+              message: "An asset link must resolve inside the archive.",
+            }),
+          ).pipe(Effect.when(Effect.succeed(!staysInsideArchive)));
+
+          return new TextEncoder().encode(link);
+        },
+      );
+
+      /** The packageDirectory function preserves Unix file modes so Lambda can distinguish dependency links from ordinary files. */
       const packageDirectory = Effect.fn("Assets.packageDirectory")(function* (
         directory: string,
+        preserveInternalLinks = false,
       ) {
-        const names = yield* fs.readDirectory(directory, { recursive: true });
+        const root = yield* fs.realPath(directory);
+
+        // FileSystem.glob in refs/effect/packages/effect/src/FileSystem.ts keeps the
+        // link itself when ** walks the tree. Following it would add duplicate
+        // files under a path the ZIP already declares as a symbolic link.
+        const names = yield* fs.glob(PathFilter.select("**", { dot: true }), {
+          root,
+        });
+
         const entries = yield* Effect.forEach(
           Arr.sort(names, Order.String),
           (name) =>
             fs.lstat(path.join(directory, name)).pipe(
               Effect.filterOrFail(
-                (info) => info.type === "File" || info.type === "Directory",
+                (info) =>
+                  info.type === "File" ||
+                  info.type === "Directory" ||
+                  (preserveInternalLinks && info.type === "SymbolicLink"),
                 () =>
                   new AssetError({
                     path: directory,
@@ -173,16 +225,37 @@ export class Assets extends Context.Service<Assets>()(
               Effect.map((info) => ({ name, info })),
             ),
         );
+
         const files = yield* Effect.forEach(
-          Arr.filter(entries, ({ info }) => info.type === "File"),
+          Arr.filter(
+            entries,
+            ({ info }) => preserveInternalLinks || info.type !== "Directory",
+          ),
           Effect.fnUntraced(function* ({ name, info }) {
-            const bytes = yield* fs.readFile(path.join(directory, name));
+            const source = path.join(directory, name);
+
+            const bytes = yield* Match.value(info.type).pipe(
+              Match.when("Directory", () => Effect.succeed(new Uint8Array())),
+              Match.when("SymbolicLink", () => archiveLinkTarget(root, name)),
+              Match.orElse(() => fs.readFile(source)),
+            );
+
             const file: ZippableFile = [
               bytes,
               { os: 3, attrs: info.mode << 16 },
             ];
 
-            return Tuple.make(Arr.join(name.split(path.sep), "/"), file);
+            // ZIP directory names end in a slash. An empty directory can
+            // be the only target of a link in the deployed tree.
+            // See node_modules/fflate/README.md (Zipping).
+            const entry = Arr.join(name.split(path.sep), "/");
+
+            const archiveName = Match.value(info.type).pipe(
+              Match.when("Directory", () => `${entry}/`),
+              Match.orElse(() => entry),
+            );
+
+            return Tuple.make(archiveName, file);
           }),
         );
 
@@ -264,14 +337,16 @@ export class Assets extends Context.Service<Assets>()(
         return yield* archive(source.path, Record.fromEntries(files));
       }, Effect.scoped);
 
-      const read = Effect.fn("Assets.read")(function* (
+      const loadFileAsset = Effect.fn("Assets.loadFileAsset")(function* (
         source: Extract<typeof sourceSchema.Type, { readonly _tag: "File" }>,
       ) {
         const info = yield* fs.lstat(source.path);
 
         return yield* Match.value(info.type).pipe(
           Match.when("File", () => fs.readFile(source.path)),
-          Match.when("Directory", () => packageDirectory(source.path)),
+          Match.when("Directory", () =>
+            packageDirectory(source.path, source.preserveInternalLinks),
+          ),
           Match.orElse(() =>
             Effect.fail(
               new AssetError({
@@ -289,7 +364,7 @@ export class Assets extends Context.Service<Assets>()(
       ) {
         const bytes = yield* Match.value(asset.source).pipe(
           Match.tag("Build", compile),
-          Match.tag("File", read),
+          Match.tag("File", loadFileAsset),
           Match.exhaustive,
           Effect.catchTag("PlatformError", (cause) =>
             Effect.fail(

@@ -23,6 +23,7 @@ export {
   AwsEnvironment,
   type AwsResolvedEnvironment,
 } from "./awsEnvironment.js";
+export { publishLambdaDirectory } from "./management/lambda/publishDirectory.js";
 export { DomainAcquisition } from "./management/route53/domainAcquisition.js";
 export { DomainRegistrations } from "./management/route53/domains.js";
 
@@ -77,8 +78,22 @@ const targetStackRuntime = (
  *
  * @see ../../refs/effect/packages/effect/src/cli/Command.ts (Command.provide)
  */
-export const withAwsStackCommands = <Output, Error, Requirements>(
-  stack: Parameters<typeof stackCommands<Output, Error, Requirements>>[0] & {
+export const withAwsStackCommands = <
+  Output,
+  Error,
+  Requirements,
+  OutputError = never,
+  OutputServices = never,
+>(
+  stack: Parameters<
+    typeof stackCommands<
+      Output,
+      Error,
+      Requirements,
+      OutputError,
+      OutputServices
+    >
+  >[0] & {
     readonly target: typeof AwsTarget.Encoded;
   },
 ) => {
