@@ -55,7 +55,7 @@ These resources extend what a stack can deploy around a function. They have sepa
 - [ ] Manage the S3 asset for a ZIP larger than 50 MiB. Keep the archive available while the function uses it and remove it during teardown. This is the asset's lifecycle. Deployment from an existing S3 archive is part of the Function rewrite.
 - [ ] Let a stack publish versions, move aliases between them, consume a declared layer version, and revoke access to a layer while preserving other grants. Manage Version, Alias, LayerVersion, and LayerVersionPermission through their own policies.
 - [ ] Connect an SQS queue to Lambda through an event source mapping. Give the function's execution role access to consume messages from that queue and confirm the function receives a message. Use the [CDK SQS event source](../refs/aws-cdk/packages/aws-cdk-lib/aws-lambda-event-sources/lib/sqs.ts) for the division between polling configuration and queue access.
-- [ ] Add native management for function URLs. [Asynchronous invocation settings](dev-attempts_aws-lambda-async-invocation.md) have their own tracker.
+- [ ] Add native management for [function URLs](dev-attempts_aws-lambda-function-url.md). [Asynchronous invocation settings](dev-attempts_aws-lambda-async-invocation.md) have their own tracker.
 - [ ] Let a stack enforce trusted code through CodeSigningConfig and the associated Signer resources. Verify that Lambda accepts trusted code and rejects untrusted code.
 - [ ] Manage CapacityProvider, MicrovmImage, and NetworkConnector so applications can declare the capacity, image, and network resources their functions depend on. Review all 13 Lambda types against the [coverage criteria](../docs/application/aws-resource-coverage.md#lambda) before closing that milestone.
 

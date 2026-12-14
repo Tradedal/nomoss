@@ -1195,6 +1195,10 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-lambda-url.json",
+      "management": {
+        "module": "lambda/url",
+        "export": "LambdaUrlPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "63cf852f64be7a4377dfdb55356de4842ea237dfd9c7cd28f6057b8c05452234"
     },

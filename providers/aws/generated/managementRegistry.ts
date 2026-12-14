@@ -983,6 +983,23 @@ export const awsManagementCatalog = {
       };
     },
   },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:lambda:url:create": {
+    resourceType: {
+      provider: "aws",
+      service: "lambda",
+      resource: "url",
+      operation: "create",
+    },
+    load: async () => {
+      const policyModule = await import("../management/lambda/url.js");
+      const declaration = await import("./resources/lambda/url.js");
+      return {
+        policy: policyModule.LambdaUrlPolicy,
+        schema: declaration.AWSUrlResourceSchema,
+        outputsSchema: declaration.AWSUrlOutputsSchema,
+      };
+    },
+  },
   "nomoss/providers/resourceCommandPolicyLayer/aws:logs:loggroup:create": {
     resourceType: {
       provider: "aws",

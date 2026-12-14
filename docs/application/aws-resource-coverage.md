@@ -18,7 +18,7 @@ The [management registry](../../providers/aws/generated/managementRegistry.ts) s
 | ECR | Repository |
 | EventBridge | Rule |
 | IAM | GroupPolicy, Role, RolePolicy, UserPolicy |
-| Lambda | EventInvokeConfig, Function, Permission |
+| Lambda | EventInvokeConfig, Function, Permission, Url |
 | Resource Access Manager (RAM) | ResourceShare |
 | Route 53 | HostedZone, RecordSet |
 | S3 | Bucket, BucketPolicy |
@@ -56,6 +56,8 @@ Use an [API deployment](../../providers/aws/generated/resources/apigatewayv2/dep
 Declare a [portal product](../../providers/aws/generated/resources/apigatewayv2/portalproduct.ts) and pass it as `PortalProductId` to a [product page](../../providers/aws/generated/resources/apigatewayv2/productpage.ts) or a [REST operation page](../../providers/aws/generated/resources/apigatewayv2/productrestendpointpage.ts). A [portal](../../providers/aws/generated/resources/apigatewayv2/portal.ts) selects which products to include. Nomoss can revise the draft at the same page ID and remove each page through its saved product ID. Publish the portal separately with the SDK's `publishPortal` operation when its contents are ready for visitors.
 
 ## Lambda
+
+The [Function URL policy](../../providers/aws/management/lambda/url.ts) manages a URL for a function or alias. Declare `AWSUrl` with `TargetFunctionArn` and `AuthType`. Read `FunctionUrl` after apply. An IAM URL requires separate Lambda permissions for the caller. The [offline stack scenario](../../tests/aws/managementCoverage.test.ts) changes authentication and clears CORS while preserving the address, then removes the URL using its saved identity.
 
 The [Lambda Function policy](../../providers/aws/management/lambda/functionPolicy.ts) lets a stack create, update, reconcile, and remove a function through the native Lambda API. A stack can deploy new code to the same function and clear its environment by removing the declared settings. The stack keeps tags added outside its declaration. See the [Lambda tracker](../../attempts/dev-attempts_aws-lambda.md#lambda-function-rewrite) for the validation results.
 

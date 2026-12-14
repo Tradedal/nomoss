@@ -401,6 +401,107 @@ export const makeAwsLambdaResponseFixture = Effect.fn(
       ),
     );
 
+  const urlSequence = yield* Ref.make(0);
+  const urls = yield* Ref.make(
+    HashMap.empty<string, Lambda.GetFunctionUrlConfigResponseContent>(),
+  );
+
+  const createFunctionUrl = Effect.fn(
+    "AwsLambdaResponseFixture.createFunctionUrl",
+  )(function* (target: string, body: Uint8Array) {
+    const fields = yield* decodeBody(
+      Lambda.CreateFunctionUrlConfigRequest.mapFields(
+        Struct.omit(["FunctionName", "Qualifier"]),
+      ),
+      body,
+    );
+
+    const id = yield* Ref.updateAndGet(urlSequence, (n) => n + 1);
+
+    const configuration = {
+      ...fields,
+      FunctionArn: target,
+      FunctionUrl: `https://example${id}.lambda-url.${region}.on.aws/`,
+      CreationTime: "2026-01-01T00:00:00.000Z",
+      LastModifiedTime: "2026-01-01T00:00:00.000Z",
+    };
+
+    yield* Ref.update(urls, HashMap.set(target, configuration));
+
+    return Response.json(configuration, { status: 201 });
+  });
+
+  const updateFunctionUrl = Effect.fn(
+    "AwsLambdaResponseFixture.updateFunctionUrl",
+  )(function* (
+    prior: Lambda.GetFunctionUrlConfigResponseContent,
+    body: Uint8Array,
+  ) {
+    const fields = yield* decodeBody(
+      Lambda.UpdateFunctionUrlConfigRequest.mapFields(
+        Struct.omit(["FunctionName", "Qualifier"]),
+      ),
+      body,
+    );
+
+    const updated = yield* Schema.decodeUnknownEffect(
+      Schema.toType(Lambda.GetFunctionUrlConfigResponseContent),
+    )(Struct.assign(prior, fields)).pipe(Effect.orDie);
+
+    yield* Ref.update(urls, HashMap.set(prior.FunctionArn, updated));
+
+    return Response.json(updated);
+  });
+
+  /**
+   * A qualified ARN and a function ARN with a separate alias address the
+   * same URL. A partial update retains settings that the caller omits.
+   *
+   * @see ../../refs/aws-api-models/models/lambda/service/2015-03-31/lambda-2015-03-31.json (UpdateFunctionUrlConfig and GetFunctionUrlConfig)
+   */
+  const functionUrl = Effect.fn("AwsLambdaResponseFixture.functionUrl")(
+    function* (
+      arn: string,
+      request: HttpClientRequest.HttpClientRequest,
+      url: URL,
+    ) {
+      const target = [arn, ...url.searchParams.getAll("Qualifier")].join(":");
+      const current = HashMap.get(yield* Ref.get(urls), target);
+
+      return yield* Match.value(request).pipe(
+        Match.when({ method: "GET" }, () =>
+          Effect.succeed(
+            Option.match(current, {
+              onSome: (value) => Response.json(value),
+              onNone: notFound,
+            }),
+          ),
+        ),
+        Match.when(
+          { method: "POST", body: { _tag: "Uint8Array" } },
+          ({ body }) => createFunctionUrl(target, body.body),
+        ),
+        Match.when(
+          { method: "PUT", body: { _tag: "Uint8Array" } },
+          ({ body }) =>
+            Option.match(current, {
+              onNone: () => Effect.succeed(notFound()),
+              onSome: (prior) => updateFunctionUrl(prior, body.body),
+            }),
+        ),
+        Match.when({ method: "DELETE" }, () =>
+          Ref.modify(urls, (entries) => [
+            new Response(null, { status: 204 }),
+            HashMap.remove(entries, target),
+          ]),
+        ),
+        Match.orElse(() =>
+          Effect.die(new Error("Unexpected function URL request")),
+        ),
+      );
+    },
+  );
+
   /** The respond fixture method handles Lambda requests against the fixture's provider state. */
   const respond = Effect.fn("AwsLambdaResponseFixture.respond")(
     (request: HttpClientRequest.HttpClientRequest, url: URL) => {
@@ -416,6 +517,10 @@ export const makeAwsLambdaResponseFixture = Effect.fn(
         method: request.method,
         body: request.body,
       }).pipe(
+        Match.when(
+          { date: "2021-10-31", collection: "functions", operation: "url" },
+          () => functionUrl(arn, request, url),
+        ),
         Match.when(
           {
             date: "2015-03-31",
