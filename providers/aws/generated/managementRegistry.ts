@@ -1008,6 +1008,28 @@ export const awsManagementCatalog = {
       };
     },
   },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:lambda:codesigningconfig:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "lambda",
+        resource: "codesigningconfig",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/lambda/codeSigningConfig.js"
+        );
+        const declaration = await import(
+          "./resources/lambda/codesigningconfig.js"
+        );
+        return {
+          policy: policyModule.LambdaCodeSigningConfigPolicy,
+          schema: declaration.AWSCodeSigningConfigResourceSchema,
+          outputsSchema: declaration.AWSCodeSigningConfigOutputsSchema,
+        };
+      },
+    },
   "nomoss/providers/resourceCommandPolicyLayer/aws:lambda:eventinvokeconfig:create":
     {
       resourceType: {
@@ -1027,6 +1049,28 @@ export const awsManagementCatalog = {
           policy: policyModule.LambdaEventInvokeConfigPolicy,
           schema: declaration.AWSEventInvokeConfigResourceSchema,
           outputsSchema: declaration.AWSEventInvokeConfigOutputsSchema,
+        };
+      },
+    },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:lambda:eventsourcemapping:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "lambda",
+        resource: "eventsourcemapping",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/lambda/eventSourceMapping.js"
+        );
+        const declaration = await import(
+          "./resources/lambda/eventsourcemapping.js"
+        );
+        return {
+          policy: policyModule.LambdaEventSourceMappingPolicy,
+          schema: declaration.AWSEventSourceMappingResourceSchema,
+          outputsSchema: declaration.AWSEventSourceMappingOutputsSchema,
         };
       },
     },

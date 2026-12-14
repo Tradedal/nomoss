@@ -55,6 +55,14 @@ export const makeAwsLambdaResponseFixture = Effect.fn(
   const aliases = yield* Ref.make(
     HashMap.empty<string, Lambda.GetAliasResponseContent>(),
   );
+  const signingConfigs = yield* Ref.make(
+    HashMap.empty<string, Lambda.CodeSigningConfig>(),
+  );
+  const signingAttachments = yield* Ref.make(HashMap.empty<string, string>());
+  const mappings = yield* Ref.make(
+    HashMap.empty<string, Lambda.GetEventSourceMappingResponseContent>(),
+  );
+  const identifiers = yield* Ref.make(0);
   const tags = yield* Ref.make(
     HashMap.empty<string, Readonly<Record<string, string>>>(),
   );
@@ -311,6 +319,229 @@ export const makeAwsLambdaResponseFixture = Effect.fn(
         `arn:aws:lambda:${region}:${account}:function:${identifier}`,
     });
 
+  const createMapping = Effect.fnUntraced(function* (body: Uint8Array) {
+    const request = yield* decodeBody(
+      Lambda.CreateEventSourceMappingRequest,
+      body,
+    );
+    const id = yield* Ref.updateAndGet(identifiers, (value) => value + 1);
+    const UUID = `00000000-0000-0000-0000-${String(id).padStart(12, "0")}`;
+    const EventSourceMappingArn = `arn:aws:lambda:${region}:${account}:event-source-mapping:${UUID}`;
+    const State = Bool.match(request.Enabled ?? true, {
+      onTrue: () => "Enabled",
+      onFalse: () => "Disabled",
+    });
+    const mapping: Lambda.GetEventSourceMappingResponseContent = {
+      ...request,
+      BatchSize: request.BatchSize ?? 10,
+      UUID,
+      EventSourceMappingArn,
+      State,
+      FunctionArn: functionArn(request.FunctionName),
+    };
+
+    yield* Ref.update(mappings, HashMap.set(UUID, mapping));
+    yield* Ref.update(
+      tags,
+      HashMap.set(EventSourceMappingArn, request.Tags ?? {}),
+    );
+    return Response.json(mapping, { status: 202 });
+  });
+
+  const updateMapping = Effect.fnUntraced(function* (
+    UUID: string,
+    body: Uint8Array,
+  ) {
+    const request = yield* decodeBody(
+      Lambda.UpdateEventSourceMappingRequest.mapFields(Struct.omit(["UUID"])),
+      body,
+    );
+
+    return yield* Ref.modify(mappings, (current) =>
+      Option.match(HashMap.get(current, UUID), {
+        onNone: () => [notFound(), current],
+        onSome: (previous) => {
+          const State = Bool.match(
+            request.Enabled ?? previous.State === "Enabled",
+            { onTrue: () => "Enabled", onFalse: () => "Disabled" },
+          );
+          const FunctionArn = Option.fromUndefinedOr(request.FunctionName).pipe(
+            Option.map(functionArn),
+            Option.getOrElse(() => previous.FunctionArn),
+          );
+          const mapping = { ...previous, ...request, State, FunctionArn };
+
+          return [
+            Response.json(mapping, { status: 202 }),
+            HashMap.set(current, UUID, mapping),
+          ];
+        },
+      }),
+    );
+  });
+
+  const deleteMapping = (UUID: string) =>
+    Ref.modify(mappings, (current) =>
+      Option.match(HashMap.get(current, UUID), {
+        onNone: () => [notFound(), current],
+        onSome: (mapping) => [
+          Response.json({ ...mapping, State: "Deleting" }, { status: 202 }),
+          HashMap.remove(current, UUID),
+        ],
+      }),
+    );
+
+  const readMapping = (UUID: string) =>
+    Ref.get(mappings).pipe(
+      Effect.map((current) =>
+        Option.match(HashMap.get(current, UUID), {
+          onNone: notFound,
+          onSome: (value) => Response.json(value),
+        }),
+      ),
+    );
+
+  const mappingRequest = (
+    UUID: string,
+    request: HttpClientRequest.HttpClientRequest,
+  ) =>
+    Match.value(request).pipe(
+      Match.when({ method: "POST", body: { _tag: "Uint8Array" } }, ({ body }) =>
+        createMapping(body.body),
+      ),
+      Match.when({ method: "PUT", body: { _tag: "Uint8Array" } }, ({ body }) =>
+        updateMapping(UUID, body.body),
+      ),
+      Match.when({ method: "DELETE" }, () => deleteMapping(UUID)),
+      Match.when({ method: "GET" }, () => readMapping(UUID)),
+      Match.orElse(() =>
+        Effect.die(
+          new Error(
+            `Unexpected Lambda mapping request: ${request.method} ${request.url}`,
+          ),
+        ),
+      ),
+    );
+
+  const createSigningConfig = Effect.fnUntraced(function* (body: Uint8Array) {
+    const request = yield* decodeBody(
+      Lambda.CreateCodeSigningConfigRequest,
+      body,
+    );
+    const id = yield* Ref.updateAndGet(identifiers, (value) => value + 1);
+    const CodeSigningConfigId = `csc-${String(id).padStart(17, "0")}`;
+    const CodeSigningConfigArn = `arn:aws:lambda:${region}:${account}:code-signing-config:${CodeSigningConfigId}`;
+    const CodeSigningConfig: Lambda.CodeSigningConfig = {
+      CodeSigningConfigArn,
+      CodeSigningConfigId,
+      Description: request.Description,
+      AllowedPublishers: request.AllowedPublishers,
+      LastModified: "2026-12-01T00:00:00.000+0000",
+      CodeSigningPolicies: request.CodeSigningPolicies ?? {
+        UntrustedArtifactOnDeployment: "Warn",
+      },
+    };
+
+    yield* Ref.update(
+      signingConfigs,
+      HashMap.set(CodeSigningConfigArn, CodeSigningConfig),
+    );
+    yield* Ref.update(
+      tags,
+      HashMap.set(CodeSigningConfigArn, request.Tags ?? {}),
+    );
+    return Response.json({ CodeSigningConfig }, { status: 201 });
+  });
+
+  const updateSigningConfig = Effect.fnUntraced(function* (
+    arn: string,
+    body: Uint8Array,
+  ) {
+    const request = yield* decodeBody(
+      Lambda.UpdateCodeSigningConfigRequest.mapFields(
+        Struct.omit(["CodeSigningConfigArn"]),
+      ),
+      body,
+    );
+
+    return yield* Ref.modify(signingConfigs, (current) =>
+      Option.match(HashMap.get(current, arn), {
+        onNone: () => [notFound(), current],
+        onSome: (previous) => {
+          const CodeSigningConfig = { ...previous, ...request };
+
+          return [
+            Response.json({ CodeSigningConfig }),
+            HashMap.set(current, arn, CodeSigningConfig),
+          ];
+        },
+      }),
+    );
+  });
+
+  const deleteSigningConfig = Effect.fnUntraced(function* (arn: string) {
+    const attached = yield* Ref.get(signingAttachments);
+    const allowed = !Arr.fromIterable(HashMap.values(attached)).includes(arn);
+
+    return yield* Bool.match(allowed, {
+      onTrue: () =>
+        Ref.update(signingConfigs, HashMap.remove(arn)).pipe(
+          Effect.map(() => new Response(null, { status: 204 })),
+        ),
+      onFalse: () =>
+        Effect.succeed(
+          lambdaFailure(
+            "ResourceConflictException",
+            409,
+            "Signing configuration is attached",
+          ),
+        ),
+    });
+  });
+
+  const readSigningConfig = (arn: string) =>
+    Ref.get(signingConfigs).pipe(
+      Effect.map((current) =>
+        Option.match(HashMap.get(current, arn), {
+          onNone: notFound,
+          onSome: (CodeSigningConfig) => Response.json({ CodeSigningConfig }),
+        }),
+      ),
+    );
+
+  const signingConfigRequest = (
+    arn: string,
+    request: HttpClientRequest.HttpClientRequest,
+  ) =>
+    Match.value(request).pipe(
+      Match.when({ method: "POST", body: { _tag: "Uint8Array" } }, ({ body }) =>
+        createSigningConfig(body.body),
+      ),
+      Match.when({ method: "PUT", body: { _tag: "Uint8Array" } }, ({ body }) =>
+        updateSigningConfig(arn, body.body),
+      ),
+      Match.when({ method: "DELETE" }, () => deleteSigningConfig(arn)),
+      Match.when({ method: "GET" }, () => readSigningConfig(arn)),
+      Match.orElse(() =>
+        Effect.die(
+          new Error(
+            `Unexpected Lambda signing configuration request: ${request.method} ${request.url}`,
+          ),
+        ),
+      ),
+    );
+
+  const getSigningAttachment = (arn: string) =>
+    Ref.get(signingAttachments).pipe(
+      Effect.map((current) =>
+        Option.match(HashMap.get(current, arn), {
+          onNone: notFound,
+          onSome: (CodeSigningConfigArn) =>
+            Response.json({ CodeSigningConfigArn, FunctionName: arn }),
+        }),
+      ),
+    );
+
   const createConfiguration = Effect.fn(
     "AwsLambdaResponseFixture.createConfiguration",
   )(function* (request: Lambda.CreateFunctionRequest) {
@@ -333,6 +564,11 @@ export const makeAwsLambdaResponseFixture = Effect.fn(
     };
 
     yield* setConfiguration(Arn, configuration);
+    yield* Effect.transposeOption(
+      Option.map(Option.fromUndefinedOr(request.CodeSigningConfigArn), (arn) =>
+        Ref.update(signingAttachments, HashMap.set(Arn, arn)),
+      ),
+    );
 
     yield* Ref.update(tags, HashMap.set(Arn, request.Tags ?? {}));
 
@@ -530,6 +766,7 @@ export const makeAwsLambdaResponseFixture = Effect.fn(
   const deleteFunction = Effect.fn("AwsLambdaResponseFixture.deleteFunction")(
     function* (arn: string) {
       yield* setConfiguration(arn, null);
+      yield* Ref.update(signingAttachments, HashMap.remove(arn));
       yield* Ref.update(tags, HashMap.remove(arn));
 
       return new Response(null, { status: 204 });
@@ -856,6 +1093,20 @@ export const makeAwsLambdaResponseFixture = Effect.fn(
         method: request.method,
         body: request.body,
       }).pipe(
+        Match.when({ collection: "event-source-mappings" }, () =>
+          mappingRequest(arn, request),
+        ),
+        Match.when({ collection: "code-signing-configs" }, () =>
+          signingConfigRequest(arn, request),
+        ),
+        Match.when(
+          {
+            collection: "functions",
+            operation: "code-signing-config",
+            method: "GET",
+          },
+          () => getSigningAttachment(arn),
+        ),
         Match.when({ collection: "functions", operation: "policy" }, () =>
           grant(arn, request, url),
         ),

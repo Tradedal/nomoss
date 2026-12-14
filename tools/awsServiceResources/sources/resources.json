@@ -1172,6 +1172,11 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-lambda-codesigningconfig.json",
+      "management": {
+        "module": "lambda/codeSigningConfig",
+        "export": "LambdaCodeSigningConfigPolicy"
+      },
+      "stableOutputsOnUpdate": ["CodeSigningConfigArn", "CodeSigningConfigId"],
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "f8ce1ec2714d8f1c74fb085fc485443638739d7326d2e7864a31a74263ffbf8a"
     },
@@ -1186,6 +1191,21 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-lambda-eventsourcemapping.json",
+      "management": {
+        "module": "lambda/eventSourceMapping",
+        "export": "LambdaEventSourceMappingPolicy"
+      },
+      "stableOutputsOnUpdate": ["Id", "EventSourceMappingArn"],
+      "corrections": [
+        {
+          "id": "lambda-event-source-mapping-immutable-source-settings",
+          "reason": "UpdateEventSourceMapping omits the source queues and topics, and Lambda cannot change a Kafka consumer group after creation.",
+          "op": "replace",
+          "path": ["createOnlyProperties"],
+          "expected": ["/properties/EventSourceArn", "/properties/StartingPosition", "/properties/StartingPositionTimestamp", "/properties/SelfManagedEventSource"],
+          "value": ["/properties/EventSourceArn", "/properties/StartingPosition", "/properties/StartingPositionTimestamp", "/properties/SelfManagedEventSource", "/properties/Topics", "/properties/Queues", "/properties/AmazonManagedKafkaEventSourceConfig/ConsumerGroupId", "/properties/SelfManagedKafkaEventSourceConfig/ConsumerGroupId"]
+        }
+      ],
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "83d69b207366a137d4a29439614ef0fc7e9079a932c0daefd23d98d32cc0551a"
     },
@@ -2663,6 +2683,24 @@
           {
             "cloudformationType": "AWS::EC2::VPC",
             "propertyPath": "/properties/DefaultSecurityGroup"
+          }
+        ]
+      }
+    },
+    "AWS::Lambda::EventSourceMapping": {
+      "relationships": {
+        "FunctionName": [
+          {
+            "cloudformationType": "AWS::Lambda::Function",
+            "propertyPath": "/properties/Arn"
+          },
+          {
+            "cloudformationType": "AWS::Lambda::Alias",
+            "propertyPath": "/properties/AliasArn"
+          },
+          {
+            "cloudformationType": "AWS::Lambda::Version",
+            "propertyPath": "/properties/FunctionArn"
           }
         ]
       }
