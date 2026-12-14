@@ -522,6 +522,51 @@ export const awsManagementCatalog = {
         };
       },
     },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:cloudfront:cloudfrontoriginaccessidentity:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "cloudfront",
+        resource: "cloudfrontoriginaccessidentity",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/cloudfront/originAccessIdentity.js"
+        );
+        const declaration = await import(
+          "./resources/cloudfront/cloudfrontoriginaccessidentity.js"
+        );
+        return {
+          policy: policyModule.CloudFrontOriginAccessIdentityPolicy,
+          schema: declaration.AWSCloudFrontOriginAccessIdentityResourceSchema,
+          outputsSchema:
+            declaration.AWSCloudFrontOriginAccessIdentityOutputsSchema,
+        };
+      },
+    },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:cloudfront:continuousdeploymentpolicy:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "cloudfront",
+        resource: "continuousdeploymentpolicy",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/cloudfront/continuousDeploymentPolicy.js"
+        );
+        const declaration = await import(
+          "./resources/cloudfront/continuousdeploymentpolicy.js"
+        );
+        return {
+          policy: policyModule.CloudFrontContinuousDeploymentPolicy,
+          schema: declaration.AWSContinuousDeploymentPolicyResourceSchema,
+          outputsSchema: declaration.AWSContinuousDeploymentPolicyOutputsSchema,
+        };
+      },
+    },
   "nomoss/providers/resourceCommandPolicyLayer/aws:cloudfront:distribution:create":
     {
       resourceType: {
@@ -581,6 +626,28 @@ export const awsManagementCatalog = {
           policy: policyModule.CloudFrontKeyGroups,
           schema: declaration.AWSKeyGroupResourceSchema,
           outputsSchema: declaration.AWSKeyGroupOutputsSchema,
+        };
+      },
+    },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:cloudfront:keyvaluestore:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "cloudfront",
+        resource: "keyvaluestore",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/cloudfront/keyValueStore.js"
+        );
+        const declaration = await import(
+          "./resources/cloudfront/keyvaluestore.js"
+        );
+        return {
+          policy: policyModule.CloudFrontKeyValueStorePolicy,
+          schema: declaration.AWSKeyValueStoreResourceSchema,
+          outputsSchema: declaration.AWSKeyValueStoreOutputsSchema,
         };
       },
     },

@@ -6,13 +6,11 @@ import {
   AwsServiceError,
 } from "@nomoss/aws-sdk-core/model";
 import {
-  Array as Arr,
   Boolean as Bool,
   Context,
   Effect,
   Equal,
   Layer,
-  Match,
   Option,
   Record,
   Schema,
@@ -32,7 +30,7 @@ import {
 } from "nomoss/core/resource/resourceLifecycle";
 import { ResourceStabilization } from "nomoss/core/resource/resourceStabilization";
 import { AWSFunctionRequestSchema } from "../../generated/resources/cloudfront/function.js";
-import { AwsResourceTags } from "../resourceTags.js";
+import { cloudFrontTags } from "./tags.js";
 
 const identity = Schema.Struct({ FunctionARN: AwsArn });
 const revision = CloudFront.DeleteFunctionRequest.fields.IfMatch;
@@ -84,11 +82,7 @@ export class CloudFrontFunctionPolicy extends Context.Service<CloudFrontFunction
       const model = yield* ResourceModel;
       const resources = yield* ResourceLifecycle;
       const stabilization = yield* ResourceStabilization;
-      const tags = (yield* AwsResourceTags).forResource({
-        declared: Schema.Array(CloudFront.Tag),
-        observed: Schema.Array(CloudFront.Tag),
-        key: ({ Key }) => Key,
-      });
+      const tags = yield* cloudFrontTags();
 
       const nameFromArn = Effect.fnUntraced(function* (arn: AwsArn) {
         const { resource } =
@@ -205,10 +199,6 @@ export class CloudFrontFunctionPolicy extends Context.Service<CloudFrontFunction
         return { request, ownedTags, publish: props.AutoPublish === true };
       });
 
-      const readTags = (Resource: AwsArn) =>
-        cloudFront
-          .listTagsForResource({ Resource })
-          .pipe(Effect.map(({ Tags }) => Tags.Items ?? []));
       const reconcile = Effect.fnUntraced(function* (
         FunctionARN: AwsArn,
         desired: Effect.Success<ReturnType<typeof prepare>>,
@@ -248,26 +238,10 @@ export class CloudFrontFunctionPolicy extends Context.Service<CloudFrontFunction
           ),
         );
 
-        const changes = tags.reconcile(desired.ownedTags, previous?.ownedTags);
-
-        yield* readTags(FunctionARN).pipe(
-          changes.planWrites.incremental,
-          Stream.runForEach((write) =>
-            Match.value(write).pipe(
-              Match.tagsExhaustive({
-                UpsertTags: ({ tags: Items }) =>
-                  cloudFront.tagResource({
-                    Resource: FunctionARN,
-                    Tags: { Items },
-                  }),
-                RemoveTags: ({ tags }) =>
-                  cloudFront.untagResource({
-                    Resource: FunctionARN,
-                    TagKeys: { Items: Arr.map(tags, ({ Key }) => Key) },
-                  }),
-              }),
-            ),
-          ),
+        const changes = yield* tags.reconcile(
+          FunctionARN,
+          desired.ownedTags,
+          previous?.ownedTags,
         );
 
         return (actual: typeof observation.Type) =>
@@ -277,7 +251,7 @@ export class CloudFrontFunctionPolicy extends Context.Service<CloudFrontFunction
           ).pipe(
             Effect.flatMap(
               Bool.match({
-                onTrue: () => changes.confirm(readTags(FunctionARN)),
+                onTrue: changes.confirm,
                 onFalse: () => Effect.succeed(false),
               }),
             ),

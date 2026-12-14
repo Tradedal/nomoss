@@ -1,10 +1,16 @@
 import { Effect, HashMap, Match, Option, Ref } from "effect";
+import { SecureRandom } from "effect/crypto";
 
 type Version = {
   readonly configuration: string;
   readonly code: string;
   readonly etag: string;
 };
+type ConfigurationType =
+  | "KeyGroup"
+  | "PublicKey"
+  | "CloudFrontOriginAccessIdentity"
+  | "ContinuousDeploymentPolicy";
 
 const element = (xml: string, name: string) =>
   new RegExp(`<${name}(?: [^>]*)?>([\\s\\S]*?)</${name}>`).exec(xml)?.[1];
@@ -31,6 +37,7 @@ const timestamp = "2026-01-01T00:00:00Z";
 export const makeAwsCloudFrontResponseFixture = Effect.fnUntraced(function* (
   account: string,
 ) {
+  const random = yield* SecureRandom.SecureRandom;
   const functions = yield* Ref.make(
     HashMap.empty<
       string,
@@ -73,12 +80,20 @@ export const makeAwsCloudFrontResponseFixture = Effect.fnUntraced(function* (
       {
         readonly configuration: string;
         readonly etag: string;
-        readonly type: "KeyGroup" | "PublicKey";
+        readonly type: ConfigurationType;
       }
     >(),
   );
   const logging = yield* Ref.make(HashMap.empty<string, string>());
   const monitoring = yield* Ref.make(HashMap.empty<string, string>());
+  const stores = yield* Ref.make(
+    HashMap.empty<
+      string,
+      { readonly id: string; readonly comment: string; readonly etag: string }
+    >(),
+  );
+  const storeArn = (id: string) =>
+    `arn:aws:cloudfront::${account}:key-value-store/${id}`;
 
   const requestFunction = Effect.fnUntraced(function* (
     method: string,
@@ -91,6 +106,14 @@ export const makeAwsCloudFrontResponseFixture = Effect.fnUntraced(function* (
     const configuration = element(xml, "FunctionConfig");
     const code = element(xml, "FunctionCode");
     const activeDistributions = yield* Ref.get(distributions);
+    const availableStores = yield* Ref.get(stores);
+    const referencedStore = element(configuration ?? "", "KeyValueStoreARN");
+    const validStore =
+      referencedStore === undefined ||
+      HashMap.some(
+        availableStores,
+        ({ id }) => referencedStore === storeArn(id),
+      );
 
     return yield* Ref.modify(functions, (items) => {
       const previous = Option.getOrUndefined(HashMap.get(items, name));
@@ -105,7 +128,15 @@ export const makeAwsCloudFrontResponseFixture = Effect.fnUntraced(function* (
         Match.orElseAbsurd,
       );
 
-      return Match.value({ method, action, previous }).pipe(
+      return Match.value({ method, action, previous, validStore }).pipe(
+        Match.when(
+          {
+            method: Match.is("POST", "PUT"),
+            action: undefined,
+            validStore: false,
+          },
+          () => [response("InvalidArgument", 400), items] as const,
+        ),
         Match.when(
           { method: "POST", action: undefined, previous: undefined },
           () =>
@@ -327,8 +358,8 @@ export const makeAwsCloudFrontResponseFixture = Effect.fnUntraced(function* (
   // A group can contain only uploaded keys, and an uploaded key remains
   // in use for as long as any group includes its ID.
   // See refs/aws-api-models/models/cloudfront/service/2020-05-31/cloudfront-2020-05-31.json (CreateKeyGroup and DeletePublicKey).
-  const requestKey = (
-    type: "KeyGroup" | "PublicKey",
+  const requestConfiguration = (
+    type: ConfigurationType,
     method: string,
     knownId: string | undefined,
     match: string | undefined,
@@ -336,22 +367,41 @@ export const makeAwsCloudFrontResponseFixture = Effect.fnUntraced(function* (
   ) =>
     Ref.modify(keyResources, (items) => {
       const configuration = element(xml, `${type}Config`) ?? "";
-      const id = knownId ?? `${type}-${element(configuration, "Name")}`;
+      const id =
+        knownId ?? `${type}-${element(configuration, "Name") ?? "settings"}`;
       const previous = Option.getOrUndefined(HashMap.get(items, id));
       const etag = updatedETag(previous?.etag ?? "key");
       const time = Match.value(type).pipe(
-        Match.when("KeyGroup", () => "LastModifiedTime"),
-        Match.when("PublicKey", () => "CreatedTime"),
+        Match.when(
+          Match.is("KeyGroup", "ContinuousDeploymentPolicy"),
+          () => `<LastModifiedTime>${timestamp}</LastModifiedTime>`,
+        ),
+        Match.when(
+          "PublicKey",
+          () => `<CreatedTime>${timestamp}</CreatedTime>`,
+        ),
+        Match.when(
+          "CloudFrontOriginAccessIdentity",
+          () => "<S3CanonicalUserId>origin-canonical-user</S3CanonicalUserId>",
+        ),
         Match.exhaustive,
       );
       const missing = Match.value(type).pipe(
         Match.when("KeyGroup", () => "NoSuchResource"),
         Match.when("PublicKey", () => "NoSuchPublicKey"),
+        Match.when(
+          "CloudFrontOriginAccessIdentity",
+          () => "NoSuchCloudFrontOriginAccessIdentity",
+        ),
+        Match.when(
+          "ContinuousDeploymentPolicy",
+          () => "NoSuchContinuousDeploymentPolicy",
+        ),
         Match.exhaustive,
       );
       const describe = (config: string, revision: string, status: number) =>
         new Response(
-          `<${type}><Id>${id}</Id><${time}>${timestamp}</${time}><${type}Config>${config}</${type}Config></${type}>`,
+          `<${type}><Id>${id}</Id>${time}<${type}Config>${config}</${type}Config></${type}>`,
           {
             status,
             headers: { etag: revision, "content-type": "application/xml" },
@@ -439,6 +489,99 @@ export const makeAwsCloudFrontResponseFixture = Effect.fnUntraced(function* (
         Match.orElseAbsurd,
       );
     });
+
+  const requestStore = Effect.fnUntraced(function* (
+    method: string,
+    selected: string | undefined,
+    match: string | undefined,
+    xml: string,
+  ) {
+    const name = selected ?? element(xml, "Name") ?? "";
+    const comment = element(xml, "Comment") ?? "";
+    const existingFunctions = yield* Ref.get(functions);
+    const allocated = yield* random.uuidV4();
+    return yield* Ref.modify(stores, (entries) => {
+      const current = Option.getOrUndefined(HashMap.get(entries, name));
+      const id = current?.id ?? allocated;
+      const arn = storeArn(id);
+      const etag = updatedETag(current?.etag ?? "store");
+      const used = HashMap.some(
+        existingFunctions,
+        (version) =>
+          element(version.development.configuration, "KeyValueStoreARN") ===
+            arn ||
+          element(version.live?.configuration ?? "", "KeyValueStoreARN") ===
+            arn,
+      );
+      const describe = (comment: string, etag: string, status: number) =>
+        new Response(
+          `<KeyValueStore><Name>${name}</Name><Id>${id}</Id><ARN>${arn}</ARN><Comment>${comment}</Comment>` +
+            `<Status>READY</Status><LastModifiedTime>${timestamp}</LastModifiedTime></KeyValueStore>`,
+          { status, headers: { etag, "content-type": "application/xml" } },
+        );
+
+      return Match.value({ method, current }).pipe(
+        Match.when(
+          { method: "POST", current: undefined },
+          () =>
+            [
+              describe(comment, etag, 201),
+              HashMap.set(entries, name, { id, comment, etag }),
+            ] as const,
+        ),
+        Match.when(
+          { method: "POST" },
+          () => [response("EntityAlreadyExists", 409), entries] as const,
+        ),
+        Match.when(
+          { current: undefined },
+          () => [response("EntityNotFound", 404), entries] as const,
+        ),
+        Match.when({ current: Match.defined }, ({ current }) =>
+          Match.value({ method, used, stale: current.etag !== match }).pipe(
+            Match.when(
+              { method: "GET" },
+              () =>
+                [
+                  describe(current.comment, current.etag, 200),
+                  entries,
+                ] as const,
+            ),
+            Match.when(
+              { stale: true },
+              () => [response("PreconditionFailed", 412), entries] as const,
+            ),
+            Match.when(
+              { method: "PUT" },
+              () =>
+                [
+                  describe(comment, etag, 200),
+                  HashMap.set(entries, name, { id, comment, etag }),
+                ] as const,
+            ),
+            Match.when(
+              { method: "DELETE", used: true },
+              () =>
+                [
+                  response("CannotDeleteEntityWhileInUse", 409),
+                  entries,
+                ] as const,
+            ),
+            Match.when(
+              { method: "DELETE" },
+              () =>
+                [
+                  new Response(null, { status: 204 }),
+                  HashMap.remove(entries, name),
+                ] as const,
+            ),
+            Match.orElseAbsurd,
+          ),
+        ),
+        Match.orElseAbsurd,
+      );
+    });
+  });
 
   const requestMonitoring = Effect.fnUntraced(function* (
     method: string,
@@ -597,10 +740,29 @@ export const makeAwsCloudFrontResponseFixture = Effect.fnUntraced(function* (
         ),
       ),
       Match.when("public-key", () =>
-        requestKey("PublicKey", method, id, match, xml),
+        requestConfiguration("PublicKey", method, id, match, xml),
       ),
       Match.when("key-group", () =>
-        requestKey("KeyGroup", method, id, match, xml),
+        requestConfiguration("KeyGroup", method, id, match, xml),
+      ),
+      Match.when("key-value-store", () => requestStore(method, id, match, xml)),
+      Match.when("continuous-deployment-policy", () =>
+        requestConfiguration(
+          "ContinuousDeploymentPolicy",
+          method,
+          id,
+          match,
+          xml,
+        ),
+      ),
+      Match.when("origin-access-identity", () =>
+        requestConfiguration(
+          "CloudFrontOriginAccessIdentity",
+          method,
+          action,
+          match,
+          xml,
+        ),
       ),
       Match.when("distributions", () =>
         requestMonitoring(method, id ?? "", xml),

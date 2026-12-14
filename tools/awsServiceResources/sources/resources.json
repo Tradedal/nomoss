@@ -2009,6 +2009,24 @@
       "sha256": "d1b79501c0af8aabfad345bcee54b6b14db2b2f9c995c133af62c2e3798a9ae1"
     },
     {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cloudfront-cloudfrontoriginaccessidentity.json",
+      "management": {
+        "module": "cloudfront/originAccessIdentity",
+        "export": "CloudFrontOriginAccessIdentityPolicy"
+      },
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "cd4c0cbf796717405efe05b2bbd467cf929fdf283f2af53a07f177aa94862a81"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cloudfront-continuousdeploymentpolicy.json",
+      "management": {
+        "module": "cloudfront/continuousDeploymentPolicy",
+        "export": "CloudFrontContinuousDeploymentPolicy"
+      },
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "8e7e566b286ba2e060dfabbca0540d3abf3017e07fb11977391aa6ab73da82a9"
+    },
+    {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cloudfront-distribution.json",
       "management": {
         "module": "cloudfront/distribution",
@@ -2034,6 +2052,15 @@
       },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "339dd1e03f0608a74f50367f78a74ce4f7547e2e7e4a1e643680f1dccdd3baa4"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cloudfront-keyvaluestore.json",
+      "management": {
+        "module": "cloudfront/keyValueStore",
+        "export": "CloudFrontKeyValueStorePolicy"
+      },
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "258ad99f770bba185671ec6c7cf12b2f209a8fd7aaaffa16df98bb9f94fe17aa"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cloudfront-monitoringsubscription.json",
@@ -2358,6 +2385,16 @@
     }
   ],
   "relationshipOverrides": {
+    "AWS::CloudFront::Function": {
+      "relationships": {
+        "FunctionConfig/KeyValueStoreAssociations/KeyValueStoreARN": [
+          {
+            "cloudformationType": "AWS::CloudFront::KeyValueStore",
+            "propertyPath": "/properties/Arn"
+          }
+        ]
+      }
+    },
     "AWS::Amplify::BackendEnvironment": {
       "relationships": {
         "AppId": [
