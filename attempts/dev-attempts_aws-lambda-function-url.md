@@ -21,13 +21,15 @@ Use the pinned Lambda model and the existing resource lifecycle. Keep the URL an
 - [x] The [Lambda client](../providers/aws/sdk/generated/clients/lambda/client.ts) exports all 88 operations in the pinned model. The complete client includes streaming invocation and all Function URL operations.
 - [x] The [alias lifecycle test](../tests/aws/managementCoverage.test.ts) covers a stack that changes an existing URL from anonymous access to IAM. The provider read confirms the same URL, cleared CORS, and buffered responses. After the declaration is withdrawn, Lambda reports the URL absent and the stack has no saved ownership.
 - [x] The [generated declaration](../providers/aws/generated/resources/lambda/url.ts) exposes the FunctionUrl and FunctionArn properties.
+- [x] A signed CloudFront request reached the deployed function. An anonymous request to the same Function URL returned 403. A code update kept the original URL and both invocation permissions.
+- [x] The [ownership test](../tests/aws/managementCoverage.test.ts) covers an independently recreated URL on the same function. Destroy reports an identity mismatch, leaves the replacement accessible and retains the original state for recovery.
+- [x] A simulated failure after AddPermission left the accepted grant in the checkpoint. A retry rejected a statement with the original ID and a missing invocation condition. Restoring the accepted condition completed recovery without a second submission.
+- [x] Asset preparation rejected a relative link outside the archive and a broken link. Publication of a package with internal dependencies succeeded.
+- [x] A failed output writer left a confirmed URL in stack state. An unchanged CLI update supplied the same URL to the writer.
 
 ## Tasks
 
-- [ ] Establish live [Function URL](dev-attempts_aws-lambda.md#lambda-coverage-backlog) behavior with a signed distribution request and an anonymous direct request. Confirm that an independently recreated URL survives cleanup.
-- [ ] Demonstrate that a changed permission cannot satisfy a retry after an interrupted create. The permission policy now retains the statement accepted by Lambda for that comparison.
-- [ ] Cover broken and escaping links through the public asset operation. A local archive check confirmed that the seven relative links had targets in the ZIP.
-- [ ] Exercise recovery from an output write failure with an unchanged update. The CLI now runs the creation callback before writing common outputs.
+- [ ] Integrate the generated client dependency before the Lambda branch and run the full workspace checks on the integrated tree.
 
 ## References
 
@@ -35,4 +37,4 @@ Use the pinned Lambda model and the existing resource lifecycle. Keep the URL an
 
 ## Handoff
 
-Development is in .nomoss/worktrees/lambda-archive on feature/lambda-archive, based on feat/aws-remaining-sdk-clients at e968587e. The URL policy is in ce5a8d88. Commit 5009bae3 preserves permission statements during recovery. Commit c6131a67 adds package publication and output refresh. The target is local dev after that dependency integrates. The management, stack lifecycle, CLI and Lambda function suites passed 40 tests. The AWS event stream tests also passed. Biome and the TypeScript module publisher checked all nine changed source and test files. Both full project checks were stopped under memory pressure. The second run used a single checker and remained incomplete after five minutes.
+Development is in .nomoss/worktrees/lambda-archive on feature/lambda-archive, based on feat/aws-remaining-sdk-clients at e968587e. The URL policy is in ce5a8d88. Commit 5009bae3 preserves permission statements during recovery. Commit c6131a67 adds package publication and output refresh. The target is local dev after that dependency integrates. The management, stack lifecycle, CLI and Lambda function suites passed 40 tests. The expanded management suite passed all nine cases including the added URL ownership case. The AWS event stream tests also passed. Biome and the TypeScript module publisher checked all nine changed source and test files. Both full project checks were stopped under memory pressure. The second run used a single checker and remained incomplete after five minutes.

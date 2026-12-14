@@ -97,6 +97,50 @@ it.effect(
     }).pipe(Effect.provide(awsResourceTestLayer)),
 );
 
+it.effect(
+  "Destroy preserves a URL recreated outside the stack on the same function",
+  () =>
+    Effect.gen(function* () {
+      const stacks = yield* ResourceStackOperations;
+      const lambda = yield* makeLambdaClient;
+      const state = yield* ResourceStateStore;
+      const name = "reports-url-ownership";
+      const FunctionName =
+        "arn:aws:lambda:us-east-1:123456789012:function:reports";
+
+      const stack = yield* stacks.Stack(
+        name,
+        AWSUrl({
+          logicalId: "ReportUrl",
+          props: { TargetFunctionArn: FunctionName, AuthType: "AWS_IAM" },
+        }).pipe(Effect.map((url) => () => url.FunctionUrl)),
+      );
+
+      const original = yield* stacks.apply(stack);
+      const owned = state.ownedResources(yield* state.readSavedStates(name));
+
+      yield* lambda.deleteFunctionUrlConfig({ FunctionName });
+      const replacement = yield* lambda.createFunctionUrlConfig({
+        FunctionName,
+        AuthType: "AWS_IAM",
+      });
+
+      const failure = yield* stacks.destroy(stack).pipe(Effect.flip);
+      const current = yield* lambda.getFunctionUrlConfig({ FunctionName });
+
+      assert.nestedInclude(failure, {
+        "cause._tag": "ResourceIdentityMismatch",
+        "cause.property": "FunctionUrl",
+      });
+      assert.notStrictEqual(current.FunctionUrl, original.outputs);
+      assert.strictEqual(current.FunctionUrl, replacement.FunctionUrl);
+      assert.deepEqual(
+        state.ownedResources(yield* state.readSavedStates(name)),
+        owned,
+      );
+    }).pipe(Effect.provide(awsResourceTestLayer)),
+);
+
 /**
  * The Amplify recovery test distinguishes the submitted source ID from the
  * job that the stack owns. Retrying after a denied read must finish the
