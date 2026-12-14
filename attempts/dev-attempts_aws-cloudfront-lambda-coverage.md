@@ -51,3 +51,5 @@ The project type check and scoped lint passed. All 14 tests in the three focused
 ## Integration
 
 The `.nomoss/worktrees/lambda-archive` worktree prepared three commits on `feature/lambda-archive-preview` for local `dev`. Commit `96fe87f6` adds the bootstrap bucket and ZIP deployment. Commit `67a615d5` adds Lambda layer and grant management. Commit `e33ab81f` adds CloudFront policy management.
+
+Merge commit `358c4810` brought the branch into `dev` in the primary worktree. The project type check, scoped lint, and all 14 focused tests passed on the merge.
