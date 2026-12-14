@@ -18,21 +18,17 @@ import {
   Record,
   Ref,
   Schema,
-  String as Str,
   Stream,
   Struct,
 } from "effect";
-import { Digest } from "effect/crypto";
 import type { ResourceRemoval } from "nomoss/core/resource/lifecycle";
 import {
   ResourceIdentityMismatch,
   ResourceModel,
   type ResourceNode,
-  resourceGeneration,
 } from "nomoss/core/resource/model";
 import {
   ResourceCommandRemoval,
-  ResourceCommandStackName,
   ResourceUpdateRejected,
 } from "nomoss/core/resource/resourceCommandPolicy";
 import {
@@ -50,6 +46,7 @@ import {
   LambdaFunctionCode,
 } from "./functionCode.js";
 import { LambdaFunctionSettings } from "./functionSettings.js";
+import { makeLambdaResourceName } from "./identifiers.js";
 
 const functionIdentity = Schema.Struct({
   Arn: Schema.NonEmptyString,
@@ -151,9 +148,6 @@ const decodeConfigurationUpdate = Schema.decodeUnknownEffect(
 const decodeCodeUpdate = Schema.decodeUnknownEffect(
   Schema.toType(Lambda.UpdateFunctionCodeRequest),
 );
-const functionNameSeed = Schema.fromJsonString(
-  Schema.Tuple([Schema.String, Schema.String, Schema.Int]),
-);
 
 /** The LambdaFunctionMutationFailed error carries the provider explanation when Lambda cannot make the requested revision ready. */
 class LambdaFunctionMutationFailed extends Data.TaggedError(
@@ -221,7 +215,7 @@ export class LambdaFunctionPolicy extends Context.Service<LambdaFunctionPolicy>(
       );
       const code = yield* LambdaFunctionCode;
       const settings = yield* LambdaFunctionSettings;
-      const digest = yield* Digest.Digest;
+      const generatedName = yield* makeLambdaResourceName;
 
       /**
        * GetFunctionConfiguration accepts the saved ARN in FunctionName. Its
@@ -395,25 +389,6 @@ export class LambdaFunctionPolicy extends Context.Service<LambdaFunctionPolicy>(
             ),
             stabilization.waitForPresence<FunctionObservation>(deadline),
           );
-        },
-      );
-
-      const generatedName = Effect.fn("LambdaFunctionPolicy.generatedName")(
-        function* (node: ResourceNode) {
-          const stackName = yield* ResourceCommandStackName.pipe(
-            Effect.flatMap(Effect.fromOption),
-          );
-          const seed = yield* Schema.encodeEffect(functionNameSeed)([
-            stackName,
-            node.key.logicalId,
-            resourceGeneration(node),
-          ]);
-          const name = yield* digest.digestHex(
-            Digest.sha256,
-            new TextEncoder().encode(seed),
-          );
-
-          return `nomoss-${Str.takeLeft(48)(name)}`;
         },
       );
 

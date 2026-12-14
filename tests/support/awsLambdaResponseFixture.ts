@@ -509,10 +509,105 @@ export const makeAwsLambdaResponseFixture = Effect.fn(
     },
   );
 
+  const versions = yield* Ref.make(HashSet.empty<string>());
+  const grants = yield* Ref.make(
+    HashMap.empty<string, { Sid: string; Policy: string }>(),
+  );
+  const grantBody = Lambda.AddPermissionRequest.mapFields(
+    Struct.pick(["StatementId", "Principal", "Action"]),
+  );
+
+  const encodeGrant = Schema.encodeEffect(
+    Schema.fromJsonString(Schema.JsonObject),
+  );
+
+  const grant = Effect.fnUntraced(function* (
+    Resource: string,
+    request: HttpClientRequest.HttpClientRequest,
+    url: URL,
+  ) {
+    const saved = yield* Ref.get(grants).pipe(
+      Effect.map(HashMap.get(Resource)),
+    );
+
+    return yield* Match.value(request).pipe(
+      Match.when({ method: "POST", body: { _tag: "Uint8Array" } }, ({ body }) =>
+        Effect.gen(function* () {
+          const { StatementId, Principal, Action } = yield* decodeBody(
+            grantBody,
+            body.body,
+          );
+          const statement = {
+            Sid: StatementId,
+            Resource,
+            Principal,
+            Action,
+            Effect: "Allow",
+          };
+          const Statement = yield* encodeGrant(statement);
+          const Policy = yield* encodeGrant({ Statement: [statement] });
+
+          yield* Ref.update(
+            grants,
+            HashMap.set(Resource, { Sid: StatementId, Policy }),
+          );
+
+          return Response.json({ Statement }, { status: 201 });
+        }),
+      ),
+      Match.when({ method: "GET" }, () =>
+        Effect.succeed(
+          Option.match(saved, {
+            onNone: notFound,
+            onSome: ({ Policy }) =>
+              Response.json({ Policy, RevisionId: "current" }),
+          }),
+        ),
+      ),
+      Match.when({ method: "DELETE" }, () =>
+        Option.match(saved, {
+          onNone: () => Effect.succeed(notFound()),
+          onSome: ({ Sid }) =>
+            Bool.match(
+              url.searchParams.get("RevisionId") === "current" &&
+                url.pathname.endsWith(`/${Sid}`),
+              {
+                onTrue: () =>
+                  Ref.update(grants, HashMap.remove(Resource)).pipe(
+                    Effect.map(() => new Response(null, { status: 204 })),
+                  ),
+                onFalse: () =>
+                  Effect.succeed(
+                    lambdaFailure(
+                      "PreconditionFailedException",
+                      412,
+                      "Grant changed",
+                    ),
+                  ),
+              },
+            ),
+        }),
+      ),
+      Match.orElse(() => Effect.die(new Error("Unexpected grant request"))),
+    );
+  });
+
+  const readLayer = Effect.fnUntraced(function* (url: URL) {
+    const current = yield* Ref.get(versions);
+
+    return Option.fromNullishOr(url.searchParams.get("Arn")).pipe(
+      Option.filter((key) => HashSet.has(current, key)),
+      Option.match({
+        onNone: notFound,
+        onSome: (LayerVersionArn) => Response.json({ LayerVersionArn }),
+      }),
+    );
+  });
+
   /** The respond fixture method handles Lambda requests against the fixture's provider state. */
   const respond = Effect.fn("AwsLambdaResponseFixture.respond")(
     (request: HttpClientRequest.HttpClientRequest, url: URL) => {
-      const [, date, collection, identity = "", operation] =
+      const [, date, collection, identity = "", operation, version, policy] =
         url.pathname.split("/");
       const arn = decodeURIComponent(identity);
 
@@ -521,9 +616,33 @@ export const makeAwsLambdaResponseFixture = Effect.fn(
         collection,
         identity,
         operation,
+        policy,
         method: request.method,
         body: request.body,
       }).pipe(
+        Match.when({ collection: "functions", operation: "policy" }, () =>
+          grant(arn, request, url),
+        ),
+        Match.when({ collection: "layers", policy: "policy" }, () =>
+          grant(`${arn}:${version}`, request, url),
+        ),
+        Match.when({ collection: "layers", method: "POST" }, () => {
+          const LayerVersionArn = `arn:aws:lambda:${region}:${account}:layer:${arn}:1`;
+
+          return Ref.modify(versions, (current) => [
+            Response.json({ LayerVersionArn }, { status: 201 }),
+            HashSet.add(current, LayerVersionArn),
+          ]);
+        }),
+        Match.when({ collection: "layers", method: "GET" }, () =>
+          readLayer(url),
+        ),
+        Match.when({ collection: "layers", method: "DELETE" }, () =>
+          Ref.modify(versions, (current) => [
+            new Response(null, { status: 204 }),
+            HashSet.remove(current, `${arn}:${version}`),
+          ]),
+        ),
         Match.when(
           { date: "2021-10-31", collection: "functions", operation: "url" },
           () => functionUrl(arn, request, url),

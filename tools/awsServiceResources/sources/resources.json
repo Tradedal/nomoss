@@ -1186,11 +1186,19 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-lambda-layerversion.json",
+      "management": {
+        "module": "lambda/layerVersion",
+        "export": "LambdaLayerVersionPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "28aca4a39404a0855b84e75ddb7f55b656a04eb3a6ee9eb978174e70ec9c0e15"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-lambda-layerversionpermission.json",
+      "management": {
+        "module": "lambda/permission",
+        "export": "LambdaPermissionPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "b687a253e25a3ae23c4981f7a3d83430e47f8e66807ef1cc97b4f0816d412b8e"
     },

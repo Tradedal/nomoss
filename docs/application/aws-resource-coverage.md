@@ -18,7 +18,7 @@ The [management registry](../../providers/aws/generated/managementRegistry.ts) s
 | ECR | Repository |
 | EventBridge | Rule |
 | IAM | GroupPolicy, Role, RolePolicy, UserPolicy |
-| Lambda | EventInvokeConfig, Function, Permission, Url |
+| Lambda | EventInvokeConfig, Function, LayerVersion, LayerVersionPermission, Permission, Url |
 | Resource Access Manager (RAM) | ResourceShare |
 | Route 53 | HostedZone, RecordSet |
 | S3 | Bucket, BucketPolicy |

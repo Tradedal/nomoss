@@ -966,6 +966,46 @@ export const awsManagementCatalog = {
       };
     },
   },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:lambda:layerversion:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "lambda",
+        resource: "layerversion",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/lambda/layerVersion.js"
+        );
+        const declaration = await import("./resources/lambda/layerversion.js");
+        return {
+          policy: policyModule.LambdaLayerVersionPolicy,
+          schema: declaration.AWSLayerVersionResourceSchema,
+          outputsSchema: declaration.AWSLayerVersionOutputsSchema,
+        };
+      },
+    },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:lambda:layerversionpermission:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "lambda",
+        resource: "layerversionpermission",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import("../management/lambda/permission.js");
+        const declaration = await import(
+          "./resources/lambda/layerversionpermission.js"
+        );
+        return {
+          policy: policyModule.LambdaPermissionPolicy,
+          schema: declaration.AWSLayerVersionPermissionResourceSchema,
+          outputsSchema: declaration.AWSLayerVersionPermissionOutputsSchema,
+        };
+      },
+    },
   "nomoss/providers/resourceCommandPolicyLayer/aws:lambda:permission:create": {
     resourceType: {
       provider: "aws",
