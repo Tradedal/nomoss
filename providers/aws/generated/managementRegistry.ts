@@ -564,6 +564,26 @@ export const awsManagementCatalog = {
         };
       },
     },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:cloudfront:keygroup:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "cloudfront",
+        resource: "keygroup",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/cloudfront/keyGroups.js"
+        );
+        const declaration = await import("./resources/cloudfront/keygroup.js");
+        return {
+          policy: policyModule.CloudFrontKeyGroups,
+          schema: declaration.AWSKeyGroupResourceSchema,
+          outputsSchema: declaration.AWSKeyGroupOutputsSchema,
+        };
+      },
+    },
   "nomoss/providers/resourceCommandPolicyLayer/aws:cloudfront:originaccesscontrol:create":
     {
       resourceType: {
@@ -605,6 +625,26 @@ export const awsManagementCatalog = {
           policy: policyModule.CloudFrontCachePolicies,
           schema: declaration.AWSOriginRequestPolicyResourceSchema,
           outputsSchema: declaration.AWSOriginRequestPolicyOutputsSchema,
+        };
+      },
+    },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:cloudfront:publickey:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "cloudfront",
+        resource: "publickey",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/cloudfront/keyGroups.js"
+        );
+        const declaration = await import("./resources/cloudfront/publickey.js");
+        return {
+          policy: policyModule.CloudFrontKeyGroups,
+          schema: declaration.AWSPublicKeyResourceSchema,
+          outputsSchema: declaration.AWSPublicKeyOutputsSchema,
         };
       },
     },

@@ -2027,6 +2027,15 @@
       "sha256": "e9ecc313524e40f8a2efed0cee1db43dcd13704df05a86eb10a6477250fdf8b6"
     },
     {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cloudfront-keygroup.json",
+      "management": {
+        "module": "cloudfront/keyGroups",
+        "export": "CloudFrontKeyGroups"
+      },
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "339dd1e03f0608a74f50367f78a74ce4f7547e2e7e4a1e643680f1dccdd3baa4"
+    },
+    {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cloudfront-originaccesscontrol.json",
       "management": {
         "module": "cloudfront/originAccessControl",
@@ -2043,6 +2052,15 @@
       },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "b1ad67ab8887ccd7847abd441f96c22bacd2540147b20a88c4cd08fc643a313d"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cloudfront-publickey.json",
+      "management": {
+        "module": "cloudfront/keyGroups",
+        "export": "CloudFrontKeyGroups"
+      },
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "dd9e311a67f64c1f71069f4ad90da822eda66fd32ca6ac757bb90e9d08be8397"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cloudfront-responseheaderspolicy.json",

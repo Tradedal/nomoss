@@ -67,6 +67,16 @@ export const makeAwsCloudFrontResponseFixture = Effect.fnUntraced(function* (
         headers: { etag: version.etag, "content-type": "application/xml" },
       },
     );
+  const keyResources = yield* Ref.make(
+    HashMap.empty<
+      string,
+      {
+        readonly configuration: string;
+        readonly etag: string;
+        readonly type: "KeyGroup" | "PublicKey";
+      }
+    >(),
+  );
 
   const requestFunction = Effect.fnUntraced(function* (
     method: string,
@@ -298,6 +308,122 @@ export const makeAwsCloudFrontResponseFixture = Effect.fnUntraced(function* (
     });
   });
 
+  // A group can contain only uploaded keys, and an uploaded key remains
+  // in use for as long as any group includes its ID.
+  // See refs/aws-api-models/models/cloudfront/service/2020-05-31/cloudfront-2020-05-31.json (CreateKeyGroup and DeletePublicKey).
+  const requestKey = (
+    type: "KeyGroup" | "PublicKey",
+    method: string,
+    knownId: string | undefined,
+    match: string | undefined,
+    xml: string,
+  ) =>
+    Ref.modify(keyResources, (items) => {
+      const configuration = element(xml, `${type}Config`) ?? "";
+      const id = knownId ?? `${type}-${element(configuration, "Name")}`;
+      const previous = Option.getOrUndefined(HashMap.get(items, id));
+      const etag = updatedETag(previous?.etag ?? "key");
+      const time = Match.value(type).pipe(
+        Match.when("KeyGroup", () => "LastModifiedTime"),
+        Match.when("PublicKey", () => "CreatedTime"),
+        Match.exhaustive,
+      );
+      const missing = Match.value(type).pipe(
+        Match.when("KeyGroup", () => "NoSuchResource"),
+        Match.when("PublicKey", () => "NoSuchPublicKey"),
+        Match.exhaustive,
+      );
+      const describe = (config: string, revision: string, status: number) =>
+        new Response(
+          `<${type}><Id>${id}</Id><${time}>${timestamp}</${time}><${type}Config>${config}</${type}Config></${type}>`,
+          {
+            status,
+            headers: { etag: revision, "content-type": "application/xml" },
+          },
+        );
+      const members = Array.from(
+        configuration.matchAll(/<PublicKey>([^<]+)<\/PublicKey>/g),
+        (item) => item[1] ?? "",
+      );
+      const unknownMember =
+        type === "KeyGroup" &&
+        members.some((member) => !HashMap.has(items, member));
+      const used =
+        type === "PublicKey" &&
+        HashMap.some(
+          items,
+          (entry) =>
+            entry.type === "KeyGroup" &&
+            entry.configuration.includes(`<PublicKey>${id}</PublicKey>`),
+        );
+
+      return Match.value({ method, previous, unknownMember, used }).pipe(
+        Match.when(
+          { method: "POST", unknownMember: true },
+          () => [response("InvalidArgument", 400), items] as const,
+        ),
+        Match.when(
+          { method: "POST" },
+          () =>
+            [
+              describe(configuration, etag, 201),
+              HashMap.set(items, id, { type, configuration, etag }),
+            ] as const,
+        ),
+        Match.when(
+          { previous: undefined },
+          () => [response(missing, 404), items] as const,
+        ),
+        Match.when({ previous: Match.defined }, ({ previous }) =>
+          Match.value({
+            method,
+            unknownMember,
+            used,
+            stale: previous.etag !== match,
+          }).pipe(
+            Match.when(
+              { method: "GET" },
+              () =>
+                [
+                  describe(previous.configuration, previous.etag, 200),
+                  items,
+                ] as const,
+            ),
+            Match.when(
+              { stale: true },
+              () => [response("PreconditionFailed", 412), items] as const,
+            ),
+            Match.when(
+              { method: "PUT", unknownMember: true },
+              () => [response("InvalidArgument", 400), items] as const,
+            ),
+            Match.when(
+              { method: "PUT" },
+              () =>
+                [
+                  describe(configuration, etag, 200),
+                  HashMap.set(items, id, { type, configuration, etag }),
+                ] as const,
+            ),
+            Match.when(
+              { method: "DELETE", used: true },
+              () => [response("PublicKeyInUse", 409), items] as const,
+            ),
+            Match.when(
+              { method: "DELETE" },
+              () =>
+                [
+                  new Response(null, { status: 204 }),
+                  HashMap.remove(items, id),
+                ] as const,
+            ),
+            Match.orElseAbsurd,
+          ),
+        ),
+        Match.orElseAbsurd,
+      );
+    });
+
   return (method: string, url: URL, match: string | undefined, xml: string) => {
     const [, , collection, id, action] = url.pathname.split("/");
     return Match.value(collection).pipe(
@@ -318,6 +444,12 @@ export const makeAwsCloudFrontResponseFixture = Effect.fnUntraced(function* (
           match,
           element(xml, "DistributionConfig") ?? "",
         ),
+      ),
+      Match.when("public-key", () =>
+        requestKey("PublicKey", method, id, match, xml),
+      ),
+      Match.when("key-group", () =>
+        requestKey("KeyGroup", method, id, match, xml),
       ),
       Match.orElseAbsurd,
     );
