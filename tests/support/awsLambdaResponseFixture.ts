@@ -16,6 +16,7 @@ import { Digest } from "effect/crypto";
 import { Base64 } from "effect/encoding";
 import type { HttpClientRequest } from "effect/http";
 import type { makeAwsBootstrapAssetFixture } from "./awsBootstrapAssetFixture.js";
+import { makeAwsLambdaInfrastructureResponseFixture } from "./awsLambdaInfrastructureResponseFixture.js";
 
 const account = "123456789012";
 
@@ -78,6 +79,10 @@ export const makeAwsLambdaResponseFixture = Effect.fn(
   );
 
   const digest = yield* Digest.Digest;
+  const infrastructure = yield* makeAwsLambdaInfrastructureResponseFixture(
+    region,
+    account,
+  );
 
   /**
    * The rejectNextTagWrite fixture method makes one request to add or update
@@ -561,6 +566,7 @@ export const makeAwsLambdaResponseFixture = Effect.fn(
       VpcConfig: request.VpcConfig,
       Environment: request.Environment,
       SnapStart: request.SnapStart,
+      CapacityProviderConfig: request.CapacityProviderConfig,
     };
 
     yield* setConfiguration(Arn, configuration);
@@ -1093,6 +1099,17 @@ export const makeAwsLambdaResponseFixture = Effect.fn(
         method: request.method,
         body: request.body,
       }).pipe(
+        Match.when(
+          {
+            collection: Match.is(
+              "capacity-providers",
+              "network-connectors",
+              "microvm-images",
+            ),
+          },
+          ({ collection }) =>
+            infrastructure.respond(request, collection, arn, version),
+        ),
         Match.when({ collection: "event-source-mappings" }, () =>
           mappingRequest(arn, request),
         ),

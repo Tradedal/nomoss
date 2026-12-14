@@ -1008,6 +1008,28 @@ export const awsManagementCatalog = {
       };
     },
   },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:lambda:capacityprovider:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "lambda",
+        resource: "capacityprovider",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/lambda/capacityProvider.js"
+        );
+        const declaration = await import(
+          "./resources/lambda/capacityprovider.js"
+        );
+        return {
+          policy: policyModule.LambdaCapacityProviderPolicy,
+          schema: declaration.AWSCapacityProviderResourceSchema,
+          outputsSchema: declaration.AWSCapacityProviderOutputsSchema,
+        };
+      },
+    },
   "nomoss/providers/resourceCommandPolicyLayer/aws:lambda:codesigningconfig:create":
     {
       resourceType: {
@@ -1130,6 +1152,48 @@ export const awsManagementCatalog = {
           policy: policyModule.LambdaPermissionPolicy,
           schema: declaration.AWSLayerVersionPermissionResourceSchema,
           outputsSchema: declaration.AWSLayerVersionPermissionOutputsSchema,
+        };
+      },
+    },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:lambda:microvmimage:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "lambda",
+        resource: "microvmimage",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/lambda/microvmImage.js"
+        );
+        const declaration = await import("./resources/lambda/microvmimage.js");
+        return {
+          policy: policyModule.LambdaMicrovmImagePolicy,
+          schema: declaration.AWSMicrovmImageResourceSchema,
+          outputsSchema: declaration.AWSMicrovmImageOutputsSchema,
+        };
+      },
+    },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:lambda:networkconnector:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "lambda",
+        resource: "networkconnector",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/lambda/networkConnector.js"
+        );
+        const declaration = await import(
+          "./resources/lambda/networkconnector.js"
+        );
+        return {
+          policy: policyModule.LambdaNetworkConnectorPolicy,
+          schema: declaration.AWSNetworkConnectorResourceSchema,
+          outputsSchema: declaration.AWSNetworkConnectorOutputsSchema,
         };
       },
     },

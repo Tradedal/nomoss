@@ -23,58 +23,75 @@ const tagMap = (entries: ReadonlyArray<typeof tag.Type>) =>
  * @see ../../../../refs/aws-api-models/models/lambda/service/2015-03-31/lambda-2015-03-31.json (TagResource, ListTags, UntagResource)
  * @see ../resourceTags.ts (forResource)
  */
-export const makeLambdaTags = Effect.gen(function* () {
-  const lambda = yield* makeLambdaClient;
-  const shared = yield* AwsResourceTags;
-  const tags = shared.forResource({
-    declared: Schema.Array(declaration),
-    observed: Schema.Array(tag),
-    key: ({ Key }) => Key,
-  });
-
-  const plan = Effect.fn("LambdaTags.plan")(function* (
-    desired: ReadonlyArray<typeof declaration.Encoded> = [],
-    previous: ReadonlyArray<typeof declaration.Encoded> = [],
-  ) {
-    const { wanted, owned } = yield* Effect.all({
-      wanted: tags.prepare(desired),
-      owned: tags.prepare(previous),
+export const makeLambdaTagsFor = (
+  lambda: Pick<
+    Effect.Success<typeof makeLambdaClient>,
+    "listTags" | "tagResource" | "untagResource"
+  >,
+) =>
+  Effect.gen(function* () {
+    const shared = yield* AwsResourceTags;
+    const tags = shared.forResource({
+      declared: Schema.Array(declaration),
+      observed: Schema.Array(tag),
+      key: ({ Key }) => Key,
     });
-    const changes = tags.reconcile(wanted, owned);
 
-    const forArn = (Resource: string) => {
-      const read = Effect.fn("LambdaTags.read")(() =>
-        lambda.listTags({ Resource }).pipe(
-          Effect.map(({ Tags = {} }) =>
-            Arr.map(Record.toEntries(Tags), ([Key, Value]) => ({
-              Key,
-              Value,
-            })),
+    const plan = Effect.fn("LambdaTags.plan")(function* (
+      desired: ReadonlyArray<typeof declaration.Encoded> = [],
+      previous: ReadonlyArray<typeof declaration.Encoded> = [],
+    ) {
+      const { wanted, owned } = yield* Effect.all({
+        wanted: tags.prepare(desired),
+        owned: tags.prepare(previous),
+      });
+      const changes = tags.reconcile(wanted, owned);
+
+      const forArn = (Resource: string) => {
+        const read = Effect.fn("LambdaTags.read")(() =>
+          lambda.listTags({ Resource }).pipe(
+            Effect.map(({ Tags = {} }) =>
+              Arr.map(Record.toEntries(Tags), ([Key, Value]) => ({
+                Key,
+                Value,
+              })),
+            ),
           ),
-        ),
-      );
-      const apply = read().pipe(
-        changes.planWrites.incremental,
-        Stream.runForEach((write) =>
-          Match.value(write).pipe(
-            Match.tagsExhaustive({
-              RemoveTags: ({ tags }) =>
-                lambda.untagResource({
-                  Resource,
-                  TagKeys: Arr.map(tags, ({ Key }) => Key),
-                }),
-              UpsertTags: ({ tags }) =>
-                lambda.tagResource({ Resource, Tags: tagMap(tags) }),
-            }),
+        );
+        const apply = read().pipe(
+          changes.planWrites.incremental,
+          Stream.runForEach((write) =>
+            Match.value(write).pipe(
+              Match.tagsExhaustive({
+                RemoveTags: ({ tags }) =>
+                  lambda.untagResource({
+                    Resource,
+                    TagKeys: Arr.map(tags, ({ Key }) => Key),
+                  }),
+                UpsertTags: ({ tags }) =>
+                  lambda.tagResource({ Resource, Tags: tagMap(tags) }),
+              }),
+            ),
           ),
-        ),
-      );
+        );
 
-      return { apply, confirm: changes.confirm(read()) };
-    };
+        return { apply, confirm: changes.confirm(read()) };
+      };
 
-    return { createTags: tagMap(Record.values(wanted)), forArn };
+      return { createTags: tagMap(Record.values(wanted)), forArn };
+    });
+
+    return { plan };
   });
 
-  return { plan };
-});
+/**
+ * The Lambda client handles tags for functions and supporting resources. A
+ * MicroVM image uses the same ownership rules through its own service client,
+ * whose ARN schema accepts the image identifier.
+ *
+ * @see ../../../../refs/aws-api-models/models/lambda-microvms/service/2025-09-09/lambda-microvms-2025-09-09.json (TagResource)
+ */
+export const makeLambdaTags = Effect.flatMap(
+  makeLambdaClient,
+  makeLambdaTagsFor,
+);

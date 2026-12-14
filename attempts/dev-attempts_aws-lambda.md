@@ -25,6 +25,7 @@ The [Function policy](../providers/aws/management/lambda/functionPolicy.ts) uses
 - [x] A stack can [connect an EventBridge rule to a Lambda function](../providers/aws/eventBridgeLambda.ts). The [live report test](../tests/aws/native/lambda/eventBridge.integration.test.ts) delivered both payload versions to the same function, then removed the rule and invocation permission while keeping the function available.
 - [x] A stack can [publish Lambda versions and manage an alias](../tests/aws/lambdaRelease.test.ts). The earlier Function test updated code at one function ARN. The offline release test applies a new numbered version and moves the alias in one operation. It then restores the first version and invokes the alias at the same ARN through both changes. Teardown from an empty declaration removes the alias and clears the stack's saved state.
 - [x] A stack can [pause a queue mapping and later remove it](../tests/aws/lambdaEventSourceAndSigning.test.ts) while preserving the queue and its worker. The same suite verifies that a stack can move an attached signing configuration from Warn to Enforce while leaving the configuration and function at their existing ARNs.
+- [x] A stack can [manage the compute and VPC connections for a Lambda workload](../tests/aws/lambdaManagedCompute.test.ts). The offline capacity test raises the vCPU limit while the function stays on the same capacity provider. The MicroVM test revises the image and changes the connector protocol while the image keeps the same connector ARN. Teardown removes the managed resources from an empty declaration.
 
 ## Tasks
 
@@ -61,7 +62,8 @@ These resources extend what a stack can deploy around a function. They have sepa
 - [ ] Verify how AWS clears previously declared event source mapping settings when the update request has no documented reset value. The [mapping policy](../providers/aws/management/lambda/eventSourceMapping.ts) requires a replacement value because omitting those settings can leave the old values in place.
 - [ ] Add native management for [function URLs](dev-attempts_aws-lambda-function-url.md). [Asynchronous invocation settings](dev-attempts_aws-lambda-async-invocation.md) have their own tracker.
 - [ ] Let a stack enforce trusted code through CodeSigningConfig and the associated Signer resources. Verify that Lambda accepts trusted code and rejects untrusted code.
-- [ ] Manage CapacityProvider, MicrovmImage, and NetworkConnector so applications can declare the capacity, image, and network resources their functions depend on. Review all 13 Lambda types against the [coverage criteria](../docs/application/aws-resource-coverage.md#lambda) before closing that milestone.
+- [ ] Verify capacity provider settings and MicroVM image builds on AWS. Confirm a function uses its declared capacity provider and that AWS builds and runs an image through the declared connector. Establish how AWS restores default capacity provider scaling, telemetry, and network connector roles after the stack withdraws those settings.
+- [ ] Review all 13 CloudFormation Lambda types and any independently managed SDK resources against the [coverage criteria](../docs/application/aws-resource-coverage.md#lambda) before closing that milestone.
 
 ## References
 
@@ -70,3 +72,5 @@ The [resource management guide](../docs/development/effect-native-development.md
 ## Integration
 
 The `.nomoss/worktrees/lambda-coverage` worktree prepares `feature/aws-lambda-coverage` for local `dev`. Commit `8b3ab3f2` keeps available dependency outputs during planning. Commit `3f9fff77` adds version and alias management. The project type check, scoped lint, and 44 tests across the Lambda and shared stack suites passed for those changes.
+
+Commit `77fe6cdc` adds event source mapping and code signing configuration management. The project type check, scoped lint, and 16 tests across the focused Lambda suites passed.
