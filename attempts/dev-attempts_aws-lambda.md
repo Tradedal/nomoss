@@ -79,3 +79,5 @@ The `.nomoss/worktrees/lambda-coverage` worktree prepares `feature/aws-lambda-co
 Commit `77fe6cdc` adds event source mapping and code signing configuration management. The project type check, scoped lint, and 16 tests across the focused Lambda suites passed.
 
 Commit `b4aec5c1` adds capacity provider, network connector, and MicroVM image management. The project type check, scoped lint, and 18 tests across the focused Lambda suites passed.
+
+Commit `2ee9b540` adds web function, web revision, web traffic route, and MicroVM instance management. The project type check, scoped lint, and 20 tests across six Lambda suites passed. The historical version and resource policy ownership questions remain open. The integration owner merges the feature branch into local `dev` and regenerates the AWS declaration catalog there.
