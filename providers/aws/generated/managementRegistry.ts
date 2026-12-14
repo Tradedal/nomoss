@@ -1155,6 +1155,23 @@ export const awsManagementCatalog = {
         };
       },
     },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:lambda:microvm:create": {
+    resourceType: {
+      provider: "aws",
+      service: "lambda",
+      resource: "microvm",
+      operation: "create",
+    },
+    load: async () => {
+      const policyModule = await import("../management/lambda/microvm.js");
+      const declaration = await import("./resources/lambda/microvm.js");
+      return {
+        policy: policyModule.LambdaMicrovmPolicy,
+        schema: declaration.AWSMicrovmResourceSchema,
+        outputsSchema: declaration.AWSMicrovmOutputsSchema,
+      };
+    },
+  },
   "nomoss/providers/resourceCommandPolicyLayer/aws:lambda:microvmimage:create":
     {
       resourceType: {
@@ -1248,6 +1265,67 @@ export const awsManagementCatalog = {
       };
     },
   },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:lambda:webfunction:create": {
+    resourceType: {
+      provider: "aws",
+      service: "lambda",
+      resource: "webfunction",
+      operation: "create",
+    },
+    load: async () => {
+      const policyModule = await import("../management/lambda/webFunction.js");
+      const declaration = await import("./resources/lambda/webfunction.js");
+      return {
+        policy: policyModule.LambdaWebFunctionPolicy,
+        schema: declaration.AWSWebFunctionResourceSchema,
+        outputsSchema: declaration.AWSWebFunctionOutputsSchema,
+      };
+    },
+  },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:lambda:webfunctionendpoint:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "lambda",
+        resource: "webfunctionendpoint",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/lambda/webFunctionEndpoint.js"
+        );
+        const declaration = await import(
+          "./resources/lambda/webfunctionendpoint.js"
+        );
+        return {
+          policy: policyModule.LambdaWebFunctionEndpointPolicy,
+          schema: declaration.AWSWebFunctionEndpointResourceSchema,
+          outputsSchema: declaration.AWSWebFunctionEndpointOutputsSchema,
+        };
+      },
+    },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:lambda:webfunctionrevision:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "lambda",
+        resource: "webfunctionrevision",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/lambda/webFunctionRevision.js"
+        );
+        const declaration = await import(
+          "./resources/lambda/webfunctionrevision.js"
+        );
+        return {
+          policy: policyModule.LambdaWebFunctionRevisionPolicy,
+          schema: declaration.AWSWebFunctionRevisionResourceSchema,
+          outputsSchema: declaration.AWSWebFunctionRevisionOutputsSchema,
+        };
+      },
+    },
   "nomoss/providers/resourceCommandPolicyLayer/aws:logs:loggroup:create": {
     resourceType: {
       provider: "aws",

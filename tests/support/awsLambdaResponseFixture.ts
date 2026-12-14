@@ -17,6 +17,7 @@ import { Base64 } from "effect/encoding";
 import type { HttpClientRequest } from "effect/http";
 import type { makeAwsBootstrapAssetFixture } from "./awsBootstrapAssetFixture.js";
 import { makeAwsLambdaInfrastructureResponseFixture } from "./awsLambdaInfrastructureResponseFixture.js";
+import { makeAwsLambdaWebResponseFixture } from "./awsLambdaWebResponseFixture.js";
 
 const account = "123456789012";
 
@@ -79,6 +80,7 @@ export const makeAwsLambdaResponseFixture = Effect.fn(
   );
 
   const digest = yield* Digest.Digest;
+  const web = yield* makeAwsLambdaWebResponseFixture(region, account);
   const infrastructure = yield* makeAwsLambdaInfrastructureResponseFixture(
     region,
     account,
@@ -1098,142 +1100,161 @@ export const makeAwsLambdaResponseFixture = Effect.fn(
         policy,
         method: request.method,
         body: request.body,
-      }).pipe(
-        Match.when(
-          {
-            collection: Match.is(
-              "capacity-providers",
-              "network-connectors",
-              "microvm-images",
-            ),
-          },
-          ({ collection }) =>
-            infrastructure.respond(request, collection, arn, version),
-        ),
-        Match.when({ collection: "event-source-mappings" }, () =>
-          mappingRequest(arn, request),
-        ),
-        Match.when({ collection: "code-signing-configs" }, () =>
-          signingConfigRequest(arn, request),
-        ),
-        Match.when(
-          {
-            collection: "functions",
-            operation: "code-signing-config",
-            method: "GET",
-          },
-          () => getSigningAttachment(arn),
-        ),
-        Match.when({ collection: "functions", operation: "policy" }, () =>
-          grant(arn, request, url),
-        ),
-        Match.when({ collection: "layers", policy: "policy" }, () =>
-          grant(`${arn}:${version}`, request, url),
-        ),
-        Match.when({ collection: "layers", method: "POST" }, () => {
-          const LayerVersionArn = `arn:aws:lambda:${region}:${account}:layer:${arn}:1`;
-
-          return Ref.modify(versions, (current) => [
-            Response.json({ LayerVersionArn }, { status: 201 }),
-            HashSet.add(current, LayerVersionArn),
-          ]);
-        }),
-        Match.when({ collection: "layers", method: "GET" }, () =>
-          readLayer(url),
-        ),
-        Match.when({ collection: "layers", method: "DELETE" }, () =>
-          Ref.modify(versions, (current) => [
-            new Response(null, { status: 204 }),
-            HashSet.remove(current, `${arn}:${version}`),
-          ]),
-        ),
-        Match.when(
-          { date: "2021-10-31", collection: "functions", operation: "url" },
-          () => functionUrl(arn, request, url),
-        ),
-        Match.when(
-          {
-            collection: "functions",
-            operation: Match.is("versions", "aliases", "invocations"),
-          },
-          ({ operation }) => releaseRequest(arn, version, operation, request),
-        ),
-        Match.when(
-          {
-            date: "2015-03-31",
-            collection: "functions",
-            identity: "",
-            method: "GET",
-          },
-          listFunctions,
-        ),
-        Match.when(
-          {
-            date: "2015-03-31",
-            collection: "functions",
-            method: "POST",
-            body: { _tag: "Uint8Array" },
-          },
-          ({ body }) => create(body.body),
-        ),
-        Match.when(
-          {
-            date: "2015-03-31",
-            collection: "functions",
-            operation: "configuration",
-            method: "GET",
-          },
-          () =>
-            Option.match(Option.fromNullishOr(qualifier), {
-              onNone: () => read(arn),
-              onSome: (version) => versionResponse(arn, version),
-            }),
-        ),
-        Match.when(
-          {
-            date: "2015-03-31",
-            collection: "functions",
-            operation: "configuration",
-            method: "PUT",
-            body: { _tag: "Uint8Array" },
-          },
-          ({ body }) => updateConfiguration(arn, body.body),
-        ),
-        Match.when(
-          {
-            date: "2015-03-31",
-            collection: "functions",
-            operation: "code",
-            method: "PUT",
-            body: { _tag: "Uint8Array" },
-          },
-          ({ body }) => updateCode(arn, body.body),
-        ),
-        Match.when(
-          {
-            date: "2015-03-31",
-            collection: "functions",
-            operation: undefined,
-            method: "DELETE",
-          },
-          () =>
-            Option.match(Option.fromNullishOr(qualifier), {
-              onNone: () => deleteFunction(arn),
-              onSome: (version) => deleteVersion(arn, version),
-            }),
-        ),
-        Match.when({ date: "2017-03-31", collection: "tags" }, () =>
-          respondToTags(arn, request, url),
-        ),
-        Match.orElse(() =>
-          Effect.die(
-            new Error(
-              `Unexpected Lambda fixture request: ${request.method} ${url.href}`,
+      })
+        .pipe(
+          Match.when(
+            {
+              collection: Match.is(
+                "capacity-providers",
+                "network-connectors",
+                "microvm-images",
+                "microvms",
+              ),
+            },
+            ({ collection }) =>
+              infrastructure.respond(request, collection, arn, version),
+          ),
+          Match.when({ collection: "web-functions" }, () =>
+            web.respond(
+              request,
+              arn,
+              operation,
+              Option.map(
+                Option.fromUndefinedOr(version),
+                decodeURIComponent,
+              ).pipe(Option.getOrUndefined),
             ),
           ),
-        ),
-        Effect.orDie,
-      );
+        )
+        .pipe(
+          Match.when({ collection: "event-source-mappings" }, () =>
+            mappingRequest(arn, request),
+          ),
+          Match.when({ collection: "code-signing-configs" }, () =>
+            signingConfigRequest(arn, request),
+          ),
+          Match.when(
+            {
+              collection: "functions",
+              operation: "code-signing-config",
+              method: "GET",
+            },
+            () => getSigningAttachment(arn),
+          ),
+          Match.when({ collection: "functions", operation: "policy" }, () =>
+            grant(arn, request, url),
+          ),
+          Match.when({ collection: "layers", policy: "policy" }, () =>
+            grant(`${arn}:${version}`, request, url),
+          ),
+          Match.when({ collection: "layers", method: "POST" }, () => {
+            const LayerVersionArn = `arn:aws:lambda:${region}:${account}:layer:${arn}:1`;
+
+            return Ref.modify(versions, (current) => [
+              Response.json({ LayerVersionArn }, { status: 201 }),
+              HashSet.add(current, LayerVersionArn),
+            ]);
+          }),
+          Match.when({ collection: "layers", method: "GET" }, () =>
+            readLayer(url),
+          ),
+          Match.when({ collection: "layers", method: "DELETE" }, () =>
+            Ref.modify(versions, (current) => [
+              new Response(null, { status: 204 }),
+              HashSet.remove(current, `${arn}:${version}`),
+            ]),
+          ),
+          Match.when(
+            { date: "2021-10-31", collection: "functions", operation: "url" },
+            () => functionUrl(arn, request, url),
+          ),
+          Match.when(
+            {
+              collection: "functions",
+              operation: Match.is("versions", "aliases", "invocations"),
+            },
+            ({ operation }) => releaseRequest(arn, version, operation, request),
+          ),
+          Match.when(
+            {
+              date: "2015-03-31",
+              collection: "functions",
+              identity: "",
+              method: "GET",
+            },
+            listFunctions,
+          ),
+          Match.when(
+            {
+              date: "2015-03-31",
+              collection: "functions",
+              method: "POST",
+              body: { _tag: "Uint8Array" },
+            },
+            ({ body }) => create(body.body),
+          ),
+          Match.when(
+            {
+              date: "2015-03-31",
+              collection: "functions",
+              operation: "configuration",
+              method: "GET",
+            },
+            () =>
+              Option.match(Option.fromNullishOr(qualifier), {
+                onNone: () => read(arn),
+                onSome: (version) => versionResponse(arn, version),
+              }),
+          ),
+          Match.when(
+            {
+              date: "2015-03-31",
+              collection: "functions",
+              operation: "configuration",
+              method: "PUT",
+              body: { _tag: "Uint8Array" },
+            },
+            ({ body }) => updateConfiguration(arn, body.body),
+          ),
+          Match.when(
+            {
+              date: "2015-03-31",
+              collection: "functions",
+              operation: "code",
+              method: "PUT",
+              body: { _tag: "Uint8Array" },
+            },
+            ({ body }) => updateCode(arn, body.body),
+          ),
+          Match.when(
+            {
+              date: "2015-03-31",
+              collection: "functions",
+              operation: undefined,
+              method: "DELETE",
+            },
+            () =>
+              Option.match(Option.fromNullishOr(qualifier), {
+                onNone: () => deleteFunction(arn),
+                onSome: (version) => deleteVersion(arn, version),
+              }),
+          ),
+          Match.when({ date: "2017-03-31", collection: "tags" }, () =>
+            respondToTags(arn, request, url),
+          ),
+          Match.when(
+            { date: "2025-03-07", collection: "tags", method: "GET" },
+            () => Effect.succeed(Response.json({ Tags: {} })),
+          ),
+          Match.orElse(() =>
+            Effect.die(
+              new Error(
+                `Unexpected Lambda fixture request: ${request.method} ${url.href}`,
+              ),
+            ),
+          ),
+          Effect.orDie,
+        );
     },
   );
 

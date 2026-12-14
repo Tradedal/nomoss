@@ -1311,6 +1311,24 @@
       "sha256": "0ebbb8ddf880d60709dd9ed42ed1f4411b3a0a8dd4c3c6064f1573d90e7005a0"
     },
     {
+      "sdk": "AWS::Lambda::Microvm",
+      "management": { "module": "lambda/microvm", "export": "LambdaMicrovmPolicy" }
+    },
+    {
+      "sdk": "AWS::Lambda::WebFunction",
+      "management": { "module": "lambda/webFunction", "export": "LambdaWebFunctionPolicy" },
+      "stableOutputsOnUpdate": ["FunctionArn"]
+    },
+    {
+      "sdk": "AWS::Lambda::WebFunctionRevision",
+      "management": { "module": "lambda/webFunctionRevision", "export": "LambdaWebFunctionRevisionPolicy" }
+    },
+    {
+      "sdk": "AWS::Lambda::WebFunctionEndpoint",
+      "management": { "module": "lambda/webFunctionEndpoint", "export": "LambdaWebFunctionEndpointPolicy" },
+      "stableOutputsOnUpdate": ["FunctionArn", "EndpointArn", "DomainName"]
+    },
+    {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-s3-accesspoint.json",
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "8537fc1991ee89ea64b993a52d553b636ee713dd3a8257e2ce60e6e97c97b814"
@@ -2782,6 +2800,36 @@
             "cloudformationType": "AWS::Lambda::NetworkConnector",
             "propertyPath": "/properties/Arn"
           }
+        ]
+      }
+    },
+    "AWS::Lambda::Microvm": {
+      "relationships": {
+        "ImageIdentifier": [
+          { "cloudformationType": "AWS::Lambda::MicrovmImage", "propertyPath": "/properties/ImageArn" }
+        ],
+        "ImageVersion": [
+          { "cloudformationType": "AWS::Lambda::MicrovmImage", "propertyPath": "/properties/LatestActiveImageVersion" }
+        ],
+        "EgressNetworkConnectors": [
+          { "cloudformationType": "AWS::Lambda::NetworkConnector", "propertyPath": "/properties/Arn" }
+        ]
+      }
+    },
+    "AWS::Lambda::WebFunctionRevision": {
+      "relationships": {
+        "FunctionName": [
+          { "cloudformationType": "AWS::Lambda::WebFunction", "propertyPath": "/properties/FunctionArn" }
+        ]
+      }
+    },
+    "AWS::Lambda::WebFunctionEndpoint": {
+      "relationships": {
+        "FunctionName": [
+          { "cloudformationType": "AWS::Lambda::WebFunction", "propertyPath": "/properties/FunctionArn" }
+        ],
+        "RevisionWeights/revisionId": [
+          { "cloudformationType": "AWS::Lambda::WebFunctionRevision", "propertyPath": "/properties/RevisionId" }
         ]
       }
     },

@@ -57,6 +57,10 @@ export const makeAwsLambdaInfrastructureResponseFixture = Effect.fn(
   const versions = yield* Ref.make(
     HashMap.empty<string, Microvms.GetMicrovmImageVersionResponseContent>(),
   );
+  const runs = yield* Ref.make(
+    HashMap.empty<string, Microvms.GetMicrovmResponseContent>(),
+  );
+  const nextRun = yield* Ref.make(0);
   const arn = (kind: string, name: string) =>
     `arn:aws:lambda:${region}:${account}:${kind}:${name}`;
 
@@ -320,6 +324,50 @@ export const makeAwsLambdaInfrastructureResponseFixture = Effect.fn(
     return Response.json({ imageIdentifier: key, state: "DELETED" });
   });
 
+  const runImage = Effect.fnUntraced(
+    function* (body: Uint8Array) {
+      const props = yield* decode(Microvms.RunMicrovmRequest, body);
+      const image = yield* Ref.get(images).pipe(
+        Effect.map(HashMap.get(props.imageIdentifier)),
+        Effect.flatMap(Effect.fromOption),
+      );
+      const microvmId = `run-${yield* Ref.updateAndGet(nextRun, (value) => value + 1)}`;
+      const imageVersion = yield* Effect.fromNullishOr(
+        props.imageVersion ?? image.latestActiveImageVersion,
+      );
+      const running: Microvms.GetMicrovmResponseContent = {
+        ...props,
+        microvmId,
+        imageArn: image.imageArn,
+        imageVersion,
+        state: "RUNNING",
+        endpoint: `https://${microvmId}.example.test`,
+        maximumDurationInSeconds: props.maximumDurationInSeconds ?? 3600,
+        startedAt: image.createdAt,
+      };
+
+      yield* Ref.update(runs, HashMap.set(microvmId, running));
+      return Response.json(running);
+    },
+    Effect.catchTag("NoSuchElementError", () => Effect.sync(missing)),
+  );
+
+  const readRun = (id: string) =>
+    Ref.get(runs).pipe(
+      Effect.map((values) =>
+        Option.match(HashMap.get(values, id), {
+          onNone: missing,
+          onSome: (value) => Response.json(value),
+        }),
+      ),
+    );
+
+  const terminateRun = (id: string) =>
+    Ref.update(
+      runs,
+      HashMap.modify(id, (current) => ({ ...current, state: "TERMINATED" })),
+    ).pipe(Effect.map(() => new Response(null, { status: 200 })));
+
   const respond = (
     request: HttpClientRequest.HttpClientRequest,
     collection: string,
@@ -331,6 +379,20 @@ export const makeAwsLambdaInfrastructureResponseFixture = Effect.fn(
       method: request.method,
       body: request.body,
     }).pipe(
+      Match.when(
+        {
+          collection: "microvms",
+          method: "POST",
+          body: { _tag: "Uint8Array" },
+        },
+        ({ body }) => runImage(body.body),
+      ),
+      Match.when({ collection: "microvms", method: "GET" }, () =>
+        readRun(identity),
+      ),
+      Match.when({ collection: "microvms", method: "DELETE" }, () =>
+        terminateRun(identity),
+      ),
       Match.when(
         {
           collection: "capacity-providers",

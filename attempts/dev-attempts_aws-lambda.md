@@ -26,6 +26,7 @@ The [Function policy](../providers/aws/management/lambda/functionPolicy.ts) uses
 - [x] A stack can [publish Lambda versions and manage an alias](../tests/aws/lambdaRelease.test.ts). The earlier Function test updated code at one function ARN. The offline release test applies a new numbered version and moves the alias in one operation. It then restores the first version and invokes the alias at the same ARN through both changes. Teardown from an empty declaration removes the alias and clears the stack's saved state.
 - [x] A stack can [pause a queue mapping and later remove it](../tests/aws/lambdaEventSourceAndSigning.test.ts) while preserving the queue and its worker. The same suite verifies that a stack can move an attached signing configuration from Warn to Enforce while leaving the configuration and function at their existing ARNs.
 - [x] A stack can [manage the compute and VPC connections for a Lambda workload](../tests/aws/lambdaManagedCompute.test.ts). The offline capacity test raises the vCPU limit while the function stays on the same capacity provider. The MicroVM test revises the image and changes the connector protocol while the image keeps the same connector ARN. Teardown removes the managed resources from an empty declaration.
+- [x] A stack can [publish a Lambda web revision and run a MicroVM from a managed image](../tests/aws/lambdaSdkResources.test.ts). The web test promotes a revision at the same domain and withdraws the preview rate limit. The inspection test runs the image's current version and terminates the instance while keeping the image available.
 
 ## Tasks
 
@@ -63,7 +64,9 @@ These resources extend what a stack can deploy around a function. They have sepa
 - [ ] Add native management for [function URLs](dev-attempts_aws-lambda-function-url.md). [Asynchronous invocation settings](dev-attempts_aws-lambda-async-invocation.md) have their own tracker.
 - [ ] Let a stack enforce trusted code through CodeSigningConfig and the associated Signer resources. Verify that Lambda accepts trusted code and rejects untrusted code.
 - [ ] Verify capacity provider settings and MicroVM image builds on AWS. Confirm a function uses its declared capacity provider and that AWS builds and runs an image through the declared connector. Establish how AWS restores default capacity provider scaling, telemetry, and network connector roles after the stack withdraws those settings.
-- [ ] Review all 13 CloudFormation Lambda types and any independently managed SDK resources against the [coverage criteria](../docs/application/aws-resource-coverage.md#lambda) before closing that milestone.
+- [ ] Establish ownership rules for whole Lambda resource policies before registering them. The [Lambda model](../refs/aws-api-models/models/lambda/service/2015-03-31/lambda-2015-03-31.json) says PutResourcePolicy replaces permissions created by AddPermission. The [Web Lambda model](../refs/aws-api-models/models/lambda-web/service/2025-03-07/lambda-web-2025-03-07.json) allows checks against an existing revision. Its create request needs a safe way to claim a policy that is still absent when the write occurs.
+- [ ] Decide whether to support management of existing historical network connector and MicroVM image versions. Lambda creates these versions through parent create and update requests. The version APIs expose separate read and removal operations, and MicroVM images expose a version status update. A standalone declaration needs a way to claim an existing version without creating a new parent build or deleting versions that the stack does not own.
+- [ ] Validate the [SDK-only resources](../tests/aws/lambdaSdkResources.test.ts) on AWS. Verify the web domain serves the selected revision and a running MicroVM can serve the inspection request. The MicroVM API supplies session tokens and suspend and resume actions at run time. The instance declaration manages the lifecycle from provisioning to termination and leaves those actions available through the generated client.
 
 ## References
 
@@ -74,3 +77,5 @@ The [resource management guide](../docs/development/effect-native-development.md
 The `.nomoss/worktrees/lambda-coverage` worktree prepares `feature/aws-lambda-coverage` for local `dev`. Commit `8b3ab3f2` keeps available dependency outputs during planning. Commit `3f9fff77` adds version and alias management. The project type check, scoped lint, and 44 tests across the Lambda and shared stack suites passed for those changes.
 
 Commit `77fe6cdc` adds event source mapping and code signing configuration management. The project type check, scoped lint, and 16 tests across the focused Lambda suites passed.
+
+Commit `b4aec5c1` adds capacity provider, network connector, and MicroVM image management. The project type check, scoped lint, and 18 tests across the focused Lambda suites passed.
