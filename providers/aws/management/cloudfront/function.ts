@@ -9,7 +9,6 @@ import {
   Boolean as Bool,
   Context,
   Effect,
-  Equal,
   Layer,
   Option,
   Record,
@@ -28,8 +27,13 @@ import {
   ResourceLifecycle,
   type ResourceUpdate,
 } from "nomoss/core/resource/resourceLifecycle";
-import { ResourceStabilization } from "nomoss/core/resource/resourceStabilization";
 import { AWSFunctionRequestSchema } from "../../generated/resources/cloudfront/function.js";
+import {
+  functionCode,
+  functionConfig,
+  sameFunctionVersion,
+  waitForFunctionVersion,
+} from "./functionVersions.js";
 import { cloudFrontTags } from "./tags.js";
 
 const identity = Schema.Struct({ FunctionARN: AwsArn });
@@ -51,22 +55,6 @@ const observation = identity.mapFields(
 const absent = AwsServiceError.hasCode("NoSuchFunctionExists");
 const wait = "2 minutes";
 
-const sameVersion = (
-  desired: Pick<
-    CloudFront.UpdateFunctionRequest,
-    "FunctionCode" | "FunctionConfig"
-  >,
-  actual: typeof stage.Type | undefined,
-) =>
-  actual !== undefined &&
-  desired.FunctionCode === actual.FunctionCode &&
-  desired.FunctionConfig.Comment === actual.FunctionConfig.Comment &&
-  desired.FunctionConfig.Runtime === actual.FunctionConfig.Runtime &&
-  Equal.equals(
-    desired.FunctionConfig.KeyValueStoreAssociations?.Items ?? [],
-    actual.FunctionConfig.KeyValueStoreAssociations?.Items ?? [],
-  );
-
 /**
  * A distribution can use the function ARN after CloudFront confirms the
  * declared code in LIVE. The same ARN stays attached when publication copies
@@ -81,7 +69,7 @@ export class CloudFrontFunctionPolicy extends Context.Service<CloudFrontFunction
       const cloudFront = yield* makeCloudFrontClient;
       const model = yield* ResourceModel;
       const resources = yield* ResourceLifecycle;
-      const stabilization = yield* ResourceStabilization;
+      const waitForVersion = yield* waitForFunctionVersion;
       const tags = yield* cloudFrontTags();
 
       const nameFromArn = Effect.fnUntraced(function* (arn: AwsArn) {
@@ -181,18 +169,12 @@ export class CloudFrontFunctionPolicy extends Context.Service<CloudFrontFunction
 
       const prepare = Effect.fnUntraced(function* (node: ResourceNode) {
         const props = yield* model.decodeProps(node, AWSFunctionRequestSchema);
-        const Items = props.FunctionConfig.KeyValueStoreAssociations ?? [];
         const request = yield* Schema.decodeUnknownEffect(
           Schema.toType(CloudFront.CreateFunctionRequest),
         )({
           Name: props.Name,
-          FunctionConfig: {
-            ...props.FunctionConfig,
-            KeyValueStoreAssociations: { Quantity: Items.length, Items },
-          },
-          FunctionCode: Base64.encode(
-            new TextEncoder().encode(props.FunctionCode),
-          ),
+          FunctionConfig: functionConfig(props.FunctionConfig),
+          FunctionCode: functionCode(props.FunctionCode),
         });
         const ownedTags = yield* tags.prepare(props.Tags ?? []);
 
@@ -215,25 +197,27 @@ export class CloudFrontFunctionPolicy extends Context.Service<CloudFrontFunction
             cloudFront.updateFunction({ ...desired.request, IfMatch }),
           ),
           Effect.when(
-            Effect.succeed(!sameVersion(desired.request, found.Development)),
+            Effect.succeed(
+              !sameFunctionVersion(desired.request, found.Development),
+            ),
           ),
         );
 
         // PublishFunction requires the current DEVELOPMENT ETag. A retry can
         // leave the desired code in DEVELOPMENT while LIVE has an older copy.
         // See refs/aws-api-models/models/cloudfront/service/2020-05-31/cloudfront-2020-05-31.json (PublishFunctionRequest.IfMatch).
-        yield* readStage(desired.request.Name, "DEVELOPMENT").pipe(
-          Effect.map(
-            Option.filter((entry) => sameVersion(desired.request, entry)),
-          ),
-          stabilization.waitForPresence(wait),
+        yield* waitForVersion(
+          readStage(desired.request.Name, "DEVELOPMENT"),
+          (entry) => sameFunctionVersion(desired.request, entry),
+        ).pipe(
           Effect.tap((entry) => verifyArn(FunctionARN, entry.FunctionARN)),
           Effect.flatMap(({ ETag: IfMatch }) =>
             cloudFront.publishFunction({ Name: desired.request.Name, IfMatch }),
           ),
           Effect.when(
             Effect.succeed(
-              desired.publish && !sameVersion(desired.request, found.Live),
+              desired.publish &&
+                !sameFunctionVersion(desired.request, found.Live),
             ),
           ),
         );
@@ -246,8 +230,9 @@ export class CloudFrontFunctionPolicy extends Context.Service<CloudFrontFunction
 
         return (actual: typeof observation.Type) =>
           Effect.succeed(
-            sameVersion(desired.request, actual.Development) &&
-              (!desired.publish || sameVersion(desired.request, actual.Live)),
+            sameFunctionVersion(desired.request, actual.Development) &&
+              (!desired.publish ||
+                sameFunctionVersion(desired.request, actual.Live)),
           ).pipe(
             Effect.flatMap(
               Bool.match({

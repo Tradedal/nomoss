@@ -11,7 +11,12 @@ type ConfigurationType =
   | "PublicKey"
   | "CloudFrontOriginAccessIdentity"
   | "ContinuousDeploymentPolicy";
-type DeploymentType = "AnycastIpList" | "TrustStore" | "VpcOrigin";
+type DeploymentType =
+  | "AnycastIpList"
+  | "TrustStore"
+  | "VpcOrigin"
+  | "ConnectionGroup"
+  | "DistributionTenant";
 type Deployment = {
   readonly id: string;
   readonly arn: string;
@@ -50,6 +55,7 @@ export const makeAwsCloudFrontResponseFixture = Effect.fnUntraced(function* (
     HashMap.empty<
       string,
       {
+        readonly name: string;
         readonly development: Version;
         readonly live?: Version;
       }
@@ -68,15 +74,34 @@ export const makeAwsCloudFrontResponseFixture = Effect.fnUntraced(function* (
     `arn:aws:cloudfront::${account}:function/${name}`;
 
   const functionSummary = (
+    id: string,
     name: string,
     version: Version,
     stage: string,
     status: number,
+    connection: boolean,
   ) =>
     new Response(
-      `<FunctionSummary><Name>${name}</Name><FunctionConfig>${version.configuration}</FunctionConfig>` +
-        `<FunctionMetadata><FunctionARN>${functionArn(name)}</FunctionARN><Stage>${stage}</Stage>` +
-        `<LastModifiedTime>${timestamp}</LastModifiedTime></FunctionMetadata></FunctionSummary>`,
+      Match.value(connection).pipe(
+        Match.when(
+          true,
+          () =>
+            `<ConnectionFunctionSummary><Id>${id}</Id><Name>${name}</Name>` +
+            `<ConnectionFunctionConfig>${version.configuration}</ConnectionFunctionConfig>` +
+            `<ConnectionFunctionArn>arn:aws:cloudfront::${account}:connection-function/${id}</ConnectionFunctionArn>` +
+            `<Stage>${stage}</Stage><Status>${Match.value(stage).pipe(
+              Match.when("LIVE", () => "DEPLOYED"),
+              Match.orElse(() => "UNPUBLISHED"),
+            )}</Status>` +
+            `<CreatedTime>${timestamp}</CreatedTime><LastModifiedTime>${timestamp}</LastModifiedTime></ConnectionFunctionSummary>`,
+        ),
+        Match.orElse(
+          () =>
+            `<FunctionSummary><Name>${name}</Name><FunctionConfig>${version.configuration}</FunctionConfig>` +
+            `<FunctionMetadata><FunctionARN>${functionArn(name)}</FunctionARN><Stage>${stage}</Stage>` +
+            `<LastModifiedTime>${timestamp}</LastModifiedTime></FunctionMetadata></FunctionSummary>`,
+        ),
+      ),
       {
         status,
         headers: { etag: version.etag, "content-type": "application/xml" },
@@ -111,9 +136,20 @@ export const makeAwsCloudFrontResponseFixture = Effect.fnUntraced(function* (
     stage: string,
     match: string | undefined,
     xml: string,
+    connection = false,
   ) {
-    const configuration = element(xml, "FunctionConfig");
-    const code = element(xml, "FunctionCode");
+    const { kind, missing } = Match.value(connection).pipe(
+      Match.when(true, () => ({
+        kind: "ConnectionFunction",
+        missing: "EntityNotFound",
+      })),
+      Match.orElse(() => ({
+        kind: "Function",
+        missing: "NoSuchFunctionExists",
+      })),
+    );
+    const configuration = element(xml, `${kind}Config`);
+    const code = element(xml, `${kind}Code`);
     const activeDistributions = yield* Ref.get(distributions);
     const availableStores = yield* Ref.get(stores);
     const referencedStore = element(configuration ?? "", "KeyValueStoreARN");
@@ -126,6 +162,9 @@ export const makeAwsCloudFrontResponseFixture = Effect.fnUntraced(function* (
 
     return yield* Ref.modify(functions, (items) => {
       const previous = Option.getOrUndefined(HashMap.get(items, name));
+      const functionName = previous?.name ?? element(xml, "Name") ?? name;
+      const describe = (version: Version, stage: string, status: number) =>
+        functionSummary(name, functionName, version, stage, status, connection);
       const version = {
         configuration: configuration ?? "",
         code: code ?? "",
@@ -150,8 +189,11 @@ export const makeAwsCloudFrontResponseFixture = Effect.fnUntraced(function* (
           { method: "POST", action: undefined, previous: undefined },
           () =>
             [
-              functionSummary(name, version, "DEVELOPMENT", 201),
-              HashMap.set(items, name, { development: version }),
+              describe(version, "DEVELOPMENT", 201),
+              HashMap.set(items, name, {
+                name: functionName,
+                development: version,
+              }),
             ] as const,
         ),
         Match.when(
@@ -164,8 +206,8 @@ export const makeAwsCloudFrontResponseFixture = Effect.fnUntraced(function* (
             [
               Option.fromUndefinedOr(observed).pipe(
                 Option.match({
-                  onSome: (found) => functionSummary(name, found, stage, 200),
-                  onNone: () => response("NoSuchFunctionExists", 404),
+                  onSome: (found) => describe(found, stage, 200),
+                  onNone: () => response(missing, 404),
                 }),
               ),
               items,
@@ -187,7 +229,7 @@ export const makeAwsCloudFrontResponseFixture = Effect.fnUntraced(function* (
                         },
                       },
                     ),
-                  onNone: () => response("NoSuchFunctionExists", 404),
+                  onNone: () => response(missing, 404),
                 }),
               ),
               items,
@@ -195,7 +237,7 @@ export const makeAwsCloudFrontResponseFixture = Effect.fnUntraced(function* (
         ),
         Match.when(
           { previous: undefined },
-          () => [response("NoSuchFunctionExists", 404), items] as const,
+          () => [response(missing, 404), items] as const,
         ),
         Match.when({ previous: Match.defined }, ({ previous }) =>
           Match.value({
@@ -211,7 +253,7 @@ export const makeAwsCloudFrontResponseFixture = Effect.fnUntraced(function* (
               { method: "PUT", action: undefined },
               () =>
                 [
-                  functionSummary(name, version, "DEVELOPMENT", 200),
+                  describe(version, "DEVELOPMENT", 200),
                   HashMap.set(items, name, {
                     ...previous,
                     development: version,
@@ -222,7 +264,7 @@ export const makeAwsCloudFrontResponseFixture = Effect.fnUntraced(function* (
               { method: "POST", action: "publish" },
               () =>
                 [
-                  functionSummary(name, previous.development, "LIVE", 200),
+                  describe(previous.development, "LIVE", 200),
                   HashMap.set(items, name, {
                     ...previous,
                     live: previous.development,
@@ -232,9 +274,13 @@ export const makeAwsCloudFrontResponseFixture = Effect.fnUntraced(function* (
             Match.when({ method: "DELETE", action: undefined }, () => {
               const associated = HashMap.some(
                 activeDistributions,
-                (distribution) =>
-                  element(distribution.configuration, "FunctionARN") ===
-                  functionArn(name),
+                ({ configuration }) =>
+                  element(configuration, "FunctionARN") === functionArn(name) ||
+                  element(
+                    element(configuration, "ConnectionFunctionAssociation") ??
+                      "",
+                    "Id",
+                  ) === name,
               );
               return Match.value(associated).pipe(
                 Match.when(
@@ -265,6 +311,10 @@ export const makeAwsCloudFrontResponseFixture = Effect.fnUntraced(function* (
     configuration: string,
   ) {
     const declaredArn = element(configuration, "FunctionARN");
+    const connectionId = element(
+      element(configuration, "ConnectionFunctionAssociation") ?? "",
+      "Id",
+    );
     const logArn = element(configuration, "RealtimeLogConfigArn");
     const cloudFrontFunctions = yield* Ref.get(functions);
     const logConfigs = yield* Ref.get(logging);
@@ -274,6 +324,12 @@ export const makeAwsCloudFrontResponseFixture = Effect.fnUntraced(function* (
         resource.live !== undefined && functionArn(name) === declaredArn,
     );
     const validFunction = declaredArn === undefined || available;
+    const validConnection =
+      connectionId === undefined ||
+      Option.exists(
+        HashMap.get(cloudFrontFunctions, connectionId),
+        (resource) => resource.live !== undefined,
+      );
     const validLogging =
       logArn === undefined || HashMap.has(logConfigs, logArn);
 
@@ -295,7 +351,7 @@ export const makeAwsCloudFrontResponseFixture = Effect.fnUntraced(function* (
       return Match.value({
         method,
         previous,
-        validFunction,
+        validFunction: validFunction && validConnection,
         validLogging,
       }).pipe(
         Match.when(
@@ -743,11 +799,16 @@ export const makeAwsCloudFrontResponseFixture = Effect.fnUntraced(function* (
         Match.when("TrustStore", () => "trust-store"),
         Match.when("AnycastIpList", () => "anycast-ip-list"),
         Match.when("VpcOrigin", () => "vpcorigin"),
+        Match.when("ConnectionGroup", () => "connection-group"),
+        Match.when("DistributionTenant", () => "distribution-tenant"),
         Match.exhaustive,
       );
       const arn = `arn:aws:cloudfront::${account}:${qualifier}/${id}`;
       const etag = updatedETag(current?.etag ?? "deployment");
       const previous = current?.settings ?? "";
+      const resultingField = (field: string, fallback = "") =>
+        element(xml, field) ?? element(previous, field) ?? fallback;
+      const hasGroup = (group: string) => HashMap.has(entries, group);
       const settings = Match.value(type).pipe(
         Match.when(
           "VpcOrigin",
@@ -782,6 +843,21 @@ export const makeAwsCloudFrontResponseFixture = Effect.fnUntraced(function* (
 
           return `<Name>${name}</Name><IpCount>${count}</IpCount><IpAddressType>${addressType}</IpAddressType><AnycastIps>${ips}</AnycastIps>`;
         }),
+        Match.when(
+          "ConnectionGroup",
+          () =>
+            `<Name>${resultingField("Name")}</Name><Enabled>${resultingField("Enabled", "true")}</Enabled>` +
+            `<Ipv6Enabled>${resultingField("Ipv6Enabled", "true")}</Ipv6Enabled>` +
+            `<RoutingEndpoint>${id}.cloudfront.net</RoutingEndpoint><CreatedTime>${timestamp}</CreatedTime>`,
+        ),
+        Match.when(
+          "DistributionTenant",
+          () =>
+            `<Name>${resultingField("Name")}</Name><Enabled>${resultingField("Enabled", "true")}</Enabled>` +
+            `<DistributionId>${resultingField("DistributionId")}</DistributionId>` +
+            `<ConnectionGroupId>${resultingField("ConnectionGroupId")}</ConnectionGroupId>` +
+            `<Domains>${resultingField("Domains")}</Domains><CreatedTime>${timestamp}</CreatedTime>`,
+        ),
         Match.exhaustive,
       );
       const describe = (resource: Deployment, status: number) => {
@@ -801,8 +877,28 @@ export const makeAwsCloudFrontResponseFixture = Effect.fnUntraced(function* (
         );
       };
       const next = { id, arn, settings, etag, ready: false };
+      const associated =
+        type === "ConnectionGroup" &&
+        HashMap.some(
+          entries,
+          (entry) => element(entry.settings, "ConnectionGroupId") === id,
+        );
+      const canDelete = !Match.value(type).pipe(
+        Match.when(
+          Match.is("ConnectionGroup", "DistributionTenant"),
+          () => element(previous, "Enabled") !== "false",
+        ),
+        Match.orElse(() => false),
+      );
+      const invalidGroup =
+        type === "DistributionTenant" &&
+        !hasGroup(resultingField("ConnectionGroupId"));
 
-      return Match.value({ method, current }).pipe(
+      return Match.value({ method, current, invalidGroup }).pipe(
+        Match.when(
+          { method: "POST", invalidGroup: true },
+          () => [response("EntityNotFound", 404), entries] as const,
+        ),
         Match.when(
           { method: "POST", current: undefined },
           () =>
@@ -810,7 +906,14 @@ export const makeAwsCloudFrontResponseFixture = Effect.fnUntraced(function* (
               describe(
                 next,
                 Match.value(type).pipe(
-                  Match.when("TrustStore", () => 201),
+                  Match.when(
+                    Match.is(
+                      "TrustStore",
+                      "ConnectionGroup",
+                      "DistributionTenant",
+                    ),
+                    () => 201,
+                  ),
                   Match.orElse(() => 202),
                 ),
               ),
@@ -822,7 +925,12 @@ export const makeAwsCloudFrontResponseFixture = Effect.fnUntraced(function* (
           () => [response("EntityNotFound", 404), entries] as const,
         ),
         Match.when({ current: Match.defined }, ({ current }) =>
-          Match.value({ method, stale: current.etag !== match }).pipe(
+          Match.value({
+            method,
+            stale: current.etag !== match,
+            associated,
+            canDelete,
+          }).pipe(
             Match.when(
               { method: "GET" },
               () =>
@@ -847,6 +955,18 @@ export const makeAwsCloudFrontResponseFixture = Effect.fnUntraced(function* (
                     ),
                   ),
                   HashMap.set(entries, id, next),
+                ] as const,
+            ),
+            Match.when(
+              { method: "DELETE", canDelete: false },
+              () => [response("ResourceNotDisabled", 409), entries] as const,
+            ),
+            Match.when(
+              { method: "DELETE", associated: true },
+              () =>
+                [
+                  response("CannotDeleteEntityWhileInUse", 409),
+                  entries,
                 ] as const,
             ),
             Match.when(
@@ -878,6 +998,17 @@ export const makeAwsCloudFrontResponseFixture = Effect.fnUntraced(function* (
           url.searchParams.get("Stage") ?? "DEVELOPMENT",
           match,
           xml,
+        ),
+      ),
+      Match.when("connection-function", () =>
+        requestFunction(
+          method,
+          id ?? `cf_${element(xml, "Name")}`,
+          action,
+          url.searchParams.get("Stage") ?? "DEVELOPMENT",
+          match,
+          xml,
+          true,
         ),
       ),
       Match.when("distribution", () =>
@@ -935,6 +1066,12 @@ export const makeAwsCloudFrontResponseFixture = Effect.fnUntraced(function* (
       ),
       Match.when("trust-store", () =>
         requestDeployment("TrustStore", method, id, match, xml),
+      ),
+      Match.when("connection-group", () =>
+        requestDeployment("ConnectionGroup", method, id, match, xml),
+      ),
+      Match.when("distribution-tenant", () =>
+        requestDeployment("DistributionTenant", method, id, match, xml),
       ),
       Match.orElseAbsurd,
     );

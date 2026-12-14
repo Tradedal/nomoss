@@ -360,7 +360,27 @@ const ConnectionMode = Schema.Literals(["direct", "tenant-only"]).annotate({
 });
 
 const ConnectionFunctionAssociation = Schema.Struct({
-  Id: Schema.String.annotate({ description: "The association's ID." }),
+  Id: Schema.Union([
+    Schema.Union([
+      ResourceReferenceSchema(
+        Schema.Struct({
+          provider: Schema.Literal("aws"),
+          service: Schema.Literal("cloudfront"),
+          resource: Schema.Literal("connectionfunction"),
+        }),
+        {
+          value: null,
+          outputs: [
+            {
+              source: ["Id"],
+              target: [],
+            },
+          ],
+        },
+      ).annotate({ expected: "ResourceEntity" }),
+    ]),
+    Schema.String.annotate({ description: "The association's ID." }),
+  ]),
 }).annotate({
   description: "A connection function association.",
   identifier: "ConnectionFunctionAssociation",
@@ -982,7 +1002,27 @@ const VpcOriginConfig = Schema.Struct({
         "The account ID of the AWS-account that owns the VPC origin.",
     }),
   ),
-  VpcOriginId: Schema.String.annotate({ description: "The VPC origin ID." }),
+  VpcOriginId: Schema.Union([
+    Schema.Union([
+      ResourceReferenceSchema(
+        Schema.Struct({
+          provider: Schema.Literal("aws"),
+          service: Schema.Literal("cloudfront"),
+          resource: Schema.Literal("vpcorigin"),
+        }),
+        {
+          value: null,
+          outputs: [
+            {
+              source: ["Id"],
+              target: [],
+            },
+          ],
+        },
+      ).annotate({ expected: "ResourceEntity" }),
+    ]),
+    Schema.String.annotate({ description: "The VPC origin ID." }),
+  ]),
 }).annotate({
   description: "An Amazon CloudFront VPC origin configuration.",
   identifier: "VpcOriginConfig",
@@ -1197,7 +1237,27 @@ const ViewerMtlsMode = Schema.Literals([
 ]).annotate({ identifier: "ViewerMtlsMode" });
 
 const TrustStoreConfig = Schema.Struct({
-  TrustStoreId: Schema.String.annotate({ description: "The trust store ID." }),
+  TrustStoreId: Schema.Union([
+    Schema.Union([
+      ResourceReferenceSchema(
+        Schema.Struct({
+          provider: Schema.Literal("aws"),
+          service: Schema.Literal("cloudfront"),
+          resource: Schema.Literal("truststore"),
+        }),
+        {
+          value: null,
+          outputs: [
+            {
+              source: ["Id"],
+              target: [],
+            },
+          ],
+        },
+      ).annotate({ expected: "ResourceEntity" }),
+    ]),
+    Schema.String.annotate({ description: "The trust store ID." }),
+  ]),
   AdvertiseTrustStoreCaNames: Schema.optionalKey(
     Schema.Boolean.annotate({
       description:
@@ -1262,10 +1322,30 @@ const ViewerCertificate = Schema.Struct({
 const DistributionConfig = Schema.Struct({
   Aliases: Schema.optionalKey(ResourceInputItems),
   AnycastIpListId: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "To use this field for a multi-tenant distribution, use a connection group instead. For more information, see [ConnectionGroup](https://docs.aws.amazon.com/cloudfront/latest/APIReference/API_ConnectionGroup.html).\n  ID of the Anycast static IP list that is associated with the distribution.",
-    }),
+    Schema.Union([
+      Schema.Union([
+        ResourceReferenceSchema(
+          Schema.Struct({
+            provider: Schema.Literal("aws"),
+            service: Schema.Literal("cloudfront"),
+            resource: Schema.Literal("anycastiplist"),
+          }),
+          {
+            value: null,
+            outputs: [
+              {
+                source: ["Id"],
+                target: [],
+              },
+            ],
+          },
+        ).annotate({ expected: "ResourceEntity" }),
+      ]),
+      Schema.String.annotate({
+        description:
+          "To use this field for a multi-tenant distribution, use a connection group instead. For more information, see [ConnectionGroup](https://docs.aws.amazon.com/cloudfront/latest/APIReference/API_ConnectionGroup.html).\n  ID of the Anycast static IP list that is associated with the distribution.",
+      }),
+    ]),
   ),
   CNAMEs: Schema.optionalKey(ResourceInputItems_1),
   CacheBehaviors: Schema.optionalKey(
@@ -1285,10 +1365,30 @@ const DistributionConfig = Schema.Struct({
     ConnectionFunctionAssociation,
   ),
   ContinuousDeploymentPolicyId: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "This field only supports standard distributions. You can't specify this field for multi-tenant distributions. For more information, see [Unsupported features for SaaS Manager for Amazon CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas) in the *Amazon CloudFront Developer Guide*.\n  The identifier of a continuous deployment policy. For more information, see ``CreateContinuousDeploymentPolicy``.",
-    }),
+    Schema.Union([
+      Schema.Union([
+        ResourceReferenceSchema(
+          Schema.Struct({
+            provider: Schema.Literal("aws"),
+            service: Schema.Literal("cloudfront"),
+            resource: Schema.Literal("continuousdeploymentpolicy"),
+          }),
+          {
+            value: null,
+            outputs: [
+              {
+                source: ["Id"],
+                target: [],
+              },
+            ],
+          },
+        ).annotate({ expected: "ResourceEntity" }),
+      ]),
+      Schema.String.annotate({
+        description:
+          "This field only supports standard distributions. You can't specify this field for multi-tenant distributions. For more information, see [Unsupported features for SaaS Manager for Amazon CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas) in the *Amazon CloudFront Developer Guide*.\n  The identifier of a continuous deployment policy. For more information, see ``CreateContinuousDeploymentPolicy``.",
+      }),
+    ]),
   ),
   CustomErrorResponses: Schema.optionalKey(ResourceInputItems_5),
   CustomOrigin: Schema.optionalKey(LegacyCustomOrigin),
@@ -1534,6 +1634,13 @@ const CacheBehavior_1 = Schema.Struct({
   identifier: "CacheBehavior_1",
 });
 
+const ConnectionFunctionAssociation_1 = Schema.Struct({
+  Id: Schema.String.annotate({ description: "The association's ID." }),
+}).annotate({
+  description: "A connection function association.",
+  identifier: "ConnectionFunctionAssociation_1",
+});
+
 const DefaultCacheBehavior_1 = Schema.Struct({
   AllowedMethods: Schema.optionalKey(ResourceInputItems_6),
   CachePolicyId: Schema.optionalKey(
@@ -1631,6 +1738,31 @@ const DefaultCacheBehavior_1 = Schema.Struct({
   identifier: "DefaultCacheBehavior_1",
 });
 
+const VpcOriginConfig_1 = Schema.Struct({
+  OriginKeepaliveTimeout: Schema.optionalKey(
+    Schema.Number.annotate({
+      description:
+        "Specifies how long, in seconds, CloudFront persists its connection to the origin. The minimum timeout is 1 second, the maximum is 300 seconds, and the default (if you don't specify otherwise) is 5 seconds.\n For more information, see [Keep-alive timeout (custom origins only)](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistValuesOrigin.html#DownloadDistValuesOriginKeepaliveTimeout) in the *Amazon CloudFront Developer Guide*.",
+    }).check(Schema.isInt()),
+  ),
+  OriginReadTimeout: Schema.optionalKey(
+    Schema.Number.annotate({
+      description:
+        "Specifies how long, in seconds, CloudFront waits for a response from the origin. This is also known as the *origin response timeout*. The minimum timeout is 1 second, the maximum is 120 seconds, and the default (if you don't specify otherwise) is 30 seconds.\n For more information, see [Response timeout](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistValuesOrigin.html#DownloadDistValuesOriginResponseTimeout) in the *Amazon CloudFront Developer Guide*.",
+    }).check(Schema.isInt()),
+  ),
+  OwnerAccountId: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "The account ID of the AWS-account that owns the VPC origin.",
+    }),
+  ),
+  VpcOriginId: Schema.String.annotate({ description: "The VPC origin ID." }),
+}).annotate({
+  description: "An Amazon CloudFront VPC origin configuration.",
+  identifier: "VpcOriginConfig_1",
+});
+
 const Origin_1 = Schema.Struct({
   ConnectionAttempts: Schema.optionalKey(
     Schema.Number.annotate({
@@ -1674,11 +1806,37 @@ const Origin_1 = Schema.Struct({
   ),
   OriginShield: Schema.optionalKey(OriginShield),
   S3OriginConfig: Schema.optionalKey(S3OriginConfig),
-  VpcOriginConfig: Schema.optionalKey(VpcOriginConfig),
+  VpcOriginConfig: Schema.optionalKey(VpcOriginConfig_1),
 }).annotate({
   description:
     "An origin.\n An origin is the location where content is stored, and from which CloudFront gets content to serve to viewers. To specify an origin:\n  +  Use ``S3OriginConfig`` to specify an Amazon S3 bucket that is not configured with static website hosting.\n  +  Use ``VpcOriginConfig`` to specify a VPC origin.\n  +  Use ``CustomOriginConfig`` to specify all other kinds of origins, including:\n  +  An Amazon S3 bucket that is configured with static website hosting\n  +  An Elastic Load Balancing load balancer\n  +  An EMPlong endpoint\n  +  An EMSlong container\n  +  Any other HTTP server, running on an Amazon EC2 instance or any other kind of host\n  \n  \n For the current maximum number of origins that you can specify per distribution, see [General Quotas on Web Distributions](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cloudfront-limits.html#limits-web-distributions) in the *Amazon CloudFront Developer Guide* (quotas were formerly referred to as limits).",
   identifier: "Origin_1",
+});
+
+const TrustStoreConfig_1 = Schema.Struct({
+  TrustStoreId: Schema.String.annotate({ description: "The trust store ID." }),
+  AdvertiseTrustStoreCaNames: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description:
+        "The configuration to use to advertise trust store CA names.",
+    }),
+  ),
+  IgnoreCertificateExpiry: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description: "The configuration to use to ignore certificate expiration.",
+    }),
+  ),
+}).annotate({
+  description: "A trust store configuration.",
+  identifier: "TrustStoreConfig_1",
+});
+
+const ViewerMtlsConfig_1 = Schema.Struct({
+  Mode: Schema.optionalKey(ViewerMtlsMode),
+  TrustStoreConfig: Schema.optionalKey(TrustStoreConfig_1),
+}).annotate({
+  description: "A viewer mTLS configuration.",
+  identifier: "ViewerMtlsConfig_1",
 });
 
 const DistributionConfig_1 = Schema.Struct({
@@ -1704,7 +1862,7 @@ const DistributionConfig_1 = Schema.Struct({
   ),
   ConnectionMode: Schema.optionalKey(ConnectionMode),
   ConnectionFunctionAssociation: Schema.optionalKey(
-    ConnectionFunctionAssociation,
+    ConnectionFunctionAssociation_1,
   ),
   ContinuousDeploymentPolicyId: Schema.optionalKey(
     Schema.String.annotate({
@@ -1761,7 +1919,7 @@ const DistributionConfig_1 = Schema.Struct({
   ),
   TenantConfig: Schema.optionalKey(ResourceInputProperties),
   CacheTagConfig: Schema.optionalKey(CacheTagConfig),
-  ViewerMtlsConfig: Schema.optionalKey(ViewerMtlsConfig),
+  ViewerMtlsConfig: Schema.optionalKey(ViewerMtlsConfig_1),
   ViewerCertificate: Schema.optionalKey(ViewerCertificate),
   WebACLId: Schema.optionalKey(
     Schema.String.annotate({

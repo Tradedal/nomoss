@@ -1,6 +1,13 @@
 import type { Tag } from "@nomoss/aws-sdk/cloudfront/schemas";
 import { type AwsArn, AwsServiceError } from "@nomoss/aws-sdk-core/model";
-import { Effect, Option, Record, type Schema, Stream } from "effect";
+import {
+  Effect,
+  Function as Fn,
+  Option,
+  Record,
+  type Schema,
+  Stream,
+} from "effect";
 import {
   ResourceIdentityMismatch,
   type ResourceNode,
@@ -42,6 +49,10 @@ export const cloudFrontDeployment = Effect.fn("cloudFrontDeployment")(
       node: ResourceNode,
     ) => Command<{ readonly desired: Desired; readonly tags?: readonly Tag[] }>;
     readonly create: (desired: Desired, tags: readonly Tag[]) => Command<State>;
+    readonly configure?: (
+      desired: Desired,
+      actual: State,
+    ) => Command<Matches<State>>;
     readonly matches: (desired: Desired, actual: State) => boolean;
     readonly update: (
       desired: Desired,
@@ -97,10 +108,17 @@ export const cloudFrontDeployment = Effect.fn("cloudFrontDeployment")(
           matches: (_, actual) => options.matches(desired, actual),
         },
       );
+      const configured = yield* options.configure?.(
+        desired,
+        observed.outputs,
+      ) ?? Effect.succeed(Fn.constTrue);
       const changes = yield* tags.reconcile(observed.outputs.Arn, owned);
 
       return yield* afterConfiguration.pipe(
-        Stream.filter(({ outputs }) => options.matches(desired, outputs)),
+        Stream.filter(
+          ({ outputs }) =>
+            options.matches(desired, outputs) && configured(outputs),
+        ),
         Stream.filterEffect(changes.confirm),
         lifecycle.confirmCreated,
       );

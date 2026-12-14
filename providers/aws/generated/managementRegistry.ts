@@ -567,6 +567,50 @@ export const awsManagementCatalog = {
         };
       },
     },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:cloudfront:connectionfunction:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "cloudfront",
+        resource: "connectionfunction",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/cloudfront/connectionFunction.js"
+        );
+        const declaration = await import(
+          "./resources/cloudfront/connectionfunction.js"
+        );
+        return {
+          policy: policyModule.CloudFrontConnectionFunctionPolicy,
+          schema: declaration.AWSConnectionFunctionResourceSchema,
+          outputsSchema: declaration.AWSConnectionFunctionOutputsSchema,
+        };
+      },
+    },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:cloudfront:connectiongroup:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "cloudfront",
+        resource: "connectiongroup",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/cloudfront/connectionGroup.js"
+        );
+        const declaration = await import(
+          "./resources/cloudfront/connectiongroup.js"
+        );
+        return {
+          policy: policyModule.CloudFrontConnectionGroupPolicy,
+          schema: declaration.AWSConnectionGroupResourceSchema,
+          outputsSchema: declaration.AWSConnectionGroupOutputsSchema,
+        };
+      },
+    },
   "nomoss/providers/resourceCommandPolicyLayer/aws:cloudfront:continuousdeploymentpolicy:create":
     {
       resourceType: {
@@ -608,6 +652,28 @@ export const awsManagementCatalog = {
           policy: policyModule.CloudFrontDistributionPolicy,
           schema: declaration.AWSDistributionResourceSchema,
           outputsSchema: declaration.AWSDistributionOutputsSchema,
+        };
+      },
+    },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:cloudfront:distributiontenant:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "cloudfront",
+        resource: "distributiontenant",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/cloudfront/distributionTenant.js"
+        );
+        const declaration = await import(
+          "./resources/cloudfront/distributiontenant.js"
+        );
+        return {
+          policy: policyModule.CloudFrontDistributionTenantPolicy,
+          schema: declaration.AWSDistributionTenantResourceSchema,
+          outputsSchema: declaration.AWSDistributionTenantOutputsSchema,
         };
       },
     },

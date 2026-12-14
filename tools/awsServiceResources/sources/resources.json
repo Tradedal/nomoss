@@ -2027,6 +2027,24 @@
       "sha256": "cd4c0cbf796717405efe05b2bbd467cf929fdf283f2af53a07f177aa94862a81"
     },
     {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cloudfront-connectionfunction.json",
+      "management": {
+        "module": "cloudfront/connectionFunction",
+        "export": "CloudFrontConnectionFunctionPolicy"
+      },
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "0a03d526e971fdd360ebd340ff10c2ae2a6d3e5df22cfb91aafafc165ca8af9d"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cloudfront-connectiongroup.json",
+      "management": {
+        "module": "cloudfront/connectionGroup",
+        "export": "CloudFrontConnectionGroupPolicy"
+      },
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "a315d09d644e4b7ee4803aba3f10e74e6c75fd90e95712a67f283cdb6f8cc783"
+    },
+    {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cloudfront-continuousdeploymentpolicy.json",
       "management": {
         "module": "cloudfront/continuousDeploymentPolicy",
@@ -2043,6 +2061,15 @@
       },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "e31efc5761497cd2b6ce91aeda7893790fb038deeb5b2ee3a8686df708112c6f"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cloudfront-distributiontenant.json",
+      "management": {
+        "module": "cloudfront/distributionTenant",
+        "export": "CloudFrontDistributionTenantPolicy"
+      },
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "bed6ac776df0ffb77dae63c9fa4982af6cac49a3a2b6e170729f02d1ce5879c1"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cloudfront-function.json",
@@ -2412,6 +2439,76 @@
     }
   ],
   "relationshipOverrides": {
+    "AWS::CloudFront::ConnectionFunction": {
+      "relationships": {
+        "ConnectionFunctionConfig/KeyValueStoreAssociations/KeyValueStoreARN": [
+          {
+            "cloudformationType": "AWS::CloudFront::KeyValueStore",
+            "propertyPath": "/properties/Arn"
+          }
+        ]
+      }
+    },
+    "AWS::CloudFront::ConnectionGroup": {
+      "relationships": {
+        "AnycastIpListId": [
+          {
+            "cloudformationType": "AWS::CloudFront::AnycastIpList",
+            "propertyPath": "/properties/Id"
+          }
+        ]
+      }
+    },
+    "AWS::CloudFront::Distribution": {
+      "relationships": {
+        "DistributionConfig/AnycastIpListId": [
+          {
+            "cloudformationType": "AWS::CloudFront::AnycastIpList",
+            "propertyPath": "/properties/Id"
+          }
+        ],
+        "DistributionConfig/ConnectionFunctionAssociation/Id": [
+          {
+            "cloudformationType": "AWS::CloudFront::ConnectionFunction",
+            "propertyPath": "/properties/Id"
+          }
+        ],
+        "DistributionConfig/ContinuousDeploymentPolicyId": [
+          {
+            "cloudformationType": "AWS::CloudFront::ContinuousDeploymentPolicy",
+            "propertyPath": "/properties/Id"
+          }
+        ],
+        "DistributionConfig/Origins/VpcOriginConfig/VpcOriginId": [
+          {
+            "cloudformationType": "AWS::CloudFront::VpcOrigin",
+            "propertyPath": "/properties/Id"
+          }
+        ],
+        "DistributionConfig/ViewerMtlsConfig/TrustStoreConfig/TrustStoreId": [
+          {
+            "cloudformationType": "AWS::CloudFront::TrustStore",
+            "propertyPath": "/properties/Id"
+          }
+        ]
+      }
+    },
+    "AWS::CloudFront::DistributionTenant": {
+      "relationships": {
+        "ConnectionGroupId": [
+          {
+            "cloudformationType": "AWS::CloudFront::ConnectionGroup",
+            "propertyPath": "/properties/Id"
+          }
+        ],
+        "DistributionId": [
+          {
+            "cloudformationType": "AWS::CloudFront::Distribution",
+            "propertyPath": "/properties/Id"
+          }
+        ]
+      }
+    },
     "AWS::CloudFront::Function": {
       "relationships": {
         "FunctionConfig/KeyValueStoreAssociations/KeyValueStoreARN": [
