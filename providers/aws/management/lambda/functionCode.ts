@@ -14,6 +14,7 @@ import { Digest } from "effect/crypto";
 import { Base64 } from "effect/encoding";
 import { zipSync } from "fflate";
 import { type Asset, AssetSchema, Assets, assetsLayer } from "nomoss/core";
+import { AwsBootstrapQualifier } from "../../awsBootstrap.js";
 import { AwsEnvironment } from "../../awsEnvironment.js";
 import type { AWSFunctionRequest } from "../../generated/resources/lambda/function.js";
 import { publishAwsLambdaAsset } from "./publishDirectory.js";
@@ -39,6 +40,7 @@ export class LambdaFunctionCode extends Context.Service<LambdaFunctionCode>()(
       const assets = yield* Assets;
       const client = yield* AwsClient;
       const environment = yield* AwsEnvironment;
+      const qualifier = yield* AwsBootstrapQualifier;
 
       const decode = Schema.decodeEffect(Schema.toType(Lambda.FunctionCode));
 
@@ -194,7 +196,9 @@ export class LambdaFunctionCode extends Context.Service<LambdaFunctionCode>()(
         "LambdaFunctionCode.prepareLocalAsset",
       )((asset: Asset) =>
         environment.resolve().pipe(
-          Effect.flatMap((target) => publishAwsLambdaAsset(asset, target)),
+          Effect.flatMap((target) =>
+            publishAwsLambdaAsset(asset, { ...target, qualifier }),
+          ),
           Effect.provideService(Assets, assets),
           Effect.provideService(AwsClient, client),
           Effect.flatMap(decode),

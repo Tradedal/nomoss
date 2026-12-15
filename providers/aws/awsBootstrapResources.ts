@@ -25,6 +25,20 @@ class InvalidAwsAssetBucket extends Data.TaggedError("InvalidAwsAssetBucket")<{
 }> {}
 
 /**
+ * Keep these IDs stable across applies. Saved stack state uses them to identify
+ * the roles, parameters, and bucket the installation owns.
+ *
+ * @see ../../docs/application/resource-operations.md (Replace a resource)
+ */
+export const awsBootstrapLogicalIds = {
+  bucket: "NomossAssets",
+  deploy: "NomossDeploy",
+  lookup: "NomossLookup",
+  assetsParameter: "NomossBootstrapAssetsBucket",
+  versionParameter: "NomossBootstrapVersion",
+} as const;
+
+/**
  * The deployPolicyArn schema accepts IAM policies supplied by AWS or by the
  * target account. AWS managed policy ARNs use `aws` in the account field.
  */
@@ -38,11 +52,9 @@ const deployPolicyArn = Schema.TemplateLiteralParser([
 ]);
 
 /**
- * The awsBootstrapResources function gives stacks in the same account and
- * region a private bucket for Lambda ZIPs. The bootstrap stack leaves a supplied
- * bucket under the operator's control. Keep the original stack name and state
- * on upgrade so Nomoss can preserve the roles and publish the new version after
- * the bucket and permissions are ready.
+ * The version marker becomes available after the roles and bucket are ready.
+ * A supplied bucket stays under the operator's control. Retain that bucket
+ * while any deployment still uses its ZIP versions.
  *
  * @see ../../refs/aws-cdk/packages/aws-cdk-lib/core/lib/stack-synthesizers/default-synthesizer.ts (DefaultStackSynthesizer role and version parameter naming)
  */
@@ -130,7 +142,7 @@ export const awsBootstrapResources = Effect.fn("AwsBootstrap.resources")(
     );
 
     const bucket = yield* AWSBucket({
-      logicalId: "NomossAssets",
+      logicalId: awsBootstrapLogicalIds.bucket,
       retainOnDelete: true,
       props: {
         BucketName: bucketName,
@@ -176,7 +188,7 @@ export const awsBootstrapResources = Effect.fn("AwsBootstrap.resources")(
     };
 
     const deploy = yield* AWSRole({
-      logicalId: "NomossDeploy",
+      logicalId: awsBootstrapLogicalIds.deploy,
       props: {
         RoleName: bootstrap.deploy.name,
         Tags: bootstrap.deploy.tags,
@@ -221,7 +233,7 @@ export const awsBootstrapResources = Effect.fn("AwsBootstrap.resources")(
     });
 
     const bucketParameter = yield* AWSParameter({
-      logicalId: "NomossBootstrapAssetsBucket",
+      logicalId: awsBootstrapLogicalIds.assetsParameter,
       props: {
         Name: bootstrap.assetBucketParameter.name,
         Type: "String",
@@ -231,7 +243,7 @@ export const awsBootstrapResources = Effect.fn("AwsBootstrap.resources")(
     });
 
     const lookup = yield* AWSRole({
-      logicalId: "NomossLookup",
+      logicalId: awsBootstrapLogicalIds.lookup,
       props: {
         RoleName: bootstrap.lookup.name,
         Tags: bootstrap.lookup.tags,
@@ -254,7 +266,7 @@ export const awsBootstrapResources = Effect.fn("AwsBootstrap.resources")(
     });
 
     const version = yield* AWSParameter({
-      logicalId: "NomossBootstrapVersion",
+      logicalId: awsBootstrapLogicalIds.versionParameter,
       props: {
         Name: bootstrap.versionParameter.name,
         Type: "String",

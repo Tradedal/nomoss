@@ -141,12 +141,6 @@ const declareArchiveReporters = (directory: string) =>
     }),
   ).pipe(Effect.map((functions) => () => Arr.map(functions, (fn) => fn.Arn)));
 
-/**
- * REVIEW_Q: Extend the native Lambda function suite's S3 ZIP workflow with a version 2
- * bootstrap. Plan both functions, edit the source, and apply that plan. Invoke
- * both functions for the reviewed payload and read the same published ZIP
- * checksum in S3 and both functions. Verify one published object version.
- */
 it.effect(
   "Applying a prepared Lambda plan after a source edit gives both functions the same reviewed ZIP",
   () =>

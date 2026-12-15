@@ -13,12 +13,33 @@ import {
   AwsRegionName,
   AwsServiceError,
 } from "@nomoss/aws-sdk-core/model";
-import { Data, Effect, Layer, Match, Option, Schema } from "effect";
+import { Context, Data, Effect, Layer, Match, Option, Schema } from "effect";
 import { AWSBucketRequestSchema } from "./generated/resources/s3/bucket.js";
 
-const qualifier = "default";
+const defaultQualifier = "default";
 const bootstrapVersions = { roles: 1, assets: 2 } as const;
 
+/**
+ * A short qualifier keeps the derived role and bucket names within AWS
+ * naming limits. Distinct qualifiers give deployments in one region
+ * separate roles, parameters, and ZIP storage.
+ *
+ * @see ../../refs/aws-cdk/packages/aws-cdk-lib/core/lib/stack-synthesizers/default-synthesizer.ts (DefaultStackSynthesizerProps.qualifier)
+ */
+export const AwsBootstrapQualifierName = Schema.String.check(
+  Schema.isPattern(/^[a-z0-9]{1,9}$/),
+);
+
+/**
+ * A deployment uses the same qualifier for its role and ZIP storage even
+ * though STS supplies the account and partition at runtime.
+ *
+ * @see ../../refs/effect/packages/effect/src/Context.ts (Reference)
+ */
+export const AwsBootstrapQualifier = Context.Reference(
+  "@nomoss/aws-provider/AwsBootstrapQualifier",
+  { defaultValue: () => defaultQualifier },
+);
 /**
  * The AwsAssetBucketName schema applies the S3 declaration's name constraints
  * to the bucket recorded in SSM. Stack commands use that value in S3 and Lambda
@@ -37,13 +58,14 @@ export const AwsTarget = Schema.Struct({
   partition: AwsPartition,
   account: AwsAccountId,
   region: AwsRegionName,
+  qualifier: Schema.optionalKey(AwsBootstrapQualifierName),
 });
 
 /**
- * The awsBootstrap function keeps role and parameter identities stable across
- * upgrades. Stack commands can derive those identities from the target before
- * they obtain credentials for it. The assets parameter lets an operator choose
- * a bucket without changing application declarations.
+ * Stack commands derive the bootstrap role and parameter names before they
+ * obtain credentials for the target. The qualifier selects the installation.
+ * The assets parameter lets an operator choose a bucket without changing
+ * application declarations.
  *
  * @see ../../refs/aws-cdk/packages/aws-cdk-lib/core/lib/stack-synthesizers/default-synthesizer.ts (DefaultStackSynthesizer role and version parameter naming)
  */
@@ -51,6 +73,7 @@ export const awsBootstrap = ({
   partition,
   account,
   region,
+  qualifier = defaultQualifier,
 }: typeof AwsTarget.Type) => {
   const qualifierTag = "nomoss:bootstrap-qualifier";
   const role = (purpose: "deploy" | "lookup") => {
@@ -71,7 +94,7 @@ export const awsBootstrap = ({
   const tags = { [qualifierTag]: qualifier };
 
   return {
-    target: { partition, account, region },
+    target: { partition, account, region, qualifier },
     deploy: role("deploy"),
     lookup: role("lookup"),
     versionParameter: {
@@ -216,7 +239,12 @@ export const awsTargetClientLayer = (
         Match.orElse(() => requireAwsBootstrap(bootstrap)),
       );
 
-      return Layer.effectDiscard(ready).pipe(Layer.provideMerge(client));
+      return Layer.effectDiscard(ready).pipe(
+        Layer.provideMerge(client),
+        Layer.merge(
+          Layer.succeed(AwsBootstrapQualifier, bootstrap.target.qualifier),
+        ),
+      );
     }),
   );
 
