@@ -46,11 +46,20 @@ const dependencies = Command.make("dependencies", {}, renderDependencies).pipe(
   Command.withDescription("Show which resources depend on each other"),
 );
 
-const renderCreate = Effect.fn("NomossCli.create")(function* <Output>(
+type OutputWriter<Output, Failure, Services> = (
+  outputs: Output,
+) => Effect.Effect<void, Failure, Services>;
+
+const renderCreate = Effect.fn("NomossCli.create")(function* <
+  Output,
+  OutputError = never,
+  OutputServices = never,
+>(
   prepared: ResourceApplicationPreparation<Output>,
-  renderOutputs?: (outputs: Output) => Effect.Effect<void>,
+  renderOutputs?: OutputWriter<Output, OutputError, OutputServices>,
 ) {
   const operations = yield* ResourceStackOperations;
+
   const { outputs } = yield* operations.renderCreate(prepared);
 
   yield* renderOutputs?.(outputs) ?? Effect.void;
@@ -60,18 +69,25 @@ const create = Command.make("create", {}, () =>
   ResourceStackDefinition.use((prepared) => renderCreate(prepared)),
 ).pipe(Command.withDescription("Deploy a stack with no applied resources"));
 
-const renderUpdate = Effect.fn("NomossCli.update")(function* ({
-  detailed,
-}: PropertyDiffFlags) {
+const renderUpdate = Effect.fn("NomossCli.update")(function* <
+  Output,
+  OutputError = never,
+  OutputServices = never,
+>(
+  prepared: ResourceApplicationPreparation<Output>,
+  detailed: boolean,
+  renderOutputs?: OutputWriter<Output, OutputError, OutputServices>,
+) {
   const operations = yield* ResourceStackOperations;
-  const prepared = yield* ResourceStackDefinition;
 
-  yield* operations.renderUpdate(prepared, detailed);
+  const { outputs } = yield* operations.renderUpdate(prepared, detailed);
+
+  yield* renderOutputs?.(outputs) ?? Effect.void;
 });
 
-const update = Command.make("update", propertyDiffFlags, renderUpdate).pipe(
-  Command.withDescription("Apply changes to a deployed stack"),
-);
+const update = Command.make("update", propertyDiffFlags, ({ detailed }) =>
+  ResourceStackDefinition.use((prepared) => renderUpdate(prepared, detailed)),
+).pipe(Command.withDescription("Apply changes to a deployed stack"));
 
 const renderReconcile = Effect.fn("NomossCli.reconcile")(function* () {
   const operations = yield* ResourceStackOperations;
@@ -154,10 +170,27 @@ export const stackStateCommand = () =>
  *
  * @see ../refs/effect/packages/effect/src/cli/Command.ts (Command.withSubcommands, Command.provideEffect and Command.withHandler)
  */
-export const stackCommands = <Output, Error, Requirements>(stack: {
+export const stackCommands = <
+  Output,
+  Error,
+  Requirements,
+  OutputError = never,
+  OutputServices = never,
+>(stack: {
   readonly name: string;
   readonly resources: Effect.Effect<() => Output, Error, Requirements>;
+  /**
+   * The renderCreateOutputs callback handles outputs specific to first deploy.
+   * If it fails, create returns that failure before renderOutputs runs.
+   */
   readonly renderCreateOutputs?: (outputs: Output) => Effect.Effect<void>;
+
+  /**
+   * The renderOutputs callback receives confirmed outputs after create or update
+   * saves state. An update with no resource changes supplies the outputs again
+   * so the operator can retry a failed write.
+   */
+  readonly renderOutputs?: OutputWriter<Output, OutputError, OutputServices>;
 }) => {
   const prepare = ResourceStackOperations.use((operations) =>
     operations.Stack(stack.name, stack.resources).pipe(
@@ -189,11 +222,22 @@ export const stackCommands = <Output, Error, Requirements>(stack: {
     create: Command.withHandler(create, () =>
       prepare.pipe(
         Effect.flatMap((prepared) =>
-          renderCreate(prepared, stack.renderCreateOutputs),
+          renderCreate(prepared, (outputs) =>
+            Effect.andThen(
+              stack.renderCreateOutputs?.(outputs) ?? Effect.void,
+              () => stack.renderOutputs?.(outputs) ?? Effect.void,
+            ),
+          ),
         ),
       ),
     ),
-    update: Command.provideEffect(update, ResourceStackDefinition, prepare),
+    update: Command.withHandler(update, ({ detailed }) =>
+      prepare.pipe(
+        Effect.flatMap((prepared) =>
+          renderUpdate(prepared, detailed, stack.renderOutputs),
+        ),
+      ),
+    ),
     reconcile: Command.provideEffect(
       reconcile,
       ResourceStackDefinition,
@@ -219,8 +263,22 @@ export const stackCommands = <Output, Error, Requirements>(stack: {
  *
  * @see ../refs/effect/packages/effect/src/cli/Command.ts (Command.withSubcommands)
  */
-export const withStackCommands = <Output, Error, Requirements>(
-  stack: Parameters<typeof stackCommands<Output, Error, Requirements>>[0],
+export const withStackCommands = <
+  Output,
+  Error,
+  Requirements,
+  OutputError = never,
+  OutputServices = never,
+>(
+  stack: Parameters<
+    typeof stackCommands<
+      Output,
+      Error,
+      Requirements,
+      OutputError,
+      OutputServices
+    >
+  >[0],
 ) => Command.withSubcommands(Object.values(stackCommands(stack)));
 
 /**

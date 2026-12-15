@@ -11,11 +11,22 @@ import {
   AwsAccountId,
   AwsPartition,
   AwsRegionName,
+  AwsServiceError,
 } from "@nomoss/aws-sdk-core/model";
-import { Data, Effect, Layer, Option, Schema } from "effect";
+import { Data, Effect, Layer, Match, Option, Schema } from "effect";
+import { AWSBucketRequestSchema } from "./generated/resources/s3/bucket.js";
 
 const qualifier = "default";
-const version = 1;
+const bootstrapVersions = { roles: 1, assets: 2 } as const;
+
+/**
+ * The AwsAssetBucketName schema applies the S3 declaration's name constraints
+ * to the bucket recorded in SSM. Stack commands use that value in S3 and Lambda
+ * requests, and bootstrap also accepts it for an operator's existing bucket.
+ */
+export const AwsAssetBucketName = Schema.requiredKey(
+  AWSBucketRequestSchema.fields.BucketName,
+);
 
 /**
  * The AwsTarget schema validates the AWS location independently of the caller's
@@ -29,9 +40,10 @@ export const AwsTarget = Schema.Struct({
 });
 
 /**
- * The awsBootstrap function supplies the names shared by provisioning and
- * stack commands. A stack can derive these identifiers from its target before
- * it obtains credentials for that target.
+ * The awsBootstrap function keeps role and parameter identities stable across
+ * upgrades. Stack commands can derive those identities from the target before
+ * they obtain credentials for it. The assets parameter lets an operator choose
+ * a bucket without changing application declarations.
  *
  * @see ../../refs/aws-cdk/packages/aws-cdk-lib/core/lib/stack-synthesizers/default-synthesizer.ts (DefaultStackSynthesizer role and version parameter naming)
  */
@@ -52,17 +64,29 @@ export const awsBootstrap = ({
       ],
     };
   };
-  const name = `/nomoss/bootstrap/${qualifier}/version`;
+  const parameterArn = (name: string) =>
+    `arn:${partition}:ssm:${region}:${account}:parameter${name}`;
+  const versionName = `/nomoss/bootstrap/${qualifier}/version`;
+  const assetsName = `/nomoss/bootstrap/${qualifier}/assets-bucket`;
+  const tags = { [qualifierTag]: qualifier };
 
   return {
+    target: { partition, account, region },
     deploy: role("deploy"),
     lookup: role("lookup"),
     versionParameter: {
-      name,
-      arn: `arn:${partition}:ssm:${region}:${account}:parameter${name}`,
-      tags: { [qualifierTag]: qualifier },
-      value: String(version),
+      name: versionName,
+      arn: parameterArn(versionName),
+      tags,
+      value: String(bootstrapVersions.assets),
     },
+    assetBucketParameter: {
+      name: assetsName,
+      arn: parameterArn(assetsName),
+      tags,
+    },
+    assetBucketName: `nomoss-${qualifier}-assets-${account}-${region}`,
+    assetKeyPrefix: `nomoss/${qualifier}/lambda/`,
   };
 };
 
@@ -72,51 +96,102 @@ class IncompatibleAwsBootstrap extends Data.TaggedError(
   readonly message: string;
 }> {}
 
-/**
- * The bootstrapVersion pattern accepts a decimal version such as "1". It
- * rejects values such as "1.0" before the version check compares numbers.
- */
-const bootstrapVersion = /^\d+$/;
+const bootstrapVersion = Schema.String.check(Schema.isPattern(/^\d+$/))
+  .pipe(Schema.decodeTo(Schema.FiniteFromString))
+  .check(Schema.isInt());
 
 /**
- * The requireAwsBootstrap effect checks whether the target supports the
- * stack runtime. A missing marker, an unreadable marker, or an older version
- * prevents the caller from proceeding with resource commands.
+ * The readAwsBootstrapParameter operation distinguishes a target that has yet
+ * to publish a parameter from an AWS failure. An authorization failure cannot
+ * be used as evidence that the bootstrap stack has no saved configuration.
+ *
+ * @see ../../refs/aws-api-models/models/ssm/service/2014-11-06/ssm-2014-11-06.json (GetParameter and ParameterNotFound)
+ */
+export const readAwsBootstrapParameter = Effect.fn(
+  "AwsBootstrap.readParameter",
+)((arn: string) =>
+  makeSSMClient.pipe(
+    Effect.flatMap((ssm) => ssm.getParameter({ Name: arn })),
+    Effect.map(({ Parameter }) => Option.fromUndefinedOr(Parameter?.Value)),
+    Effect.catchIf(
+      AwsServiceError.hasCode("ParameterNotFound"),
+      () => Effect.succeedNone,
+    ),
+  ),
+);
+
+/**
+ * The requireAwsBootstrap operation accepts the first bootstrap version for
+ * commands that need roles alone. A command that deploys assets needs version
+ * 2. If the marker is absent or too old, the error names the target whose
+ * bootstrap stack the operator needs to create or update.
  *
  * @see ../../refs/aws-cdk/packages/aws-cdk-lib/core/lib/stack-synthesizers/default-synthesizer.ts (bootstrapStackVersionSsmParameter)
  */
 export const requireAwsBootstrap = Effect.fn("AwsBootstrap.requireVersion")(
-  function* (bootstrap: ReturnType<typeof awsBootstrap>) {
-    const ssm = yield* makeSSMClient;
+  function* (
+    bootstrap: ReturnType<typeof awsBootstrap>,
+    capability: "roles" | "assets" = "roles",
+  ) {
     const { arn, name } = bootstrap.versionParameter;
-    const { Parameter } = yield* ssm.getParameter({ Name: arn });
-    const deployedVersion = Parameter?.Value ?? "";
+    const required = bootstrapVersions[capability];
+    const { partition, account, region } = bootstrap.target;
 
-    yield* Effect.fail(
-      new IncompatibleAwsBootstrap({
-        message: `Expected AWS bootstrap version ${version} or newer in ${name}; found ${deployedVersion || "an empty value"}.`,
-      }),
-    ).pipe(
-      Effect.when(
-        Effect.succeed(
-          !bootstrapVersion.test(deployedVersion) ||
-            Number(deployedVersion) < version,
-        ),
-      ),
+    const parameter = yield* readAwsBootstrapParameter(arn);
+    const installed = Option.flatMap(
+      parameter,
+      Schema.decodeUnknownOption(bootstrapVersion),
+    );
+
+    yield* Effect.fromOption(
+      Option.filter(installed, (version) => version >= required),
+      () =>
+        new IncompatibleAwsBootstrap({
+          message: `AWS target ${account} in ${region} (${partition}) requires bootstrap version ${required} or newer. ${name} reports ${Option.getOrElse(parameter, () => "no version")}. Run create for a new bootstrap stack or update the existing bootstrap stack with its original name and state.`,
+        }),
     );
   },
 );
 
 /**
- * The version check uses the same region and assumed role as the caller's
- * AWS requests. A failed assumption or version check prevents the Layer from
- * providing AWS client configuration.
+ * The resolveAwsAssetBucket operation reads the bucket selected by the
+ * operator. Version 2 promises this parameter exists. A missing parameter
+ * indicates that the bootstrap stack needs repair before any file is sent.
+ *
+ * @see ../../refs/aws-api-models/models/ssm/service/2014-11-06/ssm-2014-11-06.json (GetParameter)
+ */
+export const resolveAwsAssetBucket = Effect.fn(
+  "AwsBootstrap.resolveAssetBucket",
+)(function* (bootstrap: ReturnType<typeof awsBootstrap>) {
+  yield* requireAwsBootstrap(bootstrap, "assets");
+
+  const { arn, name } = bootstrap.assetBucketParameter;
+  const bucket = yield* readAwsBootstrapParameter(arn);
+
+  return yield* Option.flatMap(
+    bucket,
+    Schema.decodeOption(AwsAssetBucketName),
+  ).pipe(
+    Effect.fromOption(
+      () =>
+        new IncompatibleAwsBootstrap({
+          message: `AWS target ${bootstrap.target.account} in ${bootstrap.target.region} has no valid bucket in ${name}. Repair the assets bucket parameter through the existing bootstrap stack before deploying a ZIP.`,
+        }),
+    ),
+  );
+});
+
+/**
+ * The awsTargetClientLayer function checks bootstrap in the region and under
+ * the assumed role used by the caller. A command that needs the assets bucket
+ * can require it before the command evaluates an application declaration.
  *
  * @see ../../refs/effect/packages/effect/src/Layer.ts (provideMerge)
  */
 export const awsTargetClientLayer = (
   input: typeof AwsTarget.Encoded,
   role: "lookup" | "deploy",
+  capability: keyof typeof bootstrapVersions = "roles",
 ) =>
   Layer.unwrap(
     Effect.gen(function* () {
@@ -136,9 +211,12 @@ export const awsTargetClientLayer = (
 
       const client = awsClientLayer.pipe(Layer.provideMerge(configuration));
 
-      return Layer.effectDiscard(requireAwsBootstrap(bootstrap)).pipe(
-        Layer.provideMerge(client),
+      const ready = Match.value(capability).pipe(
+        Match.when("assets", () => resolveAwsAssetBucket(bootstrap)),
+        Match.orElse(() => requireAwsBootstrap(bootstrap)),
       );
+
+      return Layer.effectDiscard(ready).pipe(Layer.provideMerge(client));
     }),
   );
 

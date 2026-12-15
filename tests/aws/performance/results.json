@@ -1,0 +1,107 @@
+{
+  "bundle": {
+    "generatedAt": "2026-12-13T21:03:52.539Z",
+    "versions": {
+      "nomoss": "0.0.12",
+      "awsSdkV3": "3.1187.0",
+      "node": "24.15.0",
+      "esbuild": "0.27.7"
+    },
+    "bundles": [
+      {
+        "operation": "S3 HeadObject",
+        "nomoss": {
+          "startupBytes": 359633,
+          "bytes": 380442
+        },
+        "awsSdkV3": {
+          "startupBytes": 319397,
+          "bytes": 410244
+        }
+      },
+      {
+        "operation": "Lambda GetFunctionConfiguration",
+        "nomoss": {
+          "startupBytes": 313436,
+          "bytes": 333949
+        },
+        "awsSdkV3": {
+          "startupBytes": 259716,
+          "bytes": 354562
+        }
+      },
+      {
+        "operation": "STS GetCallerIdentity",
+        "nomoss": {
+          "startupBytes": 310255,
+          "bytes": 325966
+        },
+        "awsSdkV3": {
+          "startupBytes": 197350,
+          "bytes": 302253
+        }
+      }
+    ]
+  },
+  "live": {
+    "generatedAt": "2026-12-13T21:24:56.763Z",
+    "versions": {
+      "nomoss": "0.0.12",
+      "awsSdkV3": "3.1187.0",
+      "node": "24.15.0"
+    },
+    "region": "us-east-1",
+    "requests": [
+      {
+        "operation": "S3 HeadObject",
+        "requestCount": 90,
+        "instrumented": true,
+        "generatedAt": "2026-12-13T21:29:04.652Z",
+        "nomoss": {
+          "medianMs": 41.576167,
+          "p95Ms": 50.694
+        },
+        "awsSdkV3": {
+          "medianMs": 38.9420415,
+          "p95Ms": 46.6785
+        },
+        "original": {
+          "generatedAt": "2026-12-13T21:24:56.763Z",
+          "requestCount": 30,
+          "nomoss": {
+            "medianMs": 43.9960835,
+            "p95Ms": 86.477833
+          },
+          "awsSdkV3": {
+            "medianMs": 44.408249999999995,
+            "p95Ms": 50.360083
+          }
+        }
+      },
+      {
+        "operation": "Lambda GetFunctionConfiguration",
+        "requestCount": 30,
+        "nomoss": {
+          "medianMs": 116.7001665,
+          "p95Ms": 170.094875
+        },
+        "awsSdkV3": {
+          "medianMs": 107.298125,
+          "p95Ms": 155.875959
+        }
+      },
+      {
+        "operation": "STS GetCallerIdentity",
+        "requestCount": 30,
+        "nomoss": {
+          "medianMs": 29.431625,
+          "p95Ms": 34.536167
+        },
+        "awsSdkV3": {
+          "medianMs": 27.9626875,
+          "p95Ms": 33.324958
+        }
+      }
+    ]
+  }
+}

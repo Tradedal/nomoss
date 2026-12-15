@@ -48,7 +48,7 @@ const views: ReadonlyArray<DiagramView> = [
   {
     file: "providers/aws/sdk/client-core/awsHttpTransport.ts",
     service: "AwsHttpTransport",
-    doc: "providers/aws/sdk/README.md",
+    doc: "docs/application/aws-sdk-feature-support.md",
     labels: {
       AwsHttpTransport: "Route requests and run attempts",
       AwsClientConfig: "Resolve settings and credentials",

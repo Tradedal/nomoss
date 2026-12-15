@@ -900,6 +900,7 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-lambda-function.json",
+      "assetProperties": ["Code"],
       "management": {
         "module": "lambda/functionPolicy",
         "export": "LambdaFunctionPolicy"
@@ -1161,11 +1162,31 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-lambda-alias.json",
+      "management": {
+        "module": "lambda/alias",
+        "export": "LambdaAliasPolicy"
+      },
+      "stableOutputsOnUpdate": ["AliasArn"],
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "ca698d63d3c733628333d0547082017378964c3c47913411b8e0474e7b29f1a8"
     },
     {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-lambda-capacityprovider.json",
+      "management": {
+        "module": "lambda/capacityProvider",
+        "export": "LambdaCapacityProviderPolicy"
+      },
+      "stableOutputsOnUpdate": ["Arn", "CapacityProviderName"],
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "9af1005f3dae96ddef8fdad6f58a85110697309b5c2f4be01adc306beed45357"
+    },
+    {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-lambda-codesigningconfig.json",
+      "management": {
+        "module": "lambda/codeSigningConfig",
+        "export": "LambdaCodeSigningConfigPolicy"
+      },
+      "stableOutputsOnUpdate": ["CodeSigningConfigArn", "CodeSigningConfigId"],
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "f8ce1ec2714d8f1c74fb085fc485443638739d7326d2e7864a31a74263ffbf8a"
     },
@@ -1180,28 +1201,132 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-lambda-eventsourcemapping.json",
+      "management": {
+        "module": "lambda/eventSourceMapping",
+        "export": "LambdaEventSourceMappingPolicy"
+      },
+      "stableOutputsOnUpdate": ["Id", "EventSourceMappingArn"],
+      "corrections": [
+        {
+          "id": "lambda-event-source-mapping-immutable-source-settings",
+          "reason": "UpdateEventSourceMapping omits the source queues and topics, and Lambda cannot change a Kafka consumer group after creation.",
+          "op": "replace",
+          "path": ["createOnlyProperties"],
+          "expected": ["/properties/EventSourceArn", "/properties/StartingPosition", "/properties/StartingPositionTimestamp", "/properties/SelfManagedEventSource"],
+          "value": ["/properties/EventSourceArn", "/properties/StartingPosition", "/properties/StartingPositionTimestamp", "/properties/SelfManagedEventSource", "/properties/Topics", "/properties/Queues", "/properties/AmazonManagedKafkaEventSourceConfig/ConsumerGroupId", "/properties/SelfManagedKafkaEventSourceConfig/ConsumerGroupId"]
+        }
+      ],
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "83d69b207366a137d4a29439614ef0fc7e9079a932c0daefd23d98d32cc0551a"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-lambda-layerversion.json",
+      "management": {
+        "module": "lambda/layerVersion",
+        "export": "LambdaLayerVersionPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "28aca4a39404a0855b84e75ddb7f55b656a04eb3a6ee9eb978174e70ec9c0e15"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-lambda-layerversionpermission.json",
+      "management": {
+        "module": "lambda/permission",
+        "export": "LambdaPermissionPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "b687a253e25a3ae23c4981f7a3d83430e47f8e66807ef1cc97b4f0816d412b8e"
     },
     {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-lambda-microvmimage.json",
+      "management": {
+        "module": "lambda/microvmImage",
+        "export": "LambdaMicrovmImagePolicy"
+      },
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "77607f8f8e2fa6d1e553ab7614fda26a403b94f0f67df2dc90a633e2e8951a60",
+      "corrections": [
+        {
+          "id": "lambda-microvm-image-optional-build-settings",
+          "reason": "CreateMicrovmImage requires the name, base image ARN, build role ARN, and code artifact. Lambda supplies defaults for omitted build settings.",
+          "op": "replace",
+          "path": ["required"],
+          "expected": ["Name", "BaseImageArn", "BaseImageVersion", "BuildRoleArn", "Description", "CodeArtifact", "Logging", "EgressNetworkConnectors", "CpuConfigurations", "Resources", "AdditionalOsCapabilities", "Hooks", "EnvironmentVariables"],
+          "value": ["Name", "BaseImageArn", "BuildRoleArn", "CodeArtifact"]
+        },
+        {
+          "id": "lambda-microvm-image-egress-connector-limit",
+          "reason": "CreateMicrovmImage and UpdateMicrovmImage accept at most one egress connector.",
+          "op": "replace",
+          "path": ["properties", "EgressNetworkConnectors", "maxItems"],
+          "expected": 10,
+          "value": 1
+        }
+      ]
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-lambda-networkconnector.json",
+      "management": {
+        "module": "lambda/networkConnector",
+        "export": "LambdaNetworkConnectorPolicy"
+      },
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "19676da580c572106a028706fd45b7b7c9bad7ac4994cbe411a5f1720ede8384",
+      "corrections": [
+        {
+          "id": "lambda-network-connector-compute-types",
+          "reason": "The Lambda Core model lists MicroVm and WebFunction as supported compute types.",
+          "op": "replace",
+          "path": ["definitions", "VpcEgressConfiguration", "properties", "AssociatedComputeResourceTypes", "items", "enum"],
+          "expected": ["MicroVm"],
+          "value": ["MicroVm", "WebFunction"]
+        },
+        {
+          "id": "lambda-network-connector-compute-description",
+          "reason": "Describe both compute resource types accepted by the modeled Lambda Core request.",
+          "op": "replace",
+          "path": ["definitions", "VpcEgressConfiguration", "properties", "AssociatedComputeResourceTypes", "description"],
+          "expected": "The types of Lambda compute resources that can use this connector. Currently, only MicroVm is supported.",
+          "value": "The Lambda compute resource type that uses this connector. Specify one of MicroVm or WebFunction."
+        }
+      ]
+    },
+    {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-lambda-url.json",
+      "management": {
+        "module": "lambda/url",
+        "export": "LambdaUrlPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "63cf852f64be7a4377dfdb55356de4842ea237dfd9c7cd28f6057b8c05452234"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-lambda-version.json",
+      "management": {
+        "module": "lambda/version",
+        "export": "LambdaVersionPolicy"
+      },
+      "stableOutputsOnUpdate": ["FunctionArn", "Version"],
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "0ebbb8ddf880d60709dd9ed42ed1f4411b3a0a8dd4c3c6064f1573d90e7005a0"
+    },
+    {
+      "sdk": "AWS::Lambda::Microvm",
+      "management": { "module": "lambda/microvm", "export": "LambdaMicrovmPolicy" }
+    },
+    {
+      "sdk": "AWS::Lambda::WebFunction",
+      "management": { "module": "lambda/webFunction", "export": "LambdaWebFunctionPolicy" },
+      "stableOutputsOnUpdate": ["FunctionArn"]
+    },
+    {
+      "sdk": "AWS::Lambda::WebFunctionRevision",
+      "management": { "module": "lambda/webFunctionRevision", "export": "LambdaWebFunctionRevisionPolicy" }
+    },
+    {
+      "sdk": "AWS::Lambda::WebFunctionEndpoint",
+      "management": { "module": "lambda/webFunctionEndpoint", "export": "LambdaWebFunctionEndpointPolicy" },
+      "stableOutputsOnUpdate": ["FunctionArn", "EndpointArn", "DomainName"]
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-s3-accesspoint.json",
@@ -1987,9 +2112,58 @@
       "sha256": "68726afc51c01d17cc6e6bf43b6746408025b086b661699b61de062a4fe3339f"
     },
     {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cloudfront-anycastiplist.json",
+      "management": {
+        "module": "cloudfront/anycastIpList",
+        "export": "CloudFrontAnycastIpListPolicy"
+      },
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "ae43803f827fd5d76949b82ca2f4a4b7d26d4c3ab802923ad7dde4f782c41a8b"
+    },
+    {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cloudfront-cachepolicy.json",
+      "management": {
+        "module": "cloudfront/cachePolicies",
+        "export": "CloudFrontCachePolicies"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "d1b79501c0af8aabfad345bcee54b6b14db2b2f9c995c133af62c2e3798a9ae1"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cloudfront-cloudfrontoriginaccessidentity.json",
+      "management": {
+        "module": "cloudfront/originAccessIdentity",
+        "export": "CloudFrontOriginAccessIdentityPolicy"
+      },
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "cd4c0cbf796717405efe05b2bbd467cf929fdf283f2af53a07f177aa94862a81"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cloudfront-connectionfunction.json",
+      "management": {
+        "module": "cloudfront/connectionFunction",
+        "export": "CloudFrontConnectionFunctionPolicy"
+      },
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "0a03d526e971fdd360ebd340ff10c2ae2a6d3e5df22cfb91aafafc165ca8af9d"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cloudfront-connectiongroup.json",
+      "management": {
+        "module": "cloudfront/connectionGroup",
+        "export": "CloudFrontConnectionGroupPolicy"
+      },
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "a315d09d644e4b7ee4803aba3f10e74e6c75fd90e95712a67f283cdb6f8cc783"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cloudfront-continuousdeploymentpolicy.json",
+      "management": {
+        "module": "cloudfront/continuousDeploymentPolicy",
+        "export": "CloudFrontContinuousDeploymentPolicy"
+      },
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "8e7e566b286ba2e060dfabbca0540d3abf3017e07fb11977391aa6ab73da82a9"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cloudfront-distribution.json",
@@ -2001,9 +2175,63 @@
       "sha256": "e31efc5761497cd2b6ce91aeda7893790fb038deeb5b2ee3a8686df708112c6f"
     },
     {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cloudfront-distributiontenant.json",
+      "management": {
+        "module": "cloudfront/distributionTenant",
+        "export": "CloudFrontDistributionTenantPolicy"
+      },
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "bed6ac776df0ffb77dae63c9fa4982af6cac49a3a2b6e170729f02d1ce5879c1"
+    },
+    {
+      "sdk": "AWS::CloudFront::FieldLevelEncryptionConfig",
+      "management": {
+        "module": "cloudfront/fieldLevelEncryption",
+        "export": "CloudFrontFieldLevelEncryption"
+      }
+    },
+    {
+      "sdk": "AWS::CloudFront::FieldLevelEncryptionProfile",
+      "management": {
+        "module": "cloudfront/fieldLevelEncryption",
+        "export": "CloudFrontFieldLevelEncryption"
+      }
+    },
+    {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cloudfront-function.json",
+      "management": {
+        "module": "cloudfront/function",
+        "export": "CloudFrontFunctionPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "e9ecc313524e40f8a2efed0cee1db43dcd13704df05a86eb10a6477250fdf8b6"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cloudfront-keygroup.json",
+      "management": {
+        "module": "cloudfront/keyGroups",
+        "export": "CloudFrontKeyGroups"
+      },
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "339dd1e03f0608a74f50367f78a74ce4f7547e2e7e4a1e643680f1dccdd3baa4"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cloudfront-keyvaluestore.json",
+      "management": {
+        "module": "cloudfront/keyValueStore",
+        "export": "CloudFrontKeyValueStorePolicy"
+      },
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "258ad99f770bba185671ec6c7cf12b2f209a8fd7aaaffa16df98bb9f94fe17aa"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cloudfront-monitoringsubscription.json",
+      "management": {
+        "module": "cloudfront/monitoringSubscription",
+        "export": "CloudFrontMonitoringSubscriptionPolicy"
+      },
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "00f276b6e365256ba35062867be2351043de8076807152ccec8a196fd82673ce"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cloudfront-originaccesscontrol.json",
@@ -2016,13 +2244,57 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cloudfront-originrequestpolicy.json",
+      "management": {
+        "module": "cloudfront/cachePolicies",
+        "export": "CloudFrontCachePolicies"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "b1ad67ab8887ccd7847abd441f96c22bacd2540147b20a88c4cd08fc643a313d"
     },
     {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cloudfront-publickey.json",
+      "management": {
+        "module": "cloudfront/keyGroups",
+        "export": "CloudFrontKeyGroups"
+      },
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "dd9e311a67f64c1f71069f4ad90da822eda66fd32ca6ac757bb90e9d08be8397"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cloudfront-realtimelogconfig.json",
+      "management": {
+        "module": "cloudfront/realtimeLogConfig",
+        "export": "CloudFrontRealtimeLogConfigPolicy"
+      },
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "5788962bf8c3133d529fa22fbc8465f924446c91eb0617448023c1f54fb57449"
+    },
+    {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cloudfront-responseheaderspolicy.json",
+      "management": {
+        "module": "cloudfront/cachePolicies",
+        "export": "CloudFrontCachePolicies"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "cce3cd7decb4be11ca5b9fb8f66d8f8ad3152298f7b6f489928501acb3a3c923"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cloudfront-truststore.json",
+      "management": {
+        "module": "cloudfront/trustStore",
+        "export": "CloudFrontTrustStorePolicy"
+      },
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "141805309cecd9fa7fbb87afdf65e7baf96a2becc8423d888a2a55e94d3ee3ac"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cloudfront-vpcorigin.json",
+      "management": {
+        "module": "cloudfront/vpcOrigin",
+        "export": "CloudFrontVpcOriginPolicy"
+      },
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "41baab245d4ae1412f5dad2bafec29c3b600f4a3a1d3c001c1dea665fd4d6106"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-route53-healthcheck.json",
@@ -2293,6 +2565,124 @@
     }
   ],
   "relationshipOverrides": {
+    "AWS::CloudFront::ConnectionFunction": {
+      "relationships": {
+        "ConnectionFunctionConfig/KeyValueStoreAssociations/KeyValueStoreARN": [
+          {
+            "cloudformationType": "AWS::CloudFront::KeyValueStore",
+            "propertyPath": "/properties/Arn"
+          }
+        ]
+      }
+    },
+    "AWS::CloudFront::ConnectionGroup": {
+      "relationships": {
+        "AnycastIpListId": [
+          {
+            "cloudformationType": "AWS::CloudFront::AnycastIpList",
+            "propertyPath": "/properties/Id"
+          }
+        ]
+      }
+    },
+    "AWS::CloudFront::Distribution": {
+      "relationships": {
+        "DistributionConfig/AnycastIpListId": [
+          {
+            "cloudformationType": "AWS::CloudFront::AnycastIpList",
+            "propertyPath": "/properties/Id"
+          }
+        ],
+        "DistributionConfig/ConnectionFunctionAssociation/Id": [
+          {
+            "cloudformationType": "AWS::CloudFront::ConnectionFunction",
+            "propertyPath": "/properties/Id"
+          }
+        ],
+        "DistributionConfig/ContinuousDeploymentPolicyId": [
+          {
+            "cloudformationType": "AWS::CloudFront::ContinuousDeploymentPolicy",
+            "propertyPath": "/properties/Id"
+          }
+        ],
+        "DistributionConfig/CacheBehaviors/FieldLevelEncryptionId": [
+          {
+            "cloudformationType": "AWS::CloudFront::FieldLevelEncryptionConfig",
+            "propertyPath": "/properties/Id"
+          }
+        ],
+        "DistributionConfig/DefaultCacheBehavior/FieldLevelEncryptionId": [
+          {
+            "cloudformationType": "AWS::CloudFront::FieldLevelEncryptionConfig",
+            "propertyPath": "/properties/Id"
+          }
+        ],
+        "DistributionConfig/Origins/VpcOriginConfig/VpcOriginId": [
+          {
+            "cloudformationType": "AWS::CloudFront::VpcOrigin",
+            "propertyPath": "/properties/Id"
+          }
+        ],
+        "DistributionConfig/ViewerMtlsConfig/TrustStoreConfig/TrustStoreId": [
+          {
+            "cloudformationType": "AWS::CloudFront::TrustStore",
+            "propertyPath": "/properties/Id"
+          }
+        ]
+      }
+    },
+    "AWS::CloudFront::DistributionTenant": {
+      "relationships": {
+        "ConnectionGroupId": [
+          {
+            "cloudformationType": "AWS::CloudFront::ConnectionGroup",
+            "propertyPath": "/properties/Id"
+          }
+        ],
+        "DistributionId": [
+          {
+            "cloudformationType": "AWS::CloudFront::Distribution",
+            "propertyPath": "/properties/Id"
+          }
+        ]
+      }
+    },
+    "AWS::CloudFront::FieldLevelEncryptionConfig": {
+      "relationships": {
+        "FieldLevelEncryptionConfig/ContentTypeProfileConfig/ContentTypeProfiles/Items/ProfileId": [
+          {
+            "cloudformationType": "AWS::CloudFront::FieldLevelEncryptionProfile",
+            "propertyPath": "/properties/Id"
+          }
+        ],
+        "FieldLevelEncryptionConfig/QueryArgProfileConfig/QueryArgProfiles/Items/ProfileId": [
+          {
+            "cloudformationType": "AWS::CloudFront::FieldLevelEncryptionProfile",
+            "propertyPath": "/properties/Id"
+          }
+        ]
+      }
+    },
+    "AWS::CloudFront::FieldLevelEncryptionProfile": {
+      "relationships": {
+        "FieldLevelEncryptionProfileConfig/EncryptionEntities/Items/PublicKeyId": [
+          {
+            "cloudformationType": "AWS::CloudFront::PublicKey",
+            "propertyPath": "/properties/Id"
+          }
+        ]
+      }
+    },
+    "AWS::CloudFront::Function": {
+      "relationships": {
+        "FunctionConfig/KeyValueStoreAssociations/KeyValueStoreARN": [
+          {
+            "cloudformationType": "AWS::CloudFront::KeyValueStore",
+            "propertyPath": "/properties/Arn"
+          }
+        ]
+      }
+    },
     "AWS::Amplify::BackendEnvironment": {
       "relationships": {
         "AppId": [
@@ -2620,6 +3010,12 @@
     },
     "AWS::Lambda::Function": {
       "relationships": {
+        "CapacityProviderConfig/LambdaManagedInstancesCapacityProviderConfig/CapacityProviderArn": [
+          {
+            "cloudformationType": "AWS::Lambda::CapacityProvider",
+            "propertyPath": "/properties/Arn"
+          }
+        ],
         "VpcConfig/SecurityGroupIds": [
           {
             "cloudformationType": "AWS::EC2::SecurityGroup",
@@ -2628,6 +3024,74 @@
           {
             "cloudformationType": "AWS::EC2::VPC",
             "propertyPath": "/properties/DefaultSecurityGroup"
+          }
+        ]
+      }
+    },
+    "AWS::Lambda::EventSourceMapping": {
+      "relationships": {
+        "FunctionName": [
+          {
+            "cloudformationType": "AWS::Lambda::Function",
+            "propertyPath": "/properties/Arn"
+          },
+          {
+            "cloudformationType": "AWS::Lambda::Alias",
+            "propertyPath": "/properties/AliasArn"
+          },
+          {
+            "cloudformationType": "AWS::Lambda::Version",
+            "propertyPath": "/properties/FunctionArn"
+          }
+        ]
+      }
+    },
+    "AWS::Lambda::MicrovmImage": {
+      "relationships": {
+        "EgressNetworkConnectors": [
+          {
+            "cloudformationType": "AWS::Lambda::NetworkConnector",
+            "propertyPath": "/properties/Arn"
+          }
+        ]
+      }
+    },
+    "AWS::Lambda::Microvm": {
+      "relationships": {
+        "ImageIdentifier": [
+          { "cloudformationType": "AWS::Lambda::MicrovmImage", "propertyPath": "/properties/ImageArn" }
+        ],
+        "ImageVersion": [
+          { "cloudformationType": "AWS::Lambda::MicrovmImage", "propertyPath": "/properties/LatestActiveImageVersion" }
+        ],
+        "EgressNetworkConnectors": [
+          { "cloudformationType": "AWS::Lambda::NetworkConnector", "propertyPath": "/properties/Arn" }
+        ]
+      }
+    },
+    "AWS::Lambda::WebFunctionRevision": {
+      "relationships": {
+        "FunctionName": [
+          { "cloudformationType": "AWS::Lambda::WebFunction", "propertyPath": "/properties/FunctionArn" }
+        ]
+      }
+    },
+    "AWS::Lambda::WebFunctionEndpoint": {
+      "relationships": {
+        "FunctionName": [
+          { "cloudformationType": "AWS::Lambda::WebFunction", "propertyPath": "/properties/FunctionArn" }
+        ],
+        "RevisionWeights/revisionId": [
+          { "cloudformationType": "AWS::Lambda::WebFunctionRevision", "propertyPath": "/properties/RevisionId" }
+        ]
+      }
+    },
+    "AWS::Lambda::Version": {
+      "relationships": {
+        "FunctionName": [
+          {
+            "cloudformationType": "AWS::Lambda::Function",
+            "propertyPath": "/properties/Arn"
           }
         ]
       }

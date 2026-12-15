@@ -122,6 +122,7 @@ export const AWSCodeSigningConfigResourceSchema =
     resource: "codesigningconfig",
     operation: "create",
     stateSecretOutputKeys: [],
+    stableOutputsOnUpdate: ["CodeSigningConfigArn", "CodeSigningConfigId"],
     primaryIdentifier: ["/properties/CodeSigningConfigArn"],
   });
 

@@ -16,6 +16,7 @@ import {
   Order,
   Predicate,
   Record,
+  Result,
   Schema,
   String as Str,
   Struct,
@@ -618,6 +619,13 @@ export class ResourcePlanner extends Context.Service<ResourcePlanner>()(id, {
       return batches;
     };
 
+    const savedDependencies = (node: ResourceNode) =>
+      node.dependencyLogicalIds ??
+      Arr.map(
+        node.relationships ?? [],
+        ({ reference }) => reference.source.logicalId,
+      );
+
     /**
      * The orderOwnedResources helper keeps every saved generation
      * together because dependency IDs refer to the logical resource. Older
@@ -648,15 +656,7 @@ export class ResourcePlanner extends Context.Service<ResourcePlanner>()(id, {
 
           Arr.forEach(groups, ({ nodes, index }) => {
             const dependencies = Arr.dedupe(
-              Arr.flatMap(
-                nodes,
-                (node) =>
-                  node.dependencyLogicalIds ??
-                  Arr.map(
-                    node.relationships ?? [],
-                    ({ reference }) => reference.source.logicalId,
-                  ),
-              ),
+              Arr.flatMap(nodes, savedDependencies),
             );
 
             const sources = Arr.getSomes(
@@ -724,6 +724,62 @@ export class ResourcePlanner extends Context.Service<ResourcePlanner>()(id, {
     });
 
     /**
+     * A removed resource cannot release its own prerequisites until its
+     * retained consumer drops the reference. Walking the existing removal
+     * order carries that delay to the removed resource's prerequisites.
+     *
+     * @see ../../../refs/effect/packages/effect/src/Array.ts (difference, partition and unzip)
+     * @see ../../../refs/effect/packages/effect/src/HashSet.ts (union)
+     */
+    const orderApplyRemovals = (
+      removals: ResourcePlan["delete"],
+      changes: ResourcePlan["createOrUpdate"],
+    ) => {
+      const withdrawn = HashSet.fromIterable(
+        Arr.flatMap(Arr.flatten(changes), (action) =>
+          Match.value(action).pipe(
+            Match.tag("Update", ({ current, node }) =>
+              Arr.difference(
+                savedDependencies(current),
+                savedDependencies(node),
+              ),
+            ),
+            Match.orElse(() => []),
+          ),
+        ),
+      );
+      const deferred = Arr.reduce(
+        Arr.flatten(removals),
+        withdrawn,
+        (keys, { node }) =>
+          Match.value(HashSet.has(keys, node.key.logicalId)).pipe(
+            Match.when(true, () =>
+              HashSet.union(
+                keys,
+                HashSet.fromIterable(savedDependencies(node)),
+              ),
+            ),
+            Match.orElse(() => keys),
+          ),
+      );
+      const [later, earlier] = Arr.unzip(
+        Arr.map(removals, (batch) =>
+          Arr.partition(batch, (action) =>
+            Match.value(HashSet.has(deferred, action.node.key.logicalId)).pipe(
+              Match.when(true, () => Result.succeed(action)),
+              Match.orElse(() => Result.fail(action)),
+            ),
+          ),
+        ),
+      );
+
+      return {
+        delete: Arr.filter(earlier, Arr.isReadonlyArrayNonEmpty),
+        deleteAfterUpdate: Arr.filter(later, Arr.isReadonlyArrayNonEmpty),
+      };
+    };
+
+    /**
      * The planFromGraph service method requires current resources and saved
      * lifecycle records to describe the same stack snapshot. Its separate
      * apply and teardown groups let callers review only the work their command
@@ -738,10 +794,16 @@ export class ResourcePlanner extends Context.Service<ResourcePlanner>()(id, {
       destroyRoots: ReadonlyArray<ResourceKey> = [],
     ) {
       const removals = yield* deleteBatches(stackName, desired, owned);
+      const createOrUpdate = createOrUpdateBatches(desired, current, states);
+      const { delete: beforeUpdate, deleteAfterUpdate } = orderApplyRemovals(
+        removals,
+        createOrUpdate,
+      );
 
       const plan: ResourcePlan = {
-        createOrUpdate: createOrUpdateBatches(desired, current, states),
-        delete: removals,
+        createOrUpdate,
+        delete: beforeUpdate,
+        deleteAfterUpdate,
         destroy: destroyBatches(desired, destroyRoots),
       };
 

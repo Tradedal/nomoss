@@ -1,41 +1,9 @@
 import { makeLambdaClient } from "@nomoss/aws-sdk/lambda";
-import {
-  Tags as LambdaTagMap,
-  UntagResourceRequest,
-} from "@nomoss/aws-sdk/lambda/schemas";
 import { AwsServiceError } from "@nomoss/aws-sdk-core/model";
-import {
-  Array as Arr,
-  Context,
-  Effect,
-  Equal,
-  Layer,
-  Match,
-  Option,
-  Record,
-  Schema,
-  Stream,
-} from "effect";
+import { Array as Arr, Context, Effect, Equal, Layer, Option } from "effect";
 import type { AWSFunctionRequest } from "../../generated/resources/lambda/function.js";
-import { AwsResourceTags } from "../resourceTags.js";
 import { InvalidLambdaFunctionConfiguration } from "./functionCode.js";
-
-/**
- * The lambdaTag schema uses the generated key and value checks for native
- * requests. The declaration may omit a tag value, which the create and tag
- * requests represent as an empty string.
- *
- * @see ../../../../refs/aws-api-models/models/lambda/service/2015-03-31/lambda-2015-03-31.json (TagKey, TagValue, and Tags)
- */
-const lambdaTag = Schema.Struct({
-  Key: UntagResourceRequest.fields.TagKeys.value,
-  Value: LambdaTagMap.value,
-});
-const declaredTag = lambdaTag.mapFields((fields) => ({
-  ...fields,
-  Value: fields.Value.pipe(Schema.withDecodingDefaultKey(Effect.succeed(""))),
-}));
-type Tag = typeof lambdaTag.Type;
+import { makeLambdaTags } from "./tags.js";
 
 const missing = AwsServiceError.hasCode("ResourceNotFoundException");
 
@@ -52,16 +20,7 @@ export class LambdaFunctionSettings extends Context.Service<LambdaFunctionSettin
   {
     make: Effect.gen(function* () {
       const lambda = yield* makeLambdaClient;
-      const tagService = yield* AwsResourceTags;
-      const tags = tagService.forResource({
-        declared: Schema.Array(declaredTag),
-        observed: Schema.Array(lambdaTag),
-        key: ({ Key }) => Key,
-      });
-      const prepareTags = (declaration: AWSFunctionRequest) =>
-        tags.prepare(declaration.Tags ?? []);
-      const tagMap = (entries: ReadonlyArray<Tag>) =>
-        Record.fromIterableWith(entries, ({ Key, Value }) => [Key, Value]);
+      const tags = yield* makeLambdaTags;
 
       /**
        * The prepare service method checks tag ownership and settings before
@@ -75,15 +34,7 @@ export class LambdaFunctionSettings extends Context.Service<LambdaFunctionSettin
         desired: AWSFunctionRequest,
         previous?: AWSFunctionRequest,
       ) {
-        const { currentTags, previousTags } = yield* Effect.all({
-          currentTags: prepareTags(desired),
-          previousTags: Option.fromUndefinedOr(previous).pipe(
-            Option.match({
-              onNone: () => Effect.succeed({}),
-              onSome: prepareTags,
-            }),
-          ),
-        });
+        const tagChanges = yield* tags.plan(desired.Tags, previous?.Tags);
 
         const scaling = desired.FunctionScalingConfig;
         const priorScaling = previous?.FunctionScalingConfig;
@@ -177,36 +128,7 @@ export class LambdaFunctionSettings extends Context.Service<LambdaFunctionSettin
             (next) => next !== undefined && !Equal.equals(next, priorScaling),
           );
 
-          const tagChange = tags.reconcile(currentTags, previousTags);
-
-          const readTags = Effect.fn("LambdaFunctionSettings.readTags")(
-            (Resource: string) =>
-              lambda.listTags({ Resource }).pipe(
-                Effect.map(({ Tags = {} }) =>
-                  Arr.map(Record.toEntries(Tags), ([Key, Value]) => ({
-                    Key,
-                    Value,
-                  })),
-                ),
-              ),
-          );
-
-          const applyTags = readTags(arn).pipe(
-            tagChange.planWrites.incremental,
-            Stream.runForEach((write) =>
-              Match.value(write).pipe(
-                Match.tagsExhaustive({
-                  RemoveTags: ({ tags }) =>
-                    lambda.untagResource({
-                      Resource: arn,
-                      TagKeys: Arr.map(tags, ({ Key }) => Key),
-                    }),
-                  UpsertTags: ({ tags }) =>
-                    lambda.tagResource({ Resource: arn, Tags: tagMap(tags) }),
-                }),
-              ),
-            ),
-          );
+          const tagging = tagChanges.forArn(arn);
 
           yield* Effect.all(
             [
@@ -243,7 +165,7 @@ export class LambdaFunctionSettings extends Context.Service<LambdaFunctionSettin
                 Effect.transposeOption,
               ),
 
-              applyTags,
+              tagging.apply,
             ],
             { discard: true },
           );
@@ -292,7 +214,7 @@ export class LambdaFunctionSettings extends Context.Service<LambdaFunctionSettin
                 ),
                 Effect.when(Effect.succeed(Option.isSome(scalingChange))),
               ),
-              tagChange.confirm(readTags(arn)).pipe(Effect.asSome),
+              tagging.confirm.pipe(Effect.asSome),
             ]).pipe(
               Effect.map(
                 Arr.every((verified) => Option.getOrElse(verified, () => true)),
@@ -302,7 +224,7 @@ export class LambdaFunctionSettings extends Context.Service<LambdaFunctionSettin
         });
 
         return {
-          createTags: tagMap(Record.values(currentTags)),
+          createTags: tagChanges.createTags,
           applySigning,
           apply,
         };

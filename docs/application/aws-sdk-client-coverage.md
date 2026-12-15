@@ -6,7 +6,7 @@
 | Services without a client | 0 |
 | Total in the AWS model catalog | 435 |
 
-The catalog count uses AWS API Models revision `1b9ff13`. Operation counts use the models pinned by each client. The verification column records calls separately from export coverage. For stack management, see [AWS resource coverage](aws-resource-coverage.md).
+The catalog count uses AWS API Models revision `1b9ff13`. Operation counts use the models pinned by each client. Live checks send requests to AWS. Fixtures exercise the generated client with local responses. For resources a stack can create, update, or remove, see [AWS resource coverage](aws-resource-coverage.md).
 
 Counts include operations that Smithy attaches to the service or its resources. For example, HealthLake exposes 26 operations. Its model file also contains five operations from a separate namespace that the service does not reference.
 
@@ -52,7 +52,7 @@ A blank verification cell means no call is recorded here.
 | Service import | Published / modeled | Verification |
 | --- | ---: | --- |
 | [`@nomoss/aws-sdk/accessanalyzer`](../../tools/awsServiceResources/sources/accessanalyzer.json) | 39 / 39 | |
-| [`@nomoss/aws-sdk/account`](../../tools/awsServiceResources/sources/account.json) | 18 / 18 | Live 403 `ForbiddenException` ([trace](http://localhost:16686/trace/3c1c87cbca66d52fde124a50ba77a35c)) |
+| [`@nomoss/aws-sdk/account`](../../tools/awsServiceResources/sources/account.json) | 18 / 18 | Live 403 `ForbiddenException` |
 | [`@nomoss/aws-sdk/account-access`](../../tools/awsServiceResources/sources/account-access.json) | 11 / 11 | |
 | [`@nomoss/aws-sdk/acm`](../../tools/awsServiceResources/sources/acm.json) | 40 / 40 | Live reads; [HTTP fixtures](../../tests/aws/awsClient.test.ts) |
 | [`@nomoss/aws-sdk/acm-pca`](../../tools/awsServiceResources/sources/acm-pca.json) | 23 / 23 | |
@@ -72,7 +72,7 @@ A blank verification cell means no call is recorded here.
 | [`@nomoss/aws-sdk/appfabric`](../../tools/awsServiceResources/sources/appfabric.json) | 26 / 26 | |
 | [`@nomoss/aws-sdk/appflow`](../../tools/awsServiceResources/sources/appflow.json) | 25 / 25 | |
 | [`@nomoss/aws-sdk/appintegrations`](../../tools/awsServiceResources/sources/appintegrations.json) | 23 / 23 | |
-| [`@nomoss/aws-sdk/application-auto-scaling`](../../tools/awsServiceResources/sources/application-auto-scaling.json) | 14 / 14 | Live empty list ([trace](http://localhost:16686/trace/c9e278722857d4ddba7dc2b78012b824)) |
+| [`@nomoss/aws-sdk/application-auto-scaling`](../../tools/awsServiceResources/sources/application-auto-scaling.json) | 14 / 14 | Live empty list |
 | [`@nomoss/aws-sdk/application-discovery-service`](../../tools/awsServiceResources/sources/application-discovery-service.json) | 28 / 28 | |
 | [`@nomoss/aws-sdk/application-insights`](../../tools/awsServiceResources/sources/application-insights.json) | 33 / 33 | |
 | [`@nomoss/aws-sdk/application-signals`](../../tools/awsServiceResources/sources/application-signals.json) | 30 / 30 | |
@@ -89,7 +89,7 @@ A blank verification cell means no call is recorded here.
 | [`@nomoss/aws-sdk/auto-scaling-plans`](../../tools/awsServiceResources/sources/auto-scaling-plans.json) | 6 / 6 | |
 | [`@nomoss/aws-sdk/aws-signer`](../../tools/awsServiceResources/sources/signer.json) | 19 / 19 | |
 | [`@nomoss/aws-sdk/b2bi`](../../tools/awsServiceResources/sources/b2bi.json) | 30 / 30 | |
-| [`@nomoss/aws-sdk/backup`](../../tools/awsServiceResources/sources/backup.json) | 115 / 115 | Live read ([trace](http://localhost:16686/trace/97052ed826adb125b090f802d92b6a9e)) |
+| [`@nomoss/aws-sdk/backup`](../../tools/awsServiceResources/sources/backup.json) | 115 / 115 | Live read |
 | [`@nomoss/aws-sdk/backup-gateway`](../../tools/awsServiceResources/sources/backup-gateway.json) | 25 / 25 | |
 | [`@nomoss/aws-sdk/backupsearch`](../../tools/awsServiceResources/sources/backupsearch.json) | 12 / 12 | |
 | [`@nomoss/aws-sdk/batch`](../../tools/awsServiceResources/sources/batch.json) | 48 / 48 | |
@@ -104,7 +104,7 @@ A blank verification cell means no call is recorded here.
 | [`@nomoss/aws-sdk/bedrock-agentcore-control`](../../tools/awsServiceResources/sources/bedrock-agentcore-control.json) | 172 / 172 | |
 | [`@nomoss/aws-sdk/bedrock-data-automation`](../../tools/awsServiceResources/sources/bedrock-data-automation.json) | 27 / 27 | |
 | [`@nomoss/aws-sdk/bedrock-data-automation-runtime`](../../tools/awsServiceResources/sources/bedrock-data-automation-runtime.json) | 6 / 6 | |
-| [`@nomoss/aws-sdk/bedrock-runtime`](../../tools/awsServiceResources/sources/bedrock-runtime.json) | 11 / 11 | [Bidirectional streaming fixture](../../attempts/dev-attempts_aws-client-protocols.md#completed-work) |
+| [`@nomoss/aws-sdk/bedrock-runtime`](../../tools/awsServiceResources/sources/bedrock-runtime.json) | 11 / 11 | Bidirectional streaming fixture |
 | [`@nomoss/aws-sdk/billing`](../../tools/awsServiceResources/sources/billing.json) | 32 / 32 | |
 | [`@nomoss/aws-sdk/billingconductor`](../../tools/awsServiceResources/sources/billingconductor.json) | 34 / 34 | |
 | [`@nomoss/aws-sdk/braket`](../../tools/awsServiceResources/sources/braket.json) | 17 / 17 | |
@@ -121,39 +121,39 @@ A blank verification cell means no call is recorded here.
 | [`@nomoss/aws-sdk/cloud9`](../../tools/awsServiceResources/sources/cloud9.json) | 13 / 13 | |
 | [`@nomoss/aws-sdk/cloudcontrol`](../../tools/awsServiceResources/sources/cloudcontrol.json) | 8 / 8 | |
 | [`@nomoss/aws-sdk/clouddirectory`](../../tools/awsServiceResources/sources/clouddirectory.json) | 66 / 66 | |
-| [`@nomoss/aws-sdk/cloudformation`](../../tools/awsServiceResources/sources/cloudformation.json) | 90 / 90 | Live read ([trace](http://localhost:16686/trace/d19db7a68e4081407eedec423edff59c)) |
-| [`@nomoss/aws-sdk/cloudfront`](../../tools/awsServiceResources/sources/cloudfront.json) | 167 / 167 | Live reads; [HTTP fixture](../../tests/aws/awsClient.test.ts) |
+| [`@nomoss/aws-sdk/cloudformation`](../../tools/awsServiceResources/sources/cloudformation.json) | 90 / 90 | Live read |
+| [`@nomoss/aws-sdk/cloudfront`](../../tools/awsServiceResources/sources/cloudfront.json) | 167 / 167 | Live reads and [distribution workflow](aws-resource-coverage.md#cloudfront-and-acm); [HTTP fixture](../../tests/aws/awsClient.test.ts); [viewer function fixture](../../tests/aws/cloudFrontFunction.test.ts) |
 | [`@nomoss/aws-sdk/cloudfront-keyvaluestore`](../../tools/awsServiceResources/sources/cloudfront-keyvaluestore.json) | 6 / 6 | |
 | [`@nomoss/aws-sdk/cloudhsm`](../../tools/awsServiceResources/sources/cloudhsm.json) | 20 / 20 | |
 | [`@nomoss/aws-sdk/cloudhsm-v2`](../../tools/awsServiceResources/sources/cloudhsm-v2.json) | 18 / 18 | |
 | [`@nomoss/aws-sdk/cloudsearch`](../../tools/awsServiceResources/sources/cloudsearch.json) | 26 / 26 | |
 | [`@nomoss/aws-sdk/cloudsearch-domain`](../../tools/awsServiceResources/sources/cloudsearch-domain.json) | 3 / 3 | |
-| [`@nomoss/aws-sdk/cloudtrail`](../../tools/awsServiceResources/sources/cloudtrail.json) | 60 / 60 | Live empty list and modeled rejection ([list trace](http://localhost:16686/trace/9efbacc2974ebcd6105622338b1c7c18)) |
+| [`@nomoss/aws-sdk/cloudtrail`](../../tools/awsServiceResources/sources/cloudtrail.json) | 60 / 60 | Live empty list and modeled rejection |
 | [`@nomoss/aws-sdk/cloudtrail-data`](../../tools/awsServiceResources/sources/cloudtrail-data.json) | 1 / 1 | |
 | [`@nomoss/aws-sdk/cloudwatch`](../../tools/awsServiceResources/sources/cloudwatch.json) | 55 / 55 | |
 | [`@nomoss/aws-sdk/cloudwatch-events`](../../tools/awsServiceResources/sources/cloudwatch-events.json) | 51 / 51 | |
-| [`@nomoss/aws-sdk/cloudwatch-logs`](../../tools/awsServiceResources/sources/cloudwatch-logs.json) | 118 / 118 | Live read ([trace](http://localhost:16686/trace/7aac20971bf6f74f9e821fffdf72deb4)) |
+| [`@nomoss/aws-sdk/cloudwatch-logs`](../../tools/awsServiceResources/sources/cloudwatch-logs.json) | 118 / 118 | Live read |
 | [`@nomoss/aws-sdk/cloudwatchomni`](../../tools/awsServiceResources/sources/cloudwatchomni.json) | 61 / 61 | |
 | [`@nomoss/aws-sdk/codeartifact`](../../tools/awsServiceResources/sources/codeartifact.json) | 48 / 48 | [Download fixture](../../tests/aws/awsClient.test.ts) |
-| [`@nomoss/aws-sdk/codebuild`](../../tools/awsServiceResources/sources/codebuild.json) | 59 / 59 | Live read ([trace](http://localhost:16686/trace/4523e3c1f84a81c8a049723a37cebedf)) |
+| [`@nomoss/aws-sdk/codebuild`](../../tools/awsServiceResources/sources/codebuild.json) | 59 / 59 | Live read |
 | [`@nomoss/aws-sdk/codecatalyst`](../../tools/awsServiceResources/sources/codecatalyst.json) | 38 / 38 | [`VerifySession` fixture](../../tests/aws/awsClient.test.ts) |
 | [`@nomoss/aws-sdk/codecommit`](../../tools/awsServiceResources/sources/codecommit.json) | 80 / 80 | |
 | [`@nomoss/aws-sdk/codeconnections`](../../tools/awsServiceResources/sources/codeconnections.json) | 27 / 27 | |
-| [`@nomoss/aws-sdk/codedeploy`](../../tools/awsServiceResources/sources/codedeploy.json) | 47 / 47 | Live empty list ([trace](http://localhost:16686/trace/b28549bdb711e5c889211f193dad0607)) |
+| [`@nomoss/aws-sdk/codedeploy`](../../tools/awsServiceResources/sources/codedeploy.json) | 47 / 47 | Live empty list |
 | [`@nomoss/aws-sdk/codeguru-reviewer`](../../tools/awsServiceResources/sources/codeguru-reviewer.json) | 14 / 14 | |
 | [`@nomoss/aws-sdk/codeguru-security`](../../tools/awsServiceResources/sources/codeguru-security.json) | 13 / 13 | |
 | [`@nomoss/aws-sdk/codeguruprofiler`](../../tools/awsServiceResources/sources/codeguruprofiler.json) | 23 / 23 | |
-| [`@nomoss/aws-sdk/codepipeline`](../../tools/awsServiceResources/sources/codepipeline.json) | 44 / 44 | Live read ([trace](http://localhost:16686/trace/a5f93b0a46e167027e2c1d3acde6a7ea)) |
+| [`@nomoss/aws-sdk/codepipeline`](../../tools/awsServiceResources/sources/codepipeline.json) | 44 / 44 | Live read |
 | [`@nomoss/aws-sdk/codestar-connections`](../../tools/awsServiceResources/sources/codestar-connections.json) | 27 / 27 | |
 | [`@nomoss/aws-sdk/codestar-notifications`](../../tools/awsServiceResources/sources/codestar-notifications.json) | 13 / 13 | |
 | [`@nomoss/aws-sdk/cognito-identity`](../../tools/awsServiceResources/sources/cognito-identity.json) | 23 / 23 | |
-| [`@nomoss/aws-sdk/cognito-identity-provider`](../../tools/awsServiceResources/sources/cognito-identity-provider.json) | 132 / 132 | Live read ([trace](http://localhost:16686/trace/05cdaa88d97cab103ed7ddc49ee826f2)) |
+| [`@nomoss/aws-sdk/cognito-identity-provider`](../../tools/awsServiceResources/sources/cognito-identity-provider.json) | 132 / 132 | Live read |
 | [`@nomoss/aws-sdk/cognito-sync`](../../tools/awsServiceResources/sources/cognito-sync.json) | 17 / 17 | |
 | [`@nomoss/aws-sdk/comprehend`](../../tools/awsServiceResources/sources/comprehend.json) | 85 / 85 | |
 | [`@nomoss/aws-sdk/comprehendmedical`](../../tools/awsServiceResources/sources/comprehendmedical.json) | 26 / 26 | |
 | [`@nomoss/aws-sdk/compute-optimizer`](../../tools/awsServiceResources/sources/compute-optimizer.json) | 28 / 28 | |
 | [`@nomoss/aws-sdk/compute-optimizer-automation`](../../tools/awsServiceResources/sources/compute-optimizer-automation.json) | 23 / 23 | |
-| [`@nomoss/aws-sdk/config-service`](../../tools/awsServiceResources/sources/config-service.json) | 102 / 102 | Live empty list ([trace](http://localhost:16686/trace/24f781b6390c588d2f4ccc65a55e1566)) |
+| [`@nomoss/aws-sdk/config-service`](../../tools/awsServiceResources/sources/config-service.json) | 102 / 102 | Live empty list |
 | [`@nomoss/aws-sdk/connect`](../../tools/awsServiceResources/sources/connect.json) | 404 / 404 | |
 | [`@nomoss/aws-sdk/connect-contact-lens`](../../tools/awsServiceResources/sources/connect-contact-lens.json) | 1 / 1 | |
 | [`@nomoss/aws-sdk/connectcampaigns`](../../tools/awsServiceResources/sources/connectcampaigns.json) | 22 / 22 | |
@@ -172,7 +172,7 @@ A blank verification cell means no call is recorded here.
 | [`@nomoss/aws-sdk/database-migration-service`](../../tools/awsServiceResources/sources/database-migration-service.json) | 119 / 119 | |
 | [`@nomoss/aws-sdk/databrew`](../../tools/awsServiceResources/sources/databrew.json) | 44 / 44 | |
 | [`@nomoss/aws-sdk/dataexchange`](../../tools/awsServiceResources/sources/dataexchange.json) | 37 / 37 | [`SendApiAsset` fixture](../../tests/aws/awsClient.test.ts) |
-| [`@nomoss/aws-sdk/datasync`](../../tools/awsServiceResources/sources/datasync.json) | 53 / 53 | Live empty list ([trace](http://localhost:16686/trace/d73dde96fe50b807ecf3e18b1c5cb21d)) |
+| [`@nomoss/aws-sdk/datasync`](../../tools/awsServiceResources/sources/datasync.json) | 53 / 53 | Live empty list |
 | [`@nomoss/aws-sdk/datazone`](../../tools/awsServiceResources/sources/datazone.json) | 195 / 195 | |
 | [`@nomoss/aws-sdk/dax`](../../tools/awsServiceResources/sources/dax.json) | 21 / 21 | |
 | [`@nomoss/aws-sdk/deadline`](../../tools/awsServiceResources/sources/deadline.json) | 127 / 127 | |
@@ -180,7 +180,7 @@ A blank verification cell means no call is recorded here.
 | [`@nomoss/aws-sdk/device-farm`](../../tools/awsServiceResources/sources/device-farm.json) | 77 / 77 | |
 | [`@nomoss/aws-sdk/devops-agent`](../../tools/awsServiceResources/sources/devops-agent.json) | 63 / 63 | |
 | [`@nomoss/aws-sdk/devops-guru`](../../tools/awsServiceResources/sources/devops-guru.json) | 31 / 31 | |
-| [`@nomoss/aws-sdk/direct-connect`](../../tools/awsServiceResources/sources/direct-connect.json) | 73 / 73 | Live read ([trace](http://localhost:16686/trace/18fa611665110c127c295a03ebbe2de5)) |
+| [`@nomoss/aws-sdk/direct-connect`](../../tools/awsServiceResources/sources/direct-connect.json) | 73 / 73 | Live read |
 | [`@nomoss/aws-sdk/directory-service`](../../tools/awsServiceResources/sources/directory-service.json) | 80 / 80 | |
 | [`@nomoss/aws-sdk/directory-service-data`](../../tools/awsServiceResources/sources/directory-service-data.json) | 17 / 17 | |
 | [`@nomoss/aws-sdk/dlm`](../../tools/awsServiceResources/sources/dlm.json) | 8 / 8 | |
@@ -193,11 +193,11 @@ A blank verification cell means no call is recorded here.
 | [`@nomoss/aws-sdk/ebs`](../../tools/awsServiceResources/sources/ebs.json) | 6 / 6 | |
 | [`@nomoss/aws-sdk/ec2`](../../tools/awsServiceResources/sources/ec2.json) | 811 / 811 | Live [VPC workflows](aws-resource-coverage.md#ec2-vpcs-and-subnets) |
 | [`@nomoss/aws-sdk/ec2-instance-connect`](../../tools/awsServiceResources/sources/ec2-instance-connect.json) | 2 / 2 | |
-| [`@nomoss/aws-sdk/ecr`](../../tools/awsServiceResources/sources/ecr.json) | 62 / 62 | Live read ([trace](http://localhost:16686/trace/2a9b05a299113e0e3847d7170f8b0d5d)) |
+| [`@nomoss/aws-sdk/ecr`](../../tools/awsServiceResources/sources/ecr.json) | 62 / 62 | Live read |
 | [`@nomoss/aws-sdk/ecr-public`](../../tools/awsServiceResources/sources/ecr-public.json) | 23 / 23 | |
 | [`@nomoss/aws-sdk/ecs`](../../tools/awsServiceResources/sources/ecs.json) | 88 / 88 | |
-| [`@nomoss/aws-sdk/efs`](../../tools/awsServiceResources/sources/efs.json) | 31 / 31 | Live read ([trace](http://localhost:16686/trace/75d549855a41c88915f6a274c1f03d1c)) |
-| [`@nomoss/aws-sdk/eks`](../../tools/awsServiceResources/sources/eks.json) | 70 / 70 | Live empty list ([trace](http://localhost:16686/trace/507392fa1b410b1ff80d7766e127fc04)) |
+| [`@nomoss/aws-sdk/efs`](../../tools/awsServiceResources/sources/efs.json) | 31 / 31 | Live read |
+| [`@nomoss/aws-sdk/eks`](../../tools/awsServiceResources/sources/eks.json) | 70 / 70 | Live empty list |
 | [`@nomoss/aws-sdk/eks-auth`](../../tools/awsServiceResources/sources/eks-auth.json) | 1 / 1 | |
 | [`@nomoss/aws-sdk/elastic-beanstalk`](../../tools/awsServiceResources/sources/elastic-beanstalk.json) | 47 / 47 | |
 | [`@nomoss/aws-sdk/elastic-load-balancing`](../../tools/awsServiceResources/sources/elastic-load-balancing.json) | 29 / 29 | |
@@ -210,7 +210,7 @@ A blank verification cell means no call is recorded here.
 | [`@nomoss/aws-sdk/emr-serverless`](../../tools/awsServiceResources/sources/emr-serverless.json) | 22 / 22 | |
 | [`@nomoss/aws-sdk/endusermessaging`](../../tools/awsServiceResources/sources/endusermessaging.json) | 27 / 27 | |
 | [`@nomoss/aws-sdk/entityresolution`](../../tools/awsServiceResources/sources/entityresolution.json) | 38 / 38 | |
-| [`@nomoss/aws-sdk/eventbridge`](../../tools/awsServiceResources/sources/eventbridge.json) | 57 / 57 | Live read ([trace](http://localhost:16686/trace/83409987edeb16e64a75e4491185f96c)) |
+| [`@nomoss/aws-sdk/eventbridge`](../../tools/awsServiceResources/sources/eventbridge.json) | 57 / 57 | Live read |
 | [`@nomoss/aws-sdk/eventbridgev2`](../../tools/awsServiceResources/sources/eventbridgev2.json) | 25 / 25 | |
 | [`@nomoss/aws-sdk/evs`](../../tools/awsServiceResources/sources/evs.json) | 24 / 24 | |
 | [`@nomoss/aws-sdk/firehose`](../../tools/awsServiceResources/sources/firehose.json) | 12 / 12 | |
@@ -220,7 +220,7 @@ A blank verification cell means no call is recorded here.
 | [`@nomoss/aws-sdk/forecastquery`](../../tools/awsServiceResources/sources/forecastquery.json) | 2 / 2 | |
 | [`@nomoss/aws-sdk/frauddetector`](../../tools/awsServiceResources/sources/frauddetector.json) | 73 / 73 | |
 | [`@nomoss/aws-sdk/freetier`](../../tools/awsServiceResources/sources/freetier.json) | 5 / 5 | |
-| [`@nomoss/aws-sdk/fsx`](../../tools/awsServiceResources/sources/fsx.json) | 48 / 48 | Live empty list ([trace](http://localhost:16686/trace/a6bc905b34bde27a3b1de15233c98278)) |
+| [`@nomoss/aws-sdk/fsx`](../../tools/awsServiceResources/sources/fsx.json) | 48 / 48 | Live empty list |
 | [`@nomoss/aws-sdk/gamelift`](../../tools/awsServiceResources/sources/gamelift.json) | 120 / 120 | |
 | [`@nomoss/aws-sdk/gameliftstreams`](../../tools/awsServiceResources/sources/gameliftstreams.json) | 30 / 30 | |
 | [`@nomoss/aws-sdk/geo-maps`](../../tools/awsServiceResources/sources/geo-maps.json) | 5 / 5 | |
@@ -236,9 +236,9 @@ A blank verification cell means no call is recorded here.
 | [`@nomoss/aws-sdk/guardduty`](../../tools/awsServiceResources/sources/guardduty.json) | 102 / 102 | |
 | [`@nomoss/aws-sdk/health`](../../tools/awsServiceResources/sources/health.json) | 15 / 15 | |
 | [`@nomoss/aws-sdk/healthlake`](../../tools/awsServiceResources/sources/healthlake.json) | 26 / 26 | |
-| [`@nomoss/aws-sdk/iam`](../../tools/awsServiceResources/sources/iam.json) | 180 / 180 | Live read and modeled rejection ([trace](http://localhost:16686/trace/9961167bea2fa03dcea24b7b095e425b)) |
+| [`@nomoss/aws-sdk/iam`](../../tools/awsServiceResources/sources/iam.json) | 180 / 180 | Live read and modeled rejection |
 | [`@nomoss/aws-sdk/iam-toolbox`](../../tools/awsServiceResources/sources/iam-toolbox.json) | 1 / 1 | |
-| [`@nomoss/aws-sdk/identitystore`](../../tools/awsServiceResources/sources/identitystore.json) | 22 / 22 | Live `ListGroups` decode failure: missing `ExternalIds[].Id` ([trace](http://localhost:16686/trace/6be6db5cc5bab6851fb40763b7c93edb)) |
+| [`@nomoss/aws-sdk/identitystore`](../../tools/awsServiceResources/sources/identitystore.json) | 22 / 22 | Live `ListGroups` decode failure: missing `ExternalIds[].Id` |
 | [`@nomoss/aws-sdk/imagebuilder`](../../tools/awsServiceResources/sources/imagebuilder.json) | 77 / 77 | |
 | [`@nomoss/aws-sdk/inspector`](../../tools/awsServiceResources/sources/inspector.json) | 37 / 37 | |
 | [`@nomoss/aws-sdk/inspector-scan`](../../tools/awsServiceResources/sources/inspector-scan.json) | 1 / 1 | |
@@ -276,10 +276,10 @@ A blank verification cell means no call is recorded here.
 | [`@nomoss/aws-sdk/kinesis-video-webrtc-storage`](../../tools/awsServiceResources/sources/kinesis-video-webrtc-storage.json) | 2 / 2 | |
 | [`@nomoss/aws-sdk/kms`](../../tools/awsServiceResources/sources/kms.json) | 56 / 56 | |
 | [`@nomoss/aws-sdk/lakeformation`](../../tools/awsServiceResources/sources/lakeformation.json) | 69 / 69 | |
-| [`@nomoss/aws-sdk/lambda`](../../tools/awsServiceResources/sources/lambda.json) | 88 / 88 | Live [function and async invocation workflows](aws-resource-coverage.md#lambda); [streaming fixture](../../tests/aws/awsEventStream.test.ts) |
-| [`@nomoss/aws-sdk/lambda-core`](../../tools/awsServiceResources/sources/lambda-core.json) | 6 / 6 | |
-| [`@nomoss/aws-sdk/lambda-microvms`](../../tools/awsServiceResources/sources/lambda-microvms.json) | 24 / 24 | |
-| [`@nomoss/aws-sdk/lambda-web`](../../tools/awsServiceResources/sources/lambda-web.json) | 20 / 20 | |
+| [`@nomoss/aws-sdk/lambda`](../../tools/awsServiceResources/sources/lambda.json) | 88 / 88 | Live [function and async invocation workflows](aws-resource-coverage.md#lambda); [release fixture](../../tests/aws/lambdaRelease.test.ts); [streaming fixture](../../tests/aws/awsEventStream.test.ts) |
+| [`@nomoss/aws-sdk/lambda-core`](../../tools/awsServiceResources/sources/lambda-core.json) | 6 / 6 | [Network connector fixture](../../tests/aws/lambdaManagedCompute.test.ts) |
+| [`@nomoss/aws-sdk/lambda-microvms`](../../tools/awsServiceResources/sources/lambda-microvms.json) | 24 / 24 | [MicroVM image fixture](../../tests/aws/lambdaManagedCompute.test.ts) and [instance fixture](../../tests/aws/lambdaSdkResources.test.ts) |
+| [`@nomoss/aws-sdk/lambda-web`](../../tools/awsServiceResources/sources/lambda-web.json) | 20 / 20 | [Web revision fixture](../../tests/aws/lambdaSdkResources.test.ts) |
 | [`@nomoss/aws-sdk/launch-wizard`](../../tools/awsServiceResources/sources/launch-wizard.json) | 15 / 15 | |
 | [`@nomoss/aws-sdk/lex-model-building-service`](../../tools/awsServiceResources/sources/lex-model-building-service.json) | 42 / 42 | |
 | [`@nomoss/aws-sdk/lex-models-v2`](../../tools/awsServiceResources/sources/lex-models-v2.json) | 107 / 107 | |
@@ -344,7 +344,7 @@ A blank verification cell means no call is recorded here.
 | [`@nomoss/aws-sdk/omics`](../../tools/awsServiceResources/sources/omics.json) | 107 / 107 | |
 | [`@nomoss/aws-sdk/opensearch`](../../tools/awsServiceResources/sources/opensearch.json) | 102 / 102 | |
 | [`@nomoss/aws-sdk/opensearchserverless`](../../tools/awsServiceResources/sources/opensearchserverless.json) | 54 / 54 | |
-| [`@nomoss/aws-sdk/organizations`](../../tools/awsServiceResources/sources/organizations.json) | 63 / 63 | Live read ([trace](http://localhost:16686/trace/49925166e593bb4f4582f9d3d53eaeea)) |
+| [`@nomoss/aws-sdk/organizations`](../../tools/awsServiceResources/sources/organizations.json) | 63 / 63 | Live read |
 | [`@nomoss/aws-sdk/osis`](../../tools/awsServiceResources/sources/osis.json) | 22 / 22 | |
 | [`@nomoss/aws-sdk/outposts`](../../tools/awsServiceResources/sources/outposts.json) | 45 / 45 | |
 | [`@nomoss/aws-sdk/partnercentral-account`](../../tools/awsServiceResources/sources/partnercentral-account.json) | 34 / 34 | |
@@ -376,7 +376,7 @@ A blank verification cell means no call is recorded here.
 | [`@nomoss/aws-sdk/quicksight`](../../tools/awsServiceResources/sources/quicksight.json) | 299 / 299 | |
 | [`@nomoss/aws-sdk/ram`](../../tools/awsServiceResources/sources/ram.json) | 35 / 35 | Live empty list |
 | [`@nomoss/aws-sdk/rbin`](../../tools/awsServiceResources/sources/rbin.json) | 10 / 10 | |
-| [`@nomoss/aws-sdk/rds`](../../tools/awsServiceResources/sources/rds.json) | 168 / 168 | [Local pagination check](../../attempts/dev-attempts_aws-client-validation.md#completed-work) |
+| [`@nomoss/aws-sdk/rds`](../../tools/awsServiceResources/sources/rds.json) | 168 / 168 | Local pagination check |
 | [`@nomoss/aws-sdk/rds-data`](../../tools/awsServiceResources/sources/rds-data.json) | 6 / 6 | |
 | [`@nomoss/aws-sdk/redshift`](../../tools/awsServiceResources/sources/redshift.json) | 145 / 145 | |
 | [`@nomoss/aws-sdk/redshift-data`](../../tools/awsServiceResources/sources/redshift-data.json) | 12 / 12 | |
@@ -396,10 +396,10 @@ A blank verification cell means no call is recorded here.
 | [`@nomoss/aws-sdk/route53-recovery-readiness`](../../tools/awsServiceResources/sources/route53-recovery-readiness.json) | 32 / 32 | |
 | [`@nomoss/aws-sdk/route53globalresolver`](../../tools/awsServiceResources/sources/route53globalresolver.json) | 48 / 48 | |
 | [`@nomoss/aws-sdk/route53profiles`](../../tools/awsServiceResources/sources/route53profiles.json) | 16 / 16 | |
-| [`@nomoss/aws-sdk/route53resolver`](../../tools/awsServiceResources/sources/route53resolver.json) | 72 / 72 | Live `ListResolverRules` decode failure: empty `CreatorRequestId` ([trace](http://localhost:16686/trace/d192ee96f004997895ffeffde97bd56d)) |
+| [`@nomoss/aws-sdk/route53resolver`](../../tools/awsServiceResources/sources/route53resolver.json) | 72 / 72 | Live `ListResolverRules` decode failure: empty `CreatorRequestId` |
 | [`@nomoss/aws-sdk/rtbfabric`](../../tools/awsServiceResources/sources/rtbfabric.json) | 36 / 36 | |
 | [`@nomoss/aws-sdk/rum`](../../tools/awsServiceResources/sources/rum.json) | 20 / 20 | |
-| [`@nomoss/aws-sdk/s3`](../../tools/awsServiceResources/sources/s3.json) | 112 / 112 | Live [bucket and object operations](../../attempts/dev-attempts_aws-client-validation.md#completed-work); [HTTP fixtures](../../tests/aws/awsS3Express.test.ts) |
+| [`@nomoss/aws-sdk/s3`](../../tools/awsServiceResources/sources/s3.json) | 112 / 112 | Live bucket and object operations; [HTTP fixtures](../../tests/aws/awsS3Express.test.ts) |
 | [`@nomoss/aws-sdk/s3-control`](../../tools/awsServiceResources/sources/s3-control.json) | 97 / 97 | Live empty list |
 | [`@nomoss/aws-sdk/s3files`](../../tools/awsServiceResources/sources/s3files.json) | 21 / 21 | |
 | [`@nomoss/aws-sdk/s3outposts`](../../tools/awsServiceResources/sources/s3outposts.json) | 5 / 5 | |
@@ -418,10 +418,10 @@ A blank verification cell means no call is recorded here.
 | [`@nomoss/aws-sdk/savingsplans`](../../tools/awsServiceResources/sources/savingsplans.json) | 10 / 10 | |
 | [`@nomoss/aws-sdk/scheduler`](../../tools/awsServiceResources/sources/scheduler.json) | 12 / 12 | |
 | [`@nomoss/aws-sdk/schemas`](../../tools/awsServiceResources/sources/schemas.json) | 31 / 31 | [HTTP fixture](../../tests/aws/awsClient.test.ts) |
-| [`@nomoss/aws-sdk/secrets-manager`](../../tools/awsServiceResources/sources/secrets-manager.json) | 23 / 23 | Live read ([trace](http://localhost:16686/trace/422e350531c7d0b950bc5e46b167d1a0)) |
+| [`@nomoss/aws-sdk/secrets-manager`](../../tools/awsServiceResources/sources/secrets-manager.json) | 23 / 23 | Live read |
 | [`@nomoss/aws-sdk/security-ir`](../../tools/awsServiceResources/sources/security-ir.json) | 25 / 25 | |
 | [`@nomoss/aws-sdk/securityagent`](../../tools/awsServiceResources/sources/securityagent.json) | 96 / 96 | |
-| [`@nomoss/aws-sdk/securityhub`](../../tools/awsServiceResources/sources/securityhub.json) | 123 / 123 | [Findings fixture](../../attempts/dev-attempts_aws-client-protocols.md#completed-work) |
+| [`@nomoss/aws-sdk/securityhub`](../../tools/awsServiceResources/sources/securityhub.json) | 123 / 123 | Findings fixture |
 | [`@nomoss/aws-sdk/securitylake`](../../tools/awsServiceResources/sources/securitylake.json) | 31 / 31 | |
 | [`@nomoss/aws-sdk/serverlessapplicationrepository`](../../tools/awsServiceResources/sources/serverlessapplicationrepository.json) | 14 / 14 | |
 | [`@nomoss/aws-sdk/service-catalog`](../../tools/awsServiceResources/sources/service-catalog.json) | 90 / 90 | |
@@ -429,9 +429,9 @@ A blank verification cell means no call is recorded here.
 | [`@nomoss/aws-sdk/service-quotas`](../../tools/awsServiceResources/sources/service-quotas.json) | 26 / 26 | |
 | [`@nomoss/aws-sdk/servicediscovery`](../../tools/awsServiceResources/sources/servicediscovery.json) | 30 / 30 | |
 | [`@nomoss/aws-sdk/ses`](../../tools/awsServiceResources/sources/ses.json) | 71 / 71 | |
-| [`@nomoss/aws-sdk/sesv2`](../../tools/awsServiceResources/sources/sesv2.json) | 116 / 116 | [Signing fixtures](../../attempts/dev-attempts_aws-client-protocols.md#completed-work) |
-| [`@nomoss/aws-sdk/sfn`](../../tools/awsServiceResources/sources/stepFunctions.json) | 37 / 37 | Live read ([trace](http://localhost:16686/trace/aed9a46c67089cc31fa469ac812c15f3)) |
-| [`@nomoss/aws-sdk/shield`](../../tools/awsServiceResources/sources/shield.json) | 36 / 36 | Live read ([trace](http://localhost:16686/trace/7b965483288a7324c7955729e3be7019)) |
+| [`@nomoss/aws-sdk/sesv2`](../../tools/awsServiceResources/sources/sesv2.json) | 116 / 116 | Signing fixtures |
+| [`@nomoss/aws-sdk/sfn`](../../tools/awsServiceResources/sources/stepFunctions.json) | 37 / 37 | Live read |
+| [`@nomoss/aws-sdk/shield`](../../tools/awsServiceResources/sources/shield.json) | 36 / 36 | Live read |
 | [`@nomoss/aws-sdk/signer-data`](../../tools/awsServiceResources/sources/signer-data.json) | 1 / 1 | |
 | [`@nomoss/aws-sdk/signin`](../../tools/awsServiceResources/sources/credentials.json) | 12 / 12 | [Credential refresh fixture](../../tests/aws/awsLoginCredentials.test.ts) |
 | [`@nomoss/aws-sdk/simpledbv2`](../../tools/awsServiceResources/sources/simpledbv2.json) | 3 / 3 | |
@@ -440,17 +440,17 @@ A blank verification cell means no call is recorded here.
 | [`@nomoss/aws-sdk/sns`](../../tools/awsServiceResources/sources/sns.json) | 42 / 42 | |
 | [`@nomoss/aws-sdk/socialmessaging`](../../tools/awsServiceResources/sources/socialmessaging.json) | 38 / 38 | |
 | [`@nomoss/aws-sdk/sqs`](../../tools/awsServiceResources/sources/sqs.json) | 23 / 23 | Live [queue workflow](../../tests/awsServiceResources.integration.test.ts) |
-| [`@nomoss/aws-sdk/ssm`](../../tools/awsServiceResources/sources/ssm.json) | 152 / 152 | Live reads ([trace](http://localhost:16686/trace/7b2953ece83ff0a0647811eed00e40b8)) |
+| [`@nomoss/aws-sdk/ssm`](../../tools/awsServiceResources/sources/ssm.json) | 152 / 152 | Live reads |
 | [`@nomoss/aws-sdk/ssm-contacts`](../../tools/awsServiceResources/sources/ssm-contacts.json) | 39 / 39 | |
 | [`@nomoss/aws-sdk/ssm-guiconnect`](../../tools/awsServiceResources/sources/ssm-guiconnect.json) | 3 / 3 | |
 | [`@nomoss/aws-sdk/ssm-incidents`](../../tools/awsServiceResources/sources/ssm-incidents.json) | 31 / 31 | |
 | [`@nomoss/aws-sdk/ssm-quicksetup`](../../tools/awsServiceResources/sources/ssm-quicksetup.json) | 14 / 14 | |
 | [`@nomoss/aws-sdk/ssm-sap`](../../tools/awsServiceResources/sources/ssm-sap.json) | 27 / 27 | |
 | [`@nomoss/aws-sdk/sso`](../../tools/awsServiceResources/sources/credentials.json) | 4 / 4 | |
-| [`@nomoss/aws-sdk/sso-admin`](../../tools/awsServiceResources/sources/sso-admin.json) | 79 / 79 | Live read ([trace](http://localhost:16686/trace/6be6db5cc5bab6851fb40763b7c93edb)) |
+| [`@nomoss/aws-sdk/sso-admin`](../../tools/awsServiceResources/sources/sso-admin.json) | 79 / 79 | Live read |
 | [`@nomoss/aws-sdk/sso-oidc`](../../tools/awsServiceResources/sources/credentials.json) | 4 / 4 | |
-| [`@nomoss/aws-sdk/storage-gateway`](../../tools/awsServiceResources/sources/storage-gateway.json) | 96 / 96 | Live empty list ([trace](http://localhost:16686/trace/3e04b82088afe0b2abf1383a70a4d6a7)) |
-| [`@nomoss/aws-sdk/sts`](../../tools/awsServiceResources/sources/credentials.json) | 11 / 11 | Live identity read ([trace](http://localhost:16686/trace/6f33a79098eb897246d6516244839d35)) |
+| [`@nomoss/aws-sdk/storage-gateway`](../../tools/awsServiceResources/sources/storage-gateway.json) | 96 / 96 | Live empty list |
+| [`@nomoss/aws-sdk/sts`](../../tools/awsServiceResources/sources/credentials.json) | 11 / 11 | Live identity read |
 | [`@nomoss/aws-sdk/supplychain`](../../tools/awsServiceResources/sources/supplychain.json) | 30 / 30 | |
 | [`@nomoss/aws-sdk/support`](../../tools/awsServiceResources/sources/support.json) | 20 / 20 | |
 | [`@nomoss/aws-sdk/support-app`](../../tools/awsServiceResources/sources/support-app.json) | 10 / 10 | |
@@ -474,7 +474,7 @@ A blank verification cell means no call is recorded here.
 | [`@nomoss/aws-sdk/vpc-lattice`](../../tools/awsServiceResources/sources/vpc-lattice.json) | 73 / 73 | |
 | [`@nomoss/aws-sdk/waf`](../../tools/awsServiceResources/sources/waf.json) | 77 / 77 | |
 | [`@nomoss/aws-sdk/waf-regional`](../../tools/awsServiceResources/sources/waf-regional.json) | 81 / 81 | |
-| [`@nomoss/aws-sdk/wafv2`](../../tools/awsServiceResources/sources/wafv2.json) | 59 / 59 | Live `ListWebACLs` decode failure: empty `Description` ([trace](http://localhost:16686/trace/a7dcb2f0395bd47fdecdba80062887c3)) |
+| [`@nomoss/aws-sdk/wafv2`](../../tools/awsServiceResources/sources/wafv2.json) | 59 / 59 | Live `ListWebACLs` decode failure: empty `Description` |
 | [`@nomoss/aws-sdk/wellarchitected`](../../tools/awsServiceResources/sources/wellarchitected.json) | 95 / 95 | |
 | [`@nomoss/aws-sdk/wickr`](../../tools/awsServiceResources/sources/wickr.json) | 44 / 44 | |
 | [`@nomoss/aws-sdk/wisdom`](../../tools/awsServiceResources/sources/wisdom.json) | 41 / 41 | |

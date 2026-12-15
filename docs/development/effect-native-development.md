@@ -61,6 +61,8 @@ yarn exec tsx tools/docs/generateEffectLayerDiagrams.ts --check
 
 Use `--check` to verify that the diagrams match the current service dependencies. It exits with an error if a diagram needs regeneration and leaves the files unchanged.
 
+Keep Mermaid in repository guides. Package READMEs use rendered PNGs so npm readers can see the diagrams. When the [AWS transport diagram](../application/aws-sdk-feature-support.md#transports-and-streaming) changes, render its Mermaid block to `media/aws-sdk-request-flow.png` for the package README.
+
 ## Develop resource management
 
 Resource declarations and lifecycle operations must accept the full API defined by their provider schemas. Handwritten types, field lists, configuration, and mappings must not narrow that API.

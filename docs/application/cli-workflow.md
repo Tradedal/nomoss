@@ -55,6 +55,10 @@ Both commands display the plan before execution. An update lists deletions first
 
 Use `Asset.fromPath` for a file or directory and `Asset.fromBuild` for a source entry point and its build settings. For source builds, install esbuild as a development dependency and launch Nomoss from a package script so it can find the executable. Diff, create, and update prepare each asset and record its SHA-256 digest in the plan. Detailed output shows the source and digest. Apply uses the exact bytes from that plan. To deploy a later edit, prepare a new plan. Dependency inspection, state inspection, reconcile, and delete require no source build or package. [Asset API](../../src/core/asset.ts)
 
+Use `Asset.fromPath(directory, { preserveInternalLinks: true })` if a package depends on relative symbolic links. Nomoss rejects broken links and links that point outside the directory.
+
+A stack can supply `renderOutputs` to publish confirmed values after `create` and `update`. If the output write fails, rerun `update`. The CLI uses the saved values when the resources need no changes. If the application also supplies `renderCreateOutputs`, `create` runs that callback before `renderOutputs`.
+
 When a change requires replacement, the plan identifies the resource to replace and shows the order of its creation and removal operations. A resumed plan lists the operations that still need to run. Dependency values are resolved again during execution, and an unchanged request preserves the current resource.
 
 Each action waits for its prerequisites to succeed and for their output values to pass validation. Nomoss runs all independent creations and updates in a dependency batch in parallel by default. Set `NOMOSS_MAX_CONCURRENT_ACTIONS` to a positive integer to cap concurrent actions, or set it to `1` to run them sequentially. Nomoss saves completed actions so later runs can use their results. Completed progress rows show provider identifiers where available.
@@ -86,6 +90,16 @@ The resource Effect returns a function that reads provider values after apply sa
 For native AWS resources, supply the configuration Layer and an HTTP client Layer to `AwsProviderLive` with `Layer.provide`. The queue example provides `AwsRegion` to `awsClientConfigLayer` so its region takes precedence over the environment and shared profile for the request and its signature. The state machine example uses `awsClientConfigLayer` directly and gets its region from the environment or shared profile. [Queue example](../../examples/queue/application.ts) · [State machine example](../../examples/state-machine/application.ts)
 
 Help and version commands work even if provider configuration is invalid. An operator can inspect usage before deployment.
+
+### Bootstrap an AWS target
+
+Use `awsBootstrapResources` with `awsBootstrapStackRuntimeLayer` to prepare an AWS account and region for `withAwsStackCommands`. Create the bootstrap stack with credentials for that account. Keep its name and state store for upgrades. Run `update` on the same stack to add the version 2 assets bucket and permissions. Nomoss publishes version 2 after the bucket and roles are ready. If an upgrade stops, run `update` again with the same configuration.
+
+Version 2 provides a private bucket that applications in the target share. Nomoss retains it when the bootstrap stack is removed. To use an existing general purpose bucket, supply `assetBucketName` when you first install version 2. S3 must confirm the bucket belongs to the target account and region. The bootstrap stack leaves the supplied bucket's settings under your control and grants its deploy role access to the Nomoss ZIP prefix. Keep the selected bucket so deployments can still refer to earlier archives.
+
+Set `bootstrap: "assets"` in `withAwsStackCommands` for applications that declare local Lambda ZIPs. Create and update verify version 2 and the bucket parameter before they evaluate the declaration. The error identifies the target and the required version when an upgrade is due. Applications that use inline source, existing ZIPs, or container images can continue to use version 1.
+
+The managed bucket aborts incomplete multipart uploads after one day. It retains complete ZIPs because a deployment or rollback may still refer to an earlier object or version.
 
 ## Live progress and failure reporting
 
