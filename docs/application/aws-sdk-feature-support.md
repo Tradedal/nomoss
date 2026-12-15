@@ -4,6 +4,33 @@ For operation counts and features specific to a service, see [AWS SDK service cl
 
 ## Transports and streaming
 
+The AWS transport uses the application's HTTP client. It resolves settings and credentials through the client configuration before it signs an attempt. The response decoder reports AWS errors to the retry policy.
+
+<!-- BEGIN GENERATED EFFECT LAYER DIAGRAM -->
+
+```mermaid
+---
+config:
+  layout: elk
+---
+flowchart LR
+  0("AwsHttpTransport<br/>Route requests and run attempts")
+  1["AwsClientConfig<br/>Resolve settings and credentials"]
+  2["AwsCredentialProvider<br/>Supply credentials for signing"]
+  3["HttpClient<br/>Send HTTP requests"]
+  4["AwsRequestSigner<br/>Sign requests with SigV4"]
+  5["AwsResponseDecoder<br/>Decode AWS errors"]
+  6["AwsRetryPolicy<br/>Decide when to retry"]
+  1 --> 2
+  0 --> 1
+  0 --> 3
+  0 --> 4
+  0 --> 5
+  0 --> 6
+```
+
+<!-- END GENERATED EFFECT LAYER DIAGRAM -->
+
 | Feature | Supported | Remaining |
 | --- | --- | --- |
 | HTTP transports | Node HTTP/1 by default. The Node HTTP/2 Layer also handles HTTP/1 calls. Browser Fetch uses supplied credentials and requires CORS. | |

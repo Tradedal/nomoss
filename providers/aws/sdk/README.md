@@ -16,7 +16,7 @@ For a streaming read such as `GetObject`, keep the call and body consumption in 
 
 ## Bundle size and startup
 
-The December 13, 2026 benchmark bundled one operation at a time from the published Nomoss SDK `0.0.12` and AWS SDK v3 `3.1187.0` with esbuild `0.27.7`. It used Fetch and environment credentials for Nomoss and the default service client configuration for AWS SDK v3. Startup counts the minified JavaScript reached by static imports. Deployment also counts modules that can load on demand.
+The benchmark used Nomoss SDK `0.0.12`, AWS SDK v3 `3.1187.0`, and esbuild `0.27.7` on December 13, 2026. Each build calls one operation. Nomoss uses Fetch with environment credentials; AWS SDK v3 uses its default service client. Startup counts static imports. Deployment also counts modules that load on demand.
 
 | Operation | Nomoss startup / deployment (KiB) | AWS SDK v3 startup / deployment (KiB) |
 | --- | ---: | ---: |
@@ -32,7 +32,7 @@ For deployments that use environment credentials, import the Fetch Layer from th
 
 ## Live request latency
 
-On December 13, 2026, Nomoss `0.0.12` and AWS SDK v3 `3.1187.0` read the same AWS resources in `us-east-1` with one shared credential session. The benchmark alternated SDK order after warmup. The timings include client work and the network round trip.
+The same SDK versions read the same AWS resources in `us-east-1` with one credential session. After warmup, the benchmark alternated which SDK went first. Each timing includes the network round trip.
 
 | Operation | Timed pairs | Nomoss median / p95 (ms) | AWS SDK v3 median / p95 (ms) |
 | --- | ---: | ---: | ---: |
@@ -123,30 +123,7 @@ Service clients call [AwsClient](https://github.com/Tradedal/nomoss/blob/v0.0.12
 
 Query operations supply their form and XML codecs, and REST XML operations supply an error reader that matches the service's modeled envelope. The SDK installs the protocol libraries required by its catalog.
 
-<!-- BEGIN GENERATED EFFECT LAYER DIAGRAM -->
-
-```mermaid
----
-config:
-  layout: elk
----
-flowchart LR
-  0("AwsHttpTransport<br/>Route requests and run attempts")
-  1["AwsClientConfig<br/>Resolve settings and credentials"]
-  2["AwsCredentialProvider<br/>Supply credentials for signing"]
-  3["HttpClient<br/>Send HTTP requests"]
-  4["AwsRequestSigner<br/>Sign requests with SigV4"]
-  5["AwsResponseDecoder<br/>Decode AWS errors"]
-  6["AwsRetryPolicy<br/>Decide when to retry"]
-  1 --> 2
-  0 --> 1
-  0 --> 3
-  0 --> 4
-  0 --> 5
-  0 --> 6
-```
-
-<!-- END GENERATED EFFECT LAYER DIAGRAM -->
+![AWS transport dependencies. The client configuration obtains credentials from its provider.](https://raw.githubusercontent.com/Tradedal/nomoss/dev/media/aws-sdk-request-flow.png)
 
 ## How the Node credential package chooses credentials and a region
 
