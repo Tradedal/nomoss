@@ -412,13 +412,33 @@ const LambdaManagedInstancesCapacityProviderConfig = Schema.Struct({
       Schema.isLessThanOrEqualTo(8),
     ),
   ),
-  CapacityProviderArn: Schema.String.annotate({
-    description: "The Amazon Resource Name (ARN) of the capacity provider.",
-  }).check(
-    Schema.isMinLength(1),
-    Schema.isMaxCodePoints(140),
-    resourcePattern_4,
-  ),
+  CapacityProviderArn: Schema.Union([
+    Schema.Union([
+      ResourceReferenceSchema(
+        Schema.Struct({
+          provider: Schema.Literal("aws"),
+          service: Schema.Literal("lambda"),
+          resource: Schema.Literal("capacityprovider"),
+        }),
+        {
+          value: null,
+          outputs: [
+            {
+              source: ["Arn"],
+              target: [],
+            },
+          ],
+        },
+      ).annotate({ expected: "ResourceEntity" }),
+    ]),
+    Schema.String.annotate({
+      description: "The Amazon Resource Name (ARN) of the capacity provider.",
+    }).check(
+      Schema.isMinLength(1),
+      Schema.isMaxCodePoints(140),
+      resourcePattern_4,
+    ),
+  ]),
   PerExecutionEnvironmentMaxConcurrency: Schema.optionalKey(
     Schema.Number.annotate({
       description:
@@ -696,6 +716,49 @@ const DeadLetterConfig_1 = Schema.Struct({
   description:
     "The [dead-letter queue](https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-retain-records.html#invocation-dlq) for failed asynchronous invocations.",
   identifier: "DeadLetterConfig_1",
+});
+
+const LambdaManagedInstancesCapacityProviderConfig_1 = Schema.Struct({
+  ExecutionEnvironmentMemoryGiBPerVCpu: Schema.optionalKey(
+    Schema.Number.annotate({
+      description:
+        "The amount of memory in GiB allocated per vCPU for execution environments.",
+    }).check(
+      Schema.isFinite(),
+      Schema.isGreaterThanOrEqualTo(2),
+      Schema.isLessThanOrEqualTo(8),
+    ),
+  ),
+  CapacityProviderArn: Schema.String.annotate({
+    description: "The Amazon Resource Name (ARN) of the capacity provider.",
+  }).check(
+    Schema.isMinLength(1),
+    Schema.isMaxCodePoints(140),
+    resourcePattern_4,
+  ),
+  PerExecutionEnvironmentMaxConcurrency: Schema.optionalKey(
+    Schema.Number.annotate({
+      description:
+        "The maximum number of concurrent executions that can run on each execution environment.",
+    }).check(
+      Schema.isInt(),
+      Schema.isGreaterThanOrEqualTo(1),
+      Schema.isLessThanOrEqualTo(1600),
+    ),
+  ),
+}).annotate({
+  description:
+    "Configuration for Lambda-managed instances used by the capacity provider.",
+  identifier: "LambdaManagedInstancesCapacityProviderConfig_1",
+});
+
+const CapacityProviderConfig_1 = Schema.Struct({
+  LambdaManagedInstancesCapacityProviderConfig:
+    LambdaManagedInstancesCapacityProviderConfig_1,
+}).annotate({
+  description:
+    "Configuration for the capacity provider that manages compute resources for Lambda functions.",
+  identifier: "CapacityProviderConfig_1",
 });
 
 const Code_1 = Schema.Struct({
@@ -1066,7 +1129,7 @@ export const AWSFunctionRequestSchema = Schema.Struct({
         "The amount of time (in seconds) that Lambda allows a function to run before stopping it. The default is 3 seconds. The maximum allowed value is 900 seconds. For more information, see [Lambda execution environment](https://docs.aws.amazon.com/lambda/latest/dg/runtimes-context.html).",
     }).check(Schema.isInt(), Schema.isGreaterThanOrEqualTo(1)),
   ),
-  CapacityProviderConfig: Schema.optionalKey(CapacityProviderConfig),
+  CapacityProviderConfig: Schema.optionalKey(CapacityProviderConfig_1),
   Handler: Schema.optionalKey(
     Schema.String.annotate({
       description:

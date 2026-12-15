@@ -542,8 +542,13 @@ export const AWSEventSourceMappingResourceSchema =
         ["StartingPosition"],
         ["StartingPositionTimestamp"],
         ["SelfManagedEventSource"],
+        ["Topics"],
+        ["Queues"],
+        ["AmazonManagedKafkaEventSourceConfig", "ConsumerGroupId"],
+        ["SelfManagedKafkaEventSourceConfig", "ConsumerGroupId"],
       ],
     },
+    stableOutputsOnUpdate: ["Id", "EventSourceMappingArn"],
     primaryIdentifier: ["/properties/Id"],
   });
 
@@ -683,13 +688,13 @@ export const AWSEventSourceMappingPropsSchema = annotateResourceSchema(
           Schema.Struct({
             provider: Schema.Literal("aws"),
             service: Schema.Literal("lambda"),
-            resource: Schema.Literal("version"),
+            resource: Schema.Literal("function"),
           }),
           {
             value: null,
             outputs: [
               {
-                source: ["FunctionArn"],
+                source: ["Arn"],
                 target: [],
               },
             ],
@@ -705,7 +710,23 @@ export const AWSEventSourceMappingPropsSchema = annotateResourceSchema(
             value: null,
             outputs: [
               {
-                source: ["Id"],
+                source: ["AliasArn"],
+                target: [],
+              },
+            ],
+          },
+        ).annotate({ expected: "ResourceEntity" }),
+        ResourceReferenceSchema(
+          Schema.Struct({
+            provider: Schema.Literal("aws"),
+            service: Schema.Literal("lambda"),
+            resource: Schema.Literal("version"),
+          }),
+          {
+            value: null,
+            outputs: [
+              {
+                source: ["FunctionArn"],
                 target: [],
               },
             ],
@@ -970,21 +991,6 @@ export const AWSEventSourceMappingRequestSchema = Schema.Struct({
   MetricsConfig: Schema.optionalKey(MetricsConfig),
   LoggingConfig: Schema.optionalKey(LoggingConfig),
 });
-
-/**
- * The AWSEventSourceMappingRelationshipIssues constant lists ambiguous output choices.
- * Pass the raw AWS value for each listed field, or select a source
- * output in relationshipOverrides to enable resource references.
- */
-export const AWSEventSourceMappingRelationshipIssues = [
-  {
-    propertyPath: ["FunctionName"],
-    sourceType: "AWS::Lambda::Function",
-    sourceProperties: [["FunctionName"], ["Arn"]],
-    message:
-      "Choose one of the permitted source properties before using a resource reference",
-  },
-];
 
 /**
  * The AWSEventSourceMappingResourceTypeSchema schema rejects a graph entry

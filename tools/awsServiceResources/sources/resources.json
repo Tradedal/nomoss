@@ -1162,11 +1162,31 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-lambda-alias.json",
+      "management": {
+        "module": "lambda/alias",
+        "export": "LambdaAliasPolicy"
+      },
+      "stableOutputsOnUpdate": ["AliasArn"],
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "ca698d63d3c733628333d0547082017378964c3c47913411b8e0474e7b29f1a8"
     },
     {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-lambda-capacityprovider.json",
+      "management": {
+        "module": "lambda/capacityProvider",
+        "export": "LambdaCapacityProviderPolicy"
+      },
+      "stableOutputsOnUpdate": ["Arn", "CapacityProviderName"],
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "9af1005f3dae96ddef8fdad6f58a85110697309b5c2f4be01adc306beed45357"
+    },
+    {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-lambda-codesigningconfig.json",
+      "management": {
+        "module": "lambda/codeSigningConfig",
+        "export": "LambdaCodeSigningConfigPolicy"
+      },
+      "stableOutputsOnUpdate": ["CodeSigningConfigArn", "CodeSigningConfigId"],
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "f8ce1ec2714d8f1c74fb085fc485443638739d7326d2e7864a31a74263ffbf8a"
     },
@@ -1181,6 +1201,21 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-lambda-eventsourcemapping.json",
+      "management": {
+        "module": "lambda/eventSourceMapping",
+        "export": "LambdaEventSourceMappingPolicy"
+      },
+      "stableOutputsOnUpdate": ["Id", "EventSourceMappingArn"],
+      "corrections": [
+        {
+          "id": "lambda-event-source-mapping-immutable-source-settings",
+          "reason": "UpdateEventSourceMapping omits the source queues and topics, and Lambda cannot change a Kafka consumer group after creation.",
+          "op": "replace",
+          "path": ["createOnlyProperties"],
+          "expected": ["/properties/EventSourceArn", "/properties/StartingPosition", "/properties/StartingPositionTimestamp", "/properties/SelfManagedEventSource"],
+          "value": ["/properties/EventSourceArn", "/properties/StartingPosition", "/properties/StartingPositionTimestamp", "/properties/SelfManagedEventSource", "/properties/Topics", "/properties/Queues", "/properties/AmazonManagedKafkaEventSourceConfig/ConsumerGroupId", "/properties/SelfManagedKafkaEventSourceConfig/ConsumerGroupId"]
+        }
+      ],
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "83d69b207366a137d4a29439614ef0fc7e9079a932c0daefd23d98d32cc0551a"
     },
@@ -1203,6 +1238,60 @@
       "sha256": "b687a253e25a3ae23c4981f7a3d83430e47f8e66807ef1cc97b4f0816d412b8e"
     },
     {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-lambda-microvmimage.json",
+      "management": {
+        "module": "lambda/microvmImage",
+        "export": "LambdaMicrovmImagePolicy"
+      },
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "77607f8f8e2fa6d1e553ab7614fda26a403b94f0f67df2dc90a633e2e8951a60",
+      "corrections": [
+        {
+          "id": "lambda-microvm-image-optional-build-settings",
+          "reason": "CreateMicrovmImage requires the name, base image ARN, build role ARN, and code artifact. Lambda supplies defaults for omitted build settings.",
+          "op": "replace",
+          "path": ["required"],
+          "expected": ["Name", "BaseImageArn", "BaseImageVersion", "BuildRoleArn", "Description", "CodeArtifact", "Logging", "EgressNetworkConnectors", "CpuConfigurations", "Resources", "AdditionalOsCapabilities", "Hooks", "EnvironmentVariables"],
+          "value": ["Name", "BaseImageArn", "BuildRoleArn", "CodeArtifact"]
+        },
+        {
+          "id": "lambda-microvm-image-egress-connector-limit",
+          "reason": "CreateMicrovmImage and UpdateMicrovmImage accept at most one egress connector.",
+          "op": "replace",
+          "path": ["properties", "EgressNetworkConnectors", "maxItems"],
+          "expected": 10,
+          "value": 1
+        }
+      ]
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-lambda-networkconnector.json",
+      "management": {
+        "module": "lambda/networkConnector",
+        "export": "LambdaNetworkConnectorPolicy"
+      },
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "19676da580c572106a028706fd45b7b7c9bad7ac4994cbe411a5f1720ede8384",
+      "corrections": [
+        {
+          "id": "lambda-network-connector-compute-types",
+          "reason": "The Lambda Core model lists MicroVm and WebFunction as supported compute types.",
+          "op": "replace",
+          "path": ["definitions", "VpcEgressConfiguration", "properties", "AssociatedComputeResourceTypes", "items", "enum"],
+          "expected": ["MicroVm"],
+          "value": ["MicroVm", "WebFunction"]
+        },
+        {
+          "id": "lambda-network-connector-compute-description",
+          "reason": "Describe both compute resource types accepted by the modeled Lambda Core request.",
+          "op": "replace",
+          "path": ["definitions", "VpcEgressConfiguration", "properties", "AssociatedComputeResourceTypes", "description"],
+          "expected": "The types of Lambda compute resources that can use this connector. Currently, only MicroVm is supported.",
+          "value": "The Lambda compute resource type that uses this connector. Specify one of MicroVm or WebFunction."
+        }
+      ]
+    },
+    {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-lambda-url.json",
       "management": {
         "module": "lambda/url",
@@ -1213,8 +1302,31 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-lambda-version.json",
+      "management": {
+        "module": "lambda/version",
+        "export": "LambdaVersionPolicy"
+      },
+      "stableOutputsOnUpdate": ["FunctionArn", "Version"],
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "0ebbb8ddf880d60709dd9ed42ed1f4411b3a0a8dd4c3c6064f1573d90e7005a0"
+    },
+    {
+      "sdk": "AWS::Lambda::Microvm",
+      "management": { "module": "lambda/microvm", "export": "LambdaMicrovmPolicy" }
+    },
+    {
+      "sdk": "AWS::Lambda::WebFunction",
+      "management": { "module": "lambda/webFunction", "export": "LambdaWebFunctionPolicy" },
+      "stableOutputsOnUpdate": ["FunctionArn"]
+    },
+    {
+      "sdk": "AWS::Lambda::WebFunctionRevision",
+      "management": { "module": "lambda/webFunctionRevision", "export": "LambdaWebFunctionRevisionPolicy" }
+    },
+    {
+      "sdk": "AWS::Lambda::WebFunctionEndpoint",
+      "management": { "module": "lambda/webFunctionEndpoint", "export": "LambdaWebFunctionEndpointPolicy" },
+      "stableOutputsOnUpdate": ["FunctionArn", "EndpointArn", "DomainName"]
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-s3-accesspoint.json",
@@ -2645,6 +2757,12 @@
     },
     "AWS::Lambda::Function": {
       "relationships": {
+        "CapacityProviderConfig/LambdaManagedInstancesCapacityProviderConfig/CapacityProviderArn": [
+          {
+            "cloudformationType": "AWS::Lambda::CapacityProvider",
+            "propertyPath": "/properties/Arn"
+          }
+        ],
         "VpcConfig/SecurityGroupIds": [
           {
             "cloudformationType": "AWS::EC2::SecurityGroup",
@@ -2653,6 +2771,74 @@
           {
             "cloudformationType": "AWS::EC2::VPC",
             "propertyPath": "/properties/DefaultSecurityGroup"
+          }
+        ]
+      }
+    },
+    "AWS::Lambda::EventSourceMapping": {
+      "relationships": {
+        "FunctionName": [
+          {
+            "cloudformationType": "AWS::Lambda::Function",
+            "propertyPath": "/properties/Arn"
+          },
+          {
+            "cloudformationType": "AWS::Lambda::Alias",
+            "propertyPath": "/properties/AliasArn"
+          },
+          {
+            "cloudformationType": "AWS::Lambda::Version",
+            "propertyPath": "/properties/FunctionArn"
+          }
+        ]
+      }
+    },
+    "AWS::Lambda::MicrovmImage": {
+      "relationships": {
+        "EgressNetworkConnectors": [
+          {
+            "cloudformationType": "AWS::Lambda::NetworkConnector",
+            "propertyPath": "/properties/Arn"
+          }
+        ]
+      }
+    },
+    "AWS::Lambda::Microvm": {
+      "relationships": {
+        "ImageIdentifier": [
+          { "cloudformationType": "AWS::Lambda::MicrovmImage", "propertyPath": "/properties/ImageArn" }
+        ],
+        "ImageVersion": [
+          { "cloudformationType": "AWS::Lambda::MicrovmImage", "propertyPath": "/properties/LatestActiveImageVersion" }
+        ],
+        "EgressNetworkConnectors": [
+          { "cloudformationType": "AWS::Lambda::NetworkConnector", "propertyPath": "/properties/Arn" }
+        ]
+      }
+    },
+    "AWS::Lambda::WebFunctionRevision": {
+      "relationships": {
+        "FunctionName": [
+          { "cloudformationType": "AWS::Lambda::WebFunction", "propertyPath": "/properties/FunctionArn" }
+        ]
+      }
+    },
+    "AWS::Lambda::WebFunctionEndpoint": {
+      "relationships": {
+        "FunctionName": [
+          { "cloudformationType": "AWS::Lambda::WebFunction", "propertyPath": "/properties/FunctionArn" }
+        ],
+        "RevisionWeights/revisionId": [
+          { "cloudformationType": "AWS::Lambda::WebFunctionRevision", "propertyPath": "/properties/RevisionId" }
+        ]
+      }
+    },
+    "AWS::Lambda::Version": {
+      "relationships": {
+        "FunctionName": [
+          {
+            "cloudformationType": "AWS::Lambda::Function",
+            "propertyPath": "/properties/Arn"
           }
         ]
       }

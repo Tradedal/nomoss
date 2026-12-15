@@ -221,18 +221,12 @@ export class ResourceOutputResolver extends Context.Service<ResourceOutputResolv
         },
       );
 
-      /**
-       * resolveNode returns a node with its property references resolved for
-       * the provider request.
-       * Each target must already exist as an object field or array element;
-       * prerequisites affect execution order and do not substitute values.
-       * Resolution preserves the node's provider identifier, metadata, and outputs.
-       */
-      const resolveNode = Effect.fn("ResourceOutputResolver.resolveNode")(
+      const resolve = Effect.fn("ResourceOutputResolver.resolveResourceNode")(
         function* (
           node: ResourceNode,
           resources: ReadonlyArray<ResourceNode>,
           dependencies: ReadonlyArray<ResourceDependency>,
+          phase: "plan" | "apply",
         ) {
           const savedRelationships: ReadonlyArray<ResourceDependency> = Arr.map(
             node.relationships ?? [],
@@ -296,9 +290,9 @@ export class ResourceOutputResolver extends Context.Service<ResourceOutputResolv
             },
           );
 
-          const props = yield* Effect.reduce(
+          const { props, complete } = yield* Effect.reduce(
             incoming,
-            () => node.props,
+            () => ({ props: node.props, complete: true }),
             (current, dependency) =>
               Match.value(dependency.edge).pipe(
                 Match.when({ kind: "relationship" }, (edge) =>
@@ -326,10 +320,17 @@ export class ResourceOutputResolver extends Context.Service<ResourceOutputResolv
                     Effect.flatMap((resolved) =>
                       replaceProperty(
                         node.key.logicalId,
-                        current,
+                        current.props,
                         property,
                         resolved,
                       ),
+                    ),
+                    Effect.map((props) => ({ ...current, props })),
+                    Effect.catchIf(
+                      (failure) =>
+                        phase === "plan" &&
+                        failure._tag === "ResourceOutputResolutionMissing",
+                      () => Effect.succeed({ ...current, complete: false }),
                     ),
                   ),
                 ),
@@ -353,7 +354,9 @@ export class ResourceOutputResolver extends Context.Service<ResourceOutputResolv
             .validateResourceRequest(resolvedNode)
             .pipe(
               Effect.when(
-                Effect.succeed(Arr.isReadonlyArrayNonEmpty(incoming)),
+                Effect.succeed(
+                  complete && Arr.isReadonlyArrayNonEmpty(incoming),
+                ),
               ),
             );
 
@@ -361,7 +364,38 @@ export class ResourceOutputResolver extends Context.Service<ResourceOutputResolv
         },
       );
 
-      return { resolveOutput, resolveNode, resolveReference, replaceProperty };
+      /**
+       * Planning substitutes every available value before comparing the
+       * request with the last applied inputs. A missing output leaves its
+       * own reference pending so the plan can still compare other properties.
+       *
+       * @see ../../../refs/effect/packages/effect/src/Effect.ts (reduce and catchIf)
+       */
+      const resolvePlanNode = (
+        node: ResourceNode,
+        resources: ReadonlyArray<ResourceNode>,
+        dependencies: ReadonlyArray<ResourceDependency>,
+      ) => resolve(node, resources, dependencies, "plan");
+
+      /**
+       * Apply checks every reference and validates the complete provider
+       * request. A missing output stops the mutation until the source exists.
+       *
+       * @see ../../../docs/application/resource-operations.md (Create a resource)
+       */
+      const resolveNode = (
+        node: ResourceNode,
+        resources: ReadonlyArray<ResourceNode>,
+        dependencies: ReadonlyArray<ResourceDependency>,
+      ) => resolve(node, resources, dependencies, "apply");
+
+      return {
+        resolveOutput,
+        resolveNode,
+        resolvePlanNode,
+        resolveReference,
+        replaceProperty,
+      };
     }),
   },
 ) {}
