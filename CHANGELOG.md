@@ -2,11 +2,17 @@
 
 ## [0.0.13](https://github.com/Tradedal/nomoss/compare/v0.0.12...v0.0.13) (2026-12-15)
 
+### Lambda
 
-### Features
+Deploy local ZIPs, publish versions, and move an alias between releases without changing its invocation address. Stacks can also manage function URLs, layer grants, queue triggers, code signing, web functions, and MicroVMs.
 
-* **aws:** manage Lambda releases and publish CloudFront functions ([fc5d988](https://github.com/Tradedal/nomoss/commit/fc5d988ca9e3e0242c45719a68dd2cbaa6c4c73f))
-* **aws:** manage Lambda releases and publish CloudFront functions ([f783fe8](https://github.com/Tradedal/nomoss/commit/f783fe8eef130cc6918ebfeca015b16270f11721))
+### CloudFront
+
+Publish functions and attach them to distributions in one stack. Manage tenant routing, private origins, cache policies, and field-level encryption. A single update can remove a signing key from its group and retire it.
+
+### Upgrading
+
+Local Lambda ZIPs require AWS bootstrap v2. Run `update` on the existing bootstrap stack with its original state store, then set `bootstrap: "assets"` in `withAwsStackCommands`. Existing S3 ZIPs and container images still work with v1.
 
 ## [0.0.12](https://github.com/Tradedal/nomoss/compare/v0.0.11...v0.0.12) (2026-12-12)
 
