@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.0.14-dev](https://github.com/Tradedal/nomoss/compare/nomoss-v0.0.13...nomoss-v0.0.14-dev) (2026-12-15)
+
+
+### Bug Fixes
+
+* **stack:** skip traversal without teardown roots ([8c3be82](https://github.com/Tradedal/nomoss/commit/8c3be82606d3e20b10c90a76769bdd9a47efffcd))
+* **stack:** traverse targeted teardown dependencies with Effect Graph ([f80c2b7](https://github.com/Tradedal/nomoss/commit/f80c2b72a584b329d59af63c7e69cddeaf47e2fa))
+* **stack:** traverse teardown dependencies once for all requested resources ([b3058d6](https://github.com/Tradedal/nomoss/commit/b3058d6d943b1ef04f5a416956ac6c724d158586))
+
 ## [0.0.13-dev](https://github.com/Tradedal/nomoss/compare/v0.0.12...v0.0.13-dev) (2026-12-14)
 
 ### Features
