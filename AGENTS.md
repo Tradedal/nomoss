@@ -148,9 +148,7 @@ Write every development task as a Markdown checklist item.
 
 ## Git and operations
 
-Stage only the requested files. Push only at the user's explicit request.
-
-Follow the [release procedure](docs/operations/releasing.md) for previews and stable releases. The releasing agent owns [cleanup and completeness](docs/operations/releasing.md#required-cleanup-for-both-channels), including agent handoffs, documentation and media. Ask once before publishing an agent-proposed preview. A user request to publish a preview already authorizes the full flow. Review stable scope, versions and the consolidated changelog with the user before publication.
+For previews and stable releases, follow the [release procedure](docs/operations/releasing.md). It defines which changes to collect, mandatory cleanup, approval and publication. For other work, stage only the requested files and push only at the user's explicit request.
 
 Name branches for their work. Inspect status before and after you change history. Move branches at agreed points to integrate or recover work. Name the source and target before you merge a release. Keep validation fixes on their assigned branch until you integrate it.
 

@@ -17,4 +17,4 @@ For example: "Private subnet routing passed the local checks. I'll merge it into
 1. Check that the primary checkout is on the target branch. Inspect staged and unstaged changes and resolve unrelated changes with their owner before merging.
 2. Verify that the source branch still points to the reviewed commit and check its diff and commits against the target. Merge each handoff in its own merge commit. Follow the [commit message specification](commit-message-spec.md) when Release Please will use the subject in the release notes.
 3. Rerun the relevant checks on the merge commit, including checks for shared code changed by other handoffs. Record the merge commit and results in the tracker. Keep the handoff open if a check fails and record what needs fixing.
-4. A release request includes pushing the target branch. Follow the [release procedure](../operations/releasing.md) through publication and verification. For other handoffs, push only at the user's explicit request.
+4. For a preview or stable release, follow the [release procedure](../operations/releasing.md) for consolidation, approval and publication.
