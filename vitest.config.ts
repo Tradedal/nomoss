@@ -10,7 +10,6 @@ export default defineConfig({
     ),
   },
   test: {
-    include: ["tests/**/*.test.ts"],
-    exclude: ["tests/**/*.integration.test.ts"],
+    include: ["tests/unit/**/*.test.ts"],
   },
 });

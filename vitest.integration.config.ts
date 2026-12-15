@@ -9,5 +9,5 @@ export default defineConfig({
       fileURLToPath(new URL(path, import.meta.url)),
     ),
   },
-  test: { include: ["tests/**/*.integration.test.ts"] },
+  test: { include: ["tests/integration/**/*.integration.test.ts"] },
 });
