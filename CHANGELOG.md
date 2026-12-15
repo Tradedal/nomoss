@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.0.14-dev](https://github.com/Tradedal/nomoss/compare/v0.0.13...nomoss-v0.0.14-dev) (2026-12-15)
+
+### Bug Fixes
+
+When you remove several resources together, Nomoss now walks their dependencies once. Plans that remove nothing skip this step.
+
 ## [0.0.13-dev](https://github.com/Tradedal/nomoss/compare/v0.0.12...v0.0.13-dev) (2026-12-14)
 
 ### Features
