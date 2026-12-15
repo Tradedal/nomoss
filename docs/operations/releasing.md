@@ -1,22 +1,31 @@
 # Release Nomoss
 
-"Publish preview" authorizes the full workflow from collecting changes on `dev` through GitHub publication and npm verification. "Make a stable release" starts a release review with the user. Agree on the contents, versions and release notes before publishing.
+Work accumulates on `dev`. A preview lets users try the changes so far. A stable release delivers the completed work, including changes shipped in earlier previews.
 
-## Prepare the release
+**Preview:** When the user says "publish preview", carry it through GitHub publication and npm verification. If the agent sees a useful reason for a preview, explain what users could try and ask once whether to publish. Either approval covers the entire preview.
 
-1. Review `git status -sb`, staged and unstaged changes, untracked files and agent handoffs. Bring all completed work onto `dev`, including approved docs and media. Approval clears a review hold. Preserve unrelated edits and anything explicitly held back.
-2. Review `git log --oneline origin/dev..dev`. Squash unpublished fixups, reversals and repeated edits into one commit per coherent change. Follow the [commit message guide](../development/commit-message-spec.md). Describe the behavior users gain. Keep published history intact.
-3. Validate the consolidated result. Check that each approved revision is present and that README links load the intended assets.
+**Stable:** When the work is complete, gather all changes since each package's last stable release into one changelog for review. Include work that never appeared in a preview. Agree on scope, versions and release notes with the user before publishing.
+
+## Required cleanup for both channels
+
+The releasing agent must complete these steps before pushing a preview or presenting a stable release for approval. Fix outstanding findings and rerun the affected checks. If a required check fails or approved work is missing, stop publication and report the blocker.
+
+1. The releasing agent identifies and gathers all completed work. Review `git status -sb`, staged and unstaged changes, untracked files and agent handoffs. Include code, tests, documentation, examples and media without asking the user to list files. Preserve unrelated edits and anything explicitly held back.
+2. Approval clears a review hold. For example, once the user accepts a staged demo GIF, commit that recording, update the README link and verify the published file. The user has already decided to include it.
+3. Apply the [code review checklist](../development/review-code.md) to the combined diff. Remove obsolete code, duplicate tests and assertions that only repeat fixture inputs. Follow the [testing guide](../development/testing.md) for test placement, labels and evidence.
+4. Apply the [documentation checklist](../development/review-docs.md) to the public docs, examples and release notes. Update affected coverage tables and remove private project details. Leave historical records in `attempts/` unchanged.
+5. Review `git log --oneline origin/dev..dev`. Squash unpublished fixups, reversals and repeated edits into one commit per coherent change. Write [commit messages](../development/commit-message-spec.md) that explain the behavior users gain. Keep published history intact.
+6. [Check the completed change](../development/testing.md#check-the-completed-change) on the consolidated revision. Confirm that it contains every approved deliverable. Report what changed, what passed and any exclusions.
 
 ## Dev releases
 
-Run `git push origin dev:dev`. Review the Release Please PR against the consolidated changes, check its package versions and release notes, then merge it. Follow the automatic GitHub run through npm staging without asking again.
+Push the consolidated work with `git push origin dev:dev`. Review the Release Please PR against the changes since each package's previous preview. Check that only affected packages advance, then merge the PR and follow the GitHub run through npm staging.
 
 Each preview must end in `-dev` or `-dev.N` and exceed that package's npm `latest`. If stable has caught up, set the next patch preview with a `Release-As:` footer on the relevant package's commit.
 
 ## Stable releases
 
-1. Compare the candidate with each package's last stable release. Complete the cleanup and checks, then show the user one release proposal: what ships, what stays out, any outstanding issues, each affected package's current and proposed version, and the exact changelog readers will see.
+1. Compare the cleaned candidate with each package's last stable release. Show the user one proposal with the scope, exclusions, cleanup results, each affected package's current and proposed version, and the exact changelog readers will see.
 2. Resolve the user's feedback and get approval for the final proposal. That approval covers publication and verification. Reopen the review only if the scope, versions or release notes change.
 3. Promote the approved changes to `main`, keeping its stable version manifest. Push and run `gh workflow run release.yml --ref main -f stable_release=true`. Match the Release Please PR to the approved versions and changelog, merge it, then run the same command again.
 

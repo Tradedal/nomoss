@@ -150,6 +150,8 @@ Write every development task as a Markdown checklist item.
 
 Stage only the requested files. Push only at the user's explicit request.
 
+Follow the [release procedure](docs/operations/releasing.md) for previews and stable releases. The releasing agent owns [cleanup and completeness](docs/operations/releasing.md#required-cleanup-for-both-channels), including agent handoffs, documentation and media. Ask once before publishing an agent-proposed preview. A user request to publish a preview already authorizes the full flow. Review stable scope, versions and the consolidated changelog with the user before publication.
+
 Name branches for their work. Inspect status before and after you change history. Move branches at agreed points to integrate or recover work. Name the source and target before you merge a release. Keep validation fixes on their assigned branch until you integrate it.
 
 Follow [Worktree handoffs](docs/development/worktree-handoffs.md) for agent work. Unless the user names another integration branch, hand off a committed feature branch for integration and validation on local `dev` in the primary checkout.
