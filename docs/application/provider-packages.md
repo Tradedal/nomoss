@@ -12,4 +12,4 @@
 | Manage Stripe billing resources in a Nomoss stack. | [`@nomoss/stripe-provider`](../../src/providers/stripe/README.md) and `nomoss`. |
 | Call the tastytrade brokerage and market data APIs. | [`@nomoss/tastytrade-sdk`](../../src/providers/tastytrade/README.md). |
 
-Use the same version when installing multiple Nomoss packages. All packages use the Effect version declared in their peer dependencies.
+Each package has its own version. Check the provider's peer dependencies before upgrading the engine. For example, `npm view @nomoss/aws-provider peerDependencies` shows which versions of `nomoss` and `effect` the current AWS provider accepts. The standalone Stripe and tastytrade SDKs require Effect and can be upgraded independently of the engine.

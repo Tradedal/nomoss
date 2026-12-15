@@ -1,6 +1,6 @@
 {
   "name": "@nomoss/stripe-sdk",
-  "version": "0.0.1-dev",
+  "version": "0.0.13",
   "description": "TypeScript clients for Stripe payments and billing APIs, with Effect request validation and typed errors.",
   "keywords": [
     "stripe",

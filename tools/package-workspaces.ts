@@ -26,7 +26,7 @@ export const workspacePackages = {
  */
 export const configureWorkspaces = (
   project: javascript.NodeProject,
-  version: string,
+  versions: Readonly<Record<keyof typeof workspacePackages, string>>,
   effectVersion: string,
   typescriptVersion: string,
   awsEntries: Readonly<Record<string, string>>,
@@ -52,7 +52,7 @@ export const configureWorkspaces = (
     const peerDependencies = Match.value(settings.stackProvider).pipe(
       Match.when(true, () => ({
         effect: effectVersion,
-        nomoss: "workspace:*",
+        nomoss: "workspace:~",
       })),
       Match.orElse(() => ({ effect: effectVersion })),
     );
@@ -62,7 +62,7 @@ export const configureWorkspaces = (
       readonly: false,
       obj: {
         name,
-        version,
+        version: versions[name],
         description: settings.description,
         keywords: settings.keywords,
         type: "module",

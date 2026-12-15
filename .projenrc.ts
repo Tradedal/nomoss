@@ -18,7 +18,12 @@ import {
   ReleasableCommits,
   release,
 } from "projen";
-import packageManifest from "./package.json" with { type: "json" };
+import devReleaseVersions from "./.release-please-manifest.dev.json" with {
+  type: "json",
+};
+import stableReleaseVersions from "./.release-please-manifest.json" with {
+  type: "json",
+};
 import {
   awsClientDirectory,
   awsClientEntryModule,
@@ -30,11 +35,17 @@ import {
   workspacePackages,
 } from "./tools/package-workspaces.js";
 
-const currentPackageVersion: string = packageManifest.version;
-
-const providerVersion = Match.value(process.env.NOMOSS_RELEASE).pipe(
-  Match.when("1", () => currentPackageVersion),
-  Match.orElse(() => "0.0.1-dev"),
+const releasePackages = { nomoss: ".", ...workspacePackages };
+const stableManifestPath = ".release-please-manifest.json";
+const devManifestPath = ".release-please-manifest.dev.json";
+const releaseVersionSchema = Schema.Struct(
+  Record.mapEntries(releasePackages, (directory) => [directory, Schema.String]),
+);
+const decodeReleaseVersions = Schema.decodeUnknownSync(releaseVersionSchema);
+const stableVersions = decodeReleaseVersions(stableReleaseVersions);
+const devVersions = decodeReleaseVersions(devReleaseVersions);
+const currentVersionSchema = Schema.fromJsonString(
+  Schema.Struct({ version: Schema.String }),
 );
 const effectVersion = "4.2.1";
 const typescriptVersion = "7.0.2";
@@ -141,7 +152,6 @@ project.release?.publisher?.publishToNpm({
   trustedPublishing: true,
 });
 
-project.package.addVersion(currentPackageVersion);
 project.package.addField("type", "module");
 project.package.addField("engines", { node: ">=24" });
 const nomossPackageExports = Record.set(
@@ -450,23 +460,54 @@ project.addExcludeFromCleanup(
   "vitest.integration.config.ts",
 );
 
-new JsonFile(project, ".release-please-manifest.json", {
+new JsonFile(project, stableManifestPath, {
   marker: false,
-  obj: { ".": currentPackageVersion },
+  readonly: false,
+  obj: stableReleaseVersions,
 });
 
+new JsonFile(project, devManifestPath, {
+  marker: false,
+  readonly: false,
+  obj: devReleaseVersions,
+});
+
+const nonPackageDirectories = [
+  ".github",
+  ".projen",
+  "attempts",
+  "docs",
+  "examples",
+  "media",
+  "tests",
+  "tools",
+];
+const releasePleasePackages = Record.mapEntries(
+  releasePackages,
+  (directory, name) => [
+    directory,
+    {
+      "changelog-path": "CHANGELOG.md",
+      "include-component-in-tag": directory !== ".",
+      "package-name": name,
+      "exclude-paths": [
+        ...nonPackageDirectories,
+        ...Arr.filter(
+          workspaceDirectories,
+          (workspace) =>
+            directory === "." || workspace.startsWith(`${directory}/`),
+        ),
+      ],
+    },
+  ],
+);
 const releasePleaseConfig = {
   $schema:
     "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
-  packages: {
-    ".": {
-      "bump-patch-for-minor-pre-major": true,
-      "changelog-path": "CHANGELOG.md",
-      "include-component-in-tag": false,
-      "package-name": "nomoss",
-      "release-type": "node",
-    },
-  },
+  "bump-patch-for-minor-pre-major": true,
+  "release-type": "node",
+  "bootstrap-sha": "87468f6732870831c2f5bbe8db070c06dc80897d",
+  packages: releasePleasePackages,
 };
 
 new JsonFile(project, "release-please-config.json", {
@@ -478,24 +519,42 @@ new JsonFile(project, "release-please-config.dev.json", {
   marker: false,
   obj: {
     ...releasePleaseConfig,
-    packages: {
-      ".": {
-        ...releasePleaseConfig.packages["."],
-        prerelease: true,
-        "prerelease-type": "dev",
-        versioning: "prerelease",
-      },
-    },
+    "bootstrap-sha": "51b9d6c72ed30c7d6ed77b97ba909cb58e33b13c",
+    prerelease: true,
+    "prerelease-type": "dev",
+    versioning: "prerelease",
+    packages: Record.map(releasePleasePackages, (config) => ({
+      ...config,
+      "include-component-in-tag": true,
+    })),
   },
 });
 
 const releaseWorkflowPath = ".github/workflows/release.yml";
-const releaseArchives = Arr.join(
-  Arr.map(
-    ["nomoss", ...Record.keys(workspacePackages)],
-    (name) => `${Str.replace("/", "-")(name)}.tgz`,
+const releasePackageEntries = Record.toEntries(releasePackages);
+const releasePackagesJson = Schema.encodeSync(
+  Schema.fromJsonString(
+    Schema.Array(Schema.Tuple([Schema.String, Schema.String])),
   ),
-  " ",
+)(releasePackageEntries);
+const releaseVersionOutputs = Arr.join(
+  Arr.map(releasePackageEntries, ([, directory], index) => {
+    const outputPrefix = Match.value(directory).pipe(
+      Match.when(".", () => ""),
+      Match.orElse(() => `${directory}--`),
+    );
+
+    return `      release_${index}: \${{ format('{0}@{1}', steps.release.outputs['${outputPrefix}version'], steps.release.outputs['${outputPrefix}sha']) }}`;
+  }),
+  "\n",
+);
+const stagedVersionEnvironment = Arr.join(
+  Arr.map(
+    releasePackageEntries,
+    (_, index) =>
+      `      RELEASE_${index}: \${{ needs.release_please.outputs.release_${index} }}`,
+  ),
+  "\n",
 );
 const releasePleaseWorkflow = `# ~~ Generated by projen. To modify, edit .projenrc.js and run "npx projen".
 
@@ -520,8 +579,6 @@ jobs:
       contents: read
     env:
       CI: "true"
-    outputs:
-      version: \${{ steps.version.outputs.version }}
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -538,7 +595,7 @@ jobs:
         run: yarn install --immutable
       - name: Set workspace package versions
         env:
-          NOMOSS_RELEASE: "1"
+          NOMOSS_RELEASE_CHANNEL: \${{ github.ref_name == 'dev' && 'dev' || 'stable' }}
           PROJEN_DISABLE_POST: "1"
         run: yarn projen
       - name: Check
@@ -564,6 +621,21 @@ jobs:
             '
             echo "Verified $(basename "$archive")"
           done
+      - name: Verify archive package versions
+        env:
+          RELEASE_MANIFEST: \${{ github.ref_name == 'dev' && '${devManifestPath}' || '${stableManifestPath}' }}
+        run: |
+          node <<'EOF' > "$RUNNER_TEMP/nomoss-archive-versions.tsv"
+          const { readFileSync } = require("node:fs");
+          const manifest = JSON.parse(readFileSync(process.env.RELEASE_MANIFEST, "utf8"));
+          for (const [name, directory] of ${releasePackagesJson}) {
+            if (!manifest[directory]) throw new Error("Missing version for " + directory);
+            console.log([name.replace("/", "-") + ".tgz", name, manifest[directory]].join("\\t"));
+          }
+          EOF
+          while IFS=$'\\t' read -r archive name version; do
+            tar -xOf "$RUNNER_TEMP/nomoss-release/$archive" package/package.json | jq -e --arg name "$name" --arg version "$version" '.name == $name and .version == $version' > /dev/null
+          done < "$RUNNER_TEMP/nomoss-archive-versions.tsv"
       - name: Verify standalone SDK archives
         run: |
           mkdir -p "$RUNNER_TEMP/nomoss-sdk-check/providers"
@@ -624,9 +696,6 @@ jobs:
           EOF
           node smoke.mts
           "$GITHUB_WORKSPACE/node_modules/.bin/tsc" --ignoreConfig --noEmit --strict --skipLibCheck --module NodeNext --target ESNext --types node smoke.mts
-      - name: Record verified version
-        id: version
-        run: node -p '"version=" + require("./package.json").version' >> "$GITHUB_OUTPUT"
       - name: Checksum verified archives
         working-directory: \${{ runner.temp }}/nomoss-release
         run: sha256sum *.tgz > SHA256SUMS
@@ -644,59 +713,28 @@ jobs:
       contents: write
       pull-requests: write
     outputs:
-      release_created: \${{ steps.release.outputs.release_created }}
+      releases_created: \${{ steps.release.outputs.releases_created }}
+      paths_released: \${{ steps.release.outputs.paths_released }}
+${releaseVersionOutputs}
     steps:
       - id: release
         uses: googleapis/release-please-action@v5
         with:
           config-file: \${{ github.ref_name == 'dev' && 'release-please-config.dev.json' || 'release-please-config.json' }}
-          manifest-file: .release-please-manifest.json
+          manifest-file: \${{ github.ref_name == 'dev' && '${devManifestPath}' || '${stableManifestPath}' }}
           target-branch: \${{ github.ref_name }}
   stage_npm:
     needs: [prepare_archives, release_please]
-    if: github.ref_name == 'main' && github.event_name == 'workflow_dispatch' && inputs.stable_release && needs.release_please.outputs.release_created == 'true'
+    if: needs.release_please.outputs.releases_created == 'true' && (github.ref_name == 'dev' || (github.ref_name == 'main' && github.event_name == 'workflow_dispatch' && inputs.stable_release))
     runs-on: ubuntu-latest
     permissions:
       contents: read
       id-token: write
     env:
       NPM_CONFIG_PROVENANCE: "true"
-      EXPECTED_VERSION: \${{ needs.prepare_archives.outputs.version }}
-    steps:
-      - name: Setup Node.js
-        uses: actions/setup-node@v5
-        with:
-          node-version: 24.11.1
-          package-manager-cache: false
-      - name: Install npm
-        run: npm install --global npm@11.21.3
-      - name: Download verified archives
-        uses: actions/download-artifact@v5
-        with:
-          name: verified-npm-\${{ github.sha }}
-          path: \${{ runner.temp }}/nomoss-release
-      - name: Stage verified packages
-        working-directory: \${{ runner.temp }}/nomoss-release
-        run: |
-          sha256sum -c SHA256SUMS
-          case "$EXPECTED_VERSION" in
-            *-*) echo "Expected a stable version: $EXPECTED_VERSION"; exit 1 ;;
-          esac
-          for archive in ${releaseArchives}; do
-            package_version=$(tar -xOf "$archive" package/package.json | node -p 'JSON.parse(require("fs").readFileSync(0, "utf8")).version')
-            test "$package_version" = "$EXPECTED_VERSION"
-            npm stage publish "$archive" --access public
-          done
-  publish_dev:
-    needs: [prepare_archives, release_please]
-    if: github.ref_name == 'dev' && needs.release_please.outputs.release_created == 'true'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      id-token: write
-    env:
-      NPM_CONFIG_PROVENANCE: "true"
-      EXPECTED_VERSION: \${{ needs.prepare_archives.outputs.version }}
+      RELEASE_CHANNEL: \${{ github.ref_name == 'dev' && 'dev' || 'stable' }}
+      RELEASE_PATHS: \${{ needs.release_please.outputs.paths_released }}
+${stagedVersionEnvironment}
     steps:
       - name: Setup Node.js
         uses: actions/setup-node@v5
@@ -710,32 +748,81 @@ jobs:
         with:
           name: verified-npm-\${{ github.sha }}
           path: \${{ runner.temp }}/nomoss-release
-      - name: Stage verified dev packages
+      - name: Verify selected archives
         working-directory: \${{ runner.temp }}/nomoss-release
         run: |
           sha256sum -c SHA256SUMS
-          case "$EXPECTED_VERSION" in
-            *-dev|*-dev.*) ;;
-            *) echo "Expected a dev version: $EXPECTED_VERSION"; exit 1 ;;
-          esac
-          for archive in ${releaseArchives}; do
-            package_name=$(tar -xOf "$archive" package/package.json | node -p 'JSON.parse(require("fs").readFileSync(0, "utf8")).name')
-            package_version=$(tar -xOf "$archive" package/package.json | node -p 'JSON.parse(require("fs").readFileSync(0, "utf8")).version')
-            test "$package_version" = "$EXPECTED_VERSION"
-            latest_version=$(npm view "$package_name" dist-tags.latest 2>/dev/null) || latest_version=""
-            if test -n "$latest_version"; then
-              semver "$package_version" --range ">$latest_version" --include-prerelease
+          node <<'EOF' > release-packages.tsv
+          const packages = ${releasePackagesJson};
+          const paths = JSON.parse(process.env.RELEASE_PATHS);
+          if (!Array.isArray(paths) || paths.length === 0 || new Set(paths).size !== paths.length) {
+            throw new Error("Expected distinct Release Please paths");
+          }
+
+          for (const path of paths) {
+            const index = packages.findIndex(([, directory]) => directory === path);
+            if (index < 0) throw new Error("Unknown release path: " + path);
+
+            const [name] = packages[index];
+            const [version, sha] = (process.env["RELEASE_" + index] ?? "").split("@");
+            const pattern = process.env.RELEASE_CHANNEL === "dev"
+              ? /^[0-9]+\\.[0-9]+\\.[0-9]+-dev(?:\\.[0-9]+)?$/
+              : /^[0-9]+\\.[0-9]+\\.[0-9]+$/;
+            if (!pattern.test(version ?? "")) throw new Error("Unexpected version for " + name + ": " + version);
+            if (!sha || sha !== process.env.GITHUB_SHA) throw new Error("Release commit does not match the verified archive for " + name);
+
+            console.log([name.replace("/", "-") + ".tgz", name, version].join("\\t"));
+          }
+          EOF
+          while IFS=$'\\t' read -r archive name version; do
+            tar -xOf "$archive" package/package.json | jq -e --arg name "$name" --arg version "$version" '.name == $name and .version == $version' > /dev/null
+          done < release-packages.tsv
+      - name: Stage verified packages
+        working-directory: \${{ runner.temp }}/nomoss-release
+        run: |
+          while IFS=$'\\t' read -r archive name version; do
+            if test "$RELEASE_CHANNEL" = dev; then
+              latest_version=$(npm view "$name" dist-tags.latest)
+              if test -n "$latest_version"; then
+                semver "$version" --range ">$latest_version" --include-prerelease
+              fi
+              if npm view "$name@$version" version >/dev/null 2>&1; then
+                echo "$name@$version is already published"
+                continue
+              fi
+              npm stage publish "$archive" --tag dev --access public
+            else
+              npm stage publish "$archive" --access public
             fi
-            if npm view "$package_name@$package_version" version >/dev/null 2>&1; then
-              echo "$package_name@$package_version is already published"
-              continue
-            fi
-            npm stage publish "$archive" --tag dev --access public
-          done
+          done < release-packages.tsv
 `;
 
 Effect.gen(function* () {
   const fs = yield* FileSystem.FileSystem;
+
+  const packageVersions = yield* Effect.all(
+    Record.map(releasePackages, (directory) => {
+      const stableVersion = stableVersions[directory];
+      const devVersion = devVersions[directory];
+
+      return Match.value(process.env.NOMOSS_RELEASE_CHANNEL).pipe(
+        Match.when("stable", () => Effect.succeed(stableVersion)),
+        Match.when("dev", () => Effect.succeed(devVersion)),
+        Match.orElse(() =>
+          fs.readFileString(`${directory}/package.json`).pipe(
+            Effect.flatMap(Schema.decodeEffect(currentVersionSchema)),
+            Effect.map(({ version }) =>
+              Match.value(version).pipe(
+                Match.when(devVersion, () => devVersion),
+                Match.orElse(() => stableVersion),
+              ),
+            ),
+          ),
+        ),
+      );
+    }),
+  );
+  project.package.addVersion(packageVersions.nomoss);
 
   const clients = yield* fs
     .readDirectory(awsClientDirectory)
@@ -748,7 +835,7 @@ Effect.gen(function* () {
 
   configureWorkspaces(
     project,
-    providerVersion,
+    packageVersions,
     effectVersion,
     typescriptVersion,
     Record.fromEntries(

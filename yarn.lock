@@ -1760,7 +1760,7 @@ __metadata:
     typescript: "npm:7.0.2"
   peerDependencies:
     effect: 4.2.1
-    nomoss: "workspace:*"
+    nomoss: "workspace:~"
   languageName: unknown
   linkType: soft
 
@@ -1798,7 +1798,7 @@ __metadata:
     typescript: "npm:7.0.2"
   peerDependencies:
     effect: 4.2.1
-    nomoss: "workspace:*"
+    nomoss: "workspace:~"
   languageName: unknown
   linkType: soft
 

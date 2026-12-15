@@ -1,15 +1,162 @@
 {
   "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
+  "bump-patch-for-minor-pre-major": true,
+  "release-type": "node",
+  "bootstrap-sha": "51b9d6c72ed30c7d6ed77b97ba909cb58e33b13c",
   "packages": {
     ".": {
-      "bump-patch-for-minor-pre-major": true,
       "changelog-path": "CHANGELOG.md",
-      "include-component-in-tag": false,
+      "include-component-in-tag": true,
       "package-name": "nomoss",
-      "release-type": "node",
-      "prerelease": true,
-      "prerelease-type": "dev",
-      "versioning": "prerelease"
+      "exclude-paths": [
+        ".github",
+        ".projen",
+        "attempts",
+        "docs",
+        "examples",
+        "media",
+        "tests",
+        "tools",
+        "providers/aws/sdk/client-core",
+        "providers/aws/sdk",
+        "providers/aws/sdk/credentials",
+        "providers/aws/sdk/http-node",
+        "providers/aws",
+        "src/providers/stripe/client",
+        "src/providers/stripe",
+        "src/providers/tastytrade"
+      ]
+    },
+    "providers/aws/sdk/client-core": {
+      "changelog-path": "CHANGELOG.md",
+      "include-component-in-tag": true,
+      "package-name": "@nomoss/aws-sdk-core",
+      "exclude-paths": [
+        ".github",
+        ".projen",
+        "attempts",
+        "docs",
+        "examples",
+        "media",
+        "tests",
+        "tools"
+      ]
+    },
+    "providers/aws/sdk": {
+      "changelog-path": "CHANGELOG.md",
+      "include-component-in-tag": true,
+      "package-name": "@nomoss/aws-sdk",
+      "exclude-paths": [
+        ".github",
+        ".projen",
+        "attempts",
+        "docs",
+        "examples",
+        "media",
+        "tests",
+        "tools",
+        "providers/aws/sdk/client-core",
+        "providers/aws/sdk/credentials",
+        "providers/aws/sdk/http-node"
+      ]
+    },
+    "providers/aws/sdk/credentials": {
+      "changelog-path": "CHANGELOG.md",
+      "include-component-in-tag": true,
+      "package-name": "@nomoss/aws-credentials",
+      "exclude-paths": [
+        ".github",
+        ".projen",
+        "attempts",
+        "docs",
+        "examples",
+        "media",
+        "tests",
+        "tools"
+      ]
+    },
+    "providers/aws/sdk/http-node": {
+      "changelog-path": "CHANGELOG.md",
+      "include-component-in-tag": true,
+      "package-name": "@nomoss/aws-http-node",
+      "exclude-paths": [
+        ".github",
+        ".projen",
+        "attempts",
+        "docs",
+        "examples",
+        "media",
+        "tests",
+        "tools"
+      ]
+    },
+    "providers/aws": {
+      "changelog-path": "CHANGELOG.md",
+      "include-component-in-tag": true,
+      "package-name": "@nomoss/aws-provider",
+      "exclude-paths": [
+        ".github",
+        ".projen",
+        "attempts",
+        "docs",
+        "examples",
+        "media",
+        "tests",
+        "tools",
+        "providers/aws/sdk/client-core",
+        "providers/aws/sdk",
+        "providers/aws/sdk/credentials",
+        "providers/aws/sdk/http-node"
+      ]
+    },
+    "src/providers/stripe/client": {
+      "changelog-path": "CHANGELOG.md",
+      "include-component-in-tag": true,
+      "package-name": "@nomoss/stripe-sdk",
+      "exclude-paths": [
+        ".github",
+        ".projen",
+        "attempts",
+        "docs",
+        "examples",
+        "media",
+        "tests",
+        "tools"
+      ]
+    },
+    "src/providers/stripe": {
+      "changelog-path": "CHANGELOG.md",
+      "include-component-in-tag": true,
+      "package-name": "@nomoss/stripe-provider",
+      "exclude-paths": [
+        ".github",
+        ".projen",
+        "attempts",
+        "docs",
+        "examples",
+        "media",
+        "tests",
+        "tools",
+        "src/providers/stripe/client"
+      ]
+    },
+    "src/providers/tastytrade": {
+      "changelog-path": "CHANGELOG.md",
+      "include-component-in-tag": true,
+      "package-name": "@nomoss/tastytrade-sdk",
+      "exclude-paths": [
+        ".github",
+        ".projen",
+        "attempts",
+        "docs",
+        "examples",
+        "media",
+        "tests",
+        "tools"
+      ]
     }
-  }
+  },
+  "prerelease": true,
+  "prerelease-type": "dev",
+  "versioning": "prerelease"
 }

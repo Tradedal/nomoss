@@ -6,7 +6,7 @@ Check [AWS resource coverage](https://github.com/Tradedal/nomoss/blob/v0.0.12/do
 
 ## Install
 
-Use Node.js 24 or later. Install the same version of Nomoss and the provider.
+Use Node.js 24 or later. Run `npm view @nomoss/aws-provider peerDependencies` to check which versions of Nomoss and Effect this provider accepts.
 
 ```sh
 npm install nomoss @nomoss/aws-provider effect@4.2.1
