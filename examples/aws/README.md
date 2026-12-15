@@ -11,7 +11,7 @@ The probe prints the caller ARN, account, and region through the same environmen
 Run the local credential suite to verify that an application using a role profile signs as that role, renews a session for concurrent calls, and rejects invalid profile references before sending an AWS request. It needs no AWS sign-in.
 
 ```sh
-yarn exec vitest run tests/aws/awsRoleProfiles.test.ts tests/aws/awsNativeCredentials.test.ts tests/aws/awsClient.test.ts --pool forks
+yarn exec vitest run tests/unit/aws/credentials/awsRoleProfiles.test.ts tests/unit/aws/credentials/awsNativeCredentials.test.ts tests/unit/aws/sdk/awsClient.test.ts --pool forks
 ```
 
 ## Create a role for live verification

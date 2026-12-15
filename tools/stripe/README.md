@@ -141,7 +141,7 @@ After you change emission, run the compiler, lint check, and tests below. The it
 ```sh
 yarn exec effect-tsgo tsc --project tools/stripe/tsconfig.iteration.json --pretty false
 yarn lint:generated
-yarn exec vitest run tests/stripe/stripeClientGenerator.test.ts --pool forks
+yarn exec vitest run tests/unit/stripe/stripeClientGenerator.test.ts --pool forks
 ```
 
 Review the generated client and catalogs, then test provider behavior separately with `yarn test:integration:stripe` and a sandbox key supplied through STRIPE_API_KEY. The [testing instructions](../../docs/development/testing.md#test-stripe-workflows) describe the workflows, credential permissions, and cleanup.
