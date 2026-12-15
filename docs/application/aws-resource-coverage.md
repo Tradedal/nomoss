@@ -2,14 +2,14 @@
 
 ## Resources a stack can manage
 
-The [management registry](../../providers/aws/generated/managementRegistry.ts) supplies native AWS policies for 60 of the 182 generated resource declarations. The table uses the resource names from the generated TypeScript declarations.
+The [management registry](../../providers/aws/generated/managementRegistry.ts) supplies native AWS policies for 93 of the 204 generated resource declarations.
 
 | AWS service | Resources |
 | --- | --- |
 | Amplify | App, BackendEnvironment, Branch, Deployment, Domain, Job, Webhook |
 | API Gateway V2 | Api, ApiMapping, Authorizer, Deployment, DomainName, Integration, IntegrationResponse, Model, Portal, PortalProduct, ProductPage, ProductRestEndpointPage, Route, RouteResponse, RoutingRule, Stage, VpcLink |
 | Certificate Manager (ACM) | Certificate |
-| CloudFront | Distribution, OriginAccessControl |
+| CloudFront | AnycastIpList, CachePolicy, CloudFrontOriginAccessIdentity, ConnectionFunction, ConnectionGroup, ContinuousDeploymentPolicy, Distribution, DistributionTenant, FieldLevelEncryptionConfig, FieldLevelEncryptionProfile, Function, KeyGroup, KeyValueStore, MonitoringSubscription, OriginAccessControl, OriginRequestPolicy, PublicKey, RealtimeLogConfig, ResponseHeadersPolicy, TrustStore, VpcOrigin |
 | CloudWatch | Alarm |
 | CloudWatch Logs | LogGroup |
 | Cognito | UserPool, UserPoolClient, UserPoolDomain |
@@ -18,7 +18,7 @@ The [management registry](../../providers/aws/generated/managementRegistry.ts) s
 | ECR | Repository |
 | EventBridge | Rule |
 | IAM | GroupPolicy, Role, RolePolicy, UserPolicy |
-| Lambda | EventInvokeConfig, Function, Permission |
+| Lambda | Alias, CapacityProvider, CodeSigningConfig, EventInvokeConfig, EventSourceMapping, Function, LayerVersion, LayerVersionPermission, Microvm, MicrovmImage, NetworkConnector, Permission, Url, Version, WebFunction, WebFunctionEndpoint, WebFunctionRevision |
 | Resource Access Manager (RAM) | ResourceShare |
 | Route 53 | HostedZone, RecordSet |
 | S3 | Bucket, BucketPolicy |
@@ -31,7 +31,7 @@ A stack can [adopt an SNS topic, SQS queue or ECR repository by ARN](resource-op
 
 ## Core AWS declarations
 
-Import a [generated resource declaration](../../providers/aws/generated/resources/) from `@nomoss/aws-provider/resources/<service>/<resource>`, for example `@nomoss/aws-provider/resources/sqs/queue`. The [declaration manifest](../../tools/awsServiceResources/sources/resources.json) records the pinned AWS Registry source for each type. A stack rejects apply for a type that has a declaration but lacks a management policy.
+Import a [generated resource declaration](../../providers/aws/generated/resources/) from `@nomoss/aws-provider/resources/<service>/<resource>`, for example `@nomoss/aws-provider/resources/sqs/queue`. The [declaration manifest](../../tools/awsServiceResources/sources/resources.json) selects types from the pinned CloudFormation Registry. The [SDK resource catalog](../../tools/awsServiceResources/sources/sdkResources.ts) defines additional types from AWS service operations. Apply requires a registered policy when a declaration needs a provider mutation.
 
 | Application need | Services with declarations |
 | --- | --- |
@@ -57,11 +57,21 @@ Declare a [portal product](../../providers/aws/generated/resources/apigatewayv2/
 
 ## Lambda
 
-The [Lambda Function policy](../../providers/aws/management/lambda/functionPolicy.ts) lets a stack create, update, reconcile, and remove a function through the native Lambda API. A stack can deploy new code to the same function and clear its environment by removing the declared settings. The stack keeps tags added outside its declaration. See the [Lambda tracker](../../attempts/dev-attempts_aws-lambda.md#lambda-function-rewrite) for the validation results.
+Declare [`AWSUrl`](../../providers/aws/generated/resources/lambda/url.ts) for a function or an alias. Apply returns the address through the resource's `FunctionUrl` output. A change to authentication or CORS keeps the address. For IAM access, declare the invocation permissions separately. If someone recreates the URL outside the stack, Nomoss detects the changed address and leaves it in place.
+
+Set `AWSFunction.Code` to `Asset.fromPath(directory)` or `Asset.fromBuild(entry, options)` to deploy local code through the [AWS bootstrap bucket](cli-workflow.md#bootstrap-an-aws-target). Diff reads the local archive and shows its digest. Apply uploads the ZIP from the plan, then passes its S3 location to Lambda. Two functions that use the same archive can share the uploaded object. Use `{ preserveInternalLinks: true }` with `Asset.fromPath` when dependencies need relative symbolic links within the package.
+
+To upload a ZIP explicitly, call [`publishLambdaDirectory`](../../providers/aws/management/lambda/publishDirectory.ts) with your bucket and pass its result to `AWSFunction.Code`. You can also supply a ZIP location that already exists in S3.
+
+The [Lambda Function policy](../../providers/aws/management/lambda/functionPolicy.ts) lets a stack create, update, reconcile, and remove a function through the native Lambda API. A stack can deploy new code to the same function and clear its environment by removing the declared settings. The stack keeps tags added outside its declaration.
 
 Import [eventBridgeRuleWithLambdaTargets](../../providers/aws/resources/events/targets.ts) from `@nomoss/aws-provider/events/targets` to send events from a declared rule to functions in the same stack. Nomoss grants EventBridge invocation permission for that rule's ARN. The [live test](../../tests/aws/native/lambda/eventBridge.integration.test.ts) changed the payload sent to a report writer and removed the connection while keeping the function available.
 
 A stack can manage [Lambda invocation settings](../../providers/aws/management/lambda/eventInvokeConfig.ts) and the [SQS queue](../../providers/aws/management/sqs/queue.ts) used for delivery of invocation records. The [live stack test](../../tests/aws/native/lambda/eventInvokeConfig.integration.test.ts) changed which outcomes were reported, then removed reporting while leaving the function and queue available.
+
+Declare `AWSVersion` to publish a function version, then pass that declaration as `FunctionVersion` on `AWSAlias`. Move the alias to a new version to release code, or point it back to the previous version to roll back. The [release fixture](../../tests/aws/lambdaRelease.test.ts) verifies that the alias invokes the selected version through both changes at the same ARN.
+
+The [queue mapping and code signing fixtures](../../tests/aws/lambdaEventSourceAndSigning.test.ts) check that a stack can pause a queue mapping and change a signing policy from warning to enforcement. The [compute fixtures](../../tests/aws/lambdaManagedCompute.test.ts) cover capacity providers, MicroVM images, and network connectors. The [web and MicroVM fixtures](../../tests/aws/lambdaSdkResources.test.ts) cover promotion of a web revision at the same domain and termination of a MicroVM while its image stays available. Live AWS checks for these workflows are still open.
 
 ## Container images
 
@@ -95,11 +105,11 @@ Use [RolePolicy, GroupPolicy or UserPolicy](../../providers/aws/management/iam/i
 
 ## EC2 VPCs and subnets
 
-The [VPC policy](../../providers/aws/management/ec2/vpc.ts) creates a VPC, waits for it to become available, and uses the saved VPC ID to read or remove it. The [live VPC case](../../tests/aws/native/ec2/vpc.integration.test.ts) verifies the requested CIDR and confirms removal from AWS and saved state. [Live trace](http://localhost:16686/trace/407ec12b00813a431e3f3cbdbb45df4b)
+The [VPC policy](../../providers/aws/management/ec2/vpc.ts) creates a VPC, waits for it to become available, and uses the saved VPC ID to read or remove it. The [live VPC case](../../tests/aws/native/ec2/vpc.integration.test.ts) verifies the requested CIDR and confirms removal from AWS and saved state.
 
 Pass the VPC declaration as `VpcId` on an [AWSSubnet declaration](../../providers/aws/generated/resources/ec2/subnet.ts) to create the subnet in that VPC. The stack resolves the VPC ID during apply and removes the subnet before it removes the VPC. The [live network cases](../../tests/aws/native/ec2/vpc.integration.test.ts) verify that changing public IP assignment keeps the subnet ID and that a VPC replacement moves the declared subnet before the old VPC is removed. If EC2 rejects an overlapping subnet range, the applied subnet stays available while the application submits a corrected range.
 
-Declare a [route table](../../providers/aws/generated/resources/ec2/routetable.ts) and pass it with the subnet to a [subnet route table association](../../providers/aws/generated/resources/ec2/subnetroutetableassociation.ts). The [live routing case](../../tests/aws/native/ec2/routeTable.integration.test.ts) verifies that changing the selected table creates a new association for the same subnet. Between removal and creation, AWS uses the VPC's main table. The [VPC coverage tracker](../../attempts/dev-attempts_aws-vpc-coverage.md) maps the remaining configurations in the CDK VPC guide to native work.
+Declare a [route table](../../providers/aws/generated/resources/ec2/routetable.ts) and pass it with the subnet to a [subnet route table association](../../providers/aws/generated/resources/ec2/subnetroutetableassociation.ts). The [live routing case](../../tests/aws/native/ec2/routeTable.integration.test.ts) verifies that changing the selected table creates a new association for the same subnet. Between removal and creation, AWS uses the VPC's main table.
 
 Pass the isolated subnet's route table to an [EC2 gateway declaration](../../providers/aws/generated/resources/ec2/vpcendpoint.ts) for DynamoDB. Nomoss confirms that EC2 has associated the declared route table with the gateway.
 
@@ -123,7 +133,13 @@ Nomoss manages [Route 53 public hosted zones](../../providers/aws/management/rou
 | [CloudFront distribution](../../providers/aws/management/cloudfront/distribution.ts) | Manages the configuration, including viewer certificates, aliases, origins, and cache behaviors. Nomoss uses the current distribution version for updates and disables the distribution before removal. A stack can adopt a distribution by account and ID. |
 | [CloudFront origin access control](../../providers/aws/management/cloudfront/originAccessControl.ts) | Manages the settings that tell CloudFront how to sign requests to an origin. The distribution references the control by ID, and the origin's own policy grants CloudFront access. |
 
-CloudFront Functions, cache policies, origin request policies, and response headers policies have declarations. Use existing resources for these settings: pass a function ARN or a policy ID to the distribution. The [live distribution test](../../tests/aws/native/cloudfront/distribution.integration.test.ts) serves HTML from a private S3 bucket over HTTP and HTTPS at a delegated Route 53 name. It also checks that the direct S3 URL returns HTTP 403.
+A stack can manage [cache, origin request, and response headers policies](../../providers/aws/management/cloudfront/cachePolicies.ts). These policies keep their IDs when the stack changes their configuration.
+
+To publish a viewer function, import `AWSFunction` from `@nomoss/aws-provider/resources/cloudfront/function` and set `AutoPublish: true`. Pass the declaration as `FunctionARN` in a distribution's `FunctionAssociations`. To use a function managed elsewhere, supply its ARN. The [viewer function fixture](../../tests/aws/cloudFrontFunction.test.ts) verifies that updating the code publishes it to `LIVE` while the distribution keeps the same function ARN.
+
+Pass `AWSPublicKey` declarations to a key group's `Items` property to control which keys CloudFront trusts. The [key rotation fixture](../../tests/aws/cloudFrontKeyGroups.test.ts) verifies that the stack can add a new key and later remove the old key after the group stops trusting it, with the same group ID throughout.
+
+The [live distribution test](../../tests/aws/native/cloudfront/distribution.integration.test.ts) verifies that CloudFront serves HTML from a private S3 bucket over HTTP and HTTPS at a delegated Route 53 name. The direct S3 URL returns HTTP 403. The viewer function workflow has fixture coverage.
 
 ## Foundational SDK inventory
 

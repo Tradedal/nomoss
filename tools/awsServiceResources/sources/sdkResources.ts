@@ -4,6 +4,16 @@ import {
   CreateProductPageResponseContent,
   CreateProductRestEndpointPageResponseContent,
 } from "@nomoss/aws-sdk/apigatewayv2/schemas";
+import {
+  FieldLevelEncryption,
+  FieldLevelEncryptionProfile,
+} from "@nomoss/aws-sdk/cloudfront/schemas";
+import { GetMicrovmResponseContent } from "@nomoss/aws-sdk/lambda-microvms/schemas";
+import {
+  GetWebFunctionEndpointResponseContent,
+  GetWebFunctionResponseContent,
+  GetWebFunctionRevisionResponseContent,
+} from "@nomoss/aws-sdk/lambda-web/schemas";
 import { Struct } from "effect";
 import {
   amplifyRequests,
@@ -12,6 +22,9 @@ import {
   webhookOutputs,
 } from "../../../providers/aws/management/amplify/requests.js";
 import { portalRequests } from "../../../providers/aws/management/apigatewayv2/portalRequests.js";
+import { encryptionRequests } from "../../../providers/aws/management/cloudfront/encryptionRequests.js";
+import { microvmRunRequest } from "../../../providers/aws/management/lambda/microvmRequests.js";
+import { webFunctionRequests } from "../../../providers/aws/management/lambda/webFunctionRequests.js";
 import { resourceRequest } from "../../../providers/aws/management/resourceRequest.js";
 
 const amplify = {
@@ -35,6 +48,24 @@ const amplify = {
  * @see ../../../refs/effect/packages/effect/src/Struct.ts (assign)
  */
 export const sdkResources = {
+  "AWS::CloudFront::FieldLevelEncryptionConfig": {
+    input: encryptionRequests.config.from,
+    outputs: Struct.pick(resourceRequest(FieldLevelEncryption).from.fields, [
+      "Id",
+      "LastModifiedTime",
+    ]),
+    createOnly: [],
+    registry: { primaryIdentifier: ["/properties/Id"], taggable: false },
+  },
+  "AWS::CloudFront::FieldLevelEncryptionProfile": {
+    input: encryptionRequests.profile.from,
+    outputs: Struct.pick(
+      resourceRequest(FieldLevelEncryptionProfile).from.fields,
+      ["Id", "LastModifiedTime"],
+    ),
+    createOnly: [],
+    registry: { primaryIdentifier: ["/properties/Id"], taggable: false },
+  },
   "AWS::ApiGatewayV2::Portal": {
     input: portalRequests.portal.from,
     outputs: Struct.pick(
@@ -109,5 +140,67 @@ export const sdkResources = {
     outputs: jobSummary.from.fields,
     createOnly: "all",
     registry: amplify,
+  },
+  "AWS::Lambda::Microvm": {
+    input: microvmRunRequest.from,
+    outputs: Struct.omit(
+      resourceRequest(GetMicrovmResponseContent).from.fields,
+      [
+        "ImageVersion",
+        "ExecutionRoleArn",
+        "IdlePolicy",
+        "MaximumDurationInSeconds",
+        "IngressNetworkConnectors",
+        "EgressNetworkConnectors",
+      ],
+    ),
+    createOnly: "all",
+    registry: { primaryIdentifier: ["/properties/MicrovmId"], taggable: false },
+  },
+  "AWS::Lambda::WebFunction": {
+    input: webFunctionRequests.function.from,
+    outputs: Struct.omit(
+      resourceRequest(GetWebFunctionResponseContent).from.fields,
+      ["FunctionName"],
+    ),
+    createOnly: ["FunctionName", "RevisionConfig", "EndpointConfig"],
+    registry: {
+      primaryIdentifier: ["/properties/FunctionArn"],
+      taggable: true,
+    },
+  },
+  "AWS::Lambda::WebFunctionRevision": {
+    input: webFunctionRequests.revision.from,
+    outputs: Struct.omit(
+      resourceRequest(GetWebFunctionRevisionResponseContent).from.fields,
+      ["Description", "KmsKeyArn", "BuildConfig", "ServiceConfig"],
+    ),
+    createOnly: "all",
+    registry: {
+      primaryIdentifier: ["/properties/RevisionArn"],
+      taggable: false,
+    },
+  },
+  "AWS::Lambda::WebFunctionEndpoint": {
+    input: webFunctionRequests.endpoint.from,
+    outputs: Struct.omit(
+      resourceRequest(GetWebFunctionEndpointResponseContent).from.fields,
+      [
+        "EndpointName",
+        "Description",
+        "EndpointType",
+        "AuthType",
+        "AutoDeploymentMode",
+        "RevisionWeights",
+        "Regions",
+        "ScalingConfig",
+        "ThrottleConfig",
+      ],
+    ),
+    createOnly: ["FunctionName", "EndpointName", "EndpointType", "Regions"],
+    registry: {
+      primaryIdentifier: ["/properties/EndpointArn"],
+      taggable: false,
+    },
   },
 } as const;

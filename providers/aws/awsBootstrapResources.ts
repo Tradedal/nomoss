@@ -1,17 +1,28 @@
 import { AWSRole } from "@nomoss/aws-provider/resources/iam/role";
+import { AWSBucket } from "@nomoss/aws-provider/resources/s3/bucket";
 import { AWSParameter } from "@nomoss/aws-provider/resources/ssm/parameter";
+import { makeS3Client } from "@nomoss/aws-sdk/s3";
 import {
   AwsAccountId,
   AwsArnFromString,
   AwsPartition,
 } from "@nomoss/aws-sdk-core/model";
-import { Data, Effect, Schema } from "effect";
+import { Array as Arr, Data, Effect, Option, Schema } from "effect";
 import { ResourceStackOperations } from "nomoss/core";
-import { AwsTarget, awsBootstrap } from "./awsBootstrap.js";
+import {
+  AwsAssetBucketName,
+  AwsTarget,
+  awsBootstrap,
+  readAwsBootstrapParameter,
+} from "./awsBootstrap.js";
 
 class InvalidAwsBootstrapPolicy extends Data.TaggedError(
   "InvalidAwsBootstrapPolicy",
 )<{ readonly message: string }> {}
+
+class InvalidAwsAssetBucket extends Data.TaggedError("InvalidAwsAssetBucket")<{
+  readonly message: string;
+}> {}
 
 /**
  * The deployPolicyArn schema accepts IAM policies supplied by AWS or by the
@@ -27,10 +38,11 @@ const deployPolicyArn = Schema.TemplateLiteralParser([
 ]);
 
 /**
- * The awsBootstrapResources function declares the roles and version marker for
- * a bootstrap stack. Keep the existing stack name and state store when adopting
- * this declaration so Nomoss can retain the resource identities. The version
- * marker becomes eligible for creation after both roles are ready.
+ * The awsBootstrapResources function gives stacks in the same account and
+ * region a private bucket for Lambda ZIPs. The bootstrap stack leaves a supplied
+ * bucket under the operator's control. Keep the original stack name and state
+ * on upgrade so Nomoss can preserve the roles and publish the new version after
+ * the bucket and permissions are ready.
  *
  * @see ../../refs/aws-cdk/packages/aws-cdk-lib/core/lib/stack-synthesizers/default-synthesizer.ts (DefaultStackSynthesizer role and version parameter naming)
  */
@@ -40,6 +52,7 @@ export const awsBootstrapResources = Effect.fn("AwsBootstrap.resources")(
     policy: {
       readonly trustedRoleArn: string;
       readonly deployPolicyArn: string;
+      readonly assetBucketName?: string;
     },
   ) {
     const target = yield* Schema.decodeEffect(AwsTarget)(input);
@@ -71,6 +84,86 @@ export const awsBootstrapResources = Effect.fn("AwsBootstrap.resources")(
     );
 
     const bootstrap = awsBootstrap(target);
+    const suppliedBucket = Option.fromUndefinedOr(policy.assetBucketName);
+    const bucketName = yield* Schema.decodeEffect(AwsAssetBucketName)(
+      Option.getOrElse(suppliedBucket, () => bootstrap.assetBucketName),
+    );
+
+    const installedBucket = yield* readAwsBootstrapParameter(
+      bootstrap.assetBucketParameter.arn,
+    );
+    yield* Option.filter(installedBucket, (name) => name !== bucketName).pipe(
+      Option.map((name) =>
+        Effect.fail(
+          new InvalidAwsAssetBucket({
+            message: `Keep the existing bootstrap bucket ${name}. Changing it to ${bucketName} would move deployments away from ZIPs already stored there.`,
+          }),
+        ),
+      ),
+      Effect.transposeOption,
+    );
+
+    /**
+     * The HeadBucket operation checks the owner and region before a supplied
+     * bucket becomes part of the bootstrap contract. Lambda reads its ZIP from
+     * a bucket in the function's region.
+     *
+     * @see ../../refs/aws-api-models/models/s3/service/2006-03-01/s3-2006-03-01.json (HeadBucket)
+     * @see ../../refs/aws-api-models/models/lambda/service/2015-03-31/lambda-2015-03-31.json (FunctionCode.S3Bucket)
+     */
+    yield* makeS3Client.pipe(
+      Effect.flatMap((s3) =>
+        s3.headBucket({
+          Bucket: bucketName,
+          ExpectedBucketOwner: target.account,
+        }),
+      ),
+      Effect.filterOrFail(
+        ({ BucketRegion, BucketLocationType }) =>
+          BucketRegion === target.region && BucketLocationType === undefined,
+        ({ BucketRegion }) =>
+          new InvalidAwsAssetBucket({
+            message: `AWS bootstrap needs a general purpose bucket in ${target.region}. S3 reported ${BucketRegion ?? "no region"} for ${bucketName}.`,
+          }),
+      ),
+      Effect.when(Effect.succeed(Option.isSome(suppliedBucket))),
+    );
+
+    const bucket = yield* AWSBucket({
+      logicalId: "NomossAssets",
+      retainOnDelete: true,
+      props: {
+        BucketName: bucketName,
+        PublicAccessBlockConfiguration: {
+          BlockPublicAcls: true,
+          BlockPublicPolicy: true,
+          IgnorePublicAcls: true,
+          RestrictPublicBuckets: true,
+        },
+        OwnershipControls: {
+          Rules: [{ ObjectOwnership: "BucketOwnerEnforced" }],
+        },
+        BucketEncryption: {
+          ServerSideEncryptionConfiguration: [
+            {
+              ServerSideEncryptionByDefault: { SSEAlgorithm: "AES256" },
+            },
+          ],
+        },
+        VersioningConfiguration: { Status: "Enabled" },
+        LifecycleConfiguration: {
+          Rules: [
+            {
+              Id: "AbortIncompleteNomossUploads",
+              Prefix: bootstrap.assetKeyPrefix,
+              Status: "Enabled",
+              AbortIncompleteMultipartUpload: { DaysAfterInitiation: 1 },
+            },
+          ],
+        },
+      },
+    }).pipe(Effect.when(Effect.succeed(Option.isNone(suppliedBucket))));
+
     const trust = {
       Version: "2012-10-17",
       Statement: [
@@ -98,12 +191,42 @@ export const awsBootstrapResources = Effect.fn("AwsBootstrap.resources")(
                 {
                   Effect: "Allow",
                   Action: "ssm:GetParameter",
-                  Resource: bootstrap.versionParameter.arn,
+                  Resource: [
+                    bootstrap.versionParameter.arn,
+                    bootstrap.assetBucketParameter.arn,
+                  ],
+                },
+              ],
+            },
+          },
+          {
+            PolicyName: "PublishNomossAssets",
+            PolicyDocument: {
+              Version: "2012-10-17",
+              Statement: [
+                {
+                  Effect: "Allow",
+                  Action: [
+                    "s3:GetObject",
+                    "s3:GetObjectVersion",
+                    "s3:PutObject",
+                  ],
+                  Resource: `arn:${target.partition}:s3:::${bucketName}/${bootstrap.assetKeyPrefix}*`,
                 },
               ],
             },
           },
         ],
+      },
+    });
+
+    const bucketParameter = yield* AWSParameter({
+      logicalId: "NomossBootstrapAssetsBucket",
+      props: {
+        Name: bootstrap.assetBucketParameter.name,
+        Type: "String",
+        Value: bucketName,
+        Tags: bootstrap.assetBucketParameter.tags,
       },
     });
 
@@ -141,21 +264,30 @@ export const awsBootstrapResources = Effect.fn("AwsBootstrap.resources")(
     });
 
     const operations = yield* ResourceStackOperations;
-    yield* operations.requireBefore(
-      deploy.key,
-      version.key,
-      "Publish the bootstrap version after the deploy role exists.",
-    );
-    yield* operations.requireBefore(
-      lookup.key,
-      version.key,
-      "Publish the bootstrap version after the lookup role exists.",
+    yield* Option.map(bucket, (managed) =>
+      operations.requireBefore(
+        managed.key,
+        bucketParameter.key,
+        "Publish the bucket name after S3 accepts its configuration.",
+      ),
+    ).pipe(Effect.transposeOption);
+
+    yield* Effect.forEach(
+      Arr.make(deploy.key, lookup.key, bucketParameter.key),
+      (key) =>
+        operations.requireBefore(
+          key,
+          version.key,
+          "Publish the bootstrap version after its prerequisites are ready.",
+        ),
+      { discard: true },
     );
 
     return () => ({
       deployRoleArn: deploy.Arn,
       lookupRoleArn: lookup.Arn,
       versionParameter: bootstrap.versionParameter.name,
+      assetBucketName: bucketName,
     });
   },
 );

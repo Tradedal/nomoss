@@ -1262,17 +1262,11 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
             const resolvedNode = yield* Arr.match(dependencies, {
               onEmpty: () => Effect.succeed(preparedNode),
               onNonEmpty: (dependencies) =>
-                outputResolver
-                  .resolveNode(
-                    preparedNode,
-                    stateStore.dependencyResources(state.states),
-                    dependencies,
-                  )
-                  .pipe(
-                    Effect.catchTag("ResourceOutputResolutionMissing", () =>
-                      Effect.succeed(preparedNode),
-                    ),
-                  ),
+                outputResolver.resolvePlanNode(
+                  preparedNode,
+                  stateStore.dependencyResources(state.states),
+                  dependencies,
+                ),
             });
 
             const dependencyLogicalIds = Arr.dedupe(
@@ -1404,7 +1398,9 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
         yield* Effect.annotateCurrentSpan({
           "nomoss.stack.name": prepared.stackName,
           "nomoss.plan.apply_count": Arr.flatten(actions.createOrUpdate).length,
-          "nomoss.plan.delete_count": Arr.flatten(actions.delete).length,
+          "nomoss.plan.delete_count":
+            Arr.flatten(actions.delete).length +
+            Arr.flatten(actions.deleteAfterUpdate ?? []).length,
         });
 
         const planned: ResourceApplyPlan = {
@@ -1599,9 +1595,9 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
 
       /**
        * The plan becomes invalid when stack state changes after review.
-       * Resources marked for deletion are removed before create and update
-       * operations start. A replacement that creates the new instance first
-       * can leave both instances in stack state after a later failure.
+       * A failed update leaves the resources it was going to release owned
+       * by the stack. A replacement that creates the new instance first can
+       * leave both instances in stack state after a later failure.
        */
       const applyPlan = Effect.fn("ResourceStackLifecycle.applyPlan")(
         function* (planned: ResourceApplyPlan) {
@@ -1613,23 +1609,33 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
           ).pipe(Config.withDefault("unbounded"));
 
           const { stackName, desired, plan, state } = planned;
+          const deferredRemovals = plan.deleteAfterUpdate ?? [];
+          const removalCount =
+            Arr.flatten(plan.delete).length +
+            Arr.flatten(deferredRemovals).length;
 
           yield* Effect.annotateCurrentSpan({
             "nomoss.stack.name": stackName,
             "nomoss.plan.apply_count": Arr.flatten(plan.createOrUpdate).length,
-            "nomoss.plan.delete_count": Arr.flatten(plan.delete).length,
+            "nomoss.plan.delete_count": removalCount,
           });
 
-          yield* Effect.forEach(
-            plan.delete,
-            (batch) =>
-              Effect.forEach(
-                batch,
-                (action) => executePlannedAction(desired, stackName, action),
-                { discard: true },
-              ),
-            { discard: true },
-          );
+          const remove = Effect.fnUntraced(function* (
+            batches: ResourcePlan["delete"],
+          ) {
+            yield* Effect.forEach(
+              batches,
+              (batch) =>
+                Effect.forEach(
+                  batch,
+                  (action) => executePlannedAction(desired, stackName, action),
+                  { discard: true },
+                ),
+              { discard: true },
+            );
+          });
+
+          yield* remove(plan.delete);
 
           const actions = Arr.flatten(plan.createOrUpdate);
           const appliedNodes = yield* applyReadyActions(
@@ -1678,6 +1684,8 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
             { discard: true },
           );
 
+          yield* remove(deferredRemovals);
+
           const desiredResources = stateStore.resourcesFromGraph(desired);
 
           const resources = Arr.map(desiredResources, (node) => {
@@ -1705,7 +1713,7 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
           const result: ResourceApplyResult = {
             stackName,
             plan,
-            applied: actions.length + Arr.flatten(plan.delete).length > 0,
+            applied: actions.length + removalCount > 0,
             resources,
           };
 

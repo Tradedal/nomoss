@@ -23,6 +23,10 @@ export {
   AwsEnvironment,
   type AwsResolvedEnvironment,
 } from "./awsEnvironment.js";
+export {
+  publishAwsLambdaAsset,
+  publishLambdaDirectory,
+} from "./management/lambda/publishDirectory.js";
 export { DomainAcquisition } from "./management/route53/domainAcquisition.js";
 export { DomainRegistrations } from "./management/route53/domains.js";
 
@@ -63,28 +67,51 @@ export const awsNativeStackLayerLive = awsNativeStackLayer.pipe(
 const targetStackRuntime = (
   input: typeof AwsTarget.Encoded,
   role: "lookup" | "deploy",
+  capability: "roles" | "assets",
 ) =>
   stackCommandRuntimeLayer.pipe(
     Layer.provideMerge(awsProviderLayer),
-    Layer.provideMerge(awsTargetClientLayer(input, role)),
+    Layer.provideMerge(awsTargetClientLayer(input, role, capability)),
   );
 
 /**
  * The withAwsStackCommands function uses the bootstrapped lookup role for
  * read commands and the deploy role for commands that change resources. A
  * command checks the version marker before it evaluates the declaration or
- * runs a lifecycle action from saved state. State inspection works offline.
+ * runs a lifecycle action from saved state. Set bootstrap to "assets" to
+ * require a target with the shared ZIP bucket before create or update. State
+ * inspection works offline.
  *
  * @see ../../refs/effect/packages/effect/src/cli/Command.ts (Command.provide)
  */
-export const withAwsStackCommands = <Output, Error, Requirements>(
-  stack: Parameters<typeof stackCommands<Output, Error, Requirements>>[0] & {
+export const withAwsStackCommands = <
+  Output,
+  Error,
+  Requirements,
+  OutputError = never,
+  OutputServices = never,
+>(
+  stack: Parameters<
+    typeof stackCommands<
+      Output,
+      Error,
+      Requirements,
+      OutputError,
+      OutputServices
+    >
+  >[0] & {
     readonly target: typeof AwsTarget.Encoded;
+    readonly bootstrap?: "assets";
   },
 ) => {
   const commands = stackCommands(stack);
-  const lookup = targetStackRuntime(stack.target, "lookup");
-  const deploy = targetStackRuntime(stack.target, "deploy");
+  const lookup = targetStackRuntime(stack.target, "lookup", "roles");
+  const deploy = targetStackRuntime(
+    stack.target,
+    "deploy",
+    stack.bootstrap ?? "roles",
+  );
+  const teardown = targetStackRuntime(stack.target, "deploy", "roles");
   const state = stackCommandRuntimeLayer.pipe(
     Layer.provideMerge(AwsProviderLive),
     Layer.provide(awsClientConfigurationLayerLive),
@@ -96,7 +123,7 @@ export const withAwsStackCommands = <Output, Error, Requirements>(
     commands.create.pipe(Command.provide(deploy)),
     commands.update.pipe(Command.provide(deploy)),
     commands.reconcile.pipe(Command.provide(lookup)),
-    commands.delete.pipe(Command.provide(deploy)),
+    commands.delete.pipe(Command.provide(teardown)),
     commands.state.pipe(Command.provide(state)),
   ]);
 };

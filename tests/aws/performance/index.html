@@ -52,13 +52,20 @@ tbody tr:last-child > * { border-bottom: 0; }
 <p>Both clients read the same AWS resources with the same credentials. The numbers show median and p95 after warmup.</p>
 <p id="request-status" class="timestamp" role="status">Loading request timings…</p>
 <div class="table"><table>
-<thead><tr><th scope="col">Operation</th><th scope="col">AWS SDK v3<br>Median / p95 (ms)</th><th scope="col">Nomoss<br>Median / p95 (ms)</th><th scope="col">Nomoss vs v3<br>Median / p95</th></tr></thead>
+<thead><tr><th scope="col">Operation</th><th scope="col">Timed pairs</th><th scope="col">AWS SDK v3<br>Median / p95 (ms)</th><th scope="col">Nomoss<br>Median / p95 (ms)</th><th scope="col">Nomoss vs v3<br>Median / p95</th></tr></thead>
 <tbody id="requests"></tbody>
 </table></div>
 </section>
 </main>
 <script type="module">
-const kib = (bytes) => (bytes / 1024).toFixed(1);
+const kib = (bytes) => Math.round(bytes / 1024);
+
+async function readReport(path) {
+  const response = await fetch(path, { cache: "no-store" });
+  return response.ok ? response.json() : undefined;
+}
+
+const published = await readReport("./results.json").catch(() => undefined);
 
 function appendDifference(cell, baseline, nomoss) {
   const percent = Math.round((nomoss / baseline - 1) * 100);
@@ -68,23 +75,25 @@ function appendDifference(cell, baseline, nomoss) {
   cell.append(badge);
 }
 
-async function showReport({ file, field, status, measurements, detail, missing }) {
+async function showReport({ file, field, status, measurements, recorded, detail, missing, includePairs = false }) {
   const message = document.getElementById(status);
 
   try {
-    const response = await fetch(`../../../.nomoss/${file}`, { cache: "no-store" });
-    if (!response.ok) throw new Error("Report unavailable");
-
-    const report = await response.json();
-    if (!report[field]?.length) throw new Error("Report needs regeneration");
+    const local = await readReport(`../../../.nomoss/${file}`).catch(() => undefined);
+    const report = local?.[field]?.length ? local : recorded;
+    if (!report?.[field]?.length) throw new Error("Report needs regeneration");
 
     const table = document.getElementById(field);
-    for (const { operation, awsSdkV3, nomoss } of report[field]) {
+    for (const { operation, awsSdkV3, nomoss, requestCount } of report[field]) {
       const row = table.insertRow();
       const heading = document.createElement("th");
       heading.scope = "row";
       heading.textContent = operation;
       row.append(heading);
+      if (includePairs) {
+        const count = requestCount ?? report.requestCount;
+        row.insertCell().textContent = String(count);
+      }
       row.insertCell().textContent = measurements.map(({ key, format }) => format(awsSdkV3[key])).join(" / ");
       row.insertCell().textContent = measurements.map(({ key, format }) => format(nomoss[key])).join(" / ");
 
@@ -106,22 +115,27 @@ await Promise.all([
     file: "aws-client-bundle-sizes.json",
     field: "bundles",
     status: "bundle-status",
+    recorded: published?.bundle,
     measurements: [
       { key: "startupBytes", format: kib },
       { key: "bytes", format: kib },
     ],
-    detail: () => "",
+    detail: ({ versions }) => versions ?
+      ` · Nomoss ${versions.nomoss}, AWS SDK v3 ${versions.awsSdkV3}, Node ${versions.node}, esbuild ${versions.esbuild}` : "",
     missing: "Run the bundle benchmark to generate this report.",
   }),
   showReport({
     file: "aws-client-live-performance.json",
     field: "requests",
     status: "request-status",
+    includePairs: true,
+    recorded: published?.live,
     measurements: [
-      { key: "medianMs", format: (value) => value.toFixed(2) },
-      { key: "p95Ms", format: (value) => value.toFixed(2) },
+      { key: "medianMs", format: Math.round },
+      { key: "p95Ms", format: Math.round },
     ],
-    detail: ({ region, requestCount }) => ` · ${region}, ${requestCount} requests per operation and SDK`,
+    detail: ({ region, versions }) =>
+      ` · ${versions ? `Nomoss ${versions.nomoss}, AWS SDK v3 ${versions.awsSdkV3} · ` : ""}${region}`,
     missing: "Run the live AWS benchmark to generate this report.",
   }),
 ]);

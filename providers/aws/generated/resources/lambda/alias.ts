@@ -62,6 +62,7 @@ export const AWSAliasResourceSchema = ResourceSchemaAnnotationSchema.make({
     order: "createBeforeDestroy",
     properties: [["Name"], ["FunctionName"]],
   },
+  stableOutputsOnUpdate: ["AliasArn"],
   primaryIdentifier: ["/properties/AliasArn"],
 });
 

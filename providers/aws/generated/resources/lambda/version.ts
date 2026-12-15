@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -75,7 +76,94 @@ const FunctionScalingConfig = Schema.Struct({
   identifier: "FunctionScalingConfig",
 });
 
-const ResourceInputProperties = Schema.Struct({
+export type AWSVersionProps = typeof AWSVersionPropsSchema.Type;
+
+export const AWSVersionResourceSchema = ResourceSchemaAnnotationSchema.make({
+  provider: "aws",
+  service: "lambda",
+  resource: "version",
+  operation: "create",
+  stateSecretOutputKeys: [],
+  replacement: {
+    order: "createBeforeDestroy",
+    properties: [
+      ["FunctionName"],
+      ["Description"],
+      ["CodeSha256"],
+      ["ProvisionedConcurrencyConfig"],
+      ["RuntimePolicy"],
+    ],
+  },
+  stableOutputsOnUpdate: ["FunctionArn", "Version"],
+  primaryIdentifier: ["/properties/FunctionArn"],
+});
+
+export const AWSVersionPropsSchema = annotateResourceSchema(
+  Schema.Struct({
+    CodeSha256: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          "Only publish a version if the hash value matches the value that's specified. Use this option to avoid publishing a version if the function code has changed since you last updated it. Updates are not supported for this property.",
+      }),
+    ),
+    Description: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          "A description for the version to override the description in the function configuration. Updates are not supported for this property.",
+      }).check(Schema.isMaxCodePoints(256)),
+    ),
+    FunctionName: Schema.Union([
+      Schema.Union([
+        ResourceReferenceSchema(
+          Schema.Struct({
+            provider: Schema.Literal("aws"),
+            service: Schema.Literal("lambda"),
+            resource: Schema.Literal("function"),
+          }),
+          {
+            value: null,
+            outputs: [
+              {
+                source: ["Arn"],
+                target: [],
+              },
+            ],
+          },
+        ).annotate({ expected: "ResourceEntity" }),
+      ]),
+      Schema.String.annotate({
+        description: "The name of the Lambda function.",
+      }).check(
+        Schema.isMinLength(1),
+        Schema.isMaxCodePoints(140),
+        resourcePattern_2,
+      ),
+    ]),
+    ProvisionedConcurrencyConfig: Schema.optionalKey(
+      ProvisionedConcurrencyConfiguration,
+    ),
+    RuntimePolicy: Schema.optionalKey(RuntimePolicy),
+    FunctionScalingConfig: Schema.optionalKey(FunctionScalingConfig),
+  }),
+  AWSVersionResourceSchema,
+);
+
+export type AWSVersionOutputs = typeof AWSVersionOutputsSchema.Type;
+
+export const AWSVersionOutputsSchema = Schema.Struct({
+  Version: Schema.optionalKey(
+    Schema.String.annotate({ description: "The version number." }),
+  ),
+  FunctionArn: Schema.optionalKey(
+    Schema.String.annotate({ description: "The ARN of the version." }).check(
+      resourcePattern_2,
+    ),
+  ),
+});
+
+export type AWSVersionRequest = typeof AWSVersionRequestSchema.Type;
+
+export const AWSVersionRequestSchema = Schema.Struct({
   CodeSha256: Schema.optionalKey(
     Schema.String.annotate({
       description:
@@ -101,64 +189,6 @@ const ResourceInputProperties = Schema.Struct({
   RuntimePolicy: Schema.optionalKey(RuntimePolicy),
   FunctionScalingConfig: Schema.optionalKey(FunctionScalingConfig),
 });
-
-export type AWSVersionProps = typeof AWSVersionPropsSchema.Type;
-
-export const AWSVersionResourceSchema = ResourceSchemaAnnotationSchema.make({
-  provider: "aws",
-  service: "lambda",
-  resource: "version",
-  operation: "create",
-  stateSecretOutputKeys: [],
-  replacement: {
-    order: "createBeforeDestroy",
-    properties: [
-      ["FunctionName"],
-      ["Description"],
-      ["CodeSha256"],
-      ["ProvisionedConcurrencyConfig"],
-      ["RuntimePolicy"],
-    ],
-  },
-  primaryIdentifier: ["/properties/FunctionArn"],
-});
-
-export const AWSVersionPropsSchema = annotateResourceSchema(
-  ResourceInputProperties,
-  AWSVersionResourceSchema,
-);
-
-export type AWSVersionOutputs = typeof AWSVersionOutputsSchema.Type;
-
-export const AWSVersionOutputsSchema = Schema.Struct({
-  Version: Schema.optionalKey(
-    Schema.String.annotate({ description: "The version number." }),
-  ),
-  FunctionArn: Schema.optionalKey(
-    Schema.String.annotate({ description: "The ARN of the version." }).check(
-      resourcePattern_2,
-    ),
-  ),
-});
-
-export type AWSVersionRequest = typeof AWSVersionRequestSchema.Type;
-
-export const AWSVersionRequestSchema = ResourceInputProperties;
-
-/**
- * The AWSVersionRelationshipIssues constant lists ambiguous output choices.
- * Pass the raw AWS value for each listed field, or select a source
- * output in relationshipOverrides to enable resource references.
- */
-export const AWSVersionRelationshipIssues = [
-  {
-    propertyPath: ["FunctionName"],
-    sourceType: "AWS::Lambda::Function",
-    sourceProperties: [["FunctionName"], ["Arn"]],
-    message:
-      "Choose one of the permitted source properties before using a resource reference",
-  },
-];
 
 /**
  * The AWSVersionResourceTypeSchema schema rejects a graph entry

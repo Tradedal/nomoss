@@ -1,4 +1,5 @@
 import * as Lambda from "@nomoss/aws-sdk/lambda/schemas";
+import { AwsClient } from "@nomoss/aws-sdk-core";
 import {
   Context,
   Data,
@@ -12,7 +13,10 @@ import {
 import { Digest } from "effect/crypto";
 import { Base64 } from "effect/encoding";
 import { zipSync } from "fflate";
+import { type Asset, AssetSchema, Assets, assetsLayer } from "nomoss/core";
+import { AwsEnvironment } from "../../awsEnvironment.js";
 import type { AWSFunctionRequest } from "../../generated/resources/lambda/function.js";
+import { publishAwsLambdaAsset } from "./publishDirectory.js";
 
 /** The InvalidLambdaFunctionConfiguration error identifies a declaration that must be corrected before Lambda can accept it. */
 export class InvalidLambdaFunctionConfiguration extends Data.TaggedError(
@@ -32,6 +36,9 @@ export class LambdaFunctionCode extends Context.Service<LambdaFunctionCode>()(
   {
     make: Effect.gen(function* () {
       const digest = yield* Digest.Digest;
+      const assets = yield* Assets;
+      const client = yield* AwsClient;
+      const environment = yield* AwsEnvironment;
 
       const decode = Schema.decodeEffect(Schema.toType(Lambda.FunctionCode));
 
@@ -95,20 +102,20 @@ export class LambdaFunctionCode extends Context.Service<LambdaFunctionCode>()(
         },
       );
 
-      /**
-       * The prepare service method checks that the code matches the package
-       * type. If the stack supplies source, the caller can use the returned
-       * hash to check that Lambda deployed the archive it sent.
-       *
-       * @see ../../../../refs/aws-api-models/models/lambda/service/2015-03-31/lambda-2015-03-31.json (CreateFunction and FunctionConfiguration.CodeSha256)
-       * @see ../../../../node_modules/fflate/README.md (multi-file ZIP archives)
-       */
-      const prepare = Effect.fn("LambdaFunctionCode.prepare")(function* ({
-        Code,
+      const prepareProviderCode = Effect.fn(
+        "LambdaFunctionCode.prepareProviderCode",
+      )(function* ({
+        code: Code,
         Handler,
         Runtime,
-        PackageType = "Zip",
-      }: AWSFunctionRequest) {
+        PackageType,
+      }: Pick<AWSFunctionRequest, "Handler" | "Runtime"> & {
+        readonly code: Exclude<
+          AWSFunctionRequest["Code"],
+          { readonly _tag: "Asset" }
+        >;
+        readonly PackageType: "Zip" | "Image";
+      }) {
         const {
           ZipFile,
           ImageUri,
@@ -176,6 +183,61 @@ export class LambdaFunctionCode extends Context.Service<LambdaFunctionCode>()(
         return { code, hash };
       });
 
+      /**
+       * The prepareLocalAsset method obtains the bucket in the function's
+       * region from bootstrap. S3 receives the retained ZIP from the same
+       * Assets instance that prepared the plan.
+       *
+       * @see ../../../../src/core/asset.ts (Assets.bytes)
+       */
+      const prepareLocalAsset = Effect.fn(
+        "LambdaFunctionCode.prepareLocalAsset",
+      )((asset: Asset) =>
+        environment.resolve().pipe(
+          Effect.flatMap((target) => publishAwsLambdaAsset(asset, target)),
+          Effect.provideService(Assets, assets),
+          Effect.provideService(AwsClient, client),
+          Effect.flatMap(decode),
+          Effect.map((code) => ({ code, hash: asset.digest })),
+        ),
+      );
+
+      /**
+       * The prepare service method uses the retained bytes from the plan when
+       * code comes from a local asset. It uploads those bytes before Lambda can
+       * use the S3 location. The returned hash lets the caller confirm that
+       * Lambda deployed the requested archive.
+       *
+       * @see ../../../../refs/aws-api-models/models/lambda/service/2015-03-31/lambda-2015-03-31.json (CreateFunction and FunctionConfiguration.CodeSha256)
+       * @see ../../../../node_modules/fflate/README.md (multi-file ZIP archives)
+       */
+      const prepare = Effect.fn("LambdaFunctionCode.prepare")(function* ({
+        Code,
+        Handler,
+        Runtime,
+        PackageType = "Zip",
+      }: AWSFunctionRequest) {
+        const invalidLocalCode =
+          Schema.is(AssetSchema)(Code) &&
+          (PackageType !== "Zip" ||
+            Handler === undefined ||
+            Runtime === undefined);
+
+        yield* Effect.fail(
+          new InvalidLambdaFunctionConfiguration({
+            message:
+              "For a local Lambda ZIP, select the Zip package type, a runtime, and a handler.",
+          }),
+        ).pipe(Effect.when(Effect.succeed(invalidLocalCode)));
+
+        return yield* Match.value(Code).pipe(
+          Match.when({ _tag: "Asset" }, prepareLocalAsset),
+          Match.orElse((code) =>
+            prepareProviderCode({ code, Handler, Runtime, PackageType }),
+          ),
+        );
+      });
+
       return { prepare };
     }),
   },
@@ -183,5 +245,5 @@ export class LambdaFunctionCode extends Context.Service<LambdaFunctionCode>()(
   static readonly layer = Layer.effect(
     LambdaFunctionCode,
     LambdaFunctionCode.make,
-  );
+  ).pipe(Layer.provide(assetsLayer));
 }

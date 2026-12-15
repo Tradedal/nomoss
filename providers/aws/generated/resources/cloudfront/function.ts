@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -17,10 +18,30 @@ const resourcePattern_1 = Schema.isPattern(
 );
 
 const KeyValueStoreAssociation = Schema.Struct({
-  KeyValueStoreARN: Schema.String.annotate({
-    description:
-      "The Amazon Resource Name (ARN) of the key value store association.",
-  }),
+  KeyValueStoreARN: Schema.Union([
+    Schema.Union([
+      ResourceReferenceSchema(
+        Schema.Struct({
+          provider: Schema.Literal("aws"),
+          service: Schema.Literal("cloudfront"),
+          resource: Schema.Literal("keyvaluestore"),
+        }),
+        {
+          value: null,
+          outputs: [
+            {
+              source: ["Arn"],
+              target: [],
+            },
+          ],
+        },
+      ).annotate({ expected: "ResourceEntity" }),
+    ]),
+    Schema.String.annotate({
+      description:
+        "The Amazon Resource Name (ARN) of the key value store association.",
+    }),
+  ]),
 }).annotate({
   description: "The key value store association.",
   identifier: "KeyValueStoreAssociation",
@@ -77,28 +98,39 @@ const Tag = Schema.Struct({
   identifier: "Tag",
 });
 
-const ResourceInputProperties = Schema.Struct({
-  AutoPublish: Schema.optionalKey(
-    Schema.Boolean.annotate({
-      description:
-        "A flag that determines whether to automatically publish the function to the ``LIVE`` stage when it’s created. To automatically publish to the ``LIVE`` stage, set this property to ``true``.",
-    }),
-  ),
-  FunctionCode: Schema.String.annotate({
+const ResourceInputItems = Schema.Array(Tag).annotate({
+  description: "A complex type that contains zero or more ``Tag`` elements.",
+});
+
+const KeyValueStoreAssociation_1 = Schema.Struct({
+  KeyValueStoreARN: Schema.String.annotate({
     description:
-      "The function code. For more information about writing a CloudFront function, see [Writing function code for CloudFront Functions](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/writing-function-code.html) in the *Amazon CloudFront Developer Guide*.",
+      "The Amazon Resource Name (ARN) of the key value store association.",
   }),
-  FunctionConfig: FunctionConfig,
-  FunctionMetadata: Schema.optionalKey(FunctionMetadata),
-  Name: Schema.String.annotate({
-    description: "A name to identify the function.",
+}).annotate({
+  description: "The key value store association.",
+  identifier: "KeyValueStoreAssociation_1",
+});
+
+const FunctionConfig_1 = Schema.Struct({
+  Comment: Schema.String.annotate({
+    description:
+      "A comment to describe the function. The comment cannot be longer than 128 characters.",
   }),
-  Tags: Schema.optionalKey(
-    Schema.Array(Tag).annotate({
-      description:
-        "A complex type that contains zero or more ``Tag`` elements.",
-    }),
+  Runtime: Schema.String.annotate({
+    description: "The function's runtime environment version.",
+  }),
+  KeyValueStoreAssociations: Schema.optionalKey(
+    Schema.Array(KeyValueStoreAssociation_1)
+      .annotate({
+        description: "The configuration for the key value store associations.",
+      })
+      .check(Schema.isUnique()),
   ),
+}).annotate({
+  description:
+    "Contains configuration information about a CloudFront function.",
+  identifier: "FunctionConfig_1",
 });
 
 export type AWSFunctionProps = typeof AWSFunctionPropsSchema.Type;
@@ -117,7 +149,24 @@ export const AWSFunctionResourceSchema = ResourceSchemaAnnotationSchema.make({
 });
 
 export const AWSFunctionPropsSchema = annotateResourceSchema(
-  ResourceInputProperties,
+  Schema.Struct({
+    AutoPublish: Schema.optionalKey(
+      Schema.Boolean.annotate({
+        description:
+          "A flag that determines whether to automatically publish the function to the ``LIVE`` stage when it’s created. To automatically publish to the ``LIVE`` stage, set this property to ``true``.",
+      }),
+    ),
+    FunctionCode: Schema.String.annotate({
+      description:
+        "The function code. For more information about writing a CloudFront function, see [Writing function code for CloudFront Functions](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/writing-function-code.html) in the *Amazon CloudFront Developer Guide*.",
+    }),
+    FunctionConfig: FunctionConfig,
+    FunctionMetadata: Schema.optionalKey(FunctionMetadata),
+    Name: Schema.String.annotate({
+      description: "A name to identify the function.",
+    }),
+    Tags: Schema.optionalKey(ResourceInputItems),
+  }),
   AWSFunctionResourceSchema,
 );
 
@@ -130,7 +179,24 @@ export const AWSFunctionOutputsSchema = Schema.Struct({
 
 export type AWSFunctionRequest = typeof AWSFunctionRequestSchema.Type;
 
-export const AWSFunctionRequestSchema = ResourceInputProperties;
+export const AWSFunctionRequestSchema = Schema.Struct({
+  AutoPublish: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description:
+        "A flag that determines whether to automatically publish the function to the ``LIVE`` stage when it’s created. To automatically publish to the ``LIVE`` stage, set this property to ``true``.",
+    }),
+  ),
+  FunctionCode: Schema.String.annotate({
+    description:
+      "The function code. For more information about writing a CloudFront function, see [Writing function code for CloudFront Functions](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/writing-function-code.html) in the *Amazon CloudFront Developer Guide*.",
+  }),
+  FunctionConfig: FunctionConfig_1,
+  FunctionMetadata: Schema.optionalKey(FunctionMetadata),
+  Name: Schema.String.annotate({
+    description: "A name to identify the function.",
+  }),
+  Tags: Schema.optionalKey(ResourceInputItems),
+});
 
 /**
  * The AWSFunctionResourceTypeSchema schema rejects a graph entry

@@ -7,11 +7,15 @@ import {
   Deferred,
   Effect,
   Fiber,
+  FileSystem,
+  HashMap,
+  Ref,
   Schedule,
   Schema,
   Tracer,
 } from "effect";
 import { TestClock } from "effect/testing";
+import { unzipSync } from "fflate";
 import { AWSSubnet } from "../../providers/aws/generated/resources/ec2/subnet.js";
 import { AWSVPC } from "../../providers/aws/generated/resources/ec2/vpc.js";
 import {
@@ -19,6 +23,10 @@ import {
   type AWSFunctionProps,
   AWSFunctionPropsSchema,
 } from "../../providers/aws/generated/resources/lambda/function.js";
+import { AWSLayerVersion } from "../../providers/aws/generated/resources/lambda/layerversion.js";
+import { AWSLayerVersionPermission } from "../../providers/aws/generated/resources/lambda/layerversionpermission.js";
+import { AWSPermission } from "../../providers/aws/generated/resources/lambda/permission.js";
+import { Asset } from "../../src/core/asset.js";
 import { ResourceStackOperations } from "../../src/core/stack/resourceStackOperations.js";
 import { ResourceStateStore } from "../../src/core/state/stateStore.js";
 import {
@@ -45,6 +53,141 @@ const declareVpcReporter = (name: string) =>
       },
     },
   }).pipe(Effect.map((fn) => () => fn.Arn));
+
+const reportFunction = "arn:aws:lambda:us-east-1:123456789012:function:report";
+const reportAccess = Effect.fnUntraced(function* (shareLayer: boolean) {
+  const layer = yield* AWSLayerVersion({
+    logicalId: "Reports",
+    props: {
+      LayerName: "reports",
+      Content: { S3Bucket: "report-archives", S3Key: "reports.zip" },
+    },
+  });
+
+  yield* AWSLayerVersionPermission({
+    logicalId: "ReadReports",
+    props: {
+      LayerVersionArn: layer,
+      Action: "lambda:GetLayerVersion",
+      Principal: "111122223333",
+    },
+  }).pipe(Effect.when(Effect.succeed(shareLayer)));
+
+  const invoke = yield* AWSPermission({
+    logicalId: "InvokeReport",
+    props: {
+      FunctionName: reportFunction,
+      Action: "lambda:InvokeFunction",
+      Principal: "events.amazonaws.com",
+    },
+  });
+
+  return () => ({ version: layer.LayerVersionArn, invoke: invoke.Id });
+});
+
+it.effect(
+  "Revoking layer access preserves the deployed version and the function grant until teardown",
+  () =>
+    Effect.gen(function* () {
+      const stacks = yield* ResourceStackOperations;
+      const lambda = yield* makeLambdaClient;
+      const name = "report-access";
+      const state = yield* ResourceStateStore;
+      const initial = yield* stacks.Stack(name, reportAccess(true));
+      const { outputs } = yield* stacks.apply(initial);
+      const access = lambda.getLayerVersionPolicy({
+        LayerName: "arn:aws:lambda:us-east-1:123456789012:layer:reports",
+        VersionNumber: 1,
+      });
+      const invoke = lambda.getPolicy({ FunctionName: reportFunction });
+      const version = lambda.getLayerVersionByArn({ Arn: outputs.version });
+
+      assert.include((yield* access).Policy, outputs.version);
+
+      const restricted = yield* stacks.Stack(name, reportAccess(false));
+      yield* stacks.apply(restricted);
+
+      const absent = AwsServiceError.hasCode("ResourceNotFoundException");
+      assert.isTrue(absent(yield* Effect.flip(access)));
+      assert.strictEqual((yield* version).LayerVersionArn, outputs.version);
+      assert.include((yield* invoke).Policy, outputs.invoke);
+
+      yield* stacks.destroy(restricted);
+
+      assert.isTrue(absent(yield* Effect.flip(invoke)));
+      assert.isTrue(absent(yield* Effect.flip(version)));
+      assert.isEmpty(yield* state.readSavedStates(name));
+    }).pipe(
+      Effect.raceFirst(advanceAwsFixtureClock),
+      Effect.provide(awsLambdaResourceTestLayer),
+    ),
+);
+
+const declareArchiveReporters = (directory: string) =>
+  Effect.forEach(["Daily", "Weekly"], (report) =>
+    AWSFunction({
+      logicalId: report,
+      props: {
+        FunctionName: `archive-report-${report.toLowerCase()}`,
+        Role: "arn:aws:iam::123456789012:role/report-editions",
+        Runtime: "nodejs24.x",
+        Handler: "index.handler",
+        Code: Asset.fromPath(directory),
+      },
+    }),
+  ).pipe(Effect.map((functions) => () => Arr.map(functions, (fn) => fn.Arn)));
+
+it.effect(
+  "Two functions deploy the reviewed ZIP after a local edit and share the published archive",
+  () =>
+    Effect.gen(function* () {
+      const stacks = yield* ResourceStackOperations;
+      const fs = yield* FileSystem.FileSystem;
+      const aws = yield* AwsResponseFixture;
+      const lambda = yield* makeLambdaClient;
+
+      yield* fs.makeDirectory(".cache", { recursive: true });
+      const directory = yield* fs.makeTempDirectoryScoped({
+        directory: ".cache",
+      });
+      const source = `${directory}/index.js`;
+      const reviewed = 'exports.handler = async () => "reviewed report";';
+      yield* fs.writeFileString(source, reviewed);
+      const stack = yield* stacks.Stack(
+        "local-archive-report",
+        declareArchiveReporters(directory),
+      );
+      const plan = yield* stacks.planPrepared(stack);
+
+      const before = yield* Ref.get(aws.bootstrapAssets.stored);
+      assert.isTrue(HashMap.isEmpty(before));
+
+      yield* fs.writeFileString(
+        source,
+        'exports.handler = async () => "later edit";',
+      );
+      const { outputs: deployed } = yield* stacks
+        .applyPrepared(plan)
+        .pipe(Effect.raceFirst(advanceAwsFixtureClock));
+      const running = yield* Effect.forEach(deployed, (FunctionName) =>
+        lambda.getFunctionConfiguration({ FunctionName }),
+      );
+
+      const archives = yield* Ref.get(aws.bootstrapAssets.stored);
+      const upload = yield* Effect.fromOption(
+        Arr.head(Arr.fromIterable(HashMap.values(archives))),
+      );
+      assert.strictEqual(HashMap.size(archives), 1);
+      assert.strictEqual(
+        new TextDecoder().decode(unzipSync(upload.bytes)["index.js"]),
+        reviewed,
+      );
+      assert.deepEqual(
+        Arr.map(running, ({ CodeSha256 }) => CodeSha256),
+        [upload.checksum, upload.checksum],
+      );
+    }).pipe(Effect.provide(awsLambdaResourceTestLayer)),
+);
 
 it.effect(
   "A successful VPC reporter deploy shows the pending AWS reason once in its trace",
