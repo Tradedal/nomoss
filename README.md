@@ -95,7 +95,7 @@ Each resource definition selects provider operations and maps resource propertie
 
 ## Demo
 
-![Nomoss HTTP terminal demo](https://raw.githubusercontent.com/Tradedal/nomoss/v0.0.12/media/nomoss-http-demo.gif)
+![Deploy a Lambda function on a custom HTTPS domain, call it with curl and remove the stack](https://raw.githubusercontent.com/Tradedal/nomoss/fe49149bafdfa3636455fb16cf38160ef8b503f7/media/nomoss-http-demo.gif)
 
 ## Documentation
 
