@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.13](https://github.com/Tradedal/nomoss/compare/v0.0.12...v0.0.13) (2026-12-15)
+
+
+### Features
+
+* **aws:** manage Lambda releases and publish CloudFront functions ([fc5d988](https://github.com/Tradedal/nomoss/commit/fc5d988ca9e3e0242c45719a68dd2cbaa6c4c73f))
+* **aws:** manage Lambda releases and publish CloudFront functions ([f783fe8](https://github.com/Tradedal/nomoss/commit/f783fe8eef130cc6918ebfeca015b16270f11721))
+
 ## [0.0.12](https://github.com/Tradedal/nomoss/compare/v0.0.11...v0.0.12) (2026-12-12)
 
 ### Choosing a package
