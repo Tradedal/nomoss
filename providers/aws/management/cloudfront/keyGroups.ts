@@ -72,8 +72,7 @@ class ImmutablePublicKeyUpdate extends Data.TaggedError(
  * A cache behavior can keep its key group ID as the stack rotates keys.
  * CloudFront replaces the full member list on each group update and uses
  * the ETag to reject a write based on an older version of that list.
- * Apply the membership change before removing a retired key's declaration.
- * CloudFront rejects deletion while any key group still trusts that key.
+ * CloudFront rejects deletion while any key group still trusts the key.
  *
  * @see ../../../../refs/aws-api-models/models/cloudfront/service/2020-05-31/cloudfront-2020-05-31.json (UpdateKeyGroup and DeletePublicKey)
  */

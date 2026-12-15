@@ -11,10 +11,7 @@ import {
   awsResourceTestLayer,
 } from "../support/awsResourceTestLayer.js";
 
-const signingKeys = Effect.fnUntraced(function* (
-  names: readonly string[],
-  trusted = names,
-) {
+const signingKeys = Effect.fnUntraced(function* (names: readonly string[]) {
   const keys = yield* Effect.forEach(names, (name) =>
     AWSPublicKey({
       logicalId: name,
@@ -25,25 +22,20 @@ const signingKeys = Effect.fnUntraced(function* (
           EncodedKey: `test-public-key-${name}`,
         },
       },
-    }).pipe(Effect.map((key) => ({ name, key }))),
+    }),
   );
   const group = yield* AWSKeyGroup({
     logicalId: "SignedDownloads",
     props: {
-      KeyGroupConfig: {
-        Name: "downloads",
-        Items: keys
-          .filter(({ name }) => trusted.includes(name))
-          .map(({ key }) => key),
-      },
+      KeyGroupConfig: { Name: "downloads", Items: keys },
     },
   });
 
-  return () => ({ group: group.Id, keys: keys.map(({ key }) => key.Id) });
+  return () => ({ group: group.Id, keys: keys.map((key) => key.Id) });
 });
 
 it.effect(
-  "Signed downloads can rotate keys while keeping one CloudFront key group",
+  "Signed downloads can retire the old key in the same apply that removes it from the key group",
   () =>
     Effect.gen(function* () {
       const stacks = yield* ResourceStackOperations;
@@ -68,15 +60,6 @@ it.effect(
         [...((yield* readGroup).KeyGroup?.KeyGroupConfig.Items ?? [])],
         [...overlap.outputs.keys],
       );
-
-      // CloudFront rejects DeletePublicKey while the group still trusts it.
-      // Apply the membership change before removing the old declaration.
-      // See refs/aws-api-models/models/cloudfront/service/2020-05-31/cloudfront-2020-05-31.json (DeletePublicKey).
-      const stopTrusting = yield* stacks.Stack(
-        name,
-        signingKeys(["Original", "Revised"], ["Revised"]),
-      );
-      yield* stacks.apply(stopTrusting);
 
       const rotated = yield* stacks.Stack(name, signingKeys(["Revised"]));
       const revised = yield* stacks.apply(rotated);

@@ -116,7 +116,12 @@ export class StackWorkflowRenderer extends Context.Service<StackWorkflowRenderer
           readonly plan: ResourcePlan;
         }) {
           const actions = Arr.flatMap(
-            [input.plan.delete, input.plan.createOrUpdate, input.plan.destroy],
+            [
+              input.plan.delete,
+              input.plan.createOrUpdate,
+              input.plan.deleteAfterUpdate ?? [],
+              input.plan.destroy,
+            ],
             Arr.flatten,
           );
 
@@ -191,11 +196,22 @@ export class StackWorkflowRenderer extends Context.Service<StackWorkflowRenderer
             ),
           );
 
-          const removals = Arr.dedupeWith(
-            Arr.flatten(plan.delete),
-            (left, right) =>
-              left.node.key.logicalId === right.node.key.logicalId,
-          );
+          const removalRows = (batches: ResourcePlan["delete"]) =>
+            Arr.map(
+              Arr.dedupeWith(
+                Arr.flatten(batches),
+                (left, right) =>
+                  left.node.key.logicalId === right.node.key.logicalId,
+              ),
+              ({ node }) => ({
+                node,
+                status: Bool.match(node.retainOnDelete === true, {
+                  onTrue: () => "release from stack",
+                  onFalse: () => "delete",
+                }),
+                desired: Option.none<ResourceNode>(),
+              }),
+            );
 
           const changes = HashMap.fromIterable(
             Arr.map(
@@ -204,16 +220,9 @@ export class StackWorkflowRenderer extends Context.Service<StackWorkflowRenderer
             ),
           );
 
-          const rows = Arr.appendAll(
-            Arr.map(removals, (action) => ({
-              node: action.node,
-              status: Bool.match(action.node.retainOnDelete === true, {
-                onTrue: () => "release from stack",
-                onFalse: () => "delete",
-              }),
-              desired: Option.none<ResourceNode>(),
-            })),
-            Arr.map(Arr.fromIterable(Graph.topo(desired)), ([, node]) => ({
+          const rows = [
+            ...removalRows(plan.delete),
+            ...Arr.map(Arr.fromIterable(Graph.topo(desired)), ([, node]) => ({
               node,
               desired: Option.some(node),
               status: HashMap.get(changes, node.key.logicalId).pipe(
@@ -242,7 +251,8 @@ export class StackWorkflowRenderer extends Context.Service<StackWorkflowRenderer
                 Option.getOrElse(() => "unchanged"),
               ),
             })),
-          );
+            ...removalRows(plan.deleteAfterUpdate ?? []),
+          ];
 
           yield* Arr.match(rows, {
             onEmpty: () =>
@@ -652,8 +662,13 @@ export class StackWorkflowRenderer extends Context.Service<StackWorkflowRenderer
           Arr.map(result.resources, (node) => [node.key.logicalId, node]),
         );
 
-        const actions = Arr.flatten(
-          Arr.appendAll(result.plan.delete, result.plan.createOrUpdate),
+        const actions = Arr.flatMap(
+          [
+            result.plan.delete,
+            result.plan.createOrUpdate,
+            result.plan.deleteAfterUpdate ?? [],
+          ],
+          Arr.flatten,
         );
 
         yield* Console.log(`Stack "${result.stackName}"`);
