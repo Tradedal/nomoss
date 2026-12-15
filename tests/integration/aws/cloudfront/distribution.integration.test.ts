@@ -362,7 +362,7 @@ const signedDownloadResources = Effect.fnUntraced(function* (
  * @see ../../../../refs/aws-cdk/packages/aws-cdk-lib/aws-cloudfront/README.md (Validating signed URLs or signed cookies with Trusted Key Groups)
  * @see ../../../../refs/aws-sdk-js-v3/packages/cloudfront-signer/README.md (Sign a URL)
  */
-it.live(
+it.live.runIf(process.env.NOMOSS_LONG_INTEGRATION === "1")(
   "CloudFront serves downloads signed by either key during rotation and rejects the retired key afterward",
   () =>
     Effect.gen(function* () {
@@ -469,5 +469,5 @@ it.live(
         .pipe(Effect.flip);
       assert.isTrue(AwsServiceError.hasCode("NoSuchPublicKey")(removed));
     }).pipe(Effect.scoped, Effect.provide(signingRuntime)),
-  3_600_000,
+  { tags: ["long"], timeout: 3_600_000 },
 );

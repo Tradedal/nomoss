@@ -8,6 +8,16 @@ Place offline cases under `tests/unit/` in the directory for the service or doma
 
 Place cases that need AWS, Stripe, the macOS Keychain, or a checked-out provider reference under `tests/integration/`. The integration configuration selects files ending in `.integration.test.ts`. For example, AWS resource workflows live in `tests/integration/aws/` and SDK checks that call several AWS services live in `tests/integration/sdk/aws/`. Keep reusable fixtures in `tests/support/`.
 
+## Run workflows that wait for provider propagation
+
+The regular integration run omits cases tagged `long`, even when you select a service or file. Use that tag for workflows that spend several minutes waiting for successive provider changes or teardown. CloudFront signing key rotation waits for the same distribution to serve and then reject signed requests. The tagged Route 53 workflows wait for successive record changes to reach the name servers. The Lambda alias rollback and the check that reads the preconfigured CloudFront site remain in the regular run.
+
+```sh
+NOMOSS_LONG_INTEGRATION=1 yarn exec vitest run --config vitest.integration.config.ts --pool forks --tags-filter=long
+```
+
+To run a single service's long cases, put its integration directory before `--tags-filter=long`. To inspect the selected cases without running them, replace `run` with `list --no-static-parse`. That mode loads the test registrations so Vitest can apply the options passed through Effect Vitest's `it.live`.
+
 ## Choose evidence for the required behavior
 
 Choose an observation that proves the result claimed by the test. For example, a claim that apply saved a resource needs a read of that saved value after the public apply operation completes. A claim about dependency order needs an observation that the dependent operation proceeds after its prerequisite completes. The test label and assertions should describe that same result so a failure identifies which promised behavior is absent.
@@ -133,7 +143,7 @@ Omit the name filter to include the SQS SDK case. Use the [tracing procedure](..
 To run the Route 53 SDK test, set `NOMOSS_AWS_INTEGRATION_PROFILE` and `NOMOSS_AWS_INTEGRATION_ACCOUNT` for the test account. The test checks the account in STS before creating an undelegated `.test` hosted zone. It changes one TXT record and removes the zone when the test scope ends.
 
 ```sh
-yarn exec vitest run --config vitest.integration.config.ts tests/integration/aws/route53/sdk.integration.test.ts
+NOMOSS_LONG_INTEGRATION=1 yarn exec vitest run --config vitest.integration.config.ts tests/integration/aws/route53/sdk.integration.test.ts --tags-filter=long
 ```
 
 ```sh

@@ -591,7 +591,7 @@ it.live(
  *
  * @see ../../../../docs/application/resource-operations.md (Remove a resource)
  */
-it.live(
+it.live.runIf(process.env.NOMOSS_LONG_INTEGRATION === "1")(
   "Updating TXT and child delegation records preserves the unrelated record through teardown",
   () =>
     Effect.gen(function* () {
@@ -808,5 +808,5 @@ it.live(
       assert.isTrue(AwsServiceError.hasCode("NoSuchHostedZone")(removedParent));
       assert.isTrue(AwsServiceError.hasCode("NoSuchHostedZone")(removedChild));
     }).pipe(Effect.scoped, Effect.provide(integrationLayer)),
-  480_000,
+  { tags: ["long"], timeout: 480_000 },
 );

@@ -34,7 +34,7 @@ const liveClientLayer = Layer.mergeAll(
 const hostedZoneId = Str.replace("/hostedzone/", "");
 const changeId = Str.replace("/change/", "");
 
-it.live(
+it.live.runIf(process.env.NOMOSS_LONG_INTEGRATION === "1")(
   "The Route 53 SDK finds a new zone and replaces and removes its TXT record",
   () =>
     Effect.gen(function* () {
@@ -210,5 +210,5 @@ it.live(
         code: "NoSuchHostedZone",
       });
     }).pipe(Effect.provide(liveClientLayer)),
-  650_000,
+  { tags: ["long"], timeout: 650_000 },
 );
