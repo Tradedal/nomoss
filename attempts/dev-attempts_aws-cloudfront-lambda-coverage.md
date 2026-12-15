@@ -22,10 +22,10 @@ The counts compare the [management registry](../providers/aws/generated/manageme
 | --- | --- | ---: | ---: |
 | `dev` at `77bfe3ce` | Lambda | 13 | 6 |
 | `dev` at `77bfe3ce` | CloudFront | 20 | 5 |
-| `feature/aws-lambda-coverage` at `a08d942b` | Lambda | 13 | 13 |
-| `feature/aws-cloudfront-coverage` at `46305d10` | CloudFront | 20 | 19 |
+| `dev` at `7ce6edf7` | Lambda | 13 | 13 |
+| `dev` at `7ce6edf7` | CloudFront | 20 | 19 |
 
-The CloudFront branch excludes StreamingDistribution. AWS discontinued RTMP distributions on December 31, 2020, so the pinned model retains legacy operations for a type that the service has retired. The [CloudFront Developer Guide history](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/WhatsNew.html) records the retirement.
+The CloudFront registry excludes StreamingDistribution. AWS discontinued RTMP distributions on December 31, 2020, so the pinned model retains legacy operations for a type that the service has retired. The [CloudFront Developer Guide history](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/WhatsNew.html) records the retirement.
 
 ## Direction
 
@@ -48,7 +48,7 @@ The [existing policy pattern](../docs/development/effect-native-development.md#d
 
 ### CloudFront SDK audit
 
-The [pinned CloudFront SDK model](../refs/aws-api-models/models/cloudfront/service/2020-05-31/cloudfront-2020-05-31.json) defines separate create, read, update, and delete operations for FieldLevelEncryptionConfig and FieldLevelEncryptionProfile. Both have their own ID and revision. They have native declarations and policies on the CloudFront branch and are counted separately from the 19 CloudFormation types.
+The [pinned CloudFront SDK model](../refs/aws-api-models/models/cloudfront/service/2020-05-31/cloudfront-2020-05-31.json) defines separate create, read, update, and delete operations for FieldLevelEncryptionConfig and FieldLevelEncryptionProfile. Both have their own ID and revision. Nomoss supplies declarations and policies for both in addition to the 19 supported CloudFormation types.
 
 CopyDistribution creates a staging copy of the existing Distribution type. CloudFront invalidations submit cache changes for an existing distribution or tenant and expose status reads; the model has no cancellation or deletion operation. Alias changes, WAF associations, publication, tags, and DNS or certificate validation operate on resources in the catalog. The separate [KeyValueStore data client](../providers/aws/sdk/generated/clients/cloudfront-keyvaluestore/client.ts) reads and writes entries in an existing store. Resource policy operations address the ARN of the resource that AWS shares. The documented [CloudFront sharing workflow](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/sharing-resources.html) uses AWS Resource Access Manager for VPC origin shares.
 
@@ -66,8 +66,8 @@ The `.nomoss/worktrees/lambda-archive` worktree prepared three commits on `featu
 
 Merge commit `358c4810` brought the branch into `dev` in the primary worktree. The project type check, scoped lint, and all 14 focused tests passed on the merge.
 
-The `.nomoss/worktrees/cloudfront-coverage` worktree prepares `feature/aws-cloudfront-coverage` for local `dev`. The CloudFront lifecycle commits are `f68014f9` for viewer functions, `d7e5519e` for signing keys, `b218e43a` for logs and monitoring, `ed3e7891` for edge configuration, `108016c5` for network and trust resources, `7b275840` for tenant routing, and `a7ffa58d` for field-level encryption. Commit `f8626a60` retains modeled XML list members in SDK declarations while the provider continues to encode XML requests and decode XML responses through the same wire codec.
+The `.nomoss/worktrees/cloudfront-coverage` worktree handed off `feature/aws-cloudfront-coverage` at `2ae438f1`. Commit `7ce6edf7` brought the branch into local `dev` after the Lambda merge at `811254f1`. The combined [SDK resource catalog](../tools/awsServiceResources/sources/sdkResources.ts) retains both services. Regeneration from the pinned inputs reproduced 204 declarations and 93 management entries without changing the committed files.
 
-At `a7ffa58d`, declaration and registry generation, the project type check, scoped Biome checks, and the Git whitespace check passed. The AWS client and CloudFront fixture suites passed 29 tests. The resource catalog suite passed 24 tests. When merging the CloudFront and Lambda branches, retain both sets of imports in the [SDK resource catalog](../tools/awsServiceResources/sources/sdkResources.ts) and rerun the generator and focused checks on local `dev`.
+At `a7ffa58d`, declaration and registry generation, the project type check, scoped Biome checks, and the Git whitespace check passed. The AWS client and CloudFront fixture suites passed 29 tests. The resource catalog suite passed 24 tests.
 
 Commit `46305d10` adds the shared removal ordering used by the signing key rotation. The project type check, scoped Biome checks, and Git whitespace check passed, along with 37 tests across the planner, stack, renderer, and CloudFront suites.

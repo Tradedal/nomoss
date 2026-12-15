@@ -6,7 +6,7 @@
 | Services without a client | 0 |
 | Total in the AWS model catalog | 435 |
 
-The catalog count uses AWS API Models revision `1b9ff13`. Operation counts use the models pinned by each client. The verification column records calls separately from export coverage. For stack management, see [AWS resource coverage](aws-resource-coverage.md).
+The catalog count uses AWS API Models revision `1b9ff13`. Operation counts use the models pinned by each client. Live checks send requests to AWS. Fixtures exercise the generated client with local responses. For resources a stack can create, update, or remove, see [AWS resource coverage](aws-resource-coverage.md).
 
 Counts include operations that Smithy attaches to the service or its resources. For example, HealthLake exposes 26 operations. Its model file also contains five operations from a separate namespace that the service does not reference.
 
@@ -122,7 +122,7 @@ A blank verification cell means no call is recorded here.
 | [`@nomoss/aws-sdk/cloudcontrol`](../../tools/awsServiceResources/sources/cloudcontrol.json) | 8 / 8 | |
 | [`@nomoss/aws-sdk/clouddirectory`](../../tools/awsServiceResources/sources/clouddirectory.json) | 66 / 66 | |
 | [`@nomoss/aws-sdk/cloudformation`](../../tools/awsServiceResources/sources/cloudformation.json) | 90 / 90 | Live read ([trace](http://localhost:16686/trace/d19db7a68e4081407eedec423edff59c)) |
-| [`@nomoss/aws-sdk/cloudfront`](../../tools/awsServiceResources/sources/cloudfront.json) | 167 / 167 | Live reads; [HTTP fixture](../../tests/aws/awsClient.test.ts) |
+| [`@nomoss/aws-sdk/cloudfront`](../../tools/awsServiceResources/sources/cloudfront.json) | 167 / 167 | Live reads and [distribution workflow](aws-resource-coverage.md#cloudfront-and-acm); [HTTP fixture](../../tests/aws/awsClient.test.ts); [viewer function fixture](../../tests/aws/cloudFrontFunction.test.ts) |
 | [`@nomoss/aws-sdk/cloudfront-keyvaluestore`](../../tools/awsServiceResources/sources/cloudfront-keyvaluestore.json) | 6 / 6 | |
 | [`@nomoss/aws-sdk/cloudhsm`](../../tools/awsServiceResources/sources/cloudhsm.json) | 20 / 20 | |
 | [`@nomoss/aws-sdk/cloudhsm-v2`](../../tools/awsServiceResources/sources/cloudhsm-v2.json) | 18 / 18 | |
@@ -276,10 +276,10 @@ A blank verification cell means no call is recorded here.
 | [`@nomoss/aws-sdk/kinesis-video-webrtc-storage`](../../tools/awsServiceResources/sources/kinesis-video-webrtc-storage.json) | 2 / 2 | |
 | [`@nomoss/aws-sdk/kms`](../../tools/awsServiceResources/sources/kms.json) | 56 / 56 | |
 | [`@nomoss/aws-sdk/lakeformation`](../../tools/awsServiceResources/sources/lakeformation.json) | 69 / 69 | |
-| [`@nomoss/aws-sdk/lambda`](../../tools/awsServiceResources/sources/lambda.json) | 88 / 88 | Live [function and async invocation workflows](aws-resource-coverage.md#lambda); [streaming fixture](../../tests/aws/awsEventStream.test.ts) |
-| [`@nomoss/aws-sdk/lambda-core`](../../tools/awsServiceResources/sources/lambda-core.json) | 6 / 6 | |
-| [`@nomoss/aws-sdk/lambda-microvms`](../../tools/awsServiceResources/sources/lambda-microvms.json) | 24 / 24 | |
-| [`@nomoss/aws-sdk/lambda-web`](../../tools/awsServiceResources/sources/lambda-web.json) | 20 / 20 | |
+| [`@nomoss/aws-sdk/lambda`](../../tools/awsServiceResources/sources/lambda.json) | 88 / 88 | Live [function and async invocation workflows](aws-resource-coverage.md#lambda); [release fixture](../../tests/aws/lambdaRelease.test.ts); [streaming fixture](../../tests/aws/awsEventStream.test.ts) |
+| [`@nomoss/aws-sdk/lambda-core`](../../tools/awsServiceResources/sources/lambda-core.json) | 6 / 6 | [Network connector fixture](../../tests/aws/lambdaManagedCompute.test.ts) |
+| [`@nomoss/aws-sdk/lambda-microvms`](../../tools/awsServiceResources/sources/lambda-microvms.json) | 24 / 24 | [MicroVM image fixture](../../tests/aws/lambdaManagedCompute.test.ts) and [instance fixture](../../tests/aws/lambdaSdkResources.test.ts) |
+| [`@nomoss/aws-sdk/lambda-web`](../../tools/awsServiceResources/sources/lambda-web.json) | 20 / 20 | [Web revision fixture](../../tests/aws/lambdaSdkResources.test.ts) |
 | [`@nomoss/aws-sdk/launch-wizard`](../../tools/awsServiceResources/sources/launch-wizard.json) | 15 / 15 | |
 | [`@nomoss/aws-sdk/lex-model-building-service`](../../tools/awsServiceResources/sources/lex-model-building-service.json) | 42 / 42 | |
 | [`@nomoss/aws-sdk/lex-models-v2`](../../tools/awsServiceResources/sources/lex-models-v2.json) | 107 / 107 | |

@@ -80,4 +80,6 @@ Commit `77fe6cdc` adds event source mapping and code signing configuration manag
 
 Commit `b4aec5c1` adds capacity provider, network connector, and MicroVM image management. The project type check, scoped lint, and 18 tests across the focused Lambda suites passed.
 
-Commit `2ee9b540` adds web function, web revision, web traffic route, and MicroVM instance management. The project type check, scoped lint, and 20 tests across six Lambda suites passed. The historical version and resource policy ownership questions remain open. The integration owner merges the feature branch into local `dev` and regenerates the AWS declaration catalog there.
+Commit `2ee9b540` adds web function, web revision, web traffic route, and MicroVM instance management. The project type check, scoped lint, and 20 tests across six Lambda suites passed. The historical version and resource policy ownership questions remain open.
+
+Commit `811254f1` merged `feature/aws-lambda-coverage` at `a08d942b` into local `dev`. The generator reproduced all 17 Lambda declarations and policies after the CloudFront merge at `7ce6edf7`. See the [combined coverage tracker](dev-attempts_aws-cloudfront-lambda-coverage.md#integration) for the catalog check.
