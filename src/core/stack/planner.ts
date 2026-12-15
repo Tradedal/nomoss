@@ -546,51 +546,50 @@ export class ResourcePlanner extends Context.Service<ResourcePlanner>()(id, {
       );
 
     /**
-     * The planner skips requested logical IDs absent from the desired graph
-     * because Graph.bfs requires existing start indexes. The remaining roots
-     * share one outgoing traversal so a dependent that uses several requested
-     * resources receives only one teardown action.
+     * A request with no roots in the desired graph produces no teardown
+     * actions. Graph.bfs requires existing start indexes. The planner skips
+     * missing roots and uses one outgoing traversal for the rest so a shared
+     * dependent receives one action before the resources it uses.
      *
+     * @see ../../../refs/effect/packages/effect/src/Array.ts (Array.match)
      * @see ../../../refs/effect/packages/effect/src/Graph.ts (Graph.bfs, SearchConfig and Graph.values)
-     */
-    const destroyKeysFor = (
-      desired: ResourceDependencyGraph,
-      destroyRoots: ReadonlyArray<ResourceKey>,
-    ) => {
-      const indexByKey = resourceIndexes(desired);
-      const start = Arr.getSomes(
-        Iterable.map(destroyRoots, (root) =>
-          HashMap.get(indexByKey, root.logicalId),
-        ),
-      );
-
-      return HashSet.fromIterable(
-        Iterable.map(
-          Graph.values(Graph.bfs(desired, { start, direction: "outgoing" })),
-          (node) => node.key.logicalId,
-        ),
-      );
-    };
-
-    /**
-     * destroyBatches returns teardown actions for the selected roots and their
-     * dependents in reverse dependency order. Resources that still use a source
-     * are removed before that source can be destroyed.
      */
     const destroyBatches = (
       desired: ResourceDependencyGraph,
       destroyRoots: ReadonlyArray<ResourceKey>,
     ) => {
-      const batches: ResourcePlan["destroy"] = destroyKeysFor(
-        desired,
-        destroyRoots,
-      ).pipe((destroyKeys) =>
-        batchesFor(
-          desired,
-          selectDestroyActions(desired, destroyKeys),
-          "reverse",
-        ),
-      );
+      const resolvedRoots = Arr.match(destroyRoots, {
+        onEmpty: () => [],
+        onNonEmpty: (roots) => {
+          const indexByKey = resourceIndexes(desired);
+
+          return Arr.getSomes(
+            Iterable.map(roots, (root) =>
+              HashMap.get(indexByKey, root.logicalId),
+            ),
+          );
+        },
+      });
+
+      const batches: ResourcePlan["destroy"] = Arr.match(resolvedRoots, {
+        onEmpty: () => [],
+        onNonEmpty: (start) => {
+          const destroyKeys = HashSet.fromIterable(
+            Iterable.map(
+              Graph.values(
+                Graph.bfs(desired, { start, direction: "outgoing" }),
+              ),
+              (node) => node.key.logicalId,
+            ),
+          );
+
+          return batchesFor(
+            desired,
+            selectDestroyActions(desired, destroyKeys),
+            "reverse",
+          );
+        },
+      });
 
       return batches;
     };
