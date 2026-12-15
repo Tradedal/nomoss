@@ -49,12 +49,6 @@ const release = Effect.fnUntraced(function* (
   });
 });
 
-/**
- * REVIEW_Q: Extend the native Lambda function suite's invocation workflow. Apply the
- * original release, publish new code, and roll the alias back through the
- * stack. Invoke the same alias ARN after each apply and assert first, second,
- * and first payloads and executed versions. Verify teardown removes the alias.
- */
 it.effect(
   "Reapplying the original Lambda version reference moves the existing alias back",
   () =>

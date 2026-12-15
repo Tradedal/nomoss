@@ -34,12 +34,6 @@ const signingKeys = Effect.fnUntraced(function* (names: readonly string[]) {
   return () => ({ group: group.Id, keys: keys.map((key) => key.Id) });
 });
 
-/**
- * REVIEW_Q: Use the native CloudFront distribution suite with two real signing key pairs.
- * Apply the overlap and removal to the same trusted key group. Verify both
- * signatures work during overlap, then only the revised signature works and
- * GetPublicKey reports the retired key absent after the removal apply.
- */
 it.effect(
   "Withdrawing a CloudFront public key declaration and its group membership deletes the key in one apply",
   () =>

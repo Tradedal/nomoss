@@ -92,6 +92,10 @@ const project = new javascript.NodeProject({
     "@aws-sdk/client-s3@^3",
     "@aws-sdk/client-sts@^3",
 
+    // The CloudFront integration signs viewer requests through the public SDK.
+    // See refs/aws-sdk-js-v3/packages/cloudfront-signer/README.md (Sign a URL).
+    "@aws-sdk/cloudfront-signer@^3",
+
     "@biomejs/biome@2.6.9",
     "@tradedal/linteffect@0.1.2-dev",
 

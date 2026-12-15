@@ -1,17 +1,26 @@
+import { getSignedUrl } from "@aws-sdk/cloudfront-signer";
 import { assert, it } from "@effect/vitest";
+import { makeCloudFrontClient } from "@nomoss/aws-sdk/cloudfront";
 import { makeS3Client } from "@nomoss/aws-sdk/s3";
-import { AwsAccountId } from "@nomoss/aws-sdk-core/model";
-import { Config, Data, Effect, Layer } from "effect";
-import { SecureRandom } from "effect/crypto";
+import { AwsAccountId, AwsServiceError } from "@nomoss/aws-sdk-core/model";
+import { Clock, Config, Data, Duration, Effect, Layer } from "effect";
+import { Digest, KeyFormat, SecureRandom, Signature } from "effect/crypto";
 import { FetchHttpClient, HttpClient } from "effect/http";
 import { ResourceStackOperations } from "nomoss/core";
 import { AWSCertificate } from "../../../../providers/aws/generated/resources/certificatemanager/certificate.js";
+import { AWSDistribution } from "../../../../providers/aws/generated/resources/cloudfront/distribution.js";
+import { AWSKeyGroup } from "../../../../providers/aws/generated/resources/cloudfront/keygroup.js";
 import { AWSOriginAccessControl } from "../../../../providers/aws/generated/resources/cloudfront/originaccesscontrol.js";
+import { AWSPublicKey } from "../../../../providers/aws/generated/resources/cloudfront/publickey.js";
 import { AWSRecordSet } from "../../../../providers/aws/generated/resources/route53/recordset.js";
 import { AWSBucket } from "../../../../providers/aws/generated/resources/s3/bucket.js";
 import { AWSBucketPolicy } from "../../../../providers/aws/generated/resources/s3/bucketpolicy.js";
 import { AwsEnvironment } from "../../../../providers/aws/runtime.js";
-import { awsIntegrationStackLayer } from "../../../support/awsResourceIntegrationFixture.js";
+import { ResourceStabilization } from "../../../../src/core/resource/resourceStabilization.js";
+import {
+  awsIntegrationStackLayer,
+  openAwsIntegrationStack,
+} from "../../../support/awsResourceIntegrationFixture.js";
 import {
   cloudFrontDistributionFixture,
   cloudFrontFixtureName,
@@ -29,6 +38,43 @@ class CloudFrontSiteFixtureUnavailable extends Data.TaggedError(
   readonly message: string;
 }> {}
 
+const originAccessControl = (bucketName: string) =>
+  AWSOriginAccessControl({
+    logicalId: "OriginAccess",
+    props: {
+      OriginAccessControlConfig: {
+        Name: `${bucketName}-oac`,
+        OriginAccessControlOriginType: "s3",
+        SigningBehavior: "always",
+        SigningProtocol: "sigv4",
+      },
+    },
+  });
+
+const grantOriginRead = (
+  Bucket: Parameters<typeof AWSBucketPolicy>[0]["props"]["Bucket"],
+  bucketArn: string,
+  distributionArn: string,
+) =>
+  AWSBucketPolicy({
+    logicalId: "OriginPermission",
+    props: {
+      Bucket,
+      PolicyDocument: {
+        Version: "2012-10-17",
+        Statement: [
+          {
+            Effect: "Allow",
+            Principal: { Service: "cloudfront.amazonaws.com" },
+            Action: "s3:GetObject",
+            Resource: `${bucketArn}/*`,
+            Condition: { StringEquals: { "AWS:SourceArn": distributionArn } },
+          },
+        ],
+      },
+    },
+  });
+
 const originResources = Effect.fn("CloudFrontIntegration.originResources")(
   function* (
     domain: string,
@@ -40,17 +86,7 @@ const originResources = Effect.fn("CloudFrontIntegration.originResources")(
       logicalId: "Origin",
       props: { BucketName: bucketName },
     });
-    const control = yield* AWSOriginAccessControl({
-      logicalId: "OriginAccess",
-      props: {
-        OriginAccessControlConfig: {
-          Name: `${bucketName}-oac`,
-          OriginAccessControlOriginType: "s3",
-          SigningBehavior: "always",
-          SigningProtocol: "sigv4",
-        },
-      },
-    });
+    const control = yield* originAccessControl(bucketName);
     const certificate = yield* AWSCertificate({
       logicalId: "ViewerCertificate",
       props: {
@@ -62,24 +98,11 @@ const originResources = Effect.fn("CloudFrontIntegration.originResources")(
       },
     });
 
-    yield* AWSBucketPolicy({
-      logicalId: "OriginPermission",
-      props: {
-        Bucket: bucket,
-        PolicyDocument: {
-          Version: "2012-10-17",
-          Statement: [
-            {
-              Effect: "Allow",
-              Principal: { Service: "cloudfront.amazonaws.com" },
-              Action: "s3:GetObject",
-              Resource: `arn:aws:s3:::${bucketName}/*`,
-              Condition: { StringEquals: { "AWS:SourceArn": distributionArn } },
-            },
-          ],
-        },
-      },
-    });
+    yield* grantOriginRead(
+      bucket,
+      `arn:aws:s3:::${bucketName}`,
+      distributionArn,
+    );
 
     return () => ({
       origin: bucket.RegionalDomainName,
@@ -105,6 +128,32 @@ const dnsResources = (domain: string, HostedZoneId: string, DNSName: string) =>
   }).pipe(Effect.map(() => () => undefined));
 
 const runtime = Layer.merge(awsIntegrationStackLayer, FetchHttpClient.layer);
+const signingRuntime = Layer.merge(
+  runtime,
+  Signature.layerWebCrypto.pipe(Layer.provide(SecureRandom.layerWebCrypto)),
+);
+
+/**
+ * CloudFront receives each public key as PEM, and only the viewer signing
+ * operation uses its private key.
+ *
+ * @see ../../../../refs/aws-cdk/packages/aws-cdk-lib/aws-cloudfront/README.md (KeyGroup & PublicKey API)
+ * @see ../../../../refs/effect/packages/effect/src/crypto/KeyFormat.ts (encode and pem)
+ */
+const signingKey = Effect.fnUntraced(function* () {
+  const signature = yield* Signature.Signature;
+  const key = yield* signature.generateKeyPair(
+    Signature.rsaPkcs1v15({ hash: Digest.sha256, modulusLength: 2048 }),
+  );
+
+  return yield* Effect.all({
+    publicKey: KeyFormat.encode(KeyFormat.pem(KeyFormat.spki), key.publicKey),
+    privateKey: KeyFormat.encode(
+      KeyFormat.pem(KeyFormat.pkcs8),
+      key.privateKey,
+    ),
+  });
+});
 
 /**
  * Fetch a fresh object from the public DNS name so an old cached response
@@ -227,4 +276,198 @@ it.live(
       assert.strictEqual(originResponse.status, 403);
     }).pipe(Effect.scoped, Effect.provide(runtime)),
   1_800_000,
+);
+
+type DownloadSigner = "Original" | "Replacement";
+
+const signedDownloadOrigin = Effect.fnUntraced(function* (name: string) {
+  const bucket = yield* AWSBucket({
+    logicalId: "Downloads",
+    props: { BucketName: name },
+  });
+  const control = yield* originAccessControl(name);
+
+  return () => ({
+    bucket: bucket.BucketName,
+    domain: bucket.RegionalDomainName,
+    accessControlId: control.Id,
+  });
+});
+
+const signedDownloadResources = Effect.fnUntraced(function* (
+  name: string,
+  trusted: ReadonlyArray<DownloadSigner>,
+  keys: Readonly<Record<DownloadSigner, { readonly publicKey: string }>>,
+  origin: { readonly domain: string; readonly accessControlId: string },
+) {
+  const publicKeys = yield* Effect.forEach(trusted, (key) =>
+    AWSPublicKey({
+      logicalId: key,
+      props: {
+        PublicKeyConfig: {
+          CallerReference: `${name}-${key}`,
+          Name: `${name}-${key}`,
+          EncodedKey: keys[key].publicKey,
+        },
+      },
+    }),
+  );
+  const group = yield* AWSKeyGroup({
+    logicalId: "DownloadSigners",
+    props: {
+      KeyGroupConfig: {
+        Name: name,
+        Items: publicKeys,
+      },
+    },
+  });
+  const distribution = yield* AWSDistribution({
+    logicalId: "SignedDownloads",
+    props: {
+      DistributionConfig: {
+        Comment: name,
+        Enabled: true,
+        Origins: [
+          {
+            Id: "downloads",
+            DomainName: origin.domain,
+            OriginAccessControlId: origin.accessControlId,
+            S3OriginConfig: { OriginAccessIdentity: "" },
+          },
+        ],
+        DefaultCacheBehavior: {
+          TargetOriginId: "downloads",
+          ViewerProtocolPolicy: "https-only",
+          ForwardedValues: { QueryString: false },
+          MinTTL: 0,
+          TrustedKeyGroups: [group],
+        },
+      },
+    },
+  });
+
+  return () => ({
+    distribution: distribution.Id,
+    domain: distribution.DomainName,
+    group: group.Id,
+    keyIds: publicKeys.map((key) => key.Id),
+  });
+});
+
+/**
+ * Viewers can keep using previously issued download links while a replacement
+ * key joins the trusted group. The same links must fail after the old key is
+ * withdrawn, while viewers with replacement links still receive the object.
+ *
+ * @see ../../../../refs/aws-cdk/packages/aws-cdk-lib/aws-cloudfront/README.md (Validating signed URLs or signed cookies with Trusted Key Groups)
+ * @see ../../../../refs/aws-sdk-js-v3/packages/cloudfront-signer/README.md (Sign a URL)
+ */
+it.live(
+  "CloudFront serves downloads signed by either key during rotation and rejects the retired key afterward",
+  () =>
+    Effect.gen(function* () {
+      const originStack = yield* openAwsIntegrationStack("download-origin");
+      const { aws, name, stacks } = yield* openAwsIntegrationStack("signing");
+      const environment = yield* AwsEnvironment;
+      const random = yield* SecureRandom.SecureRandom;
+      const stabilization = yield* ResourceStabilization;
+      const cloudFront = yield* makeCloudFrontClient;
+      const s3 = yield* makeS3Client;
+      const keys = yield* Effect.all({
+        Original: signingKey(),
+        Replacement: signingKey(),
+      });
+
+      const { outputs: origin } = yield* stacks.apply(
+        yield* stacks.Stack(
+          originStack.name,
+          signedDownloadOrigin(originStack.name),
+        ),
+      );
+      const declare = (trusted: ReadonlyArray<DownloadSigner>) =>
+        stacks.Stack(
+          name,
+          signedDownloadResources(name, trusted, keys, origin),
+        );
+
+      const { outputs: initial } = yield* stacks.apply(
+        yield* declare(["Original"]),
+      );
+      const distributionArn = yield* environment.formatArn(aws, {
+        service: "cloudfront",
+        region: "",
+        resource: `distribution/${initial.distribution}`,
+      });
+
+      const grant = yield* openAwsIntegrationStack("origin-grant");
+      yield* stacks.apply(
+        yield* stacks.Stack(
+          grant.name,
+          grantOriginRead(
+            origin.bucket,
+            `arn:${aws.partition}:s3:::${origin.bucket}`,
+            distributionArn,
+          ).pipe(Effect.map(() => () => undefined)),
+        ),
+      );
+
+      const Key = `integration/${yield* random.uuidV4()}.html`;
+      const object = { Bucket: origin.bucket, Key };
+      yield* Effect.acquireRelease(
+        s3.putObject({
+          ...object,
+          Body: new TextEncoder().encode(html),
+          ContentType: "text/html",
+        }),
+        () => s3.deleteObject(object).pipe(Effect.orDie),
+      );
+
+      const url = `https://${initial.domain}/${Key}`;
+      const dateLessThan =
+        (yield* Clock.currentTimeMillis) + Duration.toMillis("1 hour");
+      const sign = (key: keyof typeof keys, keyPairId: string) =>
+        getSignedUrl({
+          url,
+          keyPairId,
+          dateLessThan,
+          privateKey: keys[key].privateKey,
+        });
+      const expectDownload = Effect.fnUntraced(function* (signed: string) {
+        const response = yield* HttpClient.get(signed).pipe(
+          stabilization.waitFor(({ status }) => status !== 403, "5 minutes"),
+        );
+        assert.strictEqual(response.status, 200);
+        assert.strictEqual(yield* response.text, html);
+      });
+      const originalId = yield* Effect.fromNullishOr(initial.keyIds[0]);
+      const original = sign("Original", originalId);
+
+      yield* expectDownload(original);
+      assert.strictEqual((yield* HttpClient.get(url)).status, 403);
+
+      const { outputs: overlap } = yield* stacks.apply(
+        yield* declare(["Original", "Replacement"]),
+      );
+      const replacementId = yield* Effect.fromNullishOr(overlap.keyIds[1]);
+      const replacement = sign("Replacement", replacementId);
+      assert.strictEqual(overlap.group, initial.group);
+      yield* expectDownload(replacement);
+      yield* expectDownload(original);
+
+      const { outputs: retired } = yield* stacks.apply(
+        yield* declare(["Replacement"]),
+      );
+      assert.strictEqual(retired.group, initial.group);
+      const denied = yield* HttpClient.get(original).pipe(
+        stabilization.waitFor(({ status }) => status !== 200, "5 minutes"),
+      );
+      assert.strictEqual(denied.status, 403);
+      yield* expectDownload(replacement);
+
+      const removed = yield* cloudFront
+        .getPublicKey({ Id: originalId })
+        .pipe(Effect.flip);
+      assert.isTrue(AwsServiceError.hasCode("NoSuchPublicKey")(removed));
+    }).pipe(Effect.scoped, Effect.provide(signingRuntime)),
+  3_600_000,
 );

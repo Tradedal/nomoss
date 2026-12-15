@@ -8,10 +8,12 @@ import { SecureRandom } from "effect/crypto";
 import { KeyValueStore } from "effect/persistence";
 import { zipSync } from "fflate";
 import { AWSRole } from "../../../../providers/aws/generated/resources/iam/role.js";
+import { AWSAlias } from "../../../../providers/aws/generated/resources/lambda/alias.js";
 import {
   AWSFunction,
   type AWSFunctionProps,
 } from "../../../../providers/aws/generated/resources/lambda/function.js";
+import { AWSVersion } from "../../../../providers/aws/generated/resources/lambda/version.js";
 import { AWSBucket } from "../../../../providers/aws/generated/resources/s3/bucket.js";
 import { awsNativeStackLayer } from "../../../../providers/aws/runtime.js";
 import { NomossTracingLive } from "../../../../src/core/runtime/tracing.js";
@@ -21,7 +23,11 @@ import {
 } from "../../../../src/core/stack/resourceStackOperations.js";
 import { StateSecretServiceDefaultLayer } from "../../../../src/core/state/stateSecretService.js";
 import { ResourceStateStore } from "../../../../src/core/state/stateStore.js";
-import { awsIntegrationConfigLayer } from "../../../support/awsResourceIntegrationFixture.js";
+import {
+  awsIntegrationConfigLayer,
+  awsIntegrationStackLayer,
+  openAwsIntegrationStack,
+} from "../../../support/awsResourceIntegrationFixture.js";
 
 const integrationLayer = resourceStackOperationsLayer.pipe(
   Layer.provideMerge(awsNativeStackLayer),
@@ -49,6 +55,42 @@ const reportReply = Schema.fromJsonString(
     revision: Schema.String,
   }),
 );
+
+const reportFunction = Effect.fnUntraced(function* (
+  stackName: string,
+  Code: AWSFunctionProps["Code"],
+  settings: Pick<AWSFunctionProps, "Environment" | "LoggingConfig"> = {},
+  FunctionName = stackName,
+) {
+  const role = yield* AWSRole({
+    logicalId: "ReportExecution",
+    props: {
+      RoleName: `${stackName}-exec`,
+      AssumeRolePolicyDocument: {
+        Version: "2012-10-17",
+        Statement: [
+          {
+            Effect: "Allow",
+            Principal: { Service: "lambda.amazonaws.com" },
+            Action: "sts:AssumeRole",
+          },
+        ],
+      },
+    },
+  });
+
+  return yield* AWSFunction({
+    logicalId: "ReportFunction",
+    props: {
+      FunctionName,
+      Runtime: "nodejs24.x",
+      Handler: "index.handler",
+      Role: role,
+      Code,
+      ...settings,
+    },
+  });
+});
 
 /**
  * Versioned S3 artifacts let the reports stack choose a revision independently
@@ -139,37 +181,12 @@ const deployReports = (source: "inline" | "s3") =>
     ) =>
       stacks.Stack(
         stackName,
-        Effect.gen(function* () {
-          const role = yield* AWSRole({
-            logicalId: "ReportExecution",
-            props: {
-              RoleName: `${stackName}-exec`,
-              AssumeRolePolicyDocument: {
-                Version: "2012-10-17",
-                Statement: [
-                  {
-                    Effect: "Allow",
-                    Principal: { Service: "lambda.amazonaws.com" },
-                    Action: "sts:AssumeRole",
-                  },
-                ],
-              },
-            },
-          });
-          const fn = yield* AWSFunction({
-            logicalId: "ReportFunction",
-            props: {
-              FunctionName,
-              Runtime: "nodejs24.x",
-              Handler: "index.handler",
-              Role: role,
-              Code,
-              ...settings,
-            },
-          });
-
-          return () => ({ Arn: fn.Arn, FunctionName: fn.FunctionName });
-        }),
+        reportFunction(stackName, Code, settings, FunctionName).pipe(
+          Effect.map((fn) => () => ({
+            Arn: fn.Arn,
+            FunctionName: fn.FunctionName,
+          })),
+        ),
       );
     const invoke = Effect.fnUntraced(function* (FunctionName: string) {
       const result = yield* lambda.invoke({
@@ -270,5 +287,110 @@ it.live(
 it.live(
   "A reports stack deploys an older S3 ZIP version and updates the same Lambda ARN to the newer version",
   () => deployReports("s3"),
+  300_000,
+);
+
+/**
+ * A Lambda alias keeps the same invocation ARN when its target changes.
+ * The caller can use ExecutedVersion to confirm which snapshot handled each
+ * request.
+ *
+ * @see ../../../../refs/aws-api-models/models/lambda/service/2015-03-31/lambda-2015-03-31.json (UpdateAlias and InvocationResponse.ExecutedVersion)
+ */
+it.live(
+  "A Lambda alias serves the first release, the second release, and the first release again at the same ARN",
+  () =>
+    Effect.gen(function* () {
+      const { name, stacks } = yield* openAwsIntegrationStack("release");
+      const lambda = yield* makeLambdaClient;
+      const state = yield* ResourceStateStore;
+      const code = yield* versionedReportCode(name);
+      const empty = yield* stacks.Stack(
+        name,
+        Effect.succeed(() => undefined),
+      );
+      const declare = (release: "initial" | "revised" | "rollback") =>
+        stacks.Stack(
+          name,
+          Effect.gen(function* () {
+            const archive = Match.value(release).pipe(
+              Match.when("initial", () => code.initial),
+              Match.orElse(() => code.revised),
+            );
+            const fn = yield* reportFunction(name, archive);
+            const first = yield* AWSVersion({
+              logicalId: "FirstRelease",
+              props: { FunctionName: fn },
+            });
+            const second = yield* AWSVersion({
+              logicalId: "SecondRelease",
+              props: { FunctionName: fn },
+            }).pipe(Effect.when(Effect.succeed(release !== "initial")));
+            const active = Option.getOrElse(
+              Option.filter(second, () => release === "revised"),
+              () => first,
+            );
+            const alias = yield* AWSAlias({
+              logicalId: "Live",
+              props: {
+                Name: "live",
+                FunctionName: fn,
+                FunctionVersion: active,
+              },
+            });
+
+            return () => ({
+              aliasArn: alias.AliasArn,
+              version: active.Version,
+            });
+          }),
+        );
+
+      const { outputs: first } = yield* stacks.apply(yield* declare("initial"));
+      const invoke = lambda.invoke({
+        FunctionName: first.aliasArn,
+        Payload: new TextEncoder().encode('{"report":"inventory"}'),
+      });
+      const verify = Effect.fnUntraced(function* (
+        version: string,
+        revision: "initial" | "revised",
+      ) {
+        const result = yield* invoke;
+        assert.strictEqual(result.StatusCode, 200);
+        assert.isUndefined(result.FunctionError);
+        assert.strictEqual(result.ExecutedVersion, version);
+        const bytes = yield* Effect.fromNullishOr(result.Payload);
+        const response = yield* Schema.decodeEffect(reportReply)(
+          new TextDecoder().decode(bytes),
+        );
+        assert.deepStrictEqual(response, {
+          report: "inventory",
+          edition: "default",
+          revision,
+        });
+      });
+
+      yield* verify(first.version, "initial");
+
+      const { outputs: second } = yield* stacks.apply(
+        yield* declare("revised"),
+      );
+      assert.strictEqual(second.aliasArn, first.aliasArn);
+      assert.notStrictEqual(second.version, first.version);
+      yield* verify(second.version, "revised");
+
+      const { outputs: restored } = yield* stacks.apply(
+        yield* declare("rollback"),
+      );
+      assert.deepStrictEqual(restored, first);
+      yield* verify(first.version, "initial");
+
+      yield* stacks.destroy(empty);
+      const failure = yield* invoke.pipe(Effect.flip);
+      assert.isTrue(
+        AwsServiceError.hasCode("ResourceNotFoundException")(failure),
+      );
+      assert.isEmpty(state.ownedResources(yield* state.readSavedStates(name)));
+    }).pipe(Effect.scoped, Effect.provide(awsIntegrationStackLayer)),
   300_000,
 );
