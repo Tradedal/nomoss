@@ -8,6 +8,8 @@ import {
   AWSApiMappingRequestSchema,
   AWSApiMappingResourceSchema,
 } from "../providers/aws/generated/resources/apigatewayv2/apimapping.js";
+import { AWSKeyGroupResourceSchema } from "../providers/aws/generated/resources/cloudfront/keygroup.js";
+import { AWSPublicKeyResourceSchema } from "../providers/aws/generated/resources/cloudfront/publickey.js";
 import {
   AWSRuleRequestSchema,
   AWSRuleResourceSchema,
@@ -35,6 +37,71 @@ import {
   resourcePlannerLayer,
 } from "../src/core/stack/planner.js";
 import { ResourceStateSchema } from "../src/core/state/resourceState.js";
+
+it.effect(
+  "A teardown plan for two signing keys removes their key group once before either key",
+  () =>
+    Effect.gen(function* () {
+      const planner = yield* ResourcePlanner;
+      const signingKey = (logicalId: string, Id: string) =>
+        ResourceNodeSchema.make({
+          key: { logicalId },
+          schema: AWSPublicKeyResourceSchema,
+          props: {
+            PublicKeyConfig: {
+              CallerReference: logicalId,
+              Name: logicalId,
+              EncodedKey: `test-key-${logicalId}`,
+            },
+          },
+          outputs: { Id },
+        });
+
+      const original = signingKey("Original", "K1");
+      const revised = signingKey("Revised", "K2");
+      const unrelated = signingKey("Unrelated", "K3");
+      const group = ResourceNodeSchema.make({
+        key: { logicalId: "SignedDownloads" },
+        schema: AWSKeyGroupResourceSchema,
+        props: { KeyGroupConfig: { Name: "downloads", Items: ["K1", "K2"] } },
+        outputs: { Id: "G1" },
+      });
+
+      const graph = Graph.directed<ResourceNode, DependencyEdge>((graph) => {
+        const originalIndex = Graph.addNode(graph, original);
+        const revisedIndex = Graph.addNode(graph, revised);
+        const groupIndex = Graph.addNode(graph, group);
+        Graph.addNode(graph, unrelated);
+
+        Graph.addEdge(graph, originalIndex, groupIndex, {
+          kind: "property",
+          property: ["KeyGroupConfig", "Items", "0"],
+          sourceProperty: "Id",
+        });
+        Graph.addEdge(graph, revisedIndex, groupIndex, {
+          kind: "property",
+          property: ["KeyGroupConfig", "Items", "1"],
+          sourceProperty: "Id",
+        });
+      });
+
+      const applied = [original, revised, group, unrelated];
+      const plan = yield* planner.planFromGraph(
+        "signed-downloads",
+        graph,
+        applied,
+        applied,
+        [],
+        [original.key, { logicalId: "AlreadyRemoved" }, revised.key],
+      );
+
+      const actions = Arr.flatten(plan.destroy).map(
+        ({ node }) => node.key.logicalId,
+      );
+      assert.strictEqual(actions[0], "SignedDownloads");
+      assert.sameMembers(actions, ["SignedDownloads", "Original", "Revised"]);
+    }).pipe(Effect.provide(resourcePlannerLayer)),
+);
 
 it.effect(
   "A route change plans an API update and leaves its domain mapping unchanged",

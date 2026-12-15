@@ -7,6 +7,7 @@ import {
   Graph,
   HashMap,
   HashSet,
+  Iterable,
   JsonPatch,
   JsonPointer,
   Layer,
@@ -75,40 +76,6 @@ const batchDepthOrder = (direction: "forward" | "reverse") =>
     Match.when("forward", () => Order.Number),
     Match.orElse(() => Order.flip(Order.Number)),
   );
-
-/**
- * collectDestroyDependents includes resources that would still depend on a
- * requested removal. This selection allows teardown to remove those
- * dependents before their source resources.
- */
-const collectDestroyDependents = (
-  desired: ResourceDependencyGraph,
-  remaining: ReadonlyArray<Graph.NodeIndex>,
-  selected: HashSet.HashSet<string>,
-): HashSet.HashSet<string> =>
-  Option.match(Arr.head(remaining), {
-    onNone: () => selected,
-    onSome: (index) =>
-      Option.match(
-        Option.filter(
-          Graph.getNode(desired, index),
-          (node) => HashSet.has(selected, node.key.logicalId) === false,
-        ),
-        {
-          onNone: () =>
-            collectDestroyDependents(desired, Arr.drop(remaining, 1), selected),
-          onSome: (node) =>
-            collectDestroyDependents(
-              desired,
-              Arr.appendAll(
-                Arr.drop(remaining, 1),
-                Graph.neighborsDirected(desired, index, "outgoing"),
-              ),
-              HashSet.add(selected, node.key.logicalId),
-            ),
-        },
-      ),
-  });
 
 /**
  * selectDestroyActions returns teardown actions for the selected resource
@@ -577,24 +544,33 @@ export class ResourcePlanner extends Context.Service<ResourcePlanner>()(id, {
           ([index, node]) => [node.key.logicalId, index] as const,
         ),
       );
+
     /**
-     * destroyKeysFor returns requested teardown roots and their reachable
-     * dependents. Roots absent from the graph select nothing; shared dependents
-     * appear only once even when several roots reach them.
+     * The planner skips requested logical IDs absent from the desired graph
+     * because Graph.bfs requires existing start indexes. The remaining roots
+     * share one outgoing traversal so a dependent that uses several requested
+     * resources receives only one teardown action.
+     *
+     * @see ../../../refs/effect/packages/effect/src/Graph.ts (Graph.bfs, SearchConfig and Graph.values)
      */
     const destroyKeysFor = (
       desired: ResourceDependencyGraph,
       destroyRoots: ReadonlyArray<ResourceKey>,
-    ) =>
-      resourceIndexes(desired).pipe((indexByKey) =>
-        Arr.reduce(destroyRoots, HashSet.empty<string>(), (selected, root) =>
-          Option.match(HashMap.get(indexByKey, root.logicalId), {
-            onNone: () => selected,
-            onSome: (index) =>
-              collectDestroyDependents(desired, [index], selected),
-          }),
+    ) => {
+      const indexByKey = resourceIndexes(desired);
+      const start = Arr.getSomes(
+        Iterable.map(destroyRoots, (root) =>
+          HashMap.get(indexByKey, root.logicalId),
         ),
       );
+
+      return HashSet.fromIterable(
+        Iterable.map(
+          Graph.values(Graph.bfs(desired, { start, direction: "outgoing" })),
+          (node) => node.key.logicalId,
+        ),
+      );
+    };
 
     /**
      * destroyBatches returns teardown actions for the selected roots and their
