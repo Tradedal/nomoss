@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.0.13](https://github.com/Tradedal/nomoss/compare/v0.0.12...v0.0.13) (2026-12-15)
+
+### Lambda
+
+Deploy local ZIPs, publish versions, and move an alias between releases without changing its invocation address. Stacks can also manage function URLs, layer grants, queue triggers, code signing, web functions, and MicroVMs.
+
+### CloudFront
+
+Publish functions and attach them to distributions in one stack. Manage tenant routing, private origins, cache policies, and field-level encryption. A single update can remove a signing key from its group and retire it.
+
+### Upgrading
+
+Local Lambda ZIPs require AWS bootstrap v2. Run `update` on the existing bootstrap stack with its original state store, then set `bootstrap: "assets"` in `withAwsStackCommands`. Existing S3 ZIPs and container images still work with v1.
+
 ## [0.0.12](https://github.com/Tradedal/nomoss/compare/v0.0.11...v0.0.12) (2026-12-12)
 
 ### Choosing a package
