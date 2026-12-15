@@ -10,7 +10,7 @@ Place cases that need AWS, Stripe, the macOS Keychain, or a checked-out provider
 
 ## Run workflows that wait for provider propagation
 
-The regular integration run omits cases tagged `long`, even when you select a service or file. Use that tag for workflows that spend several minutes waiting for successive provider changes or teardown. CloudFront signing key rotation waits for the same distribution to serve and then reject signed requests. The tagged Route 53 workflows wait for successive record changes to reach the name servers. The Lambda alias rollback and the check that reads the preconfigured CloudFront site remain in the regular run.
+The regular integration run omits cases tagged `long`, even when you select a service or file. Use that tag for workflows that wait several minutes for provider changes or teardown. CloudFront signing key rotation waits for the same distribution to serve and then reject signed requests. The tagged Route 53 workflows wait for record changes to reach the name servers. The Application Load Balancer workflow waits for provisioning and for EC2 to release the subnets after deletion. The Lambda alias rollback and the check that reads the preconfigured CloudFront site remain in the regular run.
 
 ```sh
 NOMOSS_LONG_INTEGRATION=1 yarn exec vitest run --config vitest.integration.config.ts --pool forks --tags-filter=long

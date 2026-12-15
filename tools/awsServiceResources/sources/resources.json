@@ -2043,11 +2043,19 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ec2-securitygroupegress.json",
+      "management": {
+        "module": "ec2/securityGroupRule",
+        "export": "SecurityGroupEgressPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "f3c640d96a4946cb8c7286af6f24f97133947169bdea5834882f739fa7ea39d5"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ec2-securitygroupingress.json",
+      "management": {
+        "module": "ec2/securityGroupRule",
+        "export": "SecurityGroupIngressPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "65311d490390cc379cf01e94d7faf52220911c2970e3a6cc8854a26d2b9dbe70"
     },
@@ -2461,6 +2469,10 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-elasticloadbalancingv2-loadbalancer.json",
+      "management": {
+        "module": "elasticloadbalancingv2/loadBalancer",
+        "export": "LoadBalancerPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "bc8681ae20a7598f902d09a369ea2f3944cd09ff99aef4120878e59c76160cdf"
     },
@@ -2535,6 +2547,10 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ecs-cluster.json",
+      "management": {
+        "module": "ecs/cluster",
+        "export": "EcsClusterPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "3f1760fdd339c35e2fcf2ffbfaa5e6718243706760285676735738b94a44a71c"
     },
@@ -2560,6 +2576,10 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-rds-dbsubnetgroup.json",
+      "management": {
+        "module": "rds/dbSubnetGroup",
+        "export": "RdsDbSubnetGroupPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "a7edbf8b6a0f3212d20e44f4cfc153ac46f9df46da859cccef8eb0a5c0b55ae5"
     }

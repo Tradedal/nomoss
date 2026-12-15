@@ -1139,6 +1139,50 @@ export const awsManagementCatalog = {
       };
     },
   },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:ec2:securitygroupegress:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "ec2",
+        resource: "securitygroupegress",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/ec2/securityGroupRule.js"
+        );
+        const declaration = await import(
+          "./resources/ec2/securitygroupegress.js"
+        );
+        return {
+          policy: policyModule.SecurityGroupEgressPolicy,
+          schema: declaration.AWSSecurityGroupEgressResourceSchema,
+          outputsSchema: declaration.AWSSecurityGroupEgressOutputsSchema,
+        };
+      },
+    },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:ec2:securitygroupingress:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "ec2",
+        resource: "securitygroupingress",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/ec2/securityGroupRule.js"
+        );
+        const declaration = await import(
+          "./resources/ec2/securitygroupingress.js"
+        );
+        return {
+          policy: policyModule.SecurityGroupIngressPolicy,
+          schema: declaration.AWSSecurityGroupIngressResourceSchema,
+          outputsSchema: declaration.AWSSecurityGroupIngressOutputsSchema,
+        };
+      },
+    },
   "nomoss/providers/resourceCommandPolicyLayer/aws:ec2:subnet:create": {
     resourceType: {
       provider: "aws",
@@ -1252,6 +1296,45 @@ export const awsManagementCatalog = {
       };
     },
   },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:ecs:cluster:create": {
+    resourceType: {
+      provider: "aws",
+      service: "ecs",
+      resource: "cluster",
+      operation: "create",
+    },
+    load: async () => {
+      const policyModule = await import("../management/ecs/cluster.js");
+      const declaration = await import("./resources/ecs/cluster.js");
+      return {
+        policy: policyModule.EcsClusterPolicy,
+        schema: declaration.AWSClusterResourceSchema,
+        outputsSchema: declaration.AWSClusterOutputsSchema,
+      };
+    },
+  },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:elasticloadbalancingv2:loadbalancer:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "elasticloadbalancingv2",
+        resource: "loadbalancer",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/elasticloadbalancingv2/loadBalancer.js"
+        );
+        const declaration = await import(
+          "./resources/elasticloadbalancingv2/loadbalancer.js"
+        );
+        return {
+          policy: policyModule.LoadBalancerPolicy,
+          schema: declaration.AWSLoadBalancerResourceSchema,
+          outputsSchema: declaration.AWSLoadBalancerOutputsSchema,
+        };
+      },
+    },
   "nomoss/providers/resourceCommandPolicyLayer/aws:events:rule:create": {
     resourceType: {
       provider: "aws",
@@ -1705,6 +1788,23 @@ export const awsManagementCatalog = {
         policy: policyModule.ResourceSharePolicy,
         schema: declaration.AWSResourceShareResourceSchema,
         outputsSchema: declaration.AWSResourceShareOutputsSchema,
+      };
+    },
+  },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:rds:dbsubnetgroup:create": {
+    resourceType: {
+      provider: "aws",
+      service: "rds",
+      resource: "dbsubnetgroup",
+      operation: "create",
+    },
+    load: async () => {
+      const policyModule = await import("../management/rds/dbSubnetGroup.js");
+      const declaration = await import("./resources/rds/dbsubnetgroup.js");
+      return {
+        policy: policyModule.RdsDbSubnetGroupPolicy,
+        schema: declaration.AWSDBSubnetGroupResourceSchema,
+        outputsSchema: declaration.AWSDBSubnetGroupOutputsSchema,
       };
     },
   },
