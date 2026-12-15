@@ -25,5 +25,6 @@ The CDK bootstrap template expires older S3 object versions and stops incomplete
 
 ## Tasks
 
+- [ ] Add `nomoss bootstrap` to generate a readable Nomoss stack for the target AWS account and region. Users should be able to review the IAM permissions, S3 bucket settings and SSM parameters before any AWS changes, then manually deploy the same file they reviewed. Prefer a simple TypeScript template that reuses the [existing bootstrap declarations](../providers/aws/awsBootstrapResources.ts).
 - [ ] A complete ZIP can outlive the stack operation that uploaded it. The bootstrap bucket aborts incomplete uploads, but complete archives need a record of which stacks or pending deployments still reference them. Applications choose their own state stores, so one stack's state cannot establish that a shared object is unused. Keep the ZIP while its use is uncertain. Start the rollback period only after Nomoss can account for all references and expire the ZIP after that period.
 - [ ] Operators need to know when a deployment requires the new bootstrap version. Record the version 2 requirement for local Lambda assets in the release notes. Verify an interrupted upgrade in a live bootstrap stack before treating that recovery path as tested against AWS.
