@@ -22,8 +22,8 @@ The counts compare the [management registry](../providers/aws/generated/manageme
 | --- | --- | ---: | ---: |
 | `dev` at `77bfe3ce` | Lambda | 13 | 6 |
 | `dev` at `77bfe3ce` | CloudFront | 20 | 5 |
-| `feature/aws-lambda-coverage` at `b4aec5c1` | Lambda | 13 | 13 |
-| `feature/aws-cloudfront-coverage` at `a7ffa58d` | CloudFront | 20 | 19 |
+| `feature/aws-lambda-coverage` at `a08d942b` | Lambda | 13 | 13 |
+| `feature/aws-cloudfront-coverage` at `46305d10` | CloudFront | 20 | 19 |
 
 The CloudFront branch excludes StreamingDistribution. AWS discontinued RTMP distributions on December 31, 2020, so the pinned model retains legacy operations for a type that the service has retired. The [CloudFront Developer Guide history](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/WhatsNew.html) records the retirement.
 
@@ -38,12 +38,13 @@ The [existing policy pattern](../docs/development/effect-native-development.md#d
 - [x] The [Lambda stack test](../tests/aws/lambdaFunctionLifecycle.test.ts) revoked access to a published layer version. The version and the function grant remained available until teardown.
 - [x] The [CloudFront stack test](../tests/aws/cloudFrontPolicies.test.ts) removed language preferences from the cache key and origin request and changed the viewer response header. All three policies kept their IDs. Both new tests used AWS fixtures and verified that teardown cleared saved state.
 - [x] The [viewer function test](../tests/aws/cloudFrontFunction.test.ts) publishes code and attaches it to a distribution. A second apply publishes revised code while the distribution keeps the original ARN. Teardown removes both resources after the declarations disappear.
-- [x] The [signing key test](../tests/aws/cloudFrontKeyGroups.test.ts) rotates public keys without replacing the key group. Apply both keys during the overlap, then apply the new membership before removing the old key declaration. A single apply that also removes the old declaration can attempt deletion while the group still uses the key.
+- [x] The [signing key test](../tests/aws/cloudFrontKeyGroups.test.ts) rotates public keys without replacing the key group. After the overlap, one apply stops trusting the old key and removes it. The planner preserves the old key until the group update succeeds.
 - [x] The [observability test](../tests/aws/cloudFrontObservability.test.ts) changes real-time log sampling and removes the extra CloudWatch metrics subscription. The site's distribution and log configuration keep their identifiers.
 - [x] The [edge configuration tests](../tests/aws/cloudFrontConfiguration.test.ts) retain a function's associated key value store after a description change, increase staging traffic at the same continuous deployment policy ID, and retain the canonical S3 principal when the origin access identity's comment changes. A staging policy takes an existing staging distribution's DNS name.
 - [x] The [deployment test](../tests/aws/cloudFrontDeployments.test.ts) waits for the VPC origin, Anycast IP list, and trust store to finish deploying. A second apply changes the private origin port, address family, and CA certificate bundle at the existing resource IDs.
 - [x] The [tenant test](../tests/aws/cloudFrontTenants.test.ts) publishes a connection function, associates it with a multi-tenant distribution, and routes a tenant through a connection group. A rollout changes the domain, updates the LIVE function, and enables IPv6 while keeping the routing hostname. Teardown disables the tenant and group before deleting them.
 - [x] The [field-level encryption test](../tests/aws/cloudFrontFieldLevelEncryption.test.ts) declares a public key, encryption profile, configuration, and distribution. The stack adds a form field to the encrypted profile while the deployed distribution keeps its association.
+- [x] On `feature/aws-lambda-coverage` at `a08d942b`, the release fixture moves an alias to a new function version and rolls back while callers keep the same ARN. The event source and signing fixtures connect an SQS queue to a function and enforce code signing. The managed compute fixtures cover capacity providers, MicroVM images, and network connectors. Commit `2ee9b540` adds four SDK-only resources: Microvm, WebFunction, WebFunctionRevision, and WebFunctionEndpoint. The Lambda branch passed 20 focused tests.
 
 ### CloudFront SDK audit
 
@@ -53,11 +54,10 @@ CopyDistribution creates a staging copy of the existing Distribution type. Cloud
 
 ## Tasks
 
-- [ ] Lambda versions and aliases still change outside the stack, so the stack cannot roll back those changes. A deployment should move an alias to new code and restore the prior version while callers keep the same address. Close the remaining gaps in Lambda resource management, including the Function policy, so the stack can apply and reverse changes where AWS permits it.
+- [ ] Run the Lambda release workflow against AWS. Verify that invoking the same alias before the release, after publishing the new version, and after rollback reaches the expected code.
 - [ ] A function can depend on a layer that another account publishes. A live deployment should show that the function can use the declared version and that the stack can revoke its grant while preserving unrelated grants.
-- [ ] A stack cannot yet connect a queue to a Lambda function or enforce a code signature through a declaration. The [Lambda tracker](dev-attempts_aws-lambda.md) describes the workloads that prove those policies work. Full coverage also requires a review of the pinned SDK for resources with an independent lifecycle that CloudFormation omits.
+- [ ] Run the Lambda event source and signing workflows against AWS. Verify that the function processes work from the declared queue and Lambda rejects code that fails the declared signing policy. The [Lambda tracker](dev-attempts_aws-lambda.md) records the Function policy work separately.
 - [ ] Run the CloudFront Function workflow against AWS. After changing the function or its associated policies, verify that the public URL returns the intended result while the private origin denies direct requests. The local test confirms publication, configuration, and dependency order.
-- [ ] Fix the shared stack ordering for an apply that updates a key group and removes a retired public key declaration together. CloudFront must confirm that the group no longer trusts the key before the stack sends the delete request. The staged rotation in the signing key test remains usable until the planner orders the combined change correctly.
 - [ ] Copies of schemas and lifecycle code leave more places to fix the same problem as coverage grows. Reuse the generated SDK contracts and the shared lifecycle in both services. When several resources follow the same AWS rule, express it once and reuse it. A retry should continue with the resource recorded in state. Teardown should still find that resource after the application removes its declaration.
 
 ## Integration
@@ -68,4 +68,6 @@ Merge commit `358c4810` brought the branch into `dev` in the primary worktree. T
 
 The `.nomoss/worktrees/cloudfront-coverage` worktree prepares `feature/aws-cloudfront-coverage` for local `dev`. The CloudFront lifecycle commits are `f68014f9` for viewer functions, `d7e5519e` for signing keys, `b218e43a` for logs and monitoring, `ed3e7891` for edge configuration, `108016c5` for network and trust resources, `7b275840` for tenant routing, and `a7ffa58d` for field-level encryption. Commit `f8626a60` retains modeled XML list members in SDK declarations while the provider continues to encode XML requests and decode XML responses through the same wire codec.
 
-At `a7ffa58d`, declaration and registry generation, the project type check, scoped Biome checks, and the Git whitespace check passed. The AWS client and CloudFront fixture suites passed 29 tests. The resource catalog suite passed 24 tests. Run the checks again after merging the CloudFront and Lambda branches, which both add entries to the declaration manifest and management registry.
+At `a7ffa58d`, declaration and registry generation, the project type check, scoped Biome checks, and the Git whitespace check passed. The AWS client and CloudFront fixture suites passed 29 tests. The resource catalog suite passed 24 tests. When merging the CloudFront and Lambda branches, retain both sets of imports in the [SDK resource catalog](../tools/awsServiceResources/sources/sdkResources.ts) and rerun the generator and focused checks on local `dev`.
+
+Commit `46305d10` adds the shared removal ordering used by the signing key rotation. The project type check, scoped Biome checks, and Git whitespace check passed, along with 37 tests across the planner, stack, renderer, and CloudFront suites.
