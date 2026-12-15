@@ -98,9 +98,10 @@ const xmlStructure = Schema.Union([
   xmlFields,
 ]);
 
-// The canonical schema still validates application values. A suspended XML
-// link lets Effect retain optional keys when it derives the wire codec.
-// See node_modules/effect/src/Schema.ts (declareConstructor and toCodecStringTree).
+// The XML link retains optional keys for HTTP requests. The ISO link exposes
+// the same modeled fields to declaration generation without XML wrapper
+// elements.
+// See refs/effect/packages/effect/src/Schema.ts (declareConstructor, toCodecIso and toCodecStringTree).
 const xmlEncoded = <S extends Schema.Constraint>(
   logical: S,
   wire: () => Schema.Constraint,
@@ -111,6 +112,8 @@ const xmlEncoded = <S extends Schema.Constraint>(
       (input, _declaration, options) =>
         SchemaParser.decodeUnknownEffect(type)(input, options),
     {
+      toCodecIso: ([type]) =>
+        new SchemaAST.Link(type.ast, SchemaTransformation.passthrough()),
       toCodecStringTree: () =>
         new SchemaAST.Link(
           Schema.suspend(wire).ast,

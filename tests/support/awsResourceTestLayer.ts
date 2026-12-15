@@ -32,6 +32,7 @@ import { makeAwsAcmResponseFixture } from "./awsAcmResponseFixture.js";
 import { makeAwsAmplifyResponseFixture } from "./awsAmplifyResponseFixture.js";
 import { makeAwsApiGatewayResponseFixture } from "./awsApiGatewayResponseFixture.js";
 import { makeAwsBootstrapAssetFixture } from "./awsBootstrapAssetFixture.js";
+import { makeAwsCloudFrontResponseFixture } from "./awsCloudFrontResponseFixture.js";
 import { makeAwsEc2ResponseFixture } from "./awsEc2ResponseFixture.js";
 import { makeAwsEcrResponseFixture } from "./awsEcrResponseFixture.js";
 import { makeAwsIamResponseFixture } from "./awsIamResponseFixture.js";
@@ -77,6 +78,7 @@ export class AwsResponseFixture extends Context.Service<AwsResponseFixture>()(
       const acm = yield* makeAwsAcmResponseFixture;
       const amplify = yield* makeAwsAmplifyResponseFixture;
       const gateway = yield* makeAwsApiGatewayResponseFixture;
+      const cloudFront = yield* makeAwsCloudFrontResponseFixture(account);
       const ec2 = yield* makeAwsEc2ResponseFixture;
       const assets = yield* makeAwsBootstrapAssetFixture(account, region);
       const lambda = yield* makeAwsLambdaResponseFixture(region, assets);
@@ -167,6 +169,27 @@ export class AwsResponseFixture extends Context.Service<AwsResponseFixture>()(
           path: url.pathname,
           body: request.body,
         }).pipe(
+          Match.when(
+            {
+              origin: "https://cloudfront.amazonaws.com",
+              path: (path: string) =>
+                /^\/2020-05-31\/(function|distributions?|public-key|key-group|key-value-store|continuous-deployment-policy|origin-access-identity|(?:get-|delete-)?realtime-log-config|anycast-ip-list|vpc-origin|trust-store|connection-function|connection-group|distribution-tenant|field-level-encryption(?:-profile)?)(\/|$)/.test(
+                  path,
+                ),
+            },
+            ({ method, body }) =>
+              cloudFront(
+                method,
+                url,
+                request.headers["if-match"],
+                Match.value(body).pipe(
+                  Match.tag("Uint8Array", ({ body }) =>
+                    new TextDecoder().decode(body),
+                  ),
+                  Match.orElse(() => ""),
+                ),
+              ),
+          ),
           Match.when(
             { origin: "https://cloudfront.amazonaws.com" },
             ({ method, path, body }) => {
@@ -365,7 +388,7 @@ const awsResourceTestDependencies = Layer.mergeAll(
     Layer.provideMerge(
       Layer.effect(AwsResponseFixture, AwsResponseFixture.make),
     ),
-    Layer.provide(Digest.layerWebCrypto),
+    Layer.provide([Digest.layerWebCrypto, SecureRandom.layerWebCrypto]),
   ),
   awsClientConfigLayerFromProvider.pipe(
     Layer.provide([

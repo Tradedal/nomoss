@@ -583,13 +583,14 @@ export type PlanAction =
 export const PlanAction = Data.taggedEnum<PlanAction>();
 
 /**
- * The ResourcePlan type separates changes to the desired graph from explicit
- * teardown. Later batches wait for earlier batches to finish, and operations
- * inside a replacement retain their own reviewed execution order.
+ * Apply removes independent resources before running changes to the desired
+ * graph. A resource that a pending update still uses remains owned until the
+ * update succeeds. Explicit teardown uses its own removal order.
  */
 export type ResourcePlan = {
   readonly createOrUpdate: ReadonlyArray<ReadonlyArray<PlanAction>>;
   readonly delete: ReadonlyArray<ReadonlyArray<PlanAction>>;
+  readonly deleteAfterUpdate?: ReadonlyArray<ReadonlyArray<PlanAction>>;
   readonly destroy: ReadonlyArray<ReadonlyArray<PlanAction>>;
 };
 
