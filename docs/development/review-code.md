@@ -82,12 +82,14 @@ The [resource management development guide](effect-native-development.md#combine
 
 - [ ] Use [What each test proves](testing.md#what-each-test-proves) to classify evidence by the public operation and the result asserted. In the review, identify the automated cases that ran and record one-off provider checks separately.
 
-- [ ] For each resource management case, identify the requirement, the action taken through the public stack API, and the observation that would distinguish correct behavior from a regression. Apply the [resource test structure](testing.md#structure-resource-management-tests) before accepting the case. Move declaration details out of the workflow and remove assertions that only confirm fixture inputs. A new case must cover a specific outcome the existing cases leave open.
+- [ ] Reject new or expanded unit and integration tests for [routine, low-level resource management changes](testing.md#choose-resource-management-coverage). Reviewers **must not** request or perform test reruns for these changes. For other resource management changes, check which specific regression the test can detect.
+
+- [ ] Check each test title against the action and the asserted result. For a [stack workflow](testing.md#structure-resource-management-tests), name the change the caller makes and the outcome the stack must preserve or produce. Remove assertions that only confirm fixture inputs or describe how the provider works.
 
 - [ ] Follow each behavior test through the production operation. Use the shared fixture and real consumer so the test exercises that operation. Keep the provider responses the fixture needs. Verify the results the consumer receives after a write or a retry when the requirement covers those outcomes.
 
 - [ ] Compare changed assertions, snapshots, and examples with the accepted behavior before accepting them. Correct evidence that merely follows the new implementation or uses an available internal API in place of the required public API. Add coverage only for a specific behavior gap under the [testing contract](testing.md).
 
-- [ ] Run scoped Biome lint, the project Effect and TypeScript check, and the smallest relevant behavior suites under the [linting workflow](linting.md). Confirm that the checks processed the completed changes. Retain valid results for unchanged work, repeat checks after relevant repairs, and report failures outside the batch without expanding the assignment.
+- [ ] Run scoped Biome lint and the project Effect and TypeScript check. Follow the [linting workflow](linting.md) to determine whether a behavior test is needed. Confirm that the checks processed the completed changes. Retain valid results for unchanged work, repeat checks after relevant repairs, and report failures outside the batch without expanding the assignment.
 
 - [ ] Review changed comments and documentation through the writing checks in [review-docs.md](review-docs.md#meaning-and-requirements).

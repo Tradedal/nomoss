@@ -26,7 +26,7 @@ A service test belongs in a file named after the service with the suffix .test.t
 
 The required result determines which operation a test exercises. A pure domain rule can be checked with input values and its result or failure. Provider translation needs a response passed through the production provider service, followed by an assertion about the observation or failure it returns. Reconciliation needs controlled provider observations and a check of saved state. An apply workflow needs the production service call so assertions can follow provider actions in dependency order, read saved lifecycle transitions, and verify resource cleanup.
 
-Keep a small number of live tests for behavior that depends on the provider. Run the relevant test after changing generation or execution. Use a focused test when a failure leaves a specific question open.
+For resource management changes, [decide whether testing is necessary](#choose-resource-management-coverage) before selecting a suite.
 
 A regression test must fail for a realistic defect in the production operation and pass when that operation delivers the required result. Assertions that observe that result must remain valid after an internal refactor. Library documentation provides evidence for library guarantees, so new tests are needed when the unresolved question concerns Nomoss behavior.
 
@@ -48,7 +48,19 @@ Run the public command with the arguments an operator uses. Check how the comman
 
 ### Resource management tests
 
-Declare a resource and run the lifecycle operation through the public stack API. Read the provider to confirm the change and inspect saved state to verify what Nomoss records about the resource. For an update that preserves identity, read the resource using its original ID. For teardown, verify that the owned resource and its saved record are gone. Include independently owned resources in the assertions when the scenario requires them to survive. The [S3 resource test](../../tests/integration/aws/s3/bucket.integration.test.ts#L180) applies a bucket declaration and updates it before destroying the stack.
+For a stack workflow, declare a resource and run the lifecycle operation through the public stack API. Read the provider to confirm the change and inspect saved state to verify what Nomoss records about the resource. For an update that preserves identity, read the resource using its original ID. For teardown, verify that the owned resource and its saved record are gone. Include independently owned resources in the assertions when the scenario requires them to survive. The [S3 resource test](../../tests/integration/aws/s3/bucket.integration.test.ts#L180) applies a bucket declaration and updates it before destroying the stack.
+
+#### Choose resource management coverage
+
+For routine, low-level resource management changes, you **must not** add, extend or rerun unit or integration tests. This rule also covers running a broader suite to exercise the change. Review the code, run scoped lint and the project type check, then stop.
+
+A change is routine when it follows an established lifecycle and existing evidence accounts for the result a caller will see. For example, a new declaration can use the same identity and ownership rules as other resources. Verify its generated mapping against the provider contract. The shared lifecycle tests already cover those rules.
+
+For other resource management changes, identify a specific regression, the result a caller would observe and what existing evidence leaves uncertain. If there is no such gap, stop.
+
+When a gap exists, run the smallest existing case that can resolve it. Add a case only if existing coverage misses that outcome. For example, the [IAM policy tests](../../tests/unit/aws/iam/inlinePolicy.test.ts) exercise how teardown handles a policy changed outside the stack. The fixture supplies the external change. Nomoss decides whether to remove the policy and its ownership record.
+
+Use an integration test only when the unresolved outcome depends on the provider. For example, an SNS subscription can exist while its queue policy prevents delivery. Sending a message through the deployed subscription establishes whether it reaches the queue. Run [long workflows](#run-workflows-that-wait-for-provider-propagation) on demand when the question requires them.
 
 ### Nomoss runtime tests
 
@@ -92,7 +104,7 @@ To check AWS Queue output metadata against the CloudFormation Registry document,
 yarn exec vitest run --config vitest.integration.config.ts tests/integration/codegen/resourceCatalogs.integration.test.ts --pool forks
 ```
 
-After an intentional mapping change, run the same command with --update and review tests/integration/codegen/__snapshots__/resourceCatalogs.integration.test.ts.snap. Regenerate the affected declarations, then run the provider workflow to establish that the configured resource identity works against the service.
+After an intentional mapping change, run the same command with --update and review tests/integration/codegen/__snapshots__/resourceCatalogs.integration.test.ts.snap. Regenerate the affected declarations. If the mapping changes which identity the provider accepts on a subsequent read, run the integration case that reads the resource by its saved identity.
 
 ## Supply test dependencies through shared fixtures
 
@@ -194,6 +206,6 @@ Cleanup deletes Stripe Customer objects, coupons, and webhooks and deactivates t
 
 ## Check the completed change
 
-For implementation work, follow the [linting workflow](linting.md) to lint the files you changed, run the project compiler, and run the smallest relevant behavior test. Run broader checks when they fall within the authorized scope.
+For implementation work, follow the [linting workflow](linting.md) to lint the files you changed and run the project compiler. For resource management, apply the [coverage criteria](#choose-resource-management-coverage) before running any behavior test. For other implementation work, run the smallest relevant behavior test.
 
 For documentation changes, read the complete prose against the applicable contract and verify its links and examples. Biome, TypeScript, and Vitest are unnecessary for prose changes.

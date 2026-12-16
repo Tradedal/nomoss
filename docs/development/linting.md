@@ -28,7 +28,11 @@ Effect tsgo recognizes annotated integer and finite checks, so `schemaNumber` ap
 
 ## Validate the assigned change
 
-Use yarn exec biome lint with the touched file paths during implementation. Run the project typecheck and the smallest relevant Vitest file once the affected operation is clean. Run yarn lint for a repository summary, or the full check command, only during an authorized repository review or release check.
+Use yarn exec biome lint with the touched file paths during implementation. Run the project typecheck once the affected operation is clean.
+
+For [routine, low-level resource management changes](testing.md#choose-resource-management-coverage), stop after review, scoped lint and the project type check. You **must not** run Vitest for these changes. For other resource management changes, run Vitest only when the coverage criteria identify an unresolved risk.
+
+For code outside resource management, run the smallest relevant Vitest file. Run yarn lint for a repository summary, or the full check command, only during an authorized repository review or release check.
 
 The `yarn typecheck:tsgo` command runs `effect-tsgo tsc --build . --checkers 1` with the project configuration. It checks Effect service requirements and public types together with TypeScript errors. Run the project check to establish whether the application's service graph is valid. A check of one file lacks the dependencies and configuration needed to answer that question.
 
