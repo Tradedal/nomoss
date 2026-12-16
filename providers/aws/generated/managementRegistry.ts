@@ -1463,6 +1463,28 @@ export const awsManagementCatalog = {
       };
     },
   },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:elasticloadbalancingv2:listenercertificate:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "elasticloadbalancingv2",
+        resource: "listenercertificate",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/elasticloadbalancingv2/listenerCertificate.js"
+        );
+        const declaration = await import(
+          "./resources/elasticloadbalancingv2/listenercertificate.js"
+        );
+        return {
+          policy: policyModule.ListenerCertificatePolicy,
+          schema: declaration.AWSListenerCertificateResourceSchema,
+          outputsSchema: declaration.AWSListenerCertificateOutputsSchema,
+        };
+      },
+    },
   "nomoss/providers/resourceCommandPolicyLayer/aws:elasticloadbalancingv2:loadbalancer:create":
     {
       resourceType: {
@@ -1485,6 +1507,28 @@ export const awsManagementCatalog = {
         };
       },
     },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:elasticloadbalancingv2:targetgroup:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "elasticloadbalancingv2",
+        resource: "targetgroup",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/elasticloadbalancingv2/targetGroup.js"
+        );
+        const declaration = await import(
+          "./resources/elasticloadbalancingv2/targetgroup.js"
+        );
+        return {
+          policy: policyModule.TargetGroupPolicy,
+          schema: declaration.AWSTargetGroupResourceSchema,
+          outputsSchema: declaration.AWSTargetGroupOutputsSchema,
+        };
+      },
+    },
   "nomoss/providers/resourceCommandPolicyLayer/aws:events:rule:create": {
     resourceType: {
       provider: "aws",
@@ -1502,6 +1546,92 @@ export const awsManagementCatalog = {
       };
     },
   },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:eventschemas:discoverer:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "eventschemas",
+        resource: "discoverer",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/eventschemas/discoverer.js"
+        );
+        const declaration = await import(
+          "./resources/eventschemas/discoverer.js"
+        );
+        return {
+          policy: policyModule.DiscovererPolicy,
+          schema: declaration.AWSDiscovererResourceSchema,
+          outputsSchema: declaration.AWSDiscovererOutputsSchema,
+        };
+      },
+    },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:eventschemas:registry:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "eventschemas",
+        resource: "registry",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/eventschemas/registry.js"
+        );
+        const declaration = await import(
+          "./resources/eventschemas/registry.js"
+        );
+        return {
+          policy: policyModule.RegistryPolicy,
+          schema: declaration.AWSRegistryResourceSchema,
+          outputsSchema: declaration.AWSRegistryOutputsSchema,
+        };
+      },
+    },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:eventschemas:registrypolicy:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "eventschemas",
+        resource: "registrypolicy",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/eventschemas/registry.js"
+        );
+        const declaration = await import(
+          "./resources/eventschemas/registrypolicy.js"
+        );
+        return {
+          policy: policyModule.RegistryResourcePolicy,
+          schema: declaration.AWSRegistryPolicyResourceSchema,
+          outputsSchema: declaration.AWSRegistryPolicyOutputsSchema,
+        };
+      },
+    },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:eventschemas:schema:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "eventschemas",
+        resource: "schema",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/eventschemas/schema.js"
+        );
+        const declaration = await import("./resources/eventschemas/schema.js");
+        return {
+          policy: policyModule.SchemaPolicy,
+          schema: declaration.AWSSchemaResourceSchema,
+          outputsSchema: declaration.AWSSchemaOutputsSchema,
+        };
+      },
+    },
   "nomoss/providers/resourceCommandPolicyLayer/aws:iam:accesskey:create": {
     resourceType: {
       provider: "aws",
@@ -2417,6 +2547,72 @@ export const awsManagementCatalog = {
       };
     },
   },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:secretsmanager:resourcepolicy:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "secretsmanager",
+        resource: "resourcepolicy",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/secretsmanager/resourcePolicy.js"
+        );
+        const declaration = await import(
+          "./resources/secretsmanager/resourcepolicy.js"
+        );
+        return {
+          policy: policyModule.SecretsManagerResourcePolicy,
+          schema: declaration.AWSResourcePolicyResourceSchema,
+          outputsSchema: declaration.AWSResourcePolicyOutputsSchema,
+        };
+      },
+    },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:secretsmanager:rotationschedule:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "secretsmanager",
+        resource: "rotationschedule",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/secretsmanager/rotationSchedule.js"
+        );
+        const declaration = await import(
+          "./resources/secretsmanager/rotationschedule.js"
+        );
+        return {
+          policy: policyModule.SecretsManagerRotationSchedulePolicy,
+          schema: declaration.AWSRotationScheduleResourceSchema,
+          outputsSchema: declaration.AWSRotationScheduleOutputsSchema,
+        };
+      },
+    },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:secretsmanager:secret:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "secretsmanager",
+        resource: "secret",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/secretsmanager/secret.js"
+        );
+        const declaration = await import(
+          "./resources/secretsmanager/secret.js"
+        );
+        return {
+          policy: policyModule.SecretsManagerSecretPolicy,
+          schema: declaration.AWSSecretResourceSchema,
+          outputsSchema: declaration.AWSSecretOutputsSchema,
+        };
+      },
+    },
   "nomoss/providers/resourceCommandPolicyLayer/aws:sns:subscription:create": {
     resourceType: {
       provider: "aws",
@@ -2561,4 +2757,92 @@ export const awsManagementCatalog = {
       };
     },
   },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:stepfunctions:activity:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "stepfunctions",
+        resource: "activity",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/stepfunctions/activity.js"
+        );
+        const declaration = await import(
+          "./resources/stepfunctions/activity.js"
+        );
+        return {
+          policy: policyModule.StepFunctionsActivityPolicy,
+          schema: declaration.AWSActivityResourceSchema,
+          outputsSchema: declaration.AWSActivityOutputsSchema,
+        };
+      },
+    },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:stepfunctions:statemachine:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "stepfunctions",
+        resource: "statemachine",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/stepfunctions/stateMachine.js"
+        );
+        const declaration = await import(
+          "./resources/stepfunctions/statemachine.js"
+        );
+        return {
+          policy: policyModule.StepFunctionsStateMachinePolicy,
+          schema: declaration.AWSStateMachineResourceSchema,
+          outputsSchema: declaration.AWSStateMachineOutputsSchema,
+        };
+      },
+    },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:stepfunctions:statemachinealias:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "stepfunctions",
+        resource: "statemachinealias",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/stepfunctions/stateMachineAlias.js"
+        );
+        const declaration = await import(
+          "./resources/stepfunctions/statemachinealias.js"
+        );
+        return {
+          policy: policyModule.StepFunctionsStateMachineAliasPolicy,
+          schema: declaration.AWSStateMachineAliasResourceSchema,
+          outputsSchema: declaration.AWSStateMachineAliasOutputsSchema,
+        };
+      },
+    },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:stepfunctions:statemachineversion:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "stepfunctions",
+        resource: "statemachineversion",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/stepfunctions/stateMachineVersion.js"
+        );
+        const declaration = await import(
+          "./resources/stepfunctions/statemachineversion.js"
+        );
+        return {
+          policy: policyModule.StepFunctionsStateMachineVersionPolicy,
+          schema: declaration.AWSStateMachineVersionResourceSchema,
+          outputsSchema: declaration.AWSStateMachineVersionOutputsSchema,
+        };
+      },
+    },
 } as const;

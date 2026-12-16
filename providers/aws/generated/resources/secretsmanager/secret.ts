@@ -158,6 +158,7 @@ export const AWSSecretResourceSchema = ResourceSchemaAnnotationSchema.make({
   resource: "secret",
   operation: "create",
   stateSecretOutputKeys: [],
+  stateSecretInputKeys: ["SecretString", "GenerateSecretString"],
   replacement: {
     order: "createBeforeDestroy",
     properties: [["Name"]],

@@ -1,6 +1,6 @@
 # AWS provider resource coverage
 
-The [management registry](../../providers/aws/generated/managementRegistry.ts) lists native policies for 131 of the 204 generated declarations. The remaining 73 types have declarations only. For adoption of existing resources, see [resource lifecycle operations](resource-operations.md#adopt-an-existing-aws-resource-by-arn).
+The [management registry](../../providers/aws/generated/managementRegistry.ts) lists native policies for 144 of the 204 generated declarations. The remaining 60 types have declarations only. For adoption of existing resources, see [resource lifecycle operations](resource-operations.md#adopt-an-existing-aws-resource-by-arn).
 
 ## Resource types
 
@@ -21,11 +21,11 @@ The [CloudFormation manifest](../../tools/awsServiceResources/sources/resources.
 | [EC2](../../providers/aws/generated/resources/ec2/) | `EIP`, `InternetGateway`, `NatGateway`, `Route`, `RouteTable`, `SecurityGroupEgress`, `SecurityGroupIngress`, `Subnet`, `SubnetRouteTableAssociation`, `VPC`, `VPCEndpoint`, `VPCGatewayAttachment` | `Instance`, `LaunchTemplate`, `SecurityGroup`, `Volume`, `VolumeAttachment`, `VPCPeeringConnection` |
 | [ECR](../../providers/aws/generated/resources/ecr/) | `Repository` | None |
 | [ECS](../../providers/aws/generated/resources/ecs/) | `Cluster` | `Service`, `TaskDefinition` |
-| [Elastic Load Balancing V2](../../providers/aws/generated/resources/elasticloadbalancingv2/) | `LoadBalancer` | `Listener`, `ListenerCertificate`, `ListenerRule`, `TargetGroup` |
+| [Elastic Load Balancing V2](../../providers/aws/generated/resources/elasticloadbalancingv2/) | `ListenerCertificate`, `LoadBalancer`, `TargetGroup` | `Listener`, `ListenerRule` |
 | [EventBridge](../../providers/aws/generated/resources/events/) | `Rule` | `ApiDestination`, `Archive`, `Connection`, `Endpoint`, `EventBus`, `EventBusPolicy` |
 | [EventBridge Pipes](../../providers/aws/generated/resources/pipes/) | `Pipe` | None |
 | [EventBridge Scheduler](../../providers/aws/generated/resources/scheduler/) | None | `Schedule`, `ScheduleGroup` |
-| [EventBridge Schemas](../../providers/aws/generated/resources/eventschemas/) | None | `Discoverer`, `Registry`, `RegistryPolicy`, `Schema` |
+| [EventBridge Schemas](../../providers/aws/generated/resources/eventschemas/) | `Discoverer`, `Registry`, `RegistryPolicy`, `Schema` | None |
 | [IAM](../../providers/aws/generated/resources/iam/) | `AccessKey`, `Group`, `GroupPolicy`, `InstanceProfile`, `ManagedPolicy`, `OIDCProvider`, `Policy`, `Role`, `RolePolicy`, `SAMLProvider`, `ServerCertificate`, `ServiceLinkedRole`, `User`, `UserPolicy`, `UserToGroupAddition` | `VirtualMFADevice` |
 | [Internet Monitor](../../providers/aws/generated/resources/internetmonitor/) | None | `Monitor` |
 | [KMS](../../providers/aws/generated/resources/kms/) | `Alias`, `Key`, `ReplicaKey` | None |
@@ -35,10 +35,10 @@ The [CloudFormation manifest](../../tools/awsServiceResources/sources/resources.
 | [Route 53](../../providers/aws/generated/resources/route53/) | `HealthCheck`, `HostedZone`, `RecordSet`, `RecordSetGroup` | None |
 | [S3](../../providers/aws/generated/resources/s3/) | `Bucket`, `BucketPolicy` | `AccessPoint` |
 | [S3 Tables](../../providers/aws/generated/resources/s3tables/) | None | `TableBucket` |
-| [Secrets Manager](../../providers/aws/generated/resources/secretsmanager/) | None | `ResourcePolicy`, `RotationSchedule`, `Secret`, `SecretTargetAttachment` |
+| [Secrets Manager](../../providers/aws/generated/resources/secretsmanager/) | `ResourcePolicy`, `RotationSchedule`, `Secret` | `SecretTargetAttachment` |
 | [SNS](../../providers/aws/generated/resources/sns/) | `Subscription`, `Topic`, `TopicInlinePolicy`, `TopicPolicy` | None |
 | [SQS](../../providers/aws/generated/resources/sqs/) | `Queue`, `QueueInlinePolicy`, `QueuePolicy` | None |
 | [Systems Manager](../../providers/aws/generated/resources/ssm/) | `Parameter` | `Association`, `Document`, `MaintenanceWindow`, `MaintenanceWindowTarget`, `MaintenanceWindowTask`, `PatchBaseline`, `ResourceDataSync`, `ResourcePolicy` |
-| [Step Functions](../../providers/aws/generated/resources/stepfunctions/) | None | `Activity`, `StateMachine`, `StateMachineAlias`, `StateMachineVersion` |
+| [Step Functions](../../providers/aws/generated/resources/stepfunctions/) | `Activity`, `StateMachine`, `StateMachineAlias`, `StateMachineVersion` | None |
 
 See [AWS SDK service client coverage](aws-sdk-client-coverage.md#full-operation-coverage) for the operations applications can call directly.

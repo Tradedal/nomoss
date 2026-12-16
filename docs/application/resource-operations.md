@@ -6,9 +6,9 @@ The resource lifecycle contract defines how Nomoss turns a declaration into a va
 
 Once the declaration's dependencies resolve, Nomoss validates the creation request, calls the provider, and saves the returned identity and outputs only after they pass validation. A hint selects the intended operation and response model when discovery finds several candidates. Output aliases preserve names already in saved records.
 
-### IAM credentials
+### Credentials in saved resource requests
 
-Set `NOMOSS_STATE_SECRET_STORE=macos-keychain` before deploying an IAM server certificate with a private key. Nomoss saves a Keychain reference in the stack state and reads the key again when it resumes the deployment. The default local store rejects protected inputs before writing the request.
+Set `NOMOSS_STATE_SECRET_STORE=macos-keychain` before deploying an IAM server certificate with a private key or a Secrets Manager secret with `SecretString` or `GenerateSecretString`. Nomoss saves a Keychain reference in the stack state and reads the protected input again when it resumes the deployment. The default local store rejects protected inputs before writing the request.
 
 IAM users support group membership and permissions. Configure console login profiles separately. For SAML providers, supply public metadata and manage private keys separately.
 
