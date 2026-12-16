@@ -5,6 +5,7 @@ import {
   type ModifySubnetAttributeRequest,
   Subnet,
 } from "@nomoss/aws-sdk/ec2/schemas";
+import { AwsServiceError } from "@nomoss/aws-sdk-core/model";
 import {
   Array as Arr,
   Context,
@@ -632,16 +633,22 @@ export class SubnetPolicy extends Context.Service<SubnetPolicy>()(
       });
 
       /**
-       * The destroy service method can remove a subnet before its ACL
-       * association becomes visible. EC2 can refuse deletion while network
-       * interfaces remain in the subnet.
+       * EC2 refuses to delete a subnet while network interfaces remain.
+       * A deleted load balancer can disappear from its service before EC2
+       * releases those interfaces, so leave time for EC2 to finish cleanup.
        *
        * @see ../../../../refs/aws-api-models/models/ec2/service/2016-11-15/ec2-2016-11-15.json (DeleteSubnet)
+       * @see ../../../../src/core/resource/resourceStabilization.ts (retrySchedule)
        */
+      const subnetRemovalRetries = stabilization.retrySchedule(
+        AwsServiceError.hasCode("DependencyViolation"),
+        timeout,
+      );
       const destroy = deletion.remove(({ identity }) =>
-        ec2
-          .deleteSubnet(identity)
-          .pipe(Effect.catchIf(missingSubnet, () => Effect.void)),
+        ec2.deleteSubnet(identity).pipe(
+          Effect.retry(subnetRemovalRetries),
+          Effect.catchIf(missingSubnet, () => Effect.void),
+        ),
       );
 
       const execute = Effect.fn("ResourceLifecycle.execute")(

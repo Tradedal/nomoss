@@ -92,6 +92,7 @@ export const AWSUserResourceSchema = ResourceSchemaAnnotationSchema.make({
   resource: "user",
   operation: "create",
   stateSecretOutputKeys: [],
+  stateSecretInputKeys: ["LoginProfile"],
   replacement: {
     order: "createBeforeDestroy",
     properties: [["UserName"]],

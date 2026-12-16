@@ -170,6 +170,7 @@ export const AWSTargetGroupResourceSchema = ResourceSchemaAnnotationSchema.make(
         ["VpcId"],
         ["Protocol"],
         ["IpAddressType"],
+        ["TargetControlPort"],
       ],
     },
     primaryIdentifier: ["/properties/TargetGroupArn"],

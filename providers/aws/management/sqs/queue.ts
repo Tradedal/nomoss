@@ -230,6 +230,10 @@ export class SqsQueuePolicy extends Context.Service<SqsQueuePolicy>()(
           },
         );
 
+        // SQS can return a queue URL before dependent policy writes can use it.
+        // See refs/aws-api-models/models/sqs/service/2012-11-05/sqs-2012-11-05.json (CreateQueue, one-second wait).
+        yield* Effect.sleep("1 second");
+
         const tagChanges = tags.reconcile(ownedTags);
 
         return yield* afterConfiguration.pipe(

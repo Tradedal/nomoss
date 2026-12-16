@@ -108,6 +108,7 @@ export const AWSSAMLProviderResourceSchema =
     resource: "samlprovider",
     operation: "create",
     stateSecretOutputKeys: [],
+    stateSecretInputKeys: ["AddPrivateKey"],
     replacement: {
       order: "createBeforeDestroy",
       properties: [["Name"], ["AddPrivateKey"], ["RemovePrivateKey"]],

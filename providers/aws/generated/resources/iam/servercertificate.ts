@@ -87,6 +87,7 @@ export const AWSServerCertificateResourceSchema =
     resource: "servercertificate",
     operation: "create",
     stateSecretOutputKeys: [],
+    stateSecretInputKeys: ["PrivateKey"],
     replacement: {
       order: "createBeforeDestroy",
       properties: [

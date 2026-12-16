@@ -1,0 +1,183 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Prepare an AWS account and region for Nomoss stack deployments.
+
+Parameters:
+  Qualifier:
+    Type: String
+    Default: default
+    AllowedPattern: "^[a-z0-9]{1,9}$"
+    Description: Selects a bootstrap installation within this account and region.
+  TrustedRoleArn:
+    Type: String
+    Description: IAM role that can assume the Nomoss deploy and lookup roles.
+    AllowedPattern: "arn:[a-z0-9-]+:iam::[0-9]{12}:role/.+"
+  DeployPolicyArn:
+    Type: String
+    Description: IAM policy to attach to the Nomoss deploy role.
+    AllowedPattern: "arn:[a-z0-9-]+:iam::(aws|[0-9]{12}):policy/.+"
+  ExistingAssetBucket:
+    Type: String
+    Default: ""
+    Description: Existing general purpose S3 bucket owned by this account in this region. Leave empty to create the default bucket. Keep the original value on updates.
+    AllowedPattern: "^$|^[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]$"
+
+Conditions:
+  CreateAssetBucket:
+    Fn::Equals:
+      - Ref: ExistingAssetBucket
+      - ""
+
+Resources:
+  NomossAssets:
+    Type: AWS::S3::Bucket
+    Condition: CreateAssetBucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      BucketName:
+        Fn::Sub: nomoss-${Qualifier}-assets-${AWS::AccountId}-${AWS::Region}
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      OwnershipControls:
+        Rules:
+          - ObjectOwnership: BucketOwnerEnforced
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      VersioningConfiguration:
+        Status: Enabled
+      LifecycleConfiguration:
+        Rules:
+          - Id: AbortIncompleteNomossUploads
+            Prefix:
+              Fn::Sub: nomoss/${Qualifier}/lambda/
+            Status: Enabled
+            AbortIncompleteMultipartUpload:
+              DaysAfterInitiation: 1
+
+  NomossDeploy:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName:
+        Fn::Sub: nomoss-${Qualifier}-deploy-role-${AWS::AccountId}-${AWS::Region}
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Action: sts:AssumeRole
+            Principal:
+              AWS:
+                Ref: TrustedRoleArn
+      ManagedPolicyArns:
+        - Ref: DeployPolicyArn
+      Policies:
+        - PolicyName: ReadNomossBootstrapVersion
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: ssm:GetParameter
+                Resource:
+                  - Fn::Sub: arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter/nomoss/bootstrap/${Qualifier}/version
+                  - Fn::Sub: arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter/nomoss/bootstrap/${Qualifier}/assets-bucket
+        - PolicyName: PublishNomossAssets
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action:
+                  - s3:GetObject
+                  - s3:GetObjectVersion
+                  - s3:PutObject
+                Resource:
+                  Fn::Sub:
+                    - arn:${AWS::Partition}:s3:::${Bucket}/nomoss/${Qualifier}/lambda/*
+                    - Bucket:
+                        Fn::If:
+                          - CreateAssetBucket
+                          - Ref: NomossAssets
+                          - Ref: ExistingAssetBucket
+      Tags:
+        - Key: nomoss:bootstrap-qualifier
+          Value:
+            Ref: Qualifier
+        - Key: nomoss:bootstrap-role
+          Value: deploy
+
+  NomossLookup:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName:
+        Fn::Sub: nomoss-${Qualifier}-lookup-role-${AWS::AccountId}-${AWS::Region}
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Action: sts:AssumeRole
+            Principal:
+              AWS:
+                Ref: TrustedRoleArn
+      ManagedPolicyArns:
+        - Fn::Sub: arn:${AWS::Partition}:iam::aws:policy/ReadOnlyAccess
+      Policies:
+        - PolicyName: DenyKeyDecryption
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Deny
+                Action: kms:Decrypt
+                Resource: "*"
+      Tags:
+        - Key: nomoss:bootstrap-qualifier
+          Value:
+            Ref: Qualifier
+        - Key: nomoss:bootstrap-role
+          Value: lookup
+
+  NomossBootstrapAssetsBucket:
+    Type: AWS::SSM::Parameter
+    Properties:
+      Name:
+        Fn::Sub: /nomoss/bootstrap/${Qualifier}/assets-bucket
+      Type: String
+      Value:
+        Fn::If:
+          - CreateAssetBucket
+          - Ref: NomossAssets
+          - Ref: ExistingAssetBucket
+      Tags:
+        nomoss:bootstrap-qualifier:
+          Ref: Qualifier
+
+  NomossBootstrapVersion:
+    Type: AWS::SSM::Parameter
+    DependsOn:
+      - NomossDeploy
+      - NomossLookup
+      - NomossBootstrapAssetsBucket
+    Properties:
+      Name:
+        Fn::Sub: /nomoss/bootstrap/${Qualifier}/version
+      Type: String
+      Value: "2"
+      Tags:
+        nomoss:bootstrap-qualifier:
+          Ref: Qualifier
+
+Outputs:
+  AssetsBucketName:
+    Value:
+      Fn::If:
+        - CreateAssetBucket
+        - Ref: NomossAssets
+        - Ref: ExistingAssetBucket
+  DeployRoleArn:
+    Value:
+      Fn::GetAtt: [NomossDeploy, Arn]
+  LookupRoleArn:
+    Value:
+      Fn::GetAtt: [NomossLookup, Arn]
