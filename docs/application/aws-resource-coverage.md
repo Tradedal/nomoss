@@ -1,6 +1,6 @@
 # AWS provider resource coverage
 
-The [management registry](../../providers/aws/generated/managementRegistry.ts) lists native policies for 98 of the 204 generated declarations. The remaining 106 types have declarations only. For adoption of existing resources, see [resource lifecycle operations](resource-operations.md#adopt-an-existing-aws-resource-by-arn).
+The [management registry](../../providers/aws/generated/managementRegistry.ts) lists native policies for 131 of the 204 generated declarations. The remaining 73 types have declarations only. For adoption of existing resources, see [resource lifecycle operations](resource-operations.md#adopt-an-existing-aws-resource-by-arn).
 
 ## Resource types
 
@@ -14,30 +14,30 @@ The [CloudFormation manifest](../../tools/awsServiceResources/sources/resources.
 | [AppSync](../../providers/aws/generated/resources/appsync/) | None | `Api`, `ApiCache`, `ApiKey`, `ChannelNamespace`, `DataSource`, `DomainName`, `DomainNameApiAssociation`, `FunctionConfiguration`, `GraphQLApi`, `GraphQLSchema`, `Resolver`, `SourceApiAssociation` |
 | [Certificate Manager (ACM)](../../providers/aws/generated/resources/certificatemanager/) | `Certificate` | None |
 | [CloudFront](../../providers/aws/generated/resources/cloudfront/) | `AnycastIpList`, `CachePolicy`, `CloudFrontOriginAccessIdentity`, `ConnectionFunction`, `ConnectionGroup`, `ContinuousDeploymentPolicy`, `Distribution`, `DistributionTenant`, `FieldLevelEncryptionConfig`†, `FieldLevelEncryptionProfile`†, `Function`, `KeyGroup`, `KeyValueStore`, `MonitoringSubscription`, `OriginAccessControl`, `OriginRequestPolicy`, `PublicKey`, `RealtimeLogConfig`, `ResponseHeadersPolicy`, `TrustStore`, `VpcOrigin` | None |
-| [CloudWatch](../../providers/aws/generated/resources/cloudwatch/) | `Alarm` | `CompositeAlarm`, `Dashboard` |
-| [CloudWatch Logs](../../providers/aws/generated/resources/logs/) | `LogGroup` | `LogStream`, `MetricFilter`, `ResourcePolicy`, `SubscriptionFilter` |
-| [Cognito](../../providers/aws/generated/resources/cognito/) | `UserPool`, `UserPoolClient`, `UserPoolDomain` | `IdentityPool`, `IdentityPoolRoleAttachment`, `UserPoolGroup`, `UserPoolIdentityProvider`, `UserPoolResourceServer` |
+| [CloudWatch](../../providers/aws/generated/resources/cloudwatch/) | `Alarm`, `CompositeAlarm`, `Dashboard` | None |
+| [CloudWatch Logs](../../providers/aws/generated/resources/logs/) | `LogGroup`, `LogStream`, `MetricFilter`, `ResourcePolicy`, `SubscriptionFilter` | None |
+| [Cognito](../../providers/aws/generated/resources/cognito/) | `IdentityPool`, `IdentityPoolRoleAttachment`, `UserPool`, `UserPoolClient`, `UserPoolDomain`, `UserPoolGroup`, `UserPoolIdentityProvider`, `UserPoolResourceServer` | None |
 | [DynamoDB](../../providers/aws/generated/resources/dynamodb/) | `Table` | `GlobalTable` |
 | [EC2](../../providers/aws/generated/resources/ec2/) | `EIP`, `InternetGateway`, `NatGateway`, `Route`, `RouteTable`, `SecurityGroupEgress`, `SecurityGroupIngress`, `Subnet`, `SubnetRouteTableAssociation`, `VPC`, `VPCEndpoint`, `VPCGatewayAttachment` | `Instance`, `LaunchTemplate`, `SecurityGroup`, `Volume`, `VolumeAttachment`, `VPCPeeringConnection` |
 | [ECR](../../providers/aws/generated/resources/ecr/) | `Repository` | None |
 | [ECS](../../providers/aws/generated/resources/ecs/) | `Cluster` | `Service`, `TaskDefinition` |
 | [Elastic Load Balancing V2](../../providers/aws/generated/resources/elasticloadbalancingv2/) | `LoadBalancer` | `Listener`, `ListenerCertificate`, `ListenerRule`, `TargetGroup` |
 | [EventBridge](../../providers/aws/generated/resources/events/) | `Rule` | `ApiDestination`, `Archive`, `Connection`, `Endpoint`, `EventBus`, `EventBusPolicy` |
-| [EventBridge Pipes](../../providers/aws/generated/resources/pipes/) | None | `Pipe` |
+| [EventBridge Pipes](../../providers/aws/generated/resources/pipes/) | `Pipe` | None |
 | [EventBridge Scheduler](../../providers/aws/generated/resources/scheduler/) | None | `Schedule`, `ScheduleGroup` |
 | [EventBridge Schemas](../../providers/aws/generated/resources/eventschemas/) | None | `Discoverer`, `Registry`, `RegistryPolicy`, `Schema` |
-| [IAM](../../providers/aws/generated/resources/iam/) | `GroupPolicy`, `Role`, `RolePolicy`, `UserPolicy` | `AccessKey`, `Group`, `InstanceProfile`, `ManagedPolicy`, `OIDCProvider`, `Policy`, `SAMLProvider`, `ServerCertificate`, `ServiceLinkedRole`, `User`, `UserToGroupAddition`, `VirtualMFADevice` |
+| [IAM](../../providers/aws/generated/resources/iam/) | `AccessKey`, `Group`, `GroupPolicy`, `InstanceProfile`, `ManagedPolicy`, `OIDCProvider`, `Policy`, `Role`, `RolePolicy`, `SAMLProvider`, `ServerCertificate`, `ServiceLinkedRole`, `User`, `UserPolicy`, `UserToGroupAddition` | `VirtualMFADevice` |
 | [Internet Monitor](../../providers/aws/generated/resources/internetmonitor/) | None | `Monitor` |
-| [KMS](../../providers/aws/generated/resources/kms/) | None | `Alias`, `Key`, `ReplicaKey` |
+| [KMS](../../providers/aws/generated/resources/kms/) | `Alias`, `Key`, `ReplicaKey` | None |
 | [Lambda](../../providers/aws/generated/resources/lambda/) | `Alias`, `CapacityProvider`, `CodeSigningConfig`, `EventInvokeConfig`, `EventSourceMapping`, `Function`, `LayerVersion`, `LayerVersionPermission`, `Microvm`†, `MicrovmImage`, `NetworkConnector`, `Permission`, `Url`, `Version`, `WebFunction`†, `WebFunctionEndpoint`†, `WebFunctionRevision`† | None |
 | [Resource Access Manager](../../providers/aws/generated/resources/ram/) | `ResourceShare` | None |
 | [RDS](../../providers/aws/generated/resources/rds/) | `DBSubnetGroup` | `DBCluster`, `DBInstance` |
-| [Route 53](../../providers/aws/generated/resources/route53/) | `HostedZone`, `RecordSet` | `HealthCheck`, `RecordSetGroup` |
+| [Route 53](../../providers/aws/generated/resources/route53/) | `HealthCheck`, `HostedZone`, `RecordSet`, `RecordSetGroup` | None |
 | [S3](../../providers/aws/generated/resources/s3/) | `Bucket`, `BucketPolicy` | `AccessPoint` |
 | [S3 Tables](../../providers/aws/generated/resources/s3tables/) | None | `TableBucket` |
 | [Secrets Manager](../../providers/aws/generated/resources/secretsmanager/) | None | `ResourcePolicy`, `RotationSchedule`, `Secret`, `SecretTargetAttachment` |
-| [SNS](../../providers/aws/generated/resources/sns/) | None | `Subscription`, `Topic`, `TopicInlinePolicy`, `TopicPolicy` |
-| [SQS](../../providers/aws/generated/resources/sqs/) | `Queue`, `QueueInlinePolicy` | `QueuePolicy` |
+| [SNS](../../providers/aws/generated/resources/sns/) | `Subscription`, `Topic`, `TopicInlinePolicy`, `TopicPolicy` | None |
+| [SQS](../../providers/aws/generated/resources/sqs/) | `Queue`, `QueueInlinePolicy`, `QueuePolicy` | None |
 | [Systems Manager](../../providers/aws/generated/resources/ssm/) | `Parameter` | `Association`, `Document`, `MaintenanceWindow`, `MaintenanceWindowTarget`, `MaintenanceWindowTask`, `PatchBaseline`, `ResourceDataSync`, `ResourcePolicy` |
 | [Step Functions](../../providers/aws/generated/resources/stepfunctions/) | None | `Activity`, `StateMachine`, `StateMachineAlias`, `StateMachineVersion` |
 

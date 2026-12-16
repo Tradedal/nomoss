@@ -541,6 +541,7 @@ export class AwsServiceResourceDeclarations extends Context.Service<AwsServiceRe
           readonly relationshipValuePrefixes: Readonly<Record<string, string>>;
           readonly assetProperties: ReadonlyArray<string>;
           readonly stateSecretOutputKeys?: ReadonlyArray<string>;
+          readonly stateSecretInputKeys?: ResourceSchemaAnnotation["stateSecretInputKeys"];
           readonly stableOutputsOnUpdate?: ResourceSchemaAnnotation["stableOutputsOnUpdate"];
         },
         outputBindingModule: string,
@@ -635,12 +636,20 @@ export class AwsServiceResourceDeclarations extends Context.Service<AwsServiceRe
           primaryIdentifier: registry.primaryIdentifier,
         });
 
+        const inputMetadata = Option.match(
+          Option.fromUndefinedOr(prepared.stateSecretInputKeys),
+          {
+            onNone: () => metadata,
+            onSome: (stateSecretInputKeys) =>
+              Struct.assign(metadata, { stateSecretInputKeys }),
+          },
+        );
         const outputMetadata = Option.match(
           Option.fromUndefinedOr(prepared.stableOutputsOnUpdate),
           {
-            onNone: () => metadata,
+            onNone: () => inputMetadata,
             onSome: (stableOutputsOnUpdate) =>
-              Struct.assign(metadata, { stableOutputsOnUpdate }),
+              Struct.assign(inputMetadata, { stableOutputsOnUpdate }),
           },
         );
 

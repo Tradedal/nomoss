@@ -333,6 +333,29 @@ export class AwsServiceResourceSources extends Context.Service<AwsServiceResourc
             const stableOutputs = selected.stableOutputsOnUpdate ?? [];
 
             yield* Effect.forEach(
+              selected.stateSecretInputKeys ?? [],
+              (key) =>
+                Effect.fail(
+                  new ResourceSourceInvalid({
+                    typeName: definition.typeName,
+                    message: `Secret input "${key}" must name a write-only property or its parent.`,
+                  }),
+                ).pipe(
+                  Effect.when(
+                    Effect.succeed(
+                      !Arr.some(
+                        definition.writeOnlyProperties,
+                        (path) =>
+                          path === propertyPath(key) ||
+                          path.startsWith(`${propertyPath(key)}/`),
+                      ),
+                    ),
+                  ),
+                ),
+              { discard: true },
+            );
+
+            yield* Effect.forEach(
               stableOutputs,
               (key) =>
                 Effect.fail(
@@ -364,6 +387,7 @@ export class AwsServiceResourceSources extends Context.Service<AwsServiceResourc
               assetProperties: selected.assetProperties ?? [],
               management: selected.management,
               stateSecretOutputKeys: selected.stateSecretOutputKeys ?? [],
+              stateSecretInputKeys: selected.stateSecretInputKeys,
               stableOutputsOnUpdate: selected.stableOutputsOnUpdate,
               relationshipValuePrefixes:
                 selected.relationshipValuePrefixes ?? {},

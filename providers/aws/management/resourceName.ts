@@ -1,4 +1,4 @@
-import { Effect, Schema, String as Str } from "effect";
+import { Effect, Option, Schema, String as Str } from "effect";
 import { Digest } from "effect/crypto";
 import {
   type ResourceNode,
@@ -36,3 +36,19 @@ export const makeAwsResourceName = Effect.map(Digest.Digest, (digest) =>
     return `nomoss-${Str.takeLeft(48)(hash)}`;
   }),
 );
+
+/**
+ * A declared name takes precedence. Only unnamed resources need the stack
+ * context and generation that determine a repeatable name during recovery.
+ *
+ * @see ../../../refs/effect/packages/effect/src/Option.ts (match)
+ */
+export const resolveAwsResourceName = (
+  generate: Effect.Success<typeof makeAwsResourceName>,
+  node: ResourceNode,
+  declared: string | undefined,
+) =>
+  Option.match(Option.fromUndefinedOr(declared), {
+    onNone: () => generate(node),
+    onSome: Effect.succeed,
+  });

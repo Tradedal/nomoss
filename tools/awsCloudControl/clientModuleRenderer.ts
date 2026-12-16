@@ -2,13 +2,17 @@ import {
   Array as Arr,
   Context,
   Effect,
+  Iterable,
   Match,
+  MutableHashMap,
+  MutableHashSet,
   Option,
   Order,
   Path,
+  pipe,
   Record,
 } from "effect";
-import { Node, Project, type SourceFile, SyntaxKind } from "ts-morph";
+import { Node, Project, type SourceFile, SyntaxKind, ts } from "ts-morph";
 import { addSchemaModuleImports } from "../codegen/schemaModuleImports.js";
 import { print } from "../codegen/typeScriptNodes.js";
 import type {
@@ -17,11 +21,12 @@ import type {
 } from "./clientModuleDefinition.js";
 
 /**
- * The nameModuleImports function emits a runtime import only for a binding
- * the generated code reads as a value. Its local aliases keep provider
- * names such as String separate from Effect's exports.
+ * A global, a generated declaration or another import may already use the
+ * export's name. In that case, type and value references must use the same
+ * local alias.
  *
- * @see ../../node_modules/ts-morph/lib/ts-morph.d.ts (SourceFile.addImportDeclarations and Node.getDescendantsOfKind)
+ * @see ../../node_modules/ts-morph/lib/ts-morph.d.ts (Node.getSymbolsInScope and ImportDeclaration.addNamedImports)
+ * @see ../../refs/effect/packages/effect/src/Iterable.ts (range and findFirst)
  */
 const nameModuleImports = (file: SourceFile) => {
   const namespaces = Record.fromEntries(
@@ -34,6 +39,42 @@ const nameModuleImports = (file: SourceFile) => {
       ),
     ),
   );
+
+  const occupied = MutableHashSet.fromIterable(
+    file
+      .getSymbolsInScope(
+        ts.SymbolFlags.Value | ts.SymbolFlags.Type | ts.SymbolFlags.Alias,
+      )
+      .map((symbol) => symbol.getName())
+      .filter((name) => !Record.has(namespaces, name)),
+  );
+  const bindings = MutableHashMap.empty<readonly [string, string], string>();
+
+  const binding = (namespace: string, member: string) => {
+    const key = [namespace, member] as const;
+
+    return MutableHashMap.get(bindings, key).pipe(
+      Option.getOrElse(() => {
+        const prefix = `${namespace}_${member}`;
+        const name = pipe(
+          Iterable.range(2),
+          Iterable.map((index) => `${prefix}_${index}`),
+          Iterable.prepend(prefix),
+          Iterable.prepend(member),
+          Iterable.findFirst(
+            (candidate) => !MutableHashSet.has(occupied, candidate),
+          ),
+          Option.getOrThrow,
+        );
+
+        MutableHashSet.add(occupied, name);
+        MutableHashMap.set(bindings, key, name);
+
+        return name;
+      }),
+    );
+  };
+
   const uses = Arr.flatMap(
     file.getDescendantsOfKind(SyntaxKind.Identifier),
     (identifier) => {
@@ -64,7 +105,7 @@ const nameModuleImports = (file: SourceFile) => {
         Option.map(({ member, node, typeOnly }) => ({
           namespace,
           member,
-          alias: `${namespace}_${member}`,
+          alias: binding(namespace, member),
           typeOnly,
           start: node.getStart(),
           end: node.getEnd(),
@@ -93,7 +134,12 @@ const nameModuleImports = (file: SourceFile) => {
         const imports = Record.collect(
           Arr.groupBy(members, ({ alias }) => alias),
           (alias, references) => ({
-            alias,
+            alias: Option.getOrUndefined(
+              Option.liftPredicate(
+                alias,
+                (name) => name !== references[0].member,
+              ),
+            ),
             name: references[0].member,
             isTypeOnly: Arr.every(references, ({ typeOnly }) => typeOnly),
           }),
@@ -123,10 +169,7 @@ export class AwsClientModuleRenderer extends Context.Service<AwsClientModuleRend
   {
     make: Effect.gen(function* () {
       const path = yield* Path.Path;
-      const entryProject = new Project({
-        useInMemoryFileSystem: true,
-        skipLoadingLibFiles: true,
-      });
+      const entryProject = new Project({ useInMemoryFileSystem: true });
 
       const renderFile = ({
         name,

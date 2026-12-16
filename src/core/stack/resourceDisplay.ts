@@ -38,7 +38,10 @@ const propertyPath = (pointer: string): ResourcePropertyPath =>
  */
 export const sensitiveProperties = (node: ResourceNode) =>
   Arr.appendAll(
-    node.sensitivePropertyPaths ?? [],
+    Arr.appendAll(
+      node.sensitivePropertyPaths ?? [],
+      Arr.map(node.schema.stateSecretInputKeys ?? [], (key) => [key]),
+    ),
     Arr.map(node.schema.cloudControl?.writeOnlyProperties ?? [], (pointer) =>
       Arr.drop(propertyPath(pointer), 1),
     ),

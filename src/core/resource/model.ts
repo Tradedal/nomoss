@@ -425,6 +425,16 @@ export const ResourceSchemaAnnotationSchema = Schema.Struct({
   resource: Schema.NonEmptyString,
   operation: Schema.Literals(["create", "read", "update", "delete"]),
   stateSecretOutputKeys: Schema.Array(Schema.NonEmptyString),
+  /**
+   * A write-only credential can appear in a saved request before AWS
+   * receives it. Protect the entire property when it contains a secret,
+   * including nested passwords in an IAM login profile.
+   *
+   * @see ../../../refs/cloudformation-resource-schema/README.md (writeOnlyProperties)
+   */
+  stateSecretInputKeys: Schema.optionalKey(
+    Schema.NonEmptyArray(Schema.NonEmptyString),
+  ),
   replacement: Schema.optionalKey(ResourceReplacementSchema),
   /**
    * List an output only if every in-place update preserves its saved value.

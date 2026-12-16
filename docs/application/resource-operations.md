@@ -6,6 +6,12 @@ The resource lifecycle contract defines how Nomoss turns a declaration into a va
 
 Once the declaration's dependencies resolve, Nomoss validates the creation request, calls the provider, and saves the returned identity and outputs only after they pass validation. A hint selects the intended operation and response model when discovery finds several candidates. Output aliases preserve names already in saved records.
 
+### IAM credentials
+
+Set `NOMOSS_STATE_SECRET_STORE=macos-keychain` before deploying an IAM server certificate with a private key. Nomoss saves a Keychain reference in the stack state and reads the key again when it resumes the deployment. The default local store rejects protected inputs before writing the request.
+
+IAM users support group membership and permissions. Configure console login profiles separately. For SAML providers, supply public metadata and manage private keys separately.
+
 ## Adopt an existing AWS resource by ARN
 
 Use [adoptQueue, adoptTopic or adoptRepository](../../providers/aws/management/adoption.ts) inside a stack to take over management of an existing resource. Supply its ARN and a logical ID. The helper returns the same resource entity as a generated declaration. Pass that entity to dependent resources and read its outputs in the stack's output callback.

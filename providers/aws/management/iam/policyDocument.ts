@@ -1,4 +1,11 @@
-import { Array as Arr, JsonPatch, Match, Record, Schema, Struct } from "effect";
+import {
+  Array as Arr,
+  Equivalence,
+  Match,
+  Record,
+  Schema,
+  Struct,
+} from "effect";
 
 /** The policyDocument schema encodes a declared policy as the JSON text IAM accepts. */
 export const policyDocument = Schema.fromJsonString(Schema.JsonObject);
@@ -74,13 +81,10 @@ const normalizePolicyConditions = (policy: Schema.JsonObject) => {
  * The policyEqual function compares IAM permissions after normalizing condition
  * values. An external change to the document must block a destructive write.
  *
- * @see ../../../../refs/effect/packages/effect/src/JsonPatch.ts (get)
+ * @see ../../../../refs/effect/packages/effect/src/Schema.ts (toEquivalence)
+ * @see ../../../../refs/effect/packages/effect/src/Equivalence.ts (mapInput)
  */
-export const policyEqual = (
-  desired: Schema.JsonObject,
-  observed: Schema.JsonObject,
-) =>
-  JsonPatch.get(
-    normalizePolicyConditions(desired),
-    normalizePolicyConditions(observed),
-  ).length === 0;
+export const policyEqual = Equivalence.mapInput(
+  Schema.toEquivalence(Schema.JsonObject),
+  normalizePolicyConditions,
+);

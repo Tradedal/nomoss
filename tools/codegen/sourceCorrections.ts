@@ -8,13 +8,37 @@ import {
   Layer,
   Match,
   Option,
-  Record,
+  Predicate,
   Schema,
 } from "effect";
 import { SourceCorrection } from "./correctionSchemas.js";
 
-const jsonArray = Schema.Array(Schema.Json);
 const decodeObject = Schema.decodeUnknownEffect(Schema.JsonObject);
+const equivalentJson = Schema.toEquivalence(Schema.Json);
+const isJsonObject = (value: Schema.Json): value is Schema.JsonObject =>
+  Predicate.isObject(value);
+const isJsonArray = (value: Schema.Json): value is Schema.JsonArray =>
+  Arr.isArray(value);
+
+const readAt = (source: Schema.JsonObject, path: SourceCorrection["path"]) =>
+  Arr.reduce(path, Option.some<Schema.Json>(source), (parent, segment) =>
+    Option.flatMap(parent, (value) =>
+      Match.value(segment).pipe(
+        Match.when(Match.number, (index) =>
+          Option.liftPredicate(value, isJsonArray).pipe(
+            Option.flatMap((array) => Arr.get(array, index)),
+          ),
+        ),
+        Match.when(Match.string, (key) =>
+          Option.liftPredicate(value, isJsonObject).pipe(
+            Option.filter((object) => Object.hasOwn(object, key)),
+            Option.flatMap((object) => Option.fromUndefinedOr(object[key])),
+          ),
+        ),
+        Match.exhaustive,
+      ),
+    ),
+  );
 
 /**
  * The SourceCorrectionError class identifies the rejected correction and its
@@ -26,27 +50,33 @@ export class SourceCorrectionError extends Data.TaggedError(
 )<{
   readonly correctionId: string;
   readonly path: SourceCorrection["path"];
-  readonly reason: "MissingTarget" | "UnexpectedValue" | "InvalidPatch";
+  readonly reason:
+    | "MissingTarget"
+    | "UnexpectedValue"
+    | "OccupiedDestination"
+    | "InvalidPatch";
   readonly expected: Schema.Json;
   readonly actual: Option.Option<Schema.Json>;
   readonly cause?: unknown;
 }> {}
 
 /**
- * The SourceCorrections service requires each replacement or removal to match
- * the complete expected JSON value before it changes the target. Immutable
- * JSON patches preserve the caller's source document.
+ * The service checks the expected value against the pinned provider document
+ * before it applies a correction. A copy can give selected operations their
+ * own schema while preserving the upstream schema for other operations.
+ *
+ * @see ../../refs/effect/packages/effect/src/JsonPatch.ts (apply)
  */
 export class SourceCorrections extends Context.Service<SourceCorrections>()(
   "nomoss/tools/codegen/sourceCorrections",
   {
     make: Effect.sync(() => {
       /**
-       * The applyCorrection service method returns a corrected document only
-       * after the target matches the expected value. Invalid input fails schema
-       * decoding. Missing targets, changed values, and patch failures produce
-       * SourceCorrectionError. The supplied document remains unchanged on
-       * success and failure.
+       * A source mismatch or occupied copy destination rejects the correction
+       * before model conversion. The same pinned document can then be used
+       * for generation with a corrected manifest.
+       *
+       * @see ../../refs/effect/packages/effect/src/JsonPatch.ts (add and apply)
        */
       const applyCorrection = Effect.fn("SourceCorrections.applyCorrection")(
         function* (snapshot: unknown, input: SourceCorrection) {
@@ -55,38 +85,16 @@ export class SourceCorrections extends Context.Service<SourceCorrections>()(
           const correction =
             yield* Schema.decodeEffect(SourceCorrection)(input);
 
-          const actual = yield* Effect.reduce(
-            correction.path,
-            (): Schema.Json => source,
-            (value: Schema.Json, segment) => {
-              const parentSchema = Match.value(segment).pipe(
-                Match.when(Match.number, () => jsonArray),
-                Match.orElse(() => Schema.JsonObject),
-              );
-
-              return Schema.decodeUnknownEffect(parentSchema)(value).pipe(
-                Effect.map((document) =>
-                  Match.value(document).pipe(
-                    Match.when(
-                      Arr.isArray<
-                        ReadonlyArray<Schema.Json> | Schema.JsonObject
-                      >,
-                      (array) => Arr.get(array, Number(segment)),
-                    ),
-                    Match.orElse((record) =>
-                      Record.get(record, String(segment)),
-                    ),
-                  ),
-                ),
-                Effect.flatMap(Effect.fromOption),
-              );
-            },
-          ).pipe(
+          const origin = Match.value(correction).pipe(
+            Match.when({ op: "copy" }, ({ from }) => from),
+            Match.orElse(({ path }) => path),
+          );
+          const actual = yield* Effect.fromOption(readAt(source, origin)).pipe(
             Effect.mapError(
               (cause) =>
                 new SourceCorrectionError({
                   correctionId: correction.id,
-                  path: correction.path,
+                  path: origin,
                   reason: "MissingTarget",
                   expected: correction.expected,
                   actual: Option.none(),
@@ -97,17 +105,33 @@ export class SourceCorrections extends Context.Service<SourceCorrections>()(
 
           yield* Effect.succeed(actual).pipe(
             Effect.filterOrFail(
-              (value) => JsonPatch.get(value, correction.expected).length === 0,
+              (value) => equivalentJson(value, correction.expected),
               (value) =>
                 new SourceCorrectionError({
                   correctionId: correction.id,
-                  path: correction.path,
+                  path: origin,
                   reason: "UnexpectedValue",
                   expected: correction.expected,
                   actual: Option.some(value),
                 }),
             ),
           );
+
+          yield* Effect.suspend(() =>
+            Option.match(readAt(source, correction.path), {
+              onNone: () => Effect.void,
+              onSome: (value) =>
+                Effect.fail(
+                  new SourceCorrectionError({
+                    correctionId: correction.id,
+                    path: correction.path,
+                    reason: "OccupiedDestination",
+                    expected: correction.expected,
+                    actual: Option.some(value),
+                  }),
+                ),
+            }),
+          ).pipe(Effect.when(Effect.succeed(correction.op === "copy")));
 
           const pointer = Arr.join(
             Arr.map(correction.path, (segment) =>
@@ -135,6 +159,15 @@ export class SourceCorrections extends Context.Service<SourceCorrections>()(
 
               return removal;
             }),
+            Match.when({ op: "copy" }, () => {
+              const copied: JsonPatch.JsonPatchOperation = {
+                op: "add",
+                path: `/${pointer}`,
+                value: actual,
+              };
+
+              return copied;
+            }),
             Match.exhaustive,
           );
 
@@ -159,10 +192,8 @@ export class SourceCorrections extends Context.Service<SourceCorrections>()(
       );
 
       /**
-       * The applyCorrections service method returns the document after every
-       * correction succeeds in its declared order. Later expectations observe
-       * earlier replacements. A rejected entry fails the operation and leaves
-       * the supplied document unchanged.
+       * Each correction sees the result of earlier entries. If any entry fails,
+       * the caller receives the error and retains the original document.
        */
       const applyCorrections = Effect.fn("SourceCorrections.applyCorrections")(
         function* (snapshot: unknown, inputs: ReadonlyArray<SourceCorrection>) {

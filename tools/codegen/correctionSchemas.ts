@@ -2,8 +2,8 @@ import { Schema, Tuple } from "effect";
 
 /**
  * The SourceCorrectionPath schema excludes the document root from source
- * replacements. String segments select object properties, and nonnegative
- * integer segments select array elements. The target must already exist.
+ * corrections. String segments select object properties, and nonnegative
+ * integer segments select array elements.
  */
 export const SourceCorrectionPath = Schema.NonEmptyArray(
   Schema.Union([
@@ -13,13 +13,14 @@ export const SourceCorrectionPath = Schema.NonEmptyArray(
 );
 
 /**
- * The SourceCorrection schema requires an expected JSON value that
- * applyCorrection must match before it replaces or removes a source value.
- * A new field requires a replacement of the object that contains it.
+ * A correction applies only when the upstream value matches its expected
+ * value. Copying a value also requires an unused destination so a new
+ * upstream member cannot be overwritten by a correction.
  */
 export const SourceCorrection = Schema.Union([
   Schema.Struct({ op: Schema.Literal("replace"), value: Schema.Json }),
   Schema.Struct({ op: Schema.Literal("remove") }),
+  Schema.Struct({ op: Schema.Literal("copy"), from: SourceCorrectionPath }),
 ]).mapMembers(
   Tuple.map(
     Schema.fieldsAssign({
