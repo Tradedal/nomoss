@@ -888,6 +888,9 @@ export const AWSListenerRuleResourceSchema =
     resource: "listenerrule",
     operation: "create",
     stateSecretOutputKeys: [],
+    stateSecretInputKeys: [
+      ["Actions", "*", "AuthenticateOidcConfig", "ClientSecret"],
+    ],
     replacement: {
       order: "createBeforeDestroy",
       properties: [["ListenerArn"]],

@@ -15,7 +15,12 @@ import {
 
 import { ChildProcess, ChildProcessSpawner } from "effect/process";
 
-import { type ResourceNode, resourceGeneration } from "../resource/model.js";
+import {
+  collectResourceProperties,
+  isSensitivePath,
+  type ResourceNode,
+  resourceGeneration,
+} from "../resource/model.js";
 import { type ResourceState, ResourceStateSchema } from "./resourceState.js";
 
 /**
@@ -348,14 +353,32 @@ const restoreStateSecretOutput = Effect.fn(
 });
 
 const inputJson = Schema.fromJsonString(Schema.Json);
+
 const inputFields = (node: ResourceNode) =>
   Option.fromUndefinedOr(node.schema.stateSecretInputKeys).pipe(
     Option.flatMap((keys) =>
       Schema.decodeUnknownOption(Schema.JsonObject)(node.props).pipe(
-        Option.map((props) => ({
-          props,
-          keys: Arr.filter(keys, (key) => Record.has(props, key)),
-        })),
+        Option.map((props) => {
+          const paths = Arr.map(keys, Arr.ensure);
+          const parents = Arr.dedupe(paths.map(([key]) => key));
+          const candidates = Record.filter(props, (_, key) =>
+            Arr.contains(parents, key),
+          );
+
+          const selected = collectResourceProperties(
+            candidates,
+            (value, path) =>
+              Option.liftPredicate(
+                path,
+                (location) =>
+                  isSensitivePath(location, paths) ||
+                  (location.length === 1 &&
+                    Schema.is(StateSecretReferenceSchema)(value)),
+              ).pipe(Option.map(([key]) => key)),
+          );
+
+          return { props, keys: Arr.dedupe(selected) };
+        }),
       ),
     ),
   );

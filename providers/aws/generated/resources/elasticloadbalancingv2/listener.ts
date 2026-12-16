@@ -829,6 +829,9 @@ export const AWSListenerResourceSchema = ResourceSchemaAnnotationSchema.make({
   resource: "listener",
   operation: "create",
   stateSecretOutputKeys: [],
+  stateSecretInputKeys: [
+    ["DefaultActions", "*", "AuthenticateOidcConfig", "ClientSecret"],
+  ],
   replacement: {
     order: "createBeforeDestroy",
     properties: [["LoadBalancerArn"]],

@@ -1,6 +1,6 @@
 # AWS provider resource coverage
 
-The [management registry](../../providers/aws/generated/managementRegistry.ts) lists native policies for 144 of the 204 generated declarations. The remaining 60 types have declarations only. For adoption of existing resources, see [resource lifecycle operations](resource-operations.md#adopt-an-existing-aws-resource-by-arn).
+The [management registry](../../providers/aws/generated/managementRegistry.ts) lists native policies for 151 of the 204 generated declarations. The remaining 53 types have declarations only. For adoption of existing resources, see [resource lifecycle operations](resource-operations.md#adopt-an-existing-aws-resource-by-arn).
 
 ## Resource types
 
@@ -17,11 +17,11 @@ The [CloudFormation manifest](../../tools/awsServiceResources/sources/resources.
 | [CloudWatch](../../providers/aws/generated/resources/cloudwatch/) | `Alarm`, `CompositeAlarm`, `Dashboard` | None |
 | [CloudWatch Logs](../../providers/aws/generated/resources/logs/) | `LogGroup`, `LogStream`, `MetricFilter`, `ResourcePolicy`, `SubscriptionFilter` | None |
 | [Cognito](../../providers/aws/generated/resources/cognito/) | `IdentityPool`, `IdentityPoolRoleAttachment`, `UserPool`, `UserPoolClient`, `UserPoolDomain`, `UserPoolGroup`, `UserPoolIdentityProvider`, `UserPoolResourceServer` | None |
-| [DynamoDB](../../providers/aws/generated/resources/dynamodb/) | `Table` | `GlobalTable` |
+| [DynamoDB](../../providers/aws/generated/resources/dynamodb/) | `GlobalTable` (on-demand tables with eventual consistency and replicas specified by region), `Table` | None |
 | [EC2](../../providers/aws/generated/resources/ec2/) | `EIP`, `InternetGateway`, `NatGateway`, `Route`, `RouteTable`, `SecurityGroupEgress`, `SecurityGroupIngress`, `Subnet`, `SubnetRouteTableAssociation`, `VPC`, `VPCEndpoint`, `VPCGatewayAttachment` | `Instance`, `LaunchTemplate`, `SecurityGroup`, `Volume`, `VolumeAttachment`, `VPCPeeringConnection` |
 | [ECR](../../providers/aws/generated/resources/ecr/) | `Repository` | None |
-| [ECS](../../providers/aws/generated/resources/ecs/) | `Cluster` | `Service`, `TaskDefinition` |
-| [Elastic Load Balancing V2](../../providers/aws/generated/resources/elasticloadbalancingv2/) | `ListenerCertificate`, `LoadBalancer`, `TargetGroup` | `Listener`, `ListenerRule` |
+| [ECS](../../providers/aws/generated/resources/ecs/) | `Cluster`, `Service`, `TaskDefinition` | None |
+| [Elastic Load Balancing V2](../../providers/aws/generated/resources/elasticloadbalancingv2/) | `Listener`, `ListenerCertificate`, `ListenerRule`, `LoadBalancer`, `TargetGroup` | None |
 | [EventBridge](../../providers/aws/generated/resources/events/) | `Rule` | `ApiDestination`, `Archive`, `Connection`, `Endpoint`, `EventBus`, `EventBusPolicy` |
 | [EventBridge Pipes](../../providers/aws/generated/resources/pipes/) | `Pipe` | None |
 | [EventBridge Scheduler](../../providers/aws/generated/resources/scheduler/) | None | `Schedule`, `ScheduleGroup` |
@@ -31,7 +31,7 @@ The [CloudFormation manifest](../../tools/awsServiceResources/sources/resources.
 | [KMS](../../providers/aws/generated/resources/kms/) | `Alias`, `Key`, `ReplicaKey` | None |
 | [Lambda](../../providers/aws/generated/resources/lambda/) | `Alias`, `CapacityProvider`, `CodeSigningConfig`, `EventInvokeConfig`, `EventSourceMapping`, `Function`, `LayerVersion`, `LayerVersionPermission`, `Microvm`†, `MicrovmImage`, `NetworkConnector`, `Permission`, `Url`, `Version`, `WebFunction`†, `WebFunctionEndpoint`†, `WebFunctionRevision`† | None |
 | [Resource Access Manager](../../providers/aws/generated/resources/ram/) | `ResourceShare` | None |
-| [RDS](../../providers/aws/generated/resources/rds/) | `DBSubnetGroup` | `DBCluster`, `DBInstance` |
+| [RDS](../../providers/aws/generated/resources/rds/) | `DBCluster`, `DBInstance`, `DBSubnetGroup` | None |
 | [Route 53](../../providers/aws/generated/resources/route53/) | `HealthCheck`, `HostedZone`, `RecordSet`, `RecordSetGroup` | None |
 | [S3](../../providers/aws/generated/resources/s3/) | `Bucket`, `BucketPolicy` | `AccessPoint` |
 | [S3 Tables](../../providers/aws/generated/resources/s3tables/) | None | `TableBucket` |

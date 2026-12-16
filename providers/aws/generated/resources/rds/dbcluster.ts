@@ -282,6 +282,7 @@ export const AWSDBClusterResourceSchema = ResourceSchemaAnnotationSchema.make({
   resource: "dbcluster",
   operation: "create",
   stateSecretOutputKeys: [],
+  stateSecretInputKeys: ["MasterUserPassword"],
   replacement: {
     order: "createBeforeDestroy",
     properties: [

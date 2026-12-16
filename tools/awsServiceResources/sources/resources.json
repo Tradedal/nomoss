@@ -1812,6 +1812,7 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-dynamodb-globaltable.json",
+      "management": { "module": "dynamodb/globalTable", "export": "DynamoDBGlobalTablePolicy" },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "188170dd35631129d94616e7852b2e51830dd98b87bb41db94e3b94db7130e72",
       "corrections": [
@@ -2519,6 +2520,8 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-elasticloadbalancingv2-listener.json",
+      "management": { "module": "elasticloadbalancingv2/listener", "export": "ListenerPolicy" },
+      "stateSecretInputKeys": ["DefaultActions"],
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "fc1f9c53021da203555909b212b5f88fbcb9530bbd3f51c773d2a9d5726e5cf8",
       "corrections": [
@@ -2592,6 +2595,8 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-elasticloadbalancingv2-listenerrule.json",
+      "management": { "module": "elasticloadbalancingv2/listenerRule", "export": "ListenerRulePolicy" },
+      "stateSecretInputKeys": ["Actions"],
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "4fa970449b5474c780fcee742fd03e30efd5928bfbc49edf51b315536c9195e7"
     },
@@ -2715,21 +2720,27 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ecs-service.json",
+      "management": { "module": "ecs/service", "export": "EcsServicePolicy" },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "7577cbe03e981bc8afd7d3fd620b543e9ca53f53a82b6d2e54105effcf5c2626"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ecs-taskdefinition.json",
+      "management": { "module": "ecs/taskDefinition", "export": "EcsTaskDefinitionPolicy" },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "710444fd7b8bf47f89606809b0af4b2a9f7b6a87ff2a7bfc611b8f5b2c52794b"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-rds-dbcluster.json",
+      "management": { "module": "rds/dbCluster", "export": "RdsDbClusterPolicy" },
+      "stateSecretInputKeys": ["MasterUserPassword"],
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "bfb4dd541bacb86c22f4c923eb7d60dc4d496626558e255b24504243a6f4cfad"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-rds-dbinstance.json",
+      "management": { "module": "rds/dbInstance", "export": "RdsDbInstancePolicy" },
+      "stateSecretInputKeys": ["MasterUserPassword", "TdeCredentialPassword"],
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "db182092033e631ad72b8278c77107d1ff2d3268d79601a3da38aebe3027380e"
     },

@@ -1184,6 +1184,26 @@ export const awsManagementCatalog = {
         };
       },
     },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:dynamodb:globaltable:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "dynamodb",
+        resource: "globaltable",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/dynamodb/globalTable.js"
+        );
+        const declaration = await import("./resources/dynamodb/globaltable.js");
+        return {
+          policy: policyModule.DynamoDBGlobalTablePolicy,
+          schema: declaration.AWSGlobalTableResourceSchema,
+          outputsSchema: declaration.AWSGlobalTableOutputsSchema,
+        };
+      },
+    },
   "nomoss/providers/resourceCommandPolicyLayer/aws:dynamodb:table:create": {
     resourceType: {
       provider: "aws",
@@ -1463,6 +1483,62 @@ export const awsManagementCatalog = {
       };
     },
   },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:ecs:service:create": {
+    resourceType: {
+      provider: "aws",
+      service: "ecs",
+      resource: "service",
+      operation: "create",
+    },
+    load: async () => {
+      const policyModule = await import("../management/ecs/service.js");
+      const declaration = await import("./resources/ecs/service.js");
+      return {
+        policy: policyModule.EcsServicePolicy,
+        schema: declaration.AWSServiceResourceSchema,
+        outputsSchema: declaration.AWSServiceOutputsSchema,
+      };
+    },
+  },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:ecs:taskdefinition:create": {
+    resourceType: {
+      provider: "aws",
+      service: "ecs",
+      resource: "taskdefinition",
+      operation: "create",
+    },
+    load: async () => {
+      const policyModule = await import("../management/ecs/taskDefinition.js");
+      const declaration = await import("./resources/ecs/taskdefinition.js");
+      return {
+        policy: policyModule.EcsTaskDefinitionPolicy,
+        schema: declaration.AWSTaskDefinitionResourceSchema,
+        outputsSchema: declaration.AWSTaskDefinitionOutputsSchema,
+      };
+    },
+  },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:elasticloadbalancingv2:listener:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "elasticloadbalancingv2",
+        resource: "listener",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/elasticloadbalancingv2/listener.js"
+        );
+        const declaration = await import(
+          "./resources/elasticloadbalancingv2/listener.js"
+        );
+        return {
+          policy: policyModule.ListenerPolicy,
+          schema: declaration.AWSListenerResourceSchema,
+          outputsSchema: declaration.AWSListenerOutputsSchema,
+        };
+      },
+    },
   "nomoss/providers/resourceCommandPolicyLayer/aws:elasticloadbalancingv2:listenercertificate:create":
     {
       resourceType: {
@@ -1482,6 +1558,28 @@ export const awsManagementCatalog = {
           policy: policyModule.ListenerCertificatePolicy,
           schema: declaration.AWSListenerCertificateResourceSchema,
           outputsSchema: declaration.AWSListenerCertificateOutputsSchema,
+        };
+      },
+    },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:elasticloadbalancingv2:listenerrule:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "elasticloadbalancingv2",
+        resource: "listenerrule",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/elasticloadbalancingv2/listenerRule.js"
+        );
+        const declaration = await import(
+          "./resources/elasticloadbalancingv2/listenerrule.js"
+        );
+        return {
+          policy: policyModule.ListenerRulePolicy,
+          schema: declaration.AWSListenerRuleResourceSchema,
+          outputsSchema: declaration.AWSListenerRuleOutputsSchema,
         };
       },
     },
@@ -2415,6 +2513,40 @@ export const awsManagementCatalog = {
         policy: policyModule.ResourceSharePolicy,
         schema: declaration.AWSResourceShareResourceSchema,
         outputsSchema: declaration.AWSResourceShareOutputsSchema,
+      };
+    },
+  },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:rds:dbcluster:create": {
+    resourceType: {
+      provider: "aws",
+      service: "rds",
+      resource: "dbcluster",
+      operation: "create",
+    },
+    load: async () => {
+      const policyModule = await import("../management/rds/dbCluster.js");
+      const declaration = await import("./resources/rds/dbcluster.js");
+      return {
+        policy: policyModule.RdsDbClusterPolicy,
+        schema: declaration.AWSDBClusterResourceSchema,
+        outputsSchema: declaration.AWSDBClusterOutputsSchema,
+      };
+    },
+  },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:rds:dbinstance:create": {
+    resourceType: {
+      provider: "aws",
+      service: "rds",
+      resource: "dbinstance",
+      operation: "create",
+    },
+    load: async () => {
+      const policyModule = await import("../management/rds/dbInstance.js");
+      const declaration = await import("./resources/rds/dbinstance.js");
+      return {
+        policy: policyModule.RdsDbInstancePolicy,
+        schema: declaration.AWSDBInstanceResourceSchema,
+        outputsSchema: declaration.AWSDBInstanceOutputsSchema,
       };
     },
   },

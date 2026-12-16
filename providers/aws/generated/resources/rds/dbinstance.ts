@@ -297,6 +297,7 @@ export const AWSDBInstanceResourceSchema = ResourceSchemaAnnotationSchema.make({
   resource: "dbinstance",
   operation: "create",
   stateSecretOutputKeys: [],
+  stateSecretInputKeys: ["MasterUserPassword", "TdeCredentialPassword"],
   replacement: {
     order: "createBeforeDestroy",
     properties: [
