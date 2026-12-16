@@ -53,6 +53,7 @@ refs/
 /dist/package/
 !/tsconfig.json
 !/.release-please-manifest.json
+!/.release-please-manifest.dev.json
 !/release-please-config.json
 !/release-please-config.dev.json
 !/providers/aws/sdk/client-core/package.json

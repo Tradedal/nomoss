@@ -15,7 +15,12 @@ import {
 
 import { ChildProcess, ChildProcessSpawner } from "effect/process";
 
-import { type ResourceNode, resourceGeneration } from "../resource/model.js";
+import {
+  collectResourceProperties,
+  isSensitivePath,
+  type ResourceNode,
+  resourceGeneration,
+} from "../resource/model.js";
 import { type ResourceState, ResourceStateSchema } from "./resourceState.js";
 
 /**
@@ -347,6 +352,79 @@ const restoreStateSecretOutput = Effect.fn(
   });
 });
 
+const inputJson = Schema.fromJsonString(Schema.Json);
+
+const inputFields = (node: ResourceNode) =>
+  Option.fromUndefinedOr(node.schema.stateSecretInputKeys).pipe(
+    Option.flatMap((keys) =>
+      Schema.decodeUnknownOption(Schema.JsonObject)(node.props).pipe(
+        Option.map((props) => {
+          const paths = Arr.map(keys, Arr.ensure);
+          const parents = Arr.dedupe(paths.map(([key]) => key));
+          const candidates = Record.filter(props, (_, key) =>
+            Arr.contains(parents, key),
+          );
+
+          const selected = collectResourceProperties(
+            candidates,
+            (value, path) =>
+              Option.liftPredicate(
+                path,
+                (location) =>
+                  isSensitivePath(location, paths) ||
+                  (location.length === 1 &&
+                    Schema.is(StateSecretReferenceSchema)(value)),
+              ).pipe(Option.map(([key]) => key)),
+          );
+
+          return { props, keys: Arr.dedupe(selected) };
+        }),
+      ),
+    ),
+  );
+
+/**
+ * A pending update and the last applied request can contain different
+ * credentials. Each needs its own Keychain entry until the update finishes.
+ * JSON encoding preserves nested properties and trailing PEM newlines.
+ *
+ * @see ../../refs/effect/packages/effect/src/Schema.ts (fromJsonString)
+ */
+const secretInputs = Effect.fn("StateSecretService.secretInputs")(function* <
+  E,
+  R,
+>(
+  node: ResourceNode,
+  operation: "persist" | "restore",
+  transform: (
+    value: Schema.Json,
+    key: string,
+  ) => Effect.Effect<Schema.Json, E, R>,
+) {
+  return yield* inputFields(node).pipe(
+    Option.map(({ props, keys }) =>
+      Effect.reduce(
+        keys,
+        () => props,
+        (result, key) =>
+          transform(props[key], key).pipe(
+            Effect.mapError(
+              (cause) =>
+                new StateSecretServiceError({
+                  key: `${node.key.logicalId}/${key}`,
+                  operation,
+                  cause,
+                }),
+            ),
+            Effect.map((value) => Record.set(result, key, value)),
+          ),
+      ),
+    ),
+    Effect.transposeOption,
+    Effect.map(Option.getOrElse(() => node.props)),
+  );
+});
+
 /**
  * persistResourceNodeSecrets replaces annotated secret outputs with references
  * in the node prepared for storage. Missing optional outputs remain absent,
@@ -354,7 +432,7 @@ const restoreStateSecretOutput = Effect.fn(
  */
 const persistResourceNodeSecrets = Effect.fn(
   "StateSecretService.persistResourceNodeSecrets",
-)(function* (stack: string, node: ResourceNode) {
+)(function* (stack: string, node: ResourceNode, pending = false) {
   const outputs = yield* Schema.decodeUnknownEffect(ResourceOutputRecordSchema)(
     node.outputs,
   ).pipe(
@@ -380,8 +458,23 @@ const persistResourceNodeSecrets = Effect.fn(
       ),
   );
 
+  const slot = Match.value(pending).pipe(
+    Match.when(true, () => "pending"),
+    Match.orElse(() => "input"),
+  );
+
+  const props = yield* secretInputs(node, "persist", (value, key) => {
+    const reference = stateSecretReferenceFor(stack, node, `${slot}/${key}`);
+
+    return Schema.encodeEffect(inputJson)(value).pipe(
+      Effect.flatMap((encoded) => writeMacOSKeychainSecret(reference, encoded)),
+      Effect.map(() => reference),
+    );
+  });
+
   const persistedResourceNode: ResourceNode = {
     ...node,
+    props,
     outputs: Arr.reduce(
       outputUpdates,
       outputs,
@@ -429,8 +522,16 @@ const restoreResourceNodeSecrets = Effect.fn(
       ),
   );
 
+  const props = yield* secretInputs(node, "restore", (value) =>
+    Schema.decodeUnknownEffect(StateSecretReferenceSchema)(value).pipe(
+      Effect.flatMap(readMacOSKeychainSecret),
+      Effect.flatMap(Schema.decodeEffect(inputJson)),
+    ),
+  );
+
   const restoredResourceNode: ResourceNode = {
     ...node,
+    props,
     outputs: Arr.reduce(
       outputUpdates,
       outputs,
@@ -459,7 +560,7 @@ const persistResourceStateSecrets = (
   Match.value(resourceState).pipe(
     Match.tag("Updating", (updating) =>
       Effect.zipWith(
-        persistResourceNodeSecrets(stack, updating.node),
+        persistResourceNodeSecrets(stack, updating.node, true),
         persistResourceNodeSecrets(stack, updating.previous),
         (node, previous) =>
           ResourceStateSchema.make({
@@ -473,7 +574,7 @@ const persistResourceStateSecrets = (
       Effect.zipWith(
         persistResourceNodeSecrets(stack, deleting.node),
         Option.fromUndefinedOr(deleting.pendingUpdate).pipe(
-          Option.map((node) => persistResourceNodeSecrets(stack, node)),
+          Option.map((node) => persistResourceNodeSecrets(stack, node, true)),
           Effect.transposeOption,
         ),
         (node, pending) =>
@@ -535,15 +636,51 @@ const restoreResourceStateSecrets = (resourceState: ResourceState) =>
   );
 
 /**
- * StateSecretServiceDefaultLayer retains secret outputs in local resource
- * state. Applications that select external secret storage use the configured
- * Layer to replace this behavior.
+ * Local state retains provider outputs. Supplying a protected input
+ * requires an external store because the first checkpoint precedes the
+ * provider's validation of the request.
  */
 export const StateSecretServiceDefaultLayer = Layer.succeed(
   StateSecretService,
   {
     persistStateSecrets: (_stack, resourceStates) =>
-      Effect.succeed(resourceStates),
+      Effect.forEach(
+        resourceStates,
+        (state) => {
+          const nodes = Match.value(state).pipe(
+            Match.tag("Updating", ({ node, previous }) => [node, previous]),
+            Match.tag("Deleting", ({ node, pendingUpdate }) => [
+              node,
+              ...Option.toArray(Option.fromUndefinedOr(pendingUpdate)),
+            ]),
+            Match.orElse(({ node }) => [node]),
+          );
+
+          return Effect.forEach(
+            nodes,
+            (node) =>
+              Effect.fail(
+                new StateSecretServiceError({
+                  key: node.key.logicalId,
+                  operation: "persist",
+                  cause:
+                    "Configure external secret storage before supplying protected resource inputs.",
+                }),
+              ).pipe(
+                Effect.when(
+                  Effect.succeed(
+                    Option.exists(
+                      inputFields(node),
+                      ({ keys }) => keys.length > 0,
+                    ),
+                  ),
+                ),
+              ),
+            { discard: true },
+          );
+        },
+        { discard: true },
+      ).pipe(Effect.map(() => resourceStates)),
     restoreStateSecrets: (resourceStates) => Effect.succeed(resourceStates),
   },
 );

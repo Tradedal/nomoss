@@ -9,5 +9,13 @@ export default defineConfig({
       fileURLToPath(new URL(path, import.meta.url)),
     ),
   },
-  test: { include: ["tests/**/*.integration.test.ts"] },
+  test: {
+    include: ["tests/integration/**/*.integration.test.ts"],
+    tags: [
+      {
+        name: "long",
+        description: "Live workflows with several provider propagation waits",
+      },
+    ],
+  },
 });

@@ -332,6 +332,42 @@ export class AwsServiceResourceSources extends Context.Service<AwsServiceResourc
 
             const stableOutputs = selected.stableOutputsOnUpdate ?? [];
 
+            const secretInputs = yield* Effect.forEach(
+              selected.stateSecretInputKeys ?? [],
+              Effect.fnUntraced(function* (key: string) {
+                const paths = Arr.flatMap(
+                  definition.writeOnlyProperties,
+                  (path) =>
+                    Option.fromUndefinedOr(
+                      JsonPointer.parseUriFragment(`#${path}`),
+                    ).pipe(
+                      Option.filter(
+                        ([root, field]) =>
+                          root === "properties" && field === key,
+                      ),
+                      Option.map(Arr.drop(1)),
+                      Option.toArray,
+                    ),
+                );
+
+                yield* Effect.fail(
+                  new ResourceSourceInvalid({
+                    typeName: definition.typeName,
+                    message: `Secret input "${key}" must name a write-only property or its parent.`,
+                  }),
+                ).pipe(Effect.when(Effect.succeed(paths.length === 0)));
+
+                return Arr.map(paths, (path) =>
+                  Match.value(Arr.contains(path, "*")).pipe(
+                    Match.when(true, () => path),
+                    Match.orElse(() => key),
+                  ),
+                );
+              }),
+            );
+
+            const stateSecretInputKeys = Arr.dedupe(Arr.flatten(secretInputs));
+
             yield* Effect.forEach(
               stableOutputs,
               (key) =>
@@ -364,6 +400,10 @@ export class AwsServiceResourceSources extends Context.Service<AwsServiceResourc
               assetProperties: selected.assetProperties ?? [],
               management: selected.management,
               stateSecretOutputKeys: selected.stateSecretOutputKeys ?? [],
+              stateSecretInputKeys: Arr.match(stateSecretInputKeys, {
+                onEmpty: () => undefined,
+                onNonEmpty: (keys) => keys,
+              }),
               stableOutputsOnUpdate: selected.stableOutputsOnUpdate,
               relationshipValuePrefixes:
                 selected.relationshipValuePrefixes ?? {},

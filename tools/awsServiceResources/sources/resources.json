@@ -559,21 +559,25 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-eventschemas-discoverer.json",
+      "management": { "module": "eventschemas/discoverer", "export": "DiscovererPolicy" },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "02dd628d391af73e1cf010f90813f3fc52c27f0f776c9c76119859043e2abc49"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-eventschemas-registry.json",
+      "management": { "module": "eventschemas/registry", "export": "RegistryPolicy" },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "860c7169de397bb8ca6c07bd0f0319a10ccf98f9993004efdfd3f26573a5090d"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-eventschemas-registrypolicy.json",
+      "management": { "module": "eventschemas/registry", "export": "RegistryResourcePolicy" },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "331b0bea62931263c4066a48dee2d3bc011e8cf71be5a152a53ccf7a17e5018c"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-eventschemas-schema.json",
+      "management": { "module": "eventschemas/schema", "export": "SchemaPolicy" },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "7f693a9fada74fe55a5b0b30d5b3caed26efb71b5b54b6ae062574da9d3906dd"
     },
@@ -691,6 +695,10 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-iam-accesskey.json",
+      "management": {
+        "module": "iam/accessKey",
+        "export": "AccessKeyPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "b1f36ca9cad383e463115003fbc6ad85be054f18ae72685a5fdf3c86ae4001c9",
       "stateSecretOutputKeys": [
@@ -699,21 +707,39 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-iam-oidcprovider.json",
+      "management": {
+        "module": "iam/federation",
+        "export": "OidcProviderPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "8bbe1ab71bea79117e5f80075e5e4ee1207f58e64f325ad64f0e5fa3ab5ea7df"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-iam-samlprovider.json",
+      "stateSecretInputKeys": ["AddPrivateKey"],
+      "management": {
+        "module": "iam/federation",
+        "export": "SamlProviderPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "ef8a4721a2c4e0cededbd0bb9cc69ad954ba28c35f428f899b6186374f935d73"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-iam-servercertificate.json",
+      "management": {
+        "module": "iam/credentials",
+        "export": "ServerCertificatePolicy"
+      },
+      "stateSecretInputKeys": ["PrivateKey"],
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "59e47909b0bf47797db0d6ceb7c8e5f899cd6d405587a2e11c35609f0ef0895a"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-iam-servicelinkedrole.json",
+      "management": {
+        "module": "iam/serviceLinkedRole",
+        "export": "ServiceLinkedRolePolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "4e804cc450dc474c560693f1149235ff0e8833586a6ab0c24e52d1a5b1930857"
     },
@@ -745,6 +771,10 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-iam-managedpolicy.json",
+      "management": {
+        "module": "iam/managedPolicy",
+        "export": "ManagedPolicyPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "dca5255cf325cab22457f5bdae12e1f507c46650f3a281e5a65852625e0a8e05"
     },
@@ -778,6 +808,11 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-iam-user.json",
+      "stateSecretInputKeys": ["LoginProfile"],
+      "management": {
+        "module": "iam/principals",
+        "export": "UserPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "54812c6331c5b24959c098a9466b498cddb674c0fc1d749d72f81f8fa082f095"
     },
@@ -811,6 +846,10 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-iam-group.json",
+      "management": {
+        "module": "iam/principals",
+        "export": "GroupPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "a5c2fbd75fd2abc2d0e6184354a6b6acaa7c30faee08e2cac56619fe7dbb783c"
     },
@@ -844,16 +883,28 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-iam-usertogroupaddition.json",
+      "management": {
+        "module": "iam/attachments",
+        "export": "UserToGroupAdditionPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "bd7426a918867eaf2c33f4e2da4088a95e7cbf5c2c46956bf390278e31b4b590"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-iam-instanceprofile.json",
+      "management": {
+        "module": "iam/principals",
+        "export": "InstanceProfilePolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "35885c41188f2226ef5c1672d078b8a280197eb2dfecee82295c080e52a322ff"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-iam-policy.json",
+      "management": {
+        "module": "iam/attachments",
+        "export": "IamPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "558b83d6187c3ece70014a9ece2f657762bcd487e21119b2a457c3237de4aa78"
     },
@@ -885,16 +936,25 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-sns-topic.json",
+      "management": {
+        "module": "sns/topic",
+        "export": "SnsTopicPolicyManager"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "7e777eee64b69542af94fc3e68d6dadc37fa30e03d07105e459441fb8eca435b"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-kms-key.json",
+      "management": {
+        "module": "kms/keys",
+        "export": "KmsKeyPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "418c1eead905b74a900218ec918469dc8c3aaff97e9ba3986cedbad6bb1960b4"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-stepfunctions-statemachine.json",
+      "management": { "module": "stepfunctions/stateMachine", "export": "StepFunctionsStateMachinePolicy" },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "5dd45189277cc814a52af6b1da7ab9300cb0ddbfed0555586e84962e8a58a3bb"
     },
@@ -1353,21 +1413,37 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-sqs-queuepolicy.json",
+      "management": {
+        "module": "sqs/queuePolicy",
+        "export": "SqsQueuePolicyAttachment"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "19d0ea9b388b679d7654641ed26650020ddf8f243586f7304556d1e65f7ade9e"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-sns-subscription.json",
+      "management": {
+        "module": "sns/subscription",
+        "export": "SnsSubscriptionPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "6256238c1be4a86f15ed35e096d8bd18f6c7b37c8fd720aa9f88767fd209fe21"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-sns-topicinlinepolicy.json",
+      "management": {
+        "module": "sns/topicPolicy",
+        "export": "SnsTopicPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "e49a2fe5125ed1f957dc51342cba3c79156f57dfbaf1c91a8c9f3f554661a22e"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-sns-topicpolicy.json",
+      "management": {
+        "module": "sns/topicPolicy",
+        "export": "SnsTopicPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "36d733caf7010da3833ec5b6473cbd682476af7f6c87e12ab35ae213afc02cd1"
     },
@@ -1527,6 +1603,10 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-pipes-pipe.json",
+      "management": {
+        "module": "pipes/pipe",
+        "export": "PipesPipePolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "7a3b3b264f59256fe7358c6a8ea4b8322e2d083cc3355c53b853dbf570a67298",
       "corrections": [
@@ -1714,21 +1794,25 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-stepfunctions-activity.json",
+      "management": { "module": "stepfunctions/activity", "export": "StepFunctionsActivityPolicy" },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "01bcb0557e6623e1ee6627349e45d30fc328a5890f83cf56a7a41006d21d6f24"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-stepfunctions-statemachinealias.json",
+      "management": { "module": "stepfunctions/stateMachineAlias", "export": "StepFunctionsStateMachineAliasPolicy" },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "0eaf9c8f81c6450aa50fe3fd9fa5046a918378df8525b6cebf55a01e88bf6419"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-stepfunctions-statemachineversion.json",
+      "management": { "module": "stepfunctions/stateMachineVersion", "export": "StepFunctionsStateMachineVersionPolicy" },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "6635dde65101aa804ac5fd3ec146fcb09b0ac5e0a268ab340e2bacebd485471a"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-dynamodb-globaltable.json",
+      "management": { "module": "dynamodb/globalTable", "export": "DynamoDBGlobalTablePolicy" },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "188170dd35631129d94616e7852b2e51830dd98b87bb41db94e3b94db7130e72",
       "corrections": [
@@ -1896,21 +1980,37 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-logs-logstream.json",
+      "management": {
+        "module": "cloudwatchLogs/logStream",
+        "export": "CloudWatchLogStreamPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "9a2e1bc1993d0339bbb02e917cbf1737e5774f7990ca9e93a299eca285e121c9"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-logs-metricfilter.json",
+      "management": {
+        "module": "cloudwatchLogs/filters",
+        "export": "CloudWatchMetricFilterPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "63440221f99fff848e7f42acb39908207cb5c5f19a9ec976fca3bb88f66037a9"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-logs-resourcepolicy.json",
+      "management": {
+        "module": "cloudwatchLogs/resourcePolicy",
+        "export": "CloudWatchResourcePolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "dd550169475733c9add946c93b47063c5111c86ef0189ffde36f6b77ea31477f"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-logs-subscriptionfilter.json",
+      "management": {
+        "module": "cloudwatchLogs/filters",
+        "export": "CloudWatchSubscriptionFilterPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "78543de7d8efb9e46d50f5ab7c4e7e9158a9fed8887c1c53c4316c76f85b5bf2"
     },
@@ -1925,36 +2025,56 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cloudwatch-compositealarm.json",
+      "management": {
+        "module": "cloudwatch/compositeAlarm",
+        "export": "CloudWatchCompositeAlarmPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "425e2cf95b5182f1e1c1087ef41a92155a0b0a63cdc6299eda6ad14b6ea81359"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cloudwatch-dashboard.json",
+      "management": {
+        "module": "cloudwatch/dashboard",
+        "export": "CloudWatchDashboardPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "77c8aef94259cbe81f27aa370ed4ba6de627a52028a05ba62374e946c51c2493"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-kms-alias.json",
+      "management": {
+        "module": "kms/alias",
+        "export": "KmsAliasPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "c715355fa489a30981f76f113c9f840ccc9e75a4232fb186cecee3d563c5cbc0"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-kms-replicakey.json",
+      "management": {
+        "module": "kms/keys",
+        "export": "KmsReplicaKeyPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "a570cd7db72ab652deecc54329e77542c1f640aba08634527b2e9d7d929e3f27"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-secretsmanager-resourcepolicy.json",
+      "management": { "module": "secretsmanager/resourcePolicy", "export": "SecretsManagerResourcePolicy" },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "38e5ca77df35af634cee4144e8776089997c96ee360c48e84ad0fdc17430e508"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-secretsmanager-rotationschedule.json",
+      "management": { "module": "secretsmanager/rotationSchedule", "export": "SecretsManagerRotationSchedulePolicy" },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "befd855117dcca605e98548c8a193829c0202f5f4e5f977b67d7eb55e2a85c38"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-secretsmanager-secret.json",
+      "management": { "module": "secretsmanager/secret", "export": "SecretsManagerSecretPolicy" },
+      "stateSecretInputKeys": ["SecretString", "GenerateSecretString"],
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "115930e5ea70ef399c0712344fab87abca1afada3c3d3058597aa1589e6b5a78"
     },
@@ -2043,11 +2163,19 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ec2-securitygroupegress.json",
+      "management": {
+        "module": "ec2/securityGroupRule",
+        "export": "SecurityGroupEgressPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "f3c640d96a4946cb8c7286af6f24f97133947169bdea5834882f739fa7ea39d5"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ec2-securitygroupingress.json",
+      "management": {
+        "module": "ec2/securityGroupRule",
+        "export": "SecurityGroupIngressPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "65311d490390cc379cf01e94d7faf52220911c2970e3a6cc8854a26d2b9dbe70"
     },
@@ -2298,6 +2426,10 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-route53-healthcheck.json",
+      "management": {
+        "module": "route53/healthCheck",
+        "export": "HealthCheckPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "94a2e048e2f884a16c9a1418eec99c1e34a9c234216a2c9f08474f305a11acdf"
     },
@@ -2343,6 +2475,10 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-route53-recordsetgroup.json",
+      "management": {
+        "module": "route53/recordSetGroup",
+        "export": "RecordSetGroupPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "728cf4a25d6d61c3baf6813f7a3c4d7fe01d6d43cf039d0d5cc85956159d58eb"
     },
@@ -2384,6 +2520,8 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-elasticloadbalancingv2-listener.json",
+      "management": { "module": "elasticloadbalancingv2/listener", "export": "ListenerPolicy" },
+      "stateSecretInputKeys": ["DefaultActions"],
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "fc1f9c53021da203555909b212b5f88fbcb9530bbd3f51c773d2a9d5726e5cf8",
       "corrections": [
@@ -2451,31 +2589,57 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-elasticloadbalancingv2-listenercertificate.json",
+      "management": { "module": "elasticloadbalancingv2/listenerCertificate", "export": "ListenerCertificatePolicy" },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "273e758ff96add4b742bb8b651c145ec1507a577064f74640ac7c0d1ff6c5398"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-elasticloadbalancingv2-listenerrule.json",
+      "management": { "module": "elasticloadbalancingv2/listenerRule", "export": "ListenerRulePolicy" },
+      "stateSecretInputKeys": ["Actions"],
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "4fa970449b5474c780fcee742fd03e30efd5928bfbc49edf51b315536c9195e7"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-elasticloadbalancingv2-loadbalancer.json",
+      "management": {
+        "module": "elasticloadbalancingv2/loadBalancer",
+        "export": "LoadBalancerPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "bc8681ae20a7598f902d09a369ea2f3944cd09ff99aef4120878e59c76160cdf"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-elasticloadbalancingv2-targetgroup.json",
+      "management": { "module": "elasticloadbalancingv2/targetGroup", "export": "TargetGroupPolicy" },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
-      "sha256": "8df2f6a9aeae98a6524d842703bd7609fd65697586045897a4546c728e583d4b"
+      "sha256": "8df2f6a9aeae98a6524d842703bd7609fd65697586045897a4546c728e583d4b",
+      "corrections": [
+        {
+          "id": "target-group-control-port-requires-replacement",
+          "reason": "CreateTargetGroup accepts the target control port. ModifyTargetGroup and ModifyTargetGroupAttributes provide no operation to change it.",
+          "op": "replace",
+          "path": ["createOnlyProperties"],
+          "expected": ["/properties/TargetType", "/properties/ProtocolVersion", "/properties/Port", "/properties/Name", "/properties/VpcId", "/properties/Protocol", "/properties/IpAddressType"],
+          "value": ["/properties/TargetType", "/properties/ProtocolVersion", "/properties/Port", "/properties/Name", "/properties/VpcId", "/properties/Protocol", "/properties/IpAddressType", "/properties/TargetControlPort"]
+        }
+      ]
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cognito-identitypool.json",
+      "management": {
+        "module": "cognito/identityPool",
+        "export": "IdentityPoolPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "7111c5e227a41548de346d1c3ba0b3b05523b8af87249517908090a88c868a05"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cognito-identitypoolroleattachment.json",
+      "management": {
+        "module": "cognito/identityPool",
+        "export": "IdentityPoolRoleAttachmentPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "7bbf860707f93ff8314ca44fd9a6f5a73f1c937f8b3ca59fdc047238a01c6a6f"
     },
@@ -2511,16 +2675,28 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cognito-userpoolgroup.json",
+      "management": {
+        "module": "cognito/userPoolChildren",
+        "export": "UserPoolGroupPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "bb5f61fcddf893355b7da5d9e5cb03ed391fcba35eb0a12e2ddaebade0f1753d"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cognito-userpoolidentityprovider.json",
+      "management": {
+        "module": "cognito/userPoolChildren",
+        "export": "UserPoolIdentityProviderPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "cc6de3894a0e1407d5a408a228c75880d2aca43bbee323e4621c908cc9068936"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cognito-userpoolresourceserver.json",
+      "management": {
+        "module": "cognito/userPoolChildren",
+        "export": "UserPoolResourceServerPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "11df8a56c948128d21c7ba49582d50264b5d13b188852637f69ee9f409459531"
     },
@@ -2535,31 +2711,45 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ecs-cluster.json",
+      "management": {
+        "module": "ecs/cluster",
+        "export": "EcsClusterPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "3f1760fdd339c35e2fcf2ffbfaa5e6718243706760285676735738b94a44a71c"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ecs-service.json",
+      "management": { "module": "ecs/service", "export": "EcsServicePolicy" },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "7577cbe03e981bc8afd7d3fd620b543e9ca53f53a82b6d2e54105effcf5c2626"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ecs-taskdefinition.json",
+      "management": { "module": "ecs/taskDefinition", "export": "EcsTaskDefinitionPolicy" },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "710444fd7b8bf47f89606809b0af4b2a9f7b6a87ff2a7bfc611b8f5b2c52794b"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-rds-dbcluster.json",
+      "management": { "module": "rds/dbCluster", "export": "RdsDbClusterPolicy" },
+      "stateSecretInputKeys": ["MasterUserPassword"],
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "bfb4dd541bacb86c22f4c923eb7d60dc4d496626558e255b24504243a6f4cfad"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-rds-dbinstance.json",
+      "management": { "module": "rds/dbInstance", "export": "RdsDbInstancePolicy" },
+      "stateSecretInputKeys": ["MasterUserPassword", "TdeCredentialPassword"],
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "db182092033e631ad72b8278c77107d1ff2d3268d79601a3da38aebe3027380e"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-rds-dbsubnetgroup.json",
+      "management": {
+        "module": "rds/dbSubnetGroup",
+        "export": "RdsDbSubnetGroupPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "a7edbf8b6a0f3212d20e44f4cfc153ac46f9df46da859cccef8eb0a5c0b55ae5"
     }

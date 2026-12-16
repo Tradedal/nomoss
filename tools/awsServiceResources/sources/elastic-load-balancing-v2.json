@@ -4,6 +4,101 @@
     "specification": "refs/aws-api-models/models/elastic-load-balancing-v2/service/2015-12-01/elastic-load-balancing-v2-2015-12-01.json",
     "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
     "sha256": "b8e2667dc02196215c863ecab13f2aecd8d9520262c85de1edbe80fd95e74d2f",
-    "serviceId": "com.amazonaws.elasticloadbalancingv2#ElasticLoadBalancing_v10"
+    "serviceId": "com.amazonaws.elasticloadbalancingv2#ElasticLoadBalancing_v10",
+    "corrections": [
+      {
+        "id": "elbv2-allow-all-observed-load-balancer-attributes",
+        "op": "remove",
+        "path": [
+          "shapes",
+          "com.amazonaws.elasticloadbalancingv2#LoadBalancerAttributes",
+          "traits",
+          "smithy.api#length"
+        ],
+        "expected": { "min": 0, "max": 20 },
+        "reason": "DescribeLoadBalancerAttributes returns 23 attributes for a live Application Load Balancer. The same response list carries the full result from ModifyLoadBalancerAttributes."
+      },
+      {
+        "id": "elbv2-preserve-modify-load-balancer-attributes-request-limit",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.elasticloadbalancingv2#ModifyLoadBalancerAttributesInput",
+          "members",
+          "Attributes",
+          "traits"
+        ],
+        "expected": {
+          "smithy.api#clientOptional": {},
+          "smithy.api#documentation": "<p>The load balancer attributes.</p>",
+          "smithy.api#required": {}
+        },
+        "value": {
+          "smithy.api#clientOptional": {},
+          "smithy.api#documentation": "<p>The load balancer attributes.</p>",
+          "smithy.api#required": {},
+          "smithy.api#length": { "min": 0, "max": 20 }
+        },
+        "reason": "Preserve the 20-item request limit while allowing the service to return all current settings."
+      },
+      {
+        "id": "elbv2-allow-untagged-load-balancers",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.elasticloadbalancingv2#TagDescription",
+          "members",
+          "Tags",
+          "traits"
+        ],
+        "expected": {
+          "smithy.api#documentation": "<p>Information about the tags.</p>"
+        },
+        "value": {
+          "smithy.api#documentation": "<p>Information about the tags.</p>",
+          "smithy.api#length": { "min": 0 }
+        },
+        "reason": "DescribeTags returns an empty list for an untagged load balancer. Requests that supply tags still require at least one entry."
+      },
+      {
+        "id": "elbv2-delete-load-balancer-empty-response",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.elasticloadbalancingv2#DeleteLoadBalancer",
+          "output",
+          "target"
+        ],
+        "expected": "com.amazonaws.elasticloadbalancingv2#DeleteLoadBalancerOutput",
+        "value": "smithy.api#Unit",
+        "reason": "A successful DeleteLoadBalancer response carries no result object. The load balancer can be confirmed absent by a separate DescribeLoadBalancers request."
+      },
+      {
+        "id": "elbv2-add-tags-empty-response",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.elasticloadbalancingv2#AddTags",
+          "output",
+          "target"
+        ],
+        "expected": "com.amazonaws.elasticloadbalancingv2#AddTagsOutput",
+        "value": "smithy.api#Unit",
+        "reason": "AddTags has no result members. DescribeTags reports the complete tag set after a change."
+      },
+      {
+        "id": "elbv2-remove-tags-empty-response",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.elasticloadbalancingv2#RemoveTags",
+          "output",
+          "target"
+        ],
+        "expected": "com.amazonaws.elasticloadbalancingv2#RemoveTagsOutput",
+        "value": "smithy.api#Unit",
+        "reason": "RemoveTags has no result members. DescribeTags reports the complete tag set after a change."
+      }
+    ]
   }
 }

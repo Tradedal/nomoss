@@ -7,10 +7,10 @@ import { NodeHttpServer, NodeRuntime } from "@effect/platform-node";
 import { Layer, pipe } from "effect";
 import { HttpRouter, HttpServerResponse } from "effect/http";
 
-const report = "/tests/aws/performance/index.html";
+const report = "/tests/support/awsPerformance/index.html";
 const files = [
   report,
-  "/tests/aws/performance/results.json",
+  "/tests/support/awsPerformance/results.json",
   "/.nomoss/aws-client-bundle-sizes.json",
   "/.nomoss/aws-client-live-performance.json",
 ] as const;

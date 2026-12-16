@@ -11,6 +11,7 @@ import {
 } from "effect";
 import { stringify } from "yaml";
 import {
+  isSensitivePath,
   type ResourceNode,
   ResourceOutputRefSchema,
   type ResourcePropertyPath,
@@ -38,30 +39,13 @@ const propertyPath = (pointer: string): ResourcePropertyPath =>
  */
 export const sensitiveProperties = (node: ResourceNode) =>
   Arr.appendAll(
-    node.sensitivePropertyPaths ?? [],
+    Arr.appendAll(
+      node.sensitivePropertyPaths ?? [],
+      Arr.map(node.schema.stateSecretInputKeys ?? [], Arr.ensure),
+    ),
     Arr.map(node.schema.cloudControl?.writeOnlyProperties ?? [], (pointer) =>
       Arr.drop(propertyPath(pointer), 1),
     ),
-  );
-
-/**
- * The isSensitivePath helper matches provider property paths, including
- * wildcards that cover every item in a collection.
- *
- * @see refs/cloudformation-resource-schema/README.md (writeOnlyProperties)
- */
-const isSensitivePath = (
-  path: ResourcePropertyPath,
-  sensitive: ReadonlyArray<ResourcePropertyPath>,
-): boolean =>
-  Arr.some(
-    sensitive,
-    (secret) =>
-      secret.length <= path.length &&
-      Arr.every(
-        secret,
-        (segment, index) => segment === "*" || segment === path[index],
-      ),
   );
 
 /**

@@ -7,6 +7,42 @@
     "serviceId": "com.amazonaws.pipes#Pipes",
     "corrections": [
       {
+        "id": "pipes-tag-map-read-shape",
+        "reason": "Pipes returns an empty tag map for an untagged resource. Keep the nonempty TagMap constraint on requests and use a copy for responses.",
+        "op": "copy",
+        "from": ["shapes", "com.amazonaws.pipes#TagMap"],
+        "path": ["shapes", "com.amazonaws.pipes#ReadTagMap"],
+        "expected": {
+          "type": "map",
+          "key": { "target": "com.amazonaws.pipes#TagKey" },
+          "value": { "target": "com.amazonaws.pipes#TagValue" },
+          "traits": { "smithy.api#length": { "min": 1, "max": 50 } }
+        }
+      },
+      {
+        "id": "pipes-tag-map-read-minimum",
+        "reason": "An untagged pipe has zero tag entries. The response still uses the modeled key, value, and maximum tag count.",
+        "op": "remove",
+        "path": ["shapes", "com.amazonaws.pipes#ReadTagMap", "traits", "smithy.api#length", "min"],
+        "expected": 1
+      },
+      {
+        "id": "pipes-describe-empty-tags",
+        "reason": "DescribePipe reports an empty tag map for untagged pipes.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.pipes#DescribePipeResponse", "members", "Tags", "target"],
+        "expected": "com.amazonaws.pipes#TagMap",
+        "value": "com.amazonaws.pipes#ReadTagMap"
+      },
+      {
+        "id": "pipes-list-empty-tags",
+        "reason": "ListTagsForResource can report zero tags for a pipe.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.pipes#ListTagsForResourceResponse", "members", "tags", "target"],
+        "expected": "com.amazonaws.pipes#TagMap",
+        "value": "com.amazonaws.pipes#ReadTagMap"
+      },
+      {
         "id": "pipes-cloudwatch-log-group-arn-unicode-pattern",
         "reason": "The ARN allows a literal hyphen in the partition. ECMAScript Unicode mode rejects an escape before a hyphen outside a character class.",
         "op": "replace",

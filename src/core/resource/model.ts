@@ -425,6 +425,18 @@ export const ResourceSchemaAnnotationSchema = Schema.Struct({
   resource: Schema.NonEmptyString,
   operation: Schema.Literals(["create", "read", "update", "delete"]),
   stateSecretOutputKeys: Schema.Array(Schema.NonEmptyString),
+  /**
+   * A write-only credential can appear in a saved request before AWS
+   * receives it. Protect the entire property when it contains a secret,
+   * including nested passwords in an IAM login profile.
+   *
+   * @see ../../../refs/cloudformation-resource-schema/README.md (writeOnlyProperties)
+   */
+  stateSecretInputKeys: Schema.optionalKey(
+    Schema.NonEmptyArray(
+      Schema.Union([Schema.NonEmptyString, ResourcePropertyPathSchema]),
+    ),
+  ),
   replacement: Schema.optionalKey(ResourceReplacementSchema),
   /**
    * List an output only if every in-place update preserves its saved value.
@@ -525,6 +537,62 @@ export const ResourceNodeSchema = Schema.Struct({
 });
 
 export type ResourceNode = Schema.Schema.Type<typeof ResourceNodeSchema>;
+
+/**
+ * The isSensitivePath helper matches provider property paths, including
+ * wildcards that cover every item in a collection.
+ *
+ * @see ../../../refs/cloudformation-resource-schema/README.md (writeOnlyProperties)
+ */
+export const isSensitivePath = (
+  path: ResourcePropertyPath,
+  sensitive: ReadonlyArray<ResourcePropertyPath>,
+): boolean =>
+  Arr.some(
+    sensitive,
+    (secret) =>
+      secret.length <= path.length &&
+      Arr.every(
+        secret,
+        (segment, index) => segment === "*" || segment === path[index],
+      ),
+  );
+
+/**
+ * A selected property owns its entire value. Stopping there keeps a reference's
+ * source properties out of the dependent resource and a credential's contents
+ * out of subsequent selections.
+ *
+ * @see ../../../refs/effect/packages/effect/src/Array.ts (flatMap)
+ */
+export const collectResourceProperties = <A>(
+  props: Schema.Json,
+  select: (value: Schema.Json, path: ResourcePropertyPath) => Option.Option<A>,
+) => {
+  const visit = (
+    value: Schema.Json,
+    path: ResourcePropertyPath,
+  ): ReadonlyArray<A> =>
+    Option.match(select(value, path), {
+      onSome: (selected) => [selected],
+      onNone: () =>
+        Match.value(value).pipe(
+          Match.when(Schema.is(Schema.Array(Schema.Json)), (values) =>
+            Arr.flatMap(values, (item, index) =>
+              visit(item, [...path, String(index)]),
+            ),
+          ),
+          Match.when(Schema.is(Schema.JsonObject), (values) =>
+            Arr.flatMap(Record.toEntries(values), ([name, item]) =>
+              visit(item, [...path, name]),
+            ),
+          ),
+          Match.orElse(() => []),
+        ),
+    });
+
+  return visit(props, []);
+};
 
 /**
  * The resourceGeneration helper preserves the instance identity of legacy
@@ -825,38 +893,15 @@ export class ResourceModel extends Context.Service<ResourceModel>()(
        * traversal so a source entity's own properties cannot become inputs of
        * its dependent resource.
        */
-      const relationshipsFromProps = (props: Schema.Json) => {
-        const visit = (
-          value: Schema.Json,
-          property: ResourcePropertyPath,
-        ): ReadonlyArray<ResourceRelationship> =>
-          Match.value(value).pipe(
-            Match.when(
-              Schema.is(ResourceReferenceRecordSchema),
-              (reference) => [{ property, reference }],
-            ),
-            Match.when(Schema.is(Schema.Array(Schema.Json)), (values) =>
-              Arr.flatMap(values, (value, index) =>
-                visit(value, [...property, String(index)]),
-              ),
-            ),
-            Match.when(
-              Schema.is(Schema.Record(Schema.String, Schema.Json)),
-              (values) =>
-                Arr.flatMap(Record.toEntries(values), ([name, value]) =>
-                  visit(value, [...property, name]),
-                ),
-            ),
-            Match.orElse(() => []),
-          );
-
-        const relationships: ReadonlyArray<ResourceRelationship> = visit(
+      const relationshipsFromProps = (props: Schema.Json) =>
+        collectResourceProperties<ResourceRelationship>(
           props,
-          [],
+          (value, property) =>
+            Option.liftPredicate(
+              value,
+              Schema.is(ResourceReferenceRecordSchema),
+            ).pipe(Option.map((reference) => ({ property, reference }))),
         );
-
-        return relationships;
-      };
 
       /**
        * registerOutputsSchema retains a declaration's schema for provider

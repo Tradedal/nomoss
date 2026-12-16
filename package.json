@@ -6,10 +6,10 @@
     "url": "https://github.com/Tradedal/nomoss.git"
   },
   "scripts": {
-    "check": "yarn check:aws-client-generator && yarn format && effect-tsgo tsc --build . --checkers 1 && vitest run --pool forks --passWithNoTests --exclude 'tests/**/*.integration.test.ts'",
+    "check": "yarn check:aws-client-generator && yarn format && effect-tsgo tsc --build . --checkers 1 && vitest run --pool forks --passWithNoTests",
     "check:aws-client-generator": "tsx tools/checkAwsClientGenerator.ts",
     "check:aws-sdk": "tsc --build providers/aws/sdk/tsconfig.sdk-types.json --noEmit --builders 1 --checkers 1",
-    "check:ci": "yarn check:aws-client-generator && biome ci && effect-tsgo tsc --build . --checkers 1 && vitest run --pool forks --passWithNoTests --exclude 'tests/**/*.integration.test.ts'",
+    "check:ci": "yarn check:aws-client-generator && biome ci && effect-tsgo tsc --build . --checkers 1 && vitest run --pool forks --passWithNoTests",
     "format": "biome check --write",
     "format:staged": "biome check --write --staged --no-errors-on-unmatched",
     "generate:aws-resources": "tsx tools/compileAwsServiceResourceDeclarations.ts",
@@ -24,7 +24,7 @@
     "tsgo:patch": "effect-tsgo patch --typescript",
     "typecheck:tsgo": "yarn format:staged && effect-tsgo tsc --build . --checkers 1",
     "test:integration": "vitest run --config vitest.integration.config.ts --pool forks",
-    "test:integration:stripe": "vitest run --config vitest.integration.config.ts tests/stripe --pool forks",
+    "test:integration:stripe": "vitest run --config vitest.integration.config.ts tests/integration/stripe --pool forks",
     "projen": "tsx .projenrc.ts"
   },
   "devDependencies": {
@@ -35,6 +35,7 @@
     "@aws-sdk/client-lambda": "^3",
     "@aws-sdk/client-s3": "^3",
     "@aws-sdk/client-sts": "^3",
+    "@aws-sdk/cloudfront-signer": "^3",
     "@biomejs/biome": "2.6.9",
     "@effect/openapi-generator": "4.2.1",
     "@effect/tsgo": "0.73.4",
@@ -153,7 +154,7 @@
       "./package.json": "./package.json"
     }
   },
-  "version": "0.0.13",
+  "version": "0.0.14-dev",
   "packageManager": "yarn@4.17.1",
   "type": "module",
   "exports": {
