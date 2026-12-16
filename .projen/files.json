@@ -12,7 +12,6 @@
     ".projen/deps.json",
     ".projen/files.json",
     ".projen/tasks.json",
-    ".release-please-manifest.json",
     ".yarnrc.yml",
     "LICENSE",
     "providers/aws/sdk/client-core/tsconfig.build.json",
