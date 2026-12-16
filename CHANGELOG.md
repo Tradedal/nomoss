@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.0.14](https://github.com/Tradedal/nomoss/compare/v0.0.13...v0.0.14) (2026-12-16)
+
+### Core
+
+Faster dependency traversal during teardown and nested credential protection.
+
+### Documentation
+
+Updated coverage tables and HTTPS deployment demo.
+
 ## [0.0.13](https://github.com/Tradedal/nomoss/compare/v0.0.12...v0.0.13) (2026-12-15)
 
 ### Lambda

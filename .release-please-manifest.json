@@ -1,10 +1,10 @@
 {
-  ".": "0.0.13",
+  ".": "0.0.14",
   "providers/aws/sdk/client-core": "0.0.13",
-  "providers/aws/sdk": "0.0.13",
+  "providers/aws/sdk": "0.0.14",
   "providers/aws/sdk/credentials": "0.0.13",
   "providers/aws/sdk/http-node": "0.0.13",
-  "providers/aws": "0.0.13",
+  "providers/aws": "0.0.14",
   "src/providers/stripe/client": "0.0.13",
   "src/providers/stripe": "0.0.13",
   "src/providers/tastytrade": "0.0.13"
