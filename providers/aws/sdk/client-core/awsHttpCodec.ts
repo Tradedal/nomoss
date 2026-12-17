@@ -169,7 +169,10 @@ export const compileAwsResponse = <Output>(
       map((body) =>
         value({ paired, body, encodesNull }).pipe(
           when({ paired: true }, () => ({ body, headers: response.headers })),
-          when({ body: undefined, encodesNull: true }, () => null),
+          when(
+            (input) => input.body === undefined && input.encodesNull,
+            () => null,
+          ),
           orElse(() => body),
         ),
       ),
