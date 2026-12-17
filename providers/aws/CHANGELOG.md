@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.0.15-dev](https://github.com/Tradedal/nomoss/compare/aws-provider-v0.0.14-dev...aws-provider-v0.0.15-dev) (2026-12-17)
+
+
+### Features
+
+* **aws:** manage IAM, messaging, monitoring, and DNS resources ([ebd14c5](https://github.com/Tradedal/nomoss/commit/ebd14c541a546810d4cf5aeb44371923543c2fb1))
+* **aws:** manage listeners, ECS workloads, RDS databases and DynamoDB global tables ([0b23129](https://github.com/Tradedal/nomoss/commit/0b231298740919bf25cd715e31c29243ab9621c5))
+* **aws:** manage target groups, listener certificates, EventBridge schemas, secrets and state machines ([55a5030](https://github.com/Tradedal/nomoss/commit/55a5030db418a636e4058136353c84354c45adc1))
+
 ## [0.0.14-dev](https://github.com/Tradedal/nomoss/compare/aws-provider-v0.0.13...aws-provider-v0.0.14-dev) (2026-12-15)
 
 
