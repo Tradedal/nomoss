@@ -10,7 +10,7 @@ Before marking a task complete, compare the requested result and initial behavio
 
 ## Scope statement
 
-Separate stack commands and provide live progress and structured failure diagnostics under the [CLI contract](../docs/application/cli-workflow.md).
+Separate stack commands and provide live progress and structured failure diagnostics under the [CLI contract](../docs/cli/stack-commands.md).
 
 ## Direction
 
@@ -23,7 +23,7 @@ Share one Effect graph. Preserve prepared-plan APIs, application-selected provid
 ## Tasks
 
 - [ ] Replace the shared create/update handler in nomossCliCommand with distinct stack operations through ResourceStackOperations, expose deletion as delete, and align help text.
-- [ ] Replace prepared declarations and output callbacks in ResourceStackDefinition with application Effect returns under the [output guide](../docs/application/resource-outputs.md), keeping registration and preparation inside the engine.
+- [ ] Replace prepared declarations and output callbacks in ResourceStackDefinition with application Effect returns under the [output guide](../docs/stacks.md#output-values-after-apply), keeping registration and preparation inside the engine.
 - [ ] Move terminal output from ResourceStackOperations to StackWorkflowRenderer for shared CLI and embedded execution.
 - [ ] Replace default error output in the command script with stack, resource, operation, and typed provider diagnostics; define failure and interruption exit behavior.
 - [ ] Publish resource, operation, and timestamped progress from ResourceStackLifecycle and AwsCloudControlRequestTracker for starts, acceptance, waits, model reads, and final outcomes; run independent actions with bounded concurrency and preserve prerequisites.

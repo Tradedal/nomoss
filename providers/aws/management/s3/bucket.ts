@@ -368,7 +368,7 @@ export class S3BucketPolicy extends Context.Service<S3BucketPolicy>()(
        * caller can correct a rejected declaration and retry. After S3 may have
        * changed the bucket, the stack retains the request for recovery.
        *
-       * @see ../../../../docs/application/resource-operations.md (Update a resource)
+       * @see ../../../../docs/design/resource-operations.md (Update a resource)
        * @see ../../../../refs/effect/packages/effect/src/Effect.ts (mapError)
        */
       const update = Effect.fn("S3Bucket.update")(function* ({
@@ -408,7 +408,7 @@ export class S3BucketPolicy extends Context.Service<S3BucketPolicy>()(
        * An authorization failure leaves the saved identity available for retry.
        *
        * @see ../../../../refs/aws-api-models/models/s3/service/2006-03-01/s3-2006-03-01.json (HeadBucket)
-       * @see ../../../../docs/application/resource-operations.md (Read a saved resource)
+       * @see ../../../../docs/design/resource-operations.md (Read a saved resource)
        */
       const read = lifecycle.observe;
 
@@ -418,7 +418,7 @@ export class S3BucketPolicy extends Context.Service<S3BucketPolicy>()(
        * and retry removal with the same saved identity.
        *
        * @see ../../../../refs/aws-api-models/models/s3/service/2006-03-01/s3-2006-03-01.json (DeleteBucket)
-       * @see ../../../../docs/application/resource-operations.md (Remove a resource)
+       * @see ../../../../docs/design/resource-operations.md (Remove a resource)
        */
       const destroy = lifecycle.remove(({ identity: saved }) =>
         target(saved.BucketName).pipe(

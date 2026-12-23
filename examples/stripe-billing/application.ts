@@ -1,11 +1,9 @@
-import { providers, StripeResources } from "@nomoss/stripe-provider";
-import { Effect } from "effect";
-import { localState } from "nomoss/core";
+import { StripeResources } from "@nomoss/stripe-provider";
+import { Console, Effect } from "effect";
 
 export const billingStack = {
   name: "stripe-billing",
-  providers: providers(),
-  state: localState(),
+  renderOutputs: Console.log,
   resources: Effect.gen(function* () {
     const stripe = yield* StripeResources;
     const membership = yield* stripe.Product({

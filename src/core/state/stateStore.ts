@@ -117,7 +117,7 @@ export class ResourceStateStore extends Context.Service<ResourceStateStore>()(
        * retains its predecessor for consumers that still need to move.
        * Unconfirmed creations have no outputs available for resolution.
        *
-       * @see ../../../docs/application/resource-operations.md (Replace a resource)
+       * @see ../../../docs/design/resource-operations.md (Replace a resource)
        * @see ../../../refs/effect/packages/effect/src/Order.ts (flip)
        */
       const dependencyResources = (states: ReadonlyArray<ResourceState>) =>

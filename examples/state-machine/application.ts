@@ -1,25 +1,17 @@
-import { AwsProviderLive, awsClientConfigLayer } from "@nomoss/aws-provider";
 import { AWSRole } from "@nomoss/aws-provider/resources/iam/role";
 import { AWSStateMachine } from "@nomoss/aws-provider/resources/stepfunctions/statemachine";
-import { Effect, Layer } from "effect";
-import { FetchHttpClient } from "effect/http";
-import { localState } from "nomoss/core";
+import { Console, Effect } from "effect";
 
 /**
  * The stateMachineStack definition declares a workflow and the IAM role it
  * assumes. The role entity supplies its ARN after creation, so the workflow
  * waits for that role. Applied outputs expose the workflow's ARN and name.
  *
- * @see ../../docs/application/resource-graph.md (Relationships and request values)
+ * @see ../../docs/stacks.md (Relationships and request values)
  */
 export const stateMachineStack = {
   name: "state-machine",
-  providers: AwsProviderLive.pipe(
-    Layer.provide(
-      Layer.provideMerge(awsClientConfigLayer, FetchHttpClient.layer),
-    ),
-  ),
-  state: localState(),
+  renderOutputs: Console.log,
   resources: Effect.gen(function* () {
     const executionRole = yield* AWSRole({
       logicalId: "ExecutionRole",

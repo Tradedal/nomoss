@@ -1,14 +1,30 @@
-Run `yarn exec tsx tools/compileAwsServiceResources.ts tools/awsServiceResources/sources/cloudcontrol.json` from the repository root with Java 17 or newer. The manifest pins the Cloud Control Smithy model. The shared AWS client generator writes `providers/aws/sdk/generated/clients/cloudcontrol/client.ts`. Use the [operation mode](../awsServiceResources/README.md#generate-aws-service-clients) to inspect one operation in a separate directory.
+# AWS Cloud Control client generation
 
-Smithy's [OpenAPI conversion guide](https://smithy.io/2.0/guides/model-translations/converting-to-openapi.html) governs document construction. Its local copy is [refs/converting-to-openapi.rst.txt](../../refs/converting-to-openapi.rst.txt). The complete Smithy checkout includes [converter source](../../refs/smithy/smithy-openapi/src/main/java/software/amazon/smithy/openapi/fromsmithy), [AWS JSON 1.0 documentation](../../refs/smithy/docs/source-2.0/aws/protocols/aws-json-1_0-protocol.rst), and the [shared protocol requirements](../../refs/smithy/docs/source-2.0/aws/protocols/aws-json.rst.template). Keep those sources available before you change the transformation.
+Nomoss generates the Cloud Control client from the AWS Smithy model. When a model or compiler change affects one request or response, inspect that operation before you replace the whole client. In [operation mode](../awsServiceResources/README.md#aws-service-client-generation), the compiler prints the checked TypeScript and removes its temporary files.
 
-`smithy-dependencies.json` pins each converter artifact's version and SHA-256. The generator verifies the downloaded artifacts before compiling the Java extension. The classpath includes the checked-in Java SPI registration so Smithy can load that extension. The generator removes the temporary build files when it finishes.
+## Regenerate the Cloud Control client
+
+Use Java 17 or newer. From the repository root, run the compiler with the manifest that pins the Cloud Control Smithy model:
+
+```sh
+yarn exec tsx tools/compileAwsServiceResources.ts tools/awsServiceResources/sources/cloudcontrol.json
+```
+
+The shared AWS generator writes `providers/aws/sdk/generated/clients/cloudcontrol/client.ts`. Check the generated method for the operation you are investigating.
+
+## Smithy operation conversion
+
+Cloud Control uses [AWS JSON 1.0](https://github.com/smithy-lang/smithy/blob/718298e761f6fdad3ff5fa168427681fb695e816/docs/source-2.0/aws/protocols/aws-json-1_0-protocol.rst). Every operation sends `POST /`, so the [Smithy converter](https://github.com/smithy-lang/smithy/tree/718298e761f6fdad3ff5fa168427681fb695e816/smithy-openapi/src/main/java/software/amazon/smithy/openapi/fromsmithy) must preserve the `X-Amz-Target` header that identifies the operation. Check the [protocol requirements](https://github.com/smithy-lang/smithy/blob/718298e761f6fdad3ff5fa168427681fb695e816/docs/source-2.0/aws/protocols/aws-json.rst.template) and [OpenAPI conversion guide](https://github.com/smithy-lang/smithy/blob/718298e761f6fdad3ff5fa168427681fb695e816/docs/source-2.0/guides/model-translations/converting-to-openapi.rst) before you change the conversion.
+
+`smithy-dependencies.json` pins each converter artifact's version and SHA-256. The generator verifies the downloaded artifacts before it compiles the Java extension. The classpath includes the checked-in Java SPI registration so Smithy can load that extension. The generator removes the temporary build files when it finishes.
 
 `Convert.java` projects the service to one operation at a time and calls Smithy's official `OpenApiConverter`. `AwsJsonOpenApiExtension` registers AWS JSON 1.0 through `Smithy2OpenApiExtension`. Its protocol implementation declares the request body, target header, and responses. Smithy converts the component schemas and constructs each OpenAPI 3.1 document. The AWS metadata mappers retain service execution rules and modeled error retry traits as OpenAPI extensions.
 
-The generator uses temporary OpenAPI documents to compile the client. Each operation retains the `POST /` request selected by `X-Amz-Target`. When modeled errors share an HTTP status, the response decoder uses AWS's error identifier to select the modeled error.
+The generator compiles the client from these temporary documents. When modeled errors share an HTTP status, the response decoder uses AWS's error identifier to select the modeled error.
 
 Declare source corrections in `corrections.json` under the operation document filename. The generator checks that each original value matches the expected value before it compiles the client.
+
+## Client publication
 
 The [model reader](clientModelReader.ts) checks that the selected operations use one AWS service configuration and prepares their schema representations. The [shared emitter](../codegen/schemaEmitter.ts) assigns names to the validators and shares repeated patterns in the module. The [module definition service](clientModuleDefinition.ts) uses those names to bind requests, responses, and modeled errors. Operations that reference the same modeled error use one validator. The client and its companion files must pass the publisher's TypeScript and Biome checks before they are written.
 
@@ -16,4 +32,4 @@ The [model reader](clientModelReader.ts) checks that the selected operations use
 
 Import `makeCloudControlClient` from `@nomoss/aws-sdk/cloudcontrol` to call the API directly.
 
-The [generation architecture](../../docs/application/generation-architecture.md) explains how provider definitions become validated operation contracts and resource declarations, and how lifecycle services use those contracts to execute requests and save provider results.
+The [generation architecture](../../docs/design/generation-architecture.md) explains how provider definitions become validated operation contracts and resource declarations, and how lifecycle services use those contracts to execute requests and save provider results.

@@ -161,7 +161,7 @@ const makeResourceLifecycle = Effect.gen(function* () {
        * is still active, use `pendingUpdate` to clean up changes left by an
        * unfinished update before removing it.
        *
-       * @see ../../../docs/application/resource-operations.md (Remove a resource)
+       * @see ../../../docs/design/resource-operations.md (Remove a resource)
        * @see ../../../refs/effect/packages/effect/src/Effect.ts (andThen and transposeOption)
        */
       // CLEANUP_Q [manual-effect-channels] Compose the inferred delete Effect between the shared ownership and absence checks.
@@ -216,7 +216,7 @@ const makeResourceLifecycle = Effect.gen(function* () {
        * attempt failed after submission. Run any follow-up configuration
        * after the first observation, then confirm it using the same identity.
        *
-       * @see ../../../docs/application/resource-operations.md (Create a resource and Replace a resource)
+       * @see ../../../docs/design/resource-operations.md (Create a resource and Replace a resource)
        * @see ../../../refs/effect/packages/effect/src/Effect.ts (uninterruptibleMask)
        */
       // CLEANUP_Q [manual-effect-channels] Infer the submission failure used to classify rejected writes when composing the checkpoint.
@@ -308,7 +308,7 @@ const makeResourceLifecycle = Effect.gen(function* () {
        * the last applied identity. Add the policy's readiness check with
        * Stream.filter or Stream.filterEffect before confirming the update.
        *
-       * @see ../../../docs/application/resource-operations.md (Update a resource)
+       * @see ../../../docs/design/resource-operations.md (Update a resource)
        * @see ../../../refs/effect/packages/effect/src/Stream.ts (filter and filterEffect)
        */
       const observeUpdate = (
@@ -330,7 +330,7 @@ const makeResourceLifecycle = Effect.gen(function* () {
        * For a present resource, planning receives the full observation while
        * the saved node contains only the declared outputs.
        *
-       * @see ../../../docs/application/resource-operations.md (Read a saved resource)
+       * @see ../../../docs/design/resource-operations.md (Read a saved resource)
        * @see ../../../refs/effect/packages/effect/src/Option.ts (match)
        */
       const observe = Effect.fn("ResourceLifecycle.observe")(function* ({
@@ -367,7 +367,7 @@ const makeResourceLifecycle = Effect.gen(function* () {
        * A policy can omit update when every input change requires replacement.
        * In that case a direct update fails before the provider read.
        *
-       * @see ../../../docs/application/resource-operations.md (Create a resource and Update a resource)
+       * @see ../../../docs/design/resource-operations.md (Create a resource and Update a resource)
        * @see ../../../refs/effect/packages/effect/src/Stream.ts (filter)
        * @see ../../../refs/effect/packages/effect/src/Effect.ts (fromOption)
        */

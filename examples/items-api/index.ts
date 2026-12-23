@@ -1,4 +1,7 @@
-import { NodeRuntime, NodeServices } from "@effect/platform-node";
+import {
+  AwsEnvironment,
+  type AwsResolvedEnvironment,
+} from "@nomoss/aws-provider";
 import { AWSApi } from "@nomoss/aws-provider/resources/apigatewayv2/api";
 import { AWSApiMapping } from "@nomoss/aws-provider/resources/apigatewayv2/apimapping";
 import { AWSAuthorizer } from "@nomoss/aws-provider/resources/apigatewayv2/authorizer";
@@ -20,18 +23,8 @@ import { AWSFunction } from "@nomoss/aws-provider/resources/lambda/function";
 import { AWSLogGroup } from "@nomoss/aws-provider/resources/logs/loggroup";
 import { AWSRecordSet } from "@nomoss/aws-provider/resources/route53/recordset";
 import { AwsAccountId } from "@nomoss/aws-sdk-core/model";
-import { Config, Console, Data, Effect, Layer, Match } from "effect";
-import {
-  localState,
-  NomossTracingLive,
-  ResourceStackOperations,
-  resourceStackOperationsLayer,
-} from "nomoss/core";
-import {
-  AwsEnvironment,
-  type AwsResolvedEnvironment,
-  awsNativeStackLayerLive,
-} from "../../providers/aws/runtime.js";
+import { Config, Console, Context, Data, Effect, Layer } from "effect";
+import { ResourceStackOperations } from "nomoss/core";
 import { bundleHandler, routes as itemRoutes, workload } from "./workload.js";
 
 class UnexpectedItemsAccount extends Data.TaggedError(
@@ -351,77 +344,53 @@ const application = Effect.fn("Items.application")(function* (
   });
 });
 
-const run = Effect.fn("Items.run")(function* (
-  name: string,
-  domain: string,
-  zone: string,
-  path: string,
-  command: string | undefined,
-) {
-  const stacks = yield* ResourceStackOperations;
-  const environment = yield* AwsEnvironment;
-  const aws = yield* environment.resolve();
-  const ZipFile = yield* Effect.tryPromise(bundleHandler);
+const stackName = process.env.ITEMS_STACK ?? "";
 
-  const prepared = yield* stacks.Stack(
-    name,
-    application(name, domain, zone, path, aws, ZipFile),
-  );
-
-  yield* Match.value(command).pipe(
-    Match.when("--diff", () => stacks.renderDiff(prepared)),
-    Match.orElse(() =>
-      stacks
-        .apply(prepared)
-        .pipe(Effect.flatMap(({ outputs }) => Console.log(outputs))),
-    ),
-  );
-});
-
-const destroy = Effect.fn("Items.destroy")(function* (name: string) {
-  const stacks = yield* ResourceStackOperations;
-
-  return yield* stacks
-    .Stack(
-      name,
-      Effect.succeed(() => undefined),
-    )
-    .pipe(Effect.flatMap(stacks.destroy), Effect.scoped);
-});
-
-const runtime = resourceStackOperationsLayer.pipe(
-  Layer.provideMerge(awsNativeStackLayerLive),
-  Layer.provide(localState()),
-  Layer.provide(NodeServices.layer),
-  Layer.merge(NomossTracingLive),
+const ItemsTarget = Context.Service<AwsResolvedEnvironment>(
+  "examples/items-api/ItemsTarget",
 );
 
-Effect.gen(function* () {
-  const name = yield* Config.NonEmptyString("ITEMS_STACK");
-  const domain = yield* Config.NonEmptyString("ITEMS_DOMAIN");
-  const zone = yield* Config.NonEmptyString("ITEMS_ZONE_ID");
-  const path = yield* Config.NonEmptyString("ITEMS_PATH").pipe(
-    Config.withDefault("/items"),
-  );
-  const account = yield* Config.schema(AwsAccountId, "ITEMS_ACCOUNT");
-  const region = yield* Config.NonEmptyString("AWS_REGION").pipe(
-    Config.withDefault(workload.region),
-  );
-  const environment = yield* AwsEnvironment;
-  const aws = yield* environment.resolve();
+/**
+ * The Items API checks the deployment account before deletion as well as
+ * creation. Deletion reads saved state and skips the resource declaration.
+ *
+ * @see ../../refs/effect/packages/effect/src/Layer.ts (Layer.effect)
+ */
+export const itemsTarget = Layer.effect(
+  ItemsTarget,
+  Effect.gen(function* () {
+    yield* Config.NonEmptyString("ITEMS_STACK");
+    const account = yield* Config.schema(AwsAccountId, "ITEMS_ACCOUNT");
+    const region = yield* Config.NonEmptyString("AWS_REGION").pipe(
+      Config.withDefault(workload.region),
+    );
+    const environment = yield* AwsEnvironment;
+    const aws = yield* environment.resolve();
 
-  yield* new UnexpectedItemsAccount({
-    message: "Select the configured AWS account and region.",
-  }).pipe(
-    Effect.when(
-      Effect.succeed(account !== aws.account || aws.region !== region),
-    ),
-  );
+    yield* new UnexpectedItemsAccount({
+      message: "Select the configured AWS account and region.",
+    }).pipe(
+      Effect.when(
+        Effect.succeed(account !== aws.account || aws.region !== region),
+      ),
+    );
 
-  yield* Match.value(process.argv[2]).pipe(
-    Match.when("--destroy", () => destroy(name)),
-    Match.orElse((command) =>
-      run(name, domain, zone, path, command).pipe(Effect.scoped),
-    ),
-  );
-}).pipe(Effect.provide(runtime), NodeRuntime.runMain);
+    return aws;
+  }),
+);
+
+export const itemsStack = {
+  name: stackName,
+  resources: Effect.gen(function* () {
+    const domain = yield* Config.NonEmptyString("ITEMS_DOMAIN");
+    const zone = yield* Config.NonEmptyString("ITEMS_ZONE_ID");
+    const path = yield* Config.NonEmptyString("ITEMS_PATH").pipe(
+      Config.withDefault("/items"),
+    );
+    const aws = yield* ItemsTarget;
+    const zip = yield* Effect.tryPromise(bundleHandler);
+
+    return yield* application(stackName, domain, zone, path, aws, zip);
+  }),
+  renderOutputs: Console.log,
+};

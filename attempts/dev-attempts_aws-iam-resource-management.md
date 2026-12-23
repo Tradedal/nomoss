@@ -16,12 +16,12 @@ Use the same association rules for group membership and managed policy attachmen
 
 ## Completed work
 
-- [x] The resource manifest selects all 16 IAM types. See [IAM coverage](../docs/application/aws-resource-coverage.md#iam).
+- [x] The resource manifest selects all 16 IAM types. See [IAM coverage](../docs/providers/aws-resource-coverage.md#iam).
 - [x] Ran the [generator commands](../tools/awsServiceResources/README.md) for all four clients and 27 selected declarations. The generated files match the checkpoint.
 - [x] Added Jaeger spans for source preparation, emission, validation, and publication. Excluded `warn-native-collections` from generated files and removed standard library loading from declaration emission.
 - [x] Instance profiles and group memberships use the same association operations. The [instance profile mapping](../providers/aws/management/mappings/iam/instanceProfile.ts) configures one role slot on a resource that IAM creates. The [group membership mapping](../providers/aws/management/mappings/iam/userToGroupAddition.ts) manages memberships on an existing group and leaves the group in place on teardown.
 - [x] The generated registry resolves management from saved state for all 16 IAM types, including when the resource declaration is gone. The runtime initializes the selected management service when a command needs it.
-- [x] The native IAM suite verifies create, a provider read from saved state, and teardown for every selected type. The [coverage table](../docs/application/aws-resource-coverage.md#iam) identifies the resource behavior each case verifies.
+- [x] The native IAM suite verifies create, a provider read from saved state, and teardown for every selected type. The [coverage table](../docs/providers/aws-resource-coverage.md#iam) distinguishes registered policies from declaration-only types.
 - [x] The shared test runner accepts revisions of the same stack. The managed policy case verifies that IAM activates each document revision without a replacement, including a revision past the five-version limit. It also verifies that the policy moves from a user to a group and a role. The inline policy case verifies that the new principals receive the revised document and teardown can remove the original user after the old policy copy is gone.
 - [x] The live conflict case verifies that a proposed inline policy fails if one of its principals already has that policy name. The original document remains in IAM and teardown confirms that the stack left no managed resources. The full suite passed 17 cases across the 16 IAM types.
 

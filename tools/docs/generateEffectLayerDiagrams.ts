@@ -33,7 +33,7 @@ const views: ReadonlyArray<DiagramView> = [
   {
     file: "src/core/stack/resourceStackOperations.ts",
     service: "ResourceStackOperations",
-    doc: "docs/application/generation-architecture.md",
+    doc: "docs/design/generation-architecture.md",
     labels: {
       ResourceStackOperations: "Prepare and run a reviewed plan",
       ResourceStackLifecycle: "Run resource actions",
@@ -48,11 +48,11 @@ const views: ReadonlyArray<DiagramView> = [
   {
     file: "providers/aws/sdk/client-core/awsHttpTransport.ts",
     service: "AwsHttpTransport",
-    doc: "docs/application/aws-sdk-feature-support.md",
+    doc: "docs/sdk/aws-sdk-feature-support.md",
     labels: {
       AwsHttpTransport: "Route requests and run attempts",
       AwsClientConfig: "Resolve settings and credentials",
-      AwsCredentialProvider: "Supply credentials for signing",
+      AwsCredentialProvider: "Supply current credentials",
       AwsRequestSigner: "Sign requests with SigV4",
       AwsResponseDecoder: "Decode AWS errors",
       AwsRetryPolicy: "Decide when to retry",

@@ -67,7 +67,7 @@ export const prepareResourceEntries = Effect.fn("prepareResourceEntries")(
  * The comparison skips the provider read when the stack owns no entries.
  * An empty result from the same comparison after a write confirms the change.
  *
- * @see ../../../docs/application/resource-operations.md (Remove a resource)
+ * @see ../../../docs/design/resource-operations.md (Remove a resource)
  * @see ../../../refs/effect/packages/effect/src/Effect.ts (when)
  */
 export const planResourceEntries = <Entry>(
@@ -125,7 +125,7 @@ export const planResourceEntries = <Entry>(
  * A provider can report that a named entry is absent. A response for a
  * different key fails before the caller can confirm or change either entry.
  *
- * @see ../../../docs/application/resource-operations.md (Update and remove a resource)
+ * @see ../../../docs/design/resource-operations.md (Update and remove a resource)
  * @see ../../../refs/effect/packages/effect/src/Effect.ts (transposeOption)
  */
 export const verifyResourceEntryKey = <Entry>(

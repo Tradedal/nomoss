@@ -28,7 +28,7 @@ class InvalidAwsAssetBucket extends Data.TaggedError("InvalidAwsAssetBucket")<{
  * Keep these IDs stable across applies. Saved stack state uses them to identify
  * the roles, parameters, and bucket the installation owns.
  *
- * @see ../../docs/application/resource-operations.md (Replace a resource)
+ * @see ../../docs/design/resource-operations.md (Replace a resource)
  */
 export const awsBootstrapLogicalIds = {
   bucket: "NomossAssets",

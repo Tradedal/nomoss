@@ -1,20 +1,22 @@
-# Lint and check Nomoss code
+# Check code style and TypeScript types
 
-Read the affected operation and its consumers before a lint correction. Preserve the caller's required behavior and keep its validation, decisions, dependency calls, and result visible in the operation. Apply the [Effect development contract](effect-native-development.md), use the evidence required by the [testing contract](testing.md), and complete the review under the [review contract](review-remediation-spec.md).
+A lint fix can change how an operation handles missing input or reports a failure. Before you edit, read the operation and its callers to see which results they rely on. For example, when a provider cannot read a resource, the caller must be able to distinguish a failed request from confirmation that the resource is gone.
 
-## Fix the assigned operation
+Follow the [Effect development guide](effect-native-development.md) when you change service code. Choose [tests](testing.md) that exercise the affected behavior and use the [code review checklist](review-code.md) to verify the correction.
+
+## Scope of lint corrections
 
 Keep validation, decisions, dependency calls, and the final result together. Extract a public service method when other operations need the same domain capability. Keep each parse operation and temporary decision where it is used.
 
 Do not introduce a helper solely to silence a lint diagnostic. Do not collect unrelated inputs into an artificial object, nest sequential operations so deeply that their flow is obscured, or add combinators to evade the diagnostic. Run work concurrently only when those operations are independent.
 
-Use Match for tagged decisions, Option for absence, and Result for explicit outcomes. Validate data through the schema its domain contract assigns. Add a guard or fallback default only when a supported requirement calls for it. Fix the assigned operation; nearby diagnostics do not extend its scope.
+Use `Match` for tagged decisions, `Option` for absence and `Result` for explicit outcomes. Validate data through the schema its domain contract assigns. Add a guard or fallback default only when a supported requirement calls for it. Fix the assigned operation; nearby diagnostics do not extend its scope.
 
-## Prepare and check the code
+## Formatting and compiler checks
 
-Run `yarn format` to organize imports and apply formatting and lint fixes to handwritten code. Use `yarn format:staged` for staged files. The `yarn check` command runs the AWS generator guard, formats handwritten code once, compiles the project, and runs the default behavior suite. Pull request builds and releases use `yarn check:ci` to report Biome violations without changing the checkout.
+Run `yarn format` to organize imports and apply formatting and lint fixes to handwritten code. Use `yarn format:staged` for staged files. The `yarn check` command runs the AWS generator guard, formats handwritten code once, compiles the project, and runs the default behavior suite. Pull request builds and releases use `yarn check:ci` to report Biome violations and leave the checkout intact.
 
-After changing a generator, run `yarn lint:generated` to print and lint up to five randomly selected TypeScript files from the generated provider directories. Each run draws a fresh sample. Fix violations in the generator and regenerate the affected files.
+After you change a generator, run `yarn lint:generated` to print and lint up to five randomly selected TypeScript files from the generated provider directories. Each run draws a fresh sample. Fix violations in the generator and regenerate the affected files.
 
 The project compiler follows imports into generated AWS clients. Run `yarn check:aws-sdk` to check the entire AWS catalog in groups of up to 64 clients. GitHub runs this check for changes to the SDK or its package configuration. The archive contains compiled JavaScript for execution and generated TypeScript for request and response types.
 
@@ -26,22 +28,22 @@ The project uses Effect's CLI, Graph, HTTP, and persistence APIs, which Effect c
 
 Effect tsgo recognizes annotated integer and finite checks, so `schemaNumber` applies to handwritten and generated schemas. Projen suppresses `preferTypedSchemaDecoder` only in generated Stripe resource bindings. Those bindings still validate declaration properties against their provider request schemas before execution. [Effect tsgo fix](https://github.com/Effect-TS/tsgo/pull/986)
 
-## Validate the assigned change
+## Validation scope
 
-Use yarn exec biome lint with the touched file paths during implementation. Run the project typecheck once the affected operation is clean.
+Use `yarn exec biome lint` with the touched file paths during implementation. Run the project typecheck once the affected operation is clean.
 
-For [routine, low-level resource management changes](testing.md#choose-resource-management-coverage), stop after review, scoped lint and the project type check. You **must not** run Vitest for these changes. For other resource management changes, run Vitest only when the coverage criteria identify an unresolved risk.
+For [routine, low-level resource management changes](testing.md#resource-management-coverage), stop after review, scoped lint and the project type check. You **must not** run Vitest for these changes. For other resource management changes, run Vitest only when the coverage criteria identify an unresolved risk.
 
-For code outside resource management, run the smallest relevant Vitest file. Run yarn lint for a repository summary, or the full check command, only during an authorized repository review or release check.
+For code outside resource management, run the smallest relevant Vitest file. Run `yarn lint` for a repository summary, or the full check command, only during an authorized repository review or release check.
 
-The `yarn typecheck:tsgo` command runs `effect-tsgo tsc --build . --checkers 1` with the project configuration. It checks Effect service requirements and public types together with TypeScript errors. Run the project check to establish whether the application's service graph is valid. A check of one file lacks the dependencies and configuration needed to answer that question.
+The `yarn typecheck:tsgo` command first runs `yarn format:staged`, which can rewrite staged files. It then runs `effect-tsgo tsc --build . --checkers 1` with the project configuration. It checks Effect service requirements and public types together with TypeScript errors. Run the project check to establish whether the application's service graph is valid. A check of one file lacks the dependencies and configuration needed to answer that question.
 
 The integration configuration runs tests that need operating-system services. Report existing failures outside the batch and do not treat them as authorization for more implementation.
 
-## Correct the types that public APIs expose
+## Public API types
 
 When TypeScript reports TS4023 or TS4020, an export exposes an unnamed implementation type. Expose a smaller, stable service or domain value with a public type that its consumer can name. Use explicit domain types for completed data values.
 
 When Effect or Layer reports a missing dependency, supply that dependency in the graph that produces the operation. Do not hide the mismatch through manual channel aliases, casts, or wrappers.
 
-For documentation-only changes, check the evidence for each claim and review the prose under the [specification guidance](spec-writing.md) and [prose review](unslop.md).
+For documentation-only changes, check the evidence for each claim and review the prose under the [documentation checklist](review-docs.md).
