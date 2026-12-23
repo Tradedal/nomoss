@@ -1,6 +1,6 @@
 {
   "name": "@nomoss/tastytrade-sdk",
-  "version": "0.0.13",
+  "version": "0.0.14",
   "description": "TypeScript SDK for tastytrade brokerage and market data APIs. Effect clients share an OAuth session.",
   "keywords": [
     "tastytrade",

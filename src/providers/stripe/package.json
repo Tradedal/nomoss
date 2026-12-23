@@ -1,6 +1,6 @@
 {
   "name": "@nomoss/stripe-provider",
-  "version": "0.0.13",
+  "version": "0.0.14",
   "description": "Declare and manage supported Stripe billing resources in a Nomoss stack.",
   "keywords": [
     "stripe",
