@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.0.15](https://github.com/Tradedal/nomoss/compare/v0.0.14...v0.0.15) (2026-12-23)
+
+### Features
+
+Run the queue, workflow, Items API and Stripe examples through shared CLI commands. Nomoss also supports a local file provider.
+
+### Documentation
+
+Reorganized framework documentation, with separate stack and CLI guides, provider and SDK references, design documentation and benchmarks.
+
 ## [0.0.14](https://github.com/Tradedal/nomoss/compare/v0.0.13...v0.0.14) (2026-12-16)
 
 ### Core
