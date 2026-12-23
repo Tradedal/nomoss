@@ -1,10 +1,10 @@
 # AWS SDK bundle size and request latency
 
-The [December 13, 2026 benchmarks](../development/testing.md#aws-sdk-performance-benchmarks) compared Nomoss SDK `0.0.12` with AWS SDK for JavaScript v3 `3.1187.0` to measure how the choice of SDK affects deployment size, the amount of JavaScript an application loads at startup and the time it takes to receive a response from AWS. Each build used one service operation.
+The [benchmarks](../development/testing.md#aws-sdk-performance-benchmarks) compare how much JavaScript each SDK adds to an application and how long the application waits for AWS to respond. Each workload calls one operation through Nomoss and AWS SDK for JavaScript v3 `3.1187.0`.
 
 ## Bundle size and startup
 
-AWS SDK v3 loaded less JavaScript at startup in all three builds. The total deployment size varied by operation because it also includes modules that load on demand. Nomoss shipped 29 KiB less for S3 and 20 KiB less for Lambda. AWS SDK v3 shipped 23 KiB less for STS.
+In the December 23, 2026 builds, AWS SDK v3 loaded less JavaScript at startup for all three operations. The full deployment included less code with `@nomoss/aws-sdk` `0.0.16` for S3 and Lambda. AWS SDK v3 had the smaller deployment for STS.
 
 The bundle test used Fetch and environment credentials for Nomoss and the default service client for AWS SDK v3.
 
@@ -12,13 +12,13 @@ esbuild `0.27.7` produced a minified ES module per operation. Startup size inclu
 
 | Operation | Nomoss startup | AWS SDK v3 startup | Nomoss deployment | AWS SDK v3 deployment |
 | --- | ---: | ---: | ---: | ---: |
-| S3 `HeadObject` | 351 | 312 | 372 | 401 |
-| Lambda `GetFunctionConfiguration` | 306 | 254 | 326 | 346 |
-| STS `GetCallerIdentity` | 303 | 193 | 318 | 295 |
+| S3 `HeadObject` | 353 | 312 | 373 | 400 |
+| Lambda `GetFunctionConfiguration` | 307 | 253 | 327 | 346 |
+| STS `GetCallerIdentity` | 304 | 193 | 319 | 295 |
 
 ## Live request latency
 
-AWS SDK for JavaScript v3 had lower median response times in all three workloads. The difference was 1 ms for STS, 3 ms for S3 and 10 ms for Lambda.
+On December 13, 2026, AWS SDK for JavaScript v3 had lower median response times than `@nomoss/aws-sdk` `0.0.12` in all three workloads. The difference was 1 ms for STS, 3 ms for S3 and 10 ms for Lambda.
 
 The latency benchmark paired requests to each resource in `us-east-1` under one credential session. After warmup, the clients alternated which went first. The median and 95th percentile (p95) include the network round trip and the time AWS took to process each request.
 
