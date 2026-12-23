@@ -60,7 +60,15 @@ export const PostShippingRatesInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.Literal("month"),
                   Schema.Literal("week"),
                 ]),
-                value: Schema.Number.check(Schema.isInt()),
+                value: Schema.Number.check(
+                  Schema.isInt(),
+                  Schema.isGreaterThanOrEqualTo(1).annotate({
+                    expected: "a value greater than or equal to 1",
+                  }),
+                  Schema.isLessThanOrEqualTo(2400).annotate({
+                    expected: "a value less than or equal to 2400",
+                  }),
+                ),
               }),
               [
                 Schema.Record(
@@ -80,7 +88,15 @@ export const PostShippingRatesInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.Literal("month"),
                   Schema.Literal("week"),
                 ]),
-                value: Schema.Number.check(Schema.isInt()),
+                value: Schema.Number.check(
+                  Schema.isInt(),
+                  Schema.isGreaterThanOrEqualTo(1).annotate({
+                    expected: "a value greater than or equal to 1",
+                  }),
+                  Schema.isLessThanOrEqualTo(2400).annotate({
+                    expected: "a value less than or equal to 2400",
+                  }),
+                ),
               }),
               [
                 Schema.Record(
@@ -116,14 +132,24 @@ export const PostShippingRatesInput = /* @__PURE__ */ initializeSchema(() =>
     fixed_amount: Schema.optionalKey(
       Schema.StructWithRest(
         Schema.Struct({
-          amount: Schema.Number.check(Schema.isInt()),
+          amount: Schema.Number.check(
+            Schema.isInt(),
+            Schema.isGreaterThanOrEqualTo(0).annotate({
+              expected: "a value greater than or equal to 0",
+            }),
+          ),
           currency: Schema.String.annotate({ format: "currency" }),
           currency_options: Schema.optionalKey(
             Schema.Record(
               Schema.String,
               Schema.StructWithRest(
                 Schema.Struct({
-                  amount: Schema.Number.check(Schema.isInt()),
+                  amount: Schema.Number.check(
+                    Schema.isInt(),
+                    Schema.isGreaterThanOrEqualTo(0).annotate({
+                      expected: "a value greater than or equal to 0",
+                    }),
+                  ),
                   tax_behavior: Schema.optionalKey(
                     Schema.Union([
                       Schema.Literal("exclusive"),
@@ -139,6 +165,10 @@ export const PostShippingRatesInput = /* @__PURE__ */ initializeSchema(() =>
                   ),
                 ],
               ).annotate({ title: "currency_option" }),
+            ).check(
+              Schema.isMinProperties(1).annotate({
+                expected: "a value with at least 1 entry",
+              }),
             ),
           ),
         }),
@@ -155,7 +185,10 @@ export const PostShippingRatesInput = /* @__PURE__ */ initializeSchema(() =>
       }),
     ),
     metadata: Schema.optionalKey(
-      Schema.Record(Schema.String, Schema.String).annotate({
+      Schema.Record(
+        Schema.String,
+        Schema.String.check(Schema.isMaxCodePoints(500)),
+      ).annotate({
         description:
           "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
       }),
@@ -221,7 +254,12 @@ export const PostShippingRatesShippingRateTokenInput =
                 Schema.StructWithRest(
                   Schema.Struct({
                     amount: Schema.optionalKey(
-                      Schema.Number.check(Schema.isInt()),
+                      Schema.Number.check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(0).annotate({
+                          expected: "a value greater than or equal to 0",
+                        }),
+                      ),
                     ),
                     tax_behavior: Schema.optionalKey(
                       Schema.Union([
@@ -238,6 +276,10 @@ export const PostShippingRatesShippingRateTokenInput =
                     ),
                   ],
                 ).annotate({ title: "currency_option_update" }),
+              ).check(
+                Schema.isMinProperties(1).annotate({
+                  expected: "a value with at least 1 entry",
+                }),
               ),
             ),
           }),
@@ -255,7 +297,10 @@ export const PostShippingRatesShippingRateTokenInput =
       ),
       metadata: Schema.optionalKey(
         Schema.Union([
-          Schema.Record(Schema.String, Schema.String),
+          Schema.Record(
+            Schema.String,
+            Schema.String.check(Schema.isMaxCodePoints(500)),
+          ),
           Schema.Literal(""),
         ]).annotate({
           description:

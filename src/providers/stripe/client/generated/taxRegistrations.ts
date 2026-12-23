@@ -35,7 +35,12 @@ export const PostTaxRegistrationsInput = /* @__PURE__ */ initializeSchema(() =>
   Schema.Struct({
     active_from: Schema.Union([
       Schema.Literal("now"),
-      Schema.Number.annotate({ format: "unix-time" }).check(Schema.isInt()),
+      Schema.Number.annotate({ format: "unix-time" }).check(
+        Schema.isInt(),
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+      ),
     ]).annotate({
       description:
         "Time at which the Tax Registration becomes active. It can be either `now` to indicate the current time, or a future timestamp measured in seconds since the Unix epoch.",
@@ -931,6 +936,22 @@ export const PostTaxRegistrationsInput = /* @__PURE__ */ initializeSchema(() =>
         es: Schema.optionalKey(
           Schema.StructWithRest(
             Schema.Struct({
+              igic: Schema.optionalKey(
+                Schema.StructWithRest(
+                  Schema.Struct({
+                    place_of_supply_scheme: Schema.Union([
+                      Schema.Literal("inbound_goods"),
+                      Schema.Literal("standard"),
+                    ]),
+                  }),
+                  [
+                    Schema.Record(
+                      Schema.String,
+                      Schema.Json.annotate({ expected: "JSON value" }),
+                    ),
+                  ],
+                ).annotate({ title: "igic" }),
+              ),
               standard: Schema.optionalKey(
                 Schema.StructWithRest(
                   Schema.Struct({
@@ -949,6 +970,7 @@ export const PostTaxRegistrationsInput = /* @__PURE__ */ initializeSchema(() =>
                 ).annotate({ title: "standard" }),
               ),
               type: Schema.Union([
+                Schema.Literal("igic"),
                 Schema.Literal("ioss"),
                 Schema.Literal("oss_non_union"),
                 Schema.Literal("oss_union"),
@@ -2831,7 +2853,12 @@ export const PostTaxRegistrationsInput = /* @__PURE__ */ initializeSchema(() =>
         description:
           "If set, the Tax Registration stops being active at this time. If not set, the Tax Registration will be active indefinitely. Timestamp measured in seconds since the Unix epoch.",
         format: "unix-time",
-      }).check(Schema.isInt()),
+      }).check(
+        Schema.isInt(),
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+      ),
     ),
   }),
 );
@@ -2851,7 +2878,12 @@ export const PostTaxRegistrationsIdInput = /* @__PURE__ */ initializeSchema(
       active_from: Schema.optionalKey(
         Schema.Union([
           Schema.Literal("now"),
-          Schema.Number.annotate({ format: "unix-time" }).check(Schema.isInt()),
+          Schema.Number.annotate({ format: "unix-time" }).check(
+            Schema.isInt(),
+            Schema.isGreaterThanOrEqualTo(1).annotate({
+              expected: "a value greater than or equal to 1",
+            }),
+          ),
         ]).annotate({
           description:
             "Time at which the registration becomes active. It can be either `now` to indicate the current time, or a timestamp measured in seconds since the Unix epoch.",
@@ -2868,7 +2900,12 @@ export const PostTaxRegistrationsIdInput = /* @__PURE__ */ initializeSchema(
       expires_at: Schema.optionalKey(
         Schema.Union([
           Schema.Literal("now"),
-          Schema.Number.annotate({ format: "unix-time" }).check(Schema.isInt()),
+          Schema.Number.annotate({ format: "unix-time" }).check(
+            Schema.isInt(),
+            Schema.isGreaterThanOrEqualTo(1).annotate({
+              expected: "a value greater than or equal to 1",
+            }),
+          ),
           Schema.Literal(""),
         ]).annotate({
           description:

@@ -40,7 +40,10 @@ export const GetCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
     customer_details: Schema.optionalKey(
       Schema.StructWithRest(
         Schema.Struct({
-          email: Schema.String.check(Schema.isMaxCodePoints(800)),
+          email: Schema.String.check(
+            Schema.isMinLength(1),
+            Schema.isMaxCodePoints(800),
+          ),
         }),
         [
           Schema.Record(
@@ -93,7 +96,7 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
           ),
         ],
       ).annotate({
-        title: "adaptive_pricing_params",
+        title: "adaptive_pricing_api_params",
         description:
           "Settings for price localization with [Adaptive Pricing](https://docs.stripe.com/payments/checkout/adaptive-pricing).",
       }),
@@ -123,7 +126,7 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
           ),
         ],
       ).annotate({
-        title: "after_expiration_params",
+        title: "after_expiration_api_params",
         description:
           "Configure actions after a Checkout Session has expired. You can't set this parameter if `ui_mode` is `elements`.",
       }),
@@ -191,6 +194,7 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
           Schema.Literal("upi"),
           Schema.Literal("us_bank_account"),
           Schema.Literal("wechat_pay"),
+          Schema.Literal("wero"),
           Schema.Literal("zip"),
         ]),
       ).annotate({
@@ -201,6 +205,9 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
     automatic_tax: Schema.optionalKey(
       Schema.StructWithRest(
         Schema.Struct({
+          address_collection_precision: Schema.optionalKey(
+            Schema.Union([Schema.Literal("full"), Schema.Literal("minimal")]),
+          ),
           enabled: Schema.Boolean,
           liability: Schema.optionalKey(
             Schema.StructWithRest(
@@ -227,7 +234,7 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
           ),
         ],
       ).annotate({
-        title: "automatic_tax_params",
+        title: "automatic_tax_api_params",
         description:
           "Settings for automatic tax lookup for this session and resulting payments, invoices, and subscriptions.",
       }),
@@ -306,7 +313,12 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.Literal("file"),
                   Schema.Literal("url"),
                 ]),
-                url: Schema.optionalKey(Schema.String),
+                url: Schema.optionalKey(
+                  Schema.String.check(
+                    Schema.isMinLength(1),
+                    Schema.isMaxCodePoints(2048),
+                  ),
+                ),
               }),
               [
                 Schema.Record(
@@ -324,7 +336,12 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.Literal("file"),
                   Schema.Literal("url"),
                 ]),
-                url: Schema.optionalKey(Schema.String),
+                url: Schema.optionalKey(
+                  Schema.String.check(
+                    Schema.isMinLength(1),
+                    Schema.isMaxCodePoints(2048),
+                  ),
+                ),
               }),
               [
                 Schema.Record(
@@ -342,7 +359,7 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
           ),
         ],
       ).annotate({
-        title: "branding_settings_params",
+        title: "branding_settings_api_params",
         description:
           "The branding settings for the Checkout Session. This parameter is not allowed if ui_mode is `elements`.",
       }),
@@ -351,7 +368,7 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
       Schema.String.annotate({
         description:
           "If set, Checkout displays a back button and customers will be directed to this URL if they decide to cancel payment and return to your website. This parameter is not allowed if ui_mode is `embedded_page` or `elements`.",
-      }),
+      }).check(Schema.isMinLength(1), Schema.isMaxCodePoints(5000)),
     ),
     client_reference_id: Schema.optionalKey(
       Schema.String.annotate({
@@ -427,7 +444,7 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                         ),
                       ],
                     ).annotate({ title: "custom_field_option_param" }),
-                  ),
+                  ).check(Schema.isMinLength(1), Schema.isMaxLength(200)),
                 }),
                 [
                   Schema.Record(
@@ -457,10 +474,26 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                     Schema.String.check(Schema.isMaxCodePoints(255)),
                   ),
                   maximum_length: Schema.optionalKey(
-                    Schema.Number.check(Schema.isInt()),
+                    Schema.Number.check(
+                      Schema.isInt(),
+                      Schema.isGreaterThanOrEqualTo(1).annotate({
+                        expected: "a value greater than or equal to 1",
+                      }),
+                      Schema.isLessThanOrEqualTo(255).annotate({
+                        expected: "a value less than or equal to 255",
+                      }),
+                    ),
                   ),
                   minimum_length: Schema.optionalKey(
-                    Schema.Number.check(Schema.isInt()),
+                    Schema.Number.check(
+                      Schema.isInt(),
+                      Schema.isGreaterThanOrEqualTo(1).annotate({
+                        expected: "a value greater than or equal to 1",
+                      }),
+                      Schema.isLessThanOrEqualTo(255).annotate({
+                        expected: "a value less than or equal to 255",
+                      }),
+                    ),
                   ),
                 }),
                 [
@@ -479,10 +512,26 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                     Schema.String.check(Schema.isMaxCodePoints(255)),
                   ),
                   maximum_length: Schema.optionalKey(
-                    Schema.Number.check(Schema.isInt()),
+                    Schema.Number.check(
+                      Schema.isInt(),
+                      Schema.isGreaterThanOrEqualTo(1).annotate({
+                        expected: "a value greater than or equal to 1",
+                      }),
+                      Schema.isLessThanOrEqualTo(255).annotate({
+                        expected: "a value less than or equal to 255",
+                      }),
+                    ),
                   ),
                   minimum_length: Schema.optionalKey(
-                    Schema.Number.check(Schema.isInt()),
+                    Schema.Number.check(
+                      Schema.isInt(),
+                      Schema.isGreaterThanOrEqualTo(1).annotate({
+                        expected: "a value greater than or equal to 1",
+                      }),
+                      Schema.isLessThanOrEqualTo(255).annotate({
+                        expected: "a value less than or equal to 255",
+                      }),
+                    ),
                   ),
                 }),
                 [
@@ -506,10 +555,12 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
             ),
           ],
         ).annotate({ title: "custom_field_param" }),
-      ).annotate({
-        description:
-          "Collect additional information from your customer using custom fields. Up to 3 fields are supported. You can't set this parameter if `ui_mode` is `elements`.",
-      }),
+      )
+        .annotate({
+          description:
+            "Collect additional information from your customer using custom fields. Up to 3 fields are supported. You can't set this parameter if `ui_mode` is `elements`.",
+        })
+        .check(Schema.isMinLength(1), Schema.isMaxLength(3)),
     ),
     custom_text: Schema.optionalKey(
       Schema.StructWithRest(
@@ -616,7 +667,7 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
       Schema.String.annotate({
         description:
           "If provided, this value will be used when the Customer object is created.\nIf not provided, customers will be asked to enter their email address.\nUse this parameter to prefill customer data if you already have an email\non file. To access information about the customer once a session is\ncomplete, use the `customer` field.",
-      }).check(Schema.isMaxCodePoints(800)),
+      }).check(Schema.isMinLength(1), Schema.isMaxCodePoints(800)),
     ),
     customer_update: Schema.optionalKey(
       Schema.StructWithRest(
@@ -660,11 +711,13 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
               Schema.Json.annotate({ expected: "JSON value" }),
             ),
           ],
-        ).annotate({ title: "discount_params" }),
-      ).annotate({
-        description:
-          "The coupon or promotion code to apply to this Session. Currently, only up to one may be specified.",
-      }),
+        ).annotate({ title: "discount_api_params" }),
+      )
+        .annotate({
+          description:
+            "The coupon or promotion code to apply to this Session. Currently, only up to one may be specified.",
+        })
+        .check(Schema.isMaxLength(1)),
     ),
     excluded_payment_method_types: Schema.optionalKey(
       Schema.Array(
@@ -723,6 +776,7 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
           Schema.Literal("upi"),
           Schema.Literal("us_bank_account"),
           Schema.Literal("wechat_pay"),
+          Schema.Literal("wero"),
           Schema.Literal("zip"),
         ]),
       ).annotate({
@@ -741,7 +795,12 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
         description:
           "The Epoch time in seconds at which the Checkout Session will expire. It can be anywhere from 30 minutes to 24 hours after Checkout Session creation. By default, this value is 24 hours from creation.",
         format: "unix-time",
-      }).check(Schema.isInt()),
+      }).check(
+        Schema.isInt(),
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+      ),
     ),
     integration_identifier: Schema.optionalKey(
       Schema.String.annotate({
@@ -760,7 +819,7 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.Union([
                     Schema.Array(
                       Schema.String.check(Schema.isMaxCodePoints(5000)),
-                    ),
+                    ).check(Schema.isMaxLength(100)),
                     Schema.Literal(""),
                   ]),
                 ),
@@ -781,7 +840,7 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                           ),
                         ],
                       ).annotate({ title: "custom_field_params" }),
-                    ),
+                    ).check(Schema.isMaxLength(4)),
                     Schema.Literal(""),
                   ]),
                 ),
@@ -809,7 +868,10 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                   ).annotate({ title: "param" }),
                 ),
                 metadata: Schema.optionalKey(
-                  Schema.Record(Schema.String, Schema.String),
+                  Schema.Record(
+                    Schema.String,
+                    Schema.String.check(Schema.isMaxCodePoints(500)),
+                  ),
                 ),
                 rendering_options: Schema.optionalKey(
                   Schema.Union([
@@ -866,10 +928,23 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                 Schema.Struct({
                   enabled: Schema.Boolean,
                   maximum: Schema.optionalKey(
-                    Schema.Number.check(Schema.isInt()),
+                    Schema.Number.check(
+                      Schema.isInt(),
+                      Schema.isGreaterThanOrEqualTo(1).annotate({
+                        expected: "a value greater than or equal to 1",
+                      }),
+                      Schema.isLessThanOrEqualTo(999999).annotate({
+                        expected: "a value less than or equal to 999999",
+                      }),
+                    ),
                   ),
                   minimum: Schema.optionalKey(
-                    Schema.Number.check(Schema.isInt()),
+                    Schema.Number.check(
+                      Schema.isInt(),
+                      Schema.isGreaterThanOrEqualTo(0).annotate({
+                        expected: "a value greater than or equal to 0",
+                      }),
+                    ),
                   ),
                 }),
                 [
@@ -881,7 +956,10 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
               ).annotate({ title: "adjustable_quantity_params" }),
             ),
             metadata: Schema.optionalKey(
-              Schema.Record(Schema.String, Schema.String),
+              Schema.Record(
+                Schema.String,
+                Schema.String.check(Schema.isMaxCodePoints(500)),
+              ),
             ),
             price: Schema.optionalKey(
               Schema.String.check(Schema.isMaxCodePoints(5000)),
@@ -899,9 +977,19 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                         description: Schema.optionalKey(
                           Schema.String.check(Schema.isMaxCodePoints(40000)),
                         ),
-                        images: Schema.optionalKey(Schema.Array(Schema.String)),
+                        images: Schema.optionalKey(
+                          Schema.Array(
+                            Schema.String.check(
+                              Schema.isMinLength(1),
+                              Schema.isMaxCodePoints(2048),
+                            ),
+                          ),
+                        ),
                         metadata: Schema.optionalKey(
-                          Schema.Record(Schema.String, Schema.String),
+                          Schema.Record(
+                            Schema.String,
+                            Schema.String.check(Schema.isMaxCodePoints(500)),
+                          ),
                         ),
                         name: Schema.String.check(Schema.isMaxCodePoints(5000)),
                         tax_code: Schema.optionalKey(
@@ -954,7 +1042,12 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                           Schema.Literal("year"),
                         ]),
                         interval_count: Schema.optionalKey(
-                          Schema.Number.check(Schema.isInt()),
+                          Schema.Number.check(
+                            Schema.isInt(),
+                            Schema.isGreaterThanOrEqualTo(1).annotate({
+                              expected: "a value greater than or equal to 1",
+                            }),
+                          ),
                         ),
                       }),
                       [
@@ -973,7 +1066,16 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                     ]),
                   ),
                   unit_amount: Schema.optionalKey(
-                    Schema.Number.check(Schema.isInt()),
+                    Schema.Number.check(
+                      Schema.isInt(),
+                      Schema.isGreaterThanOrEqualTo(0).annotate({
+                        expected: "a value greater than or equal to 0",
+                      }),
+                      Schema.isLessThanOrEqualTo(99999999999999).annotate({
+                        expected:
+                          "a value less than or equal to 99999999999999",
+                      }),
+                    ),
                   ),
                   unit_amount_decimal: Schema.optionalKey(
                     Schema.String.annotate({ format: "decimal" }),
@@ -987,7 +1089,17 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                 ],
               ).annotate({ title: "price_data_with_product_data" }),
             ),
-            quantity: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+            quantity: Schema.optionalKey(
+              Schema.Number.check(
+                Schema.isInt(),
+                Schema.isGreaterThanOrEqualTo(1).annotate({
+                  expected: "a value greater than or equal to 1",
+                }),
+                Schema.isLessThanOrEqualTo(10000000000).annotate({
+                  expected: "a value less than or equal to 10000000000",
+                }),
+              ),
+            ),
             tax_rates: Schema.optionalKey(
               Schema.Array(Schema.String.check(Schema.isMaxCodePoints(5000))),
             ),
@@ -998,7 +1110,7 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
               Schema.Json.annotate({ expected: "JSON value" }),
             ),
           ],
-        ).annotate({ title: "line_item_params" }),
+        ).annotate({ title: "line_item_api_params" }),
       ).annotate({
         description:
           "A list of items the customer is purchasing. Use this parameter to pass one-time or recurring [Prices](https://docs.stripe.com/api/prices). The parameter is required for `payment` and `subscription` mode.\n\nFor `payment` mode, there is a maximum of 100 line items, however it is recommended to consolidate line items if there are more than a few dozen.\n\nFor `subscription` mode, there is a maximum of 20 line items with recurring Prices and 20 line items with one-time Prices. Line items with one-time Prices will be on the initial invoice only.",
@@ -1006,6 +1118,7 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
     ),
     locale: Schema.optionalKey(
       Schema.Union([
+        Schema.Literal("ar"),
         Schema.Literal("auto"),
         Schema.Literal("bg"),
         Schema.Literal("cs"),
@@ -1021,6 +1134,7 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
         Schema.Literal("fil"),
         Schema.Literal("fr"),
         Schema.Literal("fr-CA"),
+        Schema.Literal("he"),
         Schema.Literal("hi-IN"),
         Schema.Literal("hr"),
         Schema.Literal("hu"),
@@ -1071,7 +1185,10 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
       }),
     ),
     metadata: Schema.optionalKey(
-      Schema.Record(Schema.String, Schema.String).annotate({
+      Schema.Record(
+        Schema.String,
+        Schema.String.check(Schema.isMaxCodePoints(500)),
+      ).annotate({
         description:
           "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
       }),
@@ -1101,7 +1218,7 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.Json.annotate({ expected: "JSON value" }),
                 ),
               ],
-            ).annotate({ title: "name_collection_business_params" }),
+            ).annotate({ title: "name_collection_business_api_params" }),
           ),
           individual: Schema.optionalKey(
             Schema.StructWithRest(
@@ -1115,7 +1232,7 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.Json.annotate({ expected: "JSON value" }),
                 ),
               ],
-            ).annotate({ title: "name_collection_individual_params" }),
+            ).annotate({ title: "name_collection_individual_api_params" }),
           ),
         }),
         [
@@ -1125,7 +1242,7 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
           ),
         ],
       ).annotate({
-        title: "name_collection_params",
+        title: "name_collection_api_params",
         description:
           "Controls name collection settings for the session.\n\nYou can configure Checkout to collect your customers' business names, individual names, or both. Each name field can be either required or optional.\n\nIf a [Customer](https://docs.stripe.com/api/customers) is created or provided, the names can be saved to the Customer object as well.",
       }),
@@ -1139,10 +1256,26 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                 Schema.Struct({
                   enabled: Schema.Boolean,
                   maximum: Schema.optionalKey(
-                    Schema.Number.check(Schema.isInt()),
+                    Schema.Number.check(
+                      Schema.isInt(),
+                      Schema.isGreaterThanOrEqualTo(1).annotate({
+                        expected: "a value greater than or equal to 1",
+                      }),
+                      Schema.isLessThanOrEqualTo(999999).annotate({
+                        expected: "a value less than or equal to 999999",
+                      }),
+                    ),
                   ),
                   minimum: Schema.optionalKey(
-                    Schema.Number.check(Schema.isInt()),
+                    Schema.Number.check(
+                      Schema.isInt(),
+                      Schema.isGreaterThanOrEqualTo(0).annotate({
+                        expected: "a value greater than or equal to 0",
+                      }),
+                      Schema.isLessThanOrEqualTo(999998).annotate({
+                        expected: "a value less than or equal to 999998",
+                      }),
+                    ),
                   ),
                 }),
                 [
@@ -1151,10 +1284,20 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                     Schema.Json.annotate({ expected: "JSON value" }),
                   ),
                 ],
-              ).annotate({ title: "optional_item_adjustable_quantity_params" }),
+              ).annotate({
+                title: "optional_item_adjustable_quantity_api_params",
+              }),
             ),
             price: Schema.String.check(Schema.isMaxCodePoints(5000)),
-            quantity: Schema.Number.check(Schema.isInt()),
+            quantity: Schema.Number.check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(1).annotate({
+                expected: "a value greater than or equal to 1",
+              }),
+              Schema.isLessThanOrEqualTo(10000000000).annotate({
+                expected: "a value less than or equal to 10000000000",
+              }),
+            ),
           }),
           [
             Schema.Record(
@@ -1162,11 +1305,13 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
               Schema.Json.annotate({ expected: "JSON value" }),
             ),
           ],
-        ).annotate({ title: "optional_item_params" }),
-      ).annotate({
-        description:
-          "A list of optional items the customer can add to their order at checkout. Use this parameter to pass one-time or recurring [Prices](https://docs.stripe.com/api/prices).\n\nThere is a maximum of 10 optional items allowed on a Checkout Session, and the existing limits on the number of line items allowed on a Checkout Session apply to the combined number of line items and optional items.\n\nFor `payment` mode, there is a maximum of 100 combined line items and optional items, however it is recommended to consolidate items if there are more than a few dozen.\n\nFor `subscription` mode, there is a maximum of 20 line items and optional items with recurring Prices and 20 line items and optional items with one-time Prices.\n\nYou can't set this parameter if `ui_mode` is `elements` or `form`.",
-      }),
+        ).annotate({ title: "optional_item_api_params" }),
+      )
+        .annotate({
+          description:
+            "A list of optional items the customer can add to their order at checkout. Use this parameter to pass one-time or recurring [Prices](https://docs.stripe.com/api/prices).\n\nThere is a maximum of 10 optional items allowed on a Checkout Session, and the existing limits on the number of line items allowed on a Checkout Session apply to the combined number of line items and optional items.\n\nFor `payment` mode, there is a maximum of 100 combined line items and optional items, however it is recommended to consolidate items if there are more than a few dozen.\n\nFor `subscription` mode, there is a maximum of 20 line items and optional items with recurring Prices and 20 line items and optional items with one-time Prices.\n\nYou can't set this parameter if `ui_mode` is `elements` or `form`.",
+        })
+        .check(Schema.isMaxLength(10)),
     ),
     origin_context: Schema.optionalKey(
       Schema.Union([
@@ -1181,7 +1326,12 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
       Schema.StructWithRest(
         Schema.Struct({
           application_fee_amount: Schema.optionalKey(
-            Schema.Number.check(Schema.isInt()),
+            Schema.Number.check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(0).annotate({
+                expected: "a value greater than or equal to 0",
+              }),
+            ),
           ),
           capture_method: Schema.optionalKey(
             Schema.Union([
@@ -1194,11 +1344,17 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
             Schema.String.check(Schema.isMaxCodePoints(1000)),
           ),
           metadata: Schema.optionalKey(
-            Schema.Record(Schema.String, Schema.String),
+            Schema.Record(
+              Schema.String,
+              Schema.String.check(Schema.isMaxCodePoints(500)),
+            ),
           ),
           on_behalf_of: Schema.optionalKey(Schema.String),
           receipt_email: Schema.optionalKey(
-            Schema.String.check(Schema.isMaxCodePoints(5000)),
+            Schema.String.check(
+              Schema.isMinLength(1),
+              Schema.isMaxCodePoints(5000),
+            ),
           ),
           setup_future_usage: Schema.optionalKey(
             Schema.Union([
@@ -1263,7 +1419,14 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
           transfer_data: Schema.optionalKey(
             Schema.StructWithRest(
               Schema.Struct({
-                amount: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+                amount: Schema.optionalKey(
+                  Schema.Number.check(
+                    Schema.isInt(),
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
+                  ),
+                ),
                 destination: Schema.String,
               }),
               [
@@ -1283,7 +1446,7 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
           ),
         ],
       ).annotate({
-        title: "payment_intent_data_params",
+        title: "payment_intent_data_api_params",
         description:
           "A subset of parameters to be passed to PaymentIntent creation for Checkout Sessions in `payment` mode.",
       }),
@@ -1321,7 +1484,7 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
           ),
         ],
       ).annotate({
-        title: "payment_method_data_param",
+        title: "payment_method_data_param_api_params",
         description:
           "This parameter allows you to set some attributes on the payment method created during a Checkout session.",
       }),
@@ -1339,7 +1502,13 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.StructWithRest(
                     Schema.Struct({
                       custom_mandate_url: Schema.optionalKey(
-                        Schema.Union([Schema.String, Schema.Literal("")]),
+                        Schema.Union([
+                          Schema.String.check(
+                            Schema.isMinLength(1),
+                            Schema.isMaxCodePoints(2048),
+                          ),
+                          Schema.Literal(""),
+                        ]),
                       ),
                       default_for: Schema.optionalKey(
                         Schema.Array(
@@ -1398,7 +1567,7 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.Json.annotate({ expected: "JSON value" }),
                 ),
               ],
-            ).annotate({ title: "payment_method_options_param" }),
+            ).annotate({ title: "payment_method_options_param_api_params" }),
           ),
           affirm: Schema.optionalKey(
             Schema.StructWithRest(
@@ -1412,7 +1581,7 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.Json.annotate({ expected: "JSON value" }),
                 ),
               ],
-            ).annotate({ title: "payment_method_options_param" }),
+            ).annotate({ title: "payment_method_options_param_api_params" }),
           ),
           afterpay_clearpay: Schema.optionalKey(
             Schema.StructWithRest(
@@ -1426,7 +1595,7 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.Json.annotate({ expected: "JSON value" }),
                 ),
               ],
-            ).annotate({ title: "payment_method_options_param" }),
+            ).annotate({ title: "payment_method_options_param_api_params" }),
           ),
           alipay: Schema.optionalKey(
             Schema.StructWithRest(
@@ -1439,7 +1608,7 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.Json.annotate({ expected: "JSON value" }),
                 ),
               ],
-            ).annotate({ title: "payment_method_options_param" }),
+            ).annotate({ title: "payment_method_options_param_api_params" }),
           ),
           alma: Schema.optionalKey(
             Schema.StructWithRest(
@@ -1452,7 +1621,7 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.Json.annotate({ expected: "JSON value" }),
                 ),
               ],
-            ).annotate({ title: "payment_method_options_param" }),
+            ).annotate({ title: "payment_method_options_param_api_params" }),
           ),
           amazon_pay: Schema.optionalKey(
             Schema.StructWithRest(
@@ -1471,7 +1640,7 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.Json.annotate({ expected: "JSON value" }),
                 ),
               ],
-            ).annotate({ title: "payment_method_options_param" }),
+            ).annotate({ title: "payment_method_options_param_api_params" }),
           ),
           au_becs_debit: Schema.optionalKey(
             Schema.StructWithRest(
@@ -1487,7 +1656,7 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.Json.annotate({ expected: "JSON value" }),
                 ),
               ],
-            ).annotate({ title: "payment_method_options_param" }),
+            ).annotate({ title: "payment_method_options_param_api_params" }),
           ),
           bacs_debit: Schema.optionalKey(
             Schema.StructWithRest(
@@ -1529,7 +1698,7 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.Json.annotate({ expected: "JSON value" }),
                 ),
               ],
-            ).annotate({ title: "payment_method_options_param" }),
+            ).annotate({ title: "payment_method_options_param_api_params" }),
           ),
           bancontact: Schema.optionalKey(
             Schema.StructWithRest(
@@ -1547,7 +1716,7 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.Json.annotate({ expected: "JSON value" }),
                 ),
               ],
-            ).annotate({ title: "payment_method_options_param" }),
+            ).annotate({ title: "payment_method_options_param_api_params" }),
           ),
           billie: Schema.optionalKey(
             Schema.StructWithRest(
@@ -1560,7 +1729,7 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.Json.annotate({ expected: "JSON value" }),
                 ),
               ],
-            ).annotate({ title: "payment_method_options_param" }),
+            ).annotate({ title: "payment_method_options_param_api_params" }),
           ),
           blik: Schema.optionalKey(
             Schema.StructWithRest(
@@ -1571,6 +1740,9 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                       expires_at: Schema.optionalKey(
                         Schema.Number.annotate({ format: "unix-time" }).check(
                           Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
                         ),
                       ),
                     }),
@@ -1599,13 +1771,21 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.Json.annotate({ expected: "JSON value" }),
                 ),
               ],
-            ).annotate({ title: "payment_method_options_param" }),
+            ).annotate({ title: "payment_method_options_param_api_params" }),
           ),
           boleto: Schema.optionalKey(
             Schema.StructWithRest(
               Schema.Struct({
                 expires_after_days: Schema.optionalKey(
-                  Schema.Number.check(Schema.isInt()),
+                  Schema.Number.check(
+                    Schema.isInt(),
+                    Schema.isGreaterThanOrEqualTo(0).annotate({
+                      expected: "a value greater than or equal to 0",
+                    }),
+                    Schema.isLessThanOrEqualTo(60).annotate({
+                      expected: "a value less than or equal to 60",
+                    }),
+                  ),
                 ),
                 setup_future_usage: Schema.optionalKey(
                   Schema.Union([
@@ -1621,7 +1801,7 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.Json.annotate({ expected: "JSON value" }),
                 ),
               ],
-            ).annotate({ title: "payment_method_options_param" }),
+            ).annotate({ title: "payment_method_options_param_api_params" }),
           ),
           card: Schema.optionalKey(
             Schema.StructWithRest(
@@ -1741,7 +1921,7 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.Json.annotate({ expected: "JSON value" }),
                 ),
               ],
-            ).annotate({ title: "payment_method_options_param" }),
+            ).annotate({ title: "payment_method_options_param_api_params" }),
           ),
           crypto: Schema.optionalKey(
             Schema.StructWithRest(
@@ -1754,7 +1934,7 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.Json.annotate({ expected: "JSON value" }),
                 ),
               ],
-            ).annotate({ title: "payment_method_options_param" }),
+            ).annotate({ title: "payment_method_options_param_api_params" }),
           ),
           customer_balance: Schema.optionalKey(
             Schema.StructWithRest(
@@ -1817,7 +1997,7 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.Json.annotate({ expected: "JSON value" }),
                 ),
               ],
-            ).annotate({ title: "payment_method_options_param" }),
+            ).annotate({ title: "payment_method_options_param_api_params" }),
           ),
           demo_pay: Schema.optionalKey(
             Schema.StructWithRest(
@@ -1835,7 +2015,7 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.Json.annotate({ expected: "JSON value" }),
                 ),
               ],
-            ).annotate({ title: "payment_method_options_param" }),
+            ).annotate({ title: "payment_method_options_param_api_params" }),
           ),
           eps: Schema.optionalKey(
             Schema.StructWithRest(
@@ -1848,7 +2028,7 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.Json.annotate({ expected: "JSON value" }),
                 ),
               ],
-            ).annotate({ title: "payment_method_options_param" }),
+            ).annotate({ title: "payment_method_options_param_api_params" }),
           ),
           fpx: Schema.optionalKey(
             Schema.StructWithRest(
@@ -1861,7 +2041,7 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.Json.annotate({ expected: "JSON value" }),
                 ),
               ],
-            ).annotate({ title: "payment_method_options_param" }),
+            ).annotate({ title: "payment_method_options_param_api_params" }),
           ),
           giropay: Schema.optionalKey(
             Schema.StructWithRest(
@@ -1874,7 +2054,7 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.Json.annotate({ expected: "JSON value" }),
                 ),
               ],
-            ).annotate({ title: "payment_method_options_param" }),
+            ).annotate({ title: "payment_method_options_param_api_params" }),
           ),
           grabpay: Schema.optionalKey(
             Schema.StructWithRest(
@@ -1887,7 +2067,7 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.Json.annotate({ expected: "JSON value" }),
                 ),
               ],
-            ).annotate({ title: "payment_method_options_param" }),
+            ).annotate({ title: "payment_method_options_param_api_params" }),
           ),
           ideal: Schema.optionalKey(
             Schema.StructWithRest(
@@ -1900,7 +2080,7 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.Json.annotate({ expected: "JSON value" }),
                 ),
               ],
-            ).annotate({ title: "payment_method_options_param" }),
+            ).annotate({ title: "payment_method_options_param_api_params" }),
           ),
           kakao_pay: Schema.optionalKey(
             Schema.StructWithRest(
@@ -1919,7 +2099,7 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.Json.annotate({ expected: "JSON value" }),
                 ),
               ],
-            ).annotate({ title: "payment_method_options_param" }),
+            ).annotate({ title: "payment_method_options_param_api_params" }),
           ),
           klarna: Schema.optionalKey(
             Schema.StructWithRest(
@@ -1938,14 +2118,25 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                             Schema.Literal("year"),
                           ]),
                           interval_count: Schema.optionalKey(
-                            Schema.Number.check(Schema.isInt()),
+                            Schema.Number.check(
+                              Schema.isInt(),
+                              Schema.isGreaterThanOrEqualTo(1).annotate({
+                                expected: "a value greater than or equal to 1",
+                              }),
+                            ),
                           ),
                           name: Schema.optionalKey(
                             Schema.String.check(Schema.isMaxCodePoints(255)),
                           ),
                           next_billing: Schema.StructWithRest(
                             Schema.Struct({
-                              amount: Schema.Number.check(Schema.isInt()),
+                              amount: Schema.Number.check(
+                                Schema.isInt(),
+                                Schema.isGreaterThanOrEqualTo(1).annotate({
+                                  expected:
+                                    "a value greater than or equal to 1",
+                                }),
+                              ),
                               date: Schema.String.check(
                                 Schema.isMaxCodePoints(5000),
                               ),
@@ -1983,13 +2174,21 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.Json.annotate({ expected: "JSON value" }),
                 ),
               ],
-            ).annotate({ title: "payment_method_options_param" }),
+            ).annotate({ title: "payment_method_options_param_api_params" }),
           ),
           konbini: Schema.optionalKey(
             Schema.StructWithRest(
               Schema.Struct({
                 expires_after_days: Schema.optionalKey(
-                  Schema.Number.check(Schema.isInt()),
+                  Schema.Number.check(
+                    Schema.isInt(),
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
+                    Schema.isLessThanOrEqualTo(60).annotate({
+                      expected: "a value less than or equal to 60",
+                    }),
+                  ),
                 ),
                 setup_future_usage: Schema.optionalKey(Schema.Literal("none")),
               }),
@@ -1999,7 +2198,7 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.Json.annotate({ expected: "JSON value" }),
                 ),
               ],
-            ).annotate({ title: "payment_method_options_param" }),
+            ).annotate({ title: "payment_method_options_param_api_params" }),
           ),
           kr_card: Schema.optionalKey(
             Schema.StructWithRest(
@@ -2018,7 +2217,7 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.Json.annotate({ expected: "JSON value" }),
                 ),
               ],
-            ).annotate({ title: "payment_method_options_param" }),
+            ).annotate({ title: "payment_method_options_param_api_params" }),
           ),
           link: Schema.optionalKey(
             Schema.StructWithRest(
@@ -2037,7 +2236,7 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.Json.annotate({ expected: "JSON value" }),
                 ),
               ],
-            ).annotate({ title: "payment_method_options_param" }),
+            ).annotate({ title: "payment_method_options_param_api_params" }),
           ),
           mobilepay: Schema.optionalKey(
             Schema.StructWithRest(
@@ -2051,7 +2250,7 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.Json.annotate({ expected: "JSON value" }),
                 ),
               ],
-            ).annotate({ title: "payment_method_options_param" }),
+            ).annotate({ title: "payment_method_options_param_api_params" }),
           ),
           multibanco: Schema.optionalKey(
             Schema.StructWithRest(
@@ -2064,7 +2263,7 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.Json.annotate({ expected: "JSON value" }),
                 ),
               ],
-            ).annotate({ title: "payment_method_options_param" }),
+            ).annotate({ title: "payment_method_options_param_api_params" }),
           ),
           naver_pay: Schema.optionalKey(
             Schema.StructWithRest(
@@ -2083,13 +2282,21 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.Json.annotate({ expected: "JSON value" }),
                 ),
               ],
-            ).annotate({ title: "payment_method_options_param" }),
+            ).annotate({ title: "payment_method_options_param_api_params" }),
           ),
           oxxo: Schema.optionalKey(
             Schema.StructWithRest(
               Schema.Struct({
                 expires_after_days: Schema.optionalKey(
-                  Schema.Number.check(Schema.isInt()),
+                  Schema.Number.check(
+                    Schema.isInt(),
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
+                    Schema.isLessThanOrEqualTo(7).annotate({
+                      expected: "a value less than or equal to 7",
+                    }),
+                  ),
                 ),
                 setup_future_usage: Schema.optionalKey(Schema.Literal("none")),
               }),
@@ -2099,7 +2306,7 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.Json.annotate({ expected: "JSON value" }),
                 ),
               ],
-            ).annotate({ title: "payment_method_options_param" }),
+            ).annotate({ title: "payment_method_options_param_api_params" }),
           ),
           p24: Schema.optionalKey(
             Schema.StructWithRest(
@@ -2113,13 +2320,13 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.Json.annotate({ expected: "JSON value" }),
                 ),
               ],
-            ).annotate({ title: "payment_method_options_param" }),
+            ).annotate({ title: "payment_method_options_param_api_params" }),
           ),
           pay_by_bank: Schema.optionalKey(
             Schema.Record(
               Schema.String,
               Schema.Json.annotate({ expected: "JSON value" }),
-            ).annotate({ title: "payment_method_options_param" }),
+            ).annotate({ title: "payment_method_options_param_api_params" }),
           ),
           payco: Schema.optionalKey(
             Schema.StructWithRest(
@@ -2133,7 +2340,7 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.Json.annotate({ expected: "JSON value" }),
                 ),
               ],
-            ).annotate({ title: "payment_method_options_param" }),
+            ).annotate({ title: "payment_method_options_param_api_params" }),
           ),
           paynow: Schema.optionalKey(
             Schema.StructWithRest(
@@ -2146,7 +2353,7 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.Json.annotate({ expected: "JSON value" }),
                 ),
               ],
-            ).annotate({ title: "payment_method_options_param" }),
+            ).annotate({ title: "payment_method_options_param_api_params" }),
           ),
           paypal: Schema.optionalKey(
             Schema.StructWithRest(
@@ -2199,7 +2406,7 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.Json.annotate({ expected: "JSON value" }),
                 ),
               ],
-            ).annotate({ title: "payment_method_options_param" }),
+            ).annotate({ title: "payment_method_options_param_api_params" }),
           ),
           payto: Schema.optionalKey(
             Schema.StructWithRest(
@@ -2209,7 +2416,12 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                     Schema.Struct({
                       amount: Schema.optionalKey(
                         Schema.Union([
-                          Schema.Number.check(Schema.isInt()),
+                          Schema.Number.check(
+                            Schema.isInt(),
+                            Schema.isGreaterThanOrEqualTo(1).annotate({
+                              expected: "a value greater than or equal to 1",
+                            }),
+                          ),
                           Schema.Literal(""),
                         ]),
                       ),
@@ -2241,7 +2453,12 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                       ),
                       payments_per_period: Schema.optionalKey(
                         Schema.Union([
-                          Schema.Number.check(Schema.isInt()),
+                          Schema.Number.check(
+                            Schema.isInt(),
+                            Schema.isGreaterThanOrEqualTo(1).annotate({
+                              expected: "a value greater than or equal to 1",
+                            }),
+                          ),
                           Schema.Literal(""),
                         ]),
                       ),
@@ -2292,7 +2509,7 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.Json.annotate({ expected: "JSON value" }),
                 ),
               ],
-            ).annotate({ title: "payment_method_options_param" }),
+            ).annotate({ title: "payment_method_options_param_api_params" }),
           ),
           pix: Schema.optionalKey(
             Schema.StructWithRest(
@@ -2304,13 +2521,26 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                   ]),
                 ),
                 expires_after_seconds: Schema.optionalKey(
-                  Schema.Number.check(Schema.isInt()),
+                  Schema.Number.check(
+                    Schema.isInt(),
+                    Schema.isGreaterThanOrEqualTo(60).annotate({
+                      expected: "a value greater than or equal to 60",
+                    }),
+                    Schema.isLessThanOrEqualTo(1209600).annotate({
+                      expected: "a value less than or equal to 1209600",
+                    }),
+                  ),
                 ),
                 mandate_options: Schema.optionalKey(
                   Schema.StructWithRest(
                     Schema.Struct({
                       amount: Schema.optionalKey(
-                        Schema.Number.check(Schema.isInt()),
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                        ),
                       ),
                       amount_includes_iof: Schema.optionalKey(
                         Schema.Union([
@@ -2369,7 +2599,7 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.Json.annotate({ expected: "JSON value" }),
                 ),
               ],
-            ).annotate({ title: "payment_method_options_param" }),
+            ).annotate({ title: "payment_method_options_param_api_params" }),
           ),
           revolut_pay: Schema.optionalKey(
             Schema.StructWithRest(
@@ -2388,7 +2618,7 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.Json.annotate({ expected: "JSON value" }),
                 ),
               ],
-            ).annotate({ title: "payment_method_options_param" }),
+            ).annotate({ title: "payment_method_options_param_api_params" }),
           ),
           samsung_pay: Schema.optionalKey(
             Schema.StructWithRest(
@@ -2402,7 +2632,7 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.Json.annotate({ expected: "JSON value" }),
                 ),
               ],
-            ).annotate({ title: "payment_method_options_param" }),
+            ).annotate({ title: "payment_method_options_param_api_params" }),
           ),
           satispay: Schema.optionalKey(
             Schema.StructWithRest(
@@ -2415,7 +2645,7 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.Json.annotate({ expected: "JSON value" }),
                 ),
               ],
-            ).annotate({ title: "payment_method_options_param" }),
+            ).annotate({ title: "payment_method_options_param_api_params" }),
           ),
           scalapay: Schema.optionalKey(
             Schema.StructWithRest(
@@ -2428,7 +2658,7 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.Json.annotate({ expected: "JSON value" }),
                 ),
               ],
-            ).annotate({ title: "payment_method_options_param" }),
+            ).annotate({ title: "payment_method_options_param_api_params" }),
           ),
           sepa_debit: Schema.optionalKey(
             Schema.StructWithRest(
@@ -2470,7 +2700,7 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.Json.annotate({ expected: "JSON value" }),
                 ),
               ],
-            ).annotate({ title: "payment_method_options_param" }),
+            ).annotate({ title: "payment_method_options_param_api_params" }),
           ),
           sequra: Schema.optionalKey(
             Schema.StructWithRest(
@@ -2483,7 +2713,7 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.Json.annotate({ expected: "JSON value" }),
                 ),
               ],
-            ).annotate({ title: "payment_method_options_param" }),
+            ).annotate({ title: "payment_method_options_param_api_params" }),
           ),
           sofort: Schema.optionalKey(
             Schema.StructWithRest(
@@ -2496,7 +2726,7 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.Json.annotate({ expected: "JSON value" }),
                 ),
               ],
-            ).annotate({ title: "payment_method_options_param" }),
+            ).annotate({ title: "payment_method_options_param_api_params" }),
           ),
           sunbit: Schema.optionalKey(
             Schema.StructWithRest(
@@ -2510,7 +2740,7 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.Json.annotate({ expected: "JSON value" }),
                 ),
               ],
-            ).annotate({ title: "payment_method_options_param" }),
+            ).annotate({ title: "payment_method_options_param_api_params" }),
           ),
           swish: Schema.optionalKey(
             Schema.StructWithRest(
@@ -2525,7 +2755,7 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.Json.annotate({ expected: "JSON value" }),
                 ),
               ],
-            ).annotate({ title: "payment_method_options_param" }),
+            ).annotate({ title: "payment_method_options_param_api_params" }),
           ),
           twint: Schema.optionalKey(
             Schema.StructWithRest(
@@ -2543,7 +2773,7 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.Json.annotate({ expected: "JSON value" }),
                 ),
               ],
-            ).annotate({ title: "payment_method_options_param" }),
+            ).annotate({ title: "payment_method_options_param_api_params" }),
           ),
           upi: Schema.optionalKey(
             Schema.StructWithRest(
@@ -2552,7 +2782,12 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.StructWithRest(
                     Schema.Struct({
                       amount: Schema.optionalKey(
-                        Schema.Number.check(Schema.isInt()),
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                        ),
                       ),
                       amount_type: Schema.optionalKey(
                         Schema.Union([
@@ -2566,6 +2801,9 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                       end_date: Schema.optionalKey(
                         Schema.Number.annotate({ format: "unix-time" }).check(
                           Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
                         ),
                       ),
                     }),
@@ -2594,7 +2832,7 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.Json.annotate({ expected: "JSON value" }),
                 ),
               ],
-            ).annotate({ title: "payment_method_options_param" }),
+            ).annotate({ title: "payment_method_options_param_api_params" }),
           ),
           us_bank_account: Schema.optionalKey(
             Schema.StructWithRest(
@@ -2628,7 +2866,9 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                         Schema.Json.annotate({ expected: "JSON value" }),
                       ),
                     ],
-                  ).annotate({ title: "linked_account_options_param" }),
+                  ).annotate({
+                    title: "linked_account_options_param_api_params",
+                  }),
                 ),
                 setup_future_usage: Schema.optionalKey(
                   Schema.Union([
@@ -2653,7 +2893,7 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.Json.annotate({ expected: "JSON value" }),
                 ),
               ],
-            ).annotate({ title: "payment_method_options_param" }),
+            ).annotate({ title: "payment_method_options_param_api_params" }),
           ),
           wechat_pay: Schema.optionalKey(
             Schema.StructWithRest(
@@ -2674,7 +2914,7 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.Json.annotate({ expected: "JSON value" }),
                 ),
               ],
-            ).annotate({ title: "payment_method_options_param" }),
+            ).annotate({ title: "payment_method_options_param_api_params" }),
           ),
         }),
         [
@@ -2684,7 +2924,7 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
           ),
         ],
       ).annotate({
-        title: "payment_method_options_param",
+        title: "payment_method_options_param_api_params",
         description: "Payment-method-specific configuration.",
       }),
     ),
@@ -2705,7 +2945,7 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
           ),
         ],
       ).annotate({
-        title: "permissions_param",
+        title: "permissions_param_api_params",
         description:
           "This property is used to set up permissions for various actions (for example, update) on the CheckoutSession object. Can only be set when creating `embedded_page` or `elements` sessions.\n\nFor specific permissions, please refer to their dedicated subsections, such as `permissions.update_shipping_details`.",
       }),
@@ -2722,7 +2962,7 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
           ),
         ],
       ).annotate({
-        title: "phone_number_collection_params",
+        title: "phone_number_collection_api_params",
         description:
           "Controls phone number collection settings for the session.\n\nWe recommend that you review your privacy policy and check with your legal contacts\nbefore using this feature. Learn more about [collecting phone numbers with Checkout](https://docs.stripe.com/payments/checkout/phone-numbers).",
       }),
@@ -2741,7 +2981,7 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
       Schema.String.annotate({
         description:
           "The URL to redirect your customer back to after they authenticate or cancel their payment on the\npayment method's app or site. This parameter is required if `ui_mode` is `embedded_page` or `elements`\nand redirect-based payment methods are enabled on the session.",
-      }),
+      }).check(Schema.isMinLength(1), Schema.isMaxCodePoints(5000)),
     ),
     saved_payment_method_options: Schema.optionalKey(
       Schema.StructWithRest(
@@ -2787,7 +3027,10 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
             Schema.String.check(Schema.isMaxCodePoints(1000)),
           ),
           metadata: Schema.optionalKey(
-            Schema.Record(Schema.String, Schema.String),
+            Schema.Record(
+              Schema.String,
+              Schema.String.check(Schema.isMaxCodePoints(500)),
+            ),
           ),
           on_behalf_of: Schema.optionalKey(Schema.String),
         }),
@@ -2798,7 +3041,7 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
           ),
         ],
       ).annotate({
-        title: "setup_intent_data_param",
+        title: "setup_intent_data_param_api_params",
         description:
           "A subset of parameters to be passed to SetupIntent creation for Checkout Sessions in `setup` mode.",
       }),
@@ -3084,7 +3327,17 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                                 Schema.Literal("month"),
                                 Schema.Literal("week"),
                               ]),
-                              value: Schema.Number.check(Schema.isInt()),
+                              value: Schema.Number.check(
+                                Schema.isInt(),
+                                Schema.isGreaterThanOrEqualTo(1).annotate({
+                                  expected:
+                                    "a value greater than or equal to 1",
+                                }),
+                                Schema.isLessThanOrEqualTo(2400).annotate({
+                                  expected:
+                                    "a value less than or equal to 2400",
+                                }),
+                              ),
                             }),
                             [
                               Schema.Record(
@@ -3106,7 +3359,17 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                                 Schema.Literal("month"),
                                 Schema.Literal("week"),
                               ]),
-                              value: Schema.Number.check(Schema.isInt()),
+                              value: Schema.Number.check(
+                                Schema.isInt(),
+                                Schema.isGreaterThanOrEqualTo(1).annotate({
+                                  expected:
+                                    "a value greater than or equal to 1",
+                                }),
+                                Schema.isLessThanOrEqualTo(2400).annotate({
+                                  expected:
+                                    "a value less than or equal to 2400",
+                                }),
+                              ),
                             }),
                             [
                               Schema.Record(
@@ -3133,7 +3396,12 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                   fixed_amount: Schema.optionalKey(
                     Schema.StructWithRest(
                       Schema.Struct({
-                        amount: Schema.Number.check(Schema.isInt()),
+                        amount: Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(0).annotate({
+                            expected: "a value greater than or equal to 0",
+                          }),
+                        ),
                         currency: Schema.String.annotate({
                           format: "currency",
                         }),
@@ -3142,7 +3410,13 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                             Schema.String,
                             Schema.StructWithRest(
                               Schema.Struct({
-                                amount: Schema.Number.check(Schema.isInt()),
+                                amount: Schema.Number.check(
+                                  Schema.isInt(),
+                                  Schema.isGreaterThanOrEqualTo(0).annotate({
+                                    expected:
+                                      "a value greater than or equal to 0",
+                                  }),
+                                ),
                                 tax_behavior: Schema.optionalKey(
                                   Schema.Union([
                                     Schema.Literal("exclusive"),
@@ -3160,6 +3434,10 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                                 ),
                               ],
                             ).annotate({ title: "currency_option" }),
+                          ).check(
+                            Schema.isMinProperties(1).annotate({
+                              expected: "a value with at least 1 entry",
+                            }),
                           ),
                         ),
                       }),
@@ -3172,7 +3450,10 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                     ).annotate({ title: "fixed_amount" }),
                   ),
                   metadata: Schema.optionalKey(
-                    Schema.Record(Schema.String, Schema.String),
+                    Schema.Record(
+                      Schema.String,
+                      Schema.String.check(Schema.isMaxCodePoints(500)),
+                    ),
                   ),
                   tax_behavior: Schema.optionalKey(
                     Schema.Union([
@@ -3199,11 +3480,13 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
               Schema.Json.annotate({ expected: "JSON value" }),
             ),
           ],
-        ).annotate({ title: "shipping_option_params" }),
-      ).annotate({
-        description:
-          "The shipping rate options to apply to this Session. Up to a maximum of 5.",
-      }),
+        ).annotate({ title: "shipping_option_api_params" }),
+      )
+        .annotate({
+          description:
+            "The shipping rate options to apply to this Session. Up to a maximum of 5.",
+        })
+        .check(Schema.isMinLength(1), Schema.isMaxLength(5)),
     ),
     submit_type: Schema.optionalKey(
       Schema.Union([
@@ -3214,28 +3497,87 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
         Schema.Literal("subscribe"),
       ]).annotate({
         description:
-          "Describes the type of transaction being performed by Checkout in order\nto customize relevant text on the page, such as the submit button.\n `submit_type` can only be specified on Checkout Sessions in\n`payment` or `subscription` mode. If blank or `auto`, `pay` is used.\nYou can't set this parameter if `ui_mode` is `elements`.",
+          "Describes the type of transaction being performed by Checkout in order\nto customize relevant text on the page, such as the submit button.\n `submit_type` can only be specified on Checkout Sessions in\n`payment` or `subscription` mode. If blank or `auto`, `pay` is used for\n`payment` mode sessions and `subscribe` for `subscription` mode sessions.\nYou can't set this parameter if `ui_mode` is `elements`.",
       }),
     ),
     subscription_data: Schema.optionalKey(
       Schema.StructWithRest(
         Schema.Struct({
           application_fee_percent: Schema.optionalKey(
-            Schema.Number.check(Schema.isFinite()),
+            Schema.Number.check(
+              Schema.isFinite(),
+              Schema.isGreaterThanOrEqualTo(0).annotate({
+                expected: "a value greater than or equal to 0",
+              }),
+              Schema.isLessThanOrEqualTo(100).annotate({
+                expected: "a value less than or equal to 100",
+              }),
+            ),
           ),
           billing_cycle_anchor: Schema.optionalKey(
             Schema.Number.annotate({ format: "unix-time" }).check(
               Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(1).annotate({
+                expected: "a value greater than or equal to 1",
+              }),
             ),
           ),
           billing_cycle_anchor_config: Schema.optionalKey(
             Schema.StructWithRest(
               Schema.Struct({
-                day_of_month: Schema.Number.check(Schema.isInt()),
-                hour: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
-                minute: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
-                month: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
-                second: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+                day_of_month: Schema.Number.check(
+                  Schema.isInt(),
+                  Schema.isGreaterThanOrEqualTo(1).annotate({
+                    expected: "a value greater than or equal to 1",
+                  }),
+                  Schema.isLessThanOrEqualTo(31).annotate({
+                    expected: "a value less than or equal to 31",
+                  }),
+                ),
+                hour: Schema.optionalKey(
+                  Schema.Number.check(
+                    Schema.isInt(),
+                    Schema.isGreaterThanOrEqualTo(0).annotate({
+                      expected: "a value greater than or equal to 0",
+                    }),
+                    Schema.isLessThanOrEqualTo(23).annotate({
+                      expected: "a value less than or equal to 23",
+                    }),
+                  ),
+                ),
+                minute: Schema.optionalKey(
+                  Schema.Number.check(
+                    Schema.isInt(),
+                    Schema.isGreaterThanOrEqualTo(0).annotate({
+                      expected: "a value greater than or equal to 0",
+                    }),
+                    Schema.isLessThanOrEqualTo(59).annotate({
+                      expected: "a value less than or equal to 59",
+                    }),
+                  ),
+                ),
+                month: Schema.optionalKey(
+                  Schema.Number.check(
+                    Schema.isInt(),
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
+                    Schema.isLessThanOrEqualTo(12).annotate({
+                      expected: "a value less than or equal to 12",
+                    }),
+                  ),
+                ),
+                second: Schema.optionalKey(
+                  Schema.Number.check(
+                    Schema.isInt(),
+                    Schema.isGreaterThanOrEqualTo(0).annotate({
+                      expected: "a value greater than or equal to 0",
+                    }),
+                    Schema.isLessThanOrEqualTo(59).annotate({
+                      expected: "a value less than or equal to 59",
+                    }),
+                  ),
+                ),
               }),
               [
                 Schema.Record(
@@ -3292,7 +3634,7 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.Union([
                     Schema.Array(
                       Schema.String.check(Schema.isMaxCodePoints(5000)),
-                    ),
+                    ).check(Schema.isMaxLength(100)),
                     Schema.Literal(""),
                   ]),
                 ),
@@ -3313,7 +3655,7 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                           ),
                         ],
                       ).annotate({ title: "custom_field_params" }),
-                    ),
+                    ).check(Schema.isMaxLength(4)),
                     Schema.Literal(""),
                   ]),
                 ),
@@ -3347,10 +3689,13 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.Json.annotate({ expected: "JSON value" }),
                 ),
               ],
-            ).annotate({ title: "invoice_settings_params" }),
+            ).annotate({ title: "invoice_settings_api_params" }),
           ),
           metadata: Schema.optionalKey(
-            Schema.Record(Schema.String, Schema.String),
+            Schema.Record(
+              Schema.String,
+              Schema.String.check(Schema.isMaxCodePoints(500)),
+            ),
           ),
           on_behalf_of: Schema.optionalKey(Schema.String),
           pending_invoice_item_interval: Schema.optionalKey(
@@ -3363,7 +3708,12 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.Literal("year"),
                 ]),
                 interval_count: Schema.optionalKey(
-                  Schema.Number.check(Schema.isInt()),
+                  Schema.Number.check(
+                    Schema.isInt(),
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
+                  ),
                 ),
               }),
               [
@@ -3384,7 +3734,15 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
             Schema.StructWithRest(
               Schema.Struct({
                 amount_percent: Schema.optionalKey(
-                  Schema.Number.check(Schema.isFinite()),
+                  Schema.Number.check(
+                    Schema.isFinite(),
+                    Schema.isGreaterThanOrEqualTo(0).annotate({
+                      expected: "a value greater than or equal to 0",
+                    }),
+                    Schema.isLessThanOrEqualTo(100).annotate({
+                      expected: "a value less than or equal to 100",
+                    }),
+                  ),
                 ),
                 destination: Schema.String,
               }),
@@ -3439,7 +3797,7 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
           ),
         ],
       ).annotate({
-        title: "subscription_data_params",
+        title: "subscription_data_api_params",
         description:
           "A subset of parameters to be passed to subscription creation for Checkout Sessions in `subscription` mode.",
       }),
@@ -3448,7 +3806,7 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
       Schema.String.annotate({
         description:
           "The URL to which Stripe should send customers when payment or setup\nis complete.\nThis parameter is not allowed if ui_mode is `embedded_page` or `elements`. If you'd like to use\ninformation from the successful Checkout Session on your page, read the\nguide on [customizing your success page](https://docs.stripe.com/payments/checkout/custom-success-page).",
-      }),
+      }).check(Schema.isMinLength(1), Schema.isMaxCodePoints(5000)),
     ),
     tax_id_collection: Schema.optionalKey(
       Schema.StructWithRest(
@@ -3501,7 +3859,7 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.Json.annotate({ expected: "JSON value" }),
                 ),
               ],
-            ).annotate({ title: "wallet_options_param" }),
+            ).annotate({ title: "wallet_options_param_api_params" }),
           ),
         }),
         [
@@ -3511,7 +3869,7 @@ export const PostCheckoutSessionsInput = /* @__PURE__ */ initializeSchema(() =>
           ),
         ],
       ).annotate({
-        title: "wallet_options_param",
+        title: "wallet_options_param_api_params",
         description: "Wallet-specific configuration.",
       }),
     ),
@@ -3604,10 +3962,23 @@ export const PostCheckoutSessionsSessionInput =
                   Schema.Struct({
                     enabled: Schema.Boolean,
                     maximum: Schema.optionalKey(
-                      Schema.Number.check(Schema.isInt()),
+                      Schema.Number.check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                        Schema.isLessThanOrEqualTo(999999).annotate({
+                          expected: "a value less than or equal to 999999",
+                        }),
+                      ),
                     ),
                     minimum: Schema.optionalKey(
-                      Schema.Number.check(Schema.isInt()),
+                      Schema.Number.check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(0).annotate({
+                          expected: "a value greater than or equal to 0",
+                        }),
+                      ),
                     ),
                   }),
                   [
@@ -3623,7 +3994,10 @@ export const PostCheckoutSessionsSessionInput =
               ),
               metadata: Schema.optionalKey(
                 Schema.Union([
-                  Schema.Record(Schema.String, Schema.String),
+                  Schema.Record(
+                    Schema.String,
+                    Schema.String.check(Schema.isMaxCodePoints(500)),
+                  ),
                   Schema.Literal(""),
                 ]),
               ),
@@ -3644,10 +4018,18 @@ export const PostCheckoutSessionsSessionInput =
                             Schema.String.check(Schema.isMaxCodePoints(40000)),
                           ),
                           images: Schema.optionalKey(
-                            Schema.Array(Schema.String),
+                            Schema.Array(
+                              Schema.String.check(
+                                Schema.isMinLength(1),
+                                Schema.isMaxCodePoints(2048),
+                              ),
+                            ),
                           ),
                           metadata: Schema.optionalKey(
-                            Schema.Record(Schema.String, Schema.String),
+                            Schema.Record(
+                              Schema.String,
+                              Schema.String.check(Schema.isMaxCodePoints(500)),
+                            ),
                           ),
                           name: Schema.String.check(
                             Schema.isMaxCodePoints(5000),
@@ -3702,7 +4084,12 @@ export const PostCheckoutSessionsSessionInput =
                             Schema.Literal("year"),
                           ]),
                           interval_count: Schema.optionalKey(
-                            Schema.Number.check(Schema.isInt()),
+                            Schema.Number.check(
+                              Schema.isInt(),
+                              Schema.isGreaterThanOrEqualTo(1).annotate({
+                                expected: "a value greater than or equal to 1",
+                              }),
+                            ),
                           ),
                         }),
                         [
@@ -3721,7 +4108,16 @@ export const PostCheckoutSessionsSessionInput =
                       ]),
                     ),
                     unit_amount: Schema.optionalKey(
-                      Schema.Number.check(Schema.isInt()),
+                      Schema.Number.check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(0).annotate({
+                          expected: "a value greater than or equal to 0",
+                        }),
+                        Schema.isLessThanOrEqualTo(99999999999999).annotate({
+                          expected:
+                            "a value less than or equal to 99999999999999",
+                        }),
+                      ),
                     ),
                     unit_amount_decimal: Schema.optionalKey(
                       Schema.String.annotate({ format: "decimal" }),
@@ -3735,7 +4131,14 @@ export const PostCheckoutSessionsSessionInput =
                   ],
                 ).annotate({ title: "price_data_with_product_data" }),
               ),
-              quantity: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+              quantity: Schema.optionalKey(
+                Schema.Number.check(
+                  Schema.isInt(),
+                  Schema.isLessThanOrEqualTo(10000000000).annotate({
+                    expected: "a value less than or equal to 10000000000",
+                  }),
+                ),
+              ),
               tax_rates: Schema.optionalKey(
                 Schema.Union([
                   Schema.Array(
@@ -3759,7 +4162,10 @@ export const PostCheckoutSessionsSessionInput =
       ),
       metadata: Schema.optionalKey(
         Schema.Union([
-          Schema.Record(Schema.String, Schema.String),
+          Schema.Record(
+            Schema.String,
+            Schema.String.check(Schema.isMaxCodePoints(500)),
+          ),
           Schema.Literal(""),
         ]).annotate({
           description:
@@ -3777,7 +4183,10 @@ export const PostCheckoutSessionsSessionInput =
             ),
             metadata: Schema.optionalKey(
               Schema.Union([
-                Schema.Record(Schema.String, Schema.String),
+                Schema.Record(
+                  Schema.String,
+                  Schema.String.check(Schema.isMaxCodePoints(500)),
+                ),
                 Schema.Literal(""),
               ]),
             ),
@@ -3837,7 +4246,17 @@ export const PostCheckoutSessionsSessionInput =
                                     Schema.Literal("month"),
                                     Schema.Literal("week"),
                                   ]),
-                                  value: Schema.Number.check(Schema.isInt()),
+                                  value: Schema.Number.check(
+                                    Schema.isInt(),
+                                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                                      expected:
+                                        "a value greater than or equal to 1",
+                                    }),
+                                    Schema.isLessThanOrEqualTo(2400).annotate({
+                                      expected:
+                                        "a value less than or equal to 2400",
+                                    }),
+                                  ),
                                 }),
                                 [
                                   Schema.Record(
@@ -3859,7 +4278,17 @@ export const PostCheckoutSessionsSessionInput =
                                     Schema.Literal("month"),
                                     Schema.Literal("week"),
                                   ]),
-                                  value: Schema.Number.check(Schema.isInt()),
+                                  value: Schema.Number.check(
+                                    Schema.isInt(),
+                                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                                      expected:
+                                        "a value greater than or equal to 1",
+                                    }),
+                                    Schema.isLessThanOrEqualTo(2400).annotate({
+                                      expected:
+                                        "a value less than or equal to 2400",
+                                    }),
+                                  ),
                                 }),
                                 [
                                   Schema.Record(
@@ -3886,7 +4315,12 @@ export const PostCheckoutSessionsSessionInput =
                       fixed_amount: Schema.optionalKey(
                         Schema.StructWithRest(
                           Schema.Struct({
-                            amount: Schema.Number.check(Schema.isInt()),
+                            amount: Schema.Number.check(
+                              Schema.isInt(),
+                              Schema.isGreaterThanOrEqualTo(0).annotate({
+                                expected: "a value greater than or equal to 0",
+                              }),
+                            ),
                             currency: Schema.String.annotate({
                               format: "currency",
                             }),
@@ -3895,7 +4329,15 @@ export const PostCheckoutSessionsSessionInput =
                                 Schema.String,
                                 Schema.StructWithRest(
                                   Schema.Struct({
-                                    amount: Schema.Number.check(Schema.isInt()),
+                                    amount: Schema.Number.check(
+                                      Schema.isInt(),
+                                      Schema.isGreaterThanOrEqualTo(0).annotate(
+                                        {
+                                          expected:
+                                            "a value greater than or equal to 0",
+                                        },
+                                      ),
+                                    ),
                                     tax_behavior: Schema.optionalKey(
                                       Schema.Union([
                                         Schema.Literal("exclusive"),
@@ -3913,6 +4355,10 @@ export const PostCheckoutSessionsSessionInput =
                                     ),
                                   ],
                                 ).annotate({ title: "currency_option" }),
+                              ).check(
+                                Schema.isMinProperties(1).annotate({
+                                  expected: "a value with at least 1 entry",
+                                }),
                               ),
                             ),
                           }),
@@ -3925,7 +4371,10 @@ export const PostCheckoutSessionsSessionInput =
                         ).annotate({ title: "fixed_amount" }),
                       ),
                       metadata: Schema.optionalKey(
-                        Schema.Record(Schema.String, Schema.String),
+                        Schema.Record(
+                          Schema.String,
+                          Schema.String.check(Schema.isMaxCodePoints(500)),
+                        ),
                       ),
                       tax_behavior: Schema.optionalKey(
                         Schema.Union([
@@ -3953,7 +4402,7 @@ export const PostCheckoutSessionsSessionInput =
                 ),
               ],
             ).annotate({ title: "shipping_option_params" }),
-          ),
+          ).check(Schema.isMinLength(1), Schema.isMaxLength(5)),
           Schema.Literal(""),
         ]).annotate({
           description:

@@ -40,7 +40,15 @@ export const PostBillingCreditGrantsInput = /* @__PURE__ */ initializeSchema(
             Schema.StructWithRest(
               Schema.Struct({
                 currency: Schema.String.annotate({ format: "currency" }),
-                value: Schema.Number.check(Schema.isInt()),
+                value: Schema.Number.check(
+                  Schema.isInt(),
+                  Schema.isGreaterThanOrEqualTo(1).annotate({
+                    expected: "a value greater than or equal to 1",
+                  }),
+                  Schema.isLessThanOrEqualTo(999999999999).annotate({
+                    expected: "a value less than or equal to 999999999999",
+                  }),
+                ),
               }),
               [
                 Schema.Record(
@@ -127,7 +135,12 @@ export const PostBillingCreditGrantsInput = /* @__PURE__ */ initializeSchema(
           description:
             "The time when the billing credits become effective-when they're eligible for use. It defaults to the current timestamp if not specified.",
           format: "unix-time",
-        }).check(Schema.isInt()),
+        }).check(
+          Schema.isInt(),
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+        ),
       ),
       expand: Schema.optionalKey(
         Schema.Array(
@@ -142,10 +155,18 @@ export const PostBillingCreditGrantsInput = /* @__PURE__ */ initializeSchema(
           description:
             "The time when the billing credits expire. If not specified, the billing credits don't expire.",
           format: "unix-time",
-        }).check(Schema.isInt()),
+        }).check(
+          Schema.isInt(),
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+        ),
       ),
       metadata: Schema.optionalKey(
-        Schema.Record(Schema.String, Schema.String).annotate({
+        Schema.Record(
+          Schema.String,
+          Schema.String.check(Schema.isMaxCodePoints(500)),
+        ).annotate({
           description:
             "Set of key-value pairs that you can attach to an object. You can use this to store additional information about the object (for example, cost basis) in a structured format.",
         }),
@@ -189,7 +210,12 @@ export const PostBillingCreditGrantsIdInput = /* @__PURE__ */ initializeSchema(
       ),
       expires_at: Schema.optionalKey(
         Schema.Union([
-          Schema.Number.annotate({ format: "unix-time" }).check(Schema.isInt()),
+          Schema.Number.annotate({ format: "unix-time" }).check(
+            Schema.isInt(),
+            Schema.isGreaterThanOrEqualTo(1).annotate({
+              expected: "a value greater than or equal to 1",
+            }),
+          ),
           Schema.Literal(""),
         ]).annotate({
           description:
@@ -197,7 +223,10 @@ export const PostBillingCreditGrantsIdInput = /* @__PURE__ */ initializeSchema(
         }),
       ),
       metadata: Schema.optionalKey(
-        Schema.Record(Schema.String, Schema.String).annotate({
+        Schema.Record(
+          Schema.String,
+          Schema.String.check(Schema.isMaxCodePoints(500)),
+        ).annotate({
           description:
             "Set of key-value pairs you can attach to an object. You can use this to store additional information about the object (for example, cost basis) in a structured format.",
         }),

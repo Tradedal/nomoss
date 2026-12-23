@@ -1,6 +1,6 @@
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve the provider pattern source and flags.
 import { Function as Fn, Schema } from "effect";
-import { schemaPattern_55 } from "../schemaPatterns.js";
+import { schemaPattern_59 } from "../schemaPatterns.js";
 import {
   Stripeaddress,
   Stripeinbound_transfers,
@@ -78,7 +78,7 @@ export const Stripetreasury_received_debits_resource_status_transitions =
           Schema.Union([
             Schema.Number.annotate({
               description:
-                "Timestamp describing when the DebitReversal changed status to `completed`.",
+                "Timestamp describing when the DebitReversal reached its final status.",
               format: "unix-time",
             }).check(Schema.isInt()),
             Schema.Null,
@@ -179,40 +179,6 @@ export const Stripetreasury_financial_accounts_resource_platform_restrictions =
   );
 export type Stripetreasury_financial_accounts_resource_platform_restrictions =
   typeof Stripetreasury_financial_accounts_resource_platform_restrictions.Type;
-export const Stripetreasury_inbound_transfers_resource_failure_details =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema.StructWithRest(
-      Schema.Struct({
-        code: Schema.Union([
-          Schema.Literal("account_closed"),
-          Schema.Literal("account_frozen"),
-          Schema.Literal("bank_account_restricted"),
-          Schema.Literal("bank_ownership_changed"),
-          Schema.Literal("debit_not_authorized"),
-          Schema.Literal("incorrect_account_holder_address"),
-          Schema.Literal("incorrect_account_holder_name"),
-          Schema.Literal("incorrect_account_holder_tax_id"),
-          Schema.Literal("insufficient_funds"),
-          Schema.Literal("invalid_account_number"),
-          Schema.Literal("invalid_currency"),
-          Schema.Literal("no_account"),
-          Schema.Literal("other"),
-        ]).annotate({ description: "Reason for the failure." }),
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      identifier: "Stripetreasury_inbound_transfers_resource_failure_details",
-      title: "TreasuryInboundTransfersResourceFailureDetails",
-      description: "",
-    }),
-  );
-export type Stripetreasury_inbound_transfers_resource_failure_details =
-  typeof Stripetreasury_inbound_transfers_resource_failure_details.Type;
 export const Stripetreasury_inbound_transfers_resource_inbound_transfer_resource_linked_flows =
   /* @__PURE__ */ initializeSchema(() =>
     Schema.StructWithRest(
@@ -328,58 +294,6 @@ export const Stripetreasury_outbound_payments_resource_outbound_payment_resource
   );
 export type Stripetreasury_outbound_payments_resource_outbound_payment_resource_end_user_details =
   typeof Stripetreasury_outbound_payments_resource_outbound_payment_resource_end_user_details.Type;
-export const Stripetreasury_outbound_payments_resource_returned_status =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema.StructWithRest(
-      Schema.Struct({
-        code: Schema.Union([
-          Schema.Literal("account_closed"),
-          Schema.Literal("account_frozen"),
-          Schema.Literal("bank_account_restricted"),
-          Schema.Literal("bank_ownership_changed"),
-          Schema.Literal("declined"),
-          Schema.Literal("incorrect_account_holder_name"),
-          Schema.Literal("invalid_account_number"),
-          Schema.Literal("invalid_currency"),
-          Schema.Literal("no_account"),
-          Schema.Literal("other"),
-        ]).annotate({ description: "Reason for the return." }),
-        transaction: Schema.Union([
-          Schema.String.check(Schema.isMaxCodePoints(5000)),
-          Schema.suspend(
-            (): Schema.Codec<Stripetreasury_transaction> =>
-              Stripetreasury_transaction,
-          ),
-        ]).annotate({
-          description: "The Transaction associated with this object.",
-        }),
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      identifier: "Stripetreasury_outbound_payments_resource_returned_status",
-      title: "TreasuryOutboundPaymentsResourceReturnedStatus",
-      description: "",
-    }),
-  );
-export type Stripetreasury_outbound_payments_resource_returned_status = {
-  readonly code:
-    | "account_closed"
-    | "account_frozen"
-    | "bank_account_restricted"
-    | "bank_ownership_changed"
-    | "declined"
-    | "incorrect_account_holder_name"
-    | "invalid_account_number"
-    | "invalid_currency"
-    | "no_account"
-    | "other";
-  readonly transaction: typeof Schema.String.Type | Stripetreasury_transaction;
-} & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
 export const Stripetreasury_outbound_payments_resource_outbound_payment_resource_status_transitions =
   /* @__PURE__ */ initializeSchema(() =>
     Schema.StructWithRest(
@@ -441,58 +355,6 @@ export const Stripetreasury_outbound_payments_resource_outbound_payment_resource
   );
 export type Stripetreasury_outbound_payments_resource_outbound_payment_resource_status_transitions =
   typeof Stripetreasury_outbound_payments_resource_outbound_payment_resource_status_transitions.Type;
-export const Stripetreasury_outbound_transfers_resource_returned_details =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema.StructWithRest(
-      Schema.Struct({
-        code: Schema.Union([
-          Schema.Literal("account_closed"),
-          Schema.Literal("account_frozen"),
-          Schema.Literal("bank_account_restricted"),
-          Schema.Literal("bank_ownership_changed"),
-          Schema.Literal("declined"),
-          Schema.Literal("incorrect_account_holder_name"),
-          Schema.Literal("invalid_account_number"),
-          Schema.Literal("invalid_currency"),
-          Schema.Literal("no_account"),
-          Schema.Literal("other"),
-        ]).annotate({ description: "Reason for the return." }),
-        transaction: Schema.Union([
-          Schema.String.check(Schema.isMaxCodePoints(5000)),
-          Schema.suspend(
-            (): Schema.Codec<Stripetreasury_transaction> =>
-              Stripetreasury_transaction,
-          ),
-        ]).annotate({
-          description: "The Transaction associated with this object.",
-        }),
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      identifier: "Stripetreasury_outbound_transfers_resource_returned_details",
-      title: "TreasuryOutboundTransfersResourceReturnedDetails",
-      description: "",
-    }),
-  );
-export type Stripetreasury_outbound_transfers_resource_returned_details = {
-  readonly code:
-    | "account_closed"
-    | "account_frozen"
-    | "bank_account_restricted"
-    | "bank_ownership_changed"
-    | "declined"
-    | "incorrect_account_holder_name"
-    | "invalid_account_number"
-    | "invalid_currency"
-    | "no_account"
-    | "other";
-  readonly transaction: typeof Schema.String.Type | Stripetreasury_transaction;
-} & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
 export const Stripetreasury_outbound_transfers_resource_status_transitions =
   /* @__PURE__ */ initializeSchema(() =>
     Schema.StructWithRest(
@@ -635,7 +497,8 @@ export const Stripetreasury_financial_accounts_resource_aba_record =
         account_number: Schema.optionalKey(
           Schema.Union([
             Schema.String.annotate({
-              description: "The account number.",
+              description:
+                "The account number. If your request doesn't have permission to read full FinancialAccount credentials, we will redact the account number on read requests.",
             }).check(Schema.isMaxCodePoints(5000)),
             Schema.Null,
           ]),
@@ -647,7 +510,8 @@ export const Stripetreasury_financial_accounts_resource_aba_record =
           description: "Name of the bank.",
         }).check(Schema.isMaxCodePoints(5000)),
         routing_number: Schema.String.annotate({
-          description: "Routing number for the account.",
+          description:
+            "The routing number for the account. If your request doesn't have permission to read full FinancialAccount credentials, we will redact the routing number on read requests.",
         }).check(Schema.isMaxCodePoints(5000)),
       }),
       [
@@ -894,6 +758,41 @@ export const Stripetreasury_outbound_transfers_resource_us_domestic_wire_trackin
   );
 export type Stripetreasury_outbound_transfers_resource_us_domestic_wire_tracking_details =
   typeof Stripetreasury_outbound_transfers_resource_us_domestic_wire_tracking_details.Type;
+export const Stripetreasury_shared_resource_failure_details_ach =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.StructWithRest(
+      Schema.Struct({
+        return_code: Schema.optionalKey(
+          Schema.Union([
+            Schema.String.annotate({
+              description: "NACHA ACH return code.",
+            }).check(Schema.isMaxCodePoints(5000)),
+            Schema.Null,
+          ]),
+        ),
+        return_reason: Schema.optionalKey(
+          Schema.Union([
+            Schema.String.annotate({
+              description: "NACHA ACH return reason.",
+            }).check(Schema.isMaxCodePoints(5000)),
+            Schema.Null,
+          ]),
+        ),
+      }),
+      [
+        Schema.Record(
+          Schema.String,
+          Schema.Json.annotate({ expected: "JSON value" }),
+        ),
+      ],
+    ).annotate({
+      identifier: "Stripetreasury_shared_resource_failure_details_ach",
+      title: "TreasurySharedResourceFailureDetailsACH",
+      description: "",
+    }),
+  );
+export type Stripetreasury_shared_resource_failure_details_ach =
+  typeof Stripetreasury_shared_resource_failure_details_ach.Type;
 export const Stripetreasury_received_credits_resource_reversal_details =
   /* @__PURE__ */ initializeSchema(() =>
     Schema.StructWithRest(
@@ -972,7 +871,7 @@ export const Stripetreasury_received_debits_resource_linked_flows =
           Schema.Union([
             Schema.String.annotate({
               description:
-                "Set if the ReceivedDebit is also viewable as an [Issuing Dispute](https://docs.stripe.com/api#issuing_disputes) object.",
+                "Set if the ReceivedDebit is also viewable as an [Issuing Transaction](https://docs.stripe.com/api#issuing_transactions) object.",
             }).check(Schema.isMaxCodePoints(5000)),
             Schema.Null,
           ]),
@@ -1187,7 +1086,7 @@ export const Stripetreasury_debit_reversal: Schema.Codec<Stripetreasury_debit_re
           ),
           livemode: Schema.Boolean.annotate({
             description:
-              "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+              "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
           }),
           metadata: Schema.Record(
             Schema.String,
@@ -1584,6 +1483,72 @@ export type Stripetreasury_outbound_transfers_resource_outbound_transfer_resourc
     readonly type: "ach" | "us_domestic_wire";
     readonly us_domestic_wire?: Stripetreasury_outbound_transfers_resource_us_domestic_wire_tracking_details;
   } & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
+export const Stripetreasury_inbound_transfers_resource_failure_details_resource_network_details: Schema.Codec<Stripetreasury_inbound_transfers_resource_failure_details_resource_network_details> =
+  /* @__PURE__ */ Schema.suspend(
+    (): Schema.Codec<Stripetreasury_inbound_transfers_resource_failure_details_resource_network_details> =>
+      Schema.StructWithRest(
+        Schema.Struct({
+          ach: Schema.optionalKey(
+            Schema.Union([
+              Schema.Union([
+                Stripetreasury_shared_resource_failure_details_ach,
+              ]).annotate({ description: "ACH return details." }),
+              Schema.Null,
+            ]),
+          ),
+        }),
+        [
+          Schema.Record(
+            Schema.String,
+            Schema.Json.annotate({ expected: "JSON value" }),
+          ),
+        ],
+      ).annotate({
+        identifier:
+          "Stripetreasury_inbound_transfers_resource_failure_details_resource_network_details",
+        title:
+          "TreasuryInboundTransfersResourceFailureDetailsResourceNetworkDetails",
+        description: "",
+      }),
+  );
+export type Stripetreasury_inbound_transfers_resource_failure_details_resource_network_details =
+  {
+    readonly ach?:
+      | Stripetreasury_shared_resource_failure_details_ach
+      | typeof Schema.Null.Type;
+  } & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
+export const Stripetreasury_shared_resource_failure_details_network_details: Schema.Codec<Stripetreasury_shared_resource_failure_details_network_details> =
+  /* @__PURE__ */ Schema.suspend(
+    (): Schema.Codec<Stripetreasury_shared_resource_failure_details_network_details> =>
+      Schema.StructWithRest(
+        Schema.Struct({
+          ach: Schema.optionalKey(
+            Schema.Union([
+              Schema.Union([
+                Stripetreasury_shared_resource_failure_details_ach,
+              ]).annotate({ description: "ACH return details." }),
+              Schema.Null,
+            ]),
+          ),
+        }),
+        [
+          Schema.Record(
+            Schema.String,
+            Schema.Json.annotate({ expected: "JSON value" }),
+          ),
+        ],
+      ).annotate({
+        identifier:
+          "Stripetreasury_shared_resource_failure_details_network_details",
+        title: "TreasurySharedResourceFailureDetailsNetworkDetails",
+        description: "",
+      }),
+  );
+export type Stripetreasury_shared_resource_failure_details_network_details = {
+  readonly ach?:
+    | Stripetreasury_shared_resource_failure_details_ach
+    | typeof Schema.Null.Type;
+} & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
 export const Stripetreasury_shared_resource_initiating_payment_method_details_initiating_payment_method_details: Schema.Codec<Stripetreasury_shared_resource_initiating_payment_method_details_initiating_payment_method_details> =
   /* @__PURE__ */ Schema.suspend(
     (): Schema.Codec<Stripetreasury_shared_resource_initiating_payment_method_details_initiating_payment_method_details> =>
@@ -1759,6 +1724,204 @@ export type Stripetreasury_financial_accounts_resource_outbound_transfers = {
   readonly ach?: Stripetreasury_financial_accounts_resource_outbound_ach_toggle_settings;
   readonly us_domestic_wire?: Stripetreasury_financial_accounts_resource_toggle_settings;
 } & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
+export const Stripetreasury_inbound_transfers_resource_failure_details: Schema.Codec<Stripetreasury_inbound_transfers_resource_failure_details> =
+  /* @__PURE__ */ Schema.suspend(
+    (): Schema.Codec<Stripetreasury_inbound_transfers_resource_failure_details> =>
+      Schema.StructWithRest(
+        Schema.Struct({
+          code: Schema.Union([
+            Schema.Literal("account_closed"),
+            Schema.Literal("account_frozen"),
+            Schema.Literal("bank_account_restricted"),
+            Schema.Literal("bank_ownership_changed"),
+            Schema.Literal("debit_not_authorized"),
+            Schema.Literal("incorrect_account_holder_address"),
+            Schema.Literal("incorrect_account_holder_name"),
+            Schema.Literal("incorrect_account_holder_tax_id"),
+            Schema.Literal("insufficient_funds"),
+            Schema.Literal("invalid_account_number"),
+            Schema.Literal("invalid_currency"),
+            Schema.Literal("no_account"),
+            Schema.Literal("other"),
+          ]).annotate({ description: "Reason for the failure." }),
+          network_details: Schema.optionalKey(
+            Schema.Union([
+              Schema.Union([
+                Stripetreasury_inbound_transfers_resource_failure_details_resource_network_details,
+              ]).annotate({
+                description:
+                  "Money movement network-specific details regarding the failure.",
+              }),
+              Schema.Null,
+            ]),
+          ),
+        }),
+        [
+          Schema.Record(
+            Schema.String,
+            Schema.Json.annotate({ expected: "JSON value" }),
+          ),
+        ],
+      ).annotate({
+        identifier: "Stripetreasury_inbound_transfers_resource_failure_details",
+        title: "TreasuryInboundTransfersResourceFailureDetails",
+        description: "",
+      }),
+  );
+export type Stripetreasury_inbound_transfers_resource_failure_details = {
+  readonly code:
+    | "account_closed"
+    | "account_frozen"
+    | "bank_account_restricted"
+    | "bank_ownership_changed"
+    | "debit_not_authorized"
+    | "incorrect_account_holder_address"
+    | "incorrect_account_holder_name"
+    | "incorrect_account_holder_tax_id"
+    | "insufficient_funds"
+    | "invalid_account_number"
+    | "invalid_currency"
+    | "no_account"
+    | "other";
+  readonly network_details?:
+    | Stripetreasury_inbound_transfers_resource_failure_details_resource_network_details
+    | typeof Schema.Null.Type;
+} & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
+export const Stripetreasury_outbound_payments_resource_returned_status: Schema.Codec<Stripetreasury_outbound_payments_resource_returned_status> =
+  /* @__PURE__ */ Schema.suspend(
+    (): Schema.Codec<Stripetreasury_outbound_payments_resource_returned_status> =>
+      Schema.StructWithRest(
+        Schema.Struct({
+          code: Schema.Union([
+            Schema.Literal("account_closed"),
+            Schema.Literal("account_frozen"),
+            Schema.Literal("bank_account_restricted"),
+            Schema.Literal("bank_ownership_changed"),
+            Schema.Literal("declined"),
+            Schema.Literal("incorrect_account_holder_name"),
+            Schema.Literal("invalid_account_number"),
+            Schema.Literal("invalid_currency"),
+            Schema.Literal("no_account"),
+            Schema.Literal("other"),
+          ]).annotate({ description: "Reason for the return." }),
+          network_details: Schema.optionalKey(
+            Schema.Union([
+              Schema.Union([
+                Stripetreasury_shared_resource_failure_details_network_details,
+              ]).annotate({
+                description:
+                  "Money movement network-specific details regarding the failure.",
+              }),
+              Schema.Null,
+            ]),
+          ),
+          transaction: Schema.Union([
+            Schema.String.check(Schema.isMaxCodePoints(5000)),
+            Schema.suspend(
+              (): Schema.Codec<Stripetreasury_transaction> =>
+                Stripetreasury_transaction,
+            ),
+          ]).annotate({
+            description: "The Transaction associated with this object.",
+          }),
+        }),
+        [
+          Schema.Record(
+            Schema.String,
+            Schema.Json.annotate({ expected: "JSON value" }),
+          ),
+        ],
+      ).annotate({
+        identifier: "Stripetreasury_outbound_payments_resource_returned_status",
+        title: "TreasuryOutboundPaymentsResourceReturnedStatus",
+        description: "",
+      }),
+  );
+export type Stripetreasury_outbound_payments_resource_returned_status = {
+  readonly code:
+    | "account_closed"
+    | "account_frozen"
+    | "bank_account_restricted"
+    | "bank_ownership_changed"
+    | "declined"
+    | "incorrect_account_holder_name"
+    | "invalid_account_number"
+    | "invalid_currency"
+    | "no_account"
+    | "other";
+  readonly network_details?:
+    | Stripetreasury_shared_resource_failure_details_network_details
+    | typeof Schema.Null.Type;
+  readonly transaction: typeof Schema.String.Type | Stripetreasury_transaction;
+} & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
+export const Stripetreasury_outbound_transfers_resource_returned_details: Schema.Codec<Stripetreasury_outbound_transfers_resource_returned_details> =
+  /* @__PURE__ */ Schema.suspend(
+    (): Schema.Codec<Stripetreasury_outbound_transfers_resource_returned_details> =>
+      Schema.StructWithRest(
+        Schema.Struct({
+          code: Schema.Union([
+            Schema.Literal("account_closed"),
+            Schema.Literal("account_frozen"),
+            Schema.Literal("bank_account_restricted"),
+            Schema.Literal("bank_ownership_changed"),
+            Schema.Literal("declined"),
+            Schema.Literal("incorrect_account_holder_name"),
+            Schema.Literal("invalid_account_number"),
+            Schema.Literal("invalid_currency"),
+            Schema.Literal("no_account"),
+            Schema.Literal("other"),
+          ]).annotate({ description: "Reason for the return." }),
+          network_details: Schema.optionalKey(
+            Schema.Union([
+              Schema.Union([
+                Stripetreasury_shared_resource_failure_details_network_details,
+              ]).annotate({
+                description:
+                  "Money movement network-specific details regarding the failure.",
+              }),
+              Schema.Null,
+            ]),
+          ),
+          transaction: Schema.Union([
+            Schema.String.check(Schema.isMaxCodePoints(5000)),
+            Schema.suspend(
+              (): Schema.Codec<Stripetreasury_transaction> =>
+                Stripetreasury_transaction,
+            ),
+          ]).annotate({
+            description: "The Transaction associated with this object.",
+          }),
+        }),
+        [
+          Schema.Record(
+            Schema.String,
+            Schema.Json.annotate({ expected: "JSON value" }),
+          ),
+        ],
+      ).annotate({
+        identifier:
+          "Stripetreasury_outbound_transfers_resource_returned_details",
+        title: "TreasuryOutboundTransfersResourceReturnedDetails",
+        description: "",
+      }),
+  );
+export type Stripetreasury_outbound_transfers_resource_returned_details = {
+  readonly code:
+    | "account_closed"
+    | "account_frozen"
+    | "bank_account_restricted"
+    | "bank_ownership_changed"
+    | "declined"
+    | "incorrect_account_holder_name"
+    | "invalid_account_number"
+    | "invalid_currency"
+    | "no_account"
+    | "other";
+  readonly network_details?:
+    | Stripetreasury_shared_resource_failure_details_network_details
+    | typeof Schema.Null.Type;
+  readonly transaction: typeof Schema.String.Type | Stripetreasury_transaction;
+} & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
 export const Stripetreasury_received_debit: Schema.Codec<Stripetreasury_received_debit> =
   /* @__PURE__ */ Schema.suspend(
     (): Schema.Codec<Stripetreasury_received_debit> =>
@@ -1823,7 +1986,7 @@ export const Stripetreasury_received_debit: Schema.Codec<Stripetreasury_received
           linked_flows: Stripetreasury_received_debits_resource_linked_flows,
           livemode: Schema.Boolean.annotate({
             description:
-              "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+              "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
           }),
           network: Schema.Union([
             Schema.Literal("ach"),
@@ -2022,7 +2185,7 @@ export const Stripetreasury_financial_account: Schema.Codec<Stripetreasury_finan
           is_default: Schema.optionalKey(Schema.Boolean),
           livemode: Schema.Boolean.annotate({
             description:
-              "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+              "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
           }),
           metadata: Schema.optionalKey(
             Schema.Union([
@@ -2244,7 +2407,7 @@ export const Stripetreasury_inbound_transfer: Schema.Codec<Stripetreasury_inboun
             Stripetreasury_inbound_transfers_resource_inbound_transfer_resource_linked_flows,
           livemode: Schema.Boolean.annotate({
             description:
-              "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+              "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
           }),
           metadata: Schema.Record(
             Schema.String,
@@ -2451,7 +2614,7 @@ export const Stripetreasury_outbound_payment: Schema.Codec<Stripetreasury_outbou
           }).check(Schema.isMaxCodePoints(5000)),
           livemode: Schema.Boolean.annotate({
             description:
-              "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+              "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
           }),
           metadata: Schema.Record(
             Schema.String,
@@ -2522,7 +2685,7 @@ export const Stripetreasury_outbound_payment: Schema.Codec<Stripetreasury_outbou
         identifier: "Stripetreasury.outbound_payment",
         title: "Outbound Payment",
         description:
-          "Legacy OutboundPayments are part of the v1 version of Treasury for platforms and do not support many of the features introduced in [Treasury for platforms v2](https://docs.stripe.com/treasury/connect). Use [Outbound Payments](https://docs.stripe.com/api/v2/money-management/outbound-payments) instead of building a new v1 integration.\n\nUse [OutboundPayments](https://docs.stripe.com/docs/treasury/moving-money/financial-accounts/out-of/outbound-payments) to send funds to another party's external bank account or [FinancialAccount](https://docs.stripe.com/api#financial_accounts). To send money to an account belonging to the same user, use an [OutboundTransfer](https://docs.stripe.com/api#outbound_transfers).\n\nSimulate OutboundPayment state changes with the `/v1/test_helpers/treasury/outbound_payments` endpoints. These methods can only be called on test mode objects.\n\nRelated guide: [Moving money with Treasury using OutboundPayment objects](https://docs.stripe.com/docs/treasury/moving-money/financial-accounts/out-of/outbound-payments)",
+          "Legacy OutboundPayments are part of the v1 version of Treasury for platforms and do not support many of the features introduced in [Treasury for platforms v2](https://docs.stripe.com/treasury/connect). Use [Outbound Payments](https://docs.stripe.com/api/v2/money-management/outbound-payments) instead of building a new v1 integration.\n\nUse [OutboundPayments](https://docs.stripe.com/docs/treasury/moving-money/financial-accounts/out-of/outbound-payments) to send funds to another party's external bank account or [FinancialAccount](https://docs.stripe.com/api#financial_accounts). To send money to an account belonging to the same user, use an [OutboundTransfer](https://docs.stripe.com/api#outbound_transfers).\n\nSimulate OutboundPayment state changes with the `/v1/test_helpers/treasury/outbound_payments` endpoints. These methods can only be called on objects in a sandbox.\n\nRelated guide: [Moving money with Treasury using OutboundPayment objects](https://docs.stripe.com/docs/treasury/moving-money/financial-accounts/out-of/outbound-payments)",
       }),
   );
 export type Stripetreasury_outbound_payment = {
@@ -2627,7 +2790,7 @@ export const Stripetreasury_outbound_transfer: Schema.Codec<Stripetreasury_outbo
           }).check(Schema.isMaxCodePoints(5000)),
           livemode: Schema.Boolean.annotate({
             description:
-              "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+              "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
           }),
           metadata: Schema.Record(
             Schema.String,
@@ -2698,7 +2861,7 @@ export const Stripetreasury_outbound_transfer: Schema.Codec<Stripetreasury_outbo
         identifier: "Stripetreasury.outbound_transfer",
         title: "OutboundTransfer",
         description:
-          "Legacy OutboundTransfers are part of the v1 version of Treasury for platforms and do not support many of the features introduced in [Treasury for platforms v2](https://docs.stripe.com/treasury/connect). Use [Outbound Transfers](https://docs.stripe.com/api/v2/money-management/outbound-transfers?api-version=preview) instead of building a new v1 integration.\n\nUse [OutboundTransfers](https://docs.stripe.com/docs/treasury/moving-money/financial-accounts/out-of/outbound-transfers) to transfer funds from a [FinancialAccount](https://docs.stripe.com/api#financial_accounts) to a PaymentMethod belonging to the same entity. To send funds to a different party, use [OutboundPayments](https://docs.stripe.com/api#outbound_payments) instead. You can send funds over ACH rails or through a domestic wire transfer to a user's own external bank account.\n\nSimulate OutboundTransfer state changes with the `/v1/test_helpers/treasury/outbound_transfers` endpoints. These methods can only be called on test mode objects.\n\nRelated guide: [Moving money with Treasury using OutboundTransfer objects](https://docs.stripe.com/docs/treasury/moving-money/financial-accounts/out-of/outbound-transfers)",
+          "Legacy OutboundTransfers are part of the v1 version of Treasury for platforms and do not support many of the features introduced in [Treasury for platforms v2](https://docs.stripe.com/treasury/connect). Use [Outbound Transfers](https://docs.stripe.com/api/v2/money-management/outbound-transfers?api-version=preview) instead of building a new v1 integration.\n\nUse [OutboundTransfers](https://docs.stripe.com/docs/treasury/moving-money/financial-accounts/out-of/outbound-transfers) to transfer funds from a [FinancialAccount](https://docs.stripe.com/api#financial_accounts) to a PaymentMethod belonging to the same entity. To send funds to a different party, use [OutboundPayments](https://docs.stripe.com/api#outbound_payments) instead. You can send funds over ACH rails or through a domestic wire transfer to a user's own external bank account.\n\nSimulate OutboundTransfer state changes with the `/v1/test_helpers/treasury/outbound_transfers` endpoints. These methods can only be called on objects in a sandbox.\n\nRelated guide: [Moving money with Treasury using OutboundTransfer objects](https://docs.stripe.com/docs/treasury/moving-money/financial-accounts/out-of/outbound-transfers)",
       }),
   );
 export type Stripetreasury_outbound_transfer = {
@@ -2937,7 +3100,7 @@ export const Stripetreasury_received_credit: Schema.Codec<Stripetreasury_receive
           linked_flows: Stripetreasury_received_credits_resource_linked_flows,
           livemode: Schema.Boolean.annotate({
             description:
-              "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+              "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
           }),
           network: Schema.Union([
             Schema.Literal("ach"),
@@ -3161,7 +3324,7 @@ export const Stripetreasury_transaction_entry: Schema.Codec<Stripetreasury_trans
           }).check(Schema.isMaxCodePoints(5000)),
           livemode: Schema.Boolean.annotate({
             description:
-              "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+              "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
           }),
           object: Schema.Literal("treasury.transaction_entry").annotate({
             description:
@@ -3301,7 +3464,7 @@ export const Stripetreasury_transaction: Schema.Codec<Stripetreasury_transaction
                   }),
                   url: Schema.String.annotate({
                     description: "The URL where this list can be accessed.",
-                  }).check(Schema.isMaxCodePoints(5000), schemaPattern_55),
+                  }).check(Schema.isMaxCodePoints(5000), schemaPattern_59),
                 }),
                 [
                   Schema.Record(
@@ -3357,7 +3520,7 @@ export const Stripetreasury_transaction: Schema.Codec<Stripetreasury_transaction
           }).check(Schema.isMaxCodePoints(5000)),
           livemode: Schema.Boolean.annotate({
             description:
-              "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+              "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
           }),
           object: Schema.Literal("treasury.transaction").annotate({
             description:
@@ -3454,7 +3617,7 @@ export const Stripetreasury_credit_reversal: Schema.Codec<Stripetreasury_credit_
           }).check(Schema.isMaxCodePoints(5000)),
           livemode: Schema.Boolean.annotate({
             description:
-              "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+              "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
           }),
           metadata: Schema.Record(
             Schema.String,

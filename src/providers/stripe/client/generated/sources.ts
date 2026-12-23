@@ -17,7 +17,12 @@ export const PostSourcesInput = /* @__PURE__ */ initializeSchema(() =>
       Schema.Number.annotate({
         description:
           "Amount associated with the source. This is the amount for which the source will be chargeable once ready. Required for `single_use` sources. Not supported for `receiver` type sources, where charge amount may not be specified until funds land.",
-      }).check(Schema.isInt()),
+      }).check(
+        Schema.isInt(),
+        Schema.isGreaterThanOrEqualTo(0).annotate({
+          expected: "a value greater than or equal to 0",
+        }),
+      ),
     ),
     currency: Schema.optionalKey(
       Schema.String.annotate({
@@ -58,13 +63,19 @@ export const PostSourcesInput = /* @__PURE__ */ initializeSchema(() =>
                 date: Schema.optionalKey(
                   Schema.Number.annotate({ format: "unix-time" }).check(
                     Schema.isInt(),
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
                   ),
                 ),
-                ip: Schema.optionalKey(Schema.String),
+                ip: Schema.optionalKey(
+                  Schema.String.check(Schema.isMinCodePoints(2)),
+                ),
                 offline: Schema.optionalKey(
                   Schema.StructWithRest(
                     Schema.Struct({
                       contact_email: Schema.String.check(
+                        Schema.isMinLength(1),
                         Schema.isMaxCodePoints(800),
                       ),
                     }),
@@ -82,9 +93,14 @@ export const PostSourcesInput = /* @__PURE__ */ initializeSchema(() =>
                       date: Schema.optionalKey(
                         Schema.Number.annotate({ format: "unix-time" }).check(
                           Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
                         ),
                       ),
-                      ip: Schema.optionalKey(Schema.String),
+                      ip: Schema.optionalKey(
+                        Schema.String.check(Schema.isMinCodePoints(2)),
+                      ),
                       user_agent: Schema.optionalKey(
                         Schema.String.check(Schema.isMaxCodePoints(5000)),
                       ),
@@ -159,7 +175,12 @@ export const PostSourcesInput = /* @__PURE__ */ initializeSchema(() =>
           "Information about a mandate possibility attached to a source object (generally for bank debits) as well as its acceptance status.",
       }),
     ),
-    metadata: Schema.optionalKey(Schema.Record(Schema.String, Schema.String)),
+    metadata: Schema.optionalKey(
+      Schema.Record(
+        Schema.String,
+        Schema.String.check(Schema.isMaxCodePoints(500)),
+      ),
+    ),
     original_source: Schema.optionalKey(
       Schema.String.annotate({ description: "The source to share." }).check(
         Schema.isMaxCodePoints(5000),
@@ -199,7 +220,10 @@ export const PostSourcesInput = /* @__PURE__ */ initializeSchema(() =>
             ).annotate({ title: "source_address" }),
           ),
           email: Schema.optionalKey(
-            Schema.String.check(Schema.isMaxCodePoints(800)),
+            Schema.String.check(
+              Schema.isMinLength(1),
+              Schema.isMaxCodePoints(800),
+            ),
           ),
           name: Schema.optionalKey(
             Schema.String.check(Schema.isMaxCodePoints(5000)),
@@ -246,7 +270,10 @@ export const PostSourcesInput = /* @__PURE__ */ initializeSchema(() =>
     redirect: Schema.optionalKey(
       Schema.StructWithRest(
         Schema.Struct({
-          return_url: Schema.String,
+          return_url: Schema.String.check(
+            Schema.isMinLength(1),
+            Schema.isMaxCodePoints(2048),
+          ),
         }),
         [
           Schema.Record(
@@ -280,7 +307,12 @@ export const PostSourcesInput = /* @__PURE__ */ initializeSchema(() =>
                     Schema.String.check(Schema.isMaxCodePoints(5000)),
                   ),
                   quantity: Schema.optionalKey(
-                    Schema.Number.check(Schema.isInt()),
+                    Schema.Number.check(
+                      Schema.isInt(),
+                      Schema.isGreaterThanOrEqualTo(1).annotate({
+                        expected: "a value greater than or equal to 1",
+                      }),
+                    ),
                   ),
                   type: Schema.optionalKey(
                     Schema.Union([
@@ -404,7 +436,12 @@ export const PostSourcesSourceInput = /* @__PURE__ */ initializeSchema(() =>
     amount: Schema.optionalKey(
       Schema.Number.annotate({
         description: "Amount associated with the source.",
-      }).check(Schema.isInt()),
+      }).check(
+        Schema.isInt(),
+        Schema.isGreaterThanOrEqualTo(0).annotate({
+          expected: "a value greater than or equal to 0",
+        }),
+      ),
     ),
     expand: Schema.optionalKey(
       Schema.Array(Schema.String.check(Schema.isMaxCodePoints(5000))).annotate({
@@ -421,13 +458,19 @@ export const PostSourcesSourceInput = /* @__PURE__ */ initializeSchema(() =>
                 date: Schema.optionalKey(
                   Schema.Number.annotate({ format: "unix-time" }).check(
                     Schema.isInt(),
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
                   ),
                 ),
-                ip: Schema.optionalKey(Schema.String),
+                ip: Schema.optionalKey(
+                  Schema.String.check(Schema.isMinCodePoints(2)),
+                ),
                 offline: Schema.optionalKey(
                   Schema.StructWithRest(
                     Schema.Struct({
                       contact_email: Schema.String.check(
+                        Schema.isMinLength(1),
                         Schema.isMaxCodePoints(800),
                       ),
                     }),
@@ -445,9 +488,14 @@ export const PostSourcesSourceInput = /* @__PURE__ */ initializeSchema(() =>
                       date: Schema.optionalKey(
                         Schema.Number.annotate({ format: "unix-time" }).check(
                           Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
                         ),
                       ),
-                      ip: Schema.optionalKey(Schema.String),
+                      ip: Schema.optionalKey(
+                        Schema.String.check(Schema.isMinCodePoints(2)),
+                      ),
                       user_agent: Schema.optionalKey(
                         Schema.String.check(Schema.isMaxCodePoints(5000)),
                       ),
@@ -524,7 +572,10 @@ export const PostSourcesSourceInput = /* @__PURE__ */ initializeSchema(() =>
     ),
     metadata: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.String),
+        Schema.Record(
+          Schema.String,
+          Schema.String.check(Schema.isMaxCodePoints(500)),
+        ),
         Schema.Literal(""),
       ]).annotate({
         description:
@@ -565,7 +616,10 @@ export const PostSourcesSourceInput = /* @__PURE__ */ initializeSchema(() =>
             ).annotate({ title: "source_address" }),
           ),
           email: Schema.optionalKey(
-            Schema.String.check(Schema.isMaxCodePoints(800)),
+            Schema.String.check(
+              Schema.isMinLength(1),
+              Schema.isMaxCodePoints(800),
+            ),
           ),
           name: Schema.optionalKey(
             Schema.String.check(Schema.isMaxCodePoints(5000)),
@@ -606,7 +660,12 @@ export const PostSourcesSourceInput = /* @__PURE__ */ initializeSchema(() =>
                     Schema.String.check(Schema.isMaxCodePoints(5000)),
                   ),
                   quantity: Schema.optionalKey(
-                    Schema.Number.check(Schema.isInt()),
+                    Schema.Number.check(
+                      Schema.isInt(),
+                      Schema.isGreaterThanOrEqualTo(1).annotate({
+                        expected: "a value greater than or equal to 1",
+                      }),
+                    ),
                   ),
                   type: Schema.optionalKey(
                     Schema.Union([

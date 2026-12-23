@@ -154,6 +154,9 @@ export const GetBillingMetersIdEventSummariesInput =
       customer: Schema.String.check(Schema.isMaxCodePoints(5000)),
       end_time: Schema.Number.annotate({ format: "unix-time" }).check(
         Schema.isInt(),
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
       ),
       ending_before: Schema.optionalKey(
         Schema.String.check(Schema.isMaxCodePoints(5000)),
@@ -165,6 +168,9 @@ export const GetBillingMetersIdEventSummariesInput =
       limit: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
       start_time: Schema.Number.annotate({ format: "unix-time" }).check(
         Schema.isInt(),
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
       ),
       starting_after: Schema.optionalKey(
         Schema.String.check(Schema.isMaxCodePoints(5000)),

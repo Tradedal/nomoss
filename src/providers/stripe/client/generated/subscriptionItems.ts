@@ -29,7 +29,12 @@ export const PostSubscriptionItemsInput = /* @__PURE__ */ initializeSchema(() =>
       Schema.Union([
         Schema.StructWithRest(
           Schema.Struct({
-            usage_gte: Schema.Number.check(Schema.isInt()),
+            usage_gte: Schema.Number.check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(1).annotate({
+                expected: "a value greater than or equal to 1",
+              }),
+            ),
           }),
           [
             Schema.Record(
@@ -82,7 +87,7 @@ export const PostSubscriptionItemsInput = /* @__PURE__ */ initializeSchema(() =>
               ),
             ],
           ).annotate({ title: "discounts_data_param" }),
-        ),
+        ).check(Schema.isMaxLength(20)),
         Schema.Literal(""),
       ]).annotate({
         description:
@@ -96,7 +101,10 @@ export const PostSubscriptionItemsInput = /* @__PURE__ */ initializeSchema(() =>
       }),
     ),
     metadata: Schema.optionalKey(
-      Schema.Record(Schema.String, Schema.String).annotate({
+      Schema.Record(
+        Schema.String,
+        Schema.String.check(Schema.isMaxCodePoints(500)),
+      ).annotate({
         description:
           "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
       }),
@@ -131,7 +139,12 @@ export const PostSubscriptionItemsInput = /* @__PURE__ */ initializeSchema(() =>
                 Schema.Literal("year"),
               ]),
               interval_count: Schema.optionalKey(
-                Schema.Number.check(Schema.isInt()),
+                Schema.Number.check(
+                  Schema.isInt(),
+                  Schema.isGreaterThanOrEqualTo(1).annotate({
+                    expected: "a value greater than or equal to 1",
+                  }),
+                ),
               ),
             }),
             [
@@ -148,7 +161,17 @@ export const PostSubscriptionItemsInput = /* @__PURE__ */ initializeSchema(() =>
               Schema.Literal("unspecified"),
             ]),
           ),
-          unit_amount: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+          unit_amount: Schema.optionalKey(
+            Schema.Number.check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(0).annotate({
+                expected: "a value greater than or equal to 0",
+              }),
+              Schema.isLessThanOrEqualTo(99999999999999).annotate({
+                expected: "a value less than or equal to 99999999999999",
+              }),
+            ),
+          ),
           unit_amount_decimal: Schema.optionalKey(
             Schema.String.annotate({ format: "decimal" }),
           ),
@@ -180,13 +203,23 @@ export const PostSubscriptionItemsInput = /* @__PURE__ */ initializeSchema(() =>
         description:
           "If set, the proration will be calculated as though the subscription was updated at the given time. This can be used to apply the same proration that was previewed with the [upcoming invoice](/api/invoices/create_preview) endpoint.",
         format: "unix-time",
-      }).check(Schema.isInt()),
+      }).check(
+        Schema.isInt(),
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+      ),
     ),
     quantity: Schema.optionalKey(
       Schema.Number.annotate({
         description:
           "The quantity you'd like to apply to the subscription item you're creating.",
-      }).check(Schema.isInt()),
+      }).check(
+        Schema.isInt(),
+        Schema.isGreaterThanOrEqualTo(0).annotate({
+          expected: "a value greater than or equal to 0",
+        }),
+      ),
     ),
     subscription: Schema.String.annotate({
       description: "The identifier of the subscription to modify.",
@@ -221,7 +254,12 @@ export const PostSubscriptionItemsItemInput = /* @__PURE__ */ initializeSchema(
         Schema.Union([
           Schema.StructWithRest(
             Schema.Struct({
-              usage_gte: Schema.Number.check(Schema.isInt()),
+              usage_gte: Schema.Number.check(
+                Schema.isInt(),
+                Schema.isGreaterThanOrEqualTo(1).annotate({
+                  expected: "a value greater than or equal to 1",
+                }),
+              ),
             }),
             [
               Schema.Record(
@@ -274,7 +312,7 @@ export const PostSubscriptionItemsItemInput = /* @__PURE__ */ initializeSchema(
                 ),
               ],
             ).annotate({ title: "discounts_data_param" }),
-          ),
+          ).check(Schema.isMaxLength(20)),
           Schema.Literal(""),
         ]).annotate({
           description:
@@ -291,7 +329,10 @@ export const PostSubscriptionItemsItemInput = /* @__PURE__ */ initializeSchema(
       ),
       metadata: Schema.optionalKey(
         Schema.Union([
-          Schema.Record(Schema.String, Schema.String),
+          Schema.Record(
+            Schema.String,
+            Schema.String.check(Schema.isMaxCodePoints(500)),
+          ),
           Schema.Literal(""),
         ]).annotate({
           description:
@@ -335,7 +376,12 @@ export const PostSubscriptionItemsItemInput = /* @__PURE__ */ initializeSchema(
                   Schema.Literal("year"),
                 ]),
                 interval_count: Schema.optionalKey(
-                  Schema.Number.check(Schema.isInt()),
+                  Schema.Number.check(
+                    Schema.isInt(),
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
+                  ),
                 ),
               }),
               [
@@ -353,7 +399,15 @@ export const PostSubscriptionItemsItemInput = /* @__PURE__ */ initializeSchema(
               ]),
             ),
             unit_amount: Schema.optionalKey(
-              Schema.Number.check(Schema.isInt()),
+              Schema.Number.check(
+                Schema.isInt(),
+                Schema.isGreaterThanOrEqualTo(0).annotate({
+                  expected: "a value greater than or equal to 0",
+                }),
+                Schema.isLessThanOrEqualTo(99999999999999).annotate({
+                  expected: "a value less than or equal to 99999999999999",
+                }),
+              ),
             ),
             unit_amount_decimal: Schema.optionalKey(
               Schema.String.annotate({ format: "decimal" }),
@@ -386,13 +440,23 @@ export const PostSubscriptionItemsItemInput = /* @__PURE__ */ initializeSchema(
           description:
             "If set, the proration will be calculated as though the subscription was updated at the given time. This can be used to apply the same proration that was previewed with the [upcoming invoice](/api/invoices/create_preview) endpoint.",
           format: "unix-time",
-        }).check(Schema.isInt()),
+        }).check(
+          Schema.isInt(),
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+        ),
       ),
       quantity: Schema.optionalKey(
         Schema.Number.annotate({
           description:
             "The quantity you'd like to apply to the subscription item you're creating.",
-        }).check(Schema.isInt()),
+        }).check(
+          Schema.isInt(),
+          Schema.isGreaterThanOrEqualTo(0).annotate({
+            expected: "a value greater than or equal to 0",
+          }),
+        ),
       ),
       tax_rates: Schema.optionalKey(
         Schema.Union([
@@ -443,7 +507,12 @@ export const DeleteSubscriptionItemsItemInput =
           description:
             "If set, the proration will be calculated as though the subscription was updated at the given time. This can be used to apply the same proration that was previewed with the [upcoming invoice](/api/invoices/create_preview) endpoint.",
           format: "unix-time",
-        }).check(Schema.isInt()),
+        }).check(
+          Schema.isInt(),
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+        ),
       ),
       item: Schema.String.check(Schema.isMaxCodePoints(5000)),
     }),

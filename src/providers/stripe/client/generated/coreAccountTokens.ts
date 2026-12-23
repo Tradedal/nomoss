@@ -87,19 +87,19 @@ export const PostV2CoreAccountTokensInput = /* @__PURE__ */ initializeSchema(
                         directors: Schema.optionalKey(
                           Schema.Boolean.annotate({
                             description:
-                              "Whether the company\u2019s directors have been provided. Set this Boolean to true after creating all the company\u2019s directors with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).",
+                              "Whether the company\u2019s directors have been provided. Set this Boolean to true after creating all the company\u2019s directors with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).",
                           }),
                         ),
                         executives: Schema.optionalKey(
                           Schema.Boolean.annotate({
                             description:
-                              "Whether the company\u2019s executives have been provided. Set this Boolean to true after creating all the company\u2019s executives with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).",
+                              "Whether the company\u2019s executives have been provided. Set this Boolean to true after creating all the company\u2019s executives with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).",
                           }),
                         ),
                         owners: Schema.optionalKey(
                           Schema.Boolean.annotate({
                             description:
-                              "Whether the company\u2019s owners have been provided. Set this Boolean to true after creating all the company\u2019s owners with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).",
+                              "Whether the company\u2019s owners have been provided. Set this Boolean to true after creating all the company\u2019s owners with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).",
                           }),
                         ),
                         ownership_exemption_reason: Schema.optionalKey(
@@ -330,7 +330,7 @@ export const PostV2CoreAccountTokensInput = /* @__PURE__ */ initializeSchema(
                               }),
                               value: Schema.Number.annotate({
                                 description:
-                                  "A non-negative integer representing how much to charge in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units).",
+                                  "An integer amount in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units).",
                               }).check(Schema.isInt()),
                             }),
                             [
@@ -697,7 +697,15 @@ export const PostV2CoreAccountTokensInput = /* @__PURE__ */ initializeSchema(
                     Schema.Number.annotate({
                       description:
                         "Estimated maximum number of workers currently engaged by the business (including employees, contractors, and vendors).",
-                    }).check(Schema.isInt()),
+                    }).check(
+                      Schema.isInt(),
+                      Schema.isGreaterThanOrEqualTo(0).annotate({
+                        expected: "a value greater than or equal to 0",
+                      }),
+                      Schema.isLessThanOrEqualTo(5000000).annotate({
+                        expected: "a value less than or equal to 5000000",
+                      }),
+                    ),
                   ),
                   id_numbers: Schema.optionalKey(
                     Schema.Array(
@@ -856,7 +864,7 @@ export const PostV2CoreAccountTokensInput = /* @__PURE__ */ initializeSchema(
                               }),
                               value: Schema.Number.annotate({
                                 description:
-                                  "A non-negative integer representing how much to charge in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units).",
+                                  "An integer amount in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units).",
                               }).check(Schema.isInt()),
                             }),
                             [
@@ -900,14 +908,38 @@ export const PostV2CoreAccountTokensInput = /* @__PURE__ */ initializeSchema(
                         day: Schema.Number.annotate({
                           description:
                             "The day of registration, between 1 and 31.",
-                        }).check(Schema.isInt()),
+                        }).check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                          Schema.isLessThanOrEqualTo(31).annotate({
+                            expected: "a value less than or equal to 31",
+                          }),
+                        ),
                         month: Schema.Number.annotate({
                           description:
                             "The month of registration, between 1 and 12.",
-                        }).check(Schema.isInt()),
+                        }).check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                          Schema.isLessThanOrEqualTo(12).annotate({
+                            expected: "a value less than or equal to 12",
+                          }),
+                        ),
                         year: Schema.Number.annotate({
                           description: "The four-digit year of registration.",
-                        }).check(Schema.isInt()),
+                        }).check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1000).annotate({
+                            expected: "a value greater than or equal to 1000",
+                          }),
+                          Schema.isLessThanOrEqualTo(9999).annotate({
+                            expected: "a value less than or equal to 9999",
+                          }),
+                        ),
                       }),
                       [
                         Schema.Record(
@@ -1311,13 +1343,37 @@ export const PostV2CoreAccountTokensInput = /* @__PURE__ */ initializeSchema(
                       Schema.Struct({
                         day: Schema.Number.annotate({
                           description: "The day of the birth.",
-                        }).check(Schema.isInt()),
+                        }).check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                          Schema.isLessThanOrEqualTo(31).annotate({
+                            expected: "a value less than or equal to 31",
+                          }),
+                        ),
                         month: Schema.Number.annotate({
                           description: "The month of birth.",
-                        }).check(Schema.isInt()),
+                        }).check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                          Schema.isLessThanOrEqualTo(12).annotate({
+                            expected: "a value less than or equal to 12",
+                          }),
+                        ),
                         year: Schema.Number.annotate({
                           description: "The year of birth.",
-                        }).check(Schema.isInt()),
+                        }).check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1800).annotate({
+                            expected: "a value greater than or equal to 1800",
+                          }),
+                          Schema.isLessThanOrEqualTo(9999).annotate({
+                            expected: "a value less than or equal to 9999",
+                          }),
+                        ),
                       }),
                       [
                         Schema.Record(
@@ -1594,6 +1650,7 @@ export const PostV2CoreAccountTokensInput = /* @__PURE__ */ initializeSchema(
                             Schema.Literal("pl_pesel"),
                             Schema.Literal("pt_nif"),
                             Schema.Literal("ro_cnp"),
+                            Schema.Literal("rs_jmbg"),
                             Schema.Literal("sa_tin"),
                             Schema.Literal("se_pin"),
                             Schema.Literal("sg_fin"),
@@ -1653,7 +1710,8 @@ export const PostV2CoreAccountTokensInput = /* @__PURE__ */ initializeSchema(
                   ),
                   phone: Schema.optionalKey(
                     Schema.String.annotate({
-                      description: "The individual's phone number.",
+                      description:
+                        "The individual's phone number. You can include a country calling code prefixed with `+`,\nfor example `+12025550123`, or omit it, for example `2025550123`. Spaces, hyphens, periods,\nand parentheses are optional and accepted. Numbers beginning with `+` are checked against\nthe numbering rules for their country calling code, including valid prefixes and number lengths.",
                     }),
                   ),
                   political_exposure: Schema.optionalKey(
@@ -1975,6 +2033,7 @@ export const PostV2CoreAccountTokensError = /* @__PURE__ */ initializeSchema(
       [
         Stripev2_error_account_rate_limit_exceeded,
         Stripev2_error_non_connect_platform_accounts_v2_access_blocked,
+        Stripev2_error_not_found,
         Stripev2_error_platform_registration_required,
         Stripev2_error_token_must_be_created_with_publishable_key,
         Stripev2_error,

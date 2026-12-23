@@ -275,6 +275,7 @@ export const PostSetupIntentsInput = /* @__PURE__ */ initializeSchema(() =>
           Schema.Literal("upi"),
           Schema.Literal("us_bank_account"),
           Schema.Literal("wechat_pay"),
+          Schema.Literal("wero"),
           Schema.Literal("zip"),
         ]),
       ).annotate({
@@ -305,6 +306,9 @@ export const PostSetupIntentsInput = /* @__PURE__ */ initializeSchema(() =>
                 accepted_at: Schema.optionalKey(
                   Schema.Number.annotate({ format: "unix-time" }).check(
                     Schema.isInt(),
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
                   ),
                 ),
                 offline: Schema.optionalKey(
@@ -316,7 +320,9 @@ export const PostSetupIntentsInput = /* @__PURE__ */ initializeSchema(() =>
                 online: Schema.optionalKey(
                   Schema.StructWithRest(
                     Schema.Struct({
-                      ip_address: Schema.String,
+                      ip_address: Schema.String.check(
+                        Schema.isMinCodePoints(2),
+                      ),
                       user_agent: Schema.String.check(
                         Schema.isMaxCodePoints(5000),
                       ),
@@ -356,14 +362,18 @@ export const PostSetupIntentsInput = /* @__PURE__ */ initializeSchema(() =>
       }),
     ),
     metadata: Schema.optionalKey(
-      Schema.Record(Schema.String, Schema.String).annotate({
+      Schema.Record(
+        Schema.String,
+        Schema.String.check(Schema.isMaxCodePoints(500)),
+      ).annotate({
         description:
           "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
       }),
     ),
     on_behalf_of: Schema.optionalKey(
       Schema.String.annotate({
-        description: "The Stripe account ID created for this SetupIntent.",
+        description:
+          "The Stripe account ID for which this SetupIntent is created.",
       }),
     ),
     payment_method: Schema.optionalKey(
@@ -522,7 +532,10 @@ export const PostSetupIntentsInput = /* @__PURE__ */ initializeSchema(() =>
                 ),
                 email: Schema.optionalKey(
                   Schema.Union([
-                    Schema.String.check(Schema.isMaxCodePoints(800)),
+                    Schema.String.check(
+                      Schema.isMinLength(1),
+                      Schema.isMaxCodePoints(800),
+                    ),
                     Schema.Literal(""),
                   ]),
                 ),
@@ -742,9 +755,30 @@ export const PostSetupIntentsInput = /* @__PURE__ */ initializeSchema(() =>
                 dob: Schema.optionalKey(
                   Schema.StructWithRest(
                     Schema.Struct({
-                      day: Schema.Number.check(Schema.isInt()),
-                      month: Schema.Number.check(Schema.isInt()),
-                      year: Schema.Number.check(Schema.isInt()),
+                      day: Schema.Number.check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                        Schema.isLessThanOrEqualTo(31).annotate({
+                          expected: "a value less than or equal to 31",
+                        }),
+                      ),
+                      month: Schema.Number.check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                        Schema.isLessThanOrEqualTo(12).annotate({
+                          expected: "a value less than or equal to 12",
+                        }),
+                      ),
+                      year: Schema.Number.check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                      ),
                     }),
                     [
                       Schema.Record(
@@ -788,7 +822,10 @@ export const PostSetupIntentsInput = /* @__PURE__ */ initializeSchema(() =>
             ).annotate({ title: "param" }),
           ),
           metadata: Schema.optionalKey(
-            Schema.Record(Schema.String, Schema.String),
+            Schema.Record(
+              Schema.String,
+              Schema.String.check(Schema.isMaxCodePoints(500)),
+            ),
           ),
           mobilepay: Schema.optionalKey(
             Schema.Record(
@@ -1106,6 +1143,7 @@ export const PostSetupIntentsInput = /* @__PURE__ */ initializeSchema(() =>
             Schema.Literal("upi"),
             Schema.Literal("us_bank_account"),
             Schema.Literal("wechat_pay"),
+            Schema.Literal("wero"),
             Schema.Literal("zip"),
           ]),
           upi: Schema.optionalKey(
@@ -1115,7 +1153,12 @@ export const PostSetupIntentsInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.StructWithRest(
                     Schema.Struct({
                       amount: Schema.optionalKey(
-                        Schema.Number.check(Schema.isInt()),
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                        ),
                       ),
                       amount_type: Schema.optionalKey(
                         Schema.Union([
@@ -1129,6 +1172,9 @@ export const PostSetupIntentsInput = /* @__PURE__ */ initializeSchema(() =>
                       end_date: Schema.optionalKey(
                         Schema.Number.annotate({ format: "unix-time" }).check(
                           Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
                         ),
                       ),
                     }),
@@ -1173,6 +1219,9 @@ export const PostSetupIntentsInput = /* @__PURE__ */ initializeSchema(() =>
                 routing_number: Schema.optionalKey(
                   Schema.String.check(Schema.isMaxCodePoints(5000)),
                 ),
+                token: Schema.optionalKey(
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                ),
               }),
               [
                 Schema.Record(
@@ -1183,6 +1232,12 @@ export const PostSetupIntentsInput = /* @__PURE__ */ initializeSchema(() =>
             ).annotate({ title: "payment_method_param" }),
           ),
           wechat_pay: Schema.optionalKey(
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ).annotate({ title: "param" }),
+          ),
+          wero: Schema.optionalKey(
             Schema.Record(
               Schema.String,
               Schema.Json.annotate({ expected: "JSON value" }),
@@ -1220,7 +1275,13 @@ export const PostSetupIntentsInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.StructWithRest(
                     Schema.Struct({
                       custom_mandate_url: Schema.optionalKey(
-                        Schema.Union([Schema.String, Schema.Literal("")]),
+                        Schema.Union([
+                          Schema.String.check(
+                            Schema.isMinLength(1),
+                            Schema.isMaxCodePoints(2048),
+                          ),
+                          Schema.Literal(""),
+                        ]),
                       ),
                       default_for: Schema.optionalKey(
                         Schema.Array(
@@ -1330,6 +1391,9 @@ export const PostSetupIntentsInput = /* @__PURE__ */ initializeSchema(() =>
                       expires_at: Schema.optionalKey(
                         Schema.Number.annotate({ format: "unix-time" }).check(
                           Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
                         ),
                       ),
                     }),
@@ -1359,7 +1423,12 @@ export const PostSetupIntentsInput = /* @__PURE__ */ initializeSchema(() =>
                 mandate_options: Schema.optionalKey(
                   Schema.StructWithRest(
                     Schema.Struct({
-                      amount: Schema.Number.check(Schema.isInt()),
+                      amount: Schema.Number.check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                      ),
                       amount_type: Schema.Union([
                         Schema.Literal("fixed"),
                         Schema.Literal("maximum"),
@@ -1371,6 +1440,9 @@ export const PostSetupIntentsInput = /* @__PURE__ */ initializeSchema(() =>
                       end_date: Schema.optionalKey(
                         Schema.Number.annotate({ format: "unix-time" }).check(
                           Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
                         ),
                       ),
                       interval: Schema.Union([
@@ -1381,14 +1453,24 @@ export const PostSetupIntentsInput = /* @__PURE__ */ initializeSchema(() =>
                         Schema.Literal("year"),
                       ]),
                       interval_count: Schema.optionalKey(
-                        Schema.Number.check(Schema.isInt()),
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                        ),
                       ),
                       reference: Schema.String.check(
                         Schema.isMaxCodePoints(80),
                       ),
                       start_date: Schema.Number.annotate({
                         format: "unix-time",
-                      }).check(Schema.isInt()),
+                      }).check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                      ),
                       supported_types: Schema.optionalKey(
                         Schema.Array(Schema.Literal("india")),
                       ),
@@ -1478,7 +1560,19 @@ export const PostSetupIntentsInput = /* @__PURE__ */ initializeSchema(() =>
                                     ),
                                   ),
                                   cb_score: Schema.optionalKey(
-                                    Schema.Number.check(Schema.isInt()),
+                                    Schema.Number.check(
+                                      Schema.isInt(),
+                                      Schema.isGreaterThanOrEqualTo(0).annotate(
+                                        {
+                                          expected:
+                                            "a value greater than or equal to 0",
+                                        },
+                                      ),
+                                      Schema.isLessThanOrEqualTo(99).annotate({
+                                        expected:
+                                          "a value less than or equal to 99",
+                                      }),
+                                    ),
                                   ),
                                 }),
                                 [
@@ -1553,13 +1647,28 @@ export const PostSetupIntentsInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.StructWithRest(
                     Schema.Struct({
                       average_amount: Schema.optionalKey(
-                        Schema.Number.check(Schema.isInt()),
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                        ),
                       ),
                       maximum_amount: Schema.optionalKey(
-                        Schema.Number.check(Schema.isInt()),
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                        ),
                       ),
                       minimum_amount: Schema.optionalKey(
-                        Schema.Number.check(Schema.isInt()),
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                        ),
                       ),
                       purchase_interval: Schema.optionalKey(
                         Schema.Union([
@@ -1570,7 +1679,12 @@ export const PostSetupIntentsInput = /* @__PURE__ */ initializeSchema(() =>
                         ]),
                       ),
                       purchase_interval_count: Schema.optionalKey(
-                        Schema.Number.check(Schema.isInt()),
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                        ),
                       ),
                     }),
                     [
@@ -1643,14 +1757,25 @@ export const PostSetupIntentsInput = /* @__PURE__ */ initializeSchema(() =>
                             Schema.Literal("year"),
                           ]),
                           interval_count: Schema.optionalKey(
-                            Schema.Number.check(Schema.isInt()),
+                            Schema.Number.check(
+                              Schema.isInt(),
+                              Schema.isGreaterThanOrEqualTo(1).annotate({
+                                expected: "a value greater than or equal to 1",
+                              }),
+                            ),
                           ),
                           name: Schema.optionalKey(
                             Schema.String.check(Schema.isMaxCodePoints(255)),
                           ),
                           next_billing: Schema.StructWithRest(
                             Schema.Struct({
-                              amount: Schema.Number.check(Schema.isInt()),
+                              amount: Schema.Number.check(
+                                Schema.isInt(),
+                                Schema.isGreaterThanOrEqualTo(1).annotate({
+                                  expected:
+                                    "a value greater than or equal to 1",
+                                }),
+                              ),
                               date: Schema.String.check(
                                 Schema.isMaxCodePoints(5000),
                               ),
@@ -1719,7 +1844,12 @@ export const PostSetupIntentsInput = /* @__PURE__ */ initializeSchema(() =>
                     Schema.Struct({
                       amount: Schema.optionalKey(
                         Schema.Union([
-                          Schema.Number.check(Schema.isInt()),
+                          Schema.Number.check(
+                            Schema.isInt(),
+                            Schema.isGreaterThanOrEqualTo(1).annotate({
+                              expected: "a value greater than or equal to 1",
+                            }),
+                          ),
                           Schema.Literal(""),
                         ]),
                       ),
@@ -1751,7 +1881,12 @@ export const PostSetupIntentsInput = /* @__PURE__ */ initializeSchema(() =>
                       ),
                       payments_per_period: Schema.optionalKey(
                         Schema.Union([
-                          Schema.Number.check(Schema.isInt()),
+                          Schema.Number.check(
+                            Schema.isInt(),
+                            Schema.isGreaterThanOrEqualTo(1).annotate({
+                              expected: "a value greater than or equal to 1",
+                            }),
+                          ),
                           Schema.Literal(""),
                         ]),
                       ),
@@ -1805,7 +1940,12 @@ export const PostSetupIntentsInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.StructWithRest(
                     Schema.Struct({
                       amount: Schema.optionalKey(
-                        Schema.Number.check(Schema.isInt()),
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                        ),
                       ),
                       amount_includes_iof: Schema.optionalKey(
                         Schema.Union([
@@ -1899,7 +2039,12 @@ export const PostSetupIntentsInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.StructWithRest(
                     Schema.Struct({
                       amount: Schema.optionalKey(
-                        Schema.Number.check(Schema.isInt()),
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                        ),
                       ),
                       amount_type: Schema.optionalKey(
                         Schema.Union([
@@ -1913,6 +2058,9 @@ export const PostSetupIntentsInput = /* @__PURE__ */ initializeSchema(() =>
                       end_date: Schema.optionalKey(
                         Schema.Number.annotate({ format: "unix-time" }).check(
                           Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
                         ),
                       ),
                     }),
@@ -2000,7 +2148,9 @@ export const PostSetupIntentsInput = /* @__PURE__ */ initializeSchema(() =>
                         Schema.Json.annotate({ expected: "JSON value" }),
                       ),
                     ],
-                  ).annotate({ title: "linked_account_options_param" }),
+                  ).annotate({
+                    title: "setup_intent_linked_account_options_param",
+                  }),
                 ),
                 mandate_options: Schema.optionalKey(
                   Schema.StructWithRest(
@@ -2069,16 +2219,37 @@ export const PostSetupIntentsInput = /* @__PURE__ */ initializeSchema(() =>
           "Payment method-specific configuration for this SetupIntent.",
       }),
     ),
+    radar_options: Schema.optionalKey(
+      Schema.StructWithRest(
+        Schema.Struct({
+          is_free_trial: Schema.optionalKey(Schema.Boolean),
+        }),
+        [
+          Schema.Record(
+            Schema.String,
+            Schema.Json.annotate({ expected: "JSON value" }),
+          ),
+        ],
+      ).annotate({
+        title: "setup_intent_radar_options",
+        description: "Options to configure Radar.",
+      }),
+    ),
     return_url: Schema.optionalKey(
       Schema.String.annotate({
         description:
           "The URL to redirect your customer back to after they authenticate or cancel their payment on the payment method's app or site. To redirect to a mobile application, you can alternatively supply an application URI scheme. This parameter can only be used with [`confirm=true`](https://docs.stripe.com/api/setup_intents/create#create_setup_intent-confirm).",
-      }),
+      }).check(Schema.isMinLength(1), Schema.isMaxCodePoints(2048)),
     ),
     single_use: Schema.optionalKey(
       Schema.StructWithRest(
         Schema.Struct({
-          amount: Schema.Number.check(Schema.isInt()),
+          amount: Schema.Number.check(
+            Schema.isInt(),
+            Schema.isGreaterThanOrEqualTo(1).annotate({
+              expected: "a value greater than or equal to 1",
+            }),
+          ),
           currency: Schema.String.annotate({ format: "currency" }),
         }),
         [
@@ -2090,7 +2261,7 @@ export const PostSetupIntentsInput = /* @__PURE__ */ initializeSchema(() =>
       ).annotate({
         title: "setup_intent_single_use_params",
         description:
-          "If you populate this hash, this SetupIntent generates a `single_use` mandate after successful completion.\n\nSingle-use mandates are only valid for the following payment methods: `acss_debit`, `alipay`, `au_becs_debit`, `bacs_debit`, `bancontact`, `boleto`, `ideal`, `link`, `sepa_debit`, and `us_bank_account`.",
+          "If you populate this hash, this SetupIntent generates a `single_use` mandate after successful completion.\n\nSingle-use mandates are only valid for the following payment methods: `acss_debit`, `alipay`, `au_becs_debit`, `bacs_debit`, `bancontact`, `boleto`, `ideal`, `link`, `nz_bank_account`, `sepa_debit`, and `us_bank_account`.",
       }),
     ),
     usage: Schema.optionalKey(
@@ -2319,6 +2490,7 @@ export const PostSetupIntentsIntentInput = /* @__PURE__ */ initializeSchema(
               Schema.Literal("upi"),
               Schema.Literal("us_bank_account"),
               Schema.Literal("wechat_pay"),
+              Schema.Literal("wero"),
               Schema.Literal("zip"),
             ]),
           ),
@@ -2346,7 +2518,10 @@ export const PostSetupIntentsIntentInput = /* @__PURE__ */ initializeSchema(
       ),
       metadata: Schema.optionalKey(
         Schema.Union([
-          Schema.Record(Schema.String, Schema.String),
+          Schema.Record(
+            Schema.String,
+            Schema.String.check(Schema.isMaxCodePoints(500)),
+          ),
           Schema.Literal(""),
         ]).annotate({
           description:
@@ -2510,7 +2685,10 @@ export const PostSetupIntentsIntentInput = /* @__PURE__ */ initializeSchema(
                   ),
                   email: Schema.optionalKey(
                     Schema.Union([
-                      Schema.String.check(Schema.isMaxCodePoints(800)),
+                      Schema.String.check(
+                        Schema.isMinLength(1),
+                        Schema.isMaxCodePoints(800),
+                      ),
                       Schema.Literal(""),
                     ]),
                   ),
@@ -2730,9 +2908,30 @@ export const PostSetupIntentsIntentInput = /* @__PURE__ */ initializeSchema(
                   dob: Schema.optionalKey(
                     Schema.StructWithRest(
                       Schema.Struct({
-                        day: Schema.Number.check(Schema.isInt()),
-                        month: Schema.Number.check(Schema.isInt()),
-                        year: Schema.Number.check(Schema.isInt()),
+                        day: Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                          Schema.isLessThanOrEqualTo(31).annotate({
+                            expected: "a value less than or equal to 31",
+                          }),
+                        ),
+                        month: Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                          Schema.isLessThanOrEqualTo(12).annotate({
+                            expected: "a value less than or equal to 12",
+                          }),
+                        ),
+                        year: Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                        ),
                       }),
                       [
                         Schema.Record(
@@ -2776,7 +2975,10 @@ export const PostSetupIntentsIntentInput = /* @__PURE__ */ initializeSchema(
               ).annotate({ title: "param" }),
             ),
             metadata: Schema.optionalKey(
-              Schema.Record(Schema.String, Schema.String),
+              Schema.Record(
+                Schema.String,
+                Schema.String.check(Schema.isMaxCodePoints(500)),
+              ),
             ),
             mobilepay: Schema.optionalKey(
               Schema.Record(
@@ -3096,6 +3298,7 @@ export const PostSetupIntentsIntentInput = /* @__PURE__ */ initializeSchema(
               Schema.Literal("upi"),
               Schema.Literal("us_bank_account"),
               Schema.Literal("wechat_pay"),
+              Schema.Literal("wero"),
               Schema.Literal("zip"),
             ]),
             upi: Schema.optionalKey(
@@ -3105,7 +3308,12 @@ export const PostSetupIntentsIntentInput = /* @__PURE__ */ initializeSchema(
                     Schema.StructWithRest(
                       Schema.Struct({
                         amount: Schema.optionalKey(
-                          Schema.Number.check(Schema.isInt()),
+                          Schema.Number.check(
+                            Schema.isInt(),
+                            Schema.isGreaterThanOrEqualTo(1).annotate({
+                              expected: "a value greater than or equal to 1",
+                            }),
+                          ),
                         ),
                         amount_type: Schema.optionalKey(
                           Schema.Union([
@@ -3119,6 +3327,9 @@ export const PostSetupIntentsIntentInput = /* @__PURE__ */ initializeSchema(
                         end_date: Schema.optionalKey(
                           Schema.Number.annotate({ format: "unix-time" }).check(
                             Schema.isInt(),
+                            Schema.isGreaterThanOrEqualTo(1).annotate({
+                              expected: "a value greater than or equal to 1",
+                            }),
                           ),
                         ),
                       }),
@@ -3163,6 +3374,9 @@ export const PostSetupIntentsIntentInput = /* @__PURE__ */ initializeSchema(
                   routing_number: Schema.optionalKey(
                     Schema.String.check(Schema.isMaxCodePoints(5000)),
                   ),
+                  token: Schema.optionalKey(
+                    Schema.String.check(Schema.isMaxCodePoints(5000)),
+                  ),
                 }),
                 [
                   Schema.Record(
@@ -3173,6 +3387,12 @@ export const PostSetupIntentsIntentInput = /* @__PURE__ */ initializeSchema(
               ).annotate({ title: "payment_method_param" }),
             ),
             wechat_pay: Schema.optionalKey(
+              Schema.Record(
+                Schema.String,
+                Schema.Json.annotate({ expected: "JSON value" }),
+              ).annotate({ title: "param" }),
+            ),
+            wero: Schema.optionalKey(
               Schema.Record(
                 Schema.String,
                 Schema.Json.annotate({ expected: "JSON value" }),
@@ -3213,7 +3433,13 @@ export const PostSetupIntentsIntentInput = /* @__PURE__ */ initializeSchema(
                     Schema.StructWithRest(
                       Schema.Struct({
                         custom_mandate_url: Schema.optionalKey(
-                          Schema.Union([Schema.String, Schema.Literal("")]),
+                          Schema.Union([
+                            Schema.String.check(
+                              Schema.isMinLength(1),
+                              Schema.isMaxCodePoints(2048),
+                            ),
+                            Schema.Literal(""),
+                          ]),
                         ),
                         default_for: Schema.optionalKey(
                           Schema.Array(
@@ -3331,6 +3557,9 @@ export const PostSetupIntentsIntentInput = /* @__PURE__ */ initializeSchema(
                         expires_at: Schema.optionalKey(
                           Schema.Number.annotate({ format: "unix-time" }).check(
                             Schema.isInt(),
+                            Schema.isGreaterThanOrEqualTo(1).annotate({
+                              expected: "a value greater than or equal to 1",
+                            }),
                           ),
                         ),
                       }),
@@ -3362,7 +3591,12 @@ export const PostSetupIntentsIntentInput = /* @__PURE__ */ initializeSchema(
                   mandate_options: Schema.optionalKey(
                     Schema.StructWithRest(
                       Schema.Struct({
-                        amount: Schema.Number.check(Schema.isInt()),
+                        amount: Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                        ),
                         amount_type: Schema.Union([
                           Schema.Literal("fixed"),
                           Schema.Literal("maximum"),
@@ -3376,6 +3610,9 @@ export const PostSetupIntentsIntentInput = /* @__PURE__ */ initializeSchema(
                         end_date: Schema.optionalKey(
                           Schema.Number.annotate({ format: "unix-time" }).check(
                             Schema.isInt(),
+                            Schema.isGreaterThanOrEqualTo(1).annotate({
+                              expected: "a value greater than or equal to 1",
+                            }),
                           ),
                         ),
                         interval: Schema.Union([
@@ -3386,14 +3623,24 @@ export const PostSetupIntentsIntentInput = /* @__PURE__ */ initializeSchema(
                           Schema.Literal("year"),
                         ]),
                         interval_count: Schema.optionalKey(
-                          Schema.Number.check(Schema.isInt()),
+                          Schema.Number.check(
+                            Schema.isInt(),
+                            Schema.isGreaterThanOrEqualTo(1).annotate({
+                              expected: "a value greater than or equal to 1",
+                            }),
+                          ),
                         ),
                         reference: Schema.String.check(
                           Schema.isMaxCodePoints(80),
                         ),
                         start_date: Schema.Number.annotate({
                           format: "unix-time",
-                        }).check(Schema.isInt()),
+                        }).check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                        ),
                         supported_types: Schema.optionalKey(
                           Schema.Array(Schema.Literal("india")),
                         ),
@@ -3483,7 +3730,21 @@ export const PostSetupIntentsIntentInput = /* @__PURE__ */ initializeSchema(
                                       ),
                                     ),
                                     cb_score: Schema.optionalKey(
-                                      Schema.Number.check(Schema.isInt()),
+                                      Schema.Number.check(
+                                        Schema.isInt(),
+                                        Schema.isGreaterThanOrEqualTo(
+                                          0,
+                                        ).annotate({
+                                          expected:
+                                            "a value greater than or equal to 0",
+                                        }),
+                                        Schema.isLessThanOrEqualTo(99).annotate(
+                                          {
+                                            expected:
+                                              "a value less than or equal to 99",
+                                          },
+                                        ),
+                                      ),
                                     ),
                                   }),
                                   [
@@ -3563,13 +3824,28 @@ export const PostSetupIntentsIntentInput = /* @__PURE__ */ initializeSchema(
                     Schema.StructWithRest(
                       Schema.Struct({
                         average_amount: Schema.optionalKey(
-                          Schema.Number.check(Schema.isInt()),
+                          Schema.Number.check(
+                            Schema.isInt(),
+                            Schema.isGreaterThanOrEqualTo(1).annotate({
+                              expected: "a value greater than or equal to 1",
+                            }),
+                          ),
                         ),
                         maximum_amount: Schema.optionalKey(
-                          Schema.Number.check(Schema.isInt()),
+                          Schema.Number.check(
+                            Schema.isInt(),
+                            Schema.isGreaterThanOrEqualTo(1).annotate({
+                              expected: "a value greater than or equal to 1",
+                            }),
+                          ),
                         ),
                         minimum_amount: Schema.optionalKey(
-                          Schema.Number.check(Schema.isInt()),
+                          Schema.Number.check(
+                            Schema.isInt(),
+                            Schema.isGreaterThanOrEqualTo(1).annotate({
+                              expected: "a value greater than or equal to 1",
+                            }),
+                          ),
                         ),
                         purchase_interval: Schema.optionalKey(
                           Schema.Union([
@@ -3580,7 +3856,12 @@ export const PostSetupIntentsIntentInput = /* @__PURE__ */ initializeSchema(
                           ]),
                         ),
                         purchase_interval_count: Schema.optionalKey(
-                          Schema.Number.check(Schema.isInt()),
+                          Schema.Number.check(
+                            Schema.isInt(),
+                            Schema.isGreaterThanOrEqualTo(1).annotate({
+                              expected: "a value greater than or equal to 1",
+                            }),
+                          ),
                         ),
                       }),
                       [
@@ -3653,14 +3934,26 @@ export const PostSetupIntentsIntentInput = /* @__PURE__ */ initializeSchema(
                               Schema.Literal("year"),
                             ]),
                             interval_count: Schema.optionalKey(
-                              Schema.Number.check(Schema.isInt()),
+                              Schema.Number.check(
+                                Schema.isInt(),
+                                Schema.isGreaterThanOrEqualTo(1).annotate({
+                                  expected:
+                                    "a value greater than or equal to 1",
+                                }),
+                              ),
                             ),
                             name: Schema.optionalKey(
                               Schema.String.check(Schema.isMaxCodePoints(255)),
                             ),
                             next_billing: Schema.StructWithRest(
                               Schema.Struct({
-                                amount: Schema.Number.check(Schema.isInt()),
+                                amount: Schema.Number.check(
+                                  Schema.isInt(),
+                                  Schema.isGreaterThanOrEqualTo(1).annotate({
+                                    expected:
+                                      "a value greater than or equal to 1",
+                                  }),
+                                ),
                                 date: Schema.String.check(
                                   Schema.isMaxCodePoints(5000),
                                 ),
@@ -3735,7 +4028,12 @@ export const PostSetupIntentsIntentInput = /* @__PURE__ */ initializeSchema(
                       Schema.Struct({
                         amount: Schema.optionalKey(
                           Schema.Union([
-                            Schema.Number.check(Schema.isInt()),
+                            Schema.Number.check(
+                              Schema.isInt(),
+                              Schema.isGreaterThanOrEqualTo(1).annotate({
+                                expected: "a value greater than or equal to 1",
+                              }),
+                            ),
                             Schema.Literal(""),
                           ]),
                         ),
@@ -3767,7 +4065,12 @@ export const PostSetupIntentsIntentInput = /* @__PURE__ */ initializeSchema(
                         ),
                         payments_per_period: Schema.optionalKey(
                           Schema.Union([
-                            Schema.Number.check(Schema.isInt()),
+                            Schema.Number.check(
+                              Schema.isInt(),
+                              Schema.isGreaterThanOrEqualTo(1).annotate({
+                                expected: "a value greater than or equal to 1",
+                              }),
+                            ),
                             Schema.Literal(""),
                           ]),
                         ),
@@ -3823,7 +4126,12 @@ export const PostSetupIntentsIntentInput = /* @__PURE__ */ initializeSchema(
                     Schema.StructWithRest(
                       Schema.Struct({
                         amount: Schema.optionalKey(
-                          Schema.Number.check(Schema.isInt()),
+                          Schema.Number.check(
+                            Schema.isInt(),
+                            Schema.isGreaterThanOrEqualTo(1).annotate({
+                              expected: "a value greater than or equal to 1",
+                            }),
+                          ),
                         ),
                         amount_includes_iof: Schema.optionalKey(
                           Schema.Union([
@@ -3921,7 +4229,12 @@ export const PostSetupIntentsIntentInput = /* @__PURE__ */ initializeSchema(
                     Schema.StructWithRest(
                       Schema.Struct({
                         amount: Schema.optionalKey(
-                          Schema.Number.check(Schema.isInt()),
+                          Schema.Number.check(
+                            Schema.isInt(),
+                            Schema.isGreaterThanOrEqualTo(1).annotate({
+                              expected: "a value greater than or equal to 1",
+                            }),
+                          ),
                         ),
                         amount_type: Schema.optionalKey(
                           Schema.Union([
@@ -3935,6 +4248,9 @@ export const PostSetupIntentsIntentInput = /* @__PURE__ */ initializeSchema(
                         end_date: Schema.optionalKey(
                           Schema.Number.annotate({ format: "unix-time" }).check(
                             Schema.isInt(),
+                            Schema.isGreaterThanOrEqualTo(1).annotate({
+                              expected: "a value greater than or equal to 1",
+                            }),
                           ),
                         ),
                       }),
@@ -4024,7 +4340,9 @@ export const PostSetupIntentsIntentInput = /* @__PURE__ */ initializeSchema(
                           Schema.Json.annotate({ expected: "JSON value" }),
                         ),
                       ],
-                    ).annotate({ title: "linked_account_options_param" }),
+                    ).annotate({
+                      title: "setup_intent_linked_account_options_param",
+                    }),
                   ),
                   mandate_options: Schema.optionalKey(
                     Schema.StructWithRest(
@@ -4265,6 +4583,9 @@ export const PostSetupIntentsIntentConfirmInput =
                   accepted_at: Schema.optionalKey(
                     Schema.Number.annotate({ format: "unix-time" }).check(
                       Schema.isInt(),
+                      Schema.isGreaterThanOrEqualTo(1).annotate({
+                        expected: "a value greater than or equal to 1",
+                      }),
                     ),
                   ),
                   offline: Schema.optionalKey(
@@ -4276,7 +4597,9 @@ export const PostSetupIntentsIntentConfirmInput =
                   online: Schema.optionalKey(
                     Schema.StructWithRest(
                       Schema.Struct({
-                        ip_address: Schema.String,
+                        ip_address: Schema.String.check(
+                          Schema.isMinCodePoints(2),
+                        ),
                         user_agent: Schema.String.check(
                           Schema.isMaxCodePoints(5000),
                         ),
@@ -4316,7 +4639,9 @@ export const PostSetupIntentsIntentConfirmInput =
                 Schema.Struct({
                   online: Schema.StructWithRest(
                     Schema.Struct({
-                      ip_address: Schema.optionalKey(Schema.String),
+                      ip_address: Schema.optionalKey(
+                        Schema.String.check(Schema.isMinCodePoints(2)),
+                      ),
                       user_agent: Schema.optionalKey(
                         Schema.String.check(Schema.isMaxCodePoints(5000)),
                       ),
@@ -4502,7 +4827,10 @@ export const PostSetupIntentsIntentConfirmInput =
                   ),
                   email: Schema.optionalKey(
                     Schema.Union([
-                      Schema.String.check(Schema.isMaxCodePoints(800)),
+                      Schema.String.check(
+                        Schema.isMinLength(1),
+                        Schema.isMaxCodePoints(800),
+                      ),
                       Schema.Literal(""),
                     ]),
                   ),
@@ -4722,9 +5050,30 @@ export const PostSetupIntentsIntentConfirmInput =
                   dob: Schema.optionalKey(
                     Schema.StructWithRest(
                       Schema.Struct({
-                        day: Schema.Number.check(Schema.isInt()),
-                        month: Schema.Number.check(Schema.isInt()),
-                        year: Schema.Number.check(Schema.isInt()),
+                        day: Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                          Schema.isLessThanOrEqualTo(31).annotate({
+                            expected: "a value less than or equal to 31",
+                          }),
+                        ),
+                        month: Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                          Schema.isLessThanOrEqualTo(12).annotate({
+                            expected: "a value less than or equal to 12",
+                          }),
+                        ),
+                        year: Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                        ),
                       }),
                       [
                         Schema.Record(
@@ -4768,7 +5117,10 @@ export const PostSetupIntentsIntentConfirmInput =
               ).annotate({ title: "param" }),
             ),
             metadata: Schema.optionalKey(
-              Schema.Record(Schema.String, Schema.String),
+              Schema.Record(
+                Schema.String,
+                Schema.String.check(Schema.isMaxCodePoints(500)),
+              ),
             ),
             mobilepay: Schema.optionalKey(
               Schema.Record(
@@ -5088,6 +5440,7 @@ export const PostSetupIntentsIntentConfirmInput =
               Schema.Literal("upi"),
               Schema.Literal("us_bank_account"),
               Schema.Literal("wechat_pay"),
+              Schema.Literal("wero"),
               Schema.Literal("zip"),
             ]),
             upi: Schema.optionalKey(
@@ -5097,7 +5450,12 @@ export const PostSetupIntentsIntentConfirmInput =
                     Schema.StructWithRest(
                       Schema.Struct({
                         amount: Schema.optionalKey(
-                          Schema.Number.check(Schema.isInt()),
+                          Schema.Number.check(
+                            Schema.isInt(),
+                            Schema.isGreaterThanOrEqualTo(1).annotate({
+                              expected: "a value greater than or equal to 1",
+                            }),
+                          ),
                         ),
                         amount_type: Schema.optionalKey(
                           Schema.Union([
@@ -5111,6 +5469,9 @@ export const PostSetupIntentsIntentConfirmInput =
                         end_date: Schema.optionalKey(
                           Schema.Number.annotate({ format: "unix-time" }).check(
                             Schema.isInt(),
+                            Schema.isGreaterThanOrEqualTo(1).annotate({
+                              expected: "a value greater than or equal to 1",
+                            }),
                           ),
                         ),
                       }),
@@ -5155,6 +5516,9 @@ export const PostSetupIntentsIntentConfirmInput =
                   routing_number: Schema.optionalKey(
                     Schema.String.check(Schema.isMaxCodePoints(5000)),
                   ),
+                  token: Schema.optionalKey(
+                    Schema.String.check(Schema.isMaxCodePoints(5000)),
+                  ),
                 }),
                 [
                   Schema.Record(
@@ -5165,6 +5529,12 @@ export const PostSetupIntentsIntentConfirmInput =
               ).annotate({ title: "payment_method_param" }),
             ),
             wechat_pay: Schema.optionalKey(
+              Schema.Record(
+                Schema.String,
+                Schema.Json.annotate({ expected: "JSON value" }),
+              ).annotate({ title: "param" }),
+            ),
+            wero: Schema.optionalKey(
               Schema.Record(
                 Schema.String,
                 Schema.Json.annotate({ expected: "JSON value" }),
@@ -5205,7 +5575,13 @@ export const PostSetupIntentsIntentConfirmInput =
                     Schema.StructWithRest(
                       Schema.Struct({
                         custom_mandate_url: Schema.optionalKey(
-                          Schema.Union([Schema.String, Schema.Literal("")]),
+                          Schema.Union([
+                            Schema.String.check(
+                              Schema.isMinLength(1),
+                              Schema.isMaxCodePoints(2048),
+                            ),
+                            Schema.Literal(""),
+                          ]),
                         ),
                         default_for: Schema.optionalKey(
                           Schema.Array(
@@ -5323,6 +5699,9 @@ export const PostSetupIntentsIntentConfirmInput =
                         expires_at: Schema.optionalKey(
                           Schema.Number.annotate({ format: "unix-time" }).check(
                             Schema.isInt(),
+                            Schema.isGreaterThanOrEqualTo(1).annotate({
+                              expected: "a value greater than or equal to 1",
+                            }),
                           ),
                         ),
                       }),
@@ -5354,7 +5733,12 @@ export const PostSetupIntentsIntentConfirmInput =
                   mandate_options: Schema.optionalKey(
                     Schema.StructWithRest(
                       Schema.Struct({
-                        amount: Schema.Number.check(Schema.isInt()),
+                        amount: Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                        ),
                         amount_type: Schema.Union([
                           Schema.Literal("fixed"),
                           Schema.Literal("maximum"),
@@ -5368,6 +5752,9 @@ export const PostSetupIntentsIntentConfirmInput =
                         end_date: Schema.optionalKey(
                           Schema.Number.annotate({ format: "unix-time" }).check(
                             Schema.isInt(),
+                            Schema.isGreaterThanOrEqualTo(1).annotate({
+                              expected: "a value greater than or equal to 1",
+                            }),
                           ),
                         ),
                         interval: Schema.Union([
@@ -5378,14 +5765,24 @@ export const PostSetupIntentsIntentConfirmInput =
                           Schema.Literal("year"),
                         ]),
                         interval_count: Schema.optionalKey(
-                          Schema.Number.check(Schema.isInt()),
+                          Schema.Number.check(
+                            Schema.isInt(),
+                            Schema.isGreaterThanOrEqualTo(1).annotate({
+                              expected: "a value greater than or equal to 1",
+                            }),
+                          ),
                         ),
                         reference: Schema.String.check(
                           Schema.isMaxCodePoints(80),
                         ),
                         start_date: Schema.Number.annotate({
                           format: "unix-time",
-                        }).check(Schema.isInt()),
+                        }).check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                        ),
                         supported_types: Schema.optionalKey(
                           Schema.Array(Schema.Literal("india")),
                         ),
@@ -5475,7 +5872,21 @@ export const PostSetupIntentsIntentConfirmInput =
                                       ),
                                     ),
                                     cb_score: Schema.optionalKey(
-                                      Schema.Number.check(Schema.isInt()),
+                                      Schema.Number.check(
+                                        Schema.isInt(),
+                                        Schema.isGreaterThanOrEqualTo(
+                                          0,
+                                        ).annotate({
+                                          expected:
+                                            "a value greater than or equal to 0",
+                                        }),
+                                        Schema.isLessThanOrEqualTo(99).annotate(
+                                          {
+                                            expected:
+                                              "a value less than or equal to 99",
+                                          },
+                                        ),
+                                      ),
                                     ),
                                   }),
                                   [
@@ -5555,13 +5966,28 @@ export const PostSetupIntentsIntentConfirmInput =
                     Schema.StructWithRest(
                       Schema.Struct({
                         average_amount: Schema.optionalKey(
-                          Schema.Number.check(Schema.isInt()),
+                          Schema.Number.check(
+                            Schema.isInt(),
+                            Schema.isGreaterThanOrEqualTo(1).annotate({
+                              expected: "a value greater than or equal to 1",
+                            }),
+                          ),
                         ),
                         maximum_amount: Schema.optionalKey(
-                          Schema.Number.check(Schema.isInt()),
+                          Schema.Number.check(
+                            Schema.isInt(),
+                            Schema.isGreaterThanOrEqualTo(1).annotate({
+                              expected: "a value greater than or equal to 1",
+                            }),
+                          ),
                         ),
                         minimum_amount: Schema.optionalKey(
-                          Schema.Number.check(Schema.isInt()),
+                          Schema.Number.check(
+                            Schema.isInt(),
+                            Schema.isGreaterThanOrEqualTo(1).annotate({
+                              expected: "a value greater than or equal to 1",
+                            }),
+                          ),
                         ),
                         purchase_interval: Schema.optionalKey(
                           Schema.Union([
@@ -5572,7 +5998,12 @@ export const PostSetupIntentsIntentConfirmInput =
                           ]),
                         ),
                         purchase_interval_count: Schema.optionalKey(
-                          Schema.Number.check(Schema.isInt()),
+                          Schema.Number.check(
+                            Schema.isInt(),
+                            Schema.isGreaterThanOrEqualTo(1).annotate({
+                              expected: "a value greater than or equal to 1",
+                            }),
+                          ),
                         ),
                       }),
                       [
@@ -5645,14 +6076,26 @@ export const PostSetupIntentsIntentConfirmInput =
                               Schema.Literal("year"),
                             ]),
                             interval_count: Schema.optionalKey(
-                              Schema.Number.check(Schema.isInt()),
+                              Schema.Number.check(
+                                Schema.isInt(),
+                                Schema.isGreaterThanOrEqualTo(1).annotate({
+                                  expected:
+                                    "a value greater than or equal to 1",
+                                }),
+                              ),
                             ),
                             name: Schema.optionalKey(
                               Schema.String.check(Schema.isMaxCodePoints(255)),
                             ),
                             next_billing: Schema.StructWithRest(
                               Schema.Struct({
-                                amount: Schema.Number.check(Schema.isInt()),
+                                amount: Schema.Number.check(
+                                  Schema.isInt(),
+                                  Schema.isGreaterThanOrEqualTo(1).annotate({
+                                    expected:
+                                      "a value greater than or equal to 1",
+                                  }),
+                                ),
                                 date: Schema.String.check(
                                   Schema.isMaxCodePoints(5000),
                                 ),
@@ -5727,7 +6170,12 @@ export const PostSetupIntentsIntentConfirmInput =
                       Schema.Struct({
                         amount: Schema.optionalKey(
                           Schema.Union([
-                            Schema.Number.check(Schema.isInt()),
+                            Schema.Number.check(
+                              Schema.isInt(),
+                              Schema.isGreaterThanOrEqualTo(1).annotate({
+                                expected: "a value greater than or equal to 1",
+                              }),
+                            ),
                             Schema.Literal(""),
                           ]),
                         ),
@@ -5759,7 +6207,12 @@ export const PostSetupIntentsIntentConfirmInput =
                         ),
                         payments_per_period: Schema.optionalKey(
                           Schema.Union([
-                            Schema.Number.check(Schema.isInt()),
+                            Schema.Number.check(
+                              Schema.isInt(),
+                              Schema.isGreaterThanOrEqualTo(1).annotate({
+                                expected: "a value greater than or equal to 1",
+                              }),
+                            ),
                             Schema.Literal(""),
                           ]),
                         ),
@@ -5815,7 +6268,12 @@ export const PostSetupIntentsIntentConfirmInput =
                     Schema.StructWithRest(
                       Schema.Struct({
                         amount: Schema.optionalKey(
-                          Schema.Number.check(Schema.isInt()),
+                          Schema.Number.check(
+                            Schema.isInt(),
+                            Schema.isGreaterThanOrEqualTo(1).annotate({
+                              expected: "a value greater than or equal to 1",
+                            }),
+                          ),
                         ),
                         amount_includes_iof: Schema.optionalKey(
                           Schema.Union([
@@ -5913,7 +6371,12 @@ export const PostSetupIntentsIntentConfirmInput =
                     Schema.StructWithRest(
                       Schema.Struct({
                         amount: Schema.optionalKey(
-                          Schema.Number.check(Schema.isInt()),
+                          Schema.Number.check(
+                            Schema.isInt(),
+                            Schema.isGreaterThanOrEqualTo(1).annotate({
+                              expected: "a value greater than or equal to 1",
+                            }),
+                          ),
                         ),
                         amount_type: Schema.optionalKey(
                           Schema.Union([
@@ -5927,6 +6390,9 @@ export const PostSetupIntentsIntentConfirmInput =
                         end_date: Schema.optionalKey(
                           Schema.Number.annotate({ format: "unix-time" }).check(
                             Schema.isInt(),
+                            Schema.isGreaterThanOrEqualTo(1).annotate({
+                              expected: "a value greater than or equal to 1",
+                            }),
                           ),
                         ),
                       }),
@@ -6016,7 +6482,9 @@ export const PostSetupIntentsIntentConfirmInput =
                           Schema.Json.annotate({ expected: "JSON value" }),
                         ),
                       ],
-                    ).annotate({ title: "linked_account_options_param" }),
+                    ).annotate({
+                      title: "setup_intent_linked_account_options_param",
+                    }),
                   ),
                   mandate_options: Schema.optionalKey(
                     Schema.StructWithRest(
@@ -6087,11 +6555,27 @@ export const PostSetupIntentsIntentConfirmInput =
             "Payment method-specific configuration for this SetupIntent.",
         }),
       ),
+      radar_options: Schema.optionalKey(
+        Schema.StructWithRest(
+          Schema.Struct({
+            is_free_trial: Schema.optionalKey(Schema.Boolean),
+          }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({
+          title: "setup_intent_radar_options",
+          description: "Options to configure Radar.",
+        }),
+      ),
       return_url: Schema.optionalKey(
         Schema.String.annotate({
           description:
             "The URL to redirect your customer back to after they authenticate on the payment method's app or site.\nIf you'd prefer to redirect to a mobile application, you can alternatively supply an application URI scheme.\nThis parameter is only used for cards and other redirect-based payment methods.",
-        }),
+        }).check(Schema.isMinLength(1), Schema.isMaxCodePoints(2048)),
       ),
       use_stripe_sdk: Schema.optionalKey(
         Schema.Boolean.annotate({

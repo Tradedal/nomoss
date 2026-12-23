@@ -95,7 +95,7 @@ Run the commands from the repository root. Skip the clone if `refs/stripe-openap
 
 ```sh
 git clone --depth 1 https://github.com/stripe/openapi.git refs/stripe-openapi
-git -C refs/stripe-openapi fetch --depth 1 origin 51610f5f061c9723730582a7638b8cc0e646640d
+git -C refs/stripe-openapi fetch --depth 1 origin 0cb23994ec6ceaa168df39e38d4662153f34c63c
 git -C refs/stripe-openapi checkout --detach FETCH_HEAD
 yarn generate:stripe-client
 ```

@@ -19,6 +19,7 @@ import {
   Stripepayment_flows_private_payment_methods_card_details_api_resource_multicapture,
   Stripepayment_flows_private_payment_methods_card_present_common_wallet,
   Stripepayment_flows_private_payment_methods_konbini_details_resource_store,
+  Stripepayments_primitives_payment_records_api_resource_payment_method_link_details_resource_funding_sources,
   Stripepayments_primitives_payment_records_resource_payment_method_alma_details_resource_installments,
   Stripepayments_primitives_payment_records_resource_payment_method_amazon_pay_details_resource_funding,
   Stripepayments_primitives_payment_records_resource_payment_method_klarna_details_resource_payer_details,
@@ -635,6 +636,7 @@ export const Stripepayment_method_details_crypto =
             Schema.Literal("solana"),
             Schema.Literal("sui"),
             Schema.Literal("tempo"),
+            Schema.Literal("tron"),
           ]).annotate({
             description:
               "The blockchain network that the transaction was sent on.",
@@ -1007,40 +1009,6 @@ export const Stripepayment_method_details_kr_card =
   );
 export type Stripepayment_method_details_kr_card =
   typeof Stripepayment_method_details_kr_card.Type;
-export const Stripepayment_method_details_link =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema.StructWithRest(
-      Schema.Struct({
-        country: Schema.optionalKey(
-          Schema.Union([
-            Schema.String.annotate({
-              description:
-                "Two-letter ISO code representing the funding source country beneath the Link payment.\nYou could use this attribute to get a sense of international fees.",
-            }).check(Schema.isMaxCodePoints(5000)),
-            Schema.Null,
-          ]),
-        ),
-        funding_source_group: Schema.optionalKey(
-          Schema.String.annotate({
-            description:
-              "The [funding source group code](https://docs.stripe.com/payments/link/link-payment-methods) applied to this Link payment at confirmation time.",
-          }).check(Schema.isMaxCodePoints(5000)),
-        ),
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      identifier: "Stripepayment_method_details_link",
-      title: "payment_method_details_link",
-      description: "",
-    }),
-  );
-export type Stripepayment_method_details_link =
-  typeof Stripepayment_method_details_link.Type;
 export const Stripepayment_method_details_mb_way =
   /* @__PURE__ */ initializeSchema(() =>
     Schema.Record(
@@ -1136,7 +1104,7 @@ export const Stripepayment_method_details_nz_bank_account =
           Schema.Union([
             Schema.String.annotate({
               description:
-                "The name on the bank account. Only present if the account holder name is different from the name of the authorized signatory collected in the PaymentMethod\u2019s billing details.",
+                "The name on the bank account. Only present if the account holder name is different from the name of the authorized signatory collected in the PaymentMethod's billing details.",
             }).check(Schema.isMaxCodePoints(5000)),
             Schema.Null,
           ]),
@@ -1373,9 +1341,24 @@ export type Stripepayment_method_details_paynow =
   typeof Stripepayment_method_details_paynow.Type;
 export const Stripepayment_method_details_paypay =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
+    Schema.StructWithRest(
+      Schema.Struct({
+        fingerprint: Schema.optionalKey(
+          Schema.Union([
+            Schema.String.annotate({
+              description:
+                "Uniquely identifies this particular PayPay account. You can use this attribute to check whether two PayPay accounts are the same.",
+            }).check(Schema.isMaxCodePoints(5000)),
+            Schema.Null,
+          ]),
+        ),
+      }),
+      [
+        Schema.Record(
+          Schema.String,
+          Schema.Json.annotate({ expected: "JSON value" }),
+        ),
+      ],
     ).annotate({
       identifier: "Stripepayment_method_details_paypay",
       title: "payment_method_details_paypay",
@@ -1900,6 +1883,19 @@ export const Stripepayment_method_details_wechat_pay =
   );
 export type Stripepayment_method_details_wechat_pay =
   typeof Stripepayment_method_details_wechat_pay.Type;
+export const Stripepayment_method_details_wero =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Record(
+      Schema.String,
+      Schema.Json.annotate({ expected: "JSON value" }),
+    ).annotate({
+      identifier: "Stripepayment_method_details_wero",
+      title: "payment_method_details_wero",
+      description: "",
+    }),
+  );
+export type Stripepayment_method_details_wero =
+  typeof Stripepayment_method_details_wero.Type;
 export const Stripepayment_method_details_zip =
   /* @__PURE__ */ initializeSchema(() =>
     Schema.Record(
@@ -1959,7 +1955,7 @@ export const Stripepayment_method_details_card_checks =
           Schema.Union([
             Schema.String.annotate({
               description:
-                "If a address line1 was provided, results of the check, one of `pass`, `fail`, `unavailable`, or `unchecked`.",
+                "If an address line1 was provided, results of the check, one of `pass`, `fail`, `unavailable`, or `unchecked`.",
             }).check(Schema.isMaxCodePoints(5000)),
             Schema.Null,
           ]),
@@ -1968,7 +1964,7 @@ export const Stripepayment_method_details_card_checks =
           Schema.Union([
             Schema.String.annotate({
               description:
-                "If a address postal code was provided, results of the check, one of `pass`, `fail`, `unavailable`, or `unchecked`.",
+                "If an address postal code was provided, results of the check, one of `pass`, `fail`, `unavailable`, or `unchecked`.",
             }).check(Schema.isMaxCodePoints(5000)),
             Schema.Null,
           ]),
@@ -2843,40 +2839,6 @@ export const Stripepayment_method_details_payment_record_kakao_pay =
   );
 export type Stripepayment_method_details_payment_record_kakao_pay =
   typeof Stripepayment_method_details_payment_record_kakao_pay.Type;
-export const Stripepayment_method_details_payment_record_link =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema.StructWithRest(
-      Schema.Struct({
-        country: Schema.optionalKey(
-          Schema.Union([
-            Schema.String.annotate({
-              description:
-                "Two-letter ISO code representing the funding source country beneath the Link payment. You could use this attribute to get a sense of international fees.",
-            }).check(Schema.isMaxCodePoints(5000)),
-            Schema.Null,
-          ]),
-        ),
-        funding_source_group: Schema.optionalKey(
-          Schema.String.annotate({
-            description:
-              "The [funding source group code](https://docs.stripe.com/payments/link/link-payment-methods) applied to this Link payment at confirmation time.",
-          }).check(Schema.isMaxCodePoints(5000)),
-        ),
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      identifier: "Stripepayment_method_details_payment_record_link",
-      title: "payment_method_details_payment_record_link",
-      description: "",
-    }),
-  );
-export type Stripepayment_method_details_payment_record_link =
-  typeof Stripepayment_method_details_payment_record_link.Type;
 export const Stripepayment_method_details_payment_record_mb_way =
   /* @__PURE__ */ initializeSchema(() =>
     Schema.Record(
@@ -3243,9 +3205,21 @@ export type Stripepayment_method_details_payment_record_paynow =
   typeof Stripepayment_method_details_payment_record_paynow.Type;
 export const Stripepayment_method_details_payment_record_paypay =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
+    Schema.StructWithRest(
+      Schema.Struct({
+        fingerprint: Schema.optionalKey(
+          Schema.String.annotate({
+            description:
+              "Uniquely identifies this particular PayPay account. You can use this attribute to check whether two PayPay accounts are the same.",
+          }).check(Schema.isMaxCodePoints(5000)),
+        ),
+      }),
+      [
+        Schema.Record(
+          Schema.String,
+          Schema.Json.annotate({ expected: "JSON value" }),
+        ),
+      ],
     ).annotate({
       identifier: "Stripepayment_method_details_payment_record_paypay",
       title: "payment_method_details_payment_record_paypay",
@@ -3735,6 +3709,19 @@ export const Stripepayment_method_details_payment_record_wechat_pay =
   );
 export type Stripepayment_method_details_payment_record_wechat_pay =
   typeof Stripepayment_method_details_payment_record_wechat_pay.Type;
+export const Stripepayment_method_details_payment_record_wero =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Record(
+      Schema.String,
+      Schema.Json.annotate({ expected: "JSON value" }),
+    ).annotate({
+      identifier: "Stripepayment_method_details_payment_record_wero",
+      title: "payment_method_details_payment_record_wero",
+      description: "",
+    }),
+  );
+export type Stripepayment_method_details_payment_record_wero =
+  typeof Stripepayment_method_details_payment_record_wero.Type;
 export const Stripepayment_method_details_payment_record_zip =
   /* @__PURE__ */ initializeSchema(() =>
     Schema.Record(
@@ -3905,34 +3892,6 @@ export const Stripepayment_method_details_card_wallet_google_pay =
   );
 export type Stripepayment_method_details_card_wallet_google_pay =
   typeof Stripepayment_method_details_card_wallet_google_pay.Type;
-export const Stripepayment_method_details_card_wallet_link =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema.StructWithRest(
-      Schema.Struct({
-        funding_source_group: Schema.optionalKey(
-          Schema.Union([
-            Schema.String.annotate({
-              description:
-                "The [funding source group code](https://docs.stripe.com/payments/link/link-payment-methods) applied to this Link payment at confirmation time.",
-            }).check(Schema.isMaxCodePoints(5000)),
-            Schema.Null,
-          ]),
-        ),
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      identifier: "Stripepayment_method_details_card_wallet_link",
-      title: "payment_method_details_card_wallet_link",
-      description: "",
-    }),
-  );
-export type Stripepayment_method_details_card_wallet_link =
-  typeof Stripepayment_method_details_card_wallet_link.Type;
 export const Stripepayment_method_details_card_wallet_samsung_pay =
   /* @__PURE__ */ initializeSchema(() =>
     Schema.Record(
@@ -4099,6 +4058,207 @@ export const Stripepayment_method_details_alma: Schema.Codec<Stripepayment_metho
 export type Stripepayment_method_details_alma = {
   readonly installments?: Stripepayment_flows_private_payment_methods_alma_details_resource_installments;
   readonly transaction_id?: typeof Schema.String.Type | typeof Schema.Null.Type;
+} & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
+export const Stripepayment_method_details_link_funding_source_card: Schema.Codec<Stripepayment_method_details_link_funding_source_card> =
+  /* @__PURE__ */ Schema.suspend(
+    (): Schema.Codec<Stripepayment_method_details_link_funding_source_card> =>
+      Schema.StructWithRest(
+        Schema.Struct({
+          amount_authorized: Schema.optionalKey(
+            Schema.Union([
+              Schema.Number.annotate({
+                description: "The authorized amount.",
+              }).check(Schema.isInt()),
+              Schema.Null,
+            ]),
+          ),
+          authorization_code: Schema.optionalKey(
+            Schema.Union([
+              Schema.String.annotate({
+                description: "Authorization code on the charge.",
+              }).check(Schema.isMaxCodePoints(5000)),
+              Schema.Null,
+            ]),
+          ),
+          brand: Schema.optionalKey(
+            Schema.Union([
+              Schema.String.annotate({
+                description:
+                  "Card brand. Can be `amex`, `cartes_bancaires`, `diners`, `discover`, `eftpos_au`, `jcb`, `link`, `mastercard`, `unionpay`, `visa` or `unknown`.",
+              }).check(Schema.isMaxCodePoints(5000)),
+              Schema.Null,
+            ]),
+          ),
+          checks: Schema.optionalKey(
+            Schema.Union([
+              Schema.Union([Stripepayment_method_details_card_checks]).annotate(
+                {
+                  description:
+                    "Check results by Card networks on Card address and CVC at time of payment.",
+                },
+              ),
+              Schema.Null,
+            ]),
+          ),
+          country: Schema.optionalKey(
+            Schema.Union([
+              Schema.String.annotate({
+                description:
+                  "Two-letter ISO code representing the country of the card. You could use this attribute to get a sense of the international breakdown of cards you've collected.",
+              }).check(Schema.isMaxCodePoints(5000)),
+              Schema.Null,
+            ]),
+          ),
+          electronic_commerce_indicator: Schema.optionalKey(
+            Schema.Union([
+              Schema.String.annotate({
+                description:
+                  "The Electronic Commerce Indicator (ECI) returned by the card network in the authorization response. Indicates the level of authentication used. Only populated for Visa and Mastercard transactions. This is the network's final ECI and can differ from the request value. An authenticated ECI alone doesn't determine liability shift.",
+              }).check(Schema.isMaxCodePoints(5000)),
+              Schema.Null,
+            ]),
+          ),
+          exp_month: Schema.Number.annotate({
+            description:
+              "Two-digit number representing the card's expiration month.",
+          }).check(Schema.isInt()),
+          exp_year: Schema.Number.annotate({
+            description:
+              "Four-digit number representing the card's expiration year.",
+          }).check(Schema.isInt()),
+          fingerprint: Schema.optionalKey(
+            Schema.Union([
+              Schema.String.annotate({
+                description:
+                  "Uniquely identifies this particular card number. You can use this attribute to check whether two customers who\u2019ve signed up with you are using the same card number, for example. For payment methods that tokenize card information (Apple Pay, Google Pay), the tokenized number might be provided instead of the underlying card number.\n\n*As of May 1, 2021, card fingerprint in India for Connect changed to allow two fingerprints for the same card---one for India and one for the rest of the world.*",
+              }).check(Schema.isMaxCodePoints(5000)),
+              Schema.Null,
+            ]),
+          ),
+          funding: Schema.optionalKey(
+            Schema.Union([
+              Schema.String.annotate({
+                description:
+                  "Card funding type. Can be `credit`, `debit`, `prepaid`, or `unknown`.",
+              }).check(Schema.isMaxCodePoints(5000)),
+              Schema.Null,
+            ]),
+          ),
+          last4: Schema.optionalKey(
+            Schema.Union([
+              Schema.String.annotate({
+                description: "The last four digits of the card.",
+              }).check(Schema.isMaxCodePoints(5000)),
+              Schema.Null,
+            ]),
+          ),
+          network: Schema.optionalKey(
+            Schema.Union([
+              Schema.String.annotate({
+                description:
+                  "Identifies which network this charge was processed on. Can be `amex`, `cartes_bancaires`, `diners`, `discover`, `eftpos_au`, `interac`, `jcb`, `link`, `mastercard`, `unionpay`, `visa`, or `unknown`.",
+              }).check(Schema.isMaxCodePoints(5000)),
+              Schema.Null,
+            ]),
+          ),
+          network_token: Schema.optionalKey(
+            Schema.Union([
+              Schema.Union([
+                Stripepayment_method_details_card_network_token,
+              ]).annotate({
+                description:
+                  "If this card has network token credentials, this contains the details of the network token credentials.",
+              }),
+              Schema.Null,
+            ]),
+          ),
+          network_transaction_id: Schema.optionalKey(
+            Schema.Union([
+              Schema.String.annotate({
+                description:
+                  "This is used by the financial networks to identify a transaction. Visa calls this the Transaction ID, Mastercard calls this the Trace ID, and American Express calls this the Acquirer Reference Data. This value will be present if it is returned by the financial network in the authorization response, and null otherwise.",
+              }).check(Schema.isMaxCodePoints(5000)),
+              Schema.Null,
+            ]),
+          ),
+          regulated_status: Schema.optionalKey(
+            Schema.Union([
+              Schema.Union([
+                Schema.Literal("regulated"),
+                Schema.Literal("unregulated"),
+              ]).annotate({
+                description: "Status of a card based on the card issuer.",
+              }),
+              Schema.Null,
+            ]),
+          ),
+          three_d_secure: Schema.optionalKey(
+            Schema.Union([
+              Schema.Union([Stripethree_d_secure_details_charge]).annotate({
+                description:
+                  "Populated if this transaction used 3D Secure authentication.",
+              }),
+              Schema.Null,
+            ]),
+          ),
+          transaction_link_id: Schema.optionalKey(
+            Schema.Union([
+              Schema.String.annotate({
+                description:
+                  "Transaction Link ID (TLID) is a unique identifier for a transaction. This is used by some card networks, such as Mastercard, for transaction linking, in addition to Network Transaction IDs. This value will be present if it is returned by the financial network in the authorization response, and null otherwise.",
+              }).check(Schema.isMaxCodePoints(22)),
+              Schema.Null,
+            ]),
+          ),
+        }),
+        [
+          Schema.Record(
+            Schema.String,
+            Schema.Json.annotate({ expected: "JSON value" }),
+          ),
+        ],
+      ).annotate({
+        identifier: "Stripepayment_method_details_link_funding_source_card",
+        title: "payment_method_details_link_funding_source_card",
+        description: "",
+      }),
+  );
+export type Stripepayment_method_details_link_funding_source_card = {
+  readonly amount_authorized?:
+    | typeof Schema.Number.Type
+    | typeof Schema.Null.Type;
+  readonly authorization_code?:
+    | typeof Schema.String.Type
+    | typeof Schema.Null.Type;
+  readonly brand?: typeof Schema.String.Type | typeof Schema.Null.Type;
+  readonly checks?:
+    | Stripepayment_method_details_card_checks
+    | typeof Schema.Null.Type;
+  readonly country?: typeof Schema.String.Type | typeof Schema.Null.Type;
+  readonly electronic_commerce_indicator?:
+    | typeof Schema.String.Type
+    | typeof Schema.Null.Type;
+  readonly exp_month: typeof Schema.Number.Type;
+  readonly exp_year: typeof Schema.Number.Type;
+  readonly fingerprint?: typeof Schema.String.Type | typeof Schema.Null.Type;
+  readonly funding?: typeof Schema.String.Type | typeof Schema.Null.Type;
+  readonly last4?: typeof Schema.String.Type | typeof Schema.Null.Type;
+  readonly network?: typeof Schema.String.Type | typeof Schema.Null.Type;
+  readonly network_token?:
+    | Stripepayment_method_details_card_network_token
+    | typeof Schema.Null.Type;
+  readonly network_transaction_id?:
+    | typeof Schema.String.Type
+    | typeof Schema.Null.Type;
+  readonly regulated_status?:
+    | ("regulated" | "unregulated")
+    | typeof Schema.Null.Type;
+  readonly three_d_secure?:
+    | Stripethree_d_secure_details_charge
+    | typeof Schema.Null.Type;
+  readonly transaction_link_id?:
+    | typeof Schema.String.Type
+    | typeof Schema.Null.Type;
 } & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
 export const Stripepayment_method_details_card_present: Schema.Codec<Stripepayment_method_details_card_present> =
   /* @__PURE__ */ Schema.suspend(
@@ -4865,53 +5025,16 @@ export type Stripepayment_method_details_payment_record_mobilepay = {
     | Stripepayments_primitives_payment_records_resource_payment_method_mobilepay_details_resource_card
     | typeof Schema.Null.Type;
 } & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
-export const Stripepayment_method_details_card_wallet: Schema.Codec<Stripepayment_method_details_card_wallet> =
+export const Stripepayment_method_details_link_funding_source: Schema.Codec<Stripepayment_method_details_link_funding_source> =
   /* @__PURE__ */ Schema.suspend(
-    (): Schema.Codec<Stripepayment_method_details_card_wallet> =>
+    (): Schema.Codec<Stripepayment_method_details_link_funding_source> =>
       Schema.StructWithRest(
         Schema.Struct({
-          amex_express_checkout: Schema.optionalKey(
-            Stripepayment_method_details_card_wallet_amex_express_checkout,
-          ),
-          apple_pay: Schema.optionalKey(
-            Stripepayment_method_details_card_wallet_apple_pay,
-          ),
-          dynamic_last4: Schema.optionalKey(
-            Schema.Union([
-              Schema.String.annotate({
-                description:
-                  "(For tokenized numbers only.) The last four digits of the device account number.",
-              }).check(Schema.isMaxCodePoints(5000)),
-              Schema.Null,
-            ]),
-          ),
-          google_pay: Schema.optionalKey(
-            Stripepayment_method_details_card_wallet_google_pay,
-          ),
-          link: Schema.optionalKey(
-            Stripepayment_method_details_card_wallet_link,
-          ),
-          masterpass: Schema.optionalKey(
-            Stripepayment_method_details_card_wallet_masterpass,
-          ),
-          samsung_pay: Schema.optionalKey(
-            Stripepayment_method_details_card_wallet_samsung_pay,
-          ),
-          type: Schema.Union([
-            Schema.Literal("amex_express_checkout"),
-            Schema.Literal("apple_pay"),
-            Schema.Literal("google_pay"),
-            Schema.Literal("link"),
-            Schema.Literal("masterpass"),
-            Schema.Literal("samsung_pay"),
-            Schema.Literal("visa_checkout"),
-          ]).annotate({
+          card: Stripepayment_method_details_link_funding_source_card,
+          type: Schema.Literal("card").annotate({
             description:
-              "The type of the card wallet, one of `amex_express_checkout`, `apple_pay`, `google_pay`, `masterpass`, `samsung_pay`, `visa_checkout`, or `link`. An additional hash is included on the Wallet subhash with a name matching this value. It contains additional information specific to the card wallet type.",
+              "The type of funding source used for this Link payment.",
           }),
-          visa_checkout: Schema.optionalKey(
-            Stripepayment_method_details_card_wallet_visa_checkout,
-          ),
         }),
         [
           Schema.Record(
@@ -4920,28 +5043,14 @@ export const Stripepayment_method_details_card_wallet: Schema.Codec<Stripepaymen
           ),
         ],
       ).annotate({
-        identifier: "Stripepayment_method_details_card_wallet",
-        title: "payment_method_details_card_wallet",
+        identifier: "Stripepayment_method_details_link_funding_source",
+        title: "payment_method_details_link_funding_source",
         description: "",
       }),
   );
-export type Stripepayment_method_details_card_wallet = {
-  readonly amex_express_checkout?: Stripepayment_method_details_card_wallet_amex_express_checkout;
-  readonly apple_pay?: Stripepayment_method_details_card_wallet_apple_pay;
-  readonly dynamic_last4?: typeof Schema.String.Type | typeof Schema.Null.Type;
-  readonly google_pay?: Stripepayment_method_details_card_wallet_google_pay;
-  readonly link?: Stripepayment_method_details_card_wallet_link;
-  readonly masterpass?: Stripepayment_method_details_card_wallet_masterpass;
-  readonly samsung_pay?: Stripepayment_method_details_card_wallet_samsung_pay;
-  readonly type:
-    | "amex_express_checkout"
-    | "apple_pay"
-    | "google_pay"
-    | "link"
-    | "masterpass"
-    | "samsung_pay"
-    | "visa_checkout";
-  readonly visa_checkout?: Stripepayment_method_details_card_wallet_visa_checkout;
+export type Stripepayment_method_details_link_funding_source = {
+  readonly card: Stripepayment_method_details_link_funding_source_card;
+  readonly type: "card";
 } & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
 export const Stripepayment_method_details_amazon_pay: Schema.Codec<Stripepayment_method_details_amazon_pay> =
   /* @__PURE__ */ Schema.suspend(
@@ -5217,6 +5326,217 @@ export type Stripepayment_method_details_payment_record_revolut_pay = {
   readonly funding?: Stripepayments_primitives_payment_records_resource_payment_method_revolut_pay_details_resource_funding;
   readonly transaction_id?: typeof Schema.String.Type | typeof Schema.Null.Type;
 } & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
+export const Stripepayment_method_details_link: Schema.Codec<Stripepayment_method_details_link> =
+  /* @__PURE__ */ Schema.suspend(
+    (): Schema.Codec<Stripepayment_method_details_link> =>
+      Schema.StructWithRest(
+        Schema.Struct({
+          country: Schema.optionalKey(
+            Schema.Union([
+              Schema.String.annotate({
+                description:
+                  "Two-letter ISO code representing the funding source country beneath the Link payment.\nYou could use this attribute to get a sense of international fees.",
+              }).check(Schema.isMaxCodePoints(5000)),
+              Schema.Null,
+            ]),
+          ),
+          funding_source_group: Schema.optionalKey(
+            Schema.String.annotate({
+              description:
+                "The [funding source group code](https://docs.stripe.com/payments/link/link-payment-methods) applied to this Link payment at confirmation time.",
+            }).check(Schema.isMaxCodePoints(5000)),
+          ),
+          funding_sources: Schema.optionalKey(
+            Schema.Array(
+              Stripepayment_method_details_link_funding_source,
+            ).annotate({
+              description:
+                "Details about the funding sources used for this Link payment.",
+            }),
+          ),
+        }),
+        [
+          Schema.Record(
+            Schema.String,
+            Schema.Json.annotate({ expected: "JSON value" }),
+          ),
+        ],
+      ).annotate({
+        identifier: "Stripepayment_method_details_link",
+        title: "payment_method_details_link",
+        description: "",
+      }),
+  );
+export type Stripepayment_method_details_link = {
+  readonly country?: typeof Schema.String.Type | typeof Schema.Null.Type;
+  readonly funding_source_group?: typeof Schema.String.Type;
+  readonly funding_sources?: ReadonlyArray<Stripepayment_method_details_link_funding_source>;
+} & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
+export const Stripepayment_method_details_card_wallet_link: Schema.Codec<Stripepayment_method_details_card_wallet_link> =
+  /* @__PURE__ */ Schema.suspend(
+    (): Schema.Codec<Stripepayment_method_details_card_wallet_link> =>
+      Schema.StructWithRest(
+        Schema.Struct({
+          funding_source_group: Schema.optionalKey(
+            Schema.Union([
+              Schema.String.annotate({
+                description:
+                  "The [funding source group code](https://docs.stripe.com/payments/link/link-payment-methods) applied to this Link payment at confirmation time.",
+              }).check(Schema.isMaxCodePoints(5000)),
+              Schema.Null,
+            ]),
+          ),
+          funding_sources: Schema.optionalKey(
+            Schema.Array(
+              Stripepayment_method_details_link_funding_source,
+            ).annotate({
+              description:
+                "Details about the funding sources used for this Link payment.",
+            }),
+          ),
+        }),
+        [
+          Schema.Record(
+            Schema.String,
+            Schema.Json.annotate({ expected: "JSON value" }),
+          ),
+        ],
+      ).annotate({
+        identifier: "Stripepayment_method_details_card_wallet_link",
+        title: "payment_method_details_card_wallet_link",
+        description: "",
+      }),
+  );
+export type Stripepayment_method_details_card_wallet_link = {
+  readonly funding_source_group?:
+    | typeof Schema.String.Type
+    | typeof Schema.Null.Type;
+  readonly funding_sources?: ReadonlyArray<Stripepayment_method_details_link_funding_source>;
+} & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
+export const Stripepayment_method_details_payment_record_link: Schema.Codec<Stripepayment_method_details_payment_record_link> =
+  /* @__PURE__ */ Schema.suspend(
+    (): Schema.Codec<Stripepayment_method_details_payment_record_link> =>
+      Schema.StructWithRest(
+        Schema.Struct({
+          country: Schema.optionalKey(
+            Schema.Union([
+              Schema.String.annotate({
+                description:
+                  "Two-letter ISO code representing the funding source country beneath the Link payment. You could use this attribute to get a sense of international fees.",
+              }).check(Schema.isMaxCodePoints(5000)),
+              Schema.Null,
+            ]),
+          ),
+          funding_source_group: Schema.optionalKey(
+            Schema.String.annotate({
+              description:
+                "The [funding source group code](https://docs.stripe.com/payments/link/link-payment-methods) applied to this Link payment at confirmation time.",
+            }).check(Schema.isMaxCodePoints(5000)),
+          ),
+          funding_sources: Schema.optionalKey(
+            Schema.Array(
+              Stripepayments_primitives_payment_records_api_resource_payment_method_link_details_resource_funding_sources,
+            ).annotate({
+              description:
+                "The underlying funding sources used to fund the Link payment.",
+            }),
+          ),
+        }),
+        [
+          Schema.Record(
+            Schema.String,
+            Schema.Json.annotate({ expected: "JSON value" }),
+          ),
+        ],
+      ).annotate({
+        identifier: "Stripepayment_method_details_payment_record_link",
+        title: "payment_method_details_payment_record_link",
+        description: "",
+      }),
+  );
+export type Stripepayment_method_details_payment_record_link = {
+  readonly country?: typeof Schema.String.Type | typeof Schema.Null.Type;
+  readonly funding_source_group?: typeof Schema.String.Type;
+  readonly funding_sources?: ReadonlyArray<Stripepayments_primitives_payment_records_api_resource_payment_method_link_details_resource_funding_sources>;
+} & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
+export const Stripepayment_method_details_card_wallet: Schema.Codec<Stripepayment_method_details_card_wallet> =
+  /* @__PURE__ */ Schema.suspend(
+    (): Schema.Codec<Stripepayment_method_details_card_wallet> =>
+      Schema.StructWithRest(
+        Schema.Struct({
+          amex_express_checkout: Schema.optionalKey(
+            Stripepayment_method_details_card_wallet_amex_express_checkout,
+          ),
+          apple_pay: Schema.optionalKey(
+            Stripepayment_method_details_card_wallet_apple_pay,
+          ),
+          dynamic_last4: Schema.optionalKey(
+            Schema.Union([
+              Schema.String.annotate({
+                description:
+                  "(For tokenized numbers only.) The last four digits of the device account number.",
+              }).check(Schema.isMaxCodePoints(5000)),
+              Schema.Null,
+            ]),
+          ),
+          google_pay: Schema.optionalKey(
+            Stripepayment_method_details_card_wallet_google_pay,
+          ),
+          link: Schema.optionalKey(
+            Stripepayment_method_details_card_wallet_link,
+          ),
+          masterpass: Schema.optionalKey(
+            Stripepayment_method_details_card_wallet_masterpass,
+          ),
+          samsung_pay: Schema.optionalKey(
+            Stripepayment_method_details_card_wallet_samsung_pay,
+          ),
+          type: Schema.Union([
+            Schema.Literal("amex_express_checkout"),
+            Schema.Literal("apple_pay"),
+            Schema.Literal("google_pay"),
+            Schema.Literal("link"),
+            Schema.Literal("masterpass"),
+            Schema.Literal("samsung_pay"),
+            Schema.Literal("visa_checkout"),
+          ]).annotate({
+            description:
+              "The type of the card wallet, one of `amex_express_checkout`, `apple_pay`, `google_pay`, `masterpass`, `samsung_pay`, `visa_checkout`, or `link`. An additional hash is included on the Wallet subhash with a name matching this value. It contains additional information specific to the card wallet type.",
+          }),
+          visa_checkout: Schema.optionalKey(
+            Stripepayment_method_details_card_wallet_visa_checkout,
+          ),
+        }),
+        [
+          Schema.Record(
+            Schema.String,
+            Schema.Json.annotate({ expected: "JSON value" }),
+          ),
+        ],
+      ).annotate({
+        identifier: "Stripepayment_method_details_card_wallet",
+        title: "payment_method_details_card_wallet",
+        description: "",
+      }),
+  );
+export type Stripepayment_method_details_card_wallet = {
+  readonly amex_express_checkout?: Stripepayment_method_details_card_wallet_amex_express_checkout;
+  readonly apple_pay?: Stripepayment_method_details_card_wallet_apple_pay;
+  readonly dynamic_last4?: typeof Schema.String.Type | typeof Schema.Null.Type;
+  readonly google_pay?: Stripepayment_method_details_card_wallet_google_pay;
+  readonly link?: Stripepayment_method_details_card_wallet_link;
+  readonly masterpass?: Stripepayment_method_details_card_wallet_masterpass;
+  readonly samsung_pay?: Stripepayment_method_details_card_wallet_samsung_pay;
+  readonly type:
+    | "amex_express_checkout"
+    | "apple_pay"
+    | "google_pay"
+    | "link"
+    | "masterpass"
+    | "samsung_pay"
+    | "visa_checkout";
+  readonly visa_checkout?: Stripepayment_method_details_card_wallet_visa_checkout;
+} & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
 export const Stripepayment_method_details_bancontact: Schema.Codec<Stripepayment_method_details_bancontact> =
   /* @__PURE__ */ Schema.suspend(
     (): Schema.Codec<Stripepayment_method_details_bancontact> =>
@@ -5335,299 +5655,6 @@ export type Stripepayment_method_details_bancontact = {
     | ("de" | "en" | "fr" | "nl")
     | typeof Schema.Null.Type;
   readonly verified_name?: typeof Schema.String.Type | typeof Schema.Null.Type;
-} & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
-export const Stripepayment_method_details_card: Schema.Codec<Stripepayment_method_details_card> =
-  /* @__PURE__ */ Schema.suspend(
-    (): Schema.Codec<Stripepayment_method_details_card> =>
-      Schema.StructWithRest(
-        Schema.Struct({
-          amount_authorized: Schema.optionalKey(
-            Schema.Union([
-              Schema.Number.annotate({
-                description: "The authorized amount.",
-              }).check(Schema.isInt()),
-              Schema.Null,
-            ]),
-          ),
-          authorization_code: Schema.optionalKey(
-            Schema.Union([
-              Schema.String.annotate({
-                description: "Authorization code on the charge.",
-              }).check(Schema.isMaxCodePoints(5000)),
-              Schema.Null,
-            ]),
-          ),
-          brand: Schema.optionalKey(
-            Schema.Union([
-              Schema.String.annotate({
-                description:
-                  "Card brand. Can be `amex`, `cartes_bancaires`, `diners`, `discover`, `eftpos_au`, `jcb`, `link`, `mastercard`, `unionpay`, `visa` or `unknown`.",
-              }).check(Schema.isMaxCodePoints(5000)),
-              Schema.Null,
-            ]),
-          ),
-          capture_before: Schema.optionalKey(
-            Schema.Number.annotate({
-              description:
-                "When using manual capture, a future timestamp at which the charge will be automatically refunded if uncaptured.",
-              format: "unix-time",
-            }).check(Schema.isInt()),
-          ),
-          checks: Schema.optionalKey(
-            Schema.Union([
-              Schema.Union([Stripepayment_method_details_card_checks]).annotate(
-                {
-                  description:
-                    "Check results by Card networks on Card address and CVC at time of payment.",
-                },
-              ),
-              Schema.Null,
-            ]),
-          ),
-          country: Schema.optionalKey(
-            Schema.Union([
-              Schema.String.annotate({
-                description:
-                  "Two-letter ISO code representing the country of the card. You could use this attribute to get a sense of the international breakdown of cards you've collected.",
-              }).check(Schema.isMaxCodePoints(5000)),
-              Schema.Null,
-            ]),
-          ),
-          electronic_commerce_indicator: Schema.optionalKey(
-            Schema.Union([
-              Schema.String.annotate({
-                description:
-                  "The Electronic Commerce Indicator (ECI) returned by the card network in the authorization response. Indicates the level of authentication used. Only populated for Visa and Mastercard transactions. This is the network's final ECI and can differ from the request value. An authenticated ECI alone doesn't determine liability shift.",
-              }).check(Schema.isMaxCodePoints(5000)),
-              Schema.Null,
-            ]),
-          ),
-          exp_month: Schema.Number.annotate({
-            description:
-              "Two-digit number representing the card's expiration month.",
-          }).check(Schema.isInt()),
-          exp_year: Schema.Number.annotate({
-            description:
-              "Four-digit number representing the card's expiration year.",
-          }).check(Schema.isInt()),
-          extended_authorization: Schema.optionalKey(
-            Stripepayment_flows_private_payment_methods_card_details_api_resource_enterprise_features_extended_authorization_extended_authorization,
-          ),
-          fingerprint: Schema.optionalKey(
-            Schema.Union([
-              Schema.String.annotate({
-                description:
-                  "Uniquely identifies this particular card number. You can use this attribute to check whether two customers who\u2019ve signed up with you are using the same card number, for example. For payment methods that tokenize card information (Apple Pay, Google Pay), the tokenized number might be provided instead of the underlying card number.\n\n*As of May 1, 2021, card fingerprint in India for Connect changed to allow two fingerprints for the same card---one for India and one for the rest of the world.*",
-              }).check(Schema.isMaxCodePoints(5000)),
-              Schema.Null,
-            ]),
-          ),
-          funding: Schema.optionalKey(
-            Schema.Union([
-              Schema.String.annotate({
-                description:
-                  "Card funding type. Can be `credit`, `debit`, `prepaid`, or `unknown`.",
-              }).check(Schema.isMaxCodePoints(5000)),
-              Schema.Null,
-            ]),
-          ),
-          incremental_authorization: Schema.optionalKey(
-            Stripepayment_flows_private_payment_methods_card_details_api_resource_enterprise_features_incremental_authorization_incremental_authorization,
-          ),
-          installments: Schema.optionalKey(
-            Schema.Union([
-              Schema.Union([
-                Stripepayment_method_details_card_installments,
-              ]).annotate({
-                description:
-                  "Installment details for this payment.\n\nFor more information, see the [installments integration guide](https://docs.stripe.com/payments/installments).",
-              }),
-              Schema.Null,
-            ]),
-          ),
-          last4: Schema.optionalKey(
-            Schema.Union([
-              Schema.String.annotate({
-                description: "The last four digits of the card.",
-              }).check(Schema.isMaxCodePoints(5000)),
-              Schema.Null,
-            ]),
-          ),
-          mandate: Schema.optionalKey(
-            Schema.Union([
-              Schema.Union([
-                Schema.String.check(Schema.isMaxCodePoints(5000)),
-                Stripemandate,
-              ]).annotate({
-                description:
-                  "ID of the mandate used to make this payment or created by it.",
-              }),
-              Schema.Null,
-            ]),
-          ),
-          multicapture: Schema.optionalKey(
-            Stripepayment_flows_private_payment_methods_card_details_api_resource_multicapture,
-          ),
-          network: Schema.optionalKey(
-            Schema.Union([
-              Schema.String.annotate({
-                description:
-                  "Identifies which network this charge was processed on. Can be `amex`, `cartes_bancaires`, `diners`, `discover`, `eftpos_au`, `interac`, `jcb`, `link`, `mastercard`, `unionpay`, `visa`, or `unknown`.",
-              }).check(Schema.isMaxCodePoints(5000)),
-              Schema.Null,
-            ]),
-          ),
-          network_token: Schema.optionalKey(
-            Schema.Union([
-              Schema.Union([
-                Stripepayment_method_details_card_network_token,
-              ]).annotate({
-                description:
-                  "If this card has network token credentials, this contains the details of the network token credentials.",
-              }),
-              Schema.Null,
-            ]),
-          ),
-          network_transaction_id: Schema.optionalKey(
-            Schema.Union([
-              Schema.String.annotate({
-                description:
-                  "This is used by the financial networks to identify a transaction. Visa calls this the Transaction ID, Mastercard calls this the Trace ID, and American Express calls this the Acquirer Reference Data. This value will be present if it is returned by the financial network in the authorization response, and null otherwise.",
-              }).check(Schema.isMaxCodePoints(5000)),
-              Schema.Null,
-            ]),
-          ),
-          overcapture: Schema.optionalKey(
-            Stripepayment_flows_private_payment_methods_card_details_api_resource_enterprise_features_overcapture_overcapture,
-          ),
-          regulated_status: Schema.optionalKey(
-            Schema.Union([
-              Schema.Union([
-                Schema.Literal("regulated"),
-                Schema.Literal("unregulated"),
-              ]).annotate({
-                description: "Status of a card based on the card issuer.",
-              }),
-              Schema.Null,
-            ]),
-          ),
-          setup_credential_usage: Schema.optionalKey(
-            Schema.Union([
-              Schema.Literal("installment"),
-              Schema.Literal("recurring"),
-              Schema.Literal("unscheduled"),
-            ]).annotate({
-              description:
-                "The payment_method_options.card.setup_credential_usage value that was passed when setup_future_usage was present at confirmation, one of `recurring`, `unscheduled`, or `installment`",
-            }),
-          ),
-          stored_credential_usage: Schema.optionalKey(
-            Schema.Union([
-              Schema.Literal("installment"),
-              Schema.Literal("recurring"),
-              Schema.Literal("unscheduled"),
-            ]).annotate({
-              description:
-                "The payment_method_options.card.stored_credential_usage value that was passed for an off session, merchant-initiated transaction.",
-            }),
-          ),
-          three_d_secure: Schema.optionalKey(
-            Schema.Union([
-              Schema.Union([Stripethree_d_secure_details_charge]).annotate({
-                description:
-                  "Populated if this transaction used 3D Secure authentication.",
-              }),
-              Schema.Null,
-            ]),
-          ),
-          transaction_link_id: Schema.optionalKey(
-            Schema.Union([
-              Schema.String.annotate({
-                description:
-                  "Transaction Link ID (TLID) is a unique identifier for a transaction. This is used by some card networks, such as Mastercard, for transaction linking, in addition to Network Transaction IDs. This value will be present if it is returned by the financial network in the authorization response, and null otherwise.",
-              }).check(Schema.isMaxCodePoints(22)),
-              Schema.Null,
-            ]),
-          ),
-          wallet: Schema.optionalKey(
-            Schema.Union([
-              Schema.Union([Stripepayment_method_details_card_wallet]).annotate(
-                {
-                  description:
-                    "If this Card is part of a card wallet, this contains the details of the card wallet.",
-                },
-              ),
-              Schema.Null,
-            ]),
-          ),
-        }),
-        [
-          Schema.Record(
-            Schema.String,
-            Schema.Json.annotate({ expected: "JSON value" }),
-          ),
-        ],
-      ).annotate({
-        identifier: "Stripepayment_method_details_card",
-        title: "payment_method_details_card",
-        description: "",
-      }),
-  );
-export type Stripepayment_method_details_card = {
-  readonly amount_authorized?:
-    | typeof Schema.Number.Type
-    | typeof Schema.Null.Type;
-  readonly authorization_code?:
-    | typeof Schema.String.Type
-    | typeof Schema.Null.Type;
-  readonly brand?: typeof Schema.String.Type | typeof Schema.Null.Type;
-  readonly capture_before?: typeof Schema.Number.Type;
-  readonly checks?:
-    | Stripepayment_method_details_card_checks
-    | typeof Schema.Null.Type;
-  readonly country?: typeof Schema.String.Type | typeof Schema.Null.Type;
-  readonly electronic_commerce_indicator?:
-    | typeof Schema.String.Type
-    | typeof Schema.Null.Type;
-  readonly exp_month: typeof Schema.Number.Type;
-  readonly exp_year: typeof Schema.Number.Type;
-  readonly extended_authorization?: Stripepayment_flows_private_payment_methods_card_details_api_resource_enterprise_features_extended_authorization_extended_authorization;
-  readonly fingerprint?: typeof Schema.String.Type | typeof Schema.Null.Type;
-  readonly funding?: typeof Schema.String.Type | typeof Schema.Null.Type;
-  readonly incremental_authorization?: Stripepayment_flows_private_payment_methods_card_details_api_resource_enterprise_features_incremental_authorization_incremental_authorization;
-  readonly installments?:
-    | Stripepayment_method_details_card_installments
-    | typeof Schema.Null.Type;
-  readonly last4?: typeof Schema.String.Type | typeof Schema.Null.Type;
-  readonly mandate?:
-    | (typeof Schema.String.Type | Stripemandate)
-    | typeof Schema.Null.Type;
-  readonly multicapture?: Stripepayment_flows_private_payment_methods_card_details_api_resource_multicapture;
-  readonly network?: typeof Schema.String.Type | typeof Schema.Null.Type;
-  readonly network_token?:
-    | Stripepayment_method_details_card_network_token
-    | typeof Schema.Null.Type;
-  readonly network_transaction_id?:
-    | typeof Schema.String.Type
-    | typeof Schema.Null.Type;
-  readonly overcapture?: Stripepayment_flows_private_payment_methods_card_details_api_resource_enterprise_features_overcapture_overcapture;
-  readonly regulated_status?:
-    | ("regulated" | "unregulated")
-    | typeof Schema.Null.Type;
-  readonly setup_credential_usage?: "installment" | "recurring" | "unscheduled";
-  readonly stored_credential_usage?:
-    | "installment"
-    | "recurring"
-    | "unscheduled";
-  readonly three_d_secure?:
-    | Stripethree_d_secure_details_charge
-    | typeof Schema.Null.Type;
-  readonly transaction_link_id?:
-    | typeof Schema.String.Type
-    | typeof Schema.Null.Type;
-  readonly wallet?:
-    | Stripepayment_method_details_card_wallet
-    | typeof Schema.Null.Type;
 } & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
 export const Stripepayment_method_details_ideal: Schema.Codec<Stripepayment_method_details_ideal> =
   /* @__PURE__ */ Schema.suspend(
@@ -6619,6 +6646,299 @@ export type Stripepayment_method_details_payment_record_us_bank_account = {
     | typeof Schema.Null.Type;
   readonly routing_number?: typeof Schema.String.Type | typeof Schema.Null.Type;
 } & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
+export const Stripepayment_method_details_card: Schema.Codec<Stripepayment_method_details_card> =
+  /* @__PURE__ */ Schema.suspend(
+    (): Schema.Codec<Stripepayment_method_details_card> =>
+      Schema.StructWithRest(
+        Schema.Struct({
+          amount_authorized: Schema.optionalKey(
+            Schema.Union([
+              Schema.Number.annotate({
+                description: "The authorized amount.",
+              }).check(Schema.isInt()),
+              Schema.Null,
+            ]),
+          ),
+          authorization_code: Schema.optionalKey(
+            Schema.Union([
+              Schema.String.annotate({
+                description: "Authorization code on the charge.",
+              }).check(Schema.isMaxCodePoints(5000)),
+              Schema.Null,
+            ]),
+          ),
+          brand: Schema.optionalKey(
+            Schema.Union([
+              Schema.String.annotate({
+                description:
+                  "Card brand. Can be `amex`, `cartes_bancaires`, `diners`, `discover`, `eftpos_au`, `jcb`, `link`, `mastercard`, `unionpay`, `visa` or `unknown`.",
+              }).check(Schema.isMaxCodePoints(5000)),
+              Schema.Null,
+            ]),
+          ),
+          capture_before: Schema.optionalKey(
+            Schema.Number.annotate({
+              description:
+                "When using manual capture, a future timestamp at which the charge will be automatically refunded if uncaptured.",
+              format: "unix-time",
+            }).check(Schema.isInt()),
+          ),
+          checks: Schema.optionalKey(
+            Schema.Union([
+              Schema.Union([Stripepayment_method_details_card_checks]).annotate(
+                {
+                  description:
+                    "Check results by Card networks on Card address and CVC at time of payment.",
+                },
+              ),
+              Schema.Null,
+            ]),
+          ),
+          country: Schema.optionalKey(
+            Schema.Union([
+              Schema.String.annotate({
+                description:
+                  "Two-letter ISO code representing the country of the card. You could use this attribute to get a sense of the international breakdown of cards you've collected.",
+              }).check(Schema.isMaxCodePoints(5000)),
+              Schema.Null,
+            ]),
+          ),
+          electronic_commerce_indicator: Schema.optionalKey(
+            Schema.Union([
+              Schema.String.annotate({
+                description:
+                  "The Electronic Commerce Indicator (ECI) returned by the card network in the authorization response. Indicates the level of authentication used. Only populated for Visa and Mastercard transactions. This is the network's final ECI and can differ from the request value. An authenticated ECI alone doesn't determine liability shift.",
+              }).check(Schema.isMaxCodePoints(5000)),
+              Schema.Null,
+            ]),
+          ),
+          exp_month: Schema.Number.annotate({
+            description:
+              "Two-digit number representing the card's expiration month.",
+          }).check(Schema.isInt()),
+          exp_year: Schema.Number.annotate({
+            description:
+              "Four-digit number representing the card's expiration year.",
+          }).check(Schema.isInt()),
+          extended_authorization: Schema.optionalKey(
+            Stripepayment_flows_private_payment_methods_card_details_api_resource_enterprise_features_extended_authorization_extended_authorization,
+          ),
+          fingerprint: Schema.optionalKey(
+            Schema.Union([
+              Schema.String.annotate({
+                description:
+                  "Uniquely identifies this particular card number. You can use this attribute to check whether two customers who\u2019ve signed up with you are using the same card number, for example. For payment methods that tokenize card information (Apple Pay, Google Pay), the tokenized number might be provided instead of the underlying card number.\n\n*As of May 1, 2021, card fingerprint in India for Connect changed to allow two fingerprints for the same card---one for India and one for the rest of the world.*",
+              }).check(Schema.isMaxCodePoints(5000)),
+              Schema.Null,
+            ]),
+          ),
+          funding: Schema.optionalKey(
+            Schema.Union([
+              Schema.String.annotate({
+                description:
+                  "Card funding type. Can be `credit`, `debit`, `prepaid`, or `unknown`.",
+              }).check(Schema.isMaxCodePoints(5000)),
+              Schema.Null,
+            ]),
+          ),
+          incremental_authorization: Schema.optionalKey(
+            Stripepayment_flows_private_payment_methods_card_details_api_resource_enterprise_features_incremental_authorization_incremental_authorization,
+          ),
+          installments: Schema.optionalKey(
+            Schema.Union([
+              Schema.Union([
+                Stripepayment_method_details_card_installments,
+              ]).annotate({
+                description:
+                  "Installment details for this payment.\n\nFor more information, see the [installments integration guide](https://docs.stripe.com/payments/installments).",
+              }),
+              Schema.Null,
+            ]),
+          ),
+          last4: Schema.optionalKey(
+            Schema.Union([
+              Schema.String.annotate({
+                description: "The last four digits of the card.",
+              }).check(Schema.isMaxCodePoints(5000)),
+              Schema.Null,
+            ]),
+          ),
+          mandate: Schema.optionalKey(
+            Schema.Union([
+              Schema.Union([
+                Schema.String.check(Schema.isMaxCodePoints(5000)),
+                Stripemandate,
+              ]).annotate({
+                description:
+                  "ID of the mandate used to make this payment or created by it.",
+              }),
+              Schema.Null,
+            ]),
+          ),
+          multicapture: Schema.optionalKey(
+            Stripepayment_flows_private_payment_methods_card_details_api_resource_multicapture,
+          ),
+          network: Schema.optionalKey(
+            Schema.Union([
+              Schema.String.annotate({
+                description:
+                  "Identifies which network this charge was processed on. Can be `amex`, `cartes_bancaires`, `diners`, `discover`, `eftpos_au`, `interac`, `jcb`, `link`, `mastercard`, `unionpay`, `visa`, or `unknown`.",
+              }).check(Schema.isMaxCodePoints(5000)),
+              Schema.Null,
+            ]),
+          ),
+          network_token: Schema.optionalKey(
+            Schema.Union([
+              Schema.Union([
+                Stripepayment_method_details_card_network_token,
+              ]).annotate({
+                description:
+                  "If this card has network token credentials, this contains the details of the network token credentials.",
+              }),
+              Schema.Null,
+            ]),
+          ),
+          network_transaction_id: Schema.optionalKey(
+            Schema.Union([
+              Schema.String.annotate({
+                description:
+                  "This is used by the financial networks to identify a transaction. Visa calls this the Transaction ID, Mastercard calls this the Trace ID, and American Express calls this the Acquirer Reference Data. This value will be present if it is returned by the financial network in the authorization response, and null otherwise.",
+              }).check(Schema.isMaxCodePoints(5000)),
+              Schema.Null,
+            ]),
+          ),
+          overcapture: Schema.optionalKey(
+            Stripepayment_flows_private_payment_methods_card_details_api_resource_enterprise_features_overcapture_overcapture,
+          ),
+          regulated_status: Schema.optionalKey(
+            Schema.Union([
+              Schema.Union([
+                Schema.Literal("regulated"),
+                Schema.Literal("unregulated"),
+              ]).annotate({
+                description: "Status of a card based on the card issuer.",
+              }),
+              Schema.Null,
+            ]),
+          ),
+          setup_credential_usage: Schema.optionalKey(
+            Schema.Union([
+              Schema.Literal("installment"),
+              Schema.Literal("recurring"),
+              Schema.Literal("unscheduled"),
+            ]).annotate({
+              description:
+                "The payment_method_options.card.setup_credential_usage value that was passed when setup_future_usage was present at confirmation, one of `recurring`, `unscheduled`, or `installment`",
+            }),
+          ),
+          stored_credential_usage: Schema.optionalKey(
+            Schema.Union([
+              Schema.Literal("installment"),
+              Schema.Literal("recurring"),
+              Schema.Literal("unscheduled"),
+            ]).annotate({
+              description:
+                "The payment_method_options.card.stored_credential_usage value that was passed for an off session, merchant-initiated transaction.",
+            }),
+          ),
+          three_d_secure: Schema.optionalKey(
+            Schema.Union([
+              Schema.Union([Stripethree_d_secure_details_charge]).annotate({
+                description:
+                  "Populated if this transaction used 3D Secure authentication.",
+              }),
+              Schema.Null,
+            ]),
+          ),
+          transaction_link_id: Schema.optionalKey(
+            Schema.Union([
+              Schema.String.annotate({
+                description:
+                  "Transaction Link ID (TLID) is a unique identifier for a transaction. This is used by some card networks, such as Mastercard, for transaction linking, in addition to Network Transaction IDs. This value will be present if it is returned by the financial network in the authorization response, and null otherwise.",
+              }).check(Schema.isMaxCodePoints(22)),
+              Schema.Null,
+            ]),
+          ),
+          wallet: Schema.optionalKey(
+            Schema.Union([
+              Schema.Union([Stripepayment_method_details_card_wallet]).annotate(
+                {
+                  description:
+                    "If this Card is part of a card wallet, this contains the details of the card wallet.",
+                },
+              ),
+              Schema.Null,
+            ]),
+          ),
+        }),
+        [
+          Schema.Record(
+            Schema.String,
+            Schema.Json.annotate({ expected: "JSON value" }),
+          ),
+        ],
+      ).annotate({
+        identifier: "Stripepayment_method_details_card",
+        title: "payment_method_details_card",
+        description: "",
+      }),
+  );
+export type Stripepayment_method_details_card = {
+  readonly amount_authorized?:
+    | typeof Schema.Number.Type
+    | typeof Schema.Null.Type;
+  readonly authorization_code?:
+    | typeof Schema.String.Type
+    | typeof Schema.Null.Type;
+  readonly brand?: typeof Schema.String.Type | typeof Schema.Null.Type;
+  readonly capture_before?: typeof Schema.Number.Type;
+  readonly checks?:
+    | Stripepayment_method_details_card_checks
+    | typeof Schema.Null.Type;
+  readonly country?: typeof Schema.String.Type | typeof Schema.Null.Type;
+  readonly electronic_commerce_indicator?:
+    | typeof Schema.String.Type
+    | typeof Schema.Null.Type;
+  readonly exp_month: typeof Schema.Number.Type;
+  readonly exp_year: typeof Schema.Number.Type;
+  readonly extended_authorization?: Stripepayment_flows_private_payment_methods_card_details_api_resource_enterprise_features_extended_authorization_extended_authorization;
+  readonly fingerprint?: typeof Schema.String.Type | typeof Schema.Null.Type;
+  readonly funding?: typeof Schema.String.Type | typeof Schema.Null.Type;
+  readonly incremental_authorization?: Stripepayment_flows_private_payment_methods_card_details_api_resource_enterprise_features_incremental_authorization_incremental_authorization;
+  readonly installments?:
+    | Stripepayment_method_details_card_installments
+    | typeof Schema.Null.Type;
+  readonly last4?: typeof Schema.String.Type | typeof Schema.Null.Type;
+  readonly mandate?:
+    | (typeof Schema.String.Type | Stripemandate)
+    | typeof Schema.Null.Type;
+  readonly multicapture?: Stripepayment_flows_private_payment_methods_card_details_api_resource_multicapture;
+  readonly network?: typeof Schema.String.Type | typeof Schema.Null.Type;
+  readonly network_token?:
+    | Stripepayment_method_details_card_network_token
+    | typeof Schema.Null.Type;
+  readonly network_transaction_id?:
+    | typeof Schema.String.Type
+    | typeof Schema.Null.Type;
+  readonly overcapture?: Stripepayment_flows_private_payment_methods_card_details_api_resource_enterprise_features_overcapture_overcapture;
+  readonly regulated_status?:
+    | ("regulated" | "unregulated")
+    | typeof Schema.Null.Type;
+  readonly setup_credential_usage?: "installment" | "recurring" | "unscheduled";
+  readonly stored_credential_usage?:
+    | "installment"
+    | "recurring"
+    | "unscheduled";
+  readonly three_d_secure?:
+    | Stripethree_d_secure_details_charge
+    | typeof Schema.Null.Type;
+  readonly transaction_link_id?:
+    | typeof Schema.String.Type
+    | typeof Schema.Null.Type;
+  readonly wallet?:
+    | Stripepayment_method_details_card_wallet
+    | typeof Schema.Null.Type;
+} & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
 export const Stripepayment_method_details: Schema.Codec<Stripepayment_method_details> =
   /* @__PURE__ */ Schema.suspend(
     (): Schema.Codec<Stripepayment_method_details> =>
@@ -6727,6 +7047,7 @@ export const Stripepayment_method_details: Schema.Codec<Stripepayment_method_det
           wechat_pay: Schema.optionalKey(
             Stripepayment_method_details_wechat_pay,
           ),
+          wero: Schema.optionalKey(Stripepayment_method_details_wero),
           zip: Schema.optionalKey(Stripepayment_method_details_zip),
         }),
         [
@@ -6804,5 +7125,6 @@ export type Stripepayment_method_details = {
   readonly us_bank_account?: Stripepayment_method_details_us_bank_account;
   readonly wechat?: Stripepayment_method_details_wechat;
   readonly wechat_pay?: Stripepayment_method_details_wechat_pay;
+  readonly wero?: Stripepayment_method_details_wero;
   readonly zip?: Stripepayment_method_details_zip;
 } & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;

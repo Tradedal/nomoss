@@ -84,14 +84,25 @@ export const PostTaxRatesInput = /* @__PURE__ */ initializeSchema(() =>
       }).check(Schema.isMaxCodePoints(50)),
     ),
     metadata: Schema.optionalKey(
-      Schema.Record(Schema.String, Schema.String).annotate({
+      Schema.Record(
+        Schema.String,
+        Schema.String.check(Schema.isMaxCodePoints(500)),
+      ).annotate({
         description:
           "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
       }),
     ),
     percentage: Schema.Number.annotate({
       description: "This represents the tax rate percent out of 100.",
-    }).check(Schema.isFinite()),
+    }).check(
+      Schema.isFinite(),
+      Schema.isGreaterThanOrEqualTo(0).annotate({
+        expected: "a value greater than or equal to 0",
+      }),
+      Schema.isLessThanOrEqualTo(100).annotate({
+        expected: "a value less than or equal to 100",
+      }),
+    ),
     state: Schema.optionalKey(
       Schema.String.annotate({
         description:
@@ -184,7 +195,10 @@ export const PostTaxRatesTaxRateInput = /* @__PURE__ */ initializeSchema(() =>
     ),
     metadata: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.String),
+        Schema.Record(
+          Schema.String,
+          Schema.String.check(Schema.isMaxCodePoints(500)),
+        ),
         Schema.Literal(""),
       ]).annotate({
         description:

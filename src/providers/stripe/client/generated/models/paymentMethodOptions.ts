@@ -1103,6 +1103,31 @@ export const Stripepayment_method_options_wechat_pay =
   );
 export type Stripepayment_method_options_wechat_pay =
   typeof Stripepayment_method_options_wechat_pay.Type;
+export const Stripepayment_method_options_wero =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.StructWithRest(
+      Schema.Struct({
+        setup_future_usage: Schema.optionalKey(
+          Schema.Literal("none").annotate({
+            description:
+              "Indicates that you intend to make future payments with this PaymentIntent's payment method.\n\nIf you provide a Customer with the PaymentIntent, you can use this parameter to [attach the payment method](/payments/save-during-payment) to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still [attach](/api/payment_methods/attach) the payment method to a Customer after the transaction completes.\n\nIf the payment method is `card_present` and isn't a digital wallet, Stripe creates and attaches a [generated_card](/api/charges/object#charge_object-payment_method_details-card_present-generated_card) payment method representing the card to the Customer instead.\n\nWhen processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](/strong-customer-authentication).",
+          }),
+        ),
+      }),
+      [
+        Schema.Record(
+          Schema.String,
+          Schema.Json.annotate({ expected: "JSON value" }),
+        ),
+      ],
+    ).annotate({
+      identifier: "Stripepayment_method_options_wero",
+      title: "payment_method_options_wero",
+      description: "",
+    }),
+  );
+export type Stripepayment_method_options_wero =
+  typeof Stripepayment_method_options_wero.Type;
 export const Stripepayment_method_options_zip =
   /* @__PURE__ */ initializeSchema(() =>
     Schema.StructWithRest(

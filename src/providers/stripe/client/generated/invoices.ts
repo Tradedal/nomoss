@@ -93,7 +93,9 @@ export const PostInvoicesInput = /* @__PURE__ */ initializeSchema(() =>
   Schema.Struct({
     account_tax_ids: Schema.optionalKey(
       Schema.Union([
-        Schema.Array(Schema.String.check(Schema.isMaxCodePoints(5000))),
+        Schema.Array(Schema.String.check(Schema.isMaxCodePoints(5000))).check(
+          Schema.isMaxLength(100),
+        ),
         Schema.Literal(""),
       ]).annotate({
         description:
@@ -104,7 +106,15 @@ export const PostInvoicesInput = /* @__PURE__ */ initializeSchema(() =>
       Schema.Number.annotate({
         description:
           "A fee in cents (or local equivalent) that will be applied to the invoice and transferred to the application owner's Stripe account. The request must be made with an OAuth key or the Stripe-Account header in order to take an application fee. For more information, see the application fees [documentation](https://docs.stripe.com/billing/invoices/connect#collecting-fees).",
-      }).check(Schema.isInt()),
+      }).check(
+        Schema.isInt(),
+        Schema.isGreaterThanOrEqualTo(0).annotate({
+          expected: "a value greater than or equal to 0",
+        }),
+        Schema.isLessThanOrEqualTo(999999999999).annotate({
+          expected: "a value less than or equal to 999999999999",
+        }),
+      ),
     ),
     auto_advance: Schema.optionalKey(
       Schema.Boolean.annotate({
@@ -150,7 +160,12 @@ export const PostInvoicesInput = /* @__PURE__ */ initializeSchema(() =>
         description:
           "The time when this invoice should be scheduled to finalize (up to 5 years in the future). The invoice is finalized at this time if it's still in draft state.",
         format: "unix-time",
-      }).check(Schema.isInt()),
+      }).check(
+        Schema.isInt(),
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+      ),
     ),
     collection_method: Schema.optionalKey(
       Schema.Union([
@@ -183,7 +198,7 @@ export const PostInvoicesInput = /* @__PURE__ */ initializeSchema(() =>
               ),
             ],
           ).annotate({ title: "custom_field_params" }),
-        ),
+        ).check(Schema.isMaxLength(4)),
         Schema.Literal(""),
       ]).annotate({
         description:
@@ -204,7 +219,15 @@ export const PostInvoicesInput = /* @__PURE__ */ initializeSchema(() =>
       Schema.Number.annotate({
         description:
           "The number of days from when the invoice is created until it is due. Valid only for invoices where `collection_method=send_invoice`.",
-      }).check(Schema.isInt()),
+      }).check(
+        Schema.isInt(),
+        Schema.isGreaterThanOrEqualTo(0).annotate({
+          expected: "a value greater than or equal to 0",
+        }),
+        Schema.isLessThanOrEqualTo(1826).annotate({
+          expected: "a value less than or equal to 1826",
+        }),
+      ),
     ),
     default_payment_method: Schema.optionalKey(
       Schema.String.annotate({
@@ -252,7 +275,7 @@ export const PostInvoicesInput = /* @__PURE__ */ initializeSchema(() =>
               ),
             ],
           ).annotate({ title: "discounts_data_param" }),
-        ),
+        ).check(Schema.isMaxLength(20)),
         Schema.Literal(""),
       ]).annotate({
         description:
@@ -264,14 +287,24 @@ export const PostInvoicesInput = /* @__PURE__ */ initializeSchema(() =>
         description:
           "The date on which payment for this invoice is due. Valid only for invoices where `collection_method=send_invoice`.",
         format: "unix-time",
-      }).check(Schema.isInt()),
+      }).check(
+        Schema.isInt(),
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+      ),
     ),
     effective_at: Schema.optionalKey(
       Schema.Number.annotate({
         description:
           "The date when this invoice is in effect. Same as `finalized_at` unless overwritten. When defined, this value replaces the system-generated 'Date of issue' printed on the invoice PDF and receipt.",
         format: "unix-time",
-      }).check(Schema.isInt()),
+      }).check(
+        Schema.isInt(),
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+      ),
     ),
     expand: Schema.optionalKey(
       Schema.Array(Schema.String.check(Schema.isMaxCodePoints(5000))).annotate({
@@ -325,7 +358,10 @@ export const PostInvoicesInput = /* @__PURE__ */ initializeSchema(() =>
     ),
     metadata: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.String),
+        Schema.Record(
+          Schema.String,
+          Schema.String.check(Schema.isMaxCodePoints(500)),
+        ),
         Schema.Literal(""),
       ]).annotate({
         description:
@@ -569,7 +605,15 @@ export const PostInvoicesInput = /* @__PURE__ */ initializeSchema(() =>
                                   Schema.StructWithRest(
                                     Schema.Struct({
                                       count: Schema.optionalKey(
-                                        Schema.Number.check(Schema.isInt()),
+                                        Schema.Number.check(
+                                          Schema.isInt(),
+                                          Schema.isGreaterThanOrEqualTo(
+                                            1,
+                                          ).annotate({
+                                            expected:
+                                              "a value greater than or equal to 1",
+                                          }),
+                                        ),
                                       ),
                                       interval: Schema.optionalKey(
                                         Schema.Literal("month"),
@@ -692,7 +736,13 @@ export const PostInvoicesInput = /* @__PURE__ */ initializeSchema(() =>
                           Schema.StructWithRest(
                             Schema.Struct({
                               amount: Schema.optionalKey(
-                                Schema.Number.check(Schema.isInt()),
+                                Schema.Number.check(
+                                  Schema.isInt(),
+                                  Schema.isGreaterThanOrEqualTo(1).annotate({
+                                    expected:
+                                      "a value greater than or equal to 1",
+                                  }),
+                                ),
                               ),
                               purpose: Schema.optionalKey(
                                 Schema.Union([
@@ -744,7 +794,15 @@ export const PostInvoicesInput = /* @__PURE__ */ initializeSchema(() =>
                           ]),
                         ),
                         expires_after_seconds: Schema.optionalKey(
-                          Schema.Number.check(Schema.isInt()),
+                          Schema.Number.check(
+                            Schema.isInt(),
+                            Schema.isGreaterThanOrEqualTo(60).annotate({
+                              expected: "a value greater than or equal to 60",
+                            }),
+                            Schema.isLessThanOrEqualTo(1209600).annotate({
+                              expected: "a value less than or equal to 1209600",
+                            }),
+                          ),
                         ),
                       }),
                       [
@@ -778,7 +836,13 @@ export const PostInvoicesInput = /* @__PURE__ */ initializeSchema(() =>
                           Schema.StructWithRest(
                             Schema.Struct({
                               amount: Schema.optionalKey(
-                                Schema.Number.check(Schema.isInt()),
+                                Schema.Number.check(
+                                  Schema.isInt(),
+                                  Schema.isGreaterThanOrEqualTo(1).annotate({
+                                    expected:
+                                      "a value greater than or equal to 1",
+                                  }),
+                                ),
                               ),
                               amount_type: Schema.optionalKey(
                                 Schema.Union([
@@ -792,7 +856,13 @@ export const PostInvoicesInput = /* @__PURE__ */ initializeSchema(() =>
                               end_date: Schema.optionalKey(
                                 Schema.Number.annotate({
                                   format: "unix-time",
-                                }).check(Schema.isInt()),
+                                }).check(
+                                  Schema.isInt(),
+                                  Schema.isGreaterThanOrEqualTo(1).annotate({
+                                    expected:
+                                      "a value greater than or equal to 1",
+                                  }),
+                                ),
                               ),
                             }),
                             [
@@ -1030,7 +1100,12 @@ export const PostInvoicesInput = /* @__PURE__ */ initializeSchema(() =>
           ),
           template_version: Schema.optionalKey(
             Schema.Union([
-              Schema.Number.check(Schema.isInt()),
+              Schema.Number.check(
+                Schema.isInt(),
+                Schema.isGreaterThanOrEqualTo(1).annotate({
+                  expected: "a value greater than or equal to 1",
+                }),
+              ),
               Schema.Literal(""),
             ]),
           ),
@@ -1069,7 +1144,15 @@ export const PostInvoicesInput = /* @__PURE__ */ initializeSchema(() =>
                               Schema.Literal("month"),
                               Schema.Literal("week"),
                             ]),
-                            value: Schema.Number.check(Schema.isInt()),
+                            value: Schema.Number.check(
+                              Schema.isInt(),
+                              Schema.isGreaterThanOrEqualTo(1).annotate({
+                                expected: "a value greater than or equal to 1",
+                              }),
+                              Schema.isLessThanOrEqualTo(2400).annotate({
+                                expected: "a value less than or equal to 2400",
+                              }),
+                            ),
                           }),
                           [
                             Schema.Record(
@@ -1089,7 +1172,15 @@ export const PostInvoicesInput = /* @__PURE__ */ initializeSchema(() =>
                               Schema.Literal("month"),
                               Schema.Literal("week"),
                             ]),
-                            value: Schema.Number.check(Schema.isInt()),
+                            value: Schema.Number.check(
+                              Schema.isInt(),
+                              Schema.isGreaterThanOrEqualTo(1).annotate({
+                                expected: "a value greater than or equal to 1",
+                              }),
+                              Schema.isLessThanOrEqualTo(2400).annotate({
+                                expected: "a value less than or equal to 2400",
+                              }),
+                            ),
                           }),
                           [
                             Schema.Record(
@@ -1112,14 +1203,25 @@ export const PostInvoicesInput = /* @__PURE__ */ initializeSchema(() =>
                 fixed_amount: Schema.optionalKey(
                   Schema.StructWithRest(
                     Schema.Struct({
-                      amount: Schema.Number.check(Schema.isInt()),
+                      amount: Schema.Number.check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(0).annotate({
+                          expected: "a value greater than or equal to 0",
+                        }),
+                      ),
                       currency: Schema.String.annotate({ format: "currency" }),
                       currency_options: Schema.optionalKey(
                         Schema.Record(
                           Schema.String,
                           Schema.StructWithRest(
                             Schema.Struct({
-                              amount: Schema.Number.check(Schema.isInt()),
+                              amount: Schema.Number.check(
+                                Schema.isInt(),
+                                Schema.isGreaterThanOrEqualTo(0).annotate({
+                                  expected:
+                                    "a value greater than or equal to 0",
+                                }),
+                              ),
                               tax_behavior: Schema.optionalKey(
                                 Schema.Union([
                                   Schema.Literal("exclusive"),
@@ -1137,6 +1239,10 @@ export const PostInvoicesInput = /* @__PURE__ */ initializeSchema(() =>
                               ),
                             ],
                           ).annotate({ title: "currency_option" }),
+                        ).check(
+                          Schema.isMinProperties(1).annotate({
+                            expected: "a value with at least 1 entry",
+                          }),
                         ),
                       ),
                     }),
@@ -1149,7 +1255,10 @@ export const PostInvoicesInput = /* @__PURE__ */ initializeSchema(() =>
                   ).annotate({ title: "fixed_amount" }),
                 ),
                 metadata: Schema.optionalKey(
-                  Schema.Record(Schema.String, Schema.String),
+                  Schema.Record(
+                    Schema.String,
+                    Schema.String.check(Schema.isMaxCodePoints(500)),
+                  ),
                 ),
                 tax_behavior: Schema.optionalKey(
                   Schema.Union([
@@ -1247,7 +1356,17 @@ export const PostInvoicesInput = /* @__PURE__ */ initializeSchema(() =>
     transfer_data: Schema.optionalKey(
       Schema.StructWithRest(
         Schema.Struct({
-          amount: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+          amount: Schema.optionalKey(
+            Schema.Number.check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(1).annotate({
+                expected: "a value greater than or equal to 1",
+              }),
+              Schema.isLessThanOrEqualTo(999999999999).annotate({
+                expected: "a value less than or equal to 999999999999",
+              }),
+            ),
+          ),
           destination: Schema.String,
         }),
         [
@@ -1408,7 +1527,10 @@ export const PostInvoicesCreatePreviewInput = /* @__PURE__ */ initializeSchema(
               Schema.StructWithRest(
                 Schema.Struct({
                   ip_address: Schema.optionalKey(
-                    Schema.Union([Schema.String, Schema.Literal("")]),
+                    Schema.Union([
+                      Schema.String.check(Schema.isMinCodePoints(2)),
+                      Schema.Literal(""),
+                    ]),
                   ),
                 }),
                 [
@@ -1577,7 +1699,7 @@ export const PostInvoicesCreatePreviewInput = /* @__PURE__ */ initializeSchema(
                     ),
                   ],
                 ).annotate({ title: "data_params" }),
-              ),
+              ).check(Schema.isMaxLength(5)),
             ),
           }),
           [
@@ -1614,7 +1736,7 @@ export const PostInvoicesCreatePreviewInput = /* @__PURE__ */ initializeSchema(
                 ),
               ],
             ).annotate({ title: "discounts_data_param" }),
-          ),
+          ).check(Schema.isMaxLength(20)),
           Schema.Literal(""),
         ]).annotate({
           description:
@@ -1663,7 +1785,7 @@ export const PostInvoicesCreatePreviewInput = /* @__PURE__ */ initializeSchema(
                         ),
                       ],
                     ).annotate({ title: "discounts_data_param" }),
-                  ),
+                  ).check(Schema.isMaxLength(20)),
                   Schema.Literal(""),
                 ]),
               ),
@@ -1672,7 +1794,10 @@ export const PostInvoicesCreatePreviewInput = /* @__PURE__ */ initializeSchema(
               ),
               metadata: Schema.optionalKey(
                 Schema.Union([
-                  Schema.Record(Schema.String, Schema.String),
+                  Schema.Record(
+                    Schema.String,
+                    Schema.String.check(Schema.isMaxCodePoints(500)),
+                  ),
                   Schema.Literal(""),
                 ]),
               ),
@@ -1681,10 +1806,18 @@ export const PostInvoicesCreatePreviewInput = /* @__PURE__ */ initializeSchema(
                   Schema.Struct({
                     end: Schema.Number.annotate({ format: "unix-time" }).check(
                       Schema.isInt(),
+                      Schema.isGreaterThanOrEqualTo(1).annotate({
+                        expected: "a value greater than or equal to 1",
+                      }),
                     ),
                     start: Schema.Number.annotate({
                       format: "unix-time",
-                    }).check(Schema.isInt()),
+                    }).check(
+                      Schema.isInt(),
+                      Schema.isGreaterThanOrEqualTo(1).annotate({
+                        expected: "a value greater than or equal to 1",
+                      }),
+                    ),
                   }),
                   [
                     Schema.Record(
@@ -1710,7 +1843,16 @@ export const PostInvoicesCreatePreviewInput = /* @__PURE__ */ initializeSchema(
                       ]),
                     ),
                     unit_amount: Schema.optionalKey(
-                      Schema.Number.check(Schema.isInt()),
+                      Schema.Number.check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(0).annotate({
+                          expected: "a value greater than or equal to 0",
+                        }),
+                        Schema.isLessThanOrEqualTo(99999999999999).annotate({
+                          expected:
+                            "a value less than or equal to 99999999999999",
+                        }),
+                      ),
                     ),
                     unit_amount_decimal: Schema.optionalKey(
                       Schema.String.annotate({ format: "decimal" }),
@@ -1724,7 +1866,14 @@ export const PostInvoicesCreatePreviewInput = /* @__PURE__ */ initializeSchema(
                   ],
                 ).annotate({ title: "one_time_price_data" }),
               ),
-              quantity: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+              quantity: Schema.optionalKey(
+                Schema.Number.check(
+                  Schema.isInt(),
+                  Schema.isGreaterThanOrEqualTo(0).annotate({
+                    expected: "a value greater than or equal to 0",
+                  }),
+                ),
+              ),
               quantity_decimal: Schema.optionalKey(
                 Schema.String.annotate({ format: "decimal" }),
               ),
@@ -1867,7 +2016,15 @@ export const PostInvoicesCreatePreviewInput = /* @__PURE__ */ initializeSchema(
                                   timestamp: Schema.optionalKey(
                                     Schema.Number.annotate({
                                       format: "unix-time",
-                                    }).check(Schema.isInt()),
+                                    }).check(
+                                      Schema.isInt(),
+                                      Schema.isGreaterThanOrEqualTo(1).annotate(
+                                        {
+                                          expected:
+                                            "a value greater than or equal to 1",
+                                        },
+                                      ),
+                                    ),
                                   ),
                                   type: Schema.Union([
                                     Schema.Literal("now"),
@@ -2001,7 +2158,15 @@ export const PostInvoicesCreatePreviewInput = /* @__PURE__ */ initializeSchema(
                                             Schema.Literal("year"),
                                           ]),
                                           interval_count: Schema.optionalKey(
-                                            Schema.Number.check(Schema.isInt()),
+                                            Schema.Number.check(
+                                              Schema.isInt(),
+                                              Schema.isGreaterThanOrEqualTo(
+                                                1,
+                                              ).annotate({
+                                                expected:
+                                                  "a value greater than or equal to 1",
+                                              }),
+                                            ),
                                           ),
                                         }),
                                         [
@@ -2019,7 +2184,15 @@ export const PostInvoicesCreatePreviewInput = /* @__PURE__ */ initializeSchema(
                                     timestamp: Schema.optionalKey(
                                       Schema.Number.annotate({
                                         format: "unix-time",
-                                      }).check(Schema.isInt()),
+                                      }).check(
+                                        Schema.isInt(),
+                                        Schema.isGreaterThanOrEqualTo(
+                                          1,
+                                        ).annotate({
+                                          expected:
+                                            "a value greater than or equal to 1",
+                                        }),
+                                      ),
                                     ),
                                     type: Schema.Union([
                                       Schema.Literal("duration"),
@@ -2097,7 +2270,7 @@ export const PostInvoicesCreatePreviewInput = /* @__PURE__ */ initializeSchema(
                       ),
                     ],
                   ).annotate({ title: "pause_schedules_update_params" }),
-                ),
+                ).check(Schema.isMaxLength(1)),
                 Schema.Literal(""),
               ]),
             ),
@@ -2139,10 +2312,15 @@ export const PostInvoicesCreatePreviewInput = /* @__PURE__ */ initializeSchema(
                                     ),
                                   ],
                                 ).annotate({ title: "discounts_data_param" }),
-                              ),
+                              ).check(Schema.isMaxLength(20)),
                             ),
                             metadata: Schema.optionalKey(
-                              Schema.Record(Schema.String, Schema.String),
+                              Schema.Record(
+                                Schema.String,
+                                Schema.String.check(
+                                  Schema.isMaxCodePoints(500),
+                                ),
+                              ),
                             ),
                             period: Schema.optionalKey(
                               Schema.StructWithRest(
@@ -2152,7 +2330,15 @@ export const PostInvoicesCreatePreviewInput = /* @__PURE__ */ initializeSchema(
                                       timestamp: Schema.optionalKey(
                                         Schema.Number.annotate({
                                           format: "unix-time",
-                                        }).check(Schema.isInt()),
+                                        }).check(
+                                          Schema.isInt(),
+                                          Schema.isGreaterThanOrEqualTo(
+                                            1,
+                                          ).annotate({
+                                            expected:
+                                              "a value greater than or equal to 1",
+                                          }),
+                                        ),
                                       ),
                                       type: Schema.Union([
                                         Schema.Literal("min_item_period_end"),
@@ -2176,7 +2362,15 @@ export const PostInvoicesCreatePreviewInput = /* @__PURE__ */ initializeSchema(
                                       timestamp: Schema.optionalKey(
                                         Schema.Number.annotate({
                                           format: "unix-time",
-                                        }).check(Schema.isInt()),
+                                        }).check(
+                                          Schema.isInt(),
+                                          Schema.isGreaterThanOrEqualTo(
+                                            1,
+                                          ).annotate({
+                                            expected:
+                                              "a value greater than or equal to 1",
+                                          }),
+                                        ),
                                       ),
                                       type: Schema.Union([
                                         Schema.Literal("max_item_period_start"),
@@ -2226,7 +2420,15 @@ export const PostInvoicesCreatePreviewInput = /* @__PURE__ */ initializeSchema(
                                     ]),
                                   ),
                                   unit_amount: Schema.optionalKey(
-                                    Schema.Number.check(Schema.isInt()),
+                                    Schema.Number.check(
+                                      Schema.isInt(),
+                                      Schema.isLessThanOrEqualTo(
+                                        99999999999999,
+                                      ).annotate({
+                                        expected:
+                                          "a value less than or equal to 99999999999999",
+                                      }),
+                                    ),
                                   ),
                                   unit_amount_decimal: Schema.optionalKey(
                                     Schema.String.annotate({
@@ -2248,7 +2450,13 @@ export const PostInvoicesCreatePreviewInput = /* @__PURE__ */ initializeSchema(
                               }),
                             ),
                             quantity: Schema.optionalKey(
-                              Schema.Number.check(Schema.isInt()),
+                              Schema.Number.check(
+                                Schema.isInt(),
+                                Schema.isGreaterThanOrEqualTo(0).annotate({
+                                  expected:
+                                    "a value greater than or equal to 0",
+                                }),
+                              ),
                             ),
                             tax_rates: Schema.optionalKey(
                               Schema.Union([
@@ -2268,10 +2476,18 @@ export const PostInvoicesCreatePreviewInput = /* @__PURE__ */ initializeSchema(
                             ),
                           ],
                         ).annotate({ title: "add_invoice_item_entry" }),
-                      ),
+                      ).check(Schema.isMaxLength(20)),
                     ),
                     application_fee_percent: Schema.optionalKey(
-                      Schema.Number.check(Schema.isFinite()),
+                      Schema.Number.check(
+                        Schema.isFinite(),
+                        Schema.isGreaterThanOrEqualTo(0).annotate({
+                          expected: "a value greater than or equal to 0",
+                        }),
+                        Schema.isLessThanOrEqualTo(100).annotate({
+                          expected: "a value less than or equal to 100",
+                        }),
+                      ),
                     ),
                     automatic_tax: Schema.optionalKey(
                       Schema.StructWithRest(
@@ -2316,7 +2532,19 @@ export const PostInvoicesCreatePreviewInput = /* @__PURE__ */ initializeSchema(
                         Schema.StructWithRest(
                           Schema.Struct({
                             amount_gte: Schema.optionalKey(
-                              Schema.Number.check(Schema.isInt()),
+                              Schema.Number.check(
+                                Schema.isInt(),
+                                Schema.isGreaterThanOrEqualTo(50).annotate({
+                                  expected:
+                                    "a value greater than or equal to 50",
+                                }),
+                                Schema.isLessThanOrEqualTo(
+                                  99999999999999,
+                                ).annotate({
+                                  expected:
+                                    "a value less than or equal to 99999999999999",
+                                }),
+                              ),
                             ),
                             reset_billing_cycle_anchor: Schema.optionalKey(
                               Schema.Boolean,
@@ -2387,7 +2615,7 @@ export const PostInvoicesCreatePreviewInput = /* @__PURE__ */ initializeSchema(
                           ).annotate({
                             title: "schedule_discounts_data_param",
                           }),
-                        ),
+                        ).check(Schema.isMaxLength(20)),
                         Schema.Literal(""),
                       ]),
                     ),
@@ -2401,7 +2629,12 @@ export const PostInvoicesCreatePreviewInput = /* @__PURE__ */ initializeSchema(
                             Schema.Literal("year"),
                           ]),
                           interval_count: Schema.optionalKey(
-                            Schema.Number.check(Schema.isInt()),
+                            Schema.Number.check(
+                              Schema.isInt(),
+                              Schema.isGreaterThanOrEqualTo(1).annotate({
+                                expected: "a value greater than or equal to 1",
+                              }),
+                            ),
                           ),
                         }),
                         [
@@ -2416,6 +2649,9 @@ export const PostInvoicesCreatePreviewInput = /* @__PURE__ */ initializeSchema(
                       Schema.Union([
                         Schema.Number.annotate({ format: "unix-time" }).check(
                           Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
                         ),
                         Schema.Literal("now"),
                       ]),
@@ -2429,12 +2665,20 @@ export const PostInvoicesCreatePreviewInput = /* @__PURE__ */ initializeSchema(
                                 Schema.String.check(
                                   Schema.isMaxCodePoints(5000),
                                 ),
-                              ),
+                              ).check(Schema.isMaxLength(100)),
                               Schema.Literal(""),
                             ]),
                           ),
                           days_until_due: Schema.optionalKey(
-                            Schema.Number.check(Schema.isInt()),
+                            Schema.Number.check(
+                              Schema.isInt(),
+                              Schema.isGreaterThanOrEqualTo(0).annotate({
+                                expected: "a value greater than or equal to 0",
+                              }),
+                              Schema.isLessThanOrEqualTo(1826).annotate({
+                                expected: "a value less than or equal to 1826",
+                              }),
+                            ),
                           ),
                           issuer: Schema.optionalKey(
                             Schema.StructWithRest(
@@ -2473,6 +2717,10 @@ export const PostInvoicesCreatePreviewInput = /* @__PURE__ */ initializeSchema(
                                 Schema.Struct({
                                   usage_gte: Schema.Number.check(
                                     Schema.isInt(),
+                                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                                      expected:
+                                        "a value greater than or equal to 1",
+                                    }),
                                   ),
                                 }),
                                 [
@@ -2521,12 +2769,15 @@ export const PostInvoicesCreatePreviewInput = /* @__PURE__ */ initializeSchema(
                                 ).annotate({
                                   title: "schedule_discounts_data_param",
                                 }),
-                              ),
+                              ).check(Schema.isMaxLength(20)),
                               Schema.Literal(""),
                             ]),
                           ),
                           metadata: Schema.optionalKey(
-                            Schema.Record(Schema.String, Schema.String),
+                            Schema.Record(
+                              Schema.String,
+                              Schema.String.check(Schema.isMaxCodePoints(500)),
+                            ),
                           ),
                           price: Schema.optionalKey(
                             Schema.String.check(Schema.isMaxCodePoints(5000)),
@@ -2549,7 +2800,15 @@ export const PostInvoicesCreatePreviewInput = /* @__PURE__ */ initializeSchema(
                                       Schema.Literal("year"),
                                     ]),
                                     interval_count: Schema.optionalKey(
-                                      Schema.Number.check(Schema.isInt()),
+                                      Schema.Number.check(
+                                        Schema.isInt(),
+                                        Schema.isGreaterThanOrEqualTo(
+                                          1,
+                                        ).annotate({
+                                          expected:
+                                            "a value greater than or equal to 1",
+                                        }),
+                                      ),
                                     ),
                                   }),
                                   [
@@ -2569,7 +2828,19 @@ export const PostInvoicesCreatePreviewInput = /* @__PURE__ */ initializeSchema(
                                   ]),
                                 ),
                                 unit_amount: Schema.optionalKey(
-                                  Schema.Number.check(Schema.isInt()),
+                                  Schema.Number.check(
+                                    Schema.isInt(),
+                                    Schema.isGreaterThanOrEqualTo(0).annotate({
+                                      expected:
+                                        "a value greater than or equal to 0",
+                                    }),
+                                    Schema.isLessThanOrEqualTo(
+                                      99999999999999,
+                                    ).annotate({
+                                      expected:
+                                        "a value less than or equal to 99999999999999",
+                                    }),
+                                  ),
                                 ),
                                 unit_amount_decimal: Schema.optionalKey(
                                   Schema.String.annotate({ format: "decimal" }),
@@ -2586,7 +2857,12 @@ export const PostInvoicesCreatePreviewInput = /* @__PURE__ */ initializeSchema(
                             ).annotate({ title: "recurring_price_data" }),
                           ),
                           quantity: Schema.optionalKey(
-                            Schema.Number.check(Schema.isInt()),
+                            Schema.Number.check(
+                              Schema.isInt(),
+                              Schema.isGreaterThanOrEqualTo(0).annotate({
+                                expected: "a value greater than or equal to 0",
+                              }),
+                            ),
                           ),
                           tax_rates: Schema.optionalKey(
                             Schema.Union([
@@ -2608,7 +2884,10 @@ export const PostInvoicesCreatePreviewInput = /* @__PURE__ */ initializeSchema(
                       ).annotate({ title: "configuration_item_params" }),
                     ),
                     metadata: Schema.optionalKey(
-                      Schema.Record(Schema.String, Schema.String),
+                      Schema.Record(
+                        Schema.String,
+                        Schema.String.check(Schema.isMaxCodePoints(500)),
+                      ),
                     ),
                     on_behalf_of: Schema.optionalKey(Schema.String),
                     proration_behavior: Schema.optionalKey(
@@ -2622,6 +2901,9 @@ export const PostInvoicesCreatePreviewInput = /* @__PURE__ */ initializeSchema(
                       Schema.Union([
                         Schema.Number.annotate({ format: "unix-time" }).check(
                           Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
                         ),
                         Schema.Literal("now"),
                       ]),
@@ -2630,7 +2912,15 @@ export const PostInvoicesCreatePreviewInput = /* @__PURE__ */ initializeSchema(
                       Schema.StructWithRest(
                         Schema.Struct({
                           amount_percent: Schema.optionalKey(
-                            Schema.Number.check(Schema.isFinite()),
+                            Schema.Number.check(
+                              Schema.isFinite(),
+                              Schema.isGreaterThanOrEqualTo(0).annotate({
+                                expected: "a value greater than or equal to 0",
+                              }),
+                              Schema.isLessThanOrEqualTo(100).annotate({
+                                expected: "a value less than or equal to 100",
+                              }),
+                            ),
                           ),
                           destination: Schema.String,
                         }),
@@ -2647,6 +2937,9 @@ export const PostInvoicesCreatePreviewInput = /* @__PURE__ */ initializeSchema(
                       Schema.Union([
                         Schema.Number.annotate({ format: "unix-time" }).check(
                           Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
                         ),
                         Schema.Literal("now"),
                       ]),
@@ -2696,6 +2989,9 @@ export const PostInvoicesCreatePreviewInput = /* @__PURE__ */ initializeSchema(
                   timestamp: Schema.optionalKey(
                     Schema.Number.annotate({ format: "unix-time" }).check(
                       Schema.isInt(),
+                      Schema.isGreaterThanOrEqualTo(1).annotate({
+                        expected: "a value greater than or equal to 1",
+                      }),
                     ),
                   ),
                   type: Schema.Union([
@@ -2771,7 +3067,7 @@ export const PostInvoicesCreatePreviewInput = /* @__PURE__ */ initializeSchema(
                               ),
                             ],
                           ).annotate({ title: "billing_schedules_applies_to" }),
-                        ),
+                        ).check(Schema.isMaxLength(20)),
                       ),
                       bill_until: Schema.optionalKey(
                         Schema.StructWithRest(
@@ -2786,7 +3082,15 @@ export const PostInvoicesCreatePreviewInput = /* @__PURE__ */ initializeSchema(
                                     Schema.Literal("year"),
                                   ]),
                                   interval_count: Schema.optionalKey(
-                                    Schema.Number.check(Schema.isInt()),
+                                    Schema.Number.check(
+                                      Schema.isInt(),
+                                      Schema.isGreaterThanOrEqualTo(1).annotate(
+                                        {
+                                          expected:
+                                            "a value greater than or equal to 1",
+                                        },
+                                      ),
+                                    ),
                                   ),
                                 }),
                                 [
@@ -2804,7 +3108,13 @@ export const PostInvoicesCreatePreviewInput = /* @__PURE__ */ initializeSchema(
                             timestamp: Schema.optionalKey(
                               Schema.Number.annotate({
                                 format: "unix-time",
-                              }).check(Schema.isInt()),
+                              }).check(
+                                Schema.isInt(),
+                                Schema.isGreaterThanOrEqualTo(1).annotate({
+                                  expected:
+                                    "a value greater than or equal to 1",
+                                }),
+                              ),
                             ),
                             type: Schema.Union([
                               Schema.Literal("duration"),
@@ -2830,7 +3140,7 @@ export const PostInvoicesCreatePreviewInput = /* @__PURE__ */ initializeSchema(
                       ),
                     ],
                   ).annotate({ title: "billing_schedules_update_params" }),
-                ),
+                ).check(Schema.isMaxLength(20)),
                 Schema.Literal(""),
               ]),
             ),
@@ -2838,6 +3148,9 @@ export const PostInvoicesCreatePreviewInput = /* @__PURE__ */ initializeSchema(
               Schema.Union([
                 Schema.Number.annotate({ format: "unix-time" }).check(
                   Schema.isInt(),
+                  Schema.isGreaterThanOrEqualTo(1).annotate({
+                    expected: "a value greater than or equal to 1",
+                  }),
                 ),
                 Schema.Literal(""),
                 Schema.Union([
@@ -2863,7 +3176,12 @@ export const PostInvoicesCreatePreviewInput = /* @__PURE__ */ initializeSchema(
                       Schema.Union([
                         Schema.StructWithRest(
                           Schema.Struct({
-                            usage_gte: Schema.Number.check(Schema.isInt()),
+                            usage_gte: Schema.Number.check(
+                              Schema.isInt(),
+                              Schema.isGreaterThanOrEqualTo(1).annotate({
+                                expected: "a value greater than or equal to 1",
+                              }),
+                            ),
                           }),
                           [
                             Schema.Record(
@@ -2922,7 +3240,7 @@ export const PostInvoicesCreatePreviewInput = /* @__PURE__ */ initializeSchema(
                               ),
                             ],
                           ).annotate({ title: "discounts_data_param" }),
-                        ),
+                        ).check(Schema.isMaxLength(20)),
                         Schema.Literal(""),
                       ]),
                     ),
@@ -2931,7 +3249,10 @@ export const PostInvoicesCreatePreviewInput = /* @__PURE__ */ initializeSchema(
                     ),
                     metadata: Schema.optionalKey(
                       Schema.Union([
-                        Schema.Record(Schema.String, Schema.String),
+                        Schema.Record(
+                          Schema.String,
+                          Schema.String.check(Schema.isMaxCodePoints(500)),
+                        ),
                         Schema.Literal(""),
                       ]),
                     ),
@@ -2956,7 +3277,13 @@ export const PostInvoicesCreatePreviewInput = /* @__PURE__ */ initializeSchema(
                                 Schema.Literal("year"),
                               ]),
                               interval_count: Schema.optionalKey(
-                                Schema.Number.check(Schema.isInt()),
+                                Schema.Number.check(
+                                  Schema.isInt(),
+                                  Schema.isGreaterThanOrEqualTo(1).annotate({
+                                    expected:
+                                      "a value greater than or equal to 1",
+                                  }),
+                                ),
                               ),
                             }),
                             [
@@ -2976,7 +3303,18 @@ export const PostInvoicesCreatePreviewInput = /* @__PURE__ */ initializeSchema(
                             ]),
                           ),
                           unit_amount: Schema.optionalKey(
-                            Schema.Number.check(Schema.isInt()),
+                            Schema.Number.check(
+                              Schema.isInt(),
+                              Schema.isGreaterThanOrEqualTo(0).annotate({
+                                expected: "a value greater than or equal to 0",
+                              }),
+                              Schema.isLessThanOrEqualTo(
+                                99999999999999,
+                              ).annotate({
+                                expected:
+                                  "a value less than or equal to 99999999999999",
+                              }),
+                            ),
                           ),
                           unit_amount_decimal: Schema.optionalKey(
                             Schema.String.annotate({ format: "decimal" }),
@@ -2991,7 +3329,12 @@ export const PostInvoicesCreatePreviewInput = /* @__PURE__ */ initializeSchema(
                       ).annotate({ title: "recurring_price_data" }),
                     ),
                     quantity: Schema.optionalKey(
-                      Schema.Number.check(Schema.isInt()),
+                      Schema.Number.check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(0).annotate({
+                          expected: "a value greater than or equal to 0",
+                        }),
+                      ),
                     ),
                     tax_rates: Schema.optionalKey(
                       Schema.Union([
@@ -3009,11 +3352,14 @@ export const PostInvoicesCreatePreviewInput = /* @__PURE__ */ initializeSchema(
                     ),
                   ],
                 ).annotate({ title: "subscription_item_update_params" }),
-              ),
+              ).check(Schema.isMaxLength(100)),
             ),
             metadata: Schema.optionalKey(
               Schema.Union([
-                Schema.Record(Schema.String, Schema.String),
+                Schema.Record(
+                  Schema.String,
+                  Schema.String.check(Schema.isMaxCodePoints(500)),
+                ),
                 Schema.Literal(""),
               ]),
             ),
@@ -3097,12 +3443,18 @@ export const PostInvoicesCreatePreviewInput = /* @__PURE__ */ initializeSchema(
             proration_date: Schema.optionalKey(
               Schema.Number.annotate({ format: "unix-time" }).check(
                 Schema.isInt(),
+                Schema.isGreaterThanOrEqualTo(1).annotate({
+                  expected: "a value greater than or equal to 1",
+                }),
               ),
             ),
             resume_at: Schema.optionalKey(Schema.Literal("now")),
             start_date: Schema.optionalKey(
               Schema.Number.annotate({ format: "unix-time" }).check(
                 Schema.isInt(),
+                Schema.isGreaterThanOrEqualTo(1).annotate({
+                  expected: "a value greater than or equal to 1",
+                }),
               ),
             ),
             trial_end: Schema.optionalKey(
@@ -3110,6 +3462,9 @@ export const PostInvoicesCreatePreviewInput = /* @__PURE__ */ initializeSchema(
                 Schema.Literal("now"),
                 Schema.Number.annotate({ format: "unix-time" }).check(
                   Schema.isInt(),
+                  Schema.isGreaterThanOrEqualTo(1).annotate({
+                    expected: "a value greater than or equal to 1",
+                  }),
                 ),
               ]),
             ),
@@ -3135,7 +3490,17 @@ export const GetInvoicesSearchInput = /* @__PURE__ */ initializeSchema(() =>
     expand: Schema.optionalKey(
       Schema.Array(Schema.String.check(Schema.isMaxCodePoints(5000))),
     ),
-    limit: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+    limit: Schema.optionalKey(
+      Schema.Number.check(
+        Schema.isInt(),
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+        Schema.isLessThanOrEqualTo(100).annotate({
+          expected: "a value less than or equal to 100",
+        }),
+      ),
+    ),
     page: Schema.optionalKey(Schema.String.check(Schema.isMaxCodePoints(5000))),
     query: Schema.String.check(Schema.isMaxCodePoints(5000)),
   }),
@@ -3154,7 +3519,9 @@ export const PostInvoicesInvoiceInput = /* @__PURE__ */ initializeSchema(() =>
   Schema.Struct({
     account_tax_ids: Schema.optionalKey(
       Schema.Union([
-        Schema.Array(Schema.String.check(Schema.isMaxCodePoints(5000))),
+        Schema.Array(Schema.String.check(Schema.isMaxCodePoints(5000))).check(
+          Schema.isMaxLength(100),
+        ),
         Schema.Literal(""),
       ]).annotate({
         description:
@@ -3165,7 +3532,12 @@ export const PostInvoicesInvoiceInput = /* @__PURE__ */ initializeSchema(() =>
       Schema.Number.annotate({
         description:
           "A fee in cents (or local equivalent) that will be applied to the invoice and transferred to the application owner's Stripe account. The request must be made with an OAuth key or the Stripe-Account header in order to take an application fee. For more information, see the application fees [documentation](https://docs.stripe.com/billing/invoices/connect#collecting-fees).",
-      }).check(Schema.isInt()),
+      }).check(
+        Schema.isInt(),
+        Schema.isGreaterThanOrEqualTo(0).annotate({
+          expected: "a value greater than or equal to 0",
+        }),
+      ),
     ),
     auto_advance: Schema.optionalKey(
       Schema.Boolean.annotate({
@@ -3211,7 +3583,12 @@ export const PostInvoicesInvoiceInput = /* @__PURE__ */ initializeSchema(() =>
         description:
           "The time when this invoice should be scheduled to finalize (up to 5 years in the future). The invoice is finalized at this time if it's still in draft state. To turn off automatic finalization, set `auto_advance` to false.",
         format: "unix-time",
-      }).check(Schema.isInt()),
+      }).check(
+        Schema.isInt(),
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+      ),
     ),
     collection_method: Schema.optionalKey(
       Schema.Union([
@@ -3237,7 +3614,7 @@ export const PostInvoicesInvoiceInput = /* @__PURE__ */ initializeSchema(() =>
               ),
             ],
           ).annotate({ title: "custom_field_params" }),
-        ),
+        ).check(Schema.isMaxLength(4)),
         Schema.Literal(""),
       ]).annotate({
         description:
@@ -3248,7 +3625,15 @@ export const PostInvoicesInvoiceInput = /* @__PURE__ */ initializeSchema(() =>
       Schema.Number.annotate({
         description:
           "The number of days from which the invoice is created until it is due. Only valid for invoices where `collection_method=send_invoice`. This field can only be updated on `draft` invoices.",
-      }).check(Schema.isInt()),
+      }).check(
+        Schema.isInt(),
+        Schema.isGreaterThanOrEqualTo(0).annotate({
+          expected: "a value greater than or equal to 0",
+        }),
+        Schema.isLessThanOrEqualTo(1826).annotate({
+          expected: "a value less than or equal to 1826",
+        }),
+      ),
     ),
     default_payment_method: Schema.optionalKey(
       Schema.String.annotate({
@@ -3302,7 +3687,7 @@ export const PostInvoicesInvoiceInput = /* @__PURE__ */ initializeSchema(() =>
               ),
             ],
           ).annotate({ title: "discounts_data_param" }),
-        ),
+        ).check(Schema.isMaxLength(20)),
         Schema.Literal(""),
       ]).annotate({
         description:
@@ -3314,11 +3699,21 @@ export const PostInvoicesInvoiceInput = /* @__PURE__ */ initializeSchema(() =>
         description:
           "The date on which payment for this invoice is due. Only valid for invoices where `collection_method=send_invoice`. This field can only be updated on `draft` invoices.",
         format: "unix-time",
-      }).check(Schema.isInt()),
+      }).check(
+        Schema.isInt(),
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+      ),
     ),
     effective_at: Schema.optionalKey(
       Schema.Union([
-        Schema.Number.annotate({ format: "unix-time" }).check(Schema.isInt()),
+        Schema.Number.annotate({ format: "unix-time" }).check(
+          Schema.isInt(),
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+        ),
         Schema.Literal(""),
       ]).annotate({
         description:
@@ -3359,7 +3754,10 @@ export const PostInvoicesInvoiceInput = /* @__PURE__ */ initializeSchema(() =>
     ),
     metadata: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.String),
+        Schema.Record(
+          Schema.String,
+          Schema.String.check(Schema.isMaxCodePoints(500)),
+        ),
         Schema.Literal(""),
       ]).annotate({
         description:
@@ -3606,7 +4004,15 @@ export const PostInvoicesInvoiceInput = /* @__PURE__ */ initializeSchema(() =>
                                   Schema.StructWithRest(
                                     Schema.Struct({
                                       count: Schema.optionalKey(
-                                        Schema.Number.check(Schema.isInt()),
+                                        Schema.Number.check(
+                                          Schema.isInt(),
+                                          Schema.isGreaterThanOrEqualTo(
+                                            1,
+                                          ).annotate({
+                                            expected:
+                                              "a value greater than or equal to 1",
+                                          }),
+                                        ),
                                       ),
                                       interval: Schema.optionalKey(
                                         Schema.Literal("month"),
@@ -3729,7 +4135,13 @@ export const PostInvoicesInvoiceInput = /* @__PURE__ */ initializeSchema(() =>
                           Schema.StructWithRest(
                             Schema.Struct({
                               amount: Schema.optionalKey(
-                                Schema.Number.check(Schema.isInt()),
+                                Schema.Number.check(
+                                  Schema.isInt(),
+                                  Schema.isGreaterThanOrEqualTo(1).annotate({
+                                    expected:
+                                      "a value greater than or equal to 1",
+                                  }),
+                                ),
                               ),
                               purpose: Schema.optionalKey(
                                 Schema.Union([
@@ -3781,7 +4193,15 @@ export const PostInvoicesInvoiceInput = /* @__PURE__ */ initializeSchema(() =>
                           ]),
                         ),
                         expires_after_seconds: Schema.optionalKey(
-                          Schema.Number.check(Schema.isInt()),
+                          Schema.Number.check(
+                            Schema.isInt(),
+                            Schema.isGreaterThanOrEqualTo(60).annotate({
+                              expected: "a value greater than or equal to 60",
+                            }),
+                            Schema.isLessThanOrEqualTo(1209600).annotate({
+                              expected: "a value less than or equal to 1209600",
+                            }),
+                          ),
                         ),
                       }),
                       [
@@ -3815,7 +4235,13 @@ export const PostInvoicesInvoiceInput = /* @__PURE__ */ initializeSchema(() =>
                           Schema.StructWithRest(
                             Schema.Struct({
                               amount: Schema.optionalKey(
-                                Schema.Number.check(Schema.isInt()),
+                                Schema.Number.check(
+                                  Schema.isInt(),
+                                  Schema.isGreaterThanOrEqualTo(1).annotate({
+                                    expected:
+                                      "a value greater than or equal to 1",
+                                  }),
+                                ),
                               ),
                               amount_type: Schema.optionalKey(
                                 Schema.Union([
@@ -3829,7 +4255,13 @@ export const PostInvoicesInvoiceInput = /* @__PURE__ */ initializeSchema(() =>
                               end_date: Schema.optionalKey(
                                 Schema.Number.annotate({
                                   format: "unix-time",
-                                }).check(Schema.isInt()),
+                                }).check(
+                                  Schema.isInt(),
+                                  Schema.isGreaterThanOrEqualTo(1).annotate({
+                                    expected:
+                                      "a value greater than or equal to 1",
+                                  }),
+                                ),
                               ),
                             }),
                             [
@@ -4058,7 +4490,12 @@ export const PostInvoicesInvoiceInput = /* @__PURE__ */ initializeSchema(() =>
           ),
           template_version: Schema.optionalKey(
             Schema.Union([
-              Schema.Number.check(Schema.isInt()),
+              Schema.Number.check(
+                Schema.isInt(),
+                Schema.isGreaterThanOrEqualTo(1).annotate({
+                  expected: "a value greater than or equal to 1",
+                }),
+              ),
               Schema.Literal(""),
             ]),
           ),
@@ -4098,7 +4535,17 @@ export const PostInvoicesInvoiceInput = /* @__PURE__ */ initializeSchema(() =>
                                 Schema.Literal("month"),
                                 Schema.Literal("week"),
                               ]),
-                              value: Schema.Number.check(Schema.isInt()),
+                              value: Schema.Number.check(
+                                Schema.isInt(),
+                                Schema.isGreaterThanOrEqualTo(1).annotate({
+                                  expected:
+                                    "a value greater than or equal to 1",
+                                }),
+                                Schema.isLessThanOrEqualTo(2400).annotate({
+                                  expected:
+                                    "a value less than or equal to 2400",
+                                }),
+                              ),
                             }),
                             [
                               Schema.Record(
@@ -4120,7 +4567,17 @@ export const PostInvoicesInvoiceInput = /* @__PURE__ */ initializeSchema(() =>
                                 Schema.Literal("month"),
                                 Schema.Literal("week"),
                               ]),
-                              value: Schema.Number.check(Schema.isInt()),
+                              value: Schema.Number.check(
+                                Schema.isInt(),
+                                Schema.isGreaterThanOrEqualTo(1).annotate({
+                                  expected:
+                                    "a value greater than or equal to 1",
+                                }),
+                                Schema.isLessThanOrEqualTo(2400).annotate({
+                                  expected:
+                                    "a value less than or equal to 2400",
+                                }),
+                              ),
                             }),
                             [
                               Schema.Record(
@@ -4147,7 +4604,12 @@ export const PostInvoicesInvoiceInput = /* @__PURE__ */ initializeSchema(() =>
                   fixed_amount: Schema.optionalKey(
                     Schema.StructWithRest(
                       Schema.Struct({
-                        amount: Schema.Number.check(Schema.isInt()),
+                        amount: Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(0).annotate({
+                            expected: "a value greater than or equal to 0",
+                          }),
+                        ),
                         currency: Schema.String.annotate({
                           format: "currency",
                         }),
@@ -4156,7 +4618,13 @@ export const PostInvoicesInvoiceInput = /* @__PURE__ */ initializeSchema(() =>
                             Schema.String,
                             Schema.StructWithRest(
                               Schema.Struct({
-                                amount: Schema.Number.check(Schema.isInt()),
+                                amount: Schema.Number.check(
+                                  Schema.isInt(),
+                                  Schema.isGreaterThanOrEqualTo(0).annotate({
+                                    expected:
+                                      "a value greater than or equal to 0",
+                                  }),
+                                ),
                                 tax_behavior: Schema.optionalKey(
                                   Schema.Union([
                                     Schema.Literal("exclusive"),
@@ -4174,6 +4642,10 @@ export const PostInvoicesInvoiceInput = /* @__PURE__ */ initializeSchema(() =>
                                 ),
                               ],
                             ).annotate({ title: "currency_option" }),
+                          ).check(
+                            Schema.isMinProperties(1).annotate({
+                              expected: "a value with at least 1 entry",
+                            }),
                           ),
                         ),
                       }),
@@ -4186,7 +4658,10 @@ export const PostInvoicesInvoiceInput = /* @__PURE__ */ initializeSchema(() =>
                     ).annotate({ title: "fixed_amount" }),
                   ),
                   metadata: Schema.optionalKey(
-                    Schema.Record(Schema.String, Schema.String),
+                    Schema.Record(
+                      Schema.String,
+                      Schema.String.check(Schema.isMaxCodePoints(500)),
+                    ),
                   ),
                   tax_behavior: Schema.optionalKey(
                     Schema.Union([
@@ -4284,7 +4759,17 @@ export const PostInvoicesInvoiceInput = /* @__PURE__ */ initializeSchema(() =>
       Schema.Union([
         Schema.StructWithRest(
           Schema.Struct({
-            amount: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+            amount: Schema.optionalKey(
+              Schema.Number.check(
+                Schema.isInt(),
+                Schema.isGreaterThanOrEqualTo(1).annotate({
+                  expected: "a value greater than or equal to 1",
+                }),
+                Schema.isLessThanOrEqualTo(999999999999).annotate({
+                  expected: "a value less than or equal to 999999999999",
+                }),
+              ),
+            ),
             destination: Schema.String,
           }),
           [
@@ -4323,7 +4808,10 @@ export const PostInvoicesInvoiceAddLinesInput =
       ),
       invoice_metadata: Schema.optionalKey(
         Schema.Union([
-          Schema.Record(Schema.String, Schema.String),
+          Schema.Record(
+            Schema.String,
+            Schema.String.check(Schema.isMaxCodePoints(500)),
+          ),
           Schema.Literal(""),
         ]).annotate({
           description:
@@ -4360,7 +4848,7 @@ export const PostInvoicesInvoiceAddLinesInput =
                       ),
                     ],
                   ).annotate({ title: "discounts_data_param" }),
-                ),
+                ).check(Schema.isMaxLength(20)),
                 Schema.Literal(""),
               ]),
             ),
@@ -4369,7 +4857,10 @@ export const PostInvoicesInvoiceAddLinesInput =
             ),
             metadata: Schema.optionalKey(
               Schema.Union([
-                Schema.Record(Schema.String, Schema.String),
+                Schema.Record(
+                  Schema.String,
+                  Schema.String.check(Schema.isMaxCodePoints(500)),
+                ),
                 Schema.Literal(""),
               ]),
             ),
@@ -4378,9 +4869,15 @@ export const PostInvoicesInvoiceAddLinesInput =
                 Schema.Struct({
                   end: Schema.Number.annotate({ format: "unix-time" }).check(
                     Schema.isInt(),
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
                   ),
                   start: Schema.Number.annotate({ format: "unix-time" }).check(
                     Schema.isInt(),
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
                   ),
                 }),
                 [
@@ -4404,9 +4901,19 @@ export const PostInvoicesInvoiceAddLinesInput =
                         description: Schema.optionalKey(
                           Schema.String.check(Schema.isMaxCodePoints(40000)),
                         ),
-                        images: Schema.optionalKey(Schema.Array(Schema.String)),
+                        images: Schema.optionalKey(
+                          Schema.Array(
+                            Schema.String.check(
+                              Schema.isMinLength(1),
+                              Schema.isMaxCodePoints(2048),
+                            ),
+                          ),
+                        ),
                         metadata: Schema.optionalKey(
-                          Schema.Record(Schema.String, Schema.String),
+                          Schema.Record(
+                            Schema.String,
+                            Schema.String.check(Schema.isMaxCodePoints(500)),
+                          ),
                         ),
                         name: Schema.String.check(Schema.isMaxCodePoints(5000)),
                         tax_code: Schema.optionalKey(
@@ -4457,7 +4964,16 @@ export const PostInvoicesInvoiceAddLinesInput =
                     ]),
                   ),
                   unit_amount: Schema.optionalKey(
-                    Schema.Number.check(Schema.isInt()),
+                    Schema.Number.check(
+                      Schema.isInt(),
+                      Schema.isGreaterThanOrEqualTo(0).annotate({
+                        expected: "a value greater than or equal to 0",
+                      }),
+                      Schema.isLessThanOrEqualTo(99999999999999).annotate({
+                        expected:
+                          "a value less than or equal to 99999999999999",
+                      }),
+                    ),
                   ),
                   unit_amount_decimal: Schema.optionalKey(
                     Schema.String.annotate({ format: "decimal" }),
@@ -4486,7 +5002,14 @@ export const PostInvoicesInvoiceAddLinesInput =
                 ],
               ).annotate({ title: "pricing_param" }),
             ),
-            quantity: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+            quantity: Schema.optionalKey(
+              Schema.Number.check(
+                Schema.isInt(),
+                Schema.isGreaterThanOrEqualTo(0).annotate({
+                  expected: "a value greater than or equal to 0",
+                }),
+              ),
+            ),
             quantity_decimal: Schema.optionalKey(
               Schema.String.annotate({ format: "decimal" }),
             ),
@@ -4521,7 +5044,15 @@ export const PostInvoicesInvoiceAddLinesInput =
                               Schema.Literal("state"),
                             ]),
                           ),
-                          percentage: Schema.Number.check(Schema.isFinite()),
+                          percentage: Schema.Number.check(
+                            Schema.isFinite(),
+                            Schema.isGreaterThanOrEqualTo(0).annotate({
+                              expected: "a value greater than or equal to 0",
+                            }),
+                            Schema.isLessThanOrEqualTo(100).annotate({
+                              expected: "a value less than or equal to 100",
+                            }),
+                          ),
                           state: Schema.optionalKey(
                             Schema.String.check(Schema.isMaxCodePoints(5000)),
                           ),
@@ -4593,7 +5124,7 @@ export const PostInvoicesInvoiceAddLinesInput =
                       ),
                     ],
                   ).annotate({ title: "tax_amount_param" }),
-                ),
+                ).check(Schema.isMaxLength(20)),
                 Schema.Literal(""),
               ]),
             ),
@@ -4611,7 +5142,9 @@ export const PostInvoicesInvoiceAddLinesInput =
             ),
           ],
         ).annotate({ title: "lines_data_param" }),
-      ).annotate({ description: "The line items to add." }),
+      )
+        .annotate({ description: "The line items to add." })
+        .check(Schema.isMaxLength(50)),
       invoice: Schema.String.check(Schema.isMaxCodePoints(5000)),
     }),
   );
@@ -4726,7 +5259,7 @@ export const PostInvoicesInvoiceLinesLineItemIdInput =
                 ),
               ],
             ).annotate({ title: "discounts_data_param" }),
-          ),
+          ).check(Schema.isMaxLength(20)),
           Schema.Literal(""),
         ]).annotate({
           description:
@@ -4743,11 +5276,14 @@ export const PostInvoicesInvoiceLinesLineItemIdInput =
       ),
       metadata: Schema.optionalKey(
         Schema.Union([
-          Schema.Record(Schema.String, Schema.String),
+          Schema.Record(
+            Schema.String,
+            Schema.String.check(Schema.isMaxCodePoints(500)),
+          ),
           Schema.Literal(""),
         ]).annotate({
           description:
-            "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`. For [type=subscription](/api/invoices/line_item) line items, the incoming metadata specified on the request is directly used to set this value, in contrast to [type=invoiceitem](/api/invoices/line_item) line items, where any existing metadata on the invoice line is merged with the incoming data.",
+            "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`. For line items whose [parent.type](/api/invoice-line-item/object#invoice_line_item_object-parent-type) is `subscription_item_details` and that weren't generated from an invoice item, the incoming metadata specified on the request is directly used to set this value, in contrast to line items generated from an invoice item (`parent.type` is `invoice_item_details`, or `parent.subscription_item_details.invoice_item` is set, as for prorations), where any existing metadata on the invoice line is merged with the incoming data.",
         }),
       ),
       period: Schema.optionalKey(
@@ -4755,9 +5291,15 @@ export const PostInvoicesInvoiceLinesLineItemIdInput =
           Schema.Struct({
             end: Schema.Number.annotate({ format: "unix-time" }).check(
               Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(1).annotate({
+                expected: "a value greater than or equal to 1",
+              }),
             ),
             start: Schema.Number.annotate({ format: "unix-time" }).check(
               Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(1).annotate({
+                expected: "a value greater than or equal to 1",
+              }),
             ),
           }),
           [
@@ -4785,9 +5327,19 @@ export const PostInvoicesInvoiceLinesLineItemIdInput =
                   description: Schema.optionalKey(
                     Schema.String.check(Schema.isMaxCodePoints(40000)),
                   ),
-                  images: Schema.optionalKey(Schema.Array(Schema.String)),
+                  images: Schema.optionalKey(
+                    Schema.Array(
+                      Schema.String.check(
+                        Schema.isMinLength(1),
+                        Schema.isMaxCodePoints(2048),
+                      ),
+                    ),
+                  ),
                   metadata: Schema.optionalKey(
-                    Schema.Record(Schema.String, Schema.String),
+                    Schema.Record(
+                      Schema.String,
+                      Schema.String.check(Schema.isMaxCodePoints(500)),
+                    ),
                   ),
                   name: Schema.String.check(Schema.isMaxCodePoints(5000)),
                   tax_code: Schema.optionalKey(
@@ -4831,7 +5383,15 @@ export const PostInvoicesInvoiceLinesLineItemIdInput =
               ]),
             ),
             unit_amount: Schema.optionalKey(
-              Schema.Number.check(Schema.isInt()),
+              Schema.Number.check(
+                Schema.isInt(),
+                Schema.isGreaterThanOrEqualTo(0).annotate({
+                  expected: "a value greater than or equal to 0",
+                }),
+                Schema.isLessThanOrEqualTo(99999999999999).annotate({
+                  expected: "a value less than or equal to 99999999999999",
+                }),
+              ),
             ),
             unit_amount_decimal: Schema.optionalKey(
               Schema.String.annotate({ format: "decimal" }),
@@ -4871,7 +5431,12 @@ export const PostInvoicesInvoiceLinesLineItemIdInput =
         Schema.Number.annotate({
           description:
             "Non-negative integer. The quantity of units for the line item. Use `quantity_decimal` instead to provide decimal precision. This field will be deprecated in favor of `quantity_decimal` in a future version.",
-        }).check(Schema.isInt()),
+        }).check(
+          Schema.isInt(),
+          Schema.isGreaterThanOrEqualTo(0).annotate({
+            expected: "a value greater than or equal to 0",
+          }),
+        ),
       ),
       quantity_decimal: Schema.optionalKey(
         Schema.String.annotate({
@@ -4911,7 +5476,15 @@ export const PostInvoicesInvoiceLinesLineItemIdInput =
                         Schema.Literal("state"),
                       ]),
                     ),
-                    percentage: Schema.Number.check(Schema.isFinite()),
+                    percentage: Schema.Number.check(
+                      Schema.isFinite(),
+                      Schema.isGreaterThanOrEqualTo(0).annotate({
+                        expected: "a value greater than or equal to 0",
+                      }),
+                      Schema.isLessThanOrEqualTo(100).annotate({
+                        expected: "a value less than or equal to 100",
+                      }),
+                    ),
                     state: Schema.optionalKey(
                       Schema.String.check(Schema.isMaxCodePoints(5000)),
                     ),
@@ -4983,11 +5556,11 @@ export const PostInvoicesInvoiceLinesLineItemIdInput =
                 ),
               ],
             ).annotate({ title: "tax_amount_param" }),
-          ),
+          ).check(Schema.isMaxLength(20)),
           Schema.Literal(""),
         ]).annotate({
           description:
-            "A list of up to 20 tax amounts for this line item. This can be useful if you calculate taxes on your own or use a third-party to calculate them. You cannot set tax amounts if any line item has [tax_rates](https://docs.stripe.com/api/invoices/line_item#invoice_line_item_object-tax_rates) or if the invoice has [default_tax_rates](https://docs.stripe.com/api/invoices/object#invoice_object-default_tax_rates) or uses [automatic tax](https://docs.stripe.com/tax/invoicing). Pass an empty string to remove previously defined tax amounts.",
+            "A list of up to 20 tax amounts for this line item. This can be useful if you calculate taxes on your own or use a third-party to calculate them. You cannot set tax amounts if any line item has [tax_rates](/api/invoice-line-item/bulk#bulk_add_lines-lines-tax_rates) or if the invoice has [default_tax_rates](https://docs.stripe.com/api/invoices/object#invoice_object-default_tax_rates) or uses [automatic tax](https://docs.stripe.com/tax/invoicing). Pass an empty string to remove previously defined tax amounts.",
         }),
       ),
       tax_rates: Schema.optionalKey(
@@ -5089,7 +5662,10 @@ export const PostInvoicesInvoiceRemoveLinesInput =
       ),
       invoice_metadata: Schema.optionalKey(
         Schema.Union([
-          Schema.Record(Schema.String, Schema.String),
+          Schema.Record(
+            Schema.String,
+            Schema.String.check(Schema.isMaxCodePoints(500)),
+          ),
           Schema.Literal(""),
         ]).annotate({
           description:
@@ -5112,7 +5688,9 @@ export const PostInvoicesInvoiceRemoveLinesInput =
             ),
           ],
         ).annotate({ title: "lines_data_param" }),
-      ).annotate({ description: "The line items to remove." }),
+      )
+        .annotate({ description: "The line items to remove." })
+        .check(Schema.isMaxLength(50)),
       invoice: Schema.String.check(Schema.isMaxCodePoints(5000)),
     }),
   );
@@ -5135,11 +5713,14 @@ export const PostInvoicesInvoiceUpdateLinesInput =
       ),
       invoice_metadata: Schema.optionalKey(
         Schema.Union([
-          Schema.Record(Schema.String, Schema.String),
+          Schema.Record(
+            Schema.String,
+            Schema.String.check(Schema.isMaxCodePoints(500)),
+          ),
           Schema.Literal(""),
         ]).annotate({
           description:
-            "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`. For [type=subscription](https://docs.stripe.com/api/invoices/line_item#invoice_line_item_object-type) line items, the incoming metadata specified on the request is directly used to set this value, in contrast to [type=invoiceitem](api/invoices/line_item#invoice_line_item_object-type) line items, where any existing metadata on the invoice line is merged with the incoming data.",
+            "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
         }),
       ),
       lines: Schema.Array(
@@ -5172,14 +5753,17 @@ export const PostInvoicesInvoiceUpdateLinesInput =
                       ),
                     ],
                   ).annotate({ title: "discounts_data_param" }),
-                ),
+                ).check(Schema.isMaxLength(20)),
                 Schema.Literal(""),
               ]),
             ),
             id: Schema.String.check(Schema.isMaxCodePoints(5000)),
             metadata: Schema.optionalKey(
               Schema.Union([
-                Schema.Record(Schema.String, Schema.String),
+                Schema.Record(
+                  Schema.String,
+                  Schema.String.check(Schema.isMaxCodePoints(500)),
+                ),
                 Schema.Literal(""),
               ]),
             ),
@@ -5188,9 +5772,15 @@ export const PostInvoicesInvoiceUpdateLinesInput =
                 Schema.Struct({
                   end: Schema.Number.annotate({ format: "unix-time" }).check(
                     Schema.isInt(),
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
                   ),
                   start: Schema.Number.annotate({ format: "unix-time" }).check(
                     Schema.isInt(),
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
                   ),
                 }),
                 [
@@ -5214,9 +5804,19 @@ export const PostInvoicesInvoiceUpdateLinesInput =
                         description: Schema.optionalKey(
                           Schema.String.check(Schema.isMaxCodePoints(40000)),
                         ),
-                        images: Schema.optionalKey(Schema.Array(Schema.String)),
+                        images: Schema.optionalKey(
+                          Schema.Array(
+                            Schema.String.check(
+                              Schema.isMinLength(1),
+                              Schema.isMaxCodePoints(2048),
+                            ),
+                          ),
+                        ),
                         metadata: Schema.optionalKey(
-                          Schema.Record(Schema.String, Schema.String),
+                          Schema.Record(
+                            Schema.String,
+                            Schema.String.check(Schema.isMaxCodePoints(500)),
+                          ),
                         ),
                         name: Schema.String.check(Schema.isMaxCodePoints(5000)),
                         tax_code: Schema.optionalKey(
@@ -5267,7 +5867,16 @@ export const PostInvoicesInvoiceUpdateLinesInput =
                     ]),
                   ),
                   unit_amount: Schema.optionalKey(
-                    Schema.Number.check(Schema.isInt()),
+                    Schema.Number.check(
+                      Schema.isInt(),
+                      Schema.isGreaterThanOrEqualTo(0).annotate({
+                        expected: "a value greater than or equal to 0",
+                      }),
+                      Schema.isLessThanOrEqualTo(99999999999999).annotate({
+                        expected:
+                          "a value less than or equal to 99999999999999",
+                      }),
+                    ),
                   ),
                   unit_amount_decimal: Schema.optionalKey(
                     Schema.String.annotate({ format: "decimal" }),
@@ -5296,7 +5905,14 @@ export const PostInvoicesInvoiceUpdateLinesInput =
                 ],
               ).annotate({ title: "pricing_param" }),
             ),
-            quantity: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+            quantity: Schema.optionalKey(
+              Schema.Number.check(
+                Schema.isInt(),
+                Schema.isGreaterThanOrEqualTo(0).annotate({
+                  expected: "a value greater than or equal to 0",
+                }),
+              ),
+            ),
             quantity_decimal: Schema.optionalKey(
               Schema.String.annotate({ format: "decimal" }),
             ),
@@ -5331,7 +5947,15 @@ export const PostInvoicesInvoiceUpdateLinesInput =
                               Schema.Literal("state"),
                             ]),
                           ),
-                          percentage: Schema.Number.check(Schema.isFinite()),
+                          percentage: Schema.Number.check(
+                            Schema.isFinite(),
+                            Schema.isGreaterThanOrEqualTo(0).annotate({
+                              expected: "a value greater than or equal to 0",
+                            }),
+                            Schema.isLessThanOrEqualTo(100).annotate({
+                              expected: "a value less than or equal to 100",
+                            }),
+                          ),
                           state: Schema.optionalKey(
                             Schema.String.check(Schema.isMaxCodePoints(5000)),
                           ),
@@ -5403,7 +6027,7 @@ export const PostInvoicesInvoiceUpdateLinesInput =
                       ),
                     ],
                   ).annotate({ title: "tax_amount_param" }),
-                ),
+                ).check(Schema.isMaxLength(20)),
                 Schema.Literal(""),
               ]),
             ),
@@ -5421,7 +6045,9 @@ export const PostInvoicesInvoiceUpdateLinesInput =
             ),
           ],
         ).annotate({ title: "lines_data_param" }),
-      ).annotate({ description: "The line items to update." }),
+      )
+        .annotate({ description: "The line items to update." })
+        .check(Schema.isMaxLength(50)),
       invoice: Schema.String.check(Schema.isMaxCodePoints(5000)),
     }),
   );

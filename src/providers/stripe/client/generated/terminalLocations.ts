@@ -8,11 +8,14 @@ import {
   Stripeerror,
   Stripeterminal_location,
 } from "./models/common.js";
-import { schemaPattern_46 } from "./schemaPatterns.js";
+import { schemaPattern_50 } from "./schemaPatterns.js";
 
 const initializeSchema = /* @__PURE__ */ Fn.apply(undefined);
 export const GetTerminalLocationsInput = /* @__PURE__ */ initializeSchema(() =>
   Schema.Struct({
+    device_deploy_group: Schema.optionalKey(
+      Schema.String.check(Schema.isMaxCodePoints(5000)),
+    ),
     ending_before: Schema.optionalKey(
       Schema.String.check(Schema.isMaxCodePoints(5000)),
     ),
@@ -165,7 +168,10 @@ export const PostTerminalLocationsInput = /* @__PURE__ */ initializeSchema(() =>
     ),
     metadata: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.String),
+        Schema.Record(
+          Schema.String,
+          Schema.String.check(Schema.isMaxCodePoints(500)),
+        ),
         Schema.Literal(""),
       ]).annotate({
         description:
@@ -311,6 +317,12 @@ export const PostTerminalLocationsLocationInput =
             "The ID of a configuration that will be used to customize all readers in this location.",
         }),
       ),
+      device_deploy_groups: Schema.optionalKey(
+        Schema.Union([
+          Schema.Array(Schema.String.check(Schema.isMaxCodePoints(5000))),
+          Schema.Literal(""),
+        ]).annotate({ description: "An array of device deploy groups." }),
+      ),
       display_name: Schema.optionalKey(
         Schema.Union([
           Schema.String.check(Schema.isMaxCodePoints(1000)),
@@ -345,7 +357,10 @@ export const PostTerminalLocationsLocationInput =
       ),
       metadata: Schema.optionalKey(
         Schema.Union([
-          Schema.Record(Schema.String, Schema.String),
+          Schema.Record(
+            Schema.String,
+            Schema.String.check(Schema.isMaxCodePoints(500)),
+          ),
           Schema.Literal(""),
         ]).annotate({
           description:
@@ -388,7 +403,7 @@ export const GetTerminalLocationsOutput = /* @__PURE__ */ initializeSchema(() =>
       }),
       url: Schema.String.annotate({
         description: "The URL where this list can be accessed.",
-      }).check(Schema.isMaxCodePoints(5000), schemaPattern_46),
+      }).check(Schema.isMaxCodePoints(5000), schemaPattern_50),
     }),
     [
       Schema.Record(
@@ -443,7 +458,13 @@ export const GetTerminalLocationsOperation: StripeOperation & {
   method: "GET",
   path: "/v1/terminal/locations",
   pathParameters: [],
-  queryParameters: ["ending_before", "expand", "limit", "starting_after"],
+  queryParameters: [
+    "device_deploy_group",
+    "ending_before",
+    "expand",
+    "limit",
+    "starting_after",
+  ],
   contentType: "application/x-www-form-urlencoded",
   apiVersion: stripeApiVersion,
   baseUrl: stripeApiBaseUrl,

@@ -167,43 +167,63 @@ export const schemaPattern_45 = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 export const schemaPattern_46 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^\\/v1\\/terminal\\/locations", "u")),
+  Schema.isPattern(
+    new globalThis.RegExp("^\\/v1\\/terminal\\/deploy_plans", "u"),
+  ),
 );
 export const schemaPattern_47 = /* @__PURE__ */ initializeSchema(() =>
   Schema.isPattern(
-    new globalThis.RegExp("^\\/v1\\/test_helpers\\/test_clocks", "u"),
+    new globalThis.RegExp("^\\/v1\\/terminal\\/device_asset_versions", "u"),
   ),
 );
 export const schemaPattern_48 = /* @__PURE__ */ initializeSchema(() =>
   Schema.isPattern(
-    new globalThis.RegExp("^\\/v1\\/three_d_secure\\/authentications", "u"),
+    new globalThis.RegExp("^\\/v1\\/terminal\\/device_assets", "u"),
   ),
 );
 export const schemaPattern_49 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^\\/v1\\/topups", "u")),
+  Schema.isPattern(
+    new globalThis.RegExp("^\\/v1\\/terminal\\/device_deploy_groups", "u"),
+  ),
 );
 export const schemaPattern_50 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^\\/v1\\/transfers", "u")),
+  Schema.isPattern(new globalThis.RegExp("^\\/v1\\/terminal\\/locations", "u")),
 );
 export const schemaPattern_51 = /* @__PURE__ */ initializeSchema(() =>
   Schema.isPattern(
-    new globalThis.RegExp("^\\/v1\\/treasury\\/financial_accounts", "u"),
+    new globalThis.RegExp("^\\/v1\\/test_helpers\\/test_clocks", "u"),
   ),
 );
 export const schemaPattern_52 = /* @__PURE__ */ initializeSchema(() =>
   Schema.isPattern(
-    new globalThis.RegExp("^\\/v1\\/treasury\\/outbound_payments", "u"),
+    new globalThis.RegExp("^\\/v1\\/three_d_secure\\/authentications", "u"),
   ),
 );
 export const schemaPattern_53 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^\\/v1\\/webhook_endpoints", "u")),
+  Schema.isPattern(new globalThis.RegExp("^\\/v1\\/topups", "u")),
 );
 export const schemaPattern_54 = /* @__PURE__ */ initializeSchema(() =>
+  Schema.isPattern(new globalThis.RegExp("^\\/v1\\/transfers", "u")),
+);
+export const schemaPattern_55 = /* @__PURE__ */ initializeSchema(() =>
+  Schema.isPattern(
+    new globalThis.RegExp("^\\/v1\\/treasury\\/financial_accounts", "u"),
+  ),
+);
+export const schemaPattern_56 = /* @__PURE__ */ initializeSchema(() =>
+  Schema.isPattern(
+    new globalThis.RegExp("^\\/v1\\/treasury\\/outbound_payments", "u"),
+  ),
+);
+export const schemaPattern_57 = /* @__PURE__ */ initializeSchema(() =>
+  Schema.isPattern(new globalThis.RegExp("^\\/v1\\/webhook_endpoints", "u")),
+);
+export const schemaPattern_58 = /* @__PURE__ */ initializeSchema(() =>
   Schema.isPattern(
     new globalThis.RegExp("^\\/v1\\/financial_connections\\/accounts", "u"),
   ),
 );
-export const schemaPattern_55 = /* @__PURE__ */ initializeSchema(() =>
+export const schemaPattern_59 = /* @__PURE__ */ initializeSchema(() =>
   Schema.isPattern(
     new globalThis.RegExp("^\\/v1\\/treasury\\/transaction_entries", "u"),
   ),

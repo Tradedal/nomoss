@@ -8,7 +8,7 @@ import {
   Stripeerror,
   Stripewebhook_endpoint,
 } from "./models/common.js";
-import { schemaPattern_53 } from "./schemaPatterns.js";
+import { schemaPattern_57 } from "./schemaPatterns.js";
 
 const initializeSchema = /* @__PURE__ */ Fn.apply(undefined);
 export const GetWebhookEndpointsInput = /* @__PURE__ */ initializeSchema(() =>
@@ -159,6 +159,8 @@ export const PostWebhookEndpointsInput = /* @__PURE__ */ initializeSchema(() =>
         Schema.Literal("2026-08-26.dahlia"),
         Schema.Literal("2026-09-30.endive"),
         Schema.Literal("2026-10-28.endive"),
+        Schema.Literal("2026-11-18.endive"),
+        Schema.Literal("2026-12-16.endive"),
       ]).annotate({
         description:
           "Events sent to this endpoint will be generated with this Stripe Version instead of your account's default Stripe Version.",
@@ -413,9 +415,14 @@ export const PostWebhookEndpointsInput = /* @__PURE__ */ initializeSchema(() =>
         Schema.Literal("tax.settings.updated"),
         Schema.Literal("tax_rate.created"),
         Schema.Literal("tax_rate.updated"),
+        Schema.Literal("terminal.device_asset_version.app_review_approved"),
+        Schema.Literal("terminal.device_asset_version.app_review_rejected"),
         Schema.Literal("terminal.reader.action_failed"),
         Schema.Literal("terminal.reader.action_succeeded"),
         Schema.Literal("terminal.reader.action_updated"),
+        Schema.Literal("terminal.reader.deployment_deferred"),
+        Schema.Literal("terminal.reader.deployment_failed"),
+        Schema.Literal("terminal.reader.deployment_succeeded"),
         Schema.Literal("test_helpers.test_clock.advancing"),
         Schema.Literal("test_helpers.test_clock.created"),
         Schema.Literal("test_helpers.test_clock.deleted"),
@@ -483,7 +490,10 @@ export const PostWebhookEndpointsInput = /* @__PURE__ */ initializeSchema(() =>
     ),
     metadata: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.String),
+        Schema.Record(
+          Schema.String,
+          Schema.String.check(Schema.isMaxCodePoints(500)),
+        ),
         Schema.Literal(""),
       ]).annotate({
         description:
@@ -492,7 +502,7 @@ export const PostWebhookEndpointsInput = /* @__PURE__ */ initializeSchema(() =>
     ),
     url: Schema.String.annotate({
       description: "The URL of the webhook endpoint.",
-    }),
+    }).check(Schema.isMaxCodePoints(2048)),
   }),
 );
 export type PostWebhookEndpointsInput = typeof PostWebhookEndpointsInput.Type;
@@ -768,9 +778,14 @@ export const PostWebhookEndpointsWebhookEndpointInput =
             Schema.Literal("tax.settings.updated"),
             Schema.Literal("tax_rate.created"),
             Schema.Literal("tax_rate.updated"),
+            Schema.Literal("terminal.device_asset_version.app_review_approved"),
+            Schema.Literal("terminal.device_asset_version.app_review_rejected"),
             Schema.Literal("terminal.reader.action_failed"),
             Schema.Literal("terminal.reader.action_succeeded"),
             Schema.Literal("terminal.reader.action_updated"),
+            Schema.Literal("terminal.reader.deployment_deferred"),
+            Schema.Literal("terminal.reader.deployment_failed"),
+            Schema.Literal("terminal.reader.deployment_succeeded"),
             Schema.Literal("test_helpers.test_clock.advancing"),
             Schema.Literal("test_helpers.test_clock.created"),
             Schema.Literal("test_helpers.test_clock.deleted"),
@@ -847,7 +862,10 @@ export const PostWebhookEndpointsWebhookEndpointInput =
       ),
       metadata: Schema.optionalKey(
         Schema.Union([
-          Schema.Record(Schema.String, Schema.String),
+          Schema.Record(
+            Schema.String,
+            Schema.String.check(Schema.isMaxCodePoints(500)),
+          ),
           Schema.Literal(""),
         ]).annotate({
           description:
@@ -857,7 +875,7 @@ export const PostWebhookEndpointsWebhookEndpointInput =
       url: Schema.optionalKey(
         Schema.String.annotate({
           description: "The URL of the webhook endpoint.",
-        }),
+        }).check(Schema.isMinLength(1), Schema.isMaxCodePoints(2048)),
       ),
       webhook_endpoint: Schema.String.check(Schema.isMaxCodePoints(5000)),
     }),
@@ -886,7 +904,7 @@ export const GetWebhookEndpointsOutput = /* @__PURE__ */ initializeSchema(() =>
       }),
       url: Schema.String.annotate({
         description: "The URL where this list can be accessed.",
-      }).check(Schema.isMaxCodePoints(5000), schemaPattern_53),
+      }).check(Schema.isMaxCodePoints(5000), schemaPattern_57),
     }),
     [
       Schema.Record(
