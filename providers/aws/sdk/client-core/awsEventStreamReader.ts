@@ -51,7 +51,10 @@ const headerValueLengths: ReadonlyArray<number | undefined> = [
  * @see ../../../../refs/smithy/docs/source-2.0/aws/amazon-eventstream.rst (Headers Format and Amazon Event Semantics)
  * @see ../../../../node_modules/effect/src/Stream.ts (unfold and runFoldEffect)
  */
-const decodeHeaders = (bytes: Uint8Array, utf8: TextDecoder) => {
+const decodeHeaders = (
+  bytes: Uint8Array,
+  utf8: InstanceType<typeof TextDecoder>,
+) => {
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
 
   return Stream.unfold(0, (offset) =>

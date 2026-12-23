@@ -15,7 +15,7 @@ import {
  * job that the stack owns. Retrying after a denied read must finish the
  * original execution. Teardown must leave that execution absent in Amplify.
  *
- * @see ../../../../docs/application/resource-operations.md (Read a saved resource and Remove a resource)
+ * @see ../../../../docs/design/resource-operations.md (Read a saved resource and Remove a resource)
  */
 it.effect(
   "A retry completes the original Amplify job and removes it when the declaration disappears",

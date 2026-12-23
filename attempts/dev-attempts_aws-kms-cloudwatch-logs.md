@@ -22,10 +22,10 @@ Implement the native key lifecycle first so the log group can reference the key.
 
 ## Tasks
 
-- [ ] Add native KMS key and alias lifecycles. Let applications pass the declared key to Lambda and CloudWatch Logs. Verify access by the intended principal, denial after revocation, and a teardown that respects KMS key deletion semantics. [KMS coverage](../docs/application/aws-resource-coverage.md#kms)
+- [ ] Add native KMS key and alias lifecycles. Let applications pass the declared key to Lambda and CloudWatch Logs. Verify access by the intended principal, denial after revocation, and a teardown that respects KMS key deletion semantics. [KMS coverage](../docs/providers/aws-resource-coverage.md#kms)
 
-- [ ] Add the native CloudWatch log group lifecycle. Let a stack declare the function's log destination, retention, and KMS key. Invoke the deployed function to verify delivery, then check that the stack can change retention and remove its managed log group. [Logs coverage](../docs/application/aws-resource-coverage.md#logs)
+- [ ] Add the native CloudWatch log group lifecycle. Let a stack declare the function's log destination, retention, and KMS key. Invoke the deployed function to verify delivery, then check that the stack can change retention and remove its managed log group. [Logs coverage](../docs/providers/aws-resource-coverage.md#logs)
 
 ## References
 
-The [Lambda tracker](dev-attempts_aws-lambda.md) uses the key and log group in its deployment checks. The [AWS lifecycle contract](../docs/application/aws-resource-lifecycle-management.md) defines how declarations resolve provider values.
+The [Lambda tracker](dev-attempts_aws-lambda.md) uses the key and log group in its deployment checks. The [AWS lifecycle contract](../docs/design/aws-resource-lifecycle-management.md) defines how declarations resolve provider values.

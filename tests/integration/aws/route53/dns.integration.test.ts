@@ -172,7 +172,7 @@ const recordProps = (HostedZoneId: string, record: ResourceRecordSet) => {
  * records that must keep answering during adoption. Compare the live
  * records before and after apply, then change one routed member.
  *
- * @see ../../../../docs/application/resource-operations.md (Adopt an existing record set)
+ * @see ../../../../docs/design/resource-operations.md (Adopt an existing record set)
  */
 it.live(
   "Adopting retained records preserves DNS answers and lets Nomoss update one routed record",
@@ -353,7 +353,7 @@ it.live(
 /**
  * A stack taking over a hosted zone needs to preserve delegation and DNS
  * records that were already in use before it recorded ownership.
- * @see ../../../../docs/application/resource-operations.md
+ * @see ../../../../docs/design/resource-operations.md
  */
 it.live(
   "Adopting a zone preserves its DNS, leaves an empty plan, and prevents a second stack from claiming it",
@@ -489,7 +489,7 @@ it.live(
  * The first apply supplies the hosted zone ID and name servers. The next
  * apply must change the comment and owned tags on the same zone.
  *
- * @see ../../../../docs/application/resource-operations.md (Create a resource and Update a resource)
+ * @see ../../../../docs/design/resource-operations.md (Create a resource and Update a resource)
  */
 it.live(
   "Applying a public hosted zone comment update keeps its ID and name servers",
@@ -589,7 +589,7 @@ it.live(
  * uses that zone's ID for a child delegation. Removing either declaration
  * must preserve an unrelated record in the parent zone.
  *
- * @see ../../../../docs/application/resource-operations.md (Remove a resource)
+ * @see ../../../../docs/design/resource-operations.md (Remove a resource)
  */
 it.live.runIf(process.env.NOMOSS_LONG_INTEGRATION === "1")(
   "Updating TXT and child delegation records preserves the unrelated record through teardown",

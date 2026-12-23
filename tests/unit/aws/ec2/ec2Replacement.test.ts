@@ -100,7 +100,7 @@ it.effect(
  * the new ID of its VPC. The subnet must move before the stack retires the
  * old VPC.
  *
- * @see ../../../../docs/application/resource-operations.md (Replace a resource)
+ * @see ../../../../docs/design/resource-operations.md (Replace a resource)
  */
 it.effect(
   "An unchanged subnet moves when its VPC reference resolves to a successor",

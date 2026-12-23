@@ -18,7 +18,7 @@ Apply the repository's writing guides and the humanizer skill one specification 
 
 ## Completed work
 
-- [x] Rewrote the CLI workflow and infrastructure application API specifications while preserving accepted behavior and planned API status. [CLI workflow](../docs/application/cli-workflow.md)
+- [x] Rewrote the CLI workflow and infrastructure application API specifications while preserving accepted behavior and planned API status. [CLI workflow](../docs/cli/stack-commands.md)
 
 ## Tasks
 

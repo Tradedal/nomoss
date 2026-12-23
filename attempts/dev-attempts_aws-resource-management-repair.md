@@ -104,6 +104,23 @@ The four services share the [registry lookup](../providers/aws/management/resour
 
 ## Tasks
 
+### AWS management policies for messaging, identity, monitoring and DNS
+
+The [coverage table](../docs/providers/aws-resource-coverage.md#resource-types) includes 33 new policies. The [service integration suites](../docs/development/testing.md) exercise the following behavior in AWS.
+
+- [x] Move a KMS alias between keys and confirm that teardown schedules both keys for deletion.
+- [x] Update a CloudWatch composite alarm and dashboard. Replace a log stream, update metric and subscription filters, preserve unrelated filters and remove a Logs resource policy.
+- [x] Remove a queue from an SQS queue policy and confirm that the queue loses the grant.
+- [x] Change an IAM group's path and permissions while preserving independent grants. Exercise OIDC and SAML providers with public metadata.
+- [x] Change Cognito role assignments while preserving the identity pool.
+- [x] Verify SNS delivery to SQS, remove the subscription and check that delivery stops. Remove both forms of topic policy and confirm that the original permissions return.
+- [x] Manage a Route 53 health check and preserve unrelated records when changing and removing a record group.
+- [x] Change which events an [EventBridge pipe](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-pipes.html) delivers and verify that both queues survive pipe removal.
+- [ ] Verify KMS ReplicaKey in a second approved region.
+- [ ] Verify the remaining IAM credential, user, policy attachment, instance profile, server certificate and service-linked role operations in AWS. Follow the [IAM ownership and credential requirements](dev-attempts_aws-smithy-resource-generation.md#tasks).
+- [ ] Verify Cognito user pool groups, identity providers and resource servers in AWS.
+- [ ] Define how to protect the seed that IAM returns only when creating a VirtualMFADevice and how to resume enrollment after interruption. The generated declaration exposes only the serial number.
+
 ### Manage complete services with the generated SDK
 
 The [management registry](../providers/aws/generated/managementRegistry.ts) loads policies for App, Branch, Domain, Webhook, BackendEnvironment, Job and Deployment. The [app and branch policies](../providers/aws/management/amplify/applications.ts) share the service that prepares credentials, variables and tags. The scoped policy compiler passed after corrections to automatic branch settings and confirmation of partial requests. Full project type checking stopped under memory pressure. Keep subsequent checks scoped to one consumer at a time.
@@ -126,7 +143,7 @@ Commit `93e3c7bd` on `feat/route53-dns` contains the generated Lambda and Route 
 
 ### Expand AWS resource coverage
 
-- [ ] Establish a resource declaration source for EventBridge V2 buses, sources, subscribers and resource policies. The [client](../tools/awsServiceResources/sources/eventbridgev2.json) covers 25 operations. The pinned Registry defines the original EventBridge bus. V2 creation takes storage and encryption settings, and V2 updates identify the bus by ARN. Verify the V2 identity through creation, update and removal before listing a managed type in the [coverage guide](../docs/application/aws-resource-coverage.md).
+- [ ] Establish a resource declaration source for EventBridge V2 buses, sources, subscribers and resource policies. The [client](../tools/awsServiceResources/sources/eventbridgev2.json) covers 25 operations. The pinned Registry defines the original EventBridge bus. V2 creation takes storage and encryption settings, and V2 updates identify the bus by ARN. Verify the V2 identity through creation, update and removal before listing a managed type in the [coverage guide](../docs/providers/aws-resource-coverage.md).
 
 These changes let stacks manage workloads and settings beyond the workflows that passed above.
 

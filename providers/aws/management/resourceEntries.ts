@@ -10,7 +10,7 @@ import {
  * declaration. Policies can change individual entries or replace a collection
  * while preserving unrelated entries from the provider observation.
  *
- * @see ../../../docs/application/resource-operations.md (Update a resource)
+ * @see ../../../docs/design/resource-operations.md (Update a resource)
  * @see ../../../refs/effect/packages/effect/src/Context.ts (Service)
  */
 export class AwsResourceEntries extends Context.Service<AwsResourceEntries>()(

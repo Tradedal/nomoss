@@ -2,15 +2,13 @@
 
 <p align="center"><strong>Rolling infra gathers</strong> <img src="https://raw.githubusercontent.com/Tradedal/nomoss/v0.0.7/media/nomoss-logo.png" alt="Nomoss" width="168" align="middle"></p>
 
-**Status:** Experimental
-
-`@nomoss/tastytrade-sdk` is the client for the [Tastytrade HTTP API](https://developer.tastytrade.com/). It gives TypeScript applications typed requests and results for brokerage operations.
+The Tastytrade SDK exposes the [Tastytrade HTTP API](https://developer.tastytrade.com/) through Effect. An application can request balances and positions for the brokerage accounts available to its OAuth session.
 
 ## Support
 
-The SDK can list accounts and read balances and positions. The instruments API includes option chains for equities and futures. The SDK also calls the HTTP APIs for market data, orders, transactions, and backtesting. It can retrieve a quote token. Use a separate client to open a [market data or account WebSocket connection](https://developer.tastytrade.com/docs/concepts/streaming/).
+The instruments API includes option chains for equities and futures. The SDK also calls the HTTP APIs for market data, orders, transactions, and backtesting. It can retrieve a quote token. Use a separate client to open a [market data or account WebSocket connection](https://developer.tastytrade.com/docs/concepts/streaming/).
 
-## Install
+## Installation
 
 Use Node.js 24 or later. The example uses the Node platform package to read the configuration file and send HTTP requests.
 
@@ -18,17 +16,15 @@ Use Node.js 24 or later. The example uses the Node platform package to read the 
 npm install @nomoss/tastytrade-sdk effect@4.2.1 @effect/platform-node@4.2.1
 ```
 
-## Configure OAuth
+## OAuth configuration
 
 Set `TASTYTRADE_ENVIRONMENT` to `sandbox` or `production`. Set `TASTYTRADE_CLIENT_SECRET` and `TASTYTRADE_REFRESH_TOKEN` to credentials for that environment. Use your shell or an ignored `.env` in the directory where you run the program. Shell values take precedence for each variable.
 
-## Examples
+## Count accounts available to the OAuth session
 
-Both examples count the accounts in the OAuth session. The request uses `me` to select the Tastytrade user who authorized that session. It only reads account data.
+Pass `me` as `customer_id` to request the accounts of the user who authorized the session. A successful response with an empty `items` array means the session has no accounts to display.
 
-### Use with Effect
-
-Provide the OAuth configuration, file system, and HTTP client in one Layer. TypeScript checks that these services are available, and each API group can use the same OAuth session. Save this as `accounts.mts` and use `yield* countAccounts` inside an Effect program.
+Save this as `accounts.mts`. In an Effect program, `yield* countAccounts` returns the number of entries in the response. Authentication failures propagate to the caller, so a rejected request remains distinct from a count of zero.
 
 ```ts
 import { NodeFileSystem, NodeHttpClient } from "@effect/platform-node";
@@ -55,9 +51,9 @@ export const countAccounts = Effect.gen(function* () {
 }).pipe(Effect.provide(clientLayer));
 ```
 
-### Use from TypeScript
+### Print the account count from Node.js
 
-Save this as `run-accounts.mts` next to `accounts.mts` and run `node run-accounts.mts`. It prints the count or reports the failure from the request.
+Save this as `run-accounts.mts` beside `accounts.mts`. Run `node run-accounts.mts` to print the number of accounts available to the session. If the request fails, `Effect.runPromise` rejects the promise and the script reports the error.
 
 ```ts
 import { Effect } from "effect";
@@ -71,13 +67,7 @@ try {
 }
 ```
 
-## Additional features
-
-When the access token expires, the SDK renews it on the next request. From a Nomoss checkout, run `yarn nomoss tastytrade accounts` to print the account numbers and authority levels available to the session.
-
-## Documentation
-
-The [CLI example and generation guide](../../../examples/tastytrade/README.md) shows how to list accounts from a checkout and regenerate the clients from the provider specifications.
+The SDK renews expired access tokens on the next request.
 
 ## License
 

@@ -6,7 +6,7 @@ Keep this section at the top. Combine related tasks as they finish and record th
 
 ## Scope statement
 
-`@nomoss/aws` exports clients for all 435 services in the pinned catalog. Commit `ebcb46a5` on `feat/aws-remaining-sdk-clients` in `.nomoss/worktrees/aws-remaining-sdk-clients` completes generation. The integration target is local `dev`. See the [coverage reference](../docs/application/aws-sdk-client-coverage.md) for each import and its call verification.
+`@nomoss/aws` exports clients for all 435 services in the pinned catalog. Commit `ebcb46a5` on `feat/aws-remaining-sdk-clients` in `.nomoss/worktrees/aws-remaining-sdk-clients` completes generation. The integration target is local `dev`. See the [coverage reference](../docs/sdk/aws-sdk-client-coverage.md) for each import and its call verification.
 
 ## Direction
 

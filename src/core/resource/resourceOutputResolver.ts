@@ -381,7 +381,7 @@ export class ResourceOutputResolver extends Context.Service<ResourceOutputResolv
        * Apply checks every reference and validates the complete provider
        * request. A missing output stops the mutation until the source exists.
        *
-       * @see ../../../docs/application/resource-operations.md (Create a resource)
+       * @see ../../../docs/design/resource-operations.md (Create a resource)
        */
       const resolveNode = (
         node: ResourceNode,

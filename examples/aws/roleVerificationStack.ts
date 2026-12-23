@@ -1,9 +1,6 @@
-import { AwsProviderLive } from "@nomoss/aws-provider";
-import { awsClientConfigurationLayerLive } from "@nomoss/aws-provider/client-configuration";
 import { AWSRole } from "@nomoss/aws-provider/resources/iam/role";
 import { AwsArnFromString } from "@nomoss/aws-sdk-core/model";
-import { Config, Console, Effect, Layer, Schema } from "effect";
-import { localState } from "nomoss/core";
+import { Config, Console, Effect, Schema } from "effect";
 
 /**
  * The trustedRoleArn schema requires the IAM role ARN, including its path,
@@ -36,10 +33,6 @@ const trustedRoleArn = AwsArnFromString.check(
  */
 export const roleVerificationStack = {
   name: "aws-credential-verification",
-  providers: AwsProviderLive.pipe(
-    Layer.provide(awsClientConfigurationLayerLive),
-  ),
-  state: localState(),
   resources: Effect.gen(function* () {
     const trustedRole = yield* Config.schema(
       trustedRoleArn,

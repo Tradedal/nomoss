@@ -10,7 +10,7 @@ Before marking a task complete, compare the requested result and initial behavio
 
 ## Scope statement
 
-Nomoss exports 57 AWS service clients. The [SDK inventory](../docs/application/aws-resource-coverage.md#foundational-sdk-inventory) records service coverage. This tracker covers the S3 Bucket policy rewrite, its lifecycle verification, and AWS client gaps that affect resource management.
+The [AWS SDK coverage guide](../docs/sdk/aws-sdk-client-coverage.md#find-a-service-operation) records service coverage. This tracker covers the S3 Bucket policy rewrite, its lifecycle verification, and AWS client gaps that affect resource management.
 
 ## Direction
 
@@ -33,12 +33,12 @@ A stack can change an existing bucket without losing its identity or settings ow
 
 ### Shared AWS client behavior
 
-The same SDK needs to make correctly signed requests across AWS services and preserve the provider's data and errors. The [SDK inventory](../docs/application/aws-resource-coverage.md#foundational-sdk-inventory) and [client validation tracker](dev-attempts_aws-client-validation.md#completed-work) record service counts, trace links, and live operation evidence.
+The same SDK needs to make correctly signed requests across AWS services and preserve the provider's data and errors. The [AWS SDK coverage guide](../docs/sdk/aws-sdk-client-coverage.md#find-a-service-operation) and [client validation tracker](dev-attempts_aws-client-validation.md#completed-work) explain how to locate a service operation and verify its behavior.
 
 - [x] Generated clients cover AWS Query operations for IAM, RDS, SNS, and ELBv2 and EC2 reads for VPCs and subnets. The package exposes 57 clients. S3 and S3 Control expose 112 and 97 operations respectively. S3 Control kept its address table when regenerated routes lacked standard-mode addresses.
 - [x] S3 can read general purpose buckets, regional access points, Outposts access points, and directory buckets using the correct host and signing scope. The [S3 Express test](../tests/aws/awsS3Express.test.ts) reopens a report after session expiration. The [AWS client cases](../tests/aws/awsClient.test.ts) check regional mismatch and custom address rules for FIPS and dual stack.
 - [x] Shared XML decoding handles namespaces, empty structures, and accepted empty success responses. The SDK sends checksums when the modeled operation requires them. The [event stream tests](../tests/aws/awsEventStream.test.ts) confirm checksum handling and preservation of records received before a later error. Kinesis uses the same event reader to deliver records over HTTP/2 and close the response when the subscriber stops.
-- [x] Generated API Gateway, API Gateway V2, and EventBridge Schemas operations preserve binary bodies. AppSync accepts the provider's optional null values while retaining required list types. CloudFront decodes the uppercase HTTP version AWS returned while keeping its request enum. CloudTrail retains the HTTP status attached to its modeled error. These behaviors are recorded alongside their services in the [SDK inventory](../docs/application/aws-resource-coverage.md#foundational-sdk-inventory).
+- [x] Generated API Gateway, API Gateway V2, and EventBridge Schemas operations preserve binary bodies. AppSync accepts the provider's optional null values while retaining required list types. CloudFront decodes the uppercase HTTP version AWS returned while keeping its request enum. CloudTrail retains the HTTP status attached to its modeled error. The [AWS SDK coverage guide](../docs/sdk/aws-sdk-client-coverage.md#find-a-service-operation) explains how to locate those clients.
 
 ## Tasks
 

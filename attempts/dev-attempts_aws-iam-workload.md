@@ -36,7 +36,7 @@ Use the role declared in the HTTP echo example to verify access through AWS. Kee
 
 - [ ] Add the `Roles`, `Users`, and `Groups` assignments from the managed policy Registry definition. Track the assignments that the policy owns, and verify that updates and removal preserve unrelated attachments. [IAM Smithy model](../refs/aws-api-models/models/iam/service/2010-05-08/iam-2010-05-08.json) · [Managed policy Registry definition](../refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-iam-managedpolicy.json)
 
-- [ ] Support `ManagedPolicyArns` on the role. Verify a change in the role's effective permissions after a policy update at the same ARN. Confirm that teardown removes the stack-owned assignment before deleting the policy. [IAM coverage](../docs/application/aws-resource-coverage.md#iam)
+- [ ] Support `ManagedPolicyArns` on the role. Verify a change in the role's effective permissions after a policy update at the same ARN. Confirm that teardown removes the stack-owned assignment before deleting the policy. [IAM coverage](../docs/providers/aws-resource-coverage.md#iam)
 
 - [ ] Preserve grants when replacing an IAM role. The planner currently destroys the previous role before updating its dependents. IAM requires inline policies to be removed before it deletes the role. Order the grant migration and dependent workload updates before the previous role's removal, then verify the replacement against AWS. [Replacement planning](../src/core/stack/planner.ts) · [IAM Smithy model](../refs/aws-api-models/models/iam/service/2010-05-08/iam-2010-05-08.json)
 
@@ -44,4 +44,4 @@ Use the role declared in the HTTP echo example to verify access through AWS. Kee
 
 ## References
 
-The [IAM coverage list](../docs/application/aws-resource-coverage.md#iam) records resource support. The [Lambda tracker](dev-attempts_aws-lambda.md) uses these roles and grants in deployment verification.
+The [IAM coverage list](../docs/providers/aws-resource-coverage.md#iam) records resource support. The [Lambda tracker](dev-attempts_aws-lambda.md) uses these roles and grants in deployment verification.

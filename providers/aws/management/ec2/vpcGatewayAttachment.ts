@@ -237,7 +237,7 @@ export class VpcGatewayAttachmentPolicy extends Context.Service<VpcGatewayAttach
        * from an unfinished update can already belong to another stack or to
        * a network managed outside Nomoss.
        *
-       * @see ../../../../docs/application/resource-operations.md (Remove a resource)
+       * @see ../../../../docs/design/resource-operations.md (Remove a resource)
        * @see ../../../../refs/aws-api-models/models/ec2/service/2016-11-15/ec2-2016-11-15.json (DetachInternetGateway and DetachVpnGateway)
        */
       const destroy = lifecycle.remove(({ identity: { VpcId }, node }) =>
