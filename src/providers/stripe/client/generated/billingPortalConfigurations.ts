@@ -39,8 +39,18 @@ export const PostBillingPortalConfigurationsInput =
                 Schema.Literal(""),
               ]),
             ),
-            privacy_policy_url: Schema.optionalKey(Schema.String),
-            terms_of_service_url: Schema.optionalKey(Schema.String),
+            privacy_policy_url: Schema.optionalKey(
+              Schema.String.check(
+                Schema.isMinLength(1),
+                Schema.isMaxCodePoints(2048),
+              ),
+            ),
+            terms_of_service_url: Schema.optionalKey(
+              Schema.String.check(
+                Schema.isMinLength(1),
+                Schema.isMaxCodePoints(2048),
+              ),
+            ),
           }),
           [
             Schema.Record(
@@ -55,7 +65,13 @@ export const PostBillingPortalConfigurationsInput =
         }),
       ),
       default_return_url: Schema.optionalKey(
-        Schema.Union([Schema.String, Schema.Literal("")]).annotate({
+        Schema.Union([
+          Schema.String.check(
+            Schema.isMinLength(1),
+            Schema.isMaxCodePoints(2048),
+          ),
+          Schema.Literal(""),
+        ]).annotate({
           description:
             "The default URL to redirect customers to when they click on the portal's link to return to your website. This can be [overridden](https://docs.stripe.com/api/customer_portal/sessions/create#create_portal_session-return_url) when creating the session.",
         }),
@@ -70,6 +86,19 @@ export const PostBillingPortalConfigurationsInput =
       ),
       features: Schema.StructWithRest(
         Schema.Struct({
+          browser_binding: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                enabled: Schema.Boolean,
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "browser_binding_param" }),
+          ),
           customer_update: Schema.optionalKey(
             Schema.StructWithRest(
               Schema.Struct({
@@ -212,7 +241,13 @@ export const PostBillingPortalConfigurationsInput =
                                   Schema.Literal("year"),
                                 ]),
                                 interval_count: Schema.optionalKey(
-                                  Schema.Number.check(Schema.isInt()),
+                                  Schema.Number.check(
+                                    Schema.isInt(),
+                                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                                      expected:
+                                        "a value greater than or equal to 1",
+                                    }),
+                                  ),
                                 ),
                               }),
                               [
@@ -285,10 +320,22 @@ export const PostBillingPortalConfigurationsInput =
                               Schema.Struct({
                                 enabled: Schema.Boolean,
                                 maximum: Schema.optionalKey(
-                                  Schema.Number.check(Schema.isInt()),
+                                  Schema.Number.check(
+                                    Schema.isInt(),
+                                    Schema.isGreaterThanOrEqualTo(2).annotate({
+                                      expected:
+                                        "a value greater than or equal to 2",
+                                    }),
+                                  ),
                                 ),
                                 minimum: Schema.optionalKey(
-                                  Schema.Number.check(Schema.isInt()),
+                                  Schema.Number.check(
+                                    Schema.isInt(),
+                                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                                      expected:
+                                        "a value greater than or equal to 1",
+                                    }),
+                                  ),
                                 ),
                               }),
                               [
@@ -408,11 +455,14 @@ export const PostBillingPortalConfigurationsInput =
         ).annotate({
           title: "login_page_create_param",
           description:
-            "The hosted login page for this configuration. Learn more about the portal login page in our [integration docs](https://stripe.com/docs/billing/subscriptions/integrating-customer-portal#share).",
+            "The hosted login page for this configuration. Learn more about the portal login page in our [integration docs](https://docs.stripe.com/customer-management/activate-no-code-customer-portal#share).",
         }),
       ),
       metadata: Schema.optionalKey(
-        Schema.Record(Schema.String, Schema.String).annotate({
+        Schema.Record(
+          Schema.String,
+          Schema.String.check(Schema.isMaxCodePoints(500)),
+        ).annotate({
           description:
             "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
         }),
@@ -457,10 +507,22 @@ export const PostBillingPortalConfigurationsConfigurationInput =
               ]),
             ),
             privacy_policy_url: Schema.optionalKey(
-              Schema.Union([Schema.String, Schema.Literal("")]),
+              Schema.Union([
+                Schema.String.check(
+                  Schema.isMinLength(1),
+                  Schema.isMaxCodePoints(2048),
+                ),
+                Schema.Literal(""),
+              ]),
             ),
             terms_of_service_url: Schema.optionalKey(
-              Schema.Union([Schema.String, Schema.Literal("")]),
+              Schema.Union([
+                Schema.String.check(
+                  Schema.isMinLength(1),
+                  Schema.isMaxCodePoints(2048),
+                ),
+                Schema.Literal(""),
+              ]),
             ),
           }),
           [
@@ -476,7 +538,13 @@ export const PostBillingPortalConfigurationsConfigurationInput =
         }),
       ),
       default_return_url: Schema.optionalKey(
-        Schema.Union([Schema.String, Schema.Literal("")]).annotate({
+        Schema.Union([
+          Schema.String.check(
+            Schema.isMinLength(1),
+            Schema.isMaxCodePoints(2048),
+          ),
+          Schema.Literal(""),
+        ]).annotate({
           description:
             "The default URL to redirect customers to when they click on the portal's link to return to your website. This can be [overridden](https://docs.stripe.com/api/customer_portal/sessions/create#create_portal_session-return_url) when creating the session.",
         }),
@@ -492,6 +560,19 @@ export const PostBillingPortalConfigurationsConfigurationInput =
       features: Schema.optionalKey(
         Schema.StructWithRest(
           Schema.Struct({
+            browser_binding: Schema.optionalKey(
+              Schema.StructWithRest(
+                Schema.Struct({
+                  enabled: Schema.Boolean,
+                }),
+                [
+                  Schema.Record(
+                    Schema.String,
+                    Schema.Json.annotate({ expected: "JSON value" }),
+                  ),
+                ],
+              ).annotate({ title: "browser_binding_param" }),
+            ),
             customer_update: Schema.optionalKey(
               Schema.StructWithRest(
                 Schema.Struct({
@@ -636,7 +717,15 @@ export const PostBillingPortalConfigurationsConfigurationInput =
                                     Schema.Literal("year"),
                                   ]),
                                   interval_count: Schema.optionalKey(
-                                    Schema.Number.check(Schema.isInt()),
+                                    Schema.Number.check(
+                                      Schema.isInt(),
+                                      Schema.isGreaterThanOrEqualTo(1).annotate(
+                                        {
+                                          expected:
+                                            "a value greater than or equal to 1",
+                                        },
+                                      ),
+                                    ),
                                   ),
                                 }),
                                 [
@@ -710,10 +799,26 @@ export const PostBillingPortalConfigurationsConfigurationInput =
                                 Schema.Struct({
                                   enabled: Schema.Boolean,
                                   maximum: Schema.optionalKey(
-                                    Schema.Number.check(Schema.isInt()),
+                                    Schema.Number.check(
+                                      Schema.isInt(),
+                                      Schema.isGreaterThanOrEqualTo(2).annotate(
+                                        {
+                                          expected:
+                                            "a value greater than or equal to 2",
+                                        },
+                                      ),
+                                    ),
                                   ),
                                   minimum: Schema.optionalKey(
-                                    Schema.Number.check(Schema.isInt()),
+                                    Schema.Number.check(
+                                      Schema.isInt(),
+                                      Schema.isGreaterThanOrEqualTo(1).annotate(
+                                        {
+                                          expected:
+                                            "a value greater than or equal to 1",
+                                        },
+                                      ),
+                                    ),
                                   ),
                                 }),
                                 [
@@ -838,12 +943,15 @@ export const PostBillingPortalConfigurationsConfigurationInput =
         ).annotate({
           title: "login_page_update_param",
           description:
-            "The hosted login page for this configuration. Learn more about the portal login page in our [integration docs](https://stripe.com/docs/billing/subscriptions/integrating-customer-portal#share).",
+            "The hosted login page for this configuration. Learn more about the portal login page in our [integration docs](https://docs.stripe.com/customer-management/activate-no-code-customer-portal#share).",
         }),
       ),
       metadata: Schema.optionalKey(
         Schema.Union([
-          Schema.Record(Schema.String, Schema.String),
+          Schema.Record(
+            Schema.String,
+            Schema.String.check(Schema.isMaxCodePoints(500)),
+          ),
           Schema.Literal(""),
         ]).annotate({
           description:

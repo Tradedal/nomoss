@@ -150,7 +150,12 @@ export const PostAccountsInput = /* @__PURE__ */ initializeSchema(() =>
             ).annotate({ title: "annual_revenue_specs" }),
           ),
           estimated_worker_count: Schema.optionalKey(
-            Schema.Number.check(Schema.isInt()),
+            Schema.Number.check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(0).annotate({
+                expected: "a value greater than or equal to 0",
+              }),
+            ),
           ),
           mcc: Schema.optionalKey(
             Schema.String.check(Schema.isMaxCodePoints(4)),
@@ -169,7 +174,12 @@ export const PostAccountsInput = /* @__PURE__ */ initializeSchema(() =>
           monthly_estimated_revenue: Schema.optionalKey(
             Schema.StructWithRest(
               Schema.Struct({
-                amount: Schema.Number.check(Schema.isInt()),
+                amount: Schema.Number.check(
+                  Schema.isInt(),
+                  Schema.isGreaterThanOrEqualTo(0).annotate({
+                    expected: "a value greater than or equal to 0",
+                  }),
+                ),
                 currency: Schema.String.annotate({ format: "currency" }),
               }),
               [
@@ -187,7 +197,13 @@ export const PostAccountsInput = /* @__PURE__ */ initializeSchema(() =>
             Schema.String.check(Schema.isMaxCodePoints(40000)),
           ),
           specified_commercial_transactions_act_url: Schema.optionalKey(
-            Schema.Union([Schema.String, Schema.Literal("")]),
+            Schema.Union([
+              Schema.String.check(
+                Schema.isMinLength(1),
+                Schema.isMaxCodePoints(255),
+              ),
+              Schema.Literal(""),
+            ]),
           ),
           support_address: Schema.optionalKey(
             Schema.StructWithRest(
@@ -220,15 +236,26 @@ export const PostAccountsInput = /* @__PURE__ */ initializeSchema(() =>
             ).annotate({ title: "address_specs" }),
           ),
           support_email: Schema.optionalKey(
-            Schema.String.check(Schema.isMaxCodePoints(800)),
+            Schema.String.check(
+              Schema.isMinLength(1),
+              Schema.isMaxCodePoints(800),
+            ),
           ),
           support_phone: Schema.optionalKey(
             Schema.String.check(Schema.isMaxCodePoints(5000)),
           ),
           support_url: Schema.optionalKey(
-            Schema.Union([Schema.String, Schema.Literal("")]),
+            Schema.Union([
+              Schema.String.check(
+                Schema.isMinLength(1),
+                Schema.isMaxCodePoints(2048),
+              ),
+              Schema.Literal(""),
+            ]),
           ),
-          url: Schema.optionalKey(Schema.String),
+          url: Schema.optionalKey(
+            Schema.String.check(Schema.isMaxCodePoints(900)),
+          ),
         }),
         [
           Schema.Record(
@@ -237,7 +264,7 @@ export const PostAccountsInput = /* @__PURE__ */ initializeSchema(() =>
           ),
         ],
       ).annotate({
-        title: "business_profile_specs",
+        title: "business_profile_specs_api_params",
         description: "Business information about the account.",
       }),
     ),
@@ -1139,6 +1166,19 @@ export const PostAccountsInput = /* @__PURE__ */ initializeSchema(() =>
               ],
             ).annotate({ title: "capability_param" }),
           ),
+          vipps_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
           wero_payments: Schema.optionalKey(
             Schema.StructWithRest(
               Schema.Struct({
@@ -1314,9 +1354,14 @@ export const PostAccountsInput = /* @__PURE__ */ initializeSchema(() =>
                 date: Schema.optionalKey(
                   Schema.Number.annotate({ format: "unix-time" }).check(
                     Schema.isInt(),
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
                   ),
                 ),
-                ip: Schema.optionalKey(Schema.String),
+                ip: Schema.optionalKey(
+                  Schema.String.check(Schema.isMinCodePoints(2)),
+                ),
                 user_agent: Schema.optionalKey(
                   Schema.String.check(Schema.isMaxCodePoints(5000)),
                 ),
@@ -1352,9 +1397,14 @@ export const PostAccountsInput = /* @__PURE__ */ initializeSchema(() =>
                 date: Schema.optionalKey(
                   Schema.Number.annotate({ format: "unix-time" }).check(
                     Schema.isInt(),
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
                   ),
                 ),
-                ip: Schema.optionalKey(Schema.String),
+                ip: Schema.optionalKey(
+                  Schema.String.check(Schema.isMinCodePoints(2)),
+                ),
                 user_agent: Schema.optionalKey(
                   Schema.String.check(Schema.isMaxCodePoints(5000)),
                 ),
@@ -1441,9 +1491,30 @@ export const PostAccountsInput = /* @__PURE__ */ initializeSchema(() =>
             Schema.Union([
               Schema.StructWithRest(
                 Schema.Struct({
-                  day: Schema.Number.check(Schema.isInt()),
-                  month: Schema.Number.check(Schema.isInt()),
-                  year: Schema.Number.check(Schema.isInt()),
+                  day: Schema.Number.check(
+                    Schema.isInt(),
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
+                    Schema.isLessThanOrEqualTo(31).annotate({
+                      expected: "a value less than or equal to 31",
+                    }),
+                  ),
+                  month: Schema.Number.check(
+                    Schema.isInt(),
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
+                    Schema.isLessThanOrEqualTo(12).annotate({
+                      expected: "a value less than or equal to 12",
+                    }),
+                  ),
+                  year: Schema.Number.check(
+                    Schema.isInt(),
+                    Schema.isGreaterThanOrEqualTo(1000).annotate({
+                      expected: "a value greater than or equal to 1000",
+                    }),
+                  ),
                 }),
                 [
                   Schema.Record(
@@ -1464,9 +1535,14 @@ export const PostAccountsInput = /* @__PURE__ */ initializeSchema(() =>
                 date: Schema.optionalKey(
                   Schema.Number.annotate({ format: "unix-time" }).check(
                     Schema.isInt(),
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
                   ),
                 ),
-                ip: Schema.optionalKey(Schema.String),
+                ip: Schema.optionalKey(
+                  Schema.String.check(Schema.isMinCodePoints(2)),
+                ),
                 user_agent: Schema.optionalKey(
                   Schema.String.check(Schema.isMaxCodePoints(5000)),
                 ),
@@ -1578,7 +1654,7 @@ export const PostAccountsInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.Json.annotate({ expected: "JSON value" }),
                 ),
               ],
-            ).annotate({ title: "controller_fees_specs" }),
+            ).annotate({ title: "controller_fees_specs_api_params" }),
           ),
           losses: Schema.optionalKey(
             Schema.StructWithRest(
@@ -1596,7 +1672,7 @@ export const PostAccountsInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.Json.annotate({ expected: "JSON value" }),
                 ),
               ],
-            ).annotate({ title: "controller_losses_specs" }),
+            ).annotate({ title: "controller_losses_specs_api_params" }),
           ),
           requirement_collection: Schema.optionalKey(
             Schema.Union([
@@ -1621,7 +1697,7 @@ export const PostAccountsInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.Json.annotate({ expected: "JSON value" }),
                 ),
               ],
-            ).annotate({ title: "controller_dashboard_specs" }),
+            ).annotate({ title: "controller_dashboard_specs_api_params" }),
           ),
         }),
         [
@@ -1631,7 +1707,7 @@ export const PostAccountsInput = /* @__PURE__ */ initializeSchema(() =>
           ),
         ],
       ).annotate({
-        title: "controller_specs",
+        title: "controller_specs_api_params",
         description:
           "Configures the account's Dashboard access, loss liability, requirements collection, and Stripe fee responsibility.",
       }),
@@ -1788,6 +1864,38 @@ export const PostAccountsInput = /* @__PURE__ */ initializeSchema(() =>
               ],
             ).annotate({ title: "documents_param" }),
           ),
+          proof_of_registration: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                files: Schema.optionalKey(
+                  Schema.Array(
+                    Schema.String.check(Schema.isMaxCodePoints(500)),
+                  ),
+                ),
+                signer: Schema.optionalKey(
+                  Schema.StructWithRest(
+                    Schema.Struct({
+                      person: Schema.optionalKey(
+                        Schema.String.check(Schema.isMaxCodePoints(5000)),
+                      ),
+                    }),
+                    [
+                      Schema.Record(
+                        Schema.String,
+                        Schema.Json.annotate({ expected: "JSON value" }),
+                      ),
+                    ],
+                  ).annotate({ title: "signer_name_param" }),
+                ),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "signer_param" }),
+          ),
           proof_of_ultimate_beneficial_ownership: Schema.optionalKey(
             Schema.StructWithRest(
               Schema.Struct({
@@ -1837,7 +1945,7 @@ export const PostAccountsInput = /* @__PURE__ */ initializeSchema(() =>
       Schema.String.annotate({
         description:
           "The email address of the account holder. This is only to make the account easier to identify to you. If [controller.requirement_collection](/api/accounts/object#account_object-controller-requirement_collection) is `application`, which includes Custom accounts, Stripe doesn't email the account without your consent.",
-      }).check(Schema.isMaxCodePoints(800)),
+      }).check(Schema.isMinLength(1), Schema.isMaxCodePoints(800)),
     ),
     expand: Schema.optionalKey(
       Schema.Array(Schema.String.check(Schema.isMaxCodePoints(5000))).annotate({
@@ -1976,9 +2084,30 @@ export const PostAccountsInput = /* @__PURE__ */ initializeSchema(() =>
             Schema.Union([
               Schema.StructWithRest(
                 Schema.Struct({
-                  day: Schema.Number.check(Schema.isInt()),
-                  month: Schema.Number.check(Schema.isInt()),
-                  year: Schema.Number.check(Schema.isInt()),
+                  day: Schema.Number.check(
+                    Schema.isInt(),
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
+                    Schema.isLessThanOrEqualTo(31).annotate({
+                      expected: "a value less than or equal to 31",
+                    }),
+                  ),
+                  month: Schema.Number.check(
+                    Schema.isInt(),
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
+                    Schema.isLessThanOrEqualTo(12).annotate({
+                      expected: "a value less than or equal to 12",
+                    }),
+                  ),
+                  year: Schema.Number.check(
+                    Schema.isInt(),
+                    Schema.isGreaterThanOrEqualTo(1900).annotate({
+                      expected: "a value greater than or equal to 1900",
+                    }),
+                  ),
                 }),
                 [
                   Schema.Record(
@@ -2029,7 +2158,10 @@ export const PostAccountsInput = /* @__PURE__ */ initializeSchema(() =>
           ),
           metadata: Schema.optionalKey(
             Schema.Union([
-              Schema.Record(Schema.String, Schema.String),
+              Schema.Record(
+                Schema.String,
+                Schema.String.check(Schema.isMaxCodePoints(500)),
+              ),
               Schema.Literal(""),
             ]),
           ),
@@ -2075,7 +2207,15 @@ export const PostAccountsInput = /* @__PURE__ */ initializeSchema(() =>
                 owner: Schema.optionalKey(Schema.Boolean),
                 percent_ownership: Schema.optionalKey(
                   Schema.Union([
-                    Schema.Number.check(Schema.isFinite()),
+                    Schema.Number.check(
+                      Schema.isFinite(),
+                      Schema.isGreaterThanOrEqualTo(0).annotate({
+                        expected: "a value greater than or equal to 0",
+                      }),
+                      Schema.isLessThanOrEqualTo(100).annotate({
+                        expected: "a value less than or equal to 100",
+                      }),
+                    ),
                     Schema.Literal(""),
                   ]),
                 ),
@@ -2157,7 +2297,10 @@ export const PostAccountsInput = /* @__PURE__ */ initializeSchema(() =>
     ),
     metadata: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.String),
+        Schema.Record(
+          Schema.String,
+          Schema.String.check(Schema.isMaxCodePoints(500)),
+        ),
         Schema.Literal(""),
       ]).annotate({
         description:
@@ -2213,9 +2356,14 @@ export const PostAccountsInput = /* @__PURE__ */ initializeSchema(() =>
                       date: Schema.optionalKey(
                         Schema.Number.annotate({ format: "unix-time" }).check(
                           Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
                         ),
                       ),
-                      ip: Schema.optionalKey(Schema.String),
+                      ip: Schema.optionalKey(
+                        Schema.String.check(Schema.isMinCodePoints(2)),
+                      ),
                       user_agent: Schema.optionalKey(
                         Schema.Union([
                           Schema.String.check(Schema.isMaxCodePoints(5000)),
@@ -2331,7 +2479,15 @@ export const PostAccountsInput = /* @__PURE__ */ initializeSchema(() =>
                       delay_days: Schema.optionalKey(
                         Schema.Union([
                           Schema.Literal("minimum"),
-                          Schema.Number.check(Schema.isInt()),
+                          Schema.Number.check(
+                            Schema.isInt(),
+                            Schema.isGreaterThanOrEqualTo(0).annotate({
+                              expected: "a value greater than or equal to 0",
+                            }),
+                            Schema.isLessThanOrEqualTo(31).annotate({
+                              expected: "a value less than or equal to 31",
+                            }),
+                          ),
                         ]),
                       ),
                       interval: Schema.optionalKey(
@@ -2343,10 +2499,28 @@ export const PostAccountsInput = /* @__PURE__ */ initializeSchema(() =>
                         ]),
                       ),
                       monthly_anchor: Schema.optionalKey(
-                        Schema.Number.check(Schema.isInt()),
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                          Schema.isLessThanOrEqualTo(31).annotate({
+                            expected: "a value less than or equal to 31",
+                          }),
+                        ),
                       ),
                       monthly_payout_days: Schema.optionalKey(
-                        Schema.Array(Schema.Number.check(Schema.isInt())),
+                        Schema.Array(
+                          Schema.Number.check(
+                            Schema.isInt(),
+                            Schema.isGreaterThanOrEqualTo(1).annotate({
+                              expected: "a value greater than or equal to 1",
+                            }),
+                            Schema.isLessThanOrEqualTo(31).annotate({
+                              expected: "a value less than or equal to 31",
+                            }),
+                          ),
+                        ),
                       ),
                       weekly_anchor: Schema.optionalKey(
                         Schema.Union([
@@ -2496,9 +2670,14 @@ export const PostAccountsInput = /* @__PURE__ */ initializeSchema(() =>
                       date: Schema.optionalKey(
                         Schema.Number.annotate({ format: "unix-time" }).check(
                           Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
                         ),
                       ),
-                      ip: Schema.optionalKey(Schema.String),
+                      ip: Schema.optionalKey(
+                        Schema.String.check(Schema.isMinCodePoints(2)),
+                      ),
                       user_agent: Schema.optionalKey(
                         Schema.Union([
                           Schema.String.check(Schema.isMaxCodePoints(5000)),
@@ -2542,9 +2721,14 @@ export const PostAccountsInput = /* @__PURE__ */ initializeSchema(() =>
           date: Schema.optionalKey(
             Schema.Number.annotate({ format: "unix-time" }).check(
               Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(1).annotate({
+                expected: "a value greater than or equal to 1",
+              }),
             ),
           ),
-          ip: Schema.optionalKey(Schema.String),
+          ip: Schema.optionalKey(
+            Schema.String.check(Schema.isMinCodePoints(2)),
+          ),
           service_agreement: Schema.optionalKey(
             Schema.String.check(Schema.isMaxCodePoints(5000)),
           ),
@@ -2615,7 +2799,12 @@ export const PostAccountsAccountInput = /* @__PURE__ */ initializeSchema(() =>
             ).annotate({ title: "annual_revenue_specs" }),
           ),
           estimated_worker_count: Schema.optionalKey(
-            Schema.Number.check(Schema.isInt()),
+            Schema.Number.check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(0).annotate({
+                expected: "a value greater than or equal to 0",
+              }),
+            ),
           ),
           mcc: Schema.optionalKey(
             Schema.String.check(Schema.isMaxCodePoints(4)),
@@ -2634,7 +2823,12 @@ export const PostAccountsAccountInput = /* @__PURE__ */ initializeSchema(() =>
           monthly_estimated_revenue: Schema.optionalKey(
             Schema.StructWithRest(
               Schema.Struct({
-                amount: Schema.Number.check(Schema.isInt()),
+                amount: Schema.Number.check(
+                  Schema.isInt(),
+                  Schema.isGreaterThanOrEqualTo(0).annotate({
+                    expected: "a value greater than or equal to 0",
+                  }),
+                ),
                 currency: Schema.String.annotate({ format: "currency" }),
               }),
               [
@@ -2652,7 +2846,13 @@ export const PostAccountsAccountInput = /* @__PURE__ */ initializeSchema(() =>
             Schema.String.check(Schema.isMaxCodePoints(40000)),
           ),
           specified_commercial_transactions_act_url: Schema.optionalKey(
-            Schema.Union([Schema.String, Schema.Literal("")]),
+            Schema.Union([
+              Schema.String.check(
+                Schema.isMinLength(1),
+                Schema.isMaxCodePoints(255),
+              ),
+              Schema.Literal(""),
+            ]),
           ),
           support_address: Schema.optionalKey(
             Schema.StructWithRest(
@@ -2685,15 +2885,26 @@ export const PostAccountsAccountInput = /* @__PURE__ */ initializeSchema(() =>
             ).annotate({ title: "address_specs" }),
           ),
           support_email: Schema.optionalKey(
-            Schema.String.check(Schema.isMaxCodePoints(800)),
+            Schema.String.check(
+              Schema.isMinLength(1),
+              Schema.isMaxCodePoints(800),
+            ),
           ),
           support_phone: Schema.optionalKey(
             Schema.String.check(Schema.isMaxCodePoints(5000)),
           ),
           support_url: Schema.optionalKey(
-            Schema.Union([Schema.String, Schema.Literal("")]),
+            Schema.Union([
+              Schema.String.check(
+                Schema.isMinLength(1),
+                Schema.isMaxCodePoints(2048),
+              ),
+              Schema.Literal(""),
+            ]),
           ),
-          url: Schema.optionalKey(Schema.String),
+          url: Schema.optionalKey(
+            Schema.String.check(Schema.isMaxCodePoints(900)),
+          ),
         }),
         [
           Schema.Record(
@@ -3604,6 +3815,19 @@ export const PostAccountsAccountInput = /* @__PURE__ */ initializeSchema(() =>
               ],
             ).annotate({ title: "capability_param" }),
           ),
+          vipps_payments: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                requested: Schema.optionalKey(Schema.Boolean),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "capability_param" }),
+          ),
           wero_payments: Schema.optionalKey(
             Schema.StructWithRest(
               Schema.Struct({
@@ -3779,9 +4003,14 @@ export const PostAccountsAccountInput = /* @__PURE__ */ initializeSchema(() =>
                 date: Schema.optionalKey(
                   Schema.Number.annotate({ format: "unix-time" }).check(
                     Schema.isInt(),
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
                   ),
                 ),
-                ip: Schema.optionalKey(Schema.String),
+                ip: Schema.optionalKey(
+                  Schema.String.check(Schema.isMinCodePoints(2)),
+                ),
                 user_agent: Schema.optionalKey(
                   Schema.String.check(Schema.isMaxCodePoints(5000)),
                 ),
@@ -3817,9 +4046,14 @@ export const PostAccountsAccountInput = /* @__PURE__ */ initializeSchema(() =>
                 date: Schema.optionalKey(
                   Schema.Number.annotate({ format: "unix-time" }).check(
                     Schema.isInt(),
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
                   ),
                 ),
-                ip: Schema.optionalKey(Schema.String),
+                ip: Schema.optionalKey(
+                  Schema.String.check(Schema.isMinCodePoints(2)),
+                ),
                 user_agent: Schema.optionalKey(
                   Schema.String.check(Schema.isMaxCodePoints(5000)),
                 ),
@@ -3906,9 +4140,30 @@ export const PostAccountsAccountInput = /* @__PURE__ */ initializeSchema(() =>
             Schema.Union([
               Schema.StructWithRest(
                 Schema.Struct({
-                  day: Schema.Number.check(Schema.isInt()),
-                  month: Schema.Number.check(Schema.isInt()),
-                  year: Schema.Number.check(Schema.isInt()),
+                  day: Schema.Number.check(
+                    Schema.isInt(),
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
+                    Schema.isLessThanOrEqualTo(31).annotate({
+                      expected: "a value less than or equal to 31",
+                    }),
+                  ),
+                  month: Schema.Number.check(
+                    Schema.isInt(),
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
+                    Schema.isLessThanOrEqualTo(12).annotate({
+                      expected: "a value less than or equal to 12",
+                    }),
+                  ),
+                  year: Schema.Number.check(
+                    Schema.isInt(),
+                    Schema.isGreaterThanOrEqualTo(1000).annotate({
+                      expected: "a value greater than or equal to 1000",
+                    }),
+                  ),
                 }),
                 [
                   Schema.Record(
@@ -3929,9 +4184,14 @@ export const PostAccountsAccountInput = /* @__PURE__ */ initializeSchema(() =>
                 date: Schema.optionalKey(
                   Schema.Number.annotate({ format: "unix-time" }).check(
                     Schema.isInt(),
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
                   ),
                 ),
-                ip: Schema.optionalKey(Schema.String),
+                ip: Schema.optionalKey(
+                  Schema.String.check(Schema.isMinCodePoints(2)),
+                ),
                 user_agent: Schema.optionalKey(
                   Schema.String.check(Schema.isMaxCodePoints(5000)),
                 ),
@@ -4251,7 +4511,7 @@ export const PostAccountsAccountInput = /* @__PURE__ */ initializeSchema(() =>
       Schema.String.annotate({
         description:
           "The email address of the account holder. This is only to make the account easier to identify to you. If [controller.requirement_collection](/api/accounts/object#account_object-controller-requirement_collection) is `application`, which includes Custom accounts, Stripe doesn't email the account without your consent.",
-      }).check(Schema.isMaxCodePoints(800)),
+      }).check(Schema.isMinLength(1), Schema.isMaxCodePoints(800)),
     ),
     expand: Schema.optionalKey(
       Schema.Array(Schema.String.check(Schema.isMaxCodePoints(5000))).annotate({
@@ -4390,9 +4650,30 @@ export const PostAccountsAccountInput = /* @__PURE__ */ initializeSchema(() =>
             Schema.Union([
               Schema.StructWithRest(
                 Schema.Struct({
-                  day: Schema.Number.check(Schema.isInt()),
-                  month: Schema.Number.check(Schema.isInt()),
-                  year: Schema.Number.check(Schema.isInt()),
+                  day: Schema.Number.check(
+                    Schema.isInt(),
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
+                    Schema.isLessThanOrEqualTo(31).annotate({
+                      expected: "a value less than or equal to 31",
+                    }),
+                  ),
+                  month: Schema.Number.check(
+                    Schema.isInt(),
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
+                    Schema.isLessThanOrEqualTo(12).annotate({
+                      expected: "a value less than or equal to 12",
+                    }),
+                  ),
+                  year: Schema.Number.check(
+                    Schema.isInt(),
+                    Schema.isGreaterThanOrEqualTo(1900).annotate({
+                      expected: "a value greater than or equal to 1900",
+                    }),
+                  ),
                 }),
                 [
                   Schema.Record(
@@ -4443,7 +4724,10 @@ export const PostAccountsAccountInput = /* @__PURE__ */ initializeSchema(() =>
           ),
           metadata: Schema.optionalKey(
             Schema.Union([
-              Schema.Record(Schema.String, Schema.String),
+              Schema.Record(
+                Schema.String,
+                Schema.String.check(Schema.isMaxCodePoints(500)),
+              ),
               Schema.Literal(""),
             ]),
           ),
@@ -4489,7 +4773,15 @@ export const PostAccountsAccountInput = /* @__PURE__ */ initializeSchema(() =>
                 owner: Schema.optionalKey(Schema.Boolean),
                 percent_ownership: Schema.optionalKey(
                   Schema.Union([
-                    Schema.Number.check(Schema.isFinite()),
+                    Schema.Number.check(
+                      Schema.isFinite(),
+                      Schema.isGreaterThanOrEqualTo(0).annotate({
+                        expected: "a value greater than or equal to 0",
+                      }),
+                      Schema.isLessThanOrEqualTo(100).annotate({
+                        expected: "a value less than or equal to 100",
+                      }),
+                    ),
                     Schema.Literal(""),
                   ]),
                 ),
@@ -4571,7 +4863,10 @@ export const PostAccountsAccountInput = /* @__PURE__ */ initializeSchema(() =>
     ),
     metadata: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.String),
+        Schema.Record(
+          Schema.String,
+          Schema.String.check(Schema.isMaxCodePoints(500)),
+        ),
         Schema.Literal(""),
       ]).annotate({
         description:
@@ -4627,9 +4922,14 @@ export const PostAccountsAccountInput = /* @__PURE__ */ initializeSchema(() =>
                       date: Schema.optionalKey(
                         Schema.Number.annotate({ format: "unix-time" }).check(
                           Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
                         ),
                       ),
-                      ip: Schema.optionalKey(Schema.String),
+                      ip: Schema.optionalKey(
+                        Schema.String.check(Schema.isMinCodePoints(2)),
+                      ),
                       user_agent: Schema.optionalKey(
                         Schema.Union([
                           Schema.String.check(Schema.isMaxCodePoints(5000)),
@@ -4702,7 +5002,7 @@ export const PostAccountsAccountInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.Union([
                     Schema.Array(
                       Schema.String.check(Schema.isMaxCodePoints(5000)),
-                    ),
+                    ).check(Schema.isMaxLength(100)),
                     Schema.Literal(""),
                   ]),
                 ),
@@ -4753,7 +5053,15 @@ export const PostAccountsAccountInput = /* @__PURE__ */ initializeSchema(() =>
                       delay_days: Schema.optionalKey(
                         Schema.Union([
                           Schema.Literal("minimum"),
-                          Schema.Number.check(Schema.isInt()),
+                          Schema.Number.check(
+                            Schema.isInt(),
+                            Schema.isGreaterThanOrEqualTo(0).annotate({
+                              expected: "a value greater than or equal to 0",
+                            }),
+                            Schema.isLessThanOrEqualTo(31).annotate({
+                              expected: "a value less than or equal to 31",
+                            }),
+                          ),
                         ]),
                       ),
                       interval: Schema.optionalKey(
@@ -4765,10 +5073,28 @@ export const PostAccountsAccountInput = /* @__PURE__ */ initializeSchema(() =>
                         ]),
                       ),
                       monthly_anchor: Schema.optionalKey(
-                        Schema.Number.check(Schema.isInt()),
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                          Schema.isLessThanOrEqualTo(31).annotate({
+                            expected: "a value less than or equal to 31",
+                          }),
+                        ),
                       ),
                       monthly_payout_days: Schema.optionalKey(
-                        Schema.Array(Schema.Number.check(Schema.isInt())),
+                        Schema.Array(
+                          Schema.Number.check(
+                            Schema.isInt(),
+                            Schema.isGreaterThanOrEqualTo(1).annotate({
+                              expected: "a value greater than or equal to 1",
+                            }),
+                            Schema.isLessThanOrEqualTo(31).annotate({
+                              expected: "a value less than or equal to 31",
+                            }),
+                          ),
+                        ),
                       ),
                       weekly_anchor: Schema.optionalKey(
                         Schema.Union([
@@ -4918,9 +5244,14 @@ export const PostAccountsAccountInput = /* @__PURE__ */ initializeSchema(() =>
                       date: Schema.optionalKey(
                         Schema.Number.annotate({ format: "unix-time" }).check(
                           Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
                         ),
                       ),
-                      ip: Schema.optionalKey(Schema.String),
+                      ip: Schema.optionalKey(
+                        Schema.String.check(Schema.isMinCodePoints(2)),
+                      ),
                       user_agent: Schema.optionalKey(
                         Schema.Union([
                           Schema.String.check(Schema.isMaxCodePoints(5000)),
@@ -4964,9 +5295,14 @@ export const PostAccountsAccountInput = /* @__PURE__ */ initializeSchema(() =>
           date: Schema.optionalKey(
             Schema.Number.annotate({ format: "unix-time" }).check(
               Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(1).annotate({
+                expected: "a value greater than or equal to 1",
+              }),
             ),
           ),
-          ip: Schema.optionalKey(Schema.String),
+          ip: Schema.optionalKey(
+            Schema.String.check(Schema.isMinCodePoints(2)),
+          ),
           service_agreement: Schema.optionalKey(
             Schema.String.check(Schema.isMaxCodePoints(5000)),
           ),
@@ -5093,7 +5429,10 @@ export const PostAccountsAccountBankAccountsInput =
         }).check(Schema.isMaxCodePoints(5000)),
       ),
       metadata: Schema.optionalKey(
-        Schema.Record(Schema.String, Schema.String).annotate({
+        Schema.Record(
+          Schema.String,
+          Schema.String.check(Schema.isMaxCodePoints(500)),
+        ).annotate({
           description:
             "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
         }),
@@ -5237,7 +5576,10 @@ export const PostAccountsAccountBankAccountsIdInput =
       ),
       metadata: Schema.optionalKey(
         Schema.Union([
-          Schema.Record(Schema.String, Schema.String),
+          Schema.Record(
+            Schema.String,
+            Schema.String.check(Schema.isMaxCodePoints(500)),
+          ),
           Schema.Literal(""),
         ]).annotate({
           description:
@@ -5399,9 +5741,14 @@ export const PostAccountsAccountPeopleInput = /* @__PURE__ */ initializeSchema(
                   date: Schema.optionalKey(
                     Schema.Number.annotate({ format: "unix-time" }).check(
                       Schema.isInt(),
+                      Schema.isGreaterThanOrEqualTo(1).annotate({
+                        expected: "a value greater than or equal to 1",
+                      }),
                     ),
                   ),
-                  ip: Schema.optionalKey(Schema.String),
+                  ip: Schema.optionalKey(
+                    Schema.String.check(Schema.isMinCodePoints(2)),
+                  ),
                   user_agent: Schema.optionalKey(
                     Schema.Union([
                       Schema.String.check(Schema.isMaxCodePoints(5000)),
@@ -5541,9 +5888,30 @@ export const PostAccountsAccountPeopleInput = /* @__PURE__ */ initializeSchema(
         Schema.Union([
           Schema.StructWithRest(
             Schema.Struct({
-              day: Schema.Number.check(Schema.isInt()),
-              month: Schema.Number.check(Schema.isInt()),
-              year: Schema.Number.check(Schema.isInt()),
+              day: Schema.Number.check(
+                Schema.isInt(),
+                Schema.isGreaterThanOrEqualTo(1).annotate({
+                  expected: "a value greater than or equal to 1",
+                }),
+                Schema.isLessThanOrEqualTo(31).annotate({
+                  expected: "a value less than or equal to 31",
+                }),
+              ),
+              month: Schema.Number.check(
+                Schema.isInt(),
+                Schema.isGreaterThanOrEqualTo(1).annotate({
+                  expected: "a value greater than or equal to 1",
+                }),
+                Schema.isLessThanOrEqualTo(12).annotate({
+                  expected: "a value less than or equal to 12",
+                }),
+              ),
+              year: Schema.Number.check(
+                Schema.isInt(),
+                Schema.isGreaterThanOrEqualTo(1900).annotate({
+                  expected: "a value greater than or equal to 1900",
+                }),
+              ),
             }),
             [
               Schema.Record(
@@ -5712,7 +6080,10 @@ export const PostAccountsAccountPeopleInput = /* @__PURE__ */ initializeSchema(
       ),
       metadata: Schema.optionalKey(
         Schema.Union([
-          Schema.Record(Schema.String, Schema.String),
+          Schema.Record(
+            Schema.String,
+            Schema.String.check(Schema.isMaxCodePoints(500)),
+          ),
           Schema.Literal(""),
         ]).annotate({
           description:
@@ -5786,7 +6157,15 @@ export const PostAccountsAccountPeopleInput = /* @__PURE__ */ initializeSchema(
             owner: Schema.optionalKey(Schema.Boolean),
             percent_ownership: Schema.optionalKey(
               Schema.Union([
-                Schema.Number.check(Schema.isFinite()),
+                Schema.Number.check(
+                  Schema.isFinite(),
+                  Schema.isGreaterThanOrEqualTo(0).annotate({
+                    expected: "a value greater than or equal to 0",
+                  }),
+                  Schema.isLessThanOrEqualTo(100).annotate({
+                    expected: "a value less than or equal to 100",
+                  }),
+                ),
                 Schema.Literal(""),
               ]),
             ),
@@ -5986,9 +6365,14 @@ export const PostAccountsAccountPeoplePersonInput =
                   date: Schema.optionalKey(
                     Schema.Number.annotate({ format: "unix-time" }).check(
                       Schema.isInt(),
+                      Schema.isGreaterThanOrEqualTo(1).annotate({
+                        expected: "a value greater than or equal to 1",
+                      }),
                     ),
                   ),
-                  ip: Schema.optionalKey(Schema.String),
+                  ip: Schema.optionalKey(
+                    Schema.String.check(Schema.isMinCodePoints(2)),
+                  ),
                   user_agent: Schema.optionalKey(
                     Schema.Union([
                       Schema.String.check(Schema.isMaxCodePoints(5000)),
@@ -6128,9 +6512,30 @@ export const PostAccountsAccountPeoplePersonInput =
         Schema.Union([
           Schema.StructWithRest(
             Schema.Struct({
-              day: Schema.Number.check(Schema.isInt()),
-              month: Schema.Number.check(Schema.isInt()),
-              year: Schema.Number.check(Schema.isInt()),
+              day: Schema.Number.check(
+                Schema.isInt(),
+                Schema.isGreaterThanOrEqualTo(1).annotate({
+                  expected: "a value greater than or equal to 1",
+                }),
+                Schema.isLessThanOrEqualTo(31).annotate({
+                  expected: "a value less than or equal to 31",
+                }),
+              ),
+              month: Schema.Number.check(
+                Schema.isInt(),
+                Schema.isGreaterThanOrEqualTo(1).annotate({
+                  expected: "a value greater than or equal to 1",
+                }),
+                Schema.isLessThanOrEqualTo(12).annotate({
+                  expected: "a value less than or equal to 12",
+                }),
+              ),
+              year: Schema.Number.check(
+                Schema.isInt(),
+                Schema.isGreaterThanOrEqualTo(1900).annotate({
+                  expected: "a value greater than or equal to 1900",
+                }),
+              ),
             }),
             [
               Schema.Record(
@@ -6299,7 +6704,10 @@ export const PostAccountsAccountPeoplePersonInput =
       ),
       metadata: Schema.optionalKey(
         Schema.Union([
-          Schema.Record(Schema.String, Schema.String),
+          Schema.Record(
+            Schema.String,
+            Schema.String.check(Schema.isMaxCodePoints(500)),
+          ),
           Schema.Literal(""),
         ]).annotate({
           description:
@@ -6373,7 +6781,15 @@ export const PostAccountsAccountPeoplePersonInput =
             owner: Schema.optionalKey(Schema.Boolean),
             percent_ownership: Schema.optionalKey(
               Schema.Union([
-                Schema.Number.check(Schema.isFinite()),
+                Schema.Number.check(
+                  Schema.isFinite(),
+                  Schema.isGreaterThanOrEqualTo(0).annotate({
+                    expected: "a value greater than or equal to 0",
+                  }),
+                  Schema.isLessThanOrEqualTo(100).annotate({
+                    expected: "a value less than or equal to 100",
+                  }),
+                ),
                 Schema.Literal(""),
               ]),
             ),

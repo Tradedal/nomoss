@@ -41,7 +41,9 @@ export const GetPricesInput = /* @__PURE__ */ initializeSchema(() =>
     ),
     limit: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
     lookup_keys: Schema.optionalKey(
-      Schema.Array(Schema.String.check(Schema.isMaxCodePoints(5000))),
+      Schema.Array(Schema.String.check(Schema.isMaxCodePoints(5000))).check(
+        Schema.isMaxLength(10),
+      ),
     ),
     product: Schema.optionalKey(
       Schema.String.check(Schema.isMaxCodePoints(5000)),
@@ -116,13 +118,37 @@ export const PostPricesInput = /* @__PURE__ */ initializeSchema(() =>
                 Schema.Struct({
                   enabled: Schema.Boolean,
                   maximum: Schema.optionalKey(
-                    Schema.Number.check(Schema.isInt()),
+                    Schema.Number.check(
+                      Schema.isInt(),
+                      Schema.isGreaterThanOrEqualTo(0).annotate({
+                        expected: "a value greater than or equal to 0",
+                      }),
+                      Schema.isLessThanOrEqualTo(999999999999).annotate({
+                        expected: "a value less than or equal to 999999999999",
+                      }),
+                    ),
                   ),
                   minimum: Schema.optionalKey(
-                    Schema.Number.check(Schema.isInt()),
+                    Schema.Number.check(
+                      Schema.isInt(),
+                      Schema.isGreaterThanOrEqualTo(0).annotate({
+                        expected: "a value greater than or equal to 0",
+                      }),
+                      Schema.isLessThanOrEqualTo(999999999999).annotate({
+                        expected: "a value less than or equal to 999999999999",
+                      }),
+                    ),
                   ),
                   preset: Schema.optionalKey(
-                    Schema.Number.check(Schema.isInt()),
+                    Schema.Number.check(
+                      Schema.isInt(),
+                      Schema.isGreaterThanOrEqualTo(0).annotate({
+                        expected: "a value greater than or equal to 0",
+                      }),
+                      Schema.isLessThanOrEqualTo(999999999999).annotate({
+                        expected: "a value less than or equal to 999999999999",
+                      }),
+                    ),
                   ),
                 }),
                 [
@@ -145,20 +171,43 @@ export const PostPricesInput = /* @__PURE__ */ initializeSchema(() =>
                 Schema.StructWithRest(
                   Schema.Struct({
                     flat_amount: Schema.optionalKey(
-                      Schema.Number.check(Schema.isInt()),
+                      Schema.Number.check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(0).annotate({
+                          expected: "a value greater than or equal to 0",
+                        }),
+                        Schema.isLessThanOrEqualTo(99999999999999).annotate({
+                          expected:
+                            "a value less than or equal to 99999999999999",
+                        }),
+                      ),
                     ),
                     flat_amount_decimal: Schema.optionalKey(
                       Schema.String.annotate({ format: "decimal" }),
                     ),
                     unit_amount: Schema.optionalKey(
-                      Schema.Number.check(Schema.isInt()),
+                      Schema.Number.check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(0).annotate({
+                          expected: "a value greater than or equal to 0",
+                        }),
+                        Schema.isLessThanOrEqualTo(99999999999999).annotate({
+                          expected:
+                            "a value less than or equal to 99999999999999",
+                        }),
+                      ),
                     ),
                     unit_amount_decimal: Schema.optionalKey(
                       Schema.String.annotate({ format: "decimal" }),
                     ),
                     up_to: Schema.Union([
                       Schema.Literal("inf"),
-                      Schema.Number.check(Schema.isInt()),
+                      Schema.Number.check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                      ),
                     ]),
                   }),
                   [
@@ -171,7 +220,15 @@ export const PostPricesInput = /* @__PURE__ */ initializeSchema(() =>
               ),
             ),
             unit_amount: Schema.optionalKey(
-              Schema.Number.check(Schema.isInt()),
+              Schema.Number.check(
+                Schema.isInt(),
+                Schema.isGreaterThanOrEqualTo(0).annotate({
+                  expected: "a value greater than or equal to 0",
+                }),
+                Schema.isLessThanOrEqualTo(99999999999999).annotate({
+                  expected: "a value less than or equal to 99999999999999",
+                }),
+              ),
             ),
             unit_amount_decimal: Schema.optionalKey(
               Schema.String.annotate({ format: "decimal" }),
@@ -184,18 +241,54 @@ export const PostPricesInput = /* @__PURE__ */ initializeSchema(() =>
             ),
           ],
         ).annotate({ title: "currency_option" }),
-      ).annotate({
-        description:
-          "Prices defined in each available currency option. Each key must be a three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html) and a [supported currency](https://stripe.com/docs/currencies).",
-      }),
+      )
+        .annotate({
+          description:
+            "Prices defined in each available currency option. Each key must be a three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html) and a [supported currency](https://stripe.com/docs/currencies).",
+        })
+        .check(
+          Schema.isMinProperties(1).annotate({
+            expected: "a value with at least 1 entry",
+          }),
+        ),
     ),
     custom_unit_amount: Schema.optionalKey(
       Schema.StructWithRest(
         Schema.Struct({
           enabled: Schema.Boolean,
-          maximum: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
-          minimum: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
-          preset: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+          maximum: Schema.optionalKey(
+            Schema.Number.check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(0).annotate({
+                expected: "a value greater than or equal to 0",
+              }),
+              Schema.isLessThanOrEqualTo(999999999999).annotate({
+                expected: "a value less than or equal to 999999999999",
+              }),
+            ),
+          ),
+          minimum: Schema.optionalKey(
+            Schema.Number.check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(0).annotate({
+                expected: "a value greater than or equal to 0",
+              }),
+              Schema.isLessThanOrEqualTo(999999999999).annotate({
+                expected: "a value less than or equal to 999999999999",
+              }),
+            ),
+          ),
+          preset: Schema.optionalKey(
+            Schema.Number.check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(0).annotate({
+                expected: "a value greater than or equal to 0",
+              }),
+              Schema.isLessThanOrEqualTo(999999999999).annotate({
+                expected: "a value less than or equal to 999999999999",
+              }),
+            ),
+          ),
         }),
         [
           Schema.Record(
@@ -222,7 +315,10 @@ export const PostPricesInput = /* @__PURE__ */ initializeSchema(() =>
       }).check(Schema.isMaxCodePoints(200)),
     ),
     metadata: Schema.optionalKey(
-      Schema.Record(Schema.String, Schema.String).annotate({
+      Schema.Record(
+        Schema.String,
+        Schema.String.check(Schema.isMaxCodePoints(500)),
+      ).annotate({
         description:
           "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
       }),
@@ -246,7 +342,10 @@ export const PostPricesInput = /* @__PURE__ */ initializeSchema(() =>
             Schema.String.check(Schema.isMaxCodePoints(5000)),
           ),
           metadata: Schema.optionalKey(
-            Schema.Record(Schema.String, Schema.String),
+            Schema.Record(
+              Schema.String,
+              Schema.String.check(Schema.isMaxCodePoints(500)),
+            ),
           ),
           name: Schema.String.check(Schema.isMaxCodePoints(5000)),
           statement_descriptor: Schema.optionalKey(
@@ -299,7 +398,12 @@ export const PostPricesInput = /* @__PURE__ */ initializeSchema(() =>
             Schema.Literal("year"),
           ]),
           interval_count: Schema.optionalKey(
-            Schema.Number.check(Schema.isInt()),
+            Schema.Number.check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(1).annotate({
+                expected: "a value greater than or equal to 1",
+              }),
+            ),
           ),
           meter: Schema.optionalKey(
             Schema.String.check(Schema.isMaxCodePoints(5000)),
@@ -330,7 +434,7 @@ export const PostPricesInput = /* @__PURE__ */ initializeSchema(() =>
         Schema.Literal("unspecified"),
       ]).annotate({
         description:
-          "Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed.",
+          "Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed.",
       }),
     ),
     tiers: Schema.optionalKey(
@@ -338,20 +442,41 @@ export const PostPricesInput = /* @__PURE__ */ initializeSchema(() =>
         Schema.StructWithRest(
           Schema.Struct({
             flat_amount: Schema.optionalKey(
-              Schema.Number.check(Schema.isInt()),
+              Schema.Number.check(
+                Schema.isInt(),
+                Schema.isGreaterThanOrEqualTo(0).annotate({
+                  expected: "a value greater than or equal to 0",
+                }),
+                Schema.isLessThanOrEqualTo(99999999999999).annotate({
+                  expected: "a value less than or equal to 99999999999999",
+                }),
+              ),
             ),
             flat_amount_decimal: Schema.optionalKey(
               Schema.String.annotate({ format: "decimal" }),
             ),
             unit_amount: Schema.optionalKey(
-              Schema.Number.check(Schema.isInt()),
+              Schema.Number.check(
+                Schema.isInt(),
+                Schema.isGreaterThanOrEqualTo(0).annotate({
+                  expected: "a value greater than or equal to 0",
+                }),
+                Schema.isLessThanOrEqualTo(99999999999999).annotate({
+                  expected: "a value less than or equal to 99999999999999",
+                }),
+              ),
             ),
             unit_amount_decimal: Schema.optionalKey(
               Schema.String.annotate({ format: "decimal" }),
             ),
             up_to: Schema.Union([
               Schema.Literal("inf"),
-              Schema.Number.check(Schema.isInt()),
+              Schema.Number.check(
+                Schema.isInt(),
+                Schema.isGreaterThanOrEqualTo(1).annotate({
+                  expected: "a value greater than or equal to 1",
+                }),
+              ),
             ]),
           }),
           [
@@ -384,7 +509,12 @@ export const PostPricesInput = /* @__PURE__ */ initializeSchema(() =>
     transform_quantity: Schema.optionalKey(
       Schema.StructWithRest(
         Schema.Struct({
-          divide_by: Schema.Number.check(Schema.isInt()),
+          divide_by: Schema.Number.check(
+            Schema.isInt(),
+            Schema.isGreaterThanOrEqualTo(2).annotate({
+              expected: "a value greater than or equal to 2",
+            }),
+          ),
           round: Schema.Union([Schema.Literal("down"), Schema.Literal("up")]),
         }),
         [
@@ -403,7 +533,15 @@ export const PostPricesInput = /* @__PURE__ */ initializeSchema(() =>
       Schema.Number.annotate({
         description:
           "A positive integer in cents (or local equivalent) (or 0 for a free price) representing how much to charge. One of `unit_amount`, `unit_amount_decimal`, or `custom_unit_amount` is required, unless `billing_scheme=tiered`.",
-      }).check(Schema.isInt()),
+      }).check(
+        Schema.isInt(),
+        Schema.isGreaterThanOrEqualTo(0).annotate({
+          expected: "a value greater than or equal to 0",
+        }),
+        Schema.isLessThanOrEqualTo(99999999999999).annotate({
+          expected: "a value less than or equal to 99999999999999",
+        }),
+      ),
     ),
     unit_amount_decimal: Schema.optionalKey(
       Schema.String.annotate({
@@ -420,7 +558,17 @@ export const GetPricesSearchInput = /* @__PURE__ */ initializeSchema(() =>
     expand: Schema.optionalKey(
       Schema.Array(Schema.String.check(Schema.isMaxCodePoints(5000))),
     ),
-    limit: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+    limit: Schema.optionalKey(
+      Schema.Number.check(
+        Schema.isInt(),
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+        Schema.isLessThanOrEqualTo(100).annotate({
+          expected: "a value less than or equal to 100",
+        }),
+      ),
+    ),
     page: Schema.optionalKey(Schema.String.check(Schema.isMaxCodePoints(5000))),
     query: Schema.String.check(Schema.isMaxCodePoints(5000)),
   }),
@@ -454,13 +602,40 @@ export const PostPricesPriceInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.Struct({
                     enabled: Schema.Boolean,
                     maximum: Schema.optionalKey(
-                      Schema.Number.check(Schema.isInt()),
+                      Schema.Number.check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(0).annotate({
+                          expected: "a value greater than or equal to 0",
+                        }),
+                        Schema.isLessThanOrEqualTo(999999999999).annotate({
+                          expected:
+                            "a value less than or equal to 999999999999",
+                        }),
+                      ),
                     ),
                     minimum: Schema.optionalKey(
-                      Schema.Number.check(Schema.isInt()),
+                      Schema.Number.check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(0).annotate({
+                          expected: "a value greater than or equal to 0",
+                        }),
+                        Schema.isLessThanOrEqualTo(999999999999).annotate({
+                          expected:
+                            "a value less than or equal to 999999999999",
+                        }),
+                      ),
                     ),
                     preset: Schema.optionalKey(
-                      Schema.Number.check(Schema.isInt()),
+                      Schema.Number.check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(0).annotate({
+                          expected: "a value greater than or equal to 0",
+                        }),
+                        Schema.isLessThanOrEqualTo(999999999999).annotate({
+                          expected:
+                            "a value less than or equal to 999999999999",
+                        }),
+                      ),
                     ),
                   }),
                   [
@@ -483,20 +658,43 @@ export const PostPricesPriceInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.StructWithRest(
                     Schema.Struct({
                       flat_amount: Schema.optionalKey(
-                        Schema.Number.check(Schema.isInt()),
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(0).annotate({
+                            expected: "a value greater than or equal to 0",
+                          }),
+                          Schema.isLessThanOrEqualTo(99999999999999).annotate({
+                            expected:
+                              "a value less than or equal to 99999999999999",
+                          }),
+                        ),
                       ),
                       flat_amount_decimal: Schema.optionalKey(
                         Schema.String.annotate({ format: "decimal" }),
                       ),
                       unit_amount: Schema.optionalKey(
-                        Schema.Number.check(Schema.isInt()),
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(0).annotate({
+                            expected: "a value greater than or equal to 0",
+                          }),
+                          Schema.isLessThanOrEqualTo(99999999999999).annotate({
+                            expected:
+                              "a value less than or equal to 99999999999999",
+                          }),
+                        ),
                       ),
                       unit_amount_decimal: Schema.optionalKey(
                         Schema.String.annotate({ format: "decimal" }),
                       ),
                       up_to: Schema.Union([
                         Schema.Literal("inf"),
-                        Schema.Number.check(Schema.isInt()),
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                        ),
                       ]),
                     }),
                     [
@@ -509,7 +707,15 @@ export const PostPricesPriceInput = /* @__PURE__ */ initializeSchema(() =>
                 ),
               ),
               unit_amount: Schema.optionalKey(
-                Schema.Number.check(Schema.isInt()),
+                Schema.Number.check(
+                  Schema.isInt(),
+                  Schema.isGreaterThanOrEqualTo(0).annotate({
+                    expected: "a value greater than or equal to 0",
+                  }),
+                  Schema.isLessThanOrEqualTo(99999999999999).annotate({
+                    expected: "a value less than or equal to 99999999999999",
+                  }),
+                ),
               ),
               unit_amount_decimal: Schema.optionalKey(
                 Schema.String.annotate({ format: "decimal" }),
@@ -522,6 +728,10 @@ export const PostPricesPriceInput = /* @__PURE__ */ initializeSchema(() =>
               ),
             ],
           ).annotate({ title: "currency_option" }),
+        ).check(
+          Schema.isMinProperties(1).annotate({
+            expected: "a value with at least 1 entry",
+          }),
         ),
         Schema.Literal(""),
       ]).annotate({
@@ -543,7 +753,10 @@ export const PostPricesPriceInput = /* @__PURE__ */ initializeSchema(() =>
     ),
     metadata: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.String),
+        Schema.Record(
+          Schema.String,
+          Schema.String.check(Schema.isMaxCodePoints(500)),
+        ),
         Schema.Literal(""),
       ]).annotate({
         description:
@@ -562,7 +775,7 @@ export const PostPricesPriceInput = /* @__PURE__ */ initializeSchema(() =>
         Schema.Literal("unspecified"),
       ]).annotate({
         description:
-          "Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed.",
+          "Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed.",
       }),
     ),
     transfer_lookup_key: Schema.optionalKey(

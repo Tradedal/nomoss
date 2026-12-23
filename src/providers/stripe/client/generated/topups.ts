@@ -4,7 +4,7 @@ import { StripeClient } from "../stripeClient.js";
 import type { StripeOperation } from "../stripeClientModel.js";
 import { stripeApiBaseUrl, stripeApiVersion } from "./configuration.js";
 import { Stripeerror, Stripetopup } from "./models/common.js";
-import { schemaPattern_49 } from "./schemaPatterns.js";
+import { schemaPattern_53 } from "./schemaPatterns.js";
 
 const initializeSchema = /* @__PURE__ */ Fn.apply(undefined);
 export const GetTopupsInput = /* @__PURE__ */ initializeSchema(() =>
@@ -72,7 +72,12 @@ export const PostTopupsInput = /* @__PURE__ */ initializeSchema(() =>
   Schema.Struct({
     amount: Schema.Number.annotate({
       description: "A positive integer representing how much to transfer.",
-    }).check(Schema.isInt()),
+    }).check(
+      Schema.isInt(),
+      Schema.isGreaterThanOrEqualTo(1).annotate({
+        expected: "a value greater than or equal to 1",
+      }),
+    ),
     currency: Schema.String.annotate({
       description:
         "Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).",
@@ -91,7 +96,10 @@ export const PostTopupsInput = /* @__PURE__ */ initializeSchema(() =>
     ),
     metadata: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.String),
+        Schema.Record(
+          Schema.String,
+          Schema.String.check(Schema.isMaxCodePoints(500)),
+        ),
         Schema.Literal(""),
       ]).annotate({
         description:
@@ -177,7 +185,10 @@ export const PostTopupsTopupInput = /* @__PURE__ */ initializeSchema(() =>
     ),
     metadata: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.String),
+        Schema.Record(
+          Schema.String,
+          Schema.String.check(Schema.isMaxCodePoints(500)),
+        ),
         Schema.Literal(""),
       ]).annotate({
         description:
@@ -214,7 +225,7 @@ export const GetTopupsOutput = /* @__PURE__ */ initializeSchema(() =>
       }),
       url: Schema.String.annotate({
         description: "The URL where this list can be accessed.",
-      }).check(Schema.isMaxCodePoints(5000), schemaPattern_49),
+      }).check(Schema.isMaxCodePoints(5000), schemaPattern_53),
     }),
     [
       Schema.Record(

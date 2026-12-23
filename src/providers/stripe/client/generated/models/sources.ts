@@ -1157,7 +1157,7 @@ export const Stripesource_transaction: Schema.Codec<Stripesource_transaction> =
           }).check(Schema.isMaxCodePoints(5000)),
           livemode: Schema.Boolean.annotate({
             description:
-              "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+              "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
           }),
           object: Schema.Literal("source_transaction").annotate({
             description:
@@ -1372,7 +1372,7 @@ export const Stripesource: Schema.Codec<Stripesource> =
           klarna: Schema.optionalKey(Stripesource_type_klarna),
           livemode: Schema.Boolean.annotate({
             description:
-              "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+              "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
           }),
           metadata: Schema.optionalKey(
             Schema.Union([
@@ -1561,7 +1561,7 @@ export const Stripesource_mandate_notification: Schema.Codec<Stripesource_mandat
           }).check(Schema.isMaxCodePoints(5000)),
           livemode: Schema.Boolean.annotate({
             description:
-              "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+              "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
           }),
           object: Schema.Literal("source_mandate_notification").annotate({
             description:

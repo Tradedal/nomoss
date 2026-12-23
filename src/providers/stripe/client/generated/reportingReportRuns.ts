@@ -67,11 +67,17 @@ export const PostReportingReportRunsInput = /* @__PURE__ */ initializeSchema(
             interval_end: Schema.optionalKey(
               Schema.Number.annotate({ format: "unix-time" }).check(
                 Schema.isInt(),
+                Schema.isGreaterThanOrEqualTo(1).annotate({
+                  expected: "a value greater than or equal to 1",
+                }),
               ),
             ),
             interval_start: Schema.optionalKey(
               Schema.Number.annotate({ format: "unix-time" }).check(
                 Schema.isInt(),
+                Schema.isGreaterThanOrEqualTo(1).annotate({
+                  expected: "a value greater than or equal to 1",
+                }),
               ),
             ),
             payout: Schema.optionalKey(Schema.String),
@@ -115,6 +121,9 @@ export const PostReportingReportRunsInput = /* @__PURE__ */ initializeSchema(
                 Schema.Literal("transfer_reversal"),
                 Schema.Literal("unreconciled_customer_funds"),
               ]),
+            ),
+            tax_invoice_month: Schema.optionalKey(
+              Schema.String.check(Schema.isMaxCodePoints(5000)),
             ),
             timezone: Schema.optionalKey(
               Schema.Union([

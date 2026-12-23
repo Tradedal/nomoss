@@ -13,6 +13,7 @@ import {
   Stripev2_error,
   Stripev2_error_account_capability_not_supported,
   Stripev2_error_account_configuration_not_supported,
+  Stripev2_error_account_configuration_update_not_supported,
   Stripev2_error_account_controller_express_dash_without_application_losses_or_fees,
   Stripev2_error_account_controller_stripe_pricing_platform_liable,
   Stripev2_error_account_controller_ua_unsupported_configuration,
@@ -30,10 +31,13 @@ import {
   Stripev2_error_account_creation_requirement_collection_and_liability_unacknowledged_and_identity_verification_incomplete,
   Stripev2_error_account_creation_requirement_collection_unacknowledged,
   Stripev2_error_account_creation_requirement_collection_unacknowledged_and_identity_verification_incomplete,
+  Stripev2_error_account_not_rejected_by_platform,
   Stripev2_error_account_not_yet_compatible_with_v2,
   Stripev2_error_account_rate_limit_exceeded,
+  Stripev2_error_account_rejection_not_permitted,
   Stripev2_error_account_terms_of_service_not_accepted,
   Stripev2_error_account_token_required,
+  Stripev2_error_account_update_not_supported,
   Stripev2_error_accounts_v2_access_blocked,
   Stripev2_error_additional_legal_guardian_not_allowed,
   Stripev2_error_additional_representative_not_allowed,
@@ -57,6 +61,7 @@ import {
   Stripev2_error_cannot_delete_customer_with_available_cash_balance,
   Stripev2_error_cannot_use_validate_location_on_customer_create,
   Stripev2_error_capability_cannot_be_unrequested_due_to_other_capability_requirement,
+  Stripev2_error_capability_management_not_distributable,
   Stripev2_error_capability_not_available_for_dashboard_type,
   Stripev2_error_capability_not_available_for_entity_type_in_country,
   Stripev2_error_capability_not_available_for_loss_collector,
@@ -64,12 +69,14 @@ import {
   Stripev2_error_capability_not_available_in_platform_country,
   Stripev2_error_capability_not_available_without_other_capability,
   Stripev2_error_capability_not_available_without_other_capability_in_country,
+  Stripev2_error_capability_not_distributable,
   Stripev2_error_configs_must_match_to_close,
   Stripev2_error_configuration_cannot_be_deactivated,
   Stripev2_error_configuration_cannot_be_deactivated_due_to_other_capability_requirement,
   Stripev2_error_configuration_cannot_be_deactivated_due_to_other_configuration,
   Stripev2_error_configuration_cannot_be_updated_while_deactivated,
   Stripev2_error_configuration_creation_invalid,
+  Stripev2_error_configuration_not_distributable,
   Stripev2_error_connect_identity_not_verified,
   Stripev2_error_connect_profile_not_submitted,
   Stripev2_error_cross_border_connected_account_creation_not_allowed,
@@ -99,6 +106,7 @@ import {
   Stripev2_error_incorrect_token_wrong_type,
   Stripev2_error_individual_additional_person_not_allowed,
   Stripev2_error_invalid_account_token,
+  Stripev2_error_invalid_fields,
   Stripev2_error_invalid_id_number_for_structure,
   Stripev2_error_invalid_id_number_registrar,
   Stripev2_error_invalid_konbini_payments_support_hours,
@@ -109,6 +117,10 @@ import {
   Stripev2_error_invalid_timezone,
   Stripev2_error_invoice_rendering_template_invalid,
   Stripev2_error_ip_address_invalid,
+  Stripev2_error_kyc_access_full_service_agreement_not_supported,
+  Stripev2_error_kyc_access_not_allowed_for_account_list,
+  Stripev2_error_kyc_access_not_allowed_for_country,
+  Stripev2_error_kyc_access_not_allowed_service_agreement,
   Stripev2_error_legal_guardian_representative_not_allowed,
   Stripev2_error_legal_guardian_requires_existing_representative,
   Stripev2_error_mcc_invalid,
@@ -124,6 +136,7 @@ import {
   Stripev2_error_person_token_required,
   Stripev2_error_phone_invalid,
   Stripev2_error_platform_registration_required,
+  Stripev2_error_platform_rejected_cannot_unreject,
   Stripev2_error_postal_code_required_for_jp_address,
   Stripev2_error_purpose_of_funds_description_must_be_empty_for_non_other_purpose_of_funds,
   Stripev2_error_registration_date_invalid,
@@ -684,6 +697,25 @@ export const PostV2CoreAccountsInput = /* @__PURE__ */ initializeSchema(() =>
                             "Allow the merchant to process Bancontact payments.",
                         }),
                       ),
+                      billie_payments: Schema.optionalKey(
+                        Schema.StructWithRest(
+                          Schema.Struct({
+                            requested: Schema.Boolean.annotate({
+                              description:
+                                "To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.",
+                            }),
+                          }),
+                          [
+                            Schema.Record(
+                              Schema.String,
+                              Schema.Json.annotate({ expected: "JSON value" }),
+                            ),
+                          ],
+                        ).annotate({
+                          description:
+                            "Allow the merchant to process Billie payments.",
+                        }),
+                      ),
                       blik_payments: Schema.optionalKey(
                         Schema.StructWithRest(
                           Schema.Struct({
@@ -1026,6 +1058,25 @@ export const PostV2CoreAccountsInput = /* @__PURE__ */ initializeSchema(() =>
                             "Allow the merchant to process Link payments.",
                         }),
                       ),
+                      mb_way_payments: Schema.optionalKey(
+                        Schema.StructWithRest(
+                          Schema.Struct({
+                            requested: Schema.Boolean.annotate({
+                              description:
+                                "To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.",
+                            }),
+                          }),
+                          [
+                            Schema.Record(
+                              Schema.String,
+                              Schema.Json.annotate({ expected: "JSON value" }),
+                            ),
+                          ],
+                        ).annotate({
+                          description:
+                            "Allow the merchant to process MB WAY payments.",
+                        }),
+                      ),
                       mobilepay_payments: Schema.optionalKey(
                         Schema.StructWithRest(
                           Schema.Struct({
@@ -1100,6 +1151,25 @@ export const PostV2CoreAccountsInput = /* @__PURE__ */ initializeSchema(() =>
                         ).annotate({
                           description:
                             "Allow the merchant to process Naver Pay payments.",
+                        }),
+                      ),
+                      nz_bank_account_becs_debit_payments: Schema.optionalKey(
+                        Schema.StructWithRest(
+                          Schema.Struct({
+                            requested: Schema.Boolean.annotate({
+                              description:
+                                "To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.",
+                            }),
+                          }),
+                          [
+                            Schema.Record(
+                              Schema.String,
+                              Schema.Json.annotate({ expected: "JSON value" }),
+                            ),
+                          ],
+                        ).annotate({
+                          description:
+                            "Allow the merchant to process New Zealand BECS Direct Debit payments.",
                         }),
                       ),
                       oxxo_payments: Schema.optionalKey(
@@ -1195,6 +1265,44 @@ export const PostV2CoreAccountsInput = /* @__PURE__ */ initializeSchema(() =>
                         ).annotate({
                           description:
                             "Allow the merchant to process PayNow payments.",
+                        }),
+                      ),
+                      paypay_payments: Schema.optionalKey(
+                        Schema.StructWithRest(
+                          Schema.Struct({
+                            requested: Schema.Boolean.annotate({
+                              description:
+                                "To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.",
+                            }),
+                          }),
+                          [
+                            Schema.Record(
+                              Schema.String,
+                              Schema.Json.annotate({ expected: "JSON value" }),
+                            ),
+                          ],
+                        ).annotate({
+                          description:
+                            "Allow the merchant to process PayPay payments.",
+                        }),
+                      ),
+                      pix_payments: Schema.optionalKey(
+                        Schema.StructWithRest(
+                          Schema.Struct({
+                            requested: Schema.Boolean.annotate({
+                              description:
+                                "To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.",
+                            }),
+                          }),
+                          [
+                            Schema.Record(
+                              Schema.String,
+                              Schema.Json.annotate({ expected: "JSON value" }),
+                            ),
+                          ],
+                        ).annotate({
+                          description:
+                            "Allow the merchant to process Pix payments.",
                         }),
                       ),
                       promptpay_payments: Schema.optionalKey(
@@ -1406,6 +1514,25 @@ export const PostV2CoreAccountsInput = /* @__PURE__ */ initializeSchema(() =>
                             "Allow the merchant to process US bank transfer payments.",
                         }),
                       ),
+                      wero_payments: Schema.optionalKey(
+                        Schema.StructWithRest(
+                          Schema.Struct({
+                            requested: Schema.Boolean.annotate({
+                              description:
+                                "To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.",
+                            }),
+                          }),
+                          [
+                            Schema.Record(
+                              Schema.String,
+                              Schema.Json.annotate({ expected: "JSON value" }),
+                            ),
+                          ],
+                        ).annotate({
+                          description:
+                            "Allow the merchant to process Wero payments.",
+                        }),
+                      ),
                       zip_payments: Schema.optionalKey(
                         Schema.StructWithRest(
                           Schema.Struct({
@@ -1479,6 +1606,12 @@ export const PostV2CoreAccountsInput = /* @__PURE__ */ initializeSchema(() =>
                 konbini_payments: Schema.optionalKey(
                   Schema.StructWithRest(
                     Schema.Struct({
+                      additional_material: Schema.optionalKey(
+                        Schema.String.annotate({
+                          description:
+                            "Information provided to support the onboarding process for Konbini payments.",
+                        }),
+                      ),
                       support: Schema.optionalKey(
                         Schema.StructWithRest(
                           Schema.Struct({
@@ -1551,6 +1684,126 @@ export const PostV2CoreAccountsInput = /* @__PURE__ */ initializeSchema(() =>
                     description:
                       "The Merchant Category Code (MCC) for the Merchant Configuration. MCCs classify businesses based on the goods or services they provide.",
                   }),
+                ),
+                paypay_payments: Schema.optionalKey(
+                  Schema.StructWithRest(
+                    Schema.Struct({
+                      additional_files: Schema.Array(Schema.String).annotate({
+                        description:
+                          "Additional files supporting PayPay payments configuration.",
+                      }),
+                      goods_type: Schema.optionalKey(
+                        Schema.Union([
+                          Schema.Literal("digital_content"),
+                          Schema.Literal("other"),
+                        ]).annotate({
+                          description:
+                            "The type of goods sold by the merchant for PayPay payments.",
+                        }),
+                      ),
+                      site: Schema.optionalKey(
+                        Schema.StructWithRest(
+                          Schema.Struct({
+                            accessible: Schema.optionalKey(
+                              Schema.Record(
+                                Schema.String,
+                                Schema.Json.annotate({
+                                  expected: "JSON value",
+                                }),
+                              ).annotate({
+                                description:
+                                  "Additional information about the business's website when it's accessible.",
+                              }),
+                            ),
+                            in_development: Schema.optionalKey(
+                              Schema.StructWithRest(
+                                Schema.Struct({
+                                  password: Schema.optionalKey(
+                                    Schema.String.annotate({
+                                      description:
+                                        "The password needed to access the business's website.",
+                                    }),
+                                  ),
+                                  username: Schema.optionalKey(
+                                    Schema.String.annotate({
+                                      description:
+                                        "The username needed to access the business's website.",
+                                    }),
+                                  ),
+                                }),
+                                [
+                                  Schema.Record(
+                                    Schema.String,
+                                    Schema.Json.annotate({
+                                      expected: "JSON value",
+                                    }),
+                                  ),
+                                ],
+                              ).annotate({
+                                description:
+                                  "Additional information about the business's website when it's in development.",
+                              }),
+                            ),
+                            restricted: Schema.optionalKey(
+                              Schema.StructWithRest(
+                                Schema.Struct({
+                                  payment_flow_file: Schema.optionalKey(
+                                    Schema.String.annotate({
+                                      description:
+                                        "The file explaining the payment flow for the business.",
+                                    }),
+                                  ),
+                                }),
+                                [
+                                  Schema.Record(
+                                    Schema.String,
+                                    Schema.Json.annotate({
+                                      expected: "JSON value",
+                                    }),
+                                  ),
+                                ],
+                              ).annotate({
+                                description:
+                                  "Additional information about the business's website when it has restricted access.",
+                              }),
+                            ),
+                            type: Schema.optionalKey(
+                              Schema.Union([
+                                Schema.Literal("accessible"),
+                                Schema.Literal("in_development"),
+                                Schema.Literal("restricted"),
+                              ]).annotate({
+                                description:
+                                  "The status of the business's website.",
+                              }),
+                            ),
+                          }),
+                          [
+                            Schema.Record(
+                              Schema.String,
+                              Schema.Json.annotate({ expected: "JSON value" }),
+                            ),
+                          ],
+                        ).annotate({
+                          description:
+                            "The business's website for PayPay payments.",
+                        }),
+                      ),
+                      specified_commercial_transactions_act_url:
+                        Schema.optionalKey(
+                          Schema.String.annotate({
+                            description:
+                              "URL to the Specified Commercial Transactions Act page for PayPay payments.",
+                          }),
+                        ),
+                    }),
+                    [
+                      Schema.Record(
+                        Schema.String,
+                        Schema.Json.annotate({ expected: "JSON value" }),
+                      ),
+                    ],
+                  ).annotate({ description: "Settings for PayPay payments." }),
                 ),
                 script_statement_descriptor: Schema.optionalKey(
                   Schema.StructWithRest(
@@ -1899,6 +2152,27 @@ export const PostV2CoreAccountsInput = /* @__PURE__ */ initializeSchema(() =>
                                   "Enables this Account to receive OutboundPayments to linked bank accounts over SEPA rails.",
                               }),
                             ),
+                            sepa_instant: Schema.optionalKey(
+                              Schema.StructWithRest(
+                                Schema.Struct({
+                                  requested: Schema.Boolean.annotate({
+                                    description:
+                                      "To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.",
+                                  }),
+                                }),
+                                [
+                                  Schema.Record(
+                                    Schema.String,
+                                    Schema.Json.annotate({
+                                      expected: "JSON value",
+                                    }),
+                                  ),
+                                ],
+                              ).annotate({
+                                description:
+                                  "Enables this Account to receive OutboundPayments to linked bank accounts over SEPA instant (real time) rails.",
+                              }),
+                            ),
                             swift: Schema.optionalKey(
                               Schema.StructWithRest(
                                 Schema.Struct({
@@ -2040,7 +2314,7 @@ export const PostV2CoreAccountsInput = /* @__PURE__ */ initializeSchema(() =>
         Schema.Literal("none"),
       ]).annotate({
         description:
-          "A value indicating the Stripe dashboard this Account has access to. This will depend on which configurations are enabled for this account.",
+          "Specifies the account's Stripe-hosted Dashboard access. Available values depend on the configurations enabled for the account. Learn more about [configuring Dashboard access](https://docs.stripe.com/connect/accounts-v2/connected-account-configuration#set-dashboard-access).",
       }),
     ),
     defaults: Schema.optionalKey(
@@ -2183,14 +2457,14 @@ export const PostV2CoreAccountsInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.Literal("stripe"),
                 ]).annotate({
                   description:
-                    "A value indicating the party responsible for collecting fees from this account.",
+                    "Controls who pays Stripe fees for direct charges and other pricing-control-eligible Stripe products. For new integrations, setting `losses_collector=application` requires `fees_collector=application`; legacy Custom and Express accounts can also use `application_custom` or `application_express`. For destination charges and separate charges and transfers, Stripe bills the platform regardless of this setting. Learn more about [fee behavior on connected accounts](https://docs.stripe.com/connect/direct-charges-fee-payer-behavior), including application fees and pricing considerations.",
                 }),
                 losses_collector: Schema.Union([
                   Schema.Literal("application"),
                   Schema.Literal("stripe"),
                 ]).annotate({
                   description:
-                    "A value indicating who is responsible for losses when this Account can\u2019t pay back negative balances from payments.",
+                    "Controls who is responsible for payment-related negative balances on this account. The platform remains liable for negative balances on its own account. To use Stripe negative balance liability, your integration must meet [Managed Risk requirements](https://docs.stripe.com/connect/risk-management/managed-risk).",
                 }),
               }),
               [
@@ -2301,19 +2575,19 @@ export const PostV2CoreAccountsInput = /* @__PURE__ */ initializeSchema(() =>
                       directors: Schema.optionalKey(
                         Schema.Boolean.annotate({
                           description:
-                            "Whether the company\u2019s directors have been provided. Set this Boolean to true after creating all the company\u2019s directors with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).",
+                            "Whether the company\u2019s directors have been provided. Set this Boolean to true after creating all the company\u2019s directors with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).",
                         }),
                       ),
                       executives: Schema.optionalKey(
                         Schema.Boolean.annotate({
                           description:
-                            "Whether the company\u2019s executives have been provided. Set this Boolean to true after creating all the company\u2019s executives with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).",
+                            "Whether the company\u2019s executives have been provided. Set this Boolean to true after creating all the company\u2019s executives with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).",
                         }),
                       ),
                       owners: Schema.optionalKey(
                         Schema.Boolean.annotate({
                           description:
-                            "Whether the company\u2019s owners have been provided. Set this Boolean to true after creating all the company\u2019s owners with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).",
+                            "Whether the company\u2019s owners have been provided. Set this Boolean to true after creating all the company\u2019s owners with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).",
                         }),
                       ),
                       ownership_exemption_reason: Schema.optionalKey(
@@ -2559,7 +2833,7 @@ export const PostV2CoreAccountsInput = /* @__PURE__ */ initializeSchema(() =>
                             }),
                             value: Schema.Number.annotate({
                               description:
-                                "A non-negative integer representing how much to charge in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units).",
+                                "An integer amount in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units).",
                             }).check(Schema.isInt()),
                           }),
                           [
@@ -2903,7 +3177,15 @@ export const PostV2CoreAccountsInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.Number.annotate({
                     description:
                       "Estimated maximum number of workers currently engaged by the business (including employees, contractors, and vendors).",
-                  }).check(Schema.isInt()),
+                  }).check(
+                    Schema.isInt(),
+                    Schema.isGreaterThanOrEqualTo(0).annotate({
+                      expected: "a value greater than or equal to 0",
+                    }),
+                    Schema.isLessThanOrEqualTo(5000000).annotate({
+                      expected: "a value less than or equal to 5000000",
+                    }),
+                  ),
                 ),
                 id_numbers: Schema.optionalKey(
                   Schema.Array(
@@ -3062,7 +3344,7 @@ export const PostV2CoreAccountsInput = /* @__PURE__ */ initializeSchema(() =>
                             }),
                             value: Schema.Number.annotate({
                               description:
-                                "A non-negative integer representing how much to charge in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units).",
+                                "An integer amount in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units).",
                             }).check(Schema.isInt()),
                           }),
                           [
@@ -3104,14 +3386,38 @@ export const PostV2CoreAccountsInput = /* @__PURE__ */ initializeSchema(() =>
                       day: Schema.Number.annotate({
                         description:
                           "The day of registration, between 1 and 31.",
-                      }).check(Schema.isInt()),
+                      }).check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                        Schema.isLessThanOrEqualTo(31).annotate({
+                          expected: "a value less than or equal to 31",
+                        }),
+                      ),
                       month: Schema.Number.annotate({
                         description:
                           "The month of registration, between 1 and 12.",
-                      }).check(Schema.isInt()),
+                      }).check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                        Schema.isLessThanOrEqualTo(12).annotate({
+                          expected: "a value less than or equal to 12",
+                        }),
+                      ),
                       year: Schema.Number.annotate({
                         description: "The four-digit year of registration.",
-                      }).check(Schema.isInt()),
+                      }).check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(1000).annotate({
+                          expected: "a value greater than or equal to 1000",
+                        }),
+                        Schema.isLessThanOrEqualTo(9999).annotate({
+                          expected: "a value less than or equal to 9999",
+                        }),
+                      ),
                     }),
                     [
                       Schema.Record(
@@ -3504,13 +3810,37 @@ export const PostV2CoreAccountsInput = /* @__PURE__ */ initializeSchema(() =>
                     Schema.Struct({
                       day: Schema.Number.annotate({
                         description: "The day of birth.",
-                      }).check(Schema.isInt()),
+                      }).check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                        Schema.isLessThanOrEqualTo(31).annotate({
+                          expected: "a value less than or equal to 31",
+                        }),
+                      ),
                       month: Schema.Number.annotate({
                         description: "The month of birth.",
-                      }).check(Schema.isInt()),
+                      }).check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                        Schema.isLessThanOrEqualTo(12).annotate({
+                          expected: "a value less than or equal to 12",
+                        }),
+                      ),
                       year: Schema.Number.annotate({
                         description: "The year of birth.",
-                      }).check(Schema.isInt()),
+                      }).check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(1800).annotate({
+                          expected: "a value greater than or equal to 1800",
+                        }),
+                        Schema.isLessThanOrEqualTo(9999).annotate({
+                          expected: "a value less than or equal to 9999",
+                        }),
+                      ),
                     }),
                     [
                       Schema.Record(
@@ -3773,6 +4103,7 @@ export const PostV2CoreAccountsInput = /* @__PURE__ */ initializeSchema(() =>
                           Schema.Literal("pl_pesel"),
                           Schema.Literal("pt_nif"),
                           Schema.Literal("ro_cnp"),
+                          Schema.Literal("rs_jmbg"),
                           Schema.Literal("sa_tin"),
                           Schema.Literal("se_pin"),
                           Schema.Literal("sg_fin"),
@@ -4301,13 +4632,37 @@ export const PostV2CoreAccountsAccountIdPersonTokensInput =
           Schema.Struct({
             day: Schema.Number.annotate({
               description: "The day of the birth.",
-            }).check(Schema.isInt()),
+            }).check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(1).annotate({
+                expected: "a value greater than or equal to 1",
+              }),
+              Schema.isLessThanOrEqualTo(31).annotate({
+                expected: "a value less than or equal to 31",
+              }),
+            ),
             month: Schema.Number.annotate({
               description: "The month of birth.",
-            }).check(Schema.isInt()),
+            }).check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(1).annotate({
+                expected: "a value greater than or equal to 1",
+              }),
+              Schema.isLessThanOrEqualTo(12).annotate({
+                expected: "a value less than or equal to 12",
+              }),
+            ),
             year: Schema.Number.annotate({
               description: "The year of birth.",
-            }).check(Schema.isInt()),
+            }).check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(1800).annotate({
+                expected: "a value greater than or equal to 1800",
+              }),
+              Schema.isLessThanOrEqualTo(9999).annotate({
+                expected: "a value less than or equal to 9999",
+              }),
+            ),
           }),
           [
             Schema.Record(
@@ -4563,6 +4918,7 @@ export const PostV2CoreAccountsAccountIdPersonTokensInput =
                 Schema.Literal("pl_pesel"),
                 Schema.Literal("pt_nif"),
                 Schema.Literal("ro_cnp"),
+                Schema.Literal("rs_jmbg"),
                 Schema.Literal("sa_tin"),
                 Schema.Literal("se_pin"),
                 Schema.Literal("sg_fin"),
@@ -5078,13 +5434,37 @@ export const PostV2CoreAccountsAccountIdPersonsInput =
           Schema.Struct({
             day: Schema.Number.annotate({
               description: "The day of birth.",
-            }).check(Schema.isInt()),
+            }).check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(1).annotate({
+                expected: "a value greater than or equal to 1",
+              }),
+              Schema.isLessThanOrEqualTo(31).annotate({
+                expected: "a value less than or equal to 31",
+              }),
+            ),
             month: Schema.Number.annotate({
               description: "The month of birth.",
-            }).check(Schema.isInt()),
+            }).check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(1).annotate({
+                expected: "a value greater than or equal to 1",
+              }),
+              Schema.isLessThanOrEqualTo(12).annotate({
+                expected: "a value less than or equal to 12",
+              }),
+            ),
             year: Schema.Number.annotate({
               description: "The year of birth.",
-            }).check(Schema.isInt()),
+            }).check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(1800).annotate({
+                expected: "a value greater than or equal to 1800",
+              }),
+              Schema.isLessThanOrEqualTo(9999).annotate({
+                expected: "a value less than or equal to 9999",
+              }),
+            ),
           }),
           [
             Schema.Record(
@@ -5336,6 +5716,7 @@ export const PostV2CoreAccountsAccountIdPersonsInput =
                 Schema.Literal("pl_pesel"),
                 Schema.Literal("pt_nif"),
                 Schema.Literal("ro_cnp"),
+                Schema.Literal("rs_jmbg"),
                 Schema.Literal("sa_tin"),
                 Schema.Literal("se_pin"),
                 Schema.Literal("sg_fin"),
@@ -5844,13 +6225,37 @@ export const PostV2CoreAccountsAccountIdPersonsIdInput =
           Schema.Struct({
             day: Schema.Number.annotate({
               description: "The day of the birth.",
-            }).check(Schema.isInt()),
+            }).check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(1).annotate({
+                expected: "a value greater than or equal to 1",
+              }),
+              Schema.isLessThanOrEqualTo(31).annotate({
+                expected: "a value less than or equal to 31",
+              }),
+            ),
             month: Schema.Number.annotate({
               description: "The month of birth.",
-            }).check(Schema.isInt()),
+            }).check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(1).annotate({
+                expected: "a value greater than or equal to 1",
+              }),
+              Schema.isLessThanOrEqualTo(12).annotate({
+                expected: "a value less than or equal to 12",
+              }),
+            ),
             year: Schema.Number.annotate({
               description: "The year of birth.",
-            }).check(Schema.isInt()),
+            }).check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(1800).annotate({
+                expected: "a value greater than or equal to 1800",
+              }),
+              Schema.isLessThanOrEqualTo(9999).annotate({
+                expected: "a value less than or equal to 9999",
+              }),
+            ),
           }),
           [
             Schema.Record(
@@ -6106,6 +6511,7 @@ export const PostV2CoreAccountsAccountIdPersonsIdInput =
                 Schema.Literal("pl_pesel"),
                 Schema.Literal("pt_nif"),
                 Schema.Literal("ro_cnp"),
+                Schema.Literal("rs_jmbg"),
                 Schema.Literal("sa_tin"),
                 Schema.Literal("se_pin"),
                 Schema.Literal("sg_fin"),
@@ -7009,6 +7415,27 @@ export const PostV2CoreAccountsIdInput = /* @__PURE__ */ initializeSchema(() =>
                             "Allow the merchant to process Bancontact payments.",
                         }),
                       ),
+                      billie_payments: Schema.optionalKey(
+                        Schema.StructWithRest(
+                          Schema.Struct({
+                            requested: Schema.optionalKey(
+                              Schema.Boolean.annotate({
+                                description:
+                                  "To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.",
+                              }),
+                            ),
+                          }),
+                          [
+                            Schema.Record(
+                              Schema.String,
+                              Schema.Json.annotate({ expected: "JSON value" }),
+                            ),
+                          ],
+                        ).annotate({
+                          description:
+                            "Allow the merchant to process Billie payments.",
+                        }),
+                      ),
                       blik_payments: Schema.optionalKey(
                         Schema.StructWithRest(
                           Schema.Struct({
@@ -7387,6 +7814,27 @@ export const PostV2CoreAccountsIdInput = /* @__PURE__ */ initializeSchema(() =>
                             "Allow the merchant to process Link payments.",
                         }),
                       ),
+                      mb_way_payments: Schema.optionalKey(
+                        Schema.StructWithRest(
+                          Schema.Struct({
+                            requested: Schema.optionalKey(
+                              Schema.Boolean.annotate({
+                                description:
+                                  "To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.",
+                              }),
+                            ),
+                          }),
+                          [
+                            Schema.Record(
+                              Schema.String,
+                              Schema.Json.annotate({ expected: "JSON value" }),
+                            ),
+                          ],
+                        ).annotate({
+                          description:
+                            "Allow the merchant to process MB WAY payments.",
+                        }),
+                      ),
                       mobilepay_payments: Schema.optionalKey(
                         Schema.StructWithRest(
                           Schema.Struct({
@@ -7469,6 +7917,27 @@ export const PostV2CoreAccountsIdInput = /* @__PURE__ */ initializeSchema(() =>
                         ).annotate({
                           description:
                             "Allow the merchant to process Naver Pay payments.",
+                        }),
+                      ),
+                      nz_bank_account_becs_debit_payments: Schema.optionalKey(
+                        Schema.StructWithRest(
+                          Schema.Struct({
+                            requested: Schema.optionalKey(
+                              Schema.Boolean.annotate({
+                                description:
+                                  "To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.",
+                              }),
+                            ),
+                          }),
+                          [
+                            Schema.Record(
+                              Schema.String,
+                              Schema.Json.annotate({ expected: "JSON value" }),
+                            ),
+                          ],
+                        ).annotate({
+                          description:
+                            "Allow the merchant to process New Zealand BECS Direct Debit payments.",
                         }),
                       ),
                       oxxo_payments: Schema.optionalKey(
@@ -7574,6 +8043,48 @@ export const PostV2CoreAccountsIdInput = /* @__PURE__ */ initializeSchema(() =>
                         ).annotate({
                           description:
                             "Allow the merchant to process PayNow payments.",
+                        }),
+                      ),
+                      paypay_payments: Schema.optionalKey(
+                        Schema.StructWithRest(
+                          Schema.Struct({
+                            requested: Schema.optionalKey(
+                              Schema.Boolean.annotate({
+                                description:
+                                  "To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.",
+                              }),
+                            ),
+                          }),
+                          [
+                            Schema.Record(
+                              Schema.String,
+                              Schema.Json.annotate({ expected: "JSON value" }),
+                            ),
+                          ],
+                        ).annotate({
+                          description:
+                            "Allow the merchant to process PayPay payments.",
+                        }),
+                      ),
+                      pix_payments: Schema.optionalKey(
+                        Schema.StructWithRest(
+                          Schema.Struct({
+                            requested: Schema.optionalKey(
+                              Schema.Boolean.annotate({
+                                description:
+                                  "To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.",
+                              }),
+                            ),
+                          }),
+                          [
+                            Schema.Record(
+                              Schema.String,
+                              Schema.Json.annotate({ expected: "JSON value" }),
+                            ),
+                          ],
+                        ).annotate({
+                          description:
+                            "Allow the merchant to process Pix payments.",
                         }),
                       ),
                       promptpay_payments: Schema.optionalKey(
@@ -7807,6 +8318,27 @@ export const PostV2CoreAccountsIdInput = /* @__PURE__ */ initializeSchema(() =>
                             "Allow the merchant to process US bank transfer payments.",
                         }),
                       ),
+                      wero_payments: Schema.optionalKey(
+                        Schema.StructWithRest(
+                          Schema.Struct({
+                            requested: Schema.optionalKey(
+                              Schema.Boolean.annotate({
+                                description:
+                                  "To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.",
+                              }),
+                            ),
+                          }),
+                          [
+                            Schema.Record(
+                              Schema.String,
+                              Schema.Json.annotate({ expected: "JSON value" }),
+                            ),
+                          ],
+                        ).annotate({
+                          description:
+                            "Allow the merchant to process Wero payments.",
+                        }),
+                      ),
                       zip_payments: Schema.optionalKey(
                         Schema.StructWithRest(
                           Schema.Struct({
@@ -7882,6 +8414,12 @@ export const PostV2CoreAccountsIdInput = /* @__PURE__ */ initializeSchema(() =>
                 konbini_payments: Schema.optionalKey(
                   Schema.StructWithRest(
                     Schema.Struct({
+                      additional_material: Schema.optionalKey(
+                        Schema.String.annotate({
+                          description:
+                            "Information provided to support the onboarding process for Konbini payments.",
+                        }),
+                      ),
                       support: Schema.optionalKey(
                         Schema.StructWithRest(
                           Schema.Struct({
@@ -7954,6 +8492,128 @@ export const PostV2CoreAccountsIdInput = /* @__PURE__ */ initializeSchema(() =>
                     description:
                       "The Merchant Category Code (MCC) for the merchant. MCCs classify businesses based on the goods or services they provide.",
                   }),
+                ),
+                paypay_payments: Schema.optionalKey(
+                  Schema.StructWithRest(
+                    Schema.Struct({
+                      additional_files: Schema.optionalKey(
+                        Schema.Array(Schema.String).annotate({
+                          description:
+                            "Additional files supporting PayPay payments configuration.",
+                        }),
+                      ),
+                      goods_type: Schema.optionalKey(
+                        Schema.Union([
+                          Schema.Literal("digital_content"),
+                          Schema.Literal("other"),
+                        ]).annotate({
+                          description:
+                            "The type of goods sold by the merchant for PayPay payments.",
+                        }),
+                      ),
+                      site: Schema.optionalKey(
+                        Schema.StructWithRest(
+                          Schema.Struct({
+                            accessible: Schema.optionalKey(
+                              Schema.Record(
+                                Schema.String,
+                                Schema.Json.annotate({
+                                  expected: "JSON value",
+                                }),
+                              ).annotate({
+                                description:
+                                  "Additional information about the business's website when it's accessible.",
+                              }),
+                            ),
+                            in_development: Schema.optionalKey(
+                              Schema.StructWithRest(
+                                Schema.Struct({
+                                  password: Schema.optionalKey(
+                                    Schema.String.annotate({
+                                      description:
+                                        "The password needed to access the business's website.",
+                                    }),
+                                  ),
+                                  username: Schema.optionalKey(
+                                    Schema.String.annotate({
+                                      description:
+                                        "The username needed to access the business's website.",
+                                    }),
+                                  ),
+                                }),
+                                [
+                                  Schema.Record(
+                                    Schema.String,
+                                    Schema.Json.annotate({
+                                      expected: "JSON value",
+                                    }),
+                                  ),
+                                ],
+                              ).annotate({
+                                description:
+                                  "Additional information about the business's website when it's in development.",
+                              }),
+                            ),
+                            restricted: Schema.optionalKey(
+                              Schema.StructWithRest(
+                                Schema.Struct({
+                                  payment_flow_file: Schema.optionalKey(
+                                    Schema.String.annotate({
+                                      description:
+                                        "The file explaining the payment flow for the business.",
+                                    }),
+                                  ),
+                                }),
+                                [
+                                  Schema.Record(
+                                    Schema.String,
+                                    Schema.Json.annotate({
+                                      expected: "JSON value",
+                                    }),
+                                  ),
+                                ],
+                              ).annotate({
+                                description:
+                                  "Additional information about the business's website when it has restricted access.",
+                              }),
+                            ),
+                            type: Schema.optionalKey(
+                              Schema.Union([
+                                Schema.Literal("accessible"),
+                                Schema.Literal("in_development"),
+                                Schema.Literal("restricted"),
+                              ]).annotate({
+                                description:
+                                  "The status of the business's website.",
+                              }),
+                            ),
+                          }),
+                          [
+                            Schema.Record(
+                              Schema.String,
+                              Schema.Json.annotate({ expected: "JSON value" }),
+                            ),
+                          ],
+                        ).annotate({
+                          description:
+                            "The business's website for PayPay payments.",
+                        }),
+                      ),
+                      specified_commercial_transactions_act_url:
+                        Schema.optionalKey(
+                          Schema.String.annotate({
+                            description:
+                              "URL to the Specified Commercial Transactions Act page for PayPay payments.",
+                          }),
+                        ),
+                    }),
+                    [
+                      Schema.Record(
+                        Schema.String,
+                        Schema.Json.annotate({ expected: "JSON value" }),
+                      ),
+                    ],
+                  ).annotate({ description: "Settings for PayPay payments." }),
                 ),
                 script_statement_descriptor: Schema.optionalKey(
                   Schema.StructWithRest(
@@ -8324,6 +8984,29 @@ export const PostV2CoreAccountsIdInput = /* @__PURE__ */ initializeSchema(() =>
                                   "Enables this Account to receive OutboundPayments to linked bank accounts over SEPA rails.",
                               }),
                             ),
+                            sepa_instant: Schema.optionalKey(
+                              Schema.StructWithRest(
+                                Schema.Struct({
+                                  requested: Schema.optionalKey(
+                                    Schema.Boolean.annotate({
+                                      description:
+                                        "To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.",
+                                    }),
+                                  ),
+                                }),
+                                [
+                                  Schema.Record(
+                                    Schema.String,
+                                    Schema.Json.annotate({
+                                      expected: "JSON value",
+                                    }),
+                                  ),
+                                ],
+                              ).annotate({
+                                description:
+                                  "Enables this Account to receive OutboundPayments to linked bank accounts over SEPA instant (real time) rails.",
+                              }),
+                            ),
                             swift: Schema.optionalKey(
                               Schema.StructWithRest(
                                 Schema.Struct({
@@ -8471,7 +9154,7 @@ export const PostV2CoreAccountsIdInput = /* @__PURE__ */ initializeSchema(() =>
         Schema.Literal("none"),
       ]).annotate({
         description:
-          "A value indicating the Stripe dashboard this Account has access to. This will depend on which configurations are enabled for this account.",
+          "Specifies the account's Stripe-hosted Dashboard access. Available values depend on the configurations enabled for the account. Learn more about [configuring Dashboard access](https://docs.stripe.com/connect/accounts-v2/connected-account-configuration#set-dashboard-access).",
       }),
     ),
     defaults: Schema.optionalKey(
@@ -8620,14 +9303,14 @@ export const PostV2CoreAccountsIdInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.Literal("stripe"),
                 ]).annotate({
                   description:
-                    "A value indicating the party responsible for collecting fees from this account.",
+                    "Controls who pays Stripe fees for direct charges and other pricing-control-eligible Stripe products. For new integrations, setting `losses_collector=application` requires `fees_collector=application`; legacy Custom and Express accounts can also use `application_custom` or `application_express`. For destination charges and separate charges and transfers, Stripe bills the platform regardless of this setting. Learn more about [fee behavior on connected accounts](https://docs.stripe.com/connect/direct-charges-fee-payer-behavior), including application fees and pricing considerations. Set this value when adding an applicable configuration to the account. You can't change it after it's set.",
                 }),
                 losses_collector: Schema.Union([
                   Schema.Literal("application"),
                   Schema.Literal("stripe"),
                 ]).annotate({
                   description:
-                    "A value indicating who is responsible for losses when this Account can\u2019t pay back negative balances from payments.",
+                    "Controls who is responsible for payment-related negative balances on this account. The platform remains liable for negative balances on its own account. To use Stripe negative balance liability, your integration must meet [Managed Risk requirements](https://docs.stripe.com/connect/risk-management/managed-risk). Set this value when adding an applicable configuration to the account. You can't change it after it's set.",
                 }),
               }),
               [
@@ -8738,19 +9421,19 @@ export const PostV2CoreAccountsIdInput = /* @__PURE__ */ initializeSchema(() =>
                       directors: Schema.optionalKey(
                         Schema.Boolean.annotate({
                           description:
-                            "Whether the company\u2019s directors have been provided. Set this Boolean to true after creating all the company\u2019s directors with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).",
+                            "Whether the company\u2019s directors have been provided. Set this Boolean to true after creating all the company\u2019s directors with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).",
                         }),
                       ),
                       executives: Schema.optionalKey(
                         Schema.Boolean.annotate({
                           description:
-                            "Whether the company\u2019s executives have been provided. Set this Boolean to true after creating all the company\u2019s executives with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).",
+                            "Whether the company\u2019s executives have been provided. Set this Boolean to true after creating all the company\u2019s executives with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).",
                         }),
                       ),
                       owners: Schema.optionalKey(
                         Schema.Boolean.annotate({
                           description:
-                            "Whether the company\u2019s owners have been provided. Set this Boolean to true after creating all the company\u2019s owners with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).",
+                            "Whether the company\u2019s owners have been provided. Set this Boolean to true after creating all the company\u2019s owners with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).",
                         }),
                       ),
                       ownership_exemption_reason: Schema.optionalKey(
@@ -9070,7 +9753,7 @@ export const PostV2CoreAccountsIdInput = /* @__PURE__ */ initializeSchema(() =>
                             }),
                             value: Schema.Number.annotate({
                               description:
-                                "A non-negative integer representing how much to charge in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units).",
+                                "An integer amount in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units).",
                             }).check(Schema.isInt()),
                           }),
                           [
@@ -9416,7 +10099,15 @@ export const PostV2CoreAccountsIdInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.Number.annotate({
                     description:
                       "Estimated maximum number of workers currently engaged by the business (including employees, contractors, and vendors).",
-                  }).check(Schema.isInt()),
+                  }).check(
+                    Schema.isInt(),
+                    Schema.isGreaterThanOrEqualTo(0).annotate({
+                      expected: "a value greater than or equal to 0",
+                    }),
+                    Schema.isLessThanOrEqualTo(5000000).annotate({
+                      expected: "a value less than or equal to 5000000",
+                    }),
+                  ),
                 ),
                 id_numbers: Schema.optionalKey(
                   Schema.Array(
@@ -9575,7 +10266,7 @@ export const PostV2CoreAccountsIdInput = /* @__PURE__ */ initializeSchema(() =>
                             }),
                             value: Schema.Number.annotate({
                               description:
-                                "A non-negative integer representing how much to charge in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units).",
+                                "An integer amount in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units).",
                             }).check(Schema.isInt()),
                           }),
                           [
@@ -9617,14 +10308,38 @@ export const PostV2CoreAccountsIdInput = /* @__PURE__ */ initializeSchema(() =>
                       day: Schema.Number.annotate({
                         description:
                           "The day of registration, between 1 and 31.",
-                      }).check(Schema.isInt()),
+                      }).check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                        Schema.isLessThanOrEqualTo(31).annotate({
+                          expected: "a value less than or equal to 31",
+                        }),
+                      ),
                       month: Schema.Number.annotate({
                         description:
                           "The month of registration, between 1 and 12.",
-                      }).check(Schema.isInt()),
+                      }).check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                        Schema.isLessThanOrEqualTo(12).annotate({
+                          expected: "a value less than or equal to 12",
+                        }),
+                      ),
                       year: Schema.Number.annotate({
                         description: "The four-digit year of registration.",
-                      }).check(Schema.isInt()),
+                      }).check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(1000).annotate({
+                          expected: "a value greater than or equal to 1000",
+                        }),
+                        Schema.isLessThanOrEqualTo(9999).annotate({
+                          expected: "a value less than or equal to 9999",
+                        }),
+                      ),
                     }),
                     [
                       Schema.Record(
@@ -10025,13 +10740,37 @@ export const PostV2CoreAccountsIdInput = /* @__PURE__ */ initializeSchema(() =>
                     Schema.Struct({
                       day: Schema.Number.annotate({
                         description: "The day of the birth.",
-                      }).check(Schema.isInt()),
+                      }).check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                        Schema.isLessThanOrEqualTo(31).annotate({
+                          expected: "a value less than or equal to 31",
+                        }),
+                      ),
                       month: Schema.Number.annotate({
                         description: "The month of birth.",
-                      }).check(Schema.isInt()),
+                      }).check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                        Schema.isLessThanOrEqualTo(12).annotate({
+                          expected: "a value less than or equal to 12",
+                        }),
+                      ),
                       year: Schema.Number.annotate({
                         description: "The year of birth.",
-                      }).check(Schema.isInt()),
+                      }).check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(1800).annotate({
+                          expected: "a value greater than or equal to 1800",
+                        }),
+                        Schema.isLessThanOrEqualTo(9999).annotate({
+                          expected: "a value less than or equal to 9999",
+                        }),
+                      ),
                     }),
                     [
                       Schema.Record(
@@ -10298,6 +11037,7 @@ export const PostV2CoreAccountsIdInput = /* @__PURE__ */ initializeSchema(() =>
                           Schema.Literal("pl_pesel"),
                           Schema.Literal("pt_nif"),
                           Schema.Literal("ro_cnp"),
+                          Schema.Literal("rs_jmbg"),
                           Schema.Literal("sa_tin"),
                           Schema.Literal("se_pin"),
                           Schema.Literal("sg_fin"),
@@ -10357,7 +11097,8 @@ export const PostV2CoreAccountsIdInput = /* @__PURE__ */ initializeSchema(() =>
                 ),
                 phone: Schema.optionalKey(
                   Schema.String.annotate({
-                    description: "The individual's phone number.",
+                    description:
+                      "The individual's phone number. You can include a country calling code prefixed with `+`,\nfor example `+12025550123`, or omit it, for example `2025550123`. Spaces, hyphens, periods,\nand parentheses are optional and accepted. Numbers beginning with `+` are checked against\nthe numbering rules for their country calling code, including valid prefixes and number lengths.",
                   }),
                 ),
                 political_exposure: Schema.optionalKey(
@@ -10677,6 +11418,70 @@ export const PostV2CoreAccountsIdCloseInput = /* @__PURE__ */ initializeSchema(
 );
 export type PostV2CoreAccountsIdCloseInput =
   typeof PostV2CoreAccountsIdCloseInput.Type;
+export const PostV2CoreAccountsIdRejectInput = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      include: Schema.optionalKey(
+        Schema.Array(
+          Schema.Union([
+            Schema.Literal("configuration.customer"),
+            Schema.Literal("configuration.merchant"),
+            Schema.Literal("configuration.recipient"),
+            Schema.Literal("defaults"),
+            Schema.Literal("future_requirements"),
+            Schema.Literal("identity"),
+            Schema.Literal("requirements"),
+          ]),
+        ).annotate({
+          description: "Additional fields to include in the response.",
+        }),
+      ),
+      preserve_operations: Schema.optionalKey(
+        Schema.Array(Schema.Literal("payouts")).annotate({
+          description:
+            "Operations that remain unaffected by the rejection. Repeated requests replace the previous set; omitting this field clears any preserved operations.",
+        }),
+      ),
+      reason: Schema.Union([
+        Schema.Literal("credit"),
+        Schema.Literal("fraud_no_intent_to_fulfill"),
+        Schema.Literal("fraud_other"),
+        Schema.Literal("fraud_payment_method_casher"),
+        Schema.Literal("fraud_payment_method_tester"),
+        Schema.Literal("other"),
+        Schema.Literal("terms_of_service"),
+      ]).annotate({
+        description:
+          "The reason for rejecting the Account. Repeated requests replace the previously recorded reason.",
+      }),
+      id: Schema.String,
+    }),
+);
+export type PostV2CoreAccountsIdRejectInput =
+  typeof PostV2CoreAccountsIdRejectInput.Type;
+export const PostV2CoreAccountsIdUnrejectInput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      include: Schema.optionalKey(
+        Schema.Array(
+          Schema.Union([
+            Schema.Literal("configuration.customer"),
+            Schema.Literal("configuration.merchant"),
+            Schema.Literal("configuration.recipient"),
+            Schema.Literal("defaults"),
+            Schema.Literal("future_requirements"),
+            Schema.Literal("identity"),
+            Schema.Literal("requirements"),
+          ]),
+        ).annotate({
+          description: "Additional fields to include in the response.",
+        }),
+      ),
+      id: Schema.String,
+    }),
+  );
+export type PostV2CoreAccountsIdUnrejectInput =
+  typeof PostV2CoreAccountsIdUnrejectInput.Type;
 export const GetV2CoreAccountsAccountIdPersonTokensIdError =
   /* @__PURE__ */ initializeSchema(() =>
     Schema.Union(
@@ -10699,6 +11504,7 @@ export const PostV2CoreAccountsAccountIdPersonTokensError =
       [
         Stripev2_error_account_rate_limit_exceeded,
         Stripev2_error_non_connect_platform_accounts_v2_access_blocked,
+        Stripev2_error_not_found,
         Stripev2_error_platform_registration_required,
         Stripev2_error_token_must_be_created_with_publishable_key,
         Stripev2_error,
@@ -10751,12 +11557,20 @@ export type PostV2CoreAccountsIdOutput = typeof PostV2CoreAccountsIdOutput.Type;
 export const PostV2CoreAccountsIdCloseOutput = PostV2CoreAccountsOutput;
 export type PostV2CoreAccountsIdCloseOutput =
   typeof PostV2CoreAccountsIdCloseOutput.Type;
+export const PostV2CoreAccountsIdRejectOutput = PostV2CoreAccountsOutput;
+export type PostV2CoreAccountsIdRejectOutput =
+  typeof PostV2CoreAccountsIdRejectOutput.Type;
+export const PostV2CoreAccountsIdUnrejectOutput = PostV2CoreAccountsOutput;
+export type PostV2CoreAccountsIdUnrejectOutput =
+  typeof PostV2CoreAccountsIdUnrejectOutput.Type;
 export const GetV2CoreAccountsError = /* @__PURE__ */ initializeSchema(() =>
   Schema.Union(
     [
       Stripev2_error_account_rate_limit_exceeded,
       Stripev2_error_accounts_v2_access_blocked,
+      Stripev2_error_kyc_access_not_allowed_for_account_list,
       Stripev2_error_non_connect_platform_accounts_v2_access_blocked,
+      Stripev2_error_not_found,
       Stripev2_error,
     ],
     {
@@ -10801,6 +11615,7 @@ export const PostV2CoreAccountsError = /* @__PURE__ */ initializeSchema(() =>
       Stripev2_error_cannot_create_connected_account,
       Stripev2_error_cannot_create_new_account_rejected,
       Stripev2_error_capability_cannot_be_unrequested_due_to_other_capability_requirement,
+      Stripev2_error_capability_management_not_distributable,
       Stripev2_error_capability_not_available_for_dashboard_type,
       Stripev2_error_capability_not_available_for_entity_type_in_country,
       Stripev2_error_capability_not_available_for_loss_collector,
@@ -10808,7 +11623,9 @@ export const PostV2CoreAccountsError = /* @__PURE__ */ initializeSchema(() =>
       Stripev2_error_capability_not_available_in_platform_country,
       Stripev2_error_capability_not_available_without_other_capability,
       Stripev2_error_capability_not_available_without_other_capability_in_country,
+      Stripev2_error_capability_not_distributable,
       Stripev2_error_configuration_creation_invalid,
+      Stripev2_error_configuration_not_distributable,
       Stripev2_error_connect_identity_not_verified,
       Stripev2_error_connect_profile_not_submitted,
       Stripev2_error_cross_border_connected_account_creation_not_allowed,
@@ -10842,6 +11659,7 @@ export const PostV2CoreAccountsError = /* @__PURE__ */ initializeSchema(() =>
       Stripev2_error_mcc_invalid,
       Stripev2_error_non_connect_platform_accounts_v2_access_blocked,
       Stripev2_error_non_jp_kana_kanji_address,
+      Stripev2_error_not_found,
       Stripev2_error_ownership_declaration_not_allowed_during_account_creation,
       Stripev2_error_param_alongside_account_token,
       Stripev2_error_person_percent_ownership_invalid,
@@ -10937,7 +11755,11 @@ export const GetV2CoreAccountsAccountIdPersonsError =
         Stripev2_error_account_not_yet_compatible_with_v2,
         Stripev2_error_account_rate_limit_exceeded,
         Stripev2_error_accounts_v2_access_blocked,
+        Stripev2_error_kyc_access_full_service_agreement_not_supported,
+        Stripev2_error_kyc_access_not_allowed_for_country,
+        Stripev2_error_kyc_access_not_allowed_service_agreement,
         Stripev2_error_non_connect_platform_accounts_v2_access_blocked,
+        Stripev2_error_not_found,
         Stripev2_error_v1_account_instead_of_v2_account,
         Stripev2_error_v1_customer_instead_of_v2_account,
         Stripev2_error,
@@ -10950,6 +11772,10 @@ export const GetV2CoreAccountsAccountIdPersonsError =
 export type GetV2CoreAccountsAccountIdPersonsError =
   typeof GetV2CoreAccountsAccountIdPersonsError.Type;
 export const GetV2CoreAccountsAccountIdPersonsIdError =
+  GetV2CoreAccountsAccountIdPersonsError;
+export type GetV2CoreAccountsAccountIdPersonsIdError =
+  typeof GetV2CoreAccountsAccountIdPersonsIdError.Type;
+export const DeleteV2CoreAccountsAccountIdPersonsIdError =
   /* @__PURE__ */ initializeSchema(() =>
     Schema.Union(
       [
@@ -10967,14 +11793,9 @@ export const GetV2CoreAccountsAccountIdPersonsIdError =
       },
     ),
   );
-export type GetV2CoreAccountsAccountIdPersonsIdError =
-  typeof GetV2CoreAccountsAccountIdPersonsIdError.Type;
-export const DeleteV2CoreAccountsAccountIdPersonsIdError =
-  GetV2CoreAccountsAccountIdPersonsIdError;
 export type DeleteV2CoreAccountsAccountIdPersonsIdError =
   typeof DeleteV2CoreAccountsAccountIdPersonsIdError.Type;
-export const GetV2CoreAccountsIdError =
-  GetV2CoreAccountsAccountIdPersonsIdError;
+export const GetV2CoreAccountsIdError = GetV2CoreAccountsAccountIdPersonsError;
 export type GetV2CoreAccountsIdError = typeof GetV2CoreAccountsIdError.Type;
 export const PostV2CoreAccountsAccountIdPersonsError =
   /* @__PURE__ */ initializeSchema(() =>
@@ -11015,6 +11836,7 @@ export const PostV2CoreAccountsAccountIdPersonsError =
         Stripev2_error_legal_guardian_requires_existing_representative,
         Stripev2_error_non_connect_platform_accounts_v2_access_blocked,
         Stripev2_error_non_jp_kana_kanji_address,
+        Stripev2_error_not_found,
         Stripev2_error_param_alongside_person_token,
         Stripev2_error_person_percent_ownership_invalid,
         Stripev2_error_person_token_required,
@@ -11109,6 +11931,7 @@ export const PostV2CoreAccountsIdError = /* @__PURE__ */ initializeSchema(() =>
     [
       Stripev2_error_account_capability_not_supported,
       Stripev2_error_account_configuration_not_supported,
+      Stripev2_error_account_configuration_update_not_supported,
       Stripev2_error_account_controller_express_dash_without_application_losses_or_fees,
       Stripev2_error_account_controller_stripe_pricing_platform_liable,
       Stripev2_error_account_controller_unsupported_configuration,
@@ -11123,6 +11946,7 @@ export const PostV2CoreAccountsIdError = /* @__PURE__ */ initializeSchema(() =>
       Stripev2_error_account_rate_limit_exceeded,
       Stripev2_error_account_terms_of_service_not_accepted,
       Stripev2_error_account_token_required,
+      Stripev2_error_account_update_not_supported,
       Stripev2_error_accounts_v2_access_blocked,
       Stripev2_error_address_characters_invalid,
       Stripev2_error_address_country_identity_country_mismatch,
@@ -11135,6 +11959,7 @@ export const PostV2CoreAccountsIdError = /* @__PURE__ */ initializeSchema(() =>
       Stripev2_error_cannot_add_connect_due_to_incompatible_default_payout_method,
       Stripev2_error_cannot_use_validate_location_on_customer_create,
       Stripev2_error_capability_cannot_be_unrequested_due_to_other_capability_requirement,
+      Stripev2_error_capability_management_not_distributable,
       Stripev2_error_capability_not_available_for_dashboard_type,
       Stripev2_error_capability_not_available_for_entity_type_in_country,
       Stripev2_error_capability_not_available_for_loss_collector,
@@ -11142,11 +11967,13 @@ export const PostV2CoreAccountsIdError = /* @__PURE__ */ initializeSchema(() =>
       Stripev2_error_capability_not_available_in_platform_country,
       Stripev2_error_capability_not_available_without_other_capability,
       Stripev2_error_capability_not_available_without_other_capability_in_country,
+      Stripev2_error_capability_not_distributable,
       Stripev2_error_configuration_cannot_be_deactivated,
       Stripev2_error_configuration_cannot_be_deactivated_due_to_other_capability_requirement,
       Stripev2_error_configuration_cannot_be_deactivated_due_to_other_configuration,
       Stripev2_error_configuration_cannot_be_updated_while_deactivated,
       Stripev2_error_configuration_creation_invalid,
+      Stripev2_error_configuration_not_distributable,
       Stripev2_error_cross_border_connected_account_creation_not_allowed,
       Stripev2_error_custom_account_beta,
       Stripev2_error_customer_invalid_tax_location,
@@ -11244,6 +12071,46 @@ export const PostV2CoreAccountsIdCloseError = /* @__PURE__ */ initializeSchema(
 );
 export type PostV2CoreAccountsIdCloseError =
   typeof PostV2CoreAccountsIdCloseError.Type;
+export const PostV2CoreAccountsIdRejectError = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Union(
+      [
+        Stripev2_error_account_rate_limit_exceeded,
+        Stripev2_error_account_rejection_not_permitted,
+        Stripev2_error_idempotency_error,
+        Stripev2_error_invalid_fields,
+        Stripev2_error_not_found,
+        Stripev2_error_v1_account_instead_of_v2_account,
+        Stripev2_error,
+      ],
+      {
+        mode: "oneOf",
+      },
+    ),
+);
+export type PostV2CoreAccountsIdRejectError =
+  typeof PostV2CoreAccountsIdRejectError.Type;
+export const PostV2CoreAccountsIdUnrejectError =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Union(
+      [
+        Stripev2_error_account_not_rejected_by_platform,
+        Stripev2_error_account_rate_limit_exceeded,
+        Stripev2_error_account_rejection_not_permitted,
+        Stripev2_error_idempotency_error,
+        Stripev2_error_invalid_fields,
+        Stripev2_error_not_found,
+        Stripev2_error_platform_rejected_cannot_unreject,
+        Stripev2_error_v1_account_instead_of_v2_account,
+        Stripev2_error,
+      ],
+      {
+        mode: "oneOf",
+      },
+    ),
+  );
+export type PostV2CoreAccountsIdUnrejectError =
+  typeof PostV2CoreAccountsIdUnrejectError.Type;
 
 /**
  * The GetV2CoreAccountsOperation value selects the schemas
@@ -11498,6 +12365,48 @@ export const PostV2CoreAccountsIdCloseOperation: StripeOperation & {
   error: PostV2CoreAccountsIdCloseError,
 };
 /**
+ * The PostV2CoreAccountsIdRejectOperation value selects the schemas
+ * that validate requests and decode responses for this API version.
+ */
+export const PostV2CoreAccountsIdRejectOperation: StripeOperation & {
+  readonly input: typeof PostV2CoreAccountsIdRejectInput;
+  readonly output: typeof PostV2CoreAccountsIdRejectOutput;
+  readonly error: typeof PostV2CoreAccountsIdRejectError;
+} = {
+  name: "PostV2CoreAccountsIdReject",
+  method: "POST",
+  path: "/v2/core/accounts/{id}/reject",
+  pathParameters: ["id"],
+  queryParameters: [],
+  contentType: "application/json",
+  apiVersion: stripeApiVersion,
+  baseUrl: stripeApiBaseUrl,
+  input: PostV2CoreAccountsIdRejectInput,
+  output: PostV2CoreAccountsIdRejectOutput,
+  error: PostV2CoreAccountsIdRejectError,
+};
+/**
+ * The PostV2CoreAccountsIdUnrejectOperation value selects the schemas
+ * that validate requests and decode responses for this API version.
+ */
+export const PostV2CoreAccountsIdUnrejectOperation: StripeOperation & {
+  readonly input: typeof PostV2CoreAccountsIdUnrejectInput;
+  readonly output: typeof PostV2CoreAccountsIdUnrejectOutput;
+  readonly error: typeof PostV2CoreAccountsIdUnrejectError;
+} = {
+  name: "PostV2CoreAccountsIdUnreject",
+  method: "POST",
+  path: "/v2/core/accounts/{id}/unreject",
+  pathParameters: ["id"],
+  queryParameters: [],
+  contentType: "application/json",
+  apiVersion: stripeApiVersion,
+  baseUrl: stripeApiBaseUrl,
+  input: PostV2CoreAccountsIdUnrejectInput,
+  output: PostV2CoreAccountsIdUnrejectOutput,
+  error: PostV2CoreAccountsIdUnrejectError,
+};
+/**
  * The makeAccountsClient Effect obtains the application's StripeClient service.
  * Its result exposes functions with the contracts fixed by this specification.
  */
@@ -11669,6 +12578,34 @@ export const makeAccountsClient = /* @__PURE__ */ Effect.gen(function* () {
     );
     return response;
   });
+  /**
+   * The PostV2CoreAccountsIdReject function validates its request before it invokes Stripe.
+   * The result is the decoded response. Failures in transport or validation
+   * and modeled Stripe errors propagate to the caller.
+   */
+  const PostV2CoreAccountsIdReject = Effect.fn(
+    "accounts.PostV2CoreAccountsIdReject",
+  )(function* (input: PostV2CoreAccountsIdRejectInput) {
+    const response: PostV2CoreAccountsIdRejectOutput = yield* client.invoke(
+      PostV2CoreAccountsIdRejectOperation,
+      input,
+    );
+    return response;
+  });
+  /**
+   * The PostV2CoreAccountsIdUnreject function validates its request before it invokes Stripe.
+   * The result is the decoded response. Failures in transport or validation
+   * and modeled Stripe errors propagate to the caller.
+   */
+  const PostV2CoreAccountsIdUnreject = Effect.fn(
+    "accounts.PostV2CoreAccountsIdUnreject",
+  )(function* (input: PostV2CoreAccountsIdUnrejectInput) {
+    const response: PostV2CoreAccountsIdUnrejectOutput = yield* client.invoke(
+      PostV2CoreAccountsIdUnrejectOperation,
+      input,
+    );
+    return response;
+  });
   return {
     GetV2CoreAccounts,
     PostV2CoreAccounts,
@@ -11682,5 +12619,7 @@ export const makeAccountsClient = /* @__PURE__ */ Effect.gen(function* () {
     GetV2CoreAccountsId,
     PostV2CoreAccountsId,
     PostV2CoreAccountsIdClose,
+    PostV2CoreAccountsIdReject,
+    PostV2CoreAccountsIdUnreject,
   };
 });

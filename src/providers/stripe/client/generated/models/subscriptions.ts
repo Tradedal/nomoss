@@ -25,8 +25,8 @@ import {
   Stripeinvoice_payment_method_options_bancontact,
   Stripeinvoice_payment_method_options_customer_balance,
   Stripeinvoice_payment_method_options_konbini,
+  Stripeinvoice_payment_method_options_mandate_options_upi,
   Stripeinvoice_payment_method_options_payto,
-  Stripeinvoice_payment_method_options_upi,
   Stripeinvoice_payment_method_options_us_bank_account,
   Stripeinvoice_setting_custom_field,
   Stripeinvoice_setting_subscription_schedule_phase_setting,
@@ -1300,6 +1300,30 @@ export type Stripesubscription_payment_method_options_pix = {
   readonly expires_after_seconds?: typeof Schema.Number.Type;
   readonly mandate_options?: Stripesubscription_payment_method_options_mandate_options_pix;
 } & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
+export const Stripesubscription_payment_method_options_upi: Schema.Codec<Stripesubscription_payment_method_options_upi> =
+  /* @__PURE__ */ Schema.suspend(
+    (): Schema.Codec<Stripesubscription_payment_method_options_upi> =>
+      Schema.StructWithRest(
+        Schema.Struct({
+          mandate_options: Schema.optionalKey(
+            Stripeinvoice_payment_method_options_mandate_options_upi,
+          ),
+        }),
+        [
+          Schema.Record(
+            Schema.String,
+            Schema.Json.annotate({ expected: "JSON value" }),
+          ),
+        ],
+      ).annotate({
+        identifier: "Stripesubscription_payment_method_options_upi",
+        title: "subscription_payment_method_options_upi",
+        description: "",
+      }),
+  );
+export type Stripesubscription_payment_method_options_upi = {
+  readonly mandate_options?: Stripeinvoice_payment_method_options_mandate_options_upi;
+} & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
 export const Stripesubscription_schedules_resource_pause_schedule_pause_status: Schema.Codec<Stripesubscription_schedules_resource_pause_schedule_pause_status> =
   /* @__PURE__ */ Schema.suspend(
     (): Schema.Codec<Stripesubscription_schedules_resource_pause_schedule_pause_status> =>
@@ -1826,12 +1850,12 @@ export const Stripesubscriptions_resource_payment_method_options: Schema.Codec<S
           ),
           upi: Schema.optionalKey(
             Schema.Union([
-              Schema.Union([Stripeinvoice_payment_method_options_upi]).annotate(
-                {
-                  description:
-                    "This sub-hash contains details about the UPI payment method options to pass to invoices created by the subscription.",
-                },
-              ),
+              Schema.Union([
+                Stripesubscription_payment_method_options_upi,
+              ]).annotate({
+                description:
+                  "This sub-hash contains details about the UPI payment method options to pass to invoices created by the subscription.",
+              }),
               Schema.Null,
             ]),
           ),
@@ -1891,7 +1915,7 @@ export type Stripesubscriptions_resource_payment_method_options = {
     | Stripesubscription_payment_method_options_sepa_debit
     | typeof Schema.Null.Type;
   readonly upi?:
-    | Stripeinvoice_payment_method_options_upi
+    | Stripesubscription_payment_method_options_upi
     | typeof Schema.Null.Type;
   readonly us_bank_account?:
     | Stripeinvoice_payment_method_options_us_bank_account
@@ -3014,6 +3038,40 @@ export type Stripesubscription_schedule_phase_configuration = {
   readonly trial?: typeof Schema.Boolean.Type;
   readonly trial_end?: typeof Schema.Number.Type | typeof Schema.Null.Type;
 } & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
+export const Stripesubscriptions_resource_failed_invoice_finalization: Schema.Codec<Stripesubscriptions_resource_failed_invoice_finalization> =
+  /* @__PURE__ */ Schema.suspend(
+    (): Schema.Codec<Stripesubscriptions_resource_failed_invoice_finalization> =>
+      Schema.StructWithRest(
+        Schema.Struct({
+          failed_at: Schema.Number.annotate({
+            description:
+              "Unix timestamp in seconds when the invoice failed finalization.",
+            format: "unix-time",
+          }).check(Schema.isInt()),
+          invoice: Schema.Union([
+            Schema.String.check(Schema.isMaxCodePoints(5000)),
+            Stripeinvoice,
+          ]).annotate({
+            description: "ID of the invoice that failed finalization.",
+          }),
+        }),
+        [
+          Schema.Record(
+            Schema.String,
+            Schema.Json.annotate({ expected: "JSON value" }),
+          ),
+        ],
+      ).annotate({
+        identifier: "Stripesubscriptions_resource_failed_invoice_finalization",
+        title: "Failed Invoice Finalization",
+        description:
+          "The invoice whose finalization failed and when it failed.",
+      }),
+  );
+export type Stripesubscriptions_resource_failed_invoice_finalization = {
+  readonly failed_at: typeof Schema.Number.Type;
+  readonly invoice: typeof Schema.String.Type | Stripeinvoice;
+} & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
 export const Stripesubscription_schedule: Schema.Codec<Stripesubscription_schedule> =
   /* @__PURE__ */ Schema.suspend(
     (): Schema.Codec<Stripesubscription_schedule> =>
@@ -3102,7 +3160,7 @@ export const Stripesubscription_schedule: Schema.Codec<Stripesubscription_schedu
           }).check(Schema.isMaxCodePoints(5000)),
           livemode: Schema.Boolean.annotate({
             description:
-              "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+              "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
           }),
           metadata: Schema.optionalKey(
             Schema.Union([
@@ -3249,6 +3307,67 @@ export type Stripesubscription_schedule = {
     | (typeof Schema.String.Type | Stripetest_helpers_test_clock)
     | typeof Schema.Null.Type;
 } & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
+export const Stripesubscriptions_resource_requires_attention: Schema.Codec<Stripesubscriptions_resource_requires_attention> =
+  /* @__PURE__ */ Schema.suspend(
+    (): Schema.Codec<Stripesubscriptions_resource_requires_attention> =>
+      Schema.StructWithRest(
+        Schema.Struct({
+          failed_invoice_finalization:
+            Stripesubscriptions_resource_failed_invoice_finalization,
+          reason: Schema.Literal("failed_invoice_finalization").annotate({
+            description: "Reason collection requires attention.",
+          }),
+        }),
+        [
+          Schema.Record(
+            Schema.String,
+            Schema.Json.annotate({ expected: "JSON value" }),
+          ),
+        ],
+      ).annotate({
+        identifier: "Stripesubscriptions_resource_requires_attention",
+        title: "Requires Attention",
+        description: "The collection issue that requires attention.",
+      }),
+  );
+export type Stripesubscriptions_resource_requires_attention = {
+  readonly failed_invoice_finalization: Stripesubscriptions_resource_failed_invoice_finalization;
+  readonly reason: "failed_invoice_finalization";
+} & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
+export const Stripesubscriptions_resource_collection_details: Schema.Codec<Stripesubscriptions_resource_collection_details> =
+  /* @__PURE__ */ Schema.suspend(
+    (): Schema.Codec<Stripesubscriptions_resource_collection_details> =>
+      Schema.StructWithRest(
+        Schema.Struct({
+          requires_attention: Schema.optionalKey(
+            Schema.Union([
+              Schema.Union([
+                Stripesubscriptions_resource_requires_attention,
+              ]).annotate({
+                description:
+                  "Information about a collection issue requiring attention, if any.",
+              }),
+              Schema.Null,
+            ]),
+          ),
+        }),
+        [
+          Schema.Record(
+            Schema.String,
+            Schema.Json.annotate({ expected: "JSON value" }),
+          ),
+        ],
+      ).annotate({
+        identifier: "Stripesubscriptions_resource_collection_details",
+        title: "Collection Detail",
+        description: "Details about collection issues on the subscription.",
+      }),
+  );
+export type Stripesubscriptions_resource_collection_details = {
+  readonly requires_attention?:
+    | Stripesubscriptions_resource_requires_attention
+    | typeof Schema.Null.Type;
+} & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
 export const Stripesubscription: Schema.Codec<Stripesubscription> =
   /* @__PURE__ */ Schema.suspend(
     (): Schema.Codec<Stripesubscription> =>
@@ -3337,6 +3456,17 @@ export const Stripesubscription: Schema.Codec<Stripesubscription> =
               Schema.Union([Stripecancellation_details]).annotate({
                 description:
                   "Details about why this subscription was cancelled",
+              }),
+              Schema.Null,
+            ]),
+          ),
+          collection_details: Schema.optionalKey(
+            Schema.Union([
+              Schema.Union([
+                Stripesubscriptions_resource_collection_details,
+              ]).annotate({
+                description:
+                  "Details about collection issues that require attention on this subscription.",
               }),
               Schema.Null,
             ]),
@@ -3495,7 +3625,7 @@ export const Stripesubscription: Schema.Codec<Stripesubscription> =
           ),
           livemode: Schema.Boolean.annotate({
             description:
-              "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+              "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
           }),
           managed_payments: Schema.optionalKey(
             Schema.Union([
@@ -3723,6 +3853,9 @@ export type Stripesubscription = {
   readonly canceled_at?: typeof Schema.Number.Type | typeof Schema.Null.Type;
   readonly cancellation_details?:
     | Stripecancellation_details
+    | typeof Schema.Null.Type;
+  readonly collection_details?:
+    | Stripesubscriptions_resource_collection_details
     | typeof Schema.Null.Type;
   readonly collection_method: "charge_automatically" | "send_invoice";
   readonly created: typeof Schema.Number.Type;

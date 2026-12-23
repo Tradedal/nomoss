@@ -74,13 +74,40 @@ export const PostProductsInput = /* @__PURE__ */ initializeSchema(() =>
                       Schema.Struct({
                         enabled: Schema.Boolean,
                         maximum: Schema.optionalKey(
-                          Schema.Number.check(Schema.isInt()),
+                          Schema.Number.check(
+                            Schema.isInt(),
+                            Schema.isGreaterThanOrEqualTo(0).annotate({
+                              expected: "a value greater than or equal to 0",
+                            }),
+                            Schema.isLessThanOrEqualTo(999999999999).annotate({
+                              expected:
+                                "a value less than or equal to 999999999999",
+                            }),
+                          ),
                         ),
                         minimum: Schema.optionalKey(
-                          Schema.Number.check(Schema.isInt()),
+                          Schema.Number.check(
+                            Schema.isInt(),
+                            Schema.isGreaterThanOrEqualTo(0).annotate({
+                              expected: "a value greater than or equal to 0",
+                            }),
+                            Schema.isLessThanOrEqualTo(999999999999).annotate({
+                              expected:
+                                "a value less than or equal to 999999999999",
+                            }),
+                          ),
                         ),
                         preset: Schema.optionalKey(
-                          Schema.Number.check(Schema.isInt()),
+                          Schema.Number.check(
+                            Schema.isInt(),
+                            Schema.isGreaterThanOrEqualTo(0).annotate({
+                              expected: "a value greater than or equal to 0",
+                            }),
+                            Schema.isLessThanOrEqualTo(999999999999).annotate({
+                              expected:
+                                "a value less than or equal to 999999999999",
+                            }),
+                          ),
                         ),
                       }),
                       [
@@ -103,20 +130,47 @@ export const PostProductsInput = /* @__PURE__ */ initializeSchema(() =>
                       Schema.StructWithRest(
                         Schema.Struct({
                           flat_amount: Schema.optionalKey(
-                            Schema.Number.check(Schema.isInt()),
+                            Schema.Number.check(
+                              Schema.isInt(),
+                              Schema.isGreaterThanOrEqualTo(0).annotate({
+                                expected: "a value greater than or equal to 0",
+                              }),
+                              Schema.isLessThanOrEqualTo(
+                                99999999999999,
+                              ).annotate({
+                                expected:
+                                  "a value less than or equal to 99999999999999",
+                              }),
+                            ),
                           ),
                           flat_amount_decimal: Schema.optionalKey(
                             Schema.String.annotate({ format: "decimal" }),
                           ),
                           unit_amount: Schema.optionalKey(
-                            Schema.Number.check(Schema.isInt()),
+                            Schema.Number.check(
+                              Schema.isInt(),
+                              Schema.isGreaterThanOrEqualTo(0).annotate({
+                                expected: "a value greater than or equal to 0",
+                              }),
+                              Schema.isLessThanOrEqualTo(
+                                99999999999999,
+                              ).annotate({
+                                expected:
+                                  "a value less than or equal to 99999999999999",
+                              }),
+                            ),
                           ),
                           unit_amount_decimal: Schema.optionalKey(
                             Schema.String.annotate({ format: "decimal" }),
                           ),
                           up_to: Schema.Union([
                             Schema.Literal("inf"),
-                            Schema.Number.check(Schema.isInt()),
+                            Schema.Number.check(
+                              Schema.isInt(),
+                              Schema.isGreaterThanOrEqualTo(1).annotate({
+                                expected: "a value greater than or equal to 1",
+                              }),
+                            ),
                           ]),
                         }),
                         [
@@ -129,7 +183,16 @@ export const PostProductsInput = /* @__PURE__ */ initializeSchema(() =>
                     ),
                   ),
                   unit_amount: Schema.optionalKey(
-                    Schema.Number.check(Schema.isInt()),
+                    Schema.Number.check(
+                      Schema.isInt(),
+                      Schema.isGreaterThanOrEqualTo(0).annotate({
+                        expected: "a value greater than or equal to 0",
+                      }),
+                      Schema.isLessThanOrEqualTo(99999999999999).annotate({
+                        expected:
+                          "a value less than or equal to 99999999999999",
+                      }),
+                    ),
                   ),
                   unit_amount_decimal: Schema.optionalKey(
                     Schema.String.annotate({ format: "decimal" }),
@@ -142,6 +205,10 @@ export const PostProductsInput = /* @__PURE__ */ initializeSchema(() =>
                   ),
                 ],
               ).annotate({ title: "currency_option" }),
+            ).check(
+              Schema.isMinProperties(1).annotate({
+                expected: "a value with at least 1 entry",
+              }),
             ),
           ),
           custom_unit_amount: Schema.optionalKey(
@@ -149,12 +216,38 @@ export const PostProductsInput = /* @__PURE__ */ initializeSchema(() =>
               Schema.Struct({
                 enabled: Schema.Boolean,
                 maximum: Schema.optionalKey(
-                  Schema.Number.check(Schema.isInt()),
+                  Schema.Number.check(
+                    Schema.isInt(),
+                    Schema.isGreaterThanOrEqualTo(0).annotate({
+                      expected: "a value greater than or equal to 0",
+                    }),
+                    Schema.isLessThanOrEqualTo(999999999999).annotate({
+                      expected: "a value less than or equal to 999999999999",
+                    }),
+                  ),
                 ),
                 minimum: Schema.optionalKey(
-                  Schema.Number.check(Schema.isInt()),
+                  Schema.Number.check(
+                    Schema.isInt(),
+                    Schema.isGreaterThanOrEqualTo(0).annotate({
+                      expected: "a value greater than or equal to 0",
+                    }),
+                    Schema.isLessThanOrEqualTo(999999999999).annotate({
+                      expected: "a value less than or equal to 999999999999",
+                    }),
+                  ),
                 ),
-                preset: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+                preset: Schema.optionalKey(
+                  Schema.Number.check(
+                    Schema.isInt(),
+                    Schema.isGreaterThanOrEqualTo(0).annotate({
+                      expected: "a value greater than or equal to 0",
+                    }),
+                    Schema.isLessThanOrEqualTo(999999999999).annotate({
+                      expected: "a value less than or equal to 999999999999",
+                    }),
+                  ),
+                ),
               }),
               [
                 Schema.Record(
@@ -165,7 +258,10 @@ export const PostProductsInput = /* @__PURE__ */ initializeSchema(() =>
             ).annotate({ title: "custom_unit_amount" }),
           ),
           metadata: Schema.optionalKey(
-            Schema.Record(Schema.String, Schema.String),
+            Schema.Record(
+              Schema.String,
+              Schema.String.check(Schema.isMaxCodePoints(500)),
+            ),
           ),
           recurring: Schema.optionalKey(
             Schema.StructWithRest(
@@ -177,7 +273,12 @@ export const PostProductsInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.Literal("year"),
                 ]),
                 interval_count: Schema.optionalKey(
-                  Schema.Number.check(Schema.isInt()),
+                  Schema.Number.check(
+                    Schema.isInt(),
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
+                  ),
                 ),
               }),
               [
@@ -195,7 +296,17 @@ export const PostProductsInput = /* @__PURE__ */ initializeSchema(() =>
               Schema.Literal("unspecified"),
             ]),
           ),
-          unit_amount: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+          unit_amount: Schema.optionalKey(
+            Schema.Number.check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(0).annotate({
+                expected: "a value greater than or equal to 0",
+              }),
+              Schema.isLessThanOrEqualTo(99999999999999).annotate({
+                expected: "a value less than or equal to 99999999999999",
+              }),
+            ),
+          ),
           unit_amount_decimal: Schema.optionalKey(
             Schema.String.annotate({ format: "decimal" }),
           ),
@@ -231,7 +342,12 @@ export const PostProductsInput = /* @__PURE__ */ initializeSchema(() =>
       }).check(Schema.isMaxCodePoints(5000)),
     ),
     images: Schema.optionalKey(
-      Schema.Array(Schema.String).annotate({
+      Schema.Array(
+        Schema.String.check(
+          Schema.isMinLength(1),
+          Schema.isMaxCodePoints(2048),
+        ),
+      ).annotate({
         description:
           "A list of up to 8 URLs of images for this product, meant to be displayable to the customer.",
       }),
@@ -240,6 +356,12 @@ export const PostProductsInput = /* @__PURE__ */ initializeSchema(() =>
       Schema.Array(
         Schema.StructWithRest(
           Schema.Struct({
+            loss_message: Schema.optionalKey(
+              Schema.Union([
+                Schema.String.check(Schema.isMaxCodePoints(5000)),
+                Schema.Literal(""),
+              ]),
+            ),
             name: Schema.String.check(Schema.isMaxCodePoints(5000)),
           }),
           [
@@ -249,13 +371,18 @@ export const PostProductsInput = /* @__PURE__ */ initializeSchema(() =>
             ),
           ],
         ).annotate({ title: "features" }),
-      ).annotate({
-        description:
-          "A list of up to 15 marketing features for this product. These are displayed in [pricing tables](https://docs.stripe.com/payments/checkout/pricing-table).",
-      }),
+      )
+        .annotate({
+          description:
+            "A list of up to 15 marketing features for this product. These are displayed in [pricing tables](https://docs.stripe.com/payments/checkout/pricing-table).",
+        })
+        .check(Schema.isMaxLength(15)),
     ),
     metadata: Schema.optionalKey(
-      Schema.Record(Schema.String, Schema.String).annotate({
+      Schema.Record(
+        Schema.String,
+        Schema.String.check(Schema.isMaxCodePoints(500)),
+      ).annotate({
         description:
           "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
       }),
@@ -341,7 +468,17 @@ export const GetProductsSearchInput = /* @__PURE__ */ initializeSchema(() =>
     expand: Schema.optionalKey(
       Schema.Array(Schema.String.check(Schema.isMaxCodePoints(5000))),
     ),
-    limit: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+    limit: Schema.optionalKey(
+      Schema.Number.check(
+        Schema.isInt(),
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+        Schema.isLessThanOrEqualTo(100).annotate({
+          expected: "a value less than or equal to 100",
+        }),
+      ),
+    ),
     page: Schema.optionalKey(Schema.String.check(Schema.isMaxCodePoints(5000))),
     query: Schema.String.check(Schema.isMaxCodePoints(5000)),
   }),
@@ -385,7 +522,15 @@ export const PostProductsIdInput = /* @__PURE__ */ initializeSchema(() =>
       }),
     ),
     images: Schema.optionalKey(
-      Schema.Union([Schema.Array(Schema.String), Schema.Literal("")]).annotate({
+      Schema.Union([
+        Schema.Array(
+          Schema.String.check(
+            Schema.isMinLength(1),
+            Schema.isMaxCodePoints(2048),
+          ),
+        ),
+        Schema.Literal(""),
+      ]).annotate({
         description:
           "A list of up to 8 URLs of images for this product, meant to be displayable to the customer.",
       }),
@@ -395,6 +540,12 @@ export const PostProductsIdInput = /* @__PURE__ */ initializeSchema(() =>
         Schema.Array(
           Schema.StructWithRest(
             Schema.Struct({
+              loss_message: Schema.optionalKey(
+                Schema.Union([
+                  Schema.String.check(Schema.isMaxCodePoints(5000)),
+                  Schema.Literal(""),
+                ]),
+              ),
               name: Schema.String.check(Schema.isMaxCodePoints(5000)),
             }),
             [
@@ -404,7 +555,7 @@ export const PostProductsIdInput = /* @__PURE__ */ initializeSchema(() =>
               ),
             ],
           ).annotate({ title: "features" }),
-        ),
+        ).check(Schema.isMaxLength(15)),
         Schema.Literal(""),
       ]).annotate({
         description:
@@ -413,7 +564,10 @@ export const PostProductsIdInput = /* @__PURE__ */ initializeSchema(() =>
     ),
     metadata: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.String),
+        Schema.Record(
+          Schema.String,
+          Schema.String.check(Schema.isMaxCodePoints(500)),
+        ),
         Schema.Literal(""),
       ]).annotate({
         description:
@@ -498,7 +652,13 @@ export const PostProductsIdInput = /* @__PURE__ */ initializeSchema(() =>
       }),
     ),
     url: Schema.optionalKey(
-      Schema.Union([Schema.String, Schema.Literal("")]).annotate({
+      Schema.Union([
+        Schema.String.check(
+          Schema.isMinLength(1),
+          Schema.isMaxCodePoints(2048),
+        ),
+        Schema.Literal(""),
+      ]).annotate({
         description: "A URL of a publicly-accessible webpage for this product.",
       }),
     ),

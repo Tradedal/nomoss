@@ -81,7 +81,10 @@ export const PostIdentityVerificationSessionsInput =
         }),
       ),
       metadata: Schema.optionalKey(
-        Schema.Record(Schema.String, Schema.String).annotate({
+        Schema.Record(
+          Schema.String,
+          Schema.String.check(Schema.isMaxCodePoints(500)),
+        ).annotate({
           description:
             "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
         }),
@@ -133,7 +136,10 @@ export const PostIdentityVerificationSessionsInput =
         Schema.StructWithRest(
           Schema.Struct({
             email: Schema.optionalKey(
-              Schema.String.check(Schema.isMaxCodePoints(800)),
+              Schema.String.check(
+                Schema.isMinLength(1),
+                Schema.isMaxCodePoints(800),
+              ),
             ),
             phone: Schema.optionalKey(Schema.String),
           }),
@@ -181,7 +187,7 @@ export const PostIdentityVerificationSessionsInput =
         Schema.String.annotate({
           description:
             "The URL that the user will be redirected to upon completing the verification flow.",
-        }),
+        }).check(Schema.isMinLength(1), Schema.isMaxCodePoints(2048)),
       ),
       type: Schema.optionalKey(
         Schema.Union([
@@ -225,7 +231,10 @@ export const PostIdentityVerificationSessionsSessionInput =
         }),
       ),
       metadata: Schema.optionalKey(
-        Schema.Record(Schema.String, Schema.String).annotate({
+        Schema.Record(
+          Schema.String,
+          Schema.String.check(Schema.isMaxCodePoints(500)),
+        ).annotate({
           description:
             "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
         }),
@@ -277,7 +286,10 @@ export const PostIdentityVerificationSessionsSessionInput =
         Schema.StructWithRest(
           Schema.Struct({
             email: Schema.optionalKey(
-              Schema.String.check(Schema.isMaxCodePoints(800)),
+              Schema.String.check(
+                Schema.isMinLength(1),
+                Schema.isMaxCodePoints(800),
+              ),
             ),
             phone: Schema.optionalKey(Schema.String),
           }),

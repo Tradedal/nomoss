@@ -44,7 +44,10 @@ export const PostEntitlementsFeaturesInput = /* @__PURE__ */ initializeSchema(
           "A unique key you provide as your own system identifier. This may be up to 80 characters.",
       }).check(Schema.isMaxCodePoints(80)),
       metadata: Schema.optionalKey(
-        Schema.Record(Schema.String, Schema.String).annotate({
+        Schema.Record(
+          Schema.String,
+          Schema.String.check(Schema.isMaxCodePoints(500)),
+        ).annotate({
           description:
             "Set of key-value pairs that you can attach to an object. This can be useful for storing additional information about the object in a structured format.",
         }),
@@ -74,7 +77,7 @@ export const PostEntitlementsFeaturesIdInput = /* @__PURE__ */ initializeSchema(
       active: Schema.optionalKey(
         Schema.Boolean.annotate({
           description:
-            "Inactive features cannot be attached to new products and will not be returned from the features list endpoint.",
+            "Inactive features cannot be attached to new products. The features list endpoint returns them unless you set `archived` to `false`.",
         }),
       ),
       expand: Schema.optionalKey(
@@ -87,7 +90,10 @@ export const PostEntitlementsFeaturesIdInput = /* @__PURE__ */ initializeSchema(
       ),
       metadata: Schema.optionalKey(
         Schema.Union([
-          Schema.Record(Schema.String, Schema.String),
+          Schema.Record(
+            Schema.String,
+            Schema.String.check(Schema.isMaxCodePoints(500)),
+          ),
           Schema.Literal(""),
         ]).annotate({
           description:

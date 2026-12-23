@@ -130,6 +130,15 @@ export const PostV2CoreEventDestinationsInput =
             "For snapshot events only, the Stripe API version used to render event objects; do not provide this for thin events.",
         }),
       ),
+      status: Schema.optionalKey(
+        Schema.Union([
+          Schema.Literal("disabled"),
+          Schema.Literal("enabled"),
+        ]).annotate({
+          description:
+            "The initial status of the destination. Defaults to `enabled`. A destination created as\n`disabled` receives no delivery attempts until it is enabled. After creation, use the enable\nand disable actions to change the status.",
+        }),
+      ),
       type: Schema.Union([
         Schema.Literal("amazon_eventbridge"),
         Schema.Literal("azure_event_grid"),

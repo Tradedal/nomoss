@@ -103,7 +103,15 @@ export const PostIssuingCardsInput = /* @__PURE__ */ initializeSchema(() =>
         Schema.Struct({
           cancel_after: Schema.StructWithRest(
             Schema.Struct({
-              payment_count: Schema.Number.check(Schema.isInt()),
+              payment_count: Schema.Number.check(
+                Schema.isInt(),
+                Schema.isGreaterThanOrEqualTo(1).annotate({
+                  expected: "a value greater than or equal to 1",
+                }),
+                Schema.isLessThanOrEqualTo(100).annotate({
+                  expected: "a value less than or equal to 100",
+                }),
+              ),
             }),
             [
               Schema.Record(
@@ -126,7 +134,10 @@ export const PostIssuingCardsInput = /* @__PURE__ */ initializeSchema(() =>
       }),
     ),
     metadata: Schema.optionalKey(
-      Schema.Record(Schema.String, Schema.String).annotate({
+      Schema.Record(
+        Schema.String,
+        Schema.String.check(Schema.isMaxCodePoints(500)),
+      ).annotate({
         description:
           "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
       }),
@@ -973,7 +984,12 @@ export const PostIssuingCardsInput = /* @__PURE__ */ initializeSchema(() =>
             Schema.Array(
               Schema.StructWithRest(
                 Schema.Struct({
-                  amount: Schema.Number.check(Schema.isInt()),
+                  amount: Schema.Number.check(
+                    Schema.isInt(),
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
+                  ),
                   categories: Schema.optionalKey(
                     Schema.Array(
                       Schema.Union([
@@ -1429,7 +1445,10 @@ export const PostIssuingCardsCardInput = /* @__PURE__ */ initializeSchema(() =>
     ),
     metadata: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.String),
+        Schema.Record(
+          Schema.String,
+          Schema.String.check(Schema.isMaxCodePoints(500)),
+        ),
         Schema.Literal(""),
       ]).annotate({
         description:
@@ -2250,7 +2269,12 @@ export const PostIssuingCardsCardInput = /* @__PURE__ */ initializeSchema(() =>
             Schema.Array(
               Schema.StructWithRest(
                 Schema.Struct({
-                  amount: Schema.Number.check(Schema.isInt()),
+                  amount: Schema.Number.check(
+                    Schema.isInt(),
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
+                  ),
                   categories: Schema.optionalKey(
                     Schema.Array(
                       Schema.Union([
@@ -2664,7 +2688,7 @@ export const PostIssuingCardsCardInput = /* @__PURE__ */ initializeSchema(() =>
         Schema.Literal("inactive"),
       ]).annotate({
         description:
-          "Dictates whether authorizations can be approved on this card. May be blocked from activating cards depending on past-due Cardholder requirements. Defaults to `inactive`. If this card is being canceled because it was lost or stolen, this information should be provided as `cancellation_reason`.",
+          "Dictates whether authorizations can be approved on this card. May be blocked from activating cards depending on past-due Cardholder requirements. If this card is being canceled because it was lost or stolen, this information should be provided as `cancellation_reason`.",
       }),
     ),
     card: Schema.String.check(Schema.isMaxCodePoints(5000)),

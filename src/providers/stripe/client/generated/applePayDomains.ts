@@ -31,7 +31,10 @@ export const GetApplePayDomainsInput = /* @__PURE__ */ initializeSchema(() =>
 export type GetApplePayDomainsInput = typeof GetApplePayDomainsInput.Type;
 export const PostApplePayDomainsInput = /* @__PURE__ */ initializeSchema(() =>
   Schema.Struct({
-    domain_name: Schema.String,
+    domain_name: Schema.String.check(
+      Schema.isMinLength(1),
+      Schema.isMaxCodePoints(2048),
+    ),
     expand: Schema.optionalKey(
       Schema.Array(Schema.String.check(Schema.isMaxCodePoints(5000))).annotate({
         description:

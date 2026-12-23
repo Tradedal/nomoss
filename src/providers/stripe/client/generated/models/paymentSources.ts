@@ -1251,7 +1251,7 @@ export const Stripetoken: Schema.Codec<Stripetoken> =
           }).check(Schema.isMaxCodePoints(5000)),
           livemode: Schema.Boolean.annotate({
             description:
-              "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+              "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
           }),
           object: Schema.Literal("token").annotate({
             description:
@@ -1301,7 +1301,7 @@ export const Stripebank_connections_resource_accountholder: Schema.Codec<Stripeb
               Stripeaccount,
             ]).annotate({
               description:
-                "The ID of the Stripe account that this account belongs to. Only available when `account_holder.type` is `account`.",
+                "The ID of the Stripe account that is the account holder. Only available when `account_holder.type` is `account`.",
             }),
           ),
           customer: Schema.optionalKey(
@@ -1310,7 +1310,7 @@ export const Stripebank_connections_resource_accountholder: Schema.Codec<Stripeb
               Stripecustomer,
             ]).annotate({
               description:
-                "The ID for an Account representing a customer that this account belongs to. Only available when `account_holder.type` is `customer`.",
+                "The ID for an Account representing a customer that is the account holder. Only available when `account_holder.type` is `customer`.",
             }),
           ),
           customer_account: Schema.optionalKey(
@@ -1319,9 +1319,7 @@ export const Stripebank_connections_resource_accountholder: Schema.Codec<Stripeb
           type: Schema.Union([
             Schema.Literal("account"),
             Schema.Literal("customer"),
-          ]).annotate({
-            description: "Type of account holder that this account belongs to.",
-          }),
+          ]).annotate({ description: "Type of account holder." }),
         }),
         [
           Schema.Record(
