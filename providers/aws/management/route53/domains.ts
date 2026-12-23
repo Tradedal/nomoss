@@ -366,7 +366,7 @@ export class DomainRegistrations extends Context.Service<DomainRegistrations>()(
        * explicit operation ID requires a successful registration before
        * the registrar's live delegation can identify the zone.
        *
-       * @see ../../../../docs/application/aws-resource-lifecycle-management.md (Resource policy and recovery)
+       * @see ../../../../docs/design/aws-resource-lifecycle-management.md (Resource policy and recovery)
        */
       const waitForHostedZone = Effect.fn(
         "DomainRegistrations.waitForHostedZone",

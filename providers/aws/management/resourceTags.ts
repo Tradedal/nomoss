@@ -18,7 +18,7 @@ type TagSet<Tag> = Readonly<Record<string, Tag>>;
  * its last confirmed configuration. A request that replaces the tag set
  * includes the unrelated tags from the provider observation used to plan it.
  *
- * @see ../../../docs/application/resource-operations.md (Update a resource)
+ * @see ../../../docs/design/resource-operations.md (Update a resource)
  * @see ../../../refs/effect/packages/effect/src/Context.ts (Service)
  */
 export class AwsResourceTags extends Context.Service<AwsResourceTags>()(
